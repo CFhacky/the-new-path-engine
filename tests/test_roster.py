@@ -77,6 +77,24 @@ class Roster(unittest.TestCase):
         self.assertEqual(y["units"][2]["native"]["hp"], 40)
         self.assertEqual(x["actors"][0]["position"], [0, 0, 0])
 
+    def test_standard(self):
+        x = setup()
+        x["actors"][0]["standard"] = ["pulse"]
+        y, _ = r.step(x, dict(move=[10, 0, 0], main="pulse"))
+        self.assertEqual(y["units"][2]["native"]["hp"], 33)
+        self.assertEqual(y["units"][0]["left"]["daily"], 1)
+
+    def test_private(self):
+        x = setup()
+        x["actors"][0]["perceived"] = []
+        self.assertEqual(r.observation(x, "primary"), {"primary": [0, 0, 0]})
+        self.assertIn("visitor", r.observation(x, "aspect"))
+        with self.assertRaises(ValueError):
+            r.step(x, dict(target="visitor"))
+        y, _ = r.step(x)
+        self.assertEqual(y["units"][2]["native"]["hp"], 40)
+        self.assertIsNone(y.get("winner"))
+
     def test_resume(self):
         x, _ = r.step(setup())
         self.assertEqual(r.step(x), r.step(json.loads(json.dumps(x))))
