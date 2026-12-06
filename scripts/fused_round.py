@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-fused_round.py — FUSED combat engine resolver
+fused_round.py — FUSED combat engine resolver (see COMBAT.md for state and replay)
 The New Path / Arik arc — surface-campaign-master-gm skill
 
 Implements SKILL.md Section 3 ("Combat — THE FUSED ENGINE") and the full
@@ -60,6 +60,31 @@ read SCHEMA_DOC below.
 import argparse
 import json
 import secrets
+
+from contextlib import contextmanager
+from contextvars import ContextVar
+from random import Random
+
+_roll_source = ContextVar("roll_source", default=None)
+
+
+@contextmanager
+def using_dice(source):
+    """Bind a die(sides) callable locally. Nest safely, including on exceptions."""
+    token = _roll_source.set(source)
+    try:
+        yield
+    finally:
+        _roll_source.reset(token)
+
+
+@contextmanager
+def seeded(seed):
+    rng = Random(seed)
+    with using_dice(lambda sides: rng.randint(1, sides)):
+        yield
+
+
 import sys
 import re
 from dataclasses import dataclass, field, asdict
@@ -74,7 +99,13 @@ if sys.platform == "win32":          # cp1252 consoles choke on box glyphs
 
 def roll_die(sides: int) -> int:
     """Cryptographically-seeded 1..sides roll."""
-    return secrets.randbelow(sides) + 1
+    source = _roll_source.get()
+    if source is None:
+        return secrets.randbelow(sides) + 1
+    value = source(sides)
+    if not isinstance(value, int) or not 1 <= value <= sides:
+        raise ValueError(f"Invalid d{sides} roll: {value}")
+    return value
 
 
 def roll_d20() -> int:
@@ -152,10 +183,38 @@ SEVERITY_TABLE = {
     2: "Light — no lasting effect, GM narrates the graze",
     3: "Serious — bleeding/penalty, GM narrates the wound",
     4: "Serious — bleeding/penalty, GM narrates the wound",
-    5: "Critical — maiming, target likely out of the fight",
-    6: "Critical — maiming, target likely out of the fight",
+    5: "Critical — apply the location consequence",
+    6: "Critical — apply the location consequence",
     7: "Lethal — instant severe consequence (Strike to Injure escalation)",
 }
+
+
+CRIT_TURN_LOCATIONS = ("Head", "Neck", "Torso")
+CRIT_LIMB_LOCATIONS = ("Arm/Weapon Hand", "Leg")
+CRIPPLE_EFFECTS = {
+    "Leg": "crippled leg — half speed; no run, charge or withdraw; a flier cannot launch from the ground",
+    "Arm/Weapon Hand": "crippled arm/claw/wing — no attacks or parries with it; anything held in it is dropped",
+}
+
+
+def critical_consequence(location: str, severity_total: int, packet: int,
+                         max_hp: int, no_brain: bool) -> Dict[str, Any]:
+    """Apply the Part IX amendment to one crit-table result. Pure function."""
+    if severity_total >= 7:
+        return {"effect": "lethal", "note": "Lethal — instant severe consequence (unchanged)"}
+    if severity_total < 5:
+        return {"effect": "wound", "note": "no Critical result"}
+    if location == "Head" and no_brain:
+        return {"effect": "none", "note": "No Brain — head result treated as face, no effect"}
+    if location in CRIT_TURN_LOCATIONS:
+        return {"effect": "incapacitated",
+                "note": f"Critical {location.lower()} — loses next own turn; no active defenses until it ends"}
+    threshold = (max_hp + 1) // 2
+    if packet >= threshold:
+        return {"effect": "crippled", "limb": location, "threshold": threshold,
+                "note": f"packet {packet} >= half max HP {threshold}: {CRIPPLE_EFFECTS[location]}"}
+    return {"effect": "wound", "limb": location, "threshold": threshold,
+            "note": f"limb Critical, packet {packet} < half max HP {threshold}: wound only, no lost turn, no cripple"}
 
 
 def location_lookup(d10_roll: int) -> str:
@@ -223,6 +282,68 @@ class Defender:
     mob_starting_count: int = 0
     leader_down: bool = False
 
+    max_hp: Optional[int] = None     # defaults to starting hp; used for the limb-cripple threshold
+    no_brain: bool = False           # GURPS No Brain (B60): head crit result has no effect
+    incapacitated: bool = False      # Part IX amendment: no active defenses until its next turn ends
+    crippled: List[str] = field(default_factory=list)
+    no_head: bool = False            # absent anatomy rerolls; distinct from No Brain
+    no_neck: bool = False
+    own_turns_completed: int = 0
+    own_turn_active: bool = False
+    critical_expires_after_own_turn: Optional[int] = None
+    # Stance price carried between own turns (Part IX stance table). The
+    # delta is already folded into defense_value; begin_own_turn() unwinds it.
+    stance: Optional[str] = None
+    stance_defense_delta: int = 0
+    critical_immune: bool = False
+
+    def __post_init__(self):
+        if self.max_hp is None:
+            self.max_hp = self.hp
+        # Old PR #345 saves have only the flag: migrate it to one pending own turn.
+        if self.incapacitated and self.critical_expires_after_own_turn is None:
+            self.critical_expires_after_own_turn = self.own_turns_completed + 1
+
+    def apply_critical_turn_loss(self):
+        self.incapacitated = True
+        # A reaction during an already-started own turn affects the NEXT own turn.
+        self.critical_expires_after_own_turn = (
+            self.own_turns_completed + (2 if self.own_turn_active else 1))
+
+    def begin_own_turn(self) -> bool:
+        """Return whether this own turn is lost. Keep defenses off through its end."""
+        if self.own_turn_active:
+            raise ValueError(f"{self.name}: own turn already active")
+        self.own_turn_active = True
+        # A stance prices the whole turn, until the next own turn is declared.
+        self.defense_value -= self.stance_defense_delta
+        self.stance_defense_delta = 0
+        self.stance = None
+        self.all_out = False
+        return self.incapacitated
+
+    def declare_stance(self, stance: str):
+        """Carry this turn's stance price on the saved state: All-Out = no active
+        defenses until the next own turn; Aggressive/Defensive shift the GURPS
+        defense target by the Part IX table."""
+        mods = STANCES[stance]
+        self.defense_value -= self.stance_defense_delta
+        self.stance = stance
+        self.stance_defense_delta = mods["defense_delta"]
+        self.defense_value += self.stance_defense_delta
+        self.all_out = not mods["active_defense"]
+
+    def end_own_turn(self):
+        """Only an explicitly begun OWN turn advances the Critical expiry clock."""
+        if not self.own_turn_active:
+            raise ValueError(f"{self.name}: no own turn active")
+        self.own_turns_completed += 1
+        self.own_turn_active = False
+        expiry = self.critical_expires_after_own_turn
+        if expiry is not None and self.own_turns_completed >= expiry:
+            self.incapacitated = False
+            self.critical_expires_after_own_turn = None
+
     def effective_defense_target(self, deceptive_penalty: int) -> int:
         mt_penalty = min(self.multi_threat_count, 3)  # cap -3
         target = self.defense_value - deceptive_penalty - mt_penalty
@@ -271,8 +392,19 @@ def build_strikes(attacker: Attacker, default_target: str) -> List[Strike]:
                     label=f"Iterative @ +{b}") for b in bonuses]
 
 
+@dataclass
+class StrikeHooks:
+    """Optional encounter callbacks. Keep character rules outside shared defaults."""
+    before: Any = lambda roll, target: roll
+    confirm: int = 0
+    phase_miss: Any = lambda: False
+    rating: Any = None
+    damage: Any = lambda total, rolls: (total, rolls)
+    fury: bool = True
+
+
 def resolve_strike(attacker: Attacker, defender: Defender, strike: Strike,
-                    stance_mods: dict) -> Dict[str, Any]:
+                    stance_mods: dict, hooks=None) -> Dict[str, Any]:
     """Resolve one strike through all three layers. Returns a structured log entry."""
     entry: Dict[str, Any] = {
         "attacker": attacker.name,
@@ -299,28 +431,38 @@ def resolve_strike(attacker: Attacker, defender: Defender, strike: Strike,
 
     # ---- d20 attack roll vs AC ----
     d20_raw = roll_d20()
+    if hooks:
+        entry["initial_d20"] = d20_raw
+        from copy import copy
+        temporary = copy(defender)
+        temporary.crippled = list(defender.crippled)
+        d20_raw = hooks.before(d20_raw, temporary)
+        ac = temporary.ac
+    else:
+        ac = defender.ac
     d20_total = d20_raw + to_hit_mod
-    hit_chassis = d20_total >= defender.ac
-    threatened = d20_raw >= attacker.weapon.threat_range
+    hit_chassis = d20_total >= ac
+    threatened = not defender.critical_immune and d20_raw >= attacker.weapon.threat_range
 
     confirmed_crit = False
     confirm_raw = None
     confirm_total = None
     if threatened and hit_chassis:
         confirm_raw = roll_d20()
-        confirm_total = confirm_raw + to_hit_mod
-        confirmed_crit = confirm_total >= defender.ac
+        confirm_total = confirm_raw + to_hit_mod + (hooks.confirm if hooks else 0)
+        confirmed_crit = confirm_total >= ac
 
     entry.update({
         "to_hit_mod": to_hit_mod,
         "d20_raw": d20_raw,
         "d20_total": d20_total,
-        "target_ac": defender.ac,
+        "target_ac": ac,
         "hit_chassis": hit_chassis,
         "deceptive_spend": strike.deceptive,
         "deceptive_bonus_vs_defense": deceptive_bonus_vs_defense,
         "targeted": strike.targeted,
         "threatened": threatened,
+        "confirm_modifier": to_hit_mod + (hooks.confirm if hooks else 0),
         "confirm_raw": confirm_raw,
         "confirm_total": confirm_total,
         "confirmed_crit": confirmed_crit,
@@ -332,6 +474,8 @@ def resolve_strike(attacker: Attacker, defender: Defender, strike: Strike,
         return entry
 
     # ---- Layer 2: GURPS defense contest (skipped on confirmed crit or All-Out defender) ----
+    if hooks and hooks.phase_miss():
+        return dict(entry,result="phase",damage_dealt=0)
     defense_rolled = False
     defense_total = None
     defense_rolls = None
@@ -340,10 +484,16 @@ def resolve_strike(attacker: Attacker, defender: Defender, strike: Strike,
 
     if confirmed_crit:
         entry["defense_note"] = "Confirmed crit — undefendable, no 3d6 rolled."
+    elif defender.incapacitated:
+        entry["defense_note"] = "Critical suppression through the next affected own turn."
     elif defender.all_out:
         entry["defense_note"] = f"{defender.name} is All-Out this round — no active defenses."
     else:
-        defense_target = defender.effective_defense_target(deceptive_bonus_vs_defense)
+        rating_source = defender
+        if hooks and hooks.rating is not None:
+            temporary.defense_value = hooks.rating()
+            rating_source = temporary
+        defense_target = rating_source.effective_defense_target(deceptive_bonus_vs_defense)
         defense_total, defense_rolls = roll_3d6()
         defense_rolled = True
         defended = defense_total <= defense_target
@@ -368,6 +518,10 @@ def resolve_strike(attacker: Attacker, defender: Defender, strike: Strike,
     # ---- Damage ----
     dmg_total, dmg_rolls, dmg_mod, die_sides = roll_dice_expr(attacker.weapon.dice)
     dmg_total += attacker.weapon.bonus
+    if hooks:
+        dmg_total, dmg_rolls = hooks.damage(dmg_total, dmg_rolls)
+        if dmg_total is None:
+            return dict(entry,result="resisted",damage_dealt=0)
 
     mighty_blow = TALENT_STRIKE_MIGHTY_BLOW in attacker.talents
     if mighty_blow:
@@ -415,14 +569,22 @@ def resolve_strike(attacker: Attacker, defender: Defender, strike: Strike,
     goes_to_crit_table = confirmed_crit or defender.hp <= 0 or (
         targeted_info and targeted_info.get("forces_crit_table")
     )
-    if goes_to_crit_table:
-        loc_raw = roll_die(10)
+    if goes_to_crit_table and not defender.critical_immune:
+        locations = []
+        while True:
+            loc_raw = roll_die(10)
+            locations.append(loc_raw)
+            loc = location_lookup(loc_raw)
+            if not ((loc == "Head" and defender.no_head) or
+                    (loc == "Neck" and defender.no_neck)):
+                break
         sev_raw = roll_die(6)
         sev_bonus = 1 if TALENT_STRIKE_TO_INJURE in attacker.talents else 0
         sev_total = sev_raw + sev_bonus
         location = location_lookup(loc_raw)
         severity = severity_lookup(sev_total)
         entry["crit_table"] = {
+            "location_rolls_d10": locations,
             "location_d10": loc_raw,
             "location": location,
             "severity_d6": sev_raw,
@@ -431,12 +593,20 @@ def resolve_strike(attacker: Attacker, defender: Defender, strike: Strike,
             "severity": severity,
         }
 
+        consequence = critical_consequence(location, sev_total, final_damage,
+                                           defender.max_hp, defender.no_brain)
+        entry["crit_table"]["consequence"] = consequence
+        if consequence["effect"] == "incapacitated":
+            defender.apply_critical_turn_loss()
+        elif consequence["effect"] == "crippled" and location not in defender.crippled:
+            defender.crippled.append(location)
+
     # ---- Fury (maxed base dice) ----
     widened = TALENT_BLOOD_RITE_FURY in attacker.talents
     all_maxed = all(r == die_sides for r in dmg_rolls)
     any_maxed = any(r == die_sides for r in dmg_rolls)
     fury_triggered = any_maxed if widened else all_maxed
-    if fury_triggered:
+    if fury_triggered and (not hooks or hooks.fury):
         fury_total, fury_rolls, _, _ = roll_dice_expr(f"1d{die_sides}")
         defender.hp -= fury_total
         entry["fury"] = {
@@ -493,7 +663,14 @@ def check_morale(defender: Defender) -> Optional[Dict[str, Any]]:
     }
 
 
-def resolve_round(data: Dict[str, Any]) -> Dict[str, Any]:
+def resolve_round(data: Dict[str, Any], *, hooks=None) -> Dict[str, Any]:
+    if data.get("seed") is not None:
+        with seeded(data["seed"]):
+            return dict(_resolve_round(data, hooks), seed=data["seed"])
+    return _resolve_round(data, hooks)
+
+
+def _resolve_round(data, hooks):
     round_number = data.get("round_number", 1)
     location = data.get("location", "")
     attacker_d = data["attacker"]
@@ -518,18 +695,31 @@ def resolve_round(data: Dict[str, Any]) -> Dict[str, Any]:
 
     defenders = {}
     for t in data["targets"]:
+        if t["name"] in defenders:
+            raise ValueError("Duplicate target name")
         defenders[t["name"]] = Defender(**t)
 
-    default_target = data["targets"][0]["name"]
+    actor = Defender(**data["attacker_state"]) if data.get("attacker_state") else None
+    if actor and (actor.name != attacker.name or actor.name in defenders):
+        raise ValueError("attacker_state must name the actor, separate from targets")
+    skipped = actor.begin_own_turn() if actor else False
+    if actor and not skipped:
+        actor.declare_stance(attacker.stance)
+    if not defenders and not skipped:
+        raise ValueError("A non-skipped turn needs a target")
+    default_target = next(iter(defenders), "")
     strikes = build_strikes(attacker, default_target)
 
     strike_log = []
-    for s in strikes:
+    for s in ([] if skipped else strikes):
         defender = defenders[s.target]
         # All-Out attacker forgoes active defenses this round; note is emitted once.
-        entry = resolve_strike(attacker, defender, s, stance_mods)
+        selected = hooks(attacker, defender, s) if callable(hooks) else hooks
+        entry = resolve_strike(attacker, defender, s, stance_mods, selected)
         strike_log.append(entry)
 
+    if actor:
+        actor.end_own_turn()
     morale_log = []
     for defender in defenders.values():
         m = check_morale(defender)
@@ -539,10 +729,12 @@ def resolve_round(data: Dict[str, Any]) -> Dict[str, Any]:
     return {
         "round_number": round_number,
         "location": location,
+        "attacker_state": asdict(actor) if actor else None,
+        "turn_skipped": skipped,
         "attacker_name": attacker.name,
         "attacker_stance": attacker.stance,
         "stance_note": ("NO ACTIVE DEFENSES this round (All-Out)"
-                         if not stance_mods["active_defense"] else None),
+                         if not skipped and not stance_mods["active_defense"] else None),
         "weapon": weapon.name,
         "strike_log": strike_log,
         "defenders": {name: asdict(d) for name, d in defenders.items()},
@@ -565,6 +757,8 @@ def format_header(result: Dict[str, Any]) -> str:
                   + f"  — weapon: {result['weapon']}")
     lines.append("-" * 60)
 
+    if result.get("turn_skipped"):
+        lines.append("Own turn lost to a Critical.")
     for i, e in enumerate(result["strike_log"], 1):
         lines.append(f"[{i}] {e.get('label') or 'Strike'} -> {e['target']}")
         d20_line = f"    d20 {e['d20_raw']} {'+' if e['to_hit_mod']>=0 else ''}{e['to_hit_mod']} = {e['d20_total']} vs AC {e['target_ac']}"
@@ -574,8 +768,8 @@ def format_header(result: Dict[str, Any]) -> str:
             d20_line += f"  [Targeted: {e['targeted']}]"
         lines.append(d20_line)
 
-        if e["threatened"]:
-            conf = f"    Threat range! Confirm: d20 {e['confirm_raw']} + {e['to_hit_mod']} = {e['confirm_total']} vs AC {e['target_ac']} -> "
+        if e["threatened"] and e["hit_chassis"]:
+            conf = f"    Threat range! Confirm: d20 {e['confirm_raw']} + {e.get('confirm_modifier',e['to_hit_mod'])} = {e['confirm_total']} vs AC {e['target_ac']} -> "
             conf += "CONFIRMED CRIT (undefendable)" if e["confirmed_crit"] else "not confirmed"
             lines.append(conf)
 
@@ -587,7 +781,7 @@ def format_header(result: Dict[str, Any]) -> str:
         if e.get("defense_note"):
             lines.append(f"    {e['defense_note']}")
 
-        if e.get("defended"):
+        if e.get("defended") or "dmg_rolls" not in e:
             lines.append(f"    RESULT: {e['result']}")
             lines.append("")
             continue
@@ -610,6 +804,8 @@ def format_header(result: Dict[str, Any]) -> str:
 
         if e.get("crit_table"):
             ct = e["crit_table"]
+            if "consequence" in ct:
+                lines.append(ct["consequence"]["note"])
             lines.append(f"    CRIT TABLE: location d10={ct['location_d10']} ({ct['location']}), "
                           f"severity d6={ct['severity_d6']}+{ct['strike_to_injure_bonus']}"
                           f"={ct['severity_total']} -> {ct['severity']}")
@@ -823,10 +1019,13 @@ def simple_args_to_round(args) -> Dict[str, Any]:
 
 def main():
     p = build_arg_parser()
+    p.add_argument("--seed", type=int, help="Reproduce a round with a private dice stream")
+    p.add_argument("--json-output", action="store_true", help="Return reusable state and event records")
     args = p.parse_args()
 
     if args.json_schema:
         print(SCHEMA_DOC)
+        print("Optional seed and attacker_state. Carry defenders and attacker_state between turns. See COMBAT.md.")
         return
 
     if args.selftest:
@@ -841,8 +1040,10 @@ def main():
     else:
         data = simple_args_to_round(args)
 
+    if args.seed is not None:
+        data["seed"] = args.seed
     result = resolve_round(data)
-    print(format_header(result))
+    print(json.dumps(result, indent=2) if args.json_output else format_header(result))
 
 
 if __name__ == "__main__":
