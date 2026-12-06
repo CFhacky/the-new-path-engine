@@ -401,6 +401,10 @@ class StrikeHooks:
     rating: Any = None
     damage: Any = lambda total, rolls: (total, rolls)
     fury: bool = True
+    riders: Any = None
+    natural_limits: bool = False
+    favored: bool = False
+    immune_base: bool = False
 
 
 def resolve_strike(attacker: Attacker, defender: Defender, strike: Strike,
@@ -431,6 +435,7 @@ def resolve_strike(attacker: Attacker, defender: Defender, strike: Strike,
 
     # ---- d20 attack roll vs AC ----
     d20_raw = roll_d20()
+    if hooks and hooks.favored: d20_raw=max(d20_raw,roll_d20())
     if hooks:
         entry["initial_d20"] = d20_raw
         from copy import copy
@@ -442,6 +447,8 @@ def resolve_strike(attacker: Attacker, defender: Defender, strike: Strike,
         ac = defender.ac
     d20_total = d20_raw + to_hit_mod
     hit_chassis = d20_total >= ac
+    if hooks and getattr(hooks,"natural_limits",False):
+        hit_chassis = d20_raw == 20 or (d20_raw != 1 and hit_chassis)
     threatened = not defender.critical_immune and d20_raw >= attacker.weapon.threat_range
 
     confirmed_crit = False
@@ -449,8 +456,11 @@ def resolve_strike(attacker: Attacker, defender: Defender, strike: Strike,
     confirm_total = None
     if threatened and hit_chassis:
         confirm_raw = roll_d20()
+        if hooks and hooks.favored: confirm_raw=max(confirm_raw,roll_d20())
         confirm_total = confirm_raw + to_hit_mod + (hooks.confirm if hooks else 0)
         confirmed_crit = confirm_total >= ac
+        if hooks and getattr(hooks,"natural_limits",False):
+            confirmed_crit = confirm_raw == 20 or (confirm_raw != 1 and confirmed_crit)
 
     entry.update({
         "to_hit_mod": to_hit_mod,
@@ -549,7 +559,11 @@ def resolve_strike(attacker: Attacker, defender: Defender, strike: Strike,
             multiplier = tmul
             multiplier_source = f"targeted {strike.targeted} x{tmul} (impaling)"
 
-    final_damage = dmg_total * multiplier
+    immune_base = bool(hooks and hooks.immune_base)
+    final_damage = 0 if immune_base else dmg_total * multiplier
+    if hooks and getattr(hooks, "riders", None):
+        entry["riders"] = hooks.riders()
+        final_damage += sum(x["applied"] for x in entry["riders"])
     defender.hp -= final_damage
 
     entry.update({
@@ -569,7 +583,7 @@ def resolve_strike(attacker: Attacker, defender: Defender, strike: Strike,
     goes_to_crit_table = confirmed_crit or defender.hp <= 0 or (
         targeted_info and targeted_info.get("forces_crit_table")
     )
-    if goes_to_crit_table and not defender.critical_immune:
+    if goes_to_crit_table and not defender.critical_immune and not (immune_base and not final_damage):
         locations = []
         while True:
             loc_raw = roll_die(10)
@@ -606,7 +620,7 @@ def resolve_strike(attacker: Attacker, defender: Defender, strike: Strike,
     all_maxed = all(r == die_sides for r in dmg_rolls)
     any_maxed = any(r == die_sides for r in dmg_rolls)
     fury_triggered = any_maxed if widened else all_maxed
-    if fury_triggered and (not hooks or hooks.fury):
+    if fury_triggered and not immune_base and (not hooks or hooks.fury):
         fury_total, fury_rolls, _, _ = roll_dice_expr(f"1d{die_sides}")
         defender.hp -= fury_total
         entry["fury"] = {

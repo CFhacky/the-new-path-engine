@@ -29,6 +29,8 @@ TIMES = {
     "save",
 }
 MODS = {
+    "sovereignty",
+    "silence_reactions",
     "evasion",
     "improved_evasion",
     "ac",
@@ -141,6 +143,10 @@ BUILTINS = {
     ),
 }
 KEYS = {
+    "manual",
+    "forms",
+    "unless_effect",
+    "fatigue",
     "needs_status",
     "blocked_status",
     "opening",
@@ -159,6 +165,8 @@ KEYS = {
     "lock_prepared",
 }
 OPS = {
+    "guard",
+    "adapt",
     "energy",
     "native_check",
     "opposed",
@@ -177,10 +185,12 @@ OPS = {
 }
 COMMON = {"contexts", "op", "target", "save", "dc", "half", "sr", "cl"}
 EXTRA = {
+    "guard": {"value", "reply"},
+    "adapt": {"group"},
     "energy": {"value", "kind", "bypass"},
     "native_check": {"skill", "modifier", "effects"},
     "opposed": {"modifier", "opponent", "effects"},
-    "heal": {"value"},
+    "heal": {"value", "from_pool"},
     "mod": {"stat", "value", "until", "turns", "stack", "group"},
     "restore": {"pool", "value"},
     "profile": {
@@ -191,6 +201,9 @@ EXTRA = {
         "multiplier",
         "offsets",
         "declare",
+        "primary",
+        "riders",
+        "ranged",
         "paid_slot",
         "extra_slots",
         "deceptive",
@@ -245,6 +258,16 @@ def validate_effect(e, pools, depth=0):
             "save" in e and op in ("heal", "mod", "restore", "energy"),
             "half requires a numeric saved effect",
         )
+    if op == "guard":
+        require(
+            not depth
+            and e.get("target", "self") == "self"
+            and not set(e) - {"op", "value", "reply"},
+            "guard requires a direct reaction",
+        )
+        integer(e["value"], 0)
+        require(e["reply"].get("op") == "profile", "guard reply requires profile")
+        validate_effect(e["reply"], pools, depth + 1)
     if depth and op in ("pass", "reroll", "replace_ac", "cancel"):
         raise ValueError("window-only effect cannot be nested")
     if op == "profile":
@@ -266,10 +289,17 @@ def validate_effect(e, pools, depth=0):
         require(e.get("target", "self") == "self", "restore only supports own pools")
     if op in ("heal", "mod", "restore", "replace_ac", "energy"):
         amount(e["value"])
+    if op == "heal" and "from_pool" in e:
+        require(e["from_pool"] in pools, "missing healing pool")
     if op == "energy":
         require(isinstance(e.get("kind"), str), "energy requires a type")
     if op == "restore":
         require(e["pool"] in pools, "missing pool " + e["pool"])
+    if op == "adapt":
+        require(
+            e.get("target") == "other" and "save" in e and e.get("group"),
+            "adapt needs opposed save and group",
+        )
     if op == "remove":
         require(bool(e["group"]), "missing group")
     if op == "mod":
@@ -297,6 +327,11 @@ def validate_effect(e, pools, depth=0):
         integer(e.get("scale", 1), 1, 10)
         require(e.get("deceptive", 0) <= 0 and e.get("deceptive", 0) % 4 == 0, "invalid exchange")
         offsets = e.get("offsets", [0])
+        for rider in e.get("riders", []):
+            require(
+                set(rider) == {"kind", "value"} and isinstance(rider["kind"], str), "invalid rider"
+            )
+            amount(rider["value"])
         if "declare" in e:
             d = e["declare"]
             require(
@@ -353,6 +388,28 @@ def bind(value, params):
 def validate(report):
     c = report["card"]
     errors = report["errors"]
+    forms = c.get("forms", {})
+    if forms or "initial_form" in c:
+        require(c.get("initial_form") in forms, "unknown initial form")
+        for label, form in forms.items():
+            require(
+                not set(form)
+                - set(
+                    "defense dodge repeat recovery unbalanced lost choices auto phase limb switch_hp switch_main protected spare_defense".split()
+                ),
+                "unknown form field",
+            )
+            for key in ("defense", "dodge", "repeat", "recovery", "phase"):
+                if key in form:
+                    integer(form[key], 0, 100)
+            if "switch_hp" in form:
+                integer(form["switch_hp"], 1)
+            if "spare_defense" in form:
+                integer(form["spare_defense"], 0)
+            for name in form.get("choices", []) + list(form.get("lost", {}).values()):
+                require(name in forms, "unknown transition")
+            if "auto" in form:
+                require(form["auto"] in form.get("choices", []), "invalid automatic transition")
     rules = {}
     pools = c.get("pools", {})
     library = {**BUILTINS, **c.get("library", {})}
@@ -414,6 +471,14 @@ def validate(report):
             spec.update({k: v for k, v in raw.items() if k not in ("template", "params")})
             spec = bind(spec, {**c.get("parameters", {}), **raw.get("params", {})})
             require(not set(spec) - KEYS, "unknown ability field " + str(set(spec) - KEYS))
+            if "forms" in spec:
+                require(
+                    isinstance(spec["forms"], list)
+                    and spec["forms"]
+                    and set(spec["forms"]) <= set(forms),
+                    "unknown ability form",
+                )
+            integer(spec.get("fatigue", 0), 0)
             require(spec["time"] in TIMES, "invalid window")
             for key in ("needs_status", "blocked_status"):
                 if key in spec:
@@ -471,7 +536,7 @@ def validate(report):
                     )
                 if e["op"] in ("pass", "reroll"):
                     require(spec["time"] == "save", "save window required")
-                if e["op"] in ("replace_ac", "cancel"):
+                if e["op"] in ("replace_ac", "cancel", "guard"):
                     require(spec["time"] == "before", "before window required")
             if (
                 spec.get("free")
@@ -525,7 +590,7 @@ def validate(report):
         if a.get("group"):
             errors.append("use group on modifier effects only")
         if a["time"] == "before" and any(
-            e["op"] not in ("replace_ac", "cancel") for e in a["effects"]
+            e["op"] not in ("replace_ac", "cancel", "guard") for e in a["effects"]
         ):
             errors.append("before window accepts only AC replacement or cancellation")
 
@@ -582,6 +647,9 @@ def unit(report):
         **c.get("traits", {}),
     )
     return dict(
+        form=c.get("initial_form"),
+        fatigue=0,
+        committed=False,
         native=asdict(base),
         left={k: v.get("current", v["max"]) for k, v in c.get("pools", {}).items()},
         spent=[],
@@ -685,13 +753,42 @@ class Turn:
 
     def expire(self, i, at):
         u = self.u[i]
+        for m in u["mods"]:
+            if m["stat"] == "sovereignty" and m["until"] == at and m["expiry"] <= u["turns"]:
+                u["fatigue"] += 3
         u["mods"] = [m for m in u["mods"] if m["until"] != at or m["expiry"] > u["turns"]]
+
+    def form(self, i):
+        return self.c[i].get("forms", {}).get(self.u[i].get("form"), {})
+
+    def change(self, i, name, reason):
+        u = self.u[i]
+        if u.get("form") == name:
+            return
+        self.events.append(dict(actor=i, previous=u.get("form"), transition=name, reason=reason))
+        u["form"] = name
+
+    def lost(self, i, status):
+        if status in self.form(i).get("lost", {}):
+            self.change(i, self.form(i)["lost"][status], status)
 
     def eligible(self, i, name):
         u = self.u[i]
         a = self.rules[i][name]
         w = a["time"]
         if self.disabled(i) or self.done():
+            return False
+        if any(e.get("from_pool") and not u["left"][e["from_pool"]] for e in a["effects"]):
+            return False
+        if "forms" in a and u.get("form") not in a["forms"]:
+            return False
+        if a.get("unless_effect") and any(m["group"] == a["unless_effect"] for m in u["mods"]):
+            return False
+        if (
+            w in ("before", "hurt", "miss", "save")
+            and self.mod(i, "silence_reactions")
+            and not a.get("free")
+        ):
             return False
         statuses = u.get("statuses", [])
         if ("needs_status" in a and a["needs_status"] not in statuses) or a.get(
@@ -706,6 +803,7 @@ class Turn:
                 self.s["index"] // 2 < o["after_rounds"]
                 or name in u.get("observed", [])
                 or status not in self.c[j].get("contests", {})
+                or status in self.form(j).get("protected", [])
                 or status in self.u[j].get("statuses", [])
                 or self.disabled(j)
             ):
@@ -731,6 +829,14 @@ class Turn:
         if any(e.get("group", "").startswith("haste.") for e in a["effects"]) and any(
             m["group"].startswith("haste.") for m in u["mods"]
         ):
+            return False
+        if (
+            w == "before"
+            and self.window.get("ranged")
+            and any(e["op"] == "guard" for e in a["effects"])
+        ):
+            return False
+        if a.get("manual") and not self.window.get("manual"):
             return False
         if w == "swift" and not self.swift:
             return False
@@ -767,7 +873,10 @@ class Turn:
 
     def fire(self, i, w, chosen=None):
         policy = self.c[i].get("policy", list(self.rules[i]))
+        previous = self.window.get("manual", False)
+        self.window["manual"] = chosen is not None
         choices = [n for n in policy if self.rules[i][n]["time"] == w and self.eligible(i, n)]
+        self.window["manual"] = previous
         if chosen is not None:
             require(chosen in choices, f"illegal {w} action {chosen}")
             choices = [chosen]
@@ -806,6 +915,7 @@ class Turn:
             event["changed"] = score > defense
             if score > defense:
                 self.u[j].setdefault("statuses", []).append(status)
+                self.lost(j, status)
         if w == "swift":
             self.swift = False
         if w in ("before", "miss", "hurt", "save") and not a.get("free"):
@@ -828,7 +938,11 @@ class Turn:
         for e in a["effects"]:
             if self.done() or self.disabled(i):
                 break
+            if "forms" in a and u.get("form") not in a["forms"]:
+                break
             self.effect(i, dict(e, _spent_slot=True) if "opening" in a else e)
+        if a.get("fatigue"):
+            u["fatigue"] = u.get("fatigue", 0) + a["fatigue"]
         self.depth -= 1
         return True
 
@@ -841,6 +955,9 @@ class Turn:
 
         def test():
             x = f.roll_d20()
+            favor = bool(self.mod(j, "sovereignty")) - bool(self.mod(1 - j, "sovereignty"))
+            if favor:
+                x = (max if favor > 0 else min)(x, f.roll_d20())
             self.events.append(dict(actor=j, save=k, roll=x, bonus=bonus, dc=dc))
             return x == 20 or x != 1 and x + bonus >= dc
 
@@ -865,6 +982,13 @@ class Turn:
             if x + e["cl"] < sr:
                 return
         saved = "save" in e and self.save(j, e["save"], e["dc"], e.get("contexts", ()))
+        if op == "adapt":
+            if saved:
+                self.u[i]["mods"].append(
+                    dict(stat="defense", value=0, group=e["group"], until="encounter", expiry=0)
+                )
+            self.events.append(dict(actor=i, adapted=saved))
+            return
         if saved and not e.get("half"):
             return
         halve = saved
@@ -879,6 +1003,8 @@ class Turn:
             require(value >= 0, "negative restoration")
         if op == "energy":
             resistance = 0 if e.get("bypass") else self.c[j].get("resistance", {}).get(e["kind"], 0)
+            if self.mod(j, "sovereignty") and e["kind"] not in ("radiant", "force", "divine"):
+                resistance = "immune"
             value = 0 if resistance == "immune" else max(0, value - resistance)
             d.hp -= value
             if value and j != i:
@@ -899,6 +1025,10 @@ class Turn:
                     )
                 )
         elif op == "heal":
+            if "from_pool" in e:
+                key = e["from_pool"]
+                value = min(value, d.max_hp - d.hp, u["left"][key])
+                u["left"][key] -= value
             d.hp = min(d.max_hp, d.hp + value)
         elif op == "restore":
             k = e["pool"]
@@ -907,6 +1037,9 @@ class Turn:
             self.pending_recovery = True
         elif op in ("pass", "reroll", "cancel"):
             self.window[op] = True
+        elif op == "guard":
+            self.window["ac"] += value
+            self.window["reply"] = e["reply"]
         elif op == "replace_ac":
             self.window["ac"] = max(self.window["ac"], value)
         elif op == "concede":
@@ -956,7 +1089,12 @@ class Turn:
             offsets = [0] + offsets
             self.events.append(dict(actor=i, paid_slot=paid))
         applied = False
+        original_form = self.u[i].get("form")
         for delta in offsets:
+            if original_form != self.u[i].get("form"):
+                break
+            if self.form(i).get("unbalanced"):
+                self.u[i]["committed"] = True
             if self.done() or self.disabled(i):
                 break
             declaration = e.get("declare")
@@ -977,31 +1115,67 @@ class Turn:
             old = self.window
             base = c["touch"] if e.get("touch") else t.ac
             ac = base + self.mod(j, "ac")
-            self.window = dict(ac=ac)
+            self.window = dict(ac=ac, ranged=e.get("ranged", False))
 
             def before(x, temp):
                 self.window["would_hit"] = x + bonus + e.get("deceptive", 0) >= ac
+                if self.c[i].get("natural_limits"):
+                    self.window["would_hit"] = x == 20 or (x != 1 and self.window["would_hit"])
                 if self.window["would_hit"]:
                     self.fire(j, "before")
                 temp.ac = self.window["ac"]
                 return x
 
             def rating():
-                best = t.defense_value - u["parries"] * c.get("repeat", 0)
-                floor = c.get("dodge", 0)
+                form = self.form(j)
+                best = form.get("defense", t.defense_value) - u["parries"] * form.get(
+                    "repeat", c.get("repeat", 0)
+                )
+                floor = form.get("dodge", c.get("dodge", 0))
+                if e.get("ranged") or (form.get("unbalanced") and u.get("committed")):
+                    best = floor
+                if not e.get("ranged") and form.get("spare_defense"):
+                    best = max(best, form["spare_defense"] - u["parries"] * c.get("repeat", 0))
                 if best > floor:
                     u["parries"] += 1
-                return max(floor, best) + self.mod(j, "defense")
+                return (
+                    max(floor, best) + self.mod(j, "defense") + 2 * bool(self.mod(j, "sovereignty"))
+                )
 
             def damage(total, dice):
                 return (total + e.get("check_bonus", 0)) * e.get("scale", 1), dice
 
+            def riders():
+                packets = []
+                parts = list(e.get("riders", []))
+                if self.mod(i, "sovereignty") and e.get("primary"):
+                    parts.append(dict(kind="negative", value="4d6"))
+                for part in parts:
+                    kind = part["kind"]
+                    raw = roll(part["value"])
+                    resistance = c.get("resistance", {}).get(kind, 0)
+                    if self.mod(j, "sovereignty") and kind not in ("radiant", "force", "divine"):
+                        resistance = "immune"
+                    packets.append(
+                        dict(
+                            kind=kind,
+                            raw=raw,
+                            applied=0 if resistance == "immune" else max(0, raw - resistance),
+                        )
+                    )
+                return packets
+
+            phase = max(self.mod(j, "phase"), self.form(j).get("phase", 0))
             bonus = e["accuracy"] + delta + self.mod(i, "accuracy")
             hooks = f.StrikeHooks(
                 before=before,
+                favored=bool(self.mod(i, "sovereignty")),
+                immune_base=bool(self.mod(j, "sovereignty")),
+                natural_limits=self.c[i].get("natural_limits", False),
                 confirm=e.get("confirm", 0) + self.mod(i, "confirm"),
                 phase_miss=lambda: self.window.get("cancel", False)
-                or bool(self.mod(j, "phase") and f.roll_die(100) <= self.mod(j, "phase")),
+                or bool(phase and f.roll_die(100) <= phase),
+                riders=riders if e.get("riders") or self.mod(i, "sovereignty") else None,
                 rating=rating,
                 damage=damage,
                 fury=e.get("fury", True),
@@ -1024,8 +1198,11 @@ class Turn:
                 hooks,
             )
             t.all_out = was
+            reply = self.window.get("reply")
             self.window = old
             self.events.append(event)
+            if self.form(j).get("limb") in t.crippled:
+                self.lost(j, "impaired")
             if event["damage_dealt"] + event.get("fury", {}).get("bonus_damage", 0) > 0:
                 self.s["score"][i] += 1
                 if self.done():
@@ -1044,6 +1221,8 @@ class Turn:
                 self.fire(j, "hurt")
             elif not event["hit_chassis"]:
                 self.fire(j, "miss")
+                if reply and not self.disabled(j) and not self.done():
+                    self.profile(j, reply)
 
     def run(self, plan):
         i = self.i
@@ -1053,12 +1232,18 @@ class Turn:
         with f.using_dice(self.die), skill_check.using_dice(self.die):
             if self.s["index"] % 2 == 0:
                 for j, unit_state in enumerate(self.u):
+                    recovery = self.form(j).get("recovery", 0)
+                    if recovery and self.d[j].hp < self.d[j].max_hp:
+                        restored = min(recovery, self.d[j].max_hp - self.d[j].hp)
+                        self.d[j].hp += restored
+                        self.events.append(dict(actor=j, recovery=restored))
                     unit_state["reactions"] = self.c[j].get("reactions", 1)
                     for k, p in self.c[j].get("pools", {}).items():
                         if p.get("reset") == "round":
                             unit_state["left"][k] = p["max"]
             u["turns"] += 1
             u["parries"] = 0
+            u["committed"] = False
             self.expire(i, "start")
             self.swift = not u["swift_debt"]
             u["swift_debt"] = False
@@ -1070,8 +1255,32 @@ class Turn:
                 )
             skipped = actor.begin_own_turn() or self.disabled(i)
             if not skipped:
+                spent_main = False
+                desired = plan.get("form", self.form(i).get("auto"))
+                if "form" not in plan and actor.hp > self.form(i).get("switch_hp", actor.max_hp):
+                    desired = None
+                if (
+                    "form" not in plan
+                    and desired
+                    and self.c[i]["forms"][desired].get("limb") in actor.crippled
+                ):
+                    desired = None
+                if desired and desired != u.get("form"):
+                    require(desired in self.form(i).get("choices", []), "illegal transition")
+                    require(
+                        self.c[i]["forms"][desired].get("limb") not in actor.crippled,
+                        "form unavailable",
+                    )
+                    spent_main = self.form(i).get("switch_main", False)
+                    if spent_main:
+                        require(
+                            plan.get("main", "auto") in ("pass", "auto"), "transition spends main"
+                        )
+                    self.change(i, desired, "own turn")
                 self.fire(i, "start")
                 for w in ("swift", "main"):
+                    if spent_main and w == "main":
+                        continue
                     if plan.get(w, "auto") != "pass" and not self.done() and not self.disabled(i):
                         self.fire(i, w, None if plan.get(w) == "auto" else plan.get(w))
                 if self.pending_recovery and not self.disabled(i) and not self.done():
@@ -1092,7 +1301,7 @@ class Turn:
 
 def step(state, plan=None):
     """Transactional. A rejected declaration leaves the input checkpoint intact."""
-    require(not set(plan or {}) - {"swift", "main"}, "unknown action window")
+    require(not set(plan or {}) - {"swift", "main", "form"}, "unknown action window")
     new = deepcopy(state)
     event = Turn(new, new.get("goal", 0)).run(plan or {})
     return new, event

@@ -86,6 +86,7 @@ def render(r):
         "initiative",
         "bab",
         "saves",
+        "initial_form",
         "defense",
         "dodge",
         "repeat",
@@ -94,6 +95,34 @@ def render(r):
     ):
         if key in c:
             lines.append("|" + key + "|" + str(c[key]) + "|")
+    if c.get("forms"):
+        lines += [
+            "",
+            "## Equipment and form changes",
+            "",
+            "Defense in the play card is the underlying rating. Use the current row below during play.",
+            "",
+            "|Form|Parry|Dodge|On loss|Automatic next choice|",
+            "|---|---|---|---|---|",
+        ]
+        for name, form in c["forms"].items():
+            lines.append(
+                "|"
+                + "|".join(
+                    map(
+                        str,
+                        [
+                            name,
+                            str(form.get("defense", c.get("defense")))
+                            + ("U" if form.get("unbalanced") else ""),
+                            form.get("dodge", c.get("dodge")),
+                            form.get("lost", {}),
+                            form.get("auto", "—"),
+                        ],
+                    )
+                )
+                + "|"
+            )
     lines += [
         "",
         "## Ability coverage",
@@ -106,6 +135,12 @@ def render(r):
             continue
         rule = r["rules"][key]
         limits = []
+        if rule.get("forms"):
+            limits.append(" / ".join(rule["forms"]))
+        if rule.get("manual"):
+            limits.append("manual")
+        if rule.get("requires_effect"):
+            limits.append("requires " + rule["requires_effect"])
         if "max_current_hp" in rule:
             limits.append("HP ≤ " + str(rule["max_current_hp"]))
         if rule["time"] == "initial":
@@ -324,6 +359,7 @@ def main():
     if min(args.rounds, args.count) < 1 or args.goal < 0:
         raise ValueError("invalid limits")
     counts = Counter()
+    transitions = Counter()
     uses = Counter()
     openings = Counter()
     changed_wins = Counter()
@@ -344,6 +380,10 @@ def main():
                         openings[key + " rerolled"] += 1
                     if e.get("changed"):
                         changed.add(key)
+                if "transition" in e:
+                    transitions[
+                        str(e["actor"]) + " " + e["previous"] + " -> " + e["transition"]
+                    ] += 1
                 if "ability" in e:
                     uses[str(e["actor"]) + " " + e["ability"]] += 1
             if args.count == 1:
@@ -367,6 +407,8 @@ def main():
         results=counts,
         uses=uses,
     )
+    if transitions:
+        result["transitions"] = transitions
     if openings:
         result.update(openings=openings, outcomes_after_change=changed_wins)
     if log:

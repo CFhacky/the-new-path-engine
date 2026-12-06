@@ -2,6 +2,14 @@
 
 Run from the repository root with modern Python 3. No external packages are required. Keep live sheets, rulings and outputs outside version control. The two examples are restricted regression cases. No encounter here advances campaign time.
 
+## Current level-20 exhibition
+
+Use the surface suite for Arik and Rilvyr. It supersedes the earlier calibration examples below. Those remain available to reproduce older experiments.
+
+    python examples/characters/run_surface.py ../surface-results --count 3000 --seed 0
+
+Choose a fresh output directory. To run only selected policies add --modes monk reveal pressure open. The runner generates reviewed example overlays, compiles each pair, runs the shared resolver and writes summary.csv and individual JSON reports. Use --count 1 to retain the full event log. Private copies of the matching two-character manifest can be supplied with --source. Never commit private output.
+
 ## First run
 
     python scripts/prepare_party.py examples/characters/party.json ../ready
@@ -88,3 +96,33 @@ Effects can supply contexts matching save_context on the target. Each distinct m
 The dated sheet fixes BAB +20. Monk 11 contributes 44 quarters, Rogue 7 contributes 21 and Warlock 2 contributes 6. Exceptional mastery raises the resulting +17 to +20. The ordinary +31 and Monk +24 inputs come from rehearsal profiles. Here Haste adds one to both. The old driver applied speed differently. Treat stacking and equipment eligibility as provisional. Keep the named variants together for comparisons.
 
 Opening frequency measures this scenario's assumed eligibility and opposed checks. The engine does not infer distraction from personality. The restricted Monk fallback preserves concealment by assumption. Other supernatural options, alternative reactions, retrieval, movement, equipment-dependent defense changes and audience decisions remain outside these runs. No NPC sheet, resource expenditure or event becomes canon.
+
+## Surface suite reference
+
+The [dated Arik sheet](https://app.notion.com/p/2fbe821484b081a79c20db298627cd04), [runeword record](https://app.notion.com/p/33ce821484b081498495db8d13fce4d5), [mastery ruling](https://app.notion.com/p/42ee821484b081bab0b3d0dddeb16aff) and [conversion dictionary](https://app.notion.com/p/3b7e821484b0812a84aec9dc36ae34cc) govern this revision. The older tables above describe their own fixtures only. The current sheet confirms +31 Narrow and Tempest, +30 primary Talons, +28 secondary and +24 bare. Stormheart supplies an extra slot only. Ordinary Haste remains separate for Rilvyr.
+
+| Mode | Decision being tested |
+|---|---|
+| control, hold, luck, monk | No opening, opening with Luck held, replacement on loss, then Stunning Fist enabled |
+| twohand, spare | Two-handed Narrow or one-handed with an independently eligible Karate defense |
+| reveal, tempest, storm | Switch after losing Narrow, respectively to Talons, Tempest or Tempest in Storm Form |
+| dream, command | Add Dream and Balor, then permit Cosmic Assertion |
+| pressure, early | Voluntarily reveal Talons at 116 HP or on the first available turn. Reserve the main action for the voluntary change. |
+| open | Begin in Storm Form with Tempest and Dream available on the default 232 HP frame |
+| carrier, sovereignty | Begin with the separate 312 HP rune package. The last policy also spends its first available main action activating Abyssal Sovereignty. |
+
+### Reading forms and timing
+
+Use forms and initial_form on a sheet. Each form can override defense, dodge and repeat. An ability can list eligible forms. A lost mapping immediately changes state when a contest sets the named status or the configured limb becomes impaired. Remaining parts of an interrupted routine stop. No new main action is granted. A choices list defines legal own-turn changes. The step plan can specify form. Supplying the current form keeps it. An auto destination can use switch_hp and switch_main. Recovery is capped at maximum HP and occurs at shared round start. Phase probabilities use the highest applicable value once.
+
+The level-20 sheet gives AC 33, touch 32, one-handed Parry 13U, two-handed and Karate Parry 14. Primary Talon skill 22 gives 14. The conservative U interpretation leaves Dodge after commitment. The spare trial permits Karate instead. Native repeat cost four is a rehearsal choice. Converting Dex 24 and Con 16 gives DX 17 and HT 13. Unencumbered Dodge is 10. The older native DX 16 also rounds to 10. The conditional carrier's Con 22 gives HT 16 and Dodge 11 using DX 17. No separate native Combat Reflexes bonus is established by the d20 feat. Both Dodge values depend on conversion and encumbrance.
+
+Natural attack limits are opt-in. Riders resolve after physical reduction and multiplication and before shared injury consequences. Phase does not duplicate Afterimage. A guard adds AC to the triggering check and can generate a rolled reply on a chassis miss. Partial healing spends only restored HP. Dream spends a swift, a soul and a call. Adaptation blocks later calls against this duel opponent. The temporary native penalty and reaction restrictions are rehearsal interpretations. Balor requires Dream, spends its own daily use and a Sovereign point, substitutes fifteen slots and records fatigue. Tempest recovery requires its active form.
+
+Abyssal Sovereignty uses a 100-turn duration. It persists after an equipment change. Physical damage and ordinary energy are blocked, with radiant, force and divine energy exceptions. Primary Tempest hits gain negative energy. Attack, confirmation and save rolls use the favored roll procedure. Enemy saves take the lower roll. Native defense gains two. Expiry records three fatigue steps. A fight ending early does not advance the remaining duration. Broader skill, contest, world and post-encounter processing remain outside this implementation.
+
+### Mechanical boundaries
+
+These scenarios use fixed policies and fresh resources. The public policies still allow some conspicuous reactions. Equipment changes never decide recognition. The replacement timing follows the earlier pit experiment and is more permissive than the general pre-announcement Luck rule. Both Wishes remain untouched. Carrier statistics assume continued qualification throughout that test. The base open trial isolates routine access without adding the separate package. The scenario labels are hypotheses.
+
+Manual options require the referee to establish their prerequisites. Arsenal assumes 30 feet. Detonation assumes conductive terrain and resolves the damage only. Carrier examples include a single Wave action, a simplified halt and Hellish Rebuke. CL 2 cannot overcome this opponent's SR 31. No general spatial, concentration, grappling, retrieval, summoning, inventory persistence or campaign adjudication system is implied. Remaining limitations include conditional Sneak Attack, the Retaliate dice procedure, full artifact triggers, native defense eligibility, complete spell and reaction choices and Rilvyr's alternative preparations. Generated sheets list executable scope. No configuration certifies either character as complete.
