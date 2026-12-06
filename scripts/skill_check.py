@@ -41,6 +41,31 @@ TWO MODES:
 import argparse
 import json
 import secrets
+
+from contextlib import contextmanager
+from contextvars import ContextVar
+from random import Random
+
+_roll_source = ContextVar("roll_source", default=None)
+
+
+@contextmanager
+def using_dice(source):
+    """Bind a die(sides) callable locally. Nest safely, including on exceptions."""
+    token = _roll_source.set(source)
+    try:
+        yield
+    finally:
+        _roll_source.reset(token)
+
+
+@contextmanager
+def seeded(seed):
+    rng = Random(seed)
+    with using_dice(lambda sides: rng.randint(1, sides)):
+        yield
+
+
 import sys
 from typing import Any, Dict, Optional
 
@@ -53,7 +78,13 @@ if sys.platform == "win32":          # cp1252 consoles choke on box glyphs
 # ============================================================================
 
 def roll_die(sides: int) -> int:
-    return secrets.randbelow(sides) + 1
+    source = _roll_source.get()
+    if source is None:
+        return secrets.randbelow(sides) + 1
+    value = source(sides)
+    if not isinstance(value, int) or not 1 <= value <= sides:
+        raise ValueError(f"Invalid d{sides} roll: {value}")
+    return value
 
 def roll_d20() -> int:
     return roll_die(20)
