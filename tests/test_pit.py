@@ -44,3 +44,22 @@ class Pit(unittest.TestCase):
         self.assertEqual(a["card"]["survival_pool"], "essence")
         self.assertTrue(a["rules"]["narrow response"]["effects"][0]["best_pair"])
         self.assertEqual(b["rules"]["Moment of Perfect Mind"]["time"], "pre_save")
+
+    def test_monk_telemetry(self):
+        reports = pit.prepare("measured", "default")
+        _, logs = pit.fight(reports, "measured", "default", 5, 2)
+        counts = pit.monk_audit(logs)
+        self.assertEqual(counts["Dodge"], 2)
+        self.assertEqual(counts["Parry"], 2)
+        self.assertEqual(counts["Flurry attacks"], 10)
+        self.assertEqual(counts["Stunning Fist"], 6)
+        self.assertEqual(counts["Stun saved"], 1)
+        for turn in logs:
+            for e in turn["events"]:
+                if "active_defense" in e:
+                    self.assertTrue(e["defense_note"].startswith(e["active_defense"]))
+
+    def test_patient_defense_is_exclusive(self):
+        for native, stat in ((False, "ac"), (True, "dodge")):
+            a, _ = pit.prepare("unarmed", "default", native_patient=native)
+            self.assertEqual([e["stat"] for e in a["rules"]["Patient Defense"]["effects"]], [stat])
