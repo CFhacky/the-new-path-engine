@@ -1,0 +1,11 @@
+{
+  "actors": [
+    {"id":"primary","team":"linked","sheet":"body.json","position":[0,0,0],"speed":30},
+    {"id":"aspect","team":"linked","sheet":"body.json","position":[0,5,0],"speed":30,"shared_hp":"primary","shared_pools":{"uses":"primary"}},
+    {"id":"visitor","team":"visitor","sheet":"body.json","position":[0,0,10],"fly":40,"arrival":2,"exit":[0,0,50]}
+  ],
+  "plans": {
+    "2":{"visitor":{"target":"aspect"}},
+    "3":{"visitor":{"move":[0,0,50],"exit":true}}
+  }
+}

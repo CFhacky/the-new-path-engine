@@ -1,0 +1,6 @@
+{
+ "name":"Example actor","system":"35","reviewed":true,"scope":"Synthetic scheduling demonstration",
+ "hp":100,"ac":15,"defense":10,"dr":0,"initiative":0,"bab":1,
+ "pools":{"uses":{"max":8}},
+ "abilities":{"pulse":{"time":"main","cost":{"uses":1},"effects":[{"op":"energy","kind":"light","target":"other","value":"1d6"}]}}
+}

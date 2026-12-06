@@ -1,5 +1,7 @@
 # From character sheet to encounter
 
+See [multi-actor encounters](ROSTER.md) for linked bodies, separate turns, movement and retained encounter checks.
+
 Run from the repository root with modern Python 3. No external packages are required. Keep live sheets, rulings and outputs outside version control. The two examples are restricted regression cases. No encounter here advances campaign time.
 
 ## Current level-20 exhibition
