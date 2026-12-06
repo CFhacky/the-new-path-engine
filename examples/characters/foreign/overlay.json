@@ -1,0 +1,11 @@
+{
+ "source":"Synthetic conversion exercise. All fixed target totals are supplied by the example referee.",
+ "reviewed":true,
+ "scope":"One declared magical ability",
+ "hp":45,"ac":17,"dr":0,"initiative":2,"defense":11,
+ "classes":{"cleric":{"$field":[0,"class_level"]}},
+ "saves":{"fort":6,"ref":4,"will":8},
+ "stat_mod":{"$calc":["mod35",{"$field":[0,"attributes","wis"]}]},
+ "parameters":{"dc":{"$calc":["add",10,{"$calc":["floor_divide",{"$field":[0,"class_level"]},2]},{"$calc":["mod35",{"$field":[0,"attributes","wis"]}]}]}},
+ "library":{"Beacon":{"time":"main","effects":[{"op":"energy","kind":"radiant","value":"2d6","target":"other","save":"will","dc":"$dc","half":true}]}}
+}
