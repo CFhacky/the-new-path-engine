@@ -165,6 +165,7 @@ KEYS = {
     "lock_prepared",
 }
 OPS = {
+    "dream_call",
     "guard",
     "adapt",
     "energy",
@@ -183,7 +184,7 @@ OPS = {
     "cancel",
     "remove",
 }
-COMMON = {"contexts", "op", "target", "save", "dc", "half", "sr", "cl"}
+COMMON = {"condition", "contexts", "op", "target", "save", "dc", "half", "sr", "cl"}
 EXTRA = {
     "guard": {"value", "reply"},
     "adapt": {"group"},
@@ -202,6 +203,9 @@ EXTRA = {
         "offsets",
         "declare",
         "primary",
+        "fatigue_exempt",
+        "max_range",
+        "close_range",
         "riders",
         "ranged",
         "paid_slot",
@@ -295,6 +299,8 @@ def validate_effect(e, pools, depth=0):
         require(isinstance(e.get("kind"), str), "energy requires a type")
     if op == "restore":
         require(e["pool"] in pools, "missing pool " + e["pool"])
+    if op == "dream_call":
+        require(e.get("target") == "other", "dream needs an opponent")
     if op == "adapt":
         require(
             e.get("target") == "other" and "save" in e and e.get("group"),
@@ -332,6 +338,14 @@ def validate_effect(e, pools, depth=0):
                 set(rider) == {"kind", "value"} and isinstance(rider["kind"], str), "invalid rider"
             )
             amount(rider["value"])
+        if "max_range" in e:
+            integer(e["max_range"], 1)
+        if "close_range" in e:
+            integer(e["close_range"], 1, e["max_range"])
+            require(
+                e.get("ranged") and len(e.get("riders", [])) == 1,
+                "close-range totals need a single ranged packet",
+            )
         if "declare" in e:
             d = e["declare"]
             require(
@@ -388,6 +402,15 @@ def bind(value, params):
 def validate(report):
     c = report["card"]
     errors = report["errors"]
+    ladder = c.get("fatigue_attack_ladder", [0])
+    require(
+        isinstance(ladder, list) and len(ladder) > 0 and ladder[0] == 0,
+        "invalid attack fatigue ladder",
+    )
+    for value in ladder:
+        integer(value, 0)
+    integer(c.get("dex_denial_loss", 0), 0)
+    require(isinstance(c.get("effect_immunities", []), list), "invalid effect immunities")
     forms = c.get("forms", {})
     if forms or "initial_form" in c:
         require(c.get("initial_form") in forms, "unknown initial form")
@@ -395,7 +418,7 @@ def validate(report):
             require(
                 not set(form)
                 - set(
-                    "defense dodge repeat recovery unbalanced lost choices auto phase limb switch_hp switch_main protected spare_defense".split()
+                    "defense dodge repeat recovery unbalanced lost choices auto phase limb switch_hp switch_main protected spare_defense critical_immune".split()
                 ),
                 "unknown form field",
             )
@@ -780,6 +803,10 @@ class Turn:
             return False
         if any(e.get("from_pool") and not u["left"][e["from_pool"]] for e in a["effects"]):
             return False
+        if any(
+            "max_range" in e and self.s.get("distance_ft", 0) > e["max_range"] for e in a["effects"]
+        ):
+            return False
         if "forms" in a and u.get("form") not in a["forms"]:
             return False
         if a.get("unless_effect") and any(m["group"] == a["unless_effect"] for m in u["mods"]):
@@ -816,7 +843,9 @@ class Turn:
             return False
         if a.get("lock_prepared") and (u["reactions"] < self.c[i].get("reactions", 1)):
             return False
-        if a.get("requires_effect") and not any(
+        if a.get("requires_effect") == "dream" and u.get("dream", {}).get("active"):
+            pass
+        elif a.get("requires_effect") and not any(
             m["group"] == a["requires_effect"] for m in u["mods"]
         ):
             return False
@@ -837,6 +866,16 @@ class Turn:
         ):
             return False
         if a.get("manual") and not self.window.get("manual"):
+            return False
+        if any(e["op"] == "dream_call" for e in a["effects"]):
+            dream = u.get("dream", {})
+            if dream.get("active") or dream.get("used", 0) >= 3:
+                return False
+        if (
+            w in ("before", "miss", "hurt")
+            and self.u[1 - i].get("dream", {}).get("engaged")
+            and not a.get("free")
+        ):
             return False
         if w == "swift" and not self.swift:
             return False
@@ -975,8 +1014,17 @@ class Turn:
         j = 1 - i if e.get("target") == "other" else i
         u = self.u[j]
         d = self.d[j]
+        if e.get("condition") in self.c[j].get("effect_immunities", []):
+            self.events.append(dict(actor=j, immune=e["condition"]))
+            return
+        if op == "dream_call":
+            old = self.u[i].get("dream", {})
+            self.u[i]["dream"] = dict(active=True, engaged=False, used=old.get("used", 0), round=-1)
+            return
         if e.get("sr"):
             x = f.roll_d20()
+            if self.mod(i, "sovereignty"):
+                x = max(x, f.roll_d20())
             sr = self.c[j].get("sr", 0)
             self.events.append(dict(sr=sr, roll=x, cl=e["cl"]))
             if x + e["cl"] < sr:
@@ -1009,7 +1057,7 @@ class Turn:
             d.hp -= value
             if value and j != i:
                 self.s["score"][i] += 1
-            if d.hp <= 0 and not d.critical_immune:
+            if d.hp <= 0 and not d.critical_immune and not self.form(j).get("critical_immune"):
                 while True:
                     loc = f.location_lookup(f.roll_die(10))
                     if not (loc == "Head" and d.no_head or loc == "Neck" and d.no_neck):
@@ -1112,9 +1160,30 @@ class Turn:
                     result="no trigger",
                 )
                 self.events.append(declared)
+            dream = self.u[i].get("dream", {})
+            if dream.get("active") and i == self.i and dream["round"] != self.u[i]["turns"]:
+                adapted = self.save(j, "will", 22)
+                dream.update(
+                    engaged=True,
+                    learned=adapted,
+                    used=dream["used"] + 1,
+                    round=self.u[i]["turns"],
+                    precision=adapted and c.get("dex_denial_loss", 0) > 0,
+                )
+                self.events.append(
+                    dict(
+                        actor=i,
+                        dream_round=dream["used"],
+                        adapted=adapted,
+                        precision=dream["precision"],
+                    )
+                )
             old = self.window
             base = c["touch"] if e.get("touch") else t.ac
-            ac = base + self.mod(j, "ac")
+            denied = (
+                c.get("dex_denial_loss", 0) if dream.get("engaged") and dream.get("learned") else 0
+            )
+            ac = base + self.mod(j, "ac") - denied
             self.window = dict(ac=ac, ranged=e.get("ranged", False))
 
             def before(x, temp):
@@ -1139,20 +1208,34 @@ class Turn:
                 if best > floor:
                     u["parries"] += 1
                 return (
-                    max(floor, best) + self.mod(j, "defense") + 2 * bool(self.mod(j, "sovereignty"))
+                    max(floor, best)
+                    - 4 * bool(dream.get("engaged"))
+                    + self.mod(j, "defense")
+                    + 2 * bool(self.mod(j, "sovereignty"))
                 )
 
             def damage(total, dice):
                 return (total + e.get("check_bonus", 0)) * e.get("scale", 1), dice
 
+            beyond_close = "close_range" in e and self.s.get("distance_ft", 0) > e["close_range"]
+
             def riders():
                 packets = []
                 parts = list(e.get("riders", []))
+                if (
+                    dream.get("engaged")
+                    and dream.get("precision")
+                    and i == self.i
+                    and not e.get("ranged")
+                    and not t.critical_immune
+                ):
+                    parts.append(dict(kind="precision", value="4d6"))
+                    dream["precision"] = False
                 if self.mod(i, "sovereignty") and e.get("primary"):
                     parts.append(dict(kind="negative", value="4d6"))
                 for part in parts:
                     kind = part["kind"]
-                    raw = roll(part["value"])
+                    raw = max(0, roll(part["value"]) - int(beyond_close and part is e["riders"][0]))
                     resistance = c.get("resistance", {}).get(kind, 0)
                     if self.mod(j, "sovereignty") and kind not in ("radiant", "force", "divine"):
                         resistance = "immune"
@@ -1166,7 +1249,11 @@ class Turn:
                 return packets
 
             phase = max(self.mod(j, "phase"), self.form(j).get("phase", 0))
-            bonus = e["accuracy"] + delta + self.mod(i, "accuracy")
+            ladder = self.c[i].get("fatigue_attack_ladder", [0])
+            penalty = (
+                0 if e.get("fatigue_exempt") else ladder[min(self.u[i]["fatigue"], len(ladder) - 1)]
+            )
+            bonus = e["accuracy"] + delta + self.mod(i, "accuracy") - penalty - int(beyond_close)
             hooks = f.StrikeHooks(
                 before=before,
                 favored=bool(self.mod(i, "sovereignty")),
@@ -1175,7 +1262,11 @@ class Turn:
                 confirm=e.get("confirm", 0) + self.mod(i, "confirm"),
                 phase_miss=lambda: self.window.get("cancel", False)
                 or bool(phase and f.roll_die(100) <= phase),
-                riders=riders if e.get("riders") or self.mod(i, "sovereignty") else None,
+                riders=(
+                    riders
+                    if e.get("riders") or self.mod(i, "sovereignty") or dream.get("precision")
+                    else None
+                ),
                 rating=rating,
                 damage=damage,
                 fury=e.get("fury", True),
@@ -1188,6 +1279,8 @@ class Turn:
                 e.get("multiplier", 2),
             )
             actor = f.Attacker(self.d[i].name, bab=self.c[i]["bab"], weapon=w)
+            old_immune = t.critical_immune
+            t.critical_immune = old_immune or self.form(j).get("critical_immune", False)
             was = t.all_out
             t.all_out = was or bool(self.mod(j, "skip"))
             event = f.resolve_strike(
@@ -1198,6 +1291,7 @@ class Turn:
                 hooks,
             )
             t.all_out = was
+            t.critical_immune = old_immune
             reply = self.window.get("reply")
             self.window = old
             self.events.append(event)
@@ -1241,6 +1335,10 @@ class Turn:
                     for k, p in self.c[j].get("pools", {}).items():
                         if p.get("reset") == "round":
                             unit_state["left"][k] = p["max"]
+            dream = u.get("dream", {})
+            if dream.get("engaged"):
+                dream["active"] = not dream["learned"] and dream["used"] < 3
+                dream.update(engaged=False, precision=False)
             u["turns"] += 1
             u["parries"] = 0
             u["committed"] = False
