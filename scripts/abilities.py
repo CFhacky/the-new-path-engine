@@ -16,8 +16,21 @@ else:
     import skill_check
     from sheets import integer
 
-TIMES = {"main", "swift", "start", "before", "miss", "hurt", "end", "save"}
+TIMES = {
+    "initial",
+    "opponent_end",
+    "main",
+    "swift",
+    "start",
+    "before",
+    "miss",
+    "hurt",
+    "end",
+    "save",
+}
 MODS = {
+    "evasion",
+    "improved_evasion",
     "ac",
     "defense",
     "accuracy",
@@ -32,6 +45,35 @@ MODS = {
 }
 DICE = re.compile(r"([1-9][0-9]?)d([1-9][0-9]{0,3})([+-][0-9]{1,5})?")
 BUILTINS = {
+    # Initial effects represent explicitly active conditions at initiative.
+    "Haste (active)": dict(
+        time="initial",
+        effects=[
+            dict(op="mod", stat=k, value=1, group="haste." + k, until="end", turns="$haste_turns")
+            for k in ("accuracy", "ac", "ref", "extra")
+        ],
+    ),
+    "Evasion": dict(
+        time="initial", effects=[dict(op="mod", stat="evasion", value=1, until="encounter")]
+    ),
+    "Improved Evasion": dict(
+        time="initial",
+        effects=[dict(op="mod", stat="improved_evasion", value=1, until="encounter")],
+    ),
+    "Greater Flurry": dict(
+        time="main",
+        effects=[
+            dict(
+                op="profile",
+                accuracy="$flurry_accuracy",
+                dice="$flurry_dice",
+                bonus="$flurry_bonus",
+                critical="$flurry_critical",
+                offsets="iterative",
+                extra_slots=2,
+            )
+        ],
+    ),
     "Wholeness of Body": dict(
         time="main",
         cost={"healing": 1},
@@ -58,7 +100,7 @@ BUILTINS = {
     ),
     "Recover": dict(time="swift", when="spent", lock_prepared=True, effects=[dict(op="recover")]),
     "Cosmic Assertion": dict(
-        time="end",
+        time="opponent_end",
         cost={"sovereign": 2, "command": 1},
         effects=[dict(op="concede", target="other", save="will", dc=20)],
     ),
@@ -66,7 +108,7 @@ BUILTINS = {
         time="swift",
         cost={"haste": 1},
         effects=[
-            dict(op="mod", stat=k, value=1, until="start")
+            dict(op="mod", stat=k, group="haste." + k, value=1, until="start")
             for k in ("ac", "accuracy", "ref", "extra")
         ],
     ),
@@ -99,6 +141,7 @@ BUILTINS = {
     ),
 }
 KEYS = {
+    "max_current_hp",
     "time",
     "effects",
     "cost",
@@ -144,6 +187,7 @@ EXTRA = {
         "critical",
         "multiplier",
         "offsets",
+        "extra_slots",
         "deceptive",
         "check_bonus",
         "scale",
@@ -241,6 +285,11 @@ def validate_effect(e, pools, depth=0):
         integer(e.get("scale", 1), 1, 10)
         require(e.get("deceptive", 0) <= 0 and e.get("deceptive", 0) % 4 == 0, "invalid exchange")
         offsets = e.get("offsets", [0])
+        integer(e.get("extra_slots", 0), 0, 16)
+        require(
+            not e.get("extra_slots") or offsets == "iterative",
+            "extra slots require iterative routine",
+        )
         if offsets != "iterative":
             require(isinstance(offsets, list) and 0 < len(offsets) <= 64, "invalid slots")
             for n in offsets:
@@ -287,7 +336,19 @@ def validate(report):
     ]
     if len(slots) != len(set(slots)):
         errors.append("conflicting equipment slots")
+    names = {}
+    for label in library:
+        names.setdefault(" ".join(label.casefold().split()), []).append(label)
     for k in c.get("features", []):
+        matches = names.get(" ".join(k.casefold().split()), [])
+        if (
+            k not in library
+            and len(matches) == 1
+            and k not in c.get("omitted", [])
+            and matches[0] not in abilities
+            and matches[0] not in c["features"]
+        ):
+            abilities.setdefault(k, matches[0])
         if k in library and k not in c.get("omitted", []):
             abilities.setdefault(k, k)
     if set(c.get("traits", {})) - {"no_brain", "no_head", "no_neck", "critical_immune"}:
@@ -318,10 +379,25 @@ def validate(report):
                 "unknown condition",
             )
             integer(spec.get("cooldown", 0), 0)
+            if "max_current_hp" in spec:
+                integer(spec["max_current_hp"], 1)
             require(isinstance(spec["effects"], list) and spec["effects"], "empty effects")
             for k, n in spec.get("cost", {}).items():
                 require(k in pools, "missing pool " + k)
                 integer(n, 1, pools[k]["max"])
+            if spec["time"] == "initial":
+                require(
+                    not set(spec) - {"time", "effects", "source"},
+                    "initial effects cannot consume actions or resources",
+                )
+                for e in spec["effects"]:
+                    require(
+                        e.get("op") == "mod"
+                        and not set(e) - {"op", "stat", "value", "until", "turns", "group"}
+                        and type(e.get("value")) is int
+                        and e.get("until") in ("end", "encounter"),
+                        "initial effects require fixed self modifiers with explicit expiry",
+                    )
             for e in spec["effects"]:
                 validate_effect(e, pools)
                 if e["op"] == "recover":
@@ -347,6 +423,14 @@ def validate(report):
         errors.append("policy must order every enabled ability exactly once")
     for name in set(c.get("features", [])) - set(rules) - set(c.get("omitted", [])):
         errors.append("unmapped ability " + name)
+    groups = [
+        e.get("group", e["stat"])
+        for rule in rules.values()
+        if rule["time"] == "initial"
+        for e in rule["effects"]
+    ]
+    if len(groups) != len(set(groups)):
+        errors.append("duplicate initial modifier group")
     if set(rules) & set(c.get("omitted", [])):
         errors.append("enabled and excluded overlap")
     for name, a in rules.items():
@@ -422,7 +506,18 @@ def unit(report):
         left={k: v.get("current", v["max"]) for k, v in c.get("pools", {}).items()},
         spent=[],
         cool={},
-        mods=[],
+        mods=[
+            dict(
+                stat=e["stat"],
+                value=e["value"],
+                group=e.get("group", e["stat"]),
+                until=e["until"],
+                expiry=e.get("turns", 1),
+            )
+            for rule in report["rules"].values()
+            if rule["time"] == "initial"
+            for e in rule["effects"]
+        ],
         swift_debt=False,
         reactions=c.get("reactions", 1),
         parries=0,
@@ -534,6 +629,10 @@ class Turn:
             and (a.get("prepared") or w in ("save", "hurt", "miss", "before"))
         ):
             return False
+        if any(e.get("group", "").startswith("haste.") for e in a["effects"]) and any(
+            m["group"].startswith("haste.") for m in u["mods"]
+        ):
+            return False
         if w == "swift" and not self.swift:
             return False
         if (
@@ -552,6 +651,8 @@ class Turn:
                 return False
             if i == self.i and u["reactions"] == 1 and not self.swift:
                 return False
+        if "max_current_hp" in a and self.d[i].hp > a["max_current_hp"]:
+            return False
         when = a.get("when")
         if when == "critical_hp" and self.d[i].hp * 4 > self.d[i].max_hp:
             return False
@@ -634,7 +735,14 @@ class Turn:
         saved = "save" in e and self.save(j, e["save"], e["dc"])
         if saved and not e.get("half"):
             return
-        value = roll(e.get("value", 0)) // (2 if saved else 1)
+        halve = saved
+        if op == "energy" and e.get("half") and e.get("save") == "ref" and not self.disabled(j):
+            improved = self.mod(j, "improved_evasion") > 0
+            if saved and (improved or self.mod(j, "evasion") > 0):
+                self.events.append(dict(actor=j, effect="evasion", value=0))
+                return
+            halve = saved or improved
+        value = roll(e.get("value", 0)) // (2 if halve else 1)
         if op in ("heal", "restore", "energy"):
             require(value >= 0, "negative restoration")
         if op == "energy":
@@ -704,7 +812,7 @@ class Turn:
             return
         offsets = e.get("offsets", [0])
         if offsets == "iterative":
-            offsets = [
+            offsets = [0] * e.get("extra_slots", 0) + [
                 b - self.c[i]["bab"]
                 for b in f.bab_iteratives(self.c[i]["bab"], haste=self.mod(i, "extra") > 0)
             ]
@@ -813,6 +921,7 @@ class Turn:
                     )
                     u["spent"].clear()
                 self.fire(i, "end")
+            self.fire(1 - i, "opponent_end")
             self.expire(i, "end")
             actor.end_own_turn()
         for d, u in zip(self.d, self.u):

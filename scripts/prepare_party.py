@@ -27,6 +27,7 @@ def prepare(manifest, folder):
         inputs.add(value)
         return value
 
+    catalogs = [local(x) for x in config.get("catalogs", [])]
     for item in config["characters"]:
         if set(item) - {"id", "sources", "overlay", "layout"}:
             raise ValueError("unknown manifest key")
@@ -45,6 +46,7 @@ def prepare(manifest, folder):
             [local(p) for p in item["sources"]],
             local(item["overlay"]) if item.get("overlay") else None,
             local(item["layout"]) if item.get("layout") else None,
+            catalogs,
         )
         outputs[target] = json.dumps(reports, indent=2, ensure_ascii=False) + "\n"
         outputs[target.with_suffix(".md")] = characters.render(reports)

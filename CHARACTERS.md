@@ -42,4 +42,23 @@ The runtime tracks action windows, reactions, pools, resets, preparation, recove
 
 The runner currently pairs two actors and uses ordered eligible choices or supplied plans. There is no general spatial or team planner. Vary policy and objectives separately. A fixed choice can dominate thousands of trials.
 
-Arik exercises Monk progression, healing and reactions. Rilvyr exercises preparation and separate native statistics. Their restricted exhibition excludes important options including haste and the proposed opening for disarm. Some timings and resources are proxies. These fixtures cannot establish full-strength odds, ratify Rilvyr or settle the pit scene.
+## Shared catalogues
+
+Translate a recurring feature once. Save a JSON object with a single library field containing named definitions. For example, this proposed campaign feature uses an existing native check and a limited resource.
+
+```json
+{"library":{"Second Wind":{"time":"main","when":"injured","cost":{"reserve":1},
+ "effects":[{"op":"native_check","skill":"$ht","effects":[{"op":"heal","value":"$recovery"}]}]}}}
+```
+
+Give the character a reserve pool, numeric ht and recovery parameters, and Second Wind in features. Set policy order explicitly if it should take priority over another main action. Add catalogs as a list of relative filenames at the top of party.json, or repeat --catalog FILE on compile. The compiler embeds the definitions and records input hashes. It rejects conflicting names. Recompile after changing a catalogue. Use qualified names for different editions of the same power.
+
+Text intake recognises labelled Feats, Features, Class Features, Advantages and Maneuvers or Manoeuvres lists. Separate entries with commas or semicolons. Use a JSON list for complex names. Case and whitespace differences can match a unique definition. Review names against the source edition. Unmapped declared entries block readiness until resolved or explicitly excluded. Narrative paragraphs and omitted inventory entries still need manual review.
+
+## Expanded exhibition assumptions
+
+Initial modifiers apply before initiative actions, including when the other participant acts first. Haste (active) requires haste_turns and expires after that many own turns, including skipped turns. Assume activation was already paid. It adds one iterative slot and modifies accuracy, AC and Reflex. Movement and special opposed checks are outside that template. Greater Flurry adds two full-bonus slots to an eligible iterative routine. The user supplies its numeric profile and verifies eligibility.
+
+Evasion and Improved Evasion operate on Reflex-half energy effects when the character can act. Enable only when equipment and class restrictions permit. The opponent_end window fires once after the other participant's turn, including a skipped turn, subject to eligibility and encounter completion. The max_current_hp condition sets an absolute activation threshold.
+
+The example assumes Arik sustains Haste for the 60-turn cap and Rilvyr starts with ten turns. Arik's Flurry numbers are provisional. His Sovereign action now uses opponent_end and his healing waits for 22 HP. No paid routine extension, full equipment, control, Dream sequence, tactical movement or public concealment model is included. Rilvyr's preparation is restricted. These are regression fixtures. No result establishes a campaign event or full-strength odds.
