@@ -21,7 +21,7 @@ MANEUVERS = {
 SETS = {"default": "P-WFGS", "mind": "P-WGSM", "mobile": "P-WGMQ", "punishing": "D-WFGI"}
 
 
-def prepare(mode, school, source=None):
+def prepare(mode, school, source=None, single_check=False):
     carrier = mode == "bound"
     base = "sovereignty" if carrier else "open"
     if source:
@@ -321,6 +321,10 @@ def prepare(mode, school, source=None):
         )
         if k in rr
     ]
+    if single_check:
+        for key in ("Insightful Strike", "Greater Insightful Strike"):
+            if key in rr:
+                rr[key]["effects"][0]["multiplier"] = 1
     ri["policy"] = first + [k for k in rr if k not in first]
     reports = [
         a.validate(sheets.compile_sheet(src, c if source else None))
@@ -425,8 +429,8 @@ def fight(reports, mode, school, gap, seed):
     return s, logs
 
 
-def batch(mode, school, gap, count, seed, source, out):
-    reports = prepare(mode, school, source)
+def batch(mode, school, gap, count, seed, source, out, single_check=False):
+    reports = prepare(mode, school, source, single_check)
     records = []
     results = Counter()
     triggers = Counter()
@@ -473,6 +477,7 @@ def batch(mode, school, gap, count, seed, source, out):
         )
     )
     return dict(
+        single_check=single_check,
         mode=mode,
         school=school,
         gap=gap,
@@ -487,6 +492,11 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("out", type=Path)
     p.add_argument("--source", type=Path)
+    p.add_argument(
+        "--single-check",
+        action="store_true",
+        help="Keep substituted Concentration damage at one packet on confirmed criticals",
+    )
     p.add_argument("--seed", type=int, default=0)
     p.add_argument("--count", type=int, default=100)
     p.add_argument(
@@ -541,5 +551,14 @@ if __name__ == "__main__":
                 else [k]
             )
             for choice in schools:
-                result = batch(m, choice, int(g), args.count, args.seed, args.source, args.out)
+                result = batch(
+                    m,
+                    choice,
+                    int(g),
+                    args.count,
+                    args.seed,
+                    args.source,
+                    args.out,
+                    args.single_check,
+                )
                 print(json.dumps(result), file=stream, flush=True)
