@@ -737,7 +737,7 @@ class Turn:
     def __init__(self, state, goal=0):
         self.s = state
         self.goal = goal
-        self.i = state["order"][state["index"] % 2]
+        self.i = state["order"][state["index"] % len(state["order"])]
         self.u = state["units"]
         self.c = [x["card"] for x in state["sheets"]]
         self.rules = [x["rules"] for x in state["sheets"]]
@@ -761,6 +761,27 @@ class Turn:
 
     def disabled(self, i):
         return self.d[i].incapacitated or self.mod(i, "skip") > 0
+
+    def learned_against(self, i, j, dream):
+        return dream.get("engaged") and dream.get("learned")
+
+    def other(self, i):
+        return 1 - i
+
+    def distance(self, i):
+        return self.s.get("distance_ft", 0)
+
+    def present(self, i):
+        return True
+
+    def owns_pool(self, i, key):
+        return True
+
+    def prepare_action(self, plan):
+        return False
+
+    def opposing_windows(self, i):
+        self.fire(self.other(i), "opponent_end")
 
     def done(self):
         for i in range(2):
@@ -803,9 +824,7 @@ class Turn:
             return False
         if any(e.get("from_pool") and not u["left"][e["from_pool"]] for e in a["effects"]):
             return False
-        if any(
-            "max_range" in e and self.s.get("distance_ft", 0) > e["max_range"] for e in a["effects"]
-        ):
+        if any("max_range" in e and self.distance(i) > e["max_range"] for e in a["effects"]):
             return False
         if "forms" in a and u.get("form") not in a["forms"]:
             return False
@@ -825,9 +844,9 @@ class Turn:
         if "opening" in a:
             o = a["opening"]
             status = o["status"]
-            j = 1 - i
+            j = self.other(i)
             if (
-                self.s["index"] // 2 < o["after_rounds"]
+                self.s["index"] // len(self.u) < o["after_rounds"]
                 or name in u.get("observed", [])
                 or status not in self.c[j].get("contests", {})
                 or status in self.form(j).get("protected", [])
@@ -873,7 +892,7 @@ class Turn:
                 return False
         if (
             w in ("before", "miss", "hurt")
-            and self.u[1 - i].get("dream", {}).get("engaged")
+            and self.u[self.other(i)].get("dream", {}).get("engaged")
             and not a.get("free")
         ):
             return False
@@ -928,7 +947,7 @@ class Turn:
         if "opening" in a:
             o = a["opening"]
             status = o["status"]
-            j = 1 - i
+            j = self.other(i)
             target = self.c[j]["contests"][status]
             u.setdefault("observed", []).append(name)
             notice = self.die(20) + o["notice"]
@@ -994,7 +1013,7 @@ class Turn:
 
         def test():
             x = f.roll_d20()
-            favor = bool(self.mod(j, "sovereignty")) - bool(self.mod(1 - j, "sovereignty"))
+            favor = bool(self.mod(j, "sovereignty")) - bool(self.mod(self.other(j), "sovereignty"))
             if favor:
                 x = (max if favor > 0 else min)(x, f.roll_d20())
             self.events.append(dict(actor=j, save=k, roll=x, bonus=bonus, dc=dc))
@@ -1011,7 +1030,7 @@ class Turn:
 
     def effect(self, i, e):
         op = e["op"]
-        j = 1 - i if e.get("target") == "other" else i
+        j = self.other(i) if e.get("target") == "other" else i
         u = self.u[j]
         d = self.d[j]
         if e.get("condition") in self.c[j].get("effect_immunities", []):
@@ -1117,7 +1136,7 @@ class Turn:
         self.events.append(dict(actor=i, target=j, effect=op, value=value))
 
     def profile(self, i, e):
-        j = 1 - i
+        j = self.other(i)
         t = self.d[j]
         u = self.u[j]
         c = self.c[j]
@@ -1180,9 +1199,7 @@ class Turn:
                 )
             old = self.window
             base = c["touch"] if e.get("touch") else t.ac
-            denied = (
-                c.get("dex_denial_loss", 0) if dream.get("engaged") and dream.get("learned") else 0
-            )
+            denied = c.get("dex_denial_loss", 0) if self.learned_against(i, j, dream) else 0
             ac = base + self.mod(j, "ac") - denied
             self.window = dict(ac=ac, ranged=e.get("ranged", False))
 
@@ -1217,7 +1234,7 @@ class Turn:
             def damage(total, dice):
                 return (total + e.get("check_bonus", 0)) * e.get("scale", 1), dice
 
-            beyond_close = "close_range" in e and self.s.get("distance_ft", 0) > e["close_range"]
+            beyond_close = "close_range" in e and self.distance(i) > e["close_range"]
 
             def riders():
                 packets = []
@@ -1324,8 +1341,10 @@ class Turn:
         actor = self.d[i]
         require(not self.done(), "encounter already over")
         with f.using_dice(self.die), skill_check.using_dice(self.die):
-            if self.s["index"] % 2 == 0:
+            if self.s["index"] % len(self.u) == 0:
                 for j, unit_state in enumerate(self.u):
+                    if not self.present(j):
+                        continue
                     recovery = self.form(j).get("recovery", 0)
                     if recovery and self.d[j].hp < self.d[j].max_hp:
                         restored = min(recovery, self.d[j].max_hp - self.d[j].hp)
@@ -1333,8 +1352,11 @@ class Turn:
                         self.events.append(dict(actor=j, recovery=restored))
                     unit_state["reactions"] = self.c[j].get("reactions", 1)
                     for k, p in self.c[j].get("pools", {}).items():
-                        if p.get("reset") == "round":
+                        if self.owns_pool(j, k) and p.get("reset") == "round":
                             unit_state["left"][k] = p["max"]
+            if not self.present(i):
+                self.s["index"] += 1
+                return dict(actor=i, absent=True, dice=self.dice, events=self.events)
             dream = u.get("dream", {})
             if dream.get("engaged"):
                 dream["active"] = not dream["learned"] and dream["used"] < 3
@@ -1346,6 +1368,8 @@ class Turn:
             self.swift = not u["swift_debt"]
             u["swift_debt"] = False
             for k, p in self.c[i].get("pools", {}).items():
+                if not self.owns_pool(i, k):
+                    continue
                 u["left"][k] = (
                     p["max"]
                     if p.get("reset") == "turn"
@@ -1353,7 +1377,7 @@ class Turn:
                 )
             skipped = actor.begin_own_turn() or self.disabled(i)
             if not skipped:
-                spent_main = False
+                spent_main = self.prepare_action(plan)
                 desired = plan.get("form", self.form(i).get("auto"))
                 if "form" not in plan and actor.hp > self.form(i).get("switch_hp", actor.max_hp):
                     desired = None
@@ -1369,7 +1393,11 @@ class Turn:
                         self.c[i]["forms"][desired].get("limb") not in actor.crippled,
                         "form unavailable",
                     )
-                    spent_main = self.form(i).get("switch_main", False)
+                    require(
+                        not (spent_main and self.form(i).get("switch_main", False)),
+                        "main already spent",
+                    )
+                    spent_main = spent_main or self.form(i).get("switch_main", False)
                     if spent_main:
                         require(
                             plan.get("main", "auto") in ("pass", "auto"), "transition spends main"
@@ -1388,7 +1416,7 @@ class Turn:
                     )
                     u["spent"].clear()
                 self.fire(i, "end")
-            self.fire(1 - i, "opponent_end")
+            self.opposing_windows(i)
             self.expire(i, "end")
             actor.end_own_turn()
         for d, u in zip(self.d, self.u):
