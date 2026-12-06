@@ -6,9 +6,9 @@ from dataclasses import asdict
 from pathlib import Path
 
 if __package__:
-    from . import abilities as a, characters as cli, initiative as clock
+    from . import abilities as a, characters as cli, initiative as clock, terrain
 else:
-    import abilities as a, characters as cli, initiative as clock
+    import abilities as a, characters as cli, initiative as clock, terrain
 require = a.require
 
 
@@ -47,7 +47,9 @@ def point(p):
     return p
 
 
-def start(reports, actors, seed=0, scoped=False):
+def start(reports, actors, seed=0, scoped=False, zones=None):
+    zones = deepcopy(zones or [])
+    terrain.validate(zones)
     actors = deepcopy(actors)
     n = len(actors)
     require(n >= 2 and len(reports) == n, "one sheet per actor")
@@ -63,7 +65,7 @@ def start(reports, actors, seed=0, scoped=False):
         require(
             not set(x)
             - set(
-                "id team sheet position speed fly reach arrival exit shared_hp shared_pools ranges standard perceived".split()
+                "id team sheet position speed fly reach arrival exit shared_hp shared_pools ranges standard perceived sight true_sight darkvision invisible mobility shadow_step requires_ground spells regeneration regen_start fields sustain known".split()
             ),
             "unknown actor option",
         )
@@ -76,8 +78,36 @@ def start(reports, actors, seed=0, scoped=False):
                 isinstance(values, list) and all(v in allowed for v in values), "invalid " + field
             )
         point(x["position"])
+        require(
+            "solid" not in terrain.tags(terrain.active(zones, 1), x["position"]), "inside solid"
+        )
+        for k in ("sight", "true_sight", "darkvision", "shadow_step", "regeneration"):
+            if k in x:
+                a.integer(x[k], 0)
+        for k in ("requires_ground", "spells", "fields", "sustain"):
+            require(set(x.get(k, {})) <= set(reports[i]["rules"]), "unknown scene ability")
+        for spec in x.get("spells", {}).values():
+            a.integer(spec["level"], 0)
+            a.integer(spec["concentration"])
+        for spec in x.get("fields", {}).values():
+            require(all(v >= 0 for v in point(spec["half"])), "negative extent")
+            a.integer(spec["rounds"], 1)
+        for name, spec in x.get("sustain", {}).items():
+            require(
+                reports[i]["rules"][name]["time"] in ("main", "swift"), "sustain needs an action"
+            )
+            a.integer(spec["rounds"], 1)
+            a.integer(spec["range"], 0)
+            if "cl" in spec:
+                a.integer(spec["cl"], 0)
+            for e in spec["effects"]:
+                a.validate_effect(e, reports[i]["card"].get("pools", {}))
         if "exit" in x:
             point(x["exit"])
+        if "known" in x:
+            require(set(x["known"]) <= set(names), "unknown identity")
+        if "regen_start" in x:
+            a.integer(x["regen_start"], 1)
         a.integer(x.get("arrival", 1), 1)
         for k in ("speed", "fly", "reach"):
             a.integer(x.get(k, 0), 0)
@@ -122,6 +152,7 @@ def start(reports, actors, seed=0, scoped=False):
     )
     return dict(
         actors=actors,
+        **({"zones": zones} if zones else {}),
         sheets=deepcopy(reports),
         units=units,
         seed=seed,
@@ -182,8 +213,14 @@ class Turn(a.Turn):
     def present(self, i):
         return self.alive(i) and self.people[i].get("arrival", 1) <= self.round
 
+    @property
+    def zones(self):
+        return terrain.active(self.s.get("zones", []), self.round)
+
     def sees(self, i, j):
-        return self.ids[j] in self.people[i].get("perceived", self.ids)
+        return self.ids[j] in self.people[i].get("perceived", self.ids) and terrain.visible(
+            self.zones, self.people[i], self.people[j]
+        )
 
     def enemies(self, i):
         return [
@@ -200,6 +237,8 @@ class Turn(a.Turn):
         return True
 
     def other(self, i):
+        if getattr(self, "pair", None) and i in self.pair:
+            return self.pair[i]
         return self.target if i == self.i else self.i
 
     def distance(self, i):
@@ -230,10 +269,35 @@ class Turn(a.Turn):
 
     def eligible(self, i, name):
         j = self.other(i)
-        if not self.present(i) or j is None or not self.present(j) or not self.sees(i, j):
+        if (
+            not self.present(i)
+            or j is None
+            or not self.present(j)
+            or (i != j and not self.sees(i, j))
+        ):
             return False
         x = self.people[i]
         r = self.rules[i][name]
+        tag = x.get("requires_ground", {}).get(name)
+        if name in x.get("sustain", {}) and self.distance(i) > x["sustain"][name]["range"]:
+            return False
+        if tag and (x["position"][2] != 0 or tag not in terrain.tags(self.zones, x["position"])):
+            return False
+        hostile = any(
+            e.get("target") == "other" or e["op"] in ("profile", "guard") for e in r["effects"]
+        )
+        if i == j and (
+            hostile
+            or name in x.get("sustain", {})
+            or x.get("fields", {}).get(name, {}).get("target")
+            or r["time"] not in ("swift", "main", "start", "end")
+            or not getattr(self, "self_actions", False)
+        ):
+            return False
+        if hostile and not terrain.clear(
+            self.zones, x["position"], self.people[j]["position"], {"barrier"}
+        ):
+            return False
         if (
             getattr(self, "moved", False)
             and i == self.i
@@ -268,13 +332,100 @@ class Turn(a.Turn):
         i = self.i
         x = self.people[i]
         spent = False
-        if "move" in plan:
-            dest = point(plan["move"])
+        if "held_by" in self.u[i] or "holding" in self.u[i]:
+            require(not set(plan).intersection({"path", "move", "shadow"}), "held movement")
+        if self.u[i].pop("prone", False):
+            require(
+                not set(plan).intersection({"path", "move", "retrieve"}), "standing spends move"
+            )
+            self.moved = True
+            spent = not x.get("standard")
+            self.events.append(dict(actor=i, stood=True))
+        travel = x.get("mobility", {}).get(self.u[i].get("form"), {})
+        if "toward" in plan:
+            require(
+                not set(plan).intersection({"move", "path", "shadow", "stride"}), "choose one route"
+            )
+            require(
+                "held_by" not in self.u[i] and "holding" not in self.u[i] and not self.moved,
+                "movement unavailable",
+            )
+            speed = travel.get("speed", x.get("speed", 0))
+            if any(m["group"] == "haste.extra" for m in self.u[i]["mods"]):
+                speed += min(speed, 30)
+            plan["path"] = terrain.advance(
+                self.zones,
+                x["position"],
+                point(plan["toward"]),
+                speed,
+                travel.get("fly", x.get("fly", 0)),
+            )
+        stride = plan.get("stride")
+        if stride:
+            require(
+                stride in self.rules[i]
+                and self.rules[i][stride].get("stride")
+                and self.rules[i][stride]["time"] == "swift"
+                and plan.get("swift", "pass") == "pass",
+                "invalid extra move",
+            )
+            j = (
+                self.ids.index(plan["target"])
+                if "target" in plan
+                else next((j for j in self.enemies(i) if self.sees(i, j)), None)
+            )
+            require(j is not None and j in self.enemies(i), "stride target")
+            self.bind(i, j)
+            self.paying_stride = True
+            require(self.fire(i, "swift", stride), "stride interrupted")
+            self.paying_stride = False
+            plan["swift"] = "pass"
+        if "shadow" in plan:
+            dest = point(plan["shadow"])
             origin = x["position"]
-            distance = math.dist(origin, dest)
-            speed = x.get("fly", 0) if dest[2] != 0 or origin[2] != 0 else x.get("speed", 0)
-            require(distance <= speed, "movement exceeds speed")
-            spent = distance > 5
+            require(
+                self.swift and plan.get("swift", "pass") == "pass" and x.get("shadow_step", 0) > 0,
+                "swift unavailable",
+            )
+            require(math.dist(origin, dest) <= x["shadow_step"], "shadow distance")
+            require(
+                all("dark" in terrain.tags(self.zones, p) for p in (origin, dest)),
+                "requires darkness",
+            )
+            require(
+                not terrain.tags(self.zones, dest).intersection({"solid", "barrier"}),
+                "blocked destination",
+            )
+            require(terrain.clear(self.zones, origin, dest, {"no_teleport"}), "teleport blocked")
+            self.swift = False
+            plan.pop("swift", None)
+            x["position"] = list(dest)
+            self.events.append(dict(actor=i, shadow=dest, origin=origin))
+        if "move" in plan or "path" in plan:
+            require(not ("path" in plan and "move" in plan), "choose one route")
+            route = plan.get("path", [plan.get("move")])
+            require(isinstance(route, list) and route, "empty route")
+            origin = x["position"]
+            distance = budget = 0
+            for dest in route:
+                point(dest)
+                prev = x["position"]
+                mode = "fly" if dest[2] or prev[2] else "speed"
+                speed = travel.get(mode, x.get(mode, 0))
+                if mode == "speed" and any(m["group"] == "haste.extra" for m in self.u[i]["mods"]):
+                    speed += min(speed, 30)
+                feet = terrain.cost(self.zones, prev, dest)
+                require(speed or not feet, "unavailable movement")
+                budget += feet / (speed or 1)
+                distance += feet
+                require(budget <= 1 + bool(stride) + 1e-10, "movement exceeds speed")
+                x["position"] = list(dest)
+                if self.timeline:
+                    self.target = i
+                    if not self.before_action(i, "move", "@move"):
+                        return True
+            require(budget <= 1 + bool(stride) + 1e-10, "movement exceeds speed")
+            spent = distance > 5 and (not stride or budget > 1 + 1e-10)
             self.moved = spent
             if spent:
                 standard = x.get("standard", [])
@@ -286,7 +437,24 @@ class Turn(a.Turn):
             self.events.append(
                 dict(actor=i, origin=origin, move=dest, feet=distance, spent_main=spent)
             )
-            x["position"] = list(dest)
+        if "retrieve" in plan:
+            name = plan["retrieve"]
+            drops = self.s.get("dropped", {}).get(self.ids[i], {})
+            require(
+                name in drops and math.dist(x["position"], drops[name]) <= x.get("reach", 5),
+                "item unavailable",
+            )
+            require(not self.moved and "form" not in plan, "retrieval spends move")
+            require(self.c[i]["forms"][name].get("limb") not in self.d[i].crippled, "impaired")
+            del drops[name]
+            self.u[i]["statuses"].remove("disarmed")
+            self.change(i, name, "retrieved")
+            self.moved = True
+            spent = not x.get("standard")
+            require(
+                plan.get("main", "pass") in ("pass", "auto", *x.get("standard", [])),
+                "retrieval spends move",
+            )
         if plan.get("exit"):
             require(
                 not set(plan).intersection({"target", "form", "swift", "main"}),
@@ -306,14 +474,33 @@ class Turn(a.Turn):
         elif enemies:
             j = min(enemies, key=lambda k: math.dist(x["position"], self.people[k]["position"]))
         else:
-            require(
-                not set(plan).intersection({"target", "form", "swift", "main"}),
-                "no opponent present",
-            )
-            return True
+            require("target" not in plan, "no visible opponent")
+            self.self_actions = any(plan.get(k, "pass") != "pass" for k in ("main", "swift"))
+            if not self.self_actions:
+                return True
+            j = i
         self.bind(i, j)
         self.events.append(dict(actor=i, target_id=self.ids[j], distance=self.distance(i)))
         return spent
+
+    def change(self, i, name, reason):
+        forms = self.c[i].get("forms", {})
+        item = forms.get(name, {}).get("item", name)
+        require(
+            all(
+                forms[k].get("item", k) != item
+                for k in self.s.get("dropped", {}).get(self.ids[i], {})
+            ),
+            "retrieve item before switching",
+        )
+        return super().change(i, name, reason)
+
+    def lost(self, i, status):
+        if status == "disarmed" and status in self.form(i).get("lost", {}):
+            self.s.setdefault("dropped", {}).setdefault(self.ids[i], {})[self.u[i]["form"]] = list(
+                self.people[i]["position"]
+            )
+        super().lost(i, status)
 
     def round_start(self):
         if self.timeline:
@@ -327,10 +514,71 @@ class Turn(a.Turn):
             return True
         return super().fire(i, w, chosen)
 
+    def begin_effects(self, i, name):
+        x = self.people[i]
+        spec = x.get("sustain", {}).get(name)
+        if spec:
+            j = self.other(i)
+            if "cl" in spec:
+                face = self.die(20)
+                if self.mod(i, "sovereignty"):
+                    face = max(face, self.die(20))
+                sr = self.c[j].get("sr", 0)
+                self.events.append(dict(actor=i, spell=name, roll=face, cl=spec["cl"], sr=sr))
+                if face + spec["cl"] < sr:
+                    return False
+            if spec["rounds"] > 1:
+                self.u[i].setdefault("ongoing", []).append(
+                    dict(name=name, target=j, left=spec["rounds"] - 1)
+                )
+        field = x.get("fields", {}).get(name)
+        if field:
+            center = self.people[self.other(i) if field.get("target") else i]["position"]
+            half = field["half"]
+            zone = dict(
+                min=[v - h for v, h in zip(center, half)],
+                max=[v + h for v, h in zip(center, half)],
+                tags=list(field["tags"]),
+                start=self.round,
+                end=self.round + field["rounds"] - 1,
+            )
+            terrain.validate([zone])
+            self.s.setdefault("zones", []).append(zone)
+            self.events.append(dict(actor=i, created=zone))
+        return True
+
+    def start_effects(self, i):
+        pending = self.u[i].pop("ongoing", [])
+        for entry in pending:
+            j = entry["target"]
+            if not self.present(i) or not self.present(j):
+                continue
+            self.bind(i, j)
+            spec = self.people[i]["sustain"][entry["name"]]
+            if (
+                self.distance(i) <= spec["range"]
+                and terrain.clear(
+                    self.zones,
+                    self.people[i]["position"],
+                    self.people[j]["position"],
+                    {"solid", "barrier"},
+                )
+                and (not spec.get("sight") or self.sees(i, j))
+            ):
+                self.events.append(dict(actor=i, ongoing=entry["name"], target=j))
+                for effect in spec["effects"]:
+                    if self.present(j) and not self.done():
+                        self.effect(i, effect)
+            entry["left"] -= 1
+            if entry["left"] and self.present(j):
+                self.u[i].setdefault("ongoing", []).append(entry)
+        self.target = None
+
     def before_action(self, i, w, name):
-        if not self.timeline or i != self.i or w not in ("main", "swift"):
+        if not self.timeline or i != self.i or w not in ("main", "swift", "move"):
             return True
         original = self.target
+        hp = self.d[i].hp
         for key in self.timeline["order"].copy():
             held = self.s["held"].get(key)
             if not held or held["against"] != self.ids[i] or held["when"] != name:
@@ -359,6 +607,22 @@ class Turn(a.Turn):
             if self.done() or not self.present(i) or self.disabled(i) or not self.present(original):
                 self.events.append(dict(cancelled=name, actor=i))
                 return False
+            spell = self.people[i].get("spells", {}).get(name)
+            damage = hp - self.d[i].hp
+            hp = self.d[i].hp
+            if spell and damage > 0:
+                dc = 10 + damage + spell["level"]
+                total = self.die(20) + spell["concentration"]
+                self.events.append(dict(actor=i, concentration=total, dc=dc))
+                if total < dc:
+                    for pool, n in self.rules[i][name].get("cost", {}).items():
+                        self.u[i]["left"][pool] -= n
+                    self.events.append(dict(actor=i, cancelled=name, reason="concentration"))
+                    return False
+            if w == "move":
+                if "held_by" in self.u[i] or self.u[i].get("prone"):
+                    return False
+                continue
             old_manual = self.window.get("manual", False)
             self.window["manual"] = True
             legal = self.eligible(i, name)
@@ -376,12 +640,33 @@ class Turn(a.Turn):
             self.fire(j, "opponent_end")
 
     def run(self, plan):
+        self.moved = False
+        plan = dict(plan)
         require(
-            not set(plan) - {"target", "move", "exit", "form", "main", "swift", "ready"},
+            not set(plan)
+            - {
+                "toward",
+                "stride",
+                "path",
+                "retrieve",
+                "shadow",
+                "target",
+                "move",
+                "exit",
+                "form",
+                "main",
+                "swift",
+                "ready",
+            },
             "unknown declaration",
         )
         i = self.i
         require(self.present(i) or not plan, "absent actor cannot declare actions")
+        if "form" in plan:
+            require(
+                plan["form"] not in self.s.get("dropped", {}).get(self.ids[i], {}),
+                "retrieve dropped form first",
+            )
         if "ready" in plan:
             r = plan["ready"]
             require(
@@ -395,7 +680,9 @@ class Turn(a.Turn):
             j = self.ids.index(r["against"])
             require(j != i and self.present(j) and self.sees(i, j), "unavailable trigger actor")
             require(
-                self.rules[j].get(r["when"], {}).get("time") in ("main", "swift"), "invalid trigger"
+                r["when"] == "@move"
+                or self.rules[j].get(r["when"], {}).get("time") in ("main", "swift"),
+                "invalid trigger",
             )
             require(
                 r["action"] in self.people[i].get("standard", [])
@@ -423,6 +710,11 @@ class Turn(a.Turn):
                     engaged=False,
                     precision=False,
                 )
+        regen = self.people[i].get("regeneration", 0)
+        if regen and self.present(i) and self.round >= self.people[i].get("regen_start", 1):
+            amount = min(regen, self.d[i].max_hp - self.d[i].hp)
+            self.d[i].hp += amount
+            self.events.append(dict(actor=i, regeneration=amount))
         log = super().run(plan)
         if self.timeline:
             held = self.s["held"].get(self.ids[i])
@@ -442,9 +734,43 @@ class Turn(a.Turn):
         return log
 
     def effect(self, i, e):
+        if e["op"] == "energy" and "radius" in e:
+            primary = self.other(i)
+            center = self.people[primary if e.get("center") == "other" else i]["position"]
+            old = getattr(self, "pair", None)
+            targets = sorted(
+                self.enemies(i),
+                key=lambda j: (j != primary, math.dist(center, self.people[j]["position"])),
+            )
+            count = 0
+            try:
+                for j in targets:
+                    pos = self.people[j]["position"]
+                    if math.dist(center, pos) > e["radius"] or not terrain.clear(
+                        self.zones, center, pos, {"solid", "barrier"}
+                    ):
+                        continue
+                    self.pair = {i: j, j: i}
+                    sub = dict(e)
+                    sub.pop("radius")
+                    if j != primary:
+                        sub["value"] = e.get("secondary", e["value"])
+                    super().effect(i, sub)
+                    count += 1
+                    if count >= e.get("limit", 999):
+                        break
+            finally:
+                self.pair = old
+            return
         super().effect(i, e)
         if e["op"] == "dream_call":
             self.u[i]["dreams"][self.ids[self.other(i)]] = self.u[i]["dream"]
+
+
+def awareness(state, actor):
+    visible = observation(state, actor)
+    observer = next(x for x in state["actors"] if x["id"] == actor)
+    return dict(located=visible, unlocated=sorted(set(observer.get("known", [])) - set(visible)))
 
 
 def observation(state, actor):
@@ -469,7 +795,13 @@ def run(path, rounds, seed, scoped):
     require(rounds > 0, "positive round limit required")
     data = json.loads(path.read_text(encoding="utf8"))
     actors = data["actors"]
-    state = start([cli.load(path.parent / x["sheet"]) for x in actors], actors, seed, scoped)
+    state = start(
+        [cli.load(path.parent / x["sheet"]) for x in actors],
+        actors,
+        seed,
+        scoped,
+        data.get("zones"),
+    )
     history = []
     plans = data.get("plans", {})
     for _ in range(rounds * len(actors)):

@@ -1,0 +1,143 @@
+"""Continuous 3-D boxes. Distances are feet. Boundary contact blocks solid geometry."""
+
+import math
+
+
+def require(ok, message):
+    if not ok:
+        raise ValueError(message)
+
+
+def point(p):
+    require(
+        isinstance(p, list)
+        and len(p) == 3
+        and all(type(x) in (int, float) and math.isfinite(x) for x in p),
+        "expected finite [x,y,z]",
+    )
+    return p
+
+
+def interval(a, b, box):
+    lo, hi = 0.0, 1.0
+    for x, y, l, h in zip(a, b, box["min"], box["max"]):
+        if x == y:
+            if not l <= x <= h:
+                return None
+        else:
+            u, v = sorted(((l - x) / (y - x), (h - x) / (y - x)))
+            lo, hi = max(lo, u), min(hi, v)
+            if lo > hi:
+                return None
+    return lo, hi
+
+
+def active(zones, turn):
+    return [z for z in zones if z.get("start", 1) <= turn <= z.get("end", math.inf)]
+
+
+def tags(zones, p):
+    return {tag for z in zones if interval(p, p, z) for tag in z["tags"]}
+
+
+def validate(zones):
+    for z in zones:
+        require(
+            set(z) <= {"min", "max", "tags", "start", "end"}
+            and all(x <= y for x, y in zip(point(z["min"]), point(z["max"]))),
+            "invalid zone",
+        )
+        require(
+            isinstance(z["tags"], list) and all(isinstance(t, str) for t in z["tags"]),
+            "invalid tags",
+        )
+        require(1 <= z.get("start", 1) <= z.get("end", math.inf), "invalid zone lifetime")
+
+
+def clear(zones, a, b, blocked):
+    return not any(blocked.intersection(z["tags"]) and interval(a, b, z) for z in zones)
+
+
+def cost(zones, a, b):
+    require(clear(zones, a, b, {"solid", "barrier"}), "blocked segment")
+    length = math.dist(a, b)
+    if a[2] or b[2]:
+        return length
+    spans = sorted(t for z in zones if "rough" in z["tags"] and (t := interval(a, b, z)))
+    end = extra = 0.0
+    for l, h in spans:
+        extra += max(0, h - max(l, end))
+        end = max(end, h)
+    return length * (1 + extra)
+
+
+def visible(zones, x, y):
+    a, b = x["position"], y["position"]
+    distance = math.dist(a, b)
+    if not clear(zones, a, b, {"solid", "opaque"}):
+        return False
+    if distance <= x.get("true_sight", -1):
+        return True
+    if y.get("invisible"):
+        return False
+    blocked = {"fog"}
+    if distance > x.get("darkvision", -1):
+        blocked.add("dark")
+    return distance <= x.get("sight", math.inf) and clear(zones, a, b, blocked)
+
+
+def route(zones, start, end, waypoints=(), clearance=0.5, fly=False):
+    """Shortest legal polyline on supplied points and padded box corners."""
+    import heapq, itertools
+
+    require(clearance > 0, "positive clearance required")
+    points = [point(start), point(end), *[point(p) for p in waypoints]]
+    for z in zones:
+        if not set(z["tags"]).intersection({"solid", "barrier", "rough"}):
+            continue
+        bounds = [(l - clearance, h + clearance) for l, h in zip(z["min"], z["max"])]
+        bounds[2] = sorted(set([start[2], end[2]] + ([z["max"][2] + clearance] if fly else [])))
+        points.extend(list(p) for p in itertools.product(*bounds))
+    queue = [(0, 0, [])]
+    seen = set()
+    while queue:
+        total, i, path = heapq.heappop(queue)
+        if i in seen:
+            continue
+        seen.add(i)
+        if i == 1:
+            return path
+        for j, b in enumerate(points):
+            if j in seen or (not fly and b[2] != start[2]):
+                continue
+            if clear(zones, points[i], b, {"solid", "barrier"}):
+                heapq.heappush(queue, (total + cost(zones, points[i], b), j, path + [b]))
+    raise ValueError("no route on supplied graph")
+
+
+def advance(zones, start, end, speed, fly=0):
+    """Return the legal prefix for one movement allowance, including terrain costs."""
+    path = route(zones, start, end, fly=bool(fly))
+    remaining = 1.0
+    result = []
+    for dest in path:
+        rate = fly if start[2] or dest[2] else speed
+        require(rate > 0, "movement mode unavailable")
+        distance = cost(zones, start, dest)
+        if distance <= remaining * rate:
+            result.append(dest)
+            remaining -= distance / rate
+            start = dest
+            continue
+        low, high = 0.0, 1.0
+        for _ in range(50):
+            mid = (low + high) / 2
+            p = [a + (b - a) * mid for a, b in zip(start, dest)]
+            if cost(zones, start, p) <= remaining * rate:
+                low = mid
+            else:
+                high = mid
+        if low:
+            result.append([a + (b - a) * low for a, b in zip(start, dest)])
+        break
+    return result

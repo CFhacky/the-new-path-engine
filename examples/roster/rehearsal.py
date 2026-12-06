@@ -10,12 +10,6 @@ from replay_journal import check
 
 
 class Rehearsal(roster.Turn):
-    def prepare_action(self, plan):
-        if self.i == 1 and self.round >= 4:
-            self.d[1].hp = min(295, self.d[1].hp + 20)
-            self.events.append(dict(bankai=self.d[1].hp))
-        return super().prepare_action(plan)
-
     def effect(self, i, e):
         # The scenario replaces each carrier card's neutral effect with its declared event bundle.
         name = self.events[-1]["ability"]
@@ -118,6 +112,9 @@ def run(path):
                 fly=60,
                 standard=["Air"],
                 perceived=["Arik"],
+                known=["Aspect"],
+                regeneration=20,
+                regen_start=4,
             ),
             dict(
                 id="Aspect",

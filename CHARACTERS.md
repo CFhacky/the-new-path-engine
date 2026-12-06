@@ -6,7 +6,7 @@ Run from the repository root with modern Python 3. No external packages are requ
 
 ## Current level-20 exhibition
 
-Use the surface suite for Arik and Rilvyr. It supersedes the earlier calibration examples below. Those remain available to reproduce older experiments.
+Use the [expanded pit suite](PIT.md) for current comparisons. Use the surface suite below for earlier Arik and Rilvyr baselines. It supersedes the earlier calibration examples below. Those remain available to reproduce older experiments.
 
     python examples/characters/run_surface.py ../surface-results --count 3000 --seed 0
 
