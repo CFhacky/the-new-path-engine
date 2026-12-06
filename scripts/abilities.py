@@ -929,6 +929,12 @@ class Turn:
             return False
         return True
 
+    def before_action(self, i, w, name):
+        return True
+
+    def round_start(self):
+        return self.s["index"] % len(self.u) == 0
+
     def fire(self, i, w, chosen=None):
         policy = self.c[i].get("policy", list(self.rules[i]))
         previous = self.window.get("manual", False)
@@ -942,6 +948,8 @@ class Turn:
             return False
         require(self.depth < 12, "cyclic reaction chain")
         name = choices[0]
+        if not self.before_action(i, w, name):
+            return False
         a = self.rules[i][name]
         u = self.u[i]
         if "opening" in a:
@@ -1341,7 +1349,7 @@ class Turn:
         actor = self.d[i]
         require(not self.done(), "encounter already over")
         with f.using_dice(self.die), skill_check.using_dice(self.die):
-            if self.s["index"] % len(self.u) == 0:
+            if self.round_start():
                 for j, unit_state in enumerate(self.u):
                     if not self.present(j):
                         continue
