@@ -63,10 +63,18 @@ def start(reports, actors, seed=0, scoped=False):
         require(
             not set(x)
             - set(
-                "id team sheet position speed fly reach arrival exit shared_hp shared_pools ranges".split()
+                "id team sheet position speed fly reach arrival exit shared_hp shared_pools ranges standard perceived".split()
             ),
             "unknown actor option",
         )
+        for field, allowed in (
+            ("perceived", names),
+            ("standard", [k for k, v in reports[i]["rules"].items() if v["time"] == "main"]),
+        ):
+            values = x.get(field, [])
+            require(
+                isinstance(values, list) and all(v in allowed for v in values), "invalid " + field
+            )
         point(x["position"])
         if "exit" in x:
             point(x["exit"])
@@ -169,6 +177,9 @@ class Turn(a.Turn):
     def present(self, i):
         return self.alive(i) and self.people[i].get("arrival", 1) <= self.round
 
+    def sees(self, i, j):
+        return self.ids[j] in self.people[i].get("perceived", self.ids)
+
     def enemies(self, i):
         return [
             j
@@ -214,10 +225,17 @@ class Turn(a.Turn):
 
     def eligible(self, i, name):
         j = self.other(i)
-        if not self.present(i) or j is None or not self.present(j):
+        if not self.present(i) or j is None or not self.present(j) or not self.sees(i, j):
             return False
         x = self.people[i]
         r = self.rules[i][name]
+        if (
+            getattr(self, "moved", False)
+            and i == self.i
+            and r["time"] == "main"
+            and name not in x.get("standard", [])
+        ):
+            return False
         if self.dream_rounds(i, j) >= 3 and any(e["op"] == "dream_call" for e in r["effects"]):
             return False
         if getattr(self, "moved", False) and i == self.i and r.get("lock_prepared"):
@@ -253,7 +271,13 @@ class Turn(a.Turn):
             require(distance <= speed, "movement exceeds speed")
             spent = distance > 5
             self.moved = spent
-            require(not spent or plan.get("main", "pass") == "pass", "long move spends main")
+            if spent:
+                standard = x.get("standard", [])
+                require(
+                    plan.get("main", "pass") in ("pass", "auto", *standard),
+                    "action requires stationary turn",
+                )
+                spent = not standard
             self.events.append(
                 dict(actor=i, origin=origin, move=dest, feet=distance, spent_main=spent)
             )
@@ -267,7 +291,7 @@ class Turn(a.Turn):
             self.s["escaped"].append(self.ids[i])
             self.events.append(dict(escaped=self.ids[i]))
             return True
-        enemies = self.enemies(i)
+        enemies = [j for j in self.enemies(i) if self.sees(i, j)]
         if "target" in plan:
             require(
                 plan["target"] in self.ids and self.ids.index(plan["target"]) in enemies,
@@ -323,6 +347,18 @@ class Turn(a.Turn):
         super().effect(i, e)
         if e["op"] == "dream_call":
             self.u[i]["dreams"][self.ids[self.other(i)]] = self.u[i]["dream"]
+
+
+def observation(state, actor):
+    """Public positions only. Never expose another sheet or future arrival."""
+    t = Turn(deepcopy(state))
+    i = t.ids.index(actor)
+    require(t.present(i), "observer unavailable")
+    return {
+        t.ids[j]: list(x["position"])
+        for j, x in enumerate(t.people)
+        if t.present(j) and (i == j or t.sees(i, j))
+    }
 
 
 def step(state, plan=None):
