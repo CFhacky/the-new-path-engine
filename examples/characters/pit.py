@@ -1,0 +1,545 @@
+"""Expanded, explicitly scoped pit comparisons using the shared roster."""
+
+import argparse, json, sys, math
+from collections import Counter
+from copy import deepcopy as cp
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts"))
+import roster as r, abilities as a, sheets
+from surface import build, rule, mod, profile
+
+MANEUVERS = {
+    "W": "Wall of Blades",
+    "F": "Iron Heart Focus",
+    "G": "Greater Insightful Strike",
+    "S": "Iron Heart Surge",
+    "M": "Moment of Perfect Mind",
+    "Q": "Quicksilver Motion",
+    "I": "Insightful Strike",
+}
+SETS = {"default": "P-WFGS", "mind": "P-WGSM", "mobile": "P-WGMQ", "punishing": "D-WFGI"}
+
+
+def prepare(mode, school, source=None):
+    carrier = mode == "bound"
+    base = "sovereignty" if carrier else "open"
+    if source:
+        pair = [
+            json.loads((source / base / (name + ".json")).read_text(encoding="utf8"))
+            for name in ("arik", "rilvyr")
+        ]
+        cards = [cp(x["overlay"]) for x in pair]
+        sources = [x["sources"] for x in pair]
+    else:
+        folder = Path(__file__).parent
+        read = lambda n: json.loads((folder / (n + ".json")).read_text())
+        cards = build(read("arik"), read("rilvyr"), base)
+        sources = [[cards[0]], [cards[1], read("rilvyr-native")]]
+    ar, ri = cards
+    for c in cards:
+        c.update(scope="Proposed pit trial. See PIT.md for limits.", natural_limits=True)
+    ar["omitted"] = [
+        "Untranslated spells, artifact triggers, summons, wider grapple options, social reactions and persistent costs"
+    ]
+    ri["omitted"] = ["Racial utility magic, social effects and unmodelled feat contingencies"]
+    ar.update(reactions=4)
+    aa, rr = ar["abilities"], ri["abilities"]
+    forms = ar["forms"]
+    public = mode in ("measured", "quiet", "reveal", "recover", "lapse", "escalate", "control")
+    if public:
+        ar["initial_form"] = "narrow"
+    forms["monk"].update(
+        choices=["talons", "tempest", "storm"], auto="talons" if mode == "reveal" else "monk"
+    )
+    if mode not in ("reveal", "lapse", "escalate", "measured"):
+        forms["monk"].pop("auto", None)
+    elif mode == "escalate":
+        forms["monk"]["auto"] = "storm"
+    else:
+        forms["monk"]["auto"] = "talons"
+    if mode == "lapse":
+        ar["contests"]["disarmed"].pop("reroll_pool", None)
+    if mode == "control":
+        ar["initial_form"] = "talons"
+    forms["talons"]["protected"] = ["disarmed"]
+    forms["monk"]["protected"] = ["disarmed"]
+    forms["narrow"]["choices"] = ["talons", "tempest", "storm"]
+    if mode == "layered":
+        ar["initial_form"] = "narrow"
+        forms["monk"]["auto"] = "storm"
+        forms["narrow"].update(auto="storm", switch_hp=174, switch_main=True)
+    if mode == "measured":
+        forms["narrow"].update(auto="talons", switch_hp=116, switch_main=True)
+    aa["Legendary Resistance"] = dict(template="Legendary Resistance", free=True)
+    aa["Afterimage"] = dict(template="Afterimage", additional=True)
+    aa["Deflect"] = rule(
+        "before",
+        dict(op="cancel"),
+        when="would_hit",
+        ranged_trigger=True,
+        free=True,
+        cost={"deflect": 1},
+        manual=True,
+    )
+    ar["pools"]["deflect"] = {"max": 1, "reset": "round"}
+    if carrier:
+        ar["pools"]["essence"] = {"max": 1}
+        ar["survival_pool"] = "essence"
+    ar["pools"]["command"] = {"max": 3}
+    command = mod(
+        "skip", 1, group="cosmic-halt", target="other", until="end", turns=10, save="will", dc=20
+    )
+    aa["Assertion"] = rule(
+        "opponent_end", command, cost={"command": 1, "sovereign": 2}, fatigue=1, manual=public
+    )
+    if mode == "layered":
+        aa["Assertion"]["forms"] = ["storm", "tempest"]
+    aa["Halt"] = rule("main", command, cost={"command": 1}, fatigue=1, manual=True)
+    ar["pools"]["pact"] = {"max": 2}
+    aa["Rebuke"] = aa.pop(
+        "Hellish Rebuke",
+        rule(
+            "hurt",
+            dict(
+                op="energy",
+                kind="fire",
+                target="other",
+                value="2d10",
+                save="ref",
+                dc=21,
+                half=True,
+                sr=True,
+                cl=2,
+            ),
+            cost={"pact": 1},
+            manual=True,
+        ),
+    )
+    for form in forms:
+        hit = aa[form + " response"]["effects"][0]
+        single = cp(hit)
+        aa[form + " single"] = rule("main", single, forms=[form])
+        aa[form + " response"]["melee_trigger"] = True
+        hit.update(best_pair=True, precision="4d6")
+        for name in (
+            form + " routine",
+            form + " response",
+            form + " Sovereign",
+            form + " single",
+            form + " Balor",
+        ):
+            for e in aa.get(name, {}).get("effects", []):
+                e["bypass_electric"] = True
+    aa["Lightning Arsenal at 30 ft"]["effects"][0]["bypass_electric"] = True
+    aa["Lightning Arsenal at 30 ft"]["effects"][0]["close_range"] = 30
+    ar["effect_immunities"] = sorted(set(ar.get("effect_immunities", [])) | {"trip"})
+    ar["grapple"] = 28
+    ri["grapple"] = 25
+    for ability in aa.values():
+        if not isinstance(ability, dict):
+            continue
+        for e in ability.get("effects", []):
+            if e.get("primary"):
+                e["contact"] = [
+                    dict(
+                        op="energy",
+                        kind="electricity",
+                        value="1d6",
+                        radius=10,
+                        target="other",
+                        ignore_immunity=True,
+                    ),
+                    dict(
+                        op="energy",
+                        kind="electricity",
+                        value="13d6",
+                        secondary="6d6",
+                        radius=30,
+                        center="other",
+                        limit=14,
+                        target="other",
+                        ignore_immunity=True,
+                        sr=True,
+                        cl=13,
+                        save="ref",
+                        dc=28,
+                        half=True,
+                    ),
+                ]
+    aa["Detonation on conductive ground"]["effects"][0].update(radius=20, ignore_immunity=True)
+    attack = cp(aa["talons single"]["effects"][0])
+    grasp = dict(
+        op="hold",
+        target="other",
+        bonus=23,
+        escape=18,
+        recharge="1d4",
+        pulse=dict(
+            op="energy", target="other", kind="electricity", value="2d6", ignore_immunity=True
+        ),
+    )
+    aa["Grasp"] = rule(
+        "main",
+        dict(attack, contact=[grasp]),
+        forms=["talons"],
+        requires_free=True,
+        manual=mode != "control",
+    )
+    ar["pools"]["rend"] = {"max": 1}
+    aa["Rend"] = rule(
+        "main",
+        dict(op="energy", target="other", kind="physical", value="4d8"),
+        dict(op="energy", target="other", kind="electricity", value="4d8", ignore_immunity=True),
+        mod("skip", 1, target="other", until="end", save="fort", dc=22),
+        holding=True,
+        cost={"rend": 1},
+        forms=["talons"],
+    )
+    aa["Trip"] = rule(
+        "main",
+        profile(
+            28,
+            "1d1",
+            -1,
+            touch=True,
+            fury=False,
+            contact=[dict(op="trip", target="other", bonus=8, follow=attack)],
+        ),
+        forms=["talons"],
+        manual=True,
+    )
+    aa["Paired Narrow"] = rule(
+        "main",
+        profile(29, "1d10", 7, 19, offsets="iterative"),
+        dict(attack, accuracy=28, bonus=15, offsets=[0, -5, -10]),
+        forms=["narrow"],
+        manual=True,
+    )
+    aa["Kicks and Talons"] = rule(
+        "main",
+        dict(cp(aa["monk single"]["effects"][0]), offsets="iterative", extra_slots=1),
+        dict(attack, offsets=[0, 0]),
+        dict(attack, accuracy=28, bonus=15, offsets=[0, 0, 0]),
+        cost={"sovereign": 1},
+        forms=["talons"],
+        manual=True,
+    )
+    aa["Shadow Arts darkness"] = rule(
+        "main", dict(op="mod", stat="ac", value=0, group="shadow-field", until="end"), manual=True
+    )
+    # Keep a body transformation separate from possession of the actual artifact.
+    forms["storm"]["item"] = forms["tempest"]["item"] = "Tempest"
+    forms["storm"]["lost"]["disarmed"] = "storm talons"
+    forms["storm talons"] = dict(
+        defense=14,
+        phase=50,
+        critical_immune=True,
+        limb="Arm/Weapon Hand",
+        lost=dict(impaired="monk"),
+        protected=["disarmed"],
+        choices=["talons"],
+    )
+    for suffix in ("routine", "single", "response", "Sovereign", "Perfect Parry"):
+        copy = cp(aa["talons " + suffix])
+        copy["forms"] = ["storm talons"]
+        for e in copy["effects"]:
+            hit = e.get("reply", e)
+            hit["touch"] = True
+            hit.setdefault("riders", []).append(dict(kind="electricity", value="6d6"))
+        aa["storm talons " + suffix] = copy
+    if public:
+        for n in ("Lightning Arsenal at 30 ft", "Detonation on conductive ground"):
+            aa[n]["manual"] = True
+        aa["Afterimage"] = dict(template="Afterimage", manual=True)
+    # Prioritize the eligible counter before Afterimage. Prefer full routines when adjacent.
+    first = [
+        n
+        for n in (
+            "Abyssal Sovereignty",
+            "Assertion",
+            "Wholeness",
+            "Dream Knowledge",
+            "Rend",
+            "Grasp",
+        )
+        if n in aa
+    ]
+    first += [
+        k for k in aa if k.endswith(" response") or k.endswith(" Balor") or k.endswith(" routine")
+    ]
+    ar["policy"] = first + [k for k in aa if k not in first]
+    rr["Pearl of Black Doubt"] = dict(template="Pearl of Black Doubt", melee_trigger=True)
+    rr["Wall of Blades"]["when"] = "would_hit"
+    rr["Iron Heart Surge"] = rule(
+        "main",
+        dict(op="purge", groups=["slow", "blind", "silenced", "weakened"]),
+        mod("accuracy", 2, until="end", turns=2, group="surge"),
+        prepared=True,
+    )
+    rr["Escape"] = rule("main", dict(op="release"), held=True)
+    rr["Single"] = rule("main", profile(30, "1d8", 12, 17, confirm=3))
+    rr["Reserve"] = rule("main", profile(27, "1d6", 7, confirm=3, offsets="iterative"), manual=True)
+    stance, chosen = SETS.get(school, school).split("-")
+    if (
+        stance not in ("P", "D")
+        or len(chosen) != 4
+        or len(set(chosen)) != 4
+        or not set(chosen) <= MANEUVERS.keys()
+    ):
+        raise ValueError("invalid preparation")
+    rr["Moment of Perfect Mind"] = rule(
+        "pre_save", dict(op="substitute", value=31), will_only=True, prepared=True
+    )
+    rr["Quicksilver Motion"] = rule(
+        "swift",
+        dict(op="mod", stat="ac", value=0, group="extra-move", until="end"),
+        prepared=True,
+        manual=True,
+        stride=True,
+    )
+    rr["Insightful Strike"] = rule(
+        "main", profile(30, "1d20", 0, 17, check_bonus=31, confirm=3, fury=False), prepared=True
+    )
+    for key, name in MANEUVERS.items():
+        if key not in chosen:
+            del rr[name]
+    if stance == "D":
+        del rr["Pearl of Black Doubt"]
+        rr["Punishing Stance"] = rule("initial", mod("ac", -2, until="encounter"))
+        for k in ("Ordinary", "Combat Familiarity", "Single", "Reserve"):
+            rr[k]["effects"][0]["riders"] = [dict(kind="physical", value="1d6")]
+    first = [
+        k
+        for k in (
+            "Escape",
+            "Iron Heart Surge",
+            "Combat Familiarity",
+            "Greater Insightful Strike",
+            "Insightful Strike",
+            "Ordinary",
+        )
+        if k in rr
+    ]
+    ri["policy"] = first + [k for k in rr if k not in first]
+    reports = [
+        a.validate(sheets.compile_sheet(src, c if source else None))
+        for src, c in zip(sources, cards)
+    ]
+    for rep in reports:
+        if not rep["ready"]:
+            raise ValueError(rep["errors"])
+    return reports
+
+
+def actors(reports, gap):
+    return [
+        dict(
+            id="Arik",
+            team="Arik",
+            position=[0, 0, 0],
+            speed=70,
+            mobility={"storm": {"fly": 120}, "storm talons": {"fly": 120}},
+            darkvision=120,
+            shadow_step=90,
+            fields={"Shadow Arts darkness": dict(half=[20, 20, 20], tags=["dark"], rounds=110)},
+            standard=[
+                n
+                for n in reports[0]["rules"]
+                if n.endswith(" single")
+                or n
+                in (
+                    "Shadow Arts darkness",
+                    "Wholeness",
+                    "Halt",
+                    "Detonation on conductive ground",
+                    "Rend",
+                    "Trip",
+                    "Grasp",
+                    "storm Wave (one action)",
+                    "tempest Wave (one action)",
+                )
+            ],
+            ranges={"Rend": 5, "Assertion": 60, "Halt": 60, "Detonation on conductive ground": 20},
+            requires_ground={"Detonation on conductive ground": "conductive"},
+        ),
+        dict(
+            id="Rilvyr",
+            team="Rilvyr",
+            position=[gap, 0, 0],
+            speed=30,
+            darkvision=120,
+            standard=[
+                n
+                for n in (
+                    "Single",
+                    "Greater Insightful Strike",
+                    "Insightful Strike",
+                    "Iron Heart Surge",
+                )
+                if n in reports[1]["rules"]
+            ],
+        ),
+    ]
+
+
+def fight(reports, mode, school, gap, seed):
+    s = r.start(reports, actors(reports, gap), seed, True)
+    logs = []
+    while not s["winner"] and s["index"] < 120:
+        t = r.Turn(s)
+        i = t.i
+        x, y = t.people[i]["position"][0], t.people[1 - i]["position"][0]
+        plan = {}
+        if (
+            abs(x - y) > 5
+            and not t.u[i].get("prone")
+            and "held_by" not in t.u[i]
+            and "holding" not in t.u[i]
+        ):
+            travel = min(abs(x - y) - 5, 60 if i else 70)
+            plan["move"] = [x + int(math.copysign(travel, y - x)), 0, 0]
+            if (
+                i
+                and "Quicksilver Motion" in t.rules[i]
+                and not t.u[i]["swift_debt"]
+                and "Quicksilver Motion" not in t.u[i]["spent"]
+            ):
+                plan["stride"] = "Quicksilver Motion"
+        if (
+            not i
+            and mode == "recover"
+            and "narrow" in s.get("dropped", {}).get("Arik", {})
+            and not t.d[i].crippled
+        ):
+            plan = dict(retrieve="narrow")
+        if (
+            not i
+            and "storm" in s.get("dropped", {}).get("Arik", {})
+            and not t.d[i].crippled
+            and not plan
+            and math.dist(t.people[i]["position"], s["dropped"]["Arik"]["storm"]) <= 5
+        ):
+            plan = dict(retrieve="storm", main="storm single")
+        logs.append(t.run(plan))
+    return s, logs
+
+
+def batch(mode, school, gap, count, seed, source, out):
+    reports = prepare(mode, school, source)
+    records = []
+    results = Counter()
+    triggers = Counter()
+    examples = {}
+    for n in range(seed, seed + count):
+        state, logs = fight(reports, mode, school, gap, n)
+        winner = state["winner"] or "unresolved"
+        results[winner] += 1
+        disarmed = False
+        used = set()
+        for turn in logs:
+            for e in turn["events"]:
+                if e.get("changed") and e.get("opening") == "disarmed":
+                    disarmed = True
+                if "ability" in e:
+                    used.add(e["ability"])
+                if "survival" in e:
+                    used.add(e["survival"])
+                if "transition" in e:
+                    used.add("to " + e["transition"])
+                if "damage_pairs" in e:
+                    used.add("Ruffian roll")
+        triggers.update(sorted(used))
+        if disarmed:
+            results["disarmed_then_" + winner] += 1
+        records.append(
+            dict(
+                seed=n,
+                winner=winner,
+                round=logs[-1]["round"],
+                hp=[u["native"]["hp"] for u in state["units"]],
+                disarmed=disarmed,
+                used=sorted(used),
+            )
+        )
+        key = winner + ("-disarmed" if disarmed else "")
+        if key not in examples:
+            examples[key] = dict(seed=n, logs=logs)
+    label = f"{mode}-{school}-{gap}"
+    (out / (label + ".json")).write_text(
+        json.dumps(
+            dict(sheets=reports, actors=actors(reports, gap), examples=examples, records=records),
+            indent=2,
+        )
+    )
+    return dict(
+        mode=mode,
+        school=school,
+        gap=gap,
+        count=count,
+        seed=seed,
+        results=dict(results),
+        used=dict(triggers),
+    )
+
+
+if __name__ == "__main__":
+    p = argparse.ArgumentParser()
+    p.add_argument("out", type=Path)
+    p.add_argument("--source", type=Path)
+    p.add_argument("--seed", type=int, default=0)
+    p.add_argument("--count", type=int, default=100)
+    p.add_argument(
+        "--cases",
+        nargs="+",
+        default=[
+            "quiet:default:5",
+            "reveal:default:5",
+            "recover:default:5",
+            "open:default:5",
+            "open:mind:5",
+            "bound:mind:5",
+            "open:mobile:30",
+            "quiet:punishing:5",
+            "lapse:default:5",
+            "escalate:default:5",
+            "control:default:5",
+            "measured:default:5",
+            "bound:default:5",
+            "layered:default:5",
+        ],
+    )
+    args = p.parse_args()
+    if args.count < 1:
+        p.error("count must be positive")
+    args.out.mkdir()
+    with (args.out / "summary.jsonl").open("w") as stream:
+        for case in args.cases:
+            m, k, g = case.split(":")
+            if m not in (
+                "layered",
+                "measured",
+                "quiet",
+                "reveal",
+                "recover",
+                "open",
+                "bound",
+                "lapse",
+                "escalate",
+                "control",
+            ):
+                raise ValueError(case)
+            from itertools import combinations
+
+            schools = (
+                [
+                    st + "-" + "".join(keys)
+                    for st in ("P", "D")
+                    for keys in combinations(MANEUVERS, 4)
+                ]
+                if k == "all"
+                else [k]
+            )
+            for choice in schools:
+                result = batch(m, choice, int(g), args.count, args.seed, args.source, args.out)
+                print(json.dumps(result), file=stream, flush=True)
