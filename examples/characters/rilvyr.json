@@ -1,0 +1,19 @@
+{
+ "system":"35","name":"Rilvyr","status":"proposed NPC regression fixture",
+ "source":"December pit dossier, proposed reconstruction",
+ "scope":"Restricted tabletop exhibition. No haste. Selected preparation only.",
+ "reviewed":true,"classes":{"fighter":12,"warblade":8},
+ "attributes":{"str":20,"dex":24,"con":20,"int":16,"wis":12,"cha":10},
+ "hp":228,"ac":35,"touch":23,"dr":0,"sr":31,"initiative":11,
+ "saves":{"fort":23,"ref":20,"will":13},"skills":{"Concentration":31},
+ "prepared_limit":4,
+ "abilities":{
+  "Pearl of Black Doubt":"Pearl of Black Doubt",
+  "Iron Heart Focus":"Iron Heart Focus",
+  "Wall of Blades":{"template":"Wall of Blades","params":{"opposed_roll":"1d20+30"}},
+  "Recover":"Recover",
+  "Greater Insightful Strike":{"template":"Greater Insightful Strike","params":{"accuracy":30,"concentration":31},"effects":[{"op":"profile","accuracy":30,"dice":"1d20","check_bonus":31,"scale":2,"critical":17,"confirm":3,"fury":false}]},
+  "Ordinary":{"time":"main","effects":[{"op":"profile","accuracy":30,"dice":"1d8","bonus":12,"critical":17,"confirm":3,"offsets":"iterative","requires_limb":"Arm/Weapon Hand"}]}
+ },
+ "omitted":["Other preparations and stances","Haste and reserve equipment","Combat Familiarity","Movement and social outcomes"]
+}

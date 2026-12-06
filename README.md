@@ -94,6 +94,10 @@ docs/runtime-control/        stable live-play and resume governance
 mirrors/notion/YYYY-MM-DD/   immutable, non-authoritative recovery exports
 ```
 
+## Character sheets and abilities
+
+[Compile a roster, translate sheets and run seeded encounters](CHARACTERS.md).
+
 ## Shared combat and replay
 
 Use [the encounter guide](COMBAT.md) for persistent critical effects, seeded dice, JSON continuation and optional character callbacks. Run `python scripts/encounter.py input.json` for ordered turns. Keep live rosters outside the repository.

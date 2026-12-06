@@ -1,0 +1,334 @@
+"""Anonymous rule tests and scoped Arik/Rilvyr calibration fixtures."""
+
+from pathlib import Path
+import copy
+import json
+import sys
+import tempfile
+import unittest
+import zipfile
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+import edition_import as editions
+import sheets as s
+import characters as cli
+import abilities as a
+
+EX = ROOT / "examples" / "characters"
+
+
+def card(name="A", **changes):
+    raw = dict(
+        name=name,
+        system="35",
+        reviewed=True,
+        hp=40,
+        ac=15,
+        dr=0,
+        initiative=2,
+        defense=10,
+        bab=5,
+        abilities={
+            "base": dict(time="main", effects=[dict(op="profile", accuracy=17, dice="1d6")])
+        },
+    )
+    raw.update(changes)
+    return a.validate(s.compile_sheet(raw))
+
+
+def setup(x, y=None):
+    state = a.start([x, y or card("B")], 55)
+    state["order"] = [0, 1]
+    return state
+
+
+class Intake(unittest.TestCase):
+    def test_overlay_preserves_inventory(self):
+        card, _, conflicts = s.combine(
+            [dict(features=["A"]), dict(features=["B"])], dict(features=["A"], omitted=["B"])
+        )
+        self.assertEqual((card["features"], card["omitted"], conflicts), (["A", "B"], ["B"], []))
+
+    def test_calibration(self):
+        ar = cli.compile_files([EX / "arik.json"])
+        ri = cli.compile_files([EX / "rilvyr.json", EX / "rilvyr-native.json"])
+        cli.check_pair([ar, ri], True)
+        self.assertEqual(ar["derived"]["class_quarters"], 71)
+        self.assertEqual(ar["derived"]["ordinary_iteratives"], [20, 15, 10, 5])
+        self.assertEqual(ri["card"]["native_hp"], 20)
+        self.assertEqual(ri["card"]["hp"], 228)
+        self.assertEqual(ri["card"]["defense"], 16)
+        self.assertEqual(ri["card"]["dodge"], 12)
+        self.assertEqual(ri["card"]["cp"], 840)
+        with self.assertRaises(ValueError):
+            cli.check_pair([ar, ri], False)
+        for seed in range(20):
+            state = a.start([ar, ri], seed)
+            for _ in range(120):
+                if state["winner"] is not None:
+                    break
+                state, _ = a.step(state)
+            self.assertGreater(state["index"], 0)
+
+    def test_foreign_totals(self):
+        for system in set(s.SYSTEMS) - {"35", "hybrid"}:
+            r = card(system=system)
+            self.assertFalse(r["ready"], system)
+            self.assertNotIn("hp", r["card"])
+        r = card(system="5e", skills={"Insight": 10}, stat_mod=4, class_level=9)
+        self.assertEqual(r["suggestions"]["class_level_dc"], 18)
+        self.assertEqual(r["suggestions"]["skill_destinations"]["Insight"], "Sense Motive")
+        r = card(system="adnd2", ac_base=20, descending_ac=2, thac0=14)
+        self.assertEqual(r["suggestions"]["ascending_ac"], 18)
+        self.assertNotIn("bab", r["card"])
+
+    def test_native_inverse(self):
+        r = card(system="gurps4", attributes={"dx": 17, "ht": 15}, skills={"Test": 16})
+        self.assertEqual(r["inverse_ranges"]["dex"], [24, 25])
+        self.assertEqual(r["inverse_ranges"]["d20_skill_totals"]["Test"], [21, 24])
+        self.assertNotIn("level", r["card"])
+
+    def test_conflict(self):
+        self.assertTrue(s.compile_sheet([{"hp": 1}, {"hp": 2}])["changes"])
+        self.assertIn("conflicting hp", s.compile_sheet([{"hp": 1}, {"hp": 2}])["errors"])
+        self.assertNotIn(
+            "conflicting hp", s.compile_sheet([{"hp": 1}, {"hp": 2}], {"hp": 3})["errors"]
+        )
+        with self.assertRaises(ValueError):
+            s.decode('{"hp":3,"hp":4}')
+
+    def test_docx_cost_is_not_defense(self):
+        with tempfile.TemporaryDirectory() as folder:
+            p = Path(folder) / "a.docx"
+            with zipfile.ZipFile(p, "w") as z:
+                z.writestr(
+                    "word/document.xml",
+                    '<w:document xmlns:w="urn:w"><w:body><w:p>HP 228</w:p><w:tbl><w:tr><w:tc>Entry</w:tc><w:tc>CP</w:tc></w:tr><w:tr><w:tc>Dodge</w:tc><w:tc>10</w:tc></w:tr></w:tbl></w:body></w:document>',
+                )
+            obj, _ = s.read(p)
+            self.assertEqual(obj["hp"], 228)
+            self.assertNotIn("dodge", obj)
+
+    def test_layout(self):
+        x = editions.map_export(
+            {"stats": [{"v": 7}]},
+            {"system": "pf2", "fields": {"attributes.str": ["stats", 0, "v"]}},
+        )
+        self.assertEqual(x["attributes"]["str"], 7)
+
+    def test_unmapped(self):
+        self.assertFalse(card(features=["Unknown"])["ready"])
+        self.assertFalse(card(abilities={"x": "Missing"})["ready"])
+        self.assertFalse(card(reviewed=False)["ready"])
+        self.assertFalse(
+            card(abilities={"x": dict(time="main", effects=[dict(op="exec")])})["ready"]
+        )
+        self.assertFalse(card(features=["Legendary Resistance"])["ready"])
+
+    def test_equipment(self):
+        kit = dict(slot="a", pools={"image": {"max": 1}}, abilities={"Afterimage": "Afterimage"})
+        r = card(equipment={"one": kit}, loadout=["one"])
+        self.assertTrue(r["ready"])
+        self.assertIn("Afterimage", r["rules"])
+        self.assertFalse(card(equipment={"one": kit, "two": kit}, loadout=["one", "two"])["ready"])
+
+
+class Runtime(unittest.TestCase):
+    def test_atomic_rejection(self):
+        state = setup(card())
+        old = copy.deepcopy(state)
+        with self.assertRaises(ValueError):
+            a.step(state, {"main": "unknown"})
+        self.assertEqual(old, state)
+
+    def test_expiry_and_resource(self):
+        x = card(features=["Patient Defense"], pools={"ki": {"max": 1}})
+        state, event = a.step(setup(x), {"main": "pass"})
+        self.assertEqual(state["units"][0]["left"]["ki"], 0)
+        self.assertEqual(state["units"][0]["mods"][0]["value"], 4)
+        state, _ = a.step(state, {"main": "pass"})
+        state, _ = a.step(state, {"main": "pass"})
+        self.assertFalse(state["units"][0]["mods"])
+
+    def test_save_override(self):
+        x = card(
+            abilities={
+                "test": dict(
+                    time="main", effects=[dict(op="concede", target="other", save="will", dc=100)]
+                )
+            }
+        )
+        y = card(
+            "B",
+            features=["Legendary Resistance"],
+            pools={"resistance": {"max": 1}},
+            saves={"will": 0},
+        )
+        state, _ = a.step(setup(x, y))
+        self.assertIsNone(state["winner"])
+        self.assertEqual(state["units"][1]["left"]["resistance"], 0)
+
+    def test_resume(self):
+        state = setup(card())
+        state, _ = a.step(state)
+        self.assertEqual(a.step(state), a.step(json.loads(json.dumps(state))))
+
+    def test_critical_skip(self):
+        state = setup(card())
+        state["units"][0]["native"]["incapacitated"] = True
+        state, event = a.step(state)
+        self.assertTrue(event["skipped"])
+        self.assertFalse(state["units"][0]["native"]["incapacitated"])
+
+    def test_preparation(self):
+        x = card(
+            abilities={"once": dict(time="main", prepared=True, effects=[dict(op="heal", value=1)])}
+        )
+        state, _ = a.step(setup(x))
+        self.assertEqual(state["units"][0]["spent"], ["once"])
+        state, _ = a.step(state, {"main": "pass"})
+        with self.assertRaises(ValueError):
+            a.step(state, {"main": "once"})
+
+    def test_native_check(self):
+        x = card(
+            abilities={
+                "test": dict(time="main", effects=[dict(op="native_check", skill=18, effects=[])])
+            }
+        )
+        _, event = a.step(setup(x))
+        self.assertEqual(event["events"][1]["system"], "GURPS")
+
+    def test_score_stops_sequence(self):
+        x = card(
+            abilities={
+                "test": dict(
+                    time="main",
+                    effects=[dict(op="profile", accuracy=100, dice="1d6", offsets=[0] * 10)],
+                )
+            }
+        )
+        state = setup(x, card("B", defense=0))
+        state["goal"] = 1
+        state, event = a.step(state)
+        self.assertEqual(state["winner"], 0)
+        self.assertEqual(state["score"], [1, 0])
+
+
+class CrossEdition(unittest.TestCase):
+    def test_approved_foreign_overlay(self):
+        base = card()["sources"][0]
+        for system in set(s.SYSTEMS) - {"35", "hybrid"}:
+            raw = dict(name="A", system=system, hp=12, features=["gift"])
+            patch = {k: v for k, v in base.items() if k != "system"}
+            patch["library"] = {"gift": dict(time="start", effects=[dict(op="heal", value=1)])}
+            r = a.validate(s.compile_sheet(raw, patch))
+            self.assertTrue(r["ready"], r["errors"])
+            self.assertIn("gift", r["rules"])
+            self.assertEqual(r["card"]["hp"], 40)
+            self.assertEqual(r["sources"][0]["hp"], 12)
+
+    def test_class_math(self):
+        r = s.compile_sheet(dict(system="35", classes=dict(monk=11, rogue=7, warlock=2)))
+        self.assertEqual(r["card"]["bab"], 17)
+        self.assertEqual(r["derived"]["base_saves"], dict(fort=10, ref=11, will=10))
+
+    def test_compiled_edit_rejected(self):
+        r = cli.compile_files([EX / "arik.json"])
+        r["card"]["hp"] = 999
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "edit.json"
+            cli.dump(r, path)
+            with self.assertRaises(ValueError):
+                cli.load(path)
+
+    def test_native_hp_stays_separate(self):
+        r = s.compile_sheet([dict(system="35", hp=200), dict(system="gurps4", hp=19)])
+        self.assertEqual((r["card"]["hp"], r["card"]["native_hp"]), (200, 19))
+
+    def test_conditional_save_and_resistance(self):
+        effect = dict(op="energy", kind="lightning", target="other", value=10)
+        x = card(abilities={"spell": dict(time="main", effects=[effect])})
+        state, _ = a.step(setup(x, card("B", resistance={"lightning": "immune"})))
+        self.assertEqual(state["units"][1]["native"]["hp"], 40)
+
+    def test_missing_opponent_fields(self):
+        effect = dict(op="concede", target="other", save="will", dc=14)
+        x = card(abilities={"test": dict(time="main", effects=[effect])})
+        with self.assertRaises(ValueError):
+            cli.check_pair([x, card("B")], True)
+
+    def test_cooldown(self):
+        x = card(
+            abilities={"once": dict(time="main", cooldown=1, effects=[dict(op="heal", value=1)])}
+        )
+        state, _ = a.step(setup(x))
+        state, _ = a.step(state, {"main": "pass"})
+        with self.assertRaises(ValueError):
+            a.step(state, {"main": "once"})
+        for _ in range(2):
+            state, _ = a.step(state, {"main": "pass"})
+        a.step(state, {"main": "once"})
+
+    def test_recovery_uses_action(self):
+        x = card(
+            abilities={
+                "ready": "Recover",
+                "limited": dict(time="main", prepared=True, effects=[dict(op="heal", value=1)]),
+                "ordinary": dict(time="main", effects=[dict(op="heal", value=1)]),
+            }
+        )
+        state, _ = a.step(setup(x))
+        state, _ = a.step(state, {"main": "pass"})
+        with self.assertRaises(ValueError):
+            a.step(state, {"main": "pass"})
+        state, ev = a.step(state)
+        self.assertEqual(state["units"][0]["spent"], [])
+        self.assertIn("ordinary", [e.get("ability") for e in ev["events"]])
+
+
+class Recipes(unittest.TestCase):
+    def test_reusable_dc(self):
+        base = EX / "foreign"
+        r = cli.compile_files([base / "source.json"], base / "overlay.json", base / "layout.json")
+        self.assertTrue(r["ready"], r["errors"])
+        self.assertEqual(r["rules"]["Beacon"]["effects"][0]["dc"], 16)
+        self.assertEqual(r["card"]["bab"], 4)
+        self.assertEqual(r["suggestions"]["class_level_dc"], 16)
+        other = copy.deepcopy(r["sources"])
+        other[0]["class_level"] = 10
+        updated = a.validate(s.compile_sheet(other, r["overlay"]))
+        self.assertEqual(updated["rules"]["Beacon"]["effects"][0]["dc"], 18)
+
+    def test_no_code(self):
+        with self.assertRaises(ValueError):
+            editions.apply_recipe({"$exec": "bad"}, [])
+        with self.assertRaises(ValueError):
+            editions.apply_recipe({"$calc": ["floor_divide", 2, 0]}, [])
+        with self.assertRaises(ValueError):
+            editions.apply_recipe({"$field": [-1, "name"]}, [{}])
+
+    def test_mixed_text(self):
+        x = s.text_fields(
+            "Name: Vale\nSTR 12 DEX 14 CON 10 INT 13 WIS 12 CHA 8\nHP 31\nUnknown gift"
+        )
+        self.assertEqual(x["attributes"]["dex"], 14)
+        self.assertIn("Unknown gift", x["unparsed"])
+
+    def test_ability_cost_before_immunity(self):
+        x = card(
+            pools={"mana": {"max": 3}},
+            abilities={
+                "gift": dict(
+                    time="main",
+                    cost={"mana": 2},
+                    effects=[
+                        dict(op="energy", value="1d6", target="other", kind="cold", sr=True, cl=1)
+                    ],
+                )
+            },
+        )
+        state, _ = a.step(setup(x, card("B", sr=100)))
+        self.assertEqual(state["units"][0]["left"]["mana"], 1)
+        self.assertEqual(state["units"][1]["native"]["hp"], 40)
