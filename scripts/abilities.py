@@ -141,6 +141,9 @@ BUILTINS = {
     ),
 }
 KEYS = {
+    "needs_status",
+    "blocked_status",
+    "opening",
     "max_current_hp",
     "time",
     "effects",
@@ -172,7 +175,7 @@ OPS = {
     "cancel",
     "remove",
 }
-COMMON = {"op", "target", "save", "dc", "half", "sr", "cl"}
+COMMON = {"contexts", "op", "target", "save", "dc", "half", "sr", "cl"}
 EXTRA = {
     "energy": {"value", "kind", "bypass"},
     "native_check": {"skill", "modifier", "effects"},
@@ -187,6 +190,8 @@ EXTRA = {
         "critical",
         "multiplier",
         "offsets",
+        "declare",
+        "paid_slot",
         "extra_slots",
         "deceptive",
         "check_bonus",
@@ -223,6 +228,13 @@ def validate_effect(e, pools, depth=0):
     unknown = set(e) - COMMON - EXTRA.get(op, set())
     require(not unknown, "unknown effect fields " + str(unknown))
     require(e.get("target", "self") in ("self", "other"), "invalid target")
+    if "contexts" in e:
+        require(
+            "save" in e
+            and isinstance(e["contexts"], list)
+            and all(isinstance(x, str) for x in e["contexts"]),
+            "contexts require a save and tag list",
+        )
     if "save" in e:
         require(e["save"] in ("fort", "ref", "will"), "invalid save")
         integer(e["dc"])
@@ -285,6 +297,36 @@ def validate_effect(e, pools, depth=0):
         integer(e.get("scale", 1), 1, 10)
         require(e.get("deceptive", 0) <= 0 and e.get("deceptive", 0) % 4 == 0, "invalid exchange")
         offsets = e.get("offsets", [0])
+        if "declare" in e:
+            d = e["declare"]
+            require(
+                set(d) == {"name", "cost", "save", "dc", "effects"}
+                and isinstance(d["name"], str)
+                and d["name"],
+                "invalid declaration",
+            )
+            require(
+                d["save"] in ("fort", "ref", "will") and d["cost"] and d["effects"],
+                "invalid declaration save or costs",
+            )
+            integer(d["dc"])
+            for key, n in d["cost"].items():
+                require(key in pools, "missing declaration pool " + key)
+                integer(n, 1, pools[key]["max"])
+            for sub in d["effects"]:
+                require(
+                    sub.get("op") == "mod"
+                    and sub.get("target") == "other"
+                    and "save" not in sub
+                    and not sub.get("sr"),
+                    "declaration effects share one save",
+                )
+                validate_effect(sub, pools, depth + 1)
+        if "paid_slot" in e:
+            require(
+                offsets == "iterative" and e["paid_slot"] in pools,
+                "paid slot requires iterative and pool",
+            )
         integer(e.get("extra_slots", 0), 0, 16)
         require(
             not e.get("extra_slots") or offsets == "iterative",
@@ -373,6 +415,28 @@ def validate(report):
             spec = bind(spec, {**c.get("parameters", {}), **raw.get("params", {})})
             require(not set(spec) - KEYS, "unknown ability field " + str(set(spec) - KEYS))
             require(spec["time"] in TIMES, "invalid window")
+            for key in ("needs_status", "blocked_status"):
+                if key in spec:
+                    require(isinstance(spec[key], str) and spec[key], "invalid status")
+            if "opening" in spec:
+                o = spec["opening"]
+                require(
+                    spec["time"] == "main"
+                    and len(spec["effects"]) == 1
+                    and spec["effects"][0].get("op") == "profile"
+                    and spec["effects"][0].get("offsets") == "iterative"
+                    and not spec.get("prepared"),
+                    "opening replaces an ordinary iterative slot",
+                )
+                require(
+                    set(o) == {"status", "dc", "notice", "contest", "after_rounds"}
+                    and isinstance(o["status"], str)
+                    and o["status"],
+                    "invalid opening",
+                )
+                for k in ("dc", "notice", "contest"):
+                    integer(o[k])
+                integer(o["after_rounds"], 0)
             require(
                 spec.get("when", "always")
                 in ("always", "injured", "critical_hp", "spent", "would_hit", "first_turn"),
@@ -418,6 +482,22 @@ def validate(report):
             rules[name] = spec
         except (ValueError, KeyError, TypeError, AttributeError) as exc:
             errors.append(f"{name}: {exc}")
+    for status, defn in c.get("contests", {}).items():
+        try:
+            require(
+                set(defn) in ({"attention", "defense"}, {"attention", "defense", "reroll_pool"}),
+                "invalid contest fields",
+            )
+            integer(defn["attention"])
+            integer(defn["defense"])
+            if "reroll_pool" in defn:
+                require(defn["reroll_pool"] in pools, "missing reroll pool")
+        except (ValueError, TypeError, KeyError) as exc:
+            errors.append(f"{status}: {exc}")
+    for tag, values in c.get("save_context", {}).items():
+        require(set(values) <= {"fort", "ref", "will"}, "invalid contextual save")
+        for value in values.values():
+            integer(value)
     policy = c.get("policy", list(rules))
     if not isinstance(policy, list) or len(policy) != len(set(policy)) or set(policy) != set(rules):
         errors.append("policy must order every enabled ability exactly once")
@@ -521,6 +601,8 @@ def unit(report):
         swift_debt=False,
         reactions=c.get("reactions", 1),
         parries=0,
+        statuses=[],
+        observed=[],
         conceded=False,
         turns=0,
     )
@@ -611,6 +693,23 @@ class Turn:
         w = a["time"]
         if self.disabled(i) or self.done():
             return False
+        statuses = u.get("statuses", [])
+        if ("needs_status" in a and a["needs_status"] not in statuses) or a.get(
+            "blocked_status"
+        ) in statuses:
+            return False
+        if "opening" in a:
+            o = a["opening"]
+            status = o["status"]
+            j = 1 - i
+            if (
+                self.s["index"] // 2 < o["after_rounds"]
+                or name in u.get("observed", [])
+                or status not in self.c[j].get("contests", {})
+                or status in self.u[j].get("statuses", [])
+                or self.disabled(j)
+            ):
+                return False
         if any(e.get("requires_limb") in self.d[i].crippled for e in a["effects"]):
             return False
         if name in u["spent"] or u["cool"].get(name, 0) > u["turns"]:
@@ -678,6 +777,35 @@ class Turn:
         name = choices[0]
         a = self.rules[i][name]
         u = self.u[i]
+        if "opening" in a:
+            o = a["opening"]
+            status = o["status"]
+            j = 1 - i
+            target = self.c[j]["contests"][status]
+            u.setdefault("observed", []).append(name)
+            notice = self.die(20) + o["notice"]
+            seen = notice >= o["dc"]
+            event = dict(actor=i, opening=status, notice=notice, recognized=seen)
+            self.events.append(event)
+            if seen:
+                read = self.die(20) + o["notice"]
+                attention = self.die(20) + target["attention"]
+                event.update(read=read, attention=attention)
+                seen = read > attention
+            event["slot_spent"] = seen
+            if not seen:
+                return self.fire(i, w)
+            score = self.die(20) + o["contest"] + self.mod(i, "accuracy")
+            defense = self.die(20) + target["defense"]
+            event.update(score=score, defense=defense)
+            pool = target.get("reroll_pool")
+            if score > defense and pool and self.u[j]["left"][pool]:
+                self.u[j]["left"][pool] -= 1
+                defense = self.die(20) + target["defense"]
+                event.update(replacement=defense, pool=pool)
+            event["changed"] = score > defense
+            if score > defense:
+                self.u[j].setdefault("statuses", []).append(status)
         if w == "swift":
             self.swift = False
         if w in ("before", "miss", "hurt", "save") and not a.get("free"):
@@ -700,12 +828,16 @@ class Turn:
         for e in a["effects"]:
             if self.done() or self.disabled(i):
                 break
-            self.effect(i, e)
+            self.effect(i, dict(e, _spent_slot=True) if "opening" in a else e)
         self.depth -= 1
         return True
 
-    def save(self, j, k, dc):
+    def save(self, j, k, dc, contexts=()):
         bonus = self.c[j]["saves"][k] + self.mod(j, k)
+
+        bonus += sum(
+            self.c[j].get("save_context", {}).get(tag, {}).get(k, 0) for tag in set(contexts)
+        )
 
         def test():
             x = f.roll_d20()
@@ -732,7 +864,7 @@ class Turn:
             self.events.append(dict(sr=sr, roll=x, cl=e["cl"]))
             if x + e["cl"] < sr:
                 return
-        saved = "save" in e and self.save(j, e["save"], e["dc"])
+        saved = "save" in e and self.save(j, e["save"], e["dc"], e.get("contexts", ()))
         if saved and not e.get("half"):
             return
         halve = saved
@@ -816,10 +948,32 @@ class Turn:
                 b - self.c[i]["bab"]
                 for b in f.bab_iteratives(self.c[i]["bab"], haste=self.mod(i, "extra") > 0)
             ]
+        if e.get("_spent_slot"):
+            offsets = offsets[1:]
+        paid = e.get("paid_slot")
+        if paid and self.u[i]["left"][paid] > 0:
+            self.u[i]["left"][paid] -= 1
+            offsets = [0] + offsets
+            self.events.append(dict(actor=i, paid_slot=paid))
         applied = False
         for delta in offsets:
             if self.done() or self.disabled(i):
                 break
+            declaration = e.get("declare")
+            declared = None
+            if declaration and all(
+                self.u[i]["left"][key] >= n for key, n in declaration["cost"].items()
+            ):
+                for key, n in declaration["cost"].items():
+                    self.u[i]["left"][key] -= n
+                declared = dict(
+                    actor=i,
+                    ability=declaration["name"],
+                    time="declare",
+                    cost=declaration["cost"],
+                    result="no trigger",
+                )
+                self.events.append(declared)
             old = self.window
             base = c["touch"] if e.get("touch") else t.ac
             ac = base + self.mod(j, "ac")
@@ -876,6 +1030,12 @@ class Turn:
                 self.s["score"][i] += 1
                 if self.done():
                     break
+                if declared is not None:
+                    saved = self.save(j, declaration["save"], declaration["dc"])
+                    declared["result"] = "saved" if saved else "applied"
+                    if not saved:
+                        for sub in declaration["effects"]:
+                            self.effect(i, sub)
                 if not applied or not e.get("once"):
                     for sub in e.get("on_hit", []):
                         if not self.done():
