@@ -50,3 +50,31 @@ class Live(unittest.TestCase):
         with self.assertRaises(ValueError):
             r.step(s, dict(hold, main="pulse"))
         self.assertNotIn("timeline", s)
+
+    def test_out_of_range(self):
+        s = fixture()
+        s["actors"][2]["standard"] = ["pulse"]
+        s, _ = r.step(s, hold)
+        s, log = r.step(s, dict(move=[0, 0, 15], main="pulse"))
+        self.assertIn("primary", s["held"])
+        self.assertEqual(s["units"][0]["left"]["daily"], 2)
+
+    def test_shared_pool_spent_before_trigger(self):
+        s = fixture()
+        s["order"] = [0, 1, 2]
+        s["index"] = 0
+        s["units"][0]["left"]["daily"] = 1
+        s, _ = r.step(s, hold)
+        s, _ = r.step(s, dict(main="pulse"))
+        s, log = r.step(s, dict(main="pulse"))
+        self.assertFalse(any("interrupt" in e for e in log["events"]))
+        self.assertEqual(s["units"][0]["left"]["daily"], 0)
+
+    def test_same_round_trigger(self):
+        s = fixture()
+        s.update(order=[0, 1, 2], index=0)
+        s, _ = r.step(s, hold)
+        s, _ = r.step(s, dict(main="pass"))
+        s, _ = r.step(s, dict(main="pulse"))
+        self.assertEqual(s["timeline"]["round"], 2)
+        self.assertEqual(s["timeline"]["pending"], ["aspect", "primary", "visitor"])
