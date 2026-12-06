@@ -141,6 +141,20 @@ def text_fields(text):
                 for k, v in pairs:
                     record("attributes." + k.lower(), int(v))
                 continue
+        inventory = re.fullmatch(
+            r"(?:feats|class features|features|advantages|maneuvers|manoeuvres)\s*[:|]\s*(.+)",
+            line,
+            re.I,
+        )
+        if inventory and re.search(r"[A-Za-z]", inventory[1]):
+            text = inventory[1].strip()
+            labels = decode(text) if text.startswith("[") else re.split(r"[,;](?![^()]*\))", text)
+            if not isinstance(labels, list) or not all(
+                isinstance(x, str) and x.strip() for x in labels
+            ):
+                raise ValueError("invalid feature list")
+            out.setdefault("features", []).extend(x.strip() for x in labels)
+            continue
         cells = [x.strip().lower() for x in line.split("|")]
         if len(cells) > 1 and cells[-1] in ("cp", "points", "cost", "cost (cp)"):
             costs = True

@@ -13,10 +13,25 @@ else:
     import sheets
 
 
-def compile_files(paths, overlay=None, layout=None):
+def compile_files(paths, overlay=None, layout=None, catalogs=()):
     pairs = [sheets.read(p) for p in paths]
     patch, stamp = sheets.read(overlay) if overlay else ({}, None)
     sources = [x for x, _ in pairs]
+    stamps = []
+    for path in catalogs:
+        data, meta = sheets.read(path)
+        if set(data) != {"library"} or not isinstance(data["library"], dict):
+            raise ValueError("catalog requires a library object")
+        library = patch.setdefault("library", {})
+        for name, rule in data["library"].items():
+            if (
+                name in library
+                or name in engine.BUILTINS
+                or any(name in x.get("library", {}) for x in sources)
+            ):
+                raise ValueError("duplicate catalog entry " + name)
+            library[name] = rule
+        stamps.append(meta)
     if layout:
         mapping, meta = sheets.read(layout)
         sources = [sheets.edition_import.map_export(sources[0], mapping)] + sources[1:]
@@ -26,6 +41,7 @@ def compile_files(paths, overlay=None, layout=None):
         result["layout_input"] = meta
         result["original_export"] = pairs[0][0]
     result["inputs"] = [meta for _, meta in pairs]
+    result["catalog_inputs"] = stamps
     result["overlay"] = patch
     result["overlay_input"] = stamp
     return result
@@ -90,6 +106,22 @@ def render(r):
             continue
         rule = r["rules"][key]
         limits = []
+        if "max_current_hp" in rule:
+            limits.append("HP ≤ " + str(rule["max_current_hp"]))
+        if rule["time"] == "initial":
+            limits.extend(
+                e["stat"]
+                + " "
+                + format(e["value"], "+d")
+                + " ("
+                + (
+                    "encounter"
+                    if e["until"] == "encounter"
+                    else str(e.get("turns", 1)) + " own turns"
+                )
+                + ")"
+                for e in rule["effects"]
+            )
         if rule.get("prepared"):
             limits.append("prepared")
         if rule.get("cooldown"):
@@ -203,6 +235,7 @@ def main():
     c.add_argument("sheets", nargs="+")
     c.add_argument("--overlay")
     c.add_argument("--layout")
+    c.add_argument("--catalog", action="append", default=[])
     c.add_argument("-o", required=True)
     sub.add_parser("catalog")
     native = sub.add_parser("native-check")
@@ -261,13 +294,13 @@ def main():
         )
         return
     if args.cmd == "compile":
-        r = compile_files(args.sheets, args.overlay, args.layout)
+        r = compile_files(args.sheets, args.overlay, args.layout, args.catalog)
         dest = Path(args.o)
         if dest.suffix.lower() != ".json":
             raise ValueError("choose a .json destination")
         if any(
             Path(x).resolve() in (dest.resolve(), dest.with_suffix(".md").resolve())
-            for x in args.sheets + [args.overlay, args.layout]
+            for x in args.sheets + [args.overlay, args.layout] + args.catalog
             if x
         ):
             raise ValueError("output would overwrite source")

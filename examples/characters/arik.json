@@ -1,21 +1,161 @@
 {
- "system":"35","name":"Arik","status":"level 20 surface regression fixture",
- "source":"Notion 2fbe821484b081a79c20db298627cd04 and mastery ruling 42ee821484b081bab0b3d0dddeb16aff",
- "scope":"Restricted tabletop exhibition. Selected abilities only. Numeric profiles are test inputs.",
- "reviewed":true,"cp":921,"classes":{"monk":11,"rogue":7,"warlock":2},"mastery":"exceptional",
- "attributes":{"str":18,"dex":24,"con":16,"int":20,"wis":18,"cha":20},
- "hp":232,"ac":33,"touch":32,"dr":6,"sr":31,"initiative":11,
- "saves":{"fort":14,"ref":19,"will":15},"parry_skill":21,"repeat":4,"dodge":10,"reactions":4,
- "pools":{"ki":{"max":1,"reset":"turn"},"healing":{"max":1},"image":{"max":1},"resistance":{"max":4},"return":{"max":1,"reset":"round"},"sovereign":{"max":4,"reset":"round"}},
- "abilities":{
-  "Patient Defense":"Patient Defense",
-  "Wholeness of Body":{"template":"Wholeness of Body","params":{"healing":22},"when":"critical_hp"},
-  "Afterimage":"Afterimage",
-  "Legendary Resistance":{"template":"Legendary Resistance","free":true},
-  "Retaliate":{"time":"hurt","cost":{"return":1},"effects":[{"op":"profile","accuracy":31,"dice":"1d10","bonus":7,"critical":19}]},
-  "Ordinary":{"time":"main","effects":[{"op":"profile","accuracy":31,"dice":"1d10","bonus":7,"critical":19,"offsets":"iterative","requires_limb":"Arm/Weapon Hand"}]},
-  "Sovereign slot":{"time":"end","cost":{"sovereign":1},"effects":[{"op":"profile","accuracy":31,"dice":"1d10","bonus":7,"critical":19}]}
- },
- "omitted":["Other equipment and forms","Pact and Dream options","Luck","Movement and control","Additional damage riders","Alternative reaction windows","Social concealment and disarm"],
- "notes":["One renewable ki token represents the Node for the selected swift only.","Dodge 10 is a trial assumption. The end slot is a timing proxy. No haste in this fixture."]
+  "system": "35",
+  "name": "Arik",
+  "status": "level 20 surface regression fixture",
+  "source": "Notion 2fbe821484b081a79c20db298627cd04 and mastery ruling 42ee821484b081bab0b3d0dddeb16aff",
+  "scope": "Expanded exhibition, selected abilities. No movement, disarm or full magic. DM testing only.",
+  "reviewed": true,
+  "cp": 921,
+  "classes": {
+    "monk": 11,
+    "rogue": 7,
+    "warlock": 2
+  },
+  "mastery": "exceptional",
+  "attributes": {
+    "str": 18,
+    "dex": 24,
+    "con": 16,
+    "int": 20,
+    "wis": 18,
+    "cha": 20
+  },
+  "hp": 232,
+  "ac": 33,
+  "touch": 32,
+  "dr": 6,
+  "sr": 31,
+  "initiative": 11,
+  "saves": {
+    "fort": 14,
+    "ref": 19,
+    "will": 15
+  },
+  "parry_skill": 21,
+  "repeat": 4,
+  "dodge": 10,
+  "reactions": 4,
+  "pools": {
+    "ki": {
+      "max": 1,
+      "reset": "turn"
+    },
+    "healing": {
+      "max": 1
+    },
+    "image": {
+      "max": 1
+    },
+    "resistance": {
+      "max": 4
+    },
+    "return": {
+      "max": 1,
+      "reset": "round"
+    },
+    "sovereign": {
+      "max": 4,
+      "reset": "round"
+    }
+  },
+  "abilities": {
+    "Patient Defense": "Patient Defense",
+    "Wholeness of Body": {
+      "template": "Wholeness of Body",
+      "params": {
+        "healing": 22
+      },
+      "when": "critical_hp",
+      "max_current_hp": 22
+    },
+    "Afterimage": "Afterimage",
+    "Legendary Resistance": {
+      "template": "Legendary Resistance",
+      "free": true
+    },
+    "Retaliate": {
+      "time": "hurt",
+      "cost": {
+        "return": 1
+      },
+      "effects": [
+        {
+          "op": "profile",
+          "accuracy": 31,
+          "dice": "1d10",
+          "bonus": 7,
+          "critical": 19
+        }
+      ]
+    },
+    "Ordinary": {
+      "time": "main",
+      "effects": [
+        {
+          "op": "profile",
+          "accuracy": 31,
+          "dice": "1d10",
+          "bonus": 7,
+          "critical": 19,
+          "offsets": "iterative",
+          "requires_limb": "Arm/Weapon Hand"
+        }
+      ]
+    },
+    "Sovereign slot": {
+      "time": "opponent_end",
+      "cost": {
+        "sovereign": 1
+      },
+      "effects": [
+        {
+          "op": "profile",
+          "accuracy": 31,
+          "dice": "1d10",
+          "bonus": 7,
+          "critical": 19
+        }
+      ]
+    },
+    "Speed": {
+      "template": "Haste (active)",
+      "params": {
+        "haste_turns": 60
+      }
+    },
+    "Improved Evasion": "Improved Evasion",
+    "Greater Flurry": {
+      "template": "Greater Flurry",
+      "params": {
+        "flurry_accuracy": 30,
+        "flurry_dice": "1d10",
+        "flurry_bonus": 7,
+        "flurry_critical": 20
+      }
+    }
+  },
+  "omitted": [
+    "Other equipment and forms",
+    "Pact and Dream options",
+    "Luck",
+    "Movement and control",
+    "Additional damage riders",
+    "Alternative reaction windows",
+    "Social concealment and disarm"
+  ],
+  "notes": [
+    "Assume sustained Haste for the 60-turn cap. Flurry profile +30, 1d10+7 is provisional. Dodge 10 and one renewable defensive ki token are test assumptions. No paid routine extension."
+  ],
+  "policy": [
+    "Patient Defense",
+    "Wholeness of Body",
+    "Afterimage",
+    "Legendary Resistance",
+    "Retaliate",
+    "Sovereign slot",
+    "Speed",
+    "Improved Evasion",
+    "Greater Flurry",
+    "Ordinary"
+  ]
 }
