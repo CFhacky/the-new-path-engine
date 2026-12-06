@@ -131,12 +131,8 @@ def render(r):
         .get("native_skill_totals", r["inverse_ranges"].get("d20_skill_totals", {}))
         .items()
     ):
-        lines.append(f"|{v}|{k} {
-                c.get(
-                    'native_skills',
-                    c.get(
-                        'skills',
-                        {}))[k]}|inverse band only|")
+        total = c.get("native_skills", c.get("skills", {}))[k]
+        lines.append(f"|{v}|{k} {total}|inverse band only|")
     lines += [""]
     for title, data in [
         ("Blocking items", r["errors"]),
