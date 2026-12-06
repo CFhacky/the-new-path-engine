@@ -26,10 +26,18 @@ Set reach in feet and supply ranges by ability name for other distance-limited e
 
 Use `observation(state, actor_id)` for a copy of currently perceived positions. Set each actor’s `perceived` list independently. An empty list hides everyone else. Omission preserves open play. Update lists in the referee checkpoint when awareness changes. Hidden enemies still count for victory. The filter gates opponent selection and paired ability eligibility, including reactions. It does not model blind targeting, independent self actions without an opponent, memory or surprise modifiers. Keep raw state and logs private.
 
-Terrain, collision, automatic sight, readied interruption and autonomous pursuit remain outstanding. The runner selects one opponent per turn. Shared health does not automatically share injuries, healing triggers, fatigue or every item. Choose linked pools explicitly. The next acceptance test is the complete Retsu round nine from before initiative actions, including information available to each body and the timing of the change from Ready.
+Terrain, collision, automatic sight and autonomous pursuit remain outstanding. The runner selects one opponent per turn. Shared health does not automatically share injuries, healing triggers, fatigue or every item. Choose linked pools explicitly. See [historical replay results](REPLAYS.md) for the scripted round-nine test.
 
 ## Ready timing in the independent rehearsal
 
 The [GM record](https://github.com/CFhacky/campaign-development-vault/blob/2ec811b93ca8c3af5192a79327a40a1deee9aa43/projects/in-progress/arik-stride-interdictor/ARIK_RETSU_AGENT_REHEARSAL_GM_RECORD.md) distinguishes knowing the Aspect exists from locating it. Omit the Aspect from Retsu’s perceived positions while she lacks a fix. The archive leaves active searching untested.
 
-Use scripts/initiative.py separately to audit turn order. Call begin once per ordinary turn, finish with an optional paid trigger, and interrupt immediately before a matching event. The referee must check perception and resolve the action. Only ordinary turns advance healing and refresh clocks. The timing test starts in round six with Retsu, Aspect, primary. Primary readies, interrupts Retsu in seven, and has no later ordinary turn in seven. Round eight begins primary, Retsu, Aspect. The final round-nine volley occurs on an ordinary Aspect turn. The roster still uses fixed initiative internally. Connecting suspended actions and their resource costs remains open.
+The roster now calls the initiative scheduler during live resolution. Include a declaration like this in the ordinary turn plan.
+
+    {"ready":{"against":"Retsu","when":"Cast","action":"Narrow","within":5}}
+
+Use exact actor and ability IDs. List Narrow among the actor’s standard actions. Ready takes the main slot. The optional distance is in feet. A visible ally can also trigger a declared action. The response is directed at the triggering actor. At trigger time the runner checks perception, distance, availability and ordinary ability costs. An unavailable response stays held until another opportunity or expiry at the next ordinary turn. A successful interrupt runs before the named main or swift action pays its costs. The original action resumes if still legal. If cancelled, its unspent cost remains available. Simultaneous responders are considered in initiative order.
+
+The interrupt grants no ordinary turn, healing tick or refresh. It moves the responder immediately before the triggering actor in future order and removes any pending ordinary turn that round. Save the whole state, including timeline and held. Use Turn(state).i and .round when resuming. Index counts processed slots and can no longer identify the current actor by itself.
+
+This implementation covers named ability declarations. Movement across a boundary, arbitrary environmental triggers, interrupt chains, automatic concentration checks and alternate spell expenditure rules still need separate handling. The referee supplies perception changes. A shared HP pool conveys no sensory information.

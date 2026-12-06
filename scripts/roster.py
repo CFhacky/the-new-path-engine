@@ -6,9 +6,9 @@ from dataclasses import asdict
 from pathlib import Path
 
 if __package__:
-    from . import abilities as a, characters as cli
+    from . import abilities as a, characters as cli, initiative as clock
 else:
-    import abilities as a, characters as cli
+    import abilities as a, characters as cli, initiative as clock
 require = a.require
 
 
@@ -151,6 +151,11 @@ class Turn(a.Turn):
             for k, owner in x.get("shared_pools", {}).items():
                 self.u[i]["left"].shared[k] = self.u[self.ids.index(owner)]["left"]
         self.target = None
+        self.timeline = state.get("timeline")
+        self.declaration = None
+        if self.timeline:
+            self.round = self.timeline["round"]
+            self.i = self.ids.index(self.timeline["pending"][0])
 
     def die(self, n):
         if "tape" not in self.s:
@@ -310,6 +315,59 @@ class Turn(a.Turn):
         self.events.append(dict(actor=i, target_id=self.ids[j], distance=self.distance(i)))
         return spent
 
+    def round_start(self):
+        if self.timeline:
+            return self.timeline["pending"] == self.timeline["order"]
+        return super().round_start()
+
+    def fire(self, i, w, chosen=None):
+        if i == self.i and w == "main" and self.declaration:
+            self.s["held"][self.ids[i]] = deepcopy(self.declaration)
+            self.events.append(dict(actor=i, ready=self.declaration))
+            return True
+        return super().fire(i, w, chosen)
+
+    def before_action(self, i, w, name):
+        if not self.timeline or i != self.i or w not in ("main", "swift"):
+            return True
+        original = self.target
+        for key in self.timeline["order"].copy():
+            held = self.s["held"].get(key)
+            if not held or held["against"] != self.ids[i] or held["when"] != name:
+                continue
+            j = self.ids.index(key)
+            if not self.present(j) or self.disabled(j) or not self.sees(j, i):
+                continue
+            if math.dist(self.people[j]["position"], self.people[i]["position"]) > held.get(
+                "within", math.inf
+            ):
+                continue
+            self.bind(i, j)
+            old = self.window, self.lock, self.pending_recovery
+            self.window = {"manual": True}
+            self.lock = self.pending_recovery = False
+            try:
+                action = held["action"]
+                if not self.eligible(j, action):
+                    continue
+                self.events.append(dict(interrupt=clock.interrupt(self.timeline, key, name)))
+                del self.s["held"][key]
+                super().fire(j, "main", action)
+            finally:
+                self.window, self.lock, self.pending_recovery = old
+                self.bind(i, original)
+            if self.done() or not self.present(i) or self.disabled(i) or not self.present(original):
+                self.events.append(dict(cancelled=name, actor=i))
+                return False
+            old_manual = self.window.get("manual", False)
+            self.window["manual"] = True
+            legal = self.eligible(i, name)
+            self.window["manual"] = old_manual
+            if not legal:
+                self.events.append(dict(cancelled=name, actor=i))
+                return False
+        return True
+
     def opposing_windows(self, i):
         if not self.present(i):
             return
@@ -319,11 +377,43 @@ class Turn(a.Turn):
 
     def run(self, plan):
         require(
-            not set(plan) - {"target", "move", "exit", "form", "main", "swift"},
+            not set(plan) - {"target", "move", "exit", "form", "main", "swift", "ready"},
             "unknown declaration",
         )
         i = self.i
         require(self.present(i) or not plan, "absent actor cannot declare actions")
+        if "ready" in plan:
+            r = plan["ready"]
+            require(
+                isinstance(r, dict)
+                and set(r)
+                in ({"against", "when", "action"}, {"against", "when", "action", "within"}),
+                "bad Ready",
+            )
+            require("main" not in plan and not plan.get("exit"), "Ready spends main")
+            require(r["against"] in self.ids, "unknown trigger actor")
+            j = self.ids.index(r["against"])
+            require(j != i and self.present(j) and self.sees(i, j), "unavailable trigger actor")
+            require(
+                self.rules[j].get(r["when"], {}).get("time") in ("main", "swift"), "invalid trigger"
+            )
+            require(
+                r["action"] in self.people[i].get("standard", [])
+                and r["action"] in self.c[i].get("policy", self.rules[i]),
+                "Ready needs standard action",
+            )
+            if "within" in r:
+                a.integer(r["within"], 0)
+            self.declaration = r
+            plan = dict(plan, main="auto")
+            if not self.timeline:
+                self.timeline = clock.start([self.ids[k] for k in self.s["order"]], self.round)
+                self.timeline["pending"] = self.timeline["order"][self.s["index"] % len(self.ids) :]
+                self.s.update(timeline=self.timeline, held={})
+        if self.timeline:
+            key = clock.begin(self.timeline)
+            if self.s["held"].pop(key, None):
+                self.events.append(dict(expired=key))
         for u in self.u:
             u.pop("dream", None)
         for dream in self.u[i].get("dreams", {}).values():
@@ -334,6 +424,14 @@ class Turn(a.Turn):
                     precision=False,
                 )
         log = super().run(plan)
+        if self.timeline:
+            held = self.s["held"].get(self.ids[i])
+            require(
+                not self.declaration or held or log.get("skipped") or self.done(),
+                "Ready requires available main",
+            )
+            clock.finish(self.timeline, held["when"] if held else None)
+            self.s["order"] = [self.ids.index(k) for k in self.timeline["order"]]
         balances = [{k: u["left"][k] for k in u["left"]} for u in self.u]
         for u, d, b in zip(self.u, self.d, balances):
             u.pop("dream", None)
@@ -376,6 +474,8 @@ def run(path, rounds, seed, scoped):
     plans = data.get("plans", {})
     for _ in range(rounds * len(actors)):
         turn = Turn(state)
+        if turn.round > rounds:
+            break
         plan = plans.get(str(turn.round), {}).get(turn.ids[turn.i], {})
         history.append(turn.run(plan))
         if state["winner"] is not None:

@@ -1,5 +1,7 @@
 # Retained encounters used to check the shared engine
 
+See [current replay results](REPLAYS.md) for the later shared resolver checks. The original checks below remain available.
+
 ## Provenance
 
 [Bankai referee](https://github.com/CFhacky/campaign-development-vault/blob/2ec811b93ca8c3af5192a79327a40a1deee9aa43/projects/in-progress/arik-stride-interdictor/ARIK_RETSU_BANKAI_GM_REFERENCE.md) · [Independent Retsu referee](https://github.com/CFhacky/campaign-development-vault/blob/2ec811b93ca8c3af5192a79327a40a1deee9aa43/projects/in-progress/arik-stride-interdictor/ARIK_RETSU_AGENT_REHEARSAL_GM_RECORD.md) · [Dream and Sovereignty adjudications](https://github.com/CFhacky/campaign-development-vault/blob/2ec811b93ca8c3af5192a79327a40a1deee9aa43/projects/in-progress/arik-stride-interdictor/ARIK_ABYSSAL_SOVEREIGNTY_AND_DREAM.md) · [Dragon rulings](https://github.com/CFhacky/campaign-development-vault/blob/2ec811b93ca8c3af5192a79327a40a1deee9aa43/projects/in-progress/arik-force-dragon/mature-adult-trials/RULINGS.md)

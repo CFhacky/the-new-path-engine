@@ -504,9 +504,13 @@ def resolve_strike(attacker: Attacker, defender: Defender, strike: Strike,
             temporary.defense_value = hooks.rating()
             rating_source = temporary
         defense_target = rating_source.effective_defense_target(deceptive_bonus_vs_defense)
+        if getattr(hooks, "halve_defense", False):
+            defense_target = (defense_target + 1) // 2
         defense_total, defense_rolls = roll_3d6()
         defense_rolled = True
         defended = defense_total <= defense_target
+        if getattr(hooks, "defense_limits", False):
+            defended = defense_total <= 4 or (defense_total < 17 and defended)
         entry["defense_note"] = (
             f"{defender.defense_skill} {defense_total} ({'+'.join(map(str, defense_rolls))}) "
             f"vs target {defense_target} -> {'DEFENDED' if defended else 'FAILED'}"
@@ -525,6 +529,9 @@ def resolve_strike(attacker: Attacker, defender: Defender, strike: Strike,
         entry["damage_dealt"] = 0
         return entry
 
+    if hooks and getattr(hooks, "after_defense", None) and hooks.after_defense():
+        return dict(entry, result="negated after defense", damage_dealt=0)
+
     # ---- Damage ----
     dmg_total, dmg_rolls, dmg_mod, die_sides = roll_dice_expr(attacker.weapon.dice)
     dmg_total += attacker.weapon.bonus
@@ -537,6 +544,14 @@ def resolve_strike(attacker: Attacker, defender: Defender, strike: Strike,
     if mighty_blow:
         dmg_total += 2 + len(dmg_rolls)  # "+2 melee damage / +1 per die swing"
 
+    if hasattr(attacker.weapon, "base_damage_multiplier_num"):
+        num = attacker.weapon.base_damage_multiplier_num
+        den = attacker.weapon.base_damage_multiplier_den
+        if min(num, den) < 1:
+            raise ValueError("base damage multiplier must be positive")
+        entry["base_damage_before_multiplier"] = dmg_total
+        entry["base_damage_multiplier"] = [num, den]
+        dmg_total = dmg_total * num // den
     raw_damage_before_dr = dmg_total
 
     # ---- DR (before multipliers; ignores_armor riders skip this) ----
@@ -583,7 +598,7 @@ def resolve_strike(attacker: Attacker, defender: Defender, strike: Strike,
     goes_to_crit_table = confirmed_crit or defender.hp <= 0 or (
         targeted_info and targeted_info.get("forces_crit_table")
     )
-    if goes_to_crit_table and not defender.critical_immune and not (immune_base and not final_damage):
+    if goes_to_crit_table and not getattr(hooks, "defer_injury", False) and not defender.critical_immune and not (immune_base and not final_damage):
         locations = []
         while True:
             loc_raw = roll_die(10)
@@ -617,7 +632,7 @@ def resolve_strike(attacker: Attacker, defender: Defender, strike: Strike,
 
     # ---- Fury (maxed base dice) ----
     widened = TALENT_BLOOD_RITE_FURY in attacker.talents
-    all_maxed = all(r == die_sides for r in dmg_rolls)
+    all_maxed = bool(dmg_rolls) and all(r == die_sides for r in dmg_rolls)
     any_maxed = any(r == die_sides for r in dmg_rolls)
     fury_triggered = any_maxed if widened else all_maxed
     if fury_triggered and not immune_base and (not hooks or hooks.fury):

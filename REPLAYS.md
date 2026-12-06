@@ -1,0 +1,34 @@
+# Arik encounter regression report
+
+These are isolated historical rehearsals. Keep each dated sheet, adjudication and resource balance separate from campaign play and the pit trials.
+
+| Encounter | Coverage | Outcome |
+|---|---|---|
+| Independent Retsu | Inherited opening, rounds 3–9 on the live scheduler. All 230 faces, 34 strikes, seven checks or saves and one other roll matched. | Arik and Aspect share 270 HP. Retsu reaches −2. Bankai ends. Her subsequent fate is unresolved. |
+| Corrected Bankai | Inherited opening through round 36. Continuous HP reconstruction, 300 strikes, 12 checks or saves and five other rolls. All 1,005 faces matched, including 20 in the recovered receipt. | Arik 157/270. Retsu −23/295. |
+| F002 | Five rounds, 371 dice, 18 shared strikes. Complete serialized result matches. | Arik 168/196 at combat end and 183 after recovery. Adult force dragon −16/877. |
+| Intervention 003 | Thirteen rounds, 382 dice, 289 events, 18 shared strikes. Complete serialized result matches. | Arauthator arrives in seven and escapes at 313 HP. Adult force dragon −12. Arik 196/196. |
+
+## What the replay establishes
+
+In the independent rehearsal, the Aspect’s round-three receipt and Arik’s round-seven interrupt use live Ready. Retsu heals to 216 before casting. She parries Narrow and finishes her cast. Arik has no second ordinary turn in seven. He acts first in eight. Retsu returns to 295 after healing. In nine Arik’s third strike deals 94 plus 10 Fury. He withholds the fourth. Bankai restores 20, bringing her to 211. The Aspect’s ordinary volley takes her to 149, 51 and −2. The script preserves the recorded decision to allow Retsu to continue after the neck injury. Current critical suppression rules could change a fresh fight.
+
+The scenario supplies declared statistics, decisions and scripted bundles. It groups post-turn Sovereign strikes with preceding actions, uses explicit healing and treats the handoff as a timing event. The neutral carrier cards dispatch historical bundles through the scenario override. They are unsuitable for fresh simulations. No automatic search, inventory transfer, spell planning or independent judgment is inferred. Retsu knows another body exists but lacks a location. Active searching remains unexplored.
+
+The separate Bankai reconstruction inserts the recovered round-31 receipt in logical order. It checks incoming HP at each strike, applies recalculated damage, Fury, Overflow and scheduled healing, and compares reported HP checkpoints. Its positions, available abilities, timing and automatic rulings remain inherited. Neither journal rerolls the inherited opening. Across both journals 131 automatic declarations remain supplied. The journal verifier compares attack and confirmation outcomes, defense success, damage, Fury, reported strike HP and location/severity dice where present. It does not reproduce every descriptive field.
+
+Both dragon runs substitute New Path strike resolution inside the original scenario controllers. Their source manifests, dice and full result comparisons remain enabled. Historical defense bounds, reduced Dodge and deferred injury belong to that adapter. The frozen scenarios still control flight paths, terrain, spells, knowledge, policy, injury timing and victory. A standalone generic roster cannot yet reproduce either dragon scenario unaided.
+
+## Reproduce
+
+Use a trusted campaign-development-vault checkout at 5ecbbed07391500404e23cf183e9ea1e8152489f for dragons. These commands execute that checkout’s Python. Obtain the two journals from [the retrospective project](https://github.com/CFhacky/campaign-development-vault/tree/2ec811b93ca8c3af5192a79327a40a1deee9aa43/projects/in-progress/arik-stride-interdictor). Preserve original bytes. Run each command from the engine root using Python 3.12. Substitute local paths.
+
+    python -m unittest discover -s tests
+    python scripts/replay_journal.py reviews/AGENT_REHEARSAL_RAW_2026-09-08.jsonl
+    python examples/roster/rehearsal.py reviews/AGENT_REHEARSAL_RAW_2026-09-08.jsonl
+    python scripts/replay_journal.py ARIK_RETSU_BANKAI_JOURNAL_2026-09-07.jsonl.gz.b64
+    python examples/roster/bankai.py ARIK_RETSU_BANKAI_JOURNAL_2026-09-07.jsonl.gz.b64
+    python scripts/replay_dragon.py ../historical-vault/projects/in-progress/arik-force-dragon
+    python scripts/replay_dragon.py ../historical-vault/projects/in-progress/arik-force-dragon/intervention
+
+The external journals and frozen checkout are separate dependencies. Unit tests run without them. The next portability work is to move scenario state and automatic rulings into reusable abilities, beginning with spell interruption, movement triggers and independent sensing.
