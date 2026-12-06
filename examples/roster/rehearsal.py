@@ -165,6 +165,22 @@ def run(path):
         if "ready" not in plan:
             plan.setdefault("main", "pass")
         history.append(t.run(plan))
+    check(
+        [x["id"] for x in history if x["round"] == 7] == ["Retsu", "Aspect"], "extra ordinary turn"
+    )
+    check(
+        [x["id"] for x in history if x["round"] == 8] == ["Arik", "Retsu", "Aspect"], "initiative"
+    )
+    check(
+        [
+            (x["round"], e["interrupt"]["actor"])
+            for x in history
+            for e in x["events"]
+            if "interrupt" in e
+        ]
+        == [(3, "Aspect"), (7, "Arik")],
+        "Ready timing",
+    )
     check(state["played"] == [x["event_id"] for x in rows], "event order")
     hp = [u["native"]["hp"] for u in state["units"]]
     check(hp == [270, -2, 270] and state["cursor"] == 230, "endpoint")
