@@ -30,6 +30,7 @@ TIMES = {
     "save",
 }
 MODS = {
+    "dodge",
     "sovereignty",
     "silence_reactions",
     "evasion",
@@ -223,6 +224,7 @@ EXTRA = {
     "restore": {"pool", "value"},
     "profile": {
         "contact",
+        "flurry_slots",
         "best_pair",
         "precision",
         "bypass_electric",
@@ -1333,7 +1335,7 @@ class Turn:
             self.events.append(dict(actor=i, paid_slot=paid))
         applied = False
         original_form = self.u[i].get("form")
-        for delta in offsets:
+        for slot, delta in enumerate(offsets):
             if original_form != self.u[i].get("form"):
                 break
             if self.form(i).get("unbalanced"):
@@ -1393,16 +1395,20 @@ class Turn:
                 temp.ac = self.window["ac"]
                 return x
 
+            method = None
+
             def rating():
+                nonlocal method
                 form = self.form(j)
                 best = form.get("defense", t.defense_value) - u["parries"] * form.get(
                     "repeat", c.get("repeat", 0)
                 )
-                floor = form.get("dodge", c.get("dodge", 0))
+                floor = form.get("dodge", c.get("dodge", 0)) + self.mod(j, "dodge")
                 if e.get("ranged") or (form.get("unbalanced") and u.get("committed")):
                     best = floor
                 if not e.get("ranged") and form.get("spare_defense"):
                     best = max(best, form["spare_defense"] - u["parries"] * c.get("repeat", 0))
+                method = "Parry" if best > floor else "Dodge"
                 if best > floor:
                     u["parries"] += 1
                 return (
@@ -1515,6 +1521,11 @@ class Turn:
                 f.STANCES["Guarded"],
                 hooks,
             )
+            if method and event.get("defense_rolled"):
+                event["active_defense"] = method
+                event["defense_note"] = method + " " + event["defense_note"].split(" ", 1)[1]
+            if slot in e.get("flurry_slots", []):
+                event["flurry"] = True
             self.survive(j)
             t.all_out = was
             t.critical_immune = old_immune
