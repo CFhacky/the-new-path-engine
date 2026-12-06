@@ -206,6 +206,8 @@ def check_pair(reports, scoped):
             target = reports[1 - i if e.get("target") == "other" or e["op"] == "profile" else i][
                 "card"
             ]
+            if "declare" in e and e["declare"]["save"] not in target.get("saves", {}):
+                raise ValueError("missing declaration save " + e["declare"]["save"])
             if "save" in e and e["save"] not in target.get("saves", {}):
                 raise ValueError("missing save " + e["save"])
             if e.get("touch") and "touch" not in target:
@@ -323,18 +325,33 @@ def main():
         raise ValueError("invalid limits")
     counts = Counter()
     uses = Counter()
+    openings = Counter()
+    changed_wins = Counter()
     log = []
     for seed in range(args.seed, args.seed + args.count):
         state = engine.start(reports, seed)
+        changed = set()
         for _ in range(args.rounds * 2):
             event = engine.Turn(state, args.goal).run({})
             for e in event["events"]:
+                if "opening" in e:
+                    key = str(e["actor"]) + " " + e["opening"]
+                    openings[key + " observed"] += 1
+                    for flag in ("recognized", "slot_spent", "changed"):
+                        if e.get(flag):
+                            openings[key + " " + flag] += 1
+                    if "replacement" in e:
+                        openings[key + " rerolled"] += 1
+                    if e.get("changed"):
+                        changed.add(key)
                 if "ability" in e:
                     uses[str(e["actor"]) + " " + e["ability"]] += 1
             if args.count == 1:
                 log.append(event)
             if state["winner"] is not None:
                 break
+        for key in changed:
+            changed_wins[key + " winner " + str(state["winner"])] += 1
         counts["draw" if state["winner"] is None else str(state["winner"])] += 1
     result = dict(
         names=[r["card"]["name"] for r in reports],
@@ -350,6 +367,8 @@ def main():
         results=counts,
         uses=uses,
     )
+    if openings:
+        result.update(openings=openings, outcomes_after_change=changed_wins)
     if log:
         result.update(events=log, final=state)
     dump(result, args.o)

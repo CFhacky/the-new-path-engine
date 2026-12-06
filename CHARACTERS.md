@@ -62,3 +62,29 @@ Initial modifiers apply before initiative actions, including when the other part
 Evasion and Improved Evasion operate on Reflex-half energy effects when the character can act. Enable only when equipment and class restrictions permit. The opponent_end window fires once after the other participant's turn, including a skipped turn, subject to eligibility and encounter completion. The max_current_hp condition sets an absolute activation threshold.
 
 The example assumes Arik sustains Haste for the 60-turn cap and Rilvyr starts with ten turns. Arik's Flurry numbers are provisional. His Sovereign action now uses opponent_end and his healing waits for 22 HP. No paid routine extension, full equipment, control, Dream sequence, tactical movement or public concealment model is included. Rilvyr's preparation is restricted. These are regression fixtures. No result establishes a campaign event or full-strength odds.
+
+## Opposed openings and Monk fallback
+
+Use a disposable copy of examples/characters as ../roster. From the repository root run
+
+    python examples/characters/exhibition.py ../roster monk
+    python scripts/prepare_party.py ../roster/party-monk.json ../ready-monk
+    python scripts/characters.py run ../ready-monk/arik.json ../ready-monk/rilvyr.json --scoped --count 3000 --seed 0 -o ../monk.json
+
+Repeat with control, hold and luck in place of monk. Existing example sheets retain their previous scope. The generator writes separate scenario files and refuses replacement.
+
+* control disables the proposed opening.
+* hold enables one observation after a complete round. Recognition requires DC 20 at +12, followed by a strict opposed win at +12 against +11. Failure returns to the ordinary policy without spending a slot.
+* A successful read substitutes a contest for the first iterative slot. The example uses +34 plus current accuracy effects against a fixed +31. Ties leave the target unchanged. Success sets a persistent disarmed status. Arik can continue through Monk alternatives in every relevant window. No automatic reveal, retrieval or concession occurs.
+* luck adds one binding replacement on a lost contest. Both Wishes remain outside the simulation.
+* monk also enables Stunning Fist on the first eligible Monk slot each shared round. Declaration spends one of thirteen uses even on a miss. A damaging result allows one Fortitude save against 24. Failure removes active defenses, applies AC −2 and skips the next own turn through its end. The clock is a scenario ruling.
+
+For other characters put opposing attention, defense and optional reroll_pool in contests under the status name. Without that entry the optional opening is unavailable. An opening belongs on a main iterative profile and is observed once per named ability. Gate alternatives with blocked_status or needs_status. The status lasts for the encounter. A paid_slot consumes one available pool point for one additional full-bonus slot. A declare block groups modifiers under a single save and consumes its configured resources before resolution. See the generator for complete examples.
+
+Effects can supply contexts matching save_context on the target. Each distinct matching tag contributes once. Supply all applicable tags explicitly. Arik's enchantment spell uses enchantment and spell_or_sla for Will +19. His Reflex against spell_or_effect is +24 before Haste. Electricity immunity applies to typed energy effects.
+
+### Scope of the comparison
+
+The dated sheet fixes BAB +20. Monk 11 contributes 44 quarters, Rogue 7 contributes 21 and Warlock 2 contributes 6. Exceptional mastery raises the resulting +17 to +20. The ordinary +31 and Monk +24 inputs come from rehearsal profiles. Here Haste adds one to both. The old driver applied speed differently. Treat stacking and equipment eligibility as provisional. Keep the named variants together for comparisons.
+
+Opening frequency measures this scenario's assumed eligibility and opposed checks. The engine does not infer distraction from personality. The restricted Monk fallback preserves concealment by assumption. Other supernatural options, alternative reactions, retrieval, movement, equipment-dependent defense changes and audience decisions remain outside these runs. No NPC sheet, resource expenditure or event becomes canon.
