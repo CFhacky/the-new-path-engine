@@ -846,7 +846,7 @@ class Turn:
             status = o["status"]
             j = self.other(i)
             if (
-                self.s["index"] // len(self.u) < o["after_rounds"]
+                getattr(self, "round", 1 + self.s["index"] // len(self.u)) - 1 < o["after_rounds"]
                 or name in u.get("observed", [])
                 or status not in self.c[j].get("contests", {})
                 or status in self.form(j).get("protected", [])
