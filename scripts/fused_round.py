@@ -183,8 +183,8 @@ SEVERITY_TABLE = {
     2: "Light — no lasting effect, GM narrates the graze",
     3: "Serious — bleeding/penalty, GM narrates the wound",
     4: "Serious — bleeding/penalty, GM narrates the wound",
-    5: "Critical — maiming, target likely out of the fight",
-    6: "Critical — maiming, target likely out of the fight",
+    5: "Critical — apply the location consequence",
+    6: "Critical — apply the location consequence",
     7: "Lethal — instant severe consequence (Strike to Injure escalation)",
 }
 
@@ -433,8 +433,9 @@ def resolve_strike(attacker: Attacker, defender: Defender, strike: Strike,
     d20_raw = roll_d20()
     if hooks:
         entry["initial_d20"] = d20_raw
-        from copy import deepcopy
-        temporary = deepcopy(defender)
+        from copy import copy
+        temporary = copy(defender)
+        temporary.crippled = list(defender.crippled)
         d20_raw = hooks.before(d20_raw, temporary)
         ac = temporary.ac
     else:
@@ -518,7 +519,7 @@ def resolve_strike(attacker: Attacker, defender: Defender, strike: Strike,
     dmg_total, dmg_rolls, dmg_mod, die_sides = roll_dice_expr(attacker.weapon.dice)
     dmg_total += attacker.weapon.bonus
     if hooks:
-        dmg_total,dmg_rolls = hooks.damage(dmg_total,dmg_rolls)
+        dmg_total, dmg_rolls = hooks.damage(dmg_total, dmg_rolls)
         if dmg_total is None:
             return dict(entry,result="resisted",damage_dealt=0)
 

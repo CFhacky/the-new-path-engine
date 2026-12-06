@@ -105,3 +105,25 @@ class Shared(unittest.TestCase):
     def test_validation(self):
         with self.assertRaises(ValueError):
             encounter.resolve_encounter(dict(state=[dict(name='a')]*2,turns=[]))
+
+    def test_factory_and_shared_skill_stream(self):
+        def choose(actor, target, strike):
+            skill_check.check_35e("fixture", 10)
+            return f.StrikeHooks()
+        data=dict(seed=19,state=[dict(name='a'),dict(name='b')],
+                  turns=[dict(attacker=dict(name='a'),targets=['b'])])
+        first=encounter.resolve_encounter(data,hooks=choose)
+        self.assertEqual(first,encounter.resolve_encounter(data,hooks=choose))
+        event=first['events'][0]
+        self.assertEqual(event['dice'][1],[20,event['strike_log'][0]['initial_d20']])
+
+    def test_critical_persists_in_json(self):
+        data=dict(attacker=dict(name='a',attack_bonus=30),targets=[dict(name='b',hp=101)])
+        with scripted(20,20,2,5,6):
+            result=f.resolve_round(data)
+        state=json.loads(json.dumps(result['defenders']['b']))
+        self.assertTrue(state['incapacitated'])
+        self.assertEqual(state['max_hp'],101)
+        skipped=f.resolve_round(dict(attacker=dict(name='b'),attacker_state=state,targets=[]))
+        self.assertTrue(skipped['turn_skipped'])
+        self.assertFalse(skipped['attacker_state']['incapacitated'])
