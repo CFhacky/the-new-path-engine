@@ -21,7 +21,7 @@ MANEUVERS = {
 SETS = {"default": "P-WFGS", "mind": "P-WGSM", "mobile": "P-WGMQ", "punishing": "D-WFGI"}
 
 
-def prepare(mode, school, source=None, single_check=False):
+def prepare(mode, school, source=None, single_check=False, native_patient=False):
     carrier = mode == "bound"
     base = "sovereignty" if carrier else "open"
     if source:
@@ -45,8 +45,20 @@ def prepare(mode, school, source=None, single_check=False):
     ri["omitted"] = ["Racial utility magic, social effects and unmodelled feat contingencies"]
     ar.update(reactions=4)
     aa, rr = ar["abilities"], ri["abilities"]
+    if native_patient:
+        aa["Patient Defense"] = rule("swift", mod("dodge", 4, until="start"), cost={"ki": 1})
     forms = ar["forms"]
-    public = mode in ("measured", "quiet", "reveal", "recover", "lapse", "escalate", "control")
+    public = mode in (
+        "unarmed",
+        "talons",
+        "measured",
+        "quiet",
+        "reveal",
+        "recover",
+        "lapse",
+        "escalate",
+        "control",
+    )
     if public:
         ar["initial_form"] = "narrow"
     forms["monk"].update(
@@ -60,6 +72,8 @@ def prepare(mode, school, source=None, single_check=False):
         forms["monk"]["auto"] = "talons"
     if mode == "lapse":
         ar["contests"]["disarmed"].pop("reroll_pool", None)
+    if mode in ("unarmed", "talons"):
+        ar["initial_form"] = "monk" if mode == "unarmed" else "talons"
     if mode == "control":
         ar["initial_form"] = "talons"
     forms["talons"]["protected"] = ["disarmed"]
@@ -252,6 +266,11 @@ def prepare(mode, school, source=None, single_check=False):
         for n in ("Lightning Arsenal at 30 ft", "Detonation on conductive ground"):
             aa[n]["manual"] = True
         aa["Afterimage"] = dict(template="Afterimage", manual=True)
+    for form in ("monk", "talons", "storm talons"):
+        aa[form + " routine"]["effects"][0]["flurry_slots"] = [0, 1]
+    for form in ("tempest", "storm"):
+        aa[form + " routine"]["effects"][1]["flurry_slots"] = [0, 1]
+    aa["Kicks and Talons"]["effects"][1]["flurry_slots"] = [0, 1]
     # Prioritize the eligible counter before Afterimage. Prefer full routines when adjacent.
     first = [
         n
@@ -429,8 +448,29 @@ def fight(reports, mode, school, gap, seed):
     return s, logs
 
 
-def batch(mode, school, gap, count, seed, source, out, single_check=False):
-    reports = prepare(mode, school, source, single_check)
+def monk_audit(logs):
+    tally = Counter()
+    for turn in logs:
+        for e in turn["events"]:
+            method = e.get("active_defense")
+            if method and e.get("target") == "Arik":
+                tally[method] += 1
+                if e.get("defended"):
+                    tally[method + " success"] += 1
+            if e.get("flurry") and e.get("attacker") == "Arik":
+                tally["Flurry attacks"] += 1
+                if e.get("damage_dealt"):
+                    tally["Flurry damaging"] += 1
+            if e.get("ability") == "Stunning Fist":
+                tally["Stunning Fist"] += 1
+                tally["Stun " + e["result"]] += 1
+            if e.get("ability") == "Patient Defense":
+                tally["Patient Defense"] += 1
+    return dict(tally)
+
+
+def batch(mode, school, gap, count, seed, source, out, single_check=False, native_patient=False):
+    reports = prepare(mode, school, source, single_check, native_patient)
     records = []
     results = Counter()
     triggers = Counter()
@@ -463,6 +503,7 @@ def batch(mode, school, gap, count, seed, source, out, single_check=False):
                 round=logs[-1]["round"],
                 hp=[u["native"]["hp"] for u in state["units"]],
                 disarmed=disarmed,
+                monk=monk_audit(logs),
                 used=sorted(used),
             )
         )
@@ -477,6 +518,7 @@ def batch(mode, school, gap, count, seed, source, out, single_check=False):
         )
     )
     return dict(
+        native_patient=native_patient,
         single_check=single_check,
         mode=mode,
         school=school,
@@ -492,6 +534,11 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("out", type=Path)
     p.add_argument("--source", type=Path)
+    p.add_argument(
+        "--native-patient",
+        action="store_true",
+        help="Test Patient Defense on native Dodge instead of AC",
+    )
     p.add_argument(
         "--single-check",
         action="store_true",
@@ -537,6 +584,8 @@ if __name__ == "__main__":
                 "lapse",
                 "escalate",
                 "control",
+                "unarmed",
+                "talons",
             ):
                 raise ValueError(case)
             from itertools import combinations
@@ -560,5 +609,6 @@ if __name__ == "__main__":
                     args.source,
                     args.out,
                     args.single_check,
+                    args.native_patient,
                 )
                 print(json.dumps(result), file=stream, flush=True)
