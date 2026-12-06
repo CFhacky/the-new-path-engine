@@ -54,6 +54,9 @@ def build(arik, rilvyr, mode):
             "Level 20 surface rehearsal / " + label + ". Restricted policy. See exclusions."
         )
     a["natural_limits"] = r["natural_limits"] = True
+    a["fatigue_attack_ladder"] = [0, 1, 3]
+    # Warblade Uncanny Dodge retains Dex. No Retsu-specific AC is imported.
+    r["dex_denial_loss"] = 0
     a.pop("dodge", None)
     a.update(
         native_attributes=dict(dx=17, ht=13),
@@ -65,6 +68,7 @@ def build(arik, rilvyr, mode):
         "Parry 13U uses Dodge after commitment. Monk and revealed profiles use 14. Reuse penalty four. Switching after loss waits until the next available own turn. No automatic identity inference.",
     ]
     if carrier:
+        a["effect_immunities"] = ["magical_paralysis"]
         a.update(
             hp=312,
             max_hp=312,
@@ -102,6 +106,7 @@ def build(arik, rilvyr, mode):
             limb=LIMB,
             recovery=5,
             phase=50,
+            critical_immune=True,
             lost=dict(impaired="monk", disarmed="monk"),
             choices=["tempest"],
         ),
@@ -157,12 +162,8 @@ def build(arik, rilvyr, mode):
         p.update(souls={"max": 3}, calls={"max": 3}, balor={"max": 1})
         rules["Dream Knowledge"] = rule(
             "swift",
-            mod("defense", 0, group="dream"),
-            mod("silence_reactions", 1, target="other", group="prediction", until="end"),
-            mod("defense", -4, target="other", group="dream-defense", until="end"),
-            dict(op="adapt", target="other", save="will", dc=22, group="adapted"),
+            dict(op="dream_call", target="other"),
             cost=dict(souls=1, calls=1),
-            unless_effect="adapted",
             forms=["tempest", "storm"],
         )
     rules["Patient Defense"] = old["Patient Defense"]
@@ -171,7 +172,21 @@ def build(arik, rilvyr, mode):
     if mode == "command":
         p["command"] = {"max": 3}
         rules["Cosmic Assertion"] = dict(
-            template="Cosmic Assertion", fatigue=1, forms=["tempest", "storm"]
+            template="Cosmic Assertion",
+            fatigue=1,
+            forms=["tempest", "storm"],
+            effects=[
+                mod(
+                    "skip",
+                    1,
+                    group="cosmic-halt",
+                    target="other",
+                    until="end",
+                    turns=10,
+                    save="will",
+                    dc=20,
+                )
+            ],
         )
     for name in forms:
         storm = name == "storm"
@@ -258,6 +273,9 @@ def build(arik, rilvyr, mode):
             fury=False,
             offsets=[0] * 3,
             riders=[lightning("8d6+6")],
+            fatigue_exempt=True,
+            max_range=160,
+            close_range=30,
         ),
     )
     p["burst"] = {"max": 1}
