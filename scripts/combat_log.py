@@ -36,14 +36,37 @@ import kernel_bridge as clock  # noqa: E402
 import roster as r  # noqa: E402
 from divergence import difference  # noqa: E402
 
-FORMAT = "new-path-combat-trace/1"
+FORMAT = "new-path-combat-trace/2"
 # Keys of a checkpoint state that are bookkeeping, not table state.
 QUIET = {"cursor", "seed", "trace_choices", "adaptive", "tactics_revision", "index"}
 
 
-def digest(state):
+# Raw input-file metadata on compiled sheets. These hashes cover file bytes,
+# so the same sheet with LF or CRLF line endings hashes differently. They are
+# provenance, kept in the trace, and are not part of the executable state.
+PROVENANCE = ("inputs", "catalog_inputs", "overlay_input", "layout_input")
+
+
+def executable(state):
+    """The state the resolver runs on: no tape, cursor or raw file hashes."""
     clean = {k: v for k, v in state.items() if k not in ("tape", "cursor")}
-    text = json.dumps(event_trace.frozen(clean), sort_keys=True, separators=(",", ":"))
+    if "sheets" in clean:
+        clean["sheets"] = [
+            {k: v for k, v in sheet.items() if k not in PROVENANCE} for sheet in clean["sheets"]
+        ]
+    return clean
+
+
+def provenance(state):
+    return [
+        {k: sheet[k] for k in PROVENANCE if k in sheet} for sheet in state.get("sheets", [])
+    ]
+
+
+def digest(state):
+    """Executable fingerprint: canonical JSON of the compiled state."""
+    text = json.dumps(event_trace.frozen(executable(state)), sort_keys=True,
+                      separators=(",", ":"))
     return hashlib.sha256(text.encode("utf8")).hexdigest()
 
 
@@ -183,6 +206,7 @@ def record(state, planner, *, setup=None, limit=200, step=r.step, retained=False
         format=FORMAT,
         setup=setup,
         initial_sha256=digest(initial),
+        provenance=event_trace.frozen(provenance(initial)),
         ids=[x["id"] for x in initial["actors"]],
         tape=[face for e in entries if e["kind"] == "turn" for face in e["dice"]],
         attempts=entries,
@@ -196,6 +220,8 @@ def replay(trace, initial, step=r.step):
     """Re-declare every attempt against the retained dice and compare."""
     if digest(initial) != trace["initial_sha256"]:
         return dict(diverged=True, at="initial state", path=None, cursor=0)
+    # Raw file hashes are reported, never compared as execution.
+    raw = event_trace.frozen(provenance(initial)) != trace.get("provenance")
     state = deepcopy(initial)
     state.pop("tape", None)
     state["tape"], state["cursor"] = [list(f) for f in trace["tape"]], 0
@@ -268,7 +294,10 @@ def replay(trace, initial, step=r.step):
         return dict(diverged=True, at="end", cursor=state["cursor"], error=str(exc))
     if digest(state) != trace["final_sha256"]:
         return dict(diverged=True, at="final state", cursor=state["cursor"])
-    return dict(diverged=False, events=number, cursor=state["cursor"])
+    result = dict(diverged=False, events=number, cursor=state["cursor"])
+    if raw:
+        result["raw_inputs_differ"] = True
+    return result
 
 
 # ---------------------------------------------------------------- rendering
@@ -338,8 +367,18 @@ def line(trace, entry):
     if "interrupt" in e:
         x = e["interrupt"]
         return f"{x.get('actor')} interrupts: readied {json.dumps(x, ensure_ascii=False)}"
+    if "opportunity_attack" in e:
+        return (f"{name(trace, e['actor'])} takes an attack of opportunity with "
+                f"{e['opportunity_attack']} ({e.get('provoked_by')}: {e.get('provoked_by_action')})")
     if "concentration" in e:
-        return f"{name(trace, e.get('actor'))} concentration check"
+        verdict = "keeps" if e["concentration"] >= e["dc"] else "loses"
+        return (f"{name(trace, e.get('actor'))} Concentration {e['concentration']} vs DC {e['dc']}: "
+                f"{verdict} {e.get('interrupted') or 'the casting'}")
+    if "cancelled" in e:
+        why = f" ({e['reason']})" if e.get("reason") else ""
+        return f"{name(trace, e.get('actor'))}'s {e['cancelled']} is lost{why}"
+    if "sr" in e and "roll" in e:
+        return f"Spell resistance {e['sr']}: caster level check {e['roll']}+{e.get('cl')}"
     keys = [k for k in e if k not in ("actor",)]
     return f"{name(trace, e.get('actor'))}: " + ", ".join(f"{k} {e[k]}" for k in keys[:3])
 
@@ -378,6 +417,13 @@ def actions(trace, attempt):
         if text is None and not entry.get("end"):
             continue
         last = out[-1] if out else None
+        if e is not None and e.get("effect") == "profile" and last:
+            # The attack profile a strike resolved with: detail, not an action.
+            last["records"].append(e)
+            last["dice"] += dice
+            merge(last["changes"], change)
+            dice, change = [], {}
+            continue
         if (e is not None and "effect" in e and last and last["ability"] is not None
                 and last["ability"].get("actor") == e.get("actor")):
             last["text"] += f" → {name(trace, e['target'])}: {e['effect']} {e.get('value')}"
@@ -540,6 +586,59 @@ def retsu(path):
     return trace, final, initial, step
 
 
+# ---------------------------------------------------------------- control sample
+
+INTERRUPT = dict(fixture="controls-interrupt", seed=7)
+# The hobgoblin readies its longsword against Magic Missile; the evoker first
+# declares an impossible move, then steps in and casts; both then trade blows.
+INTERRUPT_PLANS = [
+    [dict(ready=dict(against="Evoker", when="Magic Missile", action="Longsword", within=5))],
+    [dict(main="Magic Missile", move=[60, 0, 0]), dict(main="Magic Missile", move=[5, 0, 0])],
+    [{}],
+    # The hobgoblin's imported 3.5 sheet has no hybrid Dodge, so the ray is
+    # refused rather than resolved against an invented zero.
+    [dict(main="Ray of Frost"), dict(main="Quarterstaff")],
+]
+
+
+def control_state(setup, directory=None):
+    import characters
+
+    controls = Path(directory) if directory else ROOT / "examples" / "characters" / "controls"
+    sheets = [characters.compile_files([controls / f"{n}.json"]) for n in ("evoker", "hobgoblin-warrior")]
+    state = r.start(
+        sheets,
+        [dict(id="Evoker", team="a", position=[0, 0, 0], speed=30),
+         dict(id="Hob", team="b", position=[10, 0, 0], speed=30, standard=["Longsword"])],
+        setup["seed"], scoped=True,
+    )
+    state["order"] = [1, 0]
+    for u in state["units"]:
+        u["native"]["hp"] = 60
+    return state
+
+
+def interrupt_planner():
+    def planner(state, history):
+        done = sum(1 for e in history if e["kind"] == "turn")
+        return INTERRUPT_PLANS[done] if done < len(INTERRUPT_PLANS) else None
+
+    return planner
+
+
+def interrupt_sample():
+    return record(control_state(INTERRUPT), interrupt_planner(), setup=dict(INTERRUPT))
+
+
+BUILDERS = {"pit": pit_state, "controls-interrupt": control_state}
+SAMPLES = {
+    "pit-5001": ("Arik and Rilvyr, measured pit, seed 5001",
+                 lambda: sample(extra=SAMPLE_REJECTIONS)),
+    "interrupt-7": ("Readied attack interrupts a spell (control fixtures, seed 7)",
+                    interrupt_sample),
+}
+
+
 def main(argv):
     import argparse
 
@@ -551,25 +650,27 @@ def main(argv):
     v.add_argument("trace", type=Path)
     args = p.parse_args(argv)
     if args.cmd == "sample":
-        trace, _, initial = sample(extra=SAMPLE_REJECTIONS)
-        check = replay(trace, initial)
-        if check["diverged"]:
-            raise SystemExit(f"sample does not replay: {check}")
         args.out_dir.mkdir(parents=True, exist_ok=True)
-        path = args.out_dir / "pit-5001.trace.json"
-        path.write_text(json.dumps(trace, indent=1, ensure_ascii=False) + "\n", encoding="utf8")
-        shown = path.resolve()
-        shown = shown.relative_to(ROOT) if shown.is_relative_to(ROOT) else shown
-        command = f"python scripts/combat_log.py verify {shown.as_posix()}"
-        (args.out_dir / "pit-5001.md").write_text(
-            markdown(trace, "Arik and Rilvyr, measured pit, seed 5001", command), encoding="utf8"
-        )
-        print(f"wrote {path}; replay {check}")
+        for stem, (title, build) in SAMPLES.items():
+            trace, _, initial = build()
+            check = replay(trace, initial)
+            if check["diverged"]:
+                raise SystemExit(f"{stem} does not replay: {check}")
+            path = args.out_dir / f"{stem}.trace.json"
+            path.write_text(json.dumps(trace, indent=1, ensure_ascii=False) + "\n",
+                            encoding="utf8")
+            shown = path.resolve()
+            shown = shown.relative_to(ROOT) if shown.is_relative_to(ROOT) else shown
+            command = f"python scripts/combat_log.py verify {shown.as_posix()}"
+            (args.out_dir / f"{stem}.md").write_text(markdown(trace, title, command),
+                                                     encoding="utf8")
+            print(f"wrote {path}; replay {check}")
         return 0
     trace = json.loads(args.trace.read_text(encoding="utf8"))
-    if trace.get("format") != FORMAT or (trace.get("setup") or {}).get("fixture") != "pit":
-        raise SystemExit("only pit traces can be rebuilt from their setup")
-    result = replay(trace, pit_state(trace["setup"]))
+    build = BUILDERS.get((trace.get("setup") or {}).get("fixture"))
+    if trace.get("format") != FORMAT or build is None:
+        raise SystemExit("this trace cannot be rebuilt from its setup")
+    result = replay(trace, build(trace["setup"]))
     print(json.dumps(result, ensure_ascii=False, default=str)[:4000])
     return 1 if result["diverged"] else 0
 

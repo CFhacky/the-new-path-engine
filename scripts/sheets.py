@@ -548,6 +548,7 @@ def compile_sheet(source, overlay=None, *, catalog=None):
     if "bab" in card and card["bab"] <= 20:
         suggest["native_martial_skill"] = band(MARTIAL, card["bab"])
     reflex = integer(card.get("combat_reflexes", 0), 0, 1)
+    declared_dodge = "dodge" in card
     if "speed" in card or {"dx", "ht"} <= attrs.keys():
         speed = card["speed"] if "speed" in card else (attrs["dx"] + attrs["ht"]) / 4
         derived["unencumbered_dodge"] = int(speed) + 3 + reflex
@@ -561,6 +562,18 @@ def compile_sheet(source, overlay=None, *, catalog=None):
         notes.append("Epic progression needs explicit totals and slot counts")
     if "defense" in card and "defense" in derived and card["defense"] != derived["defense"]:
         notes.append("Explicit active defense overrides derived native value")
+    # Hybrid Dodge basis. A missing rating stays missing: it is never read as
+    # zero. The resolver asks for it only when Dodge is the defense needed.
+    if declared_dodge:
+        derived["dodge_basis"] = "sheet"
+    elif "dodge" in card:
+        derived["dodge_basis"] = "native derivation"
+    else:
+        derived["dodge_basis"] = "unresolved"
+        notes.append(
+            "Hybrid Dodge unresolved: supply a sourced value, native inputs (speed or DX and HT) "
+            "or a labelled fixture override where Dodge is needed"
+        )
     if "defense" not in card and "dodge" in card:
         card["defense"] = card["dodge"]
     if "hp" in card:

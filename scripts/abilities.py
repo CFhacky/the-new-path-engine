@@ -2440,21 +2440,35 @@ class Turn:
             def rating():
                 nonlocal method
                 form = self.form(j)
-                floor = form.get("dodge", c.get("dodge", 0)) + self.mod(j, "dodge")
+                base, basis = form.get("dodge", c.get("dodge")), "sheet"
+                if base is None and "dodge_override" in u:
+                    base = u["dodge_override"]["value"]
+                    basis = "fixture override: " + u["dodge_override"]["label"]
                 primary = form.get("defense", t.defense_value)
                 if e.get("ranged") or (form.get("unbalanced") and u.get("committed")):
                     primary = None
                 spare = None if e.get("ranged") else form.get("spare_defense") or None
                 prior = u["parries"]
-                method, best, rating_value, u["parries"] = f.select_defense(
-                    floor,
-                    primary,
-                    spare,
-                    prior,
-                    form.get("repeat", c.get("repeat", 0)),
-                    c.get("repeat", 0),
-                )
-                options.update(dodge=floor, parry=best, prior_parries=prior)
+                repeat = form.get("repeat", c.get("repeat", 0))
+                if base is None:
+                    # Missing is not zero. Parry alone answers when it is
+                    # available; otherwise the exchange needs a Dodge value.
+                    best = max(
+                        (b - prior * k for b, k in ((primary, repeat), (spare, c.get("repeat", 0)))
+                         if b is not None),
+                        default=None,
+                    )
+                    require(best is not None, f"hybrid Dodge unresolved for {t.name}")
+                    method, rating_value, u["parries"] = "Parry", best, prior + 1
+                    options.update(dodge="unresolved", parry=best, prior_parries=prior)
+                else:
+                    floor = base + self.mod(j, "dodge")
+                    method, best, rating_value, u["parries"] = f.select_defense(
+                        floor, primary, spare, prior, repeat, c.get("repeat", 0),
+                    )
+                    options.update(dodge=floor, parry=best, prior_parries=prior)
+                    if basis != "sheet":
+                        options["dodge_basis"] = basis
                 return (
                     rating_value
                     - 4 * bool(dream.get("engaged"))

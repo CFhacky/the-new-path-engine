@@ -249,6 +249,103 @@ class Summon(unittest.TestCase):
             r.start([EVOKER, RAT, HOB, copy.deepcopy(HOB)], actors, 1, scoped=True)
 
 
+class Interruption(unittest.TestCase):
+    """Spell interruption by opportunity and by Ready (the Retsu round-seven
+    exchange) on independent sheets, without scenario bundles."""
+
+    def duel(self, seed, opportunity="auto", hob_first=True, gap=5):
+        hob = dict(id="Hob", team="b", position=[gap, 0, 0], speed=30, standard=["Longsword"])
+        if not hob_first:
+            hob["flat_footed"] = True  # declared: it has not acted yet
+        if opportunity:
+            hob["opportunity"] = opportunity
+        state = r.start(
+            [EVOKER, HOB], [dict(id="Evoker", team="a", position=[0, 0, 0], speed=30), hob],
+            seed, scoped=True,
+        )
+        state["order"] = [1, 0] if hob_first else [0, 1]
+        for u in state["units"]:
+            u["native"]["hp"] = 60
+        return state
+
+    def cast(self, state, plan=None):
+        before = state["units"][0]["native"]["hp"]
+        state, log = r.step(state, plan or dict(main="Magic Missile"))
+        checks = [e for e in log["events"] if "concentration" in e]
+        missiles = [e["value"] for e in log["events"] if e.get("effect") == "energy"]
+        return state, log, before - state["units"][0]["native"]["hp"], checks, missiles
+
+    def test_automatic_profile_is_the_single_melee_weapon(self):
+        self.assertEqual(self.duel(0)["actors"][1]["opportunity"], "Longsword")
+        two = copy.deepcopy(HOB)
+        two["rules"]["Spare"] = copy.deepcopy(two["rules"]["Longsword"])
+        with self.assertRaisesRegex(ValueError, "exactly one ordinary melee profile"):
+            r.start([EVOKER, two], [dict(id="E", team="a", position=[0, 0, 0]),
+                                    dict(id="H", team="b", position=[5, 0, 0], opportunity="auto")],
+                    0, scoped=True)
+
+    def test_casting_in_a_threatened_square_risks_the_spell(self):
+        outcomes = set()
+        for seed in range(40):
+            state, _ = r.step(self.duel(seed), dict(main="pass"))
+            after, log, damage, checks, missiles = self.cast(state)
+            self.assertEqual(log["events"][1]["opportunity_attack"], "Longsword")
+            if dict(cancelled="Magic Missile", actor=0, reason="opportunity") in log["events"]:
+                # A hybrid critical disabled the caster before the casting began.
+                self.assertTrue(after["units"][0]["native"]["incapacitated"])
+                self.assertEqual(after["units"][0]["left"]["slot1"], 3)
+                continue
+            self.assertEqual(after["units"][0]["left"]["slot1"], 2)  # spent either way
+            if not damage:
+                self.assertEqual((checks, len(missiles)), ([], 2))
+                outcomes.add("unhurt")
+                continue
+            self.assertEqual(checks[0]["dc"], 10 + damage + 1)
+            if checks[0]["concentration"] >= checks[0]["dc"]:
+                self.assertEqual(len(missiles), 2)
+                outcomes.add("kept")
+            else:
+                self.assertEqual(missiles, [])
+                self.assertIn(dict(actor=0, cancelled="Magic Missile", reason="concentration"),
+                              log["events"])
+                self.assertEqual(after["units"][1]["native"]["hp"], 60)
+                outcomes.add("lost")
+        self.assertEqual(outcomes, {"unhurt", "kept", "lost"})
+
+    def test_flat_footed_threat_and_undeclared_profile_do_not_provoke(self):
+        for state in (self.duel(7, hob_first=False), self.duel(7, opportunity=None)):
+            if state["order"] == [1, 0]:
+                state, _ = r.step(state, dict(main="pass"))
+            _, log, damage, checks, missiles = self.cast(state)
+            self.assertFalse(any("opportunity_attack" in e for e in log["events"]))
+            self.assertEqual((damage, checks, len(missiles)), (0, [], 2))
+
+    def test_readied_attack_interrupts_the_casting(self):
+        outcomes = set()
+        ready = dict(ready=dict(against="Evoker", when="Magic Missile", action="Longsword",
+                                within=5))
+        for seed in range(40):
+            # Ten feet apart: no threat until the evoker's five-foot step.
+            state, _ = r.step(self.duel(seed, opportunity=None, gap=10), ready)
+            after, log, damage, checks, missiles = self.cast(
+                state, dict(main="Magic Missile", move=[5, 0, 0]))
+            interrupt = [e["interrupt"] for e in log["events"] if "interrupt" in e]
+            self.assertEqual(interrupt[0]["before"], "Evoker")
+            self.assertEqual(after["held"], {})
+            if dict(cancelled="Magic Missile", actor=0) in log["events"]:
+                self.assertTrue(after["units"][0]["native"]["incapacitated"])
+                self.assertEqual(after["units"][0]["left"]["slot1"], 3)
+                continue
+            self.assertEqual(after["units"][0]["left"]["slot1"], 2)
+            if damage and checks[0]["concentration"] < checks[0]["dc"]:
+                self.assertEqual(missiles, [])
+                outcomes.add("lost")
+            else:
+                self.assertEqual(len(missiles), 2)
+                outcomes.add("kept" if damage else "unhurt")
+        self.assertEqual(outcomes, {"unhurt", "kept", "lost"})
+
+
 @unittest.skipUnless(
     os.path.isdir(monster_lookup.DEFAULT_BESTIARY), "local MM1 extraction not available"
 )

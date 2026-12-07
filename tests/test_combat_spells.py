@@ -23,7 +23,10 @@ class CombatSpells(unittest.TestCase):
         enemy = card("Target", hp=300, touch=10, **target)
         actors = [
             dict(id="Caster", team="a", position=[0, 0, 0], living=living),
-            dict(id="Target", team="b", position=[gap, 0, 0]),
+            # The generic target sheet declares no hybrid Dodge. These tests
+            # isolate spell damage and resistance, so the fixture says so.
+            dict(id="Target", team="b", position=[gap, 0, 0],
+                 dodge_override=dict(value=0, label="spell fixture: target has no Dodge")),
         ]
         state = roster.start([caster, enemy], actors, 15, scoped=True, zones=[zone] if zone else [])
         state["order"] = [0, 1]

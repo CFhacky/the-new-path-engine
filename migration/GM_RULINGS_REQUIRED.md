@@ -19,3 +19,7 @@ These questions do not block scheduler work. Label affected runs provisional.
 * Which Power Attack category applies to Arik's Sovereign Talons? Twenty-four Talon profiles are listed under "Unclassified melee profiles" in the [character inventory](CHARACTER_INVENTORY.md). The dated Multiattack ruling makes the Talons natural only for that prerequisite. Until a ruling, Talon Power Attack entries must stay zero.
 
 * Arik's Precise Shot profile and a native unarmed Parry value both lack source evidence on the dated sheet. Supply the category and value, or confirm that they are absent.
+
+## Hybrid Dodge for converted 3.5 creatures (7 December 2026)
+
+Converted 3.5 sheets, including the control hobgoblin and evoker, declare a GURPS Parry (`defense`) but no Dodge. The resolver treats a missing `dodge` as 0, so these creatures automatically fail active defense against ranged attacks and rays (combat log sample `interrupt-7`, Ray of Frost: "Dodge 8 vs target 0"). Owner direction, 7 December 2026: import the source sheet, mark a missing hybrid Dodge unresolved, and require a sourced value, the existing native derivation with sufficient inputs, or a labelled fixture override where Dodge is needed. No general 3.5-to-GURPS Dodge conversion is approved. This is implemented; see [CONTROL_FIXTURES.md](CONTROL_FIXTURES.md#hybrid-dodge-basis). Still open: Dodge values for any converted creature that needs one in a historical scenario. Those scenarios stay unresolved until a value is supplied.
