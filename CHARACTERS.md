@@ -134,3 +134,5 @@ Manual options require the referee to establish their prerequisites. Arsenal ass
 [Retained encounter precedents](PRECEDENTS.md) supersedes the earlier Dream adaptation lock and the surface command policy's concession endpoint. Use that reference for target-specific precision, Storm Form critical immunity, fatigue and the range exception for Arsenal.
 
 For edition-specific source matching during compilation see [Engine and Codex references](migration/SOURCES.md).
+
+See [executable ability mappings](migration/EXECUTABLE_TRANSCRIPTIONS.md) for explicit sheet recipes and the local compilation finder.

@@ -6,7 +6,7 @@ from copy import deepcopy as cp
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts"))
-import roster as r, abilities as a, sheets
+import roster as r, abilities as a, sheets, transcribed
 from surface import build, rule, mod, profile
 
 MANEUVERS = {
@@ -288,8 +288,19 @@ def prepare(mode, school, source=None, single_check=False, native_patient=False)
         k for k in aa if k.endswith(" response") or k.endswith(" Balor") or k.endswith(" routine")
     ]
     ar["policy"] = first + [k for k in aa if k not in first]
-    rr["Pearl of Black Doubt"] = dict(template="Pearl of Black Doubt", melee_trigger=True)
-    rr["Wall of Blades"]["when"] = "would_hit"
+    if source:
+        rr["Pearl of Black Doubt"] = dict(template="Pearl of Black Doubt", melee_trigger=True)
+        rr["Wall of Blades"]["when"] = "would_hit"
+    else:
+        for name in (
+            "Pearl of Black Doubt",
+            "Wall of Blades",
+            "Iron Heart Focus",
+            "Greater Insightful Strike",
+        ):
+            rr[name] = transcribed.maneuver(
+                name, attack=30, concentration=31, critical=17, confirm=3
+            )
     rr["Iron Heart Surge"] = rule(
         "main",
         dict(op="purge", groups=["slow", "blind", "silenced", "weakened"]),
@@ -307,9 +318,7 @@ def prepare(mode, school, source=None, single_check=False, native_patient=False)
         or not set(chosen) <= MANEUVERS.keys()
     ):
         raise ValueError("invalid preparation")
-    rr["Moment of Perfect Mind"] = rule(
-        "pre_save", dict(op="substitute", value=31), will_only=True, prepared=True
-    )
+    rr["Moment of Perfect Mind"] = transcribed.maneuver("Moment of Perfect Mind", concentration=31)
     rr["Quicksilver Motion"] = rule(
         "swift",
         dict(op="mod", stat="ac", value=0, group="extra-move", until="end"),
@@ -317,8 +326,8 @@ def prepare(mode, school, source=None, single_check=False, native_patient=False)
         manual=True,
         stride=True,
     )
-    rr["Insightful Strike"] = rule(
-        "main", profile(30, "1d20", 0, 17, check_bonus=31, confirm=3, fury=False), prepared=True
+    rr["Insightful Strike"] = transcribed.maneuver(
+        "Insightful Strike", attack=30, concentration=31, critical=17, confirm=3
     )
     for key, name in MANEUVERS.items():
         if key not in chosen:
@@ -349,6 +358,11 @@ def prepare(mode, school, source=None, single_check=False, native_patient=False)
         a.validate(sheets.compile_sheet(src, c if source else None))
         for src, c in zip(sources, cards)
     ]
+    if not source:
+        reports[0]["transcriptions"] = [transcribed.evidence("Stunning Fist")]
+        reports[1]["transcriptions"] = [
+            transcribed.evidence(n) for n in rr if n in transcribed.sources()
+        ]
     for rep in reports:
         if not rep["ready"]:
             raise ValueError(rep["errors"])

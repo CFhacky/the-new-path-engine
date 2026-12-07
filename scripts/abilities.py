@@ -9,11 +9,11 @@ import re
 import secrets
 
 if __package__:
-    from . import fused_round as f, skill_check
+    from . import fused_round as f, skill_check, transcribed
     from .sheets import integer
 else:
     import fused_round as f
-    import skill_check
+    import skill_check, transcribed
     from sheets import integer
 
 TIMES = {
@@ -406,7 +406,8 @@ def validate_effect(e, pools, depth=0):
         if "declare" in e:
             d = e["declare"]
             require(
-                set(d) == {"name", "cost", "save", "dc", "effects"}
+                set(d) - {"immunity"} == {"name", "cost", "save", "dc", "effects"}
+                and d.get("immunity") in (None, "stun")
                 and isinstance(d["name"], str)
                 and d["name"],
                 "invalid declaration",
@@ -459,6 +460,12 @@ def bind(value, params):
 def validate(report):
     c = report["card"]
     errors = report["errors"]
+    try:
+        mapped = transcribed.expand(c)
+        if mapped:
+            report["transcriptions"] = mapped
+    except (ValueError, KeyError, TypeError) as exc:
+        errors.append("transcription: " + str(exc))
     ladder = c.get("fatigue_attack_ladder", [0])
     require(
         isinstance(ladder, list) and len(ladder) > 0 and ladder[0] == 0,
@@ -1548,9 +1555,16 @@ class Turn:
                 if self.done():
                     break
                 if declared is not None:
-                    saved = self.save(j, declaration["save"], declaration["dc"])
-                    declared["result"] = "saved" if saved else "applied"
-                    if not saved:
+                    immune = declaration.get("immunity") == "stun" and (
+                        old_immune
+                        or self.form(j).get("critical_immune")
+                        or "stun" in self.c[j].get("effect_immunities", [])
+                    )
+                    saved = (
+                        False if immune else self.save(j, declaration["save"], declaration["dc"])
+                    )
+                    declared["result"] = "immune" if immune else "saved" if saved else "applied"
+                    if not immune and not saved:
                         for sub in declaration["effects"]:
                             self.effect(i, sub)
                 if not applied or not e.get("once"):

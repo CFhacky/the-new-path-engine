@@ -3,6 +3,10 @@
 import argparse, json
 from pathlib import Path
 from copy import deepcopy
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts"))
+import transcribed
 
 
 def configure(arik, rilvyr, mode):
@@ -49,26 +53,11 @@ def configure(arik, rilvyr, mode):
             backup["effects"][0].update(offsets="iterative", extra_slots=2, paid_slot="sovereign")
         rules["Monk " + name] = backup
     if mode == "monk":
-        a["pools"].update(stun_daily={"max": 13}, stun_round={"max": 1, "reset": "round"})
+        pools, declaration = transcribed.stunning_fist(a, monk_bonus=True)
+        a["pools"].update(pools)
         for name, rule in rules.items():
             if name.startswith("Monk "):
-                rule["effects"][0]["declare"] = dict(
-                    name="Stunning Fist",
-                    cost={"stun_daily": 1, "stun_round": 1},
-                    save="fort",
-                    dc=24,
-                    effects=[
-                        dict(
-                            op="mod",
-                            target="other",
-                            stat=stat,
-                            value=value,
-                            until="end",
-                            group="stun." + stat,
-                        )
-                        for stat, value in (("skip", 1), ("ac", -2))
-                    ],
-                )
+                rule["effects"][0]["declare"] = deepcopy(declaration)
     a["policy"] = list(rules)
     if mode != "control":
         rr = r["abilities"]
