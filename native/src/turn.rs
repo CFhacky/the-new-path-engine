@@ -1221,9 +1221,10 @@ impl Turn {
         }
         for m in mods {
             let (stat, group) = (m["stat"].as_str().unwrap_or(""), m["group"].as_str().unwrap_or(""));
-            // Groups the reference reads by name (outlining, invisibility,
-            // the stunned defender); haste and the pearl are ported.
-            if matches!(group, "faerie fire" | "invisibility" | "stun.skip") {
+            // Groups the reference reads by name that are not ported yet
+            // (outlining, invisibility); the stunned defender, haste and the
+            // pearl are ported.
+            if matches!(group, "faerie fire" | "invisibility") {
                 return unsupported(format!("modifier group {group}"));
             }
             if !MOD_STATS.contains(&stat) {

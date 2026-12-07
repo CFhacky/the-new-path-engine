@@ -1269,7 +1269,6 @@ class KernelInjury(unittest.TestCase):
             (mod(stat="invisible"), "modifier stat invisible"),
             (mod(stat="speed"), "modifier stat speed"),
             (mod(group="faerie fire", stat="ac"), "modifier group faerie fire"),
-            (mod(group="stun.skip", stat="skip"), "modifier group stun.skip"),
             (lambda s: s["units"][0]["mods"].append({"stat": "ac", "value": 1}), "modifier record"),
             (unit(spent="Longsword"), "spent abilities"),
             (unit(cool={"Longsword": "soon"}), "cooldowns"),
