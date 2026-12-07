@@ -17,8 +17,12 @@
 //! attack of opportunity when an adjacent enemy casts; damage forces
 //! Concentration, and a caster the attack disables keeps the slot. A resolved
 //! single-target energy spell runs in the kernel (spell resistance, packets,
-//! typed damage). Opportunity attacks against movement, Mobility, an energy
-//! drop to zero HP, summoning and ray damage stay unsupported. Anything else
+//! typed damage). Leaving a threatened square by more than 5 ft (or passing
+//! through a reach sphere) provokes the same attack of opportunity, resolved
+//! before the mover's position changes; a withdrawal protects its first
+//! square, the move/main trade follows the actor's `standard` list, and a
+//! passed Mobility receipt adds +4 AC against the attack. An energy drop to
+//! zero HP, summoning and ray damage stay unsupported. Anything else
 //! returns
 //! `{"unsupported": reason}` before the turn starts, or at the step that needs
 //! it, so a test can never pass by handing execution back to Python.
@@ -172,8 +176,8 @@ const DECLARATIONS: [&str; 23] = [
     "drop_item",
     "note_scent",
 ];
-const SUPPORTED_DECLARATIONS: [&str; 8] =
-    ["main", "swift", "target", "power_attack", "expertise", "move", "path", "ready"];
+const SUPPORTED_DECLARATIONS: [&str; 9] =
+    ["main", "swift", "target", "power_attack", "expertise", "move", "path", "ready", "withdraw"];
 const SEVERITY: [&str; 4] = [
     "Light — no lasting effect, GM narrates the graze",
     "Serious — bleeding/penalty, GM narrates the wound",
@@ -801,6 +805,7 @@ impl Turn {
                     || e.get("max_range").is_some()
                     || e.get("damage_kind").is_some()
                     || e.get("ray_cl").is_some()
+                    || rules[name.as_str()].get("provokes").is_some()
                 {
                     return unsupported("opportunity rule");
                 }
@@ -1390,6 +1395,25 @@ impl Turn {
             if plan.contains_key("move") && plan.contains_key("path") {
                 return reject("choose one route");
             }
+            // Withdrawal (PH p.143): a full-round move at double speed whose
+            // first square does not provoke. Tumble is outside the slice.
+            let withdraw = match plan.get("withdraw") {
+                None => false,
+                Some(Value::Bool(b)) => *b,
+                Some(_) => return reject("movement mode flag"),
+            };
+            if withdraw {
+                let main = plan.get("main").cloned().unwrap_or(json!("pass"));
+                if !(main == "pass" || main == "auto") {
+                    return reject("full-round movement");
+                }
+                let lame = self.nat(i, "crippled").as_array().is_some_and(|c| {
+                    c.iter().any(|l| l.as_str().is_some_and(|l| l.contains("Leg")))
+                });
+                if lame {
+                    return reject("impaired movement mode");
+                }
+            }
             let route: Vec<Value> = match plan.get("path") {
                 Some(Value::Array(r)) if !r.is_empty() => r.clone(),
                 Some(_) => return reject("empty route"),
@@ -1414,8 +1438,8 @@ impl Turn {
             }
             let mut provoked: Vec<usize> = Vec::new();
             let (mut distance, mut budget) = (0.0f64, 0.0f64);
-            let limit = 1.0;
-            for (dest, &end) in route.iter().zip(&points) {
+            let limit = if withdraw { 2.0 } else { 1.0 };
+            for (segment, (dest, &end)) in route.iter().zip(&points).enumerate() {
                 if dest.as_array().is_some_and(|d| d.iter().any(Value::is_boolean)) {
                     return reject("expected finite [x,y,z]");
                 }
@@ -1436,9 +1460,11 @@ impl Turn {
                     return reject("movement exceeds speed");
                 }
                 if feet != 0.0 && route_distance > 5.0 {
-                    self.provoke_threats(i, start, &mut provoked, "move more than 5 feet", None)?;
-                    if self.movement_interrupted(i, start) {
-                        return Ok(true);
+                    if !(withdraw && segment == 0) {
+                        self.provoke_threats(i, start, &mut provoked, "move more than 5 feet", None)?;
+                        if self.movement_interrupted(i, start) {
+                            return Ok(true);
+                        }
                     }
                     if self.crossed_threats(i, start, end, &mut provoked)? {
                         self.moved = true;
@@ -1459,9 +1485,9 @@ impl Turn {
             if budget > limit + 1e-10 {
                 return reject("movement exceeds speed");
             }
-            spent = distance > 5.0;
+            spent = (distance != 0.0 && withdraw) || distance > 5.0;
             self.moved = spent;
-            if spent {
+            if spent && !withdraw {
                 let standard = self.standard(i);
                 let main = plan.get("main").cloned().unwrap_or(json!("pass"));
                 if !(main == "pass" || main == "auto" || standard.contains(&main)) {
@@ -1471,7 +1497,7 @@ impl Turn {
             }
             self.event(json!({
                 "actor": i, "origin": origin, "move": route.last(), "feet": distance,
-                "spent_main": spent, "withdrawal": false, "tumbled": false,
+                "spent_main": spent, "withdrawal": withdraw, "tumbled": false,
             }));
         }
         let enemies: Vec<usize> = self.enemies(i).into_iter().filter(|&j| self.sees(i, j)).collect();
@@ -1543,22 +1569,6 @@ impl Turn {
             if left == 0 || self.disabled(attacker) {
                 continue;
             }
-            if reason != CASTING {
-                return unsupported("attack of opportunity on movement");
-            }
-            // profile(_opportunity): Mobility's dodge bonus against the attack
-            // is not ported.
-            let mobility = self.s["sheets"][mover]
-                .get("feat_checks")
-                .and_then(Value::as_array)
-                .is_some_and(|rows| {
-                    rows.iter().any(|r| {
-                        r["name"].as_str().is_some_and(|n| n.to_lowercase() == "mobility") && r["status"] == json!("pass")
-                    })
-                });
-            if mobility {
-                return unsupported("Mobility against an attack of opportunity");
-            }
             provoked.push(attacker);
             self.s["units"][attacker]["opportunity_left"] = json!(left - 1);
             let prior = self.target;
@@ -1569,7 +1579,8 @@ impl Turn {
                 "opportunity_attack": rule,
                 "provoked_by": self.ids[mover],
                 "provoked_by_action": reason,
-                // Casting provokes from the caster's own square, as recorded.
+                // The provoking square: the caster's own, the square a move
+                // leaves, or the point where a segment exits reach.
                 "origin": self.s["actors"][mover]["position"],
                 "action_source": ACTION_SOURCE,
                 "remaining": left - 1,
@@ -1578,7 +1589,7 @@ impl Turn {
             // The strike itself, as the attacker's ordinary melee profile: no
             // {effect: profile} record follows, as in the reference.
             let attack = self.rule(attacker, &rule)["effects"][0].clone();
-            let struck = self.profile(attacker, &attack);
+            let struck = self.profile(attacker, &attack, true);
             self.target = prior;
             struck?;
             let taken = hp - self.ni(mover, "hp") + self.ni(mover, "nonlethal") - nonlethal;
@@ -1947,7 +1958,7 @@ impl Turn {
             json!({"saved": false, "half": false, "evasion_window": false, "evasion": false, "improved": false}),
         )?;
         let value = self.op("halve", json!({"value": 0, "halve": false}))?;
-        self.profile(k, e)?;
+        self.profile(k, e, false)?;
         self.event(json!({"actor": k, "target": k, "effect": "profile", "value": value}));
         Ok(())
     }
@@ -2030,7 +2041,7 @@ impl Turn {
 
     /// abilities.Turn.profile for one ordinary melee swing, with
     /// fused_round.resolve_strike inside it.
-    fn profile(&mut self, i: usize, e: &Value) -> R<()> {
+    fn profile(&mut self, i: usize, e: &Value, opportunity: bool) -> R<()> {
         let Some(j) = self.other(i) else {
             return unsupported("profile without a target");
         };
@@ -2046,11 +2057,15 @@ impl Turn {
         let fury = e.get("fury") != Some(&json!(false));
         // A touch attack aims at the defender's touch AC. Shooting into melee
         // costs nothing here: no ally of the attacker threatens the target.
-        let ac = if e.get("touch") == Some(&json!(true)) {
+        let base = if e.get("touch") == Some(&json!(true)) {
             self.s["sheets"][j]["card"]["touch"].as_i64().unwrap_or(0)
         } else {
             self.ni(j, "ac")
         };
+        // Mobility: +4 dodge AC against an attack of opportunity (nothing in
+        // the slice denies the defender its dodge bonus).
+        let mobility = if opportunity { self.feat_receipt(j, "mobility")? } else { None };
+        let ac = base + if mobility.is_some() { 4 } else { 0 };
         let to_hit = accuracy;
 
         let mut x = Map::new();
@@ -2223,6 +2238,9 @@ impl Turn {
                 x.insert("result".into(), json!("HIT — damage dealt"));
             }
         }
+        if let Some(sha) = mobility {
+            x.insert("mobility".into(), json!({"bonus": 4, "source": sha}));
+        }
         // Back in profile: name the defense that was rolled.
         if let (Some(m), true) = (method, x.get("defense_rolled") == Some(&json!(true))) {
             if self.trace {
@@ -2250,6 +2268,21 @@ impl Turn {
             self.fire(j, "miss", None)?;
         }
         Ok(())
+    }
+
+    /// abilities.Turn.feat_receipt: the first passed row of that name. A
+    /// receipt whose hash is empty grants nothing, as in the reference.
+    fn feat_receipt(&self, k: usize, name: &str) -> R<Option<String>> {
+        let rows = self.s["sheets"][k].get("feat_checks").and_then(Value::as_array).cloned().unwrap_or_default();
+        for row in rows {
+            if row["name"].as_str().is_some_and(|n| n.to_lowercase() == name) && row["status"] == json!("pass") {
+                return match row.get("sha256") {
+                    Some(Value::String(s)) => Ok((!s.is_empty()).then(|| s.clone())),
+                    _ => unsupported("Mobility receipt"),
+                };
+            }
+        }
+        Ok(None)
     }
 
     /// Location, severity and consequence, applied to the defender.
