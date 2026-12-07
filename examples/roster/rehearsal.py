@@ -32,7 +32,8 @@ class Rehearsal(roster.Turn):
             self.s["played"].append(key)
 
 
-def run(path):
+def setup(path):
+    """Opening state, declarations keyed by (round, actor) and journal rows."""
     audit = journal.replay(path)
     check(
         audit["sha256"] == "295cfe6cf01efd7157bad961d2b808b254a675e955efc45453a665aa8f51d3c3"
@@ -154,14 +155,23 @@ def run(path):
         (9, 1): dict(main="Second"),
         (9, 2): dict(main="Volley", move=[55, 110, 30]),
     }
+    return state, plans, rows
+
+
+def declare(plans, t):
+    plan = dict(plans.get((t.round, t.i), {}))
+    if "ready" not in plan:
+        plan.setdefault("main", "pass")
+    return plan
+
+
+def run(path):
+    state, plans, rows = setup(path)
     history = []
     while not state["winner"]:
         t = Rehearsal(state)
         check(t.round <= 9, "no round ten")
-        plan = plans.get((t.round, t.i), {})
-        if "ready" not in plan:
-            plan.setdefault("main", "pass")
-        history.append(t.run(plan))
+        history.append(t.run(declare(plans, t)))
     check(
         [x["id"] for x in history if x["round"] == 7] == ["Retsu", "Aspect"], "extra ordinary turn"
     )

@@ -784,73 +784,99 @@ def fight(
     logs = []
     while not s["winner"] and s["index"] < 120:
         t = r.Turn(s)
-        i = t.i
-        x = t.people[i]["position"][0]
-        y = t.people[1 - i]["position"][0] if t.sees(i, 1 - i) else x
-        plan = {}
-        if (
-            abs(x - y) > 5
-            and not t.u[i].get("prone")
-            and "held_by" not in t.u[i]
-            and "holding" not in t.u[i]
-        ):
-            travel = min(abs(x - y) - 5, 60 if i else 70)
-            plan["move"] = [x + int(math.copysign(travel, y - x)), 0, 0]
-            if (
-                i
-                and "Quicksilver Motion" in t.rules[i]
-                and not t.u[i]["swift_debt"]
-                and "Quicksilver Motion" not in t.u[i]["spent"]
-            ):
-                plan["stride"] = "Quicksilver Motion"
-        if (
-            not i
-            and mode == "recover"
-            and "narrow" in s.get("dropped", {}).get("Arik", {})
-            and not t.d[i].crippled
-        ):
-            plan = dict(retrieve="narrow")
-        if (
-            not i
-            and "storm" in s.get("dropped", {}).get("Arik", {})
-            and not t.d[i].crippled
-            and not plan
-            and math.dist(t.people[i]["position"], s["dropped"]["Arik"]["storm"]) <= 5
-        ):
-            plan = dict(retrieve="storm", main="storm single")
-        if t.adaptive(i) and "move" in plan and not t.u[i]["swift_debt"] and t.sees(i, 1 - i):
-            origin = t.people[i]["position"]
-            dest = plan["move"]
-            if (
-                0 < math.dist(origin, dest) <= t.people[i].get("shadow_step", 0)
-                and all("dark" in r.terrain.tags(t.zones, p) for p in (origin, dest))
-                and not r.terrain.tags(t.zones, dest).intersection({"solid", "barrier"})
-                and r.terrain.clear(t.zones, origin, dest, {"no_teleport"})
-            ):
-                plan = dict(shadow=dest)
-        if (
-            i == 1 and not plan and "Reserve single" in t.rules[i]
-            and t.u[i].get("form") == "empty"
-            and t.sees(i, 0)
-            and math.dist(t.people[i]["position"], t.people[0]["position"])
-                <= t.people[i].get("reach", 5)
-            and "Arm/Weapon Hand" not in t.d[i].crippled
-            and "reserve_sword" not in s.get("dropped", {}).get("Rilvyr", {})
-        ):
-            main = "pass" if t.d[i].nonlethal_condition() == "staggered" else "Reserve single"
-            plan = dict(form="reserve_sword", main=main, target="Arik")
-        if (
-            i == 1 and not plan and "Weapon Disarm" in t.rules[i]
-            and t.u[i]["form"] in t.rules[i]["Weapon Disarm"]["forms"]
-            and t.disarm_available(i, 0)
-            and not any(
-                e.get("ability") == "Weapon Disarm"
-                for turn in logs for e in turn["events"]
-            )
-        ):
-            plan = dict(main="Weapon Disarm", target="Arik")
-        logs.append(t.run(plan))
+        logs.append(t.run(choose(t, mode, logs)))
     return s, logs
+
+
+def setup(
+    reports,
+    gap,
+    seed,
+    *,
+    adaptive=False,
+    trace=False,
+    zones=None,
+    revision=1,
+    death_throes=None,
+):
+    """The opening state of ``fight``, for callers that step it themselves."""
+    s = r.start(reports, actors(reports, gap, death_throes), seed, True, zones=zones)
+    if adaptive:
+        s.update(adaptive=adaptive, tactics_revision=revision)
+    if trace:
+        s["trace_choices"] = True
+    return s
+
+
+def choose(t, mode, logs):
+    """The pit's scripted declaration for the turn ``t`` is about to run."""
+    s = t.s
+    i = t.i
+    x = t.people[i]["position"][0]
+    y = t.people[1 - i]["position"][0] if t.sees(i, 1 - i) else x
+    plan = {}
+    if (
+        abs(x - y) > 5
+        and not t.u[i].get("prone")
+        and "held_by" not in t.u[i]
+        and "holding" not in t.u[i]
+    ):
+        travel = min(abs(x - y) - 5, 60 if i else 70)
+        plan["move"] = [x + int(math.copysign(travel, y - x)), 0, 0]
+        if (
+            i
+            and "Quicksilver Motion" in t.rules[i]
+            and not t.u[i]["swift_debt"]
+            and "Quicksilver Motion" not in t.u[i]["spent"]
+        ):
+            plan["stride"] = "Quicksilver Motion"
+    if (
+        not i
+        and mode == "recover"
+        and "narrow" in s.get("dropped", {}).get("Arik", {})
+        and not t.d[i].crippled
+    ):
+        plan = dict(retrieve="narrow")
+    if (
+        not i
+        and "storm" in s.get("dropped", {}).get("Arik", {})
+        and not t.d[i].crippled
+        and not plan
+        and math.dist(t.people[i]["position"], s["dropped"]["Arik"]["storm"]) <= 5
+    ):
+        plan = dict(retrieve="storm", main="storm single")
+    if t.adaptive(i) and "move" in plan and not t.u[i]["swift_debt"] and t.sees(i, 1 - i):
+        origin = t.people[i]["position"]
+        dest = plan["move"]
+        if (
+            0 < math.dist(origin, dest) <= t.people[i].get("shadow_step", 0)
+            and all("dark" in r.terrain.tags(t.zones, p) for p in (origin, dest))
+            and not r.terrain.tags(t.zones, dest).intersection({"solid", "barrier"})
+            and r.terrain.clear(t.zones, origin, dest, {"no_teleport"})
+        ):
+            plan = dict(shadow=dest)
+    if (
+        i == 1 and not plan and "Reserve single" in t.rules[i]
+        and t.u[i].get("form") == "empty"
+        and t.sees(i, 0)
+        and math.dist(t.people[i]["position"], t.people[0]["position"])
+            <= t.people[i].get("reach", 5)
+        and "Arm/Weapon Hand" not in t.d[i].crippled
+        and "reserve_sword" not in s.get("dropped", {}).get("Rilvyr", {})
+    ):
+        main = "pass" if t.d[i].nonlethal_condition() == "staggered" else "Reserve single"
+        plan = dict(form="reserve_sword", main=main, target="Arik")
+    if (
+        i == 1 and not plan and "Weapon Disarm" in t.rules[i]
+        and t.u[i]["form"] in t.rules[i]["Weapon Disarm"]["forms"]
+        and t.disarm_available(i, 0)
+        and not any(
+            e.get("ability") == "Weapon Disarm"
+            for turn in logs for e in turn["events"]
+        )
+    ):
+        plan = dict(main="Weapon Disarm", target="Arik")
+    return plan
 
 
 def monk_audit(logs):
