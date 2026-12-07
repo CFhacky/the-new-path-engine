@@ -2,6 +2,12 @@
 
 Follow [phase status](STATUS.md) and [original acceptance criteria](ROADMAP.md) first. Earlier next-step notes below are historical. Update phase status on every pass.
 
+## Phase 4 Mobility
+
+Mobility now adds its sourced four-point dodge AC to a movement opportunity and records the receipt on the attack. Removing the receipt removes exactly four AC under the controlled seed. Implemented stun and Dexterity denial suppress the bonus. The opportunity attack carries an internal context flag rather than a permanent attack-profile change.
+
+Phase 4 remains active. Next cover other sourced provoking actions and explicit withdrawal or Tumble movement. Equipment interruption remains open.
+
 ## Phase 4 Combat Reflexes
 
 The roster now derives one base attack of opportunity plus the Dexterity modifier from a passing Combat Reflexes receipt. Arik and Rilvyr each receive eight in the selected fixtures. The pool resets by round and is independent of hybrid defense reactions. Explicit ordinary melee profiles resolve before movement leaves a threatened square. Five-foot movement is exempt. Controlled tests cover flat-footed permission, an absent feat, budget exhaustion, reset and one opportunity across a multi-segment route. The 250 measured bouts remain 138–112 because their movement did not create a new trigger.

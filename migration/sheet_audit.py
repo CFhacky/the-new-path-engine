@@ -100,7 +100,7 @@ NOTES = {
     "Combat Reflexes": "Movement opportunity budget and flat-footed use are live. Other triggers remain open.",
     "Cleave": "Roster follow-up tested after a qualifying drop. Special profiles remain limited.",
     "Great Cleave": "Repeated follow-ups tested in a controlled four-actor encounter.",
-    "Mobility": "Verify movement-triggered AC and exclusions.",
+    "Mobility": "Adds four dodge AC against movement opportunities and suppresses with Dexterity denial.",
     "Precise Shot": "Verify firing into melee and exclusions.",
     "Improved Unarmed Strike": "Verify opportunity and unarmed status rules.",
 }

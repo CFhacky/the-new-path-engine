@@ -12,5 +12,7 @@ The controlled tests prove the following cases.
 - Removing the feat restores a one-attack budget and blocks use while flat-footed.
 - Five-foot movement does not provoke.
 - An exhausted budget blocks the attack and resets at the next round boundary.
+- A qualified mover receives Mobility’s +4 dodge AC against the opportunity.
+- Removing Mobility removes four AC, and an implemented Dexterity-denial condition suppresses it.
 
-This implementation covers movement out of a threatened square in the roster. It does not yet cover spellcasting, ranged attacks, unarmed attacks, grapple, disarm, sunder, item manipulation, withdrawal, Tumble, cover, concealment, reach changes or Mobility’s AC bonus. Those triggers require their own sourced declarations and tests. Opportunity profiles are encounter inputs because the current sheets contain several weapon forms. This creates no campaign event or approval.
+This implementation covers movement out of a threatened square in the roster. It does not yet cover spellcasting, ranged attacks, unarmed attacks, grapple, disarm, sunder, item manipulation, withdrawal, Tumble, cover, concealment or reach changes. Those triggers require their own sourced declarations and tests. Opportunity profiles are encounter inputs because the current sheets contain several weapon forms. This creates no campaign event or approval.

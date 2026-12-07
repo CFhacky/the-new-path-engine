@@ -759,6 +759,7 @@ class Turn(a.Turn):
             )
             attack = deepcopy(rule["effects"][0])
             attack["offsets"] = [0]
+            attack["_opportunity"] = True
             self.profile(attacker, attack)
             if not self.present(mover):
                 return
