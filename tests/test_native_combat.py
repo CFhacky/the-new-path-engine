@@ -178,6 +178,18 @@ class Contract(unittest.TestCase):
         self.assertEqual(abilities.heal_amount(5, 10, 2, 9), (7, 7))
         self.assertEqual(abilities.restore_amount(2, 5, 9), 5)
         self.assertEqual(abilities.restore_amount(2, 5, 1), 3)
+        # Reaction dispatch.
+        entries = [["a", None], ["b", "range"], ["c", None]]
+        self.assertEqual(abilities.window_choices("main", entries),
+                         (["a", "c"], {"b": "range"}, None))
+        self.assertEqual(abilities.window_choices("main", entries, "b")[2],
+                         "illegal main action b (range)")
+        self.assertEqual(abilities.window_choices("hurt", entries, "z")[2],
+                         "illegal hurt action z (unavailable)")
+        self.assertIsNone(abilities.window_choices("hurt", entries, "c")[2])
+        self.assertEqual(abilities.hurt_split([["x", True], ["y", False], ["z", True]]),
+                         ("y", ["x", "z"]))
+        self.assertEqual(abilities.hurt_split([["x", True]]), (None, ["x"]))
 
     def test_reference(self):
         self.check()
@@ -233,7 +245,7 @@ class FullCombat(unittest.TestCase):
                    "contest", "location", "injury_packet", "action_window", "spend_window",
                    "pay_action", "power_attack", "disarm_contest", "commit_ability", "expire",
                    "mod_expiry", "turn_upkeep", "round_upkeep", "save_outcome", "halve",
-                   "heal", "restore"):
+                   "heal", "restore", "window_choices", "hurt_split"):
             self.assertGreater(seen[op], 0, op)
 
 

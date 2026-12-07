@@ -216,6 +216,35 @@ def restore_amount(left, maximum, value):
     return min(maximum, left + value)
 
 
+def window_choices(window, entries, chosen=None):
+    """Legal and rejected abilities for a window, in policy order.
+
+    ``entries``: [name, rejection or None] for each ability timed to the window.
+    ``error`` names why an explicit choice is illegal."""
+    backend = f._transition_backend.get()
+    if backend:
+        out = backend("window_choices", window=window, entries=entries, chosen=chosen)
+        return out["legal"], out["rejected"], out["error"]
+    legal = [n for n, reason in entries if reason is None]
+    rejected = {n: reason for n, reason in entries if reason is not None}
+    error = None
+    if chosen is not None and chosen not in legal:
+        error = f"illegal {window} action {chosen} ({rejected.get(chosen, 'unavailable')})"
+    return legal, rejected, error
+
+
+def hurt_split(choices):
+    """The primary hurt reaction and the additional ones that may follow it.
+
+    ``choices``: [name, additional] in preference order."""
+    backend = f._transition_backend.get()
+    if backend:
+        primary, additional = backend("hurt_split", choices=choices)
+        return primary, additional
+    return (next((n for n, extra in choices if not extra), None),
+            [n for n, extra in choices if extra])
+
+
 def commit_ability(name, rule, unit):
     costs = rule.get("cost", {})
     prepared = bool(rule.get("prepared"))
@@ -1967,17 +1996,14 @@ class Turn:
         policy = self.c[i].get("policy", list(self.rules[i]))
         previous = self.window.get("manual", None)
         self.window["manual"] = chosen is not None
-        choices = []
-        rejected = {}
+        entries = []
         for n in policy:
             if self.rules[i][n]["time"] != w:
                 continue
             self.rejection = "unavailable"
-            if self.eligible(i, n):
-                choices.append(n)
-            else:
-                rejected[n] = self.rejection
-        legal = choices[:]
+            entries.append([n, None if self.eligible(i, n) else self.rejection])
+        legal, rejected, error = window_choices(w, entries, chosen)
+        choices = legal[:]
         reasons = {}
         if self.adaptive(i) and chosen is None:
             choices, reasons = tactics.select(self, i, w, choices)
@@ -1997,14 +2023,14 @@ class Turn:
         else:
             self.window["manual"] = previous
         if chosen is not None:
-            reason = rejected.get(chosen, "unavailable")
-            require(chosen in choices, f"illegal {w} action {chosen} ({reason})")
+            require(error is None, error)
             choices = [chosen]
         if w == "hurt" and chosen is None:
-            primary = next((n for n in choices if not self.rules[i][n].get("additional")), None)
+            primary, additional = hurt_split(
+                [[n, bool(self.rules[i][n].get("additional"))] for n in choices])
             used = bool(primary and self.fire(i, w, primary))
-            for n in choices:
-                if self.rules[i][n].get("additional") and self.eligible(i, n):
+            for n in additional:
+                if self.eligible(i, n):
                     used = self.fire(i, w, n) or used
             return used
         if not choices:
