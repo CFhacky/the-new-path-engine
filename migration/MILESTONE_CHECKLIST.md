@@ -1,0 +1,68 @@
+# New Path Engine milestone checklist
+
+This checklist restores the original engineering plan supplied by the project owner. The [eight-phase roadmap](ROADMAP.md) specifies implementation order. [Status](STATUS.md) gives the current checkpoint. A checked box covers only the stated evidence. A merged PR closes an implementation change. A milestone closes when its acceptance test passes.
+
+## Current acceptance gate
+
+**Milestone 3, universal ability engine. Roadmap Phase 4, character compilation.**
+
+- [ ] Build Rilvyr's complete martial repertoire from data, including alternative preparations, without character-specific Rust functions.
+- [ ] Account for every sourced Arik and Rilvyr grant, item, resource, modifier and timing rule. Record unresolved authority separately.
+- [ ] Provide a linked legal-use and rejected-use test for each executable entry. Feature presence, one observed use and scheduler agreement are distinct evidence.
+
+Use the [character inventory](CHARACTER_INVENTORY.md), [preparation evidence](PREPARATION_COVERAGE.md) and [mechanical coverage](MECHANICS_COVERAGE.md) to check off each entry.
+
+- [x] Iron Heart Surge removes a declared eligible group, preserves the others, rejects unavailable choices and expires its +2 attack modifier at the end of Rilvyr's next turn. [Live resolver tests](../tests/test_qualification_tactics.py)
+- [x] Quicksilver Motion can spend the extra move on a pickup while preserving the normal opportunity and full attack. [Live resolver test](../tests/test_quicksilver_equipment.py)
+- [ ] **Next executable item.** Audit Rilvyr's sourced Improved Disarm against the general disarm action. Verify opposed modifiers, retaliation eligibility, weapon state and action expenditure independently of Combat Familiarity's scenario opening.
+- [ ] Continue Arik's equipment and resource receipts. The unsupplied Death Throes scene rulings are in the [ruling register](GM_RULINGS_REQUIRED.md).
+
+
+The existing Codex is the source for repertoire entries. The compiler can [bind it directly](../CHARACTERS.md#bind-a-sheets-existing-features-from-the-codex). Outside-corpus maneuvers and optional tactical experiments do not close the current character gate. Carry those items under their own milestones.
+
+## Before implementation and Milestone 0 — Engineering specification
+
+- [x] Record repository modules, data and initial scenario fixtures. [Inventory](INVENTORY.md)
+- [x] Record architecture, input and ability schemas, provenance and migration boundaries. [Architecture](ARCHITECTURE.md) · [Schema](SCHEMA.md) · [Authority](../AUTHORITY.md)
+- [x] Record acceptance criteria, baseline benchmarks, validation evidence and unresolved rulings. [Roadmap](ROADMAP.md) · [Benchmarks](BENCHMARKS.md) · [Validation](VALIDATION.md) · [Rulings](GM_RULINGS_REQUIRED.md)
+- [ ] Complete the inventory across campaign mechanics, hardcoded behavior, external data dependencies and bottlenecks. It must cover hybrid actions, defenses, anatomy and critical injuries, transformations, shared bodies, persistence, equipment, reactions, sentient items, summons, travel and concealed knowledge.
+- [ ] Complete the representative fixture set. Arik, Rilvyr, Retsu, the adult force dragon and Arauthator have scoped fixtures or historical evidence. A dedicated caster, ordinary soldier and summon still need distinct end-to-end acceptance fixtures.
+
+## Milestone 1 — Rust foundation
+
+- [x] Native clock, recorded dice, checkpoint serialization, Python interoperability and GitHub checks verified for the paired runners.
+- [x] Same checkpoint and retained dice reproduce the scoped histories across the paired schedulers.
+- [ ] Verify native ownership of the complete encounter state, actor identity, random generation and resume contracts through the release boundary. [Validation](VALIDATION.md)
+
+## Milestone 2 — Combat kernel
+
+- [x] Verify native scheduler and scoped defense, injury and critical-expiry transitions against independent examples.
+- [ ] Demonstrate full ordinary combat and hybrid injury outcomes on the target kernel. Verify action expenditure, attacks, active defenses, saves, typed damage, conditions, interruptions, death and incapacitation. Python still owns substantial combat orchestration. [Architecture](ARCHITECTURE.md)
+
+## Milestone 3 — Universal ability engine
+
+- [x] Compile scoped sheet grants and shared definitions. Import existing Codex records. Run controlled legal and rejected examples.
+- [ ] Meet the active repertoire and character completeness gate above. Prefer data definitions and existing operations. Add shared engine operations only where the listed mechanic needs one. [Character inventory](CHARACTER_INVENTORY.md)
+
+## Milestone 4 — Advanced encounters
+
+- [x] Exercise scoped spatial terrain, visibility, equipment, forms, Ready and interrupts.
+- [ ] Verify shared-body ownership, sustained effects, summons and independent participants across the required fixtures.
+- [ ] Reproduce the full Retsu and dragon encounters using the shared resolver without their historical controllers. The existing four archived replays provide evidence of bounded reproduction. [Replays](../REPLAYS.md)
+
+## Milestone 5 — Character translation
+
+- [x] Import scoped native hybrid and 3.5 sheets, GURPS data, shared catalogs and named Codex features. Report unresolved mechanics.
+- [ ] Verify complete input-to-first-turn paths and translated sheets, executable definitions, conversion reports and readiness. Sequence the work through native hybrid, D&D 3.5e, GURPS 4e, Pathfinder 1e, D&D 5e, then other editions and Pathfinder 2e.
+- [ ] Locate and test the existing D&D 4e and Pathfinder transcriptions. No separately labelled entries were found in the inspected Windows export. Preserve any entries found elsewhere. [Sources](SOURCES.md)
+
+## Milestone 6 — Tactical intelligence
+
+- [x] Exercise scoped adaptive policies, hidden information and recorded reasons for selecting or declining an action.
+- [ ] Validate independent Arik and Rilvyr choices without fixed action sequences. Include training, intelligence, personality, familiarity and different skill levels. Verify opportunity counts, decisions and effect outcomes. Evaluate opponent modelling after foundational mechanics pass. [Ability and tactics](ABILITY_AND_TACTICS.md)
+
+## Milestone 7 — Campaign integration
+
+- [x] Record separate simulation and campaign authority controls. Verify scoped Windows execution.
+- [ ] Verify persistent progression, injuries, equipment and resource handoff with encounter reports, GM interventions and journaling. Keep actual play authority distinct.
+- [ ] Meet performance, memory, rollback and platform acceptance criteria before promoting a release. [Benchmarks](BENCHMARKS.md)

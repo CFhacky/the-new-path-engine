@@ -762,6 +762,33 @@ class Integration(unittest.TestCase):
         with self.assertRaises(ValueError):
             t.fire(1, "main", "Iron Heart Surge")
 
+    def test_surge_can_remove_a_declared_condition_without_removing_the_others(self):
+        state = r.start(self.cards, pit.actors(self.cards, 5), 1, True)
+        state["order"] = [1, 0]
+        for group in ("slow", "blind"):
+            state["units"][1]["mods"].append(
+                dict(group=group, stat="ac", value=-1, until="end", expiry=5)
+            )
+        requested = dict(main="Iron Heart Surge", swift="pass", purge_group="blind")
+        result, log = r.step(state, requested)
+        groups = {m["group"] for m in result["units"][1]["mods"]}
+        self.assertIn("slow", groups)
+        self.assertNotIn("blind", groups)
+        self.assertIn("Iron Heart Surge", result["units"][1]["spent"])
+        self.assertEqual([e["removed"] for e in log["events"] if "removed" in e], ["blind"])
+        self.assertEqual(r.Turn(result).mod(1, "accuracy") - r.Turn(state).mod(1, "accuracy"), 2)
+        self.assertTrue(any(m["group"] == "surge" for m in result["units"][1]["mods"]))
+        result, _ = r.step(result, dict(main="pass", swift="pass"))
+        self.assertTrue(any(m["group"] == "surge" for m in result["units"][1]["mods"]))
+        result, _ = r.step(result, dict(main="pass", swift="pass"))
+        self.assertFalse(any(m["group"] == "surge" for m in result["units"][1]["mods"]))
+        with self.assertRaisesRegex(ValueError, "no qualifying condition"):
+            r.step(state, dict(requested, purge_group="silenced"))
+        with self.assertRaisesRegex(ValueError, "supported condition"):
+            r.step(state, dict(requested, purge_group="stun.skip"))
+        with self.assertRaisesRegex(ValueError, "explicit main action"):
+            r.step(state, dict(requested, main="auto"))
+
     def test_escape_requires_hold_and_checks_result(self):
         for roll, escaped in [(1, False), (20, True)]:
             t = self.turn(1)

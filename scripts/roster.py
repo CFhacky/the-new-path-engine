@@ -1375,6 +1375,7 @@ class Turn(a.Turn):
                 "flanking",
                 "power_attack",
                 "expertise",
+                "purge_group",
                 "withdraw",
                 "tumble",
                 "tumble_order",

@@ -11,3 +11,5 @@ No decision here changes a sheet. Check current ratifications before escalating 
 These questions do not block scheduler work. Label affected runs provisional.
 
 * How long should a stun inflicted during the target’s own turn last? See [the paired duration trial](STUN_DURATION.md). The critical injury turn-loss rule is independent.
+
+* For the measured Death Throes pit, the scene still needs an authoritative save type, DC, success effect, odd-point assignment and affected targets. The default batch identifies the affected bouts as pending lethal resolution. See [the binding contract](DEATH_THROES.md).
