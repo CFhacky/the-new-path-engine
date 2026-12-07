@@ -276,7 +276,7 @@ class Dnd5eSynthetic(PathChecks, unittest.TestCase):
     overlay = "foreign/overlay.json"
     layout = "foreign/layout.json"
     systems = ("5e",)
-    kernel_unsupported = "class_level"
+    kernel_unsupported = None
 
     def test_fields_outside_the_layout_are_unsupported(self):
         self.assertIn(
