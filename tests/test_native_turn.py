@@ -258,8 +258,11 @@ SCENES = {
         [{}],
     ]),
 }
+# Rays at a target with no hybrid Dodge resolve only past the defense gate (a
+# confirmed critical); seeds 0, 1, 3, 5, 7 and 12 carry typed ray damage.
+SCENES["ray-long"] = (cl.INTERRUPT, [[{}], [{"main": "Ray of Frost"}, {"main": "Quarterstaff"}, {}]] * 12)
 # What a scene may reach that the kernel turn does not resolve yet.
-OPEN = {"ray or energy damage"}
+OPEN = set()
 
 
 @unittest.skipUnless(NATIVE, "Rust unavailable")
