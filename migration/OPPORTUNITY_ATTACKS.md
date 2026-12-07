@@ -2,7 +2,9 @@
 
 The roster now has a source-bound opportunity budget independent of its hybrid active-defense reactions. Every creature starts with one attack of opportunity per round. A passing Combat Reflexes receipt adds the positive Dexterity modifier and permits attacks while flat-footed. Arik and Rilvyr each have Dexterity 24 in the selected fixtures, so each receives eight total attacks of opportunity per round.
 
-An encounter actor supplies one ordinary melee profile or a form-to-profile map through `opportunity`. The loader rejects unknown rules, paid rules, ranged profiles and multi-effect rules. A movement action longer than five feet provokes once from each visible enemy that threatened the square being left. A route through several threatened squares remains one opportunity for that enemy. Five-foot movement does not provoke. Standing up, picking up a dropped item and sheathing a held weapon now use the same resolver. Each event records the exact action label and the Player’s Handbook action-table source. The attack resolves before the provoking state change. A dropped or disabled actor cannot complete it.
+An encounter actor supplies one ordinary melee profile or a form-to-profile map through `opportunity`. The loader rejects unknown rules, paid rules, ranged profiles and multi-effect rules. A movement action longer than five feet provokes once from each visible enemy that threatened the square being left. A route through several threatened squares remains one opportunity for that enemy. Five-foot movement does not provoke. Standing up, picking up a dropped item, sheathing a held weapon and explicitly declared combat abilities use the same resolver. Every declaration must match a true entry in the Player’s Handbook action table. Each event records that exact label and source. The attack resolves before the provoking state change or ability effect. A dropped or disabled actor cannot complete it.
+
+Rilvyr’s three drow abilities declare `use spell-like ability`: Drow darkness at equivalent spell level 2, Dancing Lights at level 0 and Faerie Fire at level 1. Their scene binding must supply Concentration +31. Each damaging opportunity requires DC 10 + damage + equivalent spell level. Failure consumes the daily use and cancels the effect; success continues. The action table, spell transcriptions and proposed Concentration value remain separate receipts.
 
 The controlled tests prove the following cases.
 
@@ -18,5 +20,9 @@ The controlled tests prove the following cases.
 - Recovering a dropped item provokes before the item returns to the hand.
 - Sheathing Narrow Measure provokes before the Talon form transition.
 - A Quick Draw from the unarmed form does not provoke.
+- Each of Rilvyr’s three declared drow spell-like abilities carries the sourced trigger.
+- A damaging opportunity can fail Concentration, consume Darkness and prevent its field; a passing check creates it.
+- Omitting required Concentration data rejects the encounter before play.
+- A constructed ranged-attack declaration triggers the same resolver without requiring magical Concentration data.
 
-This implementation covers movement out of a threatened square, standing, recovering a dropped item and sheathing a weapon. It does not yet cover spellcasting, ranged attacks, unarmed attacks, grapple, disarm, sunder, other item manipulation, withdrawal, Tumble, cover, concealment or reach changes. Those triggers require their own sourced declarations and tests. Opportunity profiles are encounter inputs because the current sheets contain several weapon forms. This creates no campaign event or approval.
+This implementation covers movement out of a threatened square, standing, recovering a dropped item, sheathing a weapon, explicitly declared ranged attacks and Rilvyr’s three sourced spell-like abilities. It does not infer an activation category for Arik’s Lightning Arsenal or other unclassified powers. Ordinary spellcasting, unarmed attacks, grapple, disarm, sunder, other item manipulation, withdrawal, Tumble, cover, concealment and reach changes remain incomplete. Opportunity profiles are encounter inputs because the current sheets contain several weapon forms. This creates no campaign event or approval.

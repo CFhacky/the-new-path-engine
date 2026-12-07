@@ -20,11 +20,16 @@ def records():
     return json.loads(Path(__file__).with_name("spells_srd35.json").read_text(encoding="utf8"))
 
 
-def compile_spell(name, level, *, cost=None, rounds=None):
+def compile_spell(name, level, *, cost=None, rounds=None, activation=None, spell_level=None):
     if type(level) != int or level < 1:
         raise ValueError("invalid caster level")
     if name not in SUPPORTED:
         raise ValueError("unmapped spell")
+    if activation is not None:
+        if activation not in ("spell", "spell_like"):
+            raise ValueError("unsupported activation")
+        if type(spell_level) is not int or spell_level < 0:
+            raise ValueError("activation requires spell level")
     row = records()[name.casefold()]
     text = row["text"]
     duration = re.search(r"^Duration: (.+)$", text, re.M)[1]
@@ -40,6 +45,11 @@ def compile_spell(name, level, *, cost=None, rounds=None):
     if type(rounds) != int or rounds < 1:
         raise ValueError("invalid duration")
     spec = dict(time="main", manual=True, cost=cost or {})
+    if activation:
+        spec["provokes"] = {
+            "spell": "cast a spell (1 action casting time)",
+            "spell_like": "use spell-like ability",
+        }[activation]
     effect = dict(op="mod", stat="ac", value=0, group=name.casefold(), until="end", turns=rounds)
     field = None
     if name in ("Invisibility", "Invisibility, Greater"):
@@ -69,4 +79,6 @@ def compile_spell(name, level, *, cost=None, rounds=None):
         source="scripts/spells_srd35.json",
         sha256=hashlib.sha256(text.encode()).hexdigest(),
     )
+    if activation:
+        receipt.update(activation=activation, spell_level=spell_level)
     return spec, field, receipt

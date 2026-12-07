@@ -37,6 +37,7 @@ def inventory(report):
                 manual=bool(r.get("manual")),
                 costs=costs,
                 melee=categories,
+                provokes=r.get("provokes", ""),
             )
         )
     return rows
@@ -186,6 +187,7 @@ def run():
                 "Manual flag",
                 "Cost pools",
                 "Melee categories",
+                "Provokes",
                 "Legal",
                 "Rejected",
                 "Used",
@@ -197,6 +199,7 @@ def run():
                     r["manual"],
                     ", ".join(r["costs"]),
                     ", ".join(r["melee"]),
+                    r["provokes"],
                     *[seen[r["name"]][k] for k in ("legal", "rejected", "used")],
                 )
                 for r in rows

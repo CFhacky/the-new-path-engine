@@ -2,11 +2,17 @@
 
 Follow [phase status](STATUS.md) and [original acceptance criteria](ROADMAP.md) first. Earlier next-step notes below are historical. Update phase status on every pass.
 
+## Phase 4 declared ranged and spell-like actions
+
+Compiled abilities can now carry an exact `provokes` declaration validated against the existing Player’s Handbook action table. Rilvyr’s Drow darkness, Dancing Lights and Faerie Fire transcriptions declare spell-like activation and equivalent spell levels. The encounter must supply his sourced Concentration +31. A damaging opportunity makes one DC 10 + damage + spell-level check per hit; failure spends the daily use and cancels the effect. Controlled tests cover failure, success, missing concentration data and a constructed ordinary ranged declaration.
+
+The measured 250-bout fixture remains 125–125 because the cautious automatic policy does not choose the three manual drow abilities. Arik’s Lightning Arsenal was used only as a constructed ranged regression: its actual extraordinary, supernatural or spell-like category is not verified and the fixture does not claim one. Phase 4 remains active. Next implement explicit withdrawal and Tumble movement, then verify remaining action categories before binding them.
+
 ## Phase 4 provoking actions
 
 Standing, picking up a dropped item and sheathing a weapon now call the Combat Reflexes opportunity resolver before changing state. Every call must match a true entry in the existing Player’s Handbook action table and records that source. Controlled cases prove prone timing, retrieval order, a Narrow-to-Talon stow, lethal interruption and the non-provoking Quick Draw case. Opportunity resolution restores the prior target binding after an interrupt.
 
-The measured 250-bout fixture is now 125–125 because Rilvyr can strike while Arik stows Narrow Measure before extending the Talons. This is a regression outcome, not a certified win rate. Phase 4 remains active. Next bind sourced spell-like and ranged provoking actions, then implement withdrawal or Tumble movement. Other item actions remain open.
+The measured 250-bout fixture is now 125–125 because Rilvyr can strike while Arik stows Narrow Measure before extending the Talons. This is a regression outcome, not a certified win rate. Phase 4 remains active. Later sections record subsequent work. Other item actions remain open.
 
 ## Phase 4 Mobility
 

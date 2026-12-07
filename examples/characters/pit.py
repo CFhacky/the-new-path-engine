@@ -411,8 +411,15 @@ def prepare(mode, school, source=None, single_check=False, native_patient=False)
             if idx:
                 cards[idx].setdefault("pools", {})[label] = {"max": 1}
                 cost = {label: 1}
+            activation = {}
+            if idx:
+                activation = dict(
+                    activation="spell_like",
+                    spell_level={"Darkness": 2, "Dancing Lights": 0, "Faerie Fire": 1}[name],
+                )
             cards[idx]["abilities"][label] = dict(
-                transcription=name, params=dict(level=level, cost=cost, rounds=rounds)
+                transcription=name,
+                params=dict(level=level, cost=cost, rounds=rounds, **activation),
             )
         if carrier:
             _, derived_stun = transcribed.stunning_fist(ar, monk_bonus=True)
@@ -613,6 +620,15 @@ def actors(reports, gap):
             position=[gap, 0, 0],
             speed=30,
             fields=reports[1].get("fields", {}),
+            spells={
+                label: dict(level=level, concentration=reports[1]["card"]["skills"]["Concentration"])
+                for label, level in (
+                    ("Drow darkness", 2),
+                    ("Dancing Lights", 0),
+                    ("Faerie Fire", 1),
+                )
+                if label in reports[1]["rules"]
+            },
             ranges={"Faerie Fire": 1200} if "Faerie Fire" in reports[1]["rules"] else {},
             darkvision=120,
             standard=[
