@@ -1932,6 +1932,9 @@ impl Turn {
                 if self.condition(i).as_deref() == Some("staggered") {
                     return reject("staggered: full-round movement");
                 }
+                if plan.contains_key("stride") || plan.contains_key("form") {
+                    return reject("full-round movement conflict");
+                }
                 let main = plan.get("main").cloned().unwrap_or(json!("pass"));
                 if !(main == "pass" || main == "auto") {
                     return reject("full-round movement");
