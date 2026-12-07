@@ -125,6 +125,8 @@ def _like(value, reference):
 # Key order of records the kernel creates, as roster.py creates them.
 _TIMELINE = dict.fromkeys(("order", "pending", "round", "ready", "opened"))
 _READY = dict.fromkeys(("against", "when", "action", "within"))
+_SUMMON = dict.fromkeys(("by", "state", "rule", "from", "duration", "until"))
+_ACTIVITY = dict.fromkeys(("index", "feet", "speed", "combat", "speaking", "physical", "silent"))
 
 
 def _reference(state, plan):
@@ -132,7 +134,14 @@ def _reference(state, plan):
     ready = plan.get("ready") if isinstance(plan.get("ready"), dict) else _READY
     held = {x["id"]: ready for x in state.get("actors", []) if isinstance(x, dict) and "id" in x}
     held.update(state.get("held") or {})
-    return dict(state, timeline=state.get("timeline") or _TIMELINE, held=held)
+    extra = {}
+    if isinstance(state.get("summons"), dict):
+        extra["summons"] = {k: _SUMMON for k in state["summons"]}
+    ids = [x["id"] for x in state.get("actors", []) if isinstance(x, dict) and "id" in x]
+    activity = {k: _ACTIVITY for k in ids}
+    activity.update(state.get("activity") or {})
+    return dict(state, timeline=state.get("timeline") or _TIMELINE, held=held, activity=activity,
+                **extra)
 
 
 def _events_like(value, plan):
