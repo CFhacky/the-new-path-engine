@@ -19,7 +19,7 @@ Notion 2fbe821484b081a79c20db298627cd04 and mastery ruling 42ee821484b081bab0b3d
 | Quick Draw | pass | a8ae51fba800 | A verified draw can become free. Stowing remains a move action. |
 | Improved Unarmed Strike | pass | f938f8980e14 | Suppresses the sourced opportunity trigger on declared unarmed attacks. |
 | Improved Grapple | pass | e096f17e44a1 | Included in the supplied contest total and suppresses Grasp's grapple-start opportunity. |
-| Power Attack | pass | bb7eb20bc872 | Manual exchange for classified melee profiles. See declaration tests. |
+| Power Attack | pass | bb7eb20bc872 | Direct mixed routines check each declared exchange before selection. Unknown categories require zero exchange. Nested reactions still check at execution. |
 | Cleave | pass | ea848c8b3ae3 | Roster follow-up tested after a qualifying drop. Special profiles remain limited. |
 | Great Cleave | pass | be1b626373e3 | Repeated follow-ups tested in a controlled four-actor encounter. |
 | Improved Initiative | pass | 514422dd893d | Included in supplied totals. |

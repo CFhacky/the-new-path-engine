@@ -509,6 +509,39 @@ class Integration(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "qualified Power Attack"):
             r.step(state, dict(main="Ordinary", power_attack=1))
 
+    def test_mixed_power_preflight_and_live_zero_exchange(self):
+        t = self.turn()
+        rule = t.rules[0]["Kicks and Talons"]
+        count = len(t.profile_offsets(0, rule["effects"][0]))
+        t.u[0]["power_attack"] = [1] * count + [2]
+        before = copy.deepcopy(t.u[0])
+        self.assertIn(f"swing {count + 1}", t.power_blocker(0, rule))
+        self.assertEqual(t.u[0], before)
+        state = r.start(self.cards, pit.actors(self.cards, 5), 9, True)
+        state["order"] = [0, 1]
+        state["units"][0]["form"] = "talons"
+        state["units"][1]["native"]["hp"] = 10000
+        plan = dict(main="Kicks and Talons", swift="pass", power_attack=2)
+        with self.assertRaisesRegex(ValueError, f"effect 2, swing {count + 1}"):
+            r.step(state, plan)
+        plan["power_attack"] = [1] * count
+        _, log = r.step(state, plan)
+        attacks = [e for e in log["events"] if e.get("attacker") == "Arik"]
+        self.assertGreater(len(attacks), count)
+        self.assertEqual(attacks[0]["power_attack"]["damage_bonus"], 1)
+        self.assertNotIn("power_attack", attacks[count])
+
+    def test_power_preview_tracks_shared_slots_without_spending(self):
+        t = self.turn()
+        t.u[0]["left"]["sample"] = 1
+        known = dict(op="profile", paid_slot="sample", power_category="unarmed")
+        rule = dict(effects=[dict(op="profile", ranged=True), known, known, dict(op="profile")])
+        t.u[0]["power_attack"] = [1, 1, 1, 1]
+        self.assertIn("effect 4, swing 4", t.power_blocker(0, rule))
+        self.assertEqual(t.u[0]["left"]["sample"], 1)
+        t.u[0]["power_attack"][-1] = 0
+        self.assertIsNone(t.power_blocker(0, rule))
+
     def test_power_categories(self):
         for category, factor in [
             ("light", 0),

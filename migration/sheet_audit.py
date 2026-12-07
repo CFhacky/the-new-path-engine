@@ -89,7 +89,7 @@ NOTES = {
             "Improved Critical",
         )
     },
-    "Power Attack": "Manual exchange for classified melee profiles. See declaration tests.",
+    "Power Attack": "Direct mixed routines check each declared exchange before selection. Unknown categories require zero exchange. Nested reactions still check at execution.",
     "Combat Expertise": "Manual exchange on explicitly marked attacks. Duration is provisional.",
     "Improved Initiative": "Included in supplied totals.",
     "Iron Will": "Included in supplied totals.",
