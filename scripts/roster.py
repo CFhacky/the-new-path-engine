@@ -376,6 +376,46 @@ class Turn(a.Turn):
             key = self.ids[other]
             self.u[actor]["dream"] = self.u[actor].setdefault("dreams", {}).setdefault(key, {})
 
+    def travel(self, i):
+        x = self.people[i]
+        travel = dict(x.get("mobility", {}).get(self.u[i].get("form"), {}))
+        speeds = [m["value"] for m in self.u[i]["mods"] if m["stat"] == "flight"]
+        travel["fly"] = max([travel.get("fly", x.get("fly", 0)), *speeds])
+        return travel
+
+    def expire(self, i, at):
+        flying = self.travel(i)["fly"]
+        super().expire(i, at)
+        self.check_landing(i, flying)
+
+    def check_landing(self, i, flying):
+        origin = self.people[i]["position"]
+        if not flying or self.travel(i)["fly"] or origin[2] <= 0:
+            return
+        ground = [*origin[:2], 0]
+        require(
+            terrain.clear(self.zones, origin, ground, {"solid", "barrier"}),
+            "flight lost above an obstruction; resolve landing surface",
+        )
+        dice = min(20, int(origin[2] // 10))
+        policy = self.s.get("fall_policy")
+        require(
+            not dice or policy in ("physical_d6", "safe"),
+            "flight lost aloft; select scenario fall_policy physical_d6 or safe",
+        )
+        self.people[i]["position"] = ground
+        self.events.append(
+            dict(
+                actor=i,
+                fall=origin[2],
+                landing=ground,
+                policy=policy,
+                dice=dice if policy == "physical_d6" else 0,
+            )
+        )
+        if dice and policy == "physical_d6":
+            self.effect(i, dict(op="energy", kind="physical", value=f"{dice}d6"))
+
     def prepare_action(self, plan):
         i = self.i
         x = self.people[i]
@@ -389,8 +429,7 @@ class Turn(a.Turn):
             self.moved = True
             spent = not x.get("standard")
             self.events.append(dict(actor=i, stood=True))
-        travel = dict(x.get("mobility", {}).get(self.u[i].get("form"), {}))
-        travel["fly"] = max(travel.get("fly", x.get("fly", 0)), self.mod(i, "flight"))
+        travel = self.travel(i)
         if "toward" in plan:
             require(
                 not set(plan).intersection({"move", "path", "shadow", "stride"}), "choose one route"
@@ -542,7 +581,9 @@ class Turn(a.Turn):
             ),
             "retrieve item before switching",
         )
-        return super().change(i, name, reason)
+        flying = self.travel(i)["fly"]
+        super().change(i, name, reason)
+        self.check_landing(i, flying)
 
     def lost(self, i, status):
         if status == "disarmed" and status in self.form(i).get("lost", {}):
@@ -855,6 +896,16 @@ def run(path, rounds, seed, scoped):
         scoped,
         data.get("zones"),
     )
+    if "fall_policy" in data:
+        require(data["fall_policy"] in ("physical_d6", "safe"), "unknown fall policy")
+        state["fall_policy"] = data["fall_policy"]
+    if "preserve_concealment" in data:
+        names = data["preserve_concealment"]
+        require(
+            isinstance(names, list) and set(names) <= set(x["id"] for x in actors),
+            "unknown concealed actor",
+        )
+        state["preserve_concealment"] = names
     if "adaptive" in data:
         names = data["adaptive"]
         require(
