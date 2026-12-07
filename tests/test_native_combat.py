@@ -20,7 +20,7 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path[:0] = [str(ROOT / "scripts"), str(ROOT / "tests")]
+sys.path[:0] = [str(ROOT / "scripts"), str(ROOT / "tests"), str(ROOT)]
 import abilities, combat_log as cl, fused_round as f, kernel_bridge as bridge, roster as r  # noqa: E402
 from test_control_fixtures import HOB  # noqa: E402
 
@@ -43,6 +43,7 @@ SUITES = [
     "test_rilvyr_repertoire_live",
     "test_quicksilver_equipment",
     "test_weapon_disarm",
+    "test_qualification_tactics",
 ]
 
 
@@ -193,7 +194,7 @@ class FullCombat(unittest.TestCase):
             result = unittest.TextTestRunner(stream=stream, verbosity=0).run(suite)
         stream.close()
         self.assertTrue(result.wasSuccessful(), result.failures + result.errors)
-        self.assertGreaterEqual(result.testsRun, 245)
+        self.assertGreaterEqual(result.testsRun, 330)
         for op in ("attack_roll", "d20_check", "armor_damage", "typed_damage", "select",
                    "contest", "location", "injury_packet", "action_window", "spend_window",
                    "pay_action", "power_attack", "disarm_contest", "commit_ability"):
