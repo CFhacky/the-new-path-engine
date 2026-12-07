@@ -37,6 +37,37 @@ Sheet Tumble +14.
 | Weapon Focus (Tempest) | pass | 14d965d37e5a | Included in Tempest totals. Bond supplies proficiency. |
 | Improved Critical (Tempest) | pass | 4f4d44757a2d | Included in the threat range. |
 
+### Unclassified melee profiles
+
+24 compiled locations need review. Reused profiles can share a source. A missing category matters for a nonzero Power Attack exchange. Locations are zero-based within each compiled rule.
+
+| Rule | Profile path |
+|---|---|
+| Grasp | effects[0] |
+| Kicks and Talons | effects[1] |
+| Kicks and Talons | effects[2] |
+| Paired Narrow | effects[1] |
+| Trip | effects[0] |
+| Trip | effects[0].contact[0].follow |
+| storm Balor | effects[1] |
+| storm Perfect Parry | effects[0].reply |
+| storm routine | effects[1] |
+| storm routine | effects[3] |
+| storm talons Perfect Parry | effects[0].reply |
+| storm talons Sovereign | effects[0] |
+| storm talons response | effects[0] |
+| storm talons routine | effects[0] |
+| storm talons single | effects[0] |
+| talons Perfect Parry | effects[0].reply |
+| talons Sovereign | effects[0] |
+| talons response | effects[0] |
+| talons routine | effects[0] |
+| talons single | effects[0] |
+| tempest Balor | effects[1] |
+| tempest Perfect Parry | effects[0].reply |
+| tempest routine | effects[1] |
+| tempest routine | effects[3] |
+
 ### Resources
 
 | Pool | Maximum | Reset cadence | Cadence evidence | Audit state |
@@ -241,6 +272,18 @@ Proposed CP total 840. The compiler checks this against the individual entries.
 | 8 | Greater Weapon Focus (primary) | pass |
 | 10 | Improved Critical (primary) | pass |
 | 12 | Greater Weapon Specialization (primary) | pass |
+
+### Unclassified melee profiles
+
+5 compiled locations need review. Reused profiles can share a source. A missing category matters for a nonzero Power Attack exchange. Locations are zero-based within each compiled rule.
+
+| Rule | Profile path |
+|---|---|
+| Combat Familiarity | effects[0] |
+| Greater Insightful Strike | effects[0] |
+| Ordinary | effects[0] |
+| Reserve | effects[0] |
+| Single | effects[0] |
 
 ### Resources
 

@@ -2,6 +2,12 @@
 
 Follow [phase status](STATUS.md) and [original acceptance criteria](ROADMAP.md) first. Earlier next-step notes below are historical. Update phase status on every pass.
 
+## Resume after PR 70
+
+The current checkpoint is in STATUS.md. The following entries are chronological notes with the newest first. Their next steps and counts can be superseded. Fetch main and check open work before choosing a task.
+
+The generated inventory identifies every unclassified melee profile by compiled path. These are 29 locations, including repeated references and profiles on a character without Power Attack. They are not 29 missing grants. The Multiattack ruling is purpose-specific. Next inspect the linked Talon and ranged item records for independent categories and implement any supported binding. Keep ambiguous profiles explicit. The remaining resource clocks are independent work.
+
 ## Phase 4 pit intake
 
 The pit accepts a private Death Throes declaration. Default measured seeds 5000–5249 yield 164 Arik outcomes and 86 pending resolutions. See DEATH_THROES.md for the command, ability counts and limitations. Continue independent nested reaction work while scene authority remains open.
