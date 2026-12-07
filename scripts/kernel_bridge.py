@@ -171,11 +171,14 @@ def turn(state, plan=None, counts=None):
         counts.update(reply.get("transitions", {}))
     plan = plan or {}
     reference = _reference(state, plan)
+    # event_trace.Events.record snapshots the units last.
+    snapshot = {k: v for k, v in reference.items() if k != "units"}
+    snapshot["units"] = reference.get("units")
     sink = event_trace._sink.get()
     if sink is not None:
         sink.setdefault("initial", event_trace.frozen(state))
         for point in reply["checkpoints"]:
-            point["state"] = _like(point["state"], reference)
+            point["state"] = _like(point["state"], snapshot)
             point["payload"] = _events_like(point["payload"], plan)
             sink["checkpoints"].append(point)
     if "rejected" in reply:
