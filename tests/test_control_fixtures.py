@@ -143,7 +143,8 @@ class Summon(unittest.TestCase):
         # Casting time 1 round, 1 round per level at caster level 3.
         self.assertEqual(presence, {1: False, 2: True, 3: True, 4: True, 5: False, 6: False})
         self.assertEqual(state["summons"]["Rat"], {
-            "by": "Evoker", "state": "active", "from": 2, "duration": 3, "until": 5,
+            "by": "Evoker", "state": "active", "rule": "Summon Monster I", "from": 2,
+            "duration": 3, "until": 5,
         })
 
     def test_expired_summon_does_not_keep_its_side_in_the_fight(self):
@@ -179,6 +180,36 @@ class Summon(unittest.TestCase):
         state, log = r.step(state, {})
         self.assertTrue(log.get("absent"))
         self.assertEqual(state["summons"]["Rat"]["state"], "failed")
+
+    def wounded_casting(self, concentration):
+        """Cast adjacent to the hobgoblin and let it attack before completion."""
+        for seed in range(60):
+            state = self.encounter(seed, gap=5)
+            state["order"] = [0, 1, 2]
+            state["actors"][0]["spells"]["Summon Monster I"]["concentration"] = concentration
+            state["units"][0]["native"]["hp"] = 100
+            state, _ = r.step(state, dict(main="Summon Monster I"))
+            state, _ = r.step(state, {})
+            state, log = r.step(state, {})
+            checks = [e for e in log["events"] if "concentration" in e]
+            if checks:
+                return state, log, checks
+        self.fail("no seed produced a hit during the casting")
+
+    def test_damage_during_the_casting_needs_concentration(self):
+        state, log, checks = self.wounded_casting(-100)
+        damage = 100 - state["units"][0]["native"]["hp"]
+        self.assertEqual(checks[0]["dc"], 10 + damage + 1)
+        self.assertIn(dict(actor=0, summon_failed="Rat", reason="concentration"), log["events"])
+        state, log = r.step(state, {})
+        self.assertNotIn("summoned", str(log["events"]))
+        self.assertEqual(state["summons"]["Rat"]["state"], "failed")
+        self.assertEqual(state["units"][0]["left"]["slot1"], 2)  # the slot stays spent
+
+        state, log, checks = self.wounded_casting(100)
+        self.assertEqual(state["summons"]["Rat"]["state"], "casting")
+        state, log = r.step(state, {})
+        self.assertEqual(state["summons"]["Rat"]["state"], "active")
 
     def test_rejections_leave_state_unchanged(self):
         cases = [

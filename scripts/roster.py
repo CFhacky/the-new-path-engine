@@ -22,6 +22,8 @@ class Body(a.f.Defender):
         return super().__getattribute__(k)
 
     def __setattr__(self, k, v):
+        if k == "hp" and "watch" in vars(self) and v < self.hp:
+            self.watch.append(self.hp - v)
         if k in ("hp", "nonlethal") and "track" in vars(self):
             self.track[int(k == "nonlethal")] = v
         else:
@@ -381,6 +383,30 @@ class Turn(a.Turn):
         if self.timeline:
             self.round = self.timeline["round"]
             self.i = self.ids.index(self.timeline["pending"][0])
+        self.watch_castings()
+
+    def watch_castings(self):
+        for record in self.s.get("summons", {}).values():
+            if record["state"] == "casting":
+                self.d[self.ids.index(record["by"])].watch = []
+
+    def casting_concentration(self):
+        """Damage while a 1-round casting is under way: DC 10 + damage + spell level."""
+        for key, record in self.s.get("summons", {}).items():
+            if record["state"] != "casting":
+                continue
+            i = self.ids.index(record["by"])
+            spell = self.people[i]["spells"][record["rule"]]
+            for damage in vars(self.d[i]).pop("watch", []):
+                dc = 10 + damage + spell["level"]
+                total = self.die(20) + spell["concentration"]
+                self.events.append(dict(actor=i, concentration=total, dc=dc,
+                                        interrupted=record["rule"]))
+                if total < dc:
+                    record["state"] = "failed"
+                    self.events.append(dict(actor=i, summon_failed=key, reason="concentration"))
+                    break
+        self.watch_castings()
 
     def die(self, n):
         if "tape" not in self.s:
@@ -410,7 +436,11 @@ class Turn(a.Turn):
                    if v["by"] == self.ids[i] and v["state"] == "pending"]
         require(pending, "no declared creature to summon")
         record = self.s["summons"][pending[0]]
-        record.update(state="casting", **{"from": self.round + 1}, duration=e["duration"])
+        rule = next(n for n, r in self.rules[i].items()
+                    if any(x["op"] == "summon" for x in r["effects"]))
+        record.update(state="casting", rule=rule, **{"from": self.round + 1},
+                      duration=e["duration"])
+        self.d[i].watch = []
         self.events.append(dict(actor=i, summoning=pending[0], arrives=record["from"]))
 
     def complete_summons(self, i):
@@ -1553,6 +1583,8 @@ class Turn(a.Turn):
             self.d[i].hp += amount
             self.events.append(dict(actor=i, regeneration=amount))
         log = super().run(plan)
+        with a.f.using_dice(self.die):
+            self.casting_concentration()
         if self.timeline:
             held = self.s["held"].get(self.ids[i])
             require(
