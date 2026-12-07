@@ -53,7 +53,7 @@ The dated sheet also supplies six possession facts that can be bound without cho
 - the Boots of Temporal Displacement are a packed alternate while the original Sabatons remain worn; and
 - the Mask of Varn is carried, with no more precise slot recorded.
 
-The compiled inventory preserves the dagger brace as `quantity 6/6`, but that counter is non-executable. It does not supply ammunition to an attack profile, make the daggers available in a scene, authorize the Unohana loadout, or implement returning, silent flight or course correction. Possession records alone grant none of the other listed powers. The pendant's separately sourced forced-displacement defense is now executable through the [planar-protection binding](PLANAR_DISPLACEMENT.md); cross-bag transfer, time displacement, visions and the Mask's conditional Charisma bonus remain unbound.
+The compiled inventory preserves the dagger brace as `quantity 6/6`, but that counter is non-executable. It does not supply ammunition to an attack profile, make the daggers available in a scene, authorize the Unohana loadout, or implement returning, silent flight or course correction. Possession records alone grant none of the other listed powers. The pendant's separately sourced forced-displacement defense is executable through the [planar-protection binding](PLANAR_DISPLACEMENT.md). The Mask's bonus is isolated in a [conditional worn overlay](CONDITIONAL_ATTRIBUTES.md), while cross-bag transfer, time displacement and visions remain unbound.
 
 Several nearby rows are deliberately excluded from the default card:
 

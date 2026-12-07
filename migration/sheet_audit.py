@@ -4,8 +4,10 @@ from pathlib import Path
 from collections import Counter
 import sys
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "examples/characters"))
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "examples/characters"))
 import pit
+import characters as cli
 
 
 def walk(x):
@@ -272,6 +274,39 @@ def run():
                 for r in rows
             ],
         )
+    worn = cli.compile_files(
+        [ROOT / "examples/characters/arik.json"],
+        overlay=ROOT / "examples/characters/arik-mask-of-varn-worn.json",
+    )
+    if not worn["ready"]:
+        raise ValueError("Mask of Varn overlay failed: " + "; ".join(worn["errors"]))
+    print("## Dated conditional attribute imports\n")
+    table(
+        [
+            "Overlay",
+            "Item state",
+            "Attribute",
+            "Base",
+            "Effective",
+            "Keyed delta",
+            "Evidence",
+            "Runtime boundary",
+        ],
+        [
+            (
+                "Mask of Varn worn",
+                worn["card"]["inventory"]["Mask of Varn"]["state"],
+                "Charisma",
+                worn["card"]["attribute_adjustments"][0]["base"],
+                worn["card"]["attribute_adjustments"][0]["effective"],
+                "+" + str(worn["card"]["attribute_adjustments"][0]["keyed_delta"]),
+                worn["card"]["attribute_adjustments"][0]["source"]["name"]
+                + " "
+                + worn["card"]["attribute_adjustments"][0]["source"]["sha256"][:12],
+                "raw score applied; unresolved precomputed keyed totals unchanged",
+            )
+        ],
+    )
 
 
 if __name__ == "__main__":
