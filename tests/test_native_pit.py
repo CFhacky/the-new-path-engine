@@ -151,8 +151,8 @@ class KernelPit(unittest.TestCase):
     def test_trip_and_prone_replay(self):
         """Arik's Trip in talons form: the trip contest, the follow-up attack
         against a prone Rilvyr (-4 AC in melee), and Rilvyr standing up, which
-        spends his move and provokes. A Power Attack on Trip is refused first,
-        as the Talon category awaits a ruling."""
+        spends his move and provokes. A Power Attack on Trip is refused first:
+        the trip touch attack is not a Talon swing and has no melee category."""
         tries = [{"main": "Trip", "power_attack": 2}, {"main": "Trip"}]
         seen = ""
         for seed in (1, 6, 8):
