@@ -39,6 +39,35 @@ def prepare(mode, school, source=None, single_check=False, native_patient=False)
     ar, ri = cards
     if not source:
         ri["training"] = read("rilvyr-training")
+        ri["proficiencies"] = {"primary": "Proposed Fighter training in the December pit dossier"}
+        ri["feat_selections"] = [
+            dict(name=name, choice="primary")
+            for name in (
+                "Weapon Focus",
+                "Weapon Specialization",
+                "Greater Weapon Focus",
+                "Improved Critical",
+                "Greater Weapon Specialization",
+            )
+        ] + [dict(name="Skill Focus", choice="Concentration")]
+        ri["fighter_first_selections"] = [
+            dict(level=level, **entry)
+            for level, entry in zip((1, 4, 8, 10, 12), ri["feat_selections"][:5])
+        ]
+        ri["fighter_first_selections"].insert(
+            1, dict(level=2, name="Combat Expertise", choice=None)
+        )
+        ri["fighter_first_selections"].insert(3, dict(level=6, name="Improved Disarm", choice=None))
+        ar["proficiencies"] = {"Tempest": "Artifact bond on dated level-20 sheet"}
+        ar["feat_selections"] = [
+            dict(name=name, choice=choice)
+            for name, choice in [
+                ("Exotic Weapon Proficiency", "bastard sword"),
+                ("Weapon Focus", "bastard sword"),
+                ("Weapon Focus", "Tempest"),
+                ("Improved Critical", "Tempest"),
+            ]
+        ]
         # The dossier's duel totals include designated Dodge and active Battle Clarity.
         ri["ac"] -= 1
         ri["touch"] -= 1
@@ -46,6 +75,7 @@ def prepare(mode, school, source=None, single_check=False, native_patient=False)
         ri.update(warblade_features=["Battle Clarity", "Battle Cunning"], stunned_dex_loss=7)
         ri["passive_feats"] = {"Iron Will": "included"}
         ri["audit_feats"] = [
+            "Improved Initiative",
             "Dodge",
             "Mobility",
             "Improved Unarmed Strike",
@@ -57,6 +87,9 @@ def prepare(mode, school, source=None, single_check=False, native_patient=False)
         ]
         ar.update(per_swing_power_cap=5, slow_fall_ft=50)
         ar["audit_feats"] = [
+            "Quick Draw",
+            "Improved Unarmed Strike",
+            "Improved Grapple",
             "Power Attack",
             "Cleave",
             "Great Cleave",

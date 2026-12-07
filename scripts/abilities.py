@@ -532,8 +532,13 @@ def validate(report):
         for field in ("per_swing_power_cap", "slow_fall_ft"):
             if field in c:
                 integer(c[field], 1)
-        if "audit_feats" in c:
-            report["feat_checks"] = qualification.feat_audit(c, c["audit_feats"])
+        report.pop("fighter_checks", None)
+        if "fighter_first_selections" in c:
+            report["fighter_checks"] = qualification.fighter_history(c)
+        if "audit_feats" in c or "feat_selections" in c:
+            report["feat_checks"] = qualification.feat_audit(
+                c, c.get("audit_feats", [])
+            ) + qualification.selected_feats(c)
             errors.extend(
                 "feat " + x["name"] + " " + x["status"]
                 for x in report["feat_checks"]

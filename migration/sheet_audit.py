@@ -69,6 +69,23 @@ def observations(cards):
 
 
 NOTES = {
+    "Quick Draw": "Grant verified. Full draw and sheath timing remains open.",
+    "Improved Grapple": "Included in the supplied contest total. Verify opportunity rules.",
+    "Skill Focus (Concentration)": "Included in proposed Concentration +31.",
+    "Exotic Weapon Proficiency (bastard sword)": "Grant checked against prerequisites.",
+    "Weapon Focus (bastard sword)": "Included in Narrow totals.",
+    "Weapon Focus (Tempest)": "Included in Tempest totals. Bond supplies proficiency.",
+    "Improved Critical (Tempest)": "Included in the threat range.",
+    **{
+        n + " (primary)": "Included in proposed primary totals. Fighter slot checked."
+        for n in (
+            "Weapon Focus",
+            "Weapon Specialization",
+            "Greater Weapon Focus",
+            "Greater Weapon Specialization",
+            "Improved Critical",
+        )
+    },
     "Power Attack": "Manual exchange for classified melee profiles. See declaration tests.",
     "Combat Expertise": "Manual exchange on explicitly marked attacks. Duration is provisional.",
     "Improved Initiative": "Included in supplied totals.",
@@ -122,6 +139,12 @@ def run():
                 for r in report["feat_checks"]
             ],
         )
+        if report.get("fighter_checks"):
+            print("### Proposed Fighter bonus selections\n")
+            table(
+                ["Fighter level", "Selection", "At that level"],
+                [(x["level"], x["name"], x["status"]) for x in report["fighter_checks"]],
+            )
         print("### Resources\n")
         table(
             ["Pool", "Maximum", "Reset in sheet"],

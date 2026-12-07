@@ -70,6 +70,8 @@ def load(path):
             "fields",
             "qualification",
             "feat_checks",
+            "fighter_checks",
+            "monk_progression",
         ):
             if fresh.get(key) != obj.get(key):
                 raise ValueError("stale or edited compiled file, recompile " + str(path))
@@ -222,7 +224,7 @@ def render(r):
         ("Blocking items", r["errors"]),
         ("Excluded from this scope", c.get("omitted", [])),
         ("Notes", r["notes"]),
-        ("Inputs", r["inputs"]),
+        ("Inputs", r.get("inputs", r.get("sources", []))),
         ("Overrides and conflicts", r["changes"]),
     ]:
         if data:
@@ -256,6 +258,18 @@ def render(r):
             lines.append(
                 f"- Warblade {step['level']}, initiator {step['initiator']} — {step['learn']} ({len(step['support'])} supporting choices, {step['required']} required)"
             )
+    if r.get("fighter_checks"):
+        lines.extend(
+            [
+                "",
+                "## Fighter bonus selection history",
+                "",
+                "| Level | Selection | Qualification |",
+                "|---:|---|---|",
+            ]
+        )
+        for check in r["fighter_checks"]:
+            lines.append(f"| {check['level']} | {check['name']} | {check['status']} |")
     if r.get("feat_checks"):
         lines.extend(["", "## Current feat prerequisites", ""])
         for check in r["feat_checks"]:
