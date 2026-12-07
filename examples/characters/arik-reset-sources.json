@@ -1,0 +1,111 @@
+{
+  "source": "https://app.notion.com/p/2fbe821484b081a79c20db298627cd04",
+  "method": "sha256 of the exact UTF-8 claim text on the dated Arik level-20 page; no page text is stored here",
+  "pools": {
+    "ki": {
+      "reset": "turn",
+      "reset_source": {
+        "name": "Arik level-20 sheet: Patient Defense at will, the Node pays the ki",
+        "sha256": "03c6636a70e5fb1d567824e8e947e3e0dfd6e59e2675c918c3c6bd94c9708a10"
+      }
+    },
+    "healing": {
+      "reset": "day",
+      "reset_source": {
+        "name": "Arik level-20 sheet: Wholeness of Body 22 HP a day",
+        "sha256": "4e41b46c1adeb93064e399539913941162b458f184baf86bbb93ad96c8fa2764"
+      }
+    },
+    "image": {
+      "reset": "encounter",
+      "reset_source": {
+        "name": "Arik level-20 sheet: Afterimage once per combat",
+        "sha256": "412eee468de5d43130233e99f102c02edcd0014c55f176009d0222ea79b8be03"
+      }
+    },
+    "resistance": {
+      "reset": "day",
+      "reset_source": {
+        "name": "Arik level-20 sheet: Legendary Resistance four a day",
+        "sha256": "fcb29545cda08a78e4f7ac51c52a341c79a1a531c6d643770754b84906c47472"
+      }
+    },
+    "return": {
+      "reset": "round",
+      "reset_source": {
+        "name": "Arik level-20 sheet: Retaliate one per round",
+        "sha256": "e45b20655638a9d9b015d2ec56521262d660bfdb0b767fff0893fee1edc38a9e"
+      }
+    },
+    "sovereign": {
+      "reset": "round",
+      "reset_source": {
+        "name": "Arik level-20 sheet: Sovereign four shared points per round",
+        "sha256": "4ca241adfd8e60f1aa7b8cee0a7c199c109e5a673d1d94f1f6b5e5692d244df7"
+      }
+    },
+    "calls": {
+      "reset": "day",
+      "reset_source": {
+        "name": "Arik level-20 sheet: Dream Knowledge three calls a day",
+        "sha256": "aaeba4e883e5493cde2ed45b76ae165fe86ac48bc43e488af480ea28ad40df9d"
+      }
+    },
+    "balor": {
+      "reset": "day",
+      "reset_source": {
+        "name": "Arik level-20 sheet: Balor Cadence once a day",
+        "sha256": "4f6586c0c490117664eaee31117cbb382451116e220ee3d7a7fabf7370c0606c"
+      }
+    },
+    "burst": {
+      "reset": "encounter",
+      "reset_source": {
+        "name": "Arik level-20 sheet: Stormheart Detonation once per encounter",
+        "sha256": "8b5ed7b25e11ec60e3a596dfce1566edee87645c747c3726cca6673956637c83"
+      }
+    },
+    "command": {
+      "reset": "day",
+      "reset_source": {
+        "name": "Arik level-20 sheet: Cosmic Command three a day",
+        "sha256": "61c9864904d67829100afafb009ba239ef55930f6d89eb70c5c73e38add161a9"
+      }
+    },
+    "pact": {
+      "reset": "day",
+      "reset_source": {
+        "name": "Arik level-20 sheet: Warlock pact activations two a day",
+        "sha256": "f6409fab3625067758cf8dd16c01161e4b15579433c1a4289de24c751415da56"
+      }
+    },
+    "Balor wings": {
+      "reset": "day",
+      "reset_source": {
+        "name": "Arik level-20 sheet: Balor wings three a day",
+        "sha256": "318ad7b58ccfa70200b1ffc51509d1f4fa7811803e1595e8ed9cb5e2cd17bc4a"
+      }
+    },
+    "Pauldron wings": {
+      "reset": "day",
+      "reset_source": {
+        "name": "Arik level-20 sheet: Pauldrons wings once a day",
+        "sha256": "eccd133b73a4cc154b568a8706f85e314bb1d0d2c028b3fa12d8d5c51738686e"
+      }
+    },
+    "rend": {
+      "reset": "encounter",
+      "reset_source": {
+        "name": "Arik level-20 sheet: Sovereign's Rend once per encounter",
+        "sha256": "353940c0e4b47cfcffe08900b966341cb49fdab26d206b882bb2d1a65f943686"
+      }
+    },
+    "authority": {
+      "reset": "day",
+      "reset_source": {
+        "name": "Arik level-20 sheet: Abyssal Sovereignty once a day",
+        "sha256": "5bafd764a6add70822bd6438bdfdff3b612f8dfc9eb83ac42e4ba1aab934b00d"
+      }
+    }
+  }
+}

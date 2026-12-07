@@ -1097,7 +1097,7 @@ def validate(report):
             integer(p.get("current", p["max"]), 0, p["max"])
             integer(p.get("regen", 0), 0)
             require(
-                p.get("reset", "manual") in ("round", "turn", "day", "manual"),
+                p.get("reset", "manual") in ("round", "turn", "encounter", "day", "manual"),
                 "unknown reset",
             )
             if "reset_source" in p:

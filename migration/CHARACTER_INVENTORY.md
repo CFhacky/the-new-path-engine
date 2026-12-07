@@ -72,25 +72,25 @@ Sheet Tumble +14.
 
 | Pool | Maximum | Reset cadence | Cadence evidence | Audit state |
 |---|---|---|---|---|
-| Balor wings | 3 | unspecified |  | unresolved |
-| Pauldron wings | 1 | unspecified |  | unresolved |
-| balor | 1 | unspecified |  | unresolved |
-| burst | 1 | unspecified |  | unresolved |
-| calls | 3 | unspecified |  | unresolved |
-| command | 3 | unspecified |  | unresolved |
+| Balor wings | 3 | day | Arik level-20 sheet: Balor wings three a day 318ad7b58ccf | verified |
+| Pauldron wings | 1 | day | Arik level-20 sheet: Pauldrons wings once a day eccd133b73a4 | verified |
+| balor | 1 | day | Arik level-20 sheet: Balor Cadence once a day 4f6586c0c490 | verified |
+| burst | 1 | encounter | Arik level-20 sheet: Stormheart Detonation once per encounter 8b5ed7b25e11 | verified |
+| calls | 3 | day | Arik level-20 sheet: Dream Knowledge three calls a day aaeba4e883e5 | verified |
+| command | 3 | day | Arik level-20 sheet: Cosmic Command three a day 61c9864904d6 | verified |
 | death_throes | 1 | day | Arik level-20 sheet: Death Throes once a day 7cd23f600308 | verified |
 | deflect | 1 | round | Deflect Arrows 3bc7e17a1e24 | verified |
 | essence | 1 | day | Arik level-20 sheet: Immortal Essence first lethal blow once a day ff299a7abdf6 | verified |
-| healing | 22 | unspecified |  | unresolved |
-| image | 1 | unspecified |  | unresolved |
-| ki | 1 | turn |  | declared; source open |
+| healing | 22 | day | Arik level-20 sheet: Wholeness of Body 22 HP a day 4e41b46c1ade | verified |
+| image | 1 | encounter | Arik level-20 sheet: Afterimage once per combat 412eee468de5 | verified |
+| ki | 1 | turn | Arik level-20 sheet: Patient Defense at will, the Node pays the ki 03c6636a70e5 | verified |
 | luck | 1 | day | Arik level-20 sheet: Good Fortune once a day 953a4c616ea3 | verified |
-| pact | 2 | unspecified |  | unresolved |
-| rend | 1 | unspecified |  | unresolved |
-| resistance | 4 | unspecified |  | unresolved |
-| return | 1 | round |  | declared; source open |
+| pact | 2 | day | Arik level-20 sheet: Warlock pact activations two a day f6409fab3625 | verified |
+| rend | 1 | encounter | Arik level-20 sheet: Sovereign's Rend once per encounter 353940c0e4b4 | verified |
+| resistance | 4 | day | Arik level-20 sheet: Legendary Resistance four a day fcb29545cda0 | verified |
+| return | 1 | round | Arik level-20 sheet: Retaliate one per round e45b20655638 | verified |
 | souls | 3 | unspecified |  | unresolved |
-| sovereign | 4 | round |  | declared; source open |
+| sovereign | 4 | round | Arik level-20 sheet: Sovereign four shared points per round 4ca241adfd8e | verified |
 | stun_daily | 13 | day | Stunning Fist 04104943696f | verified |
 | stun_round | 1 | round | Stunning Fist 04104943696f | verified |
 
@@ -322,3 +322,4 @@ Proposed CP total 840. The compiler checks this against the individual entries.
 | Overlay | Item state | Attribute | Base | Effective | Keyed delta | Evidence | Runtime boundary |
 |---|---|---|---|---|---|---|---|
 | Mask of Varn worn | worn | Charisma | 20 | 22 | +1 | Arik level-20 sheet: Mask of Varn worn Charisma state b980be283638 | raw score applied; unresolved precomputed keyed totals unchanged |
+

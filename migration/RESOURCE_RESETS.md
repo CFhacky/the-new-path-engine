@@ -4,7 +4,7 @@ Resource maximum, current balance and reset cadence are separate claims. A pool 
 
 ## Executable schema
 
-`round` and `turn` are the only cadences reset automatically inside combat. `day` is a sourced cross-encounter cadence: it never resets during a combat. A sheet importer or campaign state owner must carry `current` forward and restore it when the relevant day/rest condition is actually satisfied. `manual` remains an explicit external reset. This change does not create a rest rule.
+`round` and `turn` are the only cadences reset automatically inside combat. `encounter` never refills inside a combat and is encounter-local: it isn't exported to campaign state, and each new encounter starts it at its maximum. `day` is a sourced cross-encounter cadence: it never resets during a combat. A sheet importer or campaign state owner must carry `current` forward and restore it when the relevant day/rest condition is actually satisfied. `manual` remains an explicit external reset. This change does not create a rest rule.
 
 `scripts/resource_state.py` supplies that carry boundary. `export` emits only externally owned balances (`day`, `manual`, and pools with no resolved cadence); it excludes `round` and `turn`. `apply` checks the schema, actor, maximum, cadence and source receipt before placing balances back on a source sheet. Generated transcription pools can therefore be restored before recompilation without copying encounter-local clocks. Changed definitions and cross-character snapshots fail closed.
 
@@ -16,15 +16,24 @@ An optional `reset_source` contains exactly a source name and SHA-256 receipt. T
 
 ## Current measured fixtures
 
-| Character | Verified | Declared, source open | Unresolved | Exact verified clocks |
+| Character | Verified | Declared, source open | Unresolved | Notes |
 |---|---:|---:|---:|---|
-| Arik | 6 | 3 | 12 | Death Throes per day; Deflect Arrows per round; Good Fortune per day; Immortal Essence per day; Stunning Fist per day; Stunning Fist once per round |
-| Rilvyr | 3 | 0 | 0 | Dancing Lights per day; Drow darkness per day; Faerie Fire per day |
+| Arik | 20 | 0 | 1 | `souls` is open by design |
+| Rilvyr | 3 | 0 | 0 | Three drow racial pools, once per day |
 
-The Stunning Fist adapter derives both clocks from the pinned SRD feat record. The Deflect Arrows pool uses the pinned feat receipt. Good Fortune, Immortal Essence and Death Throes bind their daily cadences to Arik's dated level-20 sheet. Controlled runtime coverage proves that a `day` pool initialized below maximum does not refill on a turn or round boundary; Immortal Essence and Death Throes each prove one automatic use and exhaustion.
+PR 89 binds 14 Arik clocks to exact claims on the dated level-20 page. They are listed in [arik-reset-sources.json](../examples/characters/arik-reset-sources.json). Each receipt is the SHA-256 of the claim text, and no page text is stored.
 
-Rilvyr's `Drow darkness`, `Dancing Lights` and `Faerie Fire` pools now bind to the pinned 3.5e drow racial rule. Each is once per day; none refills inside an encounter. Arik's `ki`, `return` and `sovereign` cadences remain declared fixture inputs without reset receipts. The Arik fixture explicitly calls the renewable defensive ki token a test assumption; repository search found no cadence text for `return` or `sovereign`. The other twelve Arik pools have no compiled cadence. These are Phase 4 gaps, not implicit manual or encounter resets.
+- **Per day:** Wholeness (22 HP), Legendary Resistance (4), Dream Knowledge calls (3), Balor Cadence (1), Cosmic Command (3), pact activations (2, shared across bodies), Balor wings (3), Pauldron wings (1) and Abyssal Sovereignty (1, sovereignty mode only).
+- **Per round:** Retaliate (`return`, 1) and Sovereign points (4, shared).
+- **Per encounter:** Afterimage (once per combat), Stormheart Detonation and Sovereign's Rend.
+- **Ki:** the sheet's 10 Nov 2026 ruling makes ki at will, paid by the Node. The one-point per-turn clock is executable only because every ki consumer is a single one-point swift action. A test enforces that condition.
+
+`surface.bind_resets` applies the table to whatever pools a mode compiles. A pool that already declares a different cadence fails the build.
+
+`souls` remains unresolved. The sheet records souls as a held stock (54 on the dated page), spent one per Dream Knowledge call and replenished by Soul Consumption, not by a reset. The fixture's cap of 3 has no source. In an encounter the daily `calls` limit of 3 binds first, so the cap doesn't change outcomes. Modelling the stock needs a non-renewing balance owned by campaign state.
+
+The measured adaptive-both regression is unchanged at 164 Arik outcomes and 86 pending lethal resolutions (seeds 5000–5249), and the 210-configuration preparation audit is identical. The receipts change provenance, not behaviour.
 
 ## Next executable work
 
-The three declared Arik cadences have no attachable repository receipt. Keep that blocker and proceed through the remaining item/grant reconciliation. Rilvyr's racial clocks, Luck Blade possession, Good Fortune, Immortal Essence and Death Throes are bound. Death Throes remains unavailable in a particular scene until the GM supplies its unstated save category and DC plus the affected target list. Do not add automatic day or rest recovery until campaign state has an explicit elapsed-time owner.
+Arik's cadences are bound except the `souls` stock. Rilvyr's racial clocks, Luck Blade possession, Good Fortune, Immortal Essence and Death Throes are bound. Death Throes remains unavailable in a particular scene until the GM supplies its unstated save category and DC plus the affected target list. Do not add automatic day or rest recovery until campaign state has an explicit elapsed-time owner.

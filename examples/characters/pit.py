@@ -7,7 +7,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts"))
 import roster as r, abilities as a, sheets, transcribed, qualification, racial_traits
-from surface import build, rule, mod, profile
+from surface import arik_resets, bind_resets, build, rule, mod, profile
 
 MANEUVERS = {
     "W": "Wall of Blades",
@@ -500,6 +500,7 @@ def prepare(mode, school, source=None, single_check=False, native_patient=False,
                     effect["bonus"] += 2
                     effect["power_category"] = "two_hand"
             aa["Narrow both " + suffix] = variant
+    bind_resets(ar, arik_resets())
     first = [
         n
         for n in (

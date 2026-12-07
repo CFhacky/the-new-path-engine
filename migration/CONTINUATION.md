@@ -4,6 +4,10 @@ The [original milestone checklist](MILESTONE_CHECKLIST.md) records the acceptanc
 
 Follow [phase status](STATUS.md) and [original acceptance criteria](ROADMAP.md) first. Earlier next-step notes below are historical. Update phase status on every pass.
 
+## Phase 4 Arik resource cadences
+
+Fourteen Arik pools now carry SHA-256 receipts of exact claims from the dated level-20 Notion page ([arik-reset-sources.json](../examples/characters/arik-reset-sources.json)). The schema gains an encounter-local `encounter` cadence. `surface.bind_resets` attaches the table and fails on a conflicting declaration. The `souls` stock is the only open pool. Outcomes are unchanged: 164–86 on seeds 5000–5249, and the preparation audit is identical. Next is the Arik per-ability legal and rejected table.
+
 ## Phase 4 repertoire live coverage
 
 [RILVYR_REPERTOIRE.md](RILVYR_REPERTOIRE.md) links a legal and a rejected live case to each of Rilvyr's nine compiled repertoire entries. The new cases are in `tests/test_rilvyr_repertoire_live.py`. The existing pit-card tests cover Surge, Quicksilver and the stance swaps. A rejected `fire` no longer leaves `manual: False` in the open window. Punishing's interaction with Insightful damage is in the ruling register. Next is Arik's per-ability completeness table.
