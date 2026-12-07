@@ -60,13 +60,13 @@ Imports argparse, cProfile, hashlib, json, pathlib, pit, platform, pstats, stati
 
 Require complete Python/native equality for the scoped pit fixtures.
 
-Imports argparse, collections, json, pathlib, pit, sys
+Imports .divergence, argparse, collections, divergence, json, pathlib, pit, sys
 
 ### migration/compare_rehearsal.py
 
 Compare complete private rehearsal histories with both schedulers.
 
-Imports pathlib, rehearsal, sys
+Imports .divergence, divergence, pathlib, rehearsal, sys
 
 ### migration/compare_save.py
 
@@ -79,6 +79,12 @@ Imports collections, pathlib, pit, sys
 Count actual uses and reasons across the held-out duels, including zero-use rules.
 
 Imports collections, json, pathlib, pit, sys
+
+### migration/divergence.py
+
+Keep private first-difference evidence outside the repository.
+
+Imports hashlib, json, pathlib, subprocess, tempfile
 
 ### migration/inventory.py
 
@@ -661,6 +667,12 @@ Imports json, pathlib, tempfile, test_characters, unittest, unittest.mock
 Anonymous rule tests and scoped Arik/Rilvyr calibration fixtures.
 
 Imports abilities, characters, copy, edition_import, json, pathlib, sheets, sys, tempfile, unittest, zipfile
+
+### tests/test_divergence.py
+
+See implementation.
+
+Imports json, migration.divergence, pathlib, tempfile, unittest
 
 ### tests/test_initiative.py
 
