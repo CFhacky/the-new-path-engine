@@ -1,0 +1,326 @@
+"""Carry one encounter's committed result into the next encounter.
+
+``export`` reads a recorded encounter (a ``combat_log`` trace, its opening
+state and its committed final state) and returns a handoff record: hit points,
+nonlethal damage and injuries, externally owned resource balances, items left
+on the field, and the effects still open at the close. Daily and manual pools
+go through ``resource_state.export``; round, turn and encounter pools are
+encounter-local and are only reported as spent.
+
+GM interventions are separate entries with their own authority label. They
+never edit the committed result: ``resolved`` applies them on a copy. XP and
+other progression enter only as a sourced GM ``award``; the engine never
+computes an award.
+
+``load`` places a resolved record on a freshly started roster state for the
+next encounter. It fails closed when the record has open effects, left-behind
+items on a different field or lost items still on the sheet without a ruling.
+
+Authority. ``simulation`` and ``replay`` records come from the engine's own
+fixtures and archived playbacks; ``actual-play`` records come from a live
+table. None is campaign canon: Notion is canon, and this module never reads
+or writes it. An actual-play record is mutable session state, so ``save``
+refuses to write it inside the repository, and a record of one authority
+cannot be loaded into an encounter of another.
+
+Usage:
+  python scripts/encounter_handoff.py TRACE.json [--out PATH]
+"""
+
+from copy import deepcopy
+import json
+from pathlib import Path
+import sys
+
+ROOT = Path(__file__).resolve().parents[1]
+for extra in (ROOT / "scripts", ROOT / "examples" / "characters", ROOT / "migration"):
+    if str(extra) not in sys.path:
+        sys.path.insert(0, str(extra))
+
+import combat_log as cl  # noqa: E402
+import kernel_bridge as clock  # noqa: E402
+import resource_state  # noqa: E402
+import roster as r  # noqa: E402
+
+SCHEMA = "new-path-encounter-handoff/1"
+AUTHORITIES = ("simulation", "replay", "actual-play")
+KINDS = ("adjust", "award", "recover", "lose", "expire", "keep", "ruling")
+# Native fields that persist after the encounter closes. Turn counters,
+# stances and pending critical windows belong to the encounter.
+INJURY = ("hp", "max_hp", "nonlethal", "crippled", "no_brain", "no_head", "no_neck")
+ADJUSTABLE = {"hp", "nonlethal", "crippled", "fatigue"}
+# Paths a handoff may never be written to: dated Notion mirrors and the vault.
+FORBIDDEN = ("mirrors/notion", "archivist of baen")
+
+
+def require(ok, message):
+    if not ok:
+        raise ValueError(message)
+
+
+# ---------------------------------------------------------------- committed state
+
+
+def committed(trace, initial=None, step=r.step):
+    """Replay a saved trace and return ``(initial, final)``.
+
+    The trace must replay without divergence. The final state is rebuilt by
+    re-declaring the accepted attempts against the retained dice and must
+    match the trace's final digest.
+    """
+    if initial is None:
+        build = cl.BUILDERS.get((trace.get("setup") or {}).get("fixture"))
+        require(trace.get("format") == cl.FORMAT and build is not None,
+                "this trace cannot be rebuilt from its setup")
+        initial = build(trace["setup"])
+    check = cl.replay(trace, initial, step)
+    require(not check["diverged"], f"trace does not replay: {check}")
+    state = deepcopy(initial)
+    state["tape"], state["cursor"] = [list(f) for f in trace["tape"]], 0
+    for entry in trace["attempts"]:
+        if entry["kind"] == "turn":
+            state, _ = step(state, entry["plan"])
+    clock.finish_tape(state)
+    state.pop("tape", None)
+    state.pop("cursor", None)
+    require(cl.digest(state) == trace["final_sha256"], "rebuilt state differs from the trace")
+    return initial, state
+
+
+# ---------------------------------------------------------------- export
+
+
+def local_spent(report, before, after):
+    pools = report["card"].get("pools", {})
+    return {
+        name: before["left"][name] - after["left"][name]
+        for name, spec in sorted(pools.items())
+        if spec.get("reset", "manual") in resource_state.ENCOUNTER_CADENCES
+        and name in before["left"] and name in after["left"]
+        and before["left"][name] != after["left"][name]
+    }
+
+
+def external_spent(snapshot, before):
+    return {
+        name: before["left"][name] - pool["current"]
+        for name, pool in snapshot["pools"].items()
+        if name in before["left"] and before["left"][name] != pool["current"]
+    }
+
+
+def export(trace, initial, final, *, authority, encounter, field=None):
+    """The committed result of one encounter as a handoff record."""
+    require(authority in AUTHORITIES, "authority must be one of " + ", ".join(AUTHORITIES))
+    require(isinstance(encounter, str) and encounter.strip(), "name the encounter")
+    ids = [a["id"] for a in final["actors"]]
+    require(ids == trace["ids"], "final state does not belong to this trace")
+    actors = []
+    for i, actor in enumerate(final["actors"]):
+        report, unit, before = final["sheets"][i], final["units"][i], initial["units"][i]
+        native = unit["native"]
+        entry = dict(
+            id=actor["id"],
+            sheet=report["card"]["name"],
+            team=actor["team"],
+            injury={k: deepcopy(native[k]) for k in INJURY},
+            fatigue=unit.get("fatigue", 0),
+            form=unit.get("form"),
+            resources=resource_state.export(report, unit),
+        )
+        entry["spent"] = dict(
+            external=external_spent(entry["resources"], before),
+            encounter_local=local_spent(report, before, unit),
+        )
+        entry["left_behind"] = {
+            form: list(position)
+            for form, position in sorted(final.get("dropped", {}).get(actor["id"], {}).items())
+        }
+        open_effects = [dict(kind="status", name=s) for s in unit.get("statuses", [])]
+        # Modifiers that last "until the encounter ends" end here.
+        open_effects += [dict(kind="modifier", name=m["group"], detail=deepcopy(m))
+                         for m in unit.get("mods", []) if m.get("until") != "encounter"]
+        if native.get("incapacitated"):
+            open_effects.append(dict(kind="status", name="incapacitated"))
+        entry["open_effects"] = open_effects
+        if actor.get("summoned_by"):
+            entry["summoned_by"] = actor["summoned_by"]
+        actors.append(entry)
+    return dict(
+        schema=SCHEMA,
+        authority=authority,
+        canon=False,
+        canon_owner="Notion",
+        encounter=encounter,
+        field=field,
+        source=dict(
+            trace_format=trace["format"],
+            setup=deepcopy(trace.get("setup")),
+            initial_sha256=trace["initial_sha256"],
+            final_sha256=trace["final_sha256"],
+            dice=len(trace["tape"]),
+            turns=sum(1 for a in trace["attempts"] if a["kind"] == "turn"),
+            rejected=sum(1 for a in trace["attempts"] if a["kind"] == "rejected"),
+            winner=trace["winner"],
+        ),
+        actors=actors,
+        interventions=[],
+        progression=[],
+    )
+
+
+# ---------------------------------------------------------------- GM interventions
+
+
+def intervene(record, *, by, kind, actor, note, **detail):
+    """Append one GM intervention. The committed result is not changed.
+
+    ``adjust`` sets an injury field (``field``, ``value``); ``award`` records
+    progression and needs ``amount`` and a ``source``; ``recover`` and
+    ``lose`` rule on a left-behind ``item``; ``expire`` and ``keep`` rule on
+    an open ``effect``; ``ruling`` records a decision with no state change.
+    """
+    require(kind in KINDS, "unknown intervention " + str(kind))
+    require(isinstance(by, str) and by.strip(), "name the GM who made the intervention")
+    require(isinstance(note, str) and note.strip(), "give the intervention a reason")
+    ids = [a["id"] for a in record["actors"]]
+    require(actor in ids, "unknown actor " + str(actor))
+    entry = actors(record)[actor]
+    if kind == "adjust":
+        require(detail.get("field") in ADJUSTABLE, "adjust one of " + ", ".join(sorted(ADJUSTABLE)))
+        require("value" in detail, "adjust needs a value")
+    elif kind == "award":
+        require(type(detail.get("amount")) is int and detail["amount"] > 0, "award needs an amount")
+        require(isinstance(detail.get("source"), str) and detail["source"].strip(),
+                "an award needs its source")
+        detail.setdefault("unit", "XP")
+    elif kind in ("recover", "lose"):
+        require(detail.get("item") in entry["left_behind"], "no such left-behind item")
+    elif kind in ("expire", "keep"):
+        require(detail.get("effect") in [e["name"] for e in entry["open_effects"]],
+                "no such open effect")
+    item = dict(authority="gm", by=by, kind=kind, actor=actor, note=note, **deepcopy(detail))
+    record["interventions"].append(item)
+    if kind == "award":
+        record["progression"].append(
+            dict(actor=actor, amount=item["amount"], unit=item["unit"], source=item["source"],
+                 authority="gm", by=by))
+    return item
+
+
+def actors(record):
+    return {a["id"]: a for a in record["actors"]}
+
+
+def resolved(record):
+    """The record with every GM intervention applied, on a copy."""
+    out = deepcopy(record)
+    table = actors(out)
+    for x in record["interventions"]:
+        entry = table[x["actor"]]
+        if x["kind"] == "adjust":
+            if x["field"] == "fatigue":
+                entry["fatigue"] = x["value"]
+            else:
+                entry["injury"][x["field"]] = deepcopy(x["value"])
+        elif x["kind"] in ("recover", "lose"):
+            entry["left_behind"].pop(x["item"])
+            if x["kind"] == "lose":
+                entry.setdefault("lost", []).append(x["item"])
+            entry["open_effects"] = [
+                e for e in entry["open_effects"]
+                if not (e["name"] == "disarmed" and not entry["left_behind"])
+            ]
+        elif x["kind"] == "expire":
+            entry["open_effects"] = [e for e in entry["open_effects"] if e["name"] != x["effect"]]
+        elif x["kind"] == "keep":
+            for e in entry["open_effects"]:
+                if e["name"] == x["effect"]:
+                    e["kept"] = True
+    return out
+
+
+# ---------------------------------------------------------------- load
+
+
+def load(record, state, *, authority, same_field=False):
+    """Place a record's resolved result on a new encounter's opening state.
+
+    ``state`` comes from ``roster.start`` with the same actor IDs and sheets.
+    Returns the new state; ``state`` is not changed.
+    """
+    require(record.get("schema") == SCHEMA, "not an encounter handoff record")
+    require(record.get("canon") is False, "a handoff record is never canon")
+    require(authority == record["authority"],
+            f"a {record['authority']} record cannot open a {authority} encounter")
+    done = resolved(record)
+    out = deepcopy(state)
+    ids = [a["id"] for a in out["actors"]]
+    for entry in done["actors"]:
+        if entry.get("summoned_by"):
+            continue
+        require(entry["id"] in ids, "next encounter is missing " + entry["id"])
+        i = ids.index(entry["id"])
+        report, unit = out["sheets"][i], out["units"][i]
+        require(report["card"]["name"] == entry["sheet"], "different sheet for " + entry["id"])
+        pending = [e["name"] for e in entry["open_effects"] if not e.get("kept")]
+        require(not pending, f"{entry['id']}: rule on open effects first: {pending}")
+        for name, x in ((e["name"], e) for e in entry["open_effects"]):
+            if x["kind"] == "status" and name != "incapacitated":
+                if name not in unit.setdefault("statuses", []):
+                    unit["statuses"].append(name)
+            elif x["kind"] == "modifier":
+                # A kept modifier replaces the opening's copy of the same group.
+                mods = [m for m in unit.get("mods", []) if m["group"] != name]
+                unit["mods"] = mods + [deepcopy(x["detail"])]
+        forms = report["card"].get("forms", {})
+        for item in entry.get("lost", []):
+            require(item not in forms, f"{entry['id']}: the sheet still lists lost {item}")
+        if entry["left_behind"]:
+            require(same_field, f"{entry['id']}: rule on left-behind items for a new field: "
+                                f"{sorted(entry['left_behind'])}")
+            out.setdefault("dropped", {})[entry["id"]] = deepcopy(entry["left_behind"])
+        if entry["form"] is not None and entry["form"] in forms and entry["form"] not in entry["left_behind"]:
+            unit["form"] = entry["form"]
+        checked = resource_state.apply(report["card"], entry["resources"])
+        for name in entry["resources"]["pools"]:
+            unit["left"][name] = checked["pools"][name]["current"]
+        unit["native"].update(deepcopy(entry["injury"]))
+        unit["fatigue"] = entry["fatigue"]
+    return out
+
+
+# ---------------------------------------------------------------- save
+
+
+def save(record, path):
+    """Write a simulation or replay record. Actual play never enters Git."""
+    path = Path(path).resolve()
+    text = path.as_posix().casefold()
+    require(not any(f in text for f in FORBIDDEN), "handoff records are not canon mirrors")
+    if record["authority"] == "actual-play":
+        require(not path.is_relative_to(ROOT.resolve()),
+                "actual-play state belongs in Notion, not in the repository")
+    path.write_text(json.dumps(record, indent=1, ensure_ascii=False) + "\n", encoding="utf8")
+    return path
+
+
+def main(argv):
+    import argparse
+
+    p = argparse.ArgumentParser()
+    p.add_argument("trace", type=Path)
+    p.add_argument("--out", type=Path)
+    args = p.parse_args(argv)
+    trace = json.loads(args.trace.read_text(encoding="utf8"))
+    initial, final = committed(trace)
+    record = export(trace, initial, final, authority="simulation", encounter=args.trace.stem)
+    if args.out:
+        print(save(record, args.out))
+    else:
+        print(json.dumps(record, indent=1, ensure_ascii=False))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main(sys.argv[1:]))
