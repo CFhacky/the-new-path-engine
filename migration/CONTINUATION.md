@@ -1,5 +1,12 @@
 # New Path Engine continuing work
 
+## Visibility and interrupted actions
+
+Use sheet transcription `Invisibility` or `Invisibility, Greater` with caster level in `params.level`. These recipes cover self only. Ordinary concealment ends on hostile action before resolution. Greater persists. True sight, outlining, expiry and loss of a readied target are tested. Pit pursuit respects loss of sight. Set roster state `preserve_concealment` to a list of actor IDs to suppress automatic actions that would reveal them. Explicit orders override it. Default reactions may reveal the actor.
+
+The Arik fixture borrows the spell for testing only. Verify actual activation, concentration and duration separately before binding character powers. Next test timed flight expiry above ground and independent visibility sources. Keep outstanding work below open. Local checks passed 167 tests with one private corpus skip, 230 replay faces and 30 paired pit comparisons. These comparisons measure implementation agreement only.
+
+
 Start from current main. Check open branches and PRs before changing files. Continue unfinished work without asking for routine approval. Update this record with tested changes, failures, remaining work and the next executable test. A merged PR is a checkpoint. Keep working while independent tasks remain.
 
 ## Last verified state

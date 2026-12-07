@@ -227,10 +227,13 @@ class Turn(a.Turn):
         return 20 if "shadowy" in terrain.tags(self.zones, self.people[j]["position"]) else 0
 
     def sees(self, i, j):
+        if i == j:
+            return True
+        hidden = bool(self.people[j].get("invisible") or self.mod(j, "invisible"))
         return self.ids[j] in self.people[i].get("perceived", self.ids) and terrain.visible(
             self.zones,
             self.people[i],
-            dict(self.people[j], invisible=False) if self.outlined(j) else self.people[j],
+            dict(self.people[j], invisible=hidden and not self.outlined(j)),
         )
 
     def enemies(self, i):
@@ -272,11 +275,28 @@ class Turn(a.Turn):
             if x.get("shared_hp", self.ids[k]) == owner
         )
 
+    def end_ordinary_invisibility(self, i, reason):
+        mods = self.u[i]["mods"]
+        kept = [m for m in mods if not (m["stat"] == "invisible" and m["group"] == "invisibility")]
+        if len(kept) != len(mods):
+            self.u[i]["mods"] = kept
+            self.events.append(dict(actor=i, expired="invisibility", reason=reason))
+
     def profile(self, i, e):
+        self.end_ordinary_invisibility(i, "attack")
         dream = self.u[i].get("dream", {})
         if not dream.get("engaged") and self.dream_rounds(i, self.other(i)) >= 3:
             dream["active"] = False
         return super().profile(i, e)
+
+    def breaks_concealment(self, i, name):
+        effects = self.rules[i][name]["effects"]
+        return any(
+            e["op"] == "profile"
+            or (e.get("target") == "other" and e["op"] != "inspect_resistance")
+            or e.get("radius")
+            for e in effects
+        )
 
     def eligible(self, i, name):
         j = self.other(i)
@@ -289,6 +309,15 @@ class Turn(a.Turn):
             return self.reject("no perceived target")
         x = self.people[i]
         r = self.rules[i][name]
+        if (
+            self.ids[i] in self.s.get("preserve_concealment", [])
+            and not self.window.get("manual")
+            and any(
+                m["stat"] == "invisible" and m["group"] == "invisibility" for m in self.u[i]["mods"]
+            )
+            and self.breaks_concealment(i, name)
+        ):
+            return self.reject("preserving concealment")
         if r.get("spoken_command") and (
             self.people[j].get("living") is not True
             or not set(x.get("languages", [])).intersection(self.people[j].get("languages", []))
@@ -536,6 +565,8 @@ class Turn(a.Turn):
 
     def begin_effects(self, i, name):
         x = self.people[i]
+        if self.breaks_concealment(i, name):
+            self.end_ordinary_invisibility(i, name)
         spec = x.get("sustain", {}).get(name)
         if spec:
             j = self.other(i)
