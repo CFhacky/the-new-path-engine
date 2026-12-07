@@ -13,6 +13,8 @@ The optional references argument adds evidence to the JSON and Markdown reports.
 
 The committed registry reports 7,575 D&D 3.5 entries, 1,194 D&D 5e entries and 2,174 GURPS fourth-edition entries. D&D fourth edition and Pathfinder have no separately labelled rows in this snapshot. Export tests for those editions use synthetic records. The actual additional compilations still need locating and format verification. Do not transcribe them again.
 
+On 7 December 2026 a search of the I: and user drives, the vault clones and this repository's history found no structured 4e or Pathfinder transcription: no per-power, per-feat, per-monster or per-spell data and no converter. The only 4e material is unstructured page-order text in `I:\Sourcebooks\_text`. That covers Dragon Magazine #364–#417 (54 files, about 16 MB) and the Neverwinter Campaign Setting (4e), which exists as two near-identical scans. No Pathfinder rulebook text exists under `I:\Sourcebooks`. The only Pathfinder rules content is a one-paragraph PF1e-to-3.5e conversion note in the sourcebook-transposer skill reference. A 4e import would therefore have to extract entries from that OCR text. Pathfinder needs owner-supplied source text.
+
 ## Findings from the fixtures
 
 * Stunning Fist matches the bundled 3.5 SRD feat text. Flurry and Quivering Palm have no exact registry match. See MONK.md for class progression evidence. An index miss says nothing about entitlement.

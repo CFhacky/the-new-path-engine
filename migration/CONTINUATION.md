@@ -4,6 +4,16 @@ The [original milestone checklist](MILESTONE_CHECKLIST.md) records the acceptanc
 
 Follow [phase status](STATUS.md) and [original acceptance criteria](ROADMAP.md) first. Earlier next-step notes below are historical. Update phase status on every pass.
 
+## Phase 4 Arik per-ability coverage
+
+[ARIK_ABILITIES.md](ARIK_ABILITIES.md) is generated from `REGISTRY` in `tests/test_arik_abilities_live.py`. Run `python scripts/arik_ability_table.py --write` after changing it. All 67 compiled rules have a legal case, which asserts the effect and pools spent, and a rejected case, which asserts the reason and unchanged state. The form families are generated per form. `Completeness` fails on any unregistered rule or stale table. No resolver change was needed.
+
+Findings:
+- Shadow Arts and the Darkness invocation compile without a use limit, so their rejection is the general turn suppression.
+- `Turn.fire` does not itself enforce whose turn a `main` or reaction window belongs to; the roster step does.
+
+The 4e and Pathfinder search is recorded in [SOURCES.md](SOURCES.md). Next are Arik's equipment receipts.
+
 ## Phase 4 Arik resource cadences
 
 Fourteen Arik pools now carry SHA-256 receipts of exact claims from the dated level-20 Notion page ([arik-reset-sources.json](../examples/characters/arik-reset-sources.json)). The schema gains an encounter-local `encounter` cadence. `surface.bind_resets` attaches the table and fails on a conflicting declaration. The `souls` stock is the only open pool. Outcomes are unchanged: 164–86 on seeds 5000–5249, and the preparation audit is identical. Next is the Arik per-ability legal and rejected table.

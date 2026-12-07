@@ -22,8 +22,8 @@ Use the [character inventory](CHARACTER_INVENTORY.md), [preparation evidence](PR
 - [x] Rilvyr's seven known maneuvers and two stances load from sheet data (`rilvyr-training.json` ledger, `rilvyr-preparation.json` selection) through the shared compiler. All 70 four-maneuver preparations under both stances compile, reload and hold only their readied maneuvers in the live resolver. Ten rejected preparations and eleven illegal acquisition ledgers fail by entry. The Rust validator matches the Python reference in Windows CI. [Repertoire tests](../tests/test_repertoire.py) · [PR 89](https://github.com/CFhacky/the-new-path-engine/pull/89)
 - [x] Each of Rilvyr's seven maneuvers and both stances has a linked legal and rejected live case on his compiled sheet. Rejections assert the reason and unchanged state. [Coverage table](RILVYR_REPERTOIRE.md)
 - [x] Arik's renewing resource clocks have sourced cadences. Fourteen new receipts hash exact claims on the dated level-20 page, an `encounter` cadence was added, and the binder rejects conflicts. Live tests show encounter pools don't refill. `souls` is recorded as a stock, not a cadence. [Reset audit](RESOURCE_RESETS.md) · [Tests](../tests/test_arik_resets.py)
-- [ ] **Next executable item.** Arik per-ability completeness: a generated table that links each compiled Arik ability to a legal and a rejected live case, or names the specific missing source. Reuse existing pit-card tests where they exercise the same rule.
-- [ ] Continue Arik's equipment receipts. Resource cadences are complete except the `souls` stock. The unsupplied Death Throes scene rulings are in the [ruling register](GM_RULINGS_REQUIRED.md).
+- [x] Each of the 67 rules compiled for Arik (63 measured, plus four bound-only) has a linked legal and rejected live case on his compiled card. Legal cases assert the effect and the pools spent. Rejections assert the reason and unchanged state. A completeness test fails on any unregistered rule, and the table is regenerated and checked. No compiled rule lacks a source. [Coverage table](ARIK_ABILITIES.md) · [Tests](../tests/test_arik_abilities_live.py)
+- [ ] **Next executable item.** Continue Arik's equipment receipts. Resource cadences are complete except the `souls` stock. The unsupplied Death Throes scene rulings are in the [ruling register](GM_RULINGS_REQUIRED.md).
 
 
 The existing Codex is the source for repertoire entries. The compiler can [bind it directly](../CHARACTERS.md#bind-a-sheets-existing-features-from-the-codex). Outside-corpus maneuvers and optional tactical experiments do not close the current character gate. Carry those items under their own milestones.
@@ -62,7 +62,7 @@ The existing Codex is the source for repertoire entries. The compiler can [bind 
 
 - [x] Import scoped native hybrid and 3.5 sheets, GURPS data, shared catalogs and named Codex features. Report unresolved mechanics.
 - [ ] Verify complete input-to-first-turn paths and translated sheets, executable definitions, conversion reports and readiness. Sequence the work through native hybrid, D&D 3.5e, GURPS 4e, Pathfinder 1e, D&D 5e, then other editions and Pathfinder 2e.
-- [ ] Locate and test the existing D&D 4e and Pathfinder transcriptions. No separately labelled entries were found in the inspected Windows export. Preserve any entries found elsewhere. [Sources](SOURCES.md)
+- [ ] Locate and test the existing D&D 4e and Pathfinder transcriptions. No separately labelled entries were found in the inspected Windows export. A 7 December 2026 search of the local drives found no structured 4e or Pathfinder transcription. 4e exists only as unstructured page-order text under `I:\Sourcebooks\_text` (Dragon Magazine #364–#417 and the Neverwinter Campaign Setting). No Pathfinder rulebook text was found. Preserve any entries found elsewhere. [Sources](SOURCES.md)
 
 ## Milestone 6 — Tactical intelligence
 
