@@ -121,3 +121,9 @@ The original Codex text now supplies exact receipts for both historical maneuver
 Pearl of Black Doubt gains +2 dodge AC on a qualifying melee attack that misses chassis AC, including reach beyond five feet. Ranged attacks do not qualify. Bonuses accumulate in a distinct modifier group and expire at the start of the owner's next turn. Turning off the stance removes the bonuses. The hybrid active-defense layer still follows the ordinary attack resolution.
 
 The measured 250-bout pit audit retains 164 scoped Arik outcomes and 86 unresolved lethal outcomes. All remain unplayed. No new item, resource or ability was granted.
+
+### Quicksilver Motion can spend its move on retrieval
+
+The existing Codex entry grants an extra move action, including ordinary opportunities. Set `stride` to the prepared maneuver and `retrieve` to the dropped form. With no ordinary travel using the extra move, the pickup uses it and leaves the full attack available. The pickup provokes before it changes equipment. When actual travel uses the extra move, a pickup still needs the normal move.
+
+The live test traces swift expenditure, the opportunity, the pickup and both attacks in order. It also rejects issuing the maneuver without a supported move and attempting the same pickup and full attack without the extra move. The existing Codex text hash is pinned. This adds retrieval alongside travel. Other move actions need their own integration.
