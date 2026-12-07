@@ -4,6 +4,10 @@ The [original milestone checklist](MILESTONE_CHECKLIST.md) records the acceptanc
 
 Follow [phase status](STATUS.md) and [original acceptance criteria](ROADMAP.md) first. Earlier next-step notes below are historical. Update phase status on every pass.
 
+## Phase 4 Arik inventory reconciliation
+
+The linked item pages were read against the dated level-20 sheet. The Dodecahedron is added to `arik.json` with two receipts. `souls` is bound to "Dream Knowledge (3 souls/day)" in `arik-reset-sources.json`. The XP cup, the forward-branch glove core and the conflicting older pages are recorded in [CARRIED_ITEMS.md](CARRIED_ITEMS.md#linked-page-reconciliation-7-december-2026). The Phase 4 items still open need owner rulings, now listed in the ruling register. Next is the Retsu portability work.
+
 ## Phase 6 independent controls
 
 [CONTROL_FIXTURES.md](CONTROL_FIXTURES.md) adds the ordinary, caster and summon controls. The roster gains Summon Monster I: a `summon` operation, `summoned_by` actors and expiry that settles the winner. Arik's linked-page scan found items to reconcile next: the Dodecahedron in the Cloak pocket, the cup state, Tempest's 54 souls, and the glove core at 26/26, which is dated on the forward equipment branch rather than the level-20 lane. Next is that reconciliation, then the Retsu and dragon replays without their historical controllers.
