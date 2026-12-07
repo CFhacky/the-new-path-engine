@@ -36,7 +36,7 @@ def session_section(markdown, heading):
     stop = next((i for i in range(first + 1, len(lines))
                  if (other := HEADING.match(lines[i])) and len(other[1]) <= len(match[1])), len(lines))
     section = lines[first:stop]
-    while section and not section[-1].strip():
+    while len(section) > 1 and (not section[-1].strip() or section[-1].strip() in {"---", "***", "___"}):
         section.pop()
     return first, section
 
@@ -215,6 +215,12 @@ def save_close(key, record, effects):
         if row:
             seq, status = row[0], "already_closed"
         else:
+            prior = db.execute(
+                "SELECT session FROM closes WHERE json_extract(record,'$.source')=? "
+                "AND json_extract(record,'$.heading')=?", (record["source"], record["heading"])
+            ).fetchone()
+            if prior:
+                return {"status": "conflict", "error": f"This source section was already closed as {prior[0]}"}
             try:
                 seq = db.execute("INSERT INTO closes(session,fingerprint,record) VALUES(?,?,?)",
                                  (key, record["fingerprint"], body)).lastrowid
@@ -266,6 +272,10 @@ def reconcile_session_close(session: str, heading: str, source: str, claims: lis
         master_markdown = Path(path).read_text(encoding="utf-8-sig")
         source = str(Path(path).resolve())
     first, lines = session_section(master_markdown, heading)
+    if re.search(r"\buniverse\s*1\b|\bSESSION:U1-", lines[0], re.I):
+        return {"status": "out_of_scope", "universe": "Universe 1"}
+    if save and re.search(r"\b(?:prep|preparation|unplayed|hypothetical)\b", lines[0], re.I):
+        return {"status": "needs_review", "findings": ["The selected source heading identifies unplayed material"]}
     if claims is None:
         # Scoop up explicitly categorized master-log bullets. The GM can amend these
         # proposed excerpts in preview before recording a played close.

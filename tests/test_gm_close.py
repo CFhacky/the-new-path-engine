@@ -17,6 +17,13 @@ class CloseTests(unittest.TestCase):
         self.assertEqual([item["status"] for item in result["record"]["entries"]], ["confirmed", "plan"])
         self.assertIn("[[CHAR:Example]]", result["record"]["entries"][0]["excerpt"])
 
+    def test_explicit_universe_one_and_unplayed_headings_never_increment_close_count(self):
+        for heading, expected in [("Universe 1 Session 9", "out_of_scope"), ("Session 9 Prep", "needs_review")]:
+            result = reconcile_session_close("S009", heading, "fixture", master_markdown=f"# {heading}\nA plan.",
+                                             played=True, reviewed=True, save=True)
+            self.assertEqual(result["status"], expected)
+        self.assertFalse((self.root / "closes.sqlite").exists())
+
     def setUp(self):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
