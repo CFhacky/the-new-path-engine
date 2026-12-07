@@ -101,6 +101,9 @@ def sheet_tumble(card):
     return total
 
 
+SENSING_SOURCE = "DMG 3.5 p.296 Invisibility; receipts in scripts/sensing_pins.json"
+
+
 def ordinary_melee(rule):
     return (
         rule["time"] == "main"
@@ -512,9 +515,43 @@ class Turn(a.Turn):
         return any(m["group"] == "faerie fire" for m in self.u[j]["mods"])
 
     def concealment(self, i, j):
+        if not self.sees(i, j) and self.pinpointed(i, j):
+            return 50  # total concealment: located but unseen (DMG 3.5 p.296)
         if self.outlined(j):
             return 0
         return 20 if "shadowy" in terrain.tags(self.zones, self.people[j]["position"]) else 0
+
+    def pinpointed(self, i, j):
+        """``i`` holds a fix on ``j``'s square, valid until ``j`` moves."""
+        fix = self.s.get("fixes", {}).get(self.ids[i], {}).get(self.ids[j])
+        return fix is not None and fix == list(self.people[j]["position"])
+
+    def perceives(self, i, j):
+        return self.sees(i, j) or self.pinpointed(i, j)
+
+    def struck(self, i, j, event, effect):
+        """An unseen attacker's hit reveals it to the creature struck.
+
+        DMG 3.5 p.296: the creature struck knows the attacker's location
+        until it moves; with reach over 5 ft it learns only the general
+        location. Ranged attacks are treated as reach over 5 ft.
+        """
+        if i == j or self.sees(j, i) or not self.present(j):
+            return
+        if not event.get("hit_chassis") or event.get("defended"):
+            return
+        close = not effect.get("ranged") and self.people[i].get("reach", 5) <= 5
+        if close:
+            position = list(self.people[i]["position"])
+            self.s.setdefault("fixes", {}).setdefault(self.ids[j], {})[self.ids[i]] = position
+            self.events.append(dict(actor=j, pinpointed=self.ids[i], position=position,
+                                    source=SENSING_SOURCE))
+        else:
+            known = self.people[j].setdefault("known", [])
+            if self.ids[i] not in known:
+                known.append(self.ids[i])
+            self.events.append(dict(actor=j, sensed=self.ids[i], located=False,
+                                    source=SENSING_SOURCE))
 
     def sees(self, i, j):
         if i == j:
@@ -683,7 +720,7 @@ class Turn(a.Turn):
             not self.present(i)
             or j is None
             or not self.present(j)
-            or (i != j and not self.sees(i, j))
+            or (i != j and not self.perceives(i, j))
         ):
             return self.reject("no perceived target")
         x = self.people[i]
@@ -1056,8 +1093,13 @@ class Turn(a.Turn):
             return True
         enemies = [j for j in self.enemies(i) if self.sees(i, j)]
         if "target" in plan:
+            # A declared target may be unseen but pinpointed; it is never
+            # chosen automatically.
             require(
-                plan["target"] in self.ids and self.ids.index(plan["target"]) in enemies,
+                plan["target"] in self.ids
+                and (self.ids.index(plan["target"]) in enemies
+                     or (self.ids.index(plan["target"]) in self.enemies(i)
+                         and self.pinpointed(i, self.ids.index(plan["target"])))),
                 "target unavailable",
             )
             j = self.ids.index(plan["target"])
@@ -1950,7 +1992,18 @@ class Turn(a.Turn):
 def awareness(state, actor):
     visible = observation(state, actor)
     observer = next(x for x in state["actors"] if x["id"] == actor)
-    return dict(located=visible, unlocated=sorted(set(observer.get("known", [])) - set(visible)))
+    t = Turn(deepcopy(state))
+    i = t.ids.index(actor)
+    fixed = {
+        t.ids[j]: list(t.people[j]["position"])
+        for j in range(len(t.ids))
+        if t.ids[j] not in visible and t.present(j) and t.pinpointed(i, j)
+    }
+    return dict(
+        located=visible,
+        pinpointed=fixed,
+        unlocated=sorted(set(observer.get("known", [])) - set(visible) - set(fixed)),
+    )
 
 
 def observation(state, actor):

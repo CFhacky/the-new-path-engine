@@ -69,3 +69,18 @@ Ready against movement (`when: "@move"`, optionally `within`) used to be checked
 - A dropped mover stays at [7, 4, 0].
 
 The [passing-0 log](combat_log/passing-0.md) shows the position change at the interrupt. The existing waypoint test (`tests/test_scene.py`) and the Retsu rehearsal replay are unchanged.
+
+## Independent sensing
+
+Before this change, an unseen creature could be targeted only if the referee edited the observer's `known` list. The roster now derives two sourced facts from the DMG 3.5 Invisibility rules (p. 296). Only SHA-256 receipts of the two spans are committed (`scripts/sensing_pins.json`, recomputed by `scripts/sensing_receipt.py`):
+
+- **Struck by an unseen attacker.** If an attacker the defender cannot see hits it in melee with reach of 5 ft or less, the defender records the attacker's position (`state["fixes"]`). The event reads `{actor, pinpointed, position, source}`. With longer reach or at range, the defender learns only that the attacker exists (`{actor, sensed, located: false}`). A miss or a defended hit gives no fix. The fix lasts until the attacker moves.
+- **Attacking a pinpointed creature.** The defender may declare the pinpointed creature as its target. The attack then has total concealment, a 50% miss chance rolled only after the attack roll hits. The pinpointed creature is never chosen automatically. Once it moves, the declaration is rejected with "target unavailable".
+
+`roster.awareness(state, id)` reports `located`, `pinpointed` and `unlocated` creatures. `Sensing` in [the control tests](../tests/test_control_fixtures.py) covers hits and misses, the concealment roll, the fix ending on movement, and reach. `SensingReceipts` re-derives the pins where the local extraction exists, and is skipped otherwise.
+
+Not implemented:
+- **Listen DCs for locating by sound.** The extraction's Listen table is OCR-damaged: the movement rows and the door modifier are illegible. Those rules are not pinned or run.
+- **Special senses** (blindsense, tremorsense, scent and campaign senses). Their precision still needs a [ruling](GM_RULINGS_REQUIRED.md).
+- **Retsu.** Whether her senses pinpoint the Aspect in the historical scenario stays unresolved. The rehearsal keeps its declared knowledge ("knows another body exists but lacks a location").
+

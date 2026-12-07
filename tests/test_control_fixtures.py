@@ -392,6 +392,97 @@ class MovementTrigger(unittest.TestCase):
         self.fail("no seed dropped the mover")
 
 
+class Sensing(unittest.TestCase):
+    """Independent sensing of an unseen attacker (DMG 3.5 p.296), no referee
+    edits to the perceived lists."""
+
+    def unseen(self, seed, reach=5):
+        state = r.start(
+            [EVOKER, HOB],
+            [dict(id="Evoker", team="a", position=[0, 0, 0], speed=30),
+             dict(id="Hob", team="b", position=[5, 0, 0], speed=30, invisible=True, reach=reach)],
+            seed, scoped=True,
+        )
+        state["order"] = [1, 0]
+        for u in state["units"]:
+            u["native"]["hp"] = 60
+        return state
+
+    def struck(self, reach=5):
+        """(state after the hobgoblin's turn, its strike) for each seed."""
+        for seed in range(40):
+            state, log = r.step(self.unseen(seed, reach), {})
+            yield state, log, next(e for e in log["events"] if "attacker" in e)
+
+    def test_a_hit_pinpoints_the_attacker_and_a_miss_does_not(self):
+        outcomes = set()
+        for state, log, strike in self.struck():
+            fixes = [e for e in log["events"] if "pinpointed" in e]
+            if strike["hit_chassis"] and not strike.get("defended"):
+                self.assertEqual(fixes[0]["position"], [5, 0, 0])
+                self.assertEqual(r.awareness(state, "Evoker")["pinpointed"], {"Hob": [5, 0, 0]})
+                outcomes.add("fixed")
+            else:
+                self.assertEqual(fixes, [])
+                with self.assertRaisesRegex(ValueError, "target unavailable"):
+                    r.step(state, dict(main="Quarterstaff", target="Hob"))
+                outcomes.add("unfixed")
+        self.assertEqual(outcomes, {"fixed", "unfixed"})
+
+    def test_pinpointed_target_is_attacked_through_total_concealment(self):
+        rolled = False
+        for state, _, strike in self.struck():
+            # A confirmed crit can cost the evoker its turn; skip those.
+            if not strike["hit_chassis"] or strike.get("defended") or strike["confirmed_crit"]:
+                continue
+            # Never chosen automatically: an undeclared turn has no target.
+            _, log = r.step(state, {})
+            self.assertFalse(any("attacker" in e for e in log["events"]))
+            _, log = r.step(state, dict(main="Quarterstaff", target="Hob"))
+            swing = next(e for e in log["events"] if "attacker" in e)
+            checks = [e for e in log["events"] if "concealment" in e]
+            if swing["hit_chassis"]:
+                self.assertEqual(checks[0]["concealment"], 50)
+                rolled = True
+            else:
+                self.assertEqual(checks, [])
+        self.assertTrue(rolled)
+
+    def test_the_fix_ends_when_the_attacker_moves(self):
+        for state, _, strike in self.struck():
+            if strike["hit_chassis"] and not strike.get("defended") and not strike["confirmed_crit"]:
+                break
+        # Next round the hobgoblin steps away instead of attacking.
+        state, _ = r.step(state, dict(main="pass"))
+        state, _ = r.step(state, dict(move=[5, 5, 0], main="pass"))
+        self.assertEqual(r.awareness(state, "Evoker")["pinpointed"], {})
+        with self.assertRaisesRegex(ValueError, "target unavailable"):
+            r.step(state, dict(main="Quarterstaff", target="Hob"))
+
+    def test_reach_gives_only_the_general_location(self):
+        for state, log, strike in self.struck(reach=10):
+            if strike["hit_chassis"] and not strike.get("defended"):
+                self.assertIn(dict(actor=0, sensed="Hob", located=False, source=r.SENSING_SOURCE),
+                              log["events"])
+                self.assertEqual(r.awareness(state, "Evoker"),
+                                 dict(located={"Evoker": [0, 0, 0]}, pinpointed={},
+                                      unlocated=["Hob"]))
+                return
+        self.fail("no seed produced a hit")
+
+
+import sensing_receipt  # noqa: E402
+
+
+@unittest.skipUnless(sensing_receipt.DEFAULT.is_file(), "local DMG extraction not available")
+class SensingReceipts(unittest.TestCase):
+    def test_pinned_spans_match_the_local_extraction(self):
+        import json
+
+        pins = json.loads(sensing_receipt.PINS.read_text(encoding="utf8"))
+        self.assertEqual(sensing_receipt.receipts(), pins)
+
+
 @unittest.skipUnless(
     os.path.isdir(monster_lookup.DEFAULT_BESTIARY), "local MM1 extraction not available"
 )
