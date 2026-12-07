@@ -107,3 +107,9 @@ Emerald Razor and the Sapphire, Ruby and Diamond Nightmare Blades now bind from 
 Emerald Razor uses touch AC while the hybrid damage resolver still applies armor DR. A Nightmare Blade makes one Concentration check against the target's effective AC before its attack. Failure takes −2 and uses ordinary damage. Successful Sapphire reduces AC for Dexterity denial on this strike alone unless the sheet records retained Dexterity, then adds an unmultiplied 1d6 subject to remaining armor. Ruby and Diamond apply ×2 and ×4 to the ordinary damage packet. Critical multipliers add their increments, so a confirmed ×2 critical on Diamond uses ×5. The engine's established armor ordering and injury rules remain in use.
 
 Prepared expenditure, hit and miss, natural-one Concentration checks and additive critical multipliers are tested. No existing sheet acquires a new maneuver.
+
+### One-attack dodge and Concentration damage from the original Codex
+
+Zephyr Dance spends one prepared immediate reaction to grant +4 dodge AC against the incoming attack. It cannot grant that dodge bonus while the resolver marks dodge AC unavailable. The modifier lives only in that attack's window. The live test checks that an otherwise successful attack misses, and that a flat-footed defender with denied dodge receives no bonus and spends no reaction.
+
+Insightful Strike and Greater Insightful Strike now use the Concentration result as their full pre-armor damage. The replacement excludes ordinary damage modifiers, precision dice and damage riders. The live test adds +11 ordinary damage to the attacker and checks that the two maneuvers still deal exactly the check result and twice that result. The existing hybrid armor, critical and injury rules stay in place. Private Codex hashes now verify all three source entries.

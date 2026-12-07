@@ -242,6 +242,7 @@ OPS = {
     "pass",
     "reroll",
     "replace_ac",
+    "dodge_ac",
     "concede",
     "check",
     "cancel",
@@ -314,6 +315,7 @@ EXTRA = {
         "requires_limb",
     },
     "replace_ac": {"value"},
+    "dodge_ac": {"value"},
     "check": {"modifier", "effects"},
     "remove": {"group"},
     "relocate": {
@@ -379,7 +381,7 @@ def validate_effect(e, pools, depth=0):
         integer(e["value"], 0)
         require(e["reply"].get("op") == "profile", "guard reply requires profile")
         validate_effect(e["reply"], pools, depth + 1)
-    if depth and op in ("pass", "reroll", "replace_ac", "cancel"):
+    if depth and op in ("pass", "reroll", "replace_ac", "dodge_ac", "cancel"):
         raise ValueError("window-only effect cannot be nested")
     if op == "profile":
         require(
@@ -392,6 +394,7 @@ def validate_effect(e, pools, depth=0):
         "pass",
         "reroll",
         "replace_ac",
+        "dodge_ac",
         "cancel",
         "recover",
     ):
@@ -411,8 +414,10 @@ def validate_effect(e, pools, depth=0):
         require(isinstance(e["groups"], list) and e["groups"], "need removable groups")
     if op == "restore":
         require(e.get("target", "self") == "self", "restore only supports own pools")
-    if op in ("heal", "mod", "restore", "replace_ac", "energy"):
+    if op in ("heal", "mod", "restore", "replace_ac", "dodge_ac", "energy"):
         amount(e["value"])
+    if op == "dodge_ac":
+        integer(e["value"], 1)
     if op == "heal" and "from_pool" in e:
         require(e["from_pool"] in pools, "missing healing pool")
     if op == "energy":
@@ -1159,7 +1164,7 @@ def validate(report):
                     )
                 if e["op"] in ("pass", "reroll"):
                     require(spec["time"] == "save", "save window required")
-                if e["op"] in ("replace_ac", "cancel", "guard"):
+                if e["op"] in ("replace_ac", "dodge_ac", "cancel", "guard"):
                     require(spec["time"] == "before", "before window required")
             if (
                 spec.get("free")
@@ -1246,7 +1251,7 @@ def validate(report):
         if a.get("group"):
             errors.append("use group on modifier effects only")
         if a["time"] == "before" and any(
-            e["op"] not in ("replace_ac", "cancel", "guard") for e in a["effects"]
+            e["op"] not in ("replace_ac", "dodge_ac", "cancel", "guard") for e in a["effects"]
         ):
             errors.append("before window accepts only AC replacement or cancellation")
 
@@ -1565,6 +1570,8 @@ class Turn:
             not self.window.get("melee_contact") or self.distance(i) > 5
         ):
             return self.reject("not adjacent melee")
+        if self.window.get("loses_dodge") and any(e["op"] == "dodge_ac" for e in a["effects"]):
+            return self.reject("dodge bonus unavailable")
         if a.get("will_only") and self.window.get("save_type") != "will":
             return self.reject("not Will")
         if "save_only" in a and self.window.get("save_type") != a["save_only"]:
@@ -2094,6 +2101,8 @@ class Turn:
             self.window["reply"] = e["reply"]
         elif op == "replace_ac":
             self.window["ac"] = max(self.window["ac"], value)
+        elif op == "dodge_ac":
+            self.window["ac"] += value
         elif op == "concede":
             u["conceded"] = True
         elif op == "relocate":
@@ -2151,6 +2160,9 @@ class Turn:
             elif isinstance(amount, list):
                 amount = amount.pop(0) if amount and not e.get("ranged") else 0
             exchange, extra_damage = power_exchange(amount, e)
+            substituted = "check_bonus" in e
+            if substituted:
+                extra_damage = 0
             declaration = e.get("declare")
             if (
                 declaration
@@ -2299,7 +2311,11 @@ class Turn:
                 else:
                     focus_penalty = 2
             self.window = dict(
-                ac=ac, ranged=e.get("ranged", False), deflectable=e.get("deflectable", False)
+                ac=ac,
+                ranged=e.get("ranged", False),
+                deflectable=e.get("deflectable", False),
+                loses_dodge=loses_dodge
+                or (bool(u.get("flat_footed")) and c.get("dex_denial_loss") != 0),
             )
 
             def before(x, temp):
@@ -2343,6 +2359,8 @@ class Turn:
 
             def damage(total, dice):
                 nonlocal precision
+                if substituted:
+                    return (sum(dice) + e["check_bonus"]) * e.get("scale", 1), dice
                 if e.get("precision") and not t.critical_immune:
                     precision = roll(e["precision"])
                 if e.get("best_pair"):
@@ -2356,7 +2374,7 @@ class Turn:
                     )
                     if alt + extra > total + precision:
                         total, dice, precision = alt, faces, extra
-                return (total + e.get("check_bonus", 0)) * e.get("scale", 1), dice
+                return total * e.get("scale", 1), dice
 
             beyond_close = "close_range" in e and self.distance(i) > e["close_range"]
 
@@ -2459,16 +2477,19 @@ class Turn:
                 phase_miss=miss,
                 riders=(
                     riders
-                    if punishing
-                    or e.get("riders")
-                    or e.get("precision")
-                    or self.mod(i, "sovereignty")
-                    or dream.get("precision")
+                    if not substituted
+                    and (
+                        punishing
+                        or e.get("riders")
+                        or e.get("precision")
+                        or self.mod(i, "sovereignty")
+                        or dream.get("precision")
+                    )
                     else None
                 ),
                 rating=rating,
                 damage=damage,
-                fury=e.get("fury", True),
+                fury=not substituted and e.get("fury", True),
                 strike_multiplier=focus_multiplier,
                 extra_weapon_damage=focus_extra,
             )
@@ -2499,7 +2520,11 @@ class Turn:
             w = f.Weapon(
                 "profile",
                 e["dice"],
-                close + e.get("bonus", 0) + self.mod(i, "bonus") + extra_damage + cunning,
+                (
+                    0
+                    if substituted
+                    else close + e.get("bonus", 0) + self.mod(i, "bonus") + extra_damage + cunning
+                ),
                 e.get("critical", 20),
                 e.get("multiplier", 2),
             )
