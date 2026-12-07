@@ -1006,6 +1006,7 @@ INJURY = {
     "staggered-standard": staggered(True),
     "guard": guard(False),
     "guard-immune": guard(True),
+    "guard-shaken": lambda s: (guard(False)(s), with_mods(s)),
 }
 LIMIT = 30
 
@@ -1061,6 +1062,13 @@ class KernelInjury(unittest.TestCase):
         states = lambda v: [[s for s, _ in f] for (name, _, _), f in fights.items() if name == v]  # noqa: E731
         # Round recovery from the guard form, as its own event.
         self.assertTrue(any("recovery" in e for log in logs("guard") for e in log["events"]))
+        # The Parry offered is the form's rating; an active defense modifier
+        # moves only the target, as in the reference (abilities.Turn rating).
+        parries = [e for log in logs("guard-shaken") for e in strikes(log)
+                   if e.get("active_defense") == "Parry"]
+        offered = {e["defense_options"]["parry"] for e in parries if "defense_options" in e}
+        self.assertEqual(offered, {11})
+        self.assertIn(9, {e["defense_target"] for e in parries})
         # Nonlethal packets, including Fury, and a knock-out that ends the duel.
         self.assertTrue(any("nonlethal_damage" in e for log in logs("subdue") for e in strikes(log)))
         self.assertTrue(any("fury" in e and "nonlethal_damage" in e
