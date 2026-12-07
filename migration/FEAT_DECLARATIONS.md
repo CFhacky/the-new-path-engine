@@ -28,6 +28,10 @@ A form can declare a held item and its draw or stow action. Costs apply only whe
 
 The controlled Arik test enters Tempest from the unarmed form and completes the full Tempest routine. Removing the Quick Draw receipt makes that draw consume movement. A standard single attack remains legal and the full routine rejects transactionally. A separate measured-form test stows Narrow Measure before Talon use and confirms that Quick Draw does not erase the stow cost. The engine does not infer timing for forms that lack explicit equipment tags.
 
+## Combat Reflexes
+
+The live roster derives a separate attack-of-opportunity budget from the passing feat receipt and the sheet’s Dexterity. The movement trigger resolves one ordinary melee profile before the mover leaves a threatened square. Five-foot movement does not provoke. A qualified actor can use the budget while flat-footed. See [the controlled evidence and remaining triggers](OPPORTUNITY_ATTACKS.md).
+
 ## Controlled coverage
 
 The [preparation audit](PREPARATION_COVERAGE.md) counts automatic decisions. Separate tests in tests/test_qualification_tactics.py enter explicit action windows. The expanded form matrix checks 38 measured, 38 open and 40 bound profile or guard cases. It rejects a wrong form, activates Dream Knowledge where required, verifies execution and checks resource spending. This proves access under constructed conditions. It does not independently verify every numeric modifier or prove that automatic play will choose the action.

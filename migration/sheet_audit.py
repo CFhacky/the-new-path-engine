@@ -97,7 +97,7 @@ NOTES = {
     "Two-Weapon Fighting": "Fixed paired profiles. Verify derivation and alternate configurations.",
     "Improved Two-Weapon Fighting": "Verify iterative off-hand slots by profile.",
     "Greater Two-Weapon Fighting": "Verify iterative off-hand slots by profile.",
-    "Combat Reflexes": "Verify opportunity triggers and budget separately from native reactions.",
+    "Combat Reflexes": "Movement opportunity budget and flat-footed use are live. Other triggers remain open.",
     "Cleave": "Roster follow-up tested after a qualifying drop. Special profiles remain limited.",
     "Great Cleave": "Repeated follow-ups tested in a controlled four-actor encounter.",
     "Mobility": "Verify movement-triggered AC and exclusions.",

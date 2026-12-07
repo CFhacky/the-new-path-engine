@@ -23,7 +23,7 @@ Notion 2fbe821484b081a79c20db298627cd04 and mastery ruling 42ee821484b081bab0b3d
 | Cleave | pass | ea848c8b3ae3 | Roster follow-up tested after a qualifying drop. Special profiles remain limited. |
 | Great Cleave | pass | be1b626373e3 | Repeated follow-ups tested in a controlled four-actor encounter. |
 | Improved Initiative | pass | 514422dd893d | Included in supplied totals. |
-| Combat Reflexes | pass | 41e605b5a08b | Verify opportunity triggers and budget separately from native reactions. |
+| Combat Reflexes | pass | 41e605b5a08b | Movement opportunity budget and flat-footed use are live. Other triggers remain open. |
 | Blind-Fight | pass | 924525842ee7 | Melee concealment reroll only. Other benefits need review. |
 | Point Blank Shot | pass | b6cb40010183 | Tagged close-range profiles only. |
 | Precise Shot | pass | e15f69ccd09a | Verify firing into melee and exclusions. |
@@ -170,7 +170,7 @@ Proposed CP total 840. The compiler checks this against the individual entries.
 | Iron Will | pass | 30e5da8f7ac0 | Included in supplied totals. |
 | Combat Expertise | pass | 361c98b1d795 | Manual exchange on explicitly marked attacks. Duration is provisional. |
 | Improved Disarm | pass | bc79d8c84005 | Scenario contest exists. Verify all feat modifiers and counterplay. |
-| Combat Reflexes | pass | 41e605b5a08b | Verify opportunity triggers and budget separately from native reactions. |
+| Combat Reflexes | pass | 41e605b5a08b | Movement opportunity budget and flat-footed use are live. Other triggers remain open. |
 | Weapon Focus (primary) | pass | 14d965d37e5a | Included in proposed primary totals. Fighter slot checked. |
 | Weapon Specialization (primary) | pass | 26530314b61c | Included in proposed primary totals. Fighter slot checked. |
 | Greater Weapon Focus (primary) | pass | 7c6028076171 | Included in proposed primary totals. Fighter slot checked. |

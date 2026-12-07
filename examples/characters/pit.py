@@ -585,6 +585,15 @@ def actors(reports, gap):
                     "tempest Wave (one action)",
                 )
             ],
+            opportunity={
+                "narrow": "narrow single",
+                "Narrow both": "Narrow both single",
+                "monk": "monk single",
+                "talons": "talons single",
+                "tempest": "tempest single",
+                "storm": "storm single",
+                "storm talons": "storm talons single",
+            },
             ranges={
                 **({"Pact Command halt": 30} if "Pact Command halt" in reports[0]["rules"] else {}),
                 "Rebuke": 60,
@@ -619,6 +628,7 @@ def actors(reports, gap):
                 )
                 if n in reports[1]["rules"]
             ],
+            opportunity="Single",
         ),
     ]
 

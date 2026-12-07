@@ -87,7 +87,7 @@ def start(reports, actors, seed=0, scoped=False, zones=None):
         require(
             not set(x)
             - set(
-                "flat_footed dodge_target living languages id team sheet position speed fly reach arrival exit shared_hp shared_pools ranges standard perceived sight true_sight darkvision invisible mobility shadow_step requires_ground spells regeneration regen_start fields sustain known".split()
+                "flat_footed dodge_target living languages id team sheet position speed fly reach arrival exit shared_hp shared_pools ranges standard opportunity perceived sight true_sight darkvision invisible mobility shadow_step requires_ground spells regeneration regen_start fields sustain known".split()
             ),
             "unknown actor option",
         )
@@ -99,6 +99,37 @@ def start(reports, actors, seed=0, scoped=False, zones=None):
             require(
                 isinstance(values, list) and all(v in allowed for v in values), "invalid " + field
             )
+        opportunity = x.get("opportunity")
+        if opportunity is not None:
+            opportunity_names = (
+                list(opportunity.values())
+                if isinstance(opportunity, dict)
+                else [opportunity]
+            )
+            require(
+                isinstance(opportunity, (str, dict))
+                and all(
+                    isinstance(v, str) and v in reports[i]["rules"]
+                    for v in opportunity_names
+                ),
+                "invalid opportunity profile",
+            )
+            if isinstance(opportunity, dict):
+                require(
+                    opportunity
+                    and set(opportunity) <= set(reports[i]["card"].get("forms", {})) | {"*"},
+                    "invalid opportunity form",
+                )
+            for name in opportunity_names:
+                rule = reports[i]["rules"][name]
+                require(
+                    rule["time"] == "main"
+                    and not rule.get("cost")
+                    and len(rule["effects"]) == 1
+                    and rule["effects"][0].get("op") == "profile"
+                    and not rule["effects"][0].get("ranged"),
+                    "opportunity requires one ordinary melee profile",
+                )
         require(
             isinstance(x.get("languages", []), list)
             and all(isinstance(v, str) and v for v in x.get("languages", [])),
@@ -602,6 +633,11 @@ class Turn(a.Turn):
             require(isinstance(route, list) and route, "empty route")
             origin = x["position"]
             distance = budget = 0
+            provoked = set()
+            route_distance = sum(
+                terrain.cost(self.zones, a, b)
+                for a, b in zip([origin, *route[:-1]], route)
+            )
             for dest in route:
                 point(dest)
                 prev = x["position"]
@@ -614,6 +650,10 @@ class Turn(a.Turn):
                 budget += feet / (speed or 1)
                 distance += feet
                 require(budget <= 1 + bool(stride) + 1e-10, "movement exceeds speed")
+                if route_distance > 5:
+                    self.provoke_movement(i, prev, provoked)
+                    if not self.present(i):
+                        return True
                 x["position"] = list(dest)
                 if self.timeline:
                     self.target = i
@@ -677,6 +717,51 @@ class Turn(a.Turn):
         self.bind(i, j)
         self.events.append(dict(actor=i, target_id=self.ids[j], distance=self.distance(i)))
         return spent
+
+    def opportunity_rule(self, i):
+        spec = self.people[i].get("opportunity")
+        if isinstance(spec, dict):
+            return spec.get(self.u[i].get("form"), spec.get("*"))
+        return spec
+
+    def provoke_movement(self, mover, origin, provoked):
+        """Resolve one opportunity per threatening enemy for this movement action."""
+        for attacker in self.enemies(mover):
+            if attacker in provoked or not self.present(attacker):
+                continue
+            if math.dist(self.people[attacker]["position"], origin) > self.people[attacker].get(
+                "reach", 5
+            ):
+                continue
+            name = self.opportunity_rule(attacker)
+            if not name or not self.sees(attacker, mover):
+                continue
+            unit = self.u[attacker]
+            source = unit.get("opportunity_source")
+            if unit.get("flat_footed") and not source:
+                continue
+            if not unit.get("opportunity_left", 0) or self.disabled(attacker):
+                continue
+            rule = self.rules[attacker][name]
+            if rule.get("forms") and unit.get("form") not in rule["forms"]:
+                continue
+            provoked.add(attacker)
+            unit["opportunity_left"] -= 1
+            self.bind(attacker, mover)
+            self.events.append(
+                dict(
+                    actor=attacker,
+                    opportunity_attack=name,
+                    provoked_by=self.ids[mover],
+                    remaining=unit["opportunity_left"],
+                    source=source,
+                )
+            )
+            attack = deepcopy(rule["effects"][0])
+            attack["offsets"] = [0]
+            self.profile(attacker, attack)
+            if not self.present(mover):
+                return
 
     def pay_transition_actions(self, i, steps, spent_main):
         """Pay explicit move/main equipment costs inside the spatial turn."""
