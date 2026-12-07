@@ -79,6 +79,17 @@ The same check on main after #143: Windows 10 AMD64, Python 3.13.4, `--count 100
 - **Kernel turn:** the kernel's own time fell from 2.37 to 1.36 ms per turn, close to Python's 1.19 ms. Python's encoding, decoding and key reordering add another 0.6 ms per turn through `kernel_bridge.turn`. Replies are still 27.3 kB against 9.1 kB requests, because every checkpoint carries a full copy of the state.
 - **Pit workloads:** the reply fix does not touch the pit workloads. They run on the native scheduler, not the kernel turn: a measured pit fight makes about 1,078 separate requests through `kernel_bridge._request`. Each round trip adds about 100 µs over Python's in-process call, and that is the 0.39× ratio. Closing that gap needs fewer, larger requests (moving the pit onto the kernel turn) or a cheaper transport. Both are in `kernel_bridge.py` and the kernel-turn ratchet, which belong to the Milestone 2 kernel work.
 
+### Lean kernel-turn replies
+
+`kernel_bridge.turn` now asks the kernel for checkpoints only while an `event_trace` capture is running (`"checkpoints": false` otherwise). It also stops the kernel from echoing the keys a turn never writes (`"echo_static": false` for the sheets, tape and bundles). The bridge encodes each state key once, sends the request, and decodes the static keys from that same text, so the returned state is still a fresh copy in Python's key order. On the 64 control-trace turns every state is byte-identical to `roster.step`, and logs match key for key. Windows, release kernel, `repeats=5`, 7 December 2026:
+
+| Workload | Python | Native | Native / Python |
+|---|---:|---:|---:|
+| control-trace replays (traces/s) | 16.96 | 17.34 | 1.022 |
+| kernel turn (ms per turn; ratio is Python ms / native ms) | 1.17 | 1.04 | 1.128 |
+
+The replay gate passes, narrowly. Replays capture a trace, so they still receive checkpoints. The measured pit gate is unchanged, because the pit still runs on the native scheduler.
+
 ### Owner release thresholds (ratified 7 December 2026)
 
 The owner set the thresholds as "speed 1.0x, memory 32". The coordinating session relayed them on 7 December 2026.
@@ -101,6 +112,6 @@ After #143, `--count 100 --repeats 3`: measured pit 0.391× (**fail**), control-
 
 ### Open before promotion
 
-- Both throughput gates still fail after #143: replays at 0.935× and the measured pit at 0.391×. For the replays, the remaining cost is the full-state checkpoints in each reply and Python's re-encoding in `kernel_bridge.turn`. For the measured pit, it is about 1,078 scheduler round trips per fight. The measured pit runs on the native scheduler, where every combat decision is a separate pipe round trip, so it also needs fewer, larger requests.
+- The measured pit gate still fails (0.391×): about 1,078 scheduler round trips per fight. The control-trace replay gate passes after the lean replies (1.022×). The measured pit runs on the native scheduler, where every combat decision is a separate pipe round trip, so it also needs fewer, larger requests.
 - Linux and Windows both run the check in CI. No other platform is listed as supported.
 - Rollback and zero differences pass on these workloads only. The pit fight on the kernel turn is still a ratchet (`tests/test_native_pit.py`), so that path cannot be measured yet.
