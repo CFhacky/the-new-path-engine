@@ -77,7 +77,7 @@ Before this change, an unseen creature could be targeted only if the referee edi
 - **Struck by an unseen attacker.** If an attacker the defender cannot see hits it in melee with reach of 5 ft or less, the defender records the attacker's position (`state["fixes"]`). The event reads `{actor, pinpointed, position, source}`. With longer reach or at range, the defender learns only that the attacker exists (`{actor, sensed, located: false}`). A miss or a defended hit gives no fix. The fix lasts until the attacker moves.
 - **Attacking a pinpointed creature.** The defender may declare the pinpointed creature as its target. The attack then has total concealment, a 50% miss chance rolled only after the attack roll hits. The pinpointed creature is never chosen automatically. Once it moves, the declaration is rejected with "target unavailable".
 
-`roster.awareness(state, id)` reports `located`, `pinpointed` and `unlocated` creatures. `Sensing` in [the control tests](../tests/test_control_fixtures.py) covers hits and misses, the concealment roll, the fix ending on movement, and reach. `SensingReceipts` re-derives the pins where the local extraction exists, and is skipped otherwise.
+`roster.awareness(state, id)` reports `located`, `pinpointed`, `direction` and `unlocated` creatures (see below). `Sensing` in [the control tests](../tests/test_control_fixtures.py) covers hits and misses, the concealment roll, the fix ending on movement, and reach. `SensingReceipts` re-derives the pins where the local extraction exists, and is skipped otherwise.
 
 ### Hearing and special senses (SRD 3.5)
 
