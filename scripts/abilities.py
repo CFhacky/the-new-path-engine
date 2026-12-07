@@ -519,6 +519,16 @@ def validate(report):
     errors = report["errors"]
     requested = {}
     try:
+        integer(c.get("stunned_dex_loss", 0), 0)
+        features = c.get("warblade_features", [])
+        require(isinstance(features, list), "expected Warblade feature list")
+        for feature in features:
+            threshold = {"Battle Clarity": 1, "Battle Cunning": 7}.get(feature)
+            require(
+                threshold and c.get("classes", {}).get("warblade", 0) >= threshold,
+                "unqualified Warblade feature",
+            )
+            integer(c["attributes"]["int"])
         for field in ("per_swing_power_cap", "slow_fall_ft"):
             if field in c:
                 integer(c[field], 1)
@@ -1370,8 +1380,28 @@ class Turn:
             self.events.append(dict(actor=j, survival=pool, prevented_endpoint=self.d[j].hp))
             self.d[j].hp = 1
 
+    def warblade_bonus(self, i, feature):
+        c = self.c[i]
+        if feature not in c.get("warblade_features", []):
+            return 0
+        intelligence = max(0, (c["attributes"]["int"] - 10) // 2)
+        if feature == "Battle Clarity":
+            return (
+                0 if self.u[i].get("flat_footed") else min(intelligence, c["classes"]["warblade"])
+            )
+        return intelligence
+
+    def cunning(self, i, j, e):
+        if e.get("ranged") or "check_bonus" in e:
+            return 0
+        if self.u[j].get("flat_footed") or getattr(self, "flanking_pair", None) == (i, j):
+            return self.warblade_bonus(i, "Battle Cunning")
+        return 0
+
     def save(self, j, k, dc, contexts=()):
         bonus = self.c[j]["saves"][k] + self.mod(j, k)
+        if k == "ref":
+            bonus += self.warblade_bonus(j, "Battle Clarity")
 
         bonus += sum(
             self.c[j].get("save_context", {}).get(tag, {}).get(k, 0) for tag in set(contexts)
@@ -1691,10 +1721,23 @@ class Turn:
             denied = (
                 c.get("dex_denial_loss", 0) if stunned or self.learned_against(i, j, dream) else 0
             )
+            if stunned:
+                denied = max(denied, c.get("stunned_dex_loss", 0))
+            loses_dodge = stunned or bool(denied)
+            dodge_bonus = int(u.get("dodge_target") == i)
+            if loses_dodge:
+                dodge_bonus = -sum(
+                    m["value"]
+                    for m in u["mods"]
+                    if m["stat"] == "ac" and m["group"] in ("haste.ac", "pearl")
+                )
+            else:
+                dodge_bonus += u.get("expertise", 0)
+            cunning = self.cunning(i, j, e)
             ac = (
                 base
                 + self.mod(j, "ac")
-                + (0 if stunned or self.learned_against(i, j, dream) else u.get("expertise", 0))
+                + dodge_bonus
                 - denied
                 + ((4 if e.get("ranged") else -4) if u.get("prone") else 0)
             )
@@ -1747,7 +1790,7 @@ class Turn:
                     precision = roll(e["precision"])
                 if e.get("best_pair"):
                     alt, faces, _, _ = f.roll_dice_expr(e["dice"])
-                    alt += e.get("bonus", 0) + self.mod(i, "bonus") + extra_damage
+                    alt += e.get("bonus", 0) + self.mod(i, "bonus") + extra_damage + cunning
                     extra = (
                         roll(e["precision"]) if e.get("precision") and not t.critical_immune else 0
                     )
@@ -1887,7 +1930,7 @@ class Turn:
             w = f.Weapon(
                 "profile",
                 e["dice"],
-                close + e.get("bonus", 0) + self.mod(i, "bonus") + extra_damage,
+                close + e.get("bonus", 0) + self.mod(i, "bonus") + extra_damage + cunning,
                 e.get("critical", 20),
                 e.get("multiplier", 2),
             )
@@ -1905,6 +1948,10 @@ class Turn:
                 f.STANCES["Guarded"],
                 hooks,
             )
+            if cunning:
+                event["battle_cunning"] = cunning
+            if u.get("dodge_target") == i and not loses_dodge:
+                event["designated_dodge"] = 1
             if exchange:
                 event["power_attack"] = dict(
                     penalty=exchange, damage_bonus=extra_damage, category=e["power_category"]
@@ -2046,6 +2093,7 @@ class Turn:
                 incoming = u.pop("incoming", 0)
                 u["pressure"] = incoming >= 3
                 u["saw_idle"] = u["turns"] > 0 and incoming == 0
+            u.pop("flat_footed", None)
             u.pop("expertise", None)
             u.pop("power_attack", None)
             u["turns"] += 1

@@ -438,9 +438,12 @@ class Integration(unittest.TestCase):
         )
 
     def test_mid_turn_stun_duration_is_explicit(self):
+        # Keep the target alive through the next scheduling boundary in both variants.
+        cards = copy.deepcopy(self.cards)
+        cards[1]["card"].update(hp=328, max_hp=328)
         for mode, expected in [("current", False), ("next_target_end", True)]:
             _, logs = pit.fight(
-                self.cards,
+                cards,
                 "measured",
                 "default",
                 5,
@@ -799,3 +802,82 @@ class Integration(unittest.TestCase):
         t.lost(0, "disarmed")
         with self.assertRaisesRegex(ValueError, "retrieve item"):
             t.change(0, "narrow", "fixture")
+
+    def test_designation_and_stun_are_distinct_from_native_dodge(self):
+        def ac(designated, stunned):
+            t = self.turn()
+            t.c[1]["policy"] = []
+            if not designated:
+                t.u[1].pop("dodge_target")
+            if stunned:
+                for group, stat, value in [("stun.skip", "skip", 1), ("stun.ac", "ac", -2)]:
+                    t.u[1]["mods"].append(
+                        dict(group=group, stat=stat, value=value, until="end", expiry=1)
+                    )
+            with pit.a.f.using_dice(t.die):
+                t.fire(0, "main", "narrow single")
+            self.assertEqual(t.c[1]["dodge"], 12)
+            return next(e["target_ac"] for e in t.events if e.get("attacker") == "Arik")
+
+        self.assertEqual(ac(True, False), 36)
+        self.assertEqual(ac(False, False), 35)
+        self.assertEqual(ac(True, True), 25)
+        self.assertEqual(ac(False, True), 25)
+
+    def test_designate_another_opponent(self):
+        cards = [*self.cards, self.cards[0]]
+        people = pit.actors(self.cards, 5)
+        people.append(dict(people[0], id="other", position=[5, 5, 0]))
+        s = r.start(cards, people, 1, True)
+        s["order"] = [1, 0, 2]
+        with self.assertRaises(ValueError):
+            r.step(s, dict(dodge_target="Rilvyr"))
+        s, _ = r.step(s, dict(dodge_target="other", main="pass", swift="pass"))
+        self.assertEqual(s["units"][1]["dodge_target"], 2)
+
+    def test_warblade_conditions(self):
+        t = self.turn()
+        for flat, expected in [(False, 21), (True, 18)]:
+            t.u[1]["flat_footed"] = flat
+            with patch.object(pit.a.f, "roll_d20", return_value=12):
+                t.save(1, "ref", 10)
+            self.assertEqual(t.events[-1]["bonus"], expected)
+        t.u[0]["flat_footed"] = True
+        self.assertEqual(t.cunning(1, 0, {}), 3)
+        self.assertEqual(t.cunning(1, 0, {"ranged": True}), 0)
+        self.assertEqual(t.cunning(1, 0, {"check_bonus": 31}), 0)
+        t.u[0]["flat_footed"] = False
+        self.assertEqual(t.cunning(1, 0, {}), 0)
+        t.flanking_pair = (1, 0)
+        self.assertEqual(t.cunning(1, 0, {}), 3)
+
+    def test_stun_can_end_encounter_before_next_turn(self):
+        state, logs = pit.fight(
+            self.cards,
+            "measured",
+            "default",
+            5,
+            5194,
+            adaptive=True,
+            trace=True,
+            revision=2,
+            stun_duration="next_target_end",
+        )
+        self.assertEqual(state["winner"], "Arik")
+        self.assertEqual(logs[-1]["round"], 4)
+        self.assertTrue(any(e.get("target_ac") == 25 for e in logs[-1]["events"]))
+
+    def test_flanking_damage_in_live_action(self):
+        s = r.start(self.cards, pit.actors(self.cards, 5), 0, True)
+        s["order"] = [1, 0]
+
+        def attack(**extra):
+            _, log = r.step(s, dict(main="Single", swift="pass", **extra))
+            return next(e for e in log["events"] if e.get("attacker") == "Rilvyr")
+
+        ordinary = attack()
+        flank = attack(flanking="Arik")
+        self.assertEqual(flank["battle_cunning"], 3)
+        self.assertEqual(flank["raw_damage_before_dr"], ordinary["raw_damage_before_dr"] + 3)
+        with self.assertRaises(ValueError):
+            attack(flanking="Rilvyr")

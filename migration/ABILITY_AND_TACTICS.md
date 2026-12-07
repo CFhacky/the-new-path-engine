@@ -23,9 +23,9 @@ The open and bound comparisons each gave Arik 250 wins in all four first-policy 
 
 Rilvyr checked for an opening 214 times. He recognized 140 opportunities, won the attention contest 76 times and completed 36 disarms. Arik spent Luck on 48 contests. One encounter can supply at most one recognition attempt under this proposed rule.
 
-Arik made 1,140 Dodge rolls and succeeded 549 times. He parried 761 of 848 times. His 1,961 additional Flurry attacks dealt damage 243 times. These counts exclude ordinary attacks.
+Arik made 1,139 Dodge rolls and succeeded 548 times. He parried 760 of 847 times. His 1,957 additional Flurry attacks dealt damage 243 times. These counts exclude ordinary attacks.
 
-Of 1,167 Stunning Fist declarations, 1,083 never reached a save. Rilvyr saved 78 times and suffered six applications. All six failed saves occurred when Iron Heart Focus was unavailable. Three occurred during critical turn suppression, two after reactions ran out and one during recovery. Seed 5026, round 12 is the recovery example. An application can overlap an existing impairment.
+Of 1,164 Stunning Fist declarations, 1,080 never reached a save. Rilvyr saved 78 times and suffered six applications. All six failed saves occurred when Iron Heart Focus was unavailable. Three occurred during critical turn suppression, two after reactions ran out and one during recovery. Seed 5026, round 12 is the recovery example. An application can overlap an existing impairment.
 
 See [the per-ability audit](DECISIONS_IN_PLAY.md), including zero-use options. See [first trials](tactical_results.jsonl) and [independent comparison](tactical_holdout.jsonl) for the aggregate machine-readable evidence.
 
@@ -61,8 +61,8 @@ Rilvyr can change stances as a swift action. Leaving Pearl clears its accumulate
 
 ## Remaining boundaries
 
-* Rilvyr's progression, CP reconstruction and equipment remain proposed. The pit assumes Undercommon comprehension, living participants and racial caster level 20. The Dodge designation and several class modifiers are already in duel totals. Multi-target reassignment, full equipment contingencies and social choices remain incomplete.
-* The pit treats wing activation as a standard action pending confirmation. Landing on expiry is unresolved. Deflection requires an explicitly eligible projectile, awareness and a free hand. Only the Monk form asserts that hand by default. Luck does not yet cover every possible roll.
+* Rilvyr's progression, CP reconstruction and equipment remain proposed. The pit assumes Undercommon comprehension, living participants and racial caster level 20. See [conditional defenses](DATED_SHEETS.md) for designation and class modifiers. Equipment contingencies and social choices remain incomplete.
+* The pit treats wing activation as a standard action pending confirmation. Clear vertical landings use an explicit scenario policy. Deflection requires an explicitly eligible projectile, awareness and a free hand. Only the Monk form asserts that hand by default. Luck does not yet cover every possible roll.
 * Darkness and light use stationary areas. Silence is a stationary point effect. Faerie Fire handles a selected visible subject. Pass without Trace records the tracking state. Moving light sources, full dispelling, area targeting, investigations and tracking contests need additional resolution. Shadow Arts darkness retains the earlier 110-round scenario duration. Blind-Fight covers the implemented melee concealment check.
 * Reflection handles tagged single-target charm, fear or command modifiers once, consuming a reaction. Command implements halt only. Protection from Evil, other command choices, full invisibility and concentration, magic investigation, summons, Aspect autonomy, artifact exceptions and strategic natural-language powers remain incomplete.
 * Tempest confirms the trained Will 22 fear cone and ally exclusion. The retrieved text does not specify the exact HD-gap bands or complete duration table. Those outcomes remain unassigned. Name the Truth and Planar Override require scene-specific adjudication. Later Evening’s Edge installations stay in their own dated branch.

@@ -7,11 +7,11 @@ Measured pit, default preparation, adaptive revision 2, five feet apart. Each po
 | Arik | 122 | 120 |
 | Rilvyr | 128 | 130 |
 | unresolved | 0 | 0 |
-| Stunning Fist | 1019 | 1019 |
-| Stun no trigger | 954 | 906 |
+| Stunning Fist | 1019 | 1015 |
+| Stun no trigger | 954 | 902 |
 | Stun saved | 63 | 109 |
 | Stun applied | 2 | 4 |
-| Flurry damaging | 238 | 240 |
+| Flurry damaging | 238 | 239 |
 | Dodge success | 553 | 553 |
 
 ## Winners by matched seed
