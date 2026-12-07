@@ -1,5 +1,7 @@
 # New Path engineering handoff
 
+See [continuing work and next tests](CONTINUATION.md) before starting a new implementation pass.
+
 Baseline a5db6f3. Python remains the default. The optional Rust process handles turn scheduling, retained dice validation and critical classification. Python runs the surrounding simulation. No campaign changes.
 
 * [Architecture](ARCHITECTURE.md) and [wire format](SCHEMA.md)

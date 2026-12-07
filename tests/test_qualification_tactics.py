@@ -203,3 +203,22 @@ class Integration(unittest.TestCase):
             self.assertEqual(card["rules"]["talons routine"]["effects"][0]["declare"]["dc"], dc)
             self.assertEqual(card["rules"]["Rebuke"]["effects"][0]["dc"], 16)
             self.assertFalse(card["rules"]["Patient Defense"]["cost"])
+
+    def test_pit_fields_survive_recompile(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as folder:
+            loaded = []
+            for i, report in enumerate(self.cards):
+                path = Path(folder) / f"{i}.json"
+                path.write_text(json.dumps(report), encoding="utf8")
+                restored = r.cli.load(path)
+                self.assertEqual(restored["fields"], report["fields"])
+                self.assertEqual(restored["spell_sources"], report["spell_sources"])
+                loaded.append(restored)
+            actors = pit.actors(loaded, 5)
+            for actor in actors:
+                actor.pop("fields")
+            state = r.start(loaded, actors, 1, True)
+            state["order"] = [0, 1]
+            state, _ = r.step(state, {"main": "Shadow Arts silence"})
+            self.assertIn("silent", terrain.tags(state["zones"], [0, 0, 0]))

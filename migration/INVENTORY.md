@@ -18,7 +18,7 @@ Imports argparse, copy, json, pathlib, sys, transcribed
 
 Expanded, explicitly scoped pit comparisons using the shared roster.
 
-Imports abilities, argparse, collections, copy, field_spells, itertools, json, math, pathlib, roster, sheets, surface, sys, transcribed
+Imports abilities, argparse, collections, copy, itertools, json, math, pathlib, roster, sheets, surface, sys, transcribed
 
 ### examples/characters/run_surface.py
 
@@ -690,7 +690,7 @@ Imports test_surface, unittest, unittest.mock
 
 See implementation.
 
-Imports copy, json, pathlib, pit, qualification, roster, sys, terrain, transcribed, unittest, unittest.mock
+Imports copy, json, pathlib, pit, qualification, roster, sys, tempfile, terrain, transcribed, unittest, unittest.mock
 
 ### tests/test_reference_integrity.py
 
