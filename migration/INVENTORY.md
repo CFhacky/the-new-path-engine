@@ -776,3 +776,9 @@ See implementation.
 
 Imports copy, find_compilations, json, pathlib, tempfile, test_characters, test_openings, transcribed, unittest, unittest.mock, zipfile
 
+### tests/test_transitions.py
+
+Independent boundary expectations for both implementations.
+
+Imports os, pathlib, scripts, shutil, subprocess, unittest, unittest.mock
+

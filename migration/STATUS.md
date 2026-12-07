@@ -1,23 +1,23 @@
 # New Path Engine phase status
 
-**Phases 1–2 verified for the current paired runners. Phase 3 active. Phases 4–8 have partial work.** The [original eight phases](ROADMAP.md) remain the acceptance criteria. The character work in Phase 4 is incomplete. PRs 24–29 concentrated on Phase 5. No full-character win rate or release is certified.
+**Phases 1–3 verified for the current paired runners. Phase 4 active. Phases 5–8 have partial work.** The [original eight phases](ROADMAP.md) remain the acceptance criteria. The character work in Phase 4 is incomplete. PRs 24–29 concentrated on Phase 5. No full-character win rate or release is certified.
 
 | Phase | Verified work | Remaining acceptance evidence |
 |---|---|---|
 | 1. Baseline and scheduler | Python fallback, optional Rust scheduler, 200 transitions with restart, recorded Ready replay | Passed [Windows verification](https://github.com/CFhacky/the-new-path-engine/actions/runs/47731627162) in PR 31. No binaries distributed |
 | 2. Dice and divergence | Strict tapes, event snapshots, exact cursors and failure evidence. Injected mismatch and exception tests pass | Apply the same checks when adding Phase 6 runners. Coverage ends at emitted events and turn boundaries |
-| 3. Defense and injury | Rust critical classification matched Python across 240 cases | Port remaining transitions, verify expiry, missing anatomy, overlapping conditions and independent expected values |
+| 3. Defense and injury | Native defense selection, contests, packet application, anatomy rerolls, limb changes and critical expiry. Independent boundary tests plus 240 classification comparisons | Verified for scoped transitions. Python still constructs packets and orchestrates combat |
 | 4. Complete character compilation | Both pit sheets run. Some feat, Monk and Warblade prerequisites and source receipts are checked | Reconcile every grant, item, conditional value and resource. Demonstrate legal and rejected use per feature. Neither sheet is certified complete |
 | 5. Encounter behavior | Ready, disarm, movement, visibility, flight loss, defense and stun traces, paired policies | Finish coverage from Phase 4, publish full representative transcripts and uncertainty estimates across configurations |
 | 6. Historical and independent fights | Retsu rounds 3–9 matched across schedulers. Additional Bankai and dragon checks used Python | Complete event parity, autonomous alternatives and ordinary, caster and summon controls |
 | 7. Performance and release | Linux Python baseline recorded | Comparable release throughput, memory, platform checks, rollback and zero unexplained differences before promotion |
 | 8. Sheet import across editions | Partial sheet compilation, source lookup and export checks | Real edition-specific round trips, unsupported-field reports and import-to-first-turn timing. Locate separately labelled 4e and Pathfinder material |
 
-Python still runs most combat logic. Agreement between schedulers cannot identify rules both omit. The last local suite discovered 184 tests, passed 183 and skipped one private corpus check.
+Python still runs most combat logic. Agreement between schedulers cannot identify rules both omit. The last local suite discovered 186 tests, passed 185 and skipped one private corpus check.
 
 ## Execution order
 
-Work the earliest executable gap first. Record a specific blocker before advancing independent work. Update this table with evidence and remaining criteria on each pass. Keep the [implementation log](CONTINUATION.md) subordinate to this order. Next port critical expiry and defense transitions for Phase 3. Keep the character audit tied to source evidence. Further policy comparisons can wait.
+Work the earliest executable gap first. Record a specific blocker before advancing independent work. Update this table with evidence and remaining criteria on each pass. Keep the [implementation log](CONTINUATION.md) subordinate to this order. Next reconcile character source grants with executable rules and prove positive and negative cases. Keep the character audit tied to source evidence. Further policy comparisons can wait.
 
 Baseline a5db6f3. Python remains the default. The optional Rust process handles turn scheduling, retained dice validation and critical classification. Python runs the surrounding simulation. No campaign changes.
 

@@ -1,4 +1,5 @@
 mod critical;
+mod transitions;
 use serde::{Deserialize, Serialize};
 use serde_json::{json, Value};
 use std::{
@@ -102,6 +103,9 @@ struct Tape {
 }
 fn dispatch(line: &str) -> Result<Value, String> {
     let v: Value = serde_json::from_str(line).map_err(|e| e.to_string())?;
+    if v.get("transition").is_some() {
+        return transitions::resolve(line);
+    }
     if v.get("location").is_some() {
         return critical::resolve(line);
     }

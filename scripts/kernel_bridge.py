@@ -22,10 +22,12 @@ def native(executable, scope="simulation"):
         [str(executable)], stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True, encoding="utf8"
     ) as proc:
         token = _backend.set((proc, scope))
+        transition_token = fused_round._transition_backend.set(_transition)
         critical_token = fused_round._critical_backend.set(_critical)
         try:
             yield
         finally:
+            fused_round._transition_backend.reset(transition_token)
             fused_round._critical_backend.reset(critical_token)
             _backend.reset(token)
             proc.stdin.close()
@@ -107,3 +109,7 @@ def _critical(location, severity, packet, max_hp, no_brain):
     return _request(
         location=location, severity=severity, packet=packet, max_hp=max_hp, no_brain=no_brain
     )["result"]
+
+
+def _transition(op, **values):
+    return _request(transition=dict(op=op, **values))["result"]

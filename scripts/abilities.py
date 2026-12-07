@@ -1470,28 +1470,20 @@ class Turn:
             if self.mod(j, "sovereignty") and e["kind"] not in ("radiant", "force", "divine"):
                 resistance = "immune"
             value = 0 if resistance == "immune" else max(0, value - resistance)
-            d.hp -= value
+            d.take_packet(value)
             self.survive(j)
             if value and j != i:
                 self.s["score"][i] += 1
             if d.hp <= 0 and not d.critical_immune and not self.form(j).get("critical_immune"):
-                while True:
-                    loc = f.location_lookup(f.roll_die(10))
-                    if not (loc == "Head" and d.no_head or loc == "Neck" and d.no_neck):
-                        break
+                loc, _ = f.draw_location(d)
                 severity = f.roll_die(6)
                 consequence = f.critical_consequence(loc, severity, value, d.max_hp, d.no_brain)
-                if consequence["effect"] == "incapacitated":
-                    d.apply_critical_turn_loss()
-                elif consequence["effect"] == "crippled" and loc not in d.crippled:
-                    d.crippled.append(loc)
+                d.apply_consequence(consequence)
                 self.events.append(
                     dict(
                         location=loc,
                         severity=severity,
-                        consequence=f.critical_consequence(
-                            loc, severity, value, d.max_hp, d.no_brain
-                        ),
+                        consequence=consequence,
                     )
                 )
         elif op == "heal":
@@ -1675,30 +1667,23 @@ class Turn:
             def rating():
                 nonlocal method
                 form = self.form(j)
-                best = form.get("defense", t.defense_value) - u["parries"] * form.get(
-                    "repeat", c.get("repeat", 0)
-                )
                 floor = form.get("dodge", c.get("dodge", 0)) + self.mod(j, "dodge")
+                primary = form.get("defense", t.defense_value)
                 if e.get("ranged") or (form.get("unbalanced") and u.get("committed")):
-                    best = floor
-                if not e.get("ranged") and form.get("spare_defense"):
-                    best = max(best, form["spare_defense"] - u["parries"] * c.get("repeat", 0))
-                options.update(
-                    dodge=floor,
-                    parry=(
-                        None
-                        if e.get("ranged") or (form.get("unbalanced") and u.get("committed"))
-                        else best
-                    ),
-                    prior_parries=u["parries"],
+                    primary = None
+                spare = None if e.get("ranged") else form.get("spare_defense") or None
+                prior = u["parries"]
+                method, best, rating_value, u["parries"] = f.select_defense(
+                    floor,
+                    primary,
+                    spare,
+                    prior,
+                    form.get("repeat", c.get("repeat", 0)),
+                    c.get("repeat", 0),
                 )
-                if not e.get("ranged") and form.get("spare_defense"):
-                    options["parry"] = best
-                method = "Parry" if best > floor else "Dodge"
-                if best > floor:
-                    u["parries"] += 1
+                options.update(dodge=floor, parry=best, prior_parries=prior)
                 return (
-                    max(floor, best)
+                    rating_value
                     - 4 * bool(dream.get("engaged"))
                     + self.mod(j, "defense")
                     + 2 * bool(self.mod(j, "sovereignty"))
