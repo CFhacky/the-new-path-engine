@@ -48,7 +48,9 @@ def held_item(item):
     }
 
 
-def prepare(mode, school, source=None, single_check=False, native_patient=False):
+def prepare(mode, school, source=None, single_check=False, native_patient=False, *, weapon_disarm=False):
+    if weapon_disarm and source:
+        raise ValueError("weapon disarm requires the dated repository pit sheets")
     carrier = mode == "bound"
     base = "sovereignty" if carrier else "open"
     if source:
@@ -570,6 +572,26 @@ def prepare(mode, school, source=None, single_check=False, native_patient=False)
         for key in ("Insightful Strike", "Greater Insightful Strike"):
             if key in rr:
                 rr[key]["effects"][0]["multiplier"] = 1
+    if weapon_disarm:
+        ri["initial_form"] = "widow"
+        ri["forms"] = {
+            "widow": {
+                "item": "Widow's Allowance", "lost": {"disarmed": "empty", "impaired": "empty"},
+                "limb": "Arm/Weapon Hand",
+            },
+            "empty": {},
+        }
+        # The proposed primary attack totals are for the longsword in one hand.
+        # Do not retain an executable weapon attack after the sword is dropped.
+        for label, spec in rr.items():
+            if label in {"Wall of Blades", "Combat Familiarity"} or (
+                isinstance(spec, dict) and any(e["op"] == "profile" for e in spec.get("effects", []))
+            ):
+                spec["forms"] = ["widow"]
+        rr.pop("Reserve", None)
+        rr["Weapon Disarm"] = rule(
+            "main", dict(op="disarm", target="other"), manual=True, forms=["widow"]
+        )
     ri["policy"] = first + [k for k in rr if k not in first]
     if not source:
         # Preserve provenance for composed rules and scenario overrides on reload.
@@ -688,6 +710,24 @@ def actors(reports, gap, death_throes=None):
             opportunity="Single",
         ),
     ]
+    if "Weapon Disarm" in reports[1]["rules"]:
+        grips = {"one_hand", "two_hand", "light"}
+        arik = reports[0]
+        profiles = {}
+        for form, spec in arik["card"].get("forms", {}).items():
+            effects = arik["rules"].get(form + " single", {}).get("effects", [])
+            if not spec.get("item") or "disarmed" not in spec.get("lost", {}) or not effects:
+                continue
+            profile = effects[0]
+            if profile.get("power_category") in grips:
+                profiles[form] = dict(attack=profile["accuracy"], grip=profile["power_category"])
+        people[0].update(disarm_size=0, disarm_profiles=profiles)
+        primary = reports[1]["rules"]["Single"]["effects"][0]
+        people[1].update(
+            disarm_size=0,
+            disarm_profiles={"widow": dict(attack=primary["accuracy"], grip="one_hand")},
+            opportunity={"widow": "Single"},
+        )
     if death_throes is not None:
         people[0]["omitted_lethal_triggers"].pop("Death Throes")
         people[0]["lethal_bindings"] = {"Death Throes": cp(death_throes)}
@@ -770,6 +810,15 @@ def fight(
                 and r.terrain.clear(t.zones, origin, dest, {"no_teleport"})
             ):
                 plan = dict(shadow=dest)
+        if (
+            i == 1 and not plan and "Weapon Disarm" in t.rules[i]
+            and t.disarm_available(i, 0)
+            and not any(
+                e.get("ability") == "Weapon Disarm"
+                for turn in logs for e in turn["events"]
+            )
+        ):
+            plan = dict(main="Weapon Disarm", target="Arik")
         logs.append(t.run(plan))
     return s, logs
 
@@ -808,14 +857,16 @@ def batch(
     *,
     death_throes=None,
     adaptive_v2=False,
+    weapon_disarm=False,
 ):
-    reports = prepare(mode, school, source, single_check, native_patient)
+    reports = prepare(mode, school, source, single_check, native_patient, weapon_disarm=weapon_disarm)
     records = []
     results = Counter()
     scoped = Counter()
     omissions = Counter()
     monk = Counter()
     triggers = Counter()
+    weapon_contests = Counter()
     examples = {}
     for n in range(seed, seed + count):
         state, logs = fight(
@@ -836,6 +887,10 @@ def batch(
             for e in turn["events"]:
                 if e.get("changed") and e.get("opening") == "disarmed":
                     disarmed = True
+                if e.get("disarm") in ("attempt", "counter", "interrupted"):
+                    weapon_contests[e["disarm"]] += 1
+                    if e.get("success"):
+                        weapon_contests["success"] += 1
                 if "ability" in e:
                     used.add(e["ability"])
                 if "lethal_trigger" in e:
@@ -885,6 +940,7 @@ def batch(
                 sheets=reports,
                 actors=actors(reports, gap, death_throes),
                 adaptive_v2=adaptive_v2,
+                weapon_disarm=weapon_disarm,
                 examples=examples,
                 records=records,
             ),
@@ -904,6 +960,8 @@ def batch(
         bouts_with_omission=dict(omissions),
         monk=dict(monk),
         adaptive_v2=adaptive_v2,
+        weapon_disarm=weapon_disarm,
+        weapon_contests=dict(weapon_contests),
         death_throes=death_throes,
         used=dict(triggers),
     )
@@ -946,6 +1004,7 @@ if __name__ == "__main__":
         ],
     )
     p.add_argument("--adaptive-v2", action="store_true", help="Use revision 2 for both actors")
+    p.add_argument("--weapon-disarm", action="store_true", help="Use the proposed dated weapon disarm fixture")
     p.add_argument("--death-throes", type=Path, help="Private JSON scene binding for Arik")
     args = p.parse_args()
     binding = None
@@ -998,5 +1057,6 @@ if __name__ == "__main__":
                     args.native_patient,
                     death_throes=binding,
                     adaptive_v2=args.adaptive_v2,
+                    weapon_disarm=args.weapon_disarm,
                 )
                 print(json.dumps(result), file=stream, flush=True)

@@ -73,6 +73,25 @@ class Pit(unittest.TestCase):
             with self.assertRaises(ValueError):
                 pit.batch(*args, death_throes={"dc": 100})
 
+    def test_dated_pit_weapon_disarm_distinct_from_familiarity(self):
+        baseline = pit.prepare("measured", "default")
+        self.assertNotIn("Weapon Disarm", baseline[1]["rules"])
+        cards = pit.prepare("measured", "default", weapon_disarm=True)
+        actors = pit.actors(cards, 5)
+        self.assertEqual(actors[1]["disarm_profiles"]["widow"], {"attack": 30, "grip": "one_hand"})
+        self.assertEqual(cards[1]["card"]["forms"]["widow"]["item"], "Widow's Allowance")
+        self.assertEqual(actors[0]["disarm_profiles"]["Narrow both"]["grip"], "two_hand")
+        for seed, success in ((0, False), (1, True)):
+            _, logs = pit.fight(cards, "measured", "default", 5, seed)
+            events = [e for turn in logs for e in turn["events"]]
+            contests = [e for e in events if e.get("disarm") == "attempt"]
+            self.assertEqual(len(contests), 1)
+            self.assertEqual(contests[0]["success"], success)
+            self.assertTrue(contests[0]["improved_disarm"])
+            self.assertEqual(
+                any(e.get("reason") == "disarmed" and e.get("actor") == 0 for e in events), success
+            )
+
     def test_preparation(self):
         from itertools import combinations
 

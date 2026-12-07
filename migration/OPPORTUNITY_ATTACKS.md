@@ -42,3 +42,15 @@ A qualified Improved Disarm receipt adds +4, prevents the target's pre-attempt o
 This scope covers an explicitly bound armed attempt against a tracked melee weapon. Move-and-attack plans require the usual spatial action declaration. In-iterative substitution, unarmed capture, grabs of held objects and further roll modifier combinations remain open. Default pit actors receive no new weapon bindings or choices.
 
 Rules references are [Disarm](https://www.d20srd.org/srd/combat/specialAttacks.htm#disarm) and [Improved Disarm](https://www.d20srd.org/srd/feats.htm#improvedDisarm).
+
+### Dated pit loadout and selection
+
+Add `--weapon-disarm` to a fresh output directory.
+
+    python examples/characters/pit.py /tmp/weapon-pit --weapon-disarm --adaptive-v2 --seed 5000 --count 250 --cases measured:default:5
+
+The opt-in fixture binds the proposed Widow’s Allowance longsword at its existing +30 attack and one-handed damage profile. Arik’s held sword forms use the attack totals and grip categories of their compiled single attacks. The test fixture treats both combatants as the same size. The test policy tries one general disarm when Rilvyr can reach Arik and see a registered held weapon. Other actions retain the existing order. No private character sheet changes.
+
+Seeds 0 and 1 exercise failure and success. A dropped primary disables its dependent attacks and Wall of Blades. The reserve and unarmed transitions remain open. Batch output separates general attempts and successes from the scenario opening and retains the Death Throes omission accounting.
+
+The measured 250-bout run on seeds 5000–5249 logged 250 general attempts and 150 successes. It returned 206 scoped Arik outcomes and 44 pending lethal resolutions. Those are outcomes under the declared test policy and omissions. The corresponding 30 paired scheduler bouts matched across 3,401 checkpoints.
