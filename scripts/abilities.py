@@ -826,6 +826,12 @@ def validate(report):
                 errors.append(name + " needs explicit epic slots")
     if c.get("survival_pool") and c["survival_pool"] not in pools:
         errors.append("missing survival pool")
+    report.pop("monk_progression", None)
+    if isinstance(c.get("classes"), dict) and "monk" in c["classes"] and not errors:
+        try:
+            report["monk_progression"] = qualification.monk_progression(c["classes"]["monk"], rules)
+        except ValueError as exc:
+            errors.append(str(exc))
     if "policy" not in c:
         c["policy"] = list(rules)
     report.update(
@@ -1865,9 +1871,22 @@ class Turn:
                 for sub in e["contact"]:
                     if not self.done():
                         self.effect(i, sub)
-            if event["damage_dealt"] + event.get("fury", {}).get("bonus_damage", 0) > 0:
+            damaging = event["damage_dealt"] + event.get("fury", {}).get("bonus_damage", 0) > 0
+            if declared is not None and not damaging:
+                declared["no_trigger_reason"] = (
+                    event.get("active_defense", "active defense")
+                    if event.get("defended")
+                    else (
+                        "zero damage"
+                        if event.get("result") == "HIT — damage dealt"
+                        else event.get("result", "zero damage")
+                    )
+                )
+            if damaging:
                 self.s["score"][i] += 1
                 if self.done():
+                    if declared is not None:
+                        declared["no_trigger_reason"] = "encounter ended before save"
                     break
                 if declared is not None:
                     immune = declaration.get("immunity") == "stun" and (

@@ -4,6 +4,39 @@ Measured pit, cautious policy for both, seeds 5000–5249. These are hypothetica
 
 Arik won 135 | Rilvyr won 115
 
+## Arik’s Monk progression and actual use
+
+Class levels determine eligibility here. Binding checks the largest explicit Flurry slot list or an exact Quivering Palm rule name. Separate grants require their own evidence. A binding alone does not prove execution.
+
+| Feature | Monk level | Required | Eligible by class | Binding detected |
+|---|---:|---:|---|---|
+| Flurry of Blows | 11 | 1 | True | True |
+| Greater Flurry | 11 | 11 | True | True |
+| Quivering Palm | 11 | 15 | False | False |
+
+| Event | Total | Bouts with event |
+|---|---:|---:|
+| Dodge | 1140 | 231 |
+| Dodge success | 549 | 191 |
+| Flurry attacks | 1961 | 209 |
+| Flurry damaging | 243 | 148 |
+| Parry | 848 | 230 |
+| Parry success | 761 | 223 |
+| Patient Defense | 2080 | 249 |
+| Stun applied | 6 | 6 |
+| Stun no trigger | 1083 | 215 |
+| Stun saved | 78 | 68 |
+| Stunning Fist | 1167 | 216 |
+
+Flurry counts extra attack rolls. Dodge and Parry count actual defense rolls. Stunning Fist declarations can fail to trigger a save. A successful application does not establish how many turns were lost. See [Monk evidence](../MONK.md).
+
+## Why Stunning Fist did not trigger
+
+- Parry — 594
+- MISS (chassis) — 402
+- Dodge — 74
+- encounter ended before save — 13
+
 ## Rilvyr's opening
 
 - Recognition checks — 214

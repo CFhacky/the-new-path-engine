@@ -378,3 +378,28 @@ class Integration(unittest.TestCase):
         state, log = r.step(t.s, dict(move=[0, 0, 0], main="pass", swift="pass"))
         self.assertFalse(any("fall" in e for e in log["events"]))
         self.assertEqual(r.Turn(state).people[0]["position"][2], 0)
+
+    def test_monk_class_thresholds_are_not_grants(self):
+        rows = self.cards[0]["monk_progression"]
+        self.assertTrue(rows[1]["binding"])
+        self.assertTrue(rows[1]["eligible"])
+        self.assertEqual(rows[2]["levels_short"], 4)
+        self.assertFalse(rows[2]["binding"])
+        self.assertFalse(q.monk_progression(10, {})[1]["eligible"])
+        self.assertFalse(q.monk_progression(14, {})[2]["eligible"])
+        palm = q.monk_progression(15, {})[2]
+        self.assertTrue(palm["eligible"])
+        self.assertFalse(palm["binding"])
+        with self.assertRaises(ValueError):
+            q.monk_progression(True, {})
+
+    def test_declared_stun_has_outcome(self):
+        _, log = pit.fight(
+            self.cards, "measured", "default", 5, 5000, adaptive=True, trace=True, revision=2
+        )
+        attempts = [
+            e for turn in log for e in turn["events"] if e.get("ability") == "Stunning Fist"
+        ]
+        self.assertTrue(any(e["result"] == "no trigger" for e in attempts))
+        for event in attempts:
+            self.assertEqual(bool(event.get("no_trigger_reason")), event["result"] == "no trigger")

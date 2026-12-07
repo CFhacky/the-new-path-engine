@@ -202,3 +202,28 @@ def feat_audit(card, names):
                     changed = True
                     break
     return result
+
+
+def monk_progression(level, rules):
+    """3.5 class thresholds only. Separate grants must be evaluated independently."""
+    if t.number(level) < 0:
+        raise ValueError("negative Monk level")
+    slots = max(
+        (len(e.get("flurry_slots", [])) for rule in rules.values() for e in rule["effects"]),
+        default=0,
+    )
+    return [
+        dict(
+            feature=name,
+            required=minimum,
+            level=level,
+            eligible=level >= minimum,
+            levels_short=max(0, minimum - level),
+            binding=binding,
+        )
+        for name, minimum, binding in [
+            ("Flurry of Blows", 1, slots >= 1),
+            ("Greater Flurry", 11, slots >= 2),
+            ("Quivering Palm", 15, "Quivering Palm" in rules),
+        ]
+    ]

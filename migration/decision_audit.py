@@ -12,14 +12,21 @@ def run():
     stats = [{n: collections.Counter() for n in c["rules"]} for c in cards]
     openings = collections.Counter()
     failed = []
+    reasons = collections.Counter()
     wins = collections.Counter()
+    totals, bouts = collections.Counter(), collections.Counter()
     for seed in range(5000, 5250):
         state, logs = pit.fight(
             cards, "measured", "default", 5, seed, adaptive=True, trace=True, revision=2
         )
         wins[state["winner"]] += 1
+        observations = pit.monk_audit(logs)
+        totals.update(observations)
+        bouts.update(k for k, v in observations.items() if v)
         for turn in logs:
             for e in turn["events"]:
+                if e.get("ability") == "Stunning Fist" and e.get("result") == "no trigger":
+                    reasons[e["no_trigger_reason"]] += 1
                 if "decision" in e:
                     actor = stats[e["actor"]]
                     for n in e["legal"]:
@@ -46,6 +53,27 @@ def run():
         "Measured pit, cautious policy for both, seeds 5000–5249. These are hypothetical bouts.\n"
     )
     print(" | ".join(f"{k} won {v}" for k, v in wins.items()) + "\n")
+    print("## Arik’s Monk progression and actual use\n")
+    print(
+        "Class levels determine eligibility here. Binding checks the largest explicit Flurry slot list or an exact Quivering Palm rule name. Separate grants require their own evidence. A binding alone does not prove execution.\n"
+    )
+    print(
+        "| Feature | Monk level | Required | Eligible by class | Binding detected |\n|---|---:|---:|---|---|"
+    )
+    for row in cards[0]["monk_progression"]:
+        print("| {feature} | {level} | {required} | {eligible} | {binding} |".format(**row))
+    print("\n| Event | Total | Bouts with event |\n|---|---:|---:|")
+    for name in sorted(totals):
+        print(f"| {name} | {totals[name]} | {bouts[name]} |")
+    print(
+        "\nFlurry counts extra attack rolls. Dodge and Parry count actual defense rolls. Stunning Fist declarations can fail to trigger a save. A successful application does not establish how many turns were lost. See [Monk evidence](../MONK.md).\n"
+    )
+    if sum(reasons.values()) != totals["Stun no trigger"]:
+        raise ValueError("unexplained Stunning Fist declarations")
+    print("## Why Stunning Fist did not trigger\n")
+    for reason, count in reasons.most_common():
+        print(f"- {reason} — {count}")
+    print()
     print("## Rilvyr's opening\n")
     for k, v in openings.items():
         label = {
