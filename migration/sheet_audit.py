@@ -177,9 +177,9 @@ def run():
                         name,
                         spec["pool"],
                         str(spec["radius"]) + " ft",
-                        " + ".join(packet["value"] + " " + packet["kind"] for packet in spec["packets"]),
+                        spec["burst"] + " shared, split " + "/".join(spec["kinds"]),
                         str(spec["stabilize"]) + " HP",
-                        "save category, DC and explicit target list required",
+                        "save, DC, success, odd_to and explicit targets required",
                         spec["source"]["name"] + " " + spec["source"]["sha256"][:12],
                     )
                     for name, spec in sorted(c["lethal_triggers"].items())

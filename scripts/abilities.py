@@ -732,7 +732,7 @@ def validate_lethal_triggers(card, pools):
         require(isinstance(name, str) and name.strip(), "invalid lethal trigger name")
         require(
             isinstance(spec, dict)
-            and set(spec) == {"pool", "radius", "packets", "stabilize", "source"},
+            and set(spec) == {"pool", "radius", "burst", "kinds", "stabilize", "source"},
             "invalid lethal trigger " + str(name),
         )
         pool = spec["pool"]
@@ -743,15 +743,14 @@ def validate_lethal_triggers(card, pools):
         )
         integer(spec["radius"], 1)
         integer(spec["stabilize"], 1)
-        packets = spec["packets"]
-        require(isinstance(packets, list) and len(packets) == 2, "split damage needs two packets")
-        for packet in packets:
-            require(
-                isinstance(packet, dict) and set(packet) == {"kind", "value"},
-                "invalid lethal trigger packet",
-            )
-            require(isinstance(packet["kind"], str) and packet["kind"], "invalid packet type")
-            amount(packet["value"])
+        amount(spec["burst"])
+        kinds = spec["kinds"]
+        require(
+            isinstance(kinds, list) and len(kinds) == 2
+            and all(isinstance(k, str) and k.strip() for k in kinds)
+            and kinds[0] != kinds[1],
+            "split burst needs two distinct damage types",
+        )
         source = spec["source"]
         require(
             isinstance(source, dict)

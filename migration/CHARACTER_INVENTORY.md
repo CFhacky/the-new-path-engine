@@ -65,7 +65,7 @@ Notion 2fbe821484b081a79c20db298627cd04 and mastery ruling 42ee821484b081bab0b3d
 
 | Trigger | Pool | Radius | Damage packets | Result | Scene authority | Evidence |
 |---|---|---|---|---|---|---|
-| Death Throes | death_throes | 30 ft | 5d6 fire + 5d6 negative | 1 HP | save category, DC and explicit target list required | Arik level-20 sheet: Death Throes trigger, burst, split damage and stabilization 7cd23f600308 |
+| Death Throes | death_throes | 30 ft | 10d6 shared, split fire/negative | 1 HP | save, DC, success, odd_to and explicit targets required | Arik level-20 sheet: Death Throes trigger, burst, split damage and stabilization 7cd23f600308 |
 
 ### Carried inventory
 

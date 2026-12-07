@@ -38,7 +38,7 @@ class Scene(unittest.TestCase):
                 lethal_bindings={
                     "Death Throes": {
                         "save": "fort",
-                        "dc": 100,
+                        "dc": 100, "success": "half", "odd_to": "fire",
                         "targets": ["attacker", "nearby", "far"],
                     }
                 },
@@ -54,6 +54,21 @@ class Scene(unittest.TestCase):
         self.assertFalse(any("lethal_trigger" in event for event in first["events"]))
 
         state["index"] = 0
+        from copy import deepcopy
+
+        for success in ("half", "negate"):
+            trial = deepcopy(state)
+            binding = trial["actors"][1]["lethal_bindings"]["Death Throes"]
+            binding.update(dc=0, success=success, odd_to="negative")
+            _, trace = r.step(trial, {"target": "arik", "main": "Lethal pulse"})
+            total = next(e["burst"] for e in trace["events"] if e.get("lethal_trigger"))
+            packets = [
+                e["value"] for e in trace["events"]
+                if e.get("effect") == "energy" and e.get("target") == 2
+            ]
+            half = total // 2
+            self.assertEqual(packets, [] if success == "negate" else [half // 2, (half + 1) // 2])
+
         before = [state["units"][i]["native"]["hp"] for i in (0, 2, 3)]
         state, second = r.step(state, {"target": "arik", "main": "Lethal pulse"})
         self.assertEqual(state["units"][1]["native"]["hp"], 1)
@@ -62,6 +77,9 @@ class Scene(unittest.TestCase):
         self.assertLess(state["units"][2]["native"]["hp"], before[1])
         self.assertEqual(state["units"][3]["native"]["hp"], before[2])
         trigger = next(event for event in second["events"] if event.get("lethal_trigger"))
+        for target in (0, 2):
+            packets = [e["value"] for e in second["events"] if e.get("effect") == "energy" and e.get("target") == target and e.get("actor") == 1]
+            self.assertEqual(packets, [(trigger["burst"] + 1) // 2, trigger["burst"] // 2])
         self.assertEqual(trigger["affected"], ["attacker", "nearby"])
         self.assertEqual(trigger["excluded"], ["far"])
         self.assertEqual((trigger["save"], trigger["dc"], trigger["radius"]), ("fort", 100, 30))

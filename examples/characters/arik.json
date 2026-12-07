@@ -87,10 +87,8 @@
     "Death Throes": {
       "pool": "death_throes",
       "radius": 30,
-      "packets": [
-        {"kind": "fire", "value": "5d6"},
-        {"kind": "negative", "value": "5d6"}
-      ],
+      "burst": "10d6",
+      "kinds": ["fire", "negative"],
       "stabilize": 1,
       "source": {
         "name": "Arik level-20 sheet: Death Throes trigger, burst, split damage and stabilization",

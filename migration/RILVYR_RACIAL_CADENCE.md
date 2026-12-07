@@ -5,3 +5,5 @@ The 3.5e drow racial rule states that dancing lights, darkness and faerie fire a
 Rilvyr's existing Drow darkness, Dancing Lights and Faerie Fire pools now compile with `reset: day` and the same source receipt. This changes no encounter refill: day pools remain externally owned and never restore during combat. Existing activation, equivalent spell level, Concentration, field effect and opportunity-attack behavior remain separate receipts and tests.
 
 The controlled test compiles all three pools, checks their exact cadence receipts and rejects an unsupported racial ability. The full suite and Phase 4 inventory exercise the mapping through ordinary sheet compilation. The measured adaptive-both Arik–Rilvyr regression remains 164–86 on seeds 5000–5249 because the new evidence changes cross-encounter ownership, not an in-encounter balance. This is proposed-opponent engineering evidence, not a campaign event or approval of the wider Rilvyr reconstruction.
+
+The loader also checks the exact source URL and ordered grants. Editing a returned record cannot change later compilation.

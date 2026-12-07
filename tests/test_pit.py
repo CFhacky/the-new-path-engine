@@ -7,6 +7,29 @@ import racial_traits
 
 
 class Pit(unittest.TestCase):
+    def test_daily_grants_reject_metadata_drift_and_isolate_cached_authority(self):
+        import json
+        from unittest.mock import patch
+
+        rows = racial_traits.records()
+        rows["drow"]["abilities"].append("Levitate")
+        with self.assertRaises(ValueError):
+            racial_traits.daily_pool("drow", "Levitate")
+        clear = racial_traits._verified_records.cache_clear
+        self.addCleanup(clear)
+        for field, value in (
+            ("source", "https://example.invalid/elf"),
+            ("abilities", rows["drow"]["abilities"]),
+            ("abilities", ["Darkness"]),
+        ):
+            changed = racial_traits.records()
+            changed["drow"][field] = value
+            clear()
+            with self.subTest(field=field, value=value):
+                with patch.object(Path, "read_text", return_value=json.dumps(changed)):
+                    with self.assertRaises(ValueError):
+                        racial_traits.daily_pool("drow", "Darkness")
+
     def test_rilvyr_racial_spell_like_cadence_is_source_bound(self):
         _, rilvyr = pit.prepare("measured", "default")
         for label in ("Drow darkness", "Dancing Lights", "Faerie Fire"):

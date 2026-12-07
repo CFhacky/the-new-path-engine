@@ -390,11 +390,7 @@ class Intake(unittest.TestCase):
             },
         )
         self.assertEqual(
-            arik["card"]["lethal_triggers"]["Death Throes"]["packets"],
-            [
-                {"kind": "fire", "value": "5d6"},
-                {"kind": "negative", "value": "5d6"},
-            ],
+            arik["card"]["lethal_triggers"]["Death Throes"]["burst"], "10d6",
         )
         attacker = card(
             "Lethal source",
