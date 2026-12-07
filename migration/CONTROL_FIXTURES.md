@@ -39,4 +39,22 @@ The [combat log sample](combat_log/interrupt-7.md) shows the readied interrupt, 
 
 Found through the log, still open:
 - Being flat-footed before a creature's first turn is a scenario declaration (`flat_footed`), not automatic.
-- The control sheets declare a Parry (`defense`) but no `dodge`. The resolver defaults a missing Dodge to 0, so a control creature cannot dodge a ray. The hybrid Dodge for converted 3.5 creatures needs a conversion rule; it is recorded in the [ruling register](GM_RULINGS_REQUIRED.md) rather than invented.
+- The control sheets declare a Parry (`defense`) but no `dodge`. The resolver used to default a missing Dodge to 0. It now keeps it unresolved; see below.
+
+## Hybrid Dodge basis
+
+The owner's direction (7 December 2026): import the 3.5 source sheet and mark a missing hybrid Dodge unresolved. No general 3.5-to-GURPS Dodge conversion is approved.
+
+- **Compiler.** `derived.dodge_basis` records where each sheet's Dodge comes from:
+  - `sheet`: declared on the sheet, including an explicit 0.
+  - `native derivation`: the existing GURPS rule, Basic Speed + 3 + Combat Reflexes, used when speed or DX and HT are present.
+  - `unresolved`: no Dodge, with a note on the report.
+  - The hobgoblin and the evoker are `unresolved`.
+- **Resolver.** A missing Dodge is never read as zero.
+  - When Parry is available, Parry answers alone and the strike records `dodge: "unresolved"`.
+  - When Dodge is the defense needed, for example against a ray, the declaration is rejected with "hybrid Dodge unresolved for …" and the committed state is unchanged.
+  - An explicit 0 resolves as 0.
+  - A defense suppressed by combat state (a confirmed critical, critical suppression, unconsciousness, all-out) still rolls no defense, so it needs no Dodge.
+- **Fixture override.** The actor option `dodge_override: {"value": n, "label": "…"}` supplies a labelled fixture assumption. It is used only where no sheet value exists. The strike records `dodge_basis: "fixture override: …"`. An unlabelled or negative override is rejected. The spell-damage tests in `test_combat_spells.py` use one ("spell fixture: target has no Dodge"), because their generic target sheet has no Dodge and the tests isolate damage and resistance.
+
+Tests: [`tests/test_hybrid_dodge.py`](../tests/test_hybrid_dodge.py).

@@ -6,7 +6,7 @@ Verify by replaying the retained dice:
 python scripts/combat_log.py verify migration/combat_log/interrupt-7.trace.json
 ```
 
-Trace format `new-path-combat-trace/1`. Opening state `043381ab5920`, 15 retained dice, final state `a0a0c84d2e58`. Each line opens to its breakdown; `#n` is the die's position on the tape.
+Trace format `new-path-combat-trace/2`. Opening state `61e3578f4514`, 14 retained dice, final state `82d618eff401`. Each line opens to its breakdown; `#n` is the die's position on the tape.
 
 ### Round 1: Hob
 
@@ -117,25 +117,33 @@ Declared scripted default; dice #6 to #9
 
 </details>
 
-### Round 2: Evoker
+<details><summary><b>Rejected</b> Evoker: <code>{"main": "Ray of Frost"}</code>: hybrid Dodge unresolved for Hobgoblin Warrior</summary>
 
-Declared <code>{"main": "Ray of Frost"}</code>; dice #10 to #14
-
-<details><summary>Evoker uses Ray of Frost (main action; spends cantrip 1)</summary>
-
-- Window: main; cost: cantrip 1
-- State: timeline.opened False → True; Evoker.parries 2 → 0; Evoker.left.cantrip 4 → 3
+- Dice drawn in the discarded copy: d20=19
+- Dice consumed from the tape: 0 (cursor stays at 10)
+- Resources and hit points changed in the discarded copy: {'Evoker.left.cantrip': [4, 3]}
+- Committed state unchanged: True
 
 </details>
 
-<details><summary>Evoker → Hobgoblin Warrior: attack — 19+3=22 vs AC 11: hit; Dodge 8 vs 0: failed; 2 damage (Hobgoblin Warrior 58 HP)</summary>
+### Round 2: Evoker
 
-- Dice drawn since the previous line: d20=19 (#10), d6=5 (#11), d6=1 (#12), d6=2 (#13), d3=2 (#14)
-- To hit: d20 19 +3 = 22 against AC 11
-- Active defense: Dodge 8 (5+1+2) vs target 0 -> FAILED
-- Damage: dice [2] = 2, flat +0 → 2 before DR; DR 0 leaves 2; ×1 = 2
+Declared <code>{"main": "Quarterstaff"}</code>; dice #10 to #13
+
+<details><summary>Evoker uses Quarterstaff (main action)</summary>
+
+- Window: main; cost: none
+- State: timeline.opened False → True; Evoker.parries 2 → 0
+
+</details>
+
+<details><summary>Evoker → Hobgoblin Warrior: attack — 19+1=20 vs AC 15: hit; Parry 8 vs 10: defended</summary>
+
+- Dice drawn since the previous line: d20=19 (#10), d6=5 (#11), d6=1 (#12), d6=2 (#13)
+- To hit: d20 19 +1 = 20 against AC 15
+- Active defense: Parry 8 (5+1+2) vs target 10 -> DEFENDED
 - Record: `{"actor": 0, "effect": "profile", "target": 0, "value": 0}`
-- State: Hob.hp 60 → 58; score [0, 1] → [1, 1]
+- State: Hob.parries 0 → 1
 
 </details>
 

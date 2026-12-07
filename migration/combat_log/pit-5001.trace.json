@@ -1,5 +1,5 @@
 {
- "format": "new-path-combat-trace/1",
+ "format": "new-path-combat-trace/2",
  "setup": {
   "fixture": "pit",
   "mode": "measured",
@@ -9,7 +9,11 @@
   "adaptive": true,
   "trace": true
  },
- "initial_sha256": "3532b8a02aba532788974a892ac8c619cfff3d18fcc9c220e1c7a4957c5be6f6",
+ "initial_sha256": "b1a8da182cc0f54ed847ac8c319b1d6fd5d37990c4a70b454d4ce8d0c0b53fae",
+ "provenance": [
+  {},
+  {}
+ ],
  "ids": [
   "Arik",
   "Rilvyr"
@@ -4621,6 +4625,6 @@
    ]
   }
  ],
- "final_sha256": "f8802e4c839e9534d4802edd6912fe9b6a8dac996dd1ec5e897c1e8afd4f7112",
+ "final_sha256": "f0229e6fa8d0e4e098ae7988a03b34b7fd9be78285643e2940b4527a73758b24",
  "winner": null
 }

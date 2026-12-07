@@ -36,14 +36,37 @@ import kernel_bridge as clock  # noqa: E402
 import roster as r  # noqa: E402
 from divergence import difference  # noqa: E402
 
-FORMAT = "new-path-combat-trace/1"
+FORMAT = "new-path-combat-trace/2"
 # Keys of a checkpoint state that are bookkeeping, not table state.
 QUIET = {"cursor", "seed", "trace_choices", "adaptive", "tactics_revision", "index"}
 
 
-def digest(state):
+# Raw input-file metadata on compiled sheets. These hashes cover file bytes,
+# so the same sheet with LF or CRLF line endings hashes differently. They are
+# provenance, kept in the trace, and are not part of the executable state.
+PROVENANCE = ("inputs", "catalog_inputs", "overlay_input", "layout_input")
+
+
+def executable(state):
+    """The state the resolver runs on: no tape, cursor or raw file hashes."""
     clean = {k: v for k, v in state.items() if k not in ("tape", "cursor")}
-    text = json.dumps(event_trace.frozen(clean), sort_keys=True, separators=(",", ":"))
+    if "sheets" in clean:
+        clean["sheets"] = [
+            {k: v for k, v in sheet.items() if k not in PROVENANCE} for sheet in clean["sheets"]
+        ]
+    return clean
+
+
+def provenance(state):
+    return [
+        {k: sheet[k] for k in PROVENANCE if k in sheet} for sheet in state.get("sheets", [])
+    ]
+
+
+def digest(state):
+    """Executable fingerprint: canonical JSON of the compiled state."""
+    text = json.dumps(event_trace.frozen(executable(state)), sort_keys=True,
+                      separators=(",", ":"))
     return hashlib.sha256(text.encode("utf8")).hexdigest()
 
 
@@ -183,6 +206,7 @@ def record(state, planner, *, setup=None, limit=200, step=r.step, retained=False
         format=FORMAT,
         setup=setup,
         initial_sha256=digest(initial),
+        provenance=event_trace.frozen(provenance(initial)),
         ids=[x["id"] for x in initial["actors"]],
         tape=[face for e in entries if e["kind"] == "turn" for face in e["dice"]],
         attempts=entries,
@@ -196,6 +220,8 @@ def replay(trace, initial, step=r.step):
     """Re-declare every attempt against the retained dice and compare."""
     if digest(initial) != trace["initial_sha256"]:
         return dict(diverged=True, at="initial state", path=None, cursor=0)
+    # Raw file hashes are reported, never compared as execution.
+    raw = event_trace.frozen(provenance(initial)) != trace.get("provenance")
     state = deepcopy(initial)
     state.pop("tape", None)
     state["tape"], state["cursor"] = [list(f) for f in trace["tape"]], 0
@@ -268,7 +294,10 @@ def replay(trace, initial, step=r.step):
         return dict(diverged=True, at="end", cursor=state["cursor"], error=str(exc))
     if digest(state) != trace["final_sha256"]:
         return dict(diverged=True, at="final state", cursor=state["cursor"])
-    return dict(diverged=False, events=number, cursor=state["cursor"])
+    result = dict(diverged=False, events=number, cursor=state["cursor"])
+    if raw:
+        result["raw_inputs_differ"] = True
+    return result
 
 
 # ---------------------------------------------------------------- rendering
@@ -566,14 +595,16 @@ INTERRUPT_PLANS = [
     [dict(ready=dict(against="Evoker", when="Magic Missile", action="Longsword", within=5))],
     [dict(main="Magic Missile", move=[60, 0, 0]), dict(main="Magic Missile", move=[5, 0, 0])],
     [{}],
-    [dict(main="Ray of Frost")],
+    # The hobgoblin's imported 3.5 sheet has no hybrid Dodge, so the ray is
+    # refused rather than resolved against an invented zero.
+    [dict(main="Ray of Frost"), dict(main="Quarterstaff")],
 ]
 
 
-def control_state(setup):
+def control_state(setup, directory=None):
     import characters
 
-    controls = ROOT / "examples" / "characters" / "controls"
+    controls = Path(directory) if directory else ROOT / "examples" / "characters" / "controls"
     sheets = [characters.compile_files([controls / f"{n}.json"]) for n in ("evoker", "hobgoblin-warrior")]
     state = r.start(
         sheets,
@@ -587,12 +618,16 @@ def control_state(setup):
     return state
 
 
-def interrupt_sample():
+def interrupt_planner():
     def planner(state, history):
         done = sum(1 for e in history if e["kind"] == "turn")
         return INTERRUPT_PLANS[done] if done < len(INTERRUPT_PLANS) else None
 
-    return record(control_state(INTERRUPT), planner, setup=dict(INTERRUPT))
+    return planner
+
+
+def interrupt_sample():
+    return record(control_state(INTERRUPT), interrupt_planner(), setup=dict(INTERRUPT))
 
 
 BUILDERS = {"pit": pit_state, "controls-interrupt": control_state}

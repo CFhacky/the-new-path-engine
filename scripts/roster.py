@@ -108,6 +108,16 @@ def start(reports, actors, seed=0, scoped=False, zones=None):
         if x.get("flat_footed"):
             require(x["flat_footed"] is True, "flat_footed must be boolean")
             units[i]["flat_footed"] = True
+        if "dodge_override" in x:
+            # A fixture assumption, not a conversion: it must say so.
+            o = x["dodge_override"]
+            require(
+                isinstance(o, dict) and set(o) == {"value", "label"}
+                and type(o["value"]) is int and o["value"] >= 0
+                and isinstance(o["label"], str) and o["label"].strip(),
+                "dodge_override needs an integer value and a label",
+            )
+            units[i]["dodge_override"] = dict(o)
         if "dodge_target" in x:
             require(
                 any(
@@ -132,7 +142,7 @@ def start(reports, actors, seed=0, scoped=False, zones=None):
         require(
             not set(x)
             - set(
-                "flat_footed dodge_target living languages id team sheet position plane speed fly reach occupied_half disarm_profiles disarm_size counter_disarm arrival exit shared_hp shared_pools ranges standard opportunity perceived sight true_sight darkvision invisible mobility shadow_step tumble requires_ground spells regeneration regen_start fields sustain known lethal_bindings omitted_lethal_triggers summoned_by".split()
+                "flat_footed dodge_target living languages id team sheet position plane speed fly reach occupied_half disarm_profiles disarm_size counter_disarm arrival exit shared_hp shared_pools ranges standard opportunity perceived sight true_sight darkvision invisible mobility shadow_step tumble requires_ground spells regeneration regen_start fields sustain known lethal_bindings omitted_lethal_triggers summoned_by dodge_override".split()
             ),
             "unknown actor option",
         )

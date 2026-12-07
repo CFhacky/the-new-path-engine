@@ -1,10 +1,32 @@
 {
- "format": "new-path-combat-trace/1",
+ "format": "new-path-combat-trace/2",
  "setup": {
   "fixture": "controls-interrupt",
   "seed": 7
  },
- "initial_sha256": "043381ab5920b6b3e5b6ab6adc40dd0ca32cbea32fc2fb5fc036fd7cf6b5ada1",
+ "initial_sha256": "61e3578f45146f6e1be8fa6bc14537ebaac49ad3275471b99a8da1d86f854b3f",
+ "provenance": [
+  {
+   "inputs": [
+    {
+     "file": "evoker.json",
+     "sha256": "744126f84f6ccc282abe89b78e869ee7ca1be07bb4c9ee51530fe39367aa2a8e"
+    }
+   ],
+   "catalog_inputs": [],
+   "overlay_input": null
+  },
+  {
+   "inputs": [
+    {
+     "file": "hobgoblin-warrior.json",
+     "sha256": "1bfb0c38e3f884c179021dc2f701cb8e28aca67882cb6db6bff686f709a33dac"
+    }
+   ],
+   "catalog_inputs": [],
+   "overlay_input": null
+  }
+ ],
  "ids": [
   "Evoker",
   "Hob"
@@ -64,10 +86,6 @@
   ],
   [
    6,
-   2
-  ],
-  [
-   3,
    2
   ]
  ],
@@ -683,37 +701,28 @@
    ]
   },
   {
-   "kind": "turn",
+   "kind": "rejected",
    "actor": "Evoker",
-   "round": 2,
    "plan": {
     "main": "Ray of Frost"
    },
-   "skipped": false,
+   "reason": "hybrid Dodge unresolved for Hobgoblin Warrior",
    "cursor": 10,
-   "dice": [
+   "dice_drawn_in_discarded_copy": [
     [
      20,
      19
-    ],
-    [
-     6,
-     5
-    ],
-    [
-     6,
-     1
-    ],
-    [
-     6,
-     2
-    ],
-    [
-     3,
-     2
     ]
    ],
-   "events": [
+   "discarded_changes": {
+    "Evoker.left.cantrip": [
+     4,
+     3
+    ]
+   },
+   "dice_consumed": 0,
+   "committed_state_unchanged": true,
+   "discarded_events": [
     {
      "cursor": 10,
      "dice": [],
@@ -758,6 +767,74 @@
        "cantrip": 1
       }
      }
+    }
+   ]
+  },
+  {
+   "kind": "turn",
+   "actor": "Evoker",
+   "round": 2,
+   "plan": {
+    "main": "Quarterstaff"
+   },
+   "skipped": false,
+   "cursor": 10,
+   "dice": [
+    [
+     20,
+     19
+    ],
+    [
+     6,
+     5
+    ],
+    [
+     6,
+     1
+    ],
+    [
+     6,
+     2
+    ]
+   ],
+   "events": [
+    {
+     "cursor": 10,
+     "dice": [],
+     "changes": {
+      "timeline.opened": [
+       false,
+       true
+      ],
+      "Evoker.own_turn_active": [
+       false,
+       true
+      ],
+      "Evoker.parries": [
+       2,
+       0
+      ],
+      "Evoker.turns": [
+       1,
+       2
+      ]
+     },
+     "event": {
+      "actor": 0,
+      "target_id": "Hob",
+      "distance": 5.0
+     }
+    },
+    {
+     "cursor": 10,
+     "dice": [],
+     "changes": {},
+     "event": {
+      "actor": 0,
+      "ability": "Quarterstaff",
+      "time": "main",
+      "cost": {}
+     }
     },
     {
      "cursor": 10,
@@ -777,16 +854,12 @@
       [
        6,
        2
-      ],
-      [
-       3,
-       2
       ]
      ],
      "changes": {
-      "Hob.hp": [
-       60,
-       58
+      "Hob.parries": [
+       0,
+       1
       ]
      },
      "event": {
@@ -794,20 +867,20 @@
       "target": "Hobgoblin Warrior",
       "label": "",
       "initial_d20": 19,
-      "to_hit_mod": 3,
+      "to_hit_mod": 1,
       "d20_raw": 19,
-      "d20_total": 22,
-      "target_ac": 11,
+      "d20_total": 20,
+      "target_ac": 15,
       "hit_chassis": true,
       "deceptive_spend": 0,
       "deceptive_bonus_vs_defense": 0,
       "targeted": null,
       "threatened": false,
-      "confirm_modifier": 3,
+      "confirm_modifier": 1,
       "confirm_raw": null,
       "confirm_total": null,
       "confirmed_crit": false,
-      "defense_note": "Dodge 8 (5+1+2) vs target 0 -> FAILED",
+      "defense_note": "Parry 8 (5+1+2) vs target 10 -> DEFENDED",
       "defense_rolled": true,
       "defense_total": 8,
       "defense_rolls": [
@@ -815,44 +888,17 @@
        1,
        2
       ],
-      "defense_target": 0,
-      "defended": false,
-      "base_packet": {
-       "kind": "cold",
-       "raw": 2,
-       "applied": 2
-      },
-      "dmg_rolls": [
-       2
-      ],
-      "dmg_mod": 0,
-      "mighty_blow_applied": false,
-      "raw_damage_before_dr": 2,
-      "dr_applied": 0,
-      "damage_after_dr": 2,
-      "multiplier": 1,
-      "multiplier_source": null,
-      "damage_dealt": 2,
-      "target_hp_after": 58,
-      "result": "HIT — damage dealt",
-      "active_defense": "Dodge"
+      "defense_target": 10,
+      "defended": true,
+      "result": "DEFENDED (GURPS contest)",
+      "damage_dealt": 0,
+      "active_defense": "Parry"
      }
     },
     {
-     "cursor": 15,
+     "cursor": 14,
      "dice": [],
-     "changes": {
-      "score": [
-       [
-        0,
-        1
-       ],
-       [
-        1,
-        1
-       ]
-      ]
-     },
+     "changes": {},
      "event": {
       "actor": 0,
       "target": 0,
@@ -861,7 +907,7 @@
      }
     },
     {
-     "cursor": 15,
+     "cursor": 14,
      "dice": [],
      "changes": {
       "timeline.pending": [
@@ -895,6 +941,6 @@
    ]
   }
  ],
- "final_sha256": "a0a0c84d2e58b9005f82d6e7f329138415db35265538ff2f0483e89b6fd4cd6f",
+ "final_sha256": "82d618eff4017bb4fbb01b7300e9ac681947e865f9366a48dfbefc7dda12a6c2",
  "winner": null
 }

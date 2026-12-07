@@ -172,7 +172,10 @@ class Replay(unittest.TestCase):
         self.assertLess(check["concentration"], check["dc"])
         self.assertIn(dict(actor=0, cancelled="Magic Missile", reason="concentration"), found)
         rejected = [a for a in trace["attempts"] if a["kind"] == "rejected"]
-        self.assertEqual([a["reason"] for a in rejected], ["movement exceeds speed"])
+        self.assertEqual([a["reason"] for a in rejected],
+                         ["movement exceeds speed", "hybrid Dodge unresolved for Hobgoblin Warrior"])
+        for a in rejected:
+            self.assertTrue(a["committed_state_unchanged"])
 
 
 @unittest.skipUnless(
