@@ -140,3 +140,13 @@ For edition-specific source matching during compilation see [Engine and Codex re
 See [executable ability mappings](migration/EXECUTABLE_TRANSCRIPTIONS.md) for explicit sheet recipes and the local compilation finder.
 
 See [qualification, passive bonuses and field spell imports](migration/ABILITY_AND_TACTICS.md) for the expanded compiler and policy settings.
+
+## Bind a sheet's existing features from the Codex
+
+Use the feature names already on the sheet and select the existing Codex export in the compile command.
+
+    python scripts/characters.py compile sheet.json --references codex/build/engine_data.json --bind-codex -o ready.json
+
+For a party, set `references` to the relative export path and `bind_codex` to true in its manifest. The party compiler shares one reference index across the batch. It matches explicit 3.5 and hybrid sheet grants to existing spell and maneuver adapters. It verifies an edition and book match, plus page or the text digest when the adapter pins one. Existing sheet definitions and custom executable catalogs keep precedence. A source conflict stays visible in the binding report.
+
+If an adapter needs character values, supply them under `parameters` keyed by the exact feature label. Use the adapter's usual casting, Concentration or attack parameters. The binding report identifies missing values, ambiguous or changed sources, and features without registered Codex adapters. Compiled cards embed the resulting normal ability definitions and can reload without the local export or raw book text.

@@ -7,13 +7,20 @@ from pathlib import Path
 from collections import Counter
 
 if __package__:
-    from . import abilities as engine, sheets, rule_sources
+    from . import abilities as engine, sheets, rule_sources, codex_bindings
 else:
     import abilities as engine
-    import sheets, rule_sources
+    import sheets, rule_sources, codex_bindings
 
 
-def compile_files(paths, overlay=None, layout=None, catalogs=(), references=None):
+def open_references(references):
+    if references is None or isinstance(references, rule_sources.Catalog):
+        return references
+    rows = rule_sources.registry() if references == "registry" else rule_sources.exported(references)
+    return rule_sources.Catalog(rows)
+
+
+def compile_files(paths, overlay=None, layout=None, catalogs=(), references=None, bind_codex=False):
     pairs = [sheets.read(p) for p in paths]
     patch, stamp = sheets.read(overlay) if overlay else ({}, None)
     sources = [x for x, _ in pairs]
@@ -35,14 +42,15 @@ def compile_files(paths, overlay=None, layout=None, catalogs=(), references=None
     if layout:
         mapping, meta = sheets.read(layout)
         sources = [sheets.edition_import.map_export(sources[0], mapping)] + sources[1:]
-    catalog = None
-    if references:
-        catalog = rule_sources.Catalog(
-            rule_sources.registry()
-            if references == "registry"
-            else rule_sources.exported(references)
-        )
+    catalog = open_references(references)
+    if bind_codex:
+        if catalog is None:
+            raise ValueError("--bind-codex requires --references")
+        intake = sheets.compile_sheet(sources, patch)
+        patch, bindings = codex_bindings.bind(intake["card"], patch, catalog)
     result = engine.validate(sheets.compile_sheet(sources, patch, catalog=catalog))
+    if bind_codex:
+        result["codex_bindings"] = bindings
     if layout:
         result["layout"] = mapping
         result["layout_input"] = meta
@@ -274,6 +282,10 @@ def render(r):
         lines.extend(["", "## Current feat prerequisites", ""])
         for check in r["feat_checks"]:
             lines.append(f"- {check['name']} — {check['status']}")
+    if r.get("codex_bindings"):
+        lines.extend(["", "## Codex feature bindings", ""])
+        for binding in r["codex_bindings"]:
+            lines.append(f"- {binding['label']} — {binding['status']}")
     if r.get("transcriptions"):
         lines.extend(
             [
@@ -348,6 +360,7 @@ def main():
     c = sub.add_parser("compile")
     c.add_argument("sheets", nargs="+")
     c.add_argument("--references", help="registry or local Codex JSON/HTML")
+    c.add_argument("--bind-codex", action="store_true", help="reuse executable Codex feature mappings")
     c.add_argument("--overlay")
     c.add_argument("--layout")
     c.add_argument("--catalog", action="append", default=[])
@@ -409,7 +422,7 @@ def main():
         )
         return
     if args.cmd == "compile":
-        r = compile_files(args.sheets, args.overlay, args.layout, args.catalog, args.references)
+        r = compile_files(args.sheets, args.overlay, args.layout, args.catalog, args.references, args.bind_codex)
         dest = Path(args.o)
         if dest.suffix.lower() != ".json":
             raise ValueError("choose a .json destination")

@@ -28,6 +28,13 @@ def prepare(manifest, folder):
         return value
 
     catalogs = [local(x) for x in config.get("catalogs", [])]
+    references = config.get("references")
+    if references and references != "registry":
+        references = local(references)
+    catalog = characters.open_references(references)
+    bind_codex = config.get("bind_codex", False)
+    if type(bind_codex) is not bool:
+        raise ValueError("bind_codex must be a boolean")
     for item in config["characters"]:
         if set(item) - {"id", "sources", "overlay", "layout"}:
             raise ValueError("unknown manifest key")
@@ -47,6 +54,8 @@ def prepare(manifest, folder):
             local(item["overlay"]) if item.get("overlay") else None,
             local(item["layout"]) if item.get("layout") else None,
             catalogs,
+            references=catalog,
+            bind_codex=bind_codex,
         )
         outputs[target] = json.dumps(reports, indent=2, ensure_ascii=False) + "\n"
         outputs[target.with_suffix(".md")] = characters.render(reports)
@@ -57,6 +66,7 @@ def prepare(manifest, folder):
                 coverage=reports["coverage"],
                 excluded=reports["card"].get("omitted", []),
                 errors=reports["errors"],
+                **({"codex_bindings": reports["codex_bindings"]} if bind_codex else {}),
             )
         )
     if not records:
