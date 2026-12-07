@@ -565,6 +565,17 @@ class KernelSpellInterruption(unittest.TestCase):
                 self.assertTrue(state["units"][1]["flat_footed"])
                 self.assertNotIn("flat_footed", played[-1][0]["units"][1])
 
+    def test_energy_drop_to_zero_matches(self):
+        """A missile that drops the target resolves the critical table and its survival."""
+        frail = at_cast(7, gap=10)
+        frail["units"][1]["native"]["hp"] = 1
+        plans = [{"main": "Magic Missile"}]
+        for key in ("tape", "cursor"):
+            frail.pop(key)
+        frail = retained(frail, plans)
+        played = self.parity(frail, plans)
+        self.assertLessEqual(played[-1][0]["units"][1]["native"]["hp"], 0)
+
     def test_refused_casts_spend_nothing(self):
         plans = [
             ({"main": "Fireball"}, "illegal main action Fireball (unavailable)"),
@@ -639,17 +650,12 @@ class KernelSpellInterruption(unittest.TestCase):
         by_form["actors"][1]["opportunity"] = {"*": 5}
         source = copy.deepcopy(base)
         source["units"][1]["opportunity_source"] = 5
-        frail = at_cast(7, gap=10)
-        frail["units"][1]["native"]["hp"] = 1
-        frail["tape"], frail["cursor"] = [[20, 10], [4, 1], [4, 1], [4, 1]], 0
         cases = [
             (dict(base, summons={"Hob": {"by": "Evoker", "state": "pending"}}), {}, "summons record"),
             (by_form, {}, "opportunity rule"),
             (source, {}, "opportunity source"),
             (receipt, {"main": "Magic Missile"}, "Mobility receipt"),
             (sheet_rule, {"main": "Magic Missile"}, "provoking action stand up from prone"),
-            # An energy drop to zero HP would reach Death Throes, which stays open.
-            (frail, {"main": "Magic Missile"}, "energy drop to zero HP"),
         ]
         with self.native():
             for s, plan, why in cases:
@@ -1257,7 +1263,7 @@ class KernelInjury(unittest.TestCase):
                               s["units"][0].__setitem__("form", "guard"))
 
         cases = [
-            (unit(statuses=["disarmed"]), "statuses"),
+            (unit(statuses=["prone"]), "statuses"),
             (unit(fatigue=-1), "fatigue"),
             (mod(stat="invisible"), "modifier stat invisible"),
             (mod(stat="speed"), "modifier stat speed"),
@@ -1281,6 +1287,8 @@ class KernelInjury(unittest.TestCase):
              "nonlethal packets on Longsword"),
             (lambda s: s["units"][0]["native"].__setitem__("nonlethal", -1), "nonlethal damage"),
             (lambda s: s["actors"][0].__setitem__("regeneration", 1), "actor key regeneration"),
+            (lambda s: sword(s, 0).__setitem__("melee_attack_action", 1), "rule flag melee_attack_action on Longsword"),
+            (lambda s: s.__setitem__("dropped", {s["actors"][0]["id"]: {"no such form": [0, 0, 0]}}), "dropped items"),
         ]
         with self.native():
             for change, why in cases:

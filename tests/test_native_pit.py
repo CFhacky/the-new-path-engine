@@ -56,6 +56,78 @@ class KernelPit(unittest.TestCase):
         else:
             self.assertEqual((matched, reason), PIN)
 
+    def test_declared_combat_options_replay(self):
+        """Arik's per-swing Power Attack and Rilvyr's Combat Expertise.
+
+        Every turn first tries declarations the reference refuses (a
+        per-swing amount above the sheet's cap, Combat Expertise on an
+        action that is not a named melee attack), then the legal ones; the
+        recorded fight, refusals included, replays on the kernel."""
+        tries = [
+            {"power_attack": [6]},
+            {"main": "Wholeness", "expertise": 2},
+            {"power_attack": [2, 0, 5, 1]},
+            {"main": "Ordinary", "expertise": 3},
+        ]
+        for seed in (0, 5001):
+            setup = dict(cl.SAMPLE, seed=seed)
+            trace, _, _ = cl.record(cl.pit_state(setup), cl.pit_planner(setup["mode"], 8, {k: tries for k in range(8)}),
+                                    setup=setup)
+            kinds = [(a["kind"], a.get("reason")) for a in trace["attempts"]]
+            self.assertIn(("turn", None), kinds)
+            with self.subTest(seed=seed), bridge.native(self.exe, "replay"):
+                matched, reason, result = prefix(trace, cl.pit_state(setup))
+                self.assertIsNone(reason, f"attempt {matched}")
+                self.assertFalse(result["diverged"], result)
+            events = json.dumps([a.get("events") for a in trace["attempts"]])
+            self.assertIn("power_attack_declaration", events)
+            self.assertIn("expertise_declaration", events)
+
+
+    def test_dropped_items_replay(self):
+        """Arik drops Narrow Measure (or a disarm knocks it loose), then picks it up.
+
+        Switching back while it lies on the ground is refused, a retrieval
+        alongside an attack spends the move it needs, and the pickup provokes
+        before the form returns."""
+        drop = [{"form": "talons", "drop_item": True}]
+        later = [{"form": "narrow"}, {"retrieve": "Spear"}, {"retrieve": "narrow", "main": "Ordinary"},
+                 {"retrieve": "narrow"}]
+        scenes = [
+            ("layered", 0, {0: drop, 1: drop, **{k: later for k in range(2, 6)}}, 6),
+            ("measured", 5, {k: later for k in range(4, 6)}, 6),
+        ]
+        for mode, seed, extra, turns in scenes:
+            setup = dict(fixture="pit", mode=mode, school="default", gap=5, seed=seed, adaptive=True, trace=True)
+            trace, _, _ = cl.record(cl.pit_state(setup), cl.pit_planner(mode, turns, extra), setup=setup)
+            with self.subTest(mode=mode, seed=seed), bridge.native(self.exe, "replay"):
+                matched, reason, result = prefix(trace, cl.pit_state(setup))
+                self.assertIsNone(reason, f"attempt {matched}")
+                self.assertFalse(result["diverged"], result)
+            reasons = {a.get("reason") for a in trace["attempts"]}
+            self.assertIn("retrieve dropped form first", reasons)
+            events = json.dumps([a.get("events") for a in trace["attempts"]])
+            self.assertIn('"provoked_by_action": "pick up an item"', events)
+            self.assertIn('"reason": "retrieved"', events)
+
+
+    def test_grapple_hold_replays(self):
+        """Arik's Grasp holds Rilvyr: the hold contest and its recharge, the
+        turn-start pulse, Rend on the held foe, and Rilvyr's escape checks
+        until one breaks the hold."""
+        seen = ""
+        for seed in (29, 30):
+            setup = dict(fixture="pit", mode="control", school="default", gap=5, seed=seed, adaptive=True,
+                         trace=True)
+            trace, _, _ = cl.record(cl.pit_state(setup), cl.pit_planner("control", 200), setup=setup)
+            with self.subTest(seed=seed), bridge.native(self.exe, "replay"):
+                matched, reason, result = prefix(trace, cl.pit_state(setup))
+                self.assertIsNone(reason, f"attempt {matched}")
+                self.assertFalse(result["diverged"], result)
+            seen += json.dumps([a.get("events") for a in trace["attempts"]])
+        for text in ('"contest": "hold"', '"escape"', '"released"', '"Rend"'):
+            self.assertIn(text, seen)
+
 
 if __name__ == "__main__":
     unittest.main()
