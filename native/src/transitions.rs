@@ -103,6 +103,41 @@ enum Transition {
         halve: bool,
         limits: bool,
     },
+    AttackRoll {
+        raw: i64,
+        modifier: i64,
+        ac: i64,
+        threat_range: i64,
+        critical_immune: bool,
+        natural: bool,
+    },
+    D20Check {
+        raw: i64,
+        total: i64,
+        target: i64,
+        natural: bool,
+    },
+    TypedDamage {
+        raw: i64,
+        resistance: i64,
+        immune: bool,
+    },
+    ArmorDamage {
+        raw: i64,
+        dr: i64,
+        ignores_armor: bool,
+        multiplier: i64,
+    },
+}
+
+/// A d20 test against a target. With natural limits a natural 20 always
+/// succeeds and a natural 1 always fails (as Temple+'s attack `isMiss`).
+fn d20_success(raw: i64, total: i64, target: i64, natural: bool) -> bool {
+    if natural {
+        raw == 20 || (raw != 1 && total >= target)
+    } else {
+        total >= target
+    }
 }
 
 pub fn resolve(line: &str) -> Result<Value, String> {
@@ -337,6 +372,54 @@ pub fn resolve(line: &str) -> Result<Value, String> {
                     success
                 }
             ])
+        }
+        Transition::AttackRoll {
+            raw,
+            modifier,
+            ac,
+            threat_range,
+            critical_immune,
+            natural,
+        } => {
+            let total = raw.checked_add(modifier).ok_or("attack overflow")?;
+            json!({
+                "total": total,
+                "hit": d20_success(raw, total, ac, natural),
+                "threatened": !critical_immune && raw >= threat_range,
+            })
+        }
+        Transition::D20Check {
+            raw,
+            total,
+            target,
+            natural,
+        } => json!(d20_success(raw, total, target, natural)),
+        Transition::TypedDamage {
+            raw,
+            resistance,
+            immune,
+        } => {
+            if raw < 0 || resistance < 0 {
+                return Err("invalid typed damage".into());
+            }
+            json!(if immune { 0 } else { (raw - resistance).max(0) })
+        }
+        Transition::ArmorDamage {
+            raw,
+            dr,
+            ignores_armor,
+            multiplier,
+        } => {
+            if dr < 0 || multiplier < 1 {
+                return Err("invalid armor damage".into());
+            }
+            let (applied, after) = if ignores_armor {
+                (0, raw)
+            } else {
+                (dr.min(raw), (raw - dr).max(0))
+            };
+            let total = after.checked_mul(multiplier).ok_or("damage overflow")?;
+            json!({"dr_applied": applied, "after_dr": after, "final": total})
         }
     };
     Ok(json!({"result":value}))

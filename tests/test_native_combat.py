@@ -1,0 +1,159 @@
+"""Shared combat kernel: the same fights resolve identically in Python and Rust.
+
+The attack roll (natural limits, threat), the d20 test used for confirmation,
+saves and spell resistance, damage after DR and the multiplier, and typed
+damage after resistance are kernel transitions alongside the scheduler,
+retained dice, defense choice and contest, critical location and injury
+packets. Each test runs the Python reference first; with a Rust toolchain the
+same fights then run with every transition answered by the native kernel.
+"""
+
+import collections
+import contextlib
+import copy
+import json
+import os
+import shutil
+import subprocess
+import sys
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path[:0] = [str(ROOT / "scripts"), str(ROOT / "tests")]
+import combat_log as cl, fused_round as f, kernel_bridge as bridge, roster as r  # noqa: E402
+from test_control_fixtures import HOB  # noqa: E402
+
+NATIVE = shutil.which("cargo")
+SUITES = [
+    "test_control_fixtures.Ordinary",
+    "test_control_fixtures.Caster",
+    "test_control_fixtures.Summon",
+    "test_control_fixtures.Interruption",
+    "test_control_fixtures.MovementTrigger",
+    "test_control_fixtures.Sensing",
+    "test_combat_spells",
+    "test_sensing",
+    "test_hybrid_dodge.Resolution",
+    "test_combat_log.Replay",
+]
+
+
+def kernel():
+    root = ROOT / "native"
+    subprocess.run(["cargo", "build", "--locked"], cwd=root, check=True)
+    return root / "target/debug" / ("new-path-kernel.exe" if os.name == "nt" else "new-path-kernel")
+
+
+@contextlib.contextmanager
+def counted(exe):
+    """The native kernel, counting each transition it answers."""
+    with bridge.native(exe):
+        seen = collections.Counter()
+        inner = f._transition_backend.get()
+
+        def spy(op, **values):
+            seen[op] += 1
+            return inner(op, **values)
+
+        token = f._transition_backend.set(spy)
+        try:
+            yield seen
+        finally:
+            f._transition_backend.reset(token)
+
+
+def duel(seed):
+    state = r.start(
+        [HOB, copy.deepcopy(HOB)],
+        [dict(id="H1", team="a", position=[0, 0, 0]), dict(id="H2", team="b", position=[5, 0, 0])],
+        seed, scoped=True,
+    )
+    logs = []
+    while state["winner"] is None and len(logs) < 200:
+        state, log = r.step(state, {})
+        logs.append(log)
+    return logs, state
+
+
+class Contract(unittest.TestCase):
+    def check(self):
+        for args, expected in (
+            ((10, 5, 15, 19, False, False), (15, True, False)),
+            ((19, 0, 25, 19, False, False), (19, False, True)),
+            ((19, 0, 25, 19, True, False), (19, False, False)),
+            ((20, -10, 25, 21, False, True), (10, True, False)),
+            ((1, 30, 5, 20, False, True), (31, False, False)),
+            ((20, -10, 25, 20, False, False), (10, False, True)),
+        ):
+            self.assertEqual(f.attack_roll(*args), expected, args)
+        for args, expected in (
+            ((20, 5, 30, True), True), ((20, 5, 30, False), False), ((1, 40, 10, True), False),
+            ((1, 40, 10, False), True), ((10, 15, 15, False), True), ((10, 14, 15, True), False),
+        ):
+            self.assertEqual(f.d20_success(*args), expected, args)
+        for args, expected in (((10, 3), 7), ((2, 5), 0), ((10, "immune"), 0), ((0, 0), 0)):
+            self.assertEqual(f.typed_damage(*args), expected, args)
+        for args, expected in (
+            ((10, 3, False, 2), (3, 7, 14)), ((2, 5, False, 3), (2, 0, 0)),
+            ((10, 3, True, 2), (0, 10, 20)), ((7, 0, False, 1), (0, 7, 7)),
+        ):
+            self.assertEqual(f.armor_damage(*args), expected, args)
+
+    def test_reference(self):
+        self.check()
+
+    @unittest.skipUnless(NATIVE, "Rust unavailable")
+    def test_native(self):
+        with bridge.native(kernel()):
+            self.check()
+            for op, values in (
+                ("typed_damage", dict(raw=-1, resistance=0, immune=False)),
+                ("armor_damage", dict(raw=5, dr=0, ignores_armor=False, multiplier=0)),
+            ):
+                with self.assertRaises(ValueError):
+                    bridge._transition(op, **values)
+        self.assertIsNone(f._transition_backend.get())
+
+
+@unittest.skipUnless(NATIVE, "Rust unavailable")
+class FullCombat(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.exe = kernel()
+
+    def test_ordinary_duels_match_event_for_event(self):
+        reference = [duel(seed) for seed in range(12)]
+        with counted(self.exe) as seen:
+            native = [duel(seed) for seed in range(12)]
+        for seed, (a, b) in enumerate(zip(reference, native)):
+            self.assertEqual(json.dumps(a, sort_keys=True), json.dumps(b, sort_keys=True), seed)
+            self.assertIsNotNone(b[1]["winner"])
+        for op in ("attack_roll", "armor_damage", "gate", "contest", "injury_packet"):
+            self.assertGreater(seen[op], 0, op)
+
+    def test_committed_traces_replay_on_the_kernel(self):
+        for name in cl.SAMPLES:
+            trace = json.loads((ROOT / "migration" / "combat_log" / f"{name}.trace.json")
+                               .read_text(encoding="utf8"))
+            build = cl.BUILDERS[trace["setup"]["fixture"]]
+            with self.subTest(trace=name), counted(self.exe) as seen:
+                result = cl.replay(trace, build(trace["setup"]))
+                self.assertFalse(result["diverged"], result)
+                self.assertGreater(seen["attack_roll"], 0)
+
+    def test_combat_suites_pass_on_the_kernel(self):
+        suite = unittest.defaultTestLoader.loadTestsFromNames(SUITES)
+        stream = open(os.devnull, "w")
+        with counted(self.exe) as seen:
+            result = unittest.TextTestRunner(stream=stream, verbosity=0).run(suite)
+        stream.close()
+        self.assertTrue(result.wasSuccessful(), result.failures + result.errors)
+        self.assertGreaterEqual(result.testsRun, 55)
+        for op in ("attack_roll", "d20_check", "armor_damage", "typed_damage", "select",
+                   "contest", "location", "injury_packet"):
+            self.assertGreater(seen[op], 0, op)
+
+
+if __name__ == "__main__":
+    unittest.main()

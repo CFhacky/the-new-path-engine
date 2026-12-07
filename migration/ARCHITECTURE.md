@@ -2,7 +2,7 @@
 
 Keep source ingestion, document parsing, authority checks, campaign controls, reporting and private archive access in Python. The inventory lists static dependencies by file. Regenerate with python migration/inventory.py > migration/INVENTORY.md after staging. Audit imports by path because examples modify sys.path.
 
-The shared roster delegates scheduling through scripts/kernel_bridge.py. Python still checks perception, legal triggers and payment before interrupting. Rust receives only the clock checkpoint. Python applies the returned clock and resolves the event. A failed enclosing action still requires caller rollback. The process is synchronous and intended for trusted local callers.
+The shared roster delegates scheduling through scripts/kernel_bridge.py. Python still checks perception, legal triggers and payment before interrupting. Rust receives the clock checkpoint and answers the combat decisions: attack roll and threat, the d20 test for confirmation, saves and spell resistance, defense selection and contest, damage after DR and the multiplier, typed damage after resistance, critical location and injury packets. Python applies the returned clock and results and still runs the turn loop, action expenditure, reactions and effect dispatch. `tests/test_native_combat.py` checks that whole fights match. A failed enclosing action still requires caller rollback. The process is synchronous and intended for trusted local callers.
 
 ## Target design
 

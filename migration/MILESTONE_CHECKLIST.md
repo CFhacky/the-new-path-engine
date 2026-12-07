@@ -53,6 +53,7 @@ The existing Codex is the source for repertoire entries. The compiler can [bind 
 
 - [x] Verify native scheduler and scoped defense, injury and critical-expiry transitions against independent examples.
 - [ ] Demonstrate full ordinary combat and hybrid injury outcomes on the target kernel. Verify action expenditure, attacks, active defenses, saves, typed damage, conditions, interruptions, death and incapacitation. Python still owns substantial combat orchestration. [Architecture](ARCHITECTURE.md)
+  - Progress (7 December 2026): attack rolls (natural limits, threat), confirmation, saves and spell resistance, DR with the multiplier, and typed damage after resistance are now kernel transitions. They join the scheduler, dice tape, defense selection and contest, critical location, injury packets and conditions. With Rust answering every transition, ordinary duels match the Python reference event for event, the committed combat-log traces replay, and 55 control, spell, sensing, Dodge and replay tests pass. [Parity test](../tests/test_native_combat.py). Still open: the turn loop, action expenditure, reactions and effect dispatch run in Python.
 
 ## Milestone 3 — Universal ability engine
 

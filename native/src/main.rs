@@ -122,9 +122,19 @@ fn dispatch(line: &str) -> Result<Value, String> {
         (Some(n), Some((s, f))) if t.cursor < t.length && n == s && f > 0 && f <= s => {
             Ok(json!({"cursor":t.cursor+1,"value":f}))
         }
-        _ => Err(format!(
-            "retained die mismatch at {} requested {:?}, found {:?}, length {}",
-            t.cursor, t.requested, t.face, t.length
+        // Same messages as the Python reference tape (kernel_bridge._tape).
+        (None, _) => Err(format!("unused dice at {}", t.cursor)),
+        (Some(_), _) if t.cursor >= t.length => {
+            Err(format!("retained dice exhausted at {}", t.cursor))
+        }
+        (Some(n), face) => Err(format!(
+            "retained die mismatch at {} requested d{}, found {}",
+            t.cursor,
+            n,
+            match face {
+                Some((s, f)) => format!("[{}, {}]", s, f),
+                None => "None".to_string(),
+            }
         )),
     }
 }
