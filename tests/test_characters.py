@@ -222,6 +222,7 @@ class Intake(unittest.TestCase):
                     "Dimensional Anchor Pendant",
                     "Six soul-enhanced daggers",
                     "Medallion from Between Planes",
+                    "Linked Bag",
                     "Boots of Temporal Displacement",
                     "Mask of Varn",
                 )
@@ -230,6 +231,7 @@ class Intake(unittest.TestCase):
                 "Dimensional Anchor Pendant": ("worn", "throat"),
                 "Six soul-enhanced daggers": ("stored", "heir reserve vault"),
                 "Medallion from Between Planes": ("carried", "packed pouch"),
+                "Linked Bag": ("carried", "on body (container unspecified)"),
                 "Boots of Temporal Displacement": ("stored", "packed alternate kit"),
                 "Mask of Varn": ("carried", "on person (slot unspecified)"),
             },
@@ -247,7 +249,6 @@ class Intake(unittest.TestCase):
         self.assertNotIn("quantity", a.unit(report)["left"])
         self.assertEqual(report["card"]["attributes"]["cha"], 20)
         for excluded in (
-            "Linked Bag",
             "Last Door / blast core / Returning Sight",
             "Second Landing / Open Wing",
             "Nightwind / original Blast Scepter",
