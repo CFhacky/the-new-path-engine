@@ -1,0 +1,101 @@
+{
+ "schema": "new-path-encounter-handoff/1",
+ "authority": "simulation",
+ "canon": false,
+ "canon_owner": "Notion",
+ "encounter": "opportunity-7",
+ "field": null,
+ "source": {
+  "trace_format": "new-path-combat-trace/2",
+  "setup": {
+   "fixture": "controls-opportunity",
+   "seed": 7,
+   "trace_choices": true
+  },
+  "initial_sha256": "a22f311a561094cd0169419d0c4f296f98dfd9c2daa165c8b51180ac70be80d1",
+  "final_sha256": "d3882ad2b2b8c6fe74a93ae6ab097e66e7efb963add3c2a8571127761bd13073",
+  "dice": 40,
+  "turns": 8,
+  "rejected": 4,
+  "winner": null
+ },
+ "actors": [
+  {
+   "id": "Evoker",
+   "sheet": "Evoker",
+   "team": "a",
+   "injury": {
+    "hp": 43,
+    "max_hp": 12,
+    "nonlethal": 0,
+    "crippled": [],
+    "no_brain": false,
+    "no_head": false,
+    "no_neck": false
+   },
+   "fatigue": 0,
+   "form": null,
+   "resources": {
+    "schema": "new-path-resource-state/v1",
+    "actor": "Evoker",
+    "pools": {
+     "cantrip": {
+      "max": 4,
+      "reset": "day",
+      "current": 4
+     },
+     "slot1": {
+      "max": 3,
+      "reset": "day",
+      "current": 0
+     }
+    }
+   },
+   "spent": {
+    "external": {
+     "slot1": 3
+    },
+    "encounter_local": {}
+   },
+   "left_behind": {},
+   "open_effects": []
+  },
+  {
+   "id": "Hob",
+   "sheet": "Hobgoblin Warrior",
+   "team": "b",
+   "injury": {
+    "hp": 41,
+    "max_hp": 6,
+    "nonlethal": 0,
+    "crippled": [],
+    "no_brain": false,
+    "no_head": false,
+    "no_neck": false
+   },
+   "fatigue": 0,
+   "form": null,
+   "resources": {
+    "schema": "new-path-resource-state/v1",
+    "actor": "Hobgoblin Warrior",
+    "pools": {}
+   },
+   "spent": {
+    "external": {},
+    "encounter_local": {}
+   },
+   "left_behind": {},
+   "open_effects": []
+  }
+ ],
+ "interventions": [
+  {
+   "authority": "gm",
+   "by": "fixture GM",
+   "kind": "ruling",
+   "actor": "Evoker",
+   "note": "no rest before the next encounter; spent slots stay spent"
+  }
+ ],
+ "progression": []
+}

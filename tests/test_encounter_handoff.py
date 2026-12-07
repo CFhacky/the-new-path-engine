@@ -8,6 +8,7 @@ record is canon.
 
 import copy
 import json
+import shutil
 import sys
 import tempfile
 import unittest
@@ -61,8 +62,12 @@ class CommittedTraces(unittest.TestCase):
         rec, _, _ = record("duel-0")
         h2 = h.actors(rec)["H2"]
         self.assertEqual((h2["injury"]["hp"], h2["injury"]["crippled"]), (-1, ["Leg"]))
-        rec, _, _ = record("duel-wounds-0")
+        rec, t, _ = record("duel-wounds-0")
         self.assertEqual(h.actors(rec)["H2"]["injury"]["nonlethal"], 22)
+        # The knocked-out hobgoblin is still down when the next encounter opens.
+        with self.assertRaisesRegex(ValueError, "encounter already over"):
+            r.step(h.load(rec, fresh(t), authority="simulation"), {})
+        r.step(fresh(t), {})
 
     def test_daily_slots_carry_and_bind_the_next_encounter(self):
         rec, t, _ = record("opportunity-7")
@@ -201,6 +206,82 @@ class Interventions(unittest.TestCase):
                 h.intervene(rec, by="GM", actor="H1", note="x", **bad)
         with self.assertRaisesRegex(ValueError, "name the GM"):
             h.intervene(rec, by="", kind="ruling", actor="H1", note="x")
+
+
+@unittest.skipUnless(shutil.which("cargo"), "Rust unavailable")
+class KernelTurn(unittest.TestCase):
+    """A following encounter recorded from a loaded opening replays on the kernel."""
+
+    def test_loaded_state_replays_on_the_kernel(self):
+        import kernel_bridge as bridge
+        from test_native_combat import kernel
+
+        exe = kernel()
+
+        def planner(state, history):
+            done = sum(1 for e in history if e["kind"] == "turn")
+            return [dict(main="Magic Missile"), {}] if done < 6 else None
+
+        for stem in ("opportunity-7", "interrupt-7"):
+            with self.subTest(stem=stem):
+                rec, t, _ = record(stem)
+                opening = h.load(rec, fresh(t), authority="simulation")
+                after, _, initial = cl.record(opening, planner, setup=dict(handoff=stem))
+                with bridge.native(exe, "replay"):
+                    check = cl.replay(after, initial, bridge.turn)
+                self.assertFalse(check["diverged"], check)
+                if stem == "opportunity-7":
+                    reasons = [a["reason"] for a in after["attempts"] if a["kind"] == "rejected"]
+                    self.assertIn("illegal main action Magic Missile (insufficient resources)",
+                                  reasons)
+
+
+class ReportAndJournal(unittest.TestCase):
+    def test_report_and_journal_come_from_the_same_events(self):
+        for stem in CONTROLS:
+            with self.subTest(stem=stem):
+                rec, t, _ = record(stem)
+                h.intervene(rec, by="GM", kind="ruling", actor=rec["actors"][0]["id"],
+                            note="a labelled ruling")
+                text, entry = h.report(rec, t), h.journal(rec, t, date="2026-12-07")
+                mark = f"`{h.events_sha256(t)[:12]}`"
+                self.assertIn(mark, text)
+                self.assertIn(mark, entry)
+                lines = h.narrated(t)
+                self.assertTrue(lines)
+                for _, _, line in lines:
+                    self.assertIn(line, text)
+                    self.assertIn(line.rstrip("."), entry)
+                self.assertIn("[gm: GM] ruling", text)
+                self.assertIn("GM (GM, ruling): a labelled ruling", entry)
+                self.assertIn("SIMULATION. Not campaign canon", text)
+                self.assertIn("SIMULATION. Not campaign canon", entry)
+
+    def test_report_shows_the_committed_result(self):
+        rec, t, _ = record("opportunity-7")
+        text = h.report(rec, t)
+        self.assertIn("| Evoker | Evoker | HP 43/12 | slot1 3 |", text)
+        rec, t, _ = record("duel-0")
+        self.assertIn("crippled Leg", h.report(rec, t))
+        self.assertIn("None awarded", h.report(rec, t))
+
+    def test_actual_play_banner_and_mismatched_trace(self):
+        rec, t, _ = record("duel-0")
+        play = dict(rec, authority="actual-play")
+        self.assertIn("Not canon until it is recorded there", h.report(play, t))
+        with self.assertRaisesRegex(ValueError, "does not belong"):
+            h.report(rec, trace("duel-move-2"))
+
+    def test_committed_samples_are_current(self):
+        for stem in h.SAMPLES:
+            with self.subTest(stem=stem):
+                for name, text in h.sample(stem).items():
+                    path = ROOT / "migration" / "handoff" / name
+                    self.assertEqual(path.read_text(encoding="utf8"), text, name)
+                saved = json.loads((ROOT / "migration" / "handoff" / f"{stem}.handoff.json")
+                                   .read_text(encoding="utf8"))
+                self.assertEqual(saved["authority"], "simulation")
+                self.assertIs(saved["canon"], False)
 
 
 class Authority(unittest.TestCase):

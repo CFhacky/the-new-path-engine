@@ -1,0 +1,109 @@
+{
+ "schema": "new-path-encounter-handoff/1",
+ "authority": "simulation",
+ "canon": false,
+ "canon_owner": "Notion",
+ "encounter": "duel-0",
+ "field": null,
+ "source": {
+  "trace_format": "new-path-combat-trace/2",
+  "setup": {
+   "fixture": "controls-duel",
+   "seed": 0,
+   "trace_choices": true
+  },
+  "initial_sha256": "56999c673f86527a3444f99a08c201c6c56c1b5cdf7520377f15ae59ec63cf7b",
+  "final_sha256": "f98b6e4e08a4f11a947a7e3b5e74185e06ccc2fd924bf402720c6fae4abf0666",
+  "dice": 29,
+  "turns": 9,
+  "rejected": 3,
+  "winner": "a"
+ },
+ "actors": [
+  {
+   "id": "H1",
+   "sheet": "Hobgoblin Warrior",
+   "team": "a",
+   "injury": {
+    "hp": 2,
+    "max_hp": 6,
+    "nonlethal": 0,
+    "crippled": [],
+    "no_brain": false,
+    "no_head": false,
+    "no_neck": false
+   },
+   "fatigue": 0,
+   "form": null,
+   "resources": {
+    "schema": "new-path-resource-state/v1",
+    "actor": "Hobgoblin Warrior",
+    "pools": {}
+   },
+   "spent": {
+    "external": {},
+    "encounter_local": {}
+   },
+   "left_behind": {},
+   "open_effects": []
+  },
+  {
+   "id": "H2",
+   "sheet": "Hobgoblin Warrior",
+   "team": "b",
+   "injury": {
+    "hp": -1,
+    "max_hp": 6,
+    "nonlethal": 0,
+    "crippled": [
+     "Leg"
+    ],
+    "no_brain": false,
+    "no_head": false,
+    "no_neck": false
+   },
+   "fatigue": 0,
+   "form": null,
+   "resources": {
+    "schema": "new-path-resource-state/v1",
+    "actor": "Hobgoblin Warrior",
+    "pools": {}
+   },
+   "spent": {
+    "external": {},
+    "encounter_local": {}
+   },
+   "left_behind": {},
+   "open_effects": []
+  }
+ ],
+ "interventions": [
+  {
+   "authority": "gm",
+   "by": "fixture GM",
+   "kind": "ruling",
+   "actor": "H2",
+   "note": "H2 is dying at -1 HP; no stabilization ruling is made here"
+  },
+  {
+   "authority": "gm",
+   "by": "fixture GM",
+   "kind": "award",
+   "actor": "H1",
+   "note": "demonstration of a sourced award",
+   "amount": 100,
+   "source": "control-fixture demonstration; not a campaign award",
+   "unit": "XP"
+  }
+ ],
+ "progression": [
+  {
+   "actor": "H1",
+   "amount": 100,
+   "unit": "XP",
+   "source": "control-fixture demonstration; not a campaign award",
+   "authority": "gm",
+   "by": "fixture GM"
+  }
+ ]
+}
