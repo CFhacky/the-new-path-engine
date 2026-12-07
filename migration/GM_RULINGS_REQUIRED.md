@@ -2,11 +2,7 @@
 
 No decision here changes a sheet. Check current ratifications before escalating any surviving conflict.
 
-The owner answered every open item on 7 December 2026 (sections below). One ruling is ratified but cannot run until the owner supplies a missing value:
-
-* **Native unarmed Parry**: the dated sheet has no unarmed skill to derive it from. See [below](#native-unarmed-parry-7-december-2026).
-
-Also still with the owner: Storm Form's source ability, its duration, and whether it carries over to the surface fixture ([below](#storm-form-through-disarm-7-december-2026)).
+The owner answered every open item on 7 December 2026 (sections below). Still with the owner: whether Storm Form's persistence through disarm carries over to the surface fixture, and whether Assertion, storm Balor and storm Wave come from the body or the blade ([below](#storm-form-through-disarm-7-december-2026)).
 
 Still open, unchanged:
 
@@ -36,7 +32,7 @@ Owner ruling: "3 yes, Lightning Arsenal no". Arik has Precise Shot. It binds to 
 
 ### Native unarmed Parry (7 December 2026)
 
-Owner ruling: "derive it from his unarmed skill", by the standard GURPS formula skill/2 + 3, rounded down. **Ratified but not implemented.** The dated sheet fixture (`examples/characters/arik.json`) holds only Tumble 14, Balance 14 and `parry_skill` 21. Karate 22 appears only as an unreceipted value in `examples/characters/surface.py`. It would give 14, the monk form's current Parry. Supply Arik's unarmed skill name and level from the dated sheet, with its receipt, to implement it. Also say whether the ruling covers Rilvyr, whose empty-hand Parry is the only one actually unset (it would need a sourced Judo level), and whether Combat Reflexes adds +1.
+Owner ruling: "derive it from his unarmed skill", by the standard GURPS formula skill/2 + 3, rounded down. The owner then supplied the skill ("26 skill"): Arik's unarmed skill is 26, so his native unarmed Parry is 16. This owner-supplied value, ruled 7 December 2026, is its receipt; the skill's name was not given, and the formula is the same for Karate or Brawling. The monk form's Parry is now derived from it (`surface.ARIK_UNARMED_SKILL`, `surface.unarmed_parry`), up from the former fixed 14. The configuration's unreceipted Karate 22 is unused by the resolver and is not the ruled skill. The ruling does not cover Rilvyr ("no"): his empty-hand Parry stays unsourced. Measured regression with Parry 16: Arik 222, Rilvyr 28, no pending bouts.
 
 ### Patient Defense (7 December 2026)
 
@@ -48,7 +44,7 @@ Owner rulings: Punishing Stance's +1d6 "exclude", and substituted damage on a cr
 
 ### Storm Form through disarm (7 December 2026)
 
-Owner ruling: "yes". The body form persists while Tempest drops: the pit maps `storm` disarmed to `storm talons`, blade routines stop, and retrieval returns to `storm`. Not yet settled: the surface fixture still drops Storm Form to monk on a disarm, whether Assertion, storm Balor and storm Wave come from the body or the blade, and whether Storm Form has a duration.
+Owner ruling: "yes". The body form persists while Tempest drops: the pit maps `storm` disarmed to `storm talons`, blade routines stop, and retrieval returns to `storm`. The owner named the source ("stormform is from the stormheart node"). The dated sheet lists Storm Form under the Stormheart Node as a free toggle, "Sustained at will, no Fatigue cost" (receipt: "Arik level-20 sheet: Storm Form sustained at will", sha256 `4c944102258ef3e77cfba043549bbfd63d83769e6bd9d7ffd792d4c40a79520b`, the exact UTF-8 claim text), so it has no duration: it lasts until Arik ends it, impairment or the end of the encounter, as the engine already models. Not yet settled: the sheet does not say whether the surface fixture, which still drops Storm Form to monk on a disarm, should follow the pit, nor whether Assertion, storm Balor and storm Wave come from the body or the blade.
 
 ### Ready (7 December 2026)
 

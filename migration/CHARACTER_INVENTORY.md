@@ -109,7 +109,7 @@ Sheet Tumble +14.
 | Form | Item | Ownership evidence | Draw | Draw evidence | Stow | Stow evidence | Defense override | Loss transitions | Selectable forms |
 |---|---|---|---|---|---|---|---|---|---|
 | Narrow both | Narrow Measure | verified: Arik level-20 sheet: Narrow Measure always carried 048499f26ff9 | move | verified: Quick Draw a8ae51fba800 | move | verified: sheathe a weapon ffc7d611583f | 14 | {'disarmed': 'monk', 'impaired': 'monk'} | talons, tempest, storm, narrow |
-| monk |  | n/a |  | n/a |  | n/a | 14 | {} | talons, tempest, storm |
+| monk |  | n/a |  | n/a |  | n/a | 16 | {} | talons, tempest, storm |
 | narrow | Narrow Measure | verified: Arik level-20 sheet: Narrow Measure always carried 048499f26ff9 | move | verified: Quick Draw a8ae51fba800 | move | verified: sheathe a weapon ffc7d611583f | 13 | {'disarmed': 'monk', 'impaired': 'monk'} | talons, tempest, storm, Narrow both |
 | storm | Tempest | verified: Arik level-20 sheet: Tempest real held weapon ae1c3dfaf424 | move | verified: Quick Draw a8ae51fba800 | move | verified: sheathe a weapon ffc7d611583f | 14 | {'impaired': 'monk', 'disarmed': 'storm talons'} | tempest |
 | storm talons |  | n/a |  | n/a |  | n/a | 14 | {'impaired': 'monk'} | talons |
@@ -188,7 +188,7 @@ Sheet Tumble +14.
 
 December pit dossier, proposed reconstruction
 
-The separate opt-in weapon-disarm fixture includes the primary and reserve forms, deliberate lethal and restrained unarmed strikes, and the restrained movement opportunity. Empty-hand Dodge is 12. A native unarmed Parry rating remains unsourced: the 7 December 2026 ruling derives it from an unarmed skill the sheet does not give. See [pit tests](../tests/test_pit.py).
+The separate opt-in weapon-disarm fixture includes the primary and reserve forms, deliberate lethal and restrained unarmed strikes, and the restrained movement opportunity. Empty-hand Dodge is 12. Rilvyr's native unarmed Parry rating remains unsourced; the 7 December 2026 Parry ruling covers Arik only. See [pit tests](../tests/test_pit.py).
 
 Proposed purchased ranks. These do not grant any feat.
 
@@ -285,7 +285,7 @@ Proposed CP total 840. The compiler checks this against the individual entries.
 | Escape | main | False |  |  |  | 0 | 277 | 0 |
 | Faerie Fire | main | True | Faerie Fire |  | use spell-like ability | 0 | 277 | 0 |
 | Greater Insightful Strike | main | False |  | unclassified |  | 134 | 143 | 134 |
-| Iron Heart Focus | save | False |  |  |  | 0 | 1 | 0 |
+| Iron Heart Focus | save | False |  |  |  | 0 | 2 | 0 |
 | Iron Heart Surge | main | False |  |  |  | 0 | 277 | 0 |
 | Ordinary | main | False |  | unclassified |  | 277 | 0 | 118 |
 | Pearl of Black Doubt | miss | False |  |  |  | 722 | 146 | 722 |

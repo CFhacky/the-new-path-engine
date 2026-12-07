@@ -30,7 +30,8 @@ class Surface(unittest.TestCase):
     def test_loss_then_choice(self):
         t = a.Turn(state("reveal"))
         t.lost(0, "disarmed")
-        self.assertEqual(t.form(0)["defense"], 14)
+        # Native unarmed Parry: skill 26 / 2 + 3 (owner ruling, 7 December 2026).
+        self.assertEqual(t.form(0)["defense"], 16)
         self.assertFalse(t.eligible(0, "narrow routine"))
         y, _ = a.step(t.s, {"main": "pass"})
         self.assertEqual(y["units"][0]["form"], "talons")

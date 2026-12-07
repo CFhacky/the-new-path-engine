@@ -57,6 +57,17 @@ def arik_resets():
     return json.loads((Path(__file__).parent / "arik-reset-sources.json").read_text(encoding="utf8"))
 
 
+# Owner-supplied value, ruling of 7 December 2026 (GM_RULINGS_REQUIRED.md,
+# "Native unarmed Parry"): Arik's unarmed skill is 26. The skill's name was
+# not given; the formula is the same for Karate or Brawling.
+ARIK_UNARMED_SKILL = 26
+
+
+def unarmed_parry(skill):
+    """Native unarmed Parry: skill / 2 + 3, rounded down (ruled 7 December 2026)."""
+    return skill // 2 + 3
+
+
 def build(arik, rilvyr, mode):
     carrier = mode in ("carrier", "sovereignty")
     sovereign = mode == "sovereignty"
@@ -80,7 +91,7 @@ def build(arik, rilvyr, mode):
     )
     a["notes"] = [
         "Surface sheet 2fbe821484b081a79c20db298627cd04, November level-20 table. Attack totals already include applicable modifiers. Stormheart adds a slot only. Native DX 17 and HT 13 converted from 24 and 16. No extra native Combat Reflexes purchase inferred. Dodge 10 assumes normal speed and no encumbrance.",
-        "Parry 13U uses Dodge after commitment. Monk and revealed profiles use 14. Reuse penalty four. Switching after loss waits until the next available own turn. No automatic identity inference.",
+        "Parry 13U uses Dodge after commitment. Monk uses native unarmed Parry 16 (unarmed skill 26, owner ruling 7 December 2026); revealed profiles use 14. Reuse penalty four. Switching after loss waits until the next available own turn. No automatic identity inference.",
     ]
     if carrier:
         a["effect_immunities"] = ["magical_paralysis"]
@@ -107,7 +118,7 @@ def build(arik, rilvyr, mode):
         "narrow": dict(
             defense=13, unbalanced=True, limb=LIMB, lost=dict(disarmed="monk", impaired="monk")
         ),
-        "monk": dict(defense=14),
+        "monk": dict(defense=unarmed_parry(ARIK_UNARMED_SKILL)),
         "talons": dict(defense=14, limb=LIMB, lost=dict(impaired="monk")),
         "tempest": dict(
             defense=14,
