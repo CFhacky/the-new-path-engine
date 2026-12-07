@@ -174,6 +174,28 @@ enum Transition {
         recovery: i64,
         pools: Vec<(i64, i64, String)>,
     },
+    SaveOutcome {
+        saved: bool,
+        half: bool,
+        evasion_window: bool,
+        evasion: bool,
+        improved: bool,
+    },
+    Halve {
+        value: i64,
+        halve: bool,
+    },
+    Heal {
+        hp: i64,
+        max_hp: i64,
+        value: i64,
+        pool: Option<i64>,
+    },
+    Restore {
+        left: i64,
+        max: i64,
+        value: i64,
+    },
 }
 
 /// Windows answered with the creature's reaction (one per round, as Temple+'s
@@ -600,6 +622,40 @@ pub fn resolve(line: &str) -> Result<Value, String> {
             json!({"reactions": reactions, "opportunity_left": opportunity_max,
                    "restored": restored, "pools": balances})
         }
+        Transition::SaveOutcome {
+            saved,
+            half,
+            evasion_window,
+            evasion,
+            improved,
+        } => json!(if saved && !half {
+            "negated"
+        } else if evasion_window && saved && (improved || evasion) {
+            "evaded"
+        } else if saved || (evasion_window && improved) {
+            "half"
+        } else {
+            "full"
+        }),
+        Transition::Halve { value, halve } => {
+            json!(if halve { value.div_euclid(2) } else { value })
+        }
+        Transition::Heal {
+            hp,
+            max_hp,
+            value,
+            pool,
+        } => {
+            let (value, pool) = match pool {
+                Some(left) => {
+                    let used = value.min(max_hp - hp).min(left);
+                    (used, Some(left - used))
+                }
+                None => (value, None),
+            };
+            json!([max_hp.min(hp + value), pool])
+        }
+        Transition::Restore { left, max, value } => json!(max.min(left + value)),
     };
     Ok(json!({"result":value}))
 }
