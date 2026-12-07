@@ -1807,6 +1807,8 @@ class Turn:
                 - int(beyond_close)
             )
 
+            bonus = e.get("_cleave_bonus", bonus)
+
             def miss():
                 if self.window.get("cancel", False) or bool(phase and f.roll_die(100) <= phase):
                     return True
@@ -1932,6 +1934,10 @@ class Turn:
                 )
             if damaging:
                 self.s["score"][i] += 1
+                if t.hp <= 0 and not self.done() and self.after_drop(i, j, e, bonus):
+                    if declared is not None:
+                        declared["no_trigger_reason"] = "target dropped before save"
+                    break
                 if self.done():
                     if declared is not None:
                         declared["no_trigger_reason"] = "encounter ended before save"
@@ -1979,6 +1985,10 @@ class Turn:
                 if reply and not self.disabled(j) and not self.done():
                     self.profile(j, reply)
 
+    def after_drop(self, i, j, e, bonus):
+        # Two-actor encounters have no second target.
+        pass
+
     def feat_receipt(self, i, name):
         for row in self.s["sheets"][i].get("feat_checks", []):
             if row["name"].casefold() == name.casefold() and row["status"] == "pass":
@@ -1994,6 +2004,7 @@ class Turn:
         with f.using_dice(self.die), skill_check.using_dice(self.die):
             if self.round_start():
                 for j, unit_state in enumerate(self.u):
+                    unit_state.pop("cleave_used", None)
                     if not self.present(j):
                         continue
                     recovery = self.form(j).get("recovery", 0)

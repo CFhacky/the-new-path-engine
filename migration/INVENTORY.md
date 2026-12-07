@@ -92,6 +92,12 @@ Run from the checkout root after staging new modules.
 
 Imports ast, pathlib, subprocess
 
+### migration/preparation_audit.py
+
+Inventory rules across pit configurations and count decision evidence by configuration.
+
+Imports collections, itertools, json, pathlib, pit, sys
+
 ### migration/sheet_audit.py
 
 Generate a reproducible Phase 4 inventory from the actual compiled pit sheets.
