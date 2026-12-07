@@ -228,9 +228,9 @@ Proposed CP total 840. The compiler checks this against the individual entries.
 
 | Pool | Maximum | Reset cadence | Cadence evidence | Audit state |
 |---|---|---|---|---|
-| Dancing Lights | 1 | unspecified |  | unresolved |
-| Drow darkness | 1 | unspecified |  | unresolved |
-| Faerie Fire | 1 | unspecified |  | unresolved |
+| Dancing Lights | 1 | day | Drow spell-like abilities once per day 3afc652ddbfc | verified |
+| Drow darkness | 1 | day | Drow spell-like abilities once per day 3afc652ddbfc | verified |
+| Faerie Fire | 1 | day | Drow spell-like abilities once per day 3afc652ddbfc | verified |
 
 ### Executable rules
 

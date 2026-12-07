@@ -6,7 +6,7 @@ from copy import deepcopy as cp
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts"))
-import roster as r, abilities as a, sheets, transcribed, qualification
+import roster as r, abilities as a, sheets, transcribed, qualification, racial_traits
 from surface import build, rule, mod, profile
 
 MANEUVERS = {
@@ -445,7 +445,9 @@ def prepare(mode, school, source=None, single_check=False, native_patient=False)
         ]:
             cost = {}
             if idx:
-                cards[idx].setdefault("pools", {})[label] = {"max": 1}
+                cards[idx].setdefault("pools", {})[label] = racial_traits.daily_pool(
+                    "drow", name
+                )
                 cost = {label: 1}
             activation = {}
             if idx:
