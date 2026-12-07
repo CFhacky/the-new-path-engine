@@ -36,8 +36,14 @@ The same dated sheet explicitly says that the Cloak of Wandering Thunder is worn
 
 These records establish location and possession only. They do not execute Sequential Shifting, attune an anchor, grant all four personas at once, convert the Cloak's remaining 5e mechanics or establish an action for opening a fitted case.
 
+## Default and integrated systems
+
+The default Original Pauldrons / Sabatons are recorded as worn default armor pieces. Stormheart and the Lambda substrate use the distinct `integrated` state: the dated sheet calls Stormheart an integrated personal system rather than a removable stone, and calls Lambda a second skin rather than armor.
+
+These records do not grant the listed resistances, wings, leap, command effects, kick die, Raiton, Haste, Form, Mana-Edge or concealment effects. Those mechanics remain separate executable-grant work. The Stride articulated torso is explicitly an alternate frame and is intentionally absent from the default inventory.
+
 ## Remaining item work
 
-This pass binds only the selected dated possession statements above. Other armor, integrated systems, stored property, ammunition, consumables and campaign assets still require item-by-item source reconciliation. An inventory record is not evidence that an item is equipped, usable, available in the current scene or approved for expenditure.
+This pass binds only the selected dated possession statements above. Other stored property, ammunition, consumables and campaign assets still require item-by-item source reconciliation. An inventory record is not evidence that an item is usable, available in the current scene or approved for expenditure.
 
 No campaign event, Wish use, item transfer or new combat form is created by this work.
