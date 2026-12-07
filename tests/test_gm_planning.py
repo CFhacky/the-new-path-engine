@@ -5,9 +5,26 @@ from pathlib import Path
 from unittest.mock import patch
 
 from scripts import gm_impact, gm_planning as gm
+from scripts.gm_notion import page_text
 
 
 class PlanningTests(unittest.TestCase):
+    def test_live_notion_model_is_selected_and_ambiguous_blocks_are_rejected(self):
+        import json
+
+        example = json.loads(gm.EXAMPLE.read_text(encoding="utf-8"))
+        example["scope"] = "Model from test page"
+        block = {"text": json.dumps(example)}
+        url = "https://app.notion.com/p/378e821484b08108aad7c0f0d8984b1b"
+        with patch.dict(os.environ, {"GM_TOOLS_PLANNING_MODEL": url}), patch(
+            "scripts.gm_notion.page_text", autospec=page_text
+        ) as read:
+            read.return_value = ({}, {}, [block], True)
+            self.assertEqual(gm.check_adventure_branch()["scope"], example["scope"])
+            read.return_value = ({}, {}, [block, block], True)
+            with self.assertRaisesRegex(ValueError, "exactly one"):
+                gm.check_adventure_branch()
+
     def test_candlekeep_departure(self):
         result = gm.check_adventure_branch({"vault_access": True})
         scenes = result["scenes"]
@@ -35,6 +52,10 @@ class PlanningTests(unittest.TestCase):
         self.assertEqual(gm.check_continuity("Atiesh", "Candlekeep", 2, 3, clock, "pursuit", "Ketil")["status"], "conflict")
         self.assertEqual(gm.check_continuity("Lirien", "periphery", 1, 2, "Hell Day", "Hell")["status"], "unverified")
         model = gm.material(None)
+        model["continuity"][0]["assignment"] = "Watch the gate"
+        overlap = gm.check_continuity("Lirien", "periphery", 2, 3, clock, "pursuit",
+                                      model=model, assignment="Join the search party")
+        self.assertEqual(overlap["conflicts"][0]["reason"], "Overlapping exclusive assignments")
         model["routes"] = [{"from": "periphery", "to": "elsewhere", "minimum": 3, "clock": clock,
                             "status": "confirmed", "source": "periphery"}]
         self.assertEqual(gm.check_continuity("Lirien", "elsewhere", 12, 13, clock, "other", model=model)

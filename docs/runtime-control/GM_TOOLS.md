@@ -1,6 +1,8 @@
 # Campaign GM tools
 
-Run the five tools through a local MCP client or the Python CLI. They use the
+The server exposes eleven tools. See [adventure planning and session close](GM_PLANNING.md)
+for the six planning and review tools, the Rust branch evaluator, and worked examples.
+Run any tool through a local MCP client or the Python CLI. They use the
 [Play Contract](https://app.notion.com/p/3c4e821484b0818f93c0df1da2e52043)
 and the [engine authority order](../../AUTHORITY.md). The tools return GM-only
 material, including private beliefs and unpublished adventure details.

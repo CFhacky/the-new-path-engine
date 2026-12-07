@@ -128,6 +128,8 @@ def inspect_close(lines, first, claims, changes, rolls, session):
                 before, after = write.get("before"), write.get("after")
                 if type(before) not in (int, float) or type(after) not in (int, float) or after-before != claim["amount"]:
                     findings.append(f"Amount mismatch or missing before/after values for {effect}")
+        if "success" in claim and not roll:
+            findings.append(f"Line {line} needs the dice receipt for its claimed roll outcome")
         if roll:
             if roll in used_rolls or roll not in dice:
                 findings.append(f"Duplicate or missing dice receipt {roll}")
@@ -264,7 +266,13 @@ def reconcile_session_close(session: str, heading: str, source: str, claims: lis
         master_markdown = Path(path).read_text(encoding="utf-8-sig")
         source = str(Path(path).resolve())
     first, lines = session_section(master_markdown, heading)
-    entries, findings, candidates, effects = inspect_close(lines, first, claims or [], changes or [], rolls or [], session)
+    if claims is None:
+        # Scoop up explicitly categorized master-log bullets. The GM can amend these
+        # proposed excerpts in preview before recording a played close.
+        claims = [{"excerpt": item["text"], "line": item["line"], "area": item["area"],
+                   "status": "plan" if item["possible_plan"] else "confirmed"}
+                  for item in candidate_lines(lines, first) if item["area"] != "Other" or item["possible_plan"]]
+    entries, findings, candidates, effects = inspect_close(lines, first, claims, changes or [], rolls or [], session)
     record = {"heading": heading, "source": source, "range": [first+1, first+len(lines)],
               "tags": list(dict.fromkeys(TAG.findall("\n".join(lines)))), "entries": entries,
               "fingerprint": digest("\n".join(line.rstrip() for line in lines[1:]).strip()),

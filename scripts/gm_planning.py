@@ -11,8 +11,29 @@ EXAMPLE = Path(__file__).resolve().parents[1] / "examples/gm_tools/candlekeep.js
 
 def material(model):
     if model is None:
-        path = Path(os.getenv("GM_TOOLS_PLANNING_MODEL") or EXAMPLE)
-        model = json.loads(path.read_text(encoding="utf-8-sig"))
+        location = os.getenv("GM_TOOLS_PLANNING_MODEL")
+        if location and location.startswith("https://"):
+            from .gm_evidence import notion_id
+            from .gm_notion import page_text
+            from .gm_tools import notion_call
+
+            identifier = notion_id(location)
+            if not identifier:
+                raise ValueError("The planning model URL must identify a Notion page")
+            _, _, blocks, complete = page_text(notion_call, identifier)
+            models = []
+            for block in blocks:
+                try:
+                    value = json.loads(block["text"])
+                except ValueError:
+                    continue
+                if isinstance(value, dict) and "sources" in value and "scope" in value:
+                    models.append(value)
+            if not complete or len(models) != 1:
+                raise ValueError("The Notion planning page needs exactly one complete JSON model block")
+            model = models[0]
+        else:
+            model = json.loads(Path(location or EXAMPLE).read_text(encoding="utf-8-sig"))
     if not isinstance(model, dict) or not model.get("scope") or not model.get("sources"):
         raise ValueError("A model needs a scope and a source map")
     return model
@@ -137,7 +158,8 @@ def check_adventure_branch(assumptions: dict | None = None, completed_scenes: li
 
 
 def check_continuity(entity: str, place: str, start: int, end: int, clock: str, lane: str,
-                     custodian: str | None = None, model: dict | None = None) -> dict:
+                     custodian: str | None = None, model: dict | None = None,
+                     assignment: str | None = None) -> dict:
     """Check a proposed use against dated commitments, custody, commissioning and travel."""
     model = material(model)
     if type(start) is not int or type(end) is not int or start >= end or not all((place, clock, lane, entity)):
@@ -163,7 +185,10 @@ def check_continuity(entity: str, place: str, start: int, end: int, clock: str, 
             if b <= a:
                 raise ValueError("Invalid recorded interval")
             if start < b and a < end:
-                (support if row["place"] == place else conflicts).append(detail | {"reason": "Overlapping location"})
+                if assignment and row.get("assignment") and row["assignment"] != assignment and row.get("exclusive", True):
+                    conflicts.append(detail | {"reason": "Overlapping exclusive assignments"})
+                else:
+                    (support if row["place"] == place else conflicts).append(detail | {"reason": "Overlapping location"})
             elif row["place"] != place:
                 origin, dest, gap = (row["place"], place, start-b) if b <= start else (place, row["place"], a-end)
                 routes = [r for r in model.get("routes", []) if r["from"] == origin and r["to"] == dest
@@ -180,7 +205,9 @@ def check_continuity(entity: str, place: str, start: int, end: int, clock: str, 
     if custodian:
         latest = max((time for time, _, _ in custody), default=None)
         last = [(r, d) for time, r, d in custody if time == latest]
-        if not last or len({r["holder"] for r, _ in last}) > 1:
+        if not last or len({r["holder"] for r, _ in last}) > 1 or any(
+            r.get("end") is not None and r["end"] < end for r, _ in last
+        ):
             unknown.append({"reason": "Current custody unresolved", "records": [d for _, d in last]})
         else:
             for r, detail in last:

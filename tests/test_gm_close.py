@@ -9,6 +9,14 @@ from scripts.gm_close import reconcile_session_close
 
 
 class CloseTests(unittest.TestCase):
+    def test_close_preview_extracts_milestones_and_does_not_assume_receipts(self):
+        req = self.args(1)
+        del req["claims"]
+        result = reconcile_session_close(**(req | {"save": False}))
+        self.assertTrue(result["findings"])
+        self.assertEqual([item["status"] for item in result["record"]["entries"]], ["confirmed", "plan"])
+        self.assertIn("[[CHAR:Example]]", result["record"]["entries"][0]["excerpt"])
+
     def setUp(self):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
