@@ -595,7 +595,7 @@ def validate(report):
             require(
                 not set(form)
                 - set(
-                    "grips free_hand defense dodge repeat recovery unbalanced lost choices auto phase limb switch_hp switch_main protected spare_defense critical_immune item".split()
+                    "grips free_hand defense dodge repeat recovery unbalanced lost choices auto phase limb switch_hp switch_main protected spare_defense critical_immune item draw_action stow_action".split()
                 ),
                 "unknown form field",
             )
@@ -615,6 +615,12 @@ def validate(report):
                     and forms[other].get("item") == form["item"],
                     "grip transition requires the same item",
                 )
+            for key in ("draw_action", "stow_action"):
+                if key in form:
+                    require(
+                        form.get("item") and form[key] in ("move", "main"),
+                        key + " requires an item and supported action",
+                    )
             if "auto" in form:
                 require(form["auto"] in form.get("choices", []), "invalid automatic transition")
     rules = {}
@@ -2066,6 +2072,50 @@ class Turn:
                 return row["sha256"]
         raise ValueError("requires qualified " + name)
 
+    def transition_actions(self, i, name, grip):
+        """Return explicit equipment actions for one form transition.
+
+        Forms opt in to draw and stow timing.  Omitted fields remain free because
+        legacy forms do not contain enough source evidence to infer equipment.
+        """
+        if grip:
+            return []
+        current = self.form(i)
+        target = self.c[i]["forms"][name]
+        current_item = current.get("item")
+        target_item = target.get("item")
+        steps = []
+        if current_item != target_item:
+            if current.get("stow_action"):
+                steps.append(
+                    dict(operation="stow", item=current_item, action=current["stow_action"])
+                )
+            if target.get("draw_action"):
+                quick = None
+                if target["draw_action"] == "move":
+                    try:
+                        quick = self.feat_receipt(i, "Quick Draw")
+                    except ValueError:
+                        pass
+                if quick:
+                    self.events.append(
+                        dict(actor=i, quick_draw=target_item, source=quick)
+                    )
+                else:
+                    steps.append(
+                        dict(operation="draw", item=target_item, action=target["draw_action"])
+                    )
+        if current.get("switch_main"):
+            steps.append(dict(operation="transition", item=target_item, action="main"))
+        return steps
+
+    def pay_transition_actions(self, i, steps, spent_main):
+        """Conservative non-spatial fallback: move actions consume the main."""
+        for step in steps:
+            require(not spent_main, "transition actions unavailable")
+            spent_main = True
+        return spent_main
+
     @event_trace.traced
     def run(self, plan):
         i = self.i
@@ -2187,12 +2237,12 @@ class Turn:
                         not grip or not ("holding" in u or "held_by" in u),
                         "hands unavailable for grip change",
                     )
-                    switch_main = self.form(i).get("switch_main", False) and not grip
-                    require(
-                        not (spent_main and switch_main),
-                        "main already spent",
-                    )
-                    spent_main = spent_main or switch_main
+                    steps = self.transition_actions(i, desired, grip)
+                    spent_main = self.pay_transition_actions(i, steps, spent_main)
+                    if steps:
+                        self.events.append(
+                            dict(actor=i, equipment_transition=desired, actions=steps)
+                        )
                     if spent_main:
                         require(
                             plan.get("main", "auto") in ("pass", "auto"), "transition spends main"

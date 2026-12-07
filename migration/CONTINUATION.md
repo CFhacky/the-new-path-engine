@@ -2,6 +2,12 @@
 
 Follow [phase status](STATUS.md) and [original acceptance criteria](ROADMAP.md) first. Earlier next-step notes below are historical. Update phase status on every pass.
 
+## Phase 4 equipment actions
+
+Quick Draw now operates in live resolution from its qualification receipt. Narrow Measure and Tempest carry explicit draw and stow costs. Same-item transformations and grip changes do not pay them. Controlled tests prove a qualified free draw, an ordinary move-action draw, a move-action stow, a legal standard attack after one move cost and transactional rejection of a full attack. The measured 250-bout result changed from 135–115 to 138–112 because Arik can make a standard single attack after stowing Narrow instead of losing the entire main action.
+
+Phase 4 remains active. Next reconcile other equipment operations, Combat Reflexes and opportunity triggers. Interrupted equipment changes and deliberate drops remain open. Do not treat the measured result as a certified win rate.
+
 ## Phase 4 feat acquisition
 
 The compiler checks 33 qualifications and reconstructs seven proposed Fighter bonus slots. Next reconcile remaining class grants and test Quick Draw and equipment timing in live turns. Complete character coverage remains open.

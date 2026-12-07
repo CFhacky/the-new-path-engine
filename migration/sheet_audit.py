@@ -69,7 +69,7 @@ def observations(cards):
 
 
 NOTES = {
-    "Quick Draw": "Grant verified. Full draw and sheath timing remains open.",
+    "Quick Draw": "A verified draw can become free. Stowing remains a move action.",
     "Improved Grapple": "Included in the supplied contest total. Verify opportunity rules.",
     "Skill Focus (Concentration)": "Included in proposed Concentration +31.",
     "Exotic Weapon Proficiency (bastard sword)": "Grant checked against prerequisites.",
@@ -156,10 +156,21 @@ def run():
         if c.get("forms"):
             print("### Equipment and forms\n")
             table(
-                ["Form", "Defense override", "Loss transitions", "Selectable forms"],
+                [
+                    "Form",
+                    "Item",
+                    "Draw",
+                    "Stow",
+                    "Defense override",
+                    "Loss transitions",
+                    "Selectable forms",
+                ],
                 [
                     (
                         k,
+                        v.get("item", ""),
+                        v.get("draw_action", ""),
+                        v.get("stow_action", ""),
                         v.get("defense", "base"),
                         v.get("lost", {}),
                         ", ".join(v.get("choices", [])),

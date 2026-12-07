@@ -803,6 +803,52 @@ class Integration(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "retrieve item"):
             t.change(0, "narrow", "fixture")
 
+    def test_quick_draw_and_stow_use_live_action_economy(self):
+        reports = pit.prepare("unarmed", "default")
+        state = r.start(reports, pit.actors(reports, 5), 31, True)
+        state["order"] = [0, 1]
+        result, log = r.step(
+            state, dict(form="tempest", main="tempest routine", swift="pass")
+        )
+        quick = next(e for e in log["events"] if "quick_draw" in e)
+        self.assertEqual(quick["quick_draw"], "Tempest")
+        self.assertEqual(result["units"][0]["form"], "tempest")
+        self.assertFalse(any("equipment_transition" in e for e in log["events"]))
+        self.assertTrue(any(e.get("ability") == "tempest routine" for e in log["events"]))
+
+        no_quick = copy.deepcopy(reports)
+        no_quick[0]["feat_checks"] = [
+            x for x in no_quick[0]["feat_checks"] if x["name"] != "Quick Draw"
+        ]
+        state = r.start(no_quick, pit.actors(no_quick, 5), 31, True)
+        state["order"] = [0, 1]
+        before = copy.deepcopy(state)
+        with self.assertRaisesRegex(ValueError, "illegal main action"):
+            r.step(state, dict(form="tempest", main="tempest routine", swift="pass"))
+        self.assertEqual(state, before)
+        _, log = r.step(
+            state, dict(form="tempest", main="tempest single", swift="pass")
+        )
+        equipment = next(e for e in log["events"] if "equipment_transition" in e)
+        self.assertEqual(
+            equipment["actions"],
+            [dict(operation="draw", item="Tempest", action="move")],
+        )
+
+    def test_quick_draw_does_not_waive_stowing(self):
+        reports = pit.prepare("measured", "default")
+        state = r.start(reports, pit.actors(reports, 5), 32, True)
+        state["order"] = [0, 1]
+        _, log = r.step(
+            state, dict(form="talons", main="talons single", swift="pass")
+        )
+        equipment = next(e for e in log["events"] if "equipment_transition" in e)
+        self.assertEqual(
+            equipment["actions"],
+            [dict(operation="stow", item="Narrow Measure", action="move")],
+        )
+        self.assertFalse(any("quick_draw" in e for e in log["events"]))
+
     def test_designation_and_stun_are_distinct_from_native_dodge(self):
         def ac(designated, stunned):
             t = self.turn()
