@@ -127,6 +127,22 @@ _TIMELINE = dict.fromkeys(("order", "pending", "round", "ready", "opened"))
 _READY = dict.fromkeys(("against", "when", "action", "within"))
 _SUMMON = dict.fromkeys(("by", "state", "rule", "from", "duration", "until"))
 _ACTIVITY = dict.fromkeys(("index", "feet", "speed", "combat", "speaking", "physical", "silent"))
+# abilities.Turn appends every modifier in one key order.
+_MOD = dict.fromkeys(("stat", "value", "group", "until", "expiry"))
+
+
+class _Every(list):
+    """A list template whose every index is ``item``."""
+
+    def __init__(self, item):
+        super().__init__()
+        self.item = item
+
+    def __len__(self):
+        return 1 << 30
+
+    def __getitem__(self, i):
+        return self.item
 
 
 def _reference(state, plan):
@@ -140,6 +156,12 @@ def _reference(state, plan):
     ids = [x["id"] for x in state.get("actors", []) if isinstance(x, dict) and "id" in x]
     activity = {k: _ACTIVITY for k in ids}
     activity.update(state.get("activity") or {})
+    units = state.get("units")
+    if isinstance(units, list):
+        extra["units"] = [
+            dict(u, mods=_Every(_MOD)) if isinstance(u, dict) and isinstance(u.get("mods"), list) else u
+            for u in units
+        ]
     return dict(state, timeline=state.get("timeline") or _TIMELINE, held=held, activity=activity,
                 **extra)
 

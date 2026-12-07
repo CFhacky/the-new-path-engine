@@ -636,15 +636,15 @@ class KernelSpellInterruption(unittest.TestCase):
         receipt = copy.deepcopy(base)
         receipt["sheets"][0]["feat_checks"] = [dict(name="Mobility", status="pass")]
         by_form = copy.deepcopy(base)
-        by_form["actors"][1]["opportunity"] = {"*": "Longsword"}
+        by_form["actors"][1]["opportunity"] = {"*": 5}
         source = copy.deepcopy(base)
-        source["units"][1]["opportunity_source"] = "x"
+        source["units"][1]["opportunity_source"] = 5
         frail = at_cast(7, gap=10)
         frail["units"][1]["native"]["hp"] = 1
         frail["tape"], frail["cursor"] = [[20, 10], [4, 1], [4, 1], [4, 1]], 0
         cases = [
             (dict(base, summons={"Hob": {"by": "Evoker", "state": "pending"}}), {}, "summons record"),
-            (by_form, {}, "opportunity by form"),
+            (by_form, {}, "opportunity rule"),
             (source, {}, "opportunity source"),
             (receipt, {"main": "Magic Missile"}, "Mobility receipt"),
             (sheet_rule, {"main": "Magic Missile"}, "provoking action stand up from prone"),
@@ -929,17 +929,17 @@ class KernelMovement(unittest.TestCase):
     def test_movement_outside_the_slice_is_explicit(self):
         base = taped(moving(2), scripted([{"move": [-20, 0, 0]}]), 2)
         by_form = copy.deepcopy(base)
-        by_form["actors"][1]["opportunity"] = {"*": "Longsword"}
-        unarmed = copy.deepcopy(base)
-        unarmed["sheets"][1]["rules"]["Longsword"]["provokes"] = "attack (unarmed)"
+        by_form["actors"][1]["opportunity"] = {"*": "Missing"}
+        ranged = copy.deepcopy(base)
+        ranged["sheets"][1]["rules"]["Longsword"]["effects"][0]["ranged"] = True
         receipt = copy.deepcopy(base)
         receipt["sheets"][0]["feat_checks"] = [dict(name="Mobility", status="pass")]
         cases = [
             (base, {"stride": True, "move": [-20, 0, 0]}, "declaration stride"),
             (base, {"move": [1, 2]}, "route point other than three numbers"),
             (base, {"move": None}, "route point other than three numbers"),
-            (by_form, {}, "opportunity by form"),
-            (unarmed, {}, "opportunity rule"),
+            (by_form, {}, "opportunity rule"),
+            (ranged, {}, "opportunity rule"),
             (receipt, {"move": [-20, 0, 0]}, "Mobility receipt"),
         ]
         with self.native():
@@ -1258,23 +1258,24 @@ class KernelInjury(unittest.TestCase):
 
         cases = [
             (unit(statuses=["disarmed"]), "statuses"),
-            (unit(fatigue=1), "fatigue"),
-            (mod(stat="sovereignty"), "modifier stat sovereignty"),
-            (mod(stat="dodge"), "modifier stat dodge"),
+            (unit(fatigue=-1), "fatigue"),
+            (mod(stat="invisible"), "modifier stat invisible"),
+            (mod(stat="speed"), "modifier stat speed"),
             (mod(group="punishing"), "Punishing +1d6"),
-            (mod(group="haste.ac", stat="ac"), "modifier group haste.ac"),
+            (mod(group="faerie fire", stat="ac"), "modifier group faerie fire"),
             (mod(group="stun.skip", stat="skip"), "modifier group stun.skip"),
             (lambda s: s["units"][0]["mods"].append({"stat": "ac", "value": 1}), "modifier record"),
             (unit(spent="Longsword"), "spent abilities"),
             (unit(cool={"Longsword": "soon"}), "cooldowns"),
             (unit(left={"grit": 1}), "pool balances"),
-            (card("lethal_triggers", {}), "card key lethal_triggers"),
-            (card("survival_pool", "grit"), "card key survival_pool"),
-            (card("dodge", 8), "card key dodge"),
-            (form({"dodge": 9}), "form key dodge"),
-            (form({"repeat": 1}), "form key repeat"),
+            (card("lethal_triggers", {"x": {"pool": "none"}}), "card record"),
+            (card("survival_pool", "none"), "card record"),
+            (card("dodge", "8"), "card record"),
+            (card("flanking", 2), "card key flanking"),
+            (form({"dodge": "9"}), "form numbers"),
+            (form({"stance": 1}), "form key stance"),
             (form({"recovery": "2"}), "form numbers"),
-            (lambda s: sword(s, 0).__setitem__("lock_prepared", True), "rule key lock_prepared on Longsword"),
+            (lambda s: sword(s, 0).__setitem__("living_self", True), "rule key living_self on Longsword"),
             (lambda s: sword(s, 0).__setitem__("cooldown", -1), "cooldown on Longsword"),
             (lambda s: sword(s, 0)["effects"][0].__setitem__("nonlethal_packets", ["fury"]),
              "nonlethal packets on Longsword"),
