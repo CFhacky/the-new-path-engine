@@ -175,6 +175,11 @@ def maneuver(
             effects=[dict(op="mod", stat="ac", value=-2, group="punishing", until="encounter")],
         )
     if action == "1 immediate action":
+        if name == "Zephyr Dance":
+            return dict(
+                time="before", when="would_hit", prepared=True,
+                effects=[dict(op="dodge_ac", value=4)],
+            )
         if name == "Iron Heart Focus":
             return dict(time="save", prepared=True, effects=[dict(op="reroll")])
         if name == "Moment of Perfect Mind":

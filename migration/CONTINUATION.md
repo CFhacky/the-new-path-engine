@@ -2,6 +2,10 @@
 
 Follow [phase status](STATUS.md) and [original acceptance criteria](ROADMAP.md) first. Earlier next-step notes below are historical. Update phase status on every pass.
 
+## Original Codex dodge and Concentration damage
+
+Zephyr Dance joins the direct binding list. Insightful Strike and Greater Insightful Strike preserve their authored replacement damage under ordinary buffs. Next audit the remaining historical counter mappings against the existing source. Do not assign additional maneuvers to Rilvyr or Arik without sheet authority.
+
 ## Existing Codex weapon strikes
 
 Emerald Razor and three Nightmare Blades share the existing weapon profiles, Concentration checks, preparation and strike resolution. Their four source hashes match the original Windows Codex. Next compare the older Insightful Strike damage path against the adjacent source entries, preserving explicit hybrid critical rulings.
