@@ -168,12 +168,26 @@ def run():
         )
         if c.get("forms"):
             print("### Equipment and forms\n")
+
+            def evidence(form, operation):
+                source = form.get(operation + "_source")
+                if source:
+                    return "verified: " + source["name"] + " " + source["sha256"][:12]
+                if operation == "item" and form.get("item"):
+                    return "declared; source open"
+                if operation in ("draw", "stow") and form.get(operation + "_action"):
+                    return "declared; source open"
+                return "n/a"
+
             table(
                 [
                     "Form",
                     "Item",
+                    "Ownership evidence",
                     "Draw",
+                    "Draw evidence",
                     "Stow",
+                    "Stow evidence",
                     "Defense override",
                     "Loss transitions",
                     "Selectable forms",
@@ -182,8 +196,11 @@ def run():
                     (
                         k,
                         v.get("item", ""),
+                        evidence(v, "item"),
                         v.get("draw_action", ""),
+                        evidence(v, "draw"),
                         v.get("stow_action", ""),
+                        evidence(v, "stow"),
                         v.get("defense", "base"),
                         v.get("lost", {}),
                         ", ".join(v.get("choices", [])),
