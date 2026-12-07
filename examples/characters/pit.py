@@ -151,9 +151,9 @@ def prepare(mode, school, source=None, single_check=False, native_patient=False)
     if mode == "layered":
         ar["initial_form"] = "narrow"
         forms["monk"]["auto"] = "storm"
-        forms["narrow"].update(auto="storm", switch_hp=174, switch_main=True)
+        forms["narrow"].update(auto="storm", switch_hp=174)
     if mode == "measured":
-        forms["narrow"].update(auto="talons", switch_hp=116, switch_main=True)
+        forms["narrow"].update(auto="talons", switch_hp=116)
     aa["Legendary Resistance"] = dict(template="Legendary Resistance", free=True)
     aa["Afterimage"] = dict(template="Afterimage", additional=True)
     aa["Deflect"] = transcribed.deflect_arrows(ar, monk_bonus=True)
@@ -368,7 +368,8 @@ def prepare(mode, school, source=None, single_check=False, native_patient=False)
         "main", dict(op="mod", stat="ac", value=0, group="shadow-field", until="end"), manual=True
     )
     # Keep a body transformation separate from possession of the actual artifact.
-    forms["storm"]["item"] = forms["tempest"]["item"] = "Tempest"
+    for form in ("tempest", "storm"):
+        forms[form].update(item="Tempest", draw_action="move", stow_action="move")
     forms["storm"]["lost"]["disarmed"] = "storm talons"
     forms["storm talons"] = dict(
         defense=14,
@@ -436,7 +437,7 @@ def prepare(mode, school, source=None, single_check=False, native_patient=False)
         aa["Paired Narrow"]["effects"][0]["power_category"] = "one_hand"
         aa["Kicks and Talons"]["effects"][0]["power_category"] = "unarmed"
         narrow = forms["narrow"]
-        narrow["item"] = "Narrow Measure"
+        narrow.update(item="Narrow Measure", draw_action="move", stow_action="move")
         both = cp(narrow)
         both.update(defense=14, unbalanced=False, free_hand=False)
         forms["Narrow both"] = both

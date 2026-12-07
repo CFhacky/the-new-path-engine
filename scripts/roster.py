@@ -678,6 +678,22 @@ class Turn(a.Turn):
         self.events.append(dict(actor=i, target_id=self.ids[j], distance=self.distance(i)))
         return spent
 
+    def pay_transition_actions(self, i, steps, spent_main):
+        """Pay explicit move/main equipment costs inside the spatial turn."""
+        for step in steps:
+            if step["action"] == "main":
+                require(not spent_main, "main already spent")
+                spent_main = True
+                continue
+            require(step["action"] == "move", "unsupported transition action")
+            if not self.moved:
+                self.moved = True
+            elif not spent_main:
+                spent_main = True
+            else:
+                raise ValueError("transition actions unavailable")
+        return spent_main
+
     def change(self, i, name, reason):
         forms = self.c[i].get("forms", {})
         item = forms.get(name, {}).get("item", name)

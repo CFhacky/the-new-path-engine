@@ -4,7 +4,7 @@
 
 ## Arik
 
-21 of 67 named rules executed. 21 had both execution and rejection evidence.
+22 of 67 named rules executed. 22 had both execution and rejection evidence.
 
 | Rule | Window | Variants | Present | Legal | Rejected | Used |
 |---|---|---:|---:|---:|---:|---:|
@@ -49,8 +49,8 @@
 | monk single | main | 2 | 210 | 0 | 210 | 0 |
 | narrow Sovereign | opponent_end | 1 | 210 | 70 | 173 | 70 |
 | narrow response | hurt | 1 | 210 | 54 | 70 | 54 |
-| narrow routine | main | 1 | 210 | 65 | 201 | 65 |
-| narrow single | main | 1 | 210 | 65 | 201 | 0 |
+| narrow routine | main | 1 | 210 | 65 | 204 | 65 |
+| narrow single | main | 1 | 210 | 65 | 204 | 0 |
 | storm Balor | main | 2 | 210 | 139 | 74 | 139 |
 | storm Perfect Parry | before | 2 | 210 | 101 | 73 | 101 |
 | storm Sovereign | opponent_end | 2 | 210 | 111 | 72 | 0 |
@@ -63,11 +63,11 @@
 | storm talons response | hurt | 2 | 210 | 0 | 75 | 0 |
 | storm talons routine | main | 2 | 210 | 0 | 210 | 0 |
 | storm talons single | main | 2 | 210 | 0 | 210 | 0 |
-| talons Perfect Parry | before | 2 | 210 | 64 | 172 | 64 |
+| talons Perfect Parry | before | 2 | 210 | 63 | 172 | 63 |
 | talons Sovereign | opponent_end | 2 | 210 | 60 | 181 | 60 |
 | talons response | hurt | 2 | 210 | 51 | 71 | 51 |
-| talons routine | main | 2 | 210 | 61 | 205 | 60 |
-| talons single | main | 2 | 210 | 61 | 205 | 0 |
+| talons routine | main | 2 | 210 | 61 | 210 | 61 |
+| talons single | main | 2 | 210 | 64 | 205 | 42 |
 | tempest Balor | main | 2 | 210 | 0 | 210 | 0 |
 | tempest Perfect Parry | before | 2 | 210 | 0 | 172 | 0 |
 | tempest Sovereign | opponent_end | 2 | 210 | 0 | 181 | 0 |
@@ -85,17 +85,17 @@
 | Combat Familiarity | main | 1 | 210 | 87 | 181 | 27 |
 | Dancing Lights | main | 1 | 210 | 0 | 181 | 0 |
 | Drow darkness | main | 1 | 210 | 0 | 181 | 0 |
-| Enter Pearl | swift | 1 | 210 | 98 | 138 | 91 |
-| Enter Punishing | swift | 1 | 210 | 135 | 114 | 14 |
+| Enter Pearl | swift | 1 | 210 | 97 | 138 | 89 |
+| Enter Punishing | swift | 1 | 210 | 133 | 115 | 13 |
 | Escape | main | 1 | 210 | 0 | 181 | 0 |
 | Faerie Fire | main | 1 | 210 | 0 | 181 | 0 |
 | Greater Insightful Strike | main | 1 | 120 | 102 | 53 | 102 |
 | Insightful Strike | main | 1 | 120 | 106 | 45 | 78 |
-| Iron Heart Focus | save | 1 | 120 | 21 | 33 | 21 |
+| Iron Heart Focus | save | 1 | 120 | 22 | 32 | 22 |
 | Iron Heart Surge | main | 1 | 120 | 0 | 102 | 0 |
 | Moment of Perfect Mind | pre_save | 1 | 120 | 65 | 80 | 65 |
 | Ordinary | main | 1 | 210 | 181 | 0 | 95 |
-| Pearl of Black Doubt | miss | 1 | 210 | 100 | 77 | 100 |
+| Pearl of Black Doubt | miss | 1 | 210 | 98 | 77 | 98 |
 | Punishing Stance | initial | 1 | 105 | 0 | 0 | 0 |
 | Quicksilver Motion | swift | 1 | 120 | 0 | 103 | 0 |
 | Recover | swift | 1 | 210 | 89 | 181 | 83 |

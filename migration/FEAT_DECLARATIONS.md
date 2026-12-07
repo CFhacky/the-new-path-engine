@@ -22,6 +22,12 @@ Special contact, touch, scaled and once-only profiles need an independently iden
 
 The four-actor test uses fragile synthetic opponents. It checks the same attack modifier on three successive rolls, ordinary versus repeated follow-ups, range, barriers, visibility, refusal and survival. Eleven checkpoints matched with the native kernel. No campaign outcomes follow from this fixture.
 
+## Quick Draw and equipment actions
+
+A form can declare a held item and its draw or stow action. Costs apply only when the held item changes. Grip changes and transformations between forms using the same item do not draw or stow it. A passing Quick Draw receipt converts an explicitly tagged move-action draw to a free action and is recorded in the event log. It does not waive a stow action.
+
+The controlled Arik test enters Tempest from the unarmed form and completes the full Tempest routine. Removing the Quick Draw receipt makes that draw consume movement. A standard single attack remains legal and the full routine rejects transactionally. A separate measured-form test stows Narrow Measure before Talon use and confirms that Quick Draw does not erase the stow cost. The engine does not infer timing for forms that lack explicit equipment tags.
+
 ## Controlled coverage
 
 The [preparation audit](PREPARATION_COVERAGE.md) counts automatic decisions. Separate tests in tests/test_qualification_tactics.py enter explicit action windows. The expanded form matrix checks 38 measured, 38 open and 40 bound profile or guard cases. It rejects a wrong form, activates Dream Knowledge where required, verifies execution and checks resource spending. This proves access under constructed conditions. It does not independently verify every numeric modifier or prove that automatic play will choose the action.
