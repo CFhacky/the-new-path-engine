@@ -6,9 +6,9 @@ from contextlib import contextmanager
 from contextvars import ContextVar
 
 if __package__:
-    from . import fused_round, initiative
+    from . import event_trace, fused_round, initiative
 else:
-    import fused_round, initiative
+    import event_trace, fused_round, initiative
 
 start = initiative.start
 _backend = ContextVar("scheduler", default=None)
@@ -103,6 +103,57 @@ def _tape(state, n):
     if n is not None:
         state["cursor"] = end
     return value
+
+
+class Unsupported(NotImplementedError):
+    """The kernel turn does not cover this state or declaration.
+
+    Not a ValueError, so a combat log never records it as a rejected
+    declaration and nothing falls back to the Python resolver."""
+
+
+def _like(value, reference):
+    """``value`` with its mapping keys in ``reference``'s order, new keys last."""
+    if isinstance(value, dict) and isinstance(reference, dict):
+        keys = [k for k in reference if k in value] + [k for k in value if k not in reference]
+        return {k: _like(value[k], reference.get(k)) for k in keys}
+    if isinstance(value, list) and isinstance(reference, list):
+        return [_like(v, reference[i] if i < len(reference) else None) for i, v in enumerate(value)]
+    return value
+
+
+def turn(state, plan=None, counts=None):
+    """One roster turn executed by the kernel, with ``roster.step``'s contract.
+
+    The kernel owns turn order, eligibility, costs, reaction ordering, effect
+    execution and state changes. Returns ``(next_state, log)``. A refused
+    declaration raises ValueError and leaves ``state`` untouched; a state or
+    declaration outside the kernel's slice raises ``Unsupported``. Under an
+    ``event_trace.capture`` the kernel's checkpoints are recorded, so
+    ``combat_log`` records a kernel turn as it records a Python one.
+    ``counts`` (a Counter) receives the kernel transitions the turn used.
+    """
+    if _backend.get() is None:
+        raise RuntimeError("the kernel turn needs kernel_bridge.native")
+    proc, scope = _backend.get()
+    request = dict(version=1, scope=scope, turn=dict(state=state, plan=plan or {}))
+    print(json.dumps(request), file=proc.stdin, flush=True)
+    reply = json.loads(proc.stdout.readline())
+    if "error" in reply:
+        raise RuntimeError("kernel turn protocol: " + reply["error"])
+    if "unsupported" in reply:
+        raise Unsupported(reply["unsupported"])
+    if counts is not None:
+        counts.update(reply.get("transitions", {}))
+    sink = event_trace._sink.get()
+    if sink is not None:
+        sink.setdefault("initial", event_trace.frozen(state))
+        for point in reply["checkpoints"]:
+            point["state"] = _like(point["state"], state)
+            sink["checkpoints"].append(point)
+    if "rejected" in reply:
+        raise ValueError(reply["rejected"])
+    return _like(reply["state"], state), reply["log"]
 
 
 def _critical(location, severity, packet, max_hp, no_brain):

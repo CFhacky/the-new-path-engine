@@ -318,13 +318,20 @@ WINDOWS = {
 }
 
 
-def line(trace, entry):
-    """The short line for one event, or None for bookkeeping events."""
+def line(trace, entry, bound=None):
+    """The short line for one event, or None for bookkeeping events.
+
+    ``bound`` is the (attacker id, target id) of the turn's last targeting
+    record. It names the two sides of a strike between creatures from the same
+    sheet, whose strike records carry only the sheet name."""
     e = entry.get("event")
     if e is None:
         return None
     if "attacker" in e:
-        who = f"{e['attacker']} → {e['target']}: {e.get('label') or 'attack'}"
+        attacker, target = e["attacker"], e["target"]
+        if attacker == target and bound:
+            attacker, target = bound
+        who = f"{attacker} → {target}: {e.get('label') or 'attack'}"
         roll = f"{e['d20_raw']}{e['to_hit_mod']:+d}={e['d20_total']} vs AC {e['target_ac']}"
         if not e.get("hit_chassis"):
             return f"{who} — {roll}: miss"
@@ -336,7 +343,7 @@ def line(trace, entry):
                         f"{e['defense_target']}: {'defended' if e.get('defended') else 'failed'}")
         if not e.get("defended"):
             bonus = (e.get("fury") or {}).get("bonus_damage", 0)
-            bits.append(f"{e['damage_dealt'] + bonus} damage ({e['target']} {e['target_hp_after']} HP)")
+            bits.append(f"{e['damage_dealt'] + bonus} damage ({target} {e['target_hp_after']} HP)")
         return f"{who} — " + "; ".join(bits)
     if "ability" in e:
         cost = ", ".join(f"{k} {v}" for k, v in (e.get("cost") or {}).items())
@@ -406,7 +413,7 @@ def actions(trace, attempt):
     their dice and state changes to the next action, so no die and no change
     is dropped from the log. An effect record joins the ability that caused it.
     """
-    out, dice, change, decision = [], [], {}, None
+    out, dice, change, decision, bound = [], [], {}, None, None
     for entry in attempt["events"]:
         e = entry.get("event")
         dice += [[entry["cursor"] + k, *f] for k, f in enumerate(entry["dice"])]
@@ -414,7 +421,9 @@ def actions(trace, attempt):
         if e is not None and "decision" in e:
             decision = e
             continue
-        text = line(trace, entry)
+        if e is not None and "target_id" in e:
+            bound = (name(trace, e.get("actor")), e["target_id"])
+        text = line(trace, entry, bound)
         if text is None and not entry.get("end"):
             continue
         last = out[-1] if out else None
@@ -649,7 +658,42 @@ def passing_sample():
     return record(control_state(PASSING), planner, setup=dict(PASSING))
 
 
-BUILDERS = {"pit": pit_state, "controls-interrupt": control_state}
+DUEL = dict(fixture="controls-duel", seed=0, trace_choices=True)
+
+
+def duel_state(setup, directory=None):
+    """Two hobgoblin warriors 5 ft apart: the kernel-owned control turn."""
+    import characters
+
+    controls = Path(directory) if directory else ROOT / "examples" / "characters" / "controls"
+    hob = characters.compile_files([controls / "hobgoblin-warrior.json"])
+    state = r.start(
+        [hob, deepcopy(hob)],
+        [dict(id="H1", team="a", position=[0, 0, 0]), dict(id="H2", team="b", position=[5, 0, 0])],
+        setup["seed"], scoped=True,
+    )
+    if setup.get("trace_choices"):
+        state["trace_choices"] = True
+    return state
+
+
+def duel_planner(state, history):
+    """Refused declarations first, then each side's scripted default."""
+    done = sum(1 for e in history if e["kind"] == "turn")
+    actor = state["actors"][state["order"][state["index"] % len(state["order"])]]["id"]
+    if done == 0:
+        # A weapon the sheet does not have, then a feat it does not qualify for.
+        return [dict(main="Javelin"), dict(power_attack=1), {}]
+    if done == 1:
+        return [dict(target=actor), {}]  # itself is not an opponent
+    return [{}]
+
+
+def duel_sample(step=r.step):
+    return record(duel_state(DUEL), duel_planner, setup=dict(DUEL), step=step)
+
+
+BUILDERS = {"pit": pit_state, "controls-interrupt": control_state, "controls-duel": duel_state}
 SAMPLES = {
     "pit-5001": ("Arik and Rilvyr, measured pit, seed 5001",
                  lambda: sample(extra=SAMPLE_REJECTIONS)),
@@ -657,6 +701,8 @@ SAMPLES = {
                     interrupt_sample),
     "passing-0": ("Readied attack against movement that passes within reach (control fixtures, seed 0)",
                   passing_sample),
+    "duel-0": ("Hobgoblin duel: refused declarations, Parry and injury (control fixtures, seed 0)",
+               duel_sample),
 }
 
 
