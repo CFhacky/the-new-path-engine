@@ -40,7 +40,7 @@ Ability rules can carry a validated provoking-action declaration. Rilvyr’s thr
 
 Feat exemptions are declarations rather than global inference. Arik’s pure Monk actions name Improved Unarmed Strike; Grasp names Improved Grapple. A passing qualification receipt records the exemption and prevents the opportunity. Removing that receipt from the compiled report restores the source-table trigger. Mixed Kicks and Talons remains outside this proof.
 
-An explicitly tagged ranged profile checks whether its target is threatened in melee by the shooter’s team. Without Precise Shot it applies the sourced -4 attack penalty. A passing receipt removes exactly four points and is recorded on the attack. The controlled test does not bind the tag to Eldritch Blast or Lightning Arsenal: their required weaponlike/category source has not been located in the selected repository inputs.
+An explicitly tagged ranged profile checks whether its target is threatened in melee by the shooter’s team. Without Precise Shot it applies the sourced -4 attack penalty. A passing receipt removes exactly four points and is recorded on the attack. By owner ruling (7 December 2026) Eldritch Blast carries the tag and Precise Shot removes its penalty. Lightning Arsenal carries the tag with `precise_shot: false`, so it keeps the −4.
 
 ## Controlled coverage
 

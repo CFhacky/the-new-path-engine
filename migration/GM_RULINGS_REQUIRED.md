@@ -2,29 +2,69 @@
 
 No decision here changes a sheet. Check current ratifications before escalating any surviving conflict.
 
-* Does Patient Defense modify AC only or also affect native Dodge? Keep the alternatives separate to detect double counting.
-* Does substituted Insightful damage multiply on a critical? Report both interpretations with matched starting conditions.
-* Does Storm Form persist through disarm? Track form and held equipment independently until settled.
-* Which transitions consume Ready and when do equipment bonuses change? Test interruption before and after payment.
-* What precision does each sense permit? Separate awareness from exact targeting. The published SRD 3.5 hearing table and the blindsight, blindsense, tremorsense and scent rules now run ([independent sensing](CONTROL_FIXTURES.md#independent-sensing)). Still open:
-  * **Retsu, fresh run.** A source must state what her spiritual sense determines about the Aspect: presence, direction, location or sight. Hearing applies to the Aspect only when it makes sound.
+The owner answered every open item on 7 December 2026 (sections below). Two rulings are ratified but cannot run until the owner supplies a missing value:
+
+* **Native unarmed Parry**: the dated sheet has no unarmed skill to derive it from. See [below](#native-unarmed-parry-7-december-2026).
+* **Retsu's spiritual sense, fresh runs**: the sense has no range. See [below](#retsu-spiritual-sense-fresh-runs-7-december-2026).
+
+Still open, unchanged:
+
+* What precision does each sense permit? Separate awareness from exact targeting. The published SRD 3.5 hearing table and the blindsight, blindsense, tremorsense and scent rules now run ([independent sensing](CONTROL_FIXTURES.md#independent-sensing)).
   * **Retsu, historical replay.** It keeps the recorded state: she knows another body exists and lacks its location.
-  * **Campaign-specific senses.** Any other such sense needs the same source.
-
-These questions do not block scheduler work. Label affected runs provisional.
-
-* How long should a stun inflicted during the target’s own turn last? See [the paired duration trial](STUN_DURATION.md). The critical injury turn-loss rule is independent.
-
-* For the measured Death Throes pit, the scene still needs an authoritative save type, DC, success effect, odd-point assignment and affected targets. The default batch identifies the affected bouts as pending lethal resolution. See [the binding contract](DEATH_THROES.md).
-
-* Does Punishing Stance's extra 1d6 add to Insightful Strike's replacement damage? The engine currently excludes it, and [the repertoire coverage](RILVYR_REPERTOIRE.md) pins that behaviour. The result is provisional until ratified.
-
-* Which Power Attack category applies to Arik's Sovereign Talons? Twenty-four Talon profiles are listed under "Unclassified melee profiles" in the [character inventory](CHARACTER_INVENTORY.md). The dated Multiattack ruling makes the Talons natural only for that prerequisite. Until a ruling, Talon Power Attack entries must stay zero.
-
-* Arik's Precise Shot profile and a native unarmed Parry value both lack source evidence on the dated sheet. Supply the category and value, or confirm that they are absent.
+  * **Campaign-specific senses.** Any other such sense needs a source stating what it determines.
 
 * What fused d20 values does a standalone GURPS 4e sheet take in an encounter? Rilvyr's native GURPS sheet compiles, but it is refused for play until a reviewed overlay supplies fused HP, max HP, AC, DR, initiative, BAB, saves and an executable main action, and maps or excludes Rapid Strike (`repeat`). Its attributes give only candidate d20 ranges. The [translation test](../tests/test_native_translation.py) runs the path with labelled test-only values. Those values are not a conversion.
 
-## Hybrid Dodge for converted 3.5 creatures (7 December 2026)
+These questions do not block scheduler work. Label affected runs provisional.
 
-Converted 3.5 sheets, including the control hobgoblin and evoker, declare a GURPS Parry (`defense`) but no Dodge. The resolver treats a missing `dodge` as 0, so these creatures automatically fail active defense against ranged attacks and rays (combat log sample `interrupt-7`, Ray of Frost: "Dodge 8 vs target 0"). Owner direction, 7 December 2026: import the source sheet, mark a missing hybrid Dodge unresolved, and require a sourced value, the existing native derivation with sufficient inputs, or a labelled fixture override where Dodge is needed. No general 3.5-to-GURPS Dodge conversion is approved. This is implemented; see [CONTROL_FIXTURES.md](CONTROL_FIXTURES.md#hybrid-dodge-basis). Still open: Dodge values for any converted creature that needs one in a historical scenario. Those scenarios stay unresolved until a value is supplied.
+## Ratified 7 December 2026
+
+The owner's words are quoted. No book text is involved, and no SHA-256 receipt changes.
+
+### Death Throes scene terms (7 December 2026)
+
+Owner ruling: "1 as suggested". Arik's Death Throes resolves as a Reflex save by every creature in the 30-foot burst that passes the presence, plane, distance and path checks, allies included and Arik excluded, against DC 10 + half Arik's Hit Dice + his Con modifier. A success halves the damage (Evasion and Improved Evasion apply), and the odd point goes to fire. On the measured card that is HD 20 (monk 11, rogue 7, warlock 2) and Con 16: DC 23. The bound card's Con 22 gives DC 26.
+
+This is the pit's default binding (`pit.ratified_death_throes`). The roster accepts `targets: "burst"`, and the kernel resolves the trigger. `--omit-death-throes` restores the old omission for comparison; `--death-throes PRIVATE_JSON` still overrides. See [DEATH_THROES.md](DEATH_THROES.md).
+
+Measured pit, adaptive revision 2, seeds 5000–5249, all 7 December rulings applied: Arik 221, Rilvyr 29, no pending bouts; Death Throes fires in 49. With `--omit-death-throes`: Arik 201, 49 pending. Before the rulings: Arik 164, 86 pending.
+
+### Precise Shot (7 December 2026)
+
+Owner ruling: "3 yes, Lightning Arsenal no". Arik has Precise Shot. It binds to Eldritch Blast, a ranged touch attack profile (`shoot_into_melee`), and removes exactly the −4 for firing into melee; the event cites the feat receipt. Lightning Arsenal takes the −4 and Precise Shot does not remove it (`precise_shot: false`). Both engines resolve it.
+
+### Native unarmed Parry (7 December 2026)
+
+Owner ruling: "derive it from his unarmed skill", by the standard GURPS formula skill/2 + 3, rounded down. **Ratified but not implemented.** The dated sheet fixture (`examples/characters/arik.json`) holds only Tumble 14, Balance 14 and `parry_skill` 21. Karate 22 appears only as an unreceipted value in `examples/characters/surface.py`. It would give 14, the monk form's current Parry. Supply Arik's unarmed skill name and level from the dated sheet, with its receipt, to implement it. Also say whether the ruling covers Rilvyr, whose empty-hand Parry is the only one actually unset (it would need a sourced Judo level), and whether Combat Reflexes adds +1.
+
+### Patient Defense (7 December 2026)
+
+Owner ruling: "7 AC". The +4 goes to d20 AC only, the current default. `--native-patient` stays as a comparison and is never the default; the two never both apply.
+
+### Insightful Strike (7 December 2026)
+
+Owner rulings: Punishing Stance's +1d6 "exclude", and substituted damage on a critical "no". Punishing adds nothing to Insightful Strike's replacement damage. A confirmed critical on substituted damage still skips the defense and uses the injury table, but the packet applies once (`confirmed crit x1`). The kernel no longer refuses Punishing. `--single-check` now changes no outcome. See [RILVYR_REPERTOIRE.md](RILVYR_REPERTOIRE.md).
+
+### Storm Form through disarm (7 December 2026)
+
+Owner ruling: "yes". The body form persists while Tempest drops: the pit maps `storm` disarmed to `storm talons`, blade routines stop, and retrieval returns to `storm`. Not yet settled: the surface fixture still drops Storm Form to monk on a disarm, whether Assertion, storm Balor and storm Wave come from the body or the blade, and whether Storm Form has a duration.
+
+### Ready (7 December 2026)
+
+Owner ruling: "consumed". A readied action is consumed when it fires, even if the action is then interrupted; a trigger that cannot fire does not consume it. Equipment bonuses change at the moment an item changes hands. Both engines already behave this way.
+
+### Off-turn stun duration (7 December 2026)
+
+Owner ruling: "lasts through the targets next turn". A stun applied during the target's own turn now lasts through the target's following turn. `next_target_end` is the default in the reference and on the kernel; `current` remains an opt-in comparison. It extends both the skip and the AC −2 of Stunning Fist, the only stun source today. The critical injury turn-loss rule is independent. See [the paired duration trial](STUN_DURATION.md).
+
+### Retsu spiritual sense, fresh runs (7 December 2026)
+
+Owner ruling: "presence plus direction". She knows something is there and its direction, but not its exact location, and cannot target it precisely. The historical replay is unchanged. **Ratified but not implemented**: a sense needs a numeric range, and no source gives one. Supply the range, whether walls block it, and confirm that "cannot target it precisely" means no targeted attack at all. A fresh run also needs a Retsu sheet or scene; the repository has only the journal playback.
+
+### Talon Power Attack category (7 December 2026)
+
+Owner ruling: "talons are magical and certainly not natural". Every Talon swing takes one-handed Power Attack (1:1). The shared claw profile carries `power_category: "one_hand"`, so all 23 Talon locations inherit it. The trip touch attack is not a Talon swing and stays unclassified. This supersedes the dated Multiattack ruling that treated the Talons as natural for that prerequisite. Multiattack is not in any code; say whether Arik keeps it, and from what source.
+
+### Hybrid Dodge for converted 3.5 creatures (7 December 2026)
+
+Converted 3.5 sheets, including the control hobgoblin and evoker, declare a GURPS Parry (`defense`) but no Dodge. The resolver treats a missing `dodge` as 0, so these creatures automatically fail active defense against ranged attacks and rays (combat log sample `interrupt-7`, Ray of Frost: "Dodge 8 vs target 0"). Owner direction, 7 December 2026: import the source sheet, mark a missing hybrid Dodge unresolved, and require a sourced value, the existing native derivation with sufficient inputs, or a labelled fixture override where Dodge is needed. No general 3.5-to-GURPS Dodge conversion is approved. The owner confirmed this approach ("ok"). This is implemented; see [CONTROL_FIXTURES.md](CONTROL_FIXTURES.md#hybrid-dodge-basis). Still open: Dodge values for any converted creature that needs one in a historical scenario. Those scenarios stay unresolved until a value is supplied.

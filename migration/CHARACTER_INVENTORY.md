@@ -28,7 +28,7 @@ Sheet Tumble +14.
 | Combat Reflexes | pass | 41e605b5a08b | Movement opportunity budget and flat-footed use are live. Other triggers remain open. |
 | Blind-Fight | pass | 924525842ee7 | Melee concealment reroll only. Other benefits need review. |
 | Point Blank Shot | pass | b6cb40010183 | Tagged close-range profiles only. |
-| Precise Shot | pass | e15f69ccd09a | Declared ranged profiles remove the firing-into-melee penalty. Arik profile binding awaits category evidence. |
+| Precise Shot | pass | e15f69ccd09a | Declared ranged profiles remove the firing-into-melee penalty. Bound to Eldritch Blast, not Lightning Arsenal (owner ruling, 7 December 2026). |
 | Two-Weapon Fighting | pass | 0ca69e16987b | Fixed paired profiles. Verify derivation and alternate configurations. |
 | Improved Two-Weapon Fighting | pass | 8eee475b5732 | Verify iterative off-hand slots by profile. |
 | Greater Two-Weapon Fighting | pass | e4aae84214e2 | Verify iterative off-hand slots by profile. |
@@ -188,7 +188,7 @@ Sheet Tumble +14.
 
 December pit dossier, proposed reconstruction
 
-The separate opt-in weapon-disarm fixture includes the primary and reserve forms, deliberate lethal and restrained unarmed strikes, and the restrained movement opportunity. Empty-hand Dodge is 12. A native unarmed Parry rating remains unsourced. See [pit tests](../tests/test_pit.py).
+The separate opt-in weapon-disarm fixture includes the primary and reserve forms, deliberate lethal and restrained unarmed strikes, and the restrained movement opportunity. Empty-hand Dodge is 12. A native unarmed Parry rating remains unsourced: the 7 December 2026 ruling derives it from an unarmed skill the sheet does not give. See [pit tests](../tests/test_pit.py).
 
 Proposed purchased ranks. These do not grant any feat.
 
