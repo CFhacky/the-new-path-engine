@@ -1186,6 +1186,28 @@ class Integration(unittest.TestCase):
         self.assertEqual([(e["opponent"], e["dc"], e["origin"]) for e in checks],
                          [("Rilvyr", 15, [0, 0, 0]), ("Second", 17, [10, 0, 0])])
 
+    def test_dated_tumble_flows_from_compilation_to_live_roll(self):
+        actors = pit.actors(self.cards, 5)
+        self.assertEqual(self.cards[0]["card"]["skills"]["Balance"], 14)
+        self.assertEqual(r.sheet_tumble(self.cards[1]["card"]), 19)
+        state = r.start(self.cards, actors, 54, True)
+        state["order"] = [1, 0]
+        _, log = r.step(state, dict(move=[10, 5, 0], tumble=True))
+        check = next(e for e in log["events"] if "tumble" in e)
+        self.assertEqual((check["bonus_source"], check["bonus"]), ("sheet", 19))
+        self.assertIsNone(r.sheet_tumble(dict(system="gurps4", skills={"Tumble": 14})))
+        self.assertIsNone(r.sheet_tumble(dict(system="35", native_skills={"Acrobatics": 13})))
+        for override in (None, 0):
+            if override is not None:
+                actors[0]["tumble"] = override
+            state = r.start(self.cards, actors, 54, True)
+            state["order"] = [0, 1]
+            _, log = r.step(state, dict(move=[20, 0, 0], tumble=True))
+            event = next(e for e in log["events"] if "tumble" in e)
+            self.assertEqual(event["sheet_bonus"], 14)
+            self.assertEqual(event["bonus_source"], "sheet" if override is None else "scene")
+            self.assertEqual(event["tumble"], event["face"] + (14 if override is None else override))
+
     def test_unthreatened_tumble_has_no_check(self):
         actors = pit.actors(self.cards, 40)
         actors[0]["tumble"] = 0

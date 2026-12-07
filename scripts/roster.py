@@ -49,6 +49,16 @@ def point(p):
     return p
 
 
+def sheet_tumble(card):
+    """Only explicit d20 totals qualify. Native Acrobatics is a separate scale."""
+    if card.get("system") not in ("35", "hybrid"):
+        return None
+    total = card.get("skills", {}).get("Tumble")
+    if total is not None:
+        a.integer(total)
+    return total
+
+
 def start(reports, actors, seed=0, scoped=False, zones=None):
     zones = deepcopy(zones or [])
     terrain.validate(zones)
@@ -715,7 +725,7 @@ class Turn(a.Turn):
                     "impaired movement mode",
                 )
             if tumble:
-                require("tumble" in x, "missing Tumble skill")
+                require("tumble" in x or sheet_tumble(self.c[i]) is not None, "missing Tumble skill")
             route = plan.get("path", [plan.get("move")])
             require(isinstance(route, list) and route, "empty route")
             origin = x["position"]
@@ -879,10 +889,15 @@ class Turn(a.Turn):
             if tumble is not None:
                 dc = 15 + 2 * (len(provoked) - 1)
                 face = self.die(20)
-                total = face + self.people[mover]["tumble"]
+                actor = self.people[mover]
+                sheet_bonus = sheet_tumble(self.c[mover])
+                bonus = actor.get("tumble", sheet_bonus)
+                total = face + bonus
                 self.events.append(dict(
                     actor=mover, opponent=self.ids[attacker], origin=list(origin),
                     face=face, tumble=total, dc=dc, success=total >= dc,
+                    bonus=bonus, sheet_bonus=sheet_bonus,
+                    bonus_source="scene" if "tumble" in actor else "sheet",
                     source=a.skill_check.TUMBLE_DCS["source"],
                 ))
                 if total >= dc:

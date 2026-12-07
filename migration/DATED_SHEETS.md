@@ -42,3 +42,17 @@ Alternate equipment, additional conditional grants and proposed package prices r
 ## Feat acquisition
 
 Recompile older exports to include selection evidence. The pit fixture records the proficiency choices separately so a prerequisite for one choice cannot qualify another. The checks add no second bonus to existing totals. Rilvyr’s proposed Fighter-first history checks all seven slots against the assumed starting attributes and proficiencies and only previously acquired selections. This demonstrates a possible progression under those assumptions. It grants no campaign approval.
+
+## Level-20 movement skills
+
+On 7 December 2026 the [character page](https://app.notion.com/p/2fbe821484b081a79c20db298627cd04) contained two learned-skills tables. The Training and advancement table following the level-20 ledger gives Tumble +14 and Balance +14. The older Core Statistics section gives +13 for each. The level-20 fixture uses the former totals directly, with no further Dexterity addition. GURPS Acrobatics 13 is a separate value.
+
+The spatial resolver reads explicit Tumble totals from 3.5 and hybrid sheets. A scene override, including zero, takes precedence for that scene. Events preserve the sheet value, applied bonus, source and die. Balance is recorded only. The proposed Rilvyr calculation follows below. No automatic tactical preference or campaign change follows.
+
+## Proposed Rilvyr movement totals
+
+The private December pit dossier Rilvyr.md (SHA-256 0cc85a4ad9d034eaef185f35c7df4353a728c1ad3c5158d469cb8b2e8e3e0cdf) supplies proposed ranks and equipment. These are regression inputs only.
+
+For the equipped fixture, Tumble and Balance each have 10 ranks and Dexterity 24 contributes +7. The 15 Jump ranks give Tumble +2. The 10 Tumble ranks give Balance +2. The mithral shirt reduces the ordinary chain shirt check penalty to zero. Both totals are therefore +19. This assumes the stated loadout and unrestricted movement. Recalculate after gear or load changes. The maximum Dexterity allowance for AC does not cap either skill. Native Acrobatics remains separate.
+
+Rules used include [Jump](https://www.d20srd.org/srd/skills/jump.htm), [Tumble](https://www.d20srd.org/srd/skills/tumble.htm), [armor](https://www.d20srd.org/srd/equipment/armor.htm) and [mithral](https://www.d20srd.org/srd/specialMaterials.htm).

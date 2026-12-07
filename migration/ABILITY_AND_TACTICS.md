@@ -87,4 +87,4 @@ The [3.5 Tumble rule](https://www.d20srd.org/srd/skills/tumble.htm) and the repo
 
 Use `tumble_order` with actor IDs to choose between simultaneous threats. Listed IDs take priority within a tie. Remaining ties follow encounter iteration order. Each event records opponent, departure, die, total, DC and result. Earlier single-check tapes may diverge.
 
-The three-actor regression uses synthetic skill totals. Seed 8 avoids Second and gives Rilvyr the sole opportunity. Seed 54 checks repeated exposure and later entry. Neither character gains a skill total. Supply waypoints at threatened departures. Continuous segment detection, occupied-space passage and surface modifiers remain open.
+The three-actor regression uses synthetic skill totals. Seed 8 avoids Second and gives Rilvyr the sole opportunity. Seed 54 checks repeated exposure and later entry. The synthetic examples are independent of the dated Arik +14 binding. Supply waypoints at threatened departures. Continuous segment detection, occupied-space passage and surface modifiers remain open.
