@@ -1,0 +1,28 @@
+# Phase 4 source reconciliation
+
+## Arik, surface level 20
+
+The [character record](https://app.notion.com/p/2fbe821484b081a79c20db298627cd04) as of December 6, 2026 and its [mastery ruling](https://app.notion.com/p/42ee821484b081bab0b3d0dddeb16aff) govern this fixture. The selected sheet has Monk 11, Rogue 7 and Warlock 2. Its +20 BAB is exceptional. That ruling does not increase Monk level. Earlier campaign dates require their own sheets.
+
+| Field | Selected value | Scope |
+|---|---:|---|
+| HP | 232 | The 312 carrier is a separate conditional profile |
+| AC and touch | 33 and 32 | Ordinary surface state |
+| Initiative and grapple | +11 and +28 | Before situational modifiers |
+| Fortitude, Reflex, Will | +14, +19, +15 | Additional context modifiers must be tagged |
+| CP | 921 | Three unspent. The complete construction remains unitemized |
+| Unarmed Parry | 14 | Before conditions and repeat penalties |
+
+The sheet grants Power Attack by individual swing. In a pit plan, use an array such as `"power_attack":[5,0,3,1]`. The engine consumes one entry per attempted melee swing, including reactions until the next own turn. Missing entries mean zero. A scalar repeats the same choice. The cap is five. A Cleave continuation inherits the original exchange. Two-handed Tempest and Storm sword profiles receive twice the expenditure as damage. Leave Talon entries at zero pending a distinct ruling. The source grants natural status for Multiattack specifically.
+
+To use Narrow Measure in both hands, declare `{"form":"Narrow both","main":"Narrow both routine"}`. Its base damage bonus rises from seven to nine. Parry changes from 13U to 14. Both grips refer to the same item. Losing it blocks either grip until recovery. Switching grip at an own-action boundary without spending the main action is a simulation assumption. Sheathing, drawing and changing equipment mid-interruption need separate timing checks.
+
+Slow Fall reduces effective height by up to 50 feet when an enabled actor loses flight in a scenario zone tagged `wall_contact`. Use that tag only when the scenario establishes a usable adjacent surface throughout the descent. The map does not infer contact from nearby scenery.
+
+## Rilvyr, proposed reconstruction
+
+The [native ledger](../examples/characters/rilvyr-native.json) reproduces the December pit dossier. Its 765 native points plus 75 purchases total 840. Combat Reflexes is charged once. Removing the proposed Skill Focus would give 830 and reduce Concentration by three. Charging both Reflexes purchases separately would give 850. The compiler verifies the arithmetic. It cannot establish campaign approval of package prices.
+
+DX 17 and HT 15 give Basic Speed 8. With Combat Reflexes, unencumbered Dodge is 12. Broadsword 23, Combat Reflexes and Enhanced Parry give Parry 16. With the proposed repeat penalty of two, the third comparison ties Dodge at 12. The controller favors Dodge on ties. Native HP 20 is separate from hybrid HP 228.
+
+Outstanding checks include Rilvyr’s conditional Battle Clarity, Battle Cunning, Dodge reassignment, alternate equipment and all unpriced or conditional character grants. Keep those separate from the verified arithmetic.

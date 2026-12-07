@@ -2,6 +2,12 @@
 
 Follow [phase status](STATUS.md) and [original acceptance criteria](ROADMAP.md) first. Earlier next-step notes below are historical. Update phase status on every pass.
 
+## Phase 4 dated corrections
+
+Read DATED_SHEETS.md first. The dated Arik override supersedes the initial generic Power Attack treatment. Recompile pit sheets. Rilvyr now includes a checked proposed 840 CP ledger. The preparation audit reloaded 420 sheets and exercised all 210 configurations. The form matrix covers 116 cases. Local suite passed 203 with one private corpus skip. Thirty paired fights matched. Phase 4 remains open.
+
+Next verify conditional class bonuses, equipment timing and remaining feat grants. Keep the 921 Arik total separate from its incomplete itemization. Do not extend the Talon Multiattack ruling to other feats without evidence.
+
 ## Phase 4 preparation and trigger checks
 
 Run migration/preparation_audit.py to regenerate PREPARATION_COVERAGE.md. Automatic execution reached 21 of 63 Arik rules and 11 of 21 Rilvyr rules across 210 configurations. These counts include passive rules in the denominator. See FEAT_DECLARATIONS.md for the separate controlled matrix, Cleave tests and limitations. Local suite passed 199 with one private corpus skip.

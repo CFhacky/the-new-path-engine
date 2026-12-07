@@ -466,7 +466,13 @@ class Turn(a.Turn):
             terrain.clear(self.zones, origin, ground, {"solid", "barrier"}),
             "flight lost above an obstruction; resolve landing surface",
         )
-        dice = min(20, int(origin[2] // 10))
+        slow = (
+            self.c[i].get("slow_fall_ft", 0)
+            if "wall_contact" in terrain.tags(self.zones, origin) and not self.disabled(i)
+            else 0
+        )
+        effective = max(0, origin[2] - slow)
+        dice = min(20, int(effective // 10))
         policy = self.s.get("fall_policy")
         require(
             not dice or policy in ("physical_d6", "safe"),
@@ -477,6 +483,8 @@ class Turn(a.Turn):
             dict(
                 actor=i,
                 fall=origin[2],
+                slow_fall=min(origin[2], slow),
+                effective_drop=effective,
                 landing=ground,
                 policy=policy,
                 dice=dice if policy == "physical_d6" else 0,

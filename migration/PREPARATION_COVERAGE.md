@@ -1,10 +1,10 @@
 # Phase 4 preparation coverage
 
-210 configurations. Each uses one distinct seed starting at 91000, five feet apart, adaptive revision 2. Each mode combines two starting stances with all 35 four-maneuver preparations. Counts are configurations with at least one observation. Variants count distinct compiled rule bodies. These trials check reachability. They cannot certify effect correctness or estimate win rates for individual preparations. Initial passives are installed separately. Manual choices need controlled tests.
+210 configurations and 420 compiled sheet reloads. Each uses one distinct seed starting at 91000, five feet apart, adaptive revision 2. Each mode combines two starting stances with all 35 four-maneuver preparations. Counts are configurations with at least one observation. Variants count distinct compiled rule bodies. These trials check reachability. They cannot certify effect correctness or estimate win rates for individual preparations. Initial passives are installed separately. Manual choices need controlled tests.
 
 ## Arik
 
-21 of 63 named rules executed. 21 had both execution and rejection evidence.
+21 of 67 named rules executed. 21 had both execution and rejection evidence.
 
 | Rule | Window | Variants | Present | Legal | Rejected | Used |
 |---|---|---:|---:|---:|---:|---:|
@@ -26,6 +26,10 @@
 | Kicks and Talons | main | 2 | 210 | 0 | 210 | 0 |
 | Legendary Resistance | save | 1 | 210 | 0 | 0 | 0 |
 | Lightning Arsenal at 30 ft | main | 2 | 210 | 140 | 72 | 0 |
+| Narrow both Sovereign | opponent_end | 1 | 210 | 0 | 181 | 0 |
+| Narrow both response | hurt | 1 | 210 | 0 | 75 | 0 |
+| Narrow both routine | main | 1 | 210 | 0 | 210 | 0 |
+| Narrow both single | main | 1 | 210 | 0 | 210 | 0 |
 | Pact Command halt | main | 1 | 210 | 2 | 210 | 0 |
 | Paired Narrow | main | 2 | 210 | 0 | 210 | 0 |
 | Pale Rebuke | targeted | 1 | 210 | 0 | 0 | 0 |

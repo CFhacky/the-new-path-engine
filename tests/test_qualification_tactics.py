@@ -737,3 +737,65 @@ class Integration(unittest.TestCase):
         self.assertEqual(t.u[0]["left"]["burst"], 0)
         with self.assertRaises(ValueError):
             t.fire(0, "main", label)
+
+    def test_dated_power_dial(self):
+        state = r.start(self.cards, pit.actors(self.cards, 5), 1, True)
+        state["order"] = [0, 1]
+        with self.assertRaises(ValueError):
+            r.step(state, dict(main="narrow routine", power_attack=6))
+        state["units"][0]["form"] = "tempest"
+        state["units"][1]["native"]["hp"] = 10000
+        plan = dict(main="tempest routine", swift="pass", power_attack=[5, 0, 3, 1])
+        _, log = r.step(state, plan)
+        attacks = [e for e in log["events"] if e.get("attacker") == "Arik"]
+        self.assertEqual(
+            [e.get("power_attack", {}).get("damage_bonus", 0) for e in attacks[:4]], [10, 0, 6, 2]
+        )
+        self.assertEqual(plan["power_attack"], [5, 0, 3, 1])
+        self.assertEqual(
+            next(
+                e["power_attack_declaration"]
+                for e in log["events"]
+                if "power_attack_declaration" in e
+            ),
+            plan["power_attack"],
+        )
+
+    def test_slow_fall_needs_contact(self):
+        t = self.airborne(60)
+        t.s["zones"] = [dict(min=[-1, -1, 0], max=[1, 1, 60], tags=["wall_contact"])]
+        t.s["fall_policy"] = "physical_d6"
+        with pit.a.f.using_dice(t.die):
+            t.expire(0, "end")
+        event = next(e for e in t.events if "fall" in e)
+        self.assertEqual((event["slow_fall"], event["dice"]), (50, 1))
+
+    def test_proposed_cp_ledger(self):
+        report = self.cards[1]
+        ledger = report["derived"]["cp_ledger"]
+        self.assertEqual(ledger["total"], 840)
+        self.assertEqual(ledger["categories"]["Skills"], 256)
+        sources = copy.deepcopy(report["sources"])
+        native = next(x for x in sources if "cp_ledger" in x)
+        native["cp_ledger"]["Purchases"]["duplicate"] = 10
+        bad = pit.sheets.compile_sheet(sources)
+        self.assertTrue(any("850" in e for e in bad["errors"]))
+
+    def test_narrow_grips_share_item(self):
+        state = r.start(self.cards, pit.actors(self.cards, 5), 9, True)
+        state["order"] = [0, 1]
+
+        def attack(form, label):
+            result, log = r.step(state, dict(form=form, main=label, swift="pass", power_attack=[2]))
+            return result, next(e for e in log["events"] if e.get("attacker") == "Arik")
+
+        _, one = attack("narrow", "narrow routine")
+        result, two = attack("Narrow both", "Narrow both routine")
+        self.assertEqual(one["to_hit_mod"], two["to_hit_mod"])
+        self.assertEqual(two["raw_damage_before_dr"], one["raw_damage_before_dr"] + 4)
+        t = r.Turn(result)
+        self.assertEqual(t.form(0)["defense"], 14)
+        self.assertFalse(t.form(0)["unbalanced"])
+        t.lost(0, "disarmed")
+        with self.assertRaisesRegex(ValueError, "retrieve item"):
+            t.change(0, "narrow", "fixture")

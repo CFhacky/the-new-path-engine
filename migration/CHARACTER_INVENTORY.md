@@ -8,7 +8,7 @@ Decision counts use seeds 5000–5024 with adaptive revision 2. Legal and reject
 
 Notion 2fbe821484b081a79c20db298627cd04 and mastery ruling 42ee821484b081bab0b3d0dddeb16aff
 
-59 compiled rules. BAB 20, HP 232, AC 33, Dodge 10, base defense 13. Form and encounter modifiers can change these values.
+63 compiled rules. BAB 20, HP 232, AC 33, Dodge 10, base defense 13. Form and encounter modifiers can change these values.
 
 - Open — Untranslated spells, artifact triggers, summons, wider grapple options, social reactions and persistent costs
 
@@ -56,8 +56,9 @@ Notion 2fbe821484b081a79c20db298627cd04 and mastery ruling 42ee821484b081bab0b3d
 
 | Form | Defense override | Loss transitions | Selectable forms |
 |---|---|---|---|
+| Narrow both | 14 | {'disarmed': 'monk', 'impaired': 'monk'} | talons, tempest, storm, narrow |
 | monk | 14 | {} | talons, tempest, storm |
-| narrow | 13 | {'disarmed': 'monk', 'impaired': 'monk'} | talons, tempest, storm |
+| narrow | 13 | {'disarmed': 'monk', 'impaired': 'monk'} | talons, tempest, storm, Narrow both |
 | storm | 14 | {'impaired': 'monk', 'disarmed': 'storm talons'} | tempest |
 | storm talons | 14 | {'impaired': 'monk'} | talons |
 | talons | 14 | {'impaired': 'monk'} |  |
@@ -83,6 +84,10 @@ Notion 2fbe821484b081a79c20db298627cd04 and mastery ruling 42ee821484b081bab0b3d
 | Kicks and Talons | main | True | sovereign, stun_daily, stun_round | unarmed, unclassified, unclassified | 0 | 193 | 0 |
 | Legendary Resistance | save | False | resistance |  | 0 | 0 | 0 |
 | Lightning Arsenal at 30 ft | main | True |  |  | 0 | 193 | 0 |
+| Narrow both Sovereign | opponent_end | False | sovereign | two_hand | 0 | 208 | 0 |
+| Narrow both response | hurt | False | return | two_hand | 0 | 201 | 0 |
+| Narrow both routine | main | False |  | two_hand | 0 | 193 | 0 |
+| Narrow both single | main | False |  | two_hand | 0 | 193 | 0 |
 | Pact Command halt | main | True | pact |  | 0 | 193 | 0 |
 | Paired Narrow | main | True | stun_daily, stun_round | one_hand, unclassified | 0 | 193 | 0 |
 | Pale Rebuke | targeted | False |  |  | 0 | 0 | 0 |
@@ -104,12 +109,12 @@ Notion 2fbe821484b081a79c20db298627cd04 and mastery ruling 42ee821484b081bab0b3d
 | narrow response | hurt | False | return | one_hand | 100 | 101 | 50 |
 | narrow routine | main | False |  | one_hand | 94 | 99 | 94 |
 | narrow single | main | False |  | one_hand | 94 | 99 | 0 |
-| storm Balor | main | False | balor, sovereign, stun_daily, stun_round | unclassified, unclassified | 0 | 193 | 0 |
+| storm Balor | main | False | balor, sovereign, stun_daily, stun_round | two_hand, unclassified | 0 | 193 | 0 |
 | storm Perfect Parry | before | False | stun_daily, stun_round | unclassified | 0 | 306 | 0 |
-| storm Sovereign | opponent_end | False | sovereign | unclassified | 0 | 208 | 0 |
-| storm response | hurt | False | return | unclassified | 0 | 201 | 0 |
-| storm routine | main | False | sovereign, stun_daily, stun_round | unclassified, unclassified, unclassified, unclassified | 0 | 193 | 0 |
-| storm single | main | False |  | unclassified | 0 | 193 | 0 |
+| storm Sovereign | opponent_end | False | sovereign | two_hand | 0 | 208 | 0 |
+| storm response | hurt | False | return | two_hand | 0 | 201 | 0 |
+| storm routine | main | False | sovereign, stun_daily, stun_round | two_hand, unclassified, two_hand, unclassified | 0 | 193 | 0 |
+| storm single | main | False |  | two_hand | 0 | 193 | 0 |
 | storm talons Perfect Parry | before | False | stun_daily, stun_round | unclassified | 0 | 306 | 0 |
 | storm talons Sovereign | opponent_end | False | sovereign, stun_daily, stun_round | unclassified | 0 | 208 | 0 |
 | storm talons response | hurt | False | return, stun_daily, stun_round | unclassified | 0 | 201 | 0 |
@@ -120,18 +125,29 @@ Notion 2fbe821484b081a79c20db298627cd04 and mastery ruling 42ee821484b081bab0b3d
 | talons response | hurt | False | return, stun_daily, stun_round | unclassified | 58 | 143 | 29 |
 | talons routine | main | False | stun_daily, stun_round | unclassified | 99 | 94 | 94 |
 | talons single | main | False | stun_daily, stun_round | unclassified | 99 | 94 | 0 |
-| tempest Balor | main | False | balor, sovereign, stun_daily, stun_round | unclassified, unclassified | 0 | 193 | 0 |
+| tempest Balor | main | False | balor, sovereign, stun_daily, stun_round | two_hand, unclassified | 0 | 193 | 0 |
 | tempest Perfect Parry | before | False | stun_daily, stun_round | unclassified | 0 | 306 | 0 |
-| tempest Sovereign | opponent_end | False | sovereign | unclassified | 0 | 208 | 0 |
-| tempest response | hurt | False | return | unclassified | 0 | 201 | 0 |
-| tempest routine | main | False | sovereign, stun_daily, stun_round | unclassified, unclassified, unclassified, unclassified | 0 | 193 | 0 |
-| tempest single | main | False |  | unclassified | 0 | 193 | 0 |
+| tempest Sovereign | opponent_end | False | sovereign | two_hand | 0 | 208 | 0 |
+| tempest response | hurt | False | return | two_hand | 0 | 201 | 0 |
+| tempest routine | main | False | sovereign, stun_daily, stun_round | two_hand, unclassified, two_hand, unclassified | 0 | 193 | 0 |
+| tempest single | main | False |  | two_hand | 0 | 193 | 0 |
 
 ## Rilvyr
 
 December pit dossier, proposed reconstruction
 
 17 compiled rules. BAB 20, HP 228, AC 35, Dodge 12, base defense 16. Form and encounter modifiers can change these values.
+
+Proposed CP total 840. The compiler checks this against the individual entries.
+
+| Account | CP |
+|---|---|
+| Attributes | 367 |
+| Advantages | 129 |
+| Skills | 256 |
+| Ancestry | 38 |
+| Disadvantages | -25 |
+| Purchases | 75 |
 
 - Open — Partial racial utility effects, social consequences and unmodelled feat contingencies
 
