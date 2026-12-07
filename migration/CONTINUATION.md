@@ -2,7 +2,13 @@
 
 Follow [phase status](STATUS.md) and [original acceptance criteria](ROADMAP.md) first. Earlier next-step notes below are historical. Update phase status on every pass.
 
-## Current phase 2
+## Phase 2 comparison evidence and Phase 3 entry
+
+Both paired runners now capture initial state, turn inputs, emitted events, live defender and resource state, dice positions and exceptions. Private mismatch files include both histories and code fingerprints. Local comparisons matched 9,894 checkpoints over 90 pit pairs and 132 checkpoints over 230 Retsu dice. Injected transient differences and failures on both sides produced evidence. Local suite passed 183 with one private corpus skip.
+
+Tracing is opt-in. It observes event emission and turn boundaries, not individual assignments. Exceptions outside a turn retain the last recorded checkpoint. Future historical adapters must use the same checks. Next port critical expiry and defense transitions, with independent expected outcomes.
+
+## Earlier phase 2 work
 
 Phase 1 passed the Windows release build, scheduler and Ready checks and 30 paired fights in PR 31. Linux also reproduced the private 230-face rehearsal. Phase 2 now stores private temporary JSON when returned pit or rehearsal histories disagree. It contains the first differing field, both histories, replay parameters, revision, script hashes, binary hash and logged dice count before that turn. Keep private traces out of Git. The count is not an exact event cursor. Exceptions before both runs return still need capture.
 

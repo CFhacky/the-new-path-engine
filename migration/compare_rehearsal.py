@@ -4,22 +4,20 @@ import sys
 from pathlib import Path
 
 if __package__:
-    from .divergence import compare
+    from .divergence import paired
 else:
-    from divergence import compare
+    from divergence import paired
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "examples/roster"))
 import rehearsal
 
 if __name__ == "__main__":
     fixture = Path(sys.argv[1])
-    expected = rehearsal.run(fixture)
-    with rehearsal.roster.clock.native(Path(sys.argv[2]).resolve(), "replay"):
-        actual = rehearsal.run(fixture)
-    compare(
-        dict(turns=expected["turns"], endpoint=expected),
-        dict(turns=actual["turns"], endpoint=actual),
+    result, n = paired(
+        rehearsal.roster,
+        lambda: rehearsal.run(fixture),
         dict(fixture=str(fixture.resolve())),
-        sys.argv[2],
+        Path(sys.argv[2]).resolve(),
+        scope="replay",
     )
-    print("Matched", actual["dice"], "faces", actual["hp"])
+    print("Matched", result["dice"], "faces", result["hp"], n, "checkpoints")
