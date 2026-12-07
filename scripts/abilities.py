@@ -304,6 +304,7 @@ EXTRA = {
         "extra_slots",
         "deceptive",
         "check_bonus",
+        "nightmare",
         "scale",
         "fury",
         "on_hit",
@@ -505,6 +506,19 @@ def validate_effect(e, pools, depth=0):
         integer(e.get("scale", 1), 1, 10)
         require(e.get("deceptive", 0) <= 0 and e.get("deceptive", 0) % 4 == 0, "invalid exchange")
         offsets = e.get("offsets", [0])
+        if "nightmare" in e:
+            gate = e["nightmare"]
+            require(
+                not e.get("ranged")
+                and not e.get("touch")
+                and offsets == [0]
+                and isinstance(gate, dict)
+                and set(gate) == {"concentration", "multiplier"}
+                and type(gate["multiplier"]) is int
+                and gate["multiplier"] in (1, 2, 4),
+                "invalid Nightmare Blade profile",
+            )
+            integer(gate["concentration"])
         for rider in e.get("riders", []):
             require(
                 set(rider) == {"kind", "value"} and isinstance(rider["kind"], str), "invalid rider"
@@ -2241,6 +2255,49 @@ class Turn:
                 - denied
                 + ((4 if e.get("ranged") else -4) if u.get("prone") else 0)
             )
+            focus_penalty = 0
+            focus_multiplier = 1
+            focus_extra = None
+            if "nightmare" in e:
+                gate = e["nightmare"]
+                face = f.roll_d20()
+                success = face + gate["concentration"] >= ac
+                self.events.append(
+                    dict(
+                        actor=i,
+                        target=j,
+                        check="Nightmare Blade",
+                        face=face,
+                        bonus=gate["concentration"],
+                        dc=ac,
+                        success=success,
+                    )
+                )
+                if success:
+                    focus_multiplier = gate["multiplier"]
+                    if focus_multiplier == 1:
+                        focus_extra = lambda: f.roll_die(6)
+                        # A zero binding records retained Dexterity, such as Uncanny Dodge.
+                        recorded_loss = c.get("dex_denial_loss")
+                        if recorded_loss != 0 and not loses_dodge:
+                            dex = c.get("attributes", {}).get("dex", 10)
+                            loss = (
+                                max(0, (dex - 10) // 2) if recorded_loss is None else recorded_loss
+                            )
+                            ac -= (
+                                loss
+                                + dodge_bonus
+                                + sum(
+                                    m["value"]
+                                    for m in u["mods"]
+                                    if m["stat"] == "ac" and m["group"] in ("haste.ac", "pearl")
+                                )
+                            )
+                            loses_dodge = True
+                            if not cunning:
+                                cunning = self.warblade_bonus(i, "Battle Cunning")
+                else:
+                    focus_penalty = 2
             self.window = dict(
                 ac=ac, ranged=e.get("ranged", False), deflectable=e.get("deflectable", False)
             )
@@ -2372,6 +2429,7 @@ class Turn:
                 - penalty
                 - int(beyond_close)
                 - melee_penalty
+                - focus_penalty
             )
 
             bonus = e.get("_cleave_bonus", bonus)
@@ -2411,6 +2469,8 @@ class Turn:
                 rating=rating,
                 damage=damage,
                 fury=e.get("fury", True),
+                strike_multiplier=focus_multiplier,
+                extra_weapon_damage=focus_extra,
             )
             if "ray_cl" in e:
 

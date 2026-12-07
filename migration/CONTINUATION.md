@@ -2,6 +2,10 @@
 
 Follow [phase status](STATUS.md) and [original acceptance criteria](ROADMAP.md) first. Earlier next-step notes below are historical. Update phase status on every pass.
 
+## Existing Codex weapon strikes
+
+Emerald Razor and three Nightmare Blades share the existing weapon profiles, Concentration checks, preparation and strike resolution. Their four source hashes match the original Windows Codex. Next compare the older Insightful Strike damage path against the adjacent source entries, preserving explicit hybrid critical rulings.
+
 ## Direct Codex binding
 
 The compiler can bind explicit features in a sheet or party manifest against the existing Windows export and registered executable adapters. Existing custom rules retain precedence. See CHARACTERS.md for the normal intake. Next group reported missing operations by effect family and reuse known executable catalogs before writing additional adapters.

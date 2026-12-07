@@ -108,9 +108,50 @@ def stunning_fist(card, *, monk_bonus):
     return pools, declaration
 
 
-def maneuver(name, *, attack=None, concentration=None, critical=20, confirm=0, initiator_level=None):
+NIGHTMARE_STRIKES = {
+    "Sapphire Nightmare Blade": 1,
+    "Ruby Nightmare Blade": 2,
+    "Diamond Nightmare Blade": 4,
+}
+WEAPON_STRIKES = frozenset({"Emerald Razor", *NIGHTMARE_STRIKES})
+
+
+def maneuver(
+    name,
+    *,
+    attack=None,
+    concentration=None,
+    critical=20,
+    confirm=0,
+    initiator_level=None,
+    dice=None,
+    bonus=0,
+    multiplier=2,
+    power_category=None,
+):
     rec = sources()[name]["record"]
     action = rec["initiation_action"]
+    if name in WEAPON_STRIKES and action == "1 standard action":
+        effect = dict(
+            op="profile",
+            accuracy=number(attack),
+            dice=dice,
+            bonus=number(bonus),
+            critical=number(critical),
+            confirm=number(confirm),
+            multiplier=number(multiplier),
+        )
+        if not isinstance(dice, str) or not dice:
+            raise ValueError("strike requires declared weapon damage dice")
+        if power_category is not None:
+            effect["power_category"] = power_category
+        if name == "Emerald Razor":
+            effect["touch"] = True
+        else:
+            effect["nightmare"] = dict(
+                concentration=number(concentration), multiplier=NIGHTMARE_STRIKES[name]
+            )
+        return dict(time="main", prepared=True, effects=[effect])
     if name == "Iron Heart Surge" and action == "1 standard action":
         return dict(
             time="main",

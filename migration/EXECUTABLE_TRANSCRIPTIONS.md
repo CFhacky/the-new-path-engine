@@ -99,3 +99,11 @@ Burning Hands and Cone of Cold use the same area resolver. Supply the casting sa
 The Windows Codex text for Tome of Battle pp. 62 and 64 was used to implement Action Before Thought, Mind Over Body, and Diamond Defense. Compilation records the OCR digest and the index receipt separately. Action Before Thought replaces a Reflex save with Concentration. Mind Over Body does the same for Fortitude. The replacement keeps the skill check's natural-one behavior. Diamond Defense adds the supplied initiator level to one actual saving throw. The usual save face rules still apply. Declare `concentration` or `initiator_level` in the spell-style `transcription` parameters. Diamond Defense requires at least initiator level 15.
 
 All three use prepared immediate reactions before the roll. The tests use live targeted consequences and retained faces, including wrong save types and natural ones. The compiled adapters do not add these maneuvers to the selected characters. No OCR passages are bundled.
+
+### Four Diamond Mind weapon strikes from the existing Codex
+
+Emerald Razor and the Sapphire, Ruby and Diamond Nightmare Blades now bind from the original Windows export. The adapters use the sheet's declared weapon dice, attack total, damage bonus, critical profile and optional Power Attack category. The Nightmare Blades also take the declared Concentration bonus. The importer verifies the manual's book and page and a digest of the existing OCR text. No source prose is bundled.
+
+Emerald Razor uses touch AC while the hybrid damage resolver still applies armor DR. A Nightmare Blade makes one Concentration check against the target's effective AC before its attack. Failure takes −2 and uses ordinary damage. Successful Sapphire reduces AC for Dexterity denial on this strike alone unless the sheet records retained Dexterity, then adds an unmultiplied 1d6 subject to remaining armor. Ruby and Diamond apply ×2 and ×4 to the ordinary damage packet. Critical multipliers add their increments, so a confirmed ×2 critical on Diamond uses ×5. The engine's established armor ordering and injury rules remain in use.
+
+Prepared expenditure, hit and miss, natural-one Concentration checks and additive critical multipliers are tested. No existing sheet acquires a new maneuver.

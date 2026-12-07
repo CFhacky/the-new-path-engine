@@ -27,7 +27,7 @@ MANEUVERS = frozenset(
         "Quicksilver Motion",
         "Wall of Blades",
     }
-)
+) | transcribed.WEAPON_STRIKES
 SPELLS = field_spells.SUPPORTED | combat_spells.SUPPORTED
 
 
