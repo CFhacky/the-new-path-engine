@@ -168,6 +168,23 @@ def run():
             ["Pool", "Maximum", "Reset cadence", "Cadence evidence", "Audit state"],
             pool_rows,
         )
+        if c.get("lethal_triggers"):
+            print("### Automatic lethal triggers\n")
+            table(
+                ["Trigger", "Pool", "Radius", "Damage packets", "Result", "Scene authority", "Evidence"],
+                [
+                    (
+                        name,
+                        spec["pool"],
+                        str(spec["radius"]) + " ft",
+                        " + ".join(packet["value"] + " " + packet["kind"] for packet in spec["packets"]),
+                        str(spec["stabilize"]) + " HP",
+                        "save category, DC and explicit target list required",
+                        spec["source"]["name"] + " " + spec["source"]["sha256"][:12],
+                    )
+                    for name, spec in sorted(c["lethal_triggers"].items())
+                ],
+            )
         if c.get("inventory"):
             print("### Carried inventory\n")
             carried_rows = []

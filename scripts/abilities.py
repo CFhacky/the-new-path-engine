@@ -724,6 +724,52 @@ def validate_attribute_adjustments(card):
         )
 
 
+def validate_lethal_triggers(card, pools):
+    """Validate automatic zero-HP effects without supplying scene rulings."""
+    triggers = card.get("lethal_triggers", {})
+    require(isinstance(triggers, dict), "lethal triggers must be a named object")
+    for name, spec in triggers.items():
+        require(isinstance(name, str) and name.strip(), "invalid lethal trigger name")
+        require(
+            isinstance(spec, dict)
+            and set(spec) == {"pool", "radius", "packets", "stabilize", "source"},
+            "invalid lethal trigger " + str(name),
+        )
+        pool = spec["pool"]
+        require(pool in pools, "missing lethal trigger pool " + str(pool))
+        require(
+            pools[pool].get("reset") == "day" and pools[pool].get("max") == 1,
+            "lethal trigger requires a sourced once-per-day pool",
+        )
+        integer(spec["radius"], 1)
+        integer(spec["stabilize"], 1)
+        packets = spec["packets"]
+        require(isinstance(packets, list) and len(packets) == 2, "split damage needs two packets")
+        for packet in packets:
+            require(
+                isinstance(packet, dict) and set(packet) == {"kind", "value"},
+                "invalid lethal trigger packet",
+            )
+            require(isinstance(packet["kind"], str) and packet["kind"], "invalid packet type")
+            amount(packet["value"])
+        source = spec["source"]
+        require(
+            isinstance(source, dict)
+            and set(source) == {"name", "url", "sha256"}
+            and isinstance(source["name"], str)
+            and bool(source["name"].strip())
+            and isinstance(source["url"], str)
+            and source["url"].startswith("https://")
+            and isinstance(source["sha256"], str)
+            and bool(re.fullmatch(r"[0-9a-f]{64}", source["sha256"])),
+            "invalid lethal trigger source",
+        )
+        require(
+            pools[pool].get("reset_source", {}).get("sha256") == source["sha256"],
+            "lethal trigger cadence and effect sources disagree",
+        )
+
+
 def validate(report):
     c = report["card"]
     errors = report["errors"]
@@ -950,6 +996,10 @@ def validate(report):
                 )
         except (ValueError, KeyError, TypeError) as exc:
             errors.append(f"pool {k}: {exc}")
+    try:
+        validate_lethal_triggers(c, pools)
+    except (ValueError, KeyError, TypeError) as exc:
+        errors.append("lethal trigger: " + str(exc))
     for name, raw in abilities.items():
         try:
             if isinstance(raw, str):
@@ -1707,6 +1757,36 @@ class Turn:
                 event["source"] = source
             self.events.append(event)
             self.d[j].hp = 1
+        if self.d[j].hp <= 0:
+            self.lethal_trigger(j)
+
+    def lethal_trigger(self, j):
+        available = [
+            name
+            for name, spec in self.c[j].get("lethal_triggers", {}).items()
+            if self.u[j]["left"][spec["pool"]] > 0
+        ]
+        omissions = self.s.get("omitted_lethal_triggers", {}).get(self.c[j]["name"], {})
+        require(
+            isinstance(omissions, dict)
+            and all(isinstance(reason, str) and reason.strip() for reason in omissions.values()),
+            "invalid lethal trigger omission",
+        )
+        omitted = [name for name in available if name in omissions]
+        for name in omitted:
+            self.events.append(
+                dict(
+                    actor=j,
+                    lethal_trigger_omitted=name,
+                    reason=omissions[name],
+                    source=self.c[j]["lethal_triggers"][name]["source"],
+                )
+            )
+        available = [name for name in available if name not in omissions]
+        require(
+            not available,
+            "lethal trigger requires spatial scene binding: " + ", ".join(available),
+        )
 
     def warblade_bonus(self, i, feature):
         c = self.c[i]

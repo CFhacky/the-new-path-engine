@@ -18,13 +18,13 @@ An optional `reset_source` contains exactly a source name and SHA-256 receipt. T
 
 | Character | Verified | Declared, source open | Unresolved | Exact verified clocks |
 |---|---:|---:|---:|---|
-| Arik | 5 | 3 | 12 | Deflect Arrows per round; Good Fortune per day; Immortal Essence per day; Stunning Fist per day; Stunning Fist once per round |
+| Arik | 6 | 3 | 12 | Death Throes per day; Deflect Arrows per round; Good Fortune per day; Immortal Essence per day; Stunning Fist per day; Stunning Fist once per round |
 | Rilvyr | 0 | 0 | 3 | None |
 
-The Stunning Fist adapter derives both clocks from the pinned SRD feat record. The Deflect Arrows pool uses the pinned feat receipt. Good Fortune and Immortal Essence bind their daily cadences to Arik's dated level-20 sheet. Controlled runtime coverage proves that a `day` pool initialized below maximum does not refill on a turn or round boundary; Immortal Essence also proves that the first lethal packet consumes the pool and a second does not fire it again.
+The Stunning Fist adapter derives both clocks from the pinned SRD feat record. The Deflect Arrows pool uses the pinned feat receipt. Good Fortune, Immortal Essence and Death Throes bind their daily cadences to Arik's dated level-20 sheet. Controlled runtime coverage proves that a `day` pool initialized below maximum does not refill on a turn or round boundary; Immortal Essence and Death Throes each prove one automatic use and exhaustion.
 
 Rilvyr's `Drow darkness`, `Dancing Lights` and `Faerie Fire` pools remain unresolved. Existing notes call them daily, but no selected repository source currently pins the racial use cadence. Arik's `ki`, `return` and `sovereign` cadences are declared fixture inputs without reset receipts. The Arik fixture explicitly calls the renewable defensive ki token a test assumption; repository search found no cadence text for `return` or `sovereign`. The other twelve Arik pools have no compiled cadence. These are Phase 4 gaps, not implicit manual or encounter resets.
 
 ## Next executable work
 
-The three declared Arik cadences have no attachable repository receipt. Keep that blocker and proceed through the remaining item/grant reconciliation. Luck Blade possession, Good Fortune and Immortal Essence are bound; Death Throes still needs a fail-closed treatment for its unstated save DC. Do not add automatic day or rest recovery until campaign state has an explicit elapsed-time owner.
+The three declared Arik cadences have no attachable repository receipt. Keep that blocker and proceed through the remaining item/grant reconciliation. Luck Blade possession, Good Fortune, Immortal Essence and Death Throes are bound. Death Throes remains unavailable in a particular scene until the GM supplies its unstated save category and DC plus the affected target list. Do not add automatic day or rest recovery until campaign state has an explicit elapsed-time owner.

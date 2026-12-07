@@ -2,6 +2,12 @@
 
 Follow [phase status](STATUS.md) and [original acceptance criteria](ROADMAP.md) first. Earlier next-step notes below are historical. Update phase status on every pass.
 
+## Phase 4 Death Throes
+
+Death Throes is now a sourced automatic base-card trigger backed by its own daily pool. Immortal Essence retains first priority. If Arik later reaches 0 HP with that pool spent, the spatial resolver can apply the recorded 30-foot burst as 5d6 fire plus 5d6 negative energy, then stabilize him at 1 HP. Each typed packet uses the ordinary resistance, immunity, survival and hybrid-injury paths. The trigger source remains in the event record.
+
+The source does not state a saving-throw category or DC and cannot establish a universal target list. A scene must supply all three. Missing or partial authority rejects resolution; explicit targets are rechecked for presence, plane, range and burst path. One supplied save applies to both packets, including existing Reflex Evasion behavior. The controlled four-actor case proves ordering, range exclusion, one save per target, split damage, one daily use and no third survival. The non-spatial calibration and Arik–Rilvyr pit carry explicit omission reasons instead of inferred values. The adaptive-both 250-fight regression remains 164–86; Immortal Essence fired 125 times and Death Throes was transparently omitted 86 times. Phase 4 remains active. Next inspect the next source-complete current grant or quantitative dependency; do not resume optional tactics while base-card gaps remain.
+
 ## Phase 4 Immortal Essence
 
 Immortal Essence is now a sourced base-card survival pool with a verified daily cadence. The pit's carrier-only unsourced injection was removed. Live damage resolution consumes it on the first packet that would leave Arik at 0 HP or below, records the source receipt and leaves him at 1 HP; a second lethal packet does not fire it again. Existing survival timing places it before defeated/critical processing, preserving the source's priority before Death Throes.

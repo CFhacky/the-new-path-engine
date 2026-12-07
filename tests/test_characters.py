@@ -65,6 +65,11 @@ class Intake(unittest.TestCase):
             cli.check_pair([ar, ri], False)
         for seed in range(20):
             state = a.start([ar, ri], seed)
+            state["omitted_lethal_triggers"] = {
+                "Arik": {
+                    "Death Throes": "non-spatial calibration has no approved save or targets"
+                }
+            }
             for _ in range(120):
                 if state["winner"] is not None:
                     break
@@ -384,6 +389,13 @@ class Intake(unittest.TestCase):
                 },
             },
         )
+        self.assertEqual(
+            arik["card"]["lethal_triggers"]["Death Throes"]["packets"],
+            [
+                {"kind": "fire", "value": "5d6"},
+                {"kind": "negative", "value": "5d6"},
+            ],
+        )
         attacker = card(
             "Lethal source",
             abilities={
@@ -406,9 +418,8 @@ class Intake(unittest.TestCase):
             "ff299a7abdf60d039496d40424b18071dbd38a3ba1f61acee690a52dd059f608",
         )
         state["order"] = [1, 0]
-        state, log = a.step(state, {"main": "Lethal pulse"})
-        self.assertLessEqual(state["units"][1]["native"]["hp"], 0)
-        self.assertFalse(any(event.get("survival") == "essence" for event in log["events"]))
+        with self.assertRaisesRegex(ValueError, "requires spatial scene binding"):
+            a.step(state, {"main": "Lethal pulse"})
 
 
 class Runtime(unittest.TestCase):

@@ -16,6 +16,100 @@ def box(*tags):
 
 
 class Scene(unittest.TestCase):
+    def test_death_throes_uses_explicit_scene_save_dc_and_targets(self):
+        attacker = card(
+            "Lethal source",
+            saves={"fort": 0, "ref": 0, "will": 0},
+            abilities={
+                "Lethal pulse": dict(
+                    time="main",
+                    effects=[dict(op="energy", target="other", kind="force", value=500)],
+                )
+            },
+        )
+        arik = cli.compile_files([EX / "arik.json"])
+        witness = card("Witness", saves={"fort": 0, "ref": 0, "will": 0})
+        actors = [
+            dict(id="attacker", team="hostile", position=[5, 0, 0]),
+            dict(
+                id="arik",
+                team="arik",
+                position=[0, 0, 0],
+                lethal_bindings={
+                    "Death Throes": {
+                        "save": "fort",
+                        "dc": 100,
+                        "targets": ["attacker", "nearby", "far"],
+                    }
+                },
+            ),
+            dict(id="nearby", team="hostile", position=[20, 0, 0]),
+            dict(id="far", team="hostile", position=[40, 0, 0]),
+        ]
+        state = r.start([attacker, arik, witness, attacker], actors, 121, scoped=True)
+        state["order"] = [0, 1, 2, 3]
+        state, first = r.step(state, {"target": "arik", "main": "Lethal pulse"})
+        self.assertEqual(state["units"][1]["native"]["hp"], 1)
+        self.assertEqual(state["units"][1]["left"]["essence"], 0)
+        self.assertFalse(any("lethal_trigger" in event for event in first["events"]))
+
+        state["index"] = 0
+        before = [state["units"][i]["native"]["hp"] for i in (0, 2, 3)]
+        state, second = r.step(state, {"target": "arik", "main": "Lethal pulse"})
+        self.assertEqual(state["units"][1]["native"]["hp"], 1)
+        self.assertEqual(state["units"][1]["left"]["death_throes"], 0)
+        self.assertLess(state["units"][0]["native"]["hp"], before[0])
+        self.assertLess(state["units"][2]["native"]["hp"], before[1])
+        self.assertEqual(state["units"][3]["native"]["hp"], before[2])
+        trigger = next(event for event in second["events"] if event.get("lethal_trigger"))
+        self.assertEqual(trigger["affected"], ["attacker", "nearby"])
+        self.assertEqual(trigger["excluded"], ["far"])
+        self.assertEqual((trigger["save"], trigger["dc"], trigger["radius"]), ("fort", 100, 30))
+        self.assertEqual(
+            trigger["source"]["sha256"],
+            "7cd23f60030830aea98aa7f72a3ad823f428a0d023ffe63bd4a72e740eb66699",
+        )
+        self.assertEqual(
+            sum(event.get("save") == "fort" and "roll" in event for event in second["events"]),
+            2,
+        )
+
+        state["order"] = [3, 1, 0, 2]
+        state["index"] = 0
+        state, third = r.step(state, {"target": "arik", "main": "Lethal pulse"})
+        self.assertLessEqual(state["units"][1]["native"]["hp"], 0)
+        self.assertFalse(any(event.get("lethal_trigger") for event in third["events"]))
+
+    def test_death_throes_rejects_missing_or_invented_scene_authority(self):
+        arik = cli.compile_files([EX / "arik.json"])
+        actors = [
+            dict(id="arik", team="arik", position=[0, 0, 0]),
+            dict(id="other", team="other", position=[5, 0, 0]),
+        ]
+        state = r.start([arik, card("Other")], actors, 1, scoped=True)
+        state["units"][0]["left"]["essence"] = 0
+        state["units"][0]["native"]["hp"] = 1
+        state["order"] = [1, 0]
+        hostile = card(
+            "Other",
+            abilities={
+                "Lethal": dict(
+                    time="main",
+                    effects=[dict(op="energy", target="other", kind="force", value=2)],
+                )
+            },
+        )
+        state["sheets"][1] = hostile
+        with self.assertRaisesRegex(ValueError, "requires scene binding"):
+            r.step(state, {"target": "arik", "main": "Lethal"})
+        invalid = list(actors)
+        invalid[0] = dict(
+            invalid[0],
+            lethal_bindings={"Death Throes": {"dc": 24, "targets": ["other"]}},
+        )
+        with self.assertRaisesRegex(ValueError, "GM-supplied save"):
+            r.start([arik, card("Other")], invalid, 1, scoped=True)
+
     def test_planar_displacement_protection_voluntary_transit_and_bypass(self):
         forced = dict(
             op="relocate",
