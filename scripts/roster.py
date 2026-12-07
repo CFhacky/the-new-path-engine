@@ -63,6 +63,23 @@ def start(reports, actors, seed=0, scoped=False, zones=None):
     require(len({x["team"] for x in actors}) > 1, "need opposing teams")
     units = [a.unit(r) for r in reports]
     for i, x in enumerate(actors):
+        if x.get("flat_footed"):
+            require(x["flat_footed"] is True, "flat_footed must be boolean")
+            units[i]["flat_footed"] = True
+        if "dodge_target" in x:
+            require(
+                any(
+                    row["name"].casefold() == "dodge" and row["status"] == "pass"
+                    for row in reports[i].get("feat_checks", [])
+                ),
+                "requires qualified Dodge",
+            )
+            target = x["dodge_target"]
+            require(
+                target in names and actors[names.index(target)]["team"] != x["team"],
+                "invalid Dodge opponent",
+            )
+            units[i]["dodge_target"] = names.index(target)
         for label, field in reports[i].get("fields", {}).items():
             existing = x.setdefault("fields", {}).setdefault(label, deepcopy(field))
             require(existing == field, "conflicting field " + label)
@@ -70,7 +87,7 @@ def start(reports, actors, seed=0, scoped=False, zones=None):
         require(
             not set(x)
             - set(
-                "living languages id team sheet position speed fly reach arrival exit shared_hp shared_pools ranges standard perceived sight true_sight darkvision invisible mobility shadow_step requires_ground spells regeneration regen_start fields sustain known".split()
+                "flat_footed dodge_target living languages id team sheet position speed fly reach arrival exit shared_hp shared_pools ranges standard perceived sight true_sight darkvision invisible mobility shadow_step requires_ground spells regeneration regen_start fields sustain known".split()
             ),
             "unknown actor option",
         )
@@ -497,6 +514,19 @@ class Turn(a.Turn):
         i = self.i
         x = self.people[i]
         spent = False
+        for key in ("dodge_target", "flanking"):
+            if key not in plan:
+                continue
+            require(plan[key] in self.ids, "unknown designated opponent")
+            j = self.ids.index(plan[key])
+            require(j in self.enemies(i) and self.sees(i, j), "unavailable designated opponent")
+            if key == "dodge_target":
+                source = self.feat_receipt(i, "Dodge")
+                self.u[i]["dodge_target"] = j
+                self.events.append(dict(actor=i, dodge_target=self.ids[j], source=source))
+            else:
+                self.flanking_pair = (i, j)
+                self.events.append(dict(actor=i, adjudicated_flank=self.ids[j]))
         if "held_by" in self.u[i] or "holding" in self.u[i]:
             require(not set(plan).intersection({"path", "move", "shadow"}), "held movement")
         if self.u[i].pop("prone", False):
@@ -829,6 +859,8 @@ class Turn(a.Turn):
                 "main",
                 "swift",
                 "ready",
+                "dodge_target",
+                "flanking",
                 "power_attack",
                 "expertise",
             },

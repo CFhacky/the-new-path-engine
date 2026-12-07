@@ -25,4 +25,12 @@ The [native ledger](../examples/characters/rilvyr-native.json) reproduces the De
 
 DX 17 and HT 15 give Basic Speed 8. With Combat Reflexes, unencumbered Dodge is 12. Broadsword 23, Combat Reflexes and Enhanced Parry give Parry 16. With the proposed repeat penalty of two, the third comparison ties Dodge at 12. The controller favors Dodge on ties. Native HP 20 is separate from hybrid HP 228.
 
-Outstanding checks include Rilvyr’s conditional Battle Clarity, Battle Cunning, Dodge reassignment, alternate equipment and all unpriced or conditional character grants. Keep those separate from the verified arithmetic.
+### Conditional defenses
+
+The proposed dossier folded several conditional bonuses into the duel totals. The measured fixture now starts at AC 34, touch 22 and Reflex +17. Designating Arik adds one AC against him. Speed adds one AC and one Reflex while active. Battle Clarity adds three Reflex while eligible. The normal opening is therefore AC 36, touch 24 and Reflex +21. Native Dodge remains 12.
+
+Use actor dodge_target for an opening designation or a visible enemy ID in an own-turn plan to change it. A qualifying stun removes seven Dexterity points, suppresses the designated bonus and the implemented dodge bonuses, and applies the existing two-point stun penalty. In the ordinary opening this gives AC 25. Critical turn suppression alone does not remove Dexterity. Other loss conditions still need review.
+
+Tome of Battle, Warblade class features, pp. 22–24, distinguishes Battle Cunning from generic loss of Dexterity. The proposed fixture follows the published flat-footed or flanked trigger. Explicit opening flat_footed lasts until that actor’s turn. To adjudicate a flank for the acting character this turn, supply flanking with the affected enemy ID. No automatic geometry inference is made. The +3 melee damage excludes ranged and replacement-damage profiles. The generic flanking attack modifier and complete surprise rules remain outside this scoped feature. Battle Clarity is suppressed while flat-footed. Insight stacking against future overlapping sources still needs review.
+
+Alternate equipment, additional conditional grants and proposed package prices remain open. Earlier exported sheets retain their original assumptions. Recompile from the updated pit inputs to use the new treatment.

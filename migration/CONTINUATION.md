@@ -2,6 +2,12 @@
 
 Follow [phase status](STATUS.md) and [original acceptance criteria](ROADMAP.md) first. Earlier next-step notes below are historical. Update phase status on every pass.
 
+## Phase 4 conditional defenses
+
+DATED_SHEETS.md now records Rilvyr’s AC components and Warblade conditions. The regenerated decision and duration reports supersede earlier counts below. The measured winners remain 135 and 115. One subsequent turn was suppressed solely by stun under the default timing. In seed 5220 the corrected AC let the encounter end before the next turn. Local verification covered 208 passing tests, one private corpus skip, 90 matching pit pairs and the private rehearsal.
+
+Next extend same-proficiency prerequisite checks for Focus, Specialization and Improved Critical. Reconcile other dated grants and equipment transitions. Phase 4 remains open.
+
 ## Phase 4 dated corrections
 
 Read DATED_SHEETS.md first. The dated Arik override supersedes the initial generic Power Attack treatment. Recompile pit sheets. Rilvyr now includes a checked proposed 840 CP ledger. The preparation audit reloaded 420 sheets and exercised all 210 configurations. The form matrix covers 116 cases. Local suite passed 203 with one private corpus skip. Thirty paired fights matched. Phase 4 remains open.

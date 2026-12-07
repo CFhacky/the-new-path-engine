@@ -76,7 +76,7 @@ NOTES = {
     "Blind-Fight": "Melee concealment reroll only. Other benefits need review.",
     "Point Blank Shot": "Tagged close-range profiles only.",
     "Improved Disarm": "Scenario contest exists. Verify all feat modifiers and counterplay.",
-    "Dodge": "Duel totals assume designation. Reassignment needs testing.",
+    "Dodge": "Opening designation and reassignment tested. Separate from native Dodge.",
     "Two-Weapon Fighting": "Fixed paired profiles. Verify derivation and alternate configurations.",
     "Improved Two-Weapon Fighting": "Verify iterative off-hand slots by profile.",
     "Greater Two-Weapon Fighting": "Verify iterative off-hand slots by profile.",

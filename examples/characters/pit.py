@@ -39,6 +39,11 @@ def prepare(mode, school, source=None, single_check=False, native_patient=False)
     ar, ri = cards
     if not source:
         ri["training"] = read("rilvyr-training")
+        # The dossier's duel totals include designated Dodge and active Battle Clarity.
+        ri["ac"] -= 1
+        ri["touch"] -= 1
+        ri["saves"]["ref"] -= 3
+        ri.update(warblade_features=["Battle Clarity", "Battle Cunning"], stunned_dex_loss=7)
         ri["passive_feats"] = {"Iron Will": "included"}
         ri["audit_feats"] = [
             "Dodge",
@@ -559,6 +564,7 @@ def actors(reports, gap):
         dict(
             id="Rilvyr",
             team="Rilvyr",
+            **({"dodge_target": "Arik"} if reports[1]["card"].get("warblade_features") else {}),
             living=True,
             languages=["Undercommon"],
             position=[gap, 0, 0],

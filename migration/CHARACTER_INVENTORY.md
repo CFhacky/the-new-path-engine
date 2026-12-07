@@ -136,7 +136,7 @@ Notion 2fbe821484b081a79c20db298627cd04 and mastery ruling 42ee821484b081bab0b3d
 
 December pit dossier, proposed reconstruction
 
-17 compiled rules. BAB 20, HP 228, AC 35, Dodge 12, base defense 16. Form and encounter modifiers can change these values.
+17 compiled rules. BAB 20, HP 228, AC 34, Dodge 12, base defense 16. Form and encounter modifiers can change these values.
 
 Proposed CP total 840. The compiler checks this against the individual entries.
 
@@ -155,7 +155,7 @@ Proposed CP total 840. The compiler checks this against the individual entries.
 
 | Feat | Current prerequisites | Source SHA prefix | Execution review |
 |---|---|---|---|
-| Dodge | pass | d232cb715bdd | Duel totals assume designation. Reassignment needs testing. |
+| Dodge | pass | d232cb715bdd | Opening designation and reassignment tested. Separate from native Dodge. |
 | Mobility | pass | 01b3fdea381e | Verify movement-triggered AC and exclusions. |
 | Improved Unarmed Strike | pass | f938f8980e14 | Verify opportunity and unarmed status rules. |
 | Blind-Fight | pass | 924525842ee7 | Melee concealment reroll only. Other benefits need review. |
