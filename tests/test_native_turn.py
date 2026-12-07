@@ -133,6 +133,36 @@ class KernelTurn(unittest.TestCase):
                    "hurt_split", "damage"):
             self.assertGreater(counts[op], 0, op)
 
+    def test_reply_options(self):
+        """Checkpoints and the static keys can be left out; nothing else moves."""
+        import subprocess
+
+        state = opening(0)
+
+        def ask(**turn):
+            proc = subprocess.run([str(self.exe)], input=json.dumps(dict(
+                version=1, scope="replay", turn=dict(state=state, plan={}, **turn))) + chr(10),
+                capture_output=True, text=True, check=True)
+            return json.loads(proc.stdout.splitlines()[0])
+
+        full = ask()
+        self.assertTrue(full["checkpoints"])
+        for key in ("sheets", "tape"):
+            self.assertEqual(full["state"][key], json.loads(json.dumps(state[key])))
+        slim = ask(checkpoints=False, echo_static=False)
+        self.assertEqual(slim["checkpoints"], [])
+        self.assertEqual(slim["log"], full["log"])
+        self.assertEqual(slim["transitions"], full["transitions"])
+        self.assertEqual(slim["state"], {k: v for k, v in full["state"].items()
+                                         if k not in ("sheets", "tape", "bundles")})
+        for bad in (dict(checkpoints=1), dict(echo_static="no"), dict(extra=True)):
+            self.assertIn("error", ask(**bad))
+        # The bridge restores the static keys as fresh copies in input order.
+        with self.native():
+            after, _ = bridge.turn(copy.deepcopy(state), {})
+        self.assertEqual(list(after), list(r.step(copy.deepcopy(state))[0]))
+        self.assertEqual(after["sheets"], state["sheets"])
+
     def test_lost_turn_matches_the_reference(self):
         # A Critical-suppressed turn runs upkeep and expiry but no windows, so
         # declarations for its windows are not examined.
