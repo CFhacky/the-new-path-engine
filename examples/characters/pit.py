@@ -646,6 +646,9 @@ def actors(reports, gap):
                 "Detonation on conductive ground": 20,
             },
             requires_ground={"Detonation on conductive ground": "conductive"},
+            omitted_lethal_triggers={
+                "Death Throes": "save category, DC and affected pit targets are not approved"
+            },
         ),
         dict(
             id="Rilvyr",

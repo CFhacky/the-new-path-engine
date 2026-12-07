@@ -72,9 +72,33 @@
         "name": "Arik level-20 sheet: Immortal Essence first lethal blow once a day",
         "sha256": "ff299a7abdf60d039496d40424b18071dbd38a3ba1f61acee690a52dd059f608"
       }
+    },
+    "death_throes": {
+      "max": 1,
+      "reset": "day",
+      "reset_source": {
+        "name": "Arik level-20 sheet: Death Throes once a day",
+        "sha256": "7cd23f60030830aea98aa7f72a3ad823f428a0d023ffe63bd4a72e740eb66699"
+      }
     }
   },
   "survival_pool": "essence",
+  "lethal_triggers": {
+    "Death Throes": {
+      "pool": "death_throes",
+      "radius": 30,
+      "packets": [
+        {"kind": "fire", "value": "5d6"},
+        {"kind": "negative", "value": "5d6"}
+      ],
+      "stabilize": 1,
+      "source": {
+        "name": "Arik level-20 sheet: Death Throes trigger, burst, split damage and stabilization",
+        "url": "https://app.notion.com/p/2fbe821484b081a79c20db298627cd04",
+        "sha256": "7cd23f60030830aea98aa7f72a3ad823f428a0d023ffe63bd4a72e740eb66699"
+      }
+    }
+  },
   "inventory": {
     "Luck Blade": {
       "state": "carried",

@@ -87,7 +87,7 @@ def start(reports, actors, seed=0, scoped=False, zones=None):
         require(
             not set(x)
             - set(
-                "flat_footed dodge_target living languages id team sheet position plane speed fly reach arrival exit shared_hp shared_pools ranges standard opportunity perceived sight true_sight darkvision invisible mobility shadow_step tumble requires_ground spells regeneration regen_start fields sustain known".split()
+                "flat_footed dodge_target living languages id team sheet position plane speed fly reach arrival exit shared_hp shared_pools ranges standard opportunity perceived sight true_sight darkvision invisible mobility shadow_step tumble requires_ground spells regeneration regen_start fields sustain known lethal_bindings omitted_lethal_triggers".split()
             ),
             "unknown actor option",
         )
@@ -188,6 +188,35 @@ def start(reports, actors, seed=0, scoped=False, zones=None):
         for name, radius in x.get("ranges", {}).items():
             require(name in reports[i]["rules"], "unknown ranged action")
             a.integer(radius, 0)
+        triggers = reports[i]["card"].get("lethal_triggers", {})
+        bindings = x.get("lethal_bindings", {})
+        omissions = x.get("omitted_lethal_triggers", {})
+        require(
+            isinstance(bindings, dict)
+            and isinstance(omissions, dict)
+            and set(bindings) <= set(triggers)
+            and set(omissions) <= set(triggers)
+            and not set(bindings).intersection(omissions),
+            "invalid lethal trigger scene scope",
+        )
+        for trigger_name, binding in bindings.items():
+            require(
+                isinstance(binding, dict)
+                and set(binding) == {"save", "dc", "targets"}
+                and binding["save"] in {"fort", "ref", "will"},
+                "lethal trigger needs GM-supplied save, DC and targets",
+            )
+            a.integer(binding["dc"], 0)
+            require(
+                isinstance(binding["targets"], list)
+                and len(binding["targets"]) == len(set(binding["targets"]))
+                and all(target in names for target in binding["targets"]),
+                "invalid lethal trigger targets",
+            )
+        require(
+            all(isinstance(reason, str) and reason.strip() for reason in omissions.values()),
+            "lethal trigger omission needs a reason",
+        )
         if "shared_hp" in x:
             j = names.index(x["shared_hp"])
             require(
@@ -1250,6 +1279,88 @@ class Turn(a.Turn):
         super().effect(i, e)
         if e["op"] == "dream_call":
             self.u[i]["dreams"][self.ids[self.other(i)]] = self.u[i]["dream"]
+
+    def lethal_trigger(self, j):
+        available = [
+            (name, spec)
+            for name, spec in self.c[j].get("lethal_triggers", {}).items()
+            if self.u[j]["left"][spec["pool"]] > 0
+        ]
+        if not available:
+            return
+        require(len(available) == 1, "multiple lethal triggers need explicit ordering")
+        name, spec = available[0]
+        omissions = self.people[j].get("omitted_lethal_triggers", {})
+        if name in omissions:
+            self.events.append(
+                dict(
+                    actor=j,
+                    lethal_trigger_omitted=name,
+                    reason=omissions[name],
+                    source=spec["source"],
+                )
+            )
+            return
+        binding = self.people[j].get("lethal_bindings", {}).get(name)
+        require(binding is not None, "lethal trigger requires scene binding: " + name)
+        pool = spec["pool"]
+        self.u[j]["left"][pool] -= 1
+        origin = self.people[j]["position"]
+        affected = []
+        excluded = []
+        old = getattr(self, "pair", None)
+        try:
+            for target_id in binding["targets"]:
+                k = self.ids.index(target_id)
+                position = self.people[k]["position"]
+                if (
+                    (k != j and not self.present(k))
+                    or not self.same_plane(j, k)
+                    or math.dist(origin, position) > spec["radius"]
+                    or not terrain.clear(self.zones, origin, position, {"solid", "barrier"})
+                ):
+                    excluded.append(target_id)
+                    continue
+                self.pair = {j: k, k: j}
+                saved = self.save(k, binding["save"], binding["dc"])
+                evade = False
+                halve = saved
+                if binding["save"] == "ref" and not self.disabled(k):
+                    improved = self.mod(k, "improved_evasion") > 0
+                    evade = saved and (improved or self.mod(k, "evasion") > 0)
+                    halve = saved or improved
+                if evade:
+                    self.events.append(dict(actor=k, effect="evasion", value=0))
+                else:
+                    for packet in spec["packets"]:
+                        value = a.roll(packet["value"]) // (2 if halve else 1)
+                        super().effect(
+                            j,
+                            dict(
+                                op="energy",
+                                target="other",
+                                kind=packet["kind"],
+                                value=value,
+                            ),
+                        )
+                affected.append(target_id)
+        finally:
+            self.pair = old
+        self.d[j].hp = spec["stabilize"]
+        self.events.append(
+            dict(
+                actor=j,
+                lethal_trigger=name,
+                pool=pool,
+                radius=spec["radius"],
+                save=binding["save"],
+                dc=binding["dc"],
+                affected=affected,
+                excluded=excluded,
+                stabilized=spec["stabilize"],
+                source=spec["source"],
+            )
+        )
 
     def relocate(self, i, j, effect):
         origin = list(self.people[j]["position"])

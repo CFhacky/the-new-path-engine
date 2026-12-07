@@ -48,6 +48,8 @@ List feature names in features. Put reusable definitions in library or use the b
 
 The runtime tracks action windows, reactions, pools, resets, preparation, recovery, timed modifiers and conditional effects. See scripts/abilities.py for supported operations and the examples for costs and timing. New kinds of effects need an interpreter change and tests. The characters command uses the shared round and skill resolvers. Older direct callers must opt into this character runner to execute these definitions.
 
+Automatic zero-HP effects use `lethal_triggers` on the card. Each named trigger binds a sourced once-per-day pool, radius, typed damage packets and resulting HP. It does not embed missing encounter rulings. The spatial roster requires a matching actor `lethal_bindings` entry with the save category, DC and explicit target IDs. A scoped regression may instead name the trigger under `omitted_lethal_triggers` with a non-empty reason. Missing authority otherwise fails at the lethal packet. See [the Death Throes implementation](migration/DEATH_THROES.md).
+
 ## Interpreting results
 
 The runner currently pairs two actors and uses ordered eligible choices or supplied plans. There is no general spatial or team planner. Vary policy and objectives separately. A fixed choice can dominate thousands of trials.

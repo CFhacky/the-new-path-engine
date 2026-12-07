@@ -45,6 +45,7 @@ Notion 2fbe821484b081a79c20db298627cd04 and mastery ruling 42ee821484b081bab0b3d
 | burst | 1 | unspecified |  | unresolved |
 | calls | 3 | unspecified |  | unresolved |
 | command | 3 | unspecified |  | unresolved |
+| death_throes | 1 | day | Arik level-20 sheet: Death Throes once a day 7cd23f600308 | verified |
 | deflect | 1 | round | Deflect Arrows 3bc7e17a1e24 | verified |
 | essence | 1 | day | Arik level-20 sheet: Immortal Essence first lethal blow once a day ff299a7abdf6 | verified |
 | healing | 22 | unspecified |  | unresolved |
@@ -59,6 +60,12 @@ Notion 2fbe821484b081a79c20db298627cd04 and mastery ruling 42ee821484b081bab0b3d
 | sovereign | 4 | round |  | declared; source open |
 | stun_daily | 13 | day | Stunning Fist 04104943696f | verified |
 | stun_round | 1 | round | Stunning Fist 04104943696f | verified |
+
+### Automatic lethal triggers
+
+| Trigger | Pool | Radius | Damage packets | Result | Scene authority | Evidence |
+|---|---|---|---|---|---|---|
+| Death Throes | death_throes | 30 ft | 5d6 fire + 5d6 negative | 1 HP | save category, DC and explicit target list required | Arik level-20 sheet: Death Throes trigger, burst, split damage and stabilization 7cd23f600308 |
 
 ### Carried inventory
 
