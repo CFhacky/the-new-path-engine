@@ -63,6 +63,12 @@ Several nearby rows are deliberately excluded from the default card:
 
 A bounded search of the dated page found ammunition, potion and scroll references only in campaign-unit, historical encounter or separately assigned capture-kit material. None establishes an ammunition or consumable quantity and current location for Arik's default card. Those references therefore remain outside inventory rather than being promoted from narrative history into present availability.
 
+## Dated operation overlays
+
+The default vault state and a temporary operation loadout are both true at different checkpoints. `examples/characters/arik-unohana-inventory.json` is a source-backed overlay for the 7 September 2026 Unohana operation: it changes only the dagger brace from `stored` in the heir-reserve vault to `carried` in a belt roll. The base `6/6` quantity receipt survives recompilation.
+
+Compiling the dated overlay does not mutate `arik.json`, create a dagger form, supply an attack profile, copy `quantity` into encounter resources or authorize the loadout at any other date. This is the reusable pattern for later operation cards: preserve default ownership in the base sheet and override only the explicitly dated possession/location facts.
+
 ## Remaining item work
 
 This pass binds only the selected dated possession statements above. Linked subpages, dated operation cards and other campaign assets still require item-by-item reconciliation for any remaining stored property, ammunition and consumables. An inventory record is not evidence that an item is usable, available in the current scene or approved for expenditure.
