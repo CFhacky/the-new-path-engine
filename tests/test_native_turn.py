@@ -170,12 +170,20 @@ class KernelTurn(unittest.TestCase):
         title = cl.SAMPLES["duel-0"][0]
         path = ROOT / "migration" / "combat_log" / "duel-0.trace.json"
         committed = json.loads(path.read_text(encoding="utf8"))
+        # The kernel draws only from a retained tape, so it records the duel
+        # against the committed dice; the digests then omit the tape itself.
+        state = cl.duel_state(committed["setup"])
+        state["tape"], state["cursor"] = [list(f) for f in committed["tape"]], 0
         with self.native():
-            trace, final, initial = cl.duel_sample(step=bridge.turn)
+            trace, final, initial = cl.record(state, cl.duel_planner, setup=dict(committed["setup"]),
+                                              step=bridge.turn, retained=True)
             check = cl.replay(committed, cl.duel_state(committed["setup"]), step=bridge.turn)
         self.assertFalse(check["diverged"], check)
-        for key in ("initial_sha256", "tape", "attempts", "final_sha256", "winner"):
-            self.assertIsNone(difference(committed[key], trace[key]), key)
+        self.assertEqual(final["cursor"], len(committed["tape"]))
+        strip = lambda s: {k: v for k, v in s.items() if k not in ("tape", "cursor")}  # noqa: E731
+        trace["initial_sha256"] = cl.digest(strip(initial))
+        trace["final_sha256"] = cl.digest(strip(final))
+        self.assertIsNone(difference(committed, trace))
         kinds = collections.Counter(a["kind"] for a in trace["attempts"])
         self.assertEqual(kinds["rejected"], 3)
         command = "python scripts/combat_log.py verify migration/combat_log/duel-0.trace.json"
