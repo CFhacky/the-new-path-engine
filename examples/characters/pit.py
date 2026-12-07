@@ -562,6 +562,7 @@ def fight(
     zones=None,
     revision=1,
     delay_stun=False,
+    reserve_save=False,
     stun_duration="current",
 ):
     s = r.start(reports, actors(reports, gap), seed, True, zones=zones)
@@ -569,6 +570,8 @@ def fight(
         if stun_duration != "next_target_end":
             raise ValueError("unknown stun duration")
         s["stun_duration"] = stun_duration
+    if reserve_save:
+        s["reserve_save"] = [1]
     if delay_stun:
         s["delay_stun"] = [0]
     if adaptive:

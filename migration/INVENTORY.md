@@ -68,6 +68,12 @@ Compare complete private rehearsal histories with both schedulers.
 
 Imports pathlib, rehearsal, sys
 
+### migration/compare_save.py
+
+Check whether holding the last reaction helps Rilvyr.
+
+Imports collections, pathlib, pit, sys
+
 ### migration/decision_audit.py
 
 Count actual uses and reasons across the held-out duels, including zero-use rules.

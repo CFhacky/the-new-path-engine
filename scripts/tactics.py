@@ -31,6 +31,21 @@ def select(turn, i, window, legal):
             for e in effects
         ):
             return score(-1, "observed spell resistance exceeds maximum check")
+        if (
+            window == "before"
+            and not rule.get("free")
+            and u["reactions"] == 1
+            and i in turn.s.get("reserve_save", [])
+            and any(
+                r["time"] == "save"
+                and n in turn.c[i].get("policy", rules)
+                and not r.get("free")
+                and any(e["op"] == "reroll" for e in r["effects"])
+                and turn.eligible(i, n)
+                for n, r in rules.items()
+            )
+        ):
+            return score(-1, "reserve last reaction for a save reroll")
         if rule.get("deflect"):
             return score(100, "free eligible deflection")
         if window == "swift":

@@ -909,6 +909,13 @@ def run(path, rounds, seed, scoped):
             "unknown concealed actor",
         )
         state["preserve_concealment"] = names
+    if "reserve_save" in data:
+        names = data["reserve_save"]
+        require(
+            isinstance(names, list) and set(names) <= set(x["id"] for x in actors),
+            "unknown reserve_save actor",
+        )
+        state["reserve_save"] = [i for i, x in enumerate(actors) if x["id"] in names]
     if "delay_stun" in data:
         names = data["delay_stun"]
         require(
