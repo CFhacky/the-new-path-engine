@@ -23,5 +23,6 @@ jobs:
       - run: python -m unittest discover -s tests -p test_native_combat.py -v
       - run: python -m unittest discover -s tests -p test_native_turn.py -v
       - run: python -m unittest discover -s tests -p test_native_pit.py -v
+      - run: python -m unittest discover -s tests -p test_encounter_handoff.py -v
       - run: python migration/compare_pits.py native/target/release/new-path-kernel.exe --count 10
       - run: python migration/compare_pits.py native/target/release/new-path-kernel.exe --count 10 --weapon-disarm
