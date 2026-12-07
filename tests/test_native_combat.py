@@ -133,9 +133,10 @@ class FullCombat(unittest.TestCase):
             self.assertGreater(seen[op], 0, op)
 
     def test_committed_traces_replay_on_the_kernel(self):
-        for name, (_, build) in cl.SAMPLES.items():
+        for name in cl.SAMPLES:
             trace = json.loads((ROOT / "migration" / "combat_log" / f"{name}.trace.json")
                                .read_text(encoding="utf8"))
+            build = cl.BUILDERS[trace["setup"]["fixture"]]
             with self.subTest(trace=name), counted(self.exe) as seen:
                 result = cl.replay(trace, build(trace["setup"]))
                 self.assertFalse(result["diverged"], result)
