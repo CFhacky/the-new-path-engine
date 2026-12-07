@@ -4,6 +4,10 @@ The [original milestone checklist](MILESTONE_CHECKLIST.md) records the acceptanc
 
 Follow [phase status](STATUS.md) and [original acceptance criteria](ROADMAP.md) first. Earlier next-step notes below are historical. Update phase status on every pass.
 
+## General armed disarm
+
+The scoped resolver now tests Rilvyr’s feat separately from Combat Familiarity. Dated weapon and tactical bindings on the pit sheets remain the next acceptance item. See MILESTONE_CHECKLIST.md and OPPORTUNITY_ATTACKS.md.
+
 ## Milestone 3 acceptance checklist
 
 Rilvyr’s Iron Heart Surge now selects one active eligible effect, rejects absent or disallowed groups, and verifies bonus expiry. The original acceptance checklist is linked from STATUS.md. Next audit Rilvyr’s general Improved Disarm mechanics independently from Combat Familiarity.
