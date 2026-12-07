@@ -295,6 +295,10 @@ def build(arik, rilvyr, mode):
             fatigue_exempt=True,
             max_range=160,
             close_range=30,
+            # Owner ruling 2026-12-07: firing into melee costs -4, and
+            # Precise Shot does not apply to Lightning Arsenal.
+            shoot_into_melee=True,
+            precise_shot=False,
         ),
     )
     p["burst"] = {"max": 1}

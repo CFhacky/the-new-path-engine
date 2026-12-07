@@ -1585,6 +1585,18 @@ class Integration(unittest.TestCase):
         self.assertNotIn("firing_into_melee", clear)
         self.assertEqual(clear["to_hit_mod"], qualified["to_hit_mod"])
 
+    def test_lightning_arsenal_does_not_take_precise_shot(self):
+        # Owner ruling 2026-12-07: "Lightning Arsenal no".
+        reports = pit.prepare("measured", "default")
+        state = r.start(reports, pit.actors(reports, 5), 57, True)
+        state["order"] = [0, 1]
+        _, log = r.step(state, dict(main="Lightning Arsenal at 30 ft", swift="pass"))
+        shot = next(e for e in log["events"] if e.get("attacker") == "Arik")
+        self.assertEqual(shot["firing_into_melee"], {"penalty": -4, "precise_shot": None})
+        bad = dict(reports[0]["rules"]["Eldritch Blast"]["effects"][0], precise_shot=True)
+        with self.assertRaisesRegex(ValueError, "withholds Precise Shot"):
+            pit.a.validate_effect(bad, {})
+
     def test_designation_and_stun_are_distinct_from_native_dodge(self):
         def ac(designated, stunned):
             t = self.turn()

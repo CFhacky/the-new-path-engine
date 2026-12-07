@@ -120,69 +120,69 @@ Sheet Tumble +14.
 
 | Rule | Window | Manual flag | Cost pools | Melee categories | Provokes | Legal | Rejected | Used |
 |---|---|---|---|---|---|---|---|---|
-| Afterimage | hurt | True | image |  |  | 96 | 150 | 0 |
-| Assertion | opponent_end | True | command, sovereign |  |  | 0 | 265 | 0 |
-| Balor wings | main | True | Balor wings |  |  | 0 | 261 | 0 |
-| Darkness invocation | main | True |  |  |  | 0 | 261 | 0 |
-| Deflect | before | False | deflect |  |  | 0 | 401 | 0 |
-| Detonation on conductive ground | main | True | burst |  |  | 0 | 261 | 0 |
-| Dream Knowledge | swift | False | calls, souls |  |  | 0 | 261 | 0 |
-| Eldritch Blast | main | True |  |  |  | 0 | 261 | 0 |
+| Afterimage | hurt | True | image |  |  | 96 | 152 | 0 |
+| Assertion | opponent_end | True | command, sovereign |  |  | 0 | 270 | 0 |
+| Balor wings | main | True | Balor wings |  |  | 0 | 264 | 0 |
+| Darkness invocation | main | True |  |  |  | 0 | 264 | 0 |
+| Deflect | before | False | deflect |  |  | 0 | 406 | 0 |
+| Detonation on conductive ground | main | True | burst |  |  | 0 | 264 | 0 |
+| Dream Knowledge | swift | False | calls, souls |  |  | 0 | 264 | 0 |
+| Eldritch Blast | main | True |  |  |  | 0 | 264 | 0 |
 | Good Fortune | save | True | luck |  |  | 0 | 0 | 0 |
-| Grasp | main | True | stun_daily, stun_round | one_hand | grapple foe (grab, grapple, damage, or pin) | 0 | 261 | 0 |
-| Halt | main | True | command |  |  | 0 | 261 | 0 |
+| Grasp | main | True | stun_daily, stun_round | one_hand | grapple foe (grab, grapple, damage, or pin) | 0 | 264 | 0 |
+| Halt | main | True | command |  |  | 0 | 264 | 0 |
 | Improved Evasion | initial | False |  |  |  | 0 | 0 | 0 |
-| Insightful Manipulator | swift | True |  |  |  | 247 | 14 | 0 |
-| Kicks and Talons | main | True | sovereign, stun_daily, stun_round | unarmed, one_hand, one_hand |  | 0 | 261 | 0 |
+| Insightful Manipulator | swift | True |  |  |  | 249 | 15 | 0 |
+| Kicks and Talons | main | True | sovereign, stun_daily, stun_round | unarmed, one_hand, one_hand |  | 0 | 264 | 0 |
 | Legendary Resistance | save | False | resistance |  |  | 0 | 0 | 0 |
-| Lightning Arsenal at 30 ft | main | True |  |  |  | 0 | 261 | 0 |
-| Narrow both Sovereign | opponent_end | False | sovereign | two_hand |  | 0 | 265 | 0 |
-| Narrow both response | hurt | False | return | two_hand |  | 0 | 246 | 0 |
-| Narrow both routine | main | False |  | two_hand |  | 0 | 261 | 0 |
-| Narrow both single | main | False |  | two_hand |  | 0 | 261 | 0 |
-| Pact Command halt | main | True | pact |  |  | 0 | 261 | 0 |
-| Paired Narrow | main | True | stun_daily, stun_round | one_hand, one_hand |  | 0 | 261 | 0 |
+| Lightning Arsenal at 30 ft | main | True |  |  |  | 0 | 264 | 0 |
+| Narrow both Sovereign | opponent_end | False | sovereign | two_hand |  | 0 | 270 | 0 |
+| Narrow both response | hurt | False | return | two_hand |  | 0 | 248 | 0 |
+| Narrow both routine | main | False |  | two_hand |  | 0 | 264 | 0 |
+| Narrow both single | main | False |  | two_hand |  | 0 | 264 | 0 |
+| Pact Command halt | main | True | pact |  |  | 0 | 264 | 0 |
+| Paired Narrow | main | True | stun_daily, stun_round | one_hand, one_hand |  | 0 | 264 | 0 |
 | Pale Rebuke | targeted | False |  |  |  | 0 | 0 | 0 |
-| Patient Defense | swift | False |  |  |  | 247 | 14 | 247 |
-| Pauldron wings | main | True | Pauldron wings |  |  | 0 | 261 | 0 |
-| Rebuke | hurt | True | pact |  |  | 96 | 150 | 0 |
-| Rend | main | False | rend |  |  | 0 | 261 | 0 |
-| Shadow Arts darkness | main | True |  |  |  | 0 | 261 | 0 |
-| Shadow Arts passage | main | True |  |  |  | 0 | 261 | 0 |
-| Shadow Arts silence | main | True |  |  |  | 0 | 261 | 0 |
+| Patient Defense | swift | False |  |  |  | 249 | 15 | 249 |
+| Pauldron wings | main | True | Pauldron wings |  |  | 0 | 264 | 0 |
+| Rebuke | hurt | True | pact |  |  | 96 | 152 | 0 |
+| Rend | main | False | rend |  |  | 0 | 264 | 0 |
+| Shadow Arts darkness | main | True |  |  |  | 0 | 264 | 0 |
+| Shadow Arts passage | main | True |  |  |  | 0 | 264 | 0 |
+| Shadow Arts silence | main | True |  |  |  | 0 | 264 | 0 |
 | Stormheart | initial | False |  |  |  | 0 | 0 | 0 |
-| Trip | main | True | stun_daily, stun_round | unclassified, one_hand |  | 0 | 261 | 0 |
-| Wholeness | main | False |  |  |  | 37 | 224 | 9 |
-| monk Sovereign | opponent_end | False | sovereign, stun_daily, stun_round | unarmed |  | 7 | 258 | 7 |
-| monk response | hurt | False | return, stun_daily, stun_round | unarmed |  | 6 | 240 | 3 |
-| monk routine | main | False | stun_daily, stun_round | unarmed | attack (unarmed) | 0 | 261 | 0 |
-| monk single | main | False | stun_daily, stun_round | unarmed | attack (unarmed) | 0 | 261 | 0 |
-| narrow Sovereign | opponent_end | False | sovereign | one_hand |  | 113 | 152 | 113 |
-| narrow response | hurt | False | return | one_hand |  | 112 | 134 | 56 |
-| narrow routine | main | False |  | one_hand |  | 106 | 155 | 106 |
-| narrow single | main | False |  | one_hand |  | 106 | 155 | 0 |
-| storm Balor | main | False | balor, sovereign, stun_daily, stun_round | two_hand, one_hand |  | 0 | 261 | 0 |
-| storm Perfect Parry | before | False | stun_daily, stun_round | one_hand |  | 0 | 401 | 0 |
-| storm Sovereign | opponent_end | False | sovereign | two_hand |  | 0 | 265 | 0 |
-| storm response | hurt | False | return | two_hand |  | 0 | 246 | 0 |
-| storm routine | main | False | sovereign, stun_daily, stun_round | two_hand, one_hand, two_hand, one_hand |  | 0 | 261 | 0 |
-| storm single | main | False |  | two_hand |  | 0 | 261 | 0 |
-| storm talons Perfect Parry | before | False | stun_daily, stun_round | one_hand |  | 0 | 401 | 0 |
-| storm talons Sovereign | opponent_end | False | sovereign, stun_daily, stun_round | one_hand |  | 0 | 265 | 0 |
-| storm talons response | hurt | False | return, stun_daily, stun_round | one_hand |  | 0 | 246 | 0 |
-| storm talons routine | main | False | stun_daily, stun_round | one_hand |  | 0 | 261 | 0 |
-| storm talons single | main | False | stun_daily, stun_round | one_hand |  | 0 | 261 | 0 |
-| talons Perfect Parry | before | False | stun_daily, stun_round | one_hand |  | 211 | 190 | 211 |
-| talons Sovereign | opponent_end | False | sovereign, stun_daily, stun_round | one_hand |  | 133 | 132 | 133 |
-| talons response | hurt | False | return, stun_daily, stun_round | one_hand |  | 74 | 172 | 37 |
-| talons routine | main | False | stun_daily, stun_round | one_hand |  | 138 | 123 | 131 |
-| talons single | main | False | stun_daily, stun_round | one_hand |  | 155 | 106 | 15 |
-| tempest Balor | main | False | balor, sovereign, stun_daily, stun_round | two_hand, one_hand |  | 0 | 261 | 0 |
-| tempest Perfect Parry | before | False | stun_daily, stun_round | one_hand |  | 0 | 401 | 0 |
-| tempest Sovereign | opponent_end | False | sovereign | two_hand |  | 0 | 265 | 0 |
-| tempest response | hurt | False | return | two_hand |  | 0 | 246 | 0 |
-| tempest routine | main | False | sovereign, stun_daily, stun_round | two_hand, one_hand, two_hand, one_hand |  | 0 | 261 | 0 |
-| tempest single | main | False |  | two_hand |  | 0 | 261 | 0 |
+| Trip | main | True | stun_daily, stun_round | unclassified, one_hand |  | 0 | 264 | 0 |
+| Wholeness | main | False |  |  |  | 37 | 227 | 9 |
+| monk Sovereign | opponent_end | False | sovereign, stun_daily, stun_round | unarmed |  | 7 | 263 | 7 |
+| monk response | hurt | False | return, stun_daily, stun_round | unarmed |  | 6 | 242 | 3 |
+| monk routine | main | False | stun_daily, stun_round | unarmed | attack (unarmed) | 0 | 264 | 0 |
+| monk single | main | False | stun_daily, stun_round | unarmed | attack (unarmed) | 0 | 264 | 0 |
+| narrow Sovereign | opponent_end | False | sovereign | one_hand |  | 113 | 157 | 113 |
+| narrow response | hurt | False | return | one_hand |  | 112 | 136 | 56 |
+| narrow routine | main | False |  | one_hand |  | 106 | 158 | 106 |
+| narrow single | main | False |  | one_hand |  | 106 | 158 | 0 |
+| storm Balor | main | False | balor, sovereign, stun_daily, stun_round | two_hand, one_hand |  | 0 | 264 | 0 |
+| storm Perfect Parry | before | False | stun_daily, stun_round | one_hand |  | 0 | 406 | 0 |
+| storm Sovereign | opponent_end | False | sovereign | two_hand |  | 0 | 270 | 0 |
+| storm response | hurt | False | return | two_hand |  | 0 | 248 | 0 |
+| storm routine | main | False | sovereign, stun_daily, stun_round | two_hand, one_hand, two_hand, one_hand |  | 0 | 264 | 0 |
+| storm single | main | False |  | two_hand |  | 0 | 264 | 0 |
+| storm talons Perfect Parry | before | False | stun_daily, stun_round | one_hand |  | 0 | 406 | 0 |
+| storm talons Sovereign | opponent_end | False | sovereign, stun_daily, stun_round | one_hand |  | 0 | 270 | 0 |
+| storm talons response | hurt | False | return, stun_daily, stun_round | one_hand |  | 0 | 248 | 0 |
+| storm talons routine | main | False | stun_daily, stun_round | one_hand |  | 0 | 264 | 0 |
+| storm talons single | main | False | stun_daily, stun_round | one_hand |  | 0 | 264 | 0 |
+| talons Perfect Parry | before | False | stun_daily, stun_round | one_hand |  | 216 | 190 | 216 |
+| talons Sovereign | opponent_end | False | sovereign, stun_daily, stun_round | one_hand |  | 137 | 133 | 137 |
+| talons response | hurt | False | return, stun_daily, stun_round | one_hand |  | 74 | 174 | 37 |
+| talons routine | main | False | stun_daily, stun_round | one_hand |  | 141 | 123 | 134 |
+| talons single | main | False | stun_daily, stun_round | one_hand |  | 158 | 106 | 15 |
+| tempest Balor | main | False | balor, sovereign, stun_daily, stun_round | two_hand, one_hand |  | 0 | 264 | 0 |
+| tempest Perfect Parry | before | False | stun_daily, stun_round | one_hand |  | 0 | 406 | 0 |
+| tempest Sovereign | opponent_end | False | sovereign | two_hand |  | 0 | 270 | 0 |
+| tempest response | hurt | False | return | two_hand |  | 0 | 248 | 0 |
+| tempest routine | main | False | sovereign, stun_daily, stun_round | two_hand, one_hand, two_hand, one_hand |  | 0 | 264 | 0 |
+| tempest single | main | False |  | two_hand |  | 0 | 264 | 0 |
 
 ## Rilvyr
 
@@ -277,23 +277,23 @@ Proposed CP total 840. The compiler checks this against the individual entries.
 
 | Rule | Window | Manual flag | Cost pools | Melee categories | Provokes | Legal | Rejected | Used |
 |---|---|---|---|---|---|---|---|---|
-| Combat Familiarity | main | False |  | unclassified |  | 25 | 249 | 13 |
-| Dancing Lights | main | True | Dancing Lights |  | use spell-like ability | 0 | 274 | 0 |
-| Drow darkness | main | True | Drow darkness |  | use spell-like ability | 0 | 274 | 0 |
-| Enter Pearl | swift | False |  |  |  | 13 | 249 | 2 |
-| Enter Punishing | swift | False |  |  |  | 147 | 115 | 4 |
-| Escape | main | False |  |  |  | 0 | 274 | 0 |
-| Faerie Fire | main | True | Faerie Fire |  | use spell-like ability | 0 | 274 | 0 |
-| Greater Insightful Strike | main | False |  | unclassified |  | 132 | 142 | 132 |
+| Combat Familiarity | main | False |  | unclassified |  | 25 | 252 | 13 |
+| Dancing Lights | main | True | Dancing Lights |  | use spell-like ability | 0 | 277 | 0 |
+| Drow darkness | main | True | Drow darkness |  | use spell-like ability | 0 | 277 | 0 |
+| Enter Pearl | swift | False |  |  |  | 13 | 252 | 2 |
+| Enter Punishing | swift | False |  |  |  | 148 | 117 | 4 |
+| Escape | main | False |  |  |  | 0 | 277 | 0 |
+| Faerie Fire | main | True | Faerie Fire |  | use spell-like ability | 0 | 277 | 0 |
+| Greater Insightful Strike | main | False |  | unclassified |  | 134 | 143 | 134 |
 | Iron Heart Focus | save | False |  |  |  | 0 | 1 | 0 |
-| Iron Heart Surge | main | False |  |  |  | 0 | 274 | 0 |
-| Ordinary | main | False |  | unclassified |  | 274 | 0 | 117 |
-| Pearl of Black Doubt | miss | False |  |  |  | 712 | 146 | 712 |
-| Recover | swift | False |  |  |  | 129 | 133 | 124 |
-| Reserve | main | True |  | unclassified |  | 0 | 274 | 0 |
-| Single | main | False |  | unclassified |  | 274 | 0 | 0 |
+| Iron Heart Surge | main | False |  |  |  | 0 | 277 | 0 |
+| Ordinary | main | False |  | unclassified |  | 277 | 0 | 118 |
+| Pearl of Black Doubt | miss | False |  |  |  | 722 | 146 | 722 |
+| Recover | swift | False |  |  |  | 130 | 135 | 125 |
+| Reserve | main | True |  | unclassified |  | 0 | 277 | 0 |
+| Single | main | False |  | unclassified |  | 277 | 0 | 0 |
 | Speed | initial | False |  |  |  | 0 | 0 | 0 |
-| Wall of Blades | before | False |  |  |  | 140 | 872 | 140 |
+| Wall of Blades | before | False |  |  |  | 142 | 883 | 142 |
 
 ## Dated conditional attribute imports
 

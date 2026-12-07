@@ -528,6 +528,7 @@ EXTRA = {
         "nonlethal_packets",
         "point_blank",
         "shoot_into_melee",
+        "precise_shot",
         "deflectable",
         "ranged",
         "paid_slot",
@@ -788,6 +789,11 @@ def validate_effect(e, pools, depth=0):
             require(
                 e.get("ranged") and type(e["shoot_into_melee"]) is bool,
                 "firing-into-melee needs a ranged profile",
+            )
+        if "precise_shot" in e:
+            require(
+                "shoot_into_melee" in e and e["precise_shot"] is False,
+                "precise_shot only withholds Precise Shot from a firing-into-melee profile",
             )
         if "deflectable" in e:
             require(
@@ -2720,7 +2726,9 @@ class Turn:
             melee_penalty = 0
             precise = None
             into_melee = bool(e.get("shoot_into_melee")) and self.target_engaged_in_melee(i, j)
-            if into_melee:
+            if into_melee and e.get("precise_shot") is False:
+                melee_penalty = 4
+            elif into_melee:
                 try:
                     precise = self.feat_receipt(i, "Precise Shot")
                 except ValueError:

@@ -176,6 +176,7 @@ const PROFILE_KEYS: &[&str] = &[
     "fury",
     "max_range",
     "shoot_into_melee",
+    "precise_shot",
     "ray_cl",
     "nonlethal_packets",
 ];
@@ -1126,7 +1127,7 @@ impl Turn {
                 // Every other op is resolved, or refused, by Turn::effect.
                 _ => continue,
             }
-            for k in ["ranged", "touch", "fury", "shoot_into_melee"] {
+            for k in ["ranged", "touch", "fury", "shoot_into_melee", "precise_shot"] {
                 if !e.get(k).map_or(true, Value::is_boolean) {
                     return unsupported(format!("profile flag {k} on {name}"));
                 }
@@ -4446,7 +4447,9 @@ impl Turn {
         // (abilities.Turn.feat_receipt keeps an empty hash as a receipt).
         let into_melee = e.get("shoot_into_melee") == Some(&json!(true)) && self.engaged(i, j);
         let mut precise = Value::Null;
-        let melee_penalty = if into_melee {
+        let melee_penalty = if into_melee && e.get("precise_shot") == Some(&json!(false)) {
+            4
+        } else if into_melee {
             let row = self.s["sheets"][i].get("feat_checks").and_then(Value::as_array).and_then(|rows| {
                 rows.iter().find(|r| {
                     r["name"].as_str().is_some_and(|n| n.to_lowercase() == "precise shot") && r["status"] == json!("pass")
