@@ -25,12 +25,14 @@ def configure(arik, rilvyr, mode):
     a["resistance"] = {"electricity": "immune"}
     a["contests"] = {"disarmed": {"attention": 11, "defense": 31}}
     if mode in ("luck", "monk"):
-        a["pools"]["luck"] = {"max": 1}
         a["contests"]["disarmed"]["reroll_pool"] = "luck"
+    else:
+        a["pools"].pop("luck", None)
+        a["abilities"].pop("Good Fortune", None)
     a["omitted"] = [
         "Other forms and equipment",
         "Dream and Pact options",
-        "Other Luck uses",
+        "Other Luck uses" if mode in ("luck", "monk") else "Luck excluded by scenario",
         "Movement and control",
         "Additional riders",
         "Alternative reactions",
