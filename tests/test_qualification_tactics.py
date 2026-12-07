@@ -819,6 +819,8 @@ class Integration(unittest.TestCase):
         )
         quick = next(e for e in log["events"] if "quick_draw" in e)
         self.assertEqual(quick["quick_draw"], "Tempest")
+        self.assertEqual(quick["item_source"]["sha256"], pit.ITEM_SOURCES["Tempest"]["sha256"])
+        self.assertEqual(quick["action_source"]["name"], "Quick Draw")
         self.assertEqual(result["units"][0]["form"], "tempest")
         self.assertFalse(any("equipment_transition" in e for e in log["events"]))
         self.assertTrue(any(e.get("ability") == "tempest routine" for e in log["events"]))
@@ -838,9 +840,11 @@ class Integration(unittest.TestCase):
         )
         equipment = next(e for e in log["events"] if "equipment_transition" in e)
         self.assertEqual(
-            equipment["actions"],
+            [{k: x[k] for k in ("operation", "item", "action")} for x in equipment["actions"]],
             [dict(operation="draw", item="Tempest", action="move")],
         )
+        self.assertEqual(equipment["actions"][0]["item_source"]["sha256"], pit.ITEM_SOURCES["Tempest"]["sha256"])
+        self.assertEqual(equipment["actions"][0]["action_source"]["name"], "Quick Draw")
 
     def test_quick_draw_does_not_waive_stowing(self):
         reports = pit.prepare("measured", "default")
@@ -851,10 +855,24 @@ class Integration(unittest.TestCase):
         )
         equipment = next(e for e in log["events"] if "equipment_transition" in e)
         self.assertEqual(
-            equipment["actions"],
+            [{k: x[k] for k in ("operation", "item", "action")} for x in equipment["actions"]],
             [dict(operation="stow", item="Narrow Measure", action="move")],
         )
+        self.assertEqual(equipment["actions"][0]["item_source"]["sha256"], pit.ITEM_SOURCES["Narrow Measure"]["sha256"])
+        self.assertEqual(equipment["actions"][0]["action_source"]["name"], "sheathe a weapon")
         self.assertFalse(any("quick_draw" in e for e in log["events"]))
+
+    def test_equipment_transition_sources_survive_and_fail_closed(self):
+        reports = pit.prepare("measured", "default")
+        forms = json.loads(json.dumps(reports[0]["card"]["forms"]))
+        self.assertEqual(forms["narrow"]["item_source"], forms["Narrow both"]["item_source"])
+        self.assertEqual(forms["tempest"]["item_source"], forms["storm"]["item_source"])
+        self.assertNotEqual(forms["narrow"]["item_source"], forms["tempest"]["item_source"])
+
+        source = copy.deepcopy(reports[0]["card"])
+        source["forms"]["narrow"]["draw_source"]["sha256"] = "0" * 64
+        with self.assertRaisesRegex(ValueError, "changed draw action source"):
+            pit.a.validate(pit.sheets.compile_sheet([source]))
 
     def test_combat_reflexes_opportunity_budget_and_movement(self):
         reports = pit.prepare("measured", "default")
