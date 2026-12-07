@@ -1424,3 +1424,81 @@ class KernelArrivalExit(unittest.TestCase):
                 except ValueError:
                     reason = None
                 self.assertEqual(reason is None, ok, reason)
+
+
+def shared_fixture():
+    """roster's shared body: the aspect spends the primary's hit points and
+    daily pool; the visitor strikes either."""
+    reports = [
+        replay_card(x, 40, pools={"daily": {"max": 2}}, abilities={
+            "pulse": dict(time="main", cost={"daily": 1},
+                          effects=[dict(op="energy", kind="light", value=7, target="other")])})
+        for x in ("Primary", "Aspect", "Visitor")
+    ]
+    people = [
+        dict(id="primary", team="pair", position=[0, 0, 0], speed=20),
+        dict(id="aspect", team="pair", position=[0, 5, 0], shared_hp="primary", shared_pools={"daily": "primary"}),
+        dict(id="visitor", team="other", position=[0, 0, 5], fly=20),
+    ]
+    state = r.start(reports, people, 4, True)
+    state["order"] = [0, 1, 2]
+    return state
+
+
+@unittest.skipUnless(NATIVE, "Rust unavailable")
+class KernelSharedBody(unittest.TestCase):
+    """roster shared_hp and shared_pools: bodies on one hit-point track and
+    one pool balance, written back to each sharer at the end of every turn."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.exe = kernel()
+
+    parity = KernelArrivalExit.parity
+
+    def test_shared_track_matches_the_reference(self):
+        for target in ("primary", "aspect"):
+            plans = [{}, {}, {"target": target}] * 6
+            state = taped(shared_fixture(), plans)
+            with self.subTest(target=target):
+                played = self.parity(state, plans)
+                after = played[2][0]
+                self.assertEqual([u["native"]["hp"] for u in after["units"]], [33, 33, 26])
+                self.assertEqual([u["left"]["daily"] for u in played[1][0]["units"]], [0, 0, 2])
+
+    def test_volley_excerpt_matches_the_reference(self):
+        effects = [
+            dict(op="profile", ranged=True, max_range=160, accuracy=b, deceptive=-8, dice="8d6", bonus=11,
+                 riders=[dict(kind="electricity", value="6d6")])
+            for b in (22, 20, 20)
+        ]
+        reports = [replay_card("Arik", 270), replay_card("Retsu", 211, 295, ac=22, dodge=12),
+                   replay_card("Aspect", 270, abilities={"Arsenal": dict(time="main", effects=effects)})]
+        actors = [
+            dict(id="Arik", team="shared", position=[5, 0, 0]),
+            dict(id="Retsu", team="opposition", position=[10, 0, 0]),
+            dict(id="Aspect", team="shared", position=[0, 0, 0], speed=5, shared_hp="Arik"),
+        ]
+        state = r.start(reports, actors, 0, True)
+        state.update(order=[0, 1, 2], index=26,
+                     tape=json.loads((ROOT / "examples" / "roster" / "round9.json").read_text()), cursor=0)
+        after, log = self.parity(state, [dict(move=[0, 5, 0], target="Retsu", main="Arsenal")])[0]
+        self.assertEqual([e["damage_dealt"] for e in log["events"] if "damage_dealt" in e], [62, 98, 53])
+        self.assertEqual([u["native"]["hp"] for u in after["units"]], [270, -2, 270])
+
+    def test_shared_records_are_validated(self):
+        base = taped(shared_fixture(), [])
+        cases = [
+            (lambda s: s["actors"][1].__setitem__("shared_hp", "nobody"), "shared HP owner"),
+            (lambda s: s["actors"][1].__setitem__("shared_hp", "visitor"), "invalid HP owner"),
+            (lambda s: s["units"][1]["native"].__setitem__("hp", 39), "shared HP totals differ"),
+            (lambda s: s["actors"][1].__setitem__("shared_pools", {"daily": "visitor"}), "invalid pool owner"),
+            (lambda s: s["units"][1]["left"].__setitem__("daily", 1), "shared pool balances differ"),
+        ]
+        for change, reason in cases:
+            with self.subTest(reason=reason), bridge.native(self.exe, "replay"):
+                s = copy.deepcopy(base)
+                change(s)
+                with self.assertRaises(bridge.Unsupported) as cm:
+                    bridge.turn(s, {})
+                self.assertEqual(str(cm.exception), reason)
