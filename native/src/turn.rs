@@ -614,6 +614,9 @@ impl Turn {
         if let Some(k) = card.keys().find(|k| !CARD_KEYS.contains(&k.as_str())) {
             return unsupported(format!("card key {k}"));
         }
+        if !card.get("sr").map_or(true, |v| v.as_i64().is_some_and(|v| v >= 0)) {
+            return unsupported("spell resistance other than a whole number");
+        }
         let pools = match card.get("pools").and_then(Value::as_object) {
             Some(p) => p,
             None => return unsupported("resource pools"),
@@ -701,6 +704,18 @@ impl Turn {
                     }
                     if e.get("target").is_some_and(|t| t != "other") {
                         return unsupported(format!("energy target on {name}"));
+                    }
+                    let value_ok = e.get("value").map_or(true, |v| {
+                        v.is_i64() || v.as_str().and_then(parse_dice).is_some_and(|(_, sides, _)| sides >= 1)
+                    });
+                    if !value_ok
+                        || !e.get("kind").is_some_and(Value::is_string)
+                        || !e.get("packets").map_or(true, |n| n.as_u64().is_some_and(|n| n <= 64))
+                        || !e.get("sr").map_or(true, Value::is_boolean)
+                        || (e.get("sr") == Some(&json!(true)) && !e.get("cl").is_some_and(Value::is_i64))
+                        || !e.get("condition").map_or(true, Value::is_string)
+                    {
+                        return unsupported(format!("energy record on {name}"));
                     }
                     continue;
                 }
@@ -1791,20 +1806,97 @@ impl Turn {
         Ok(true)
     }
 
-    /// abilities.Turn.effect for a profile: no save, no value, then the strike.
+    /// abilities.Turn.effect for a profile or an energy effect: spell
+    /// resistance, the save outcome, packets, the value, then the damage.
     fn effect(&mut self, k: usize, e: &Value) -> R<()> {
-        match e["op"].as_str() {
-            Some("profile") => {}
+        let op = match e["op"].as_str() {
+            Some(op @ ("profile" | "energy")) => op,
             Some(op) => return unsupported(format!("{op} effect")),
             None => return unsupported("effect without an op"),
+        };
+        let j = if e.get("target") == Some(&json!("other")) {
+            match self.other(k) {
+                Some(j) => j,
+                None => return unsupported("energy without a target"),
+            }
+        } else {
+            k
+        };
+        if e.get("sr") == Some(&json!(true)) {
+            let x = self.die(20)?;
+            let sr = self.s["sheets"][j]["card"]["sr"].as_i64().unwrap_or(0);
+            let cl = e["cl"].as_i64().unwrap_or(0);
+            self.event(json!({"sr": sr, "roll": x, "cl": cl}));
+            let beat = self.op("d20_check", json!({"raw": x, "total": x + cl, "target": sr, "natural": false}))?;
+            if beat != json!(true) {
+                return Ok(());
+            }
         }
         self.op(
             "save_outcome",
             json!({"saved": false, "half": false, "evasion_window": false, "evasion": false, "improved": false}),
         )?;
-        let value = self.op("halve", json!({"value": 0, "halve": false}))?;
-        self.profile(k, e)?;
-        self.event(json!({"actor": k, "target": k, "effect": "profile", "value": value}));
+        if op == "energy" {
+            if let Some(n) = e.get("packets").and_then(Value::as_u64) {
+                // Immunity and resistance to the spell are checked once above.
+                let mut packet = e.clone();
+                if let Some(m) = packet.as_object_mut() {
+                    for key in ["packets", "sr", "cl"] {
+                        m.remove(key);
+                    }
+                }
+                for _ in 0..n {
+                    self.effect(k, &packet)?;
+                }
+                return Ok(());
+            }
+        }
+        let rolled = match e.get("value") {
+            None => 0,
+            Some(Value::String(expr)) => {
+                let (count, sides, modifier) = parse_dice(expr).unwrap_or((0, 1, 0));
+                let mut total = modifier;
+                for _ in 0..count {
+                    total += self.die(sides)?;
+                }
+                total
+            }
+            Some(v) => v.as_i64().unwrap_or(0),
+        };
+        let mut value = self.op("halve", json!({"value": rolled, "halve": false}))?.as_i64().unwrap_or(0);
+        if op == "profile" {
+            self.profile(k, e)?;
+            self.event(json!({"actor": k, "target": j, "effect": "profile", "value": value}));
+            return Ok(());
+        }
+        if value < 0 {
+            return reject("negative restoration");
+        }
+        if e["kind"] == json!("physical") {
+            let armor = self.op(
+                "armor_damage",
+                json!({"raw": value, "dr": self.ni(j, "dr"), "ignores_armor": false, "multiplier": 1}),
+            )?;
+            value = armor["after_dr"].as_i64().unwrap_or(0);
+        }
+        // No resistance or sovereignty on a supported card.
+        value = self
+            .op("typed_damage", json!({"raw": value, "resistance": 0, "immune": false}))?
+            .as_i64()
+            .unwrap_or(0);
+        let left = self.op("damage", json!({"hp": self.ni(j, "hp"), "amount": value}))?;
+        self.set_nat(j, "hp", left);
+        // survive(j): no survival pool or lethal trigger on a supported card.
+        if value != 0 && j != k {
+            let score = self.s["score"][k].as_i64().unwrap_or(0);
+            self.s["score"][k] = json!(score + 1);
+        }
+        if self.ni(j, "hp") <= 0 && !self.nb(j, "critical_immune") {
+            let table = self.critical_table(j, value)?;
+            self.event(json!({"location": table["location"], "severity": table["severity_d6"],
+                              "consequence": table["consequence"]}));
+        }
+        self.event(json!({"actor": k, "target": j, "effect": "energy", "value": value}));
         Ok(())
     }
 
@@ -1946,9 +2038,26 @@ impl Turn {
                 x.insert("result".into(), json!("DEFENDED (GURPS contest)"));
                 x.insert("damage_dealt".into(), json!(0));
             } else {
-                if ranged || e.get("damage_kind").is_some() || e.get("ray_cl").is_some() {
-                    return unsupported("ray or energy damage");
+                // A ray checks spell resistance after the defense.
+                if let Some(cl) = e.get("ray_cl").and_then(Value::as_i64) {
+                    let sr = self.s["sheets"][j]["card"]["sr"].as_i64().unwrap_or(0);
+                    if sr != 0 {
+                        let face = self.die(20)?;
+                        let beat = self.op(
+                            "d20_check",
+                            json!({"raw": face, "total": face + cl, "target": sr, "natural": false}),
+                        )?;
+                        let failed = beat != json!(true);
+                        self.event(json!({"actor": i, "target": j, "ray": true, "sr": sr, "roll": face,
+                                          "cl": cl, "resisted": failed}));
+                        if failed {
+                            x.insert("result".into(), json!("negated after defense"));
+                            x.insert("damage_dealt".into(), json!(0));
+                            return self.after_strike(i, j, x, method, options, hit, 0);
+                        }
+                    }
                 }
+                let ignores_armor = e.get("ray_cl").is_some() || e.get("damage_kind").is_some();
                 let mut dmg_rolls = Vec::new();
                 for _ in 0..count {
                     dmg_rolls.push(self.die(sides)?);
@@ -1961,9 +2070,18 @@ impl Turn {
                 };
                 let armor = self.op(
                     "armor_damage",
-                    json!({"raw": raw_damage, "dr": self.ni(j, "dr"), "ignores_armor": false, "multiplier": multiplier}),
+                    json!({"raw": raw_damage, "dr": self.ni(j, "dr"), "ignores_armor": ignores_armor,
+                           "multiplier": multiplier}),
                 )?;
-                let packet = armor["final"].as_i64().unwrap_or(0);
+                let mut packet = armor["final"].as_i64().unwrap_or(0);
+                if let Some(kind) = e.get("damage_kind") {
+                    let applied = self
+                        .op("typed_damage", json!({"raw": packet, "resistance": 0, "immune": false}))?
+                        .as_i64()
+                        .unwrap_or(0);
+                    x.insert("base_packet".into(), json!({"kind": kind, "raw": packet, "applied": applied}));
+                    packet = applied;
+                }
                 let after = self.op(
                     "injury_packet",
                     json!({"hp": self.ni(j, "hp"), "nonlethal": 0, "lethal_damage": packet, "nonlethal_damage": 0}),
@@ -2003,6 +2121,21 @@ impl Turn {
                 x.insert("result".into(), json!("HIT — damage dealt"));
             }
         }
+        self.after_strike(i, j, x, method, options, hit, fury_damage)
+    }
+
+    /// The rest of abilities.Turn.profile once the strike is resolved.
+    #[allow(clippy::too_many_arguments)]
+    fn after_strike(
+        &mut self,
+        i: usize,
+        j: usize,
+        mut x: Map<String, Value>,
+        method: Option<&str>,
+        options: Value,
+        hit: bool,
+        fury_damage: i64,
+    ) -> R<()> {
         // Back in profile: name the defense that was rolled.
         if let (Some(m), true) = (method, x.get("defense_rolled") == Some(&json!(true))) {
             if self.trace {

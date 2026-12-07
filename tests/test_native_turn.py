@@ -258,8 +258,11 @@ SCENES = {
         [{}],
     ]),
 }
+CAST = [{"main": "Magic Missile"}, {"main": "Quarterstaff"}, {}]
+SCENES["missile"] = (cl.INTERRUPT, [[{}], CAST] * 4)
+SCENES["missile-melee"] = (dict(cl.INTERRUPT, hob=[5, 0, 0]), [[{}], CAST] * 12)
 # What a scene may reach that the kernel turn does not resolve yet.
-OPEN = {"energy effect", "ray or energy damage"}
+OPEN = set()
 
 
 @unittest.skipUnless(NATIVE, "Rust unavailable")
