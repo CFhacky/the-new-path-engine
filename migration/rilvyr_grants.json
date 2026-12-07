@@ -1,0 +1,787 @@
+{
+ "character": "Rilvyr",
+ "source": "Rilvyr's committed sources (examples/characters/rilvyr.json, rilvyr-native.json, rilvyr-training.json, rilvyr-preparation.json and the pit loadout)",
+ "extracted": "2026-12-07",
+ "note": "Names only. Sections are the committed source file and key each entry comes from. The private December pit dossier these files reconstruct is not in the repository.",
+ "grants": [
+  {
+   "name": "Pearl of Black Doubt",
+   "category": "ability",
+   "section": "rilvyr.json abilities",
+   "status": "rule",
+   "target": [
+    "Pearl of Black Doubt"
+   ]
+  },
+  {
+   "name": "Iron Heart Focus",
+   "category": "ability",
+   "section": "rilvyr.json abilities",
+   "status": "rule",
+   "target": [
+    "Iron Heart Focus"
+   ]
+  },
+  {
+   "name": "Wall of Blades",
+   "category": "ability",
+   "section": "rilvyr.json abilities",
+   "status": "rule",
+   "target": [
+    "Wall of Blades"
+   ]
+  },
+  {
+   "name": "Recover",
+   "category": "ability",
+   "section": "rilvyr.json abilities",
+   "status": "rule",
+   "target": [
+    "Recover"
+   ]
+  },
+  {
+   "name": "Greater Insightful Strike",
+   "category": "ability",
+   "section": "rilvyr.json abilities",
+   "status": "rule",
+   "target": [
+    "Greater Insightful Strike"
+   ]
+  },
+  {
+   "name": "Ordinary",
+   "category": "ability",
+   "section": "rilvyr.json abilities",
+   "status": "rule",
+   "target": [
+    "Ordinary"
+   ]
+  },
+  {
+   "name": "Speed",
+   "category": "ability",
+   "section": "rilvyr.json abilities",
+   "status": "rule",
+   "target": [
+    "Speed"
+   ]
+  },
+  {
+   "name": "Punishing Stance",
+   "category": "maneuver",
+   "section": "rilvyr-training.json",
+   "status": "rule",
+   "target": [
+    "Punishing Stance"
+   ]
+  },
+  {
+   "name": "Moment of Perfect Mind",
+   "category": "maneuver",
+   "section": "rilvyr-training.json",
+   "status": "rule",
+   "target": [
+    "Moment of Perfect Mind"
+   ]
+  },
+  {
+   "name": "Iron Heart Surge",
+   "category": "maneuver",
+   "section": "rilvyr-training.json",
+   "status": "rule",
+   "target": [
+    "Iron Heart Surge"
+   ]
+  },
+  {
+   "name": "Insightful Strike",
+   "category": "maneuver",
+   "section": "rilvyr-training.json",
+   "status": "rule",
+   "target": [
+    "Insightful Strike"
+   ]
+  },
+  {
+   "name": "Quicksilver Motion",
+   "category": "maneuver",
+   "section": "rilvyr-training.json",
+   "status": "rule",
+   "target": [
+    "Quicksilver Motion"
+   ]
+  },
+  {
+   "name": "Sapphire Nightmare Blade",
+   "category": "maneuver",
+   "section": "rilvyr-training.json",
+   "status": "out",
+   "reason": "replaced or retrained; not a current grant"
+  },
+  {
+   "name": "Stance change (Pearl and Punishing)",
+   "category": "class_feature",
+   "section": "rilvyr-training.json",
+   "status": "rule",
+   "target": [
+    "Enter Pearl",
+    "Enter Punishing"
+   ]
+  },
+  {
+   "name": "Fighter 12, Warblade 8",
+   "category": "class_feature",
+   "section": "classes (rilvyr.json)",
+   "status": "card",
+   "target": "classes"
+  },
+  {
+   "name": "Battle Clarity",
+   "category": "class_feature",
+   "section": "classes (rilvyr.json)",
+   "status": "card",
+   "target": "warblade_features"
+  },
+  {
+   "name": "Battle Cunning",
+   "category": "class_feature",
+   "section": "classes (rilvyr.json)",
+   "status": "card",
+   "target": "warblade_features"
+  },
+  {
+   "name": "Warblade maneuver recovery",
+   "category": "class_feature",
+   "section": "classes (rilvyr.json)",
+   "status": "rule",
+   "target": [
+    "Recover"
+   ]
+  },
+  {
+   "name": "Weapon Focus (primary)",
+   "category": "feat",
+   "section": "fighter_first_selections (pit)",
+   "status": "feat",
+   "target": "Weapon Focus (primary)"
+  },
+  {
+   "name": "Combat Expertise",
+   "category": "feat",
+   "section": "fighter_first_selections (pit)",
+   "status": "feat",
+   "target": "Combat Expertise"
+  },
+  {
+   "name": "Weapon Specialization (primary)",
+   "category": "feat",
+   "section": "fighter_first_selections (pit)",
+   "status": "feat",
+   "target": "Weapon Specialization (primary)"
+  },
+  {
+   "name": "Greater Weapon Focus (primary)",
+   "category": "feat",
+   "section": "fighter_first_selections (pit)",
+   "status": "feat",
+   "target": "Greater Weapon Focus (primary)"
+  },
+  {
+   "name": "Improved Critical (primary)",
+   "category": "feat",
+   "section": "fighter_first_selections (pit)",
+   "status": "feat",
+   "target": "Improved Critical (primary)"
+  },
+  {
+   "name": "Greater Weapon Specialization (primary)",
+   "category": "feat",
+   "section": "fighter_first_selections (pit)",
+   "status": "feat",
+   "target": "Greater Weapon Specialization (primary)"
+  },
+  {
+   "name": "Improved Disarm",
+   "category": "feat",
+   "section": "fighter_first_selections (pit)",
+   "status": "feat",
+   "target": "Improved Disarm",
+   "rules": [
+    "Weapon Disarm"
+   ]
+  },
+  {
+   "name": "ST17",
+   "category": "attribute",
+   "section": "rilvyr-native.json cp_ledger Attributes",
+   "status": "card",
+   "target": "native_attributes"
+  },
+  {
+   "name": "DX17",
+   "category": "attribute",
+   "section": "rilvyr-native.json cp_ledger Attributes",
+   "status": "card",
+   "target": "native_attributes"
+  },
+  {
+   "name": "IQ13",
+   "category": "attribute",
+   "section": "rilvyr-native.json cp_ledger Attributes",
+   "status": "card",
+   "target": "native_attributes"
+  },
+  {
+   "name": "HT15",
+   "category": "attribute",
+   "section": "rilvyr-native.json cp_ledger Attributes",
+   "status": "card",
+   "target": "native_attributes"
+  },
+  {
+   "name": "Will16",
+   "category": "attribute",
+   "section": "rilvyr-native.json cp_ledger Attributes",
+   "status": "card",
+   "target": "native_attributes"
+  },
+  {
+   "name": "Per17",
+   "category": "attribute",
+   "section": "rilvyr-native.json cp_ledger Attributes",
+   "status": "card",
+   "target": "native_attributes"
+  },
+  {
+   "name": "HP20",
+   "category": "attribute",
+   "section": "rilvyr-native.json cp_ledger Attributes",
+   "status": "card",
+   "target": "native_hp"
+  },
+  {
+   "name": "FP17",
+   "category": "attribute",
+   "section": "rilvyr-native.json cp_ledger Attributes",
+   "status": "out",
+   "reason": "native GURPS or Lambda technique; no fused executable mapping yet"
+  },
+  {
+   "name": "Combat Reflexes, both systems",
+   "category": "advantage",
+   "section": "rilvyr-native.json cp_ledger Advantages",
+   "status": "feat",
+   "target": "Combat Reflexes"
+  },
+  {
+   "name": "Weapon Master, narrow specialty",
+   "category": "advantage",
+   "section": "rilvyr-native.json cp_ledger Advantages",
+   "status": "total",
+   "target": "defense"
+  },
+  {
+   "name": "Enhanced Parry 1, specialty",
+   "category": "advantage",
+   "section": "rilvyr-native.json cp_ledger Advantages",
+   "status": "card",
+   "target": "enhanced_parry"
+  },
+  {
+   "name": "Ambidexterity",
+   "category": "advantage",
+   "section": "rilvyr-native.json cp_ledger Advantages",
+   "status": "out",
+   "reason": "the sheet records no numeric rule to execute"
+  },
+  {
+   "name": "High Pain Threshold",
+   "category": "advantage",
+   "section": "rilvyr-native.json cp_ledger Advantages",
+   "status": "open",
+   "reason": "no GURPS shock penalty in the fused injury model, so the advantage has nothing to cancel"
+  },
+  {
+   "name": "Very Fit",
+   "category": "advantage",
+   "section": "rilvyr-native.json cp_ledger Advantages",
+   "status": "out",
+   "reason": "persistent cost or between-encounter state; not encounter state"
+  },
+  {
+   "name": "Acute Hearing 2",
+   "category": "advantage",
+   "section": "rilvyr-native.json cp_ledger Advantages",
+   "status": "open",
+   "reason": "the card has no Listen total; hearing checks for Rilvyr would need one"
+  },
+  {
+   "name": "Wealthy",
+   "category": "advantage",
+   "section": "rilvyr-native.json cp_ledger Advantages",
+   "status": "out",
+   "reason": "social, downtime, travel or narrative effect; outside encounter scope"
+  },
+  {
+   "name": "Independent Income 5",
+   "category": "advantage",
+   "section": "rilvyr-native.json cp_ledger Advantages",
+   "status": "out",
+   "reason": "social, downtime, travel or narrative effect; outside encounter scope"
+  },
+  {
+   "name": "Common Sense",
+   "category": "advantage",
+   "section": "rilvyr-native.json cp_ledger Advantages",
+   "status": "out",
+   "reason": "social, downtime, travel or narrative effect; outside encounter scope"
+  },
+  {
+   "name": "Pit and merchant contacts, package",
+   "category": "advantage",
+   "section": "rilvyr-native.json cp_ledger Advantages",
+   "status": "out",
+   "reason": "social, downtime, travel or narrative effect; outside encounter scope"
+  },
+  {
+   "name": "Reputation, local package",
+   "category": "advantage",
+   "section": "rilvyr-native.json cp_ledger Advantages",
+   "status": "out",
+   "reason": "social, downtime, travel or narrative effect; outside encounter scope"
+  },
+  {
+   "name": "Broadsword",
+   "category": "skill",
+   "section": "rilvyr-native.json cp_ledger Skills",
+   "status": "card",
+   "target": "native_skills"
+  },
+  {
+   "name": "Wrestling",
+   "category": "skill",
+   "section": "rilvyr-native.json cp_ledger Skills",
+   "status": "out",
+   "reason": "grapple or throw option beyond the modelled hold and escape"
+  },
+  {
+   "name": "Judo",
+   "category": "skill",
+   "section": "rilvyr-native.json cp_ledger Skills",
+   "status": "out",
+   "reason": "grapple or throw option beyond the modelled hold and escape"
+  },
+  {
+   "name": "Acrobatics",
+   "category": "skill",
+   "section": "rilvyr-native.json cp_ledger Skills",
+   "status": "card",
+   "target": "skills"
+  },
+  {
+   "name": "Tactics",
+   "category": "skill",
+   "section": "rilvyr-native.json cp_ledger Skills",
+   "status": "out",
+   "reason": "native GURPS or Lambda technique; no fused executable mapping yet"
+  },
+  {
+   "name": "Observation",
+   "category": "skill",
+   "section": "rilvyr-native.json cp_ledger Skills",
+   "status": "out",
+   "reason": "utility spell, sense or detection not imported; the card omits untranslated spells"
+  },
+  {
+   "name": "Stealth",
+   "category": "skill",
+   "section": "rilvyr-native.json cp_ledger Skills",
+   "status": "out",
+   "reason": "utility spell, sense or detection not imported; the card omits untranslated spells"
+  },
+  {
+   "name": "Running",
+   "category": "skill",
+   "section": "rilvyr-native.json cp_ledger Skills",
+   "status": "out",
+   "reason": "the sheet records no numeric rule to execute"
+  },
+  {
+   "name": "Climbing",
+   "category": "skill",
+   "section": "rilvyr-native.json cp_ledger Skills",
+   "status": "out",
+   "reason": "the sheet records no numeric rule to execute"
+  },
+  {
+   "name": "Shortsword",
+   "category": "skill",
+   "section": "rilvyr-native.json cp_ledger Skills",
+   "status": "form",
+   "target": "reserve_sword",
+   "rules": [
+    "Reserve",
+    "Reserve single"
+   ]
+  },
+  {
+   "name": "Meditation",
+   "category": "skill",
+   "section": "rilvyr-native.json cp_ledger Skills",
+   "status": "out",
+   "reason": "social, downtime, travel or narrative effect; outside encounter scope"
+  },
+  {
+   "name": "Detect-Lies",
+   "category": "skill",
+   "section": "rilvyr-native.json cp_ledger Skills",
+   "status": "out",
+   "reason": "social, downtime, travel or narrative effect; outside encounter scope"
+  },
+  {
+   "name": "Leadership",
+   "category": "skill",
+   "section": "rilvyr-native.json cp_ledger Skills",
+   "status": "out",
+   "reason": "social, downtime, travel or narrative effect; outside encounter scope"
+  },
+  {
+   "name": "Intimidation",
+   "category": "skill",
+   "section": "rilvyr-native.json cp_ledger Skills",
+   "status": "out",
+   "reason": "social, downtime, travel or narrative effect; outside encounter scope"
+  },
+  {
+   "name": "Diplomacy",
+   "category": "skill",
+   "section": "rilvyr-native.json cp_ledger Skills",
+   "status": "out",
+   "reason": "social, downtime, travel or narrative effect; outside encounter scope"
+  },
+  {
+   "name": "Body-Language",
+   "category": "skill",
+   "section": "rilvyr-native.json cp_ledger Skills",
+   "status": "out",
+   "reason": "social, downtime, travel or narrative effect; outside encounter scope"
+  },
+  {
+   "name": "Fast-Talk",
+   "category": "skill",
+   "section": "rilvyr-native.json cp_ledger Skills",
+   "status": "out",
+   "reason": "social, downtime, travel or narrative effect; outside encounter scope"
+  },
+  {
+   "name": "Streetwise",
+   "category": "skill",
+   "section": "rilvyr-native.json cp_ledger Skills",
+   "status": "out",
+   "reason": "social, downtime, travel or narrative effect; outside encounter scope"
+  },
+  {
+   "name": "Riding",
+   "category": "skill",
+   "section": "rilvyr-native.json cp_ledger Skills",
+   "status": "out",
+   "reason": "social, downtime, travel or narrative effect; outside encounter scope"
+  },
+  {
+   "name": "Swimming",
+   "category": "skill",
+   "section": "rilvyr-native.json cp_ledger Skills",
+   "status": "out",
+   "reason": "social, downtime, travel or narrative effect; outside encounter scope"
+  },
+  {
+   "name": "First-Aid",
+   "category": "skill",
+   "section": "rilvyr-native.json cp_ledger Skills",
+   "status": "out",
+   "reason": "social, downtime, travel or narrative effect; outside encounter scope"
+  },
+  {
+   "name": "Savoir-Faire",
+   "category": "skill",
+   "section": "rilvyr-native.json cp_ledger Skills",
+   "status": "out",
+   "reason": "social, downtime, travel or narrative effect; outside encounter scope"
+  },
+  {
+   "name": "Merchant",
+   "category": "skill",
+   "section": "rilvyr-native.json cp_ledger Skills",
+   "status": "out",
+   "reason": "social, downtime, travel or narrative effect; outside encounter scope"
+  },
+  {
+   "name": "Gambling",
+   "category": "skill",
+   "section": "rilvyr-native.json cp_ledger Skills",
+   "status": "out",
+   "reason": "social, downtime, travel or narrative effect; outside encounter scope"
+  },
+  {
+   "name": "Teaching",
+   "category": "skill",
+   "section": "rilvyr-native.json cp_ledger Skills",
+   "status": "out",
+   "reason": "social, downtime, travel or narrative effect; outside encounter scope"
+  },
+  {
+   "name": "Strategy",
+   "category": "skill",
+   "section": "rilvyr-native.json cp_ledger Skills",
+   "status": "out",
+   "reason": "social, downtime, travel or narrative effect; outside encounter scope"
+  },
+  {
+   "name": "Carousing",
+   "category": "skill",
+   "section": "rilvyr-native.json cp_ledger Skills",
+   "status": "out",
+   "reason": "social, downtime, travel or narrative effect; outside encounter scope"
+  },
+  {
+   "name": "Area-Knowledge",
+   "category": "skill",
+   "section": "rilvyr-native.json cp_ledger Skills",
+   "status": "out",
+   "reason": "social, downtime, travel or narrative effect; outside encounter scope"
+  },
+  {
+   "name": "Drow campaign package, net of attributes",
+   "category": "racial",
+   "section": "rilvyr-native.json cp_ledger Ancestry",
+   "status": "rule",
+   "target": [
+    "Dancing Lights",
+    "Drow darkness",
+    "Faerie Fire"
+   ]
+  },
+  {
+   "name": "Drow spell resistance",
+   "category": "racial",
+   "section": "rilvyr-native.json cp_ledger Ancestry",
+   "status": "card",
+   "target": "sr"
+  },
+  {
+   "name": "Professional code",
+   "category": "disadvantage",
+   "section": "rilvyr-native.json cp_ledger Disadvantages",
+   "status": "out",
+   "reason": "social, downtime, travel or narrative effect; outside encounter scope"
+  },
+  {
+   "name": "Household duty",
+   "category": "disadvantage",
+   "section": "rilvyr-native.json cp_ledger Disadvantages",
+   "status": "out",
+   "reason": "social, downtime, travel or narrative effect; outside encounter scope"
+  },
+  {
+   "name": "Overconfidence",
+   "category": "disadvantage",
+   "section": "rilvyr-native.json cp_ledger Disadvantages",
+   "status": "out",
+   "reason": "social, downtime, travel or narrative effect; outside encounter scope"
+  },
+  {
+   "name": "Stubbornness",
+   "category": "disadvantage",
+   "section": "rilvyr-native.json cp_ledger Disadvantages",
+   "status": "out",
+   "reason": "social, downtime, travel or narrative effect; outside encounter scope"
+  },
+  {
+   "name": "Vanity, conspicuous spending, jewellery, independence, keeps purse records",
+   "category": "disadvantage",
+   "section": "rilvyr-native.json cp_ledger Disadvantages",
+   "status": "out",
+   "reason": "social, downtime, travel or narrative effect; outside encounter scope"
+  },
+  {
+   "name": "Dodge",
+   "category": "feat",
+   "section": "rilvyr-native.json cp_ledger Purchases",
+   "status": "feat",
+   "target": "Dodge"
+  },
+  {
+   "name": "Mobility",
+   "category": "feat",
+   "section": "rilvyr-native.json cp_ledger Purchases",
+   "status": "feat",
+   "target": "Mobility"
+  },
+  {
+   "name": "Blind-Fight",
+   "category": "feat",
+   "section": "rilvyr-native.json cp_ledger Purchases",
+   "status": "feat",
+   "target": "Blind-Fight"
+  },
+  {
+   "name": "Iron Will",
+   "category": "feat",
+   "section": "rilvyr-native.json cp_ledger Purchases",
+   "status": "feat",
+   "target": "Iron Will"
+  },
+  {
+   "name": "Skill Focus (Concentration)",
+   "category": "feat",
+   "section": "rilvyr-native.json cp_ledger Purchases",
+   "status": "feat",
+   "target": "Skill Focus (Concentration)"
+  },
+  {
+   "name": "Improved Unarmed Strike",
+   "category": "feat",
+   "section": "rilvyr-native.json cp_ledger Purchases",
+   "status": "feat",
+   "target": "Improved Unarmed Strike",
+   "rules": [
+    "Unarmed strike (lethal)",
+    "Unarmed strike (restrained)"
+   ]
+  },
+  {
+   "name": "Combat Familiarity incl. recognition check",
+   "category": "feat",
+   "section": "rilvyr-native.json cp_ledger Purchases",
+   "status": "rule",
+   "target": [
+    "Combat Familiarity"
+   ]
+  },
+  {
+   "name": "Combat Reflexes already charged",
+   "category": "feat",
+   "section": "rilvyr-native.json cp_ledger Purchases",
+   "status": "feat",
+   "target": "Combat Reflexes"
+  },
+  {
+   "name": "Fighter and Warblade grants",
+   "category": "class_feature",
+   "section": "rilvyr-native.json cp_ledger Purchases",
+   "status": "card",
+   "target": "classes"
+  },
+  {
+   "name": "Concentration ranks",
+   "category": "skill_ranks",
+   "section": "rilvyr.json skill_ranks",
+   "status": "card",
+   "target": "skills"
+  },
+  {
+   "name": "Tumble ranks",
+   "category": "skill_ranks",
+   "section": "rilvyr.json skill_ranks",
+   "status": "card",
+   "target": "skills"
+  },
+  {
+   "name": "Balance ranks",
+   "category": "skill_ranks",
+   "section": "rilvyr.json skill_ranks",
+   "status": "card",
+   "target": "skills"
+  },
+  {
+   "name": "Jump ranks",
+   "category": "skill_ranks",
+   "section": "rilvyr.json skill_ranks",
+   "status": "total",
+   "target": "skills"
+  },
+  {
+   "name": "Climb ranks",
+   "category": "skill_ranks",
+   "section": "rilvyr.json skill_ranks",
+   "status": "out",
+   "reason": "the sheet records no numeric rule to execute"
+  },
+  {
+   "name": "Swim ranks",
+   "category": "skill_ranks",
+   "section": "rilvyr.json skill_ranks",
+   "status": "out",
+   "reason": "the sheet records no numeric rule to execute"
+  },
+  {
+   "name": "Ride ranks",
+   "category": "skill_ranks",
+   "section": "rilvyr.json skill_ranks",
+   "status": "out",
+   "reason": "social, downtime, travel or narrative effect; outside encounter scope"
+  },
+  {
+   "name": "Intimidate ranks",
+   "category": "skill_ranks",
+   "section": "rilvyr.json skill_ranks",
+   "status": "out",
+   "reason": "social, downtime, travel or narrative effect; outside encounter scope"
+  },
+  {
+   "name": "Martial Lore ranks",
+   "category": "skill_ranks",
+   "section": "rilvyr.json skill_ranks",
+   "status": "out",
+   "reason": "utility spell, sense or detection not imported; the card omits untranslated spells"
+  },
+  {
+   "name": "Widow's Allowance (primary longsword)",
+   "category": "item",
+   "section": "pit loadout (December pit dossier)",
+   "status": "form",
+   "target": "widow",
+   "rules": [
+    "Single"
+   ]
+  },
+  {
+   "name": "The Second Solicitor (reserve sword)",
+   "category": "item",
+   "section": "pit loadout (December pit dossier)",
+   "status": "form",
+   "target": "reserve_sword"
+  },
+  {
+   "name": "Mithral shirt",
+   "category": "item",
+   "section": "pit loadout (December pit dossier)",
+   "status": "total",
+   "target": "ac"
+  },
+  {
+   "name": "Escape a hold (SRD grapple, universal action)",
+   "category": "universal",
+   "section": "SRD 3.5 grapple",
+   "status": "rule",
+   "target": [
+    "Escape"
+   ]
+  },
+  {
+   "name": "Unarmed fallback after both weapons are lost",
+   "category": "universal",
+   "section": "pit loadout (December pit dossier)",
+   "status": "form",
+   "target": "empty"
+  },
+  {
+   "name": "Improved Initiative",
+   "category": "feat",
+   "section": "audit_feats (pit)",
+   "status": "feat",
+   "target": "Improved Initiative"
+  }
+ ]
+}
