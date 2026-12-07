@@ -176,6 +176,46 @@ def round_upkeep(reactions, opportunity_max, hp, max_hp, recovery, pools):
                 pools=[m if reset == "round" else left for left, m, reset in pools])
 
 
+def save_outcome(saved, half, evasion_window, evasion, improved):
+    """negated, evaded, half or full, for an effect with a save.
+
+    ``evasion_window``: a Reflex-for-half energy effect on a creature that can act."""
+    backend = f._transition_backend.get()
+    if backend:
+        return backend("save_outcome", saved=saved, half=half, evasion_window=evasion_window,
+                       evasion=evasion, improved=improved)
+    if saved and not half:
+        return "negated"
+    if evasion_window and saved and (improved or evasion):
+        return "evaded"
+    return "half" if saved or (evasion_window and improved) else "full"
+
+
+def halve(value, halved):
+    backend = f._transition_backend.get()
+    if backend:
+        return backend("halve", value=value, halve=halved)
+    return value // (2 if halved else 1)
+
+
+def heal_amount(hp, max_hp, value, pool=None):
+    """(new HP, pool left) for healing, optionally paid from a pool."""
+    backend = f._transition_backend.get()
+    if backend:
+        return tuple(backend("heal", hp=hp, max_hp=max_hp, value=value, pool=pool))
+    if pool is not None:
+        value = min(value, max_hp - hp, pool)
+        pool -= value
+    return min(max_hp, hp + value), pool
+
+
+def restore_amount(left, maximum, value):
+    backend = f._transition_backend.get()
+    if backend:
+        return backend("restore", left=left, max=maximum, value=value)
+    return min(maximum, left + value)
+
+
 def commit_ability(name, rule, unit):
     costs = rule.get("cost", {})
     prepared = bool(rule.get("prepared"))
@@ -2239,27 +2279,29 @@ class Turn:
                 )
             self.events.append(dict(actor=i, adapted=saved))
             return
-        if saved and not e.get("half"):
+        window = bool(op == "energy" and e.get("half") and e.get("save") == "ref"
+                      and not self.disabled(j))
+        outcome = save_outcome(bool(saved), bool(e.get("half")), window,
+                               window and self.mod(j, "evasion") > 0,
+                               window and self.mod(j, "improved_evasion") > 0)
+        if outcome == "negated":
             return
-        halve = saved
-        if op == "energy" and e.get("half") and e.get("save") == "ref" and not self.disabled(j):
-            improved = self.mod(j, "improved_evasion") > 0
-            if saved and (improved or self.mod(j, "evasion") > 0):
-                self.events.append(dict(actor=j, effect="evasion", value=0))
-                return
-            halve = saved or improved
+        if outcome == "evaded":
+            self.events.append(dict(actor=j, effect="evasion", value=0))
+            return
+        halved = outcome == "half"
         if op == "energy" and "packets" in e:
             # Immunity and resistance to the spell are checked once above.
             packet = {k: v for k, v in e.items() if k not in {"packets", "sr", "cl"}}
             for _ in range(e["packets"]):
                 self.effect(i, packet)
             return
-        value = roll(e.get("value", 0)) // (2 if halve else 1)
+        value = halve(roll(e.get("value", 0)), halved)
         if op in ("heal", "restore", "energy"):
             require(value >= 0, "negative restoration")
         if op == "energy":
             if e["kind"] == "physical":
-                value = max(0, value - d.dr)
+                value = f.armor_damage(value, d.dr, False, 1)[1]
             resistance = 0 if e.get("bypass") else self.c[j].get("resistance", {}).get(e["kind"], 0)
             if resistance == "immune" and e.get("ignore_immunity"):
                 resistance = 0
@@ -2283,14 +2325,13 @@ class Turn:
                     )
                 )
         elif op == "heal":
-            if "from_pool" in e:
-                key = e["from_pool"]
-                value = min(value, d.max_hp - d.hp, u["left"][key])
-                u["left"][key] -= value
-            d.hp = min(d.max_hp, d.hp + value)
+            key = e.get("from_pool")
+            d.hp, left = heal_amount(d.hp, d.max_hp, value, u["left"][key] if key else None)
+            if key:
+                u["left"][key] = left
         elif op == "restore":
             k = e["pool"]
-            u["left"][k] = min(self.c[j]["pools"][k]["max"], u["left"][k] + value)
+            u["left"][k] = restore_amount(u["left"][k], self.c[j]["pools"][k]["max"], value)
         elif op in ("substitute", "save_bonus"):
             self.window[op] = value
         elif op == "purge":

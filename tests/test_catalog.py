@@ -51,6 +51,16 @@ class Catalog(unittest.TestCase):
                 t.effect(0, dict(op="energy", kind="cold", value=11, save="ref", dc=15, half=True))
             self.assertEqual(t.d[0].hp, 40 - loss)
 
+    def test_pool_effects(self):
+        x = card(pools={"ki": {"max": 4, "current": 1}})
+        self.assertTrue(x["ready"], x["errors"])
+        t = a.Turn(setup(x))
+        t.effect(0, dict(op="restore", pool="ki", value=9))
+        self.assertEqual(t.u[0]["left"]["ki"], 4)
+        t.d[0].hp = 30
+        t.effect(0, dict(op="heal", value=20, from_pool="ki"))
+        self.assertEqual((t.d[0].hp, t.u[0]["left"]["ki"]), (34, 0))
+
     def test_opponent_window(self):
         x = setup(
             card(

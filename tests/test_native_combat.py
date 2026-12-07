@@ -1,7 +1,7 @@
 """Shared combat kernel: the same fights resolve identically in Python and Rust.
 
 The attack roll (natural limits, threat), the d20 test used for confirmation,
-saves and spell resistance, damage after DR and the multiplier, and typed
+saves and spell resistance, effect saves (evasion), healing, damage after DR and the multiplier, and typed
 damage after resistance are kernel transitions alongside the scheduler,
 retained dice, defense choice and contest, critical location and injury
 packets. Each test runs the Python reference first; with a Rust toolchain the
@@ -44,6 +44,7 @@ SUITES = [
     "test_quicksilver_equipment",
     "test_weapon_disarm",
     "test_qualification_tactics",
+    "test_catalog",
 ]
 
 
@@ -160,6 +161,23 @@ class Contract(unittest.TestCase):
             abilities.round_upkeep(2, 1, 7, 10, 5, [[0, 2, "round"], [0, 2, "turn"]]),
             dict(reactions=2, opportunity_left=1, restored=3, pools=[2, 0]))
         self.assertEqual(abilities.round_upkeep(1, 1, 10, 10, 5, [])["restored"], 0)
+        # Effect dispatch: save outcome, halving, healing and pool restoration.
+        for args, expected in (
+            ((True, False, False, False, False), "negated"),
+            ((True, True, True, True, False), "evaded"),
+            ((False, True, True, False, True), "half"),
+            ((False, True, True, True, False), "full"),
+            ((True, True, False, True, True), "half"),
+            ((False, False, False, False, False), "full"),
+        ):
+            self.assertEqual(abilities.save_outcome(*args), expected, args)
+        self.assertEqual(abilities.halve(7, True), 3)
+        self.assertEqual(abilities.halve(7, False), 7)
+        self.assertEqual(abilities.heal_amount(5, 10, 8), (10, None))
+        self.assertEqual(abilities.heal_amount(5, 10, 8, 3), (8, 0))
+        self.assertEqual(abilities.heal_amount(5, 10, 2, 9), (7, 7))
+        self.assertEqual(abilities.restore_amount(2, 5, 9), 5)
+        self.assertEqual(abilities.restore_amount(2, 5, 1), 3)
 
     def test_reference(self):
         self.check()
@@ -214,7 +232,8 @@ class FullCombat(unittest.TestCase):
         for op in ("attack_roll", "d20_check", "armor_damage", "typed_damage", "select",
                    "contest", "location", "injury_packet", "action_window", "spend_window",
                    "pay_action", "power_attack", "disarm_contest", "commit_ability", "expire",
-                   "mod_expiry", "turn_upkeep", "round_upkeep"):
+                   "mod_expiry", "turn_upkeep", "round_upkeep", "save_outcome", "halve",
+                   "heal", "restore"):
             self.assertGreater(seen[op], 0, op)
 
 
