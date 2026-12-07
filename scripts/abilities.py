@@ -198,6 +198,7 @@ KEYS = {
     "requires_effect",
     "lock_prepared",
     "provokes",
+    "opportunity_exemption",
 }
 OPS = {
     "reflect",
@@ -696,7 +697,24 @@ def validate(report):
             require(spec["time"] in TIMES, "invalid window")
             if "provokes" in spec:
                 action = skill_check.ACTIONS_TABLE.get(spec["provokes"])
-                require(action and action["provokes_aoo"] is True, "unverified provoking action")
+                exemption = spec.get("opportunity_exemption")
+                require(
+                    action
+                    and (
+                        action["provokes_aoo"] is True
+                        or action["provokes_aoo"] == "varies"
+                        and isinstance(exemption, str)
+                        and exemption
+                    ),
+                    "unverified provoking action",
+                )
+            if "opportunity_exemption" in spec:
+                require(
+                    isinstance(spec["opportunity_exemption"], str)
+                    and spec["opportunity_exemption"]
+                    and "provokes" in spec,
+                    "invalid opportunity exemption",
+                )
             for key in ("needs_status", "blocked_status"):
                 if key in spec:
                     require(isinstance(spec[key], str) and spec[key], "invalid status")

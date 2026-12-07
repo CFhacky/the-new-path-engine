@@ -2,6 +2,12 @@
 
 Follow [phase status](STATUS.md) and [original acceptance criteria](ROADMAP.md) first. Earlier next-step notes below are historical. Update phase status on every pass.
 
+## Phase 4 unarmed and grapple feat effects
+
+Ability declarations can now name a feat that suppresses a sourced opportunity trigger. Arik’s Monk routine and single attack declare the normal unarmed trigger and Improved Unarmed Strike exemption. Grasp declares the conditional grapple-start trigger and Improved Grapple exemption. Each exemption resolves only from a passing feat receipt and records its source hash in the event stream. Removing either receipt restores the opportunity attack in controlled tests.
+
+The measured 250-bout fixture remains 125–125; these specific actions are not selected by the cautious policy in the measured preparation. Mixed Kicks and Talons, other grapple operations, unarmed damage choice and Rilvyr’s unavailable unarmed profiles remain open. Phase 4 remains active. Next reconcile Precise Shot and the remaining declared ranged categories, then continue item/resource reset evidence.
+
 ## Phase 4 withdrawal and Tumble
 
 The movement declaration now accepts explicit withdrawal or Tumble. Withdrawal is a full-round action with up to double speed: only the starting square is protected, so a later threatened square still produces an opportunity. Tumble is a full-round half-speed move using the existing PH p.85 DC 15 table and +2 per additional enemy. A pass suppresses movement opportunities; a failure preserves them. Impaired legs reject both modes.

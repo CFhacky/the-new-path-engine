@@ -71,7 +71,7 @@ def observations(cards):
 
 NOTES = {
     "Quick Draw": "A verified draw can become free. Stowing remains a move action.",
-    "Improved Grapple": "Included in the supplied contest total. Verify opportunity rules.",
+    "Improved Grapple": "Included in the supplied contest total and suppresses Grasp's grapple-start opportunity.",
     "Skill Focus (Concentration)": "Included in proposed Concentration +31.",
     "Exotic Weapon Proficiency (bastard sword)": "Grant checked against prerequisites.",
     "Weapon Focus (bastard sword)": "Included in Narrow totals.",
@@ -103,7 +103,7 @@ NOTES = {
     "Great Cleave": "Repeated follow-ups tested in a controlled four-actor encounter.",
     "Mobility": "Adds four dodge AC against movement opportunities and suppresses with Dexterity denial.",
     "Precise Shot": "Verify firing into melee and exclusions.",
-    "Improved Unarmed Strike": "Verify opportunity and unarmed status rules.",
+    "Improved Unarmed Strike": "Suppresses the sourced opportunity trigger on declared unarmed attacks.",
 }
 
 
