@@ -191,8 +191,26 @@ def turn(state, plan=None, counts=None):
     if _backend.get() is None:
         raise RuntimeError("the kernel turn needs kernel_bridge.native")
     proc, scope = _backend.get()
-    request = dict(version=1, scope=scope, turn=dict(state=state, plan=plan or {}))
-    print(json.dumps(request), file=proc.stdin, flush=True)
+    sink = event_trace._sink.get()
+    # The kernel copies the state at every checkpoint; ask for them only
+    # when a trace is being captured.
+    # The turn never writes the static keys (sheets, tape, bundles): encode
+    # each state key once, send the request, and decode the static ones from
+    # that text instead of asking the kernel to echo them back.
+    texts = {k: json.dumps(v) for k, v in state.items()} if isinstance(state, dict) else None
+    if texts is None or not all(isinstance(k, str) for k in texts):
+        request = dict(version=1, scope=scope,
+                       turn=dict(state=state, plan=plan or {}, checkpoints=sink is not None))
+        line, texts = json.dumps(request), None
+    else:
+        line = "".join((
+            '{"version": 1, "scope": ', json.dumps(scope), ', "turn": {"state": {',
+            ", ".join(f"{json.dumps(k)}: {v}" for k, v in texts.items()),
+            '}, "plan": ', json.dumps(plan or {}),
+            ', "checkpoints": ', "true" if sink is not None else "false",
+            ', "echo_static": false}}',
+        ))
+    print(line, file=proc.stdin, flush=True)
     reply = json.loads(proc.stdout.readline())
     if "error" in reply:
         raise RuntimeError("kernel turn protocol: " + reply["error"])
@@ -202,11 +220,10 @@ def turn(state, plan=None, counts=None):
         counts.update(reply.get("transitions", {}))
     plan = plan or {}
     reference = _reference(state, plan)
-    # event_trace.Events.record snapshots the units last.
-    snapshot = {k: v for k, v in reference.items() if k != "units"}
-    snapshot["units"] = reference.get("units")
-    sink = event_trace._sink.get()
     if sink is not None:
+        # event_trace.Events.record snapshots the units last.
+        snapshot = {k: v for k, v in reference.items() if k != "units"}
+        snapshot["units"] = reference.get("units")
         sink.setdefault("initial", event_trace.frozen(state))
         for point in reply["checkpoints"]:
             point["state"] = _like(point["state"], snapshot)
@@ -214,7 +231,16 @@ def turn(state, plan=None, counts=None):
             sink["checkpoints"].append(point)
     if "rejected" in reply:
         raise ValueError(reply["rejected"])
-    return _like(reply["state"], reference), _events_like(reply["log"], plan)
+    after = _like(reply["state"], reference)
+    if texts is not None:
+        static = {k: json.loads(texts[k]) for k in _STATIC if k in texts}
+        after = {k: static[k] if k in static else after[k]
+                 for k in [*reference, *after] if k in static or k in after}
+    return after, _events_like(reply["log"], plan)
+
+
+# State keys the kernel turn reads but never writes (turn.rs STATIC_KEYS).
+_STATIC = ("sheets", "tape", "bundles")
 
 
 def _critical(location, severity, packet, max_hp, no_brain):

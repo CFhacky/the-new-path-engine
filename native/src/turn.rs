@@ -485,24 +485,50 @@ pub fn resolve(mut v: Value) -> Result<Value, String> {
         .get_mut("turn")
         .and_then(Value::as_object_mut)
         .ok_or("turn request needs a state and a plan")?;
-    if turn.keys().any(|k| k != "state" && k != "plan") {
+    if turn.keys().any(|k| !matches!(k.as_str(), "state" | "plan" | "checkpoints" | "echo_static")) {
         return Err("unknown turn request field".into());
     }
+    // Checkpoints are recorded unless the caller declines them (nothing is
+    // capturing the trace); every other part of the reply is the same.
+    let capture = match turn.remove("checkpoints") {
+        None => true,
+        Some(Value::Bool(b)) => b,
+        Some(_) => return Err("checkpoints must be true or false".into()),
+    };
+    // The turn never changes the sheets, the tape or the bundles; a caller
+    // that keeps its own copy can leave them out of the reply.
+    let echo = match turn.remove("echo_static") {
+        None => true,
+        Some(Value::Bool(b)) => b,
+        Some(_) => return Err("echo_static must be true or false".into()),
+    };
     let state = turn.remove("state").ok_or("turn request needs a state")?;
     let plan = match turn.remove("plan") {
         None | Some(Value::Null) => Map::new(),
         Some(Value::Object(m)) => m,
         Some(_) => return Err("a declaration must be a mapping".into()),
     };
-    Ok(run(state, plan))
+    let mut reply = run(state, plan, capture);
+    if !echo {
+        if let Some(state) = reply.get_mut("state").and_then(Value::as_object_mut) {
+            for key in STATIC_KEYS {
+                state.remove(*key);
+            }
+        }
+    }
+    Ok(reply)
 }
 
-pub fn run(state: Value, plan: Map<String, Value>) -> Value {
+/// State keys a turn reads but never writes.
+pub const STATIC_KEYS: &[&str] = &["sheets", "tape", "bundles"];
+
+pub fn run(state: Value, plan: Map<String, Value>, capture: bool) -> Value {
     let mut t = match Turn::new(state) {
         Ok(t) => t,
         Err(Stop::Unsupported(why)) => return json!({ "unsupported": why }),
         Err(Stop::Rejected(why)) => return json!({"rejected": why, "checkpoints": []}),
     };
+    t.capture = capture;
     t.checkpoint("begin", Value::Object(plan.clone()));
     match t.turn(plan) {
         Ok(log) => {
@@ -549,6 +575,8 @@ struct Turn {
     events: Vec<Value>,
     dice: Vec<Value>,
     checkpoints: Vec<Value>,
+    /// Record checkpoints (event_trace capture); off when nobody reads them.
+    capture: bool,
     depth: u32,
     swift: bool,
     trace: bool,
@@ -1050,6 +1078,7 @@ impl Turn {
             events: Vec::new(),
             dice: Vec::new(),
             checkpoints: Vec::new(),
+            capture: true,
             depth: 0,
             swift: false,
             trace,
@@ -1852,6 +1881,9 @@ impl Turn {
     }
 
     fn checkpoint(&mut self, kind: &str, payload: Value) {
+        if !self.capture {
+            return;
+        }
         // Copy the state without the sheets, tape and bundles, rather than
         // cloning them only to drop them.
         let state: Map<String, Value> = self
@@ -1859,7 +1891,7 @@ impl Turn {
             .as_object()
             .into_iter()
             .flatten()
-            .filter(|(k, _)| !matches!(k.as_str(), "sheets" | "tape" | "bundles"))
+            .filter(|(k, _)| !STATIC_KEYS.contains(&k.as_str()))
             .map(|(k, v)| (k.clone(), v.clone()))
             .collect();
         // event_trace: a checkpoint reads every body through its track and pools.
