@@ -48,6 +48,18 @@ def interval(a, b, box):
     return lo, hi
 
 
+def crossed_reach_exit(start, end, center, reach):
+    """Fraction at exit when both endpoints lie outside a crossed reach sphere."""
+    if reach <= 0 or min(math.dist(start, center), math.dist(end, center)) <= reach:
+        return None
+    span = interval(start, end, dict(
+        min=[x - reach for x in center], max=[x + reach for x in center], radius=reach
+    ))
+    if span is None or span[1] - span[0] <= 1e-10:
+        return None
+    return span[1]
+
+
 def active(zones, turn):
     return [z for z in zones if z.get("start", 1) <= turn <= z.get("end", math.inf)]
 

@@ -1238,6 +1238,52 @@ class Integration(unittest.TestCase):
                          {"severely_slippery": 5, "lightly_obstructed": 2, "sloped": 2})
         self.assertEqual(r.tumble_surface(zones, [0, 0, 0], [10, 0, 0]), {})
 
+    def test_long_segment_checks_interior_reach_at_exit(self):
+        actors = pit.actors(self.cards, 15)
+        actors[1]["position"] = [15, 3, 0]
+        actors[0]["tumble"] = 100
+        state = r.start(self.cards, actors, 54, True)
+        state["order"] = [0, 1]
+        end = [30, 0, 0]
+        after, log = r.step(state, dict(move=end, tumble=True))
+        checks = [e for e in log["events"] if "tumble" in e]
+        self.assertEqual(len(checks), 1)
+        self.assertAlmostEqual(checks[0]["origin"][0], 19)
+        self.assertEqual(after["actors"][0]["position"], end)
+        for withdraw in (False, True):
+            _, log = r.step(state, dict(move=end, withdraw=withdraw))
+            attacks = [e for e in log["events"] if "opportunity_attack" in e]
+            self.assertEqual(len(attacks), 1)
+            self.assertAlmostEqual(attacks[0]["origin"][0], 19)
+        self.assertIsNone(terrain.crossed_reach_exit([0, 0, 0], end, [15, 5, 0], 5))
+        self.assertIsNone(terrain.crossed_reach_exit([0, 0, 0], end, [30, 0, 0], 5))
+
+    def test_interrupted_crossing_keeps_actual_position(self):
+        actors = pit.actors(self.cards, 15)
+        actors[0]["position"] = [15, 3, 0]
+        actors[1]["position"] = [0, 0, 0]
+        state = r.start(self.cards, actors, 1, True)
+        state["order"] = [1, 0]
+        state["units"][1]["native"]["hp"] = 1
+        after, log = r.step(state, dict(move=[25, 0, 0]))
+        self.assertLessEqual(after["units"][1]["native"]["hp"], 0)
+        self.assertEqual(after["actors"][1]["position"], [19, 0, 0])
+        self.assertEqual(sum("opportunity_attack" in e for e in log["events"]), 1)
+
+    def test_crossed_threats_follow_geometry_before_tie_priority(self):
+        actors = pit.actors(self.cards, 15)
+        actors[0]["tumble"] = 100
+        actors[1]["position"] = [22, 3, 0]
+        actors.append(dict(actors[1], id="Near", position=[8, 3, 0]))
+        state = r.start([*self.cards, self.cards[1]], actors, 54, True)
+        state["order"] = [0, 1, 2]
+        zone = dict(min=[11, -1, -1], max=[13, 1, 1], tags=["sloped"])
+        state["zones"] = [zone]
+        _, log = r.step(state, dict(move=[30, 0, 0], tumble=True, tumble_order=["Rilvyr"]))
+        checks = [e for e in log["events"] if "tumble" in e]
+        self.assertEqual([(e["opponent"], e["dc"]) for e in checks],
+                         [("Near", 17), ("Rilvyr", 17)])
+
     def test_unthreatened_tumble_has_no_check(self):
         actors = pit.actors(self.cards, 40)
         actors[0]["tumble"] = 0
