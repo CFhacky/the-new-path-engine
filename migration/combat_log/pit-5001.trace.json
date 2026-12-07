@@ -1,0 +1,4626 @@
+{
+ "format": "new-path-combat-trace/1",
+ "setup": {
+  "fixture": "pit",
+  "mode": "measured",
+  "school": "default",
+  "gap": 5,
+  "seed": 5001,
+  "adaptive": true,
+  "trace": true
+ },
+ "initial_sha256": "3532b8a02aba532788974a892ac8c619cfff3d18fcc9c220e1c7a4957c5be6f6",
+ "ids": [
+  "Arik",
+  "Rilvyr"
+ ],
+ "tape": [
+  [
+   20,
+   7
+  ],
+  [
+   20,
+   20
+  ],
+  [
+   20,
+   17
+  ],
+  [
+   6,
+   6
+  ],
+  [
+   6,
+   2
+  ],
+  [
+   6,
+   4
+  ],
+  [
+   20,
+   13
+  ],
+  [
+   6,
+   5
+  ],
+  [
+   6,
+   3
+  ],
+  [
+   6,
+   4
+  ],
+  [
+   20,
+   15
+  ],
+  [
+   20,
+   14
+  ],
+  [
+   20,
+   13
+  ],
+  [
+   6,
+   5
+  ],
+  [
+   6,
+   1
+  ],
+  [
+   6,
+   3
+  ],
+  [
+   20,
+   9
+  ],
+  [
+   6,
+   3
+  ],
+  [
+   6,
+   1
+  ],
+  [
+   6,
+   1
+  ],
+  [
+   20,
+   7
+  ],
+  [
+   6,
+   6
+  ],
+  [
+   6,
+   6
+  ],
+  [
+   6,
+   5
+  ],
+  [
+   10,
+   5
+  ],
+  [
+   20,
+   8
+  ],
+  [
+   6,
+   3
+  ],
+  [
+   6,
+   1
+  ],
+  [
+   6,
+   1
+  ],
+  [
+   20,
+   17
+  ],
+  [
+   6,
+   4
+  ],
+  [
+   6,
+   4
+  ],
+  [
+   6,
+   2
+  ],
+  [
+   20,
+   2
+  ],
+  [
+   20,
+   2
+  ],
+  [
+   20,
+   16
+  ],
+  [
+   20,
+   17
+  ],
+  [
+   20,
+   4
+  ],
+  [
+   20,
+   6
+  ],
+  [
+   20,
+   20
+  ],
+  [
+   20,
+   10
+  ],
+  [
+   6,
+   3
+  ],
+  [
+   6,
+   2
+  ],
+  [
+   6,
+   5
+  ],
+  [
+   20,
+   12
+  ],
+  [
+   6,
+   6
+  ],
+  [
+   6,
+   5
+  ],
+  [
+   6,
+   3
+  ],
+  [
+   8,
+   6
+  ],
+  [
+   20,
+   8
+  ],
+  [
+   6,
+   5
+  ],
+  [
+   6,
+   5
+  ],
+  [
+   6,
+   3
+  ],
+  [
+   20,
+   10
+  ],
+  [
+   20,
+   14
+  ],
+  [
+   20,
+   6
+  ],
+  [
+   6,
+   3
+  ],
+  [
+   6,
+   1
+  ],
+  [
+   6,
+   4
+  ],
+  [
+   20,
+   15
+  ],
+  [
+   20,
+   9
+  ],
+  [
+   6,
+   6
+  ],
+  [
+   6,
+   6
+  ],
+  [
+   6,
+   6
+  ],
+  [
+   10,
+   7
+  ],
+  [
+   20,
+   6
+  ],
+  [
+   6,
+   1
+  ],
+  [
+   6,
+   5
+  ],
+  [
+   6,
+   1
+  ],
+  [
+   20,
+   3
+  ],
+  [
+   20,
+   2
+  ],
+  [
+   20,
+   11
+  ],
+  [
+   20,
+   4
+  ],
+  [
+   20,
+   3
+  ]
+ ],
+ "attempts": [
+  {
+   "kind": "rejected",
+   "actor": "Arik",
+   "plan": {
+    "main": "Rend"
+   },
+   "reason": "illegal main action Rend (holding target)",
+   "cursor": 0,
+   "dice_drawn_in_discarded_copy": [],
+   "discarded_changes": {},
+   "dice_consumed": 0,
+   "committed_state_unchanged": true,
+   "discarded_events": [
+    {
+     "cursor": 0,
+     "dice": [],
+     "changes": {
+      "Arik.own_turn_active": [
+       false,
+       true
+      ],
+      "Arik.turns": [
+       0,
+       1
+      ],
+      "Arik.pressure": [
+       null,
+       false
+      ],
+      "Arik.saw_idle": [
+       null,
+       false
+      ]
+     },
+     "event": {
+      "actor": 0,
+      "target_id": "Rilvyr",
+      "distance": 5.0
+     }
+    },
+    {
+     "cursor": 0,
+     "dice": [],
+     "changes": {},
+     "event": {
+      "decision": "swift",
+      "actor": 0,
+      "legal": [
+       "Patient Defense",
+       "Insightful Manipulator"
+      ],
+      "rejected": {
+       "Dream Knowledge": "wrong form"
+      },
+      "reasons": {
+       "Patient Defense": "sheet priority",
+       "Insightful Manipulator": "inspection unavailable by policy or already complete"
+      },
+      "preferred": "Patient Defense"
+     }
+    },
+    {
+     "cursor": 0,
+     "dice": [],
+     "changes": {},
+     "event": {
+      "actor": 0,
+      "ability": "Patient Defense",
+      "time": "swift",
+      "cost": {}
+     }
+    },
+    {
+     "cursor": 0,
+     "dice": [],
+     "changes": {
+      "Arik.mods.ac": [
+       null,
+       "ac +4 until=start expiry=2"
+      ]
+     },
+     "event": {
+      "actor": 0,
+      "target": 0,
+      "effect": "mod",
+      "value": 4
+     }
+    },
+    {
+     "cursor": 0,
+     "dice": [],
+     "changes": {},
+     "event": {
+      "decision": "main",
+      "actor": 0,
+      "legal": [
+       "narrow routine",
+       "Lightning Arsenal at 30 ft",
+       "Halt",
+       "Pact Command halt",
+       "Balor wings",
+       "Pauldron wings",
+       "Eldritch Blast",
+       "narrow single",
+       "Paired Narrow",
+       "Shadow Arts darkness",
+       "Shadow Arts silence",
+       "Shadow Arts passage",
+       "Darkness invocation"
+      ],
+      "rejected": {
+       "Wholeness": "health threshold",
+       "Rend": "holding target",
+       "Grasp": "wrong form",
+       "monk routine": "wrong form",
+       "talons routine": "wrong form",
+       "tempest Balor": "wrong form",
+       "tempest routine": "wrong form",
+       "storm Balor": "wrong form",
+       "storm routine": "wrong form",
+       "storm talons routine": "wrong form",
+       "Narrow both routine": "wrong form",
+       "Detonation on conductive ground": "terrain",
+       "monk single": "wrong form",
+       "talons single": "wrong form",
+       "tempest single": "wrong form",
+       "storm single": "wrong form",
+       "Trip": "wrong form",
+       "Kicks and Talons": "wrong form",
+       "storm talons single": "wrong form",
+       "Narrow both single": "wrong form"
+      },
+      "reasons": {},
+      "preferred": "Rend"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "rejected",
+   "actor": "Arik",
+   "plan": {
+    "form": "storm",
+    "main": "Rend"
+   },
+   "reason": "illegal main action Rend (holding target)",
+   "cursor": 0,
+   "dice_drawn_in_discarded_copy": [
+    [
+     20,
+     7
+    ],
+    [
+     6,
+     5
+    ],
+    [
+     6,
+     5
+    ],
+    [
+     6,
+     6
+    ],
+    [
+     8,
+     3
+    ]
+   ],
+   "discarded_changes": {
+    "Arik.hp": [
+     232,
+     223
+    ],
+    "Arik.left.souls": [
+     3,
+     2
+    ],
+    "Arik.left.calls": [
+     3,
+     2
+    ]
+   },
+   "dice_consumed": 0,
+   "committed_state_unchanged": true,
+   "discarded_events": [
+    {
+     "cursor": 0,
+     "dice": [],
+     "changes": {
+      "Arik.own_turn_active": [
+       false,
+       true
+      ],
+      "Arik.turns": [
+       0,
+       1
+      ],
+      "Arik.pressure": [
+       null,
+       false
+      ],
+      "Arik.saw_idle": [
+       null,
+       false
+      ]
+     },
+     "event": {
+      "actor": 0,
+      "target_id": "Rilvyr",
+      "distance": 5.0
+     }
+    },
+    {
+     "cursor": 0,
+     "dice": [],
+     "changes": {},
+     "event": {
+      "actor": 0,
+      "quick_draw": "Tempest",
+      "source": "a8ae51fba8009be176d941c38ce4310459d13555640110e3c964f711f0098795",
+      "item_source": {
+       "name": "Arik level-20 sheet: Tempest real held weapon",
+       "url": "https://app.notion.com/p/2fbe821484b081a79c20db298627cd04",
+       "sha256": "ae1c3dfaf424d57d74eef8b88514c400bad9154d711d0e445e7cd84ddc80d32e"
+      },
+      "action_source": {
+       "name": "Quick Draw",
+       "sha256": "a8ae51fba8009be176d941c38ce4310459d13555640110e3c964f711f0098795"
+      }
+     }
+    },
+    {
+     "cursor": 0,
+     "dice": [],
+     "changes": {
+      "Rilvyr.opportunity_left": [
+       8,
+       7
+      ]
+     },
+     "event": {
+      "actor": 1,
+      "opportunity_attack": "Single",
+      "provoked_by": "Arik",
+      "provoked_by_action": "sheathe a weapon",
+      "origin": [
+       0,
+       0,
+       0
+      ],
+      "action_source": "PH p.133-160",
+      "remaining": 7,
+      "source": "41e605b5a08b26d670b3eee1bf2e4a182b44c90e9e1d256ba13113f7ed5a417e"
+     }
+    },
+    {
+     "cursor": 0,
+     "dice": [
+      [
+       20,
+       7
+      ]
+     ],
+     "changes": {},
+     "event": {
+      "decision": "before",
+      "actor": 0,
+      "legal": [],
+      "rejected": {
+       "talons Perfect Parry": "requires opponent",
+       "tempest Perfect Parry": "requires opponent",
+       "storm Perfect Parry": "requires opponent",
+       "Deflect": "requires opponent",
+       "storm talons Perfect Parry": "requires opponent"
+      },
+      "reasons": {},
+      "preferred": null
+     }
+    },
+    {
+     "cursor": 1,
+     "dice": [
+      [
+       6,
+       5
+      ],
+      [
+       6,
+       5
+      ],
+      [
+       6,
+       6
+      ],
+      [
+       8,
+       3
+      ]
+     ],
+     "changes": {
+      "Arik.hp": [
+       232,
+       223
+      ],
+      "Arik.parries": [
+       0,
+       1
+      ]
+     },
+     "event": {
+      "attacker": "Rilvyr",
+      "target": "Arik",
+      "label": "",
+      "initial_d20": 7,
+      "to_hit_mod": 31,
+      "d20_raw": 7,
+      "d20_total": 38,
+      "target_ac": 33,
+      "hit_chassis": true,
+      "deceptive_spend": 0,
+      "deceptive_bonus_vs_defense": 0,
+      "targeted": null,
+      "threatened": false,
+      "confirm_modifier": 34,
+      "confirm_raw": null,
+      "confirm_total": null,
+      "confirmed_crit": false,
+      "defense_note": "Parry 16 (5+5+6) vs target 13 -> FAILED",
+      "defense_rolled": true,
+      "defense_total": 16,
+      "defense_rolls": [
+       5,
+       5,
+       6
+      ],
+      "defense_target": 13,
+      "defended": false,
+      "dmg_rolls": [
+       3
+      ],
+      "dmg_mod": 0,
+      "mighty_blow_applied": false,
+      "raw_damage_before_dr": 15,
+      "dr_applied": 6,
+      "damage_after_dr": 9,
+      "multiplier": 1,
+      "multiplier_source": null,
+      "damage_dealt": 9,
+      "target_hp_after": 223,
+      "result": "HIT — damage dealt",
+      "defense_options": {
+       "dodge": 10,
+       "parry": 13,
+       "prior_parries": 0
+      },
+      "active_defense": "Parry"
+     }
+    },
+    {
+     "cursor": 5,
+     "dice": [],
+     "changes": {
+      "score": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        1
+       ]
+      ],
+      "Arik.incoming": [
+       null,
+       1
+      ]
+     },
+     "event": {
+      "decision": "hurt",
+      "actor": 0,
+      "legal": [],
+      "rejected": {
+       "narrow response": "requires opponent",
+       "monk response": "requires opponent",
+       "talons response": "requires opponent",
+       "tempest response": "requires opponent",
+       "storm response": "requires opponent",
+       "storm talons response": "requires opponent",
+       "Narrow both response": "requires opponent",
+       "Afterimage": "requires opponent",
+       "Rebuke": "requires opponent"
+      },
+      "reasons": {},
+      "preferred": null
+     }
+    },
+    {
+     "cursor": 5,
+     "dice": [],
+     "changes": {},
+     "event": {
+      "actor": 0,
+      "equipment_transition": "storm",
+      "actions": [
+       {
+        "operation": "stow",
+        "item": "Narrow Measure",
+        "action": "move",
+        "item_source": {
+         "name": "Arik level-20 sheet: Narrow Measure always carried",
+         "url": "https://app.notion.com/p/2fbe821484b081a79c20db298627cd04",
+         "sha256": "048499f26ff92c4cfa4e49ff2293695860e58eedf047c057eee39a4b64c7ea05"
+        },
+        "action_source": {
+         "name": "sheathe a weapon",
+         "sha256": "ffc7d611583f4db1f7decd618a099bef2a371d306ec8b2810f79df5525eeae76"
+        }
+       }
+      ]
+     }
+    },
+    {
+     "cursor": 5,
+     "dice": [],
+     "changes": {},
+     "event": {
+      "actor": 0,
+      "previous": "narrow",
+      "transition": "storm",
+      "reason": "own turn"
+     }
+    },
+    {
+     "cursor": 5,
+     "dice": [],
+     "changes": {
+      "Arik.form": [
+       "narrow",
+       "storm"
+      ]
+     },
+     "event": {
+      "decision": "swift",
+      "actor": 0,
+      "legal": [
+       "Dream Knowledge",
+       "Patient Defense",
+       "Insightful Manipulator"
+      ],
+      "rejected": {},
+      "reasons": {
+       "Dream Knowledge": "sheet priority",
+       "Patient Defense": "sheet priority",
+       "Insightful Manipulator": "inspection unavailable by policy or already complete"
+      },
+      "preferred": "Dream Knowledge"
+     }
+    },
+    {
+     "cursor": 5,
+     "dice": [],
+     "changes": {
+      "Arik.left.souls": [
+       3,
+       2
+      ],
+      "Arik.left.calls": [
+       3,
+       2
+      ]
+     },
+     "event": {
+      "actor": 0,
+      "ability": "Dream Knowledge",
+      "time": "swift",
+      "cost": {
+       "souls": 1,
+       "calls": 1
+      }
+     }
+    },
+    {
+     "cursor": 5,
+     "dice": [],
+     "changes": {
+      "Arik.dreams.Rilvyr.active": [
+       null,
+       true
+      ],
+      "Arik.dreams.Rilvyr.engaged": [
+       null,
+       false
+      ],
+      "Arik.dreams.Rilvyr.used": [
+       null,
+       0
+      ],
+      "Arik.dreams.Rilvyr.round": [
+       null,
+       -1
+      ],
+      "Arik.dream.active": [
+       null,
+       true
+      ],
+      "Arik.dream.engaged": [
+       null,
+       false
+      ],
+      "Arik.dream.used": [
+       null,
+       0
+      ],
+      "Arik.dream.round": [
+       null,
+       -1
+      ]
+     },
+     "event": {
+      "decision": "main",
+      "actor": 0,
+      "legal": [
+       "Halt",
+       "Pact Command halt",
+       "Balor wings",
+       "Pauldron wings",
+       "Eldritch Blast",
+       "storm single",
+       "Shadow Arts darkness",
+       "Shadow Arts silence",
+       "Shadow Arts passage",
+       "Darkness invocation"
+      ],
+      "rejected": {
+       "Wholeness": "health threshold",
+       "Rend": "holding target",
+       "Grasp": "wrong form",
+       "narrow routine": "movement restriction",
+       "monk routine": "movement restriction",
+       "talons routine": "movement restriction",
+       "tempest Balor": "movement restriction",
+       "tempest routine": "movement restriction",
+       "storm Balor": "movement restriction",
+       "storm routine": "movement restriction",
+       "storm talons routine": "movement restriction",
+       "Narrow both routine": "movement restriction",
+       "Lightning Arsenal at 30 ft": "movement restriction",
+       "Detonation on conductive ground": "terrain",
+       "narrow single": "wrong form",
+       "monk single": "wrong form",
+       "talons single": "wrong form",
+       "tempest single": "wrong form",
+       "Trip": "wrong form",
+       "Paired Narrow": "movement restriction",
+       "Kicks and Talons": "movement restriction",
+       "storm talons single": "wrong form",
+       "Narrow both single": "wrong form"
+      },
+      "reasons": {},
+      "preferred": "Rend"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "turn",
+   "actor": "Arik",
+   "round": 1,
+   "plan": {},
+   "skipped": false,
+   "cursor": 0,
+   "dice": [
+    [
+     20,
+     7
+    ],
+    [
+     20,
+     20
+    ],
+    [
+     20,
+     17
+    ],
+    [
+     6,
+     6
+    ],
+    [
+     6,
+     2
+    ],
+    [
+     6,
+     4
+    ],
+    [
+     20,
+     13
+    ],
+    [
+     6,
+     5
+    ],
+    [
+     6,
+     3
+    ],
+    [
+     6,
+     4
+    ],
+    [
+     20,
+     15
+    ],
+    [
+     20,
+     14
+    ]
+   ],
+   "events": [
+    {
+     "cursor": 0,
+     "dice": [],
+     "changes": {
+      "Arik.own_turn_active": [
+       false,
+       true
+      ],
+      "Arik.turns": [
+       0,
+       1
+      ],
+      "Arik.pressure": [
+       null,
+       false
+      ],
+      "Arik.saw_idle": [
+       null,
+       false
+      ]
+     },
+     "event": {
+      "actor": 0,
+      "target_id": "Rilvyr",
+      "distance": 5.0
+     }
+    },
+    {
+     "cursor": 0,
+     "dice": [],
+     "changes": {},
+     "event": {
+      "decision": "swift",
+      "actor": 0,
+      "legal": [
+       "Patient Defense",
+       "Insightful Manipulator"
+      ],
+      "rejected": {
+       "Dream Knowledge": "wrong form"
+      },
+      "reasons": {
+       "Patient Defense": "sheet priority",
+       "Insightful Manipulator": "inspection unavailable by policy or already complete"
+      },
+      "preferred": "Patient Defense"
+     }
+    },
+    {
+     "cursor": 0,
+     "dice": [],
+     "changes": {},
+     "event": {
+      "actor": 0,
+      "ability": "Patient Defense",
+      "time": "swift",
+      "cost": {}
+     }
+    },
+    {
+     "cursor": 0,
+     "dice": [],
+     "changes": {
+      "Arik.mods.ac": [
+       null,
+       "ac +4 until=start expiry=2"
+      ]
+     },
+     "event": {
+      "actor": 0,
+      "target": 0,
+      "effect": "mod",
+      "value": 4
+     }
+    },
+    {
+     "cursor": 0,
+     "dice": [],
+     "changes": {},
+     "event": {
+      "decision": "main",
+      "actor": 0,
+      "legal": [
+       "narrow routine",
+       "narrow single"
+      ],
+      "rejected": {
+       "Wholeness": "health threshold",
+       "Rend": "holding target",
+       "Grasp": "wrong form",
+       "monk routine": "wrong form",
+       "talons routine": "wrong form",
+       "tempest Balor": "wrong form",
+       "tempest routine": "wrong form",
+       "storm Balor": "wrong form",
+       "storm routine": "wrong form",
+       "storm talons routine": "wrong form",
+       "Narrow both routine": "wrong form",
+       "Lightning Arsenal at 30 ft": "manual only",
+       "Detonation on conductive ground": "terrain",
+       "Halt": "manual only",
+       "Pact Command halt": "manual only",
+       "Balor wings": "manual only",
+       "Pauldron wings": "manual only",
+       "Eldritch Blast": "manual only",
+       "monk single": "wrong form",
+       "talons single": "wrong form",
+       "tempest single": "wrong form",
+       "storm single": "wrong form",
+       "Trip": "wrong form",
+       "Paired Narrow": "manual only",
+       "Kicks and Talons": "wrong form",
+       "Shadow Arts darkness": "manual only",
+       "storm talons single": "wrong form",
+       "Shadow Arts silence": "manual only",
+       "Shadow Arts passage": "manual only",
+       "Darkness invocation": "manual only",
+       "Narrow both single": "wrong form"
+      },
+      "reasons": {
+       "narrow routine": "sheet priority",
+       "narrow single": "sheet priority"
+      },
+      "preferred": "narrow routine"
+     }
+    },
+    {
+     "cursor": 0,
+     "dice": [],
+     "changes": {},
+     "event": {
+      "actor": 0,
+      "ability": "narrow routine",
+      "time": "main",
+      "cost": {}
+     }
+    },
+    {
+     "cursor": 0,
+     "dice": [
+      [
+       20,
+       7
+      ]
+     ],
+     "changes": {
+      "Arik.committed": [
+       false,
+       true
+      ]
+     },
+     "event": {
+      "decision": "before",
+      "actor": 1,
+      "legal": [
+       "Wall of Blades"
+      ],
+      "rejected": {},
+      "reasons": {
+       "Wall of Blades": "sheet priority"
+      },
+      "preferred": "Wall of Blades"
+     }
+    },
+    {
+     "cursor": 1,
+     "dice": [],
+     "changes": {
+      "Rilvyr.spent": [
+       [],
+       [
+        "Wall of Blades"
+       ]
+      ],
+      "Rilvyr.swift_debt": [
+       false,
+       true
+      ],
+      "Rilvyr.reactions": [
+       1,
+       0
+      ]
+     },
+     "event": {
+      "actor": 1,
+      "ability": "Wall of Blades",
+      "time": "before",
+      "cost": {}
+     }
+    },
+    {
+     "cursor": 1,
+     "dice": [
+      [
+       20,
+       20
+      ]
+     ],
+     "changes": {},
+     "event": {
+      "actor": 1,
+      "target": 1,
+      "effect": "replace_ac",
+      "value": 50
+     }
+    },
+    {
+     "cursor": 2,
+     "dice": [],
+     "changes": {},
+     "event": {
+      "attacker": "Arik",
+      "target": "Rilvyr",
+      "label": "",
+      "initial_d20": 7,
+      "to_hit_mod": 31,
+      "d20_raw": 7,
+      "d20_total": 38,
+      "target_ac": 50,
+      "hit_chassis": false,
+      "deceptive_spend": 0,
+      "deceptive_bonus_vs_defense": 0,
+      "targeted": null,
+      "threatened": false,
+      "confirm_modifier": 31,
+      "confirm_raw": null,
+      "confirm_total": null,
+      "confirmed_crit": false,
+      "result": "MISS (chassis)",
+      "damage_dealt": 0,
+      "designated_dodge": 1
+     }
+    },
+    {
+     "cursor": 2,
+     "dice": [],
+     "changes": {
+      "Rilvyr.incoming": [
+       null,
+       1
+      ]
+     },
+     "event": {
+      "decision": "miss",
+      "actor": 1,
+      "legal": [
+       "Pearl of Black Doubt"
+      ],
+      "rejected": {},
+      "reasons": {
+       "Pearl of Black Doubt": "sheet priority"
+      },
+      "preferred": "Pearl of Black Doubt"
+     }
+    },
+    {
+     "cursor": 2,
+     "dice": [],
+     "changes": {},
+     "event": {
+      "actor": 1,
+      "ability": "Pearl of Black Doubt",
+      "time": "miss",
+      "cost": {}
+     }
+    },
+    {
+     "cursor": 2,
+     "dice": [],
+     "changes": {
+      "Rilvyr.mods.pearl": [
+       null,
+       "ac +2 until=start expiry=1"
+      ]
+     },
+     "event": {
+      "actor": 1,
+      "target": 1,
+      "effect": "mod",
+      "value": 2
+     }
+    },
+    {
+     "cursor": 2,
+     "dice": [
+      [
+       20,
+       17
+      ]
+     ],
+     "changes": {},
+     "event": {
+      "decision": "before",
+      "actor": 1,
+      "legal": [],
+      "rejected": {
+       "Wall of Blades": "spent or cooling down"
+      },
+      "reasons": {},
+      "preferred": null
+     }
+    },
+    {
+     "cursor": 3,
+     "dice": [
+      [
+       6,
+       6
+      ],
+      [
+       6,
+       2
+      ],
+      [
+       6,
+       4
+      ]
+     ],
+     "changes": {
+      "Rilvyr.parries": [
+       0,
+       1
+      ]
+     },
+     "event": {
+      "attacker": "Arik",
+      "target": "Rilvyr",
+      "label": "",
+      "initial_d20": 17,
+      "to_hit_mod": 31,
+      "d20_raw": 17,
+      "d20_total": 48,
+      "target_ac": 38,
+      "hit_chassis": true,
+      "deceptive_spend": 0,
+      "deceptive_bonus_vs_defense": 0,
+      "targeted": null,
+      "threatened": false,
+      "confirm_modifier": 31,
+      "confirm_raw": null,
+      "confirm_total": null,
+      "confirmed_crit": false,
+      "defense_note": "Parry 12 (6+2+4) vs target 16 -> DEFENDED",
+      "defense_rolled": true,
+      "defense_total": 12,
+      "defense_rolls": [
+       6,
+       2,
+       4
+      ],
+      "defense_target": 16,
+      "defended": true,
+      "result": "DEFENDED (GURPS contest)",
+      "damage_dealt": 0,
+      "designated_dodge": 1,
+      "defense_options": {
+       "dodge": 12,
+       "parry": 16,
+       "prior_parries": 0
+      },
+      "active_defense": "Parry"
+     }
+    },
+    {
+     "cursor": 6,
+     "dice": [
+      [
+       20,
+       13
+      ]
+     ],
+     "changes": {
+      "Rilvyr.incoming": [
+       1,
+       2
+      ]
+     },
+     "event": {
+      "decision": "before",
+      "actor": 1,
+      "legal": [],
+      "rejected": {
+       "Wall of Blades": "spent or cooling down"
+      },
+      "reasons": {},
+      "preferred": null
+     }
+    },
+    {
+     "cursor": 7,
+     "dice": [
+      [
+       6,
+       5
+      ],
+      [
+       6,
+       3
+      ],
+      [
+       6,
+       4
+      ]
+     ],
+     "changes": {
+      "Rilvyr.parries": [
+       1,
+       2
+      ]
+     },
+     "event": {
+      "attacker": "Arik",
+      "target": "Rilvyr",
+      "label": "",
+      "initial_d20": 13,
+      "to_hit_mod": 26,
+      "d20_raw": 13,
+      "d20_total": 39,
+      "target_ac": 38,
+      "hit_chassis": true,
+      "deceptive_spend": 0,
+      "deceptive_bonus_vs_defense": 0,
+      "targeted": null,
+      "threatened": false,
+      "confirm_modifier": 26,
+      "confirm_raw": null,
+      "confirm_total": null,
+      "confirmed_crit": false,
+      "defense_note": "Parry 12 (5+3+4) vs target 14 -> DEFENDED",
+      "defense_rolled": true,
+      "defense_total": 12,
+      "defense_rolls": [
+       5,
+       3,
+       4
+      ],
+      "defense_target": 14,
+      "defended": true,
+      "result": "DEFENDED (GURPS contest)",
+      "damage_dealt": 0,
+      "designated_dodge": 1,
+      "defense_options": {
+       "dodge": 12,
+       "parry": 14,
+       "prior_parries": 1
+      },
+      "active_defense": "Parry"
+     }
+    },
+    {
+     "cursor": 10,
+     "dice": [
+      [
+       20,
+       15
+      ]
+     ],
+     "changes": {
+      "Rilvyr.incoming": [
+       2,
+       3
+      ]
+     },
+     "event": {
+      "attacker": "Arik",
+      "target": "Rilvyr",
+      "label": "",
+      "initial_d20": 15,
+      "to_hit_mod": 21,
+      "d20_raw": 15,
+      "d20_total": 36,
+      "target_ac": 38,
+      "hit_chassis": false,
+      "deceptive_spend": 0,
+      "deceptive_bonus_vs_defense": 0,
+      "targeted": null,
+      "threatened": false,
+      "confirm_modifier": 21,
+      "confirm_raw": null,
+      "confirm_total": null,
+      "confirmed_crit": false,
+      "result": "MISS (chassis)",
+      "damage_dealt": 0,
+      "designated_dodge": 1
+     }
+    },
+    {
+     "cursor": 11,
+     "dice": [],
+     "changes": {
+      "Rilvyr.incoming": [
+       3,
+       4
+      ]
+     },
+     "event": {
+      "decision": "miss",
+      "actor": 1,
+      "legal": [
+       "Pearl of Black Doubt"
+      ],
+      "rejected": {},
+      "reasons": {
+       "Pearl of Black Doubt": "sheet priority"
+      },
+      "preferred": "Pearl of Black Doubt"
+     }
+    },
+    {
+     "cursor": 11,
+     "dice": [],
+     "changes": {},
+     "event": {
+      "actor": 1,
+      "ability": "Pearl of Black Doubt",
+      "time": "miss",
+      "cost": {}
+     }
+    },
+    {
+     "cursor": 11,
+     "dice": [],
+     "changes": {
+      "Rilvyr.mods.pearl#2": [
+       null,
+       "ac +2 until=start expiry=1"
+      ]
+     },
+     "event": {
+      "actor": 1,
+      "target": 1,
+      "effect": "mod",
+      "value": 2
+     }
+    },
+    {
+     "cursor": 11,
+     "dice": [
+      [
+       20,
+       14
+      ]
+     ],
+     "changes": {},
+     "event": {
+      "attacker": "Arik",
+      "target": "Rilvyr",
+      "label": "",
+      "initial_d20": 14,
+      "to_hit_mod": 16,
+      "d20_raw": 14,
+      "d20_total": 30,
+      "target_ac": 40,
+      "hit_chassis": false,
+      "deceptive_spend": 0,
+      "deceptive_bonus_vs_defense": 0,
+      "targeted": null,
+      "threatened": false,
+      "confirm_modifier": 16,
+      "confirm_raw": null,
+      "confirm_total": null,
+      "confirmed_crit": false,
+      "result": "MISS (chassis)",
+      "damage_dealt": 0,
+      "designated_dodge": 1
+     }
+    },
+    {
+     "cursor": 12,
+     "dice": [],
+     "changes": {
+      "Rilvyr.incoming": [
+       4,
+       5
+      ]
+     },
+     "event": {
+      "decision": "miss",
+      "actor": 1,
+      "legal": [
+       "Pearl of Black Doubt"
+      ],
+      "rejected": {},
+      "reasons": {
+       "Pearl of Black Doubt": "sheet priority"
+      },
+      "preferred": "Pearl of Black Doubt"
+     }
+    },
+    {
+     "cursor": 12,
+     "dice": [],
+     "changes": {},
+     "event": {
+      "actor": 1,
+      "ability": "Pearl of Black Doubt",
+      "time": "miss",
+      "cost": {}
+     }
+    },
+    {
+     "cursor": 12,
+     "dice": [],
+     "changes": {
+      "Rilvyr.mods.pearl#3": [
+       null,
+       "ac +2 until=start expiry=1"
+      ]
+     },
+     "event": {
+      "actor": 1,
+      "target": 1,
+      "effect": "mod",
+      "value": 2
+     }
+    },
+    {
+     "cursor": 12,
+     "dice": [],
+     "changes": {},
+     "event": {
+      "actor": 0,
+      "target": 0,
+      "effect": "profile",
+      "value": 0
+     }
+    },
+    {
+     "cursor": 12,
+     "dice": [],
+     "changes": {
+      "Arik.own_turns_completed": [
+       0,
+       1
+      ],
+      "Arik.own_turn_active": [
+       true,
+       false
+      ]
+     },
+     "end": true
+    }
+   ]
+  },
+  {
+   "kind": "turn",
+   "actor": "Rilvyr",
+   "round": 1,
+   "plan": {},
+   "skipped": false,
+   "cursor": 12,
+   "dice": [
+    [
+     20,
+     13
+    ],
+    [
+     6,
+     5
+    ],
+    [
+     6,
+     1
+    ],
+    [
+     6,
+     3
+    ],
+    [
+     20,
+     9
+    ],
+    [
+     6,
+     3
+    ],
+    [
+     6,
+     1
+    ],
+    [
+     6,
+     1
+    ]
+   ],
+   "events": [
+    {
+     "cursor": 12,
+     "dice": [],
+     "changes": {
+      "Rilvyr.own_turn_active": [
+       false,
+       true
+      ],
+      "Rilvyr.mods.pearl": [
+       "ac +2 until=start expiry=1",
+       null
+      ],
+      "Rilvyr.mods.pearl#2": [
+       "ac +2 until=start expiry=1",
+       null
+      ],
+      "Rilvyr.mods.pearl#3": [
+       "ac +2 until=start expiry=1",
+       null
+      ],
+      "Rilvyr.swift_debt": [
+       true,
+       false
+      ],
+      "Rilvyr.parries": [
+       2,
+       0
+      ],
+      "Rilvyr.turns": [
+       0,
+       1
+      ],
+      "Rilvyr.incoming": [
+       5,
+       null
+      ],
+      "Rilvyr.pressure": [
+       null,
+       true
+      ],
+      "Rilvyr.saw_idle": [
+       null,
+       false
+      ]
+     },
+     "event": {
+      "actor": 1,
+      "target_id": "Arik",
+      "distance": 5.0
+     }
+    },
+    {
+     "cursor": 12,
+     "dice": [],
+     "changes": {},
+     "event": {
+      "decision": "swift",
+      "actor": 1,
+      "legal": [],
+      "rejected": {
+       "Recover": "recovery reaction cost",
+       "Enter Punishing": "swift unavailable",
+       "Enter Pearl": "required effect absent"
+      },
+      "reasons": {},
+      "preferred": null
+     }
+    },
+    {
+     "cursor": 12,
+     "dice": [],
+     "changes": {},
+     "event": {
+      "decision": "main",
+      "actor": 1,
+      "legal": [
+       "Greater Insightful Strike",
+       "Ordinary",
+       "Single"
+      ],
+      "rejected": {
+       "Escape": "not held",
+       "Iron Heart Surge": "no qualifying condition",
+       "Combat Familiarity": "opening unavailable",
+       "Drow darkness": "manual only",
+       "Dancing Lights": "manual only",
+       "Faerie Fire": "manual only",
+       "Reserve": "manual only"
+      },
+      "reasons": {
+       "Greater Insightful Strike": "use stronger prepared check",
+       "Ordinary": "sheet priority",
+       "Single": "sheet priority"
+      },
+      "preferred": "Greater Insightful Strike"
+     }
+    },
+    {
+     "cursor": 12,
+     "dice": [],
+     "changes": {
+      "Rilvyr.spent": [
+       [
+        "Wall of Blades"
+       ],
+       [
+        "Wall of Blades",
+        "Greater Insightful Strike"
+       ]
+      ]
+     },
+     "event": {
+      "actor": 1,
+      "ability": "Greater Insightful Strike",
+      "time": "main",
+      "cost": {}
+     }
+    },
+    {
+     "cursor": 12,
+     "dice": [
+      [
+       20,
+       13
+      ]
+     ],
+     "changes": {},
+     "event": {
+      "decision": "before",
+      "actor": 0,
+      "legal": [],
+      "rejected": {
+       "talons Perfect Parry": "wrong form",
+       "tempest Perfect Parry": "wrong form",
+       "storm Perfect Parry": "wrong form",
+       "Deflect": "requires ordinary projectile, awareness and free hand",
+       "storm talons Perfect Parry": "wrong form"
+      },
+      "reasons": {},
+      "preferred": null
+     }
+    },
+    {
+     "cursor": 13,
+     "dice": [
+      [
+       6,
+       5
+      ],
+      [
+       6,
+       1
+      ],
+      [
+       6,
+       3
+      ]
+     ],
+     "changes": {},
+     "event": {
+      "attacker": "Rilvyr",
+      "target": "Arik",
+      "label": "",
+      "initial_d20": 13,
+      "to_hit_mod": 31,
+      "d20_raw": 13,
+      "d20_total": 44,
+      "target_ac": 37,
+      "hit_chassis": true,
+      "deceptive_spend": 0,
+      "deceptive_bonus_vs_defense": 0,
+      "targeted": null,
+      "threatened": false,
+      "confirm_modifier": 34,
+      "confirm_raw": null,
+      "confirm_total": null,
+      "confirmed_crit": false,
+      "defense_note": "Dodge 9 (5+1+3) vs target 10 -> DEFENDED",
+      "defense_rolled": true,
+      "defense_total": 9,
+      "defense_rolls": [
+       5,
+       1,
+       3
+      ],
+      "defense_target": 10,
+      "defended": true,
+      "result": "DEFENDED (GURPS contest)",
+      "damage_dealt": 0,
+      "defense_options": {
+       "dodge": 10,
+       "parry": null,
+       "prior_parries": 0
+      },
+      "active_defense": "Dodge"
+     }
+    },
+    {
+     "cursor": 16,
+     "dice": [],
+     "changes": {
+      "Arik.incoming": [
+       null,
+       1
+      ]
+     },
+     "event": {
+      "actor": 1,
+      "target": 1,
+      "effect": "profile",
+      "value": 0
+     }
+    },
+    {
+     "cursor": 16,
+     "dice": [],
+     "changes": {},
+     "event": {
+      "decision": "opponent_end",
+      "actor": 0,
+      "legal": [
+       "narrow Sovereign"
+      ],
+      "rejected": {
+       "Assertion": "manual only",
+       "monk Sovereign": "wrong form",
+       "talons Sovereign": "wrong form",
+       "tempest Sovereign": "wrong form",
+       "storm Sovereign": "wrong form",
+       "storm talons Sovereign": "wrong form",
+       "Narrow both Sovereign": "wrong form"
+      },
+      "reasons": {
+       "narrow Sovereign": "sheet priority"
+      },
+      "preferred": "narrow Sovereign"
+     }
+    },
+    {
+     "cursor": 16,
+     "dice": [],
+     "changes": {
+      "Arik.left.sovereign": [
+       4,
+       3
+      ]
+     },
+     "event": {
+      "actor": 0,
+      "ability": "narrow Sovereign",
+      "time": "opponent_end",
+      "cost": {
+       "sovereign": 1
+      }
+     }
+    },
+    {
+     "cursor": 16,
+     "dice": [
+      [
+       20,
+       9
+      ]
+     ],
+     "changes": {},
+     "event": {
+      "decision": "before",
+      "actor": 1,
+      "legal": [],
+      "rejected": {
+       "Wall of Blades": "spent or cooling down"
+      },
+      "reasons": {},
+      "preferred": null
+     }
+    },
+    {
+     "cursor": 17,
+     "dice": [
+      [
+       6,
+       3
+      ],
+      [
+       6,
+       1
+      ],
+      [
+       6,
+       1
+      ]
+     ],
+     "changes": {
+      "Rilvyr.parries": [
+       0,
+       1
+      ]
+     },
+     "event": {
+      "attacker": "Arik",
+      "target": "Rilvyr",
+      "label": "",
+      "initial_d20": 9,
+      "to_hit_mod": 31,
+      "d20_raw": 9,
+      "d20_total": 40,
+      "target_ac": 36,
+      "hit_chassis": true,
+      "deceptive_spend": 0,
+      "deceptive_bonus_vs_defense": 0,
+      "targeted": null,
+      "threatened": false,
+      "confirm_modifier": 31,
+      "confirm_raw": null,
+      "confirm_total": null,
+      "confirmed_crit": false,
+      "defense_note": "Parry 5 (3+1+1) vs target 16 -> DEFENDED",
+      "defense_rolled": true,
+      "defense_total": 5,
+      "defense_rolls": [
+       3,
+       1,
+       1
+      ],
+      "defense_target": 16,
+      "defended": true,
+      "result": "DEFENDED (GURPS contest)",
+      "damage_dealt": 0,
+      "designated_dodge": 1,
+      "defense_options": {
+       "dodge": 12,
+       "parry": 16,
+       "prior_parries": 0
+      },
+      "active_defense": "Parry"
+     }
+    },
+    {
+     "cursor": 20,
+     "dice": [],
+     "changes": {
+      "Rilvyr.incoming": [
+       null,
+       1
+      ]
+     },
+     "event": {
+      "actor": 0,
+      "target": 0,
+      "effect": "profile",
+      "value": 0
+     }
+    },
+    {
+     "cursor": 20,
+     "dice": [],
+     "changes": {
+      "Rilvyr.own_turns_completed": [
+       0,
+       1
+      ],
+      "Rilvyr.own_turn_active": [
+       true,
+       false
+      ]
+     },
+     "end": true
+    }
+   ]
+  },
+  {
+   "kind": "turn",
+   "actor": "Arik",
+   "round": 2,
+   "plan": {},
+   "skipped": false,
+   "cursor": 20,
+   "dice": [
+    [
+     20,
+     7
+    ],
+    [
+     6,
+     6
+    ],
+    [
+     6,
+     6
+    ],
+    [
+     6,
+     5
+    ],
+    [
+     10,
+     5
+    ],
+    [
+     20,
+     8
+    ],
+    [
+     6,
+     3
+    ],
+    [
+     6,
+     1
+    ],
+    [
+     6,
+     1
+    ],
+    [
+     20,
+     17
+    ],
+    [
+     6,
+     4
+    ],
+    [
+     6,
+     4
+    ],
+    [
+     6,
+     2
+    ],
+    [
+     20,
+     2
+    ],
+    [
+     20,
+     2
+    ]
+   ],
+   "events": [
+    {
+     "cursor": 20,
+     "dice": [],
+     "changes": {
+      "Arik.committed": [
+       true,
+       false
+      ],
+      "Arik.own_turn_active": [
+       false,
+       true
+      ],
+      "Arik.left.sovereign": [
+       3,
+       4
+      ],
+      "Arik.mods.ac": [
+       "ac +4 until=start expiry=2",
+       null
+      ],
+      "Arik.turns": [
+       1,
+       2
+      ],
+      "Arik.incoming": [
+       1,
+       null
+      ],
+      "Rilvyr.reactions": [
+       0,
+       1
+      ]
+     },
+     "event": {
+      "actor": 0,
+      "target_id": "Rilvyr",
+      "distance": 5.0
+     }
+    },
+    {
+     "cursor": 20,
+     "dice": [],
+     "changes": {},
+     "event": {
+      "decision": "swift",
+      "actor": 0,
+      "legal": [
+       "Patient Defense",
+       "Insightful Manipulator"
+      ],
+      "rejected": {
+       "Dream Knowledge": "wrong form"
+      },
+      "reasons": {
+       "Patient Defense": "sheet priority",
+       "Insightful Manipulator": "inspection unavailable by policy or already complete"
+      },
+      "preferred": "Patient Defense"
+     }
+    },
+    {
+     "cursor": 20,
+     "dice": [],
+     "changes": {},
+     "event": {
+      "actor": 0,
+      "ability": "Patient Defense",
+      "time": "swift",
+      "cost": {}
+     }
+    },
+    {
+     "cursor": 20,
+     "dice": [],
+     "changes": {
+      "Arik.mods.ac": [
+       null,
+       "ac +4 until=start expiry=3"
+      ]
+     },
+     "event": {
+      "actor": 0,
+      "target": 0,
+      "effect": "mod",
+      "value": 4
+     }
+    },
+    {
+     "cursor": 20,
+     "dice": [],
+     "changes": {},
+     "event": {
+      "decision": "main",
+      "actor": 0,
+      "legal": [
+       "narrow routine",
+       "narrow single"
+      ],
+      "rejected": {
+       "Wholeness": "health threshold",
+       "Rend": "holding target",
+       "Grasp": "wrong form",
+       "monk routine": "wrong form",
+       "talons routine": "wrong form",
+       "tempest Balor": "wrong form",
+       "tempest routine": "wrong form",
+       "storm Balor": "wrong form",
+       "storm routine": "wrong form",
+       "storm talons routine": "wrong form",
+       "Narrow both routine": "wrong form",
+       "Lightning Arsenal at 30 ft": "manual only",
+       "Detonation on conductive ground": "terrain",
+       "Halt": "manual only",
+       "Pact Command halt": "manual only",
+       "Balor wings": "manual only",
+       "Pauldron wings": "manual only",
+       "Eldritch Blast": "manual only",
+       "monk single": "wrong form",
+       "talons single": "wrong form",
+       "tempest single": "wrong form",
+       "storm single": "wrong form",
+       "Trip": "wrong form",
+       "Paired Narrow": "manual only",
+       "Kicks and Talons": "wrong form",
+       "Shadow Arts darkness": "manual only",
+       "storm talons single": "wrong form",
+       "Shadow Arts silence": "manual only",
+       "Shadow Arts passage": "manual only",
+       "Darkness invocation": "manual only",
+       "Narrow both single": "wrong form"
+      },
+      "reasons": {
+       "narrow routine": "sheet priority",
+       "narrow single": "sheet priority"
+      },
+      "preferred": "narrow routine"
+     }
+    },
+    {
+     "cursor": 20,
+     "dice": [],
+     "changes": {},
+     "event": {
+      "actor": 0,
+      "ability": "narrow routine",
+      "time": "main",
+      "cost": {}
+     }
+    },
+    {
+     "cursor": 20,
+     "dice": [
+      [
+       20,
+       7
+      ]
+     ],
+     "changes": {
+      "Arik.committed": [
+       false,
+       true
+      ]
+     },
+     "event": {
+      "decision": "before",
+      "actor": 1,
+      "legal": [],
+      "rejected": {
+       "Wall of Blades": "spent or cooling down"
+      },
+      "reasons": {},
+      "preferred": null
+     }
+    },
+    {
+     "cursor": 21,
+     "dice": [
+      [
+       6,
+       6
+      ],
+      [
+       6,
+       6
+      ],
+      [
+       6,
+       5
+      ],
+      [
+       10,
+       5
+      ]
+     ],
+     "changes": {
+      "Rilvyr.hp": [
+       228,
+       216
+      ],
+      "Rilvyr.parries": [
+       1,
+       2
+      ]
+     },
+     "event": {
+      "attacker": "Arik",
+      "target": "Rilvyr",
+      "label": "",
+      "initial_d20": 7,
+      "to_hit_mod": 31,
+      "d20_raw": 7,
+      "d20_total": 38,
+      "target_ac": 36,
+      "hit_chassis": true,
+      "deceptive_spend": 0,
+      "deceptive_bonus_vs_defense": 0,
+      "targeted": null,
+      "threatened": false,
+      "confirm_modifier": 31,
+      "confirm_raw": null,
+      "confirm_total": null,
+      "confirmed_crit": false,
+      "defense_note": "Parry 17 (6+6+5) vs target 14 -> FAILED",
+      "defense_rolled": true,
+      "defense_total": 17,
+      "defense_rolls": [
+       6,
+       6,
+       5
+      ],
+      "defense_target": 14,
+      "defended": false,
+      "dmg_rolls": [
+       5
+      ],
+      "dmg_mod": 0,
+      "mighty_blow_applied": false,
+      "raw_damage_before_dr": 12,
+      "dr_applied": 0,
+      "damage_after_dr": 12,
+      "multiplier": 1,
+      "multiplier_source": null,
+      "damage_dealt": 12,
+      "target_hp_after": 216,
+      "result": "HIT — damage dealt",
+      "designated_dodge": 1,
+      "defense_options": {
+       "dodge": 12,
+       "parry": 14,
+       "prior_parries": 1
+      },
+      "active_defense": "Parry"
+     }
+    },
+    {
+     "cursor": 25,
+     "dice": [
+      [
+       20,
+       8
+      ]
+     ],
+     "changes": {
+      "score": [
+       [
+        0,
+        0
+       ],
+       [
+        1,
+        0
+       ]
+      ],
+      "Rilvyr.incoming": [
+       1,
+       2
+      ]
+     },
+     "event": {
+      "decision": "before",
+      "actor": 1,
+      "legal": [],
+      "rejected": {
+       "Wall of Blades": "spent or cooling down"
+      },
+      "reasons": {},
+      "preferred": null
+     }
+    },
+    {
+     "cursor": 26,
+     "dice": [
+      [
+       6,
+       3
+      ],
+      [
+       6,
+       1
+      ],
+      [
+       6,
+       1
+      ]
+     ],
+     "changes": {},
+     "event": {
+      "attacker": "Arik",
+      "target": "Rilvyr",
+      "label": "",
+      "initial_d20": 8,
+      "to_hit_mod": 31,
+      "d20_raw": 8,
+      "d20_total": 39,
+      "target_ac": 36,
+      "hit_chassis": true,
+      "deceptive_spend": 0,
+      "deceptive_bonus_vs_defense": 0,
+      "targeted": null,
+      "threatened": false,
+      "confirm_modifier": 31,
+      "confirm_raw": null,
+      "confirm_total": null,
+      "confirmed_crit": false,
+      "defense_note": "Dodge 5 (3+1+1) vs target 12 -> DEFENDED",
+      "defense_rolled": true,
+      "defense_total": 5,
+      "defense_rolls": [
+       3,
+       1,
+       1
+      ],
+      "defense_target": 12,
+      "defended": true,
+      "result": "DEFENDED (GURPS contest)",
+      "damage_dealt": 0,
+      "designated_dodge": 1,
+      "defense_options": {
+       "dodge": 12,
+       "parry": 12,
+       "prior_parries": 2
+      },
+      "active_defense": "Dodge"
+     }
+    },
+    {
+     "cursor": 29,
+     "dice": [
+      [
+       20,
+       17
+      ]
+     ],
+     "changes": {
+      "Rilvyr.incoming": [
+       2,
+       3
+      ]
+     },
+     "event": {
+      "decision": "before",
+      "actor": 1,
+      "legal": [],
+      "rejected": {
+       "Wall of Blades": "spent or cooling down"
+      },
+      "reasons": {},
+      "preferred": null
+     }
+    },
+    {
+     "cursor": 30,
+     "dice": [
+      [
+       6,
+       4
+      ],
+      [
+       6,
+       4
+      ],
+      [
+       6,
+       2
+      ]
+     ],
+     "changes": {},
+     "event": {
+      "attacker": "Arik",
+      "target": "Rilvyr",
+      "label": "",
+      "initial_d20": 17,
+      "to_hit_mod": 26,
+      "d20_raw": 17,
+      "d20_total": 43,
+      "target_ac": 36,
+      "hit_chassis": true,
+      "deceptive_spend": 0,
+      "deceptive_bonus_vs_defense": 0,
+      "targeted": null,
+      "threatened": false,
+      "confirm_modifier": 26,
+      "confirm_raw": null,
+      "confirm_total": null,
+      "confirmed_crit": false,
+      "defense_note": "Dodge 10 (4+4+2) vs target 12 -> DEFENDED",
+      "defense_rolled": true,
+      "defense_total": 10,
+      "defense_rolls": [
+       4,
+       4,
+       2
+      ],
+      "defense_target": 12,
+      "defended": true,
+      "result": "DEFENDED (GURPS contest)",
+      "damage_dealt": 0,
+      "designated_dodge": 1,
+      "defense_options": {
+       "dodge": 12,
+       "parry": 12,
+       "prior_parries": 2
+      },
+      "active_defense": "Dodge"
+     }
+    },
+    {
+     "cursor": 33,
+     "dice": [
+      [
+       20,
+       2
+      ]
+     ],
+     "changes": {
+      "Rilvyr.incoming": [
+       3,
+       4
+      ]
+     },
+     "event": {
+      "attacker": "Arik",
+      "target": "Rilvyr",
+      "label": "",
+      "initial_d20": 2,
+      "to_hit_mod": 21,
+      "d20_raw": 2,
+      "d20_total": 23,
+      "target_ac": 36,
+      "hit_chassis": false,
+      "deceptive_spend": 0,
+      "deceptive_bonus_vs_defense": 0,
+      "targeted": null,
+      "threatened": false,
+      "confirm_modifier": 21,
+      "confirm_raw": null,
+      "confirm_total": null,
+      "confirmed_crit": false,
+      "result": "MISS (chassis)",
+      "damage_dealt": 0,
+      "designated_dodge": 1
+     }
+    },
+    {
+     "cursor": 34,
+     "dice": [],
+     "changes": {
+      "Rilvyr.incoming": [
+       4,
+       5
+      ]
+     },
+     "event": {
+      "decision": "miss",
+      "actor": 1,
+      "legal": [
+       "Pearl of Black Doubt"
+      ],
+      "rejected": {},
+      "reasons": {
+       "Pearl of Black Doubt": "sheet priority"
+      },
+      "preferred": "Pearl of Black Doubt"
+     }
+    },
+    {
+     "cursor": 34,
+     "dice": [],
+     "changes": {},
+     "event": {
+      "actor": 1,
+      "ability": "Pearl of Black Doubt",
+      "time": "miss",
+      "cost": {}
+     }
+    },
+    {
+     "cursor": 34,
+     "dice": [],
+     "changes": {
+      "Rilvyr.mods.pearl": [
+       null,
+       "ac +2 until=start expiry=2"
+      ]
+     },
+     "event": {
+      "actor": 1,
+      "target": 1,
+      "effect": "mod",
+      "value": 2
+     }
+    },
+    {
+     "cursor": 34,
+     "dice": [
+      [
+       20,
+       2
+      ]
+     ],
+     "changes": {},
+     "event": {
+      "attacker": "Arik",
+      "target": "Rilvyr",
+      "label": "",
+      "initial_d20": 2,
+      "to_hit_mod": 16,
+      "d20_raw": 2,
+      "d20_total": 18,
+      "target_ac": 38,
+      "hit_chassis": false,
+      "deceptive_spend": 0,
+      "deceptive_bonus_vs_defense": 0,
+      "targeted": null,
+      "threatened": false,
+      "confirm_modifier": 16,
+      "confirm_raw": null,
+      "confirm_total": null,
+      "confirmed_crit": false,
+      "result": "MISS (chassis)",
+      "damage_dealt": 0,
+      "designated_dodge": 1
+     }
+    },
+    {
+     "cursor": 35,
+     "dice": [],
+     "changes": {
+      "Rilvyr.incoming": [
+       5,
+       6
+      ]
+     },
+     "event": {
+      "decision": "miss",
+      "actor": 1,
+      "legal": [
+       "Pearl of Black Doubt"
+      ],
+      "rejected": {},
+      "reasons": {
+       "Pearl of Black Doubt": "sheet priority"
+      },
+      "preferred": "Pearl of Black Doubt"
+     }
+    },
+    {
+     "cursor": 35,
+     "dice": [],
+     "changes": {},
+     "event": {
+      "actor": 1,
+      "ability": "Pearl of Black Doubt",
+      "time": "miss",
+      "cost": {}
+     }
+    },
+    {
+     "cursor": 35,
+     "dice": [],
+     "changes": {
+      "Rilvyr.mods.pearl#2": [
+       null,
+       "ac +2 until=start expiry=2"
+      ]
+     },
+     "event": {
+      "actor": 1,
+      "target": 1,
+      "effect": "mod",
+      "value": 2
+     }
+    },
+    {
+     "cursor": 35,
+     "dice": [],
+     "changes": {},
+     "event": {
+      "actor": 0,
+      "target": 0,
+      "effect": "profile",
+      "value": 0
+     }
+    },
+    {
+     "cursor": 35,
+     "dice": [],
+     "changes": {
+      "Arik.own_turns_completed": [
+       1,
+       2
+      ],
+      "Arik.own_turn_active": [
+       true,
+       false
+      ]
+     },
+     "end": true
+    }
+   ]
+  },
+  {
+   "kind": "turn",
+   "actor": "Rilvyr",
+   "round": 2,
+   "plan": {},
+   "skipped": false,
+   "cursor": 35,
+   "dice": [
+    [
+     20,
+     16
+    ],
+    [
+     20,
+     17
+    ],
+    [
+     20,
+     4
+    ],
+    [
+     20,
+     6
+    ],
+    [
+     20,
+     20
+    ],
+    [
+     20,
+     10
+    ],
+    [
+     6,
+     3
+    ],
+    [
+     6,
+     2
+    ],
+    [
+     6,
+     5
+    ],
+    [
+     20,
+     12
+    ],
+    [
+     6,
+     6
+    ],
+    [
+     6,
+     5
+    ],
+    [
+     6,
+     3
+    ],
+    [
+     8,
+     6
+    ],
+    [
+     20,
+     8
+    ],
+    [
+     6,
+     5
+    ],
+    [
+     6,
+     5
+    ],
+    [
+     6,
+     3
+    ],
+    [
+     20,
+     10
+    ],
+    [
+     20,
+     14
+    ],
+    [
+     20,
+     6
+    ],
+    [
+     6,
+     3
+    ],
+    [
+     6,
+     1
+    ],
+    [
+     6,
+     4
+    ]
+   ],
+   "events": [
+    {
+     "cursor": 35,
+     "dice": [],
+     "changes": {
+      "Rilvyr.own_turn_active": [
+       false,
+       true
+      ],
+      "Rilvyr.mods.pearl": [
+       "ac +2 until=start expiry=2",
+       null
+      ],
+      "Rilvyr.mods.pearl#2": [
+       "ac +2 until=start expiry=2",
+       null
+      ],
+      "Rilvyr.parries": [
+       2,
+       0
+      ],
+      "Rilvyr.turns": [
+       1,
+       2
+      ],
+      "Rilvyr.incoming": [
+       6,
+       null
+      ]
+     },
+     "event": {
+      "actor": 1,
+      "target_id": "Arik",
+      "distance": 5.0
+     }
+    },
+    {
+     "cursor": 35,
+     "dice": [],
+     "changes": {},
+     "event": {
+      "decision": "swift",
+      "actor": 1,
+      "legal": [
+       "Recover",
+       "Enter Punishing"
+      ],
+      "rejected": {
+       "Enter Pearl": "required effect absent"
+      },
+      "reasons": {
+       "Recover": "recover expended options while an ordinary action is legal",
+       "Enter Punishing": "keep current stance"
+      },
+      "preferred": "Recover"
+     }
+    },
+    {
+     "cursor": 35,
+     "dice": [],
+     "changes": {},
+     "event": {
+      "actor": 1,
+      "ability": "Recover",
+      "time": "swift",
+      "cost": {}
+     }
+    },
+    {
+     "cursor": 35,
+     "dice": [],
+     "changes": {},
+     "event": {
+      "actor": 1,
+      "target": 1,
+      "effect": "recover",
+      "value": 0
+     }
+    },
+    {
+     "cursor": 35,
+     "dice": [],
+     "changes": {},
+     "event": {
+      "decision": "main",
+      "actor": 1,
+      "legal": [
+       "Combat Familiarity",
+       "Ordinary",
+       "Single"
+      ],
+      "rejected": {
+       "Escape": "not held",
+       "Iron Heart Surge": "no qualifying condition",
+       "Greater Insightful Strike": "spent or cooling down",
+       "Drow darkness": "manual only",
+       "Dancing Lights": "manual only",
+       "Faerie Fire": "manual only",
+       "Reserve": "manual only"
+      },
+      "reasons": {
+       "Combat Familiarity": "test the observed opening",
+       "Ordinary": "sheet priority",
+       "Single": "sheet priority"
+      },
+      "preferred": "Combat Familiarity"
+     }
+    },
+    {
+     "cursor": 35,
+     "dice": [
+      [
+       20,
+       16
+      ]
+     ],
+     "changes": {
+      "Rilvyr.observed": [
+       [],
+       [
+        "Combat Familiarity"
+       ]
+      ]
+     },
+     "event": {
+      "actor": 1,
+      "opening": "disarmed",
+      "notice": 28,
+      "recognized": true
+     }
+    },
+    {
+     "cursor": 36,
+     "dice": [
+      [
+       20,
+       17
+      ],
+      [
+       20,
+       4
+      ],
+      [
+       20,
+       6
+      ],
+      [
+       20,
+       20
+      ]
+     ],
+     "changes": {},
+     "event": {
+      "actor": 1,
+      "ability": "Combat Familiarity",
+      "time": "main",
+      "cost": {}
+     }
+    },
+    {
+     "cursor": 40,
+     "dice": [
+      [
+       20,
+       10
+      ]
+     ],
+     "changes": {},
+     "event": {
+      "decision": "before",
+      "actor": 0,
+      "legal": [],
+      "rejected": {
+       "talons Perfect Parry": "wrong form",
+       "tempest Perfect Parry": "wrong form",
+       "storm Perfect Parry": "wrong form",
+       "Deflect": "requires ordinary projectile, awareness and free hand",
+       "storm talons Perfect Parry": "wrong form"
+      },
+      "reasons": {},
+      "preferred": null
+     }
+    },
+    {
+     "cursor": 41,
+     "dice": [
+      [
+       6,
+       3
+      ],
+      [
+       6,
+       2
+      ],
+      [
+       6,
+       5
+      ]
+     ],
+     "changes": {},
+     "event": {
+      "attacker": "Rilvyr",
+      "target": "Arik",
+      "label": "",
+      "initial_d20": 10,
+      "to_hit_mod": 31,
+      "d20_raw": 10,
+      "d20_total": 41,
+      "target_ac": 37,
+      "hit_chassis": true,
+      "deceptive_spend": 0,
+      "deceptive_bonus_vs_defense": 0,
+      "targeted": null,
+      "threatened": false,
+      "confirm_modifier": 34,
+      "confirm_raw": null,
+      "confirm_total": null,
+      "confirmed_crit": false,
+      "defense_note": "Dodge 10 (3+2+5) vs target 10 -> DEFENDED",
+      "defense_rolled": true,
+      "defense_total": 10,
+      "defense_rolls": [
+       3,
+       2,
+       5
+      ],
+      "defense_target": 10,
+      "defended": true,
+      "result": "DEFENDED (GURPS contest)",
+      "damage_dealt": 0,
+      "defense_options": {
+       "dodge": 10,
+       "parry": null,
+       "prior_parries": 0
+      },
+      "active_defense": "Dodge"
+     }
+    },
+    {
+     "cursor": 44,
+     "dice": [
+      [
+       20,
+       12
+      ]
+     ],
+     "changes": {
+      "Arik.incoming": [
+       null,
+       1
+      ]
+     },
+     "event": {
+      "decision": "before",
+      "actor": 0,
+      "legal": [],
+      "rejected": {
+       "talons Perfect Parry": "wrong form",
+       "tempest Perfect Parry": "wrong form",
+       "storm Perfect Parry": "wrong form",
+       "Deflect": "requires ordinary projectile, awareness and free hand",
+       "storm talons Perfect Parry": "wrong form"
+      },
+      "reasons": {},
+      "preferred": null
+     }
+    },
+    {
+     "cursor": 45,
+     "dice": [
+      [
+       6,
+       6
+      ],
+      [
+       6,
+       5
+      ],
+      [
+       6,
+       3
+      ],
+      [
+       8,
+       6
+      ]
+     ],
+     "changes": {
+      "Arik.hp": [
+       232,
+       220
+      ]
+     },
+     "event": {
+      "attacker": "Rilvyr",
+      "target": "Arik",
+      "label": "",
+      "initial_d20": 12,
+      "to_hit_mod": 26,
+      "d20_raw": 12,
+      "d20_total": 38,
+      "target_ac": 37,
+      "hit_chassis": true,
+      "deceptive_spend": 0,
+      "deceptive_bonus_vs_defense": 0,
+      "targeted": null,
+      "threatened": false,
+      "confirm_modifier": 29,
+      "confirm_raw": null,
+      "confirm_total": null,
+      "confirmed_crit": false,
+      "defense_note": "Dodge 14 (6+5+3) vs target 10 -> FAILED",
+      "defense_rolled": true,
+      "defense_total": 14,
+      "defense_rolls": [
+       6,
+       5,
+       3
+      ],
+      "defense_target": 10,
+      "defended": false,
+      "dmg_rolls": [
+       6
+      ],
+      "dmg_mod": 0,
+      "mighty_blow_applied": false,
+      "raw_damage_before_dr": 18,
+      "dr_applied": 6,
+      "damage_after_dr": 12,
+      "multiplier": 1,
+      "multiplier_source": null,
+      "damage_dealt": 12,
+      "target_hp_after": 220,
+      "result": "HIT — damage dealt",
+      "defense_options": {
+       "dodge": 10,
+       "parry": null,
+       "prior_parries": 0
+      },
+      "active_defense": "Dodge"
+     }
+    },
+    {
+     "cursor": 49,
+     "dice": [],
+     "changes": {
+      "score": [
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        1
+       ]
+      ],
+      "Arik.incoming": [
+       1,
+       2
+      ]
+     },
+     "event": {
+      "decision": "hurt",
+      "actor": 0,
+      "legal": [
+       "narrow response"
+      ],
+      "rejected": {
+       "monk response": "wrong form",
+       "talons response": "wrong form",
+       "tempest response": "wrong form",
+       "storm response": "wrong form",
+       "storm talons response": "wrong form",
+       "Narrow both response": "wrong form",
+       "Afterimage": "manual only",
+       "Rebuke": "manual only"
+      },
+      "reasons": {
+       "narrow response": "sheet priority"
+      },
+      "preferred": "narrow response"
+     }
+    },
+    {
+     "cursor": 49,
+     "dice": [],
+     "changes": {},
+     "event": {
+      "decision": "hurt",
+      "actor": 0,
+      "legal": [
+       "narrow response",
+       "Afterimage",
+       "Rebuke"
+      ],
+      "rejected": {
+       "monk response": "wrong form",
+       "talons response": "wrong form",
+       "tempest response": "wrong form",
+       "storm response": "wrong form",
+       "storm talons response": "wrong form",
+       "Narrow both response": "wrong form"
+      },
+      "reasons": {},
+      "preferred": "narrow response"
+     }
+    },
+    {
+     "cursor": 49,
+     "dice": [],
+     "changes": {
+      "Arik.left.return": [
+       1,
+       0
+      ],
+      "Arik.reactions": [
+       4,
+       3
+      ]
+     },
+     "event": {
+      "actor": 0,
+      "ability": "narrow response",
+      "time": "hurt",
+      "cost": {
+       "return": 1
+      }
+     }
+    },
+    {
+     "cursor": 49,
+     "dice": [
+      [
+       20,
+       8
+      ]
+     ],
+     "changes": {},
+     "event": {
+      "decision": "before",
+      "actor": 1,
+      "legal": [],
+      "rejected": {
+       "Wall of Blades": "spent or cooling down"
+      },
+      "reasons": {},
+      "preferred": null
+     }
+    },
+    {
+     "cursor": 50,
+     "dice": [
+      [
+       6,
+       5
+      ],
+      [
+       6,
+       5
+      ],
+      [
+       6,
+       3
+      ]
+     ],
+     "changes": {
+      "Rilvyr.parries": [
+       0,
+       1
+      ]
+     },
+     "event": {
+      "attacker": "Arik",
+      "target": "Rilvyr",
+      "label": "",
+      "initial_d20": 8,
+      "to_hit_mod": 31,
+      "d20_raw": 8,
+      "d20_total": 39,
+      "target_ac": 36,
+      "hit_chassis": true,
+      "deceptive_spend": 0,
+      "deceptive_bonus_vs_defense": 0,
+      "targeted": null,
+      "threatened": false,
+      "confirm_modifier": 31,
+      "confirm_raw": null,
+      "confirm_total": null,
+      "confirmed_crit": false,
+      "defense_note": "Parry 13 (5+5+3) vs target 16 -> DEFENDED",
+      "defense_rolled": true,
+      "defense_total": 13,
+      "defense_rolls": [
+       5,
+       5,
+       3
+      ],
+      "defense_target": 16,
+      "defended": true,
+      "result": "DEFENDED (GURPS contest)",
+      "damage_dealt": 0,
+      "designated_dodge": 1,
+      "defense_options": {
+       "dodge": 12,
+       "parry": 16,
+       "prior_parries": 0
+      },
+      "active_defense": "Parry"
+     }
+    },
+    {
+     "cursor": 53,
+     "dice": [],
+     "changes": {
+      "Rilvyr.incoming": [
+       null,
+       1
+      ]
+     },
+     "event": {
+      "actor": 0,
+      "target": 0,
+      "effect": "profile",
+      "value": 0
+     }
+    },
+    {
+     "cursor": 53,
+     "dice": [
+      [
+       20,
+       10
+      ]
+     ],
+     "changes": {},
+     "event": {
+      "attacker": "Rilvyr",
+      "target": "Arik",
+      "label": "",
+      "initial_d20": 10,
+      "to_hit_mod": 21,
+      "d20_raw": 10,
+      "d20_total": 31,
+      "target_ac": 37,
+      "hit_chassis": false,
+      "deceptive_spend": 0,
+      "deceptive_bonus_vs_defense": 0,
+      "targeted": null,
+      "threatened": false,
+      "confirm_modifier": 24,
+      "confirm_raw": null,
+      "confirm_total": null,
+      "confirmed_crit": false,
+      "result": "MISS (chassis)",
+      "damage_dealt": 0
+     }
+    },
+    {
+     "cursor": 54,
+     "dice": [
+      [
+       20,
+       14
+      ]
+     ],
+     "changes": {
+      "Arik.incoming": [
+       2,
+       3
+      ]
+     },
+     "event": {
+      "attacker": "Rilvyr",
+      "target": "Arik",
+      "label": "",
+      "initial_d20": 14,
+      "to_hit_mod": 16,
+      "d20_raw": 14,
+      "d20_total": 30,
+      "target_ac": 37,
+      "hit_chassis": false,
+      "deceptive_spend": 0,
+      "deceptive_bonus_vs_defense": 0,
+      "targeted": null,
+      "threatened": false,
+      "confirm_modifier": 19,
+      "confirm_raw": null,
+      "confirm_total": null,
+      "confirmed_crit": false,
+      "result": "MISS (chassis)",
+      "damage_dealt": 0
+     }
+    },
+    {
+     "cursor": 55,
+     "dice": [],
+     "changes": {
+      "Arik.incoming": [
+       3,
+       4
+      ]
+     },
+     "event": {
+      "actor": 1,
+      "target": 1,
+      "effect": "profile",
+      "value": 0
+     }
+    },
+    {
+     "cursor": 55,
+     "dice": [],
+     "changes": {
+      "Rilvyr.spent": [
+       [
+        "Wall of Blades",
+        "Greater Insightful Strike"
+       ],
+       []
+      ]
+     },
+     "event": {
+      "decision": "opponent_end",
+      "actor": 0,
+      "legal": [
+       "narrow Sovereign"
+      ],
+      "rejected": {
+       "Assertion": "manual only",
+       "monk Sovereign": "wrong form",
+       "talons Sovereign": "wrong form",
+       "tempest Sovereign": "wrong form",
+       "storm Sovereign": "wrong form",
+       "storm talons Sovereign": "wrong form",
+       "Narrow both Sovereign": "wrong form"
+      },
+      "reasons": {
+       "narrow Sovereign": "sheet priority"
+      },
+      "preferred": "narrow Sovereign"
+     }
+    },
+    {
+     "cursor": 55,
+     "dice": [],
+     "changes": {
+      "Arik.left.sovereign": [
+       4,
+       3
+      ]
+     },
+     "event": {
+      "actor": 0,
+      "ability": "narrow Sovereign",
+      "time": "opponent_end",
+      "cost": {
+       "sovereign": 1
+      }
+     }
+    },
+    {
+     "cursor": 55,
+     "dice": [
+      [
+       20,
+       6
+      ]
+     ],
+     "changes": {},
+     "event": {
+      "decision": "before",
+      "actor": 1,
+      "legal": [],
+      "rejected": {
+       "Wall of Blades": "recovery lock"
+      },
+      "reasons": {},
+      "preferred": null
+     }
+    },
+    {
+     "cursor": 56,
+     "dice": [
+      [
+       6,
+       3
+      ],
+      [
+       6,
+       1
+      ],
+      [
+       6,
+       4
+      ]
+     ],
+     "changes": {
+      "Rilvyr.parries": [
+       1,
+       2
+      ]
+     },
+     "event": {
+      "attacker": "Arik",
+      "target": "Rilvyr",
+      "label": "",
+      "initial_d20": 6,
+      "to_hit_mod": 31,
+      "d20_raw": 6,
+      "d20_total": 37,
+      "target_ac": 36,
+      "hit_chassis": true,
+      "deceptive_spend": 0,
+      "deceptive_bonus_vs_defense": 0,
+      "targeted": null,
+      "threatened": false,
+      "confirm_modifier": 31,
+      "confirm_raw": null,
+      "confirm_total": null,
+      "confirmed_crit": false,
+      "defense_note": "Parry 8 (3+1+4) vs target 14 -> DEFENDED",
+      "defense_rolled": true,
+      "defense_total": 8,
+      "defense_rolls": [
+       3,
+       1,
+       4
+      ],
+      "defense_target": 14,
+      "defended": true,
+      "result": "DEFENDED (GURPS contest)",
+      "damage_dealt": 0,
+      "designated_dodge": 1,
+      "defense_options": {
+       "dodge": 12,
+       "parry": 14,
+       "prior_parries": 1
+      },
+      "active_defense": "Parry"
+     }
+    },
+    {
+     "cursor": 59,
+     "dice": [],
+     "changes": {
+      "Rilvyr.incoming": [
+       1,
+       2
+      ]
+     },
+     "event": {
+      "actor": 0,
+      "target": 0,
+      "effect": "profile",
+      "value": 0
+     }
+    },
+    {
+     "cursor": 59,
+     "dice": [],
+     "changes": {
+      "Rilvyr.own_turns_completed": [
+       1,
+       2
+      ],
+      "Rilvyr.own_turn_active": [
+       true,
+       false
+      ]
+     },
+     "end": true
+    }
+   ]
+  },
+  {
+   "kind": "turn",
+   "actor": "Arik",
+   "round": 3,
+   "plan": {},
+   "skipped": false,
+   "cursor": 59,
+   "dice": [
+    [
+     20,
+     15
+    ],
+    [
+     20,
+     9
+    ],
+    [
+     6,
+     6
+    ],
+    [
+     6,
+     6
+    ],
+    [
+     6,
+     6
+    ],
+    [
+     10,
+     7
+    ],
+    [
+     20,
+     6
+    ],
+    [
+     6,
+     1
+    ],
+    [
+     6,
+     5
+    ],
+    [
+     6,
+     1
+    ],
+    [
+     20,
+     3
+    ],
+    [
+     20,
+     2
+    ],
+    [
+     20,
+     11
+    ]
+   ],
+   "events": [
+    {
+     "cursor": 59,
+     "dice": [],
+     "changes": {
+      "Arik.committed": [
+       true,
+       false
+      ],
+      "Arik.own_turn_active": [
+       false,
+       true
+      ],
+      "Arik.left.return": [
+       0,
+       1
+      ],
+      "Arik.left.sovereign": [
+       3,
+       4
+      ],
+      "Arik.mods.ac": [
+       "ac +4 until=start expiry=3",
+       null
+      ],
+      "Arik.reactions": [
+       3,
+       4
+      ],
+      "Arik.turns": [
+       2,
+       3
+      ],
+      "Arik.pressure": [
+       false,
+       true
+      ],
+      "Arik.incoming": [
+       4,
+       null
+      ]
+     },
+     "event": {
+      "actor": 0,
+      "target_id": "Rilvyr",
+      "distance": 5.0
+     }
+    },
+    {
+     "cursor": 59,
+     "dice": [],
+     "changes": {},
+     "event": {
+      "decision": "swift",
+      "actor": 0,
+      "legal": [
+       "Patient Defense",
+       "Insightful Manipulator"
+      ],
+      "rejected": {
+       "Dream Knowledge": "wrong form"
+      },
+      "reasons": {
+       "Patient Defense": "sheet priority",
+       "Insightful Manipulator": "inspection unavailable by policy or already complete"
+      },
+      "preferred": "Patient Defense"
+     }
+    },
+    {
+     "cursor": 59,
+     "dice": [],
+     "changes": {},
+     "event": {
+      "actor": 0,
+      "ability": "Patient Defense",
+      "time": "swift",
+      "cost": {}
+     }
+    },
+    {
+     "cursor": 59,
+     "dice": [],
+     "changes": {
+      "Arik.mods.ac": [
+       null,
+       "ac +4 until=start expiry=4"
+      ]
+     },
+     "event": {
+      "actor": 0,
+      "target": 0,
+      "effect": "mod",
+      "value": 4
+     }
+    },
+    {
+     "cursor": 59,
+     "dice": [],
+     "changes": {},
+     "event": {
+      "decision": "main",
+      "actor": 0,
+      "legal": [
+       "narrow routine",
+       "narrow single"
+      ],
+      "rejected": {
+       "Wholeness": "health threshold",
+       "Rend": "holding target",
+       "Grasp": "wrong form",
+       "monk routine": "wrong form",
+       "talons routine": "wrong form",
+       "tempest Balor": "wrong form",
+       "tempest routine": "wrong form",
+       "storm Balor": "wrong form",
+       "storm routine": "wrong form",
+       "storm talons routine": "wrong form",
+       "Narrow both routine": "wrong form",
+       "Lightning Arsenal at 30 ft": "manual only",
+       "Detonation on conductive ground": "terrain",
+       "Halt": "manual only",
+       "Pact Command halt": "manual only",
+       "Balor wings": "manual only",
+       "Pauldron wings": "manual only",
+       "Eldritch Blast": "manual only",
+       "monk single": "wrong form",
+       "talons single": "wrong form",
+       "tempest single": "wrong form",
+       "storm single": "wrong form",
+       "Trip": "wrong form",
+       "Paired Narrow": "manual only",
+       "Kicks and Talons": "wrong form",
+       "Shadow Arts darkness": "manual only",
+       "storm talons single": "wrong form",
+       "Shadow Arts silence": "manual only",
+       "Shadow Arts passage": "manual only",
+       "Darkness invocation": "manual only",
+       "Narrow both single": "wrong form"
+      },
+      "reasons": {
+       "narrow routine": "sheet priority",
+       "narrow single": "sheet priority"
+      },
+      "preferred": "narrow routine"
+     }
+    },
+    {
+     "cursor": 59,
+     "dice": [],
+     "changes": {},
+     "event": {
+      "actor": 0,
+      "ability": "narrow routine",
+      "time": "main",
+      "cost": {}
+     }
+    },
+    {
+     "cursor": 59,
+     "dice": [
+      [
+       20,
+       15
+      ]
+     ],
+     "changes": {
+      "Arik.committed": [
+       false,
+       true
+      ]
+     },
+     "event": {
+      "decision": "before",
+      "actor": 1,
+      "legal": [
+       "Wall of Blades"
+      ],
+      "rejected": {},
+      "reasons": {
+       "Wall of Blades": "sheet priority"
+      },
+      "preferred": "Wall of Blades"
+     }
+    },
+    {
+     "cursor": 60,
+     "dice": [],
+     "changes": {
+      "Rilvyr.spent": [
+       [],
+       [
+        "Wall of Blades"
+       ]
+      ],
+      "Rilvyr.swift_debt": [
+       false,
+       true
+      ],
+      "Rilvyr.reactions": [
+       1,
+       0
+      ]
+     },
+     "event": {
+      "actor": 1,
+      "ability": "Wall of Blades",
+      "time": "before",
+      "cost": {}
+     }
+    },
+    {
+     "cursor": 60,
+     "dice": [
+      [
+       20,
+       9
+      ]
+     ],
+     "changes": {},
+     "event": {
+      "actor": 1,
+      "target": 1,
+      "effect": "replace_ac",
+      "value": 39
+     }
+    },
+    {
+     "cursor": 61,
+     "dice": [
+      [
+       6,
+       6
+      ],
+      [
+       6,
+       6
+      ],
+      [
+       6,
+       6
+      ],
+      [
+       10,
+       7
+      ]
+     ],
+     "changes": {
+      "Rilvyr.hp": [
+       216,
+       202
+      ]
+     },
+     "event": {
+      "attacker": "Arik",
+      "target": "Rilvyr",
+      "label": "",
+      "initial_d20": 15,
+      "to_hit_mod": 31,
+      "d20_raw": 15,
+      "d20_total": 46,
+      "target_ac": 39,
+      "hit_chassis": true,
+      "deceptive_spend": 0,
+      "deceptive_bonus_vs_defense": 0,
+      "targeted": null,
+      "threatened": false,
+      "confirm_modifier": 31,
+      "confirm_raw": null,
+      "confirm_total": null,
+      "confirmed_crit": false,
+      "defense_note": "Dodge 18 (6+6+6) vs target 12 -> FAILED",
+      "defense_rolled": true,
+      "defense_total": 18,
+      "defense_rolls": [
+       6,
+       6,
+       6
+      ],
+      "defense_target": 12,
+      "defended": false,
+      "dmg_rolls": [
+       7
+      ],
+      "dmg_mod": 0,
+      "mighty_blow_applied": false,
+      "raw_damage_before_dr": 14,
+      "dr_applied": 0,
+      "damage_after_dr": 14,
+      "multiplier": 1,
+      "multiplier_source": null,
+      "damage_dealt": 14,
+      "target_hp_after": 202,
+      "result": "HIT — damage dealt",
+      "designated_dodge": 1,
+      "defense_options": {
+       "dodge": 12,
+       "parry": 12,
+       "prior_parries": 2
+      },
+      "active_defense": "Dodge"
+     }
+    },
+    {
+     "cursor": 65,
+     "dice": [
+      [
+       20,
+       6
+      ]
+     ],
+     "changes": {
+      "score": [
+       [
+        1,
+        1
+       ],
+       [
+        2,
+        1
+       ]
+      ],
+      "Rilvyr.incoming": [
+       2,
+       3
+      ]
+     },
+     "event": {
+      "decision": "before",
+      "actor": 1,
+      "legal": [],
+      "rejected": {
+       "Wall of Blades": "spent or cooling down"
+      },
+      "reasons": {},
+      "preferred": null
+     }
+    },
+    {
+     "cursor": 66,
+     "dice": [
+      [
+       6,
+       1
+      ],
+      [
+       6,
+       5
+      ],
+      [
+       6,
+       1
+      ]
+     ],
+     "changes": {},
+     "event": {
+      "attacker": "Arik",
+      "target": "Rilvyr",
+      "label": "",
+      "initial_d20": 6,
+      "to_hit_mod": 31,
+      "d20_raw": 6,
+      "d20_total": 37,
+      "target_ac": 36,
+      "hit_chassis": true,
+      "deceptive_spend": 0,
+      "deceptive_bonus_vs_defense": 0,
+      "targeted": null,
+      "threatened": false,
+      "confirm_modifier": 31,
+      "confirm_raw": null,
+      "confirm_total": null,
+      "confirmed_crit": false,
+      "defense_note": "Dodge 7 (1+5+1) vs target 12 -> DEFENDED",
+      "defense_rolled": true,
+      "defense_total": 7,
+      "defense_rolls": [
+       1,
+       5,
+       1
+      ],
+      "defense_target": 12,
+      "defended": true,
+      "result": "DEFENDED (GURPS contest)",
+      "damage_dealt": 0,
+      "designated_dodge": 1,
+      "defense_options": {
+       "dodge": 12,
+       "parry": 12,
+       "prior_parries": 2
+      },
+      "active_defense": "Dodge"
+     }
+    },
+    {
+     "cursor": 69,
+     "dice": [
+      [
+       20,
+       3
+      ]
+     ],
+     "changes": {
+      "Rilvyr.incoming": [
+       3,
+       4
+      ]
+     },
+     "event": {
+      "attacker": "Arik",
+      "target": "Rilvyr",
+      "label": "",
+      "initial_d20": 3,
+      "to_hit_mod": 26,
+      "d20_raw": 3,
+      "d20_total": 29,
+      "target_ac": 36,
+      "hit_chassis": false,
+      "deceptive_spend": 0,
+      "deceptive_bonus_vs_defense": 0,
+      "targeted": null,
+      "threatened": false,
+      "confirm_modifier": 26,
+      "confirm_raw": null,
+      "confirm_total": null,
+      "confirmed_crit": false,
+      "result": "MISS (chassis)",
+      "damage_dealt": 0,
+      "designated_dodge": 1
+     }
+    },
+    {
+     "cursor": 70,
+     "dice": [],
+     "changes": {
+      "Rilvyr.incoming": [
+       4,
+       5
+      ]
+     },
+     "event": {
+      "decision": "miss",
+      "actor": 1,
+      "legal": [
+       "Pearl of Black Doubt"
+      ],
+      "rejected": {},
+      "reasons": {
+       "Pearl of Black Doubt": "sheet priority"
+      },
+      "preferred": "Pearl of Black Doubt"
+     }
+    },
+    {
+     "cursor": 70,
+     "dice": [],
+     "changes": {},
+     "event": {
+      "actor": 1,
+      "ability": "Pearl of Black Doubt",
+      "time": "miss",
+      "cost": {}
+     }
+    },
+    {
+     "cursor": 70,
+     "dice": [],
+     "changes": {
+      "Rilvyr.mods.pearl": [
+       null,
+       "ac +2 until=start expiry=3"
+      ]
+     },
+     "event": {
+      "actor": 1,
+      "target": 1,
+      "effect": "mod",
+      "value": 2
+     }
+    },
+    {
+     "cursor": 70,
+     "dice": [
+      [
+       20,
+       2
+      ]
+     ],
+     "changes": {},
+     "event": {
+      "attacker": "Arik",
+      "target": "Rilvyr",
+      "label": "",
+      "initial_d20": 2,
+      "to_hit_mod": 21,
+      "d20_raw": 2,
+      "d20_total": 23,
+      "target_ac": 38,
+      "hit_chassis": false,
+      "deceptive_spend": 0,
+      "deceptive_bonus_vs_defense": 0,
+      "targeted": null,
+      "threatened": false,
+      "confirm_modifier": 21,
+      "confirm_raw": null,
+      "confirm_total": null,
+      "confirmed_crit": false,
+      "result": "MISS (chassis)",
+      "damage_dealt": 0,
+      "designated_dodge": 1
+     }
+    },
+    {
+     "cursor": 71,
+     "dice": [],
+     "changes": {
+      "Rilvyr.incoming": [
+       5,
+       6
+      ]
+     },
+     "event": {
+      "decision": "miss",
+      "actor": 1,
+      "legal": [
+       "Pearl of Black Doubt"
+      ],
+      "rejected": {},
+      "reasons": {
+       "Pearl of Black Doubt": "sheet priority"
+      },
+      "preferred": "Pearl of Black Doubt"
+     }
+    },
+    {
+     "cursor": 71,
+     "dice": [],
+     "changes": {},
+     "event": {
+      "actor": 1,
+      "ability": "Pearl of Black Doubt",
+      "time": "miss",
+      "cost": {}
+     }
+    },
+    {
+     "cursor": 71,
+     "dice": [],
+     "changes": {
+      "Rilvyr.mods.pearl#2": [
+       null,
+       "ac +2 until=start expiry=3"
+      ]
+     },
+     "event": {
+      "actor": 1,
+      "target": 1,
+      "effect": "mod",
+      "value": 2
+     }
+    },
+    {
+     "cursor": 71,
+     "dice": [
+      [
+       20,
+       11
+      ]
+     ],
+     "changes": {},
+     "event": {
+      "attacker": "Arik",
+      "target": "Rilvyr",
+      "label": "",
+      "initial_d20": 11,
+      "to_hit_mod": 16,
+      "d20_raw": 11,
+      "d20_total": 27,
+      "target_ac": 40,
+      "hit_chassis": false,
+      "deceptive_spend": 0,
+      "deceptive_bonus_vs_defense": 0,
+      "targeted": null,
+      "threatened": false,
+      "confirm_modifier": 16,
+      "confirm_raw": null,
+      "confirm_total": null,
+      "confirmed_crit": false,
+      "result": "MISS (chassis)",
+      "damage_dealt": 0,
+      "designated_dodge": 1
+     }
+    },
+    {
+     "cursor": 72,
+     "dice": [],
+     "changes": {
+      "Rilvyr.incoming": [
+       6,
+       7
+      ]
+     },
+     "event": {
+      "decision": "miss",
+      "actor": 1,
+      "legal": [
+       "Pearl of Black Doubt"
+      ],
+      "rejected": {},
+      "reasons": {
+       "Pearl of Black Doubt": "sheet priority"
+      },
+      "preferred": "Pearl of Black Doubt"
+     }
+    },
+    {
+     "cursor": 72,
+     "dice": [],
+     "changes": {},
+     "event": {
+      "actor": 1,
+      "ability": "Pearl of Black Doubt",
+      "time": "miss",
+      "cost": {}
+     }
+    },
+    {
+     "cursor": 72,
+     "dice": [],
+     "changes": {
+      "Rilvyr.mods.pearl#3": [
+       null,
+       "ac +2 until=start expiry=3"
+      ]
+     },
+     "event": {
+      "actor": 1,
+      "target": 1,
+      "effect": "mod",
+      "value": 2
+     }
+    },
+    {
+     "cursor": 72,
+     "dice": [],
+     "changes": {},
+     "event": {
+      "actor": 0,
+      "target": 0,
+      "effect": "profile",
+      "value": 0
+     }
+    },
+    {
+     "cursor": 72,
+     "dice": [],
+     "changes": {
+      "Arik.own_turns_completed": [
+       2,
+       3
+      ],
+      "Arik.own_turn_active": [
+       true,
+       false
+      ]
+     },
+     "end": true
+    }
+   ]
+  },
+  {
+   "kind": "turn",
+   "actor": "Rilvyr",
+   "round": 3,
+   "plan": {},
+   "skipped": false,
+   "cursor": 72,
+   "dice": [
+    [
+     20,
+     4
+    ],
+    [
+     20,
+     3
+    ]
+   ],
+   "events": [
+    {
+     "cursor": 72,
+     "dice": [],
+     "changes": {
+      "Rilvyr.own_turn_active": [
+       false,
+       true
+      ],
+      "Rilvyr.mods.pearl": [
+       "ac +2 until=start expiry=3",
+       null
+      ],
+      "Rilvyr.mods.pearl#2": [
+       "ac +2 until=start expiry=3",
+       null
+      ],
+      "Rilvyr.mods.pearl#3": [
+       "ac +2 until=start expiry=3",
+       null
+      ],
+      "Rilvyr.swift_debt": [
+       true,
+       false
+      ],
+      "Rilvyr.parries": [
+       2,
+       0
+      ],
+      "Rilvyr.turns": [
+       2,
+       3
+      ],
+      "Rilvyr.incoming": [
+       7,
+       null
+      ]
+     },
+     "event": {
+      "actor": 1,
+      "target_id": "Arik",
+      "distance": 5.0
+     }
+    },
+    {
+     "cursor": 72,
+     "dice": [],
+     "changes": {},
+     "event": {
+      "decision": "swift",
+      "actor": 1,
+      "legal": [],
+      "rejected": {
+       "Recover": "recovery reaction cost",
+       "Enter Punishing": "swift unavailable",
+       "Enter Pearl": "required effect absent"
+      },
+      "reasons": {},
+      "preferred": null
+     }
+    },
+    {
+     "cursor": 72,
+     "dice": [],
+     "changes": {},
+     "event": {
+      "decision": "main",
+      "actor": 1,
+      "legal": [
+       "Greater Insightful Strike",
+       "Ordinary",
+       "Single"
+      ],
+      "rejected": {
+       "Escape": "not held",
+       "Iron Heart Surge": "no qualifying condition",
+       "Combat Familiarity": "opening unavailable",
+       "Drow darkness": "manual only",
+       "Dancing Lights": "manual only",
+       "Faerie Fire": "manual only",
+       "Reserve": "manual only"
+      },
+      "reasons": {
+       "Greater Insightful Strike": "use stronger prepared check",
+       "Ordinary": "sheet priority",
+       "Single": "sheet priority"
+      },
+      "preferred": "Greater Insightful Strike"
+     }
+    },
+    {
+     "cursor": 72,
+     "dice": [],
+     "changes": {
+      "Rilvyr.spent": [
+       [
+        "Wall of Blades"
+       ],
+       [
+        "Wall of Blades",
+        "Greater Insightful Strike"
+       ]
+      ]
+     },
+     "event": {
+      "actor": 1,
+      "ability": "Greater Insightful Strike",
+      "time": "main",
+      "cost": {}
+     }
+    },
+    {
+     "cursor": 72,
+     "dice": [
+      [
+       20,
+       4
+      ]
+     ],
+     "changes": {},
+     "event": {
+      "attacker": "Rilvyr",
+      "target": "Arik",
+      "label": "",
+      "initial_d20": 4,
+      "to_hit_mod": 31,
+      "d20_raw": 4,
+      "d20_total": 35,
+      "target_ac": 37,
+      "hit_chassis": false,
+      "deceptive_spend": 0,
+      "deceptive_bonus_vs_defense": 0,
+      "targeted": null,
+      "threatened": false,
+      "confirm_modifier": 34,
+      "confirm_raw": null,
+      "confirm_total": null,
+      "confirmed_crit": false,
+      "result": "MISS (chassis)",
+      "damage_dealt": 0
+     }
+    },
+    {
+     "cursor": 73,
+     "dice": [],
+     "changes": {
+      "Arik.incoming": [
+       null,
+       1
+      ]
+     },
+     "event": {
+      "actor": 1,
+      "target": 1,
+      "effect": "profile",
+      "value": 0
+     }
+    },
+    {
+     "cursor": 73,
+     "dice": [],
+     "changes": {},
+     "event": {
+      "decision": "opponent_end",
+      "actor": 0,
+      "legal": [
+       "narrow Sovereign"
+      ],
+      "rejected": {
+       "Assertion": "manual only",
+       "monk Sovereign": "wrong form",
+       "talons Sovereign": "wrong form",
+       "tempest Sovereign": "wrong form",
+       "storm Sovereign": "wrong form",
+       "storm talons Sovereign": "wrong form",
+       "Narrow both Sovereign": "wrong form"
+      },
+      "reasons": {
+       "narrow Sovereign": "sheet priority"
+      },
+      "preferred": "narrow Sovereign"
+     }
+    },
+    {
+     "cursor": 73,
+     "dice": [],
+     "changes": {
+      "Arik.left.sovereign": [
+       4,
+       3
+      ]
+     },
+     "event": {
+      "actor": 0,
+      "ability": "narrow Sovereign",
+      "time": "opponent_end",
+      "cost": {
+       "sovereign": 1
+      }
+     }
+    },
+    {
+     "cursor": 73,
+     "dice": [
+      [
+       20,
+       3
+      ]
+     ],
+     "changes": {},
+     "event": {
+      "attacker": "Arik",
+      "target": "Rilvyr",
+      "label": "",
+      "initial_d20": 3,
+      "to_hit_mod": 31,
+      "d20_raw": 3,
+      "d20_total": 34,
+      "target_ac": 36,
+      "hit_chassis": false,
+      "deceptive_spend": 0,
+      "deceptive_bonus_vs_defense": 0,
+      "targeted": null,
+      "threatened": false,
+      "confirm_modifier": 31,
+      "confirm_raw": null,
+      "confirm_total": null,
+      "confirmed_crit": false,
+      "result": "MISS (chassis)",
+      "damage_dealt": 0,
+      "designated_dodge": 1
+     }
+    },
+    {
+     "cursor": 74,
+     "dice": [],
+     "changes": {
+      "Rilvyr.incoming": [
+       null,
+       1
+      ]
+     },
+     "event": {
+      "decision": "miss",
+      "actor": 1,
+      "legal": [
+       "Pearl of Black Doubt"
+      ],
+      "rejected": {},
+      "reasons": {
+       "Pearl of Black Doubt": "sheet priority"
+      },
+      "preferred": "Pearl of Black Doubt"
+     }
+    },
+    {
+     "cursor": 74,
+     "dice": [],
+     "changes": {},
+     "event": {
+      "actor": 1,
+      "ability": "Pearl of Black Doubt",
+      "time": "miss",
+      "cost": {}
+     }
+    },
+    {
+     "cursor": 74,
+     "dice": [],
+     "changes": {
+      "Rilvyr.mods.pearl": [
+       null,
+       "ac +2 until=start expiry=4"
+      ]
+     },
+     "event": {
+      "actor": 1,
+      "target": 1,
+      "effect": "mod",
+      "value": 2
+     }
+    },
+    {
+     "cursor": 74,
+     "dice": [],
+     "changes": {},
+     "event": {
+      "actor": 0,
+      "target": 0,
+      "effect": "profile",
+      "value": 0
+     }
+    },
+    {
+     "cursor": 74,
+     "dice": [],
+     "changes": {
+      "Rilvyr.own_turns_completed": [
+       2,
+       3
+      ],
+      "Rilvyr.own_turn_active": [
+       true,
+       false
+      ]
+     },
+     "end": true
+    }
+   ]
+  }
+ ],
+ "final_sha256": "f8802e4c839e9534d4802edd6912fe9b6a8dac996dd1ec5e897c1e8afd4f7112",
+ "winner": null
+}
