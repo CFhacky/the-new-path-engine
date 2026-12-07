@@ -13,7 +13,34 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "examples/character
 import pit
 
 
+def compare_restraint(exe):
+    """Cross-check a knockout on the normal turn and on a movement opportunity."""
+    cards = pit.prepare("measured", "default", weapon_disarm=True)
+    for window in ("main", "opportunity"):
+        def resolve():
+            state = pit.r.start(cards, pit.actors(cards, 5), 1, scoped=True)
+            state["units"][1]["form"] = "empty"
+            state["dropped"] = {"Rilvyr": {"widow": [5, 0, 0], "reserve_sword": [5, 0, 0]}}
+            arik = state["units"][0]["native"]
+            arik["nonlethal"] = arik["hp"] - 1
+            if window == "main":
+                state["order"] = [1, 0]
+                plan = dict(main="auto", swift="pass")
+            else:
+                state["order"] = [0, 1]
+                plan = dict(move=[-10, 0, 0], main="pass", swift="pass")
+            return pit.r.step(state, plan)
+
+        (result, _), n = paired(pit.r, resolve, dict(window=window, seed=1), exe)
+        arik = result["units"][0]["native"]
+        if result["winner"] != "Rilvyr" or arik["nonlethal"] <= arik["hp"] or arik["hp"] <= 0:
+            raise ValueError("expected a living, unconscious target")
+        print(json.dumps(dict(restraint=window, checkpoints=n, winner=result["winner"])))
+
+
 def run(exe, count, weapon_disarm=False):
+    if weapon_disarm:
+        compare_restraint(exe)
     if count < 1:
         raise ValueError("positive count required")
     for mode in ("measured", "open", "bound"):

@@ -153,6 +153,64 @@ class Pit(unittest.TestCase):
                     self.assertEqual(after["units"][1]["form"], "widow")
                     self.assertEqual(set(after["dropped"]["Rilvyr"]), {"reserve_sword"})
 
+    def test_empty_hand_policy_can_win_by_restraint_and_can_declare_lethal(self):
+        cards = pit.prepare("measured", "default", weapon_disarm=True)
+        state = pit.r.start(cards, pit.actors(cards, 5), 1, scoped=True)
+        state["order"] = [1, 0]
+        state["units"][1]["form"] = "empty"
+        state["dropped"] = {"Rilvyr": {"widow": [5, 0, 0], "reserve_sword": [5, 0, 0]}}
+        arik = state["units"][0]["native"]
+        arik["nonlethal"] = arik["hp"] - 1
+        after, log = pit.r.step(state, dict(main="auto", swift="pass"))
+        attack = next(e for e in log["events"] if e.get("attacker") == "Rilvyr")
+        self.assertEqual(attack["nonlethal_damage"], 3)
+        self.assertEqual(after["units"][0]["native"]["hp"], arik["hp"])
+        self.assertEqual(after["winner"], "Rilvyr")
+        self.assertEqual(pit.r.Turn(after).d[0].nonlethal_condition(), "unconscious")
+        self.assertFalse(any("Death Throes" in str(e) for e in log["events"]))
+        arik["nonlethal"] = 0
+        lethal, _ = pit.r.step(state, dict(main="Unarmed strike (lethal)", swift="pass"))
+        self.assertEqual(lethal["units"][0]["native"]["nonlethal"], 0)
+        self.assertLess(lethal["units"][0]["native"]["hp"], arik["hp"])
+
+    def test_qualified_unarmed_opportunity_spends_budget_and_can_stop_movement(self):
+        cards = pit.prepare("measured", "default", weapon_disarm=True)
+        state = pit.r.start(cards, pit.actors(cards, 5), 1, scoped=True)
+        state["order"] = [0, 1]
+        state["units"][1]["form"] = "empty"
+        arik = state["units"][0]["native"]
+        arik["nonlethal"] = arik["hp"] - 1
+        plan = dict(move=[-10, 0, 0], main="pass", swift="pass")
+        after, log = pit.r.step(state, plan)
+        strikes = [e["opportunity_attack"] for e in log["events"] if "opportunity_attack" in e]
+        self.assertEqual(strikes, ["Unarmed strike (restrained)"])
+        self.assertEqual(after["winner"], "Rilvyr")
+        self.assertEqual(after["actors"][0]["position"], [0, 0, 0])
+        self.assertEqual(after["units"][1]["opportunity_left"], 7)
+        state["sheets"][1]["feat_checks"] = [
+            row for row in state["sheets"][1]["feat_checks"]
+            if row["name"] != "Improved Unarmed Strike"
+        ]
+        after, log = pit.r.step(state, plan)
+        self.assertFalse(any("opportunity_attack" in e for e in log["events"]))
+        self.assertEqual(after["actors"][0]["position"], [-10, 0, 0])
+
+    def test_staggered_pit_actor_has_one_move_or_standard(self):
+        cards = pit.prepare("measured", "default", weapon_disarm=True)
+        state = pit.r.start(cards, pit.actors(cards, 5), 41, scoped=True)
+        state["order"] = [1, 0]
+        body = state["units"][1]["native"]
+        body["nonlethal"] = body["hp"]
+        for plan in (dict(main="Ordinary"), dict(move=[2, 5, 0], main="Single"),
+                     dict(move=[15, 0, 0], withdraw=True)):
+            with self.subTest(plan=plan), self.assertRaisesRegex(ValueError, "staggered"):
+                pit.r.step(state, dict(plan, swift="pass"))
+        after, log = pit.r.step(state, dict(main="Single", swift="pass"))
+        self.assertTrue(any(e.get("ability") == "Single" for e in log["events"]))
+        after, log = pit.r.step(state, dict(move=[2, 5, 0], main="pass", swift="pass"))
+        self.assertEqual(after["actors"][1]["position"], [2, 5, 0])
+        self.assertFalse(any(e.get("time") == "main" for e in log["events"]))
+
     def test_preparation(self):
         from itertools import combinations
 

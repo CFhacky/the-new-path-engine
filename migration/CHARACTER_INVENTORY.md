@@ -210,6 +210,8 @@ Sheet Tumble +14.
 
 December pit dossier, proposed reconstruction
 
+The separate opt-in weapon-disarm fixture includes the primary and reserve forms, deliberate lethal and restrained unarmed strikes, and the restrained movement opportunity. Empty-hand Dodge is 12. A native unarmed Parry rating remains unsourced. See [pit tests](../tests/test_pit.py).
+
 Proposed purchased ranks. These do not grant any feat.
 
 | Skill | Ranks |

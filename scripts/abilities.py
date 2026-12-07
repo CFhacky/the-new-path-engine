@@ -52,10 +52,60 @@ def action_evidence(name):
     }
 
 
+def availability_blocker(name, rule, unit, card):
+    spent = name in unit["spent"]
+    cooldown = unit["cool"].get(name, 0)
+    costs = rule.get("cost", {})
+    required = card.get("reactions", 1) if rule.get("lock_prepared") else None
+    if not (spent or cooldown or costs or required is not None):
+        return None
+    backend = f._transition_backend.get()
+    if backend:
+        return backend(
+            "ability_availability", spent=spent, cooldown_until=cooldown,
+            turns=unit["turns"], pools=[[unit["left"][k], n] for k, n in costs.items()],
+            reactions=unit["reactions"], required_reactions=required,
+        )
+    if spent or cooldown > unit["turns"]:
+        return "spent or cooling down"
+    if any(unit["left"][k] < n for k, n in costs.items()):
+        return "insufficient resources"
+    if required is not None and unit["reactions"] < required:
+        return "recovery reaction cost"
+    return None
+
+
+def commit_ability(name, rule, unit):
+    costs = rule.get("cost", {})
+    prepared = bool(rule.get("prepared"))
+    cooldown = rule.get("cooldown", 0)
+    if not (costs or prepared or cooldown):
+        return
+    pools = [[unit["left"][key], cost] for key, cost in costs.items()]
+    backend = f._transition_backend.get()
+    if backend:
+        balances, prepared, expiry = backend(
+            "commit_ability", turns=unit["turns"], cooldown=cooldown,
+            prepared=prepared, pools=pools)
+    else:
+        require(all(balance >= cost for balance, cost in pools), "insufficient resources")
+        balances = [balance - cost for balance, cost in pools]
+        expiry = unit["turns"] + cooldown + 1 if cooldown else None
+    for key, balance in zip(costs, balances):
+        unit["left"][key] = balance
+    if prepared:
+        unit["spent"].append(name)
+    if expiry is not None:
+        unit["cool"][name] = expiry
+
+
 def power_exchange(amount, e):
     if not amount or e.get("ranged"):
         return 0, 0
     category = e.get("power_category")
+    backend = f._transition_backend.get()
+    if backend:
+        return tuple(backend("power_attack", amount=amount, category=category))
     require(category in POWER_FACTORS, "Power Attack needs an explicit melee category")
     return amount, amount * POWER_FACTORS[category]
 
@@ -301,6 +351,7 @@ EXTRA = {
         "riders",
         "ray_cl",
         "damage_kind",
+        "nonlethal_packets",
         "point_blank",
         "shoot_into_melee",
         "deflectable",
@@ -543,6 +594,9 @@ def validate_effect(e, pools, depth=0):
                 e.get("ranged") and len(e.get("riders", [])) == 1,
                 "close-range totals need a single ranged packet",
             )
+        if "nonlethal_packets" in e:
+            require(e["nonlethal_packets"] in (["base"], ["base", "fury"]),
+                    "specify nonlethal base and optional Fury")
         if "damage_kind" in e:
             require(e["damage_kind"] in {"acid", "cold", "electricity", "fire", "force", "sonic"},
                     "unsupported attack damage type")
@@ -1450,7 +1504,8 @@ class Turn:
         return sum(m["value"] for m in self.u[i]["mods"] if m["stat"] == k)
 
     def disabled(self, i):
-        return self.d[i].incapacitated or self.mod(i, "skip") > 0
+        return (self.d[i].incapacitated or self.mod(i, "skip") > 0
+                or self.d[i].nonlethal_condition() == "unconscious")
 
     def learned_against(self, i, j, dream):
         return dream.get("engaged") and dream.get("learned")
@@ -1483,6 +1538,7 @@ class Turn:
         for i in range(2):
             if (
                 self.d[i].hp <= 0
+                or self.d[i].nonlethal_condition() == "unconscious"
                 or self.u[i]["conceded"]
                 or self.goal
                 and self.s["score"][1 - i] >= self.goal
@@ -1619,6 +1675,8 @@ class Turn:
             for e in a["effects"]
         ):
             return self.reject("no qualifying condition")
+        if self.d[i].nonlethal_condition() == "unconscious":
+            return self.reject("unconscious from nonlethal damage")
         if (self.disabled(i) and not (w in ("save", "pre_save") and a.get("free"))) or self.done():
             if self.d[i].incapacitated:
                 return self.reject("critical turn suppression")
@@ -1659,12 +1717,9 @@ class Turn:
                 return self.reject("opening unavailable")
         if any(e.get("requires_limb") in self.d[i].crippled for e in a["effects"]):
             return self.reject("impaired limb")
-        if name in u["spent"] or u["cool"].get(name, 0) > u["turns"]:
-            return self.reject("spent or cooling down")
-        if any(u["left"][k] < n for k, n in a.get("cost", {}).items()):
-            return self.reject("insufficient resources")
-        if a.get("lock_prepared") and (u["reactions"] < self.c[i].get("reactions", 1)):
-            return self.reject("recovery reaction cost")
+        blocker = availability_blocker(name, a, u, self.c[i])
+        if blocker:
+            return self.reject(blocker)
         if a.get("requires_effect") == "dream" and u.get("dream", {}).get("active"):
             pass
         elif a.get("requires_effect") and not any(
@@ -1854,12 +1909,7 @@ class Turn:
                     self.swift = False
                 else:
                     u["swift_debt"] = True
-        for k, n in a.get("cost", {}).items():
-            u["left"][k] -= n
-        if a.get("prepared"):
-            u["spent"].append(name)
-        if a.get("cooldown"):
-            u["cool"][name] = u["turns"] + a["cooldown"] + 1
+        commit_ability(name, a, u)
         if a.get("lock_prepared"):
             self.lock = True
         self.events.append(dict(actor=i, ability=name, time=w, cost=a.get("cost", {})))
@@ -2535,6 +2585,8 @@ class Turn:
                 rating=rating,
                 damage=damage,
                 fury=not substituted and e.get("fury", True),
+                nonlethal_base="base" in e.get("nonlethal_packets", []),
+                nonlethal_fury="fury" in e.get("nonlethal_packets", []),
                 strike_multiplier=focus_multiplier,
                 extra_weapon_damage=focus_extra,
             )

@@ -350,6 +350,7 @@ class Defender:
     stance: Optional[str] = None
     stance_defense_delta: int = 0
     critical_immune: bool = False
+    nonlethal: int = 0
 
     def __post_init__(self):
         if self.max_hp is None:
@@ -358,11 +359,33 @@ class Defender:
         if self.incapacitated and self.critical_expires_after_own_turn is None:
             self.critical_expires_after_own_turn = self.own_turns_completed + 1
 
+    def nonlethal_condition(self):
+        if not self.nonlethal:
+            return None
+        backend = _transition_backend.get()
+        if backend:
+            return backend("nonlethal_condition", hp=self.hp, nonlethal=self.nonlethal)
+        if self.hp <= 0 or self.nonlethal < self.hp:
+            return None
+        return "staggered" if self.nonlethal == self.hp else "unconscious"
+
     def take_packet(self, amount):
         backend = _transition_backend.get()
         if type(amount) is not int or amount < 0:
             raise ValueError("expected nonnegative damage packet")
         self.hp = backend("damage", hp=self.hp, amount=amount) if backend else self.hp - amount
+
+    def take_mixed_packet(self, lethal, nonlethal):
+        if any(type(amount) is not int or amount < 0 for amount in (lethal, nonlethal)):
+            raise ValueError("expected nonnegative damage packets")
+        backend = _transition_backend.get()
+        if backend:
+            self.hp, self.nonlethal = backend(
+                "injury_packet", hp=self.hp, nonlethal=self.nonlethal,
+                lethal_damage=lethal, nonlethal_damage=nonlethal)
+        else:
+            self.hp -= lethal
+            self.nonlethal += nonlethal
 
     def apply_consequence(self, consequence):
         if consequence["effect"] == "incapacitated":
@@ -493,6 +516,8 @@ class StrikeHooks:
     base_packet: Any = None
     strike_multiplier: int = 1
     extra_weapon_damage: Any = None
+    nonlethal_base: bool = False
+    nonlethal_fury: bool = False
 
 
 def resolve_strike(attacker: Attacker, defender: Defender, strike: Strike,
@@ -580,11 +605,13 @@ def resolve_strike(attacker: Attacker, defender: Defender, strike: Strike,
     defense_target = None
     defended = False
 
-    gate = defense_gate(bool(confirmed_crit), defender.incapacitated, defender.all_out)
+    unconscious = defender.nonlethal_condition() == "unconscious"
+    gate = defense_gate(bool(confirmed_crit), defender.incapacitated or unconscious, defender.all_out)
     if gate == "critical":
         entry["defense_note"] = "Confirmed crit — undefendable, no 3d6 rolled."
     elif gate == "suppressed":
-        entry["defense_note"] = "Critical suppression through the next affected own turn."
+        entry["defense_note"] = ("Unconscious from nonlethal damage." if unconscious else
+                                 "Critical suppression through the next affected own turn.")
     elif gate == "all_out":
         entry["defense_note"] = f"{defender.name} is All-Out this round — no active defenses."
     else:
@@ -679,10 +706,13 @@ def resolve_strike(attacker: Attacker, defender: Defender, strike: Strike,
     if base_packet is not None:
         entry["base_packet"] = base_packet(final_damage)
         final_damage = entry["base_packet"]["applied"]
+    base_nonlethal = final_damage if getattr(hooks, "nonlethal_base", False) else 0
     if hooks and getattr(hooks, "riders", None):
         entry["riders"] = hooks.riders()
         final_damage += sum(x["applied"] for x in entry["riders"])
-    defender.take_packet(final_damage)
+    defender.take_mixed_packet(final_damage - base_nonlethal, base_nonlethal)
+    if getattr(hooks, "nonlethal_base", False):
+        entry["nonlethal_damage"] = base_nonlethal
 
     entry.update({
         "dmg_rolls": dmg_rolls,
@@ -730,7 +760,11 @@ def resolve_strike(attacker: Attacker, defender: Defender, strike: Strike,
     fury_triggered = any_maxed if widened else all_maxed
     if fury_triggered and not immune_base and (not hooks or hooks.fury):
         fury_total, fury_rolls, _, _ = roll_dice_expr(f"1d{die_sides}")
-        defender.take_packet(fury_total)
+        if getattr(hooks, "nonlethal_fury", False):
+            defender.take_mixed_packet(0, fury_total)
+            entry["nonlethal_damage"] = entry.get("nonlethal_damage", 0) + fury_total
+        else:
+            defender.take_packet(fury_total)
         entry["fury"] = {
             "trigger_rule": "any single die maxed (Blood-Rite Fury)" if widened
                              else "all base dice maxed",

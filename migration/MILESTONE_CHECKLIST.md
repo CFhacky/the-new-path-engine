@@ -18,7 +18,8 @@ Use the [character inventory](CHARACTER_INVENTORY.md), [preparation evidence](PR
 - [x] The dated pit can opt into general Improved Disarm. Rilvyr’s primary longsword and Arik’s held forms use explicit attack and grip profiles. Seeds 0 and 1 verify a failed and successful attempt independently of Combat Familiarity. [Pit tests](../tests/test_pit.py)
 - [x] Rilvyr can draw his reserve and make one standard attack after primary weapon loss. The fixture checks reserve Parry 13 and rejects a full attack on the draw turn. [Pit tests](../tests/test_pit.py)
 - [x] Rilvyr’s voluntary lethal unarmed strike runs after both weapons are lost. Hit, miss, Dodge 12, feat exemption, wrong-form rejection and primary recovery are verified. [Pit tests](../tests/test_pit.py)
-- [ ] **Next executable item.** Implement nonlethal damage accounting in the hybrid resolver and test restraint, deliberate lethal selection and an eligible unarmed opportunity. A native Rilvyr unarmed Parry value still needs a receipt.
+- [x] The opt-in pit policy can use a restrained unarmed strike and an armed-equivalent opportunity when both swords are unavailable. Explicit lethal selection, feat rejection, staggered action limits and a nonlethal knockout pass live tests. Native unarmed Parry still lacks a source. [Pit tests](../tests/test_pit.py)
+- [ ] **Next executable item.** Load the proposed seven known maneuvers and two stances from Rilvyr's sheet data, support alternate preparations through the shared compiler and verify rejected preparations and class prerequisites.
 - [ ] Continue Arik's equipment and resource receipts. The unsupplied Death Throes scene rulings are in the [ruling register](GM_RULINGS_REQUIRED.md).
 
 

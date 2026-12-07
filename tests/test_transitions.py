@@ -3,7 +3,7 @@
 import shutil, subprocess, os, unittest
 from unittest.mock import patch
 from pathlib import Path
-from scripts import fused_round as f, kernel_bridge as bridge
+from scripts import abilities, fused_round as f, kernel_bridge as bridge
 
 
 class Transitions(unittest.TestCase):
@@ -54,7 +54,42 @@ class Transitions(unittest.TestCase):
                     f.critical_consequence(loc, 6, threshold, hp, False)["effect"], "crippled"
                 )
         self.assertEqual(f.critical_consequence("Head", 5, 20, 10, True)["effect"], "none")
-        d.take_packet(12)
+        for category, bonus in (("light", 0), ("unarmed", 3), ("natural", 3),
+                                ("one_hand", 3), ("two_hand", 6)):
+            self.assertEqual(abilities.power_exchange(3, {"power_category": category}), (3, bonus))
+        self.assertEqual(abilities.power_exchange(3, {"ranged": True}), (0, 0))
+        rule = {"cost": {"pool": 2}, "lock_prepared": True}
+        unit = {"spent": ["Strike"], "cool": {"Strike": 3}, "turns": 2,
+                "left": {"pool": 1}, "reactions": 0}
+        def blocker():
+            return abilities.availability_blocker("Strike", rule, unit, {})
+        self.assertEqual(blocker(), "spent or cooling down")
+        unit["spent"].clear()
+        self.assertEqual(blocker(), "spent or cooling down")
+        unit["turns"] = 3
+        self.assertEqual(blocker(), "insufficient resources")
+        unit["left"]["pool"] = 2
+        self.assertEqual(blocker(), "recovery reaction cost")
+        unit["reactions"] = 1
+        self.assertIsNone(blocker())
+        rule.update(prepared=True, cooldown=2)
+        abilities.commit_ability("Strike", rule, unit)
+        self.assertEqual((unit["left"]["pool"], unit["spent"], unit["cool"]["Strike"]),
+                         (0, ["Strike"], 6))
+        with self.assertRaises(ValueError):
+            abilities.commit_ability("Strike", rule, unit)
+        self.assertEqual(unit["spent"], ["Strike"])
+        self.assertIsNone(d.nonlethal_condition())
+        d.take_mixed_packet(0, 10)
+        self.assertEqual(d.nonlethal_condition(), "staggered")
+        self.assertEqual((d.hp, d.nonlethal), (10, 10))
+        d.take_mixed_packet(2, 3)
+        self.assertEqual(d.nonlethal_condition(), "unconscious")
+        self.assertEqual((d.hp, d.nonlethal), (8, 13))
+        with self.assertRaises(ValueError):
+            d.take_mixed_packet(3, -1)
+        self.assertEqual((d.hp, d.nonlethal), (8, 13))
+        d.take_packet(10)
         self.assertEqual(d.hp, -2)
         with self.assertRaises(ValueError):
             d.take_packet(-1)

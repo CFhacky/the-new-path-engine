@@ -17,13 +17,13 @@ require = a.require
 class Body(a.f.Defender):
     # Keep the common HP track live even inside nested callbacks.
     def __getattribute__(self, k):
-        if k == "hp" and "track" in vars(self):
-            return self.track[0]
+        if k in ("hp", "nonlethal") and "track" in vars(self):
+            return self.track[int(k == "nonlethal")]
         return super().__getattribute__(k)
 
     def __setattr__(self, k, v):
-        if k == "hp" and "track" in vars(self):
-            self.track[0] = v
+        if k in ("hp", "nonlethal") and "track" in vars(self):
+            self.track[int(k == "nonlethal")] = v
         else:
             super().__setattr__(k, v)
 
@@ -343,7 +343,7 @@ class Turn(a.Turn):
         self.round = 1 + state["index"] // len(self.u)
         self.d = [Body(**u["native"]) for u in self.u]
         for d, u in zip(self.d, self.u):
-            d.track = [d.hp]
+            d.track = [d.hp, d.nonlethal]
             u["left"] = Pools(u["left"])
             u["left"].shared = {}
         for i, x in enumerate(self.people):
@@ -408,7 +408,8 @@ class Turn(a.Turn):
         ]
 
     def done(self):
-        teams = {x["team"] for i, x in enumerate(self.people) if self.alive(i)}
+        teams = {x["team"] for i, x in enumerate(self.people)
+                 if self.alive(i) and self.d[i].nonlethal_condition() != "unconscious"}
         if len(teams) > 1:
             return False
         self.s["winner"] = next(iter(teams), "draw")
@@ -609,6 +610,9 @@ class Turn(a.Turn):
             return self.reject("movement restriction")
         if self.dream_rounds(i, j) >= 3 and any(e["op"] == "dream_call" for e in r["effects"]):
             return self.reject("dream limit")
+        if i == self.i and r["time"] == "main" and self.d[i].nonlethal_condition() == "staggered":
+            if getattr(self, "moved", False) or name not in x.get("standard", []):
+                return self.reject("staggered: one move or standard action")
         if getattr(self, "moved", False) and i == self.i and r.get("lock_prepared"):
             return self.reject("moved before recovery")
         dist = self.distance(i)
@@ -717,6 +721,8 @@ class Turn(a.Turn):
             spent = not x.get("standard")
             self.events.append(dict(actor=i, stood=True))
         travel = self.travel(i)
+        if self.d[i].nonlethal_condition() == "staggered":
+            require(not ("stride" in plan), "staggered: extra move action unavailable")
         if "toward" in plan:
             require(
                 not set(plan).intersection({"move", "path", "shadow", "stride"}), "choose one route"
@@ -788,6 +794,7 @@ class Turn(a.Turn):
             require(type(withdraw) is bool and type(tumble) is bool, "movement mode flag")
             require(not (withdraw and tumble), "choose withdrawal or Tumble")
             if withdraw or tumble:
+                require(self.d[i].nonlethal_condition() != "staggered", "staggered: full-round movement")
                 require(not stride and "form" not in plan, "full-round movement conflict")
                 require(plan.get("main", "pass") in ("pass", "auto"), "full-round movement")
                 require(
@@ -934,6 +941,10 @@ class Turn(a.Turn):
             j = i
         self.bind(i, j)
         self.events.append(dict(actor=i, target_id=self.ids[j], distance=self.distance(i)))
+        if self.moved and self.d[i].nonlethal_condition() == "staggered":
+            require(plan.get("main", "auto") in ("auto", "pass") and not self.declaration,
+                    "staggered: move already spent")
+            return True
         return spent
 
     def opportunity_rule(self, i):
@@ -980,6 +991,11 @@ class Turn(a.Turn):
             rule = self.rules[attacker][name]
             if rule.get("forms") and unit.get("form") not in rule["forms"]:
                 continue
+            if rule.get("provokes") == "attack (unarmed)":
+                try:
+                    self.feat_receipt(attacker, "Improved Unarmed Strike")
+                except ValueError:
+                    continue
             attack = dict(rule["effects"][0], offsets=[0], _opportunity=True)
             blocker = self.power_blocker(attacker, {"effects": [attack]})
             if blocker:
@@ -996,6 +1012,7 @@ class Turn(a.Turn):
             prior = self.target
             dreams = [u.get("dream") for u in self.u]
             hp = self.d[mover].hp
+            nonlethal = self.d[mover].nonlethal
             try:
                 self.bind(attacker, mover)
                 self.events.append(
@@ -1022,8 +1039,9 @@ class Turn(a.Turn):
                         entry.pop("dream", None)
                     else:
                         entry["dream"] = dream
-            if hp > self.d[mover].hp:
-                damage.append(hp - self.d[mover].hp)
+            damage_taken = hp - self.d[mover].hp + self.d[mover].nonlethal - nonlethal
+            if damage_taken > 0:
+                damage.append(damage_taken)
             if not self.present(mover) or self.disabled(mover) or self.done():
                 return damage
         return damage
@@ -1161,6 +1179,11 @@ class Turn(a.Turn):
                 self.events.append(dict(actor=i, cancelled="sheathe a weapon"))
                 self.transition_interrupted = True
                 return True
+            if self.d[i].nonlethal_condition() == "staggered":
+                require(not self.moved and not spent_main, "staggered: equipment action unavailable")
+                spent_main = True
+                self.moved = True
+                continue
             if step["action"] == "main":
                 require(not spent_main, "main already spent")
                 spent_main = True
@@ -1538,14 +1561,22 @@ class Turn(a.Turn):
         grip = {"light": -4, "one_hand": 0, "two_hand": 4}
         attack = self.held_disarm_profile(attacker)
         defense = self.held_disarm_profile(defender)
-        attack_bonus = attack["attack"] + grip[attack["grip"]] + 4 * max(0, scale)
-        defend_bonus = defense["attack"] + grip[defense["grip"]] + 4 * max(0, -scale)
-        attack_bonus += self.mod(attacker, "accuracy") - self.u[attacker].get("expertise", 0)
-        defend_bonus += self.mod(defender, "accuracy") - self.u[defender].get("expertise", 0)
-        attack_bonus += 4 if feat else 0
-        defend_bonus += 10 if defense.get("locked") else 0
+        accuracy = [self.mod(i, "accuracy") - self.u[i].get("expertise", 0)
+                    for i in (attacker, defender)]
         faces = [self.die(20), self.die(20)]
-        success = faces[0] + attack_bonus > faces[1] + defend_bonus
+        backend = a.f._transition_backend.get()
+        if backend:
+            (attack_bonus, defend_bonus), success = backend(
+                "disarm_contest", attacks=[attack["attack"], defense["attack"]],
+                grips=[attack["grip"], defense["grip"]], size_difference=scale,
+                accuracy=accuracy, improved=bool(feat), locked=bool(defense.get("locked")),
+                faces=faces)
+        else:
+            attack_bonus = attack["attack"] + grip[attack["grip"]] + 4 * max(0, scale)
+            defend_bonus = defense["attack"] + grip[defense["grip"]] + 4 * max(0, -scale)
+            attack_bonus += accuracy[0] + (4 if feat else 0)
+            defend_bonus += accuracy[1] + (10 if defense.get("locked") else 0)
+            success = faces[0] + attack_bonus > faces[1] + defend_bonus
         self.events.append(dict(
             actor=attacker, target=defender, disarm="counter" if counter else "attempt",
             faces=faces, bonuses=[attack_bonus, defend_bonus], improved_disarm=feat, success=success,
