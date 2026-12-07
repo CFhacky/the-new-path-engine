@@ -8,6 +8,7 @@ This checklist restores the original engineering plan supplied by the project ow
 
 - [ ] Build Rilvyr's complete martial repertoire from data, including alternative preparations, without character-specific Rust functions.
 - [ ] Account for every sourced Arik and Rilvyr grant, item, resource, modifier and timing rule. Record unresolved authority separately.
+  - Progress (7 December 2026, Arik): all 274 mechanical entries on the dated level-20 sheet are in a ledger, by name only. 133 map to a compiled rule, pool, form, item, feat check, supplied total or card field, each checked against the measured and bound cards. 129 are outside encounter scope, each with one of ten fixed reasons. 12 are open authority, listed separately with what is missing. Every compiled rule, pool, form, item and feat check is cited by a grant. Every cited rule has its live legal and rejected cases, and the sheet's internal conflicts are listed as resolved or open. Rilvyr's ledger is still to do. [Ledger](ARIK_GRANTS.md) · [Tests](../tests/test_arik_grants.py)
 - [ ] Provide a linked legal-use and rejected-use test for each executable entry. Feature presence, one observed use and scheduler agreement are distinct evidence.
 
 Use the [character inventory](CHARACTER_INVENTORY.md), [preparation evidence](PREPARATION_COVERAGE.md) and [mechanical coverage](MECHANICS_COVERAGE.md) to check off each entry.
