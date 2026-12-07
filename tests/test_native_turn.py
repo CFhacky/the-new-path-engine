@@ -643,7 +643,7 @@ class KernelSpellInterruption(unittest.TestCase):
     def test_spell_steps_outside_the_slice_are_explicit(self):
         base = at_cast(7)
         sheet_rule = copy.deepcopy(base)
-        sheet_rule["sheets"][0]["rules"]["Magic Missile"]["provokes"] = "stand up from prone"
+        sheet_rule["sheets"][0]["rules"]["Magic Missile"]["provokes"] = "load a crossbow"
         receipt = copy.deepcopy(base)
         receipt["sheets"][0]["feat_checks"] = [dict(name="Mobility", status="pass")]
         by_form = copy.deepcopy(base)
@@ -655,7 +655,7 @@ class KernelSpellInterruption(unittest.TestCase):
             (by_form, {}, "opportunity rule"),
             (source, {}, "opportunity source"),
             (receipt, {"main": "Magic Missile"}, "Mobility receipt"),
-            (sheet_rule, {"main": "Magic Missile"}, "provoking action stand up from prone"),
+            (sheet_rule, {"main": "Magic Missile"}, "provoking action load a crossbow"),
         ]
         with self.native():
             for s, plan, why in cases:
