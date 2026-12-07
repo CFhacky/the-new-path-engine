@@ -232,6 +232,7 @@ BUILTINS = {
     ),
 }
 KEYS = {
+    "full_round",
     "melee_attack_action",
     "stance_change",
     "deflect",
@@ -302,9 +303,11 @@ OPS = {
     "cancel",
     "remove",
     "relocate",
+    "summon",
 }
 COMMON = {"reflect_tag", "condition", "contexts", "op", "target", "save", "dc", "half", "sr", "cl"}
 EXTRA = {
+    "summon": {"duration"},
     "hold": {"bonus", "escape", "pulse", "recharge"},
     "trip": {"bonus", "follow"},
     "substitute": {"value"},
@@ -421,6 +424,8 @@ def validate_effect(e, pools, depth=0):
     if "save" in e:
         require(e["save"] in ("fort", "ref", "will"), "invalid save")
         integer(e["dc"])
+    if op == "summon":
+        integer(e["duration"], 1)
     if e.get("sr"):
         integer(e["cl"])
     if e.get("half"):
@@ -2044,6 +2049,7 @@ class Turn:
         require("cone" not in e, "use roster for area geometry")
         op = e["op"]
         require(op != "disarm", "weapon disarm requires the spatial roster")
+        require(op != "summon", "summoning requires the spatial roster")
         j = self.other(i) if e.get("target") == "other" else i
         u = self.u[j]
         d = self.d[j]

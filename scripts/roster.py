@@ -120,7 +120,7 @@ def start(reports, actors, seed=0, scoped=False, zones=None):
         require(
             not set(x)
             - set(
-                "flat_footed dodge_target living languages id team sheet position plane speed fly reach occupied_half disarm_profiles disarm_size counter_disarm arrival exit shared_hp shared_pools ranges standard opportunity perceived sight true_sight darkvision invisible mobility shadow_step tumble requires_ground spells regeneration regen_start fields sustain known lethal_bindings omitted_lethal_triggers".split()
+                "flat_footed dodge_target living languages id team sheet position plane speed fly reach occupied_half disarm_profiles disarm_size counter_disarm arrival exit shared_hp shared_pools ranges standard opportunity perceived sight true_sight darkvision invisible mobility shadow_step tumble requires_ground spells regeneration regen_start fields sustain known lethal_bindings omitted_lethal_triggers summoned_by".split()
             ),
             "unknown actor option",
         )
@@ -245,6 +245,22 @@ def start(reports, actors, seed=0, scoped=False, zones=None):
         if "regen_start" in x:
             a.integer(x["regen_start"], 1)
         a.integer(x.get("arrival", 1), 1)
+        if "summoned_by" in x:
+            caster = x["summoned_by"]
+            require(
+                caster in names and caster != x["id"]
+                and actors[names.index(caster)]["team"] == x["team"]
+                and "arrival" not in x and "summoned_by" not in actors[names.index(caster)],
+                "invalid summoner",
+            )
+            require(
+                any(
+                    e["op"] == "summon"
+                    for rule in reports[names.index(caster)]["rules"].values()
+                    for e in rule["effects"]
+                ),
+                "summoner has no summoning rule",
+            )
         for k in ("speed", "fly", "reach"):
             a.integer(x.get(k, 0), 0)
         for name, radius in x.get("ranges", {}).items():
@@ -320,9 +336,17 @@ def start(reports, actors, seed=0, scoped=False, zones=None):
         ),
         reverse=True,
     )
+    # A summoned creature acts on its summoner's turn, immediately after it.
+    for i, x in enumerate(actors):
+        if "summoned_by" in x:
+            order.remove(i)
+            order.insert(order.index(names.index(x["summoned_by"])) + 1, i)
+    summons = {x["id"]: dict(by=x["summoned_by"], state="pending")
+               for x in actors if "summoned_by" in x}
     return dict(
         actors=actors,
         **({"zones": zones} if zones else {}),
+        **({"summons": summons} if summons else {}),
         sheets=deepcopy(reports),
         units=units,
         seed=seed,
@@ -371,7 +395,36 @@ class Turn(a.Turn):
     def alive(self, i):
         return (
             self.d[i].hp > 0 and not self.u[i]["conceded"] and self.ids[i] not in self.s["escaped"]
+            and self.summoned(i)
         )
+
+    def summoned(self, i):
+        """An unsummoned, failed or expired creature is not in the encounter."""
+        record = self.s.get("summons", {}).get(self.ids[i])
+        return record is None or (
+            record["state"] == "active" and record["from"] <= self.round < record["until"]
+        )
+
+    def summon(self, i, e):
+        pending = [k for k, v in self.s.get("summons", {}).items()
+                   if v["by"] == self.ids[i] and v["state"] == "pending"]
+        require(pending, "no declared creature to summon")
+        record = self.s["summons"][pending[0]]
+        record.update(state="casting", **{"from": self.round + 1}, duration=e["duration"])
+        self.events.append(dict(actor=i, summoning=pending[0], arrives=record["from"]))
+
+    def complete_summons(self, i):
+        for key, record in self.s.get("summons", {}).items():
+            if record["by"] != self.ids[i] or record["state"] != "casting":
+                continue
+            if record["from"] > self.round:
+                continue
+            if self.present(i) and not self.disabled(i):
+                record.update(state="active", until=record["from"] + record["duration"])
+                self.events.append(dict(actor=i, summoned=key, until=record["until"]))
+            else:
+                record["state"] = "failed"
+                self.events.append(dict(actor=i, summon_failed=key))
 
     def present(self, i):
         return self.alive(i) and self.people[i].get("arrival", 1) <= self.round
@@ -1427,7 +1480,14 @@ class Turn(a.Turn):
             "unknown declaration",
         )
         i = self.i
+        self.complete_summons(i)
         require(self.present(i) or not plan, "absent actor cannot declare actions")
+        main = plan.get("main")
+        if isinstance(main, str) and self.rules[i].get(main, {}).get("full_round"):
+            require(
+                not set(plan) & {"move", "stride", "toward", "path", "shadow", "exit", "retrieve"},
+                "full-round casting excludes movement",
+            )
         require(type(plan.get("accelerated_tumble", False)) is bool, "invalid acceleration flag")
         if plan.get("accelerated_tumble"):
             require(
@@ -1601,6 +1661,9 @@ class Turn(a.Turn):
             self.disarm_contest(defender, attacker, self.disarm_feat(defender), counter=True)
 
     def effect(self, i, e):
+        if e["op"] == "summon":
+            self.summon(i, e)
+            return
         if e["op"] == "disarm":
             target = self.other(i)
             if self.disarm_available(i, target):
@@ -1797,6 +1860,12 @@ def observation(state, actor):
 def step(state, plan=None):
     new = deepcopy(state)
     log = Turn(new).run(plan or {})
+    if new.get("summons") and new["winner"] is None:
+        # A summons can expire at the next turn's round boundary and leave a
+        # side with nobody present; settle the encounter before that turn.
+        probe = Turn(deepcopy(new))
+        if probe.done():
+            new["winner"] = probe.s["winner"]
     return new, log
 
 

@@ -1,0 +1,23 @@
+{
+  "name": "Hobgoblin Warrior",
+  "system": "35",
+  "status": "ordinary control",
+  "scope": "Independent ordinary-combatant control. Melee longsword only; javelin, darkvision and skills omitted.",
+  "source": "MM1 p.154 Hobgoblin, 1st-Level Warrior; Hit Dice to Saves span sha256 bc361f382af2439198c81059734335e737d56ddbfe6723d111cff99bea60fa9d",
+  "reviewed": true,
+  "hp": 6,
+  "ac": 15,
+  "touch": 11,
+  "dr": 0,
+  "sr": 0,
+  "defense": 10,
+  "initiative": 1,
+  "bab": 1,
+  "saves": {"fort": 4, "ref": 1, "will": -1},
+  "abilities": {
+    "Longsword": {"time": "main", "effects": [
+      {"op": "profile", "accuracy": 2, "dice": "1d8", "bonus": 1, "critical": 19, "power_category": "one_hand"}
+    ]}
+  },
+  "omitted": ["Javelin +2 ranged (1d6+1)", "Darkvision 60 ft.", "Skills and Alertness"]
+}
