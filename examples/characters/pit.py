@@ -628,7 +628,20 @@ def prepare(mode, school, source=None, single_check=False, native_patient=False,
     return reports
 
 
-def actors(reports, gap, death_throes=None):
+RATIFIED_DEATH_THROES_RULING = "GM_RULINGS_REQUIRED Death Throes scene terms, ratified 7 December 2026"
+OMITTED_DEATH_THROES = "comparison run: Death Throes left unresolved (--omit-death-throes)"
+
+
+def ratified_death_throes(report):
+    """The owner's ruled Death Throes terms (7 December 2026): a Reflex save
+    against 10 + half Hit Dice + Con modifier by every creature in the burst,
+    half on a success, the odd point to fire."""
+    card = report["card"]
+    dc = 10 + sum(card["classes"].values()) // 2 + (card["attributes"]["con"] - 10) // 2
+    return dict(save="ref", dc=dc, targets="burst", success="half", odd_to="fire")
+
+
+def actors(reports, gap, death_throes=None, omit_death_throes=False):
     people = [
         dict(
             id="Arik",
@@ -685,9 +698,7 @@ def actors(reports, gap, death_throes=None):
                 "Detonation on conductive ground": 20,
             },
             requires_ground={"Detonation on conductive ground": "conductive"},
-            omitted_lethal_triggers={
-                "Death Throes": "save category, DC and affected pit targets are not approved"
-            },
+            omitted_lethal_triggers={},
         ),
         dict(
             id="Rilvyr",
@@ -749,9 +760,12 @@ def actors(reports, gap, death_throes=None):
                          "empty": "Unarmed strike (restrained)"},
         )
         people[1]["standard"].extend(["Reserve single", "Unarmed strike (lethal)", "Unarmed strike (restrained)"])
-    if death_throes is not None:
-        people[0]["omitted_lethal_triggers"].pop("Death Throes")
-        people[0]["lethal_bindings"] = {"Death Throes": cp(death_throes)}
+    if "Death Throes" in reports[0]["card"].get("lethal_triggers", {}):
+        if omit_death_throes:
+            people[0]["omitted_lethal_triggers"]["Death Throes"] = OMITTED_DEATH_THROES
+        else:
+            binding = ratified_death_throes(reports[0]) if death_throes is None else death_throes
+            people[0]["lethal_bindings"] = {"Death Throes": cp(binding)}
     return people
 
 
@@ -770,8 +784,9 @@ def fight(
     reserve_save=False,
     stun_duration="next_target_end",
     death_throes=None,
+    omit_death_throes=False,
 ):
-    s = r.start(reports, actors(reports, gap, death_throes), seed, True, zones=zones)
+    s = r.start(reports, actors(reports, gap, death_throes, omit_death_throes), seed, True, zones=zones)
     if stun_duration not in ("current", "next_target_end"):
         raise ValueError("unknown stun duration")
     if stun_duration == "current":
@@ -803,9 +818,10 @@ def setup(
     zones=None,
     revision=1,
     death_throes=None,
+    omit_death_throes=False,
 ):
     """The opening state of ``fight``, for callers that step it themselves."""
-    s = r.start(reports, actors(reports, gap, death_throes), seed, True, zones=zones)
+    s = r.start(reports, actors(reports, gap, death_throes, omit_death_throes), seed, True, zones=zones)
     if adaptive:
         s.update(adaptive=adaptive, tactics_revision=revision)
     if trace:
@@ -917,6 +933,7 @@ def batch(
     native_patient=False,
     *,
     death_throes=None,
+    omit_death_throes=False,
     adaptive_v2=False,
     weapon_disarm=False,
 ):
@@ -937,6 +954,7 @@ def batch(
             gap,
             n,
             death_throes=death_throes,
+            omit_death_throes=omit_death_throes,
             adaptive=adaptive_v2,
             revision=2 if adaptive_v2 else 1,
         )
@@ -999,7 +1017,7 @@ def batch(
         json.dumps(
             dict(
                 sheets=reports,
-                actors=actors(reports, gap, death_throes),
+                actors=actors(reports, gap, death_throes, omit_death_throes),
                 adaptive_v2=adaptive_v2,
                 weapon_disarm=weapon_disarm,
                 examples=examples,
@@ -1023,7 +1041,9 @@ def batch(
         adaptive_v2=adaptive_v2,
         weapon_disarm=weapon_disarm,
         weapon_contests=dict(weapon_contests),
-        death_throes=death_throes,
+        death_throes=None if omit_death_throes else (
+            ratified_death_throes(reports[0]) if death_throes is None else death_throes
+        ),
         used=dict(triggers),
     )
 
@@ -1066,8 +1086,15 @@ if __name__ == "__main__":
     )
     p.add_argument("--adaptive-v2", action="store_true", help="Use revision 2 for both actors")
     p.add_argument("--weapon-disarm", action="store_true", help="Use the proposed dated weapon disarm fixture")
-    p.add_argument("--death-throes", type=Path, help="Private JSON scene binding for Arik")
+    p.add_argument("--death-throes", type=Path, help="Private JSON scene binding overriding the ratified terms")
+    p.add_argument(
+        "--omit-death-throes",
+        action="store_true",
+        help="Leave Death Throes unresolved, as before the 7 December 2026 ruling",
+    )
     args = p.parse_args()
+    if args.death_throes and args.omit_death_throes:
+        p.error("--death-throes and --omit-death-throes conflict")
     binding = None
     if args.death_throes:
         binding = sheets.decode(args.death_throes.read_text(encoding="utf8"))
@@ -1117,6 +1144,7 @@ if __name__ == "__main__":
                     args.single_check,
                     args.native_patient,
                     death_throes=binding,
+                    omit_death_throes=args.omit_death_throes,
                     adaptive_v2=args.adaptive_v2,
                     weapon_disarm=args.weapon_disarm,
                 )

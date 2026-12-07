@@ -1248,6 +1248,7 @@ class Integration(unittest.TestCase):
         state = r.start(reports, pit.actors(reports, 5), 51, True)
         state["order"] = [0, 1]
         state["units"][0]["left"]["essence"] = 0
+        state["units"][0]["left"]["death_throes"] = 0
         result, log = r.step(
             state, dict(form="talons", main="talons single", swift="pass")
         )

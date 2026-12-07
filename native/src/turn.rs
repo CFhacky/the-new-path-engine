@@ -224,8 +224,8 @@ const PROVOKING: [&str; 6] = [
 const CASTING: &str = "cast a spell (1 action casting time)";
 /// skill_check.ACTIONS_TABLE["_source"].
 const ACTION_SOURCE: &str = "PH p.133-160";
-const ACTOR_KEYS: [&str; 24] =
-    ["disarm_profiles", "disarm_size", "counter_disarm", "languages", "living", "darkvision", "shadow_step", "dodge_target", "omitted_lethal_triggers", "fields",
+const ACTOR_KEYS: [&str; 25] =
+    ["lethal_bindings", "disarm_profiles", "disarm_size", "counter_disarm", "languages", "living", "darkvision", "shadow_step", "dodge_target", "omitted_lethal_triggers", "fields",
      "mobility", "ranges", "requires_ground", "tumble", "reach", "id", "team", "position", "speed", "spells", "standard", "opportunity", "flat_footed", "summoned_by"];
 /// Every declaration key the roster accepts (roster.py `run`).
 const DECLARATIONS: [&str; 23] = [
@@ -690,6 +690,20 @@ impl Turn {
                 || !a.get("ranges").map_or(true, |v| table(v, &feet))
                 || !a.get("requires_ground").map_or(true, |v| table(v, &|t: &Value| t.is_string()))
                 || !a.get("omitted_lethal_triggers").map_or(true, |v| table(v, &|t: &Value| t.is_string()))
+                || !a.get("lethal_bindings").map_or(true, |v| {
+                    table(v, &|b: &Value| {
+                        b.as_object().is_some_and(|b| {
+                            b.len() == 5
+                                && matches!(b.get("save").and_then(Value::as_str), Some("fort" | "ref" | "will"))
+                                && b.get("dc").is_some_and(|d| d.as_i64().is_some_and(|d| d >= 0))
+                                && matches!(b.get("success").and_then(Value::as_str), Some("half" | "negate"))
+                                && b.get("odd_to").is_some_and(Value::is_string)
+                                && b.get("targets").is_some_and(|t| {
+                                    t == "burst" || t.as_array().is_some_and(|l| l.iter().all(Value::is_string))
+                                })
+                        })
+                    })
+                })
                 || !a.get("fields").map_or(true, Value::is_object)
                 || !a.get("mobility").map_or(true, |v| {
                     table(v, &|m: &Value| {
@@ -4161,12 +4175,91 @@ impl Turn {
             }
             let (name, spec) = available.remove(0);
             let omitted = self.s["actors"][j].get("omitted_lethal_triggers").and_then(|o| o.get(&name)).cloned();
-            match omitted {
-                Some(reason) => self.event(json!({"actor": j, "lethal_trigger_omitted": name, "reason": reason,
-                                                   "source": spec["source"]})),
-                None => return unsupported(format!("lethal trigger {name}")),
+            if let Some(reason) = omitted {
+                self.event(json!({"actor": j, "lethal_trigger_omitted": name, "reason": reason,
+                                  "source": spec["source"]}));
+                return Ok(());
             }
+            self.lethal_trigger(j, &name, &spec)?;
         }
+        Ok(())
+    }
+
+    /// roster.Turn.lethal_trigger once the omission is ruled out: spend the
+    /// pool, stabilize, roll the burst, then save and damage each bound
+    /// target in range. The kernel has no planes or terrain, so those checks
+    /// pass.
+    fn lethal_trigger(&mut self, j: usize, name: &str, spec: &Value) -> R<()> {
+        let Some(binding) = self.s["actors"][j].get("lethal_bindings").and_then(|b| b.get(name)).cloned() else {
+            return reject(format!("lethal trigger requires scene binding: {name}"));
+        };
+        let pool = spec["pool"].as_str().unwrap_or("").to_string();
+        let left = self.left(j, &pool);
+        self.s["units"][j]["left"][pool.as_str()] = json!(left - 1);
+        self.set_nat(j, "hp", spec["stabilize"].clone());
+        let burst = self.roll(spec["burst"].as_str().unwrap_or(""))?;
+        let radius = spec["radius"].as_f64().unwrap_or(0.0);
+        let ids: Vec<String> = (0..self.n).map(|k| self.s["actors"][k]["id"].as_str().unwrap_or("").to_string()).collect();
+        let targets: Vec<String> = if binding["targets"] == "burst" {
+            ids.iter().filter(|x| **x != ids[j]).cloned().collect()
+        } else {
+            binding["targets"].as_array().into_iter().flatten().filter_map(Value::as_str).map(String::from).collect()
+        };
+        let (save, dc) = (binding["save"].as_str().unwrap_or("").to_string(), binding["dc"].as_i64().unwrap_or(0));
+        let success = binding["success"].as_str().unwrap_or("").to_string();
+        let odd_to = binding["odd_to"].clone();
+        let (mut affected, mut excluded) = (Vec::new(), Vec::new());
+        let old = self.pair;
+        for target in targets {
+            let Some(k) = ids.iter().position(|x| *x == target) else {
+                self.pair = old;
+                return reject(format!("invalid lethal trigger target {target}"));
+            };
+            if (k != j && !self.present(k)) || self.dist(j, k) > radius {
+                excluded.push(json!(target));
+                continue;
+            }
+            if self.s["sheets"][k]["card"]["saves"].get(&save).is_none() {
+                self.pair = old;
+                return reject("missing lethal target save");
+            }
+            self.pair = Some((j, k));
+            let saved = match self.save(k, &save, dc, &[]) {
+                Ok(v) => v,
+                Err(err) => {
+                    self.pair = old;
+                    return Err(err);
+                }
+            };
+            let mut evade = false;
+            let mut halve = saved;
+            if success == "half" && save == "ref" && !self.disabled(k) {
+                let improved = self.mod_sum(k, "improved_evasion") > 0;
+                evade = saved && (improved || self.mod_sum(k, "evasion") > 0);
+                halve = saved || improved;
+            }
+            if evade {
+                self.event(json!({"actor": k, "effect": "evasion", "value": 0}));
+            } else if !(saved && success == "negate") {
+                let total = burst / if halve { 2 } else { 1 };
+                for kind in spec["kinds"].as_array().cloned().unwrap_or_default() {
+                    let value = total / 2 + if kind == odd_to { total % 2 } else { 0 };
+                    if value == 0 {
+                        continue;
+                    }
+                    let e = json!({"op": "energy", "target": "other", "kind": kind, "value": value});
+                    if let Err(err) = self.base_effect(j, &e, "energy") {
+                        self.pair = old;
+                        return Err(err);
+                    }
+                }
+            }
+            affected.push(json!(target));
+        }
+        self.pair = old;
+        self.event(json!({"actor": j, "lethal_trigger": name, "burst": burst, "success": success, "odd_to": odd_to,
+                          "pool": pool, "radius": spec["radius"], "save": save, "dc": dc, "affected": affected,
+                          "excluded": excluded, "stabilized": spec["stabilize"], "source": spec["source"]}));
         Ok(())
     }
 
