@@ -2,6 +2,12 @@
 
 Follow [phase status](STATUS.md) and [original acceptance criteria](ROADMAP.md) first. Earlier next-step notes below are historical. Update phase status on every pass.
 
+## Phase 4 provoking actions
+
+Standing, picking up a dropped item and sheathing a weapon now call the Combat Reflexes opportunity resolver before changing state. Every call must match a true entry in the existing Player’s Handbook action table and records that source. Controlled cases prove prone timing, retrieval order, a Narrow-to-Talon stow, lethal interruption and the non-provoking Quick Draw case. Opportunity resolution restores the prior target binding after an interrupt.
+
+The measured 250-bout fixture is now 125–125 because Rilvyr can strike while Arik stows Narrow Measure before extending the Talons. This is a regression outcome, not a certified win rate. Phase 4 remains active. Next bind sourced spell-like and ranged provoking actions, then implement withdrawal or Tumble movement. Other item actions remain open.
+
 ## Phase 4 Mobility
 
 Mobility now adds its sourced four-point dodge AC to a movement opportunity and records the receipt on the attack. Removing the receipt removes exactly four AC under the controlled seed. Implemented stun and Dexterity denial suppress the bonus. The opportunity attack carries an internal context flag rather than a permanent attack-profile change.

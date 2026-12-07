@@ -560,10 +560,14 @@ class Turn(a.Turn):
                 self.events.append(dict(actor=i, adjudicated_flank=self.ids[j]))
         if "held_by" in self.u[i] or "holding" in self.u[i]:
             require(not set(plan).intersection({"path", "move", "shadow"}), "held movement")
-        if self.u[i].pop("prone", False):
+        if self.u[i].get("prone", False):
             require(
                 not set(plan).intersection({"path", "move", "retrieve"}), "standing spends move"
             )
+            if not self.provoke_action(i, "stand up from prone"):
+                self.events.append(dict(actor=i, cancelled="stand up from prone"))
+                return True
+            self.u[i].pop("prone", None)
             self.moved = True
             spent = not x.get("standard")
             self.events.append(dict(actor=i, stood=True))
@@ -681,6 +685,9 @@ class Turn(a.Turn):
             )
             require(not self.moved and "form" not in plan, "retrieval spends move")
             require(self.c[i]["forms"][name].get("limb") not in self.d[i].crippled, "impaired")
+            if not self.provoke_action(i, "pick up an item"):
+                self.events.append(dict(actor=i, cancelled="pick up an item"))
+                return True
             del drops[name]
             self.u[i]["statuses"].remove("disarmed")
             self.change(i, name, "retrieved")
@@ -724,8 +731,10 @@ class Turn(a.Turn):
             return spec.get(self.u[i].get("form"), spec.get("*"))
         return spec
 
-    def provoke_movement(self, mover, origin, provoked):
-        """Resolve one opportunity per threatening enemy for this movement action."""
+    def provoke_threats(self, mover, origin, provoked, reason):
+        """Resolve one opportunity per threatening enemy for one provoking action."""
+        action = a.skill_check.ACTIONS_TABLE.get(reason)
+        require(action and action["provokes_aoo"] is True, "unverified provoking action")
         for attacker in self.enemies(mover):
             if attacker in provoked or not self.present(attacker):
                 continue
@@ -747,26 +756,49 @@ class Turn(a.Turn):
                 continue
             provoked.add(attacker)
             unit["opportunity_left"] -= 1
-            self.bind(attacker, mover)
-            self.events.append(
-                dict(
-                    actor=attacker,
-                    opportunity_attack=name,
-                    provoked_by=self.ids[mover],
-                    remaining=unit["opportunity_left"],
-                    source=source,
+            prior = self.target
+            dreams = [u.get("dream") for u in self.u]
+            try:
+                self.bind(attacker, mover)
+                self.events.append(
+                    dict(
+                        actor=attacker,
+                        opportunity_attack=name,
+                        provoked_by=self.ids[mover],
+                        provoked_by_action=reason,
+                        action_source=a.skill_check.ACTIONS_TABLE["_source"],
+                        remaining=unit["opportunity_left"],
+                        source=source,
+                    )
                 )
-            )
-            attack = deepcopy(rule["effects"][0])
-            attack["offsets"] = [0]
-            attack["_opportunity"] = True
-            self.profile(attacker, attack)
-            if not self.present(mover):
+                attack = deepcopy(rule["effects"][0])
+                attack["offsets"] = [0]
+                attack["_opportunity"] = True
+                self.profile(attacker, attack)
+            finally:
+                self.target = prior
+                for entry, dream in zip(self.u, dreams):
+                    if dream is None:
+                        entry.pop("dream", None)
+                    else:
+                        entry["dream"] = dream
+            if not self.present(mover) or self.disabled(mover) or self.done():
                 return
+
+    def provoke_movement(self, mover, origin, provoked):
+        self.provoke_threats(mover, origin, provoked, "move more than 5 feet")
+
+    def provoke_action(self, actor, reason):
+        self.provoke_threats(actor, self.people[actor]["position"], set(), reason)
+        return self.present(actor) and not self.disabled(actor) and not self.done()
 
     def pay_transition_actions(self, i, steps, spent_main):
         """Pay explicit move/main equipment costs inside the spatial turn."""
         for step in steps:
+            if step["operation"] == "stow" and not self.provoke_action(i, "sheathe a weapon"):
+                self.events.append(dict(actor=i, cancelled="sheathe a weapon"))
+                self.transition_interrupted = True
+                return True
             if step["action"] == "main":
                 require(not spent_main, "main already spent")
                 spent_main = True
