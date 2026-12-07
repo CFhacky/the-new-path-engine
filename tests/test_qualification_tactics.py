@@ -657,6 +657,7 @@ class Integration(unittest.TestCase):
 
     def test_racial_light_cost_and_expiry(self):
         t = self.turn(1)
+        t.people[0]["position"] = [10, 0, 0]
         t.fire(1, "main", "Dancing Lights")
         self.assertIn("light", terrain.tags(t.zones, t.people[1]["position"]))
         with self.assertRaises(ValueError):
