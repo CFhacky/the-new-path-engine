@@ -1,13 +1,23 @@
-# New Path engineering handoff
+# New Path Engine phase status
 
-## Visibility and interrupted actions
+Checked through merged PR 29, d96d5be. The [original eight phases](ROADMAP.md) remain the acceptance criteria. No phase has all its release evidence recorded. The earliest open gate is Phase 1. Character completeness remains in Phase 4. PRs 24–29 concentrated on Phase 5.
 
-Use sheet transcription `Invisibility` or `Invisibility, Greater` with caster level in `params.level`. These recipes cover self only. Ordinary concealment ends on hostile action before resolution. Greater persists. True sight, outlining, expiry and loss of a readied target are tested. Pit pursuit respects loss of sight. Set roster state `preserve_concealment` to a list of actor IDs to suppress automatic actions that would reveal them. Explicit orders override it. Default reactions may reveal the actor.
+| Phase | Verified work | Remaining acceptance evidence |
+|---|---|---|
+| 1. Baseline and scheduler | Python fallback, optional Rust scheduler, 200 transitions with restart, recorded Ready replay | Verify on Windows before binary distribution |
+| 2. Dice and divergence | Strict tape errors and checkpoint comparisons work in scoped tests | Retain first divergent event, input, cursor and versions consistently across runners |
+| 3. Defense and injury | Rust critical classification matched Python across 240 cases | Port remaining transitions, verify expiry, missing anatomy, overlapping conditions and independent expected values |
+| 4. Complete character compilation | Both pit sheets run. Some feat, Monk and Warblade prerequisites and source receipts are checked | Reconcile every grant, item, conditional value and resource. Demonstrate legal and rejected use per feature. Neither sheet is certified complete |
+| 5. Encounter behavior | Ready, disarm, movement, visibility, flight loss, defense and stun traces, paired policies | Finish coverage from Phase 4, publish full representative transcripts and uncertainty estimates across configurations |
+| 6. Historical and independent fights | Retsu rounds 3–9 matched across schedulers. Additional Bankai and dragon checks used Python | Complete event parity, autonomous alternatives and ordinary, caster and summon controls |
+| 7. Performance and release | Linux Python baseline recorded | Comparable release throughput, memory, platform checks, rollback and zero unexplained differences before promotion |
+| 8. Sheet import across editions | Partial sheet compilation, source lookup and export checks | Real edition-specific round trips, unsupported-field reports and import-to-first-turn timing. Locate separately labelled 4e and Pathfinder material |
 
-The Arik fixture borrows the spell for testing only. Verify actual activation, concentration and duration separately before binding character powers. Next test timed flight expiry above ground and independent visibility sources. Keep outstanding work below open. Local checks passed 167 tests with one private corpus skip, 230 replay faces and 30 paired pit comparisons. These comparisons measure implementation agreement only.
+Python still runs most combat logic. Agreement between schedulers cannot identify rules both omit. The last local suite discovered 180 tests, passed 179 and skipped one private corpus check.
 
+## Execution order
 
-See [continuing work and next tests](CONTINUATION.md) before starting a new implementation pass.
+Work the earliest executable gap first. Record a specific blocker before advancing independent work. Update this table with evidence and remaining criteria on each pass. Keep the [implementation log](CONTINUATION.md) subordinate to this order. The next foundational checks are Windows execution and reusable first-divergence records. Keep the character audit tied to source evidence. Further policy comparisons can wait.
 
 Baseline a5db6f3. Python remains the default. The optional Rust process handles turn scheduling, retained dice validation and critical classification. Python runs the surrounding simulation. No campaign changes.
 
