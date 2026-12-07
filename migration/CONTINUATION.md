@@ -2,6 +2,10 @@
 
 Follow [phase status](STATUS.md) and [original acceptance criteria](ROADMAP.md) first. Earlier next-step notes below are historical. Update phase status on every pass.
 
+## Historical verification after PR 63
+
+All four pinned histories ran successfully through migration/check_histories.py. See REPLAYS.md for counts and dependencies. Phase 4 remains first. Continue movement coverage without assigning either character an unsupported skill total.
+
 ## Phase 4 movement and mixed routines
 
 PR 62 added direct exchange validation. Movement now checks each eligible opponent once at threatened departures. See ABILITY_AND_TACTICS.md for the route contract. The two character totals still need sourced bindings. Next independent work is detecting threats between supplied waypoints and handling occupied spaces. Preserve separate checks, movement costs and interruption on failure.

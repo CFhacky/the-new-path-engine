@@ -32,3 +32,16 @@ Use a trusted campaign-development-vault checkout at 5ecbbed07391500404e23cf183e
     python scripts/replay_dragon.py ../historical-vault/projects/in-progress/arik-force-dragon/intervention
 
 The external journals and frozen checkout are separate dependencies. Unit tests run without them. The next portability work is to move scenario state and automatic rulings into reusable abilities, beginning with spell interruption, movement triggers and independent sensing.
+
+## Run all four checks
+
+From a trusted checkout, build the native scheduler and supply the two journal files, frozen dragon directory and kernel executable in that order.
+
+    cargo build --locked --manifest-path native/Cargo.toml
+    python migration/check_histories.py "$RETSU" "$BANKAI" "$DRAGONS" native/target/debug/new-path-kernel
+
+Both journals are under the retrospective project's reviews directory. Keep the frozen vault layout intact, including the System Translator scripts and the Malenia data directory. Dragon controllers execute Python from that checkout. Use only trusted inputs.
+
+The command runs every case even after a failure, emits aggregate results and exits nonzero if any child fails or expected counts change. Run the individual commands above privately for diagnostics. Keep local divergence files private.
+
+Verified against the pinned histories after PR 63. Independent Retsu matched 230 faces and 132 scheduler checkpoints. Bankai reconstructed 1,005 faces. F002 matched five rounds and 371 faces. Intervention matched thirteen rounds and 382 faces. Both dragon controllers verified their stored results with 18 shared strikes each. Only independent Retsu compares schedulers. Scripted decisions remain historical inputs.
