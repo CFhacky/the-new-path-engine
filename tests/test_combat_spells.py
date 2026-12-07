@@ -10,9 +10,14 @@ class CombatSpells(unittest.TestCase):
         params = dict(level=level, spell_level=spell_level, concentration=15, cost={"slot": 1})
         if name in combat_spells.RAYS:
             params["attack"] = 99
-        caster = card("Caster", hp=300, pools={"slot": {"max": 1}}, abilities={
-            "Cast": {"transcription": name, "params": params},
-        })
+        caster = card(
+            "Caster",
+            hp=300,
+            pools={"slot": {"max": 1}},
+            abilities={
+                "Cast": {"transcription": name, "params": params},
+            },
+        )
         self.assertTrue(caster["ready"], caster["errors"])
         self.assertEqual(caster["castings"]["Cast"], dict(level=spell_level, concentration=15))
         enemy = card("Target", hp=300, touch=10, **target)
@@ -28,12 +33,17 @@ class CombatSpells(unittest.TestCase):
     def test_coverage_distinguishes_real_spells_from_same_named_exports(self):
         from scripts import corpus_coverage, rule_sources
 
-        ray = next(r for r in rule_sources.registry()
-                   if r["fam"] == "spell" and r["name"] == "Ray of Frost")
+        ray = next(
+            r
+            for r in rule_sources.registry()
+            if r["fam"] == "spell" and r["name"] == "Ray of Frost"
+        )
         rows = [ray, dict(ray, full="private drift"), dict(ray, sys="Pathfinder 1e")]
         _, entries = corpus_coverage.coverage(rows)
-        self.assertEqual([r["status"] for r in entries],
-                         ["source_matches_adapter", "source_differs_from_adapter", "needs_adapter"])
+        self.assertEqual(
+            [r["status"] for r in entries],
+            ["source_matches_adapter", "source_differs_from_adapter", "needs_adapter"],
+        )
         self.assertNotIn("private drift", str(entries))
 
     def test_cure_family_casts_through_roster(self):
@@ -55,15 +65,80 @@ class CombatSpells(unittest.TestCase):
         state = self.fight("Ray of Frost", level=1, gap=26)
         with self.assertRaisesRegex(ValueError, "profile range"):
             roster.step(state, dict(main="Cast"))
-        state = self.fight("Cure Light Wounds", zone=dict(
-            min=[-1, -1, -1], max=[1, 1, 1], tags=["silent"]
-        ))
+        state = self.fight(
+            "Cure Light Wounds", zone=dict(min=[-1, -1, -1], max=[1, 1, 1], tags=["silent"])
+        )
         with self.assertRaisesRegex(ValueError, "verbal component"):
             roster.step(state, dict(main="Cast"))
 
+    def test_cones_roll_once_then_check_every_eligible_creature(self):
+        for name, (kind, _, dice_cap, length) in combat_spells.CONES.items():
+            with self.subTest(spell=name):
+                caster = card(
+                    "Caster",
+                    hp=300,
+                    pools={"slot": {"max": 1}},
+                    abilities={
+                        "Cast": dict(
+                            transcription=name,
+                            params=dict(
+                                level=30, spell_level=1, concentration=15, cost={"slot": 1}, dc=18
+                            ),
+                        )
+                    },
+                )
+                entries = [
+                    ("Aim", "b", [5, 0, 0], -30, 0),
+                    ("Ally", "a", [5, 1, 0], 30, 0),
+                    ("Resistant", "b", [5, -1, 0], -30, 100),
+                    ("Behind", "b", [-5, 0, 0], -30, 0),
+                    ("Far", "b", [length + 1, 0, 0], -30, 0),
+                    ("Blocked", "b", [8, 5, 0], -30, 0),
+                ]
+                actors = [dict(id="Caster", team="a", position=[0, 0, 0])]
+                reports = [caster]
+                for actor, team, pos, save, sr in entries:
+                    reports.append(card(actor, hp=300, saves={"ref": save}, sr=sr))
+                    actors.append(dict(id=actor, team=team, position=pos))
+                wall = dict(min=[3, 2, -1], max=[5, 4, 1], tags=["solid"])
+                state = roster.start(reports, actors, 15, scoped=True, zones=[wall])
+                state["order"] = list(range(len(actors)))
+                after, log = roster.step(state, dict(main="Cast", target="Aim"))
+                cone = next(e for e in log["events"] if "cone" in e)
+                self.assertEqual(cone["targets"], ["Aim", "Ally", "Resistant"])
+                self.assertGreaterEqual(cone["damage_roll"], dice_cap)
+                hp = [u["native"]["hp"] for u in after["units"]]
+                self.assertEqual(
+                    hp[1:3], [300 - cone["damage_roll"], 300 - cone["damage_roll"] // 2]
+                )
+                self.assertEqual(hp[3:], [300] * 4)
+                self.assertEqual(sum("sr" in e for e in log["events"]), 3)
+                self.assertEqual(sum(e.get("effect") == "energy" for e in log["events"]), 2)
+
+    def test_magic_missile_rolls_packets_after_one_resistance_check(self):
+        for level, count in ((1, 1), (5, 3), (20, 5)):
+            state = self.fight("Magic Missile", level=level, spell_level=1, sr=0)
+            after, log = roster.step(state, dict(main="Cast"))
+            self.assertEqual(sum("sr" in e for e in log["events"]), 1)
+            packets = [e["value"] for e in log["events"] if e.get("effect") == "energy"]
+            self.assertEqual(len(packets), count)
+            self.assertTrue(all(2 <= n <= 5 for n in packets))
+            self.assertEqual(after["units"][1]["native"]["hp"], 300 - sum(packets))
+        for spec in (dict(sr=99), dict(sr=0, effect_immunities=["magic missile"])):
+            state = self.fight("Magic Missile", spell_level=1, **spec)
+            after, _ = roster.step(state, dict(main="Cast"))
+            self.assertEqual(after["units"][1]["native"]["hp"], 300)
+            self.assertEqual(after["units"][0]["left"]["slot"], 0)
+        state = self.fight("Magic Missile", level=1, gap=111, sr=0)
+        with self.assertRaisesRegex(ValueError, "spell range"):
+            roster.step(state, dict(main="Cast"))
+
     def test_typed_base_damage_and_spell_resistance(self):
-        for name, kind, faces in (("Acid Splash", "acid", 1), ("Ray of Frost", "cold", 1),
-                                  ("Polar Ray", "cold", 25)):
+        for name, kind, faces in (
+            ("Acid Splash", "acid", 1),
+            ("Ray of Frost", "cold", 1),
+            ("Polar Ray", "cold", 25),
+        ):
             with self.subTest(name=name):
                 state = self.fight(name, level=30, dr=99, resistance={kind: 1})
                 after, log = roster.step(state, dict(main="Cast"))

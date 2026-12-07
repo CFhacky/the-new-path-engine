@@ -64,6 +64,17 @@ def active(zones, turn):
     return [z for z in zones if z.get("start", 1) <= turn <= z.get("end", math.inf)]
 
 
+def within_cone(origin, aim, point, length):
+    """Point model of a 90-degree cone with Euclidean distance."""
+    axis = [b - a for a, b in zip(origin, aim)]
+    offset = [b - a for a, b in zip(origin, point)]
+    axis_length = math.hypot(*axis)
+    distance = math.hypot(*offset)
+    projection = sum(a * b for a, b in zip(axis, offset))
+    return (axis_length > 0 and distance <= length
+            and projection >= axis_length * distance / math.sqrt(2))
+
+
 def tags(zones, p):
     return {tag for z in zones if interval(p, p, z) for tag in z["tags"]}
 

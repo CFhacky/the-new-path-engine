@@ -23,7 +23,12 @@ RAYS = {
     "Ray of Frost": ("cold", 3, None, True),
     "Polar Ray": ("cold", 6, 25, True),
 }
-SUPPORTED = CURES.keys() | RAYS.keys()
+VOLLEYS = {"Magic Missile"}
+CONES = {
+    "Burning Hands": ("fire", 4, 5, 15),
+    "Cone of Cold": ("cold", 6, 15, 60),
+}
+SUPPORTED = CURES.keys() | RAYS.keys() | VOLLEYS | CONES.keys()
 
 
 @lru_cache(maxsize=1)
@@ -39,7 +44,7 @@ def evidence(name):
     return digest
 
 
-def compile_spell(name, level, *, spell_level, concentration, cost, attack=None):
+def compile_spell(name, level, *, spell_level, concentration, cost, attack=None, dc=None):
     """Require explicit cast parameters and payment. Never infer spell ownership."""
     digest = evidence(name)
     if name in CURES:
@@ -50,10 +55,21 @@ def compile_spell(name, level, *, spell_level, concentration, cost, attack=None)
         raise ValueError("invalid effective spell level")
     if type(concentration) is not int:
         raise ValueError("explicit Concentration bonus required")
-    if not isinstance(cost, dict) or not cost or any(type(n) is not int or n < 1 for n in cost.values()):
+    if (
+        not isinstance(cost, dict)
+        or not cost
+        or any(type(n) is not int or n < 1 for n in cost.values())
+    ):
         raise ValueError("explicit positive casting cost required")
-    rule = dict(time="main", manual=True, verbal=True, cost=cost.copy(),
-                provokes="cast a spell (1 action casting time)")
+    if dc is not None and name not in CONES:
+        raise ValueError("this spell does not accept a save DC")
+    rule = dict(
+        time="main",
+        manual=True,
+        verbal=True,
+        cost=cost.copy(),
+        provokes="cast a spell (1 action casting time)",
+    )
     if name in CURES:
         if attack is not None:
             raise ValueError("self cure does not use an attack bonus")
@@ -62,19 +78,67 @@ def compile_spell(name, level, *, spell_level, concentration, cost, attack=None)
         effect = dict(op="heal", value=value)
         rule["living_self"] = True
         scope = "willing living caster only"
+    elif name in CONES:
+        if attack is not None or type(dc) is not int or dc < 0:
+            raise ValueError("damage cone requires an explicit Reflex DC and no attack bonus")
+        kind, sides, cap, reach = CONES[name]
+        effect = dict(
+            op="energy",
+            value=f"{min(level, cap)}d{sides}",
+            kind=kind,
+            cone=reach,
+            target="other",
+            cl=level,
+            sr=True,
+            save="ref",
+            dc=dc,
+            half=True,
+        )
+        scope = "visible aim anchor with three-dimensional creature geometry"
+    elif name in VOLLEYS:
+        if attack is not None:
+            raise ValueError("Magic Missile does not use an attack bonus")
+        effect = dict(
+            op="energy",
+            value="1d4+1",
+            packets=min(5, 1 + (level - 1) // 2),
+            max_range=100 + 10 * level,
+            target="other",
+            kind="force",
+            cl=level,
+            sr=True,
+            condition="magic missile",
+        )
+        scope = "all missiles to one visible enemy"
     else:
         if type(attack) is not int:
             raise ValueError("explicit ranged touch attack bonus required")
         kind, sides, cap, resistance = RAYS[name]
         dice = min(level, cap) if cap else 1
-        effect = dict(op="profile", accuracy=attack, dice=f"{dice}d{sides}", damage_kind=kind,
-                      ranged=True, touch=True, fury=False, max_range=25 + 5 * (level // 2),
-                      shoot_into_melee=True)
+        effect = dict(
+            op="profile",
+            accuracy=attack,
+            dice=f"{dice}d{sides}",
+            damage_kind=kind,
+            ranged=True,
+            touch=True,
+            fury=False,
+            max_range=25 + 5 * (level // 2),
+            shoot_into_melee=True,
+        )
         if resistance:
             effect["ray_cl"] = level
         scope = "single enemy ranged touch"
     rule["effects"] = [effect]
-    receipt = dict(name=name, level=level, rounds=0, source="scripts/spells_srd35.json",
-                   sha256=digest, activation="spell", spell_level=spell_level,
-                   concentration=concentration, scope=scope)
+    receipt = dict(
+        name=name,
+        level=level,
+        rounds=0,
+        source="scripts/spells_srd35.json",
+        sha256=digest,
+        activation="spell",
+        spell_level=spell_level,
+        concentration=concentration,
+        scope=scope,
+    )
     return rule, receipt
