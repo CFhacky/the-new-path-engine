@@ -44,19 +44,19 @@ These records do not grant the listed resistances, wings, leap, command effects,
 
 ## Stored and packed property
 
-The dated sheet also supplies five possession facts that can be bound without choosing a scene loadout:
+The dated sheet also supplies six possession facts that can be bound without choosing a scene loadout:
 
 - the Dimensional Anchor Pendant is worn at the throat;
 - the six soul-enhanced daggers are a six-piece brace stored in the heir-reserve vault outside the separately dated Unohana withdrawal;
 - the Medallion from Between Planes is packed in a carried pouch rather than worn;
+- Arik's half of the Linked Bags remains on his body, while the linked artifact record confirms that Selene received Selarial's half;
 - the Boots of Temporal Displacement are a packed alternate while the original Sabatons remain worn; and
 - the Mask of Varn is carried, with no more precise slot recorded.
 
-The compiled inventory preserves the dagger brace as `quantity 6/6`, but that counter is non-executable. It does not supply ammunition to an attack profile, make the daggers available in a scene, authorize the Unohana loadout, or implement returning, silent flight or course correction. Likewise, the other four records do not grant planar protection, time displacement, visions or the Mask's conditional Charisma bonus.
+The compiled inventory preserves the dagger brace as `quantity 6/6`, but that counter is non-executable. It does not supply ammunition to an attack profile, make the daggers available in a scene, authorize the Unohana loadout, or implement returning, silent flight or course correction. Likewise, the other five records do not grant planar protection, cross-bag transfer, time displacement, visions or the Mask's conditional Charisma bonus.
 
 Several nearby rows are deliberately excluded from the default card:
 
-- the Linked Bag has a later transfer to Selene and needs a dated checkpoint rather than a timeless possession claim;
 - Last Door / blast core / Returning Sight belongs to a later commissioning horizon with its own selected inventory state;
 - Second Landing / Open Wing remains unequipped after its cited tests, but the row does not record a default physical storage location; and
 - Nightwind and the original Blast Scepter were transferred away from Arik.
