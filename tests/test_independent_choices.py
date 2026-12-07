@@ -82,6 +82,39 @@ class Intelligence(Audited):
         self.assertEqual(arik["overrode_sheet_order"], 0)
 
 
+class Outcomes(Audited):
+    """Each choice resolves into an effect that later events confirm."""
+
+    def test_every_preferred_choice_resolves(self):
+        res = self.adaptive["resolution"]
+        self.assertNotIn("unexplained", res)
+        self.assertGreater(res["resolved"], 1000)
+        # A failed opening read sends the window back for another choice, on the record.
+        self.assertEqual(
+            res.get("opening not read, window chose again", 0),
+            self.adaptive["openings"]["checked"] - self.adaptive["openings"]["read"],
+        )
+
+    def test_opening_opportunities_and_their_effect_on_arik(self):
+        o = self.adaptive["openings"]
+        self.assertEqual(o["checked"], self.adaptive["actors"]["Rilvyr"]["chosen"]["main: Combat Familiarity"])
+        self.assertGreater(o["checked"], o["recognized"])
+        self.assertGreater(o["recognized"], o["read"])
+        self.assertGreater(o["read"], o["changed"])
+        self.assertGreater(o["changed"], 0)
+        self.assertGreater(o.get("opponent rerolled", 0), 0)
+        # Every success disarms Arik out of his form, and his next main
+        # decision refuses that form's options as the wrong form.
+        self.assertEqual(o["opponent form changed"], o["changed"])
+        self.assertEqual(o["opponent's next main refuses the lost form"], o["opponent's next main decision"])
+
+    def test_wall_of_blades_sets_the_guarded_attack_ac(self):
+        w = self.adaptive["wall"]
+        self.assertEqual(w["guarded attacks"], self.adaptive["actors"]["Rilvyr"]["chosen"]["before: Wall of Blades"])
+        self.assertEqual(w["AC at least the replacement"], w["guarded attacks"])
+        self.assertGreater(w["replacement became the AC"], 0)
+
+
 class Training(unittest.TestCase):
     """Choices come only from what the character trained and prepared."""
 

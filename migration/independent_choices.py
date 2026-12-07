@@ -10,7 +10,12 @@ audit then records the following for each actor:
 * the decisions where the policy overrode sheet order or declined a legal
   option;
 * the reasons that rely on information the actor observed during the bout,
-  such as the opponent's last turn or a recognized opening.
+  such as the opponent's last turn or a recognized opening;
+* how each preferred choice resolved: the ability that followed it, or the
+  recorded opening check that sent the window back for another choice;
+* opportunity counts for Rilvyr's opening checks, with the effect of each
+  success on Arik's form and on Arik's next main decision;
+* each Wall of Blades replacement against the AC of the attack it guarded.
 
 It never changes a sheet, a policy or a rule. Usage, from the repository root:
 
@@ -47,6 +52,52 @@ def bout(cards, seed, *, gap=5, revision=2, mode="measured", school="default"):
     return s, logs, plans
 
 
+def resolve(flat, k, e, resolution, openings, wall):
+    """Tally how one event's choice or effect resolved, using only later events."""
+    later = flat[k + 1 :]
+    if "decision" in e and e["preferred"] is not None and e["decision"] != "hurt":
+        # Hurt windows record the primary and additional split twice; the
+        # other windows resolve into the actor's next ability or opening event.
+        nxt = next(
+            (x for x in later if x.get("actor") == e["actor"] and ({"ability", "opening", "decision"} & set(x))),
+            None,
+        )
+        if nxt and nxt.get("ability") == e["preferred"]:
+            resolution["resolved"] += 1
+        elif nxt and "opening" in nxt and not nxt["slot_spent"]:
+            resolution["opening not read, window chose again"] += 1
+        elif nxt and "opening" in nxt:
+            resolution["resolved"] += 1
+        else:
+            resolution["unexplained"] += 1
+    if "opening" in e:
+        openings["checked"] += 1
+        openings["recognized"] += bool(e["recognized"])
+        openings["read"] += bool(e["slot_spent"])
+        if "pool" in e:
+            openings["opponent rerolled"] += 1
+        if e.get("changed"):
+            openings["changed"] += 1
+            nxt = next((x for x in later if "transition" in x or "ability" in x), {})
+            if nxt.get("actor") == 1 - e["actor"] and nxt.get("reason") == e["opening"]:
+                openings["opponent form changed"] += 1
+                previous = nxt["previous"]
+                main = next(
+                    (x for x in later if x.get("decision") == "main" and x["actor"] == 1 - e["actor"]),
+                    None,
+                )
+                if main is not None:
+                    gone = [n for n, why in main["rejected"].items() if n.startswith(previous + " ") and why == "wrong form"]
+                    openings["opponent's next main refuses the lost form"] += bool(gone)
+                    openings["opponent's next main decision"] += 1
+    if e.get("effect") == "replace_ac":
+        attack = next((x for x in later if "target_ac" in x), None)
+        if attack is not None:
+            wall["guarded attacks"] += 1
+            wall["AC at least the replacement"] += attack["target_ac"] >= e["value"]
+            wall["replacement became the AC"] += attack["target_ac"] == e["value"]
+
+
 def audit(count=24, start=5000, *, gap=5, revision=2, mode="measured", school="default"):
     cards = pit.prepare(mode, school)
     per = {
@@ -65,6 +116,9 @@ def audit(count=24, start=5000, *, gap=5, revision=2, mode="measured", school="d
         for name in ACTORS
     }
     winners = collections.Counter()
+    resolution = collections.Counter()
+    openings = collections.Counter()
+    wall = collections.Counter()
     for seed in range(start, start + count):
         state, logs, plans = bout(cards, seed, gap=gap, revision=revision, mode=mode, school=school)
         winners[state["winner"] or "unresolved"] += 1
@@ -72,6 +126,9 @@ def audit(count=24, start=5000, *, gap=5, revision=2, mode="measured", school="d
             for k in keys:
                 per[ACTORS[i]]["driver_keys"][k] += 1
         sequence = {0: [], 1: []}
+        flat = [e for turn in logs for e in turn["events"]]
+        for k, e in enumerate(flat):
+            resolve(flat, k, e, resolution, openings, wall)
         for turn in logs:
             for e in turn["events"]:
                 if "decision" not in e:
@@ -101,7 +158,8 @@ def audit(count=24, start=5000, *, gap=5, revision=2, mode="measured", school="d
             per[ACTORS[i]]["sequences"].add(json.dumps(sequence[i]))
     report = dict(
         count=count, start=start, gap=gap, revision=revision, mode=mode, school=school,
-        winners=dict(winners), actors={},
+        winners=dict(winners), resolution=dict(resolution), openings=dict(openings),
+        wall=dict(wall), actors={},
     )
     for name, a in per.items():
         report["actors"][name] = dict(
