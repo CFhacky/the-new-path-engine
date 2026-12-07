@@ -305,10 +305,11 @@ def check_triggers(
     lane: str = "", at: str = "", phase: str = "On event", evidence: dict | None = None,
     hypothetical: bool = False, clock: str | None = None, atiesh_sockets: list[str] | None = None,
     assumed_fired: list[str] | None = None, event_query: str | None = None,
+    atiesh_same_tenday: bool | None = None,
 ) -> dict:
     """Check live trigger dependencies or preview an Atiesh socket scenario without writing state."""
     if atiesh_sockets is not None:
-        return gm_evidence.preview_atiesh(notion_call, atiesh_sockets)
+        return gm_evidence.preview_atiesh(notion_call, atiesh_sockets, atiesh_same_tenday)
     return gm_evidence.check_triggers(notion_call, lane, at, phase, evidence, hypothetical, clock,
                                       assumed_fired, event_query)
 
