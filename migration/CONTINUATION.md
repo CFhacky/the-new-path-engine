@@ -2,6 +2,10 @@
 
 Follow [phase status](STATUS.md) and [original acceptance criteria](ROADMAP.md) first. Earlier next-step notes below are historical. Update phase status on every pass.
 
+## Phase 4 speed and surfaces
+
+Accelerated movement and tagged surfaces are tested. Next resolve threatened departures inside long segments, preserving actual interruption positions, then occupied-space checks. Full-round movement cost remains the existing engine convention pending authority reconciliation.
+
 ## Historical verification after PR 63
 
 All four pinned histories ran successfully through migration/check_histories.py. See REPLAYS.md for counts and dependencies. Phase 4 remains first. Continue movement coverage and recalculate totals on equipment changes.
