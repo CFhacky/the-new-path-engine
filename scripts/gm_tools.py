@@ -1,4 +1,4 @@
-"""Read-only GM tools for The New Path. See docs/runtime-control/GM_TOOLS.md."""
+"""The New Path GM tools. See docs/runtime-control/GM_TOOLS.md."""
 
 from __future__ import annotations
 
@@ -8,10 +8,20 @@ import binascii
 import hashlib
 import json
 import os
+import re
+import sys
 from datetime import datetime, timezone
+from pathlib import Path
 from urllib.error import HTTPError, URLError
 from urllib.parse import quote
 from urllib.request import Request, urlopen
+
+if not __package__:
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+    __package__ = "scripts"
+    sys.modules["scripts.gm_tools"] = sys.modules[__name__]
+
+from . import gm_evidence, gm_recorder, gm_rules
 
 VAULT = "CFhacky/campaign-development-vault"
 VAULT_REV = "2ec811b93ca8c3af5192a79327a40a1deee9aa43"
@@ -30,6 +40,36 @@ SKILLS = {
         ATLAS, ATLAS_REV, "plugins/session-discipline/skills/campaign-dispatch",
     ),
 }
+VAULT_SKILLS = (
+    "hybrid-35e-conversion", "dungeon-crawl-engine", "loot-engine", "world-lore-reference",
+    "empire-operations-engine", "menzoberranzan-master-gm", "hybrid-magic-research",
+    "organizational-operations", "system-translator",
+)
+SKILLS.update({name: (VAULT, VAULT_REV, f"skills/{name}") for name in VAULT_SKILLS})
+TASKS = {
+    "session_open": ("campaign-dispatch", SURFACE_SKILL, "campaign-session-protocol"),
+    "session_close": ("campaign-session-protocol",),
+    "rules": ("hybrid-35e-conversion",),
+    "dungeon": ("dungeon-crawl-engine",),
+    "lore": ("world-lore-reference",),
+    "loot": ("loot-engine",),
+    "domain": ("empire-operations-engine", "organizational-operations"),
+    "veil": ("empire-operations-engine",),
+    "construction": ("empire-operations-engine",),
+    "translate": ("system-translator",),
+    "magic_research": ("hybrid-magic-research",),
+    "menzoberranzan_investigation": ("menzoberranzan-master-gm",),
+}
+TASK_REFERENCES = {
+    ("domain", "empire-operations-engine"): (
+        "references/neglect-mechanics.md", "references/competitor-actions.md",
+    ),
+    ("veil", "empire-operations-engine"): ("references/veil-discovery-system.md",),
+    ("construction", "empire-operations-engine"): ("references/construction-sub-routine.md",),
+    ("translate", "system-translator"): ("references/exchange-rates.md",),
+    ("loot", "loot-engine"): ("references/proc-conventions.md", "references/unique-design.md"),
+    ("menzoberranzan_investigation", "menzoberranzan-master-gm"): ("references/information-flow.md",),
+}
 SURFACE_ARCS = {
     "arik-north": "references/arc-arik-north.md",
     "shivan-waterdeep": "references/arc-shivan-waterdeep.md",
@@ -44,15 +84,19 @@ SURFACE_REFERENCES = (
 class ProviderError(RuntimeError):
     """A failure to read or verify source material."""
 
+    def __init__(self, message, status=None):
+        super().__init__(message)
+        self.status = status
 
-def request_json(url, headers, body=None):
+
+def request_json(url, headers, body=None, *, method=None):
     data = json.dumps(body).encode() if body is not None else None
-    request = Request(url, data=data, headers=headers)
+    request = Request(url, data=data, headers=headers, method=method)
     try:
         with urlopen(request, timeout=20) as response:
             return json.load(response)
     except HTTPError as exc:
-        raise ProviderError(f"HTTP {exc.code}") from None
+        raise ProviderError(f"HTTP {exc.code}", exc.code) from None
     except (URLError, TimeoutError):
         raise ProviderError("Network request failed") from None
     except (UnicodeError, ValueError):
@@ -82,8 +126,8 @@ def github_file(repo, revision, path):
     return content, blob_sha, hashlib.sha256(raw).hexdigest()
 
 
-def load_gm_skill(skill: str, arc: str | None = None) -> dict:
-    """Read a pinned GitHub skill. For the surface skill supply arik-north or shivan-waterdeep."""
+def _load_one(skill, arc, references):
+    """Read and verify one known skill and its requested references."""
     if skill not in SKILLS:
         return {"complete": False, "error": "Unknown skill", "available_skills": list(SKILLS)}
     if skill == SURFACE_SKILL and arc not in SURFACE_ARCS:
@@ -95,6 +139,7 @@ def load_gm_skill(skill: str, arc: str | None = None) -> dict:
     paths = ["SKILL.md"]
     if skill == SURFACE_SKILL:
         paths.extend((SURFACE_ARCS[arc], *SURFACE_REFERENCES))
+    paths.extend(reference for reference in references if reference not in paths)
     files, errors = [], []
     for relative_path in paths:
         path = f"{directory}/{relative_path}"
@@ -114,6 +159,38 @@ def load_gm_skill(skill: str, arc: str | None = None) -> dict:
     }
 
 
+def load_gm_skill(
+    skill: str | None = None, arc: str | None = None, task: str | None = None,
+    references: dict[str, list[str]] | None = None,
+) -> dict:
+    """Read and verify the pinned skill(s) for an exact skill name or registered task."""
+    if bool(skill) == bool(task) or (task and task not in TASKS):
+        return {"complete": False, "error": "Choose a known skill or task",
+                "available_skills": list(SKILLS), "available_tasks": list(TASKS)}
+    names = TASKS[task] if task else (skill,)
+    if arc and SURFACE_SKILL not in names:
+        return {"complete": False, "error": "A surface arc only applies to the surface GM skill"}
+    if SURFACE_SKILL in names and arc not in SURFACE_ARCS:
+        return {"complete": False, "error": "Choose a surface arc", "available_arcs": list(SURFACE_ARCS)}
+    references = references or {}
+    if set(references) - set(names) or any(
+        len(paths) > 12 or any(
+            not re.fullmatch(r"(references|assets|scripts)/[\w./-]+", path) or
+            any(part in {"", ".", ".."} for part in path.split("/")) for path in paths
+        ) for paths in references.values()
+    ):
+        return {"complete": False, "error": "Supply paths confined to the selected skill package"}
+    receipts = [
+        _load_one(name, arc if name == SURFACE_SKILL else None, dict.fromkeys(
+            (*TASK_REFERENCES.get((task, name), ()), *references.get(name, ()))
+        ))
+        for name in names
+    ]
+    if not task:
+        return receipts[0]
+    return {"complete": all(item["complete"] for item in receipts), "task": task, "skills": receipts}
+
+
 def property_value(item):
     kind = item["type"]
     value = item[kind]
@@ -128,32 +205,44 @@ def property_value(item):
     return value
 
 
-def notion_query(body):
+def notion_call(path, body=None, *, method=None):
     token = os.getenv("GM_TOOLS_NOTION_TOKEN")
     if not token:
         raise ProviderError("GM_TOOLS_NOTION_TOKEN is required")
     return request_json(
-        f"https://api.notion.com/v1/data_sources/{CHANGE_LOG}/query",
+        f"https://api.notion.com/v1{path}",
         {
             "Authorization": f"Bearer {token}",
             "Notion-Version": "2025-09-03",
             "Content-Type": "application/json",
         },
-        body,
+        body, method=method,
     )
+
+
+def notion_query(body):
+    return notion_call(f"/data_sources/{CHANGE_LOG}/query", body)
 
 
 def lookup_canon(
     term: str = "", campaign_arc: str | None = None, page_size: int = 10,
-    cursor: str | None = None,
+    cursor: str | None = None, universe: str | None = None, in_world_date: str | None = None,
+    actor: str | None = None, governing_page: str | None = None,
 ) -> dict:
-    """Search titles and summaries in the live Notion Canon Change Log, optionally by campaign arc."""
+    """Find Notion rulings, supersession, governing passages and in-world knowledge evidence."""
     filters = []
     if term.strip():
-        filters.append({"or": [
-            {"property": "Change", "title": {"contains": term.strip()}},
-            {"property": "Summary", "rich_text": {"contains": term.strip()}},
-        ]})
+        def contains(text):
+            return {"or": [
+                {"property": "Change", "title": {"contains": text}},
+                {"property": "Summary", "rich_text": {"contains": text}},
+            ]}
+
+        words = gm_evidence.search_words(term)
+        if "?" in term and words:
+            filters.extend(contains(word) for word in words)
+        else:
+            filters.append(contains(term.strip()))
     if campaign_arc:
         filters.append({"property": "Campaign Arc", "multi_select": {"contains": campaign_arc}})
     result = {
@@ -161,7 +250,11 @@ def lookup_canon(
         "authority": "Canon Change Log evidence; follow linked pages and supersession records for a ruling.",
     }
     if not filters:
-        return result | {"status": "invalid_request", "error": "Supply a term or campaign arc"}
+        if governing_page:
+            return gm_evidence.canon_context(notion_call, result | {"status": "direct_lookup", "records": []},
+                                             term=term, actor=actor, universe=universe,
+                                             in_world_date=in_world_date, governing_page=governing_page)
+        return result | {"status": "invalid_request", "error": "Supply a term, campaign arc or governing page"}
     if not 1 <= page_size <= 25:
         return result | {"status": "invalid_request", "error": "page_size must be between 1 and 25"}
 
@@ -189,14 +282,48 @@ def lookup_canon(
         if has_more and not next_cursor:
             raise ValueError("Missing continuation cursor")
     except ProviderError as exc:
+        if governing_page:
+            return gm_evidence.canon_context(
+                notion_call, result | {"status": "partial", "error": str(exc), "records": []},
+                term=term, actor=actor, universe=universe, in_world_date=in_world_date,
+                governing_page=governing_page,
+            )
         return result | {"status": "unavailable", "error": str(exc)}
     except (AttributeError, KeyError, TypeError, ValueError):
         return result | {"status": "unavailable", "error": "Unexpected Notion query response"}
-    return result | {
+    output = result | {
         "status": "matches" if records else ("empty_page" if has_more else "no_matches"),
         "fetched_at": datetime.now(timezone.utc).isoformat(),
         "records": records, "has_more": has_more, "next_cursor": next_cursor,
     }
+
+    return gm_evidence.canon_context(notion_call, output, term=term, actor=actor, universe=universe,
+                                     in_world_date=in_world_date, governing_page=governing_page)
+
+
+def check_triggers(
+    lane: str = "", at: str = "", phase: str = "On event", evidence: dict | None = None,
+    hypothetical: bool = False, clock: str | None = None, atiesh_sockets: list[str] | None = None,
+    assumed_fired: list[str] | None = None, event_query: str | None = None,
+) -> dict:
+    """Check live trigger dependencies or preview an Atiesh socket scenario without writing state."""
+    if atiesh_sockets is not None:
+        return gm_evidence.preview_atiesh(notion_call, atiesh_sockets)
+    return gm_evidence.check_triggers(notion_call, lane, at, phase, evidence, hypothetical, clock,
+                                      assumed_fired, event_query)
+
+
+def resolve_rule(
+    operation: str, arguments: dict, sheets: dict[str, str], costs: list[dict] | None = None,
+    replay_seed: int | None = None,
+) -> dict:
+    """Resolve with an existing engine. Return raw dice and proposed costs and state changes."""
+    return gm_rules.resolve_rule(notion_call, operation, arguments, sheets, costs, replay_seed)
+
+
+def record_campaign_change(event: dict, confirm: str | None = None) -> dict:
+    """Preview a played consequence, or commit the exact reviewed preview using its confirmation."""
+    return gm_recorder.record_campaign_change(notion_call, event, confirm)
 
 
 def serve():
@@ -207,6 +334,9 @@ def serve():
     server = FastMCP("new-path-gm-tools")
     server.add_tool(load_gm_skill)
     server.add_tool(lookup_canon)
+    server.add_tool(check_triggers)
+    server.add_tool(resolve_rule)
+    server.add_tool(record_campaign_change)
     server.run(transport="stdio")
 
 
@@ -214,24 +344,47 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
     skills = commands.add_parser("load-gm-skill")
-    skills.add_argument("skill", choices=SKILLS)
+    skills.add_argument("skill", nargs="?", choices=SKILLS)
+    skills.add_argument("--task", choices=TASKS)
     skills.add_argument("--arc", choices=SURFACE_ARCS)
     canon = commands.add_parser("lookup-canon")
     canon.add_argument("term", nargs="?", default="")
     canon.add_argument("--campaign-arc")
     canon.add_argument("--page-size", type=int, default=10)
     canon.add_argument("--cursor")
+    canon.add_argument("--universe")
+    canon.add_argument("--in-world-date")
+    canon.add_argument("--actor")
+    canon.add_argument("--governing-page")
+    extra = {
+        "check-triggers": check_triggers,
+        "resolve-rule": resolve_rule,
+        "record-campaign-change": record_campaign_change,
+    }
+    for name in extra:
+        command = commands.add_parser(name)
+        command.add_argument("--input", type=Path, help="JSON request file; defaults to stdin")
     commands.add_parser("serve")
     args = parser.parse_args()
     if args.command == "serve":
         serve()
         return 0
     if args.command == "load-gm-skill":
-        result = load_gm_skill(args.skill, args.arc)
+        result = load_gm_skill(args.skill, args.arc, args.task)
+    elif args.command == "lookup-canon":
+        result = lookup_canon(args.term, args.campaign_arc, args.page_size, args.cursor,
+                              args.universe, args.in_world_date, args.actor, args.governing_page)
     else:
-        result = lookup_canon(args.term, args.campaign_arc, args.page_size, args.cursor)
+        try:
+            payload = json.loads(args.input.read_text(encoding="utf-8-sig") if args.input else sys.stdin.read())
+            result = extra[args.command](**payload)
+        except (OSError, TypeError, ValueError) as exc:
+            result = {"status": "invalid_request", "error": str(exc)}
+
     print(json.dumps(result, indent=2))
-    return 1 if result.get("complete") is False or "error" in result else 0
+    return 1 if result.get("complete") is False or "error" in result or result.get("status") in {
+        "ruling_required", "writer_waiting", "blocked", "incomplete", "needs_reconciliation"
+    } else 0
 
 
 if __name__ == "__main__":
