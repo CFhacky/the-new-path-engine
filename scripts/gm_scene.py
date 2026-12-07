@@ -59,17 +59,46 @@ def engine(op, **data):
     if p.returncode: raise ValueError("Rust scene evaluator exited unsuccessfully")
     return json.loads(p.stdout)
 
-def engage_npc(lane:str,subject:str,at:int,role:str="",area:dict|None=None)->dict:
+def area_pack(key):
+    """Only operator-registered keys may read a local file or Notion page."""
+    text(key,"area key")
+    registry=os.environ.get("GM_SCENE_AREAS")
+    if not registry:raise ValueError("No area registry configured. Supply area material or configure GM_SCENE_AREAS")
+    registry=Path(registry).resolve()
+    cfg=json.loads(registry.read_text(encoding="utf-8-sig")).get(key)
+    if not isinstance(cfg,dict):raise ValueError("Unknown registered area")
+    if set(cfg)=={"file"}:
+        return json.loads((registry.parent/cfg["file"]).read_text(encoding="utf-8-sig"))
+    if set(cfg)=={"notion_page"}:
+        from .gm_evidence import notion_id
+        from .gm_notion import page_text
+        from .gm_tools import notion_call
+        page_id=notion_id(cfg["notion_page"])
+        if not page_id:raise ValueError("Invalid registered Notion area page")
+        _,_,blocks,complete=page_text(notion_call,page_id)
+        packs=[]
+        for block in blocks:
+            try: record=json.loads(block["text"])
+            except ValueError:continue
+            if isinstance(record,dict) and record.get("roles") and record.get("name"):
+                packs.append(dict(record,source=block["url"]))
+        if not complete or len(packs)!=1:raise ValueError("Notion area needs one complete structured area pack")
+        return packs[0]
+    raise ValueError("Register exactly one file or notion_page for the area")
+def engage_npc(lane:str,subject:str,at:int,role:str="",area:dict|None=None,area_key:str|None=None)->dict:
     """Retrieve the named civilian or generate a stable provisional profile from area role pools."""
     history=rows(lane,subject,at)
     existing=next((r["profile"] for r in history if r["kind"]=="profile"),None)
+    if existing is None and area_key:
+        if area is not None:raise ValueError("Choose supplied area or a registered area key")
+        area=area_pack(area_key)
     r=engine("engage",existing=existing,area=area or {},role=role,identity=pack([lane,subject]))
     if "error" not in r and existing is None:
         r["proposed_event"]={"kind":"profile","profile":r["profile"],"source":r["profile"]["source"]}
     return r
-def decide_npc(lane:str,subject:str,at:int,ask:dict,area:dict|None=None,role:str="")->dict:
+def decide_npc(lane:str,subject:str,at:int,ask:dict,area:dict|None=None,role:str="",area_key:str|None=None)->dict:
     """Evaluate trade, an independent favor, or a civilian choice from that NPC's own history."""
-    r=engage_npc(lane,subject,at,role,area)
+    r=engage_npc(lane,subject,at,role,area,area_key)
     if "error" in r:return r
     return engine("decide",profile=r["profile"],episodes=rows(lane,subject,at),at=at,ask=ask)
 def run_gm_procedure(procedure:str,lane:str,subject:str,at:int,facts:dict)->dict:

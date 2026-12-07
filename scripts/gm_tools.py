@@ -380,6 +380,9 @@ def main():
     if args.command == "serve":
         serve()
         return 0
+    if args.command == "scene-tool-index" and not args.input and sys.stdin.isatty():
+        print(json.dumps(extra[args.command](), indent=2))
+        return 0
     if args.command == "load-gm-skill":
         result = load_gm_skill(args.skill, args.arc, args.task)
     elif args.command == "lookup-canon":

@@ -43,6 +43,20 @@ class SceneTests(unittest.TestCase):
         q["guarantee"]["signed"]=True;self.assertEqual(self.decide(q)["extra_terms"],"accepted guarantee if found")
         self.event("bill","invoice",actor="Arik",amount=4,good="rope",due=2);self.assertEqual(self.decide(q,2)["arrears"],0);self.assertEqual(self.decide(q)["on_credit"],0)
         self.event("paid","payment",92,actor="Arik",good="rope",invoice="bill");self.assertEqual(self.decide(q,93)["arrears"],0);self.assertEqual(self.decide(q,91)["arrears"],4)
+    def test_registered_area_and_offline_return(self):
+        root=Path(self.tmp.name);(root/"area.json").write_text(json.dumps(self.area))
+        registry=root/"places.json";registry.write_text(json.dumps({"harbor":{"file":"area.json"}}))
+        with patch.dict(os.environ,{"GM_SCENE_AREAS":str(registry)}):
+            a=g.engage_npc(self.l,self.sub,0,role="porter",area_key="harbor")
+            self.assertEqual(a["profile"]["work"],"porter");self.event("P","profile",0,profile=a["profile"])
+            registry.unlink();self.assertEqual(g.engage_npc(self.l,self.sub,4,area_key="harbor")["origin"],"remembered")
+    def test_notion_area_requires_one_complete_record(self):
+        root=Path(self.tmp.name);registry=root/"places.json";registry.write_text(json.dumps({"harbor":{"notion_page":"32e03cd9-3827-466f-8a65-6425a3bf3a3a"}}))
+        block={"text":json.dumps(self.area),"url":"https://example.invalid/source-block"}
+        with patch.dict(os.environ,{"GM_SCENE_AREAS":str(registry)}),patch("scripts.gm_notion.page_text") as read:
+            read.return_value=(None,{},[block],True);self.assertEqual(g.area_pack("harbor")["source"],block["url"])
+            read.return_value=(None,{},[block],False)
+            with self.assertRaisesRegex(ValueError,"one complete"):g.area_pack("harbor")
     def test_civilian_uses_own_beliefs(self):
         self.profile("porter");q={"kind":"request","topic":"look for a lost parcel"}
         a=self.decide(q);self.assertEqual(a["action"],"offer to check personally");self.assertIn("apprentice safe",a["waiting"][0]["missing"])
@@ -64,12 +78,34 @@ class SceneTests(unittest.TestCase):
         ev=dict(source="fixture",kind="effect",key="unique");args=self.l,self.sub,2,"z",ev
         p=g.remember_scene(*args);self.event("W","effect",key="third")
         with self.assertRaises(ValueError):g.remember_scene(*args,confirm=p["confirmation"])
+    def test_same_first_write_from_two_clients(self):
+        from concurrent.futures import ThreadPoolExecutor
+        e={"kind":"effect","key":"cold-10","source":"fixture"}
+        args=(self.l,self.sub,10,"roll-10",e)
+        t=g.remember_scene(*args)["confirmation"]
+        with ThreadPoolExecutor(max_workers=2) as pool:
+            a,b=list(pool.map(lambda _:g.remember_scene(*args,confirm=t)["status"],[1,2]))
+        self.assertEqual(sorted([a,b]),["already_recorded","recorded"])
+        self.assertEqual(len(g.rows(self.l,self.sub,10)),1)
+    def test_same_witnessed_deed_follows_the_person_not_the_protagonist(self):
+        q={"kind":"favor","need_open":True,"own_resources_suffice":False,"job":"cart","within":60,
+           "routes":{w:{"via":"known route","reachable":True,"minutes":10} for w in ("Arik","Nella","carter")}}
+        for person in ("Arik","Nella"):
+            self.sub="shop-"+person;self.profile()
+            base=dict(actor=person,observer=self.sub,domain="cart",voluntary=True,costly=True,helped=True,basis="firsthand")
+            self.event("ordinary","observation",2,**(base|{"costly":False}))
+            self.assertEqual(self.decide(q)["who"],"carter")
+            self.event("return","observation",3,**base);self.assertEqual(self.decide(q)["who"],person)
+            self.assertEqual(self.decide(q,2)["who"],"carter")
+            rr=dict(q["routes"]);rr.pop(person);self.assertEqual(self.decide(q|{"routes":rr})["who"],"carter")
     def test_contact(self):
         a=dict(observer="Arik",target="hidden watcher",cues=[dict(resolution="perceived",percept="boot scrape",identifies=False,pinpoints=False)])
         b=dict(observer="watcher",target="Arik",perceived_identity="lantern bearer",location="doorway",cues=[dict(resolution="perceived",percept="lantern",identifies=True,pinpoints=True)])
         c=dict(observer="rear guard",target="watcher",cues=[dict(resolution="pending",check="Listen")])
         r=self.proc("first_contact",observations=[a,b,c]);self.assertNotIn("watcher",json.dumps(r["views"]["Arik"]));self.assertIsNone(r["views"]["Arik"][0]["location"]);self.assertEqual(r["opening_awareness"]["rear guard"],"pending check")
         a["location"]="alcove";a["cues"][0]["pinpoints"]=True;self.assertEqual(self.proc("first_contact",observations=[a])["views"]["Arik"][0]["location"],"alcove")
+        c["cues"]=[];r=self.proc("first_contact",observations=[a,c],opening_rule="dmg35_surprise")
+        self.assertTrue(r["surprise_round"]);self.assertEqual(r["aware_eligible_if_surprise_round"],["Arik"])
     def test_divination(self):
         q=dict(ability="consult",question="Who has the key?",answer_source="witness",reach="yes",ward="clear",knowledge="knows",permitted_answer="The keeper")
         self.assertEqual(self.proc("divination",**q)["player"]["answer"],"The keeper")
