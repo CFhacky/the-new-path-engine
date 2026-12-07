@@ -2,6 +2,12 @@
 
 Follow [phase status](STATUS.md) and [original acceptance criteria](ROADMAP.md) first. Earlier next-step notes below are historical. Update phase status on every pass.
 
+## Phase 4 dated inventory overlays
+
+The sheet compiler's existing recursive overlay path now has a real dated inventory case. `arik-unohana-inventory.json` represents the approved 7 September 2026 Unohana withdrawal by moving the full six-dagger brace from its default heir-reserve vault state to a belt roll. Compilation preserves the sourced `6/6` quantity while the base Arik card remains unchanged.
+
+The overlay creates no dagger attack, returning-weapon behavior or encounter resource. Controlled tests compile default and dated cards side by side and enforce that boundary. This establishes a reusable sheet-to-simulation import pattern for operation-specific equipment without backdating it into the default card. Phase 4 remains active. Next reconcile another item/grant with executable source text; the Dimensional Anchor Pendant is a stronger candidate than the underspecified temporal boots because its default worn state and forced-displacement protection are explicit, although the Dark Prince bypass and voluntary-transit exception must remain intact.
+
 ## Phase 4 stored and packed property
 
 Arik's dated sheet now records six additional non-executable possession states: the Dimensional Anchor Pendant worn at the throat, six soul-enhanced daggers stored in the heir-reserve vault, the Medallion from Between Planes packed in a carried pouch, Arik's Linked Bag on his body, the Boots of Temporal Displacement as a packed alternate and the Mask of Varn carried at an unspecified slot. The dagger brace retains an external `quantity 6/6` counter which never becomes ammunition or an encounter pool. The linked artifact record resolves the apparent bag conflict: Selene received Selarial's half, while Arik retained his own.
