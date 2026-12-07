@@ -124,3 +124,5 @@ python -m unittest discover -s tests -p "test_*.py" -v
 ```
 
 The repository is the editable source for engine code and versioned control documents. Notion is the operational source for live campaign state.
+
+See the [Rust migration audit and current support](migration/STATUS.md).

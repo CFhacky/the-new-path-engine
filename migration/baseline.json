@@ -1,0 +1,205 @@
+{
+  "python": "3.12.16",
+  "machine": "x86_64",
+  "system": "Linux",
+  "cases": [
+    {
+      "mode": "measured",
+      "count": 100,
+      "seconds": [
+        2.7259784870002477,
+        2.54747024000244,
+        2.2684157449984923
+      ],
+      "median_per_second": 39.254629329802974,
+      "wins": 48,
+      "turns": 1747,
+      "faces": 22960,
+      "endpoint_digest": "00909b3fcf1e45d2fec63ca0f4d2a89ba1d45539b6347c3cb6d2a524ea062fcc",
+      "exclusive_seconds": [
+        [
+          1.047758,
+          "copy.py",
+          "deepcopy"
+        ],
+        [
+          0.767412,
+          "~",
+          "<method 'get' of 'dict' objects>"
+        ],
+        [
+          0.60316,
+          "roster.py",
+          "__getattribute__"
+        ],
+        [
+          0.408938,
+          "copy.py",
+          "_deepcopy_dict"
+        ],
+        [
+          0.350786,
+          "roster.py",
+          "eligible"
+        ],
+        [
+          0.303601,
+          "abilities.py",
+          "eligible"
+        ],
+        [
+          0.242771,
+          "abilities.py",
+          "profile"
+        ],
+        [
+          0.213167,
+          "~",
+          "<built-in method builtins.any>"
+        ],
+        [
+          0.164583,
+          "abilities.py",
+          "fire"
+        ],
+        [
+          0.156111,
+          "~",
+          "<built-in method builtins.id>"
+        ]
+      ]
+    },
+    {
+      "mode": "open",
+      "count": 100,
+      "seconds": [
+        0.6693271170006483,
+        0.6338056479980878,
+        0.6539268169981369
+      ],
+      "median_per_second": 152.92231087731167,
+      "wins": 100,
+      "turns": 144,
+      "faces": 6951,
+      "endpoint_digest": "22f5ad718c865797325b929b8eb2431e752eff9b7c27bbebea7ed0ba71482f82",
+      "exclusive_seconds": [
+        [
+          1.002743,
+          "copy.py",
+          "deepcopy"
+        ],
+        [
+          0.376858,
+          "copy.py",
+          "_deepcopy_dict"
+        ],
+        [
+          0.36997,
+          "~",
+          "<method 'get' of 'dict' objects>"
+        ],
+        [
+          0.14802,
+          "~",
+          "<built-in method builtins.id>"
+        ],
+        [
+          0.075042,
+          "copy.py",
+          "_deepcopy_atomic"
+        ],
+        [
+          0.070928,
+          "copy.py",
+          "_keep_alive"
+        ],
+        [
+          0.069781,
+          "copy.py",
+          "_deepcopy_list"
+        ],
+        [
+          0.053596,
+          "roster.py",
+          "__getattribute__"
+        ],
+        [
+          0.036676,
+          "~",
+          "<method 'append' of 'list' objects>"
+        ],
+        [
+          0.028595,
+          "roster.py",
+          "eligible"
+        ]
+      ]
+    },
+    {
+      "mode": "bound",
+      "count": 100,
+      "seconds": [
+        0.8393141149972507,
+        0.826603935998719,
+        0.8114967360015726
+      ],
+      "median_per_second": 120.97692213282055,
+      "wins": 100,
+      "turns": 362,
+      "faces": 7817,
+      "endpoint_digest": "ce5b9f8fb43dae68934a4a79cd6957fd06d0893fe08a5cca7ef0f210cc488250",
+      "exclusive_seconds": [
+        [
+          1.0834,
+          "copy.py",
+          "deepcopy"
+        ],
+        [
+          0.436932,
+          "~",
+          "<method 'get' of 'dict' objects>"
+        ],
+        [
+          0.385709,
+          "copy.py",
+          "_deepcopy_dict"
+        ],
+        [
+          0.158918,
+          "~",
+          "<built-in method builtins.id>"
+        ],
+        [
+          0.111911,
+          "roster.py",
+          "__getattribute__"
+        ],
+        [
+          0.082987,
+          "copy.py",
+          "_deepcopy_atomic"
+        ],
+        [
+          0.07647,
+          "copy.py",
+          "_keep_alive"
+        ],
+        [
+          0.076344,
+          "copy.py",
+          "_deepcopy_list"
+        ],
+        [
+          0.073254,
+          "roster.py",
+          "eligible"
+        ],
+        [
+          0.060419,
+          "abilities.py",
+          "eligible"
+        ]
+      ]
+    }
+  ]
+}

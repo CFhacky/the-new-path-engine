@@ -1,0 +1,11 @@
+# Open rulings for certification
+
+No decision here changes a sheet. Check current ratifications before escalating any surviving conflict.
+
+* Does Patient Defense modify AC only or also affect native Dodge? Keep the alternatives separate to detect double counting.
+* Does substituted Insightful damage multiply on a critical? Report both interpretations with matched starting conditions.
+* Does Storm Form persist through disarm? Track form and held equipment independently until settled.
+* Which transitions consume Ready and when do equipment bonuses change? Test interruption before and after payment.
+* What precision does each sense permit? Separate awareness from exact targeting.
+
+These questions do not block scheduler work. Label affected runs provisional.
