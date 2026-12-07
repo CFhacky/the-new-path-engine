@@ -1,7 +1,7 @@
 import copy
 import unittest
 
-from test_characters import a, card, setup
+from test_characters import EX, a, card, cli, setup
 import resource_state
 
 
@@ -46,6 +46,16 @@ class ResourceState(unittest.TestCase):
         snapshot["actor"] = "Someone else"
         with self.assertRaisesRegex(ValueError, "invalid resource snapshot"):
             resource_state.apply(self.report["card"], snapshot)
+
+    def test_protected_inventory_counter_is_not_a_resource_balance(self):
+        report = cli.compile_files([EX / "arik.json"])
+        snapshot = resource_state.export(report, a.unit(report))
+        self.assertIn("luck", snapshot["pools"])
+        self.assertNotIn("wishes", snapshot["pools"])
+        self.assertEqual(
+            report["card"]["inventory"]["Luck Blade"]["counters"]["wishes"]["current"],
+            2,
+        )
 
 
 if __name__ == "__main__":
