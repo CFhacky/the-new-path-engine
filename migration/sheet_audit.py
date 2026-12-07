@@ -102,7 +102,7 @@ NOTES = {
     "Cleave": "Roster follow-up tested after a qualifying drop. Special profiles remain limited.",
     "Great Cleave": "Repeated follow-ups tested in a controlled four-actor encounter.",
     "Mobility": "Adds four dodge AC against movement opportunities and suppresses with Dexterity denial.",
-    "Precise Shot": "Verify firing into melee and exclusions.",
+    "Precise Shot": "Declared ranged profiles remove the firing-into-melee penalty. Arik profile binding awaits category evidence.",
     "Improved Unarmed Strike": "Suppresses the sourced opportunity trigger on declared unarmed attacks.",
 }
 

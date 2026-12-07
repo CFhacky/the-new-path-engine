@@ -175,12 +175,16 @@ class Integration(unittest.TestCase):
 
     def test_light_and_outline(self):
         t = self.turn(1)
-        t.people[0]["position"] = [10, 0, 0]
+        # Keep this visibility test outside Arik's threatened reach.  The
+        # separate spell-like opportunity tests own activation disruption;
+        # allowing a live opportunity here made the field assertion depend on
+        # unseeded attack, defense and Concentration rolls.
+        t.people[0]["position"] = [15, 0, 0]
         t.fire(1, "main", "Drow darkness")
         self.assertEqual(t.concealment(1, 0), 20)
         self.assertEqual(t.u[1]["left"]["Drow darkness"], 0)
         t = self.turn(1)
-        t.people[0]["position"] = [10, 0, 0]
+        t.people[0]["position"] = [15, 0, 0]
         t.c[0]["sr"] = 0
         t.fire(1, "main", "Faerie Fire")
         t.people[0]["invisible"] = True
@@ -1125,6 +1129,31 @@ class Integration(unittest.TestCase):
         self.assertEqual(
             event["provoked_by_action"], "grapple foe (grab, grapple, damage, or pin)"
         )
+
+    def test_precise_shot_removes_only_a_declared_firing_into_melee_penalty(self):
+        def attack(reports, gap):
+            state = r.start(reports, pit.actors(reports, gap), 57, True)
+            state["order"] = [0, 1]
+            _, log = r.step(state, dict(main="Eldritch Blast", swift="pass"))
+            return next(e for e in log["events"] if e.get("attacker") == "Arik")
+
+        reports = pit.prepare("measured", "default")
+        reports[0]["rules"]["Eldritch Blast"]["effects"][0]["shoot_into_melee"] = True
+        qualified = attack(reports, 5)
+        self.assertEqual(qualified["firing_into_melee"]["penalty"], 0)
+        self.assertTrue(qualified["firing_into_melee"]["precise_shot"])
+
+        unqualified = copy.deepcopy(reports)
+        unqualified[0]["feat_checks"] = [
+            row for row in unqualified[0]["feat_checks"] if row["name"] != "Precise Shot"
+        ]
+        penalized = attack(unqualified, 5)
+        self.assertEqual(penalized["firing_into_melee"]["penalty"], -4)
+        self.assertEqual(qualified["to_hit_mod"] - penalized["to_hit_mod"], 4)
+
+        clear = attack(unqualified, 10)
+        self.assertNotIn("firing_into_melee", clear)
+        self.assertEqual(clear["to_hit_mod"], qualified["to_hit_mod"])
 
     def test_designation_and_stun_are_distinct_from_native_dodge(self):
         def ac(designated, stunned):

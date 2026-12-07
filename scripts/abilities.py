@@ -271,6 +271,7 @@ EXTRA = {
         "riders",
         "ray_cl",
         "point_blank",
+        "shoot_into_melee",
         "deflectable",
         "ranged",
         "paid_slot",
@@ -457,6 +458,11 @@ def validate_effect(e, pools, depth=0):
             )
         if "point_blank" in e:
             require(e.get("ranged") and type(e["point_blank"]) is bool, "ranged bonus only")
+        if "shoot_into_melee" in e:
+            require(
+                e.get("ranged") and type(e["shoot_into_melee"]) is bool,
+                "firing-into-melee needs a ranged profile",
+            )
         if "deflectable" in e:
             require(
                 type(e["deflectable"]) is bool and e.get("ranged"),
@@ -1066,6 +1072,9 @@ class Turn:
 
     def distance(self, i):
         return self.s.get("distance_ft", 0)
+
+    def target_engaged_in_melee(self, i, j):
+        return False
 
     def present(self, i):
         return True
@@ -1908,6 +1917,14 @@ class Turn:
                 0 if e.get("fatigue_exempt") else ladder[min(self.u[i]["fatigue"], len(ladder) - 1)]
             )
             close = int(bool(e.get("point_blank")) and self.distance(i) <= 30)
+            melee_penalty = 0
+            precise = None
+            into_melee = bool(e.get("shoot_into_melee")) and self.target_engaged_in_melee(i, j)
+            if into_melee:
+                try:
+                    precise = self.feat_receipt(i, "Precise Shot")
+                except ValueError:
+                    melee_penalty = 4
             bonus = (
                 close
                 + e["accuracy"]
@@ -1917,6 +1934,7 @@ class Turn:
                 + self.mod(i, "accuracy")
                 - penalty
                 - int(beyond_close)
+                - melee_penalty
             )
 
             bonus = e.get("_cleave_bonus", bonus)
@@ -2006,6 +2024,11 @@ class Turn:
                 event["battle_cunning"] = cunning
             if mobility:
                 event["mobility"] = dict(bonus=4, source=mobility)
+            if into_melee:
+                event["firing_into_melee"] = dict(
+                    penalty=-melee_penalty,
+                    precise_shot=precise,
+                )
             if u.get("dodge_target") == i and not loses_dodge:
                 event["designated_dodge"] = 1
             if exchange:

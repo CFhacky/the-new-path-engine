@@ -2,11 +2,17 @@
 
 Follow [phase status](STATUS.md) and [original acceptance criteria](ROADMAP.md) first. Earlier next-step notes below are historical. Update phase status on every pass.
 
+## Phase 4 Precise Shot resolver and binding blocker
+
+Ranged profiles can now explicitly opt into the firing-into-melee rule. The roster detects a target threatened by the shooter’s team, applies the standard -4 and records the condition. A passing Precise Shot receipt removes exactly four points; removing the receipt restores them. A target outside melee receives neither the penalty nor the feat adjustment. The controlled test uses Arik’s existing ranged-touch profile only as a constructed carrier for the declaration.
+
+No selected source in the repository classifies Eldritch Blast or Lightning Arsenal as the character profile to bind. Point Blank Shot and a ranged flag do not independently establish the required weaponlike activation category. The fixture therefore remains unchanged and the Arik binding is explicitly blocked pending pinned category evidence. Phase 4 remains active. Next independent work is resource reset provenance and other item/grant reconciliation; source discovery should continue in parallel without inferring the missing category.
+
 ## Phase 4 unarmed and grapple feat effects
 
 Ability declarations can now name a feat that suppresses a sourced opportunity trigger. Arik’s Monk routine and single attack declare the normal unarmed trigger and Improved Unarmed Strike exemption. Grasp declares the conditional grapple-start trigger and Improved Grapple exemption. Each exemption resolves only from a passing feat receipt and records its source hash in the event stream. Removing either receipt restores the opportunity attack in controlled tests.
 
-The measured 250-bout fixture remains 125–125; these specific actions are not selected by the cautious policy in the measured preparation. Mixed Kicks and Talons, other grapple operations, unarmed damage choice and Rilvyr’s unavailable unarmed profiles remain open. Phase 4 remains active. Next reconcile Precise Shot and the remaining declared ranged categories, then continue item/resource reset evidence.
+The measured 250-bout fixture remains 125–125; these specific actions are not selected by the cautious policy in the measured preparation. Mixed Kicks and Talons, other grapple operations, unarmed damage choice and Rilvyr’s unavailable unarmed profiles remain open. Phase 4 remains active. Later sections record subsequent work.
 
 ## Phase 4 withdrawal and Tumble
 

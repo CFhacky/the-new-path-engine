@@ -40,6 +40,8 @@ Ability rules can carry a validated provoking-action declaration. Rilvyr’s thr
 
 Feat exemptions are declarations rather than global inference. Arik’s pure Monk actions name Improved Unarmed Strike; Grasp names Improved Grapple. A passing qualification receipt records the exemption and prevents the opportunity. Removing that receipt from the compiled report restores the source-table trigger. Mixed Kicks and Talons remains outside this proof.
 
+An explicitly tagged ranged profile checks whether its target is threatened in melee by the shooter’s team. Without Precise Shot it applies the sourced -4 attack penalty. A passing receipt removes exactly four points and is recorded on the attack. The controlled test does not bind the tag to Eldritch Blast or Lightning Arsenal: their required weaponlike/category source has not been located in the selected repository inputs.
+
 ## Controlled coverage
 
 The [preparation audit](PREPARATION_COVERAGE.md) counts automatic decisions. Separate tests in tests/test_qualification_tactics.py enter explicit action windows. The expanded form matrix checks 38 measured, 38 open and 40 bound profile or guard cases. It rejects a wrong form, activates Dream Knowledge where required, verifies execution and checks resource spending. This proves access under constructed conditions. It does not independently verify every numeric modifier or prove that automatic play will choose the action.
