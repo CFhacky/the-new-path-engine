@@ -2,6 +2,14 @@
 
 Follow [phase status](STATUS.md) and [original acceptance criteria](ROADMAP.md) first. Earlier next-step notes below are historical. Update phase status on every pass.
 
+## Phase 4 carried-item state and protected counters
+
+The compiler now validates a sourced `inventory` object independently from executable equipment, held-weapon forms and combat pools. Each record requires an explicit state, location and source receipt. Optional finite counters retain current, maximum and protection state but are never copied into encounter balances. Unknown activation fields, malformed receipts and out-of-range counters fail closed.
+
+Arik's dated level-20 sheet now binds the Luck Blade as carried at his belt with two protected Wishes. Good Fortune moved from pit-only injection onto the base card with its sourced once-per-day cadence; the supplied saving-throw totals remain unchanged to avoid double counting. The worn Cloak of Wandering Thunder and its four anchors carried in fitted cases are also recorded. None of these possession records creates a form, persona shift, Wish use, portal activation or item action.
+
+Controlled tests prove exact JSON round trips, rejection of invented activation fields, a live Good Fortune rule, no `wishes` encounter balance and exclusion of Wishes from the external resource-state snapshot. Local verification discovered 235 tests: 232 passed and three environment-dependent tests skipped. The reference audit resolved 18,352 rows with zero errors. The measured adaptive-both regression remains 125–125 on seeds 5000–5249. See [CARRIED_ITEMS.md](CARRIED_ITEMS.md). Phase 4 remains active. Next reconcile the remaining dated equipment item by item, beginning with default armor pieces versus integrated systems while keeping alternate Stride equipment out of the default loadout.
+
 ## Phase 4 external resource round trip
 
 The new resource-state adapter exports only externally owned balances and can apply them to a source sheet before compilation. Daily, manual and unresolved pools persist; round and turn clocks stay encounter-local. Actor identity and the complete pool definition, including cadence receipts, must match. Controlled tests carry depleted daily and unresolved balances through export, import, recompilation and live-unit initialization while rejecting a changed maximum and a different actor.
