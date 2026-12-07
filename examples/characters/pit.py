@@ -194,9 +194,6 @@ def prepare(mode, school, source=None, single_check=False, native_patient=False)
             "sha256": deflect_source["sha256"],
         },
     }
-    if carrier:
-        ar["pools"]["essence"] = {"max": 1}
-        ar["survival_pool"] = "essence"
     ar["pools"]["command"] = {"max": 3}
     command = mod(
         "skip", 1, group="cosmic-halt", target="other", until="end", turns=10, save="will", dc=20

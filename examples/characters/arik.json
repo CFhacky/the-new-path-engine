@@ -64,8 +64,17 @@
         "name": "Arik level-20 sheet: Good Fortune once a day",
         "sha256": "953a4c616ea345b982f4d643b3bca147222067662779871e6d8a96828604552b"
       }
+    },
+    "essence": {
+      "max": 1,
+      "reset": "day",
+      "reset_source": {
+        "name": "Arik level-20 sheet: Immortal Essence first lethal blow once a day",
+        "sha256": "ff299a7abdf60d039496d40424b18071dbd38a3ba1f61acee690a52dd059f608"
+      }
     }
   },
+  "survival_pool": "essence",
   "inventory": {
     "Luck Blade": {
       "state": "carried",

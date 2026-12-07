@@ -369,6 +369,47 @@ class Intake(unittest.TestCase):
         invalid["attributes"]["cha"] = 20
         self.assertFalse(a.validate(s.compile_sheet(base, invalid))["ready"])
 
+    def test_immortal_essence_is_a_sourced_base_survival(self):
+        arik = cli.compile_files([EX / "arik.json"])
+        self.assertTrue(arik["ready"], arik["errors"])
+        self.assertEqual(arik["card"]["survival_pool"], "essence")
+        self.assertEqual(
+            arik["card"]["pools"]["essence"],
+            {
+                "max": 1,
+                "reset": "day",
+                "reset_source": {
+                    "name": "Arik level-20 sheet: Immortal Essence first lethal blow once a day",
+                    "sha256": "ff299a7abdf60d039496d40424b18071dbd38a3ba1f61acee690a52dd059f608",
+                },
+            },
+        )
+        attacker = card(
+            "Lethal source",
+            abilities={
+                "Lethal pulse": {
+                    "time": "main",
+                    "effects": [
+                        {"op": "energy", "target": "other", "kind": "force", "value": 500}
+                    ],
+                }
+            },
+        )
+        state = a.start([attacker, arik], 121)
+        state["order"] = [0, 1]
+        state, log = a.step(state, {"main": "Lethal pulse"})
+        self.assertEqual(state["units"][1]["native"]["hp"], 1)
+        self.assertEqual(state["units"][1]["left"]["essence"], 0)
+        survival = next(event for event in log["events"] if event.get("survival") == "essence")
+        self.assertEqual(
+            survival["source"]["sha256"],
+            "ff299a7abdf60d039496d40424b18071dbd38a3ba1f61acee690a52dd059f608",
+        )
+        state["order"] = [1, 0]
+        state, log = a.step(state, {"main": "Lethal pulse"})
+        self.assertLessEqual(state["units"][1]["native"]["hp"], 0)
+        self.assertFalse(any(event.get("survival") == "essence" for event in log["events"]))
+
 
 class Runtime(unittest.TestCase):
     def test_daily_reset_is_external_and_source_backed(self):

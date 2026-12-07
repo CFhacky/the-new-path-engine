@@ -15,7 +15,7 @@ Each cell gives Arik wins in 250 measured bouts. Rilvyr won the remainder. Each 
 | Rilvyr |123|145|136|
 | Both |121|136|135|
 
-These policy experiments predate the explicit draw/stow and non-movement opportunity timing corrections. The current Phase 4 regression is 125 Arik wins and 125 Rilvyr wins on seeds 5000–5249; [the generated decision audit](DECISIONS_IN_PLAY.md) is authoritative for current event counts. No new policy comparison was run while character compilation remains incomplete.
+These policy experiments predate the explicit draw/stow, non-movement opportunity and Immortal Essence corrections. The current Phase 4 regression is 164 Arik wins and 86 Rilvyr wins on seeds 5000–5249; Immortal Essence fired 125 times. [The generated decision audit](DECISIONS_IN_PLAY.md) predates that sourced survival addition. No optional policy comparison was run while character compilation remains incomplete.
 
 The first experiment exposed a cost to Rilvyr's stance changes. With only Rilvyr adaptive he entered Punishing 176 times and lost 12 more bouts than under fixed choices. Several decisions changed together, so the experiment cannot assign every reversal to the stance. The second policy waits for a turn without incoming attacks before pressing. It also makes Arik less willing to spend a main action healing under pressure. I chose those changes before testing seeds 5000–5249. On those seeds, changing both actors to the cautious policy reversed ten outcomes, four in Arik's favour and six in Rilvyr's. That difference is too small to justify a new default.
 

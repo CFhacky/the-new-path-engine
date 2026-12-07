@@ -1701,7 +1701,11 @@ class Turn:
         pool = self.c[j].get("survival_pool")
         if pool and self.d[j].hp <= 0 and self.u[j]["left"][pool] > 0:
             self.u[j]["left"][pool] -= 1
-            self.events.append(dict(actor=j, survival=pool, prevented_endpoint=self.d[j].hp))
+            event = dict(actor=j, survival=pool, prevented_endpoint=self.d[j].hp)
+            source = self.c[j].get("pools", {}).get(pool, {}).get("reset_source")
+            if source:
+                event["source"] = source
+            self.events.append(event)
             self.d[j].hp = 1
 
     def warblade_bonus(self, i, feature):
