@@ -4,6 +4,8 @@ Authority: Talent Catalog 37ce821484b081d3ab92fb245a10f9a1. Definitions are inpu
 
 from copy import deepcopy
 from dataclasses import asdict
+import hashlib
+import json
 import random
 import re
 import secrets
@@ -33,6 +35,20 @@ TIMES = {
     "save",
 }
 POWER_FACTORS = {"light": 0, "unarmed": 1, "natural": 1, "one_hand": 1, "two_hand": 2}
+
+
+def action_evidence(name):
+    """Return a stable receipt for one row of the pinned 3.5e action table."""
+    row = skill_check.ACTIONS_TABLE.get(name)
+    if not isinstance(row, dict) or name.startswith("_"):
+        raise ValueError("unknown action evidence " + str(name))
+    payload = {"name": name, "rule": row, "source": skill_check.ACTIONS_TABLE["_source"]}
+    return {
+        "name": name,
+        "sha256": hashlib.sha256(
+            json.dumps(payload, sort_keys=True, ensure_ascii=False).encode()
+        ).hexdigest(),
+    }
 
 
 def power_exchange(amount, e):
@@ -603,7 +619,7 @@ def validate(report):
             require(
                 not set(form)
                 - set(
-                    "grips free_hand defense dodge repeat recovery unbalanced lost choices auto phase limb switch_hp switch_main protected spare_defense critical_immune item draw_action stow_action".split()
+                    "grips free_hand defense dodge repeat recovery unbalanced lost choices auto phase limb switch_hp switch_main protected spare_defense critical_immune item item_source draw_action draw_source stow_action stow_source".split()
                 ),
                 "unknown form field",
             )
@@ -629,6 +645,40 @@ def validate(report):
                         form.get("item") and form[key] in ("move", "main"),
                         key + " requires an item and supported action",
                     )
+            for key in ("item_source", "draw_source", "stow_source"):
+                if key not in form:
+                    continue
+                receipt = form[key]
+                allowed = {"name", "sha256", "url"} if key == "item_source" else {"name", "sha256"}
+                require(
+                    isinstance(receipt, dict)
+                    and set(receipt) == allowed
+                    and isinstance(receipt["name"], str)
+                    and bool(receipt["name"].strip())
+                    and isinstance(receipt["sha256"], str)
+                    and re.fullmatch(r"[0-9a-f]{64}", receipt["sha256"]),
+                    "invalid " + key,
+                )
+                if key == "item_source":
+                    require(
+                        form.get("item") and isinstance(receipt["url"], str)
+                        and receipt["url"].startswith("https://"),
+                        "item_source requires an item and source URL",
+                    )
+                else:
+                    action_key = key.removesuffix("_source") + "_action"
+                    require(action_key in form, key + " requires an action")
+            if "draw_source" in form:
+                source = qualification.feat_evidence("Quick Draw")
+                require(
+                    form["draw_source"] == source,
+                    "changed draw action source",
+                )
+            if "stow_source" in form:
+                require(
+                    form["stow_source"] == action_evidence("sheathe a weapon"),
+                    "changed stow action source",
+                )
             if "auto" in form:
                 require(form["auto"] in form.get("choices", []), "invalid automatic transition")
     rules = {}
@@ -2174,7 +2224,13 @@ class Turn:
         if current_item != target_item:
             if current.get("stow_action"):
                 steps.append(
-                    dict(operation="stow", item=current_item, action=current["stow_action"])
+                    dict(
+                        operation="stow",
+                        item=current_item,
+                        action=current["stow_action"],
+                        item_source=current.get("item_source"),
+                        action_source=current.get("stow_source"),
+                    )
                 )
             if target.get("draw_action"):
                 quick = None
@@ -2185,11 +2241,23 @@ class Turn:
                         pass
                 if quick:
                     self.events.append(
-                        dict(actor=i, quick_draw=target_item, source=quick)
+                        dict(
+                            actor=i,
+                            quick_draw=target_item,
+                            source=quick,
+                            item_source=target.get("item_source"),
+                            action_source=target.get("draw_source"),
+                        )
                     )
                 else:
                     steps.append(
-                        dict(operation="draw", item=target_item, action=target["draw_action"])
+                        dict(
+                            operation="draw",
+                            item=target_item,
+                            action=target["draw_action"],
+                            item_source=target.get("item_source"),
+                            action_source=target.get("draw_source"),
+                        )
                     )
         if current.get("switch_main"):
             steps.append(dict(operation="transition", item=target_item, action="main"))
