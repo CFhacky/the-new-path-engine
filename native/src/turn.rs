@@ -80,13 +80,25 @@ const STATE_KEYS: [&str; 19] = [
     "timeline",
     "held",
 ];
-const CARD_KEYS: [&str; 24] = [
+const CARD_KEYS: &[&str] = &[
+    // Read by the ported strike, saves, survival and tactics.
+    "attributes", "classes", "warblade_features", "natural_limits", "dodge", "repeat", "resistance",
+    "effect_immunities", "dex_denial_loss", "stunned_dex_loss", "fatigue_attack_ladder", "survival_pool",
+    "lethal_triggers", "save_context", "reactions", "per_swing_power_cap",
+    // Read only by paths that stay unsupported (concealment, openings,
+    // grapple, landing, disarm, relocation) or never during combat.
+    "audit_feats", "contests", "grapple", "slow_fall_ft", "inventory", "displacement_protections",
+    "passive_feats", "training", "prepared_limit", "feat_selections", "reference_pins", "level",
+    "proficiencies", "enhanced_parry", "cp_ledger", "notes", "skill_ranks", "fighter_first_selections",
+    "mastery", "combat_reflexes", "native_attributes", "cp", "parry_skill", "native_hp", "native_skills",
     "senses",
     "name", "system", "status", "scope", "source", "reviewed", "hp", "max_hp", "ac", "touch",
     "dr", "sr", "defense", "initiative", "bab", "saves", "skills", "abilities", "omitted", "pools",
     "policy", "forms", "initial_form",
 ];
-const UNIT_KEYS: [&str; 25] = [
+const UNIT_KEYS: &[&str] = &[
+    "dodge_target",
+    "observed",
     "incoming",
     "pressure",
     "saw_idle",
@@ -140,7 +152,10 @@ const NATIVE_KEYS: [&str; 25] = [
     "critical_immune",
     "nonlethal",
 ];
-const PROFILE_KEYS: [&str; 15] = [
+const PROFILE_KEYS: &[&str] = &[
+    "best_pair", "bypass_electric", "check_bonus", "close_range", "confirm", "contact", "declare",
+    "extra_slots", "fatigue_exempt", "flurry_slots", "offsets", "point_blank", "precision", "primary",
+    "requires_limb", "riders", "scale",
     "op",
     "accuracy",
     "dice",
@@ -159,17 +174,41 @@ const PROFILE_KEYS: [&str; 15] = [
 ];
 const ENERGY_KEYS: [&str; 9] =
     ["op", "value", "packets", "max_range", "target", "kind", "cl", "sr", "condition"];
-const RULE_KEYS: [&str; 10] = [
+/// abilities.KEYS the kernel turn reads; living_self and requires (a
+/// sheet-time dependency) stay refused until a sheet needs them.
+const RULE_KEYS: &[&str] = &[
     "time", "effects", "manual", "verbal", "cost", "provokes", "needs_sight", "full_round", "cooldown",
-    "prepared",
+    "prepared", "adaptive_use", "deflect", "fatigue", "forms", "free", "held", "holding", "lock_prepared",
+    "max_current_hp", "melee_attack_action", "melee_trigger", "opening", "opportunity_exemption",
+    "ranged_trigger", "requires_effect", "requires_free", "spoken_command", "stance_change",
+    "unless_effect", "weapon_counter", "when", "will_only", "save_only", "stride", "additional",
+    "needs_status", "blocked_status", "source", "group",
+];
+/// abilities.TIMES the kernel fires (initial rules are already unit
+/// modifiers when the encounter starts).
+const RULE_TIMES: &[&str] = &[
+    "initial", "targeted", "pre_save", "opponent_end", "main", "swift", "start", "before", "hurt", "miss",
+    "save", "end",
 ];
 /// Modifier stats the slice reads (abilities.Turn.mod): turn suppression,
 /// accuracy, damage, AC and the active-defense rating.
-const MOD_STATS: [&str; 6] = ["skip", "forgo_turn", "accuracy", "bonus", "ac", "defense"];
+/// Also the saves, extra attacks, flight speed, phasing, sovereignty and
+/// the dodge, confirmation and reaction-silencing modifiers the strike
+/// reads; evasion only matters on area saves (refused) and trackless only
+/// to tracking.
+const MOD_STATS: &[&str] = &[
+    "skip", "forgo_turn", "accuracy", "bonus", "ac", "defense", "fort", "ref", "will", "extra", "flight",
+    "phase", "sovereignty", "dodge", "confirm", "silence_reactions", "evasion", "improved_evasion",
+    "trackless",
+];
 /// Keys of an active form the slice reads (abilities.Turn.form).
-const FORM_KEYS: [&str; 3] = ["recovery", "defense", "critical_immune"];
+const FORM_KEYS: &[&str] = &[
+    "recovery", "defense", "critical_immune", "dodge", "repeat", "spare_defense", "phase", "unbalanced",
+    "limb", "lost", "free_hand", "protected", "auto", "choices", "grips", "switch_hp", "item",
+    "item_source", "draw_action", "draw_source", "stow_action", "stow_source", "switch_main",
+];
 /// skill_check.ACTIONS_TABLE rows the slice can provoke with (provokes_aoo True).
-const PROVOKING: [&str; 2] = [CASTING, "move more than 5 feet"];
+const PROVOKING: [&str; 3] = [CASTING, "move more than 5 feet", "sheathe a weapon"];
 const CASTING: &str = "cast a spell (1 action casting time)";
 /// skill_check.ACTIONS_TABLE["_source"].
 const ACTION_SOURCE: &str = "PH p.133-160";
@@ -202,9 +241,9 @@ const DECLARATIONS: [&str; 23] = [
     "drop_item",
     "note_scent",
 ];
-const SUPPORTED_DECLARATIONS: [&str; 12] = [
+const SUPPORTED_DECLARATIONS: [&str; 14] = [
     "main", "swift", "target", "power_attack", "expertise", "move", "path", "ready", "withdraw", "tumble",
-    "tumble_order", "accelerated_tumble",
+    "tumble_order", "accelerated_tumble", "form", "drop_item",
 ];
 const SEVERITY: [&str; 4] = [
     "Light — no lasting effect, GM narrates the graze",
@@ -495,6 +534,9 @@ struct Turn {
     watch: Vec<Option<Vec<i64>>>,
     /// A sense on some sheet (roster.Turn.sensing_active).
     sensing: bool,
+    /// roster.Turn.bind's `dream` alias: whose record in `dreams` each
+    /// unit's current dream is (popped at the start and end of a turn).
+    partner: Vec<Option<usize>>,
 }
 
 impl Turn {
@@ -697,18 +739,38 @@ impl Turn {
             if pools.map(|p| p.keys().collect::<Vec<_>>()) != left.map(|l| l.keys().collect::<Vec<_>>()) {
                 return unsupported("pool balances other than the card's pools");
             }
-            // The active form (abilities.Turn.form: a missing name reads as {}).
-            if let Some(name) = unit["form"].as_str() {
-                if let Some(form) = state["sheets"][k]["card"]["forms"].get(name).and_then(Value::as_object) {
-                    if let Some(key) = form.keys().find(|key| !FORM_KEYS.contains(&key.as_str())) {
-                        return unsupported(format!("form key {key}"));
-                    }
-                    if !form.get("recovery").map_or(true, Value::is_i64)
-                        || !form.get("defense").map_or(true, Value::is_i64)
-                        || !form.get("critical_immune").map_or(true, Value::is_boolean)
-                    {
-                        return unsupported("form numbers");
-                    }
+            // Every form: a transition can reach any of them mid-turn
+            // (abilities.Turn.form: a missing name reads as {}).
+            let names: Vec<String> = state["sheets"][k]["card"]["forms"]
+                .as_object()
+                .map(|f| f.keys().cloned().collect())
+                .unwrap_or_default();
+            for form in state["sheets"][k]["card"]["forms"].as_object().into_iter().flat_map(|f| f.values()) {
+                let form = form.as_object().expect("checked form record");
+                if let Some(key) = form.keys().find(|key| !FORM_KEYS.contains(&key.as_str())) {
+                    return unsupported(format!("form key {key}"));
+                }
+                let int = |key: &str| form.get(key).map_or(true, Value::is_i64);
+                let boolean = |key: &str| form.get(key).map_or(true, Value::is_boolean);
+                let text = |key: &str| form.get(key).map_or(true, Value::is_string);
+                let named = |key: &str| {
+                    form.get(key).map_or(true, |l| {
+                        l.as_array().is_some_and(|l| l.iter().all(|n| n.as_str().is_some_and(|n| names.iter().any(|x| x == n))))
+                    })
+                };
+                let ok = ["recovery", "defense", "dodge", "repeat", "spare_defense", "phase", "switch_hp"].iter().all(|k| int(k))
+                    && ["critical_immune", "unbalanced", "free_hand", "switch_main"].iter().all(|k| boolean(k))
+                    && ["limb", "item", "draw_action", "stow_action"].iter().all(|k| text(k))
+                    && named("choices")
+                    && named("grips")
+                    && form.get("auto").map_or(true, |a| a.as_str().is_some_and(|a| names.iter().any(|x| x == a)))
+                    && form.get("lost").map_or(true, |l| {
+                        l.as_object().is_some_and(|l| l.values().all(|n| n.as_str().is_some_and(|n| names.iter().any(|x| x == n))))
+                    })
+                    && form.get("draw_action").map_or(true, |a| matches!(a.as_str(), Some("move" | "free" | "main")))
+                    && form.get("stow_action").map_or(true, |a| matches!(a.as_str(), Some("move" | "free" | "main")));
+                if !ok {
+                    return unsupported("form numbers");
                 }
             }
             Self::check_threat(&state["actors"][k], &state["sheets"][k]["rules"])?;
@@ -798,6 +860,7 @@ impl Turn {
             pending_recovery: false,
             watch,
             sensing,
+            partner: vec![None; n],
             i,
             round,
             ids,
@@ -840,6 +903,43 @@ impl Turn {
         }
         if !card.get("sr").map_or(true, |v| is_int(v) && v.as_i64().is_some_and(|v| v >= 0)) {
             return unsupported("spell resistance other than a whole number");
+        }
+        let ints = |v: &Value| v.as_object().is_some_and(|m| m.values().all(is_int));
+        let strings = |v: &Value| v.as_array().is_some_and(|l| l.iter().all(Value::is_string));
+        let int_or_null = |v: &Value| v.is_null() || is_int(v);
+        let typed = card.get("attributes").map_or(true, ints)
+            && card.get("classes").map_or(true, ints)
+            && card.get("warblade_features").map_or(true, strings)
+            && card.get("effect_immunities").map_or(true, strings)
+            && card.get("natural_limits").map_or(true, Value::is_boolean)
+            && card.get("dodge").map_or(true, int_or_null)
+            && card.get("repeat").map_or(true, is_int)
+            && card.get("dex_denial_loss").map_or(true, int_or_null)
+            && card.get("stunned_dex_loss").map_or(true, is_int)
+            && card.get("reactions").map_or(true, is_int)
+            && card.get("per_swing_power_cap").map_or(true, int_or_null)
+            && card.get("survival_pool").map_or(true, |p| p.as_str().is_some_and(|p| card["pools"].get(p).is_some()))
+            && card.get("fatigue_attack_ladder").map_or(true, |l| l.as_array().is_some_and(|l| !l.is_empty() && l.iter().all(is_int)))
+            && card.get("resistance").map_or(true, |r| {
+                r.as_object().is_some_and(|r| r.values().all(|v| is_int(v) || v == &json!("immune")))
+            })
+            && card.get("save_context").map_or(true, |c| c.as_object().is_some_and(|c| c.values().all(ints)))
+            && card.get("contests").map_or(true, |c| {
+                c.as_object().is_some_and(|c| {
+                    c.values().all(|d| {
+                        d["attention"].is_i64()
+                            && d["defense"].is_i64()
+                            && d.get("reroll_pool").map_or(true, |p| p.as_str().is_some_and(|p| card["pools"].get(p).is_some()))
+                    })
+                })
+            })
+            && card.get("lethal_triggers").map_or(true, |t| {
+                t.as_object().is_some_and(|t| {
+                    t.values().all(|x| x["pool"].as_str().is_some_and(|p| card["pools"].get(p).is_some()))
+                })
+            });
+        if !typed {
+            return unsupported("card record");
         }
         let pools = match card.get("pools").and_then(Value::as_object) {
             Some(p) => p,
@@ -917,41 +1017,35 @@ impl Turn {
             if !rule.get("prepared").map_or(true, Value::is_boolean) {
                 return unsupported(format!("prepared on {name}"));
             }
-            if rule.get("time").and_then(Value::as_str) != Some("main") {
-                return unsupported(format!("rule timing other than main on {name}"));
+            if !rule.get("time").and_then(Value::as_str).is_some_and(|t| RULE_TIMES.contains(&t)) {
+                return unsupported(format!("rule timing on {name}"));
             }
-            let effects = rule.get("effects").and_then(Value::as_array);
-            let Some([e]) = effects.map(Vec::as_slice) else {
-                return unsupported(format!("rule {name} with other than one effect"));
+            if !rule.get("fatigue").map_or(true, |f| f.as_u64().is_some())
+                || !rule.get("max_current_hp").map_or(true, |f| f.as_u64().is_some_and(|f| f >= 1))
+            {
+                return unsupported(format!("rule numbers on {name}"));
+            }
+            let effects = match rule.get("effects").and_then(Value::as_array) {
+                Some(effects) if !effects.is_empty() => effects,
+                _ => return unsupported(format!("rule {name} without effects")),
             };
+            for e in effects {
             let e = match e.as_object() {
-                Some(e) => e,
-                None => return unsupported(format!("effect on {name}")),
+                Some(e) if e.get("op").is_some_and(Value::is_string) => e,
+                _ => return unsupported(format!("effect on {name}")),
             };
             match e.get("op").and_then(Value::as_str) {
                 Some("profile") => {}
-                Some("energy") => {
-                    if let Some(k) = e.keys().find(|k| !ENERGY_KEYS.contains(&k.as_str())) {
-                        return unsupported(format!("energy key {k} on {name}"));
-                    }
-                    if !e.get("max_range").map_or(true, Value::is_number) {
-                        return unsupported(format!("spell range on {name}"));
-                    }
-                    if e.get("target").is_some_and(|t| t != "other") {
-                        return unsupported(format!("energy target on {name}"));
-                    }
-                    if !Self::energy_shape(e) {
-                        return unsupported(format!("energy shape on {name}"));
-                    }
-                    continue;
-                }
+                // Turn::energy refuses a shape it does not resolve when it fires.
+                Some("energy") => continue,
                 Some("summon") => {
                     if e.keys().any(|k| k != "op" && k != "duration") {
                         return unsupported(format!("summon record on {name}"));
                     }
                     continue;
                 }
-                _ => return unsupported(format!("effect other than a profile, energy or summon on {name}")),
+                // Every other op is resolved, or refused, by Turn::effect.
+                _ => continue,
             }
             for k in ["ranged", "touch", "fury", "shoot_into_melee"] {
                 if !e.get(k).map_or(true, Value::is_boolean) {
@@ -984,6 +1078,7 @@ impl Turn {
                 || !e.get("multiplier").map_or(true, |m| m.as_i64().is_some_and(|m| m >= 1))
             {
                 return unsupported(format!("profile numbers on {name}"));
+            }
             }
         }
         Ok(())
@@ -1021,23 +1116,26 @@ impl Turn {
     /// The actor's attack of opportunity (roster.Turn.opportunity_rule): one
     /// named ordinary melee profile, and a declared flat-footed opening.
     fn check_threat(actor: &Value, rules: &Value) -> R<()> {
-        match actor.get("opportunity") {
-            None => {}
-            Some(Value::Object(_)) => return unsupported("opportunity by form"),
-            Some(Value::String(name)) => {
-                let e = &rules[name.as_str()]["effects"][0];
-                if e["op"] != json!("profile")
-                    || e.get("ranged") == Some(&json!(true))
-                    || e.get("touch") == Some(&json!(true))
-                    || e.get("max_range").is_some()
-                    || e.get("damage_kind").is_some()
-                    || e.get("ray_cl").is_some()
-                    || rules[name.as_str()].get("provokes").is_some()
-                {
-                    return unsupported("opportunity rule");
-                }
-            }
+        let names: Vec<&Value> = match actor.get("opportunity") {
+            None => Vec::new(),
+            Some(n @ Value::String(_)) => vec![n],
+            // roster.opportunity_rule: by form, "*" for any other.
+            Some(Value::Object(by_form)) => by_form.values().collect(),
             Some(_) => return unsupported("opportunity rule"),
+        };
+        for name in names {
+            let Some(rule) = name.as_str().and_then(|n| rules.get(n)) else {
+                return unsupported("opportunity rule");
+            };
+            let e = &rule["effects"][0];
+            if e["op"] != json!("profile")
+                || e.get("ranged") == Some(&json!(true))
+                || e.get("max_range").is_some()
+                || e.get("ray_cl").is_some()
+                || rule.get("provokes").is_some_and(|p| p != "attack (unarmed)")
+            {
+                return unsupported("opportunity rule");
+            }
         }
         if actor.get("flat_footed").is_some_and(|f| f != &json!(true)) {
             return unsupported("flat-footed flag");
@@ -1078,8 +1176,8 @@ impl Turn {
                 return unsupported("Punishing +1d6");
             }
             // Groups the reference reads by name (outlining, invisibility,
-            // haste, the pearl's AC, the stunned defender).
-            if matches!(group, "faerie fire" | "invisibility" | "pearl" | "stun.skip") || group.starts_with("haste.") {
+            // the stunned defender); haste and the pearl are ported.
+            if matches!(group, "faerie fire" | "invisibility" | "stun.skip") {
                 return unsupported(format!("modifier group {group}"));
             }
             if !MOD_STATS.contains(&stat) {
@@ -1112,14 +1210,29 @@ impl Turn {
         {
             return unsupported("adaptive turn record");
         }
-        if !u.get("opportunity_source").map_or(true, Value::is_null) {
+        if !u.get("opportunity_source").map_or(true, |s| s.is_null() || s.is_string()) {
             return unsupported("opportunity source");
         }
-        if u.get("fatigue") != Some(&json!(0)) {
+        if !u.get("observed").map_or(true, |o| o.as_array().is_some_and(|o| o.iter().all(Value::is_string))) {
+            return unsupported("observed openings");
+        }
+        if !u.get("dodge_target").map_or(true, |t| t.as_u64().is_some()) {
+            return unsupported("dodge target");
+        }
+        if !u.get("fatigue").is_some_and(|f| f.as_u64().is_some()) {
             return unsupported("fatigue");
         }
         if let Some(d) = u.get("dreams") {
-            if !d.as_object().is_some_and(|d| d.values().all(|v| v.as_object().is_some_and(Map::is_empty))) {
+            let record = |v: &Value| {
+                v.as_object().is_some_and(|r| {
+                    r.iter().all(|(k, x)| match k.as_str() {
+                        "active" | "engaged" | "learned" | "precision" => x.is_boolean(),
+                        "used" | "round" => x.is_i64(),
+                        _ => false,
+                    })
+                })
+            };
+            if !d.as_object().is_some_and(|d| d.values().all(record)) {
                 return unsupported("dream state");
             }
         }
@@ -1250,10 +1363,23 @@ impl Turn {
             k != j
                 && self.present(k)
                 && self.team(k) == self.team(i)
-                && self.s["actors"][k].get("opportunity").and_then(Value::as_str).is_some_and(|r| !r.is_empty())
+                && self.opportunity_rule(k).is_some_and(|r| !r.is_empty())
                 && self.sees(k, j)
                 && self.dist(k, j) <= self.reach(k)
         })
+    }
+    /// roster.Turn.opportunity_rule: one name, or one per form with "*" for
+    /// any other.
+    fn opportunity_rule(&self, k: usize) -> Option<String> {
+        let spec = self.s["actors"][k].get("opportunity")?;
+        let name = match spec {
+            Value::Object(by_form) => {
+                let form = self.s["units"][k]["form"].as_str().unwrap_or("");
+                by_form.get(form).or_else(|| by_form.get("*"))?
+            }
+            other => other,
+        };
+        name.as_str().map(String::from)
     }
     fn dist(&self, a: usize, b: usize) -> f64 {
         dist(self.pos(a), self.pos(b))
@@ -1360,8 +1486,17 @@ impl Turn {
         let kept: Vec<Value> = mods
             .into_iter()
             .zip(keep.as_array().cloned().unwrap_or_default())
-            .filter(|(_, k)| k.as_bool().unwrap_or(true))
-            .map(|(m, _)| m)
+            .filter_map(|(m, kept)| {
+                if kept.as_bool().unwrap_or(true) {
+                    return Some(m);
+                }
+                // abilities.Turn.expire: sovereignty ends in exhaustion.
+                if m["stat"] == "sovereignty" {
+                    let f = self.s["units"][k]["fatigue"].as_i64().unwrap_or(0);
+                    self.s["units"][k]["fatigue"] = json!(f + 3);
+                }
+                None
+            })
             .collect();
         self.s["units"][k]["mods"] = Value::Array(kept);
         Ok(())
@@ -1419,7 +1554,31 @@ impl Turn {
             if let Some(d) = dreams.as_object_mut() {
                 d.entry(key).or_insert_with(|| json!({}));
             }
+            self.partner[x] = Some(y);
         }
+    }
+    /// The unit's current dream (roster's `u["dream"]`), or {} unbound.
+    fn dream(&self, k: usize) -> Value {
+        self.partner[k]
+            .map(|y| self.s["units"][k]["dreams"][self.ids[y].as_str()].clone())
+            .unwrap_or_else(|| json!({}))
+    }
+    fn set_dream(&mut self, k: usize, key: &str, v: Value) {
+        if let Some(y) = self.partner[k] {
+            let id = self.ids[y].clone();
+            self.s["units"][k]["dreams"][id.as_str()][key] = v;
+        }
+    }
+    /// roster.Turn.dream_rounds (no shared bodies in the kernel).
+    fn dream_rounds(&self, i: usize, j: usize) -> i64 {
+        self.s["units"][i]["dreams"][self.ids[j].as_str()]["used"].as_i64().unwrap_or(0)
+    }
+    /// roster.Turn.learned_against: any creature's engaged, learned dream of j.
+    fn learned_against(&self, j: usize) -> bool {
+        (0..self.n).any(|k| {
+            let d = &self.s["units"][k]["dreams"][self.ids[j].as_str()];
+            d["engaged"] == json!(true) && d["learned"] == json!(true)
+        })
     }
 
     // ------------------------------------------------------------ kernel
@@ -1596,6 +1755,18 @@ impl Turn {
             self.s["index"] = json!(index + 1);
             return self.close_turn(i, json!({"actor": i, "absent": true}), false);
         }
+        // roster.Turn.run: drop the dream aliases; an engaged dream ends.
+        self.partner = vec![None; self.n];
+        if let Some(dreams) = self.s["units"][i].get_mut("dreams").and_then(Value::as_object_mut) {
+            for d in dreams.values_mut() {
+                if d["engaged"] == json!(true) {
+                    let active = d["learned"] != json!(true) && d["used"].as_i64().unwrap_or(0) < 3;
+                    d["active"] = json!(active);
+                    d["engaged"] = json!(false);
+                    d["precision"] = json!(false);
+                }
+            }
+        }
         // An adaptive actor reads the pressure of the previous round.
         if self.adaptive[i] {
             let turns = self.s["units"][i]["turns"].as_i64().unwrap_or(0);
@@ -1683,6 +1854,7 @@ impl Turn {
         self.target = None;
         if !skipped && !self.done() {
             let spent_main = self.prepare_action(&plan)?;
+            let spent_main = self.transition(&plan, spent_main)?;
             self.fire(i, "start", None)?;
             for w in ["swift", "main"] {
                 if spent_main && w == "main" {
@@ -1698,6 +1870,15 @@ impl Turn {
                     Some(declared)
                 };
                 self.fire(i, w, chosen)?;
+            }
+            // A recovery maneuver readies every expended maneuver once the
+            // turn's main action has been used.
+            if self.pending_recovery && !self.disabled(i) && !self.done() {
+                let acted = self.events.iter().any(|e| e.get("time") == Some(&json!("main")) && e.get("actor") == Some(&json!(i)));
+                if !acted {
+                    return reject("recovery requires a main action");
+                }
+                self.s["units"][i]["spent"] = json!([]);
             }
             self.fire(i, "end", None)?;
         }
@@ -2183,6 +2364,133 @@ impl Turn {
         Ok(spent)
     }
 
+    /// abilities.Turn.run's own-turn form transition: the declared form, or
+    /// the form's automatic switch once hit points fall to its threshold;
+    /// its equipment steps (roster.pay_transition_actions), then the change.
+    /// Returns whether the main action is spent.
+    fn transition(&mut self, plan: &Map<String, Value>, mut spent_main: bool) -> R<bool> {
+        let i = self.i;
+        let form = self.form(i).clone();
+        let forms = self.s["sheets"][i]["card"]["forms"].clone();
+        let crippled = self.nat(i, "crippled").clone();
+        let lame = |name: &Value| {
+            forms[name.as_str().unwrap_or("")].get("limb").is_some_and(|l| crippled.as_array().is_some_and(|c| c.contains(l)))
+        };
+        let declared = plan.contains_key("form");
+        let mut desired = plan.get("form").cloned().or_else(|| form.get("auto").cloned()).unwrap_or(Value::Null);
+        if !declared {
+            let threshold = form.get("switch_hp").and_then(Value::as_i64).unwrap_or(self.ni(i, "max_hp"));
+            if self.ni(i, "hp") > threshold || (!desired.is_null() && lame(&desired)) {
+                desired = Value::Null;
+            }
+        }
+        let truthy = match &desired {
+            Value::Null | Value::Bool(false) => false,
+            Value::String(s) => !s.is_empty(),
+            _ => return unsupported("form declaration other than a name"),
+        };
+        if !truthy || desired == self.s["units"][i]["form"] {
+            return Ok(spent_main);
+        }
+        if !form.get("choices").and_then(Value::as_array).is_some_and(|c| c.contains(&desired)) {
+            return reject("illegal transition");
+        }
+        if lame(&desired) {
+            return reject("form unavailable");
+        }
+        let grip = form.get("grips").and_then(Value::as_array).is_some_and(|g| g.contains(&desired));
+        let unit = &self.s["units"][i];
+        if grip && (unit.get("holding").is_some() || unit.get("held_by").is_some()) {
+            return reject("hands unavailable for grip change");
+        }
+        let drop_item = match plan.get("drop_item") {
+            None => false,
+            Some(Value::Bool(b)) => *b,
+            Some(_) => return reject("drop_item must be boolean"),
+        };
+        if drop_item && grip {
+            return reject("cannot drop during a grip change");
+        }
+        // abilities.Turn.transition_actions.
+        let target = forms[desired.as_str().unwrap_or("")].clone();
+        let mut steps: Vec<Value> = Vec::new();
+        if !grip {
+            let (current_item, target_item) = (form.get("item").cloned(), target.get("item").cloned());
+            if current_item != target_item {
+                if drop_item {
+                    if current_item.is_none() {
+                        return reject("drop requires a held item");
+                    }
+                    // A dropped item is state the kernel does not carry.
+                    return unsupported("dropping an item");
+                } else if let Some(action) = form.get("stow_action") {
+                    steps.push(json!({
+                        "operation": "stow", "item": current_item, "action": action,
+                        "item_source": form.get("item_source"), "action_source": form.get("stow_source"),
+                    }));
+                }
+                if let Some(action) = target.get("draw_action") {
+                    let quick = if action == "move" { self.feat_receipt(i, "Quick Draw")? } else { None };
+                    if let Some(quick) = quick {
+                        self.event(json!({
+                            "actor": i, "quick_draw": target_item, "source": quick,
+                            "item_source": target.get("item_source"), "action_source": target.get("draw_source"),
+                        }));
+                    } else {
+                        steps.push(json!({
+                            "operation": "draw", "item": target_item, "action": action,
+                            "item_source": target.get("item_source"), "action_source": target.get("draw_source"),
+                        }));
+                    }
+                }
+            }
+            if form.get("switch_main") == Some(&json!(true)) {
+                steps.push(json!({"operation": "transition", "item": target.get("item"), "action": "main"}));
+            }
+        }
+        // roster.Turn.pay_transition_actions.
+        let mut interrupted = false;
+        for step in &steps {
+            if step["operation"] == "stow" {
+                let at = self.pos(i);
+                self.provoke_threats(i, at, &mut Vec::new(), "sheathe a weapon", None, false)?;
+                if !self.present(i) || self.disabled(i) || self.done() {
+                    self.event(json!({"actor": i, "cancelled": "sheathe a weapon"}));
+                    interrupted = true;
+                    spent_main = true;
+                    break;
+                }
+            }
+            let staggered = self.condition(i).as_deref() == Some("staggered");
+            let paid = self.op(
+                "pay_action",
+                json!({"action": step["action"], "staggered": staggered, "moved": self.moved, "spent_main": spent_main}),
+            )?;
+            self.moved = paid[0].as_bool().unwrap_or(self.moved);
+            spent_main = paid[1].as_bool().unwrap_or(spent_main);
+        }
+        if interrupted {
+            return Ok(spent_main);
+        }
+        if !steps.is_empty() {
+            self.event(json!({"actor": i, "equipment_transition": desired, "actions": steps}));
+        }
+        if spent_main {
+            let main = plan.get("main").cloned().unwrap_or(json!("auto"));
+            if !(main == "pass" || main == "auto") {
+                return reject("transition spends main");
+            }
+        }
+        // roster.Turn.change: flight lost in the air needs a landing the
+        // kernel does not resolve.
+        let flying = self.travel(i, true) > 0.0;
+        self.change(i, &desired, "own turn");
+        if flying && self.travel(i, true) == 0.0 && self.pos(i)[2] > 0.0 {
+            return unsupported("landing after a form change");
+        }
+        Ok(spent_main)
+    }
+
     /// roster.Turn.movement_interrupted.
     fn movement_interrupted(&mut self, mover: usize, at: P) -> bool {
         !self.present(mover) || self.disabled(mover) || self.done() || self.pos(mover) != at
@@ -2220,8 +2528,7 @@ impl Turn {
             }
             // roster.Turn.opportunity_rule: a single named melee rule (a rule
             // by form is refused when the state is read).
-            let Some(rule) = self.s["actors"][attacker].get("opportunity").and_then(Value::as_str).map(String::from)
-            else {
+            let Some(rule) = self.opportunity_rule(attacker) else {
                 continue;
             };
             if !self.sees(attacker, mover) {
@@ -2233,6 +2540,15 @@ impl Turn {
             }
             let left = self.s["units"][attacker]["opportunity_left"].as_i64().unwrap_or(0);
             if left == 0 || self.disabled(attacker) {
+                continue;
+            }
+            let spec = self.rule(attacker, &rule).clone();
+            if spec.get("forms").and_then(Value::as_array).is_some_and(|f| !f.contains(&self.s["units"][attacker]["form"])) {
+                continue;
+            }
+            if spec.get("provokes") == Some(&json!("attack (unarmed)"))
+                && self.feat_receipt(attacker, "Improved Unarmed Strike")?.is_none()
+            {
                 continue;
             }
             let attack = self.rule(attacker, &rule)["effects"][0].clone();
@@ -2481,6 +2797,16 @@ impl Turn {
             Some(j) if self.present(k) && self.present(j) => j,
             _ => return no("no perceived target"),
         };
+        // roster.eligible: a spoken command needs a living listener sharing
+        // a language (no supported state has silent zones).
+        if self.rule(k, name).get("spoken_command").is_some_and(|v| !matches!(v, Value::Null | Value::Bool(false))) {
+            let speaks = |a: &Value| a["languages"].as_array().cloned().unwrap_or_default();
+            let mine = speaks(&self.s["actors"][k]);
+            let theirs = speaks(&self.s["actors"][j]);
+            if self.s["actors"][j].get("living") != Some(&json!(true)) || !mine.iter().any(|l| theirs.contains(l)) {
+                return no("requires living listener and shared audible language");
+            }
+        }
         // requires_ground: no supported state has ground tags (zones).
         if self.s["actors"][k].get("requires_ground").and_then(|g| g.get(name)).is_some() {
             return no("terrain");
@@ -2492,6 +2818,9 @@ impl Turn {
         let window = rule["time"].as_str().unwrap_or("").to_string();
         if self.moved && k == self.i && window == "main" && !self.standard(k).contains(&json!(name)) {
             return no("movement restriction");
+        }
+        if self.dream_rounds(k, j) >= 3 && rule["effects"].as_array().is_some_and(|l| l.iter().any(|e| e["op"] == "dream_call")) {
+            return no("dream limit");
         }
         if k == self.i
             && window == "main"
@@ -2631,8 +2960,16 @@ impl Turn {
         {
             return no("status");
         }
-        if rule.get("opening").is_some() {
-            return unsupported(format!("opening on {name}"));
+        if let Some(o) = rule.get("opening") {
+            let status = o["status"].clone();
+            let after = o["after_rounds"].as_i64().unwrap_or(0);
+            let observed = unit.get("observed").and_then(Value::as_array).is_some_and(|l| l.contains(&json!(name)));
+            let contested = self.s["sheets"][j]["card"].get("contests").and_then(|c| c.get(status.as_str().unwrap_or(""))).is_some();
+            let protected = self.form(j).get("protected").and_then(Value::as_array).is_some_and(|p| p.contains(&status));
+            let has = self.s["units"][j]["statuses"].as_array().is_some_and(|l| l.contains(&status));
+            if self.round - 1 < after || observed || !contested || protected || has || self.disabled(j) {
+                return no("opening unavailable");
+            }
         }
         if effects.iter().any(|e| e.get("requires_limb").and_then(Value::as_str).is_some_and(|l| lame(l))) {
             return no("impaired limb");
@@ -2659,10 +2996,8 @@ impl Turn {
             }
         }
         if let Some(effect) = rule.get("requires_effect").filter(|g| !g.is_null()) {
-            if effect == &json!("dream") {
-                return unsupported("dream requirement");
-            }
-            if !active(effect) {
+            let dreaming = effect == &json!("dream") && self.dream(k)["active"] == json!(true);
+            if !dreaming && !active(effect) {
                 return no("required effect absent");
             }
         }
@@ -2680,7 +3015,16 @@ impl Turn {
             return no("manual only");
         }
         if has_op("dream_call") {
-            return unsupported("dream call");
+            let d = self.dream(k);
+            if d["active"] == json!(true) || d["used"].as_i64().unwrap_or(0) >= 3 {
+                return no("dream limit");
+            }
+        }
+        if matches!(window.as_str(), "before" | "miss" | "hurt")
+            && self.dream(j)["engaged"] == json!(true)
+            && !flag("free")
+        {
+            return no("engaged");
         }
         let blocker = self.op(
             "action_window",
@@ -2906,6 +3250,54 @@ impl Turn {
             return Ok(false);
         }
         let rule = self.rule(k, &name).clone();
+        // abilities.Turn.fire: an observed opening is noticed, read against
+        // the target's attention, then contested; it takes the first slot.
+        if let Some(o) = rule.get("opening") {
+            let j = self.other(k).expect("eligible opening has a target");
+            let status = o["status"].as_str().unwrap_or("").to_string();
+            let target = self.s["sheets"][j]["card"]["contests"][status.as_str()].clone();
+            let at = |key: &str| o[key].as_i64().unwrap_or(0);
+            let unit = self.s["units"][k].as_object_mut().expect("validated unit");
+            let observed = unit.entry("observed").or_insert_with(|| json!([]));
+            observed.as_array_mut().expect("validated observed").push(json!(name));
+            let notice = self.die(20)? + at("notice");
+            let mut seen = notice >= at("dc");
+            self.event(json!({"actor": k, "opening": status, "notice": notice, "recognized": seen}));
+            let n = self.events.len() - 1;
+            if seen {
+                let read = self.die(20)? + at("notice");
+                let attention = self.die(20)? + target["attention"].as_i64().unwrap_or(0);
+                self.events[n]["read"] = json!(read);
+                self.events[n]["attention"] = json!(attention);
+                seen = read > attention;
+            }
+            self.events[n]["slot_spent"] = json!(seen);
+            if !seen {
+                return self.fire(k, window, None);
+            }
+            let score = self.die(20)? + at("contest") + self.mod_sum(k, "accuracy");
+            let mut defense = self.die(20)? + target["defense"].as_i64().unwrap_or(0);
+            self.events[n]["score"] = json!(score);
+            self.events[n]["defense"] = json!(defense);
+            if let Some(pool) = target.get("reroll_pool").and_then(Value::as_str) {
+                if score > defense && self.left(j, pool) > 0 {
+                    let left = self.left(j, pool);
+                    self.s["units"][j]["left"][pool] = json!(left - 1);
+                    defense = self.die(20)? + target["defense"].as_i64().unwrap_or(0);
+                    self.events[n]["replacement"] = json!(defense);
+                    self.events[n]["pool"] = json!(pool);
+                }
+            }
+            self.events[n]["changed"] = json!(score > defense);
+            if score > defense {
+                // roster.Turn.lost: a disarm the form loses to drops the item.
+                if status == "disarmed" && self.form(j).get("lost").and_then(|l| l.get("disarmed")).is_some() {
+                    return unsupported("dropped item");
+                }
+                self.s["units"][j]["statuses"].as_array_mut().expect("validated statuses").push(json!(status));
+                self.lost(j, &status);
+            }
+        }
         let free = rule.get("free") == Some(&json!(true));
         if self.s["actors"][k].get("fields").and_then(|f| f.get(&name)).is_some() {
             return unsupported(format!("field ability {name}"));
@@ -2959,7 +3351,17 @@ impl Turn {
             if forms.as_ref().is_some_and(|f| !f.contains(&self.s["units"][k]["form"])) {
                 break;
             }
-            self.effect(k, &e)?;
+            if rule.get("opening").is_some() {
+                let mut e = e.clone();
+                e["_spent_slot"] = json!(true);
+                self.effect(k, &e)?;
+            } else {
+                self.effect(k, &e)?;
+            }
+        }
+        if let Some(n) = rule.get("fatigue").and_then(Value::as_i64).filter(|n| *n != 0) {
+            let f = self.s["units"][k]["fatigue"].as_i64().unwrap_or(0);
+            self.s["units"][k]["fatigue"] = json!(f + n);
         }
         self.depth -= 1;
         Ok(true)
@@ -3001,6 +3403,16 @@ impl Turn {
                 self.event(json!({"actor": j, "immune": tag}));
                 return Ok(());
             }
+        }
+        if op == "dream_call" {
+            if e.get("target") != Some(&json!("other")) || j == i {
+                return unsupported("dream without an opponent");
+            }
+            let used = self.dream(i)["used"].as_i64().unwrap_or(0);
+            let id = self.ids[j].clone();
+            self.s["units"][i]["dreams"][id.as_str()] = json!({"active": true, "engaged": false, "used": used, "round": -1});
+            self.partner[i] = Some(j);
+            return Ok(());
         }
         if !matches!(
             op.as_str(),
@@ -3131,6 +3543,21 @@ impl Turn {
     /// resistance once, then each packet (no immunities or resistances in
     /// the slice's cards).
     fn energy(&mut self, i: usize, e: &Value) -> R<()> {
+        let Some(shape) = e.as_object() else {
+            return unsupported("energy record");
+        };
+        if let Some(k) = shape.keys().find(|k| !ENERGY_KEYS.contains(&k.as_str())) {
+            return unsupported(format!("energy key {k}"));
+        }
+        if !shape.get("max_range").map_or(true, Value::is_number) {
+            return unsupported("spell range");
+        }
+        if shape.get("target").is_some_and(|t| t != "other") {
+            return unsupported("energy target");
+        }
+        if !Self::energy_shape(shape) {
+            return unsupported("energy shape");
+        }
         let Some(j) = self.other(i) else {
             return unsupported("energy without a target");
         };
@@ -3349,13 +3776,16 @@ impl Turn {
         Ok(())
     }
 
-    /// abilities.Turn.profile (with roster.Turn.profile's invisibility and
-    /// dream checks, which no supported state reaches), one swing per
-    /// offset, each through fused_round.resolve_strike and its hooks.
+    /// abilities.Turn.profile (with roster.Turn.profile's dream check; no
+    /// supported state is invisible), one swing per offset, each through
+    /// fused_round.resolve_strike and its hooks.
     fn profile(&mut self, i: usize, e: &Value, opportunity: bool) -> R<()> {
         let Some(j) = self.other(i) else {
             return unsupported("profile without a target");
         };
+        if self.dream(i)["engaged"] != json!(true) && self.dream_rounds(i, j) >= 3 {
+            self.set_dream(i, "active", json!(false));
+        }
         if e.get("requires_limb").is_some_and(|l| !l.is_null() && self.crippled(i, l)) {
             return Ok(());
         }
@@ -3438,6 +3868,21 @@ impl Turn {
                 declared = Some(self.events.len() - 1);
             }
         }
+        // Dream Knowledge: the first swing of the round tests the target's
+        // Will (DC 22); a success teaches the dreamer its defences.
+        let turns = self.s["units"][i]["turns"].clone();
+        let dream = self.dream(i);
+        if dream["active"] == json!(true) && i == self.i && dream["round"] != turns {
+            let adapted = self.save(j, "will", 22, &[])?;
+            let loss = self.s["sheets"][j]["card"].get("dex_denial_loss").and_then(Value::as_i64).unwrap_or(0);
+            let used = dream["used"].as_i64().unwrap_or(0) + 1;
+            let precision = adapted && loss > 0;
+            for (key, v) in [("engaged", json!(true)), ("learned", json!(adapted)), ("used", json!(used)),
+                             ("round", turns.clone()), ("precision", json!(precision))] {
+                self.set_dream(i, key, v);
+            }
+            self.event(json!({"actor": i, "dream_round": used, "adapted": adapted, "precision": precision}));
+        }
         let card = self.s["sheets"][j]["card"].clone();
         let unit = self.s["units"][j].clone();
         let mods: Vec<Value> = unit["mods"].as_array().cloned().unwrap_or_default();
@@ -3447,7 +3892,11 @@ impl Turn {
             self.ni(j, "ac")
         };
         let stunned = mods.iter().any(|m| m["group"] == json!("stun.skip"));
-        let mut denied = if stunned { card.get("dex_denial_loss").and_then(Value::as_i64).unwrap_or(0) } else { 0 };
+        let mut denied = if stunned || self.learned_against(j) {
+            card.get("dex_denial_loss").and_then(Value::as_i64).unwrap_or(0)
+        } else {
+            0
+        };
         if stunned {
             denied = denied.max(card.get("stunned_dex_loss").and_then(Value::as_i64).unwrap_or(0));
         }
@@ -3681,7 +4130,9 @@ impl Turn {
                             out[2].as_i64().unwrap_or(0)
                         }
                     };
-                    let rating = value + self.mod_sum(j, "defense") + 2 * (self.mod_sum(j, "sovereignty") != 0) as i64;
+                    let engaged = self.dream(i)["engaged"] == json!(true);
+                    let rating = value - 4 * engaged as i64 + self.mod_sum(j, "defense")
+                        + 2 * (self.mod_sum(j, "sovereignty") != 0) as i64;
                     let t = self.op(
                         "target",
                         json!({"rating": rating, "penalty": deceptive_bonus, "threats": self.ni(j, "multi_threat_count")}),
@@ -3797,8 +4248,10 @@ impl Turn {
             }
             let base_nonlethal = if nonlethal_base { packet } else { 0 };
             // The riders hook.
+            let dreaming = self.dream(i);
             let has_riders = !substituted
-                && (punishing || truthy(e.get("riders")) || truthy(e.get("precision")) || favored);
+                && (punishing || truthy(e.get("riders")) || truthy(e.get("precision")) || favored
+                    || dreaming["precision"] == json!(true));
             if has_riders {
                 let mut parts: Vec<Value> = e.get("riders").and_then(Value::as_array).cloned().unwrap_or_default();
                 if punishing {
@@ -3806,6 +4259,12 @@ impl Turn {
                 }
                 if precision != 0 {
                     parts.push(json!({"kind": "precision", "value": precision}));
+                }
+                if dreaming["engaged"] == json!(true) && dreaming["precision"] == json!(true) && i == self.i
+                    && e.get("ranged") != Some(&json!(true)) && !crit_immune
+                {
+                    parts.push(json!({"kind": "precision", "value": "4d6"}));
+                    self.set_dream(i, "precision", json!(false));
                 }
                 if favored && e.get("primary") == Some(&json!(true)) {
                     parts.push(json!({"kind": "negative", "value": "4d6"}));
@@ -4201,7 +4660,7 @@ impl Turn {
     fn feat_receipt(&self, k: usize, name: &str) -> R<Option<String>> {
         let rows = self.s["sheets"][k].get("feat_checks").and_then(Value::as_array).cloned().unwrap_or_default();
         for row in rows {
-            if row["name"].as_str().is_some_and(|n| n.to_lowercase() == name) && row["status"] == json!("pass") {
+            if row["name"].as_str().is_some_and(|n| n.to_lowercase() == name.to_lowercase()) && row["status"] == json!("pass") {
                 return match row.get("sha256") {
                     Some(Value::String(s)) => Ok((!s.is_empty()).then(|| s.clone())),
                     _ => unsupported("Mobility receipt"),

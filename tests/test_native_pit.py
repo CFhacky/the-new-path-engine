@@ -18,8 +18,9 @@ import combat_log as cl, kernel_bridge as bridge  # noqa: E402
 from test_native_combat import NATIVE, kernel  # noqa: E402
 
 TRACE = ROOT / "migration" / "combat_log" / "pit-5001.trace.json"
-# (attempts matched before the first unsupported step, its reason)
-PIN = (0, "card key attributes")
+# (attempts matched before the first unsupported step, its reason), or None
+# once the whole pit replays on the kernel.
+PIN = None
 
 
 def prefix(trace, state):
@@ -47,6 +48,8 @@ class KernelPit(unittest.TestCase):
         trace = json.loads(TRACE.read_text(encoding="utf-8"))
         with bridge.native(self.exe, "replay"):
             matched, reason, result = prefix(trace, cl.pit_state(trace["setup"]))
+        if PIN is None:
+            self.assertIsNone(reason, f"attempt {matched}")
         if reason is None:
             self.assertFalse(result["diverged"], result)
             self.assertEqual(matched, len(trace["attempts"]))
