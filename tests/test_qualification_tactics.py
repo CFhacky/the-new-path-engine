@@ -1040,6 +1040,44 @@ class Integration(unittest.TestCase):
         event = next(e for e in log["events"] if "opportunity_attack" in e)
         self.assertEqual(event["provoked_by_action"], "attack (ranged)")
 
+    def test_withdrawal_protects_only_the_starting_square(self):
+        reports = pit.prepare("measured", "default")
+        state = r.start(reports, pit.actors(reports, 5), 53, True)
+        state["order"] = [0, 1]
+        _, log = r.step(state, dict(move=[20, 0, 0], withdraw=True))
+        self.assertFalse(any("opportunity_attack" in e for e in log["events"]))
+        move = next(e for e in log["events"] if e.get("withdrawal"))
+        self.assertTrue(move["spent_main"])
+
+        state = r.start(reports, pit.actors(reports, 5), 53, True)
+        state["order"] = [0, 1]
+        _, log = r.step(state, dict(path=[[10, 0, 0], [20, 0, 0]], withdraw=True))
+        self.assertTrue(any("opportunity_attack" in e for e in log["events"]))
+
+    def test_tumble_check_controls_movement_opportunity(self):
+        reports = pit.prepare("measured", "default")
+        actors = pit.actors(reports, 5)
+        actors[0]["tumble"] = 100
+        state = r.start(reports, actors, 54, True)
+        state["order"] = [0, 1]
+        _, log = r.step(state, dict(move=[20, 0, 0], tumble=True))
+        check = next(e for e in log["events"] if "tumble" in e)
+        self.assertTrue(check["success"])
+        self.assertEqual(check["source"], "PH p.85")
+        self.assertFalse(any("opportunity_attack" in e for e in log["events"]))
+
+        actors[0]["tumble"] = -100
+        state = r.start(reports, actors, 54, True)
+        state["order"] = [0, 1]
+        _, log = r.step(state, dict(move=[20, 0, 0], tumble=True))
+        self.assertTrue(any("opportunity_attack" in e for e in log["events"]))
+
+        actors[0]["tumble"] = 100
+        state = r.start(reports, actors, 54, True)
+        state["order"] = [0, 1]
+        with self.assertRaisesRegex(ValueError, "movement exceeds speed"):
+            r.step(state, dict(move=[40, 0, 0], tumble=True))
+
     def test_designation_and_stun_are_distinct_from_native_dodge(self):
         def ac(designated, stunned):
             t = self.turn()

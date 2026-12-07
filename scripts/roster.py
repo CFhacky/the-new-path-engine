@@ -87,7 +87,7 @@ def start(reports, actors, seed=0, scoped=False, zones=None):
         require(
             not set(x)
             - set(
-                "flat_footed dodge_target living languages id team sheet position speed fly reach arrival exit shared_hp shared_pools ranges standard opportunity perceived sight true_sight darkvision invisible mobility shadow_step requires_ground spells regeneration regen_start fields sustain known".split()
+                "flat_footed dodge_target living languages id team sheet position speed fly reach arrival exit shared_hp shared_pools ranges standard opportunity perceived sight true_sight darkvision invisible mobility shadow_step tumble requires_ground spells regeneration regen_start fields sustain known".split()
             ),
             "unknown actor option",
         )
@@ -142,6 +142,8 @@ def start(reports, actors, seed=0, scoped=False, zones=None):
         for k in ("sight", "true_sight", "darkvision", "shadow_step", "regeneration"):
             if k in x:
                 a.integer(x[k], 0)
+        if "tumble" in x:
+            a.integer(x["tumble"])
         for k in ("requires_ground", "spells", "fields", "sustain"):
             require(set(x.get(k, {})) <= set(reports[i]["rules"]), "unknown scene ability")
         concentration_actions = {
@@ -643,6 +645,18 @@ class Turn(a.Turn):
             self.events.append(dict(actor=i, shadow=dest, origin=origin))
         if "move" in plan or "path" in plan:
             require(not ("path" in plan and "move" in plan), "choose one route")
+            withdraw = plan.get("withdraw", False)
+            tumble = plan.get("tumble", False)
+            require(type(withdraw) is bool and type(tumble) is bool, "movement mode flag")
+            require(not (withdraw and tumble), "choose withdrawal or Tumble")
+            if withdraw or tumble:
+                require(not stride and "form" not in plan, "full-round movement conflict")
+                require(
+                    not any("Leg" in limb for limb in self.d[i].crippled),
+                    "impaired movement mode",
+                )
+            if tumble:
+                require("tumble" in x, "missing Tumble skill")
             route = plan.get("path", [plan.get("move")])
             require(isinstance(route, list) and route, "empty route")
             origin = x["position"]
@@ -652,7 +666,30 @@ class Turn(a.Turn):
                 terrain.cost(self.zones, a, b)
                 for a, b in zip([origin, *route[:-1]], route)
             )
-            for dest in route:
+            tumble_success = False
+            if tumble:
+                threats = sum(
+                    self.present(j)
+                    and self.sees(j, i)
+                    and self.opportunity_rule(j)
+                    and math.dist(self.people[j]["position"], origin)
+                    <= self.people[j].get("reach", 5)
+                    for j in self.enemies(i)
+                )
+                dc = 15 + 2 * max(0, threats - 1)
+                total = self.die(20) + x["tumble"]
+                tumble_success = total >= dc
+                self.events.append(
+                    dict(
+                        actor=i,
+                        tumble=total,
+                        dc=dc,
+                        success=tumble_success,
+                        source=a.skill_check.TUMBLE_DCS["source"],
+                    )
+                )
+            limit = 2 if withdraw else 0.5 if tumble else 1 + bool(stride)
+            for segment, dest in enumerate(route):
                 point(dest)
                 prev = x["position"]
                 mode = "fly" if dest[2] or prev[2] else "speed"
@@ -663,8 +700,9 @@ class Turn(a.Turn):
                 require(speed or not feet, "unavailable movement")
                 budget += feet / (speed or 1)
                 distance += feet
-                require(budget <= 1 + bool(stride) + 1e-10, "movement exceeds speed")
-                if route_distance > 5:
+                require(budget <= limit + 1e-10, "movement exceeds speed")
+                protected = tumble_success or (withdraw and segment == 0)
+                if route_distance > 5 and not protected:
                     self.provoke_movement(i, prev, provoked)
                     if not self.present(i):
                         return True
@@ -673,18 +711,32 @@ class Turn(a.Turn):
                     self.target = i
                     if not self.before_action(i, "move", "@move"):
                         return True
-            require(budget <= 1 + bool(stride) + 1e-10, "movement exceeds speed")
-            spent = distance > 5 and (not stride or budget > 1 + 1e-10)
+            require(budget <= limit + 1e-10, "movement exceeds speed")
+            spent = bool(distance and (withdraw or tumble)) or (
+                distance > 5 and (not stride or budget > 1 + 1e-10)
+            )
             self.moved = spent
             if spent:
                 standard = x.get("standard", [])
-                require(
-                    plan.get("main", "pass") in ("pass", "auto", *standard),
-                    "action requires stationary turn",
-                )
-                spent = not standard
+                if withdraw or tumble:
+                    require(plan.get("main", "pass") in ("pass", "auto"), "full-round movement")
+                    spent = True
+                else:
+                    require(
+                        plan.get("main", "pass") in ("pass", "auto", *standard),
+                        "action requires stationary turn",
+                    )
+                    spent = not standard
             self.events.append(
-                dict(actor=i, origin=origin, move=dest, feet=distance, spent_main=spent)
+                dict(
+                    actor=i,
+                    origin=origin,
+                    move=dest,
+                    feet=distance,
+                    spent_main=spent,
+                    withdrawal=withdraw,
+                    tumbled=tumble,
+                )
             )
         if "retrieve" in plan:
             name = plan["retrieve"]
@@ -1029,6 +1081,8 @@ class Turn(a.Turn):
                 "flanking",
                 "power_attack",
                 "expertise",
+                "withdraw",
+                "tumble",
             },
             "unknown declaration",
         )

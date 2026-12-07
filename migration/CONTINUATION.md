@@ -2,11 +2,17 @@
 
 Follow [phase status](STATUS.md) and [original acceptance criteria](ROADMAP.md) first. Earlier next-step notes below are historical. Update phase status on every pass.
 
+## Phase 4 withdrawal and Tumble
+
+The movement declaration now accepts explicit withdrawal or Tumble. Withdrawal is a full-round action with up to double speed: only the starting square is protected, so a later threatened square still produces an opportunity. Tumble is a full-round half-speed move using the existing PH p.85 DC 15 table and +2 per additional enemy. A pass suppresses movement opportunities; a failure preserves them. Impaired legs reject both modes.
+
+Controlled tests cover starting-square withdrawal, a later threatened square, Tumble success and failure, the PH receipt and the half-speed limit. No Tumble score is bound to Arik or Rilvyr because neither selected sheet supplies one. Phase 4 remains active. Next verify character action categories and remaining grants/items before expanding occupied-square Tumble or optional tactics.
+
 ## Phase 4 declared ranged and spell-like actions
 
 Compiled abilities can now carry an exact `provokes` declaration validated against the existing Player’s Handbook action table. Rilvyr’s Drow darkness, Dancing Lights and Faerie Fire transcriptions declare spell-like activation and equivalent spell levels. The encounter must supply his sourced Concentration +31. A damaging opportunity makes one DC 10 + damage + spell-level check per hit; failure spends the daily use and cancels the effect. Controlled tests cover failure, success, missing concentration data and a constructed ordinary ranged declaration.
 
-The measured 250-bout fixture remains 125–125 because the cautious automatic policy does not choose the three manual drow abilities. Arik’s Lightning Arsenal was used only as a constructed ranged regression: its actual extraordinary, supernatural or spell-like category is not verified and the fixture does not claim one. Phase 4 remains active. Next implement explicit withdrawal and Tumble movement, then verify remaining action categories before binding them.
+The measured 250-bout fixture remains 125–125 because the cautious automatic policy does not choose the three manual drow abilities. Arik’s Lightning Arsenal was used only as a constructed ranged regression: its actual extraordinary, supernatural or spell-like category is not verified and the fixture does not claim one. Phase 4 remains active. Later sections record subsequent work.
 
 ## Phase 4 provoking actions
 
