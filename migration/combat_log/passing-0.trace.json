@@ -14,13 +14,13 @@
    0
   ]
  },
- "initial_sha256": "153a7a1e174e5bc1687eb6b8cc18df5d5f9815bb7d7c2b89c34123b36ace7456",
+ "initial_sha256": "a133d540e93d3e9b6d4f235f7da7920fdd315997970bec895c1b4847f9a7cfb6",
  "provenance": [
   {
    "inputs": [
     {
      "file": "evoker.json",
-     "sha256": "744126f84f6ccc282abe89b78e869ee7ca1be07bb4c9ee51530fe39367aa2a8e"
+     "sha256": "0c0e0d8c0bdb07b71597519f06ee5a15ed082c8ed30317c119f9bd6be1389fda"
     }
    ],
    "catalog_inputs": [],
@@ -30,7 +30,7 @@
    "inputs": [
     {
      "file": "hobgoblin-warrior.json",
-     "sha256": "1bfb0c38e3f884c179021dc2f701cb8e28aca67882cb6db6bff686f709a33dac"
+     "sha256": "12484bd27082d5d3fee901870f8138b793f1890a45d5be6d875646474bcee694"
     }
    ],
    "catalog_inputs": [],
@@ -472,6 +472,6 @@
    ]
   }
  ],
- "final_sha256": "8fd6099c885ed4af220cb295542d0a80b34cc2763c17dad384029c8974c42033",
+ "final_sha256": "9cc5f9d405dc8243768b229c25620a9ea25583a2b13fedc28ad3fe86cdb56637",
  "winner": null
 }

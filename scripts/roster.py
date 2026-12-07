@@ -7,10 +7,10 @@ from pathlib import Path
 
 if __package__:
     from . import event_trace
-    from . import abilities as a, characters as cli, kernel_bridge as clock, terrain
+    from . import abilities as a, characters as cli, kernel_bridge as clock, sensing, terrain
 else:
     import event_trace
-    import abilities as a, characters as cli, kernel_bridge as clock, terrain
+    import abilities as a, characters as cli, kernel_bridge as clock, sensing, terrain
 require = a.require
 
 
@@ -165,7 +165,7 @@ def start(reports, actors, seed=0, scoped=False, zones=None):
         require(
             not set(x)
             - set(
-                "flat_footed dodge_target living languages id team sheet position plane speed fly reach occupied_half disarm_profiles disarm_size counter_disarm arrival exit shared_hp shared_pools ranges standard opportunity perceived sight true_sight darkvision invisible mobility shadow_step tumble requires_ground spells regeneration regen_start fields sustain known lethal_bindings omitted_lethal_triggers summoned_by dodge_override".split()
+                "flat_footed dodge_target living languages id team sheet position plane speed fly reach occupied_half disarm_profiles disarm_size counter_disarm arrival exit shared_hp shared_pools ranges standard opportunity perceived sight true_sight darkvision invisible mobility shadow_step tumble requires_ground spells regeneration regen_start fields sustain known lethal_bindings omitted_lethal_triggers summoned_by dodge_override audible senses".split()
             ),
             "unknown actor option",
         )
@@ -229,6 +229,10 @@ def start(reports, actors, seed=0, scoped=False, zones=None):
         for k in ("sight", "true_sight", "darkvision", "shadow_step", "regeneration"):
             if k in x:
                 a.integer(x[k], 0)
+        if "audible" in x:
+            require(type(x["audible"]) is bool, "audible must be boolean")
+        if "senses" in x:
+            sensing.validate_senses(x["senses"])
         if "occupied_half" in x:
             point(x["occupied_half"])
             require(all(v > 0 for v in x["occupied_half"]), "invalid occupied half extents")
@@ -522,9 +526,165 @@ class Turn(a.Turn):
         return 20 if "shadowy" in terrain.tags(self.zones, self.people[j]["position"]) else 0
 
     def pinpointed(self, i, j):
-        """``i`` holds a fix on ``j``'s square, valid until ``j`` moves."""
+        """``i`` knows ``j``'s square: a fix valid until ``j`` moves, or a locating sense."""
+        if i != j and self.sense_locates(i, j):
+            return True
         fix = self.s.get("fixes", {}).get(self.ids[i], {}).get(self.ids[j])
         return fix is not None and fix == list(self.people[j]["position"])
+
+    # Special senses (SRD 3.5). A sense comes from the sheet (``senses``) or
+    # the scene actor; an unpublished sense must state its source and what it
+    # determines.
+    def senses(self, i):
+        out = dict(self.c[i].get("senses", {}))
+        out.update(self.people[i].get("senses", {}))
+        return out
+
+    def sensing_active(self):
+        return bool(self.s.get("hearing")) or any(self.senses(k) for k in range(len(self.ids)))
+
+    def within_sense(self, i, j, name):
+        spec = self.senses(i).get(name)
+        return bool(spec) and self.same_plane(i, j) and math.dist(
+            self.people[i]["position"], self.people[j]["position"]) <= spec["range"]
+
+    def line_of_effect(self, i, j):
+        return terrain.clear(self.zones, self.people[i]["position"], self.people[j]["position"],
+                             {"solid"})
+
+    def recent(self, j):
+        """``j``'s activity record from the last round, if any."""
+        record = self.s.get("activity", {}).get(self.ids[j])
+        if record and record["index"] > self.s["index"] - len(self.u):
+            return record
+        return None
+
+    def sense_locates(self, i, j):
+        if not self.present(j):
+            return False
+        for name, spec in self.senses(i).items():
+            if not self.within_sense(i, j, name):
+                continue
+            if name == "blindsense" and self.line_of_effect(i, j):
+                return True
+            if name == "tremorsense":
+                record = self.recent(j)
+                grounded = self.people[i]["position"][2] == 0 and self.people[j]["position"][2] == 0
+                if grounded and record and record.get("physical"):
+                    return True
+            if name == "scent" and math.dist(self.people[i]["position"],
+                                             self.people[j]["position"]) <= sensing.SCENT_PINPOINT:
+                return True
+            if name not in sensing.PUBLISHED and spec["determines"] in ("location", "sight") and (
+                not spec.get("line_of_effect") or self.line_of_effect(i, j)
+            ):
+                return True
+        return False
+
+    def sense_sees(self, i, j):
+        for name, spec in self.senses(i).items():
+            if not self.within_sense(i, j, name):
+                continue
+            if name == "blindsight" and self.line_of_effect(i, j):
+                return True
+            if name not in sensing.PUBLISHED and spec["determines"] == "sight" and (
+                not spec.get("line_of_effect") or self.line_of_effect(i, j)
+            ):
+                return True
+        return False
+
+    def sheet_skill(self, i, skill):
+        matches = [v for k, v in self.c[i].get("skills", {}).items()
+                   if k.strip().casefold() == skill.casefold()]
+        require(len(matches) <= 1, "ambiguous " + skill + " totals")
+        return a.integer(matches[0]) if matches else None
+
+    def listen(self, i):
+        """Free Listen check each round against unseen enemies (SRD Invisibility)."""
+        for j in self.enemies(i):
+            if self.sees(i, j) or self.sense_locates(i, j) or not self.same_plane(i, j):
+                continue
+            record = self.recent(j)
+            kind = sensing.activity_kind(record)
+            if kind is None:
+                continue  # no audible sound since the observer's last turn
+            event = dict(actor=i, listen=self.ids[j], source=sensing.SOURCE)
+            bonus = self.sheet_skill(i, "Listen")
+            ms_bonus = None if kind == "combat" else self.sheet_skill(j, "Move Silently")
+            if bonus is None or (kind != "combat" and ms_bonus is None):
+                missing = "Listen" if bonus is None else "Move Silently"
+                self.events.append(dict(event, result="unresolved", missing=missing))
+                continue
+            move_silently = None
+            if kind != "combat":
+                face = self.die(20)
+                move_silently = dict(face=face, bonus=ms_bonus, total=face + ms_bonus)
+            a_, b_ = self.people[i]["position"], self.people[j]["position"]
+            obstacles = [
+                tag for z in self.zones if terrain.interval(a_, b_, z)
+                for tag in z["tags"] if tag in sensing.OBSTACLES
+            ]
+            parts = sensing.listen_dc(kind, move_silently["total"] if move_silently else 0,
+                                      math.dist(a_, b_), obstacles)
+            face = self.die(20)
+            total = face + bonus
+            result = ("pinpointed" if total >= parts["dc"] + sensing.PINPOINT_MARGIN
+                      else "detected" if total >= parts["dc"] else "not heard")
+            self.events.append(dict(event, **parts, move_silently=move_silently,
+                                    obstacles=obstacles, roll=face, bonus=bonus,
+                                    listen_total=total, result=result))
+            if result == "not heard":
+                continue
+            self.aware(i, j)
+            self.s.setdefault("heard", {}).setdefault(self.ids[i], {})[self.ids[j]] = dict(
+                index=self.s["index"], bearing=sensing.bearing(a_, b_), sense="hearing")
+            if result == "pinpointed":
+                self.s.setdefault("fixes", {}).setdefault(self.ids[i], {})[self.ids[j]] = list(b_)
+
+    def aware(self, i, j):
+        known = self.people[i].setdefault("known", [])
+        if self.ids[j] not in known:
+            known.append(self.ids[j])
+
+    def notice(self, i, note_scent=False):
+        """Presence from scent and presence or direction senses, at the start of a turn."""
+        for j in self.enemies(i):
+            if self.sees(i, j):
+                continue
+            for name, spec in self.senses(i).items():
+                presence = name == "scent" or (
+                    name not in sensing.PUBLISHED and spec["determines"] in ("presence", "direction")
+                    and (not spec.get("line_of_effect") or self.line_of_effect(i, j))
+                )
+                if not presence or not self.within_sense(i, j, name):
+                    continue
+                if self.ids[j] not in self.people[i].get("known", []):
+                    self.events.append(dict(actor=i, sensed=self.ids[j], sense=name,
+                                            located=False, source=spec.get("source", sensing.SOURCE)))
+                self.aware(i, j)
+                direction = (name == "scent" and note_scent) or (
+                    name != "scent" and spec["determines"] == "direction")
+                if direction:
+                    a_, b_ = self.people[i]["position"], self.people[j]["position"]
+                    self.s.setdefault("heard", {}).setdefault(self.ids[i], {})[self.ids[j]] = dict(
+                        index=self.s["index"], bearing=sensing.bearing(a_, b_), sense=name)
+                    self.events.append(dict(actor=i, direction=self.ids[j], sense=name,
+                                            bearing=sensing.bearing(a_, b_)))
+
+    def record_activity(self, i, log):
+        x = self.people[i]
+        mine = [e for e in log.get("events", []) if e.get("actor") == i]
+        fired = [e["ability"] for e in mine if "ability" in e]
+        feet = sum(e.get("feet", 0) for e in mine if "move" in e)
+        self.s.setdefault("activity", {})[self.ids[i]] = dict(
+            index=self.s["index"],
+            feet=feet,
+            speed=self.travel(i).get("speed", x.get("speed", 0)),
+            combat=bool(fired),
+            speaking=any(self.rules[i].get(n, {}).get("verbal") for n in fired),
+            physical=bool(fired or feet),
+            silent=x.get("audible") is False,
+        )
 
     def perceives(self, i, j):
         return self.sees(i, j) or self.pinpointed(i, j)
@@ -559,7 +719,11 @@ class Turn(a.Turn):
         if not self.same_plane(i, j):
             return False
         hidden = bool(self.people[j].get("invisible") or self.mod(j, "invisible"))
-        return self.ids[j] in self.people[i].get("perceived", self.ids) and terrain.visible(
+        if self.ids[j] not in self.people[i].get("perceived", self.ids):
+            return False
+        if self.sense_sees(i, j):
+            return True
+        return terrain.visible(
             self.zones,
             self.people[i],
             dict(self.people[j], invisible=hidden and not self.outlined(j)),
@@ -725,6 +889,8 @@ class Turn(a.Turn):
             return self.reject("no perceived target")
         x = self.people[i]
         r = self.rules[i][name]
+        if r.get("needs_sight") and i != j and not self.sees(i, j):
+            return self.reject("requires sight of the target")
         if (
             self.ids[i] in self.s.get("preserve_concealment", [])
             and not self.window.get("manual")
@@ -1624,6 +1790,7 @@ class Turn(a.Turn):
                 "tumble_order",
                 "accelerated_tumble",
                 "drop_item",
+                "note_scent",
             },
             "unknown declaration",
         )
@@ -1700,7 +1867,18 @@ class Turn(a.Turn):
             amount = min(regen, self.d[i].max_hp - self.d[i].hp)
             self.d[i].hp += amount
             self.events.append(dict(actor=i, regeneration=amount))
+        note_scent = plan.pop("note_scent", False)
+        if note_scent:
+            require(note_scent is True and "scent" in self.senses(i), "no scent to note")
+            require(not set(plan) & {"move", "path", "toward", "stride", "shadow", "retrieve"},
+                    "noting a scent's direction is a move action")
+        if self.present(i) and self.sensing_active():
+            self.notice(i, note_scent)
+            if self.s.get("hearing"):
+                self.listen(i)
         log = super().run(plan)
+        if self.sensing_active():
+            self.record_activity(i, log)
         with a.f.using_dice(self.die):
             self.casting_concentration()
         if self.timeline:
@@ -1999,10 +2177,17 @@ def awareness(state, actor):
         for j in range(len(t.ids))
         if t.ids[j] not in visible and t.present(j) and t.pinpointed(i, j)
     }
+    # Heard or smelled "over there somewhere" since the observer's last turn.
+    direction = {
+        k: v["bearing"]
+        for k, v in state.get("heard", {}).get(actor, {}).items()
+        if v["index"] > state["index"] - len(state["units"]) and k not in visible and k not in fixed
+    }
     return dict(
         located=visible,
         pinpointed=fixed,
-        unlocated=sorted(set(observer.get("known", [])) - set(visible) - set(fixed)),
+        direction=direction,
+        unlocated=sorted(set(observer.get("known", [])) - set(visible) - set(fixed) - set(direction)),
     )
 
 

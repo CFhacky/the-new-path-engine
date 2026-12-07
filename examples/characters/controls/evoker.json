@@ -3,7 +3,7 @@
   "system": "35",
   "status": "caster control (constructed)",
   "scope": "Constructed 3rd-level wizard control, not a campaign character. Only the pinned SRD spells below and a quarterstaff are executable.",
-  "source": "Constructed from SRD 3.5 wizard progression: 3rd level, Int 16 (three 1st-level slots), Dex 14, Con 12",
+  "source": "Constructed from SRD 3.5 wizard progression: 3rd level, Int 16 (three 1st-level slots), Dex 14, Con 12; constructed skills: Listen +0 (Wis 10, untrained), Move Silently +2 (Dex 14, no armor)",
   "reviewed": true,
   "hp": 12,
   "ac": 12,
@@ -14,6 +14,7 @@
   "initiative": 2,
   "bab": 1,
   "saves": {"fort": 2, "ref": 3, "will": 3},
+  "skills": {"Listen": 0, "Move Silently": 2},
   "pools": {"slot1": {"max": 3, "reset": "day"}, "cantrip": {"max": 4, "reset": "day"}},
   "abilities": {
     "Magic Missile": {"transcription": "Magic Missile",

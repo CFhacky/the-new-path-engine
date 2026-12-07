@@ -6,7 +6,10 @@ No decision here changes a sheet. Check current ratifications before escalating 
 * Does substituted Insightful damage multiply on a critical? Report both interpretations with matched starting conditions.
 * Does Storm Form persist through disarm? Track form and held equipment independently until settled.
 * Which transitions consume Ready and when do equipment bonuses change? Test interruption before and after payment.
-* What precision does each sense permit? Separate awareness from exact targeting. The DMG 3.5 rules for being struck by an unseen attacker and for attacking a pinpointed creature now run ([independent sensing](CONTROL_FIXTURES.md#independent-sensing)). Special senses, Listen-based location and Retsu's perception of the Aspect in the historical scenario remain unresolved.
+* What precision does each sense permit? Separate awareness from exact targeting. The published SRD 3.5 hearing table and the blindsight, blindsense, tremorsense and scent rules now run ([independent sensing](CONTROL_FIXTURES.md#independent-sensing)). Still open:
+  * **Retsu, fresh run.** A source must state what her spiritual sense determines about the Aspect: presence, direction, location or sight. Hearing applies to the Aspect only when it makes sound.
+  * **Retsu, historical replay.** It keeps the recorded state: she knows another body exists and lacks its location.
+  * **Campaign-specific senses.** Any other such sense needs the same source.
 
 These questions do not block scheduler work. Label affected runs provisional.
 

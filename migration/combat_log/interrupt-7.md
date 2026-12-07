@@ -6,7 +6,7 @@ Verify by replaying the retained dice:
 python scripts/combat_log.py verify migration/combat_log/interrupt-7.trace.json
 ```
 
-Trace format `new-path-combat-trace/2`. Opening state `61e3578f4514`, 14 retained dice, final state `82d618eff401`. Each line opens to its breakdown; `#n` is the die's position on the tape.
+Trace format `new-path-combat-trace/2`. Opening state `ba6b67fa32ab`, 14 retained dice, final state `05fb62442243`. Each line opens to its breakdown; `#n` is the die's position on the tape.
 
 ### Round 1: Hob
 

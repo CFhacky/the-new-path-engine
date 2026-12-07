@@ -466,7 +466,7 @@ class Sensing(unittest.TestCase):
                               log["events"])
                 self.assertEqual(r.awareness(state, "Evoker"),
                                  dict(located={"Evoker": [0, 0, 0]}, pinpointed={},
-                                      unlocated=["Hob"]))
+                                      direction={}, unlocated=["Hob"]))
                 return
         self.fail("no seed produced a hit")
 
@@ -494,9 +494,10 @@ class StatBlockReceipts(unittest.TestCase):
             ("hobgoblin-warrior", HOB, "Hobgoblin, 1st-Level Warrior"),
             ("dire-rat", RAT, "Dire Rat"),
         ):
-            receipt = statblock_receipt.receipt(monster, "MM1")
-            self.assertIn(f"p.{receipt['page']}", report["card"]["source"], name)
-            self.assertIn(receipt["sha256"], report["card"]["source"], name)
+            for part in ("combat", "skills"):
+                receipt = statblock_receipt.receipt(monster, "MM1", part=part)
+                self.assertIn(f"p.{receipt['page']}", report["card"]["source"], name)
+                self.assertIn(receipt["sha256"], report["card"]["source"], name)
 
 
 if __name__ == "__main__":

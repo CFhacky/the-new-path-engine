@@ -2,8 +2,8 @@
   "name": "Hobgoblin Warrior",
   "system": "35",
   "status": "ordinary control",
-  "scope": "Independent ordinary-combatant control. Melee longsword only; javelin, darkvision and skills omitted.",
-  "source": "MM1 p.154 Hobgoblin, 1st-Level Warrior; Hit Dice to Saves span sha256 bc361f382af2439198c81059734335e737d56ddbfe6723d111cff99bea60fa9d",
+  "scope": "Independent ordinary-combatant control. Melee longsword, Listen and Move Silently only; javelin, darkvision, Hide and Spot omitted.",
+  "source": "MM1 p.154 Hobgoblin, 1st-Level Warrior; Hit Dice to Saves span sha256 bc361f382af2439198c81059734335e737d56ddbfe6723d111cff99bea60fa9d; Skills span sha256 88baad13b53b7e7b33e0c3559d497a275d78eaaa223641dfa1483fed2adb6b8a",
   "reviewed": true,
   "hp": 6,
   "ac": 15,
@@ -14,10 +14,11 @@
   "initiative": 1,
   "bab": 1,
   "saves": {"fort": 4, "ref": 1, "will": -1},
+  "skills": {"Listen": 2, "Move Silently": 3},
   "abilities": {
     "Longsword": {"time": "main", "effects": [
       {"op": "profile", "accuracy": 2, "dice": "1d8", "bonus": 1, "critical": 19, "power_category": "one_hand"}
     ]}
   },
-  "omitted": ["Javelin +2 ranged (1d6+1)", "Darkvision 60 ft.", "Skills and Alertness"]
+  "omitted": ["Javelin +2 ranged (1d6+1)", "Darkvision 60 ft.", "Hide +3 and Spot +2 (Alertness is included in the listed totals)"]
 }
