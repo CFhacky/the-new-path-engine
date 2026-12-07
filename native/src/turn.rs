@@ -230,8 +230,8 @@ const PROVOKING: [&str; 6] = [
 const CASTING: &str = "cast a spell (1 action casting time)";
 /// skill_check.ACTIONS_TABLE["_source"].
 const ACTION_SOURCE: &str = "PH p.133-160";
-const ACTOR_KEYS: [&str; 30] =
-    ["shared_hp", "shared_pools", "arrival", "exit", "fly", "lethal_bindings", "disarm_profiles", "disarm_size", "counter_disarm", "languages", "living", "darkvision", "shadow_step", "dodge_target", "omitted_lethal_triggers", "fields",
+const ACTOR_KEYS: [&str; 32] =
+    ["regeneration", "regen_start", "shared_hp", "shared_pools", "arrival", "exit", "fly", "lethal_bindings", "disarm_profiles", "disarm_size", "counter_disarm", "languages", "living", "darkvision", "shadow_step", "dodge_target", "omitted_lethal_triggers", "fields",
      "mobility", "ranges", "requires_ground", "tumble", "reach", "id", "team", "position", "speed", "spells", "standard", "opportunity", "flat_footed", "summoned_by"];
 /// Every declaration key the roster accepts (roster.py `run`).
 const DECLARATIONS: [&str; 23] = [
@@ -582,6 +582,9 @@ struct Turn {
     /// roster.Turn.bind's `dream` alias: whose record in `dreams` each
     /// unit's current dream is (popped at the start and end of a turn).
     partner: Vec<Option<usize>>,
+    /// roster.Turn.self_actions: with no visible opponent, main or swift
+    /// names an action that then targets the actor itself.
+    self_actions: bool,
     /// roster Body.track: whose hp and nonlethal each body reads and writes.
     hp_owner: Vec<usize>,
     /// roster Pools.shared: each shared pool key and the body that owns it.
@@ -693,6 +696,12 @@ impl Turn {
             }
             if !a.get("arrival").map_or(true, |s| is_int(s) && s.as_i64().is_some_and(|s| s >= 1)) {
                 return unsupported("actor arrival");
+            }
+            if !a.get("regeneration").map_or(true, |s| is_int(s) && s.as_i64().is_some_and(|s| s >= 0)) {
+                return unsupported("actor regeneration");
+            }
+            if !a.get("regen_start").map_or(true, |s| is_int(s) && s.as_i64().is_some_and(|s| s >= 1)) {
+                return unsupported("actor regen_start");
             }
             if !a.get("exit").map_or(true, |x| coords(x).is_some_and(|p| p.iter().all(|c| c.is_finite()))) {
                 return unsupported("actor exit point");
@@ -1033,6 +1042,7 @@ impl Turn {
             partner: vec![None; n],
             hp_owner,
             pool_owner,
+            self_actions: false,
             i,
             round,
             ids,
@@ -1959,6 +1969,16 @@ impl Turn {
                 }
             }
         }
+        // roster.Turn.run: regeneration, from its starting round, up to the
+        // body's own maximum.
+        let regen = self.s["actors"][i].get("regeneration").and_then(Value::as_i64).unwrap_or(0);
+        let start = self.s["actors"][i].get("regen_start").and_then(Value::as_i64).unwrap_or(1);
+        if regen != 0 && self.present(i) && self.round >= start {
+            let amount = regen.min(self.ni(i, "max_hp") - self.ni(i, "hp"));
+            let hp = self.ni(i, "hp") + amount;
+            self.set_nat(i, "hp", json!(hp));
+            self.event(json!({"actor": i, "regeneration": amount}));
+        }
         // abilities.Turn.run
         if self.done() {
             return reject("encounter already over");
@@ -2748,10 +2768,11 @@ impl Turn {
             if plan.contains_key("target") {
                 return reject("no visible opponent");
             }
-            if ["main", "swift"].iter().any(|k| plan.get(*k).is_some_and(|v| v != "pass")) {
-                return unsupported("no visible opponent");
+            self.self_actions = ["main", "swift"].iter().any(|k| plan.get(*k).is_some_and(|v| v != "pass"));
+            if !self.self_actions {
+                return Ok(true);
             }
-            return Ok(true);
+            i
         };
         self.bind(i, j);
         let distance = self.distance(i);
@@ -3230,10 +3251,18 @@ impl Turn {
         if self.s["actors"][k].get("requires_ground").and_then(|g| g.get(name)).is_some_and(truthy) {
             return no("terrain");
         }
-        if k == j {
-            return no("requires opponent");
-        }
         let rule = self.rule(k, name).clone();
+        // roster.eligible: an action on oneself must be harmless, unfielded,
+        // in an ordinary window, and declared with no opponent in sight.
+        if k == j {
+            let effects = rule["effects"].as_array().cloned().unwrap_or_default();
+            let hostile = effects.iter().any(|e| e["target"] == "other" || matches!(e["op"].as_str(), Some("profile" | "guard")));
+            let fielded = self.s["actors"][k].get("fields").and_then(|f| f.get(name)).and_then(|f| f.get("target")).is_some_and(truthy);
+            let ordinary = matches!(rule["time"].as_str(), Some("swift" | "main" | "start" | "end"));
+            if hostile || fielded || !ordinary || !self.self_actions {
+                return no("requires opponent");
+            }
+        }
         let window = rule["time"].as_str().unwrap_or("").to_string();
         if self.moved && k == self.i && window == "main" && !self.standard(k).contains(&json!(name)) {
             return no("movement restriction");

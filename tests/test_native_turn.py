@@ -1307,11 +1307,12 @@ def replay_card(name, hp, maximum=None, **extra):
     return replay.card(name, hp, maximum, touch=10, **extra)
 
 
-def arrival_fixture(arrival=None):
+def arrival_fixture(arrival=None, extra=None):
     """Two on one side, a flyer on the other with an exit point (no dice in
     an exit; the strikes are recorded on a tape first)."""
     reports = [
-        replay_card(x, 40, abilities={"pulse": dict(time="main", effects=[dict(op="energy", kind="light", value=7, target="other")])})
+        replay_card(x, 40, abilities={"pulse": dict(time="main", effects=[dict(op="energy", kind="light", value=7, target="other")]),
+                                      **(extra or {})})
         for x in ("Primary", "Second", "Visitor")
     ]
     people = [
@@ -1561,3 +1562,80 @@ class KernelLanding(unittest.TestCase):
                 with self.assertRaises(bridge.Unsupported) as cm:
                     bridge.turn(s, {})
                 self.assertEqual(str(cm.exception), reason)
+
+
+@unittest.skipUnless(NATIVE, "Rust unavailable")
+class KernelRegeneration(unittest.TestCase):
+    """roster regeneration: from regen_start, a present creature regains up
+    to its rating at the start of each of its turns, capped at its own
+    maximum, on whichever hit-point track it uses."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.exe = kernel()
+
+    parity = KernelArrivalExit.parity
+
+    def test_regeneration_matches_the_reference(self):
+        for who, start in ((2, 2), (1, 1)):
+            state = shared_fixture() if who == 1 else arrival_fixture()
+            state["actors"][who]["regeneration"] = 5
+            state["actors"][who]["regen_start"] = start
+            target = state["actors"][who]["id"]
+            plans = [{"target": target}, {"target": target}, {}] * 6 if who == 2 else [{}, {}, {"target": target}] * 6
+            state = with_tape(state, plans)
+            with self.subTest(who=target):
+                played = self.parity(state, plans)
+                healed = [e["regeneration"] for _, log in played for e in log["events"] if "regeneration" in e]
+                self.assertTrue(healed)
+                self.assertGreater(max(healed), 0)
+                self.assertEqual(next(log["round"] for _, log in played
+                                      if any("regeneration" in e for e in log["events"])), start)
+
+    def test_regeneration_is_validated(self):
+        for key, value, reason in (("regeneration", -1, "actor regeneration"), ("regen_start", 0, "actor regen_start")):
+            with self.subTest(key=key), bridge.native(self.exe, "replay"):
+                s = with_tape(arrival_fixture(), [])
+                s["actors"][2][key] = value
+                with self.assertRaises(bridge.Unsupported) as cm:
+                    bridge.turn(s, {})
+                self.assertEqual(str(cm.exception), reason)
+
+
+@unittest.skipUnless(NATIVE, "Rust unavailable")
+class KernelSelfTarget(unittest.TestCase):
+    """roster.prepare_action with no visible opponent: a declared main or
+    swift targets the actor itself, and only a harmless action in an
+    ordinary window is eligible."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.exe = kernel()
+
+    parity = KernelArrivalExit.parity
+
+    def fixture(self):
+        state = arrival_fixture(arrival=3, extra={
+            "mend": dict(time="main", effects=[dict(op="heal", value=3)]),
+            "steady": dict(time="swift", effects=[dict(op="heal", value=1)])})
+        state["units"][0]["native"]["hp"] = 30
+        return state
+
+    def test_self_action_matches_the_reference(self):
+        plans = [{"main": "mend"}, {"main": "mend"}, {}, {"main": "mend"}]
+        state = with_tape(self.fixture(), plans)
+        played = self.parity(state, plans)
+        self.assertEqual(played[0][1]["events"][0]["target_id"], "primary")
+        # mend (+3), and the swift steady (+1) fires on its own.
+        self.assertEqual(played[0][0]["units"][0]["native"]["hp"], 34)
+
+    def test_hostile_self_action_is_refused_as_the_reference(self):
+        state = with_tape(self.fixture(), [])
+        for plan in ({"main": "pulse"}, {"target": "visitor"}, {"swift": "mend"}, {"main": "steady"}):
+            with self.subTest(plan=plan):
+                expected, _ = refusal(r.step, copy.deepcopy(state), plan)
+                with bridge.native(self.exe, "replay"):
+                    actual, unchanged = refusal(bridge.turn, copy.deepcopy(state), plan)
+                self.assertIsNotNone(expected)
+                self.assertEqual(actual, expected)
+                self.assertTrue(unchanged)
