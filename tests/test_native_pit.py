@@ -147,11 +147,25 @@ class KernelPit(unittest.TestCase):
             with self.subTest(duration=duration), bridge.native(self.exe, "replay"):
                 matched, reason, result = prefix(trace, cl.pit_state(setup))
                 self.assertGreater(matched, applied)
-                if reason is None:
-                    self.assertFalse(result["diverged"], result)
-                else:
-                    self.assertEqual(reason, "modifier group stun.skip")
+                self.assertIsNone(reason, f"attempt {matched}")
+                self.assertFalse(result["diverged"], result)
         self.assertNotEqual(expiry["next_target_end"], expiry["current"])
+
+    def test_turn_starting_stunned_replays(self):
+        """A turn that opens with a Stunning Fist skip on the actor (or on the
+        defender it faces) replays on the kernel: the lost turn, the AC −2 and
+        the stunned defender's lost Dex and dodge bonuses all match."""
+        for mode, seed in (("quiet", 2), ("control", 3), ("unarmed", 10)):
+            setup = dict(fixture="pit", mode=mode, school="default", gap=5, seed=seed, adaptive=True, trace=True)
+            trace, _, _ = cl.record(cl.pit_state(setup), cl.pit_planner(mode, 200), setup=setup)
+            applied = next(n for n, a in enumerate(trace["attempts"]) for e in a.get("events") or []
+                           if any(k.endswith(".mods.stun.skip") for k in e.get("changes", {})))
+            self.assertLess(applied + 1, len(trace["attempts"]), (mode, seed))
+            with self.subTest(mode=mode, seed=seed), bridge.native(self.exe, "replay"):
+                matched, reason, result = prefix(trace, cl.pit_state(setup))
+                self.assertEqual(matched, len(trace["attempts"]))
+                self.assertIsNone(reason, f"attempt {matched}")
+                self.assertFalse(result["diverged"], result)
 
     def test_death_throes_replays(self):
         """Owner ruling 2026-12-07: Arik's Death Throes resolves by default as
