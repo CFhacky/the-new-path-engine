@@ -84,7 +84,8 @@ const CARD_KEYS: [&str; 24] = [
     "dr", "sr", "defense", "initiative", "bab", "saves", "skills", "abilities", "omitted", "pools",
     "policy", "forms", "initial_form",
 ];
-const UNIT_KEYS: [&str; 21] = [
+const UNIT_KEYS: [&str; 22] = [
+    "power_attack",
     "cleave_used",
     "flat_footed",
     "form",
@@ -1019,6 +1020,12 @@ impl Turn {
         if u.get("flat_footed").is_some_and(|f| f != &json!(true)) {
             return unsupported("flat-footed flag");
         }
+        if !u.get("power_attack").map_or(true, |a| a.as_u64().is_some()) {
+            return unsupported("per-swing Power Attack");
+        }
+        if u.get("cleave_used").is_some_and(|c| c != &json!(true)) {
+            return unsupported("cleave flag");
+        }
         if !u.get("opportunity_source").map_or(true, Value::is_null) {
             return unsupported("opportunity source");
         }
@@ -1446,6 +1453,7 @@ impl Turn {
         // A declared flat-footed opening ends when the creature first acts.
         if let Some(u) = self.s["units"][i].as_object_mut() {
             u.remove("flat_footed");
+            u.remove("power_attack");
         }
         // Turn upkeep, start-of-turn expiry (no modifiers), then the own turn.
         let (names, pools) = self.pools(i, true);
@@ -1499,10 +1507,24 @@ impl Turn {
                             && r["status"] == json!("pass")
                     })
                 });
-            if qualified {
-                return unsupported("Power Attack");
+            if !qualified {
+                return reject("requires qualified Power Attack");
             }
-            return reject("requires qualified Power Attack");
+            let row = self.s["sheets"][i]["feat_checks"]
+                .as_array()
+                .and_then(|rows| {
+                    rows.iter().find(|r| {
+                        r["name"].as_str().is_some_and(|n| n.to_lowercase() == "power attack") && r["status"] == json!("pass")
+                    })
+                })
+                .cloned()
+                .unwrap_or(Value::Null);
+            let Some(receipt) = row.get("sha256").filter(|v| v.is_string()).cloned() else {
+                return unsupported("feat receipt without a hash");
+            };
+            let amount = amount.as_i64().unwrap_or(0);
+            self.s["units"][i]["power_attack"] = json!(amount);
+            self.event(json!({"actor": i, "power_attack_declaration": amount, "source": receipt}));
         }
         self.target = None;
         if !skipped && !self.done() {
@@ -2021,6 +2043,11 @@ impl Turn {
             if left == 0 || self.disabled(attacker) {
                 continue;
             }
+            let attack = self.rule(attacker, &rule)["effects"][0].clone();
+            if let Some(blocker) = self.power_blocker(attacker, std::slice::from_ref(&attack)) {
+                self.event(json!({"actor": attacker, "target": mover, "opportunity_skipped": rule, "reason": blocker}));
+                continue;
+            }
             provoked.push(attacker);
             self.s["units"][attacker]["opportunity_left"] = json!(left - 1);
             let prior = self.target;
@@ -2040,7 +2067,6 @@ impl Turn {
             }));
             // The strike itself, as the attacker's ordinary melee profile: no
             // {effect: profile} record follows, as in the reference.
-            let attack = self.rule(attacker, &rule)["effects"][0].clone();
             let struck = self.profile(attacker, &attack, true);
             self.target = prior;
             struck?;
@@ -2268,6 +2294,9 @@ impl Turn {
                 Some("profile") if distance > max_range.unwrap_or(5.0) => return no("profile range"),
                 _ => {}
             }
+        }
+        if let Some(blocker) = self.power_blocker(k, &effects) {
+            return Ok(Some(blocker));
         }
         if self.unconscious(k) {
             return no("unconscious from nonlethal damage");
@@ -2533,7 +2562,19 @@ impl Turn {
         }
         let accuracy = e["accuracy"].as_i64().unwrap_or(0);
         let (count, sides, dice_mod) = parse_dice(e["dice"].as_str().unwrap_or("")).unwrap_or((0, 1, 0));
-        let weapon_bonus = e.get("bonus").and_then(Value::as_i64).unwrap_or(0) + self.mod_sum(i, "bonus");
+        let ranged_profile = e.get("ranged") == Some(&json!(true));
+        let amount = match e.get("_cleave_exchange") {
+            Some(x) => x.as_i64().unwrap_or(0),
+            None => self.s["units"][i].get("power_attack").and_then(Value::as_i64).unwrap_or(0),
+        };
+        // abilities.power_exchange: the attack penalty and the damage bonus.
+        let (exchange, extra_damage) = if amount == 0 || ranged_profile {
+            (0, 0)
+        } else {
+            let pair = self.op("power_attack", json!({"amount": amount, "category": e.get("power_category")}))?;
+            (pair[0].as_i64().unwrap_or(0), pair[1].as_i64().unwrap_or(0))
+        };
+                let weapon_bonus = e.get("bonus").and_then(Value::as_i64).unwrap_or(0) + self.mod_sum(i, "bonus") + extra_damage;
         let packets = e.get("nonlethal_packets").and_then(Value::as_array).cloned().unwrap_or_default();
         let (nonlethal_base, nonlethal_fury) = (packets.contains(&json!("base")), packets.contains(&json!("fury")));
         // The defender's form and active effects, for this strike only.
@@ -2555,7 +2596,7 @@ impl Turn {
         // the slice denies the defender its dodge bonus).
         let mobility = if opportunity { self.feat_receipt(j, "mobility")? } else { None };
         let ac = base + self.mod_sum(j, "ac") + if mobility.is_some() { 4 } else { 0 };
-        let to_hit = e.get("_cleave_bonus").and_then(Value::as_i64).unwrap_or(accuracy + self.mod_sum(i, "accuracy"));
+        let to_hit = e.get("_cleave_bonus").and_then(Value::as_i64).unwrap_or(accuracy + self.mod_sum(i, "accuracy") - exchange);
 
         let mut x = Map::new();
         x.insert("attacker".into(), json!(self.name(i)));
@@ -2782,6 +2823,12 @@ impl Turn {
         if let Some(sha) = mobility {
             x.insert("mobility".into(), json!({"bonus": 4, "source": sha}));
         }
+        if exchange != 0 {
+            x.insert(
+                "power_attack".into(),
+                json!({"penalty": exchange, "damage_bonus": extra_damage, "category": e["power_category"]}),
+            );
+        }
         // Back in profile: name the defense that was rolled.
         if let (Some(m), true) = (method, x.get("defense_rolled") == Some(&json!(true))) {
             if self.trace {
@@ -2798,7 +2845,7 @@ impl Turn {
         if dealt + fury_damage > 0 {
             let score = self.s["score"][i].as_i64().unwrap_or(0);
             self.s["score"][i] = json!(score + 1);
-            if self.ni(j, "hp") <= 0 && !self.done() && self.after_drop(i, j, e, to_hit, opportunity)? {
+            if self.ni(j, "hp") <= 0 && !self.done() && self.after_drop(i, j, e, to_hit, exchange, opportunity)? {
                 return Ok(());
             }
             if self.done() {
@@ -2811,10 +2858,37 @@ impl Turn {
         Ok(())
     }
 
+    /// abilities.Turn.power_blocker: a declared Power Attack cannot reach a
+    /// direct melee profile without a category.
+    fn power_blocker(&self, k: usize, effects: &[Value]) -> Option<String> {
+        let amount = self.s["units"][k].get("power_attack").and_then(Value::as_i64).unwrap_or(0);
+        if amount == 0 {
+            return None;
+        }
+        let mut cursor = 0;
+        for (index, e) in effects.iter().enumerate() {
+            if e["op"] != json!("profile") || e.get("ranged") == Some(&json!(true)) {
+                continue;
+            }
+            let known = e.get("power_category").and_then(Value::as_str).is_some_and(|c| {
+                matches!(c, "light" | "unarmed" | "natural" | "one_hand" | "two_hand")
+            });
+            if !known {
+                return Some(format!(
+                    "Power Attack needs an explicit melee category (effect {}, swing {})",
+                    index + 1,
+                    cursor + 1
+                ));
+            }
+            cursor += 1;
+        }
+        None
+    }
+
     /// roster.Turn.after_drop: Cleave (and Great Cleave once Cleave is used
     /// this round) swings at the nearest other enemy in reach. True when a
     /// swing was made, which ends the dropping profile.
-    fn after_drop(&mut self, i: usize, j: usize, e: &Value, bonus: i64, opportunity: bool) -> R<bool> {
+    fn after_drop(&mut self, i: usize, j: usize, e: &Value, bonus: i64, exchange: i64, opportunity: bool) -> R<bool> {
         if e.get("ranged") == Some(&json!(true)) || self.disabled(i) || !self.present(i) {
             return Ok(false);
         }
@@ -2867,6 +2941,7 @@ impl Turn {
         }));
         let mut extra = e.clone();
         extra["_cleave_bonus"] = json!(bonus);
+        extra["_cleave_exchange"] = json!(exchange);
         let prior = (self.pair, self.target);
         self.pair = Some((i, k));
         self.bind(i, k);

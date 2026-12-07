@@ -645,6 +645,8 @@ def summon_state(setup, directory=None):
     actors = [dict(id="Evoker", team="a", position=[0, 0, 0], speed=30),
               dict(id="Rat", team="a", position=[gap - 5, 0, 0], summoned_by="Evoker"),
               dict(id="Hob", team="b", position=[gap, 0, 0], speed=30, standard=["Longsword"])]
+    if setup.get("opportunity"):
+        actors[2]["opportunity"] = setup["opportunity"]
     state = r.start(sheets, actors, setup["seed"], scoped=True)
     state["order"] = [0, 1, 2]
     state["units"][2]["native"]["hp"] = setup.get("hob_hp", 60)

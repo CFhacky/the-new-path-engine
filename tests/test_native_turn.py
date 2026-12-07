@@ -279,6 +279,16 @@ SCENES["great-cleave"] = (dict(cl.SUMMON, gap=5, hob_feats=["Cleave", "Great Cle
                           [[{"main": "Summon Monster I"}]] + [[{}]] * 30)
 
 
+# The hobgoblin declares Power Attack (test receipt) on its turns; the
+# declaration also prices its opportunity attacks and any Cleave swing.
+POWER = dict(cl.SUMMON, gap=5, hob_feats=["Power Attack", "Cleave"])
+SCENES["power-attack"] = (POWER, [[{"main": "Summon Monster I"}], [{}], [{"power_attack": 1}, {}]]
+                          + [[{}], [{}], [{"power_attack": 2}, {}]] * 8)
+SCENES["power-attack-guard"] = (dict(POWER, opportunity="auto"),
+                                [[{"main": "Summon Monster I"}], [{}], [{"power_attack": 1}, {}]]
+                                + [[{"main": "Magic Missile"}, {}], [{}], [{"power_attack": 1}, {}]] * 6)
+
+
 
 def build(setup):
     return (cl.summon_state if setup.get("fixture") == "controls-summon" else cl.control_state)(setup)
