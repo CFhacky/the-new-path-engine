@@ -182,6 +182,78 @@
           "sha256": "e4fac2d1cb0aa408fc8f09ea7a0cf9e39c21fe4dd8f3d6e36555b32813b9766e"
         }
       ]
+    },
+    "Dimensional Anchor Pendant": {
+      "state": "worn",
+      "location": "throat",
+      "sources": [
+        {
+          "name": "Arik level-20 sheet: Dimensional Anchor Pendant worn at throat",
+          "url": "https://app.notion.com/p/2fbe821484b081a79c20db298627cd04",
+          "sha256": "b78cc3129bf8af8578255453e82055f8967364c0ae853a28522ae3164df0c096"
+        }
+      ]
+    },
+    "Six soul-enhanced daggers": {
+      "state": "stored",
+      "location": "heir reserve vault",
+      "sources": [
+        {
+          "name": "Arik level-20 sheet: six soul-enhanced daggers",
+          "url": "https://app.notion.com/p/2fbe821484b081a79c20db298627cd04",
+          "sha256": "9873de4f0d5f7d0150b96bf7eaa0b397c4aa0394e323809a4660eb82a954d5b5"
+        },
+        {
+          "name": "Arik level-20 sheet: daggers in heir reserve vault",
+          "url": "https://app.notion.com/p/2fbe821484b081a79c20db298627cd04",
+          "sha256": "2110a270684f3bdf158d0e57035cde9f0773c2d14bc4b9723b5f389e95770550"
+        }
+      ],
+      "counters": {
+        "quantity": {
+          "current": 6,
+          "max": 6,
+          "protected": false,
+          "source": {
+            "name": "Arik level-20 sheet: six soul-enhanced daggers",
+            "url": "https://app.notion.com/p/2fbe821484b081a79c20db298627cd04",
+            "sha256": "9873de4f0d5f7d0150b96bf7eaa0b397c4aa0394e323809a4660eb82a954d5b5"
+          }
+        }
+      }
+    },
+    "Medallion from Between Planes": {
+      "state": "carried",
+      "location": "packed pouch",
+      "sources": [
+        {
+          "name": "Arik level-20 sheet: medallion carried packed in pouch",
+          "url": "https://app.notion.com/p/2fbe821484b081a79c20db298627cd04",
+          "sha256": "5c90ac12993101f255b3fbd49836afc383083baf65d7f08dda5b1be00c4b9683"
+        }
+      ]
+    },
+    "Boots of Temporal Displacement": {
+      "state": "stored",
+      "location": "packed alternate kit",
+      "sources": [
+        {
+          "name": "Arik level-20 sheet: temporal boots packed alternate",
+          "url": "https://app.notion.com/p/2fbe821484b081a79c20db298627cd04",
+          "sha256": "97d9d8f1f21dd7e5516416ebbfb0ebf11e9622b42fbaf1fa5fd5a392e366ce18"
+        }
+      ]
+    },
+    "Mask of Varn": {
+      "state": "carried",
+      "location": "on person (slot unspecified)",
+      "sources": [
+        {
+          "name": "Arik level-20 sheet: Mask of Varn carried",
+          "url": "https://app.notion.com/p/2fbe821484b081a79c20db298627cd04",
+          "sha256": "a4097e271a34a484391fe7477ea8aaf2befdf8507672853232e0520a79e2041f"
+        }
+      ]
     }
   },
   "abilities": {
