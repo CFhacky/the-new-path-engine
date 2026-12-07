@@ -1,10 +1,16 @@
 # New Path Engine continuing work
 
+## Flight and form transitions
+
+Roster movement takes the fastest independent flight speed. Losing the last source at expiry or on form change checks altitude immediately. A legal move to ground before expiry avoids the fall. Scenario JSON accepts preserve_concealment actor IDs and an optional fall_policy. For clear vertical paths to zero elevation, physical_d6 uses one die per full ten feet capped at twenty, through existing physical mitigation. Safe descent uses safe. These are simulation choices. Neither is a campaign ruling. A damaging drop without a policy or a blocked descent rejects the turn transactionally. Elevated surfaces, special slow descents and automatic advance planning remain open.
+
+Local verification covered 173 passing tests, one private corpus skip, 230 replay faces and 90 paired pit comparisons. Independent concealment survives spell expiry. Next audit actual tactical selections and eligibility against both sheets.
+
 ## Visibility and interrupted actions
 
 Use sheet transcription `Invisibility` or `Invisibility, Greater` with caster level in `params.level`. These recipes cover self only. Ordinary concealment ends on hostile action before resolution. Greater persists. True sight, outlining, expiry and loss of a readied target are tested. Pit pursuit respects loss of sight. Set roster state `preserve_concealment` to a list of actor IDs to suppress automatic actions that would reveal them. Explicit orders override it. Default reactions may reveal the actor.
 
-The Arik fixture borrows the spell for testing only. Verify actual activation, concentration and duration separately before binding character powers. Next test timed flight expiry above ground and independent visibility sources. Keep outstanding work below open. Local checks passed 167 tests with one private corpus skip, 230 replay faces and 30 paired pit comparisons. These comparisons measure implementation agreement only.
+The Arik fixture borrows the spell for testing only. Verify actual activation, concentration and duration separately before binding character powers. Those follow-up tests are now included. Keep outstanding work below open. Local checks passed 167 tests with one private corpus skip, 230 replay faces and 30 paired pit comparisons. These comparisons measure implementation agreement only.
 
 
 Start from current main. Check open branches and PRs before changing files. Continue unfinished work without asking for routine approval. Update this record with tested changes, failures, remaining work and the next executable test. A merged PR is a checkpoint. Keep working while independent tasks remain.
@@ -17,7 +23,7 @@ The following pass moved composed ability source hashes into sheet inputs and ch
 
 ## Next executable work
 
-1. Next implement the missing visibility lifecycle in roster combat. Check the dated activation and concentration sources for Cloak of Shadows and One with Shadows. Independently test target loss, movement, expiry, true sight, Faerie Fire and Ready interruption with generic fixtures. Continue into flight expiry and safe landing adjudication. Preserve source uncertainty.
+1. Basic visibility and flight expiry now work in roster combat. Check the dated activation and concentration sources for Cloak of Shadows and One with Shadows. Independently test target loss, movement, expiry, true sight, Faerie Fire and Ready interruption with generic fixtures. Extend landing to elevated surfaces and automatic descent planning. Preserve source uncertainty.
 2. Audit every feature against dated sheets. Track grant, compilation, prerequisites, legal windows, actual use and effect independently. Make missing mechanics explicit in generated reports. Test manual options in constructed scenarios. Never enable a power merely to raise its use count.
 3. Expand the tactical environment. Test caster movement, expiring flight, awareness, sustained effects and resource sharing. Compare alternative policies on fresh seeds. Preserve private observations. Reproduce decision counts and investigate every unexplained divergence.
 4. Extend source adapters and Rust resolution according to ROADMAP.md. Keep Python defaults until parity and timing justify promotion. Test the Retsu and dragon archives when accessible. Record skips explicitly.

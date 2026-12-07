@@ -304,3 +304,77 @@ class Integration(unittest.TestCase):
         self.assertEqual(state["units"][0]["left"]["sovereign"], remaining)
         state, _ = r.step(state, dict(main="narrow routine", swift="pass"))
         self.assertIn("Arik", r.observation(state, "Rilvyr"))
+
+    def airborne(self, height=30):
+        t = self.turn()
+        t.people[0]["position"] = [0, 0, height]
+        t.u[0]["mods"].append(
+            dict(stat="flight", group="temporary", value=60, until="end", expiry=0)
+        )
+        return t
+
+    def test_flight_sources(self):
+        t = self.airborne()
+        t.people[0]["fly"] = 20
+        t.u[0]["mods"].append(
+            dict(stat="flight", group="second", value=40, until="start", expiry=0)
+        )
+        self.assertEqual(t.travel(0)["fly"], 60)
+        t.expire(0, "end")
+        self.assertEqual(t.travel(0)["fly"], 40)
+        t.expire(0, "start")
+        self.assertEqual(t.travel(0)["fly"], 20)
+        self.assertEqual(t.people[0]["position"][2], 30)
+
+    def test_landing_policy(self):
+        t = self.airborne()
+        with self.assertRaisesRegex(ValueError, "fall_policy"):
+            t.expire(0, "end")
+        t = self.airborne()
+        t.s["fall_policy"] = "safe"
+        t.expire(0, "end")
+        self.assertEqual(t.people[0]["position"][2], 0)
+        t = self.airborne()
+        t.s["zones"] = [dict(min=[-1, -1, 5], max=[1, 1, 10], tags=["solid"])]
+        with self.assertRaisesRegex(ValueError, "obstruction"):
+            t.expire(0, "end")
+
+    def test_fall_in_live_turn(self):
+        for height, dice in [(5, 0), (31, 3), (250, 20)]:
+            t = self.airborne(height)
+            t.s["fall_policy"] = "physical_d6"
+            state, log = r.step(t.s, dict(main="pass", swift="pass"))
+            event = next(e for e in log["events"] if "fall" in e)
+            self.assertEqual(event["dice"], dice)
+            self.assertEqual(r.Turn(state).people[0]["position"][2], 0)
+
+    def test_form_loss_and_replacement(self):
+        t = self.turn()
+        t.s["fall_policy"] = "safe"
+        t.change(0, "storm", "fixture")
+        t.people[0]["position"] = [0, 0, 30]
+        t.change(0, "storm talons", "fixture")
+        self.assertEqual(t.people[0]["position"][2], 30)
+        t.change(0, "monk", "fixture")
+        self.assertEqual(t.people[0]["position"][2], 0)
+
+    def test_independent_concealment(self):
+        t = self.turn()
+        t.people[0]["invisible"] = True
+        t.u[0]["mods"].append(
+            dict(stat="invisible", group="invisibility", value=1, until="end", expiry=0)
+        )
+        t.expire(0, "end")
+        self.assertFalse(t.sees(1, 0))
+        t.people[0]["invisible"] = False
+        self.assertTrue(t.sees(1, 0))
+
+    def test_fall_retry_and_voluntary_landing(self):
+        t = self.airborne()
+        original = copy.deepcopy(t.s)
+        with self.assertRaisesRegex(ValueError, "fall_policy"):
+            r.step(t.s, dict(main="pass", swift="pass"))
+        self.assertEqual(t.s, original)
+        state, log = r.step(t.s, dict(move=[0, 0, 0], main="pass", swift="pass"))
+        self.assertFalse(any("fall" in e for e in log["events"]))
+        self.assertEqual(r.Turn(state).people[0]["position"][2], 0)
