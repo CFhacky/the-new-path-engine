@@ -598,6 +598,11 @@ def prepare(mode, school, source=None, single_check=False, native_patient=False,
         rr["Reserve single"] = rule(
             "main", dict(rr["Reserve"]["effects"][0], offsets=[0]), forms=["reserve_sword"]
         )
+        rr["Unarmed strike (lethal)"] = rule(
+            "main", profile(25, "1d3", 5, power_category="unarmed"),
+            forms=["empty"], manual=True, melee_attack_action=True,
+            provokes="attack (unarmed)", opportunity_exemption="Improved Unarmed Strike",
+        )
         rr["Weapon Disarm"] = rule(
             "main", dict(op="disarm", target="other"), manual=True, forms=["widow"]
         )
@@ -741,7 +746,7 @@ def actors(reports, gap, death_throes=None):
             },
             opportunity={"widow": "Single", "reserve_sword": "Reserve single"},
         )
-        people[1]["standard"].append("Reserve single")
+        people[1]["standard"].extend(["Reserve single", "Unarmed strike (lethal)"])
     if death_throes is not None:
         people[0]["omitted_lethal_triggers"].pop("Death Throes")
         people[0]["lethal_bindings"] = {"Death Throes": cp(death_throes)}
@@ -828,13 +833,15 @@ def fight(
             i == 1 and not plan and "Reserve single" in t.rules[i]
             and t.u[i].get("form") == "empty"
             and t.sees(i, 0)
-            and t.distance(i) <= t.people[i].get("reach", 5)
+            and math.dist(t.people[i]["position"], t.people[0]["position"])
+                <= t.people[i].get("reach", 5)
             and "Arm/Weapon Hand" not in t.d[i].crippled
             and "reserve_sword" not in s.get("dropped", {}).get("Rilvyr", {})
         ):
             plan = dict(form="reserve_sword", main="Reserve single", target="Arik")
         if (
             i == 1 and not plan and "Weapon Disarm" in t.rules[i]
+            and t.u[i]["form"] in t.rules[i]["Weapon Disarm"]["forms"]
             and t.disarm_available(i, 0)
             and not any(
                 e.get("ability") == "Weapon Disarm"
