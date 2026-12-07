@@ -58,7 +58,7 @@ def number(x):
 
 
 def stunning_fist(card, *, monk_bonus):
-    sources()["Stunning Fist"]
+    source = evidence("Stunning Fist")
     classes = card["classes"]
     if type(monk_bonus) != bool or any(number(v) < 0 for v in classes.values()):
         raise ValueError("invalid class levels or grant")
@@ -79,7 +79,11 @@ def stunning_fist(card, *, monk_bonus):
     uses = monk + (level - monk) // 4
     if not uses:
         raise ValueError("no daily uses")
-    pools = dict(stun_daily={"max": uses}, stun_round={"max": 1, "reset": "round"})
+    reset_source = {"name": source["name"], "sha256": source["sha256"]}
+    pools = dict(
+        stun_daily={"max": uses, "reset": "day", "reset_source": reset_source},
+        stun_round={"max": 1, "reset": "round", "reset_source": reset_source},
+    )
     declaration = dict(
         name="Stunning Fist",
         cost=dict(stun_daily=1, stun_round=1),
@@ -180,8 +184,14 @@ def expand(card):
             name = raw["transcription"]
             if name == "Deflect Arrows":
                 pending[label] = deflect_arrows(card, **raw.get("params", {}))
-                pool = pools.setdefault("deflect", dict(max=1, reset="round"))
-                if pool.get("max") != 1 or pool.get("reset") != "round":
+                source = evidence(name)
+                expected = dict(
+                    max=1,
+                    reset="round",
+                    reset_source={"name": source["name"], "sha256": source["sha256"]},
+                )
+                pool = pools.setdefault("deflect", expected)
+                if {k: v for k, v in pool.items() if k != "current"} != expected:
                     raise ValueError("invalid Deflect Arrows pool")
             else:
                 pending[label] = maneuver(name, **raw.get("params", {}))
