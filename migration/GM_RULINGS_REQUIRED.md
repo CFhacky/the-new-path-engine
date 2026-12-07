@@ -2,10 +2,7 @@
 
 No decision here changes a sheet. Check current ratifications before escalating any surviving conflict.
 
-The owner answered every open item on 7 December 2026 (sections below). Two rulings are ratified but cannot run until the owner supplies a missing value:
-
-* **Native unarmed Parry**: the dated sheet has no unarmed skill to derive it from. See [below](#native-unarmed-parry-7-december-2026).
-* **Retsu's spiritual sense, fresh runs**: the sense has no range. See [below](#retsu-spiritual-sense-fresh-runs-7-december-2026).
+The owner answered every open item on 7 December 2026 (sections below). Still with the owner: whether Storm Form's persistence through disarm carries over to the surface fixture, and whether Assertion, storm Balor and storm Wave come from the body or the blade ([below](#storm-form-through-disarm-7-december-2026)).
 
 Still open, unchanged:
 
@@ -23,11 +20,11 @@ The owner's words are quoted. No book text is involved, and no SHA-256 receipt c
 
 ### Death Throes scene terms (7 December 2026)
 
-Owner ruling: "1 as suggested". Arik's Death Throes resolves as a Reflex save by every creature in the 30-foot burst that passes the presence, plane, distance and path checks, allies included and Arik excluded, against DC 10 + half Arik's Hit Dice + his Con modifier. A success halves the damage (Evasion and Improved Evasion apply), and the odd point goes to fire. On the measured card that is HD 20 (monk 11, rogue 7, warlock 2) and Con 16: DC 23. The bound card's Con 22 gives DC 26.
+Owner ruling: "1 as suggested". Arik's Death Throes resolves as a Reflex save by every creature in the 30-foot burst that passes the presence, plane, distance and path checks, allies included and Arik excluded, against DC 10 + half Arik's Hit Dice + his Con modifier. A success halves the damage (Evasion and Improved Evasion apply), and the odd point goes to fire. The owner then ruled the Con to use: 22, the bound card's ("26"). With HD 20 (monk 11, rogue 7, warlock 2) the DC is 26 on every pit card.
 
 This is the pit's default binding (`pit.ratified_death_throes`). The roster accepts `targets: "burst"`, and the kernel resolves the trigger. `--omit-death-throes` restores the old omission for comparison; `--death-throes PRIVATE_JSON` still overrides. See [DEATH_THROES.md](DEATH_THROES.md).
 
-Measured pit, adaptive revision 2, seeds 5000–5249, all 7 December rulings applied: Arik 221, Rilvyr 29, no pending bouts; Death Throes fires in 49. With `--omit-death-throes`: Arik 201, 49 pending. Before the rulings: Arik 164, 86 pending.
+Measured pit, adaptive revision 2, seeds 5000–5249, all 7 December rulings applied: Arik 222, Rilvyr 28, no pending bouts; Death Throes fires in 49 (at DC 23 it was 221–29). With `--omit-death-throes`: Arik 201, 49 pending. Before the rulings: Arik 164, 86 pending.
 
 ### Precise Shot (7 December 2026)
 
@@ -35,7 +32,7 @@ Owner ruling: "3 yes, Lightning Arsenal no". Arik has Precise Shot. It binds to 
 
 ### Native unarmed Parry (7 December 2026)
 
-Owner ruling: "derive it from his unarmed skill", by the standard GURPS formula skill/2 + 3, rounded down. **Ratified but not implemented.** The dated sheet fixture (`examples/characters/arik.json`) holds only Tumble 14, Balance 14 and `parry_skill` 21. Karate 22 appears only as an unreceipted value in `examples/characters/surface.py`. It would give 14, the monk form's current Parry. Supply Arik's unarmed skill name and level from the dated sheet, with its receipt, to implement it. Also say whether the ruling covers Rilvyr, whose empty-hand Parry is the only one actually unset (it would need a sourced Judo level), and whether Combat Reflexes adds +1.
+Owner ruling: "derive it from his unarmed skill", by the standard GURPS formula skill/2 + 3, rounded down. The owner then supplied the skill ("26 skill"): Arik's unarmed skill is 26, so his native unarmed Parry is 16. This owner-supplied value, ruled 7 December 2026, is its receipt; the skill's name was not given, and the formula is the same for Karate or Brawling. The monk form's Parry is now derived from it (`surface.ARIK_UNARMED_SKILL`, `surface.unarmed_parry`), up from the former fixed 14. The configuration's unreceipted Karate 22 is unused by the resolver and is not the ruled skill. The ruling does not cover Rilvyr ("no"): his empty-hand Parry stays unsourced. Measured regression with Parry 16: Arik 222, Rilvyr 28, no pending bouts.
 
 ### Patient Defense (7 December 2026)
 
@@ -47,7 +44,7 @@ Owner rulings: Punishing Stance's +1d6 "exclude", and substituted damage on a cr
 
 ### Storm Form through disarm (7 December 2026)
 
-Owner ruling: "yes". The body form persists while Tempest drops: the pit maps `storm` disarmed to `storm talons`, blade routines stop, and retrieval returns to `storm`. Not yet settled: the surface fixture still drops Storm Form to monk on a disarm, whether Assertion, storm Balor and storm Wave come from the body or the blade, and whether Storm Form has a duration.
+Owner ruling: "yes". The body form persists while Tempest drops: the pit maps `storm` disarmed to `storm talons`, blade routines stop, and retrieval returns to `storm`. The owner named the source ("stormform is from the stormheart node"). The dated sheet lists Storm Form under the Stormheart Node as a free toggle, "Sustained at will, no Fatigue cost" (receipt: "Arik level-20 sheet: Storm Form sustained at will", sha256 `4c944102258ef3e77cfba043549bbfd63d83769e6bd9d7ffd792d4c40a79520b`, the exact UTF-8 claim text), so it has no duration: it lasts until Arik ends it, impairment or the end of the encounter, as the engine already models. Not yet settled: the sheet does not say whether the surface fixture, which still drops Storm Form to monk on a disarm, should follow the pit, nor whether Assertion, storm Balor and storm Wave come from the body or the blade.
 
 ### Ready (7 December 2026)
 
@@ -59,11 +56,11 @@ Owner ruling: "lasts through the targets next turn". A stun applied during the t
 
 ### Retsu spiritual sense, fresh runs (7 December 2026)
 
-Owner ruling: "presence plus direction". She knows something is there and its direction, but not its exact location, and cannot target it precisely. The historical replay is unchanged. **Ratified but not implemented**: a sense needs a numeric range, and no source gives one. Supply the range, whether walls block it, and confirm that "cannot target it precisely" means no targeted attack at all. A fresh run also needs a Retsu sheet or scene; the repository has only the journal playback.
+Owner ruling: "presence plus direction". She knows something is there and its direction, but not its exact location, and cannot target it precisely. The historical replay is unchanged. The owner's follow-up answers: range 60 ft, not blocked by walls, and no targeted attack against the Aspect from this sense alone. Implemented as an unpublished sense with `determines: "direction"` and no line-of-effect test (`examples/roster/retsu_fresh.py`); `RetsuFreshSense` in `tests/test_sensing.py` covers direction without a pinpoint, the refused attack, the range and a wall. A fresh run still needs a Retsu sheet or scene; the repository has only the journal playback.
 
 ### Talon Power Attack category (7 December 2026)
 
-Owner ruling: "talons are magical and certainly not natural". Every Talon swing takes one-handed Power Attack (1:1). The shared claw profile carries `power_category: "one_hand"`, so all 23 Talon locations inherit it. The trip touch attack is not a Talon swing and stays unclassified. This supersedes the dated Multiattack ruling that treated the Talons as natural for that prerequisite. Multiattack is not in any code; say whether Arik keeps it, and from what source.
+Owner ruling: "talons are magical and certainly not natural". Every Talon swing takes one-handed Power Attack (1:1). The shared claw profile carries `power_category: "one_hand"`, so all 23 Talon locations inherit it. The trip touch attack is not a Talon swing and stays unclassified. This supersedes the dated Multiattack ruling that treated the Talons as natural for that prerequisite, and the owner dropped Multiattack from Arik ("drop"). No code or sheet value carried it.
 
 ### Hybrid Dodge for converted 3.5 creatures (7 December 2026)
 

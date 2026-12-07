@@ -276,3 +276,47 @@ class RetsuRecordedState(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class RetsuFreshSense(unittest.TestCase):
+    """Owner ruling, 7 December 2026: presence plus direction, 60 ft, walls
+    do not block it, and no targeted attack from this sense alone."""
+
+    def duel(self, hob_at=(40, 0, 0), zones=None):
+        sys.path.insert(0, str(ROOT / "examples" / "roster"))
+        import retsu_fresh
+
+        retsu = dict(id="Retsu", team="a", position=[0, 0, 0], speed=30, senses=retsu_fresh.spiritual_sense())
+        hob = dict(id="Hob", team="b", position=list(hob_at), speed=30, invisible=True)
+        return scene(1, [retsu, hob], [EVOKER, HOB], [1, 0], zones=zones, hearing=False), retsu_fresh
+
+    def test_direction_without_location_or_targeting(self):
+        state, _ = self.duel()
+        state, log = r.step(state, dict(main="pass"))  # the hob's turn; hers starts next
+        state, log = r.step(state, dict(main="pass"))
+        view = r.awareness(state, "Retsu")
+        self.assertEqual(view["pinpointed"], {})
+        self.assertIn("Hob", view["direction"])
+        with self.assertRaisesRegex(ValueError, "target unavailable|no perceived target"):
+            r.step(dict(state, order=[0, 1], index=0), dict(main="Magic Missile", target="Hob"))
+        seen, _ = self.duel()
+        seen["actors"][1]["invisible"] = False
+        r.step(dict(seen, order=[0, 1], index=0), dict(main="Magic Missile", target="Hob"))
+
+    def test_range_and_walls(self):
+        far, _ = self.duel(hob_at=(70, 0, 0))
+        far, _ = r.step(far, dict(main="pass"))
+        far, _ = r.step(far, dict(main="pass"))
+        self.assertNotIn("Hob", r.awareness(far, "Retsu")["direction"])
+        walled, _ = self.duel(zones=[dict(min=[19, -5, 0], max=[20, 5, 10], tags=["solid", "barrier"])])
+        walled, _ = r.step(walled, dict(main="pass"))
+        walled, _ = r.step(walled, dict(main="pass"))
+        self.assertIn("Hob", r.awareness(walled, "Retsu")["direction"])
+
+    def test_historical_replay_is_refused(self):
+        _, retsu_fresh = self.duel()
+        with self.assertRaisesRegex(ValueError, "historical replay"):
+            retsu_fresh.fresh(dict(actors=[dict(id="Retsu")], tape=[]))
+        out = retsu_fresh.fresh(dict(actors=[dict(id="Retsu")]))
+        self.assertEqual(out["actors"][0]["senses"]["spiritual"]["determines"], "direction")
+

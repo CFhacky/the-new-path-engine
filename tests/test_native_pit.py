@@ -155,7 +155,7 @@ class KernelPit(unittest.TestCase):
 
     def test_death_throes_replays(self):
         """Owner ruling 2026-12-07: Arik's Death Throes resolves by default as
-        a Reflex save (DC 10 + half Hit Dice + Con) for every creature in the
+        a Reflex save (DC 26: 10 + half of 20 Hit Dice + the ruled Con 22) for every creature in the
         burst but him, half on a success, the odd point to fire."""
         for seed in (8, 19):
             setup = dict(fixture="pit", mode="measured", school="default", gap=5, seed=seed, adaptive=True,
@@ -163,7 +163,7 @@ class KernelPit(unittest.TestCase):
             trace, _, _ = cl.record(cl.pit_state(setup), cl.pit_planner("measured", 200), setup=setup)
             fired = [e["event"] for a in trace["attempts"] for e in a.get("events") or []
                      if "lethal_trigger" in e.get("event", {})]
-            self.assertEqual([(e["save"], e["dc"], e["affected"]) for e in fired], [("ref", 23, ["Rilvyr"])])
+            self.assertEqual([(e["save"], e["dc"], e["affected"]) for e in fired], [("ref", 26, ["Rilvyr"])])
             self.assertLess(next(n for n, a in enumerate(trace["attempts"]) if "lethal_trigger" in json.dumps(a)),
                             len(trace["attempts"]) - 1)
             with self.subTest(seed=seed), bridge.native(self.exe, "replay"):

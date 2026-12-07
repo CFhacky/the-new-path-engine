@@ -140,7 +140,7 @@ def run():
         print("## " + c["name"] + "\n")
         print(str(c["source"]) + "\n")
         if c["name"] == "Rilvyr":
-            print("The separate opt-in weapon-disarm fixture includes the primary and reserve forms, deliberate lethal and restrained unarmed strikes, and the restrained movement opportunity. Empty-hand Dodge is 12. A native unarmed Parry rating remains unsourced: the 7 December 2026 ruling derives it from an unarmed skill the sheet does not give. See [pit tests](../tests/test_pit.py).\n")
+            print("The separate opt-in weapon-disarm fixture includes the primary and reserve forms, deliberate lethal and restrained unarmed strikes, and the restrained movement opportunity. Empty-hand Dodge is 12. Rilvyr's native unarmed Parry rating remains unsourced; the 7 December 2026 Parry ruling covers Arik only. See [pit tests](../tests/test_pit.py).\n")
         if c.get("skill_ranks"):
             print("Proposed purchased ranks. These do not grant any feat.\n")
             table(["Skill", "Ranks"], sorted(c["skill_ranks"].items()))
