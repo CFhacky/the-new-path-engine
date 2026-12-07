@@ -212,13 +212,19 @@ const FORM_KEYS: &[&str] = &[
     "item_source", "draw_action", "draw_source", "stow_action", "stow_source", "switch_main",
 ];
 /// skill_check.ACTIONS_TABLE rows the slice can provoke with (provokes_aoo True).
-const PROVOKING: [&str; 5] =
-    [CASTING, "move more than 5 feet", "sheathe a weapon", "pick up an item", "stand up from prone"];
+const PROVOKING: [&str; 6] = [
+    CASTING,
+    "move more than 5 feet",
+    "sheathe a weapon",
+    "pick up an item",
+    "stand up from prone",
+    "disarm foe",
+];
 const CASTING: &str = "cast a spell (1 action casting time)";
 /// skill_check.ACTIONS_TABLE["_source"].
 const ACTION_SOURCE: &str = "PH p.133-160";
-const ACTOR_KEYS: [&str; 21] =
-    ["languages", "living", "darkvision", "shadow_step", "dodge_target", "omitted_lethal_triggers", "fields",
+const ACTOR_KEYS: [&str; 24] =
+    ["disarm_profiles", "disarm_size", "counter_disarm", "languages", "living", "darkvision", "shadow_step", "dodge_target", "omitted_lethal_triggers", "fields",
      "mobility", "ranges", "requires_ground", "tumble", "reach", "id", "team", "position", "speed", "spells", "standard", "opportunity", "flat_footed", "summoned_by"];
 /// Every declaration key the roster accepts (roster.py `run`).
 const DECLARATIONS: [&str; 23] = [
@@ -651,6 +657,21 @@ impl Turn {
             }
             if !a.get("tumble").map_or(true, is_int) {
                 return unsupported("actor Tumble bonus");
+            }
+            // roster's disarm profiles: per held form, the attack and the grip.
+            let profile = |p: &Value| {
+                p.as_object().is_some_and(|p| {
+                    p.keys().all(|k| matches!(k.as_str(), "attack" | "grip" | "locked"))
+                        && p.get("attack").is_some_and(Value::is_i64)
+                        && p.get("grip").and_then(Value::as_str).is_some_and(|g| matches!(g, "light" | "one_hand" | "two_hand"))
+                        && p.get("locked").map_or(true, Value::is_boolean)
+                })
+            };
+            if !a.get("disarm_profiles").map_or(true, |d| d.as_object().is_some_and(|d| d.values().all(profile)))
+                || !a.get("disarm_size").map_or(true, Value::is_i64)
+                || !a.get("counter_disarm").map_or(true, Value::is_boolean)
+            {
+                return unsupported("disarm profile");
             }
             let strings = |v: &Value| v.as_array().is_some_and(|l| l.iter().all(|x| x.as_str().is_some_and(|x| !x.is_empty())));
             let table = |v: &Value, ok: &dyn Fn(&Value) -> bool| v.as_object().is_some_and(|m| m.values().all(ok));
@@ -2997,6 +3018,10 @@ impl Turn {
                 return no("requires living listener and shared audible language");
             }
         }
+        let disarms = self.rule(k, name)["effects"].as_array().is_some_and(|l| l.iter().any(|e| e["op"] == json!("disarm")));
+        if disarms && !self.disarm_available(k, j) {
+            return no("disarm requires two equipped melee weapons in reach");
+        }
         // requires_ground: no supported state has ground tags (zones).
         if self.s["actors"][k].get("requires_ground").and_then(|g| g.get(name)).is_some() {
             return no("terrain");
@@ -3569,7 +3594,18 @@ impl Turn {
         // roster.Turn.effect: summons, disarms and areas first.
         match op.as_str() {
             "summon" => return self.summon(i, e),
-            "disarm" => return unsupported("disarm effect"),
+            "disarm" => {
+                if e.as_object().is_some_and(|m| m.len() != 2) || e["target"] != json!("other") {
+                    return unsupported("disarm effect");
+                }
+                let Some(target) = self.other(i) else {
+                    return unsupported("disarm without an opponent");
+                };
+                if self.disarm_available(i, target) {
+                    self.disarm(i, target)?;
+                }
+                return Ok(());
+            }
             _ => {}
         }
         if e.get("cone").is_some() {
@@ -4894,6 +4930,18 @@ impl Turn {
             self.event(json!({"actor": i, "previous": previous, "transition": name, "reason": reason}));
             self.s["units"][i]["form"] = name.clone();
         }
+        // Drawing a weapon with a disarm profile ends one disarmed status.
+        let profiled = name.as_str().is_some_and(|n| {
+            self.s["actors"][i].get("disarm_profiles").and_then(|p| p.get(n)).is_some()
+        });
+        if profiled {
+            let Some(st) = self.s["units"][i].get_mut("statuses").and_then(Value::as_array_mut) else {
+                return unsupported("statuses");
+            };
+            if let Some(p) = st.iter().position(|x| x == "disarmed") {
+                st.remove(p);
+            }
+        }
         // A landing after lost flight is terrain the kernel does not resolve.
         if flying && self.travel(i, true) == 0.0 && self.pos(i)[2] > 0.0 {
             return unsupported("landing after a form change");
@@ -4913,6 +4961,101 @@ impl Turn {
         }
         if let Some(next) = self.form(i).get("lost").and_then(|l| l.get(status)).cloned() {
             self.change(i, &next, status)?;
+        }
+        Ok(())
+    }
+    /// roster.Turn.held_disarm_profile: the held weapon a disarm contests.
+    fn held_disarm_profile(&self, k: usize) -> Option<Value> {
+        let unit = &self.s["units"][k];
+        let disarmed = unit["statuses"].as_array().is_some_and(|s| s.contains(&json!("disarmed")));
+        if disarmed || self.crippled(k, &json!("Arm/Weapon Hand")) {
+            return None;
+        }
+        let form = unit["form"].as_str()?;
+        self.s["actors"][k].get("disarm_profiles").and_then(|p| p.get(form)).cloned()
+    }
+    /// roster.Turn.disarm_available (no supported state has zones).
+    fn disarm_available(&mut self, a: usize, d: usize) -> bool {
+        a != d
+            && self.present(a)
+            && self.present(d)
+            && !self.disabled(a)
+            && self.sees(a, d)
+            && dist(self.pos(a), self.pos(d)) <= self.s["actors"][a].get("reach").and_then(Value::as_f64).unwrap_or(5.0)
+            && self.held_disarm_profile(a).is_some()
+            && self.held_disarm_profile(d).is_some()
+            && !self.form(d).get("protected").and_then(Value::as_array).is_some_and(|p| p.contains(&json!("disarmed")))
+    }
+    /// roster.Turn.disarm_feat: the Improved Disarm receipt, if any.
+    fn disarm_feat(&self, k: usize) -> R<Value> {
+        let rows = self.s["sheets"][k].get("feat_checks").and_then(Value::as_array).cloned().unwrap_or_default();
+        let row = rows.into_iter().find(|r| {
+            r["name"].as_str().is_some_and(|n| n.to_lowercase() == "improved disarm") && r["status"] == json!("pass")
+        });
+        match row.map(|r| r.get("sha256").cloned()) {
+            None => Ok(Value::Null),
+            Some(Some(Value::String(h))) if !h.is_empty() => Ok(json!(h)),
+            Some(_) => unsupported("Improved Disarm receipt"),
+        }
+    }
+    /// roster.Turn.disarm_contest: opposed held-weapon attacks.
+    fn disarm_contest(&mut self, a: usize, d: usize, feat: Value, counter: bool) -> R<bool> {
+        let size = |k: usize| self.s["actors"][k].get("disarm_size").and_then(Value::as_i64);
+        let (Some(sa), Some(sd)) = (size(a), size(d)) else {
+            return unsupported("disarm size");
+        };
+        let (Some(attack), Some(defense)) = (self.held_disarm_profile(a), self.held_disarm_profile(d)) else {
+            return unsupported("disarm profile");
+        };
+        let expertise = |t: &Self, k: usize| t.s["units"][k].get("expertise").and_then(Value::as_i64).unwrap_or(0);
+        let accuracy = [self.mod_sum(a, "accuracy") - expertise(self, a), self.mod_sum(d, "accuracy") - expertise(self, d)];
+        let faces = [self.die(20)?, self.die(20)?];
+        let out = self.op(
+            "disarm_contest",
+            json!({
+                "attacks": [attack["attack"], defense["attack"]],
+                "grips": [attack["grip"], defense["grip"]],
+                "size_difference": sa - sd,
+                "accuracy": accuracy,
+                "improved": !feat.is_null(),
+                "locked": defense.get("locked") == Some(&json!(true)),
+                "faces": faces,
+            }),
+        )?;
+        let success = out[1].as_bool().unwrap_or(false);
+        self.event(json!({
+            "actor": a, "target": d, "disarm": if counter { "counter" } else { "attempt" },
+            "faces": faces, "bonuses": out[0], "improved_disarm": feat, "success": success,
+        }));
+        if success {
+            let unit = self.s["units"][d].as_object_mut().expect("unit");
+            let statuses = unit.entry("statuses").or_insert_with(|| json!([]));
+            statuses.as_array_mut().expect("statuses").push(json!("disarmed"));
+            self.lost(d, "disarmed")?;
+        }
+        Ok(success)
+    }
+    /// roster.Turn.disarm: without Improved Disarm the attempt provokes the
+    /// defender, and a failure invites a counter-disarm.
+    fn disarm(&mut self, a: usize, d: usize) -> R<()> {
+        let feat = self.disarm_feat(a)?;
+        if feat.is_null() {
+            let at = self.pos(a);
+            let damage = self.provoke_threats(a, at, &mut Vec::new(), "disarm foe", Some(d), false)?;
+            if !damage.is_empty() || !self.disarm_available(a, d) {
+                self.event(json!({"actor": a, "target": d, "disarm": "interrupted"}));
+                return Ok(());
+            }
+        }
+        if self.disarm_contest(a, d, feat.clone(), false)? {
+            return Ok(());
+        }
+        if feat.is_null()
+            && self.s["actors"][d].get("counter_disarm") == Some(&json!(true))
+            && self.disarm_available(d, a)
+        {
+            let theirs = self.disarm_feat(d)?;
+            self.disarm_contest(d, a, theirs, true)?;
         }
         Ok(())
     }

@@ -548,7 +548,8 @@ SAMPLE = dict(fixture="pit", mode="measured", school="default", gap=5, seed=5001
 def pit_state(setup):
     import pit
 
-    reports = pit.prepare(setup["mode"], setup["school"])
+    options = dict(weapon_disarm=True) if setup.get("weapon_disarm") else {}
+    reports = pit.prepare(setup["mode"], setup["school"], **options)
     return pit.setup(reports, setup["gap"], setup["seed"], adaptive=setup["adaptive"],
                      trace=setup["trace"])
 
