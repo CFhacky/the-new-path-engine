@@ -823,7 +823,8 @@ def validate(report):
         ready=not errors,
         coverage=(
             "scoped"
-            if report.get("training_unverified")
+            if report.get("spell_sources")
+            or report.get("training_unverified")
             or c.get("omitted")
             or c.get("unparsed")
             or c.get("scope")
@@ -876,6 +877,10 @@ def unit(report):
 
 
 def start(reports, seed=None):
+    require(
+        not any(r.get("fields") or r.get("spell_sources") for r in reports),
+        "use roster for spatial spell effects",
+    )
     require(len(reports) == 2, "duel requires two sheets")
     names = [x["card"]["name"] for x in reports]
     require(len(set(names)) == 2, "duplicate participant")

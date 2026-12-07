@@ -191,6 +191,8 @@ class Integration(unittest.TestCase):
         report = pit.a.validate(pit.sheets.compile_sheet(card))
         self.assertTrue(report["ready"], report["errors"])
         self.assertEqual(report["fields"]["Quiet"]["rounds"], 30)
+        with self.assertRaisesRegex(ValueError, "use roster"):
+            pit.a.start([report, self.cards[1]], 1)
         actors = pit.actors(self.cards, 5)
         state = r.start([report, self.cards[1]], actors, 1, True)
         self.assertEqual(state["actors"][0]["fields"]["Quiet"]["radius"], 20)
