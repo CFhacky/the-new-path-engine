@@ -149,5 +149,33 @@ class KernelPit(unittest.TestCase):
             self.assertIn(text, seen)
 
 
+    def test_weapon_disarm_replays(self):
+        """Rilvyr's Weapon Disarm against Arik's held weapon.
+
+        With Improved Disarm the contest runs at +4 without provoking.
+        Without the feat it provokes Arik first (an interrupted attempt
+        never rolls), and a failure lets Arik counter-disarm when his sheet
+        allows. Drawing a profiled weapon ends one disarmed status."""
+        def plain(state):
+            state["sheets"][1]["feat_checks"] = [
+                r for r in state["sheets"][1]["feat_checks"] if r["name"].lower() != "improved disarm"]
+            state["actors"][0]["counter_disarm"] = True
+            return state
+
+        seen = ""
+        for seed, edit in ((5, lambda s: s), (6, plain), (9, plain), (12, plain)):
+            setup = dict(fixture="pit", mode="measured", school="default", gap=5, seed=seed, adaptive=True,
+                         trace=True, weapon_disarm=True)
+            trace, _, _ = cl.record(edit(cl.pit_state(setup)), cl.pit_planner("measured", 200), setup=setup)
+            with self.subTest(seed=seed), bridge.native(self.exe, "replay"):
+                matched, reason, result = prefix(trace, edit(cl.pit_state(setup)))
+                self.assertIsNone(reason, f"attempt {matched}")
+                self.assertFalse(result["diverged"], result)
+            seen += json.dumps([a.get("events") for a in trace["attempts"]])
+        for text in ('"disarm": "attempt"', '"disarm": "counter"', '"disarm": "interrupted"',
+                     '"provoked_by_action": "disarm foe"', '"improved_disarm": null', '"reason": "disarmed"'):
+            self.assertIn(text, seen)
+
+
 if __name__ == "__main__":
     unittest.main()
