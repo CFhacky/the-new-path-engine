@@ -471,7 +471,7 @@ class Turn(a.Turn):
             return
         if any(
             e.get(k)
-            for k in ("once", "contact", "on_hit", "ray_cl", "scale", "check_bonus", "touch")
+            for k in ("once", "contact", "on_hit", "ray_cl", "scale", "check_bonus", "touch", "nightmare")
         ):
             self.events.append(
                 dict(actor=i, cleave_skipped="special profile requires a separate ordinary attack")

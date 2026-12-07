@@ -491,6 +491,8 @@ class StrikeHooks:
     favored: bool = False
     immune_base: bool = False
     base_packet: Any = None
+    strike_multiplier: int = 1
+    extra_weapon_damage: Any = None
 
 
 def resolve_strike(attacker: Attacker, defender: Defender, strike: Strike,
@@ -659,8 +661,20 @@ def resolve_strike(attacker: Attacker, defender: Defender, strike: Strike,
             multiplier = tmul
             multiplier_source = f"targeted {strike.targeted} x{tmul} (impaling)"
 
+    strike_multiplier = getattr(hooks, "strike_multiplier", 1)
+    if strike_multiplier > 1:
+        multiplier += strike_multiplier - 1
+        entry["strike_multiplier"] = strike_multiplier
+        multiplier_source = "maneuver" if multiplier_source is None else multiplier_source + " plus maneuver"
+
     immune_base = bool(hooks and hooks.immune_base)
     final_damage = 0 if immune_base else dmg_total * multiplier
+    extra_weapon_damage = getattr(hooks, "extra_weapon_damage", None)
+    if extra_weapon_damage is not None:
+        extra = extra_weapon_damage()
+        extra_dr = 0 if attacker.weapon.ignores_armor else min(extra, max(0, defender.dr - dr_applied))
+        entry["extra_weapon_damage"] = {"raw": extra, "applied": 0 if immune_base else extra - extra_dr}
+        final_damage += entry["extra_weapon_damage"]["applied"]
     base_packet = getattr(hooks, "base_packet", None)
     if base_packet is not None:
         entry["base_packet"] = base_packet(final_damage)
