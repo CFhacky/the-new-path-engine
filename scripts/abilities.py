@@ -1946,7 +1946,12 @@ class Turn:
                     u["held_by"] = i
                 else:
                     u["prone"] = True
-                    self.effect(i, e["follow"])
+                    follow = e["follow"]
+                    blocker = self.power_blocker(i, {"effects": [follow]})
+                    if blocker:
+                        self.events.append(dict(actor=i, target=j, trip_follow_up_skipped=blocker))
+                    else:
+                        self.effect(i, follow)
             return
         if op == "dream_call":
             old = self.u[i].get("dream", {})

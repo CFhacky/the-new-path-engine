@@ -602,6 +602,29 @@ class Integration(unittest.TestCase):
                 self.assertEqual(any("riposte_skipped" in e for e in t.events), not expected_reply)
                 self.assertEqual(t.u[0]["power_attack"], [2])
 
+    def test_trip_preserves_prone_when_exchange_blocks_follow_up(self):
+        t = self.turn()
+        t.u[0]["form"] = "talons"
+        t.u[0]["power_attack"] = [2]
+        trip = t.rules[0]["Trip"]["effects"][0]["contact"][0]
+        with pit.a.f.using_dice(lambda sides: min(10, sides)):
+            t.effect(0, trip)
+        self.assertTrue(t.u[1]["prone"])
+        self.assertEqual(t.u[0]["power_attack"], [2])
+        self.assertTrue(any("trip_follow_up_skipped" in e for e in t.events))
+
+    def test_unclassified_opportunity_does_not_abort_movement(self):
+        state = r.start(self.cards, pit.actors(self.cards, 5), 9, True)
+        state["order"] = [1, 0]
+        state["units"][0]["form"] = "talons"
+        state["units"][0]["power_attack"] = [2]
+        budget = state["units"][0]["opportunity_left"]
+        after, log = r.step(state, dict(move=[20, 0, 0]))
+        self.assertEqual(after["actors"][1]["position"], [20, 0, 0])
+        self.assertEqual(after["units"][0]["power_attack"], [2])
+        self.assertEqual(after["units"][0]["opportunity_left"], budget)
+        self.assertTrue(any(e.get("opportunity_skipped") == "talons single" for e in log["events"]))
+
     def test_power_preview_tracks_shared_slots_without_spending(self):
         t = self.turn()
         t.u[0]["left"]["sample"] = 1
