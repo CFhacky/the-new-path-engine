@@ -2,6 +2,10 @@
 
 Follow [phase status](STATUS.md) and [original acceptance criteria](ROADMAP.md) first. Earlier next-step notes below are historical. Update phase status on every pass.
 
+## Existing weapon counter and stance
+
+Wall of Blades now respects tracked weapon availability and Dexterity denial. Pearl of Black Doubt recognizes melee reach and keeps its distinct dodge modifier. The measured 250-bout audit remains 164 scoped Arik outcomes and 86 pending lethal resolutions. Next audit the original Codex timing and effect limits of the remaining metadata-backed maneuvers, especially Iron Heart Surge and Quicksilver Motion.
+
 ## Original Codex dodge and Concentration damage
 
 Zephyr Dance joins the direct binding list. Insightful Strike and Greater Insightful Strike preserve their authored replacement damage under ordinary buffs. Next audit the remaining historical counter mappings against the existing source. Do not assign additional maneuvers to Rilvyr or Arik without sheet authority.
