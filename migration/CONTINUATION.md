@@ -1,5 +1,11 @@
 # New Path Engine continuing work
 
+## Monk eligibility and actual outcomes
+
+Run python migration/decision_audit.py to reproduce [250 measured bouts](DECISIONS_IN_PLAY.md). The validator reports three Monk thresholds independently of executable bindings. This is diagnostic only. Separate grants and alternative implementations still require evidence. All 1,083 declarations that did not trigger now have recorded reasons. Of those, 594 were parried. Test an optional policy that conserves uses until defense pressure rises, comparing actual applications and wins on fresh seeds. Keep the declaration before the roll and avoid private defender information. Continue the feature audit for both sheets.
+
+Local verification passed 175 tests with one private corpus skip. All 90 paired comparisons matched. The measured scenario remains scoped.
+
 ## Flight and form transitions
 
 Roster movement takes the fastest independent flight speed. Losing the last source at expiry or on form change checks altitude immediately. A legal move to ground before expiry avoids the fall. Scenario JSON accepts preserve_concealment actor IDs and an optional fall_policy. For clear vertical paths to zero elevation, physical_d6 uses one die per full ten feet capped at twenty, through existing physical mitigation. Safe descent uses safe. These are simulation choices. Neither is a campaign ruling. A damaging drop without a policy or a blocked descent rejects the turn transactionally. Elevated surfaces, special slow descents and automatic advance planning remain open.
