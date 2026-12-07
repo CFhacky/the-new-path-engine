@@ -59,7 +59,8 @@ fn unsupported<T>(why: impl Into<String>) -> R<T> {
     Err(Stop::Unsupported(why.into()))
 }
 
-const STATE_KEYS: [&str; 21] = [
+const STATE_KEYS: [&str; 22] = [
+    "fall_policy",
     "dropped",
     "stun_duration",
     "adaptive",
@@ -164,7 +165,7 @@ const NATIVE_KEYS: [&str; 25] = [
     "nonlethal",
 ];
 const PROFILE_KEYS: &[&str] = &[
-    "best_pair", "bypass_electric", "check_bonus", "close_range", "confirm", "contact", "declare",
+    "best_pair", "deceptive", "bypass_electric", "check_bonus", "close_range", "confirm", "contact", "declare",
     "extra_slots", "fatigue_exempt", "flurry_slots", "offsets", "point_blank", "precision", "primary",
     "requires_limb", "riders", "scale",
     "op",
@@ -229,8 +230,8 @@ const PROVOKING: [&str; 6] = [
 const CASTING: &str = "cast a spell (1 action casting time)";
 /// skill_check.ACTIONS_TABLE["_source"].
 const ACTION_SOURCE: &str = "PH p.133-160";
-const ACTOR_KEYS: [&str; 25] =
-    ["lethal_bindings", "disarm_profiles", "disarm_size", "counter_disarm", "languages", "living", "darkvision", "shadow_step", "dodge_target", "omitted_lethal_triggers", "fields",
+const ACTOR_KEYS: [&str; 32] =
+    ["regeneration", "regen_start", "shared_hp", "shared_pools", "arrival", "exit", "fly", "lethal_bindings", "disarm_profiles", "disarm_size", "counter_disarm", "languages", "living", "darkvision", "shadow_step", "dodge_target", "omitted_lethal_triggers", "fields",
      "mobility", "ranges", "requires_ground", "tumble", "reach", "id", "team", "position", "speed", "spells", "standard", "opportunity", "flat_footed", "summoned_by"];
 /// Every declaration key the roster accepts (roster.py `run`).
 const DECLARATIONS: [&str; 23] = [
@@ -258,8 +259,8 @@ const DECLARATIONS: [&str; 23] = [
     "drop_item",
     "note_scent",
 ];
-const SUPPORTED_DECLARATIONS: [&str; 15] = [
-    "main", "swift", "target", "power_attack", "expertise", "move", "path", "ready", "withdraw", "tumble",
+const SUPPORTED_DECLARATIONS: [&str; 16] = [
+    "exit", "main", "swift", "target", "power_attack", "expertise", "move", "path", "ready", "withdraw", "tumble",
     "tumble_order", "accelerated_tumble", "form", "drop_item", "retrieve",
 ];
 /// abilities.action_evidence("drop an item"): the pinned action-table row's receipt.
@@ -581,6 +582,13 @@ struct Turn {
     /// roster.Turn.bind's `dream` alias: whose record in `dreams` each
     /// unit's current dream is (popped at the start and end of a turn).
     partner: Vec<Option<usize>>,
+    /// roster.Turn.self_actions: with no visible opponent, main or swift
+    /// names an action that then targets the actor itself.
+    self_actions: bool,
+    /// roster Body.track: whose hp and nonlethal each body reads and writes.
+    hp_owner: Vec<usize>,
+    /// roster Pools.shared: each shared pool key and the body that owns it.
+    pool_owner: Vec<Map<String, Value>>,
 }
 
 impl Turn {
@@ -627,7 +635,13 @@ impl Turn {
             Some(x) => x,
             None => return unsupported("turn index"),
         };
-        if state.get("escaped").and_then(Value::as_array).map_or(true, |e| !e.is_empty()) {
+        // roster: escaped actors are ids that left by their exit point.
+        let escaped_ok = state.get("escaped").and_then(Value::as_array).is_some_and(|e| {
+            let ids: Vec<&str> = state["actors"].as_array().into_iter().flatten().filter_map(|a| a["id"].as_str()).collect();
+            e.iter().all(|x| x.as_str().is_some_and(|x| ids.contains(&x)))
+                && e.iter().enumerate().all(|(n, x)| !e[..n].contains(x))
+        });
+        if !escaped_ok {
             return unsupported("escaped actors");
         }
         if !state
@@ -676,6 +690,24 @@ impl Turn {
             }
             if !a.get("reach").map_or(true, |s| is_int(s) && s.as_i64().is_some_and(|s| s >= 0)) {
                 return unsupported("actor reach");
+            }
+            if !a.get("fly").map_or(true, |s| is_int(s) && s.as_i64().is_some_and(|s| s >= 0)) {
+                return unsupported("actor fly speed");
+            }
+            if !a.get("arrival").map_or(true, |s| is_int(s) && s.as_i64().is_some_and(|s| s >= 1)) {
+                return unsupported("actor arrival");
+            }
+            if !a.get("regeneration").map_or(true, |s| is_int(s) && s.as_i64().is_some_and(|s| s >= 0)) {
+                return unsupported("actor regeneration");
+            }
+            if !a.get("regen_start").map_or(true, |s| is_int(s) && s.as_i64().is_some_and(|s| s >= 1)) {
+                return unsupported("actor regen_start");
+            }
+            if !a.get("exit").map_or(true, |x| coords(x).is_some_and(|p| p.iter().all(|c| c.is_finite()))) {
+                return unsupported("actor exit point");
+            }
+            if a.contains_key("summoned_by") && a.contains_key("arrival") {
+                return unsupported("summoned creature with arrival");
             }
             if !a.get("tumble").map_or(true, is_int) {
                 return unsupported("actor Tumble bonus");
@@ -764,6 +796,50 @@ impl Turn {
         }
         if (1..n).any(|k| ids[..k].contains(&ids[k])) {
             return unsupported("duplicate actor ids");
+        }
+        // roster.start: shared hit points and shared pools.
+        let mut hp_owner: Vec<usize> = (0..n).collect();
+        let mut pool_owner: Vec<Map<String, Value>> = vec![Map::new(); n];
+        for i in 0..n {
+            let x = &state["actors"][i];
+            if let Some(o) = x.get("shared_hp") {
+                let Some(j) = o.as_str().and_then(|o| ids.iter().position(|y| y == o)) else {
+                    return unsupported("shared HP owner");
+                };
+                if j == i || teams[j] != teams[i] || state["actors"][j].get("shared_hp").is_some() {
+                    return unsupported("invalid HP owner");
+                }
+                let (a, b) = (&state["units"][i]["native"], &state["units"][j]["native"]);
+                if ["hp", "max_hp", "nonlethal"].iter().any(|k| a[*k] != b[*k]) {
+                    return unsupported("shared HP totals differ");
+                }
+                hp_owner[i] = j;
+            }
+            if let Some(sp) = x.get("shared_pools") {
+                let Some(sp) = sp.as_object().filter(|m| m.values().all(Value::is_string)) else {
+                    return unsupported("shared pool record");
+                };
+                for (k, o) in sp {
+                    let Some(j) = o.as_str().and_then(|o| ids.iter().position(|y| y == o)) else {
+                        return unsupported("shared pool record");
+                    };
+                    if j == i
+                        || teams[j] != teams[i]
+                        || state["actors"][j].get("shared_pools").is_some_and(|m| m.get(k).is_some())
+                    {
+                        return unsupported("invalid pool owner");
+                    }
+                    let (li, lj) = (&state["units"][i]["left"], &state["units"][j]["left"]);
+                    let (pi, pj) = (&state["sheets"][i]["card"]["pools"], &state["sheets"][j]["card"]["pools"]);
+                    if li.get(k).is_none() || lj.get(k).is_none() || pi.get(k).is_none() || pi.get(k) != pj.get(k) {
+                        return unsupported("pool definitions differ");
+                    }
+                    if li[k] != lj[k] {
+                        return unsupported("shared pool balances differ");
+                    }
+                    pool_owner[i].insert(k.clone(), json!(j));
+                }
+            }
         }
         // Summoned creatures (roster.start): one pending-or-later record per
         // creature declared summoned_by a teammate.
@@ -868,6 +944,14 @@ impl Turn {
                 }
             }
             Self::check_threat(&state["actors"][k], &state["sheets"][k]["rules"])?;
+            // roster.start: requires_ground names scene abilities.
+            let rules = &state["sheets"][k]["rules"];
+            if state["actors"][k].get("requires_ground").and_then(Value::as_object).is_some_and(|g| g.keys().any(|r| rules.get(r).is_none())) {
+                return unsupported("requires_ground names an unknown rule");
+            }
+        }
+        if !state.get("fall_policy").map_or(true, |p| matches!(p.as_str(), Some("physical_d6" | "safe"))) {
+            return unsupported("fall policy");
         }
         // The initiative timeline and held Ready actions (roster.Turn with clock).
         let timeline = state.get("timeline");
@@ -956,6 +1040,9 @@ impl Turn {
             watch,
             sensing,
             partner: vec![None; n],
+            hp_owner,
+            pool_owner,
+            self_actions: false,
             i,
             round,
             ids,
@@ -1152,6 +1239,7 @@ impl Turn {
             if !e.get("max_range").map_or(true, Value::is_number)
                 || !e.get("damage_kind").map_or(true, Value::is_string)
                 || !e.get("ray_cl").map_or(true, is_int)
+                || !e.get("deceptive").map_or(true, is_int)
             {
                 return unsupported(format!("ranged profile numbers on {name}"));
             }
@@ -1378,6 +1466,7 @@ impl Turn {
     // ------------------------------------------------------------ state access
 
     fn nat(&self, k: usize, f: &str) -> &Value {
+        let k = if f == "hp" || f == "nonlethal" { self.hp_owner[k] } else { k };
         &self.s["units"][k]["native"][f]
     }
     fn ni(&self, k: usize, f: &str) -> i64 {
@@ -1395,6 +1484,9 @@ impl Turn {
                 }
             }
         }
+        // Body.track: hp and nonlethal live on the owner's body; the watch
+        // stays with the body that was struck.
+        let k = if f == "hp" || f == "nonlethal" { self.hp_owner[k] } else { k };
         self.s["units"][k]["native"][f] = v;
     }
     fn name(&self, k: usize) -> String {
@@ -1487,14 +1579,26 @@ impl Turn {
             .map(|c| c.iter().map(|(p, n)| (p.clone(), n.as_i64().unwrap_or(0))).collect())
             .unwrap_or_default()
     }
+    /// The body whose balance of this pool a body spends (roster Pools).
+    fn pool_of(&self, k: usize, pool: &str) -> usize {
+        self.pool_owner[k].get(pool).and_then(Value::as_u64).map_or(k, |j| j as usize)
+    }
     fn left(&self, k: usize, pool: &str) -> i64 {
-        self.s["units"][k]["left"][pool].as_i64().unwrap_or(0)
+        self.s["units"][self.pool_of(k, pool)]["left"][pool].as_i64().unwrap_or(0)
+    }
+    fn set_left(&mut self, k: usize, pool: &str, v: Value) {
+        let k = self.pool_of(k, pool);
+        self.s["units"][k]["left"][pool] = v;
     }
     /// The card's pools as round_upkeep and turn_upkeep read them.
     fn pools(&self, k: usize, regen: bool) -> (Vec<String>, Vec<Value>) {
         let mut names = Vec::new();
         let mut rows = Vec::new();
         for (name, pool) in self.s["sheets"][k]["card"]["pools"].as_object().into_iter().flatten() {
+            // roster.owns_pool: a shared pool is kept by its owner's upkeep.
+            if self.pool_owner[k].contains_key(name) {
+                continue;
+            }
             let reset = pool.get("reset").cloned().unwrap_or(json!("manual"));
             let mut row = vec![json!(self.left(k, name)), pool["max"].clone(), reset];
             if regen {
@@ -1508,7 +1612,10 @@ impl Turn {
 
     /// roster.Turn.alive: positive HP, not conceded, not escaped.
     fn alive(&self, k: usize) -> bool {
-        self.ni(k, "hp") > 0 && self.s["units"][k]["conceded"] != json!(true) && self.summoned(k)
+        self.ni(k, "hp") > 0
+            && self.s["units"][k]["conceded"] != json!(true)
+            && !self.s["escaped"].as_array().is_some_and(|e| e.contains(&json!(self.ids[k])))
+            && self.summoned(k)
     }
     /// roster.Turn.summoned: an unsummoned, failed or expired creature is not
     /// in the encounter.
@@ -1522,9 +1629,9 @@ impl Turn {
             }
         }
     }
-    /// roster.Turn.present (no delayed arrivals in the slice).
+    /// roster.Turn.present: alive and arrived (arrival round, default 1).
     fn present(&self, k: usize) -> bool {
-        self.alive(k)
+        self.alive(k) && self.s["actors"][k].get("arrival").and_then(Value::as_i64).unwrap_or(1) <= self.round
     }
     /// abilities.Turn.mod: the sum of the active modifiers to one stat.
     fn mod_sum(&self, k: usize, stat: &str) -> i64 {
@@ -1570,6 +1677,8 @@ impl Turn {
         if mods.is_empty() {
             return Ok(());
         }
+        // roster.Turn.expire: a lapsed flight lands.
+        let flying = self.travel(k, true) > 0.0;
         let pairs: Vec<Value> = mods.iter().map(|m| json!([m["until"], m["expiry"]])).collect();
         let keep = self.op("expire", json!({"at": at, "turns": self.s["units"][k]["turns"], "mods": pairs}))?;
         let kept: Vec<Value> = mods
@@ -1588,7 +1697,7 @@ impl Turn {
             })
             .collect();
         self.s["units"][k]["mods"] = Value::Array(kept);
-        Ok(())
+        self.check_landing(k, flying)
     }
     /// roster.Turn.done. Records the winner once one side is left; an
     /// unconscious creature no longer holds its side.
@@ -1689,9 +1798,13 @@ impl Turn {
             self.sync_dream(k);
         }
     }
-    /// roster.Turn.dream_rounds (no shared bodies in the kernel).
+    /// roster.Turn.dream_rounds: every body on i's hit-point track.
     fn dream_rounds(&self, i: usize, j: usize) -> i64 {
-        self.s["units"][i]["dreams"][self.ids[j].as_str()]["used"].as_i64().unwrap_or(0)
+        let owner = self.hp_owner[i];
+        (0..self.n)
+            .filter(|&k| self.hp_owner[k] == owner)
+            .map(|k| self.s["units"][k]["dreams"][self.ids[j].as_str()]["used"].as_i64().unwrap_or(0))
+            .sum()
     }
     /// roster.Turn.learned_against: any creature's engaged, learned dream of j.
     fn learned_against(&self, j: usize) -> bool {
@@ -1749,6 +1862,10 @@ impl Turn {
             .filter(|(k, _)| !matches!(k.as_str(), "sheets" | "tape" | "bundles"))
             .map(|(k, v)| (k.clone(), v.clone()))
             .collect();
+        // event_trace: a checkpoint reads every body through its track and pools.
+        let mut projected = Value::Object(state);
+        self.project_shared(&mut projected);
+        let state = projected;
         let cursor = self
             .s
             .get("cursor")
@@ -1792,7 +1909,7 @@ impl Turn {
         }
         if let Some(main) = plan.get("main").and_then(Value::as_str) {
             if self.rule(i, main).get("full_round") == Some(&json!(true))
-                && (plan.contains_key("move") || plan.contains_key("path") || plan.contains_key("retrieve"))
+                && ["move", "path", "retrieve", "exit"].iter().any(|k| plan.contains_key(*k))
             {
                 return reject("full-round casting excludes movement");
             }
@@ -1852,6 +1969,16 @@ impl Turn {
                 }
             }
         }
+        // roster.Turn.run: regeneration, from its starting round, up to the
+        // body's own maximum.
+        let regen = self.s["actors"][i].get("regeneration").and_then(Value::as_i64).unwrap_or(0);
+        let start = self.s["actors"][i].get("regen_start").and_then(Value::as_i64).unwrap_or(1);
+        if regen != 0 && self.present(i) && self.round >= start {
+            let amount = regen.min(self.ni(i, "max_hp") - self.ni(i, "hp"));
+            let hp = self.ni(i, "hp") + amount;
+            self.set_nat(i, "hp", json!(hp));
+            self.event(json!({"actor": i, "regeneration": amount}));
+        }
         // abilities.Turn.run
         if self.done() {
             return reject("encounter already over");
@@ -1889,7 +2016,7 @@ impl Turn {
                 self.s["units"][j]["reactions"] = up["reactions"].clone();
                 self.s["units"][j]["opportunity_left"] = up["opportunity_left"].clone();
                 for (name, n) in self.pools(j, false).0.into_iter().zip(up["pools"].as_array().cloned().unwrap_or_default()) {
-                    self.s["units"][j]["left"][name] = n;
+                    self.set_left(j, &name, n);
                 }
             }
         }
@@ -1925,7 +2052,7 @@ impl Turn {
         self.swift = up["swift"].as_bool().unwrap_or(false);
         self.s["units"][i]["swift_debt"] = up["swift_debt"].clone();
         for (name, n) in names.into_iter().zip(up["pools"].as_array().cloned().unwrap_or_default()) {
-            self.s["units"][i]["left"][name] = n;
+            self.set_left(i, &name, n);
         }
         let skipped = self.begin_own_turn(i)? || self.disabled(i) || self.mod_sum(i, "forgo_turn") != 0;
         if skipped && self.trace {
@@ -2096,6 +2223,7 @@ impl Turn {
                 .collect();
             self.s["order"] = Value::Array(order);
         }
+        self.sync_shared();
         self.drop_dreams();
         self.done();
         let mut log = head;
@@ -2104,6 +2232,28 @@ impl Turn {
         log["round"] = json!(self.round);
         log["id"] = json!(self.ids[i]);
         Ok(log)
+    }
+
+    /// roster.run's write-back: each sharer's stored hp, nonlethal and shared
+    /// balances take the owner's live values.
+    fn sync_shared(&mut self) {
+        let mut s = std::mem::take(&mut self.s);
+        self.project_shared(&mut s);
+        self.s = s;
+    }
+    fn project_shared(&self, s: &mut Value) {
+        for i in 0..self.n {
+            let o = self.hp_owner[i];
+            if o != i {
+                for f in ["hp", "nonlethal"] {
+                    s["units"][i]["native"][f] = s["units"][o]["native"][f].clone();
+                }
+            }
+            for (k, j) in &self.pool_owner[i] {
+                let j = j.as_u64().unwrap_or(0) as usize;
+                s["units"][i]["left"][k.as_str()] = s["units"][j]["left"][k.as_str()].clone();
+            }
+        }
     }
 
     /// roster.Turn.record_activity, for the senses that read it.
@@ -2125,7 +2275,13 @@ impl Turn {
         let record = json!({
             "index": self.s["index"],
             "feet": feet_json,
-            "speed": self.s["actors"][i].get("speed").cloned().unwrap_or(json!(0)),
+            "speed": self.s["actors"][i]
+                .get("mobility")
+                .and_then(|m| m.get(self.s["units"][i]["form"].as_str().unwrap_or("")))
+                .and_then(|m| m.get("speed"))
+                .or_else(|| self.s["actors"][i].get("speed"))
+                .cloned()
+                .unwrap_or(json!(0)),
             "combat": !fired.is_empty(),
             "speaking": speaking,
             "physical": !fired.is_empty() || feet != 0.0,
@@ -2330,7 +2486,7 @@ impl Turn {
         if !shape {
             return reject("bad Ready");
         }
-        if plan.contains_key("main") {
+        if plan.contains_key("main") || plan.get("exit").is_some_and(truthy) {
             return reject("Ready spends main");
         }
         let Some(j) = r["against"].as_str().and_then(|a| self.ids.iter().position(|x| x == a)) else {
@@ -2573,6 +2729,23 @@ impl Turn {
                 return reject("retrieval spends move");
             }
         }
+        // roster.prepare_action: leaving by the declared exit point ends the
+        // turn and spends main.
+        if plan.get("exit").is_some_and(truthy) {
+            if ["target", "form", "swift", "main"].iter().any(|k| plan.contains_key(*k)) {
+                return reject("exit ends this turn");
+            }
+            let goal = self.s["actors"][i].get("exit").and_then(coords);
+            if goal.is_none() || goal != coords(&self.s["actors"][i]["position"]) {
+                return reject("exit point not reached");
+            }
+            let id = json!(self.ids[i]);
+            if let Some(e) = self.s["escaped"].as_array_mut() {
+                e.push(id.clone());
+            }
+            self.event(json!({"escaped": id}));
+            return Ok(true);
+        }
         let enemies: Vec<usize> = self.enemies(i).into_iter().filter(|&j| self.sees(i, j)).collect();
         let j = if let Some(t) = plan.get("target") {
             match t.as_str().and_then(|t| self.ids.iter().position(|x| x == t)) {
@@ -2589,7 +2762,17 @@ impl Turn {
             }
             best.0
         } else {
-            return unsupported("no visible opponent");
+            // roster.prepare_action: with no visible opponent the turn passes
+            // unless main or swift names an action, which then targets the
+            // actor itself (not ported).
+            if plan.contains_key("target") {
+                return reject("no visible opponent");
+            }
+            self.self_actions = ["main", "swift"].iter().any(|k| plan.get(*k).is_some_and(|v| v != "pass"));
+            if !self.self_actions {
+                return Ok(true);
+            }
+            i
         };
         self.bind(i, j);
         let distance = self.distance(i);
@@ -3033,7 +3216,7 @@ impl Turn {
         }
         for (pool, n) in self.costs(i, name) {
             let left = self.left(i, &pool);
-            self.s["units"][i]["left"][pool] = json!(left - n);
+            self.set_left(i, &pool, json!(left - n));
         }
         self.event(json!({"actor": i, "cancelled": name, "reason": "concentration"}));
         Ok(false)
@@ -3063,14 +3246,23 @@ impl Turn {
         if disarms && !self.disarm_available(k, j) {
             return no("disarm requires two equipped melee weapons in reach");
         }
-        // requires_ground: no supported state has ground tags (zones).
-        if self.s["actors"][k].get("requires_ground").and_then(|g| g.get(name)).is_some() {
+        // requires_ground: no supported state has ground tags (zones), so a
+        // tagged rule is always out of terrain.
+        if self.s["actors"][k].get("requires_ground").and_then(|g| g.get(name)).is_some_and(truthy) {
             return no("terrain");
         }
-        if k == j {
-            return no("requires opponent");
-        }
         let rule = self.rule(k, name).clone();
+        // roster.eligible: an action on oneself must be harmless, unfielded,
+        // in an ordinary window, and declared with no opponent in sight.
+        if k == j {
+            let effects = rule["effects"].as_array().cloned().unwrap_or_default();
+            let hostile = effects.iter().any(|e| e["target"] == "other" || matches!(e["op"].as_str(), Some("profile" | "guard")));
+            let fielded = self.s["actors"][k].get("fields").and_then(|f| f.get(name)).and_then(|f| f.get("target")).is_some_and(truthy);
+            let ordinary = matches!(rule["time"].as_str(), Some("swift" | "main" | "start" | "end"));
+            if hostile || fielded || !ordinary || !self.self_actions {
+                return no("requires opponent");
+            }
+        }
         let window = rule["time"].as_str().unwrap_or("").to_string();
         if self.moved && k == self.i && window == "main" && !self.standard(k).contains(&json!(name)) {
             return no("movement restriction");
@@ -3545,7 +3737,7 @@ impl Turn {
             if let Some(pool) = target.get("reroll_pool").and_then(Value::as_str) {
                 if score > defense && self.left(j, pool) > 0 {
                     let left = self.left(j, pool);
-                    self.s["units"][j]["left"][pool] = json!(left - 1);
+                    self.set_left(j, &pool, json!(left - 1));
                     defense = self.die(20)? + target["defense"].as_i64().unwrap_or(0);
                     self.events[n]["replacement"] = json!(defense);
                     self.events[n]["pool"] = json!(pool);
@@ -3585,7 +3777,7 @@ impl Turn {
                        "pools": pools}),
             )?;
             for ((pool, _), balance) in costs.iter().zip(out[0].as_array().cloned().unwrap_or_default()) {
-                self.s["units"][k]["left"][pool] = balance;
+                self.set_left(k, &pool, balance);
             }
             if out[1] == json!(true) {
                 if let Some(spent) = self.s["units"][k]["spent"].as_array_mut() {
@@ -3962,7 +4154,7 @@ impl Turn {
                 )?;
                 self.set_nat(j, "hp", out[0].clone());
                 if let Some(p) = pool {
-                    self.s["units"][j]["left"][p] = out[1].clone();
+                    self.set_left(j, &p, out[1].clone());
                 }
             }
             "restore" => {
@@ -3971,7 +4163,7 @@ impl Turn {
                 };
                 let max = self.s["sheets"][j]["card"]["pools"][pool]["max"].clone();
                 let out = self.op("restore", json!({"left": self.left(j, pool), "max": max, "value": value}))?;
-                self.s["units"][j]["left"][pool] = out;
+                self.set_left(j, &pool, out);
             }
             "substitute" | "save_bonus" => {
                 self.window.insert(op.clone(), json!(value));
@@ -4176,7 +4368,7 @@ impl Turn {
         if let Some(pool) = card.get("survival_pool").and_then(Value::as_str) {
             if self.ni(j, "hp") <= 0 && self.left(j, pool) > 0 {
                 let left = self.left(j, pool);
-                self.s["units"][j]["left"][pool] = json!(left - 1);
+                self.set_left(j, &pool, json!(left - 1));
                 let mut event = json!({"actor": j, "survival": pool, "prevented_endpoint": self.ni(j, "hp")});
                 if let Some(source) = card["pools"][pool].get("reset_source").filter(|s| truthy(s)) {
                     event["source"] = source.clone();
@@ -4220,7 +4412,7 @@ impl Turn {
         };
         let pool = spec["pool"].as_str().unwrap_or("").to_string();
         let left = self.left(j, &pool);
-        self.s["units"][j]["left"][pool.as_str()] = json!(left - 1);
+        self.set_left(j, &pool.as_str(), json!(left - 1));
         self.set_nat(j, "hp", spec["stabilize"].clone());
         let burst = self.roll(spec["burst"].as_str().unwrap_or(""))?;
         let radius = spec["radius"].as_f64().unwrap_or(0.0);
@@ -4310,7 +4502,7 @@ impl Turn {
         if let Some(paid) = e.get("paid_slot").and_then(Value::as_str) {
             if self.left(i, paid) > 0 {
                 let left = self.left(i, paid);
-                self.s["units"][i]["left"][paid] = json!(left - 1);
+                self.set_left(i, &paid, json!(left - 1));
                 offsets.insert(0, 0);
                 self.event(json!({"actor": i, "paid_slot": paid}));
             }
@@ -4384,7 +4576,7 @@ impl Turn {
             if cost.iter().all(|(k, n)| self.left(i, k) >= n.as_i64().unwrap_or(0)) {
                 for (k, n) in &cost {
                     let left = self.left(i, k);
-                    self.s["units"][i]["left"][k] = json!(left - n.as_i64().unwrap_or(0));
+                    self.set_left(i, &k, json!(left - n.as_i64().unwrap_or(0)));
                 }
                 self.event(json!({"actor": i, "ability": d["name"], "time": "declare", "cost": d["cost"],
                                   "result": "no trigger"}));
@@ -5094,9 +5286,34 @@ impl Turn {
                 st.remove(p);
             }
         }
-        // A landing after lost flight is terrain the kernel does not resolve.
-        if flying && self.travel(i, true) == 0.0 && self.pos(i)[2] > 0.0 {
-            return unsupported("landing after a form change");
+        self.check_landing(i, flying)
+    }
+
+    /// roster.Turn.check_landing: a creature that loses flight aloft falls
+    /// to the ground below (no zones: nothing obstructs, no wall slows it),
+    /// taking the scene's fall policy.
+    fn check_landing(&mut self, i: usize, flying: bool) -> R<()> {
+        let z = self.pos(i)[2];
+        if !flying || self.travel(i, true) > 0.0 || z <= 0.0 {
+            return Ok(());
+        }
+        if self.s.get("zones").is_some() {
+            return unsupported("landing over terrain");
+        }
+        let origin = self.s["actors"][i]["position"].clone();
+        let fall = origin[2].clone();
+        let dice = ((z / 10.0).floor() as i64).min(20);
+        let policy = self.s.get("fall_policy").cloned().unwrap_or(Value::Null);
+        let physical = policy == json!("physical_d6");
+        if dice != 0 && !(physical || policy == json!("safe")) {
+            return reject("flight lost aloft; select scenario fall_policy physical_d6 or safe");
+        }
+        let ground = json!([origin[0].clone(), origin[1].clone(), 0]);
+        self.s["actors"][i]["position"] = ground.clone();
+        self.event(json!({"actor": i, "fall": fall, "slow_fall": 0, "effective_drop": fall, "landing": ground,
+                          "policy": policy, "dice": if physical { dice } else { 0 }}));
+        if dice != 0 && physical {
+            self.effect(i, &json!({"op": "energy", "kind": "physical", "value": format!("{dice}d6")}))?;
         }
         Ok(())
     }

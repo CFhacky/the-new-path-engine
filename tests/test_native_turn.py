@@ -1285,7 +1285,7 @@ class KernelInjury(unittest.TestCase):
             (lambda s: sword(s, 0)["effects"][0].__setitem__("nonlethal_packets", ["fury"]),
              "nonlethal packets on Longsword"),
             (lambda s: s["units"][0]["native"].__setitem__("nonlethal", -1), "nonlethal damage"),
-            (lambda s: s["actors"][0].__setitem__("regeneration", 1), "actor key regeneration"),
+            (lambda s: s["actors"][0].__setitem__("regeneration", -1), "actor regeneration"),
             (lambda s: sword(s, 0).__setitem__("melee_attack_action", 1), "rule flag melee_attack_action on Longsword"),
             (lambda s: s.__setitem__("dropped", {s["actors"][0]["id"]: {"no such form": [0, 0, 0]}}), "dropped items"),
         ]
@@ -1298,3 +1298,344 @@ class KernelInjury(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+def replay_card(name, hp, maximum=None, **extra):
+    """examples/roster/replay.card, with the touch AC the kernel reads."""
+    sys.path.insert(0, str(ROOT / "examples" / "roster"))
+    import replay
+    return replay.card(name, hp, maximum, touch=10, **extra)
+
+
+def arrival_fixture(arrival=None, extra=None):
+    """Two on one side, a flyer on the other with an exit point (no dice in
+    an exit; the strikes are recorded on a tape first)."""
+    reports = [
+        replay_card(x, 40, abilities={"pulse": dict(time="main", effects=[dict(op="energy", kind="light", value=7, target="other")]),
+                                      **(extra or {})})
+        for x in ("Primary", "Second", "Visitor")
+    ]
+    people = [
+        dict(id="primary", team="pair", position=[0, 0, 0], speed=20),
+        dict(id="second", team="pair", position=[0, 5, 0], speed=20),
+        dict(id="visitor", team="other", position=[0, 0, 5], fly=20, exit=[0, 0, 25.0]),
+    ]
+    if arrival:
+        people[2]["arrival"] = arrival
+    state = r.start(reports, people, 4, True)
+    state["order"] = [0, 1, 2]
+    return state
+
+
+def with_tape(state, plans):
+    """state with the reference's dice for these turns on its tape."""
+    sim, dice = copy.deepcopy(state), []
+    for plan in plans:
+        if sim["winner"] is not None:
+            break
+        sim, log = r.step(sim, plan)
+        dice += log["dice"]
+    state = copy.deepcopy(state)
+    state["tape"], state["cursor"] = [list(f) for f in dice], 0
+    return state
+
+
+@unittest.skipUnless(NATIVE, "Rust unavailable")
+class KernelArrivalExit(unittest.TestCase):
+    """roster arrival, exit and escape: a late arrival takes no turn, does not
+    threaten and is not a target until its round, yet still holds its side; an
+    actor at its exit point leaves, spends main, and no longer counts."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.exe = kernel()
+
+    def parity(self, state, plans):
+        reference = turns(r.step, copy.deepcopy(state), plans)
+        with bridge.native(self.exe, "replay"):
+            native = turns(bridge.turn, copy.deepcopy(state), plans)
+        self.assertEqual(len(reference), len(native))
+        for (a, la), (b, lb) in zip(reference, native):
+            self.assertEqual(dumps(la), dumps(lb))
+            self.assertEqual(dumps(a), dumps(b))
+        return native
+
+    def test_exit_matches_the_reference(self):
+        state = arrival_fixture()
+        state["order"] = [2, 0, 1]
+        state = with_tape(state, [{"move": [0, 0, 25], "exit": True}])
+        played = self.parity(state, [{"move": [0, 0, 25], "exit": True}])
+        after, log = played[0]
+        self.assertEqual((after["escaped"], after["winner"]), (["visitor"], "pair"))
+        self.assertIn({"escaped": "visitor"}, log["events"])
+
+    def test_exit_refusals_match_the_reference(self):
+        state = with_tape(arrival_fixture(), [])
+        state["order"] = [2, 0, 1]
+        for plan, reason in [
+            ({"exit": True}, "exit point not reached"),
+            ({"move": [0, 0, 25], "exit": True, "main": "pass"}, "exit ends this turn"),
+            ({"move": [0, 0, 25], "exit": True, "target": "primary"}, "exit ends this turn"),
+            ({"move": [0, 0, 25], "exit": True, "ready": {"action": "pulse", "against": "primary", "when": "attacks"}},
+             "Ready spends main"),
+        ]:
+            with self.subTest(plan=plan):
+                expected, _ = refusal(r.step, copy.deepcopy(state), plan)
+                with bridge.native(self.exe, "replay"):
+                    actual, unchanged = refusal(bridge.turn, copy.deepcopy(state), plan)
+                self.assertEqual(expected, reason)
+                self.assertEqual(actual, reason)
+                self.assertTrue(unchanged)
+
+    def test_late_arrival_matches_the_reference(self):
+        plans = [{}] * 21
+        state = with_tape(arrival_fixture(arrival=3), plans)
+        played = self.parity(state, plans)
+        absent = [log for _, log in played if log.get("absent")]
+        self.assertEqual([log["round"] for log in absent], [1, 2])
+        self.assertEqual(next(log["round"] for _, log in played if log["id"] == "visitor" and not log.get("absent")), 3)
+        self.assertEqual(played[-1][0]["cursor"], len(state["tape"]))
+
+    def test_withdrawal_excerpt_matches_the_reference(self):
+        origin = [1.4151353070226982, 508.3111705492873, 50.80068676914135]
+        dest = [1.4151353070226982, 608.3111705492872, 50.80068676914135]
+        people = [
+            dict(id="Arik", team="Arik", position=[0, 0, 0]),
+            dict(id="Force", team="Force", position=[0, 0, 0]),
+            dict(id="Arauthator", team="Arauthator", arrival=7, position=origin, fly=100, exit=dest),
+        ]
+        state = r.start([replay_card("Arik", 196), replay_card("Force", 1, 877), replay_card("Arauthator", 313)],
+                        people, 0, True)
+        state.update(order=[0, 1, 2], index=38)
+        state["units"][1]["native"]["hp"] = -12
+        state = with_tape(state, [dict(move=dest, exit=True)])
+        after, log = self.parity(state, [dict(move=dest, exit=True)])[0]
+        self.assertEqual((after["escaped"], after["winner"], log["round"]), (["Arauthator"], "Arik", 13))
+
+    def test_escaped_state_is_validated(self):
+        state = with_tape(arrival_fixture(), [])
+        for escaped, ok in ((["visitor"], True), (["nobody"], False), (["visitor", "visitor"], False), ([1], False)):
+            with self.subTest(escaped=escaped), bridge.native(self.exe, "replay"):
+                s = dict(copy.deepcopy(state), escaped=escaped, order=[0, 1, 2])
+                try:
+                    bridge.turn(s, {})
+                    reason = None
+                except bridge.Unsupported as exc:
+                    reason = str(exc)
+                except ValueError:
+                    reason = None
+                self.assertEqual(reason is None, ok, reason)
+
+
+def shared_fixture():
+    """roster's shared body: the aspect spends the primary's hit points and
+    daily pool; the visitor strikes either."""
+    reports = [
+        replay_card(x, 40, pools={"daily": {"max": 2}}, abilities={
+            "pulse": dict(time="main", cost={"daily": 1},
+                          effects=[dict(op="energy", kind="light", value=7, target="other")])})
+        for x in ("Primary", "Aspect", "Visitor")
+    ]
+    people = [
+        dict(id="primary", team="pair", position=[0, 0, 0], speed=20),
+        dict(id="aspect", team="pair", position=[0, 5, 0], shared_hp="primary", shared_pools={"daily": "primary"}),
+        dict(id="visitor", team="other", position=[0, 0, 5], fly=20),
+    ]
+    state = r.start(reports, people, 4, True)
+    state["order"] = [0, 1, 2]
+    return state
+
+
+@unittest.skipUnless(NATIVE, "Rust unavailable")
+class KernelSharedBody(unittest.TestCase):
+    """roster shared_hp and shared_pools: bodies on one hit-point track and
+    one pool balance, written back to each sharer at the end of every turn."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.exe = kernel()
+
+    parity = KernelArrivalExit.parity
+
+    def test_shared_track_matches_the_reference(self):
+        for target in ("primary", "aspect"):
+            plans = [{}, {}, {"target": target}] * 6
+            state = with_tape(shared_fixture(), plans)
+            with self.subTest(target=target):
+                played = self.parity(state, plans)
+                after = played[2][0]
+                self.assertEqual([u["native"]["hp"] for u in after["units"]], [33, 33, 26])
+                self.assertEqual([u["left"]["daily"] for u in played[1][0]["units"]], [0, 0, 2])
+
+    def test_volley_excerpt_matches_the_reference(self):
+        effects = [
+            dict(op="profile", ranged=True, max_range=160, accuracy=b, deceptive=-8, dice="8d6", bonus=11,
+                 riders=[dict(kind="electricity", value="6d6")])
+            for b in (22, 20, 20)
+        ]
+        reports = [replay_card("Arik", 270), replay_card("Retsu", 211, 295, ac=22, dodge=12),
+                   replay_card("Aspect", 270, abilities={"Arsenal": dict(time="main", effects=effects)})]
+        actors = [
+            dict(id="Arik", team="shared", position=[5, 0, 0]),
+            dict(id="Retsu", team="opposition", position=[10, 0, 0]),
+            dict(id="Aspect", team="shared", position=[0, 0, 0], speed=5, shared_hp="Arik"),
+        ]
+        state = r.start(reports, actors, 0, True)
+        state.update(order=[0, 1, 2], index=26,
+                     tape=json.loads((ROOT / "examples" / "roster" / "round9.json").read_text()), cursor=0)
+        after, log = self.parity(state, [dict(move=[0, 5, 0], target="Retsu", main="Arsenal")])[0]
+        self.assertEqual([e["damage_dealt"] for e in log["events"] if "damage_dealt" in e], [62, 98, 53])
+        self.assertEqual([u["native"]["hp"] for u in after["units"]], [270, -2, 270])
+
+    def test_shared_records_are_validated(self):
+        base = with_tape(shared_fixture(), [])
+        cases = [
+            (lambda s: s["actors"][1].__setitem__("shared_hp", "nobody"), "shared HP owner"),
+            (lambda s: s["actors"][1].__setitem__("shared_hp", "visitor"), "invalid HP owner"),
+            (lambda s: s["units"][1]["native"].__setitem__("hp", 39), "shared HP totals differ"),
+            (lambda s: s["actors"][1].__setitem__("shared_pools", {"daily": "visitor"}), "invalid pool owner"),
+            (lambda s: s["units"][1]["left"].__setitem__("daily", 1), "shared pool balances differ"),
+        ]
+        for change, reason in cases:
+            with self.subTest(reason=reason), bridge.native(self.exe, "replay"):
+                s = copy.deepcopy(base)
+                change(s)
+                with self.assertRaises(bridge.Unsupported) as cm:
+                    bridge.turn(s, {})
+                self.assertEqual(str(cm.exception), reason)
+
+
+def aloft(z, policy=None, lapse="start"):
+    """The visitor flies only on a borrowed flight that lapses at the
+    given boundary of its own turn, z feet above the ground."""
+    state = arrival_fixture()
+    state["order"] = [2, 0, 1]
+    state["actors"][2]["fly"] = 0
+    state["actors"][2]["position"] = [0, 0, z]
+    state["units"][2]["mods"].append(dict(stat="flight", value=30, group="borrowed wings", until=lapse, expiry=0))
+    if policy:
+        state["fall_policy"] = policy
+    return state
+
+
+@unittest.skipUnless(NATIVE, "Rust unavailable")
+class KernelLanding(unittest.TestCase):
+    """roster.check_landing: a flight that lapses in the air drops the
+    creature to the ground below, under the scene's fall policy."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.exe = kernel()
+
+    parity = KernelArrivalExit.parity
+
+    def test_landing_matches_the_reference(self):
+        for z, policy, lapse in [(35, "physical_d6", "start"), (35, "safe", "start"), (5, None, "start"),
+                                 (35.5, "physical_d6", "end"), (250, "physical_d6", "start")]:
+            with self.subTest(z=z, policy=policy, lapse=lapse):
+                state = with_tape(aloft(z, policy, lapse), [{}])
+                after, log = self.parity(state, [{}])[0]
+                fall = next(e for e in log["events"] if "fall" in e)
+                self.assertEqual(after["actors"][2]["position"], [0, 0, 0])
+                dice = min(20, int(z // 10)) if policy == "physical_d6" else 0
+                self.assertEqual((fall["fall"], fall["dice"], fall["policy"]), (z, dice, policy))
+                self.assertEqual(len(log["dice"]) > 0, dice > 0)
+
+    def test_landing_without_a_policy_is_refused(self):
+        state = with_tape(aloft(35), [])
+        expected, _ = refusal(r.step, copy.deepcopy(state), {})
+        with bridge.native(self.exe, "replay"):
+            actual, unchanged = refusal(bridge.turn, copy.deepcopy(state), {})
+        self.assertEqual(expected, "flight lost aloft; select scenario fall_policy physical_d6 or safe")
+        self.assertEqual(actual, expected)
+        self.assertTrue(unchanged)
+
+    def test_fall_policy_and_ground_rules_are_validated(self):
+        for change, reason in [
+            (lambda s: s.__setitem__("fall_policy", "soft"), "fall policy"),
+            (lambda s: s["actors"][0].__setitem__("requires_ground", {"stomp": "earth"}),
+             "requires_ground names an unknown rule"),
+        ]:
+            with self.subTest(reason=reason), bridge.native(self.exe, "replay"):
+                s = with_tape(arrival_fixture(), [])
+                change(s)
+                with self.assertRaises(bridge.Unsupported) as cm:
+                    bridge.turn(s, {})
+                self.assertEqual(str(cm.exception), reason)
+
+
+@unittest.skipUnless(NATIVE, "Rust unavailable")
+class KernelRegeneration(unittest.TestCase):
+    """roster regeneration: from regen_start, a present creature regains up
+    to its rating at the start of each of its turns, capped at its own
+    maximum, on whichever hit-point track it uses."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.exe = kernel()
+
+    parity = KernelArrivalExit.parity
+
+    def test_regeneration_matches_the_reference(self):
+        for who, start in ((2, 2), (1, 1)):
+            state = shared_fixture() if who == 1 else arrival_fixture()
+            state["actors"][who]["regeneration"] = 5
+            state["actors"][who]["regen_start"] = start
+            target = state["actors"][who]["id"]
+            plans = [{"target": target}, {"target": target}, {}] * 6 if who == 2 else [{}, {}, {"target": target}] * 6
+            state = with_tape(state, plans)
+            with self.subTest(who=target):
+                played = self.parity(state, plans)
+                healed = [e["regeneration"] for _, log in played for e in log["events"] if "regeneration" in e]
+                self.assertTrue(healed)
+                self.assertGreater(max(healed), 0)
+                self.assertEqual(next(log["round"] for _, log in played
+                                      if any("regeneration" in e for e in log["events"])), start)
+
+    def test_regeneration_is_validated(self):
+        for key, value, reason in (("regeneration", -1, "actor regeneration"), ("regen_start", 0, "actor regen_start")):
+            with self.subTest(key=key), bridge.native(self.exe, "replay"):
+                s = with_tape(arrival_fixture(), [])
+                s["actors"][2][key] = value
+                with self.assertRaises(bridge.Unsupported) as cm:
+                    bridge.turn(s, {})
+                self.assertEqual(str(cm.exception), reason)
+
+
+@unittest.skipUnless(NATIVE, "Rust unavailable")
+class KernelSelfTarget(unittest.TestCase):
+    """roster.prepare_action with no visible opponent: a declared main or
+    swift targets the actor itself, and only a harmless action in an
+    ordinary window is eligible."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.exe = kernel()
+
+    parity = KernelArrivalExit.parity
+
+    def fixture(self):
+        state = arrival_fixture(arrival=3, extra={
+            "mend": dict(time="main", effects=[dict(op="heal", value=3)]),
+            "steady": dict(time="swift", effects=[dict(op="heal", value=1)])})
+        state["units"][0]["native"]["hp"] = 30
+        return state
+
+    def test_self_action_matches_the_reference(self):
+        plans = [{"main": "mend"}, {"main": "mend"}, {}, {"main": "mend"}]
+        state = with_tape(self.fixture(), plans)
+        played = self.parity(state, plans)
+        self.assertEqual(played[0][1]["events"][0]["target_id"], "primary")
+        # mend (+3), and the swift steady (+1) fires on its own.
+        self.assertEqual(played[0][0]["units"][0]["native"]["hp"], 34)
+
+    def test_hostile_self_action_is_refused_as_the_reference(self):
+        state = with_tape(self.fixture(), [])
+        for plan in ({"main": "pulse"}, {"target": "visitor"}, {"swift": "mend"}, {"main": "steady"}):
+            with self.subTest(plan=plan):
+                expected, _ = refusal(r.step, copy.deepcopy(state), plan)
+                with bridge.native(self.exe, "replay"):
+                    actual, unchanged = refusal(bridge.turn, copy.deepcopy(state), plan)
+                self.assertIsNotNone(expected)
+                self.assertEqual(actual, expected)
+                self.assertTrue(unchanged)
