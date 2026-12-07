@@ -144,6 +144,22 @@ class Contract(unittest.TestCase):
                 abilities.pay_action(*args)
         with self.assertRaisesRegex(ValueError, "no reactions"):
             abilities.spend_window("hurt", False, False, True, False, 0)
+        # Upkeep and expiry.
+        mods = [dict(until="start", expiry=3), dict(until="start", expiry=4),
+                dict(until="end", expiry=1), dict(until="encounter", expiry=0)]
+        self.assertEqual(abilities.expiry_mask("start", 3, mods), [False, True, True, True])
+        self.assertEqual(abilities.expiry_mask("end", 3, mods), [True, True, False, True])
+        self.assertEqual(abilities.mod_expiry(4, 2, "end", True), 5)
+        self.assertEqual(abilities.mod_expiry(4, 2, "end", False), 6)
+        self.assertEqual(abilities.mod_expiry(4, 1, "start", True), 5)
+        self.assertEqual(
+            abilities.turn_upkeep(2, True, [[0, 3, "turn", 0], [1, 5, "day", 2], [4, 5, "manual", 3]]),
+            dict(turns=3, swift=False, swift_debt=False, pools=[3, 3, 5]))
+        self.assertEqual(abilities.turn_upkeep(0, False, [])["swift"], True)
+        self.assertEqual(
+            abilities.round_upkeep(2, 1, 7, 10, 5, [[0, 2, "round"], [0, 2, "turn"]]),
+            dict(reactions=2, opportunity_left=1, restored=3, pools=[2, 0]))
+        self.assertEqual(abilities.round_upkeep(1, 1, 10, 10, 5, [])["restored"], 0)
 
     def test_reference(self):
         self.check()
@@ -197,7 +213,8 @@ class FullCombat(unittest.TestCase):
         self.assertGreaterEqual(result.testsRun, 330)
         for op in ("attack_roll", "d20_check", "armor_damage", "typed_damage", "select",
                    "contest", "location", "injury_packet", "action_window", "spend_window",
-                   "pay_action", "power_attack", "disarm_contest", "commit_ability"):
+                   "pay_action", "power_attack", "disarm_contest", "commit_ability", "expire",
+                   "mod_expiry", "turn_upkeep", "round_upkeep"):
             self.assertGreater(seen[op], 0, op)
 
 

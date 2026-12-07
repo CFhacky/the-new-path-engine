@@ -135,6 +135,47 @@ def pay_action(action, staggered, moved, spent_main):
     raise ValueError("transition actions unavailable")
 
 
+def expiry_mask(at, turns, mods):
+    """Which modifiers survive the ``at`` boundary of an actor's turn."""
+    pairs = [[m["until"], m["expiry"]] for m in mods]
+    backend = f._transition_backend.get()
+    if backend and pairs:
+        return backend("expire", at=at, turns=turns, mods=pairs)
+    return [until != at or expiry > turns for until, expiry in pairs]
+
+
+def mod_expiry(turns, duration, until, own_turn):
+    backend = f._transition_backend.get()
+    if backend:
+        return backend("mod_expiry", turns=turns, duration=duration, until=until, own_turn=own_turn)
+    return turns + duration - int(until == "end" and own_turn)
+
+
+def turn_upkeep(turns, swift_debt, pools):
+    """Start of an own turn: count it, restore swift unless borrowed, refill pools.
+
+    ``pools`` holds (left, max, reset, regen)."""
+    backend = f._transition_backend.get()
+    if backend:
+        return backend("turn_upkeep", turns=turns, swift_debt=swift_debt, pools=pools)
+    return dict(turns=turns + 1, swift=not swift_debt, swift_debt=False,
+                pools=[m if reset == "turn" else min(m, left + regen)
+                       for left, m, reset, regen in pools])
+
+
+def round_upkeep(reactions, opportunity_max, hp, max_hp, recovery, pools):
+    """Round start: reactions and opportunities, form recovery, round pools.
+
+    ``pools`` holds (left, max, reset)."""
+    backend = f._transition_backend.get()
+    if backend:
+        return backend("round_upkeep", reactions=reactions, opportunity_max=opportunity_max,
+                       hp=hp, max_hp=max_hp, recovery=recovery, pools=pools)
+    return dict(reactions=reactions, opportunity_left=opportunity_max,
+                restored=min(recovery, max_hp - hp) if recovery and hp < max_hp else 0,
+                pools=[m if reset == "round" else left for left, m, reset in pools])
+
+
 def commit_ability(name, rule, unit):
     costs = rule.get("cost", {})
     prepared = bool(rule.get("prepared"))
@@ -1621,10 +1662,11 @@ class Turn:
 
     def expire(self, i, at):
         u = self.u[i]
-        for m in u["mods"]:
-            if m["stat"] == "sovereignty" and m["until"] == at and m["expiry"] <= u["turns"]:
+        keep = expiry_mask(at, u["turns"], u["mods"])
+        for m, kept in zip(u["mods"], keep):
+            if m["stat"] == "sovereignty" and not kept:
                 u["fatigue"] += 3
-        u["mods"] = [m for m in u["mods"] if m["until"] != at or m["expiry"] > u["turns"]]
+        u["mods"] = [m for m, kept in zip(u["mods"], keep) if kept]
 
     def form(self, i):
         return self.c[i].get("forms", {}).get(self.u[i].get("form"), {})
@@ -2288,7 +2330,7 @@ class Turn:
                 u["mods"] = [m for m in u["mods"] if m["group"] != group]
             if op == "mod":
                 until = e.get("until", "start")
-                expiry = u["turns"] + e.get("turns", 1) - int(until == "end" and j == self.i)
+                expiry = mod_expiry(u["turns"], e.get("turns", 1), until, j == self.i)
                 u["mods"].append(
                     dict(stat=e["stat"], value=value, group=group, until=until, expiry=expiry)
                 )
@@ -2956,16 +2998,20 @@ class Turn:
                     unit_state.pop("cleave_used", None)
                     if not self.present(j):
                         continue
-                    recovery = self.form(j).get("recovery", 0)
-                    if recovery and self.d[j].hp < self.d[j].max_hp:
-                        restored = min(recovery, self.d[j].max_hp - self.d[j].hp)
-                        self.d[j].hp += restored
-                        self.events.append(dict(actor=j, recovery=restored))
-                    unit_state["reactions"] = self.c[j].get("reactions", 1)
-                    unit_state["opportunity_left"] = unit_state.get("opportunity_max", 1)
-                    for k, p in self.c[j].get("pools", {}).items():
-                        if self.owns_pool(j, k) and p.get("reset") == "round":
-                            unit_state["left"][k] = p["max"]
+                    owned = [k for k in self.c[j].get("pools", {}) if self.owns_pool(j, k)]
+                    pools = self.c[j].get("pools", {})
+                    upkeep = round_upkeep(
+                        self.c[j].get("reactions", 1), unit_state.get("opportunity_max", 1),
+                        self.d[j].hp, self.d[j].max_hp, self.form(j).get("recovery", 0),
+                        [[unit_state["left"][k], pools[k]["max"], pools[k].get("reset", "manual")]
+                         for k in owned])
+                    if upkeep["restored"]:
+                        self.d[j].hp += upkeep["restored"]
+                        self.events.append(dict(actor=j, recovery=upkeep["restored"]))
+                    unit_state["reactions"] = upkeep["reactions"]
+                    unit_state["opportunity_left"] = upkeep["opportunity_left"]
+                    for k, n in zip(owned, upkeep["pools"]):
+                        unit_state["left"][k] = n
             if not self.present(i):
                 self.s["index"] += 1
                 return dict(actor=i, absent=True, dice=self.dice, events=self.events)
@@ -2980,20 +3026,20 @@ class Turn:
             u.pop("flat_footed", None)
             u.pop("expertise", None)
             u.pop("power_attack", None)
-            u["turns"] += 1
+            owned = [k for k in self.c[i].get("pools", {}) if self.owns_pool(i, k)]
+            pools = self.c[i].get("pools", {})
+            upkeep = turn_upkeep(
+                u["turns"], bool(u["swift_debt"]),
+                [[u["left"][k], pools[k]["max"], pools[k].get("reset", "manual"),
+                  pools[k].get("regen", 0)] for k in owned])
+            u["turns"] = upkeep["turns"]
             u["parries"] = 0
             u["committed"] = False
             self.expire(i, "start")
-            self.swift = not u["swift_debt"]
-            u["swift_debt"] = False
-            for k, p in self.c[i].get("pools", {}).items():
-                if not self.owns_pool(i, k):
-                    continue
-                u["left"][k] = (
-                    p["max"]
-                    if p.get("reset") == "turn"
-                    else min(p["max"], u["left"][k] + p.get("regen", 0))
-                )
+            self.swift = upkeep["swift"]
+            u["swift_debt"] = upkeep["swift_debt"]
+            for k, n in zip(owned, upkeep["pools"]):
+                u["left"][k] = n
             skipped = actor.begin_own_turn() or self.disabled(i) or bool(self.mod(i, "forgo_turn"))
             if skipped and self.s.get("trace_choices"):
                 causes = ["incapacitated"] if actor.incapacitated else []
