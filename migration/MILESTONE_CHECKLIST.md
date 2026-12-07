@@ -16,7 +16,8 @@ Use the [character inventory](CHARACTER_INVENTORY.md), [preparation evidence](PR
 - [x] Quicksilver Motion can spend the extra move on a pickup while preserving the normal opportunity and full attack. [Live resolver test](../tests/test_quicksilver_equipment.py)
 - [x] General armed disarm has live tests for Rilvyr’s qualified Improved Disarm, opposed modifiers, the ordinary opportunity, retaliation and the dropped weapon transition. [Resolver evidence](../tests/test_weapon_disarm.py)
 - [x] The dated pit can opt into general Improved Disarm. Rilvyr’s primary longsword and Arik’s held forms use explicit attack and grip profiles. Seeds 0 and 1 verify a failed and successful attempt independently of Combat Familiarity. [Pit tests](../tests/test_pit.py)
-- [ ] **Next executable item.** Bind and test Rilvyr’s reserve and unarmed responses after primary weapon loss. The proposed reserve supplies attack and weapon identity. Its draw, stow and policy timing still need evidence or named assumptions.
+- [x] Rilvyr can draw his reserve and make one standard attack after primary weapon loss. The fixture checks reserve Parry 13 and rejects a full attack on the draw turn. [Pit tests](../tests/test_pit.py)
+- [ ] **Next executable item.** Verify the unarmed damage and active-defense profile after both weapons are unavailable. Check its eligibility, hit, miss and recovery independently of the reserve.
 - [ ] Continue Arik's equipment and resource receipts. The unsupplied Death Throes scene rulings are in the [ruling register](GM_RULINGS_REQUIRED.md).
 
 

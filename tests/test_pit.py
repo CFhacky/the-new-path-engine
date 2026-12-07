@@ -92,6 +92,27 @@ class Pit(unittest.TestCase):
                 any(e.get("reason") == "disarmed" and e.get("actor") == 0 for e in events), success
             )
 
+    def test_rilvyr_draws_reserve_and_can_make_one_standard_attack(self):
+        cards = pit.prepare("measured", "default", weapon_disarm=True)
+        state = pit.r.start(cards, pit.actors(cards, 5), 46, scoped=True)
+        state["order"] = [1, 0]
+        turn = pit.r.Turn(state)
+        turn.u[1]["statuses"].append("disarmed")
+        turn.lost(1, "disarmed")
+        self.assertEqual(turn.u[1]["form"], "empty")
+        self.assertEqual(turn.form(1)["defense"], 0)
+        with self.assertRaisesRegex(ValueError, "movement restriction"):
+            pit.r.step(state, dict(form="reserve_sword", main="Reserve", swift="pass"))
+        after, log = pit.r.step(state, dict(form="reserve_sword", main="Reserve single", swift="pass"))
+        self.assertEqual(after["units"][1]["form"], "reserve_sword")
+        self.assertEqual(pit.r.Turn(after).form(1)["defense"], 13)
+        self.assertNotIn("disarmed", after["units"][1]["statuses"])
+        self.assertIn("widow", after["dropped"]["Rilvyr"])
+        transition = next(e for e in log["events"] if "equipment_transition" in e)
+        self.assertEqual(transition["actions"][0]["action"], "move")
+        self.assertFalse(any("opportunity_attack" in e for e in log["events"]))
+        self.assertEqual(sum(e.get("attacker") == "Rilvyr" for e in log["events"]), 1)
+
     def test_preparation(self):
         from itertools import combinations
 

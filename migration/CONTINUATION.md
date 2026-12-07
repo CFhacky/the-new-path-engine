@@ -4,6 +4,10 @@ The [original milestone checklist](MILESTONE_CHECKLIST.md) records the acceptanc
 
 Follow [phase status](STATUS.md) and [original acceptance criteria](ROADMAP.md) first. Earlier next-step notes below are historical. Update phase status on every pass.
 
+## Rilvyr reserve transition
+
+The opt-in pit now draws the proposed reserve with a move and tests the standard attack and restored parry profile. Next verify the unarmed fallback and its eligibility when neither sword is available.
+
 ## Dated pit weapon disarm
 
 The opt-in measured fixture attempts one general disarm against Arik’s visible equipped weapon. It keeps the prior policy and the Combat Familiarity opening separate. Next bind Rilvyr’s reserve equipment after primary loss and verify timing and lost-weapon defenses. See OPPORTUNITY_ATTACKS.md for the command.

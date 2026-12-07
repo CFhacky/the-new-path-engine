@@ -972,7 +972,11 @@ def validate(report):
             if "draw_source" in form:
                 source = qualification.feat_evidence("Quick Draw")
                 require(
-                    form["draw_source"] == source,
+                    form["draw_source"] == source
+                    or (
+                        form["draw_action"] == "move"
+                        and form["draw_source"] == action_evidence("draw a weapon")
+                    ),
                     "changed draw action source",
                 )
             if "stow_source" in form:
