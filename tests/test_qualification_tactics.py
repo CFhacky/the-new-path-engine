@@ -849,6 +849,57 @@ class Integration(unittest.TestCase):
         )
         self.assertFalse(any("quick_draw" in e for e in log["events"]))
 
+    def test_combat_reflexes_opportunity_budget_and_movement(self):
+        reports = pit.prepare("measured", "default")
+        actors = pit.actors(reports, 5)
+        actors[0]["flat_footed"] = True
+        actors[1]["position"] = [5, 0, 0]
+        state = r.start(reports, actors, 41, True)
+        state["order"] = [1, 0]
+        self.assertEqual(state["units"][0]["opportunity_max"], 8)
+        _, log = r.step(
+            state, dict(path=[[10, 0, 0], [15, 0, 0]], main="pass", swift="pass")
+        )
+        events = [e for e in log["events"] if "opportunity_attack" in e]
+        self.assertEqual(len(events), 1)
+        self.assertEqual(events[0]["opportunity_attack"], "narrow single")
+        self.assertEqual(events[0]["remaining"], 7)
+        self.assertTrue(events[0]["source"])
+
+    def test_five_foot_step_and_flat_footed_limits(self):
+        reports = pit.prepare("measured", "default")
+        actors = pit.actors(reports, 5)
+        state = r.start(reports, actors, 42, True)
+        state["order"] = [1, 0]
+        _, log = r.step(state, dict(move=[10, 0, 0], main="pass", swift="pass"))
+        self.assertFalse(any("opportunity_attack" in e for e in log["events"]))
+
+        no_reflexes = copy.deepcopy(reports)
+        no_reflexes[0]["feat_checks"] = [
+            x for x in no_reflexes[0]["feat_checks"] if x["name"] != "Combat Reflexes"
+        ]
+        actors = pit.actors(no_reflexes, 5)
+        actors[0]["flat_footed"] = True
+        state = r.start(no_reflexes, actors, 43, True)
+        state["order"] = [1, 0]
+        self.assertEqual(state["units"][0]["opportunity_max"], 1)
+        _, log = r.step(state, dict(move=[15, 0, 0], main="pass", swift="pass"))
+        self.assertFalse(any("opportunity_attack" in e for e in log["events"]))
+
+    def test_opportunity_budget_resets_each_round(self):
+        reports = pit.prepare("measured", "default")
+        actors = pit.actors(reports, 5)
+        state = r.start(reports, actors, 44, True)
+        state["order"] = [0, 1]
+        state["index"] = 1
+        state["units"][0]["opportunity_left"] = 0
+        _, log = r.step(state, dict(move=[15, 0, 0], main="pass", swift="pass"))
+        self.assertFalse(any("opportunity_attack" in e for e in log["events"]))
+        state, _ = r.step(state, dict(main="pass", swift="pass"))
+        state["actors"][1]["position"] = [5, 0, 0]
+        _, log = r.step(state, dict(move=[15, 0, 0], main="pass", swift="pass"))
+        self.assertTrue(any("opportunity_attack" in e for e in log["events"]))
+
     def test_designation_and_stun_are_distinct_from_native_dodge(self):
         def ac(designated, stunned):
             t = self.turn()

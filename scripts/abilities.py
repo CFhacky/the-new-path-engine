@@ -923,6 +923,16 @@ def unit(report):
         defense_value=c["defense"],
         **c.get("traits", {}),
     )
+    reflexes = next(
+        (
+            row["sha256"]
+            for row in report.get("feat_checks", [])
+            if row["name"].casefold() == "combat reflexes" and row["status"] == "pass"
+        ),
+        None,
+    )
+    dexterity = c.get("attributes", {}).get("dex", 10)
+    opportunity_max = 1 + max(0, (dexterity - 10) // 2) if reflexes else 1
     return dict(
         form=c.get("initial_form"),
         fatigue=0,
@@ -945,6 +955,9 @@ def unit(report):
         ],
         swift_debt=False,
         reactions=c.get("reactions", 1),
+        opportunity_max=opportunity_max,
+        opportunity_left=opportunity_max,
+        opportunity_source=reflexes,
         parries=0,
         statuses=[],
         observed=[],
@@ -2134,6 +2147,7 @@ class Turn:
                         self.d[j].hp += restored
                         self.events.append(dict(actor=j, recovery=restored))
                     unit_state["reactions"] = self.c[j].get("reactions", 1)
+                    unit_state["opportunity_left"] = unit_state.get("opportunity_max", 1)
                     for k, p in self.c[j].get("pools", {}).items():
                         if self.owns_pool(j, k) and p.get("reset") == "round":
                             unit_state["left"][k] = p["max"]

@@ -2,6 +2,12 @@
 
 Follow [phase status](STATUS.md) and [original acceptance criteria](ROADMAP.md) first. Earlier next-step notes below are historical. Update phase status on every pass.
 
+## Phase 4 Combat Reflexes
+
+The roster now derives one base attack of opportunity plus the Dexterity modifier from a passing Combat Reflexes receipt. Arik and Rilvyr each receive eight in the selected fixtures. The pool resets by round and is independent of hybrid defense reactions. Explicit ordinary melee profiles resolve before movement leaves a threatened square. Five-foot movement is exempt. Controlled tests cover flat-footed permission, an absent feat, budget exhaustion, reset and one opportunity across a multi-segment route. The 250 measured bouts remain 138–112 because their movement did not create a new trigger.
+
+Phase 4 remains active. Next implement Mobility against movement opportunities, then cover other sourced provoking actions and equipment interruption. The current opportunity implementation is limited to movement.
+
 ## Phase 4 equipment actions
 
 Quick Draw now operates in live resolution from its qualification receipt. Narrow Measure and Tempest carry explicit draw and stow costs. Same-item transformations and grip changes do not pay them. Controlled tests prove a qualified free draw, an ordinary move-action draw, a move-action stow, a legal standard attack after one move cost and transactional rejection of a full attack. The measured 250-bout result changed from 135–115 to 138–112 because Arik can make a standard single attack after stowing Narrow instead of losing the entire main action.
