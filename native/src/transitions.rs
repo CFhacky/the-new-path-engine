@@ -196,6 +196,14 @@ enum Transition {
         max: i64,
         value: i64,
     },
+    WindowChoices {
+        window: String,
+        entries: Vec<(String, Option<String>)>,
+        chosen: Option<String>,
+    },
+    HurtSplit {
+        choices: Vec<(String, bool)>,
+    },
 }
 
 /// Windows answered with the creature's reaction (one per round, as Temple+'s
@@ -656,6 +664,40 @@ pub fn resolve(line: &str) -> Result<Value, String> {
             json!([max_hp.min(hp + value), pool])
         }
         Transition::Restore { left, max, value } => json!(max.min(left + value)),
+        Transition::WindowChoices {
+            window,
+            entries,
+            chosen,
+        } => {
+            let mut legal = Vec::new();
+            let mut rejected = serde_json::Map::new();
+            for (name, reason) in entries {
+                match reason {
+                    None => legal.push(name),
+                    Some(reason) => {
+                        rejected.insert(name, json!(reason));
+                    }
+                }
+            }
+            let error = chosen.filter(|c| !legal.contains(c)).map(|c| {
+                let reason = rejected
+                    .get(&c)
+                    .and_then(|r| r.as_str())
+                    .unwrap_or("unavailable")
+                    .to_string();
+                format!("illegal {window} action {c} ({reason})")
+            });
+            json!({"legal": legal, "rejected": rejected, "error": error})
+        }
+        Transition::HurtSplit { choices } => {
+            let primary = choices.iter().find(|(_, extra)| !extra).map(|(n, _)| n.clone());
+            let additional: Vec<String> = choices
+                .into_iter()
+                .filter(|(_, extra)| *extra)
+                .map(|(n, _)| n)
+                .collect();
+            json!([primary, additional])
+        }
     };
     Ok(json!({"result":value}))
 }
