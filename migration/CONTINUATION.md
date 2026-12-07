@@ -2,6 +2,12 @@
 
 Follow [phase status](STATUS.md) and [original acceptance criteria](ROADMAP.md) first. Earlier next-step notes below are historical. Update phase status on every pass.
 
+## Current phase 2
+
+Phase 1 passed the Windows release build, scheduler and Ready checks and 30 paired fights in PR 31. Linux also reproduced the private 230-face rehearsal. Phase 2 now stores private temporary JSON when returned pit or rehearsal histories disagree. It contains the first differing field, both histories, replay parameters, revision, script hashes, binary hash and logged dice count before that turn. Keep private traces out of Git. The count is not an exact event cursor. Exceptions before both runs return still need capture.
+
+Next add event-level checkpoints and exact cursor positions, test injected mismatches and exceptions, then extend the same evidence to remaining runners. Update STATUS.md with phase evidence. Local suite passed 181 with one private corpus skip. The revised comparators matched 30 pit pairs and the 230-face rehearsal.
+
 ## Rilvyr’s reaction choice
 
 In seeds 5208 and 5220 Wall of Blades spent the last reaction before a failed save. Run python migration/compare_save.py for the [independent comparison](SAVE_RESERVE.md). Set reserve_save to adaptive actor IDs in roster JSON or pass reserve_save=True to pit.fight for adaptive Rilvyr. The option defers paid before-attack reactions while a paid reroll is available and only one reaction remains. Manual choices remain legal. Default unchanged.
