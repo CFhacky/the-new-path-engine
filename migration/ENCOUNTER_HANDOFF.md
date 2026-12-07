@@ -21,7 +21,8 @@ The engine does not heal, rest or advance time between encounters. [RESOURCE_RES
 - `adjust`: HP, nonlethal, crippled or fatigue.
 - `award`: progression. It needs an amount and a source. Awards also go into `progression`.
 - `recover` or `lose`: a left-behind item.
-- `expire` or `keep`: an open effect.
+- `expire` or `keep`: an open effect, including a summoned creature (`summoned`).
+- `rest`: elapsed rest. It needs the hours and the character level, plus `bed` for complete bed rest. HP and nonlethal damage heal by `character_state.natural_healing` and `nonlethal_recovery`. These are the PH 146 rule that `character_state.py rest` already used: 1 HP per level per 8 hours, doubled for bed rest, and 1 nonlethal per level per hour. Daily and manual pools refill only when the GM names them in `restore`, so the GM is the elapsed-time owner. Nothing refills because a clock passed.
 - `ruling`: a decision with no state change.
 
 Interventions never edit the committed result. `resolved` applies them to a copy, and the report shows both. The engine never computes XP or other awards.
@@ -33,7 +34,12 @@ Interventions never edit the committed result. `resolved` applies them to a copy
 - a different sheet, or a changed pool definition;
 - an open effect with no `expire` or `keep` ruling;
 - a left-behind item when the next encounter is on a new field, unless the GM has ruled `recover` or `lose`. On the same field the item stays on its square and must be retrieved;
-- a lost item that is still on the sheet.
+- a lost item that is still on the sheet;
+- a summoned creature the GM let expire that still appears in the next encounter.
+
+## Character sheets
+
+`apply_to_sheet(record, actor, sheet)` applies one actor's resolved result to a `character_state.py` sheet on a copy. It sets current HP, nonlethal damage and crippled locations, and adds awards: `CP` go to the CP ledger, other units to an `xp` ledger. Each ledger line names the encounter, the source and the GM. A sheet without an `authority` field is a campaign sheet, which only an actual-play record can change, and each record applies once per sheet. The returned sheet is for the GM to save; the module never writes a sheet itself.
 
 ## Report and journal
 
@@ -68,12 +74,11 @@ This matches the kernel's own scopes: the native kernel accepts only `simulation
 - **pit-5001:** open haste and pearl modifiers block the load until each is ruled on. A kept modifier replaces the opening's copy of the same group.
 - **Pit fight with Weapon Disarm (seed 1):** Arik's dropped Narrow Measure stays on its square on the same field and must be retrieved. On a new field it needs a ruling; once lost, the sheet must drop it.
 - **Kernel replay:** a following encounter recorded from a loaded opening replays on the Rust kernel without divergence, for opportunity-7 and interrupt-7.
+- **Rest:** eight hours at level 1 take H2 from 22 to 14 nonlethal, so the next duel no longer opens over. A night's rest that names `slot1` lets the Evoker cast Magic Missile again; without that ruling, the slots stay spent.
+- **Summons:** a recorded Summon Monster I encounter (control fixtures, seed 4) marks the dire rat as `summoned`. Kept, it carries; expired, it may not appear in the next encounter.
+- **Sheets:** an actual-play record (a labelled test record) sets HP, nonlethal and the crippled leg on a campaign sheet, and adds CP and XP once. A simulation record is refused for a campaign sheet.
 - **Report and journal:** for every control trace both cite the same events fingerprint and contain every action line. The committed samples match regeneration.
 
 ## Still open
 
-- The engine never awards progression and never applies it to a sheet. XP enters only as a sourced GM award, and the sheet owner applies it.
-- No rest, natural healing or daily reset runs between encounters. That needs an elapsed-time owner in campaign state.
-- No actual-play record has been exported from a real session. The Retsu journal playback is private and stays out of Git, so the actual-play path is tested only with labelled test records.
-- Summoned actors are marked but not carried. Their duration across encounters is unruled.
-- `character_state.py` campaign sheets do not read handoff records yet.
+- No record has been exported from a real session. The Retsu journal playback is private, so its test (`PrivateReplay`) runs only when `NEW_PATH_RETSU_JOURNAL` names the journal. That test exports it as `replay`, and `save` refuses to write it inside the repository. The journal was not found on this machine on 7 December 2026, so the test has not run.

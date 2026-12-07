@@ -44,12 +44,13 @@ for extra in (ROOT / "scripts", ROOT / "examples" / "characters", ROOT / "migrat
 
 import combat_log as cl  # noqa: E402
 import kernel_bridge as clock  # noqa: E402
+import character_state  # noqa: E402
 import resource_state  # noqa: E402
 import roster as r  # noqa: E402
 
 SCHEMA = "new-path-encounter-handoff/1"
 AUTHORITIES = ("simulation", "replay", "actual-play")
-KINDS = ("adjust", "award", "recover", "lose", "expire", "keep", "ruling")
+KINDS = ("adjust", "award", "recover", "lose", "expire", "keep", "rest", "ruling")
 # Native fields that persist after the encounter closes. Turn counters,
 # stances and pending critical windows belong to the encounter.
 INJURY = ("hp", "max_hp", "nonlethal", "crippled", "no_brain", "no_head", "no_neck")
@@ -149,7 +150,9 @@ def export(trace, initial, final, *, authority, encounter, field=None):
             open_effects.append(dict(kind="status", name="incapacitated"))
         entry["open_effects"] = open_effects
         if actor.get("summoned_by"):
+            # How long a summons lasts past the close is the GM's ruling.
             entry["summoned_by"] = actor["summoned_by"]
+            open_effects.append(dict(kind="summon", name="summoned"))
         actors.append(entry)
     return dict(
         schema=SCHEMA,
@@ -183,7 +186,10 @@ def intervene(record, *, by, kind, actor, note, **detail):
     ``adjust`` sets an injury field (``field``, ``value``); ``award`` records
     progression and needs ``amount`` and a ``source``; ``recover`` and
     ``lose`` rule on a left-behind ``item``; ``expire`` and ``keep`` rule on
-    an open ``effect``; ``ruling`` records a decision with no state change.
+    an open ``effect``; ``rest`` declares elapsed ``hours`` of rest for a
+    character of ``level`` (``bed`` for complete bed rest) and names the
+    daily or manual pools the GM rules restored (``restore``); ``ruling``
+    records a decision with no state change.
     """
     require(kind in KINDS, "unknown intervention " + str(kind))
     require(isinstance(by, str) and by.strip(), "name the GM who made the intervention")
@@ -204,6 +210,15 @@ def intervene(record, *, by, kind, actor, note, **detail):
     elif kind in ("expire", "keep"):
         require(detail.get("effect") in [e["name"] for e in entry["open_effects"]],
                 "no such open effect")
+    elif kind == "rest":
+        require(type(detail.get("hours")) is int and detail["hours"] > 0, "rest needs hours")
+        require(type(detail.get("level")) is int and detail["level"] > 0,
+                "rest needs the character level")
+        require(isinstance(detail.setdefault("bed", False), bool), "bed is true or false")
+        restore = detail.setdefault("restore", [])
+        require(isinstance(restore, list)
+                and all(name in entry["resources"]["pools"] for name in restore),
+                "restore names daily or manual pools of this actor")
     item = dict(authority="gm", by=by, kind=kind, actor=actor, note=note, **deepcopy(detail))
     record["interventions"].append(item)
     if kind == "award":
@@ -242,6 +257,17 @@ def resolved(record):
             for e in entry["open_effects"]:
                 if e["name"] == x["effect"]:
                     e["kept"] = True
+        elif x["kind"] == "rest":
+            injury = entry["injury"]
+            injury["hp"] = character_state.natural_healing(
+                injury["hp"], injury["max_hp"], x["level"], x["hours"], x["bed"])
+            injury["nonlethal"] = character_state.nonlethal_recovery(
+                injury["nonlethal"], x["level"], x["hours"])
+            for name in x["restore"]:
+                pool = entry["resources"]["pools"][name]
+                pool["current"] = pool["max"]
+            entry.setdefault("rested_hours", 0)
+            entry["rested_hours"] += x["hours"]
     return out
 
 
@@ -262,7 +288,9 @@ def load(record, state, *, authority, same_field=False):
     out = deepcopy(state)
     ids = [a["id"] for a in out["actors"]]
     for entry in done["actors"]:
-        if entry.get("summoned_by"):
+        if entry.get("summoned_by") and not any(e["name"] == "summoned"
+                                                for e in entry["open_effects"]):
+            require(entry["id"] not in ids, f"the expired summons {entry['id']} is in the next encounter")
             continue
         require(entry["id"] in ids, "next encounter is missing " + entry["id"])
         i = ids.index(entry["id"])
@@ -292,6 +320,48 @@ def load(record, state, *, authority, same_field=False):
             unit["left"][name] = checked["pools"][name]["current"]
         unit["native"].update(deepcopy(entry["injury"]))
         unit["fatigue"] = entry["fatigue"]
+    return out
+
+
+# ---------------------------------------------------------------- character sheets
+
+
+def apply_to_sheet(record, actor, sheet):
+    """Apply one actor's resolved result to a ``character_state`` sheet, on a copy.
+
+    Sets current HP, nonlethal damage and crippled locations, and adds sourced
+    awards: ``CP`` to the sheet's CP ledger, any other unit to its ``xp``
+    ledger. A sheet without an ``authority`` field is a campaign sheet
+    (``actual-play``); a simulation record never reaches one. A record is
+    applied once per sheet.
+    """
+    require(record.get("schema") == SCHEMA and record.get("canon") is False,
+            "not an encounter handoff record")
+    require(sheet.get("authority", "actual-play") == record["authority"],
+            f"a {record['authority']} record cannot change a "
+            f"{sheet.get('authority', 'actual-play')} sheet")
+    entry = actors(resolved(record)).get(actor)
+    require(entry is not None, "unknown actor " + str(actor))
+    key = f"{record['encounter']}:{record['source']['final_sha256'][:16]}:{actor}"
+    out = deepcopy(sheet)
+    applied = out.setdefault("handoffs", [])
+    require(key not in applied, "this record is already applied to the sheet")
+    injury = entry["injury"]
+    out["base"]["hp_cur"] = injury["hp"]
+    out["base"]["nonlethal"] = injury["nonlethal"]
+    out["injuries"] = list(injury["crippled"])
+    for award in record["progression"]:
+        if award["actor"] != actor:
+            continue
+        note = f"{record['encounter']}: {award['source']} (GM {award['by']})"
+        if award["unit"] == "CP":
+            ledger = out.setdefault("cp", {"unspent": 0, "log": []})
+            ledger["unspent"] += award["amount"]
+        else:
+            ledger = out.setdefault("xp", {"total": 0, "log": []})
+            ledger["total"] += award["amount"]
+        ledger["log"].append(f"+{award['amount']} {award['unit']} {note}")
+    applied.append(key)
     return out
 
 
@@ -425,13 +495,16 @@ def journal(record, trace, *, date):
 
 
 def save(record, path):
-    """Write a simulation or replay record. Actual play never enters Git."""
+    """Write a record. Only simulation records may be written into the
+    repository: actual play is session state and replays can carry private
+    journal dice."""
     path = Path(path).resolve()
     text = path.as_posix().casefold()
     require(not any(f in text for f in FORBIDDEN), "handoff records are not canon mirrors")
-    if record["authority"] == "actual-play":
+    if record["authority"] != "simulation":
         require(not path.is_relative_to(ROOT.resolve()),
-                "actual-play state belongs in Notion, not in the repository")
+                f"{record['authority']} records stay out of the repository; "
+                "actual-play state belongs in Notion")
     path.write_text(json.dumps(record, indent=1, ensure_ascii=False) + "\n", encoding="utf8")
     return path
 
