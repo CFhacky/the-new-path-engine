@@ -212,6 +212,48 @@ class Intake(unittest.TestCase):
             },
         )
         self.assertNotIn("Stride articulated torso", report["card"]["inventory"])
+        self.assertEqual(
+            {
+                name: (
+                    report["card"]["inventory"][name]["state"],
+                    report["card"]["inventory"][name]["location"],
+                )
+                for name in (
+                    "Dimensional Anchor Pendant",
+                    "Six soul-enhanced daggers",
+                    "Medallion from Between Planes",
+                    "Linked Bag",
+                    "Boots of Temporal Displacement",
+                    "Mask of Varn",
+                )
+            },
+            {
+                "Dimensional Anchor Pendant": ("worn", "throat"),
+                "Six soul-enhanced daggers": ("stored", "heir reserve vault"),
+                "Medallion from Between Planes": ("carried", "packed pouch"),
+                "Linked Bag": ("carried", "on body (container unspecified)"),
+                "Boots of Temporal Displacement": ("stored", "packed alternate kit"),
+                "Mask of Varn": ("carried", "on person (slot unspecified)"),
+            },
+        )
+        daggers = report["card"]["inventory"]["Six soul-enhanced daggers"]
+        self.assertEqual(
+            daggers["counters"]["quantity"],
+            {
+                "current": 6,
+                "max": 6,
+                "protected": False,
+                "source": daggers["counters"]["quantity"]["source"],
+            },
+        )
+        self.assertNotIn("quantity", a.unit(report)["left"])
+        self.assertEqual(report["card"]["attributes"]["cha"], 20)
+        for excluded in (
+            "Last Door / blast core / Returning Sight",
+            "Second Landing / Open Wing",
+            "Nightwind / original Blast Scepter",
+        ):
+            self.assertNotIn(excluded, report["card"]["inventory"])
 
 
 class Runtime(unittest.TestCase):

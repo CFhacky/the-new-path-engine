@@ -42,8 +42,29 @@ The default Original Pauldrons / Sabatons are recorded as worn default armor pie
 
 These records do not grant the listed resistances, wings, leap, command effects, kick die, Raiton, Haste, Form, Mana-Edge or concealment effects. Those mechanics remain separate executable-grant work. The Stride articulated torso is explicitly an alternate frame and is intentionally absent from the default inventory.
 
+## Stored and packed property
+
+The dated sheet also supplies six possession facts that can be bound without choosing a scene loadout:
+
+- the Dimensional Anchor Pendant is worn at the throat;
+- the six soul-enhanced daggers are a six-piece brace stored in the heir-reserve vault outside the separately dated Unohana withdrawal;
+- the Medallion from Between Planes is packed in a carried pouch rather than worn;
+- Arik's half of the Linked Bags remains on his body, while the linked artifact record confirms that Selene received Selarial's half;
+- the Boots of Temporal Displacement are a packed alternate while the original Sabatons remain worn; and
+- the Mask of Varn is carried, with no more precise slot recorded.
+
+The compiled inventory preserves the dagger brace as `quantity 6/6`, but that counter is non-executable. It does not supply ammunition to an attack profile, make the daggers available in a scene, authorize the Unohana loadout, or implement returning, silent flight or course correction. Likewise, the other five records do not grant planar protection, cross-bag transfer, time displacement, visions or the Mask's conditional Charisma bonus.
+
+Several nearby rows are deliberately excluded from the default card:
+
+- Last Door / blast core / Returning Sight belongs to a later commissioning horizon with its own selected inventory state;
+- Second Landing / Open Wing remains unequipped after its cited tests, but the row does not record a default physical storage location; and
+- Nightwind and the original Blast Scepter were transferred away from Arik.
+
+A bounded search of the dated page found ammunition, potion and scroll references only in campaign-unit, historical encounter or separately assigned capture-kit material. None establishes an ammunition or consumable quantity and current location for Arik's default card. Those references therefore remain outside inventory rather than being promoted from narrative history into present availability.
+
 ## Remaining item work
 
-This pass binds only the selected dated possession statements above. Other stored property, ammunition, consumables and campaign assets still require item-by-item source reconciliation. An inventory record is not evidence that an item is usable, available in the current scene or approved for expenditure.
+This pass binds only the selected dated possession statements above. Linked subpages, dated operation cards and other campaign assets still require item-by-item reconciliation for any remaining stored property, ammunition and consumables. An inventory record is not evidence that an item is usable, available in the current scene or approved for expenditure.
 
 No campaign event, Wish use, item transfer or new combat form is created by this work.
