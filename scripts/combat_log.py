@@ -366,7 +366,8 @@ def line(trace, entry):
         return f"Journal event {e['receipt']} resolves (HP: {hp})"
     if "interrupt" in e:
         x = e["interrupt"]
-        return f"{x.get('actor')} interrupts: readied {json.dumps(x, ensure_ascii=False)}"
+        trigger = "movement" if x.get("event") == "@move" else x.get("event")
+        return f"{x.get('actor')}'s readied action interrupts {x.get('before')} (trigger: {trigger})"
     if "opportunity_attack" in e:
         return (f"{name(trace, e['actor'])} takes an attack of opportunity with "
                 f"{e['opportunity_attack']} ({e.get('provoked_by')}: {e.get('provoked_by_action')})")
@@ -608,8 +609,9 @@ def control_state(setup, directory=None):
     sheets = [characters.compile_files([controls / f"{n}.json"]) for n in ("evoker", "hobgoblin-warrior")]
     state = r.start(
         sheets,
-        [dict(id="Evoker", team="a", position=[0, 0, 0], speed=30),
-         dict(id="Hob", team="b", position=[10, 0, 0], speed=30, standard=["Longsword"])],
+        [dict(id="Evoker", team="a", position=setup.get("evoker", [0, 0, 0]), speed=30),
+         dict(id="Hob", team="b", position=setup.get("hob", [10, 0, 0]), speed=30,
+              standard=["Longsword"])],
         setup["seed"], scoped=True,
     )
     state["order"] = [1, 0]
@@ -630,12 +632,31 @@ def interrupt_sample():
     return record(control_state(INTERRUPT), interrupt_planner(), setup=dict(INTERRUPT))
 
 
+PASSING = dict(fixture="controls-interrupt", seed=0, evoker=[0, 4, 0], hob=[10, 0, 0])
+# The hobgoblin readies against movement. The evoker's straight move ends
+# 10.8 ft away but passes within 5 ft at x = 7, where the Ready fires.
+PASSING_PLANS = [
+    [dict(ready=dict(against="Evoker", when="@move", action="Longsword", within=5))],
+    [dict(move=[20, 4, 0])],
+]
+
+
+def passing_sample():
+    def planner(state, history):
+        done = sum(1 for e in history if e["kind"] == "turn")
+        return PASSING_PLANS[done] if done < len(PASSING_PLANS) else None
+
+    return record(control_state(PASSING), planner, setup=dict(PASSING))
+
+
 BUILDERS = {"pit": pit_state, "controls-interrupt": control_state}
 SAMPLES = {
     "pit-5001": ("Arik and Rilvyr, measured pit, seed 5001",
                  lambda: sample(extra=SAMPLE_REJECTIONS)),
     "interrupt-7": ("Readied attack interrupts a spell (control fixtures, seed 7)",
                     interrupt_sample),
+    "passing-0": ("Readied attack against movement that passes within reach (control fixtures, seed 0)",
+                  passing_sample),
 }
 
 

@@ -58,3 +58,14 @@ The owner's direction (7 December 2026): import the 3.5 source sheet and mark a 
 - **Fixture override.** The actor option `dodge_override: {"value": n, "label": "…"}` supplies a labelled fixture assumption. It is used only where no sheet value exists. The strike records `dodge_basis: "fixture override: …"`. An unlabelled or negative override is rejected. The spell-damage tests in `test_combat_spells.py` use one ("spell fixture: target has no Dodge"), because their generic target sheet has no Dodge and the tests isolate damage and resistance.
 
 Tests: [`tests/test_hybrid_dodge.py`](../tests/test_hybrid_dodge.py).
+
+## Movement trigger
+
+Ready against movement (`when: "@move"`, optionally `within`) used to be checked only at waypoints. A mover whose straight segment passed within the holder's range, but ended outside it, never triggered the readied action. The roster now finds the earliest point on each segment where the mover comes within range and fires the Ready there (`roster.range_entry`, `Turn.ready_crossing`). A mover that starts in range triggers as it begins to move. The held action is spent once. If the readied attack disables the mover, movement stops at the point where it was struck; otherwise it continues to its destination.
+
+`MovementTrigger` in [the control tests](../tests/test_control_fixtures.py) runs the hobgoblin's readied longsword against the evoker's 20 ft move, which ends 10.8 ft away and crosses 5 ft at x = 7:
+- One interrupt and one attack occur on every seed.
+- A path whose closest approach is 6 ft does not trigger.
+- A dropped mover stays at [7, 4, 0].
+
+The [passing-0 log](combat_log/passing-0.md) shows the position change at the interrupt. The existing waypoint test (`tests/test_scene.py`) and the Retsu rehearsal replay are unchanged.

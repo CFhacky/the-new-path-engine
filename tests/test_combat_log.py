@@ -164,6 +164,12 @@ class Replay(unittest.TestCase):
                     cl.markdown(trace, title, command),
                 )
 
+    def test_passing_sample_fires_where_the_mover_enters_reach(self):
+        trace = json.loads((SAMPLE / "passing-0.trace.json").read_text(encoding="utf8"))
+        turn = [a for a in trace["attempts"] if a["kind"] == "turn"][1]
+        entry = next(x for x in turn["events"] if "interrupt" in x.get("event", {}))
+        self.assertEqual(entry["changes"]["Evoker.position"], [[0, 4, 0], [7.0, 4.0, 0.0]])
+
     def test_interrupt_sample_loses_the_spell_to_the_readied_attack(self):
         trace = json.loads((SAMPLE / "interrupt-7.trace.json").read_text(encoding="utf8"))
         found = events(trace)
