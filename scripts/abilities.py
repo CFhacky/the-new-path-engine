@@ -75,6 +75,66 @@ def availability_blocker(name, rule, unit, card):
     return None
 
 
+REACTION_WINDOWS = ("before", "miss", "hurt", "save", "pre_save", "targeted")
+
+
+def action_window_blocker(window, free, own_turn, swift, swift_debt, reactions):
+    """Why a swift or reaction window is closed, or None."""
+    backend = f._transition_backend.get()
+    if backend:
+        return backend("action_window", window=window, free=free, own_turn=own_turn,
+                       swift=swift, swift_debt=swift_debt, reactions=reactions)
+    if window == "swift" and not swift:
+        return "swift unavailable"
+    if window in REACTION_WINDOWS and not free:
+        if swift_debt and reactions == 1:
+            return "swift debt"
+        if reactions <= 0:
+            return "no reactions"
+        if own_turn and reactions == 1 and not swift:
+            return "own swift spent"
+    return None
+
+
+def spend_window(window, free, own_turn, swift, swift_debt, reactions):
+    """(swift, swift debt, reactions) after using a window."""
+    backend = f._transition_backend.get()
+    if backend:
+        return tuple(backend("spend_window", window=window, free=free, own_turn=own_turn,
+                             swift=swift, swift_debt=swift_debt, reactions=reactions))
+    if window == "swift":
+        swift = False
+    if window in REACTION_WINDOWS and not free:
+        require(reactions > 0, "no reactions")
+        reactions -= 1
+        if not reactions:
+            if own_turn:
+                swift = False
+            else:
+                swift_debt = True
+    return swift, swift_debt, reactions
+
+
+def pay_action(action, staggered, moved, spent_main):
+    """(moved, main spent) after paying one move or main action."""
+    backend = f._transition_backend.get()
+    if backend:
+        return tuple(backend("pay_action", action=action, staggered=staggered, moved=moved,
+                             spent_main=spent_main))
+    if staggered:
+        require(not moved and not spent_main, "staggered: equipment action unavailable")
+        return True, True
+    if action == "main":
+        require(not spent_main, "main already spent")
+        return moved, True
+    require(action == "move", "unsupported transition action")
+    if not moved:
+        return True, spent_main
+    if not spent_main:
+        return moved, True
+    raise ValueError("transition actions unavailable")
+
+
 def commit_ability(name, rule, unit):
     costs = rule.get("cost", {})
     prepared = bool(rule.get("prepared"))
@@ -1772,8 +1832,10 @@ class Turn:
             and not a.get("free")
         ):
             return self.reject("engaged")
-        if w == "swift" and not self.swift:
-            return self.reject("swift unavailable")
+        blocker = action_window_blocker(w, bool(a.get("free")), i == self.i, bool(self.swift),
+                                        bool(u["swift_debt"]), u["reactions"])
+        if blocker == "swift unavailable":
+            return self.reject(blocker)
         if (
             w == "swift"
             and a.get("lock_prepared")
@@ -1783,13 +1845,8 @@ class Turn:
             )
         ):
             return self.reject("no recovery follow-up")
-        if w in ("before", "miss", "hurt", "save", "pre_save", "targeted") and not a.get("free"):
-            if u["swift_debt"] and u["reactions"] == 1:
-                return self.reject("swift debt")
-            if not u["reactions"]:
-                return self.reject("no reactions")
-            if i == self.i and u["reactions"] == 1 and not self.swift:
-                return self.reject("own swift spent")
+        if blocker:
+            return self.reject(blocker)
         hp_limit = a.get("max_current_hp")
         if (
             self.adaptive(i)
@@ -1915,15 +1972,10 @@ class Turn:
             if score > defense:
                 self.u[j].setdefault("statuses", []).append(status)
                 self.lost(j, status)
-        if w == "swift":
-            self.swift = False
-        if w in ("before", "miss", "hurt", "save", "pre_save", "targeted") and not a.get("free"):
-            u["reactions"] -= 1
-            if not u["reactions"]:
-                if i == self.i:
-                    self.swift = False
-                else:
-                    u["swift_debt"] = True
+        if w == "swift" or (w in REACTION_WINDOWS and not a.get("free")):
+            self.swift, u["swift_debt"], u["reactions"] = spend_window(
+                w, bool(a.get("free")), i == self.i, bool(self.swift), bool(u["swift_debt"]),
+                u["reactions"])
         commit_ability(name, a, u)
         if a.get("lock_prepared"):
             self.lock = True

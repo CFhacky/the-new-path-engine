@@ -20,8 +20,8 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path[:0] = [str(ROOT / "scripts"), str(ROOT / "tests")]
-import combat_log as cl, fused_round as f, kernel_bridge as bridge, roster as r  # noqa: E402
+sys.path[:0] = [str(ROOT / "scripts"), str(ROOT / "tests"), str(ROOT)]
+import abilities, combat_log as cl, fused_round as f, kernel_bridge as bridge, roster as r  # noqa: E402
 from test_control_fixtures import HOB  # noqa: E402
 
 NATIVE = shutil.which("cargo")
@@ -36,6 +36,14 @@ SUITES = [
     "test_sensing",
     "test_hybrid_dodge.Resolution",
     "test_combat_log.Replay",
+    "test_pit",
+    "test_roster",
+    "test_scene",
+    "test_arik_abilities_live",
+    "test_rilvyr_repertoire_live",
+    "test_quicksilver_equipment",
+    "test_weapon_disarm",
+    "test_qualification_tactics",
 ]
 
 
@@ -99,6 +107,43 @@ class Contract(unittest.TestCase):
             ((10, 3, True, 2), (0, 10, 20)), ((7, 0, False, 1), (0, 7, 7)),
         ):
             self.assertEqual(f.armor_damage(*args), expected, args)
+        # Action economy: swift and reaction windows, the move/main trade.
+        for args, expected in (
+            (("swift", False, True, False, False, 1), "swift unavailable"),
+            (("swift", False, True, True, False, 0), None),
+            (("hurt", True, False, False, True, 0), None),
+            (("hurt", False, False, True, True, 1), "swift debt"),
+            (("miss", False, False, True, False, 0), "no reactions"),
+            (("before", False, True, False, False, 1), "own swift spent"),
+            (("before", False, True, True, False, 1), None),
+            (("main", False, True, False, False, 0), None),
+        ):
+            self.assertEqual(abilities.action_window_blocker(*args), expected, args)
+        for args, expected in (
+            (("swift", False, True, True, False, 1), (False, False, 1)),
+            (("hurt", False, True, True, False, 1), (False, False, 0)),
+            (("hurt", False, False, True, False, 1), (True, True, 0)),
+            (("hurt", False, False, True, False, 2), (True, False, 1)),
+            (("hurt", True, False, True, False, 0), (True, False, 0)),
+        ):
+            self.assertEqual(abilities.spend_window(*args), expected, args)
+        for args, expected in (
+            (("move", False, False, False), (True, False)),
+            (("move", False, True, False), (True, True)),
+            (("main", False, True, False), (True, True)),
+            (("move", True, False, False), (True, True)),
+        ):
+            self.assertEqual(abilities.pay_action(*args), expected, args)
+        for args, message in (
+            (("move", False, True, True), "transition actions unavailable"),
+            (("main", False, False, True), "main already spent"),
+            (("move", True, True, False), "staggered: equipment action unavailable"),
+            (("free", False, False, False), "unsupported transition action"),
+        ):
+            with self.assertRaisesRegex(ValueError, message):
+                abilities.pay_action(*args)
+        with self.assertRaisesRegex(ValueError, "no reactions"):
+            abilities.spend_window("hurt", False, False, True, False, 0)
 
     def test_reference(self):
         self.check()
@@ -149,9 +194,10 @@ class FullCombat(unittest.TestCase):
             result = unittest.TextTestRunner(stream=stream, verbosity=0).run(suite)
         stream.close()
         self.assertTrue(result.wasSuccessful(), result.failures + result.errors)
-        self.assertGreaterEqual(result.testsRun, 55)
+        self.assertGreaterEqual(result.testsRun, 330)
         for op in ("attack_roll", "d20_check", "armor_damage", "typed_damage", "select",
-                   "contest", "location", "injury_packet"):
+                   "contest", "location", "injury_packet", "action_window", "spend_window",
+                   "pay_action", "power_attack", "disarm_contest", "commit_ability"):
             self.assertGreater(seen[op], 0, op)
 
 
