@@ -9,16 +9,28 @@
 //! never asked whether an action is legal or what step comes next.
 //!
 //! Supported slice: two actors on opposing teams whose sheets hold ordinary
-//! melee `profile` abilities and a hybrid Parry, with no modifiers, pools,
-//! forms, senses, terrain, movement or reaction rules. Anything else returns
-//! `{"unsupported": reason}` before the turn starts, or at the step that needs
-//! it, so a test can never pass by handing execution back to Python.
+//! melee `profile` abilities and a hybrid Parry, with no modifiers, forms,
+//! senses, terrain, movement or reaction rules. Resource pools are supported
+//! with their upkeep, availability and costs. A caster may cast a provoking
+//! spell (`cast a spell (1 action casting time)` / `use spell-like ability`)
+//! as its main action: an adjacent enemy with an opportunity rule takes its
+//! attack of opportunity, damage forces a Concentration check (DC 10 +
+//! damage + spell level), the slot is kept if the attack disables the caster,
+//! lost on a failed check and spent when the spell resolves. A resolved
+//! single-target `energy` effect (spell resistance, packets, typed damage)
+//! runs in the kernel. Ranged profiles, summoning, other full-round casting,
+//! Ready-based interruption and an energy drop to zero HP stay unsupported.
+//! Anything else returns `{"unsupported": reason}` before the turn starts,
+//! or at the step that needs it (always before a die is drawn for it), so a
+//! test can never pass by handing execution back to Python.
 //!
 //! Replies: `{"state", "log", "checkpoints", "transitions"}` for an accepted
 //! turn; `{"rejected", "checkpoints", "transitions"}` for a declaration the
 //! rules refuse (the caller's state is untouched); `{"unsupported"}`.
 //! Checkpoints follow `scripts/event_trace.py`, so the Python combat log can
 //! record and render a kernel turn exactly as it records a Python one.
+
+use std::collections::HashMap;
 
 use serde_json::{json, Map, Value};
 
@@ -59,7 +71,8 @@ const CARD_KEYS: [&str; 21] = [
     "dr", "sr", "defense", "initiative", "bab", "saves", "skills", "abilities", "omitted", "pools",
     "policy",
 ];
-const UNIT_KEYS: [&str; 19] = [
+const UNIT_KEYS: [&str; 20] = [
+    "flat_footed",
     "form",
     "fatigue",
     "committed",
@@ -116,6 +129,42 @@ const PROFILE_KEYS: [&str; 7] = [
     "multiplier",
     "power_category",
 ];
+const RULE_KEYS: [&str; 8] = [
+    "time",
+    "effects",
+    "manual",
+    "verbal",
+    "cost",
+    "provokes",
+    "needs_sight",
+    "full_round",
+];
+const RULE_FLAGS: [&str; 4] = ["manual", "verbal", "needs_sight", "full_round"];
+/// The provoking actions of skill_check.ACTIONS_TABLE the slice resolves.
+const PROVOKING: [&str; 2] = ["cast a spell (1 action casting time)", "use spell-like ability"];
+const ACTION_SOURCE: &str = "PH p.133-160";
+const ENERGY_KEYS: [&str; 9] = [
+    "op",
+    "value",
+    "packets",
+    "max_range",
+    "target",
+    "kind",
+    "cl",
+    "sr",
+    "condition",
+];
+const ACTOR_KEYS: [&str; 8] = [
+    "id",
+    "team",
+    "position",
+    "speed",
+    "spells",
+    "standard",
+    "opportunity",
+    "flat_footed",
+];
+const RESETS: [&str; 5] = ["round", "turn", "encounter", "day", "manual"];
 /// Every declaration key the roster accepts (roster.py `run`).
 const DECLARATIONS: [&str; 23] = [
     "toward",
@@ -280,6 +329,9 @@ struct Turn {
     swift: bool,
     trace: bool,
     ops: Map<String, Value>,
+    /// Per sheet: rules the kernel validates and checks for eligibility but
+    /// does not resolve, with the unsupported reason given when one is used.
+    deferred: Vec<HashMap<String, String>>,
 }
 
 impl Turn {
@@ -333,7 +385,7 @@ impl Turn {
                 Some(a) => a,
                 None => return unsupported("actor record"),
             };
-            if let Some(k) = a.keys().find(|k| !matches!(k.as_str(), "id" | "team" | "position")) {
+            if let Some(k) = a.keys().find(|k| !ACTOR_KEYS.contains(&k.as_str())) {
                 return unsupported(format!("actor key {k}"));
             }
             let (Some(id), Some(team)) = (a.get("id").and_then(Value::as_str), a.get("team").and_then(Value::as_str))
@@ -353,11 +405,15 @@ impl Turn {
         if teams[0] == teams[1] || ids[0] == ids[1] {
             return unsupported("actors on one team");
         }
+        let mut deferred = Vec::new();
         for sheet in state["sheets"].as_array().into_iter().flatten() {
-            Self::check_sheet(sheet)?;
+            deferred.push(Self::check_sheet(sheet)?);
         }
-        for unit in state["units"].as_array().into_iter().flatten() {
-            Self::check_unit(unit)?;
+        for k in 0..2 {
+            Self::check_unit(&state["units"][k], &state["sheets"][k]["card"])?;
+        }
+        for k in 0..2 {
+            Self::check_actor(&state["actors"][k], &state["sheets"][k], &deferred[k])?;
         }
         let i = order[(index % 2) as usize];
         // Defender.__post_init__ normalisation.
@@ -385,10 +441,60 @@ impl Turn {
             swift: false,
             trace,
             ops: Map::new(),
+            deferred,
         })
     }
 
-    fn check_sheet(sheet: &Value) -> R<()> {
+    /// Actor fields the slice reads: speed, spell records, standard actions,
+    /// the opportunity rule and a declared flat-footed opening.
+    fn check_actor(a: &Value, sheet: &Value, deferred: &HashMap<String, String>) -> R<()> {
+        let rules = &sheet["rules"];
+        let main_rule = |n: &Value| n.as_str().is_some_and(|n| rules[n]["time"] == json!("main"));
+        if let Some(speed) = a.get("speed") {
+            if !(is_int(speed) && speed.as_i64().is_some_and(|x| x >= 0)) {
+                return unsupported("actor speed");
+            }
+        }
+        if let Some(spells) = a.get("spells") {
+            let ok = spells.as_object().is_some_and(|m| {
+                m.iter().all(|(name, rec)| {
+                    rules.get(name).is_some()
+                        && rec.as_object().is_some_and(|r| {
+                            r.len() == 2
+                                && r.get("level").is_some_and(|l| is_int(l) && l.as_i64().is_some_and(|l| l >= 0))
+                                && r.get("concentration").is_some_and(|c| c.is_i64())
+                        })
+                })
+            });
+            if !ok {
+                return unsupported("spell record");
+            }
+        }
+        if let Some(standard) = a.get("standard") {
+            if !standard.as_array().is_some_and(|s| s.iter().all(main_rule)) {
+                return unsupported("standard actions");
+            }
+        }
+        match a.get("opportunity") {
+            None => {}
+            Some(Value::Object(_)) => return unsupported("opportunity by form"),
+            Some(Value::String(name))
+                if !deferred.contains_key(name)
+                    && rules[name.as_str()]["effects"][0]["op"] == json!("profile") => {}
+            Some(_) => return unsupported("opportunity rule"),
+        }
+        if a.get("flat_footed").is_some_and(|f| f != &json!(true)) {
+            return unsupported("flat-footed flag");
+        }
+        for (name, rule) in rules.as_object().into_iter().flatten() {
+            if rule.get("provokes").is_some() && a["spells"].get(name).is_none() {
+                return unsupported("provoking magic without concentration data");
+            }
+        }
+        Ok(())
+    }
+
+    fn check_sheet(sheet: &Value) -> R<HashMap<String, String>> {
         let card = match sheet.get("card").and_then(Value::as_object) {
             Some(c) => c,
             None => return unsupported("sheet without a card"),
@@ -396,11 +502,27 @@ impl Turn {
         if let Some(k) = card.keys().find(|k| !CARD_KEYS.contains(&k.as_str())) {
             return unsupported(format!("card key {k}"));
         }
-        if !card.get("pools").is_some_and(|p| p.as_object().is_some_and(Map::is_empty)) {
-            return unsupported("resource pools");
+        let nonneg = |v: &Value| is_int(v) && v.as_i64().is_some_and(|x| x >= 0);
+        let pools = match card.get("pools").and_then(Value::as_object) {
+            Some(p) => p,
+            None => return unsupported("resource pools"),
+        };
+        for (k, p) in pools {
+            let ok = p.as_object().is_some_and(|p| {
+                p.keys().all(|x| matches!(x.as_str(), "max" | "reset" | "regen"))
+                    && p.get("max").is_some_and(nonneg)
+                    && p.get("reset").map_or(true, |r| r.as_str().is_some_and(|r| RESETS.contains(&r)))
+                    && p.get("regen").map_or(true, nonneg)
+            });
+            if !ok {
+                return unsupported(format!("resource pool {k}"));
+            }
         }
         if !card.get("bab").is_some_and(Value::is_i64) {
             return unsupported("base attack bonus");
+        }
+        if !card.get("sr").map_or(true, Value::is_i64) {
+            return unsupported("spell resistance");
         }
         let rules = match sheet.get("rules").and_then(Value::as_object) {
             Some(r) => r,
@@ -422,13 +544,27 @@ impl Turn {
                 return unsupported("feat check record");
             }
         }
+        let mut deferred = HashMap::new();
         for (name, rule) in rules {
             let rule = match rule.as_object() {
                 Some(r) => r,
                 None => return unsupported(format!("rule {name}")),
             };
-            if let Some(k) = rule.keys().find(|k| !matches!(k.as_str(), "time" | "effects")) {
+            if let Some(k) = rule.keys().find(|k| !RULE_KEYS.contains(&k.as_str())) {
                 return unsupported(format!("rule key {k} on {name}"));
+            }
+            if RULE_FLAGS.iter().any(|f| rule.get(*f).is_some_and(|v| !v.is_boolean())) {
+                return unsupported(format!("rule flags on {name}"));
+            }
+            if let Some(cost) = rule.get("cost") {
+                if !cost.as_object().is_some_and(|c| c.iter().all(|(p, n)| pools.contains_key(p) && nonneg(n))) {
+                    return unsupported(format!("cost on {name}"));
+                }
+            }
+            if let Some(p) = rule.get("provokes") {
+                if !p.as_str().is_some_and(|p| PROVOKING.contains(&p)) {
+                    return unsupported(format!("provoking action {} on {name}", py_str(p)));
+                }
             }
             if rule.get("time").and_then(Value::as_str) != Some("main") {
                 return unsupported(format!("rule timing other than main on {name}"));
@@ -441,8 +577,30 @@ impl Turn {
                 Some(e) => e,
                 None => return unsupported(format!("effect on {name}")),
             };
-            if e.get("op").and_then(Value::as_str) != Some("profile") {
-                return unsupported(format!("effect other than a melee profile on {name}"));
+            if !e.get("max_range").map_or(true, nonneg) {
+                return unsupported(format!("effect range on {name}"));
+            }
+            let op = e.get("op").map(py_str).unwrap_or_default();
+            if op == "profile" && e.get("ranged") == Some(&json!(true)) {
+                deferred.insert(name.clone(), format!("ranged profile on {name}"));
+                continue;
+            }
+            if op == "summon" {
+                deferred.insert(name.clone(), format!("summoning on {name}"));
+                continue;
+            }
+            if rule.get("full_round") == Some(&json!(true)) {
+                deferred.insert(name.clone(), format!("full-round casting on {name}"));
+                continue;
+            }
+            if op == "energy" {
+                if !Self::energy_shape(e) {
+                    return unsupported(format!("energy shape on {name}"));
+                }
+                continue;
+            }
+            if op != "profile" {
+                return unsupported(format!("effect {op} on {name}"));
             }
             if let Some(k) = e.keys().find(|k| !PROFILE_KEYS.contains(&k.as_str())) {
                 return unsupported(format!("profile key {k} on {name}"));
@@ -460,10 +618,37 @@ impl Turn {
                 return unsupported(format!("profile numbers on {name}"));
             }
         }
-        Ok(())
+        Ok(deferred)
     }
 
-    fn check_unit(unit: &Value) -> R<()> {
+    /// A single-target energy effect the kernel resolves: no save, area,
+    /// bypass or physical damage, and a value that can never be negative.
+    fn energy_shape(e: &Map<String, Value>) -> bool {
+        let positive = |v: &Value| is_int(v) && v.as_i64().is_some_and(|x| x >= 1);
+        let value_ok = match e.get("value") {
+            None => true,
+            Some(Value::String(s)) => {
+                parse_dice(s).is_some_and(|(count, sides, modifier)| sides >= 1 && count + modifier >= 0)
+            }
+            Some(v) => is_int(v) && v.as_i64().is_some_and(|x| x >= 0),
+        };
+        let sr = match e.get("sr") {
+            None | Some(Value::Bool(false)) => true,
+            Some(Value::Bool(true)) => e.get("cl").is_some_and(Value::is_i64),
+            Some(_) => false,
+        };
+        e.keys().all(|k| ENERGY_KEYS.contains(&k.as_str()))
+            && e.get("target") == Some(&json!("other"))
+            && e.get("kind").and_then(Value::as_str).is_some_and(|k| k != "physical")
+            && value_ok
+            && e.get("packets").map_or(true, positive)
+            && e.get("max_range").map_or(true, positive)
+            && e.get("cl").map_or(true, Value::is_i64)
+            && e.get("condition").map_or(true, Value::is_string)
+            && sr
+    }
+
+    fn check_unit(unit: &Value, card: &Value) -> R<()> {
         let u = match unit.as_object() {
             Some(u) => u,
             None => return unsupported("unit record"),
@@ -479,8 +664,24 @@ impl Turn {
         if !empty_list("mods") {
             return unsupported("active modifiers");
         }
-        if !empty_list("statuses") || !empty_list("spent") || !empty_map("cool") || !empty_map("left") {
-            return unsupported("statuses, spent abilities, cooldowns or pools");
+        if !empty_list("statuses") || !empty_list("spent") || !empty_map("cool") {
+            return unsupported("statuses, spent abilities or cooldowns");
+        }
+        let pools = card["pools"].as_object().cloned().unwrap_or_default();
+        let balances = u.get("left").and_then(Value::as_object).is_some_and(|l| {
+            l.len() == pools.len()
+                && pools
+                    .keys()
+                    .all(|k| l.get(k).is_some_and(|v| is_int(v) && v.as_i64().is_some_and(|x| x >= 0)))
+        });
+        if !balances {
+            return unsupported("pool balances");
+        }
+        if u.get("flat_footed").is_some_and(|f| f != &json!(true)) {
+            return unsupported("flat-footed flag");
+        }
+        if !u.get("opportunity_source").map_or(true, Value::is_null) {
+            return unsupported("opportunity source");
         }
         if u.get("fatigue") != Some(&json!(0)) {
             return unsupported("fatigue");
@@ -638,6 +839,49 @@ impl Turn {
         }
     }
 
+    /// The card's pools in card order: (key, max, reset, regen).
+    fn pool_specs(&self, k: usize) -> Vec<(String, i64, String, i64)> {
+        self.s["sheets"][k]["card"]["pools"]
+            .as_object()
+            .into_iter()
+            .flatten()
+            .map(|(key, p)| {
+                (
+                    key.clone(),
+                    p["max"].as_i64().unwrap_or(0),
+                    p.get("reset").and_then(Value::as_str).unwrap_or("manual").to_string(),
+                    p.get("regen").and_then(Value::as_i64).unwrap_or(0),
+                )
+            })
+            .collect()
+    }
+
+    fn write_pools(&mut self, k: usize, specs: &[(String, i64, String, i64)], balances: &Value) {
+        for ((key, ..), n) in specs.iter().zip(balances.as_array().cloned().unwrap_or_default()) {
+            self.s["units"][k]["left"][key.as_str()] = n;
+        }
+    }
+
+    /// abilities.commit_ability for a rule's cost (no cooldown or preparation
+    /// in the slice); balances are written back in cost order.
+    fn pay(&mut self, k: usize, cost: &Value) -> R<()> {
+        let Some(cost) = cost.as_object().filter(|c| !c.is_empty()).cloned() else {
+            return Ok(());
+        };
+        let pools: Vec<Value> = cost
+            .iter()
+            .map(|(p, n)| json!([self.s["units"][k]["left"][p.as_str()], n]))
+            .collect();
+        let out = self.op(
+            "commit_ability",
+            json!({"turns": self.s["units"][k]["turns"], "cooldown": 0, "prepared": false, "pools": pools}),
+        )?;
+        for ((p, _), b) in cost.iter().zip(out[0].as_array().cloned().unwrap_or_default()) {
+            self.s["units"][k]["left"][p.as_str()] = b;
+        }
+        Ok(())
+    }
+
     // ------------------------------------------------------------ kernel
 
     /// A kernel transition, counted by name.
@@ -732,6 +976,11 @@ impl Turn {
                 if !self.present(j) {
                     continue;
                 }
+                let specs = self.pool_specs(j);
+                let pools: Vec<Value> = specs
+                    .iter()
+                    .map(|(k, max, reset, _)| json!([self.s["units"][j]["left"][k.as_str()], max, reset]))
+                    .collect();
                 let up = self.op(
                     "round_upkeep",
                     json!({
@@ -740,7 +989,7 @@ impl Turn {
                         "hp": self.ni(j, "hp"),
                         "max_hp": self.ni(j, "max_hp"),
                         "recovery": 0,
-                        "pools": [],
+                        "pools": pools,
                     }),
                 )?;
                 if up["restored"] != json!(0) {
@@ -748,16 +997,27 @@ impl Turn {
                 }
                 self.s["units"][j]["reactions"] = up["reactions"].clone();
                 self.s["units"][j]["opportunity_left"] = up["opportunity_left"].clone();
+                self.write_pools(j, &specs, &up["pools"]);
             }
         }
         if !self.present(i) {
             return unsupported("absent actor's turn");
         }
+        // A declared flat-footed opening ends when the creature first acts.
+        if let Some(u) = self.s["units"][i].as_object_mut() {
+            u.remove("flat_footed");
+        }
         // Turn upkeep, start-of-turn expiry (no modifiers), then the own turn.
+        let specs = self.pool_specs(i);
+        let pools: Vec<Value> = specs
+            .iter()
+            .map(|(k, max, reset, regen)| json!([self.s["units"][i]["left"][k.as_str()], max, reset, regen]))
+            .collect();
         let up = self.op(
             "turn_upkeep",
-            json!({"turns": self.s["units"][i]["turns"], "swift_debt": self.s["units"][i]["swift_debt"], "pools": []}),
+            json!({"turns": self.s["units"][i]["turns"], "swift_debt": self.s["units"][i]["swift_debt"], "pools": pools}),
         )?;
+        self.write_pools(i, &specs, &up["pools"]);
         self.s["units"][i]["turns"] = up["turns"].clone();
         self.s["units"][i]["parries"] = json!(0);
         self.s["units"][i]["committed"] = json!(false);
@@ -898,8 +1158,10 @@ impl Turn {
     }
 
     /// Why `name` cannot be used now, or None. The reference checks that can
-    /// fire inside the slice, in the reference order.
-    fn eligible(&mut self, k: usize, name: &str, window: &str) -> R<Option<String>> {
+    /// fire inside the slice, in the reference order (roster.Turn.eligible,
+    /// then abilities.Turn.eligible). `manual` is true when the window's
+    /// action was declared by name.
+    fn eligible(&mut self, k: usize, name: &str, window: &str, manual: bool) -> R<Option<String>> {
         let j = match self.other(k) {
             Some(j) if self.present(k) && self.present(j) => j,
             _ => return Ok(Some("no perceived target".into())),
@@ -907,16 +1169,49 @@ impl Turn {
         if k == j {
             return Ok(Some("requires opponent".into()));
         }
-        // Melee profiles reach 5 ft (no sheet reach or range in the slice).
-        if self.dist(k, j) > 5.0 {
-            return Ok(Some("profile range".into()));
+        let rule = self.rule(k, name).clone();
+        let effects = rule["effects"].as_array().cloned().unwrap_or_default();
+        let dist = self.dist(k, j);
+        let range = |e: &Value| e.get("max_range").and_then(Value::as_f64);
+        for e in &effects {
+            match e["op"].as_str() {
+                Some("energy") if range(e).is_some_and(|r| dist > r) => {
+                    return Ok(Some("spell range or blocked path".into()));
+                }
+                // No sheet reach or ability ranges in the slice: 5 ft unless
+                // the profile names its own range.
+                Some("profile") if dist > range(e).unwrap_or(5.0) => {
+                    return Ok(Some("profile range".into()));
+                }
+                _ => {}
+            }
         }
         if self.disabled(k) || self.done() {
             return Ok(Some(
                 if self.nb(k, "incapacitated") { "critical turn suppression" } else { "encounter ended" }.into(),
             ));
         }
-        let _ = name;
+        if effects.iter().any(|e| range(e).is_some_and(|r| dist > r)) {
+            return Ok(Some("range".into()));
+        }
+        if let Some(cost) = rule.get("cost").and_then(Value::as_object).filter(|c| !c.is_empty()) {
+            let pools: Vec<Value> = cost
+                .iter()
+                .map(|(p, n)| json!([self.s["units"][k]["left"][p.as_str()], n]))
+                .collect();
+            let blocker = self.op(
+                "ability_availability",
+                json!({"spent": false, "cooldown_until": 0, "turns": self.s["units"][k]["turns"],
+                       "pools": pools, "reactions": self.s["units"][k]["reactions"],
+                       "required_reactions": null}),
+            )?;
+            if let Some(why) = blocker.as_str() {
+                return Ok(Some(why.into()));
+            }
+        }
+        if rule.get("manual") == Some(&json!(true)) && !manual {
+            return Ok(Some("manual only".into()));
+        }
         let blocker = self.op(
             "action_window",
             json!({
@@ -938,7 +1233,7 @@ impl Turn {
             if self.rule(k, &name)["time"] != json!(window) {
                 continue;
             }
-            let reason = self.eligible(k, &name, window)?;
+            let reason = self.eligible(k, &name, window, chosen.is_some())?;
             entries.push(json!([name, reason]));
         }
         let named = chosen.as_ref().and_then(|c| c.as_str().map(String::from));
@@ -993,17 +1288,220 @@ impl Turn {
         if window != "main" {
             return unsupported(format!("{window} ability"));
         }
-        self.event(json!({"actor": k, "ability": name, "time": window, "cost": {}}));
+        // A rule the kernel checks but does not resolve stops here, before
+        // the provoked attack or any other die.
+        if let Some(why) = self.deferred[k].get(&name).cloned() {
+            return unsupported(why);
+        }
+        if !self.before_action(k, window, &name)? {
+            return Ok(false);
+        }
+        let cost = self.rule(k, &name).get("cost").cloned().unwrap_or(json!({}));
+        self.pay(k, &cost)?;
+        self.event(json!({"actor": k, "ability": name, "time": window, "cost": cost}));
         self.depth += 1;
         let effects = self.rule(k, &name)["effects"].as_array().cloned().unwrap_or_default();
         for e in effects {
             if self.done() || self.disabled(k) {
                 break;
             }
-            self.effect(k, &e)?;
+            if e["op"] == json!("energy") {
+                self.energy(k, &e)?;
+            } else {
+                self.effect(k, &e)?;
+            }
         }
         self.depth -= 1;
         Ok(true)
+    }
+
+    /// roster.Turn.before_action without Ready timelines: a provoking action
+    /// draws the attacks of opportunity it provokes, then one Concentration
+    /// check per damaging attack. False cancels the action.
+    fn before_action(&mut self, i: usize, w: &str, name: &str) -> R<bool> {
+        if i != self.i || !matches!(w, "main" | "swift" | "move") {
+            return Ok(true);
+        }
+        let Some(reason) = self.rule(i, name).get("provokes").and_then(Value::as_str).map(String::from) else {
+            return Ok(true);
+        };
+        // roster.Turn.provoke_action
+        let damage = self.provoke_threats(i, &reason)?;
+        let active = self.present(i) && !self.disabled(i) && !self.done();
+        if !active {
+            // Nothing is spent: the slot is kept.
+            self.event(json!({"cancelled": name, "actor": i, "reason": "opportunity"}));
+            return Ok(false);
+        }
+        for amount in damage {
+            if !self.concentration_check(i, name, amount)? {
+                return Ok(false);
+            }
+        }
+        Ok(true)
+    }
+
+    /// roster.Turn.provoke_threats from the mover's own square: one attack of
+    /// opportunity per threatening enemy, in turn order. Returns the damage
+    /// each attack dealt.
+    fn provoke_threats(&mut self, mover: usize, reason: &str) -> R<Vec<i64>> {
+        let mut damage = Vec::new();
+        let origin = self.s["actors"][mover]["position"].clone();
+        for attacker in self.enemies(mover) {
+            if !self.present(attacker) || self.dist(attacker, mover) > 5.0 + 1e-9 {
+                continue;
+            }
+            let Some(rule) = self.s["actors"][attacker].get("opportunity").and_then(Value::as_str).map(String::from)
+            else {
+                continue;
+            };
+            if !self.sees(attacker, mover) {
+                continue;
+            }
+            let unit = &self.s["units"][attacker];
+            let source = unit.get("opportunity_source").cloned().unwrap_or(Value::Null);
+            if unit.get("flat_footed") == Some(&json!(true)) && source.is_null() {
+                continue;
+            }
+            let left = unit["opportunity_left"].as_i64().unwrap_or(0);
+            if left == 0 || self.disabled(attacker) {
+                continue;
+            }
+            // Mobility's +4 dodge against the attack is not ported.
+            let mobility = self.s["sheets"][mover]
+                .get("feat_checks")
+                .and_then(Value::as_array)
+                .is_some_and(|rows| {
+                    rows.iter().any(|r| {
+                        r["name"].as_str().is_some_and(|n| n.to_lowercase() == "mobility") && r["status"] == json!("pass")
+                    })
+                });
+            if mobility {
+                return unsupported("Mobility against an attack of opportunity");
+            }
+            self.s["units"][attacker]["opportunity_left"] = json!(left - 1);
+            let prior = self.target;
+            let (hp, nonlethal) = (self.ni(mover, "hp"), self.ni(mover, "nonlethal"));
+            self.bind(attacker, mover);
+            self.event(json!({
+                "actor": attacker,
+                "opportunity_attack": rule,
+                "provoked_by": self.ids[mover],
+                "provoked_by_action": reason,
+                "origin": origin,
+                "action_source": ACTION_SOURCE,
+                "remaining": left - 1,
+                "source": source,
+            }));
+            let attack = self.rule(attacker, &rule)["effects"][0].clone();
+            let struck = self.profile(attacker, &attack);
+            self.target = prior;
+            struck?;
+            let taken = hp - self.ni(mover, "hp") + self.ni(mover, "nonlethal") - nonlethal;
+            if taken > 0 {
+                damage.push(taken);
+            }
+            if !self.present(mover) || self.disabled(mover) || self.done() {
+                return Ok(damage);
+            }
+        }
+        Ok(damage)
+    }
+
+    /// roster.Turn.concentration_check: DC 10 + damage + spell level. A
+    /// failure loses the spell and its cost.
+    fn concentration_check(&mut self, i: usize, name: &str, damage: i64) -> R<bool> {
+        let spell = self.s["actors"][i]["spells"][name].clone();
+        if !spell.is_object() {
+            return Ok(true);
+        }
+        let dc = 10 + damage + spell["level"].as_i64().unwrap_or(0);
+        let raw = self.die(20)?;
+        let total = raw + spell["concentration"].as_i64().unwrap_or(0);
+        self.event(json!({"actor": i, "concentration": total, "dc": dc, "interrupted": name}));
+        let kept = self.op("d20_check", json!({"raw": raw, "total": total, "target": dc, "natural": false}))?;
+        if kept == json!(true) {
+            return Ok(true);
+        }
+        let cost = self.rule(i, name).get("cost").cloned().unwrap_or(json!({}));
+        self.pay(i, &cost)?;
+        self.event(json!({"actor": i, "cancelled": name, "reason": "concentration"}));
+        Ok(false)
+    }
+
+    fn full_effect(&mut self) -> R<()> {
+        let outcome = self.op(
+            "save_outcome",
+            json!({"saved": false, "half": false, "evasion_window": false, "evasion": false, "improved": false}),
+        )?;
+        if outcome != json!("full") {
+            return unsupported("save outcome");
+        }
+        Ok(())
+    }
+
+    /// abilities.Turn.effect for a single-target energy effect: spell
+    /// resistance once, then each packet.
+    fn energy(&mut self, i: usize, e: &Value) -> R<()> {
+        let Some(j) = self.other(i) else {
+            return unsupported("energy without a target");
+        };
+        if e.get("sr") == Some(&json!(true)) {
+            let x = self.die(20)?;
+            let sr = self.s["sheets"][j]["card"].get("sr").cloned().unwrap_or(json!(0));
+            let cl = e["cl"].as_i64().unwrap_or(0);
+            self.event(json!({"sr": sr, "roll": x, "cl": e["cl"]}));
+            let pierced = self.op(
+                "d20_check",
+                json!({"raw": x, "total": x + cl, "target": sr, "natural": false}),
+            )?;
+            if pierced != json!(true) {
+                return Ok(());
+            }
+        }
+        self.full_effect()?;
+        match e.get("packets").and_then(Value::as_i64) {
+            Some(n) => {
+                for _ in 0..n {
+                    self.full_effect()?;
+                    self.energy_packet(i, j, e)?;
+                }
+            }
+            None => self.energy_packet(i, j, e)?,
+        }
+        Ok(())
+    }
+
+    /// One energy packet: roll, typed damage, HP, score and its event.
+    fn energy_packet(&mut self, i: usize, j: usize, e: &Value) -> R<()> {
+        let rolled = match e.get("value") {
+            Some(Value::String(expr)) => {
+                let (count, sides, modifier) = parse_dice(expr).unwrap_or((0, 1, 0));
+                let mut total = modifier;
+                for _ in 0..count {
+                    total += self.die(sides)?;
+                }
+                total
+            }
+            Some(v) => v.as_i64().unwrap_or(0),
+            None => 0,
+        };
+        let value = self.op("halve", json!({"value": rolled, "halve": false}))?;
+        let value = self.op("typed_damage", json!({"raw": value, "resistance": 0, "immune": false}))?;
+        let v = value.as_i64().unwrap_or(0);
+        let hp = self.op("damage", json!({"hp": self.ni(j, "hp"), "amount": v}))?;
+        self.set_nat(j, "hp", hp.clone());
+        if v != 0 && j != i {
+            let score = self.s["score"][i].as_i64().unwrap_or(0);
+            self.s["score"][i] = json!(score + 1);
+        }
+        if hp.as_i64().unwrap_or(0) <= 0 && !self.nb(j, "critical_immune") {
+            // The energy critical, survival and lethal triggers (Death Throes)
+            // are not ported.
+            return unsupported("energy drop to zero HP");
+        }
+        self.event(json!({"actor": i, "target": j, "effect": "energy", "value": v}));
+        Ok(())
     }
 
     /// abilities.Turn.effect for a profile: no save, no value, then the strike.
