@@ -52,7 +52,9 @@ fn unsupported<T>(why: impl Into<String>) -> R<T> {
     Err(Stop::Unsupported(why.into()))
 }
 
-const STATE_KEYS: [&str; 15] = [
+const STATE_KEYS: [&str; 17] = [
+    "summons",
+    "activity",
     "actors",
     "sheets",
     "units",
@@ -69,7 +71,8 @@ const STATE_KEYS: [&str; 15] = [
     "timeline",
     "held",
 ];
-const CARD_KEYS: [&str; 21] = [
+const CARD_KEYS: [&str; 22] = [
+    "senses",
     "name", "system", "status", "scope", "source", "reviewed", "hp", "max_hp", "ac", "touch",
     "dr", "sr", "defense", "initiative", "bab", "saves", "skills", "abilities", "omitted", "pools",
     "policy",
@@ -148,8 +151,8 @@ const PROVOKING: [&str; 2] = [CASTING, "move more than 5 feet"];
 const CASTING: &str = "cast a spell (1 action casting time)";
 /// skill_check.ACTIONS_TABLE["_source"].
 const ACTION_SOURCE: &str = "PH p.133-160";
-const ACTOR_KEYS: [&str; 8] =
-    ["id", "team", "position", "speed", "spells", "standard", "opportunity", "flat_footed"];
+const ACTOR_KEYS: [&str; 9] =
+    ["id", "team", "position", "speed", "spells", "standard", "opportunity", "flat_footed", "summoned_by"];
 /// Every declaration key the roster accepts (roster.py `run`).
 const DECLARATIONS: [&str; 23] = [
     "toward",
@@ -408,6 +411,7 @@ pub fn run(state: Value, plan: Map<String, Value>) -> Value {
     match t.turn(plan) {
         Ok(log) => {
             t.checkpoint("end", log.clone());
+            t.settle();
             json!({"state": t.s, "log": log, "checkpoints": t.checkpoints, "transitions": t.ops})
         }
         Err(Stop::Rejected(why)) => {
@@ -436,6 +440,10 @@ struct Turn {
     declaration: Option<Value>,
     /// The move action was spent moving (roster.Turn.moved).
     moved: bool,
+    /// HP lost by a caster while a summoning is under way (roster Body.watch).
+    watch: Vec<Option<Vec<i64>>>,
+    /// A sense on some sheet (roster.Turn.sensing_active).
+    sensing: bool,
 }
 
 impl Turn {
@@ -460,8 +468,11 @@ impl Turn {
             .and_then(Value::as_array)
             .map(|o| o.iter().filter_map(|x| x.as_u64().map(|x| x as usize)).collect())
             .unwrap_or_default();
-        if units != 2 || actors != 2 || sheets != 2 || order.len() != 2 || order.iter().any(|&k| k >= 2) {
-            return unsupported("roster size other than one opposing pair");
+        let n = units;
+        let mut sorted = order.clone();
+        sorted.sort_unstable();
+        if !(2..=4).contains(&n) || actors != n || sheets != n || sorted != (0..n).collect::<Vec<_>>() {
+            return unsupported("roster size other than two to four creatures");
         }
         let index = match state.get("index").and_then(Value::as_u64) {
             Some(x) => x,
@@ -473,7 +484,7 @@ impl Turn {
         if !state
             .get("score")
             .and_then(Value::as_array)
-            .is_some_and(|x| x.len() == 2 && x.iter().all(Value::is_i64))
+            .is_some_and(|x| x.len() == n && x.iter().all(Value::is_i64))
         {
             return unsupported("score");
         }
@@ -528,8 +539,60 @@ impl Turn {
             ids.push(id.to_string());
             teams.push(team.to_string());
         }
-        if teams[0] == teams[1] || ids[0] == ids[1] {
+        if teams.iter().all(|t| *t == teams[0]) {
             return unsupported("actors on one team");
+        }
+        if (1..n).any(|k| ids[..k].contains(&ids[k])) {
+            return unsupported("duplicate actor ids");
+        }
+        // Summoned creatures (roster.start): one pending-or-later record per
+        // creature declared summoned_by a teammate.
+        let summoned: Vec<(String, String)> = state["actors"]
+            .as_array()
+            .into_iter()
+            .flatten()
+            .filter_map(|a| Some((a["id"].as_str()?.to_string(), a.get("summoned_by")?.clone())))
+            .map(|(id, by)| (id, by.as_str().unwrap_or("").to_string()))
+            .collect();
+        for (id, by) in &summoned {
+            let (Some(a), Some(b)) = (ids.iter().position(|x| x == id), ids.iter().position(|x| x == by)) else {
+                return unsupported("summoned_by names no actor");
+            };
+            if a == b || teams[a] != teams[b] {
+                return unsupported("summoned_by names no teammate");
+            }
+        }
+        match state.get("summons") {
+            None if summoned.is_empty() => {}
+            Some(Value::Object(records)) if records.len() == summoned.len() => {
+                for (id, by) in &summoned {
+                    let Some(r) = records.get(id).and_then(Value::as_object) else {
+                        return unsupported("summons record");
+                    };
+                    let st = r.get("state").and_then(Value::as_str).unwrap_or("");
+                    let mut want: Vec<&str> = vec!["by", "state"];
+                    match st {
+                        "pending" => {}
+                        "casting" | "failed" if !r.contains_key("until") => want.extend(["rule", "from", "duration"]),
+                        "failed" | "active" => want.extend(["rule", "from", "duration", "until"]),
+                        _ => return unsupported("summons record"),
+                    }
+                    let ints_ok = ["from", "duration", "until"].iter().all(|k| r.get(*k).map_or(true, is_int));
+                    let caster = ids.iter().position(|x| x == by).unwrap_or(0);
+                    let spell_ok = r.get("rule").map_or(true, |rule| {
+                        rule.as_str().is_some_and(|rule| state["actors"][caster]["spells"].get(rule).is_some())
+                    });
+                    if r.len() != want.len() || want.iter().any(|k| !r.contains_key(*k)) || r["by"] != json!(by)
+                        || !ints_ok || !spell_ok
+                    {
+                        return unsupported("summons record");
+                    }
+                }
+            }
+            _ => return unsupported("summons record"),
+        }
+        if !state.get("activity").map_or(true, |a| a.as_object().is_some_and(|a| a.values().all(Value::is_object))) {
+            return unsupported("activity record");
         }
         for sheet in state["sheets"].as_array().into_iter().flatten() {
             Self::check_sheet(sheet)?;
@@ -560,7 +623,7 @@ impl Turn {
                 || !tl.get("round").is_some_and(|r| is_int(r) && r.as_i64().is_some_and(|r| r >= 1))
                 || tl.get("opened") != Some(&json!(false))
                 || ready.is_none()
-                || tl_order.len() != 2
+                || tl_order.len() != n
                 || ids.iter().any(|x| !tl_order.contains(x))
                 || pending.is_empty()
             {
@@ -591,10 +654,10 @@ impl Turn {
                 None => return unsupported("timeline record"),
             }
         } else {
-            (order[(index % 2) as usize], 1 + (index / 2) as i64)
+            (order[(index % n as u64) as usize], 1 + (index / n as u64) as i64)
         };
         // Defender.__post_init__ normalisation.
-        for k in 0..2 {
+        for k in 0..n {
             let native = &mut s["units"][k]["native"];
             if native["max_hp"].is_null() {
                 native["max_hp"] = native["hp"].clone();
@@ -604,9 +667,22 @@ impl Turn {
                     json!(native["own_turns_completed"].as_i64().unwrap_or(0) + 1);
             }
         }
+        let mut watch = vec![None; n];
+        for r in s.get("summons").and_then(Value::as_object).into_iter().flat_map(|m| m.values()) {
+            if r["state"] == json!("casting") {
+                if let Some(k) = ids.iter().position(|x| Some(x.as_str()) == r["by"].as_str()) {
+                    watch[k] = Some(Vec::new());
+                }
+            }
+        }
+        let sensing = s["sheets"].as_array().into_iter().flatten().any(|sh| {
+            sh["card"].get("senses").and_then(Value::as_object).is_some_and(|x| !x.is_empty())
+        });
         Ok(Turn {
             s,
-            n: 2,
+            n,
+            watch,
+            sensing,
             i,
             round,
             ids,
@@ -630,6 +706,22 @@ impl Turn {
         };
         if let Some(k) = card.keys().find(|k| !CARD_KEYS.contains(&k.as_str())) {
             return unsupported(format!("card key {k}"));
+        }
+        if let Some(senses) = card.get("senses") {
+            // Scent only: with every creature in plain sight it locates nothing
+            // new (roster.Turn.notice and sense_sees), but it turns on the
+            // activity record.
+            let ok = senses.as_object().is_some_and(|x| {
+                x.iter().all(|(k, v)| {
+                    k == "scent"
+                        && v.as_object().is_some_and(|v| {
+                            v.keys().all(|k| k == "range" || k == "source") && v.get("range").is_some_and(Value::is_number)
+                        })
+                })
+            });
+            if !ok {
+                return unsupported("senses other than scent");
+            }
         }
         if !card.get("sr").map_or(true, |v| is_int(v) && v.as_i64().is_some_and(|v| v >= 0)) {
             return unsupported("spell resistance other than a whole number");
@@ -919,6 +1011,14 @@ impl Turn {
         self.nat(k, f).as_bool().unwrap_or(false)
     }
     fn set_nat(&mut self, k: usize, f: &str, v: Value) {
+        if f == "hp" {
+            let (old, new) = (self.ni(k, "hp"), v.as_i64().unwrap_or(0));
+            if let Some(w) = self.watch[k].as_mut() {
+                if new < old {
+                    w.push(old - new);
+                }
+            }
+        }
         self.s["units"][k]["native"][f] = v;
     }
     fn name(&self, k: usize) -> String {
@@ -977,7 +1077,19 @@ impl Turn {
 
     /// roster.Turn.alive: positive HP, not conceded, not escaped.
     fn alive(&self, k: usize) -> bool {
-        self.ni(k, "hp") > 0 && self.s["units"][k]["conceded"] != json!(true)
+        self.ni(k, "hp") > 0 && self.s["units"][k]["conceded"] != json!(true) && self.summoned(k)
+    }
+    /// roster.Turn.summoned: an unsummoned, failed or expired creature is not
+    /// in the encounter.
+    fn summoned(&self, k: usize) -> bool {
+        match self.s.get("summons").and_then(|m| m.get(&self.ids[k])) {
+            None => true,
+            Some(r) => {
+                r["state"] == json!("active")
+                    && r["from"].as_i64().is_some_and(|f| f <= self.round)
+                    && r["until"].as_i64().is_some_and(|u| self.round < u)
+            }
+        }
     }
     /// roster.Turn.present (no delayed arrivals in the slice).
     fn present(&self, k: usize) -> bool {
@@ -1108,6 +1220,7 @@ impl Turn {
         if plan.keys().any(|k| !DECLARATIONS.contains(&k.as_str())) {
             return reject("unknown declaration");
         }
+        self.complete_summons(i);
         if !(self.present(i) || plan.is_empty()) {
             return reject("absent actor cannot declare actions");
         }
@@ -1185,7 +1298,9 @@ impl Turn {
             }
         }
         if !self.present(i) {
-            return unsupported("absent actor's turn");
+            let index = self.s["index"].as_u64().unwrap_or(0);
+            self.s["index"] = json!(index + 1);
+            return self.close_turn(i, json!({"actor": i, "absent": true}), false);
         }
         // A declared flat-footed opening ends when the creature first acts.
         if let Some(u) = self.s["units"][i].as_object_mut() {
@@ -1270,8 +1385,17 @@ impl Turn {
         self.end_own_turn(i)?;
         let index = self.s["index"].as_u64().unwrap_or(0);
         self.s["index"] = json!(index + 1);
-        // roster.Turn.run after the abilities turn: close the timeline turn,
-        // keep a Ready declared this turn, and follow the timeline's order.
+        self.close_turn(i, json!({"actor": i, "skipped": skipped}), skipped)
+    }
+
+    /// roster.Turn.run after the abilities turn: the activity record, the
+    /// Concentration a summoning caster owes for damage, the timeline turn
+    /// (keeping a Ready declared this turn) and the encounter's end.
+    fn close_turn(&mut self, i: usize, head: Value, skipped: bool) -> R<Value> {
+        if self.sensing {
+            self.record_activity(i);
+        }
+        self.casting_concentration()?;
         if self.s.get("timeline").is_some() {
             let held = self.s["held"].get(&self.ids[i]).cloned();
             if self.declaration.is_some() && held.is_none() && !skipped && !self.done() {
@@ -1289,14 +1413,177 @@ impl Turn {
             self.s["order"] = Value::Array(order);
         }
         self.done();
-        Ok(json!({
-            "actor": i,
-            "skipped": skipped,
-            "dice": self.dice,
-            "events": self.events,
-            "round": self.round,
-            "id": self.ids[i],
-        }))
+        let mut log = head;
+        log["dice"] = json!(self.dice);
+        log["events"] = json!(self.events);
+        log["round"] = json!(self.round);
+        log["id"] = json!(self.ids[i]);
+        Ok(log)
+    }
+
+    /// roster.Turn.record_activity, for the senses that read it.
+    fn record_activity(&mut self, i: usize) {
+        let mine: Vec<&Value> = self.events.iter().filter(|e| e.get("actor") == Some(&json!(i))).collect();
+        let fired: Vec<String> =
+            mine.iter().filter_map(|e| e.get("ability").and_then(Value::as_str).map(String::from)).collect();
+        let feet: f64 = mine
+            .iter()
+            .filter(|e| e.get("move").is_some())
+            .map(|e| e.get("feet").and_then(Value::as_f64).unwrap_or(0.0))
+            .sum();
+        let feet_json = if mine.iter().filter(|e| e.get("move").is_some()).all(|e| e.get("feet").map_or(true, is_int)) {
+            json!(feet as i64)
+        } else {
+            json!(feet)
+        };
+        let speaking = fired.iter().any(|n| self.rule(i, n).get("verbal") == Some(&json!(true)));
+        let record = json!({
+            "index": self.s["index"],
+            "feet": feet_json,
+            "speed": self.s["actors"][i].get("speed").cloned().unwrap_or(json!(0)),
+            "combat": !fired.is_empty(),
+            "speaking": speaking,
+            "physical": !fired.is_empty() || feet != 0.0,
+            "silent": false,
+        });
+        let id = self.ids[i].clone();
+        if self.s.get("activity").is_none() {
+            self.s["activity"] = json!({});
+        }
+        self.s["activity"][id] = record;
+    }
+
+    /// roster.Turn.summon: the declared creature starts arriving next round.
+    fn summon(&mut self, i: usize, e: &Value) -> R<()> {
+        let me = json!(self.ids[i]);
+        let pending: Vec<String> = self
+            .s
+            .get("summons")
+            .and_then(Value::as_object)
+            .map(|m| {
+                m.iter()
+                    .filter(|(_, r)| r["by"] == me && r["state"] == json!("pending"))
+                    .map(|(k, _)| k.clone())
+                    .collect()
+            })
+            .unwrap_or_default();
+        if pending.is_empty() {
+            return reject("no declared creature to summon");
+        }
+        if pending.len() > 1 {
+            return unsupported("more than one pending summons");
+        }
+        let rules: Vec<String> = self.s["sheets"][i]["rules"]
+            .as_object()
+            .map(|r| {
+                r.iter()
+                    .filter(|(_, r)| {
+                        r["effects"].as_array().is_some_and(|x| x.iter().any(|x| x["op"] == json!("summon")))
+                    })
+                    .map(|(k, _)| k.clone())
+                    .collect()
+            })
+            .unwrap_or_default();
+        let [rule] = rules.as_slice() else {
+            return unsupported("summoning rules other than one");
+        };
+        if self.s["actors"][i]["spells"].get(rule).is_none() {
+            return unsupported("summoning without a spell record");
+        }
+        let key = &pending[0];
+        let from = self.round + 1;
+        let r = &mut self.s["summons"][key];
+        r["state"] = json!("casting");
+        r["rule"] = json!(rule);
+        r["from"] = json!(from);
+        r["duration"] = e["duration"].clone();
+        self.watch[i] = Some(Vec::new());
+        self.event(json!({"actor": i, "summoning": key, "arrives": from}));
+        Ok(())
+    }
+
+    /// roster.Turn.complete_summons, at the caster's turn.
+    fn complete_summons(&mut self, i: usize) {
+        let me = json!(self.ids[i]);
+        let keys: Vec<String> = self
+            .s
+            .get("summons")
+            .and_then(Value::as_object)
+            .map(|m| {
+                m.iter()
+                    .filter(|(_, r)| {
+                        r["by"] == me && r["state"] == json!("casting") && r["from"].as_i64().is_some_and(|f| f <= self.round)
+                    })
+                    .map(|(k, _)| k.clone())
+                    .collect()
+            })
+            .unwrap_or_default();
+        for key in keys {
+            if self.present(i) && !self.disabled(i) {
+                let r = &mut self.s["summons"][&key];
+                let until = r["from"].as_i64().unwrap_or(0) + r["duration"].as_i64().unwrap_or(0);
+                r["state"] = json!("active");
+                r["until"] = json!(until);
+                self.event(json!({"actor": i, "summoned": key, "until": until}));
+            } else {
+                self.s["summons"][&key]["state"] = json!("failed");
+                self.event(json!({"actor": i, "summon_failed": key}));
+            }
+        }
+    }
+
+    /// roster.Turn.casting_concentration: damage while a 1-round casting is
+    /// under way, DC 10 + damage + spell level.
+    fn casting_concentration(&mut self) -> R<()> {
+        let records: Vec<(String, Value)> = self
+            .s
+            .get("summons")
+            .and_then(Value::as_object)
+            .map(|m| m.iter().filter(|(_, r)| r["state"] == json!("casting")).map(|(k, r)| (k.clone(), r.clone())).collect())
+            .unwrap_or_default();
+        for (key, r) in &records {
+            let Some(i) = self.ids.iter().position(|x| Some(x.as_str()) == r["by"].as_str()) else {
+                continue;
+            };
+            let rule = r["rule"].as_str().unwrap_or("").to_string();
+            let spell = self.s["actors"][i]["spells"][&rule].clone();
+            let (level, bonus) = (spell["level"].as_i64().unwrap_or(0), spell["concentration"].as_i64().unwrap_or(0));
+            for damage in self.watch[i].take().unwrap_or_default() {
+                let dc = 10 + damage + level;
+                let total = self.die(20)? + bonus;
+                self.event(json!({"actor": i, "concentration": total, "dc": dc, "interrupted": rule}));
+                if total < dc {
+                    self.s["summons"][key]["state"] = json!("failed");
+                    self.event(json!({"actor": i, "summon_failed": key, "reason": "concentration"}));
+                    break;
+                }
+            }
+        }
+        for (_, r) in self.s.get("summons").and_then(Value::as_object).cloned().unwrap_or_default() {
+            if r["state"] == json!("casting") {
+                if let Some(k) = self.ids.iter().position(|x| Some(x.as_str()) == r["by"].as_str()) {
+                    self.watch[k] = Some(Vec::new());
+                }
+            }
+        }
+        Ok(())
+    }
+
+    /// roster.step's probe: a summons can expire at the next turn's round
+    /// boundary and leave a side with nobody present.
+    fn settle(&mut self) {
+        if self.s.get("summons").is_none() || !self.s["winner"].is_null() {
+            return;
+        }
+        let index = self.s["index"].as_u64().unwrap_or(0);
+        let round = match self.s.get("timeline") {
+            Some(tl) => tl["round"].as_i64().unwrap_or(1),
+            None => 1 + (index / self.n as u64) as i64,
+        };
+        let saved = self.round;
+        self.round = round;
+        self.done();
+        self.round = saved;
     }
 
     fn begin_own_turn(&mut self, k: usize) -> R<bool> {
@@ -1953,6 +2240,7 @@ impl Turn {
         match e["op"].as_str() {
             Some("profile") => {}
             Some("energy") => return self.energy(k, e),
+            Some("summon") => return self.summon(k, e),
             Some(op) => return unsupported(format!("{op} effect")),
             None => return unsupported("effect without an op"),
         }
@@ -2291,8 +2579,15 @@ impl Turn {
         if dealt + fury_damage > 0 {
             let score = self.s["score"][i].as_i64().unwrap_or(0);
             self.s["score"][i] = json!(score + 1);
-            if self.ni(j, "hp") <= 0 && !self.done() {
-                return unsupported("cleave after a drop");
+            // roster.Turn.after_drop: only a Cleave feat strikes again.
+            if self.ni(j, "hp") <= 0
+                && !self.done()
+                && e.get("ranged") != Some(&json!(true))
+                && !self.disabled(i)
+                && self.present(i)
+                && self.qualified_any(i, &["cleave"])
+            {
+                return unsupported("Cleave after a drop");
             }
             if self.done() {
                 return Ok(());
@@ -2302,6 +2597,15 @@ impl Turn {
             self.fire(j, "miss", None)?;
         }
         Ok(())
+    }
+
+    /// A passed feat check of any of these names (casefolded).
+    fn qualified_any(&self, k: usize, names: &[&str]) -> bool {
+        self.s["sheets"][k].get("feat_checks").and_then(Value::as_array).is_some_and(|rows| {
+            rows.iter().any(|r| {
+                r["status"] == json!("pass") && r["name"].as_str().is_some_and(|n| names.contains(&n.to_lowercase().as_str()))
+            })
+        })
     }
 
     /// abilities.Turn.feat_receipt: the first passed row of that name. A

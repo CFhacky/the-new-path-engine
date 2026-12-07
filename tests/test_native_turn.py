@@ -261,6 +261,22 @@ SCENES = {
 # Rays at a target with no hybrid Dodge resolve only past the defense gate (a
 # confirmed critical); seeds 0, 1, 3, 5, 7 and 12 carry typed ray damage.
 SCENES["ray-long"] = (cl.INTERRUPT, [[{}], [{"main": "Ray of Frost"}, {"main": "Quarterstaff"}, {}]] * 12)
+# Summon Monster I: the casting takes a round, the dire rat arrives on the
+# evoker's next turn, acts after it and leaves when the spell ends. Adjacent,
+# the hobgoblin's blows during the casting call for Concentration.
+SUMMONING = dict(cl.SUMMON, hob_hp=1000)
+SCENES["summon"] = (SUMMONING, [[{"main": "Summon Monster I"}]] + [[{}]] * 17)
+SCENES["summon-adjacent"] = (dict(cl.SUMMON, gap=5), [[{"main": "Summon Monster I"}]] + [[{}]] * 20)
+SCENES["summon-fight"] = (dict(cl.SUMMON, gap=5, hob_hp=6), [[{"main": "Summon Monster I"}]] + [[{}]] * 30)
+# A second casting finds no declared creature left to summon and is refused.
+SCENES["summon-twice"] = (SUMMONING, [[{"main": "Summon Monster I"}], [{}], [{}],
+                                      [{"main": "Summon Monster I"}, {}]] + [[{}]] * 8)
+
+
+def build(setup):
+    return (cl.summon_state if setup.get("fixture") == "controls-summon" else cl.control_state)(setup)
+
+
 # What a scene may reach that the kernel turn does not resolve yet.
 OPEN = set()
 
@@ -310,11 +326,10 @@ class KernelInterrupt(unittest.TestCase):
         for scene, (setup, plans) in SCENES.items():
             for seed in range(16):
                 setup_seed = dict(setup, seed=seed)
-                trace, _, _ = cl.record(cl.control_state(setup_seed), planner(plans),
-                                        setup=setup_seed)
+                trace, _, _ = cl.record(build(setup_seed), planner(plans), setup=setup_seed)
                 with self.subTest(scene=scene, seed=seed), self.native():
                     try:
-                        check = cl.replay(trace, cl.control_state(setup_seed), step=bridge.turn)
+                        check = cl.replay(trace, build(setup_seed), step=bridge.turn)
                     except bridge.Unsupported as exc:
                         self.assertIn(str(exc), OPEN)
                         reached[str(exc)] += 1
@@ -590,8 +605,7 @@ class KernelSpellInterruption(unittest.TestCase):
         frail["units"][1]["native"]["hp"] = 1
         frail["tape"], frail["cursor"] = [[20, 10], [4, 1], [4, 1], [4, 1]], 0
         cases = [
-            (at_cast(7, gap=10), {"main": "Summon Monster I"}, "summon effect"),
-            (dict(base, summons={}), {}, "state key summons"),
+            (dict(base, summons={"Hob": {"by": "Evoker", "state": "pending"}}), {}, "summons record"),
             (by_form, {}, "opportunity by form"),
             (source, {}, "opportunity source"),
             (receipt, {"main": "Magic Missile"}, "Mobility receipt"),

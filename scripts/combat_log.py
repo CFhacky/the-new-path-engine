@@ -629,6 +629,26 @@ def control_state(setup, directory=None):
     return state
 
 
+SUMMON = dict(fixture="controls-summon", seed=4)
+
+
+def summon_state(setup, directory=None):
+    """The evoker with a declared Summon Monster I dire rat, against the hobgoblin."""
+    import characters
+
+    controls = Path(directory) if directory else ROOT / "examples" / "characters" / "controls"
+    sheets = [characters.compile_files([controls / f"{n}.json"])
+              for n in ("evoker", "dire-rat", "hobgoblin-warrior")]
+    gap = setup.get("gap", 30)
+    actors = [dict(id="Evoker", team="a", position=[0, 0, 0], speed=30),
+              dict(id="Rat", team="a", position=[gap - 5, 0, 0], summoned_by="Evoker"),
+              dict(id="Hob", team="b", position=[gap, 0, 0], speed=30, standard=["Longsword"])]
+    state = r.start(sheets, actors, setup["seed"], scoped=True)
+    state["order"] = [0, 1, 2]
+    state["units"][2]["native"]["hp"] = setup.get("hob_hp", 60)
+    return state
+
+
 def interrupt_planner():
     def planner(state, history):
         done = sum(1 for e in history if e["kind"] == "turn")
