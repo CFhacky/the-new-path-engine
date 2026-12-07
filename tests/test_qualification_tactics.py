@@ -1149,6 +1149,53 @@ class Integration(unittest.TestCase):
         _, log = r.step(state, dict(path=[[10, 0, 0], [20, 0, 0]], withdraw=True))
         self.assertTrue(any("opportunity_attack" in e for e in log["events"]))
 
+    def test_tumble_checks_each_opponent_once_in_declared_order(self):
+        reports = list(self.cards)
+        actors = pit.actors(reports, 5)
+        actors[0]["tumble"] = 100
+        actors[1]["position"] = [0, 5, 0]
+        actors[1]["reach"] = 10
+        actors.append(dict(actors[1], id="Second", position=[0, -5, 0]))
+        reports.append(reports[1])
+        state = r.start(reports, actors, 54, True)
+        state["order"] = [0, 1, 2]
+        plan = dict(path=[[5, 0, 0], [15, 0, 0]], tumble=True, tumble_order=["Second"])
+        _, log = r.step(state, plan)
+        checks = [e for e in log["events"] if "tumble" in e]
+        self.assertEqual([(e["opponent"], e["dc"]) for e in checks],
+                         [("Second", 15), ("Rilvyr", 17)])
+        self.assertFalse(any("opportunity_attack" in e for e in log["events"]))
+        with self.assertRaisesRegex(ValueError, "tie order"):
+            r.step(state, dict(plan, tumble_order=["Second", "Second"]))
+
+        actors[0]["tumble"] = 9
+        trial = r.start(reports, actors, 8, True)
+        trial["order"] = [0, 1, 2]
+        _, log = r.step(trial, plan)
+        checks = [e["success"] for e in log["events"] if "tumble" in e]
+        self.assertEqual(checks, [True, False])
+        self.assertEqual([e["actor"] for e in log["events"] if "opportunity_attack" in e], [1])
+
+        actors[0]["tumble"] = 100
+        actors[2]["position"] = [15, 0, 0]
+        actors[2]["reach"] = 5
+        state = r.start(reports, actors, 54, True)
+        state["order"] = [0, 1, 2]
+        _, log = r.step(state, dict(plan, path=[[10, 0, 0], [10, 10, 0]]))
+        checks = [e for e in log["events"] if "tumble" in e]
+        self.assertEqual([(e["opponent"], e["dc"], e["origin"]) for e in checks],
+                         [("Rilvyr", 15, [0, 0, 0]), ("Second", 17, [10, 0, 0])])
+
+    def test_unthreatened_tumble_has_no_check(self):
+        actors = pit.actors(self.cards, 40)
+        actors[0]["tumble"] = 0
+        state = r.start(self.cards, actors, 54, True)
+        state["order"] = [0, 1]
+        _, log = r.step(state, dict(move=[0, 10, 0], tumble=True))
+        self.assertFalse(any("tumble" in e for e in log["events"]))
+        with self.assertRaisesRegex(ValueError, "tumbling route"):
+            r.step(state, dict(tumble_order=["Rilvyr"]))
+
     def test_tumble_check_controls_movement_opportunity(self):
         reports = pit.prepare("measured", "default")
         actors = pit.actors(reports, 5)

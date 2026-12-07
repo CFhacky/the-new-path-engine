@@ -725,28 +725,15 @@ class Turn(a.Turn):
                 terrain.cost(self.zones, a, b)
                 for a, b in zip([origin, *route[:-1]], route)
             )
-            tumble_success = False
-            if tumble:
-                threats = sum(
-                    self.present(j)
-                    and self.sees(j, i)
-                    and self.opportunity_rule(j)
-                    and math.dist(self.people[j]["position"], origin)
-                    <= self.people[j].get("reach", 5)
-                    for j in self.enemies(i)
-                )
-                dc = 15 + 2 * max(0, threats - 1)
-                total = self.die(20) + x["tumble"]
-                tumble_success = total >= dc
-                self.events.append(
-                    dict(
-                        actor=i,
-                        tumble=total,
-                        dc=dc,
-                        success=tumble_success,
-                        source=a.skill_check.TUMBLE_DCS["source"],
-                    )
-                )
+            order = plan.get("tumble_order", [])
+            require(
+                isinstance(order, list)
+                and all(isinstance(name, str) and name in self.ids for name in order)
+                and len(order) == len(set(order))
+                and (tumble or "tumble_order" not in plan),
+                "invalid Tumble tie order",
+            )
+            priority = {self.ids.index(name): rank for rank, name in enumerate(order)}
             limit = 2 if withdraw else 0.5 if tumble else 1 + bool(stride)
             for segment, dest in enumerate(route):
                 point(dest)
@@ -760,9 +747,9 @@ class Turn(a.Turn):
                 budget += feet / (speed or 1)
                 distance += feet
                 require(budget <= limit + 1e-10, "movement exceeds speed")
-                protected = tumble_success or (withdraw and segment == 0)
-                if route_distance > 5 and not protected:
-                    self.provoke_movement(i, prev, provoked)
+                protected = withdraw and segment == 0
+                if feet and route_distance > 5 and not protected:
+                    self.provoke_movement(i, prev, provoked, priority if tumble else None)
                     if not self.present(i):
                         return True
                 x["position"] = list(dest)
@@ -853,7 +840,7 @@ class Turn(a.Turn):
             return spec.get(self.u[i].get("form"), spec.get("*"))
         return spec
 
-    def provoke_threats(self, mover, origin, provoked, reason, conditional=False):
+    def provoke_threats(self, mover, origin, provoked, reason, conditional=False, tumble=None):
         """Resolve one opportunity per threatening enemy for one provoking action."""
         action = a.skill_check.ACTIONS_TABLE.get(reason)
         require(
@@ -865,7 +852,10 @@ class Turn(a.Turn):
             "unverified provoking action",
         )
         damage = []
-        for attacker in self.enemies(mover):
+        enemies = self.enemies(mover)
+        if tumble is not None:
+            enemies = sorted(enemies, key=lambda j: tumble.get(j, len(tumble)))
+        for attacker in enemies:
             if attacker in provoked or not self.present(attacker):
                 continue
             if math.dist(self.people[attacker]["position"], origin) > self.people[attacker].get(
@@ -884,7 +874,19 @@ class Turn(a.Turn):
             rule = self.rules[attacker][name]
             if rule.get("forms") and unit.get("form") not in rule["forms"]:
                 continue
+            # Check each eligible opponent once per move, even on success.
             provoked.add(attacker)
+            if tumble is not None:
+                dc = 15 + 2 * (len(provoked) - 1)
+                face = self.die(20)
+                total = face + self.people[mover]["tumble"]
+                self.events.append(dict(
+                    actor=mover, opponent=self.ids[attacker], origin=list(origin),
+                    face=face, tumble=total, dc=dc, success=total >= dc,
+                    source=a.skill_check.TUMBLE_DCS["source"],
+                ))
+                if total >= dc:
+                    continue
             unit["opportunity_left"] -= 1
             prior = self.target
             dreams = [u.get("dream") for u in self.u]
@@ -919,8 +921,8 @@ class Turn(a.Turn):
                 return damage
         return damage
 
-    def provoke_movement(self, mover, origin, provoked):
-        self.provoke_threats(mover, origin, provoked, "move more than 5 feet")
+    def provoke_movement(self, mover, origin, provoked, tumble=None):
+        self.provoke_threats(mover, origin, provoked, "move more than 5 feet", tumble=tumble)
 
     def provoke_action(self, actor, reason, conditional=False):
         damage = self.provoke_threats(
@@ -1175,12 +1177,16 @@ class Turn(a.Turn):
                 "expertise",
                 "withdraw",
                 "tumble",
+                "tumble_order",
                 "drop_item",
             },
             "unknown declaration",
         )
         i = self.i
         require(self.present(i) or not plan, "absent actor cannot declare actions")
+        if "tumble_order" in plan:
+            require(plan.get("tumble") and ("move" in plan or "path" in plan),
+                    "Tumble tie order requires a tumbling route")
         if "form" in plan:
             require(
                 plan["form"] not in self.s.get("dropped", {}).get(self.ids[i], {}),
