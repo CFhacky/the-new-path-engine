@@ -899,6 +899,9 @@ def validate(report):
                 for x in report["feat_checks"]
                 if x["status"] != "pass"
             )
+        repertoire_sources = []
+        if "warblade_preparation" in c:
+            repertoire_sources = qualification.prepare_repertoire(c, c["warblade_preparation"])
         requested = {
             label: rule["transcription"]
             for label, rule in c.get("abilities", {}).items()
@@ -928,7 +931,7 @@ def validate(report):
             if field:
                 report.setdefault("fields", {})[label] = field
             del requested[label]
-        mapped = qualification.passive(c) + transcribed.expand(c)
+        mapped = qualification.passive(c) + transcribed.expand(c) + repertoire_sources
         pins = c.get("reference_pins", {})
         require(isinstance(pins, dict), "expected named source hashes")
         for name, expected in sorted(pins.items()):
@@ -1094,7 +1097,7 @@ def validate(report):
             integer(p.get("current", p["max"]), 0, p["max"])
             integer(p.get("regen", 0), 0)
             require(
-                p.get("reset", "manual") in ("round", "turn", "day", "manual"),
+                p.get("reset", "manual") in ("round", "turn", "encounter", "day", "manual"),
                 "unknown reset",
             )
             if "reset_source" in p:
@@ -1814,7 +1817,7 @@ class Turn:
 
     def fire(self, i, w, chosen=None):
         policy = self.c[i].get("policy", list(self.rules[i]))
-        previous = self.window.get("manual", False)
+        previous = self.window.get("manual", None)
         self.window["manual"] = chosen is not None
         choices = []
         rejected = {}
@@ -1841,7 +1844,10 @@ class Turn:
                     preferred=chosen if chosen is not None else next(iter(choices), None),
                 )
             )
-        self.window["manual"] = previous
+        if previous is None:
+            self.window.pop("manual", None)
+        else:
+            self.window["manual"] = previous
         if chosen is not None:
             reason = rejected.get(chosen, "unavailable")
             require(chosen in choices, f"illegal {w} action {chosen} ({reason})")

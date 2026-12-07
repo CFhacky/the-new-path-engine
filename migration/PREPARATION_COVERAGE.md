@@ -4,7 +4,7 @@
 
 ## Arik
 
-22 of 67 named rules executed. 22 had both execution and rejection evidence.
+23 of 67 named rules executed. 23 had both execution and rejection evidence.
 
 | Rule | Window | Variants | Present | Legal | Rejected | Used |
 |---|---|---:|---:|---:|---:|---:|
@@ -22,7 +22,7 @@
 | Grasp | main | 2 | 210 | 0 | 210 | 0 |
 | Halt | main | 1 | 210 | 2 | 210 | 0 |
 | Improved Evasion | initial | 1 | 210 | 0 | 0 | 0 |
-| Insightful Manipulator | swift | 1 | 210 | 209 | 30 | 0 |
+| Insightful Manipulator | swift | 1 | 210 | 209 | 32 | 0 |
 | Kicks and Talons | main | 2 | 210 | 0 | 210 | 0 |
 | Legendary Resistance | save | 1 | 210 | 0 | 0 | 0 |
 | Lightning Arsenal at 30 ft | main | 2 | 210 | 140 | 72 | 0 |
@@ -33,7 +33,7 @@
 | Pact Command halt | main | 1 | 210 | 2 | 210 | 0 |
 | Paired Narrow | main | 2 | 210 | 0 | 210 | 0 |
 | Pale Rebuke | targeted | 1 | 210 | 0 | 0 | 0 |
-| Patient Defense | swift | 1 | 210 | 209 | 30 | 138 |
+| Patient Defense | swift | 1 | 210 | 209 | 32 | 138 |
 | Pauldron wings | main | 1 | 210 | 2 | 210 | 0 |
 | Rebuke | hurt | 2 | 210 | 75 | 72 | 0 |
 | Rend | main | 1 | 210 | 0 | 210 | 0 |
@@ -42,15 +42,15 @@
 | Shadow Arts silence | main | 1 | 210 | 2 | 210 | 0 |
 | Stormheart | initial | 1 | 210 | 0 | 0 | 0 |
 | Trip | main | 2 | 210 | 0 | 210 | 0 |
-| Wholeness | main | 1 | 210 | 34 | 209 | 11 |
-| monk Sovereign | opponent_end | 2 | 210 | 19 | 181 | 19 |
-| monk response | hurt | 2 | 210 | 10 | 75 | 10 |
-| monk routine | main | 2 | 210 | 0 | 210 | 0 |
-| monk single | main | 2 | 210 | 0 | 210 | 0 |
-| narrow Sovereign | opponent_end | 1 | 210 | 70 | 173 | 70 |
-| narrow response | hurt | 1 | 210 | 54 | 71 | 54 |
-| narrow routine | main | 1 | 210 | 65 | 204 | 65 |
-| narrow single | main | 1 | 210 | 65 | 204 | 0 |
+| Wholeness | main | 1 | 210 | 43 | 209 | 25 |
+| monk Sovereign | opponent_end | 2 | 210 | 20 | 181 | 20 |
+| monk response | hurt | 2 | 210 | 11 | 75 | 11 |
+| monk routine | main | 2 | 210 | 1 | 210 | 1 |
+| monk single | main | 2 | 210 | 1 | 210 | 0 |
+| narrow Sovereign | opponent_end | 1 | 210 | 70 | 177 | 70 |
+| narrow response | hurt | 1 | 210 | 54 | 73 | 54 |
+| narrow routine | main | 1 | 210 | 65 | 207 | 65 |
+| narrow single | main | 1 | 210 | 65 | 207 | 0 |
 | storm Balor | main | 2 | 210 | 139 | 74 | 139 |
 | storm Perfect Parry | before | 2 | 210 | 101 | 73 | 101 |
 | storm Sovereign | opponent_end | 2 | 210 | 111 | 72 | 0 |
@@ -63,11 +63,11 @@
 | storm talons response | hurt | 2 | 210 | 0 | 75 | 0 |
 | storm talons routine | main | 2 | 210 | 0 | 210 | 0 |
 | storm talons single | main | 2 | 210 | 0 | 210 | 0 |
-| talons Perfect Parry | before | 2 | 210 | 63 | 172 | 63 |
-| talons Sovereign | opponent_end | 2 | 210 | 59 | 181 | 59 |
-| talons response | hurt | 2 | 210 | 53 | 71 | 53 |
-| talons routine | main | 2 | 210 | 60 | 210 | 60 |
-| talons single | main | 2 | 210 | 64 | 205 | 42 |
+| talons Perfect Parry | before | 2 | 210 | 65 | 172 | 65 |
+| talons Sovereign | opponent_end | 2 | 210 | 64 | 181 | 64 |
+| talons response | hurt | 2 | 210 | 59 | 71 | 59 |
+| talons routine | main | 2 | 210 | 64 | 210 | 64 |
+| talons single | main | 2 | 210 | 66 | 205 | 42 |
 | tempest Balor | main | 2 | 210 | 0 | 210 | 0 |
 | tempest Perfect Parry | before | 2 | 210 | 0 | 172 | 0 |
 | tempest Sovereign | opponent_end | 2 | 210 | 0 | 181 | 0 |
@@ -85,21 +85,22 @@
 | Combat Familiarity | main | 1 | 210 | 87 | 181 | 27 |
 | Dancing Lights | main | 1 | 210 | 0 | 181 | 0 |
 | Drow darkness | main | 1 | 210 | 0 | 181 | 0 |
-| Enter Pearl | swift | 1 | 210 | 97 | 138 | 89 |
-| Enter Punishing | swift | 1 | 210 | 133 | 114 | 15 |
+| Enter Pearl | swift | 1 | 210 | 99 | 138 | 92 |
+| Enter Punishing | swift | 1 | 210 | 134 | 114 | 15 |
 | Escape | main | 1 | 210 | 0 | 181 | 0 |
 | Faerie Fire | main | 1 | 210 | 0 | 181 | 0 |
 | Greater Insightful Strike | main | 1 | 120 | 102 | 53 | 102 |
-| Insightful Strike | main | 1 | 120 | 106 | 45 | 78 |
+| Insightful Strike | main | 1 | 120 | 106 | 46 | 78 |
 | Iron Heart Focus | save | 1 | 120 | 21 | 32 | 21 |
 | Iron Heart Surge | main | 1 | 120 | 0 | 102 | 0 |
-| Moment of Perfect Mind | pre_save | 1 | 120 | 65 | 78 | 65 |
-| Ordinary | main | 1 | 210 | 181 | 0 | 95 |
-| Pearl of Black Doubt | miss | 1 | 210 | 98 | 76 | 98 |
+| Moment of Perfect Mind | pre_save | 1 | 120 | 65 | 80 | 65 |
+| Ordinary | main | 1 | 210 | 181 | 0 | 96 |
+| Pearl of Black Doubt | miss | 1 | 210 | 99 | 77 | 99 |
 | Punishing Stance | initial | 1 | 105 | 0 | 0 | 0 |
 | Quicksilver Motion | swift | 1 | 120 | 0 | 103 | 0 |
-| Recover | swift | 1 | 210 | 89 | 181 | 83 |
+| Recover | swift | 1 | 210 | 89 | 181 | 84 |
 | Reserve | main | 1 | 210 | 0 | 181 | 0 |
 | Single | main | 1 | 210 | 181 | 0 | 0 |
 | Speed | initial | 1 | 210 | 0 | 0 | 0 |
 | Wall of Blades | before | 1 | 120 | 52 | 120 | 52 |
+

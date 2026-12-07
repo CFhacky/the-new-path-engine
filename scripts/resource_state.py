@@ -4,7 +4,7 @@ from copy import deepcopy
 
 
 SCHEMA = "new-path-resource-state/v1"
-ENCOUNTER_CADENCES = {"round", "turn"}
+ENCOUNTER_CADENCES = {"round", "turn", "encounter"}
 
 
 def require(ok, message):

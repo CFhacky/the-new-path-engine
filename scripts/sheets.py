@@ -69,7 +69,7 @@ FIVE = {
     "survival": "Survival",
 }
 FIELDS = set(
-    "fighter_first_selections feat_selections proficiencies warblade_features stunned_dex_loss cp_ledger per_swing_power_cap slow_fall_ft reference_pins audit_feats free_hand training passive_feats grapple survival_pool lethal_triggers fatigue_attack_ladder effect_immunities displacement_protections attribute_adjustments dex_denial_loss natural_limits forms initial_form contests save_context name system source status scope class attributes skills skill_ranks classes mastery bab level cp hp max_hp ac dr defense dodge repeat initiative saves features omitted pools abilities policy reviewed notes touch sr reactions prepared_limit traits native_hp native_skills native_attributes equipment inventory library parameters resistance progression source_dc class_level hd spell_level stat_mod proficiency legacy_saves edition_data loadout thac0 descending_ac ac_base speed combat_reflexes enhanced_parry parry_skill".split()
+    "fighter_first_selections feat_selections proficiencies warblade_features stunned_dex_loss cp_ledger per_swing_power_cap slow_fall_ft reference_pins audit_feats free_hand training warblade_preparation passive_feats grapple survival_pool lethal_triggers fatigue_attack_ladder effect_immunities displacement_protections attribute_adjustments dex_denial_loss natural_limits forms initial_form contests save_context name system source status scope class attributes skills skill_ranks classes mastery bab level cp hp max_hp ac dr defense dodge repeat initiative saves features omitted pools abilities policy reviewed notes touch sr reactions prepared_limit traits native_hp native_skills native_attributes equipment inventory library parameters resistance progression source_dc class_level hd spell_level stat_mod proficiency legacy_saves edition_data loadout thac0 descending_ac ac_base speed combat_reflexes enhanced_parry parry_skill".split()
 )
 
 
@@ -265,7 +265,15 @@ def read(path):
         obj = text_fields("\n".join(lines))
     else:
         text = raw.decode("utf-8-sig")
-        obj = decode(text) if text.lstrip().startswith("{") else text_fields(text)
+        if path.suffix.lower() == ".json" and text.lstrip().startswith("["):
+            steps = decode(text)
+            if not steps or not all(isinstance(step, dict) and set(step) in (
+                {"level", "learn"}, {"level", "learn", "replace"}
+            ) for step in steps):
+                raise ValueError("expected a sheet object or Warblade acquisition ledger")
+            obj = {"training": steps}
+        else:
+            obj = decode(text) if text.lstrip().startswith("{") else text_fields(text)
     if not isinstance(obj, dict):
         raise ValueError("expected a sheet object")
     return obj, dict(file=path.name, sha256=hashlib.sha256(raw).hexdigest())

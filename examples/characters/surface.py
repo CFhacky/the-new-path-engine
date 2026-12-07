@@ -42,6 +42,21 @@ def rule(time, *effects, **kw):
     return dict(time=time, effects=list(effects), **kw)
 
 
+def bind_resets(card, table):
+    """Attach sourced cadences to the pools the card actually has. A conflict fails."""
+    for name, spec in table["pools"].items():
+        pool = card.get("pools", {}).get(name)
+        if pool is None:
+            continue
+        if pool.get("reset", spec["reset"]) != spec["reset"]:
+            raise ValueError(f"pool {name} declares {pool['reset']}, source says {spec['reset']}")
+        pool.update(reset=spec["reset"], reset_source=dict(spec["reset_source"]))
+
+
+def arik_resets():
+    return json.loads((Path(__file__).parent / "arik-reset-sources.json").read_text(encoding="utf8"))
+
+
 def build(arik, rilvyr, mode):
     carrier = mode in ("carrier", "sovereignty")
     sovereign = mode == "sovereignty"
@@ -334,6 +349,7 @@ def build(arik, rilvyr, mode):
             wave["offsets"] = [0] * 6
             rules[name + " Wave (one action)"] = rule("main", wave, forms=[name], manual=True)
     a["policy"] = list(rules)
+    bind_resets(a, arik_resets())
     return a, r
 
 
