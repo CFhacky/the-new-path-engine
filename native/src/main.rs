@@ -1,0 +1,100 @@
+use serde::{Deserialize, Serialize};
+use serde_json::{json, Value};
+use std::{
+    collections::{BTreeMap, HashSet},
+    io::{self, BufRead},
+};
+#[derive(Deserialize, Serialize)]
+#[serde(deny_unknown_fields)]
+struct State {
+    order: Vec<String>,
+    pending: Vec<String>,
+    round: u64,
+    ready: BTreeMap<String, String>,
+    opened: bool,
+}
+#[derive(Deserialize)]
+#[serde(tag = "op", rename_all = "snake_case", deny_unknown_fields)]
+enum Op {
+    Begin,
+    Finish { ready: Option<String> },
+    Interrupt { actor: String, event: String },
+}
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct Request {
+    version: u8,
+    scope: String,
+    state: State,
+    action: Op,
+}
+fn run(line: &str) -> Result<Value, String> {
+    let Request {
+        version,
+        scope,
+        mut state,
+        action,
+    } = serde_json::from_str(line).map_err(|e| e.to_string())?;
+    if version != 1 || !matches!(scope.as_str(), "simulation" | "replay") {
+        return Err("unsupported protocol or scope".into());
+    }
+    let s = &mut state;
+    let unique = |v: &Vec<String>| v.iter().collect::<HashSet<_>>().len() == v.len();
+    if !unique(&s.order)
+        || !unique(&s.pending)
+        || s.pending.iter().any(|x| !s.order.contains(x))
+        || s.ready
+            .iter()
+            .any(|(x, t)| !s.order.contains(x) || t.is_empty())
+    {
+        return Err("invalid checkpoint".into());
+    }
+    let current = s.pending.first().ok_or("empty queue")?.clone();
+    let result = match action {
+        Op::Begin if !s.opened => {
+            s.ready.remove(&current);
+            s.opened = true;
+            json!(current)
+        }
+        Op::Finish { ready } if s.opened => {
+            if let Some(t) = ready {
+                if t.is_empty() {
+                    return Err("empty trigger".into());
+                }
+                s.ready.insert(current, t);
+            }
+            s.pending.remove(0);
+            s.opened = false;
+            if s.pending.is_empty() {
+                s.round = s.round.checked_add(1).ok_or("round overflow")?;
+                s.pending = s.order.clone()
+            }
+            Value::Null
+        }
+        Op::Interrupt { actor, event }
+            if s.opened && actor != current && s.ready.get(&actor) == Some(&event) =>
+        {
+            s.ready.remove(&actor);
+            s.order.retain(|x| x != &actor);
+            let i = s
+                .order
+                .iter()
+                .position(|x| x == &current)
+                .ok_or("missing actor")?;
+            s.order.insert(i, actor.clone());
+            s.pending.retain(|x| x != &actor);
+            json!({"actor":actor,"before":current,"event":event,"ordinary":false})
+        }
+        _ => return Err("illegal turn transition".into()),
+    };
+    Ok(json!({"state":state,"result":result}))
+}
+fn main() -> io::Result<()> {
+    for line in io::stdin().lock().lines() {
+        println!(
+            "{}",
+            run(&line?).unwrap_or_else(|error| json!({"error":error}))
+        )
+    }
+    Ok(())
+}

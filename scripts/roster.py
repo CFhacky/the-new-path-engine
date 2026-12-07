@@ -6,9 +6,9 @@ from dataclasses import asdict
 from pathlib import Path
 
 if __package__:
-    from . import abilities as a, characters as cli, initiative as clock, terrain
+    from . import abilities as a, characters as cli, kernel_bridge as clock, terrain
 else:
-    import abilities as a, characters as cli, initiative as clock, terrain
+    import abilities as a, characters as cli, kernel_bridge as clock, terrain
 require = a.require
 
 
