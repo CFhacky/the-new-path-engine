@@ -30,3 +30,7 @@ key = Path("New-Path-Engine-Archive-Key.txt").read_bytes().strip()
 archive = Path("Chat-Transcript.md.fernet").read_bytes().strip()
 Path("New-Path-Engine-Transcript.md").write_bytes(Fernet(key).decrypt(archive))
 ```
+
+## Supplied Markdown
+
+[Chat-Pasted-Markdown.md.fernet](Chat-Pasted-Markdown.md.fernet) preserves the supplied Markdown byte for byte, including formatting, links and interface markers. It begins with the PRs #40–42 report. The same key decrypts both files. To recover the supplied file, use the command above with this encrypted filename and a different output path.
