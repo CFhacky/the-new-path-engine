@@ -343,7 +343,9 @@ def line(trace, entry, bound=None):
                         f"{e['defense_target']}: {'defended' if e.get('defended') else 'failed'}")
         if not e.get("defended"):
             bonus = (e.get("fury") or {}).get("bonus_damage", 0)
-            bits.append(f"{e['damage_dealt'] + bonus} damage ({target} {e['target_hp_after']} HP)")
+            subdued = f"{e['nonlethal_damage']} nonlethal; " if e.get("nonlethal_damage") else ""
+            bits.append(f"{e['damage_dealt'] + bonus} damage ({subdued}{target} "
+                        f"{e['target_hp_after']} HP)")
         return f"{who} — " + "; ".join(bits)
     if "ability" in e:
         cost = ", ".join(f"{k} {v}" for k, v in (e.get("cost") or {}).items())
@@ -697,7 +699,28 @@ def duel_state(setup, directory=None):
     )
     if setup.get("trace_choices"):
         state["trace_choices"] = True
+    if setup.get("wounds"):
+        wounds(state)
     return state
+
+
+def wounds(state):
+    """The duel with injury and expiry: H1 holds a recovering guard form, pays
+    a round pool for each swing and strikes to subdue (nonlethal base and
+    Fury); both carry short-lived test modifiers."""
+    h1, h2 = state["units"]
+    for unit in (h1, h2):
+        unit["native"].update(hp=20, max_hp=20)
+    card = state["sheets"][0]["card"]
+    card["forms"] = {"guard": {"recovery": 2, "defense": 11}}
+    card["initial_form"] = "guard"
+    card["pools"] = {"grit": {"max": 1, "reset": "round"}}
+    sword = state["sheets"][0]["rules"]["Longsword"]
+    sword["cost"] = {"grit": 1}
+    sword["effects"][0]["nonlethal_packets"] = ["base", "fury"]
+    h1.update(form="guard", left={"grit": 1})
+    h1["mods"] = [dict(stat="accuracy", value=1, group="test.aim", until="end", expiry=2)]
+    h2["mods"] = [dict(stat="defense", value=-1, group="test.shaken", until="start", expiry=2)]
 
 
 def duel_planner(state, history):
@@ -714,6 +737,13 @@ def duel_planner(state, history):
 
 def duel_sample(step=r.step):
     return record(duel_state(DUEL), duel_planner, setup=dict(DUEL), step=step)
+
+
+DUEL_WOUNDS = dict(fixture="controls-duel", seed=0, trace_choices=True, wounds=True)
+
+
+def duel_wounds_sample(step=r.step):
+    return record(duel_state(DUEL_WOUNDS), duel_planner, setup=dict(DUEL_WOUNDS), step=step)
 
 
 DUEL_MOVE = dict(fixture="controls-duel", seed=2, trace_choices=True, speed=30, opportunity="auto")
@@ -796,6 +826,8 @@ SAMPLES = {
                   passing_sample),
     "duel-0": ("Hobgoblin duel: refused declarations, Parry and injury (control fixtures, seed 0)",
                duel_sample),
+    "duel-wounds-0": ("Hobgoblin duel: modifiers expire, a guard form recovers, a subduing "
+                      "blade knocks out (control fixtures, seed 0)", duel_wounds_sample),
     "duel-move-2": ("Hobgoblin duel: refused moves, attack of opportunity on retreat "
                     "(control fixtures, seed 2)", duel_move_sample),
     "opportunity-7": ("Attack of opportunity breaks a spell (control fixtures, seed 7)",

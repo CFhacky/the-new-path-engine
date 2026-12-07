@@ -917,5 +917,344 @@ class KernelMovement(unittest.TestCase):
                 self.assertIn(why, str(caught.exception))
 
 
+# ---------------------------------------------------------------- injury and expiry
+
+def modifier(stat, value, group, until, expiry):
+    return dict(stat=stat, value=value, group=group, until=until, expiry=expiry)
+
+
+def sword(state, k):
+    return state["sheets"][k]["rules"]["Longsword"]
+
+
+def with_mods(s):
+    s["units"][0]["mods"] = [modifier("accuracy", 2, "test.aim", "end", 2),
+                             modifier("ac", -1, "test.open", "start", 1)]
+    s["units"][1]["mods"] = [modifier("defense", -2, "test.shaken", "start", 2),
+                             modifier("bonus", 1, "test.edge", "encounter", 0)]
+
+
+def halted(s):
+    s["units"][0]["mods"] = [modifier("skip", 1, "test.halt", "end", 1)]
+    s["units"][1]["mods"] = [modifier("forgo_turn", 1, "test.wait", "start", 2)]
+
+
+def defender_skips(s):
+    s["units"][1]["mods"] = [modifier("skip", 1, "test.halt", "end", 99)]
+
+
+def round_pool(s):
+    for k in range(2):
+        s["sheets"][k]["card"]["pools"] = {"grit": {"max": 1, "reset": "round"}}
+        sword(s, k).update(cost={"grit": 1}, cooldown=1)
+        s["units"][k]["left"] = {"grit": 1}
+
+
+def turn_pool(s):
+    for k in range(2):
+        s["sheets"][k]["card"]["pools"] = {"grit": {"max": 1, "reset": "turn"},
+                                          "spare": {"max": 2, "regen": 1, "current": 0}}
+        sword(s, k)["cost"] = {"grit": 1, "spare": 1}
+        s["units"][k]["left"] = {"grit": 1, "spare": 0}
+
+
+def prepared(s):
+    for k in range(2):
+        sword(s, k)["prepared"] = True
+
+
+def subduing(packets, hp):
+    def variant(s):
+        for k in range(2):
+            sword(s, k)["effects"][0]["nonlethal_packets"] = list(packets)
+            s["units"][k]["native"].update(hp=hp, max_hp=hp)
+    return variant
+
+
+def staggered(standard):
+    def variant(s):
+        for k in range(2):
+            s["units"][k]["native"]["nonlethal"] = s["units"][k]["native"]["hp"]
+            if standard:
+                s["actors"][k]["standard"] = ["Longsword"]
+    return variant
+
+
+def guard(immune):
+    def variant(s):
+        for k in range(2):
+            s["sheets"][k]["card"]["forms"] = {
+                "guard": {"recovery": 2, "defense": 11, "critical_immune": immune}}
+            s["sheets"][k]["card"]["initial_form"] = "guard"
+            s["units"][k]["form"] = "guard"
+            s["units"][k]["native"].update(hp=24, max_hp=24)
+    return variant
+
+
+# Deterministic edits of the duel opening. Some never end (a creature that
+# cannot act, or heals faster than it is hurt), so fights stop after LIMIT turns.
+INJURY = {
+    "mods": with_mods,
+    "halt": halted,
+    "defender-skip": defender_skips,
+    "round-pool": round_pool,
+    "turn-pool": turn_pool,
+    "prepared": prepared,
+    "subdue": subduing(["base", "fury"], 20),
+    "subdue-base": subduing(["base"], 12),
+    "staggered": staggered(False),
+    "staggered-standard": staggered(True),
+    "guard": guard(False),
+    "guard-immune": guard(True),
+    "guard-shaken": lambda s: (guard(False)(s), with_mods(s)),
+}
+LIMIT = 30
+
+
+def injured(variant, seed, trace_choices=False, choose=lambda s, done: {}):
+    state = cl.duel_state(dict(seed=seed, trace_choices=trace_choices))
+    INJURY[variant](state)
+    return taped(state, choose, LIMIT)
+
+
+def strikes(log):
+    return [e for e in log["events"] if "attacker" in e]
+
+
+@unittest.skipUnless(NATIVE, "Rust unavailable")
+class KernelInjury(unittest.TestCase):
+    """Injury and expiry on the kernel turn: active modifiers and their
+    start/end expiry, lost turns to an active effect, cooldowns, prepared
+    abilities and pool upkeep, the nonlethal track (staggered, unconscious),
+    and form recovery at round upkeep."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.exe = kernel()
+
+    def native(self):
+        return bridge.native(self.exe, "replay")
+
+    def parity(self, state, choose=lambda s, done: {}, counts=None):
+        reference = drive(r.step, copy.deepcopy(state), choose, LIMIT)
+        with self.native():
+            native = drive(lambda s, p: bridge.turn(s, p, counts), copy.deepcopy(state), choose, LIMIT)
+        self.assertEqual(len(reference), len(native))
+        for (a, la), (b, lb) in zip(reference, native):
+            self.assertEqual(dumps(la), dumps(lb))
+            self.assertEqual(dumps(a), dumps(b))
+        self.assertEqual(native[-1][0]["cursor"], len(state["tape"]))
+        return native
+
+    def test_injury_and_expiry_turns_match_the_reference(self):
+        counts = collections.Counter()
+        fights = {}
+        for variant in INJURY:
+            for seed in SEEDS:
+                for trace_choices in (False, True):
+                    with self.subTest(variant=variant, seed=seed, trace_choices=trace_choices):
+                        state = injured(variant, seed, trace_choices)
+                        fights[variant, seed, trace_choices] = self.parity(state, counts=counts)
+        for op in ("expire", "ability_availability", "commit_ability", "nonlethal_condition",
+                   "round_upkeep", "turn_upkeep", "injury_packet", "gate", "target"):
+            self.assertGreater(counts[op], 0, op)
+        logs = lambda v: [log for (name, _, _), f in fights.items() if name == v for _, log in f]  # noqa: E731
+        states = lambda v: [[s for s, _ in f] for (name, _, _), f in fights.items() if name == v]  # noqa: E731
+        # Round recovery from the guard form, as its own event.
+        self.assertTrue(any("recovery" in e for log in logs("guard") for e in log["events"]))
+        # The Parry offered is the form's rating; an active defense modifier
+        # moves only the target, as in the reference (abilities.Turn rating).
+        parries = [e for log in logs("guard-shaken") for e in strikes(log)
+                   if e.get("active_defense") == "Parry"]
+        offered = {e["defense_options"]["parry"] for e in parries if "defense_options" in e}
+        self.assertEqual(offered, {11})
+        self.assertIn(9, {e["defense_target"] for e in parries})
+        # Nonlethal packets, including Fury, and a knock-out that ends the duel.
+        self.assertTrue(any("nonlethal_damage" in e for log in logs("subdue") for e in strikes(log)))
+        self.assertTrue(any("fury" in e and "nonlethal_damage" in e
+                            for log in logs("subdue") for e in strikes(log)))
+        knocked_out = [f[-1] for f in states("subdue") if f[-1]["winner"] is not None]
+        self.assertTrue(knocked_out)
+        for s in knocked_out:
+            loser = next(k for k, a in enumerate(s["actors"]) if a["team"] != s["winner"])
+            native = s["units"][loser]["native"]
+            self.assertGreater(native["hp"], 0)
+            self.assertGreater(native["nonlethal"], native["hp"])
+        # Modifiers expire at their boundary; encounter-long ones stay.
+        lasting = [f for f in states("mods") if len(f) >= 4]
+        self.assertTrue(lasting)
+        for f in lasting:
+            self.assertEqual([m["group"] for m in f[-1]["units"][0]["mods"]], [])
+            self.assertEqual([m["group"] for m in f[-1]["units"][1]["mods"]], ["test.edge"])
+        # A cooldown is set by use and lapses; a prepared ability is spent once.
+        cool = [s["units"][0]["cool"].get("Longsword") for f in states("round-pool") for s in f]
+        self.assertIn(3, cool)
+        self.assertIn(5, cool)  # used again once the first cooldown lapsed
+        self.assertTrue(any(e.get("rejected") == {"Longsword": "spent or cooling down"}
+                            for log in logs("round-pool") for e in log["events"]))
+        self.assertTrue(all(f[-1]["units"][k]["spent"] in ([], ["Longsword"])
+                            for f in states("prepared") for k in range(2)))
+        self.assertTrue(any(f[-1]["units"][0]["spent"] == ["Longsword"] for f in states("prepared")))
+        # A staggered creature without a standard action cannot attack at all.
+        self.assertFalse(any(strikes(log) for log in logs("staggered")))
+        self.assertTrue(any(strikes(log) for log in logs("staggered-standard")))
+
+    def test_staggered_movement_matches(self):
+        # A staggered mover with a standard action spends it on the move.
+        counts = collections.Counter()
+        for seed in range(8):
+            state = moving(seed, standard=["Longsword"])
+            staggered(False)(state)
+            state = taped(state, mover_plan, LIMIT)
+            with self.subTest(seed=seed):
+                self.parity(state, mover_plan, counts)
+        self.assertGreater(counts["nonlethal_condition"], 0)
+
+    def test_lost_turn_to_active_effect(self):
+        state = injured("halt", 0, trace_choices=True)
+        for plan in ({}, {"main": "Javelin"}, {"target": "H9"}):
+            a = r.step(copy.deepcopy(state), plan)
+            with self.native():
+                b = bridge.turn(copy.deepcopy(state), plan)
+            self.assertEqual(dumps(a), dumps(b), plan)
+            self.assertTrue(b[1]["skipped"])
+            suppression = [e for e in b[1]["events"] if "turn_suppression" in e]
+            self.assertEqual([e["turn_suppression"] for e in suppression], [["test.halt"]])
+            # The skip ends with the turn it suppressed.
+            self.assertEqual(b[0]["units"][0]["mods"], [])
+        expected = refusal(r.step, state, {"power_attack": 1})
+        with self.native():
+            self.assertEqual(refusal(bridge.turn, state, {"power_attack": 1}), expected)
+        self.assertEqual(expected, ("cannot declare Power Attack on a lost turn", True))
+        # The second hobgoblin forgoes its own first turn too.
+        after = r.step(copy.deepcopy(state), {})[0]
+        a = r.step(copy.deepcopy(after), {})
+        with self.native():
+            b = bridge.turn(copy.deepcopy(after), {})
+        self.assertEqual(dumps(a), dumps(b))
+        self.assertEqual([e["turn_suppression"] for e in b[1]["events"] if "turn_suppression" in e],
+                         [["test.wait"]])
+
+    def test_refused_injury_declarations_spend_nothing(self):
+        cooling = injured("round-pool", 0)
+        cooling["units"][0]["cool"] = {"Longsword": 2}
+        empty = injured("round-pool", 0)
+        empty["sheets"][0]["card"]["pools"]["grit"]["reset"] = "manual"
+        empty["units"][0]["left"] = {"grit": 0}
+        spent = injured("prepared", 0)
+        spent["units"][0]["spent"] = ["Longsword"]
+        dazed = injured("staggered", 0)
+        mover = cl.duel_state(dict(seed=0, speed=30, standard=["Longsword"]))
+        staggered(False)(mover)
+        mover["tape"], mover["cursor"] = [], 0
+        cases = [
+            (cooling, {"main": "Longsword"}, "illegal main action Longsword (spent or cooling down)"),
+            (empty, {"main": "Longsword"}, "illegal main action Longsword (insufficient resources)"),
+            (spent, {"main": "Longsword"}, "illegal main action Longsword (spent or cooling down)"),
+            (dazed, {"main": "Longsword"},
+             "illegal main action Longsword (staggered: one move or standard action)"),
+            (mover, {"move": [-10, 0, 0], "main": "Longsword"}, "staggered: move already spent"),
+            (mover, {"move": [-10, 0, 0], "withdraw": True}, "staggered: full-round movement"),
+        ]
+        for state, plan, why in cases:
+            with self.subTest(why=why):
+                expected = refusal(r.step, state, plan)
+                with self.native():
+                    actual = refusal(bridge.turn, state, plan)
+                self.assertEqual(expected, (why, True))
+                self.assertEqual(actual, expected)
+                a, _ = cl.attempt(copy.deepcopy(state), plan, 0)
+                with self.native():
+                    b, _ = cl.attempt(copy.deepcopy(state), plan, 0, bridge.turn)
+                self.assertIsNone(difference(a, b))
+                self.assertEqual((b["kind"], b["dice_consumed"]), ("rejected", 0))
+                self.assertTrue(b["committed_state_unchanged"])
+
+    def test_wounds_trace_from_kernel_events(self):
+        title = cl.SAMPLES["duel-wounds-0"][0]
+        path = COMBAT_LOG / "duel-wounds-0.trace.json"
+        committed = json.loads(path.read_text(encoding="utf8"))
+        state = cl.duel_state(committed["setup"])
+        state["tape"], state["cursor"] = [list(f) for f in committed["tape"]], 0
+        counts = collections.Counter()
+        with self.native():
+            trace, final, initial = cl.record(
+                state, cl.duel_planner, setup=dict(committed["setup"]),
+                step=lambda s, p: bridge.turn(s, p, counts), retained=True)
+            check = cl.replay(committed, cl.duel_state(committed["setup"]), step=bridge.turn)
+        self.assertFalse(check["diverged"], check)
+        self.assertEqual(final["cursor"], len(committed["tape"]))
+        strip = lambda s: {k: v for k, v in s.items() if k not in ("tape", "cursor")}  # noqa: E731
+        trace["initial_sha256"] = cl.digest(strip(initial))
+        trace["final_sha256"] = cl.digest(strip(final))
+        trace["provenance"] = committed["provenance"]
+        self.assertIsNone(difference(committed, trace))
+        command = "python scripts/combat_log.py verify migration/combat_log/duel-wounds-0.trace.json"
+        rendered = cl.markdown(trace, title, command)
+        self.assertEqual(rendered, (COMBAT_LOG / "duel-wounds-0.md").read_text(encoding="utf8"))
+        self.assertIn("recovery 2", rendered)
+        self.assertIn("nonlethal", rendered)
+        self.assertIn("spends grit 1", rendered)
+        self.assertIn("test.aim", rendered)
+        # The subdued hobgoblin is down but alive.
+        loser = final["units"][1]["native"]
+        self.assertEqual(final["winner"], "a")
+        self.assertGreater(loser["nonlethal"], loser["hp"])
+        for op in ("expire", "nonlethal_condition", "commit_ability", "round_upkeep"):
+            self.assertGreater(counts[op], 0, op)
+
+    def test_injury_steps_outside_the_slice_are_explicit(self):
+        base = injured("mods", 0)
+
+        def edit(change):
+            s = copy.deepcopy(base)
+            change(s)
+            return s
+
+        def unit(**kw):
+            return lambda s: s["units"][0].update(kw)
+
+        def mod(**kw):
+            return lambda s: s["units"][0]["mods"].append(dict(modifier("accuracy", 1, "x", "end", 1), **kw))
+
+        def card(key, value):
+            return lambda s: s["sheets"][0]["card"].__setitem__(key, value)
+
+        def form(record):
+            return lambda s: (s["sheets"][0]["card"].__setitem__("forms", {"guard": record}),
+                              s["units"][0].__setitem__("form", "guard"))
+
+        cases = [
+            (unit(statuses=["disarmed"]), "statuses"),
+            (unit(fatigue=1), "fatigue"),
+            (mod(stat="sovereignty"), "modifier stat sovereignty"),
+            (mod(stat="dodge"), "modifier stat dodge"),
+            (mod(group="punishing"), "Punishing +1d6"),
+            (mod(group="haste.ac", stat="ac"), "modifier group haste.ac"),
+            (mod(group="stun.skip", stat="skip"), "modifier group stun.skip"),
+            (lambda s: s["units"][0]["mods"].append({"stat": "ac", "value": 1}), "modifier record"),
+            (unit(spent="Longsword"), "spent abilities"),
+            (unit(cool={"Longsword": "soon"}), "cooldowns"),
+            (unit(left={"grit": 1}), "pool balances"),
+            (card("lethal_triggers", {}), "card key lethal_triggers"),
+            (card("survival_pool", "grit"), "card key survival_pool"),
+            (card("dodge", 8), "card key dodge"),
+            (form({"dodge": 9}), "form key dodge"),
+            (form({"repeat": 1}), "form key repeat"),
+            (form({"recovery": "2"}), "form numbers"),
+            (lambda s: sword(s, 0).__setitem__("lock_prepared", True), "rule key lock_prepared on Longsword"),
+            (lambda s: sword(s, 0).__setitem__("cooldown", -1), "cooldown on Longsword"),
+            (lambda s: sword(s, 0)["effects"][0].__setitem__("nonlethal_packets", ["fury"]),
+             "nonlethal packets on Longsword"),
+            (lambda s: s["units"][0]["native"].__setitem__("nonlethal", -1), "nonlethal damage"),
+            (lambda s: s["actors"][0].__setitem__("regeneration", 1), "actor key regeneration"),
+        ]
+        with self.native():
+            for change, why in cases:
+                with self.subTest(why=why), self.assertRaises(bridge.Unsupported) as caught:
+                    cl.attempt(edit(change), {}, 0, bridge.turn)
+                self.assertIn(why, str(caught.exception))
+
+
 if __name__ == "__main__":
     unittest.main()
