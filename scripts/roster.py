@@ -6,8 +6,10 @@ from dataclasses import asdict
 from pathlib import Path
 
 if __package__:
+    from . import event_trace
     from . import abilities as a, characters as cli, kernel_bridge as clock, terrain
 else:
+    import event_trace
     import abilities as a, characters as cli, kernel_bridge as clock, terrain
 require = a.require
 
@@ -733,6 +735,7 @@ class Turn(a.Turn):
             self.bind(i, j)
             self.fire(j, "opponent_end")
 
+    @event_trace.traced
     def run(self, plan):
         self.moved = False
         plan = dict(plan)

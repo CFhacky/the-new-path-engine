@@ -36,7 +36,16 @@ def compare(expected, actual, inputs, exe, *, directory=None):
     def checkpoint(run):
         turns = run["turns"]
         return dict(
-            logged_faces_before_turn=sum(len(t.get("dice", [])) for t in turns[:index]),
+            cursor=(
+                turns[index].get("cursor")
+                if index < len(turns)
+                else (turns[-1].get("cursor") if turns else None)
+            ),
+            logged_faces_before_turn=(
+                None
+                if turns and "cursor" in turns[0]
+                else sum(len(t.get("dice", [])) for t in turns[:index])
+            ),
             turn=turns[index] if index < len(turns) else None,
             history=run,
         )
@@ -53,7 +62,7 @@ def compare(expected, actual, inputs, exe, *, directory=None):
         path=path,
         inputs=inputs,
         revision=revision,
-        native_sha256=digest(Path(exe)),
+        native_sha256=digest(Path(exe)) if Path(exe).is_file() else None,
         scripts={p.name: digest(p) for p in sorted((root / "scripts").glob("*.py"))},
         expected=checkpoint(expected),
         actual=checkpoint(actual),
@@ -68,3 +77,36 @@ def compare(expected, actual, inputs, exe, *, directory=None):
     ) as f:
         json.dump(evidence, f, ensure_ascii=False, indent=2, default=str)
     raise ValueError(f"First difference {path!r}. Private replay evidence saved to {f.name}")
+
+
+def paired(engine, run, inputs, exe, *, scope="simulation", directory=None):
+    """Capture both attempts, including failures before a result exists."""
+    from contextlib import nullcontext
+    import traceback
+
+    attempts = []
+    results = []
+    for native in (False, True):
+        with engine.event_trace.capture() as trace:
+            try:
+                with engine.clock.native(exe, scope) if native else nullcontext():
+                    result = run()
+                results.append(result)
+                trace["result"] = result
+            except Exception as exc:
+                trace["failure"] = dict(
+                    side="native" if native else "python",
+                    type=type(exc).__name__,
+                    message=str(exc),
+                    traceback=traceback.format_exc(),
+                )
+            attempts.append(
+                dict(
+                    turns=trace["checkpoints"],
+                    initial=trace.get("initial"),
+                    result=trace.get("result"),
+                    failure=trace.get("failure"),
+                )
+            )
+    compare(*attempts, inputs, exe, directory=directory)
+    return results[-1], len(attempts[0]["turns"])

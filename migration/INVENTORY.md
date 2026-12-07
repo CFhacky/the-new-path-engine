@@ -84,7 +84,7 @@ Imports collections, json, pathlib, pit, sys
 
 Keep private first-difference evidence outside the repository.
 
-Imports hashlib, json, pathlib, subprocess, tempfile
+Imports contextlib, hashlib, json, pathlib, subprocess, tempfile, traceback
 
 ### migration/inventory.py
 
@@ -114,7 +114,7 @@ Imports argparse, collections, json, pathlib, pit, sys
 
 Declarative tabletop abilities over fused_round. No evaluation of sheet code.
 
-Imports .fused_round,skill_check,transcribed,qualification,tactics,field_spells, .sheets, copy, dataclasses, field_spells, fused_round, qualification, random, re, secrets, sheets, skill_check, tactics, transcribed
+Imports .event_trace, .fused_round,skill_check,transcribed,qualification,tactics,field_spells, .sheets, copy, dataclasses, event_trace, field_spells, fused_round, qualification, random, re, secrets, sheets, skill_check, tactics, transcribed
 
 ### scripts/ad2e_monster_harvest.py
 
@@ -229,6 +229,12 @@ Imports PIL, __future__, argparse, collections, dataclasses, fitz, hashlib, io, 
 epic_spell_harvest.py — the D&D 3.5 epic spells (Epic Level Handbook, Chapter 2).
 
 Imports PIL, __future__, argparse, collections, dataclasses, fitz, hashlib, io, json, pathlib, pytesseract, re, sys, typing
+
+### scripts/event_trace.py
+
+Opt-in event snapshots. Ordinary runs retain their plain event lists.
+
+Imports contextlib, contextvars, dataclasses, functools, json
 
 ### scripts/feat_harvest.py
 
@@ -480,7 +486,7 @@ Imports __future__, argparse, dataclasses, datetime, pathlib, re, typing
 
 Seeded multi-actor encounters on the shared character resolver.
 
-Imports .abilities,characters,kernel_bridge,terrain, abilities, argparse, characters, copy, dataclasses, json, kernel_bridge, math, pathlib, random, terrain
+Imports .abilities,characters,kernel_bridge,terrain, .event_trace, abilities, argparse, characters, copy, dataclasses, event_trace, json, kernel_bridge, math, pathlib, random, terrain
 
 ### scripts/rule_sources.py
 
@@ -672,7 +678,7 @@ Imports abilities, characters, copy, edition_import, json, pathlib, sheets, sys,
 
 See implementation.
 
-Imports json, migration.divergence, pathlib, tempfile, unittest
+Imports contextlib, json, migration.divergence, pathlib, scripts, tempfile, types, unittest
 
 ### tests/test_initiative.py
 

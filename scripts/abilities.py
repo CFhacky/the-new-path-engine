@@ -9,9 +9,11 @@ import re
 import secrets
 
 if __package__:
+    from . import event_trace
     from . import fused_round as f, skill_check, transcribed, qualification, tactics, field_spells
     from .sheets import integer
 else:
+    import event_trace
     import fused_round as f
     import skill_check, transcribed, qualification, tactics, field_spells
     from sheets import integer
@@ -1951,6 +1953,7 @@ class Turn:
                 if reply and not self.disabled(j) and not self.done():
                     self.profile(j, reply)
 
+    @event_trace.traced
     def run(self, plan):
         i = self.i
         u = self.u[i]
