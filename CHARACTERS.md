@@ -136,3 +136,5 @@ Manual options require the referee to establish their prerequisites. Arsenal ass
 For edition-specific source matching during compilation see [Engine and Codex references](migration/SOURCES.md).
 
 See [executable ability mappings](migration/EXECUTABLE_TRANSCRIPTIONS.md) for explicit sheet recipes and the local compilation finder.
+
+See [qualification, passive bonuses and field spell imports](migration/ABILITY_AND_TACTICS.md) for the expanded compiler and policy settings.

@@ -29,6 +29,22 @@ def interval(a, b, box):
             lo, hi = max(lo, u), min(hi, v)
             if lo > hi:
                 return None
+    if "radius" in box:
+        center = [(l + h) / 2 for l, h in zip(box["min"], box["max"])]
+        delta = [y - x for x, y in zip(a, b)]
+        offset = [x - y for x, y in zip(a, center)]
+        aa = sum(x * x for x in delta)
+        bb = sum(x * y for x, y in zip(delta, offset))
+        cc = sum(x * x for x in offset) - box["radius"] ** 2
+        if not aa:
+            return (lo, hi) if cc <= 0 else None
+        disc = bb * bb - aa * cc
+        if disc < 0:
+            return None
+        lo = max(lo, (-bb - math.sqrt(disc)) / aa)
+        hi = min(hi, (-bb + math.sqrt(disc)) / aa)
+        if lo > hi:
+            return None
     return lo, hi
 
 
@@ -43,7 +59,7 @@ def tags(zones, p):
 def validate(zones):
     for z in zones:
         require(
-            set(z) <= {"min", "max", "tags", "start", "end"}
+            set(z) <= {"min", "max", "tags", "start", "end", "radius"}
             and all(x <= y for x, y in zip(point(z["min"]), point(z["max"]))),
             "invalid zone",
         )
@@ -51,6 +67,13 @@ def validate(zones):
             isinstance(z["tags"], list) and all(isinstance(t, str) for t in z["tags"]),
             "invalid tags",
         )
+        if "radius" in z:
+            require(
+                type(z["radius"]) in (int, float)
+                and z["radius"] > 0
+                and all(h - l == 2 * z["radius"] for l, h in zip(z["min"], z["max"])),
+                "invalid sphere",
+            )
         require(1 <= z.get("start", 1) <= z.get("end", math.inf), "invalid zone lifetime")
 
 
@@ -81,7 +104,7 @@ def visible(zones, x, y):
     if y.get("invisible"):
         return False
     blocked = {"fog"}
-    if distance > x.get("darkvision", -1):
+    if distance > x.get("darkvision", -1) and not all("light" in tags(zones, p) for p in (a, b)):
         blocked.add("dark")
     return distance <= x.get("sight", math.inf) and clear(zones, a, b, blocked)
 

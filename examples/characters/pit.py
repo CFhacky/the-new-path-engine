@@ -6,7 +6,7 @@ from copy import deepcopy as cp
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts"))
-import roster as r, abilities as a, sheets, transcribed
+import roster as r, abilities as a, sheets, transcribed, field_spells
 from surface import build, rule, mod, profile
 
 MANEUVERS = {
@@ -37,12 +37,42 @@ def prepare(mode, school, source=None, single_check=False, native_patient=False)
         cards = build(read("arik"), read("rilvyr"), base)
         sources = [[cards[0]], [cards[1], read("rilvyr-native")]]
     ar, ri = cards
+    if not source:
+        ri["training"] = read("rilvyr-training")
+        ri["passive_feats"] = {"Iron Will": "included"}
+        ri["audit_feats"] = [
+            "Dodge",
+            "Mobility",
+            "Improved Unarmed Strike",
+            "Blind-Fight",
+            "Iron Will",
+            "Combat Expertise",
+            "Improved Disarm",
+            "Combat Reflexes",
+        ]
+        ar["audit_feats"] = [
+            "Power Attack",
+            "Cleave",
+            "Great Cleave",
+            "Improved Initiative",
+            "Combat Reflexes",
+            "Blind-Fight",
+            "Point Blank Shot",
+            "Precise Shot",
+            "Two-Weapon Fighting",
+            "Improved Two-Weapon Fighting",
+            "Greater Two-Weapon Fighting",
+        ]
+        ar["passive_feats"] = {"Improved Initiative": "included"}
+        ar["effect_immunities"] = sorted(set(ar.get("effect_immunities", [])) | {"poison"})
     for c in cards:
         c.update(scope="Proposed pit trial. See PIT.md for limits.", natural_limits=True)
     ar["omitted"] = [
         "Untranslated spells, artifact triggers, summons, wider grapple options, social reactions and persistent costs"
     ]
-    ri["omitted"] = ["Racial utility magic, social effects and unmodelled feat contingencies"]
+    ri["omitted"] = [
+        "Partial racial utility effects, social consequences and unmodelled feat contingencies"
+    ]
     ar.update(reactions=4)
     aa, rr = ar["abilities"], ri["abilities"]
     if native_patient:
@@ -87,15 +117,8 @@ def prepare(mode, school, source=None, single_check=False, native_patient=False)
         forms["narrow"].update(auto="talons", switch_hp=116, switch_main=True)
     aa["Legendary Resistance"] = dict(template="Legendary Resistance", free=True)
     aa["Afterimage"] = dict(template="Afterimage", additional=True)
-    aa["Deflect"] = rule(
-        "before",
-        dict(op="cancel"),
-        when="would_hit",
-        ranged_trigger=True,
-        free=True,
-        cost={"deflect": 1},
-        manual=True,
-    )
+    aa["Deflect"] = transcribed.deflect_arrows(ar, monk_bonus=True)
+    forms["monk"]["free_hand"] = True
     ar["pools"]["deflect"] = {"max": 1, "reset": "round"}
     if carrier:
         ar["pools"]["essence"] = {"max": 1}
@@ -130,6 +153,69 @@ def prepare(mode, school, source=None, single_check=False, native_patient=False)
             manual=True,
         ),
     )
+    if not source:
+        aa["Rebuke"]["effects"][0].update(dc=16, contexts=["spell_or_effect"])
+        aa["Rebuke"]["verbal"] = True
+        aa["Pale Rebuke"] = rule("targeted", dict(op="reflect"))
+        aa["Insightful Manipulator"] = rule(
+            "swift", dict(op="inspect_resistance", target="other"), manual=True, adaptive_use=True
+        )
+        aa["Pact Command halt"] = rule(
+            "main",
+            mod(
+                "forgo_turn",
+                1,
+                group="command-halt",
+                target="other",
+                until="end",
+                save="will",
+                dc=16,
+                sr=True,
+                cl=2,
+                condition="mind_affecting",
+                reflect_tag="command",
+                contexts=["enchantment", "spell_or_effect"],
+            ),
+            cost={"pact": 1},
+            manual=True,
+            verbal=True,
+            spoken_command=True,
+        )
+        for name, uses in [("Balor wings", 3), ("Pauldron wings", 1)]:
+            ar["pools"][name] = {"max": uses}
+            aa[name] = rule(
+                "main",
+                mod("flight", 60, group="wings", until="end", turns=100),
+                cost={name: 1},
+                manual=True,
+                unless_effect="wings",
+            )
+        aa["Eldritch Blast"] = rule(
+            "main",
+            profile(
+                22,
+                "1d6",
+                0,
+                touch=True,
+                ranged=True,
+                max_range=60,
+                point_blank=True,
+                ray_cl=2,
+                fury=False,
+            ),
+            manual=public,
+        )
+        aa["Good Fortune"] = rule(
+            "save", dict(op="reroll"), free=True, cost={"luck": 1}, manual=True, adaptive_use=True
+        )
+        # The Node pays ki. Timing still consumes the swift action.
+        patient = (
+            cp(a.BUILTINS["Patient Defense"])
+            if isinstance(aa["Patient Defense"], str)
+            else aa["Patient Defense"]
+        )
+        patient["cost"] = {}
+        aa["Patient Defense"] = patient
     for form in forms:
         hit = aa[form + " response"]["effects"][0]
         single = cp(hit)
@@ -271,6 +357,37 @@ def prepare(mode, school, source=None, single_check=False, native_patient=False)
     for form in ("tempest", "storm"):
         aa[form + " routine"]["effects"][1]["flurry_slots"] = [0, 1]
     aa["Kicks and Talons"]["effects"][1]["flurry_slots"] = [0, 1]
+    fields = [{}, {}]
+    receipts = [[], []]
+    if not source:
+        for idx, label, name, level, rounds in [
+            (0, "Shadow Arts darkness", "Darkness", 11, 110),
+            (0, "Shadow Arts silence", "Silence", 11, None),
+            (0, "Shadow Arts passage", "Pass without Trace", 11, None),
+            (0, "Darkness invocation", "Darkness", 2, None),
+            (1, "Drow darkness", "Darkness", 20, None),
+            (1, "Dancing Lights", "Dancing Lights", 20, None),
+            (1, "Faerie Fire", "Faerie Fire", 20, None),
+        ]:
+            cost = {}
+            if idx:
+                cards[idx].setdefault("pools", {})[label] = {"max": 1}
+                cost = {label: 1}
+            ability, field, receipt = field_spells.compile_spell(
+                name, level, cost=cost, rounds=rounds
+            )
+            cards[idx]["abilities"][label] = ability
+            if field:
+                fields[idx][label] = field
+            receipts[idx].append(receipt)
+        if carrier:
+            _, derived_stun = transcribed.stunning_fist(ar, monk_bonus=True)
+            for rule_spec in aa.values():
+                if not isinstance(rule_spec, dict):
+                    continue
+                for effect in rule_spec.get("effects", []):
+                    if effect.get("declare", {}).get("name") == "Stunning Fist":
+                        effect["declare"]["dc"] = derived_stun["dc"]
     # Prioritize the eligible counter before Afterimage. Prefer full routines when adjacent.
     first = [
         n
@@ -301,12 +418,7 @@ def prepare(mode, school, source=None, single_check=False, native_patient=False)
             rr[name] = transcribed.maneuver(
                 name, attack=30, concentration=31, critical=17, confirm=3
             )
-    rr["Iron Heart Surge"] = rule(
-        "main",
-        dict(op="purge", groups=["slow", "blind", "silenced", "weakened"]),
-        mod("accuracy", 2, until="end", turns=2, group="surge"),
-        prepared=True,
-    )
+    rr["Iron Heart Surge"] = transcribed.maneuver("Iron Heart Surge")
     rr["Escape"] = rule("main", dict(op="release"), held=True)
     rr["Single"] = rule("main", profile(30, "1d8", 12, 17, confirm=3))
     rr["Reserve"] = rule("main", profile(27, "1d6", 7, confirm=3, offsets="iterative"), manual=True)
@@ -319,13 +431,7 @@ def prepare(mode, school, source=None, single_check=False, native_patient=False)
     ):
         raise ValueError("invalid preparation")
     rr["Moment of Perfect Mind"] = transcribed.maneuver("Moment of Perfect Mind", concentration=31)
-    rr["Quicksilver Motion"] = rule(
-        "swift",
-        dict(op="mod", stat="ac", value=0, group="extra-move", until="end"),
-        prepared=True,
-        manual=True,
-        stride=True,
-    )
+    rr["Quicksilver Motion"] = transcribed.maneuver("Quicksilver Motion")
     rr["Insightful Strike"] = transcribed.maneuver(
         "Insightful Strike", attack=30, concentration=31, critical=17, confirm=3
     )
@@ -334,9 +440,7 @@ def prepare(mode, school, source=None, single_check=False, native_patient=False)
             del rr[name]
     if stance == "D":
         del rr["Pearl of Black Doubt"]
-        rr["Punishing Stance"] = rule("initial", mod("ac", -2, until="encounter"))
-        for k in ("Ordinary", "Combat Familiarity", "Single", "Reserve"):
-            rr[k]["effects"][0]["riders"] = [dict(kind="physical", value="1d6")]
+        rr["Punishing Stance"] = transcribed.maneuver("Punishing Stance")
     first = [
         k
         for k in (
@@ -349,6 +453,8 @@ def prepare(mode, school, source=None, single_check=False, native_patient=False)
         )
         if k in rr
     ]
+    if not source:
+        transcribed.stance_options(rr)
     if single_check:
         for key in ("Insightful Strike", "Greater Insightful Strike"):
             if key in rr:
@@ -359,10 +465,18 @@ def prepare(mode, school, source=None, single_check=False, native_patient=False)
         for src, c in zip(sources, cards)
     ]
     if not source:
-        reports[0]["transcriptions"] = [transcribed.evidence("Stunning Fist")]
-        reports[1]["transcriptions"] = [
-            transcribed.evidence(n) for n in rr if n in transcribed.sources()
+        reports[0]["transcriptions"].extend(
+            transcribed.evidence(n) for n in ("Stunning Fist", "Deflect Arrows")
+        )
+        reports[1]["transcriptions"] += [
+            transcribed.evidence(n)
+            for n in dict.fromkeys([*rr, "Punishing Stance"])
+            if n in transcribed.sources()
         ]
+    if not source:
+        for idx, rep in enumerate(reports):
+            rep["fields"] = fields[idx]
+            rep["spell_sources"] = receipts[idx]
     for rep in reports:
         if not rep["ready"]:
             raise ValueError(rep["errors"])
@@ -374,12 +488,16 @@ def actors(reports, gap):
         dict(
             id="Arik",
             team="Arik",
+            living=True,
+            languages=["Undercommon"],
             position=[0, 0, 0],
             speed=70,
             mobility={"storm": {"fly": 120}, "storm talons": {"fly": 120}},
             darkvision=120,
             shadow_step=90,
-            fields={"Shadow Arts darkness": dict(half=[20, 20, 20], tags=["dark"], rounds=110)},
+            fields=reports[0].get(
+                "fields", {"Shadow Arts darkness": dict(half=[20] * 3, tags=["dark"], rounds=110)}
+            ),
             standard=[
                 n
                 for n in reports[0]["rules"]
@@ -387,6 +505,13 @@ def actors(reports, gap):
                 or n
                 in (
                     "Shadow Arts darkness",
+                    "Shadow Arts silence",
+                    "Shadow Arts passage",
+                    "Eldritch Blast",
+                    "Pact Command halt",
+                    "Darkness invocation",
+                    "Balor wings",
+                    "Pauldron wings",
                     "Wholeness",
                     "Halt",
                     "Detonation on conductive ground",
@@ -397,18 +522,32 @@ def actors(reports, gap):
                     "tempest Wave (one action)",
                 )
             ],
-            ranges={"Rend": 5, "Assertion": 60, "Halt": 60, "Detonation on conductive ground": 20},
+            ranges={
+                **({"Pact Command halt": 30} if "Pact Command halt" in reports[0]["rules"] else {}),
+                "Rebuke": 60,
+                "Rend": 5,
+                "Assertion": 60,
+                "Halt": 60,
+                "Detonation on conductive ground": 20,
+            },
             requires_ground={"Detonation on conductive ground": "conductive"},
         ),
         dict(
             id="Rilvyr",
             team="Rilvyr",
+            living=True,
+            languages=["Undercommon"],
             position=[gap, 0, 0],
             speed=30,
+            fields=reports[1].get("fields", {}),
+            ranges={"Faerie Fire": 1200} if "Faerie Fire" in reports[1]["rules"] else {},
             darkvision=120,
             standard=[
                 n
                 for n in (
+                    "Drow darkness",
+                    "Dancing Lights",
+                    "Faerie Fire",
                     "Single",
                     "Greater Insightful Strike",
                     "Insightful Strike",
@@ -420,8 +559,12 @@ def actors(reports, gap):
     ]
 
 
-def fight(reports, mode, school, gap, seed):
-    s = r.start(reports, actors(reports, gap), seed, True)
+def fight(reports, mode, school, gap, seed, *, adaptive=False, trace=False, zones=None, revision=1):
+    s = r.start(reports, actors(reports, gap), seed, True, zones=zones)
+    if adaptive:
+        s.update(adaptive=adaptive, tactics_revision=revision)
+    if trace:
+        s["trace_choices"] = True
     logs = []
     while not s["winner"] and s["index"] < 120:
         t = r.Turn(s)
@@ -458,6 +601,16 @@ def fight(reports, mode, school, gap, seed):
             and math.dist(t.people[i]["position"], s["dropped"]["Arik"]["storm"]) <= 5
         ):
             plan = dict(retrieve="storm", main="storm single")
+        if t.adaptive(i) and "move" in plan and not t.u[i]["swift_debt"] and t.sees(i, 1 - i):
+            origin = t.people[i]["position"]
+            dest = plan["move"]
+            if (
+                0 < math.dist(origin, dest) <= t.people[i].get("shadow_step", 0)
+                and all("dark" in r.terrain.tags(t.zones, p) for p in (origin, dest))
+                and not r.terrain.tags(t.zones, dest).intersection({"solid", "barrier"})
+                and r.terrain.clear(t.zones, origin, dest, {"no_teleport"})
+            ):
+                plan = dict(shadow=dest)
         logs.append(t.run(plan))
     return s, logs
 

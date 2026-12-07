@@ -18,7 +18,7 @@ Imports argparse, copy, json, pathlib, sys, transcribed
 
 Expanded, explicitly scoped pit comparisons using the shared roster.
 
-Imports abilities, argparse, collections, copy, itertools, json, math, pathlib, roster, sheets, surface, sys, transcribed
+Imports abilities, argparse, collections, copy, field_spells, itertools, json, math, pathlib, roster, sheets, surface, sys, transcribed
 
 ### examples/characters/run_surface.py
 
@@ -68,17 +68,29 @@ Compare complete private rehearsal histories with both schedulers.
 
 Imports pathlib, rehearsal, sys
 
+### migration/decision_audit.py
+
+Count actual uses and reasons across the held-out duels, including zero-use rules.
+
+Imports collections, json, pathlib, pit, sys
+
 ### migration/inventory.py
 
 Run from the checkout root after staging new modules.
 
 Imports ast, pathlib, subprocess
 
+### migration/tactical_trials.py
+
+Paired simulation with per-actor policy switches and an optional full trace.
+
+Imports argparse, collections, json, pathlib, pit, sys
+
 ### scripts/abilities.py
 
 Declarative tabletop abilities over fused_round. No evaluation of sheet code.
 
-Imports .fused_round,skill_check,transcribed, .sheets, copy, dataclasses, fused_round, random, re, secrets, sheets, skill_check, transcribed
+Imports .fused_round,skill_check,transcribed,qualification,tactics,field_spells, .sheets, copy, dataclasses, field_spells, fused_round, qualification, random, re, secrets, sheets, skill_check, tactics, transcribed
 
 ### scripts/ad2e_monster_harvest.py
 
@@ -205,6 +217,12 @@ Imports __future__, argparse, dataclasses, json, os, pathlib, re, sys, tempfile,
 feat_lookup.py -- D&D 3.5e feat reference
 
 Imports argparse, json, os, re, sys, typing
+
+### scripts/field_spells.py
+
+Scoped SRD field and personal effects for roster encounters.
+
+Imports functools, hashlib, json, pathlib, re
 
 ### scripts/find_compilations.py
 
@@ -392,6 +410,12 @@ prose_gate.py — pre-delivery prose validator for The New Path campaign.
 
 Imports argparse, collections, re, sys
 
+### scripts/qualification.py
+
+Check acquisition history independently of the current preparation.
+
+Imports .transcribed, copy, functools, re, transcribed
+
 ### scripts/realm_map.py
 
 realm_map.py -- Regno Kao folio roller: area maps for the warp realms of
@@ -475,6 +499,12 @@ Imports __future__, argparse, dataclasses, json, pathlib, re, sys, tempfile, typ
 spell_lookup.py — D&D 3.5e spell reference
 
 Imports argparse, json, os, re, sys, typing
+
+### scripts/tactics.py
+
+Deterministic priorities based on the acting character's state and legal actions.
+
+Imports none
 
 ### scripts/teatd_realm_harvest.py
 
@@ -655,6 +685,12 @@ Imports itertools, pathlib, pit, sys, unittest
 Retained rehearsal and owner-ruling regressions; no campaign-state writes.
 
 Imports test_surface, unittest, unittest.mock
+
+### tests/test_qualification_tactics.py
+
+See implementation.
+
+Imports copy, json, pathlib, pit, qualification, roster, sys, terrain, transcribed, unittest, unittest.mock
 
 ### tests/test_reference_integrity.py
 
