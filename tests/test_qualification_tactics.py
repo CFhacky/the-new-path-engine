@@ -175,12 +175,16 @@ class Integration(unittest.TestCase):
 
     def test_light_and_outline(self):
         t = self.turn(1)
-        t.people[0]["position"] = [10, 0, 0]
+        # Keep this visibility test outside Arik's threatened reach.  The
+        # separate spell-like opportunity tests own activation disruption;
+        # allowing a live opportunity here made the field assertion depend on
+        # unseeded attack, defense and Concentration rolls.
+        t.people[0]["position"] = [15, 0, 0]
         t.fire(1, "main", "Drow darkness")
         self.assertEqual(t.concealment(1, 0), 20)
         self.assertEqual(t.u[1]["left"]["Drow darkness"], 0)
         t = self.turn(1)
-        t.people[0]["position"] = [10, 0, 0]
+        t.people[0]["position"] = [15, 0, 0]
         t.c[0]["sr"] = 0
         t.fire(1, "main", "Faerie Fire")
         t.people[0]["invisible"] = True
