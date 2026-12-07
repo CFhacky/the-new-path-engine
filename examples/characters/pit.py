@@ -6,7 +6,7 @@ from copy import deepcopy as cp
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts"))
-import roster as r, abilities as a, sheets, transcribed
+import roster as r, abilities as a, sheets, transcribed, qualification
 from surface import build, rule, mod, profile
 
 MANEUVERS = {
@@ -19,6 +19,33 @@ MANEUVERS = {
     "I": "Insightful Strike",
 }
 SETS = {"default": "P-WFGS", "mind": "P-WGSM", "mobile": "P-WGMQ", "punishing": "D-WFGI"}
+
+ARIK_SHEET = "https://app.notion.com/p/2fbe821484b081a79c20db298627cd04"
+ITEM_SOURCES = {
+    "Narrow Measure": {
+        "name": "Arik level-20 sheet: Narrow Measure always carried",
+        "url": ARIK_SHEET,
+        "sha256": "048499f26ff92c4cfa4e49ff2293695860e58eedf047c057eee39a4b64c7ea05",
+    },
+    "Tempest": {
+        "name": "Arik level-20 sheet: Tempest real held weapon",
+        "url": ARIK_SHEET,
+        "sha256": "ae1c3dfaf424d57d74eef8b88514c400bad9154d711d0e445e7cd84ddc80d32e",
+    },
+}
+
+
+def held_item(item):
+    """Attach independent ownership and action receipts to a held weapon form."""
+    quick = qualification.feat_evidence("Quick Draw")
+    return {
+        "item": item,
+        "item_source": dict(ITEM_SOURCES[item]),
+        "draw_action": "move",
+        "draw_source": quick,
+        "stow_action": "move",
+        "stow_source": a.action_evidence("sheathe a weapon"),
+    }
 
 
 def prepare(mode, school, source=None, single_check=False, native_patient=False):
@@ -379,7 +406,7 @@ def prepare(mode, school, source=None, single_check=False, native_patient=False)
     )
     # Keep a body transformation separate from possession of the actual artifact.
     for form in ("tempest", "storm"):
-        forms[form].update(item="Tempest", draw_action="move", stow_action="move")
+        forms[form].update(held_item("Tempest"))
     forms["storm"]["lost"]["disarmed"] = "storm talons"
     forms["storm talons"] = dict(
         defense=14,
@@ -459,7 +486,7 @@ def prepare(mode, school, source=None, single_check=False, native_patient=False)
         aa["Paired Narrow"]["effects"][0]["power_category"] = "one_hand"
         aa["Kicks and Talons"]["effects"][0]["power_category"] = "unarmed"
         narrow = forms["narrow"]
-        narrow.update(item="Narrow Measure", draw_action="move", stow_action="move")
+        narrow.update(held_item("Narrow Measure"))
         both = cp(narrow)
         both.update(defense=14, unbalanced=False, free_hand=False)
         forms["Narrow both"] = both

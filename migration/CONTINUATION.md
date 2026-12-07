@@ -149,6 +149,12 @@ The Arik fixture borrows the spell for testing only. Verify actual activation, c
 
 Start from current main. Check open branches and PRs before changing files. Continue unfinished work without asking for routine approval. Update this record with tested changes, failures, remaining work and the next executable test. A merged PR is a checkpoint. Keep working while independent tasks remain.
 
+## Phase 4 equipment-transition provenance
+
+Narrow Measure and Tempest now carry independent ownership, draw-action and stow-action receipts. The ownership digests bind only the selected dated claims from Arik's private level-20 page; no private page body is copied into the repository. Draw timing recalculates against the bundled SRD Quick Draw record. Stow timing recalculates against the pinned PH action-table row. Changed internal receipts fail compilation.
+
+Live Quick Draw and paid transition events retain both the item and action receipts. Same-item transitions continue to avoid item actions. Controlled tests cover receipt preservation, a changed hash, qualified free draw, paid draw, paid stow and lethal interruption before a form change. Local verification discovered 231 tests: 228 passed and three environment-dependent tests skipped. The reference audit resolved 18,352 rows with zero errors. The measured adaptive-both regression remains 125–125 on seeds 5000–5249. See [EQUIPMENT_TRANSITIONS.md](EQUIPMENT_TRANSITIONS.md). Phase 4 remains active. Next implement the sourced deliberate-drop action and reconcile Luck Blade/other carried-item state without treating possession as permission to activate or inventing a new form.
+
 ## Last verified state
 
 PR 21 added qualification checks, optional tactical choices and paired trials. See [coverage](ABILITY_AND_TACTICS.md) and [actual decisions](DECISIONS_IN_PLAY.md). PR 22 moved pit field definitions into reproducible sheet inputs. Both characters now retain field definitions and spell receipts after reload. A regression casts Silence through the roster after removing redundant actor metadata. Regenerate older pit exports from their original scenario inputs. Missing source recipes cannot be recovered from an old placeholder effect alone.

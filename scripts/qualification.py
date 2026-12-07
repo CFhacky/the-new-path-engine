@@ -141,6 +141,14 @@ def feat_index():
     }
 
 
+def feat_evidence(name):
+    """Return the exact bundled SRD receipt for one named feat."""
+    row = feat_index().get(name.casefold()) if isinstance(name, str) else None
+    if not row:
+        raise ValueError("missing exact SRD feat " + str(name))
+    return {"name": row["name"], "sha256": t.digest(row)}
+
+
 def selected_feats(card):
     """Check current qualification within each named selection, without adding bonuses."""
     index = feat_index()

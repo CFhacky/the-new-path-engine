@@ -61,15 +61,15 @@ Notion 2fbe821484b081a79c20db298627cd04 and mastery ruling 42ee821484b081bab0b3d
 
 ### Equipment and forms
 
-| Form | Item | Draw | Stow | Defense override | Loss transitions | Selectable forms |
-|---|---|---|---|---|---|---|
-| Narrow both | Narrow Measure | move | move | 14 | {'disarmed': 'monk', 'impaired': 'monk'} | talons, tempest, storm, narrow |
-| monk |  |  |  | 14 | {} | talons, tempest, storm |
-| narrow | Narrow Measure | move | move | 13 | {'disarmed': 'monk', 'impaired': 'monk'} | talons, tempest, storm, Narrow both |
-| storm | Tempest | move | move | 14 | {'impaired': 'monk', 'disarmed': 'storm talons'} | tempest |
-| storm talons |  |  |  | 14 | {'impaired': 'monk'} | talons |
-| talons |  |  |  | 14 | {'impaired': 'monk'} |  |
-| tempest | Tempest | move | move | 14 | {'impaired': 'monk', 'disarmed': 'monk'} | storm |
+| Form | Item | Ownership evidence | Draw | Draw evidence | Stow | Stow evidence | Defense override | Loss transitions | Selectable forms |
+|---|---|---|---|---|---|---|---|---|---|
+| Narrow both | Narrow Measure | verified: Arik level-20 sheet: Narrow Measure always carried 048499f26ff9 | move | verified: Quick Draw a8ae51fba800 | move | verified: sheathe a weapon ffc7d611583f | 14 | {'disarmed': 'monk', 'impaired': 'monk'} | talons, tempest, storm, narrow |
+| monk |  | n/a |  | n/a |  | n/a | 14 | {} | talons, tempest, storm |
+| narrow | Narrow Measure | verified: Arik level-20 sheet: Narrow Measure always carried 048499f26ff9 | move | verified: Quick Draw a8ae51fba800 | move | verified: sheathe a weapon ffc7d611583f | 13 | {'disarmed': 'monk', 'impaired': 'monk'} | talons, tempest, storm, Narrow both |
+| storm | Tempest | verified: Arik level-20 sheet: Tempest real held weapon ae1c3dfaf424 | move | verified: Quick Draw a8ae51fba800 | move | verified: sheathe a weapon ffc7d611583f | 14 | {'impaired': 'monk', 'disarmed': 'storm talons'} | tempest |
+| storm talons |  | n/a |  | n/a |  | n/a | 14 | {'impaired': 'monk'} | talons |
+| talons |  | n/a |  | n/a |  | n/a | 14 | {'impaired': 'monk'} |  |
+| tempest | Tempest | verified: Arik level-20 sheet: Tempest real held weapon ae1c3dfaf424 | move | verified: Quick Draw a8ae51fba800 | move | verified: sheathe a weapon ffc7d611583f | 14 | {'impaired': 'monk', 'disarmed': 'monk'} | storm |
 
 ### Executable rules
 
