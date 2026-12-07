@@ -2030,7 +2030,7 @@ class Turn:
         if substitute is not None:
             x = f.roll_d20()
             self.events.append(dict(actor=j, substitute=k, roll=x, bonus=substitute, dc=dc))
-            return x + substitute >= dc
+            return f.d20_success(x, x + substitute, dc, False)
 
         def test():
             x = f.roll_d20()
@@ -2038,7 +2038,7 @@ class Turn:
             if favor:
                 x = (max if favor > 0 else min)(x, f.roll_d20())
             self.events.append(dict(actor=j, save=k, roll=x, bonus=bonus, dc=dc))
-            return x == 20 or x != 1 and x + bonus >= dc
+            return f.d20_success(x, x + bonus, dc, True)
 
         if test():
             return True
@@ -2135,7 +2135,7 @@ class Turn:
                 x = max(x, f.roll_d20())
             sr = self.c[j].get("sr", 0)
             self.events.append(dict(sr=sr, roll=x, cl=e["cl"]))
-            if x + e["cl"] < sr:
+            if not f.d20_success(x, x + e["cl"], sr, False):
                 return
         saved = "save" in e and self.save(j, e["save"], e["dc"], e.get("contexts", ()))
         if op == "adapt":
@@ -2171,7 +2171,7 @@ class Turn:
                 resistance = 0
             if self.mod(j, "sovereignty") and e["kind"] not in ("radiant", "force", "divine"):
                 resistance = "immune"
-            value = 0 if resistance == "immune" else max(0, value - resistance)
+            value = f.typed_damage(value, resistance)
             d.take_packet(value)
             self.survive(j)
             if value and j != i:
@@ -2543,7 +2543,7 @@ class Turn:
                         dict(
                             kind=kind,
                             raw=raw,
-                            applied=0 if resistance == "immune" else max(0, raw - resistance),
+                            applied=f.typed_damage(raw, resistance),
                         )
                     )
                 return packets
@@ -2629,7 +2629,7 @@ class Turn:
                     face = f.roll_d20()
                     if self.mod(i, "sovereignty"):
                         face = max(face, f.roll_d20())
-                    failed = face + e["ray_cl"] < sr
+                    failed = not f.d20_success(face, face + e["ray_cl"], sr, False)
                     self.events.append(
                         dict(
                             actor=i,
@@ -2664,7 +2664,7 @@ class Turn:
                     resistance = "immune"
                 hooks.base_packet = lambda raw: dict(
                     kind=kind, raw=raw,
-                    applied=0 if resistance == "immune" else max(0, raw - resistance),
+                    applied=f.typed_damage(raw, resistance),
                 )
                 hooks.immune_base = False
             actor = f.Attacker(self.d[i].name, bab=self.c[i]["bab"], weapon=w)

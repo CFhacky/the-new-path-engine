@@ -278,6 +278,47 @@ def defense_contest(target, total, halve, limits):
     return target, success
 
 
+def d20_success(raw, total, target, natural):
+    """A d20 test; natural limits make 20 succeed and 1 fail (Temple+ isMiss)."""
+    backend = _transition_backend.get()
+    if backend:
+        return backend("d20_check", raw=raw, total=total, target=target, natural=natural)
+    return raw == 20 or (raw != 1 and total >= target) if natural else total >= target
+
+
+def attack_roll(raw, modifier, ac, threat_range, critical_immune, natural):
+    """(total, hit, threatened) for one attack roll against AC."""
+    backend = _transition_backend.get()
+    if backend:
+        r = backend("attack_roll", raw=raw, modifier=modifier, ac=ac, threat_range=threat_range,
+                    critical_immune=critical_immune, natural=natural)
+        return r["total"], r["hit"], r["threatened"]
+    total = raw + modifier
+    return total, d20_success(raw, total, ac, natural), not critical_immune and raw >= threat_range
+
+
+def typed_damage(raw, resistance):
+    """Damage of one kind after resistance; ``"immune"`` blocks it."""
+    backend = _transition_backend.get()
+    immune = resistance == "immune"
+    if backend:
+        return backend("typed_damage", raw=raw, resistance=0 if immune else resistance, immune=immune)
+    return 0 if immune else max(0, raw - resistance)
+
+
+def armor_damage(raw, dr, ignores_armor, multiplier):
+    """(DR applied, damage after DR, final damage after the multiplier)."""
+    backend = _transition_backend.get()
+    if backend:
+        r = backend("armor_damage", raw=raw, dr=dr, ignores_armor=ignores_armor,
+                    multiplier=multiplier)
+        return r["dr_applied"], r["after_dr"], r["final"]
+    if ignores_armor:
+        return 0, raw, raw * multiplier
+    after = max(0, raw - dr)
+    return min(dr, raw), after, after * multiplier
+
+
 def severity_lookup(total: int) -> str:
     total = max(1, min(7, total))
     return SEVERITY_TABLE[total]
@@ -558,11 +599,9 @@ def resolve_strike(attacker: Attacker, defender: Defender, strike: Strike,
         ac = temporary.ac
     else:
         ac = defender.ac
-    d20_total = d20_raw + to_hit_mod
-    hit_chassis = d20_total >= ac
-    if hooks and getattr(hooks,"natural_limits",False):
-        hit_chassis = d20_raw == 20 or (d20_raw != 1 and hit_chassis)
-    threatened = not defender.critical_immune and d20_raw >= attacker.weapon.threat_range
+    natural = bool(hooks and getattr(hooks, "natural_limits", False))
+    d20_total, hit_chassis, threatened = attack_roll(
+        d20_raw, to_hit_mod, ac, attacker.weapon.threat_range, bool(defender.critical_immune), natural)
 
     confirmed_crit = False
     confirm_raw = None
@@ -571,9 +610,7 @@ def resolve_strike(attacker: Attacker, defender: Defender, strike: Strike,
         confirm_raw = roll_d20()
         if hooks and hooks.favored: confirm_raw=max(confirm_raw,roll_d20())
         confirm_total = confirm_raw + to_hit_mod + (hooks.confirm if hooks else 0)
-        confirmed_crit = confirm_total >= ac
-        if hooks and getattr(hooks,"natural_limits",False):
-            confirmed_crit = confirm_raw == 20 or (confirm_raw != 1 and confirmed_crit)
+        confirmed_crit = d20_success(confirm_raw, confirm_total, ac, natural)
 
     entry.update({
         "to_hit_mod": to_hit_mod,
@@ -668,11 +705,7 @@ def resolve_strike(attacker: Attacker, defender: Defender, strike: Strike,
         dmg_total = dmg_total * num // den
     raw_damage_before_dr = dmg_total
 
-    # ---- DR (before multipliers; ignores_armor riders skip this) ----
-    dr_applied = 0
-    if not attacker.weapon.ignores_armor:
-        dr_applied = min(defender.dr, dmg_total)
-        dmg_total = max(0, dmg_total - defender.dr)
+    # DR applies before the multiplier (ignores_armor riders skip it): armor_damage below.
 
     # ---- Multipliers: confirmed crit OR targeted-strike (impaling) — do not stack,
     # higher of the two applies (explicit ruling; source text doesn't say whether
@@ -695,7 +728,9 @@ def resolve_strike(attacker: Attacker, defender: Defender, strike: Strike,
         multiplier_source = "maneuver" if multiplier_source is None else multiplier_source + " plus maneuver"
 
     immune_base = bool(hooks and hooks.immune_base)
-    final_damage = 0 if immune_base else dmg_total * multiplier
+    dr_applied, dmg_total, multiplied = armor_damage(
+        dmg_total, defender.dr, bool(attacker.weapon.ignores_armor), multiplier)
+    final_damage = 0 if immune_base else multiplied
     extra_weapon_damage = getattr(hooks, "extra_weapon_damage", None)
     if extra_weapon_damage is not None:
         extra = extra_weapon_damage()

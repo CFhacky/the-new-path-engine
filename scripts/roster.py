@@ -1614,7 +1614,7 @@ class Turn(a.Turn):
                     face = max(face, self.die(20))
                 sr = self.c[j].get("sr", 0)
                 self.events.append(dict(actor=i, spell=name, roll=face, cl=spec["cl"], sr=sr))
-                if face + spec["cl"] < sr:
+                if not a.f.d20_success(face, face + spec["cl"], sr, False):
                     return False
             if spec["rounds"] > 1:
                 self.u[i].setdefault("ongoing", []).append(
