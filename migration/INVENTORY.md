@@ -12,13 +12,13 @@ Imports __future__, argparse, base64, collections, glob, gzip, json, os, pathlib
 
 Generate optional rehearsal inputs beside a copy of the original two-card manifest.
 
-Imports argparse, copy, json, pathlib
+Imports argparse, copy, json, pathlib, sys, transcribed
 
 ### examples/characters/pit.py
 
 Expanded, explicitly scoped pit comparisons using the shared roster.
 
-Imports abilities, argparse, collections, copy, itertools, json, math, pathlib, roster, sheets, surface, sys
+Imports abilities, argparse, collections, copy, itertools, json, math, pathlib, roster, sheets, surface, sys, transcribed
 
 ### examples/characters/run_surface.py
 
@@ -78,7 +78,7 @@ Imports ast, pathlib, subprocess
 
 Declarative tabletop abilities over fused_round. No evaluation of sheet code.
 
-Imports .fused_round,skill_check, .sheets, copy, dataclasses, fused_round, random, re, secrets, sheets, skill_check
+Imports .fused_round,skill_check,transcribed, .sheets, copy, dataclasses, fused_round, random, re, secrets, sheets, skill_check, transcribed
 
 ### scripts/ad2e_monster_harvest.py
 
@@ -205,6 +205,12 @@ Imports __future__, argparse, dataclasses, json, os, pathlib, re, sys, tempfile,
 feat_lookup.py -- D&D 3.5e feat reference
 
 Imports argparse, json, os, re, sys, typing
+
+### scripts/find_compilations.py
+
+Local discovery only. Emit paths, evidence labels and counts without book text.
+
+Imports .rule_sources, argparse, collections, json, os, pathlib, re, rule_sources, zipfile
 
 ### scripts/fused_round.py
 
@@ -488,6 +494,12 @@ Continuous 3-D boxes. Distances are feet. Boundary contact blocks solid geometry
 
 Imports heapq, itertools, math
 
+### scripts/transcribed.py
+
+Reviewed 3.5 adapters. Call only for abilities already granted on a sheet.
+
+Imports .rule_sources, copy, functools, hashlib, json, pathlib, rule_sources
+
 ### scripts/udrp_delve.py
 
 udrp_delve.py -- UDRP dungeon-leg roller (dungeons and delves)
@@ -685,4 +697,10 @@ Imports encounter, fused_round, json, pathlib, skill_check, sys, unittest
 See implementation.
 
 Imports json, surface, sys, test_characters, unittest, unittest.mock
+
+### tests/test_transcribed.py
+
+See implementation.
+
+Imports copy, find_compilations, json, pathlib, tempfile, test_characters, test_openings, transcribed, unittest, unittest.mock, zipfile
 

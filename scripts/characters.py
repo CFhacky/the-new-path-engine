@@ -234,6 +234,20 @@ def render(r):
                 "```",
                 "",
             ]
+    if r.get("transcriptions"):
+        lines.extend(
+            [
+                "",
+                "## Executable transcriptions",
+                "",
+                "The sheet supplies the grant. Acquisition prerequisites are listed for review.",
+                "",
+            ]
+        )
+        for t in r["transcriptions"]:
+            lines.append(f"- {t['name']} ({t['book']} {t['page'] or ''}) — {t['basis']}")
+            if t["prerequisite"]:
+                lines.append("  - " + t["prerequisite"])
     if "source_evidence" in r:
         lines.extend(
             [

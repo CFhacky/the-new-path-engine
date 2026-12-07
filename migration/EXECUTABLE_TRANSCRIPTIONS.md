@@ -1,0 +1,57 @@
+# Executable transcriptions, first release
+
+The shared sheet validator now expands seven explicitly selected 3.5 rules. The pit uses the same adapters. Each mapping pins a digest of its source row in scripts/transcribed_sources.json. A changed, duplicate or missing row stops compilation of these mappings until reviewed. Python caches the verified rows for the process lifetime. Restart after updating sources.
+
+## What each mapping does
+
+| Ability | Input and behavior | Evidence |
+|---|---|---|
+| Stunning Fist | Derives daily uses, round limit and Fortitude DC. Pays on declaration. A damaging hit checks immunity before the save. | Bundled SRD feat text and campaign stun effects |
+| Pearl of Black Doubt | Active stance adds stacking AC after eligible melee misses until the next start | Tome of Battle p. 64 |
+| Moment of Perfect Mind | Before a Will save, substitute the supplied Concentration check | p. 64 |
+| Insightful Strike | Main action uses a Concentration check for the damage profile | p. 63 |
+| Greater Insightful Strike | Doubles that check | p. 64 |
+| Iron Heart Focus | Offers the prepared reroll after a failed save | p. 68 |
+| Wall of Blades | On a would-hit event, compare current AC with the supplied attack roll | p. 70 |
+
+The six manoeuvre records contain index metadata, including timing, book locations and prerequisites. Their effects reuse campaign interpretations. Full book text was unavailable for independent comparison. The compiler records source digests and prerequisites. The input sheet must establish acquisition, legal preparation, stance selection and eligible profiles. The compiler does not award anything by name.
+
+## Authoring another sheet
+
+Use an explicit 35 or hybrid target. Add this entry under abilities, include its label in the policy, and provide the normal preparation budget.
+
+    "Focus": {"transcription": "Iron Heart Focus"}
+
+Moment of Perfect Mind takes params.concentration. Wall of Blades takes params.attack. Both Insightful variants take attack and concentration, with optional critical and confirm. Pearl assumes the stance is already selected. Normal action timing, exhaustion and recovery use the shared resolver.
+
+For a qualifying melee profile add the following inside its effect object before compilation.
+
+    "declare": {"transcription": "Stunning Fist", "monk_bonus": true}
+
+The monk grant is an explicit fixture assumption. Ordinary acquisition uses false and checks Dexterity, Wisdom, BAB and Improved Unarmed Strike. Supply class levels and Wisdom. Existing current pool balances survive expansion. An incompatible pool maximum blocks compilation. The daily pool uses the campaign's manual day reset. Recompile after permanent statistic changes.
+
+Compile with scripts/characters.py as usual. The generated report includes executable source receipts. The optional --references lookup remains available for broader research. A source match alone never activates an ability.
+
+## What changed for Arik and Rilvyr
+
+Arik's Monk 11, Rogue 7, Warlock 2 and Wisdom 18 produce 13 attempts per day and DC 24. The old fixture supplied both numbers directly. A declared use remains spent on a miss or immune target. Explicit stun immunity and critical immunity, including temporary forms, now suppress the save. Encode creature-specific immunity in effect_immunities as stun when relevant. Creature type inference, automatic item drops and full stunned condition consequences remain outstanding. Talon eligibility remains the existing scenario assumption.
+
+Rilvyr's default preparation uses the Focus, Wall and Greater mappings plus the existing Surge implementation. Pearl is the starting stance. Moment and ordinary Insightful are available in alternative preparations. Concentration +31, attack +30 and the selected critical interpretation remain fixture inputs. Preparation and reaction budgets retain existing hybrid rules.
+
+The adapters replace scenario constants and duplicate definitions. These characters already used earlier versions of these abilities. No extra copies or free actions were added. No campaign events were played.
+
+## Validation
+
+149 tests discovered locally, 148 passed and one private corpus test skipped. New checks cover scaling, ordinary prerequisites, compilation, source drift, edition rejection, immunity and discovery. Existing tests cover all 70 preparation and stance combinations, declaration expenditure, saves and expiry.
+
+The 300 scoped comparisons in migration/compare_pits.py matched between Python and the optional Rust backend. Aggregate output matched migration/pit_parity.jsonl byte for byte. The measured sample remained 48 wins for Arik and 52 for Rilvyr. Neither regression fixture gained an immunity that changes those outcomes.
+
+## Locating additional compilations
+
+The accessible Engine registry, repository searches, campaign notes and available exports did not establish the location of the D&D fourth-edition or Pathfinder compilations. The generated offline Codex and local OCR tree are excluded from Git. This environment has no mounted copy of the owner's Windows sourcebook drive.
+
+From the Engine checkout on a machine with those files, the following optional discovery command inventories paths and edition labels locally.
+
+    python scripts/find_compilations.py codex/build "I:\Sourcebooks" > compilation_inventory.jsonl
+
+It reads Codex JSON or embedded HTML, searches names and the first 64 KiB of common text formats, and checks ZIP member names. It emits no book passages. Filename and text hints need review, particularly GURPS 4e and other games with fourth editions. A missing root stops the scan. A negative result cannot exclude unlabelled material or other formats.
