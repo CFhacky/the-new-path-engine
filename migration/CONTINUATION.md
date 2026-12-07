@@ -2,6 +2,10 @@
 
 Follow [phase status](STATUS.md) and [original acceptance criteria](ROADMAP.md) first. Earlier next-step notes below are historical. Update phase status on every pass.
 
+## Phase 4 rank evidence
+
+The compiler separates purchased ranks from skill totals. See DATED_SHEETS.md and the refreshed character inventory. The dated Multiattack ruling limits its natural classification to that prerequisite. It cannot establish the Power Attack category for nested Talon replies. Next audit conditional replies under active exchanges, preserving defense and exposing unresolved effects. No new campaign ruling.
+
 ## Phase 4 occupied passage
 
 Explicit enemy boxes now support one passage per opponent. No default box is inferred. Four pinned histories and 30 paired pits still match. Next return to character compilation and trace the remaining unclassified nested profiles to their dated sources. Preserve unresolved categories where evidence is missing. The movement action cost and load restrictions remain open.

@@ -49,6 +49,52 @@ class Integration(unittest.TestCase):
             )
         )
 
+    def test_explicit_ranks_and_dependent_mounted_chain(self):
+        names = ["Spirited Charge", "Ride-By Attack", "Mounted Combat", "Mounted Archery", "Trample"]
+        card = dict(system="35", skills={"Ride": 30}, native_skills={"Riding": 20})
+        self.assertEqual({x["status"] for x in q.feat_audit(card, names)}, {"review"})
+        for value, expected in ((0, "fail"), (0.5, "fail"), (1, "pass")):
+            card["skill_ranks"] = {"ride": value}
+            checks = q.feat_audit(card, names)
+            self.assertEqual({x["status"] for x in checks}, {expected})
+            self.assertEqual(checks[2]["checks"][0]["ranks"], value)
+        self.assertEqual(q.feat_audit(card, ["Spirited Charge"])[0]["status"], "fail")
+        for ranks in ({"Ride": True}, {"Ride": -1}, {"Ride": 0.25}, {"Ride": 1, "ride": 2}):
+            with self.assertRaises(ValueError):
+                q.feat_audit(dict(card, skill_ranks=ranks), names)
+        rilvyr = self.cards[1]["card"]
+        self.assertEqual(sum(rilvyr["skill_ranks"].values()), 131)
+        self.assertEqual(q.feat_audit(rilvyr, names)[2]["status"], "pass")
+        self.assertNotIn("Mounted Combat", rilvyr.get("audit_feats", []))
+
+    def test_text_rank_import_and_live_skill_lookup(self):
+        import sheets
+
+        raw = sheets.text_fields(
+            "system: 35\nskill_ranks.Ride: 1\nskill_ranks.Martial Lore: 8\nskills.Tumble: 14"
+        )
+        self.assertEqual(raw["system"], "35")
+        self.assertEqual(sheets.skill_ranks(raw), {"ride": 1, "martial lore": 8})
+        self.assertEqual(q.feat_audit(raw, ["Mounted Combat"])[0]["status"], "pass")
+        self.assertEqual(r.sheet_tumble(raw), 14)
+        from test_characters import card
+
+        runner = card("Runner", **raw)
+        opponent = card("Opponent")
+        actors = [
+            dict(id="Runner", team="a", position=[0, 0, 0], speed=40),
+            dict(id="Opponent", team="b", position=[0, 5, 0], opportunity="base"),
+        ]
+        state = r.start([runner, opponent], actors, 54, True)
+        state["order"] = [0, 1]
+        _, log = r.step(state, dict(move=[15, 0, 0], tumble=True))
+        check = next(e for e in log["events"] if "tumble" in e)
+        self.assertEqual(check["tumble"], check["face"] + 14)
+        with self.assertRaisesRegex(ValueError, "ambiguous"):
+            r.sheet_tumble(dict(raw, skills={"Tumble": 14, "tumble": 13}))
+        invalid = sheets.compile_sheet(dict(raw, skill_ranks={"Ride": True}))
+        self.assertTrue(any("skill ranks" in error for error in invalid["errors"]))
+
     def test_all_passives(self):
         skills = "Jump|Tumble|Balance|Escape Artist|Listen|Spot|Handle Animal|Ride|Climb|Swim|Disguise|Forgery|Sleight of Hand|Use Rope|Appraise|Decipher Script|Gather Information|Search|Spellcraft|Use Magic Device|Diplomacy|Sense Motive|Disable Device|Open Lock|Bluff|Intimidate|Heal|Survival|Hide|Move Silently"
         grants = {

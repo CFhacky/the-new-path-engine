@@ -123,6 +123,9 @@ def run():
         rows = inventory(report)
         print("## " + c["name"] + "\n")
         print(str(c["source"]) + "\n")
+        if c.get("skill_ranks"):
+            print("Proposed purchased ranks. These do not grant any feat.\n")
+            table(["Skill", "Ranks"], sorted(c["skill_ranks"].items()))
         tumble = pit.r.sheet_tumble(c)
         print("Sheet Tumble " + ("unresolved" if tumble is None else f"{tumble:+d}") + ".\n")
         print(
