@@ -536,3 +536,204 @@ class Integration(unittest.TestCase):
             attack(6)
         with self.assertRaisesRegex(ValueError, "named melee"):
             r.step(state, dict(main="Greater Insightful Strike", expertise=2))
+
+    def cleave_fixture(self):
+        cards = copy.deepcopy(self.cards)
+        actors = pit.actors(cards, 5)
+        victim = cards[1]
+        victim["card"].update(
+            ac=1, dr=0, hp=1, max_hp=1, policy=[], traits={"critical_immune": True}
+        )
+        actors[1]["position"] = [5, 0, 0]
+        for name, pos in [("second", [0, 5, 0]), ("third", [-5, 0, 0])]:
+            cards.append(copy.deepcopy(victim))
+            actors.append(dict(actors[1], id=name, position=pos))
+        state = r.start(cards, actors, 9, True)
+        state["order"] = [0, 1, 2, 3]
+        for unit in state["units"][1:]:
+            unit["native"]["all_out"] = True
+        return state
+
+    def test_cleave_chain_and_bonus(self):
+        state = self.cleave_fixture()
+        before = copy.deepcopy(state["actors"][0]["position"])
+        result, log = r.step(
+            state, dict(target="Rilvyr", main="narrow routine", swift="pass", power_attack=2)
+        )
+        chain = [e for e in log["events"] if "cleave" in e]
+        self.assertEqual([e["cleave"] for e in chain], ["cleave", "great cleave"])
+        self.assertEqual([e["next_target"] for e in chain], ["second", "third"])
+        self.assertEqual(result["actors"][0]["position"], before)
+        attacks = [e for e in log["events"] if e.get("attacker") == "Arik"]
+        self.assertEqual([e["to_hit_mod"] for e in attacks], [29, 29, 29])
+        self.assertEqual(result["winner"], state["actors"][0]["team"])
+
+    def test_cleave_limits(self):
+        for case, count in [
+            ("ordinary", 1),
+            ("declined", 0),
+            ("hidden", 0),
+            ("far", 0),
+            ("barrier", 0),
+            ("survival", 0),
+        ]:
+            s = self.cleave_fixture()
+            if case == "ordinary":
+                s["sheets"][0]["feat_checks"] = [
+                    x for x in s["sheets"][0]["feat_checks"] if x["name"] != "Great Cleave"
+                ]
+            if case == "declined":
+                s["decline_cleave"] = ["Arik"]
+            if case == "hidden":
+                for x in s["actors"][2:]:
+                    x["invisible"] = True
+                s["actors"][0].pop("true_sight", None)
+            if case == "far":
+                for x in s["actors"][2:]:
+                    x["position"] = [30, 0, 0]
+            if case == "barrier":
+                s["zones"] = [dict(min=[-6, 1, -1], max=[1, 2, 1], tags=["barrier"])]
+                s["actors"][3]["position"] = [30, 0, 0]
+            if case == "survival":
+                s["sheets"][1]["card"]["survival_pool"] = "test"
+                s["units"][1]["left"]["test"] = 50
+            _, log = r.step(s, dict(target="Rilvyr", main="narrow routine", swift="pass"))
+            self.assertEqual(sum("cleave" in e for e in log["events"]), count, case)
+
+    def test_surge_condition_and_recovery_gate(self):
+        t = self.turn(1)
+        with self.assertRaises(ValueError):
+            t.fire(1, "main", "Iron Heart Surge")
+        for group in ("slow", "blind"):
+            t.u[1]["mods"].append(dict(group=group, stat="ac", value=-1, until="end", expiry=5))
+        old = t.mod(1, "accuracy")
+        t.fire(1, "main", "Iron Heart Surge")
+        self.assertEqual(t.mod(1, "accuracy"), old + 2)
+        groups = {m["group"] for m in t.u[1]["mods"]}
+        self.assertNotIn("slow", groups)
+        self.assertIn("blind", groups)
+        with self.assertRaises(ValueError):
+            t.fire(1, "main", "Iron Heart Surge")
+
+    def test_escape_requires_hold_and_checks_result(self):
+        for roll, escaped in [(1, False), (20, True)]:
+            t = self.turn(1)
+            with self.assertRaises(ValueError):
+                t.fire(1, "main", "Escape")
+            t.u[0]["holding"] = dict(target=1, escape=18)
+            t.u[1]["held_by"] = 0
+            with patch.object(pit.a.f, "roll_d20", return_value=roll):
+                t.fire(1, "main", "Escape")
+            self.assertEqual("held_by" not in t.u[1], escaped)
+            self.assertEqual("holding" not in t.u[0], escaped)
+
+    def test_mobile_preparation_pays_for_extra_movement(self):
+        cards = pit.prepare("measured", "mobile")
+        s = r.start(cards, pit.actors(cards, 100), 3, True)
+        s["order"] = [1, 0]
+        plan = dict(move=[5, 0, 0], main="pass", swift="pass")
+        with self.assertRaises(ValueError):
+            r.step(s, plan)
+        state, _ = r.step(s, dict(plan, stride="Quicksilver Motion"))
+        self.assertEqual(state["actors"][1]["position"], [5, 0, 0])
+        self.assertIn("Quicksilver Motion", state["units"][1]["spent"])
+        with self.assertRaises(ValueError):
+            r.step(s, dict(plan, stride="Quicksilver Motion", swift="Recover"))
+
+    def test_reserve_single_and_range(self):
+        for label in ("Reserve", "Single"):
+            t = self.turn(1, 10)
+            with self.assertRaises(ValueError):
+                t.fire(1, "main", label)
+            t = self.turn(1)
+            with pit.a.f.using_dice(t.die):
+                t.fire(1, "main", label)
+            self.assertTrue(any(e.get("attacker") == "Rilvyr" for e in t.events))
+
+    def test_racial_light_cost_and_expiry(self):
+        t = self.turn(1)
+        t.fire(1, "main", "Dancing Lights")
+        self.assertIn("light", terrain.tags(t.zones, t.people[1]["position"]))
+        with self.assertRaises(ValueError):
+            t.fire(1, "main", "Dancing Lights")
+        t.round += 11
+        self.assertNotIn("light", terrain.tags(t.zones, t.people[1]["position"]))
+
+    def test_initial_speed_expires(self):
+        t = self.turn(1)
+        self.assertEqual(t.mod(1, "extra"), 1)
+        t.u[1]["turns"] = 10
+        t.expire(1, "end")
+        self.assertEqual(t.mod(1, "extra"), 0)
+        self.assertEqual(t.mod(1, "ref"), 0)
+        cards = pit.prepare("measured", "punishing")
+        s = r.start(cards, pit.actors(cards, 5), 1, True)
+        self.assertTrue(any("punish" in m["group"].lower() for m in s["units"][1]["mods"]))
+
+    def test_all_form_attack_and_guard_windows(self):
+        for mode in ("measured", "open", "bound"):
+            cards = pit.prepare(mode, "default")
+            for label, rule in cards[0]["rules"].items():
+                if not rule.get("forms") or rule["effects"][0]["op"] not in ("profile", "guard"):
+                    continue
+                with self.subTest(mode=mode, label=label):
+                    s = r.start(cards, pit.actors(cards, 5), 17, True)
+                    s["order"] = [0, 1] if rule["time"] == "main" else [1, 0]
+                    t = r.Turn(s)
+                    t.bind(t.i, 1 - t.i)
+                    t.swift = True
+                    t.moved = False
+                    t.window = dict(ac=20, would_hit=True, melee_contact=True)
+                    wrong = next(n for n in t.c[0]["forms"] if n not in rule["forms"])
+                    t.u[0]["form"] = wrong
+                    with self.assertRaises(ValueError):
+                        t.fire(0, rule["time"], label)
+                    t.u[0]["form"] = rule["forms"][0]
+                    if rule.get("requires_effect") == "dream":
+                        with self.assertRaises(ValueError):
+                            t.fire(0, rule["time"], label)
+                        t.fire(0, "swift", "Dream Knowledge")
+                    before = dict(t.u[0]["left"])
+                    with pit.a.f.using_dice(t.die):
+                        self.assertTrue(t.fire(0, rule["time"], label))
+                    for key, cost in rule.get("cost", {}).items():
+                        self.assertLessEqual(t.u[0]["left"][key], before[key] - cost)
+                    if rule["effects"][0]["op"] == "guard":
+                        self.assertGreater(t.window["ac"], 20)
+                        self.assertIn("reply", t.window)
+                    else:
+                        self.assertTrue(any(e.get("attacker") == "Arik" for e in t.events))
+
+    def test_wholeness_and_afterimage(self):
+        t = self.turn()
+        with self.assertRaises(ValueError):
+            t.fire(0, "main", "Wholeness")
+        t.d[0].hp = 10
+        t.u[0]["left"]["healing"] = 7
+        t.fire(0, "main", "Wholeness")
+        self.assertEqual(t.d[0].hp, 17)
+        self.assertEqual(t.u[0]["left"]["healing"], 0)
+        with self.assertRaises(ValueError):
+            t.fire(0, "main", "Wholeness")
+        t = self.turn(1)
+        t.fire(0, "hurt", "Afterimage")
+        self.assertEqual(t.mod(0, "phase"), 50)
+        with self.assertRaises(ValueError):
+            t.fire(0, "hurt", "Afterimage")
+        t.u[0]["turns"] += 1
+        t.expire(0, "start")
+        self.assertEqual(t.mod(0, "phase"), 0)
+
+    def test_detonation_terrain_and_charge(self):
+        t = self.turn()
+        label = "Detonation on conductive ground"
+        with self.assertRaises(ValueError):
+            t.fire(0, "main", label)
+        t.s["zones"] = [dict(min=[-10, -10, -1], max=[10, 10, 1], tags=["conductive"])]
+        hp = t.d[1].hp
+        with pit.a.f.using_dice(t.die):
+            t.fire(0, "main", label)
+        self.assertLess(t.d[1].hp, hp)
+        self.assertEqual(t.u[0]["left"]["burst"], 0)
+        with self.assertRaises(ValueError):
+            t.fire(0, "main", label)

@@ -291,6 +291,73 @@ class Turn(a.Turn):
             dream["active"] = False
         return super().profile(i, e)
 
+    def after_drop(self, i, j, e, bonus):
+        if e.get("ranged") or self.disabled(i) or not self.present(i):
+            return
+        feats = {
+            row["name"].casefold(): row["sha256"]
+            for row in self.s["sheets"][i].get("feat_checks", [])
+            if row["status"] == "pass"
+        }
+        if "cleave" not in feats or self.ids[i] in self.s.get("decline_cleave", []):
+            return
+        if self.u[i].get("cleave_used") and "great cleave" not in feats:
+            return
+        if any(
+            e.get(k)
+            for k in ("once", "contact", "on_hit", "ray_cl", "scale", "check_bonus", "touch")
+        ):
+            self.events.append(
+                dict(actor=i, cleave_skipped="special profile requires a separate ordinary attack")
+            )
+            return
+        x = self.people[i]
+        origin = x["position"]
+        reach = min(x.get("reach", 5), e.get("max_range", float("inf")))
+        candidates = [
+            k
+            for k in self.enemies(i)
+            if k != j
+            and self.sees(i, k)
+            and math.dist(origin, self.people[k]["position"]) <= reach
+            and terrain.clear(self.zones, origin, self.people[k]["position"], {"solid", "barrier"})
+        ]
+        if not candidates:
+            return
+        k = min(
+            candidates,
+            key=lambda n: (math.dist(origin, self.people[n]["position"]), self.s["order"].index(n)),
+        )
+        feat = "great cleave" if self.u[i].get("cleave_used") else "cleave"
+        self.u[i]["cleave_used"] = True
+        self.events.append(
+            dict(
+                actor=i,
+                cleave=feat,
+                source=feats[feat],
+                dropped=self.ids[j],
+                next_target=self.ids[k],
+                bonus=bonus,
+            )
+        )
+        extra = dict(e, offsets=[0], _cleave_bonus=bonus)
+        for key in ("_spent_slot", "paid_slot", "extra_slots", "flurry_slots"):
+            extra.pop(key, None)
+        prior = getattr(self, "pair", None), self.target
+        dreams = [u.get("dream") for u in self.u]
+        try:
+            self.pair = {i: k, k: i}
+            self.bind(i, k)
+            self.profile(i, extra)
+            return True
+        finally:
+            self.pair, self.target = prior
+            for unit, dream in zip(self.u, dreams):
+                if dream is None:
+                    unit.pop("dream", None)
+                else:
+                    unit["dream"] = dream
+
     def breaks_concealment(self, i, name):
         effects = self.rules[i][name]["effects"]
         return any(
@@ -914,6 +981,13 @@ def run(path, rounds, seed, scoped):
             "unknown concealed actor",
         )
         state["preserve_concealment"] = names
+    if "decline_cleave" in data:
+        names = data["decline_cleave"]
+        require(
+            isinstance(names, list) and set(names) <= set(x["id"] for x in actors),
+            "unknown decline_cleave actor",
+        )
+        state["decline_cleave"] = names
     if "reserve_save" in data:
         names = data["reserve_save"]
         require(

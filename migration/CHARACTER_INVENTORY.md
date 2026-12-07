@@ -17,8 +17,8 @@ Notion 2fbe821484b081a79c20db298627cd04 and mastery ruling 42ee821484b081bab0b3d
 | Feat | Current prerequisites | Source SHA prefix | Execution review |
 |---|---|---|---|
 | Power Attack | pass | bb7eb20bc872 | Manual exchange for classified melee profiles. See declaration tests. |
-| Cleave | pass | ea848c8b3ae3 | Needs a second legal target and a controlled trigger test. |
-| Great Cleave | pass | be1b626373e3 | Needs repeated qualifying triggers in a multi-target test. |
+| Cleave | pass | ea848c8b3ae3 | Roster follow-up tested after a qualifying drop. Special profiles remain limited. |
+| Great Cleave | pass | be1b626373e3 | Repeated follow-ups tested in a controlled four-actor encounter. |
 | Improved Initiative | pass | 514422dd893d | Included in supplied totals. |
 | Combat Reflexes | pass | 41e605b5a08b | Verify opportunity triggers and budget separately from native reactions. |
 | Blind-Fight | pass | 924525842ee7 | Melee concealment reroll only. Other benefits need review. |
@@ -177,4 +177,3 @@ December pit dossier, proposed reconstruction
 | Single | main | False |  | unclassified | 222 | 0 | 0 |
 | Speed | initial | False |  |  | 0 | 0 | 0 |
 | Wall of Blades | before | False |  |  | 111 | 659 | 111 |
-

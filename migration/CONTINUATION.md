@@ -2,6 +2,12 @@
 
 Follow [phase status](STATUS.md) and [original acceptance criteria](ROADMAP.md) first. Earlier next-step notes below are historical. Update phase status on every pass.
 
+## Phase 4 preparation and trigger checks
+
+Run migration/preparation_audit.py to regenerate PREPARATION_COVERAGE.md. Automatic execution reached 21 of 63 Arik rules and 11 of 21 Rilvyr rules across 210 configurations. These counts include passive rules in the denominator. See FEAT_DECLARATIONS.md for the separate controlled matrix, Cleave tests and limitations. Local suite passed 199 with one private corpus skip.
+
+Phase 4 remains active. Next reconcile missing source grants and quantitative modifiers against dated evidence. Continue implementing remaining feats and testing unobserved powers. Prioritize actual effects, resources and legal exclusions. Do not equate an execution event with complete coverage.
+
 ## Phase 4 in progress
 
 Regenerate CHARACTER_INVENTORY.md with python migration/sheet_audit.py. It lists measured rules, resources, form transitions, feat checks and 25 seeded decision traces. See FEAT_DECLARATIONS.md for two newly executable choices and their limits. Local suite passed 188 with one private corpus skip. Thirty default pairs matched, plus 40 event checkpoints across explicit feat declarations. Phase 4 remains open. Next add controlled positive and negative tests for unobserved abilities and source-backed multi-target feat triggers. Expand the inventory beyond the measured preparation.
