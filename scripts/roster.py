@@ -786,9 +786,12 @@ class Turn(a.Turn):
                         surface=tumble_surface(self.zones, prev, dest),
                     )
                 protected = withdraw and segment == 0
-                if feet and route_distance > 5 and not protected:
-                    self.provoke_movement(i, prev, provoked, check)
-                    if not self.present(i):
+                if feet and route_distance > 5:
+                    if not protected:
+                        self.provoke_movement(i, prev, provoked, check)
+                        if self.movement_interrupted(i, prev):
+                            return True
+                    if self.crossed_threats(i, prev, dest, provoked, check):
                         return True
                 x["position"] = list(dest)
                 if self.timeline:
@@ -878,7 +881,7 @@ class Turn(a.Turn):
             return spec.get(self.u[i].get("form"), spec.get("*"))
         return spec
 
-    def provoke_threats(self, mover, origin, provoked, reason, conditional=False, tumble=None):
+    def provoke_threats(self, mover, origin, provoked, reason, conditional=False, tumble=None, candidates=None):
         """Resolve one opportunity per threatening enemy for one provoking action."""
         action = a.skill_check.ACTIONS_TABLE.get(reason)
         require(
@@ -895,11 +898,12 @@ class Turn(a.Turn):
             priority = tumble["priority"]
             enemies = sorted(enemies, key=lambda j: priority.get(j, len(priority)))
         for attacker in enemies:
+            if candidates is not None and attacker not in candidates:
+                continue
             if attacker in provoked or not self.present(attacker):
                 continue
-            if math.dist(self.people[attacker]["position"], origin) > self.people[attacker].get(
-                "reach", 5
-            ):
+            reach = self.people[attacker].get("reach", 5)
+            if math.dist(self.people[attacker]["position"], origin) > reach + 1e-9:
                 continue
             name = self.opportunity_rule(attacker)
             if not name or not self.sees(attacker, mover):
@@ -953,6 +957,7 @@ class Turn(a.Turn):
                         opportunity_attack=name,
                         provoked_by=self.ids[mover],
                         provoked_by_action=reason,
+                        origin=list(origin),
                         action_source=a.skill_check.ACTIONS_TABLE["_source"],
                         remaining=unit["opportunity_left"],
                         source=source,
@@ -974,6 +979,37 @@ class Turn(a.Turn):
             if not self.present(mover) or self.disabled(mover) or self.done():
                 return damage
         return damage
+
+    def movement_interrupted(self, mover, point):
+        return (
+            not self.present(mover) or self.disabled(mover) or self.done()
+            or self.people[mover]["position"] != point
+        )
+
+    def crossed_threats(self, mover, start, end, provoked, check):
+        exits = {}
+        for enemy in self.enemies(mover):
+            if enemy in provoked:
+                continue
+            actor = self.people[enemy]
+            fraction = terrain.crossed_reach_exit(
+                start, end, actor["position"], actor.get("reach", 5)
+            )
+            if fraction is not None:
+                exits.setdefault(fraction, set()).add(enemy)
+        for fraction, candidates in sorted(exits.items()):
+            point = [a + fraction * (b - a) for a, b in zip(start, end)]
+            self.people[mover]["position"] = list(point)
+            local = check
+            if check is not None:
+                local = dict(check, surface=tumble_surface(self.zones, start, point))
+            self.provoke_threats(
+                mover, point, provoked, "move more than 5 feet",
+                tumble=local, candidates=candidates,
+            )
+            if self.movement_interrupted(mover, point):
+                return True
+        return False
 
     def provoke_movement(self, mover, origin, provoked, tumble=None):
         self.provoke_threats(mover, origin, provoked, "move more than 5 feet", tumble=tumble)
