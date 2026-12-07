@@ -79,6 +79,12 @@ Notion 2fbe821484b081a79c20db298627cd04 and mastery ruling 42ee821484b081bab0b3d
 | Staff of the Unmarked Road | carried | fitted case | Arik level-20 sheet: four Cloak anchors carried in fitted cases f213bf0b0e32 |  | non-executable; not copied into encounter pools |
 | Stormheart | integrated | body (integrated personal system) | Arik level-20 sheet: Stormheart is integrated and non-removable 2b678f8fb019 |  | non-executable; not copied into encounter pools |
 
+### Passive displacement protections
+
+| Item | Boundary | Explicit bypasses | Evidence |
+|---|---|---|---|
+| Dimensional Anchor Pendant | planar | dark_prince_mass_teleport | Arik level-20 sheet: pendant planar-displacement protection and exceptions f03641120d76 |
+
 ### Equipment and forms
 
 | Form | Item | Ownership evidence | Draw | Draw evidence | Stow | Stow evidence | Defense override | Loss transitions | Selectable forms |

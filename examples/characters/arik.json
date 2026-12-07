@@ -267,6 +267,20 @@
       ]
     }
   },
+  "displacement_protections": [
+    {
+      "item": "Dimensional Anchor Pendant",
+      "boundary": "planar",
+      "bypass": [
+        "dark_prince_mass_teleport"
+      ],
+      "source": {
+        "name": "Arik level-20 sheet: pendant planar-displacement protection and exceptions",
+        "url": "https://app.notion.com/p/2fbe821484b081a79c20db298627cd04",
+        "sha256": "f03641120d769471de3f64ef417a15c4b709ca75415d75c77a465c0e7eef0b01"
+      }
+    }
+  ],
   "abilities": {
     "Good Fortune": {
       "time": "save",

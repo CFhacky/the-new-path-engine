@@ -87,7 +87,7 @@ def start(reports, actors, seed=0, scoped=False, zones=None):
         require(
             not set(x)
             - set(
-                "flat_footed dodge_target living languages id team sheet position speed fly reach arrival exit shared_hp shared_pools ranges standard opportunity perceived sight true_sight darkvision invisible mobility shadow_step tumble requires_ground spells regeneration regen_start fields sustain known".split()
+                "flat_footed dodge_target living languages id team sheet position plane speed fly reach arrival exit shared_hp shared_pools ranges standard opportunity perceived sight true_sight darkvision invisible mobility shadow_step tumble requires_ground spells regeneration regen_start fields sustain known".split()
             ),
             "unknown actor option",
         )
@@ -136,6 +136,10 @@ def start(reports, actors, seed=0, scoped=False, zones=None):
             "invalid languages",
         )
         point(x["position"])
+        require(
+            isinstance(x.get("plane", "material"), str) and bool(x.get("plane", "material").strip()),
+            "invalid actor plane",
+        )
         require(
             "solid" not in terrain.tags(terrain.active(zones, 1), x["position"]), "inside solid"
         )
@@ -291,6 +295,8 @@ class Turn(a.Turn):
     def sees(self, i, j):
         if i == j:
             return True
+        if not self.same_plane(i, j):
+            return False
         hidden = bool(self.people[j].get("invisible") or self.mod(j, "invisible"))
         return self.ids[j] in self.people[i].get("perceived", self.ids) and terrain.visible(
             self.zones,
@@ -317,7 +323,14 @@ class Turn(a.Turn):
             return self.pair[i]
         return self.target if i == self.i else self.i
 
+    def same_plane(self, i, j):
+        return self.people[i].get("plane", "material") == self.people[j].get(
+            "plane", "material"
+        )
+
     def distance(self, i):
+        if not self.same_plane(i, self.other(i)):
+            return math.inf
         return math.dist(self.people[i]["position"], self.people[self.other(i)]["position"])
 
     def target_engaged_in_melee(self, i, j):
@@ -1237,6 +1250,53 @@ class Turn(a.Turn):
         super().effect(i, e)
         if e["op"] == "dream_call":
             self.u[i]["dreams"][self.ids[self.other(i)]] = self.u[i]["dream"]
+
+    def relocate(self, i, j, effect):
+        origin = list(self.people[j]["position"])
+        origin_plane = self.people[j].get("plane", "material")
+        destination = list(effect["destination"])
+        destination_plane = effect["destination_plane"]
+        require(
+            effect["boundary"] == "planar" and destination_plane != origin_plane,
+            "planar relocation must cross a plane boundary",
+        )
+        bypass = effect.get("bypass_protection")
+        if not effect.get("voluntary", False):
+            protection = next(
+                (
+                    spec
+                    for spec in self.c[j].get("displacement_protections", [])
+                    if spec["boundary"] == effect["boundary"] and bypass not in spec["bypass"]
+                ),
+                None,
+            )
+            if protection:
+                self.events.append(
+                    dict(
+                        actor=j,
+                        protected_displacement=protection["item"],
+                        boundary=effect["boundary"],
+                        attempted_by=i,
+                        source=protection["source"],
+                    )
+                )
+                return False
+        self.people[j]["position"] = destination
+        self.people[j]["plane"] = destination_plane
+        self.events.append(
+            dict(
+                actor=i,
+                target=j,
+                relocated=self.ids[j],
+                origin=origin,
+                destination=destination,
+                origin_plane=origin_plane,
+                destination_plane=destination_plane,
+                voluntary=effect.get("voluntary", False),
+                bypass_protection=bypass,
+            )
+        )
+        return True
 
 
 def awareness(state, actor):

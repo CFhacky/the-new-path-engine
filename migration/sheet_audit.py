@@ -190,6 +190,20 @@ def run():
                 ["Item", "State", "Location", "Evidence", "Protected counters", "Runtime boundary"],
                 carried_rows,
             )
+        if c.get("displacement_protections"):
+            print("### Passive displacement protections\n")
+            table(
+                ["Item", "Boundary", "Explicit bypasses", "Evidence"],
+                [
+                    (
+                        spec["item"],
+                        spec["boundary"],
+                        ", ".join(spec["bypass"]) or "none",
+                        spec["source"]["name"] + " " + spec["source"]["sha256"][:12],
+                    )
+                    for spec in c["displacement_protections"]
+                ],
+            )
         if c.get("forms"):
             print("### Equipment and forms\n")
 

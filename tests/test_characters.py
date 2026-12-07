@@ -254,6 +254,44 @@ class Intake(unittest.TestCase):
             "Nightwind / original Blast Scepter",
         ):
             self.assertNotIn(excluded, report["card"]["inventory"])
+        self.assertEqual(
+            report["card"]["displacement_protections"],
+            [
+                {
+                    "item": "Dimensional Anchor Pendant",
+                    "boundary": "planar",
+                    "bypass": ["dark_prince_mass_teleport"],
+                    "source": report["card"]["displacement_protections"][0]["source"],
+                }
+            ],
+        )
+        raw = json.loads((EX / "arik.json").read_text(encoding="utf8"))
+        raw["inventory"]["Dimensional Anchor Pendant"]["state"] = "carried"
+        self.assertFalse(a.validate(s.compile_sheet(raw))["ready"])
+        hostile_voluntary = card(
+            abilities={
+                "Invalid consent": {
+                    "time": "main",
+                    "effects": [
+                        {
+                            "op": "relocate",
+                            "target": "other",
+                            "destination": [1, 2, 3],
+                            "destination_plane": "astral",
+                            "boundary": "planar",
+                            "voluntary": True,
+                        }
+                    ],
+                }
+            }
+        )
+        self.assertFalse(hostile_voluntary["ready"])
+        self.assertTrue(
+            any(
+                "only self relocation can be voluntary" in error
+                for error in hostile_voluntary["errors"]
+            )
+        )
 
     def test_dated_inventory_overlay_does_not_change_default_or_grant_execution(self):
         default = cli.compile_files([EX / "arik.json"])

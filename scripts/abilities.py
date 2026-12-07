@@ -6,6 +6,7 @@ from copy import deepcopy
 from dataclasses import asdict
 import hashlib
 import json
+import math
 import random
 import re
 import secrets
@@ -242,6 +243,7 @@ OPS = {
     "check",
     "cancel",
     "remove",
+    "relocate",
 }
 COMMON = {"reflect_tag", "condition", "contexts", "op", "target", "save", "dc", "half", "sr", "cl"}
 EXTRA = {
@@ -305,6 +307,13 @@ EXTRA = {
     "replace_ac": {"value"},
     "check": {"modifier", "effects"},
     "remove": {"group"},
+    "relocate": {
+        "destination",
+        "destination_plane",
+        "boundary",
+        "voluntary",
+        "bypass_protection",
+    },
 }
 
 
@@ -408,6 +417,31 @@ def validate_effect(e, pools, depth=0):
             integer(e.get("limit", 999), 1)
             if "secondary" in e:
                 amount(e["secondary"])
+    if op == "relocate":
+        destination = e.get("destination")
+        require(
+            isinstance(destination, list)
+            and len(destination) == 3
+            and all(type(x) in (int, float) and math.isfinite(x) for x in destination),
+            "relocation requires a finite destination",
+        )
+        require(e.get("boundary") == "planar", "unsupported relocation boundary")
+        require(
+            isinstance(e.get("destination_plane"), str)
+            and bool(e["destination_plane"].strip()),
+            "relocation requires a destination plane",
+        )
+        require(type(e.get("voluntary", False)) is bool, "voluntary must be boolean")
+        require(
+            not e.get("voluntary") or e.get("target", "self") == "self",
+            "only self relocation can be voluntary",
+        )
+        if "bypass_protection" in e:
+            require(
+                isinstance(e["bypass_protection"], str)
+                and bool(e["bypass_protection"].strip()),
+                "invalid displacement bypass",
+            )
     if op == "restore":
         require(e["pool"] in pools, "missing pool " + e["pool"])
     if op == "inspect_resistance":
@@ -597,6 +631,42 @@ def validate_inventory(inventory):
             )
 
 
+def validate_displacement_protections(card):
+    """Bind passive displacement defenses to worn or integrated sourced items."""
+    protections = card.get("displacement_protections", [])
+    require(isinstance(protections, list), "displacement protections must be a list")
+    inventory = card.get("inventory", {})
+    for spec in protections:
+        require(
+            isinstance(spec, dict)
+            and set(spec) == {"item", "boundary", "bypass", "source"},
+            "invalid displacement protection",
+        )
+        item = spec["item"]
+        require(
+            item in inventory and inventory[item]["state"] in {"worn", "integrated"},
+            "displacement protection requires worn item " + str(item),
+        )
+        require(spec["boundary"] == "planar", "unsupported displacement boundary")
+        require(
+            isinstance(spec["bypass"], list)
+            and all(isinstance(x, str) and x.strip() for x in spec["bypass"]),
+            "invalid displacement bypass list",
+        )
+        source = spec["source"]
+        require(
+            isinstance(source, dict)
+            and set(source) == {"name", "url", "sha256"}
+            and isinstance(source["name"], str)
+            and bool(source["name"].strip())
+            and isinstance(source["url"], str)
+            and source["url"].startswith("https://")
+            and isinstance(source["sha256"], str)
+            and bool(re.fullmatch(r"[0-9a-f]{64}", source["sha256"])),
+            "invalid displacement protection source",
+        )
+
+
 def validate(report):
     c = report["card"]
     errors = report["errors"]
@@ -671,6 +741,10 @@ def validate(report):
         validate_inventory(c.get("inventory", {}))
     except (ValueError, KeyError, TypeError) as exc:
         errors.append("inventory: " + str(exc))
+    try:
+        validate_displacement_protections(c)
+    except (ValueError, KeyError, TypeError) as exc:
+        errors.append("displacement protection: " + str(exc))
     forms = c.get("forms", {})
     require(
         all(type(x.get("free_hand", False)) is bool for x in [c, *forms.values()]),
@@ -1559,6 +1633,9 @@ class Turn:
             self.u[hold["target"]].pop("held_by", None)
             self.events.append(dict(released=hold["target"], actor=i))
 
+    def relocate(self, i, j, effect):
+        raise ValueError("relocation requires the spatial roster")
+
     def survive(self, j):
         pool = self.c[j].get("survival_pool")
         if pool and self.d[j].hp <= 0 and self.u[j]["left"][pool] > 0:
@@ -1771,6 +1848,8 @@ class Turn:
             self.window["ac"] = max(self.window["ac"], value)
         elif op == "concede":
             u["conceded"] = True
+        elif op == "relocate":
+            value = int(self.relocate(i, j, e))
         elif op in ("check", "native_check", "opposed"):
             if op == "native_check":
                 result = skill_check.check_gurps("ability", e["skill"], e.get("modifier", 0))

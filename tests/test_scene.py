@@ -1,7 +1,14 @@
 import unittest, json
+from pathlib import Path
 from test_roster import setup, r
+from test_characters import card
 from test_live_ready import fixture, hold
+import characters as cli
 import terrain
+
+
+ROOT = Path(__file__).resolve().parents[1]
+EX = ROOT / "examples" / "characters"
 
 
 def box(*tags):
@@ -9,6 +16,108 @@ def box(*tags):
 
 
 class Scene(unittest.TestCase):
+    def test_planar_displacement_protection_voluntary_transit_and_bypass(self):
+        forced = dict(
+            op="relocate",
+            target="other",
+            destination=[40, 0, 0],
+            destination_plane="abyss",
+            boundary="planar",
+        )
+        banisher = card(
+            "Banisher",
+            abilities={
+                "Forced Planar Transit": dict(time="main", effects=[forced]),
+                "Dark Prince Mass Teleport": dict(
+                    time="main",
+                    effects=[dict(forced, bypass_protection="dark_prince_mass_teleport")],
+                ),
+            },
+        )
+        arik = cli.compile_files([EX / "arik.json"])
+        actors = [
+            dict(id="banisher", team="hostile", position=[0, 0, 0]),
+            dict(id="arik", team="arik", position=[5, 0, 0]),
+        ]
+        state = r.start([banisher, arik], actors, 19, scoped=True)
+        state["order"] = [0, 1]
+
+        blocked, log = r.step(
+            state, dict(target="arik", main="Forced Planar Transit")
+        )
+        self.assertEqual(blocked["actors"][1]["position"], [5, 0, 0])
+        self.assertNotIn("plane", blocked["actors"][1])
+        ward = next(e for e in log["events"] if "protected_displacement" in e)
+        self.assertEqual(ward["protected_displacement"], "Dimensional Anchor Pendant")
+        self.assertEqual(
+            ward["source"]["sha256"],
+            "f03641120d769471de3f64ef417a15c4b709ca75415d75c77a465c0e7eef0b01",
+        )
+
+        bypassed, log = r.step(
+            state, dict(target="arik", main="Dark Prince Mass Teleport")
+        )
+        self.assertEqual(
+            (bypassed["actors"][1]["position"], bypassed["actors"][1]["plane"]),
+            ([40, 0, 0], "abyss"),
+        )
+        self.assertNotIn("arik", r.observation(bypassed, "banisher"))
+        relocation = next(e for e in log["events"] if e.get("relocated") == "arik")
+        self.assertEqual(relocation["bypass_protection"], "dark_prince_mass_teleport")
+
+        source = {
+            "name": "Sourced planar ward",
+            "url": "https://example.invalid/planar-ward",
+            "sha256": "a" * 64,
+        }
+        traveler = card(
+            "Traveler",
+            inventory={
+                "ward": {
+                    "state": "worn",
+                    "location": "throat",
+                    "sources": [source],
+                }
+            },
+            displacement_protections=[
+                {
+                    "item": "ward",
+                    "boundary": "planar",
+                    "bypass": [],
+                    "source": source,
+                }
+            ],
+            abilities={
+                "Voluntary Transit": dict(
+                    time="main",
+                    effects=[
+                        dict(
+                            op="relocate",
+                            destination=[9, 0, 0],
+                            destination_plane="astral",
+                            boundary="planar",
+                            voluntary=True,
+                        )
+                    ],
+                )
+            },
+        )
+        voluntary = r.start(
+            [traveler, card("Witness")],
+            [
+                dict(id="traveler", team="one", position=[0, 0, 0]),
+                dict(id="witness", team="two", position=[5, 0, 0]),
+            ],
+            20,
+        )
+        voluntary["order"] = [0, 1]
+        voluntary, _ = r.step(voluntary, dict(main="Voluntary Transit"))
+        self.assertEqual(
+            (voluntary["actors"][0]["position"], voluntary["actors"][0]["plane"]),
+            ([9, 0, 0], "astral"),
+        )
+        self.assertNotIn("traveler", r.observation(voluntary, "witness"))
+
     def test_wall_and_route(self):
         s = setup()
         s["zones"] = [box("solid")]

@@ -2,6 +2,12 @@
 
 Follow [phase status](STATUS.md) and [original acceptance criteria](ROADMAP.md) first. Earlier next-step notes below are historical. Update phase status on every pass.
 
+## Phase 4 planar-displacement protection
+
+The roster now executes source-bound cross-plane relocation and passive displacement protection. Arik's worn Dimensional Anchor Pendant blocks involuntary planar relocation, allows voluntary self-transit and admits the exact Dark Prince Mass Teleport bypass. The card fails closed if the pendant is not worn. No radius, action, caster level, spell equivalent or general teleport immunity is inferred.
+
+The live controlled case compiles Arik, blocks an ordinary hostile transit, allows the tagged bypass and separately proves voluntary travel under the same generic protection contract. Successful relocation changes both position and plane; ordinary visibility and distance stop crossing plane boundaries. Plane-specific terrain, portals, traits and senses remain outside scope. Phase 4 remains active. Next bind the Mask of Varn's conditional +2 Charisma through a worn dated overlay while preserving the default carried state and Cha 20; do not invent a don/doff action or retroactively modify precomputed totals.
+
 ## Phase 4 dated inventory overlays
 
 The sheet compiler's existing recursive overlay path now has a real dated inventory case. `arik-unohana-inventory.json` represents the approved 7 September 2026 Unohana withdrawal by moving the full six-dagger brace from its default heir-reserve vault state to a belt roll. Compilation preserves the sourced `6/6` quantity while the base Arik card remains unchanged.
