@@ -67,6 +67,7 @@ def load(path):
             "errors",
             "transcriptions",
             "spell_sources",
+            "castings",
             "fields",
             "qualification",
             "feat_checks",
@@ -249,9 +250,8 @@ def render(r):
     if r.get("spell_sources"):
         lines.extend(["", "## Scoped spell effects", ""])
         for spell in r["spell_sources"]:
-            lines.append(
-                f"- {spell['name']} — caster level {spell['level']}, {spell['rounds']} rounds. Use the roster for spatial effects."
-            )
+            duration = f"{spell['rounds']} rounds" if spell["rounds"] else "instantaneous"
+            lines.append(f"- {spell['name']} — caster level {spell['level']}, {duration}. Resolve in the roster.")
     if r.get("qualification"):
         lines.extend(["", "## Training history", ""])
         for step in r["qualification"]["checks"]:

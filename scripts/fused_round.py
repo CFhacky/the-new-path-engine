@@ -490,6 +490,7 @@ class StrikeHooks:
     natural_limits: bool = False
     favored: bool = False
     immune_base: bool = False
+    base_packet: Any = None
 
 
 def resolve_strike(attacker: Attacker, defender: Defender, strike: Strike,
@@ -660,6 +661,10 @@ def resolve_strike(attacker: Attacker, defender: Defender, strike: Strike,
 
     immune_base = bool(hooks and hooks.immune_base)
     final_damage = 0 if immune_base else dmg_total * multiplier
+    base_packet = getattr(hooks, "base_packet", None)
+    if base_packet is not None:
+        entry["base_packet"] = base_packet(final_damage)
+        final_damage = entry["base_packet"]["applied"]
     if hooks and getattr(hooks, "riders", None):
         entry["riders"] = hooks.riders()
         final_damage += sum(x["applied"] for x in entry["riders"])

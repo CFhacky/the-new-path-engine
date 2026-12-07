@@ -113,6 +113,9 @@ def start(reports, actors, seed=0, scoped=False, zones=None):
         for label, field in reports[i].get("fields", {}).items():
             existing = x.setdefault("fields", {}).setdefault(label, deepcopy(field))
             require(existing == field, "conflicting field " + label)
+        for label, casting in reports[i].get("castings", {}).items():
+            existing = x.setdefault("spells", {}).setdefault(label, deepcopy(casting))
+            require(existing == casting, "conflicting casting data " + label)
         require(scoped or reports[i]["coverage"] != "scoped", "use --scoped for restricted sheets")
         require(
             not set(x)
@@ -545,6 +548,8 @@ class Turn(a.Turn):
             or "silent" in terrain.tags(self.zones, self.people[j]["position"])
         ):
             return self.reject("requires living listener and shared audible language")
+        if r.get("living_self") and x.get("living") is not True:
+            return self.reject("requires a living caster")
         if r.get("verbal") and "silent" in terrain.tags(self.zones, x["position"]):
             return self.reject("verbal component suppressed")
         tag = x.get("requires_ground", {}).get(name)

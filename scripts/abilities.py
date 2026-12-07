@@ -13,12 +13,12 @@ import secrets
 
 if __package__:
     from . import event_trace
-    from . import fused_round as f, skill_check, transcribed, qualification, tactics, field_spells
+    from . import fused_round as f, skill_check, transcribed, qualification, tactics, field_spells, combat_spells
     from .sheets import integer
 else:
     import event_trace
     import fused_round as f
-    import skill_check, transcribed, qualification, tactics, field_spells
+    import skill_check, transcribed, qualification, tactics, field_spells, combat_spells
     from sheets import integer
 
 TIMES = {
@@ -185,6 +185,7 @@ KEYS = {
     "deflect",
     "adaptive_use",
     "verbal",
+    "living_self",
     "spoken_command",
     "melee_trigger",
     "will_only",
@@ -288,6 +289,7 @@ EXTRA = {
         "close_range",
         "riders",
         "ray_cl",
+        "damage_kind",
         "point_blank",
         "shoot_into_melee",
         "deflectable",
@@ -500,6 +502,9 @@ def validate_effect(e, pools, depth=0):
                 e.get("ranged") and len(e.get("riders", [])) == 1,
                 "close-range totals need a single ranged packet",
             )
+        if "damage_kind" in e:
+            require(e["damage_kind"] in {"acid", "cold", "electricity", "fire", "force", "sonic"},
+                    "unsupported attack damage type")
         if "ray_cl" in e:
             integer(e["ray_cl"], 1)
             require(
@@ -805,6 +810,18 @@ def validate(report):
             if isinstance(rule, dict) and "transcription" in rule
         }
         for label, name in list(requested.items()):
+            if name in combat_spells.SUPPORTED:
+                require(c.get("system") in ("35", "hybrid"), "3.5 spell requires native target")
+                raw = c["abilities"][label]
+                require(not set(raw) - {"transcription", "params"}, "unexpected combat spell override")
+                rule, receipt = combat_spells.compile_spell(name, **raw.get("params", {}))
+                c["abilities"][label] = rule
+                report.setdefault("spell_sources", []).append(receipt)
+                report.setdefault("castings", {})[label] = dict(
+                    level=receipt["spell_level"], concentration=receipt["concentration"],
+                )
+                del requested[label]
+                continue
             if name not in field_spells.SUPPORTED:
                 continue
             require(c.get("system") in ("35", "hybrid"), "3.5 spell requires native target")
@@ -2397,8 +2414,18 @@ class Turn:
                 e.get("critical", 20),
                 e.get("multiplier", 2),
             )
-            if "ray_cl" in e:
+            if "ray_cl" in e or "damage_kind" in e:
                 w.ignores_armor = True
+            if "damage_kind" in e:
+                kind = e["damage_kind"]
+                resistance = c.get("resistance", {}).get(kind, 0)
+                if self.mod(j, "sovereignty") and kind != "force":
+                    resistance = "immune"
+                hooks.base_packet = lambda raw: dict(
+                    kind=kind, raw=raw,
+                    applied=0 if resistance == "immune" else max(0, raw - resistance),
+                )
+                hooks.immune_base = False
             actor = f.Attacker(self.d[i].name, bab=self.c[i]["bab"], weapon=w)
             old_immune = t.critical_immune
             t.critical_immune = old_immune or self.form(j).get("critical_immune", False)
