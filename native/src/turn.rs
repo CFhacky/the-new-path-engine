@@ -631,6 +631,9 @@ impl Turn {
         if let Some(k) = card.keys().find(|k| !CARD_KEYS.contains(&k.as_str())) {
             return unsupported(format!("card key {k}"));
         }
+        if !card.get("sr").map_or(true, |v| is_int(v) && v.as_i64().is_some_and(|v| v >= 0)) {
+            return unsupported("spell resistance other than a whole number");
+        }
         let pools = match card.get("pools").and_then(Value::as_object) {
             Some(p) => p,
             None => return unsupported("resource pools"),
@@ -2181,9 +2184,28 @@ impl Turn {
                 x.insert("result".into(), json!("DEFENDED (GURPS contest)"));
                 x.insert("damage_dealt".into(), json!(0));
             } else {
-                if ranged || e.get("damage_kind").is_some() || e.get("ray_cl").is_some() {
-                    return unsupported("ray or energy damage");
+                // A ray checks spell resistance after the defense.
+                let mut negated = false;
+                if let Some(cl) = e.get("ray_cl").and_then(Value::as_i64) {
+                    let sr = self.s["sheets"][j]["card"]["sr"].as_i64().unwrap_or(0);
+                    if sr != 0 {
+                        let face = self.die(20)?;
+                        let beat = self.op(
+                            "d20_check",
+                            json!({"raw": face, "total": face + cl, "target": sr, "natural": false}),
+                        )?;
+                        let failed = beat != json!(true);
+                        self.event(json!({"actor": i, "target": j, "ray": true, "sr": sr, "roll": face,
+                                          "cl": cl, "resisted": failed}));
+                        if failed {
+                            x.insert("result".into(), json!("negated after defense"));
+                            x.insert("damage_dealt".into(), json!(0));
+                            negated = true;
+                        }
+                    }
                 }
+                let ignores_armor = e.get("ray_cl").is_some() || e.get("damage_kind").is_some();
+                if !negated {
                 let mut dmg_rolls = Vec::new();
                 for _ in 0..count {
                     dmg_rolls.push(self.die(sides)?);
@@ -2196,9 +2218,20 @@ impl Turn {
                 };
                 let armor = self.op(
                     "armor_damage",
-                    json!({"raw": raw_damage, "dr": self.ni(j, "dr"), "ignores_armor": false, "multiplier": multiplier}),
+                    json!({"raw": raw_damage, "dr": self.ni(j, "dr"), "ignores_armor": ignores_armor,
+                           "multiplier": multiplier}),
                 )?;
-                let packet = armor["final"].as_i64().unwrap_or(0);
+                let mut packet = armor["final"].as_i64().unwrap_or(0);
+                // A damage kind becomes a typed base packet (no resistance on a
+                // supported card).
+                if let Some(kind) = e.get("damage_kind") {
+                    let applied = self
+                        .op("typed_damage", json!({"raw": packet, "resistance": 0, "immune": false}))?
+                        .as_i64()
+                        .unwrap_or(0);
+                    x.insert("base_packet".into(), json!({"kind": kind, "raw": packet, "applied": applied}));
+                    packet = applied;
+                }
                 let after = self.op(
                     "injury_packet",
                     json!({"hp": self.ni(j, "hp"), "nonlethal": 0, "lethal_damage": packet, "nonlethal_damage": 0}),
@@ -2236,6 +2269,7 @@ impl Turn {
                     );
                 }
                 x.insert("result".into(), json!("HIT — damage dealt"));
+                }
             }
         }
         if let Some(sha) = mobility {
