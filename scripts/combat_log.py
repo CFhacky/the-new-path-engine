@@ -648,6 +648,10 @@ def summon_state(setup, directory=None):
     state = r.start(sheets, actors, setup["seed"], scoped=True)
     state["order"] = [0, 1, 2]
     state["units"][2]["native"]["hp"] = setup.get("hob_hp", 60)
+    # Test-only feat receipts (no source hash) for feats the control sheet lacks.
+    for name in setup.get("hob_feats", []):
+        state["sheets"][2].setdefault("feat_checks", []).append(
+            dict(name=name, status="pass", sha256="test receipt"))
     return state
 
 

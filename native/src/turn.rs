@@ -84,7 +84,8 @@ const CARD_KEYS: [&str; 24] = [
     "dr", "sr", "defense", "initiative", "bab", "saves", "skills", "abilities", "omitted", "pools",
     "policy", "forms", "initial_form",
 ];
-const UNIT_KEYS: [&str; 20] = [
+const UNIT_KEYS: [&str; 21] = [
+    "cleave_used",
     "flat_footed",
     "form",
     "fatigue",
@@ -455,6 +456,8 @@ struct Turn {
     declaration: Option<Value>,
     /// The move action was spent moving (roster.Turn.moved).
     moved: bool,
+    /// roster.Turn.pair: who faces whom during a Cleave swing.
+    pair: Option<(usize, usize)>,
     /// HP lost by a caster while a summoning is under way (roster Body.watch).
     watch: Vec<Option<Vec<i64>>>,
     /// A sense on some sheet (roster.Turn.sensing_active).
@@ -710,6 +713,7 @@ impl Turn {
         Ok(Turn {
             s,
             n,
+            pair: None,
             watch,
             sensing,
             i,
@@ -1244,6 +1248,11 @@ impl Turn {
         true
     }
     fn other(&self, k: usize) -> Option<usize> {
+        match self.pair {
+            Some((a, b)) if k == a => return Some(b),
+            Some((a, b)) if k == b => return Some(a),
+            _ => {}
+        }
         if k == self.i {
             self.target
         } else {
@@ -2546,7 +2555,7 @@ impl Turn {
         // the slice denies the defender its dodge bonus).
         let mobility = if opportunity { self.feat_receipt(j, "mobility")? } else { None };
         let ac = base + self.mod_sum(j, "ac") + if mobility.is_some() { 4 } else { 0 };
-        let to_hit = accuracy + self.mod_sum(i, "accuracy");
+        let to_hit = e.get("_cleave_bonus").and_then(Value::as_i64).unwrap_or(accuracy + self.mod_sum(i, "accuracy"));
 
         let mut x = Map::new();
         x.insert("attacker".into(), json!(self.name(i)));
@@ -2789,15 +2798,8 @@ impl Turn {
         if dealt + fury_damage > 0 {
             let score = self.s["score"][i].as_i64().unwrap_or(0);
             self.s["score"][i] = json!(score + 1);
-            // roster.Turn.after_drop: only a Cleave feat strikes again.
-            if self.ni(j, "hp") <= 0
-                && !self.done()
-                && e.get("ranged") != Some(&json!(true))
-                && !self.disabled(i)
-                && self.present(i)
-                && self.qualified_any(i, &["cleave"])
-            {
-                return unsupported("Cleave after a drop");
+            if self.ni(j, "hp") <= 0 && !self.done() && self.after_drop(i, j, e, to_hit, opportunity)? {
+                return Ok(());
             }
             if self.done() {
                 return Ok(());
@@ -2809,14 +2811,71 @@ impl Turn {
         Ok(())
     }
 
-    /// A passed feat check of any of these names (casefolded).
-    fn qualified_any(&self, k: usize, names: &[&str]) -> bool {
-        self.s["sheets"][k].get("feat_checks").and_then(Value::as_array).is_some_and(|rows| {
-            rows.iter().any(|r| {
-                r["status"] == json!("pass") && r["name"].as_str().is_some_and(|n| names.contains(&n.to_lowercase().as_str()))
-            })
-        })
+    /// roster.Turn.after_drop: Cleave (and Great Cleave once Cleave is used
+    /// this round) swings at the nearest other enemy in reach. True when a
+    /// swing was made, which ends the dropping profile.
+    fn after_drop(&mut self, i: usize, j: usize, e: &Value, bonus: i64, opportunity: bool) -> R<bool> {
+        if e.get("ranged") == Some(&json!(true)) || self.disabled(i) || !self.present(i) {
+            return Ok(false);
+        }
+        let mut feats: Map<String, Value> = Map::new();
+        for row in self.s["sheets"][i].get("feat_checks").and_then(Value::as_array).cloned().unwrap_or_default() {
+            if row["status"] != json!("pass") {
+                continue;
+            }
+            let Some(sha) = row.get("sha256").filter(|v| v.is_string()) else {
+                return unsupported("feat receipt without a hash");
+            };
+            feats.insert(row["name"].as_str().unwrap_or("").to_lowercase(), sha.clone());
+        }
+        let used = self.s["units"][i].get("cleave_used") == Some(&json!(true));
+        if !feats.contains_key("cleave") || (used && !feats.contains_key("great cleave")) {
+            return Ok(false);
+        }
+        if ["once", "contact", "on_hit", "ray_cl", "scale", "check_bonus", "touch", "nightmare"]
+            .iter()
+            .any(|k| e.get(*k).is_some_and(|v| !(v.is_null() || v == &json!(false) || v == &json!(0))))
+        {
+            self.event(json!({"actor": i, "cleave_skipped": "special profile requires a separate ordinary attack"}));
+            return Ok(false);
+        }
+        let reach = e.get("max_range").and_then(Value::as_f64).map_or(5.0, |r| r.min(5.0));
+        let order = self.order();
+        let origin = self.pos(i);
+        let mut best: Option<(f64, usize, usize)> = None;
+        for k in self.enemies(i) {
+            if k == j || !self.sees(i, k) {
+                continue;
+            }
+            let d = dist(origin, self.pos(k));
+            if d > reach {
+                continue;
+            }
+            let rank = order.iter().position(|&x| x == k).unwrap_or(usize::MAX);
+            if best.map_or(true, |(bd, br, _)| d < bd || (d == bd && rank < br)) {
+                best = Some((d, rank, k));
+            }
+        }
+        let Some((_, _, k)) = best else {
+            return Ok(false);
+        };
+        let feat = if used { "great cleave" } else { "cleave" };
+        self.s["units"][i]["cleave_used"] = json!(true);
+        self.event(json!({
+            "actor": i, "cleave": feat, "source": feats[feat], "dropped": self.ids[j],
+            "next_target": self.ids[k], "bonus": bonus,
+        }));
+        let mut extra = e.clone();
+        extra["_cleave_bonus"] = json!(bonus);
+        let prior = (self.pair, self.target);
+        self.pair = Some((i, k));
+        self.bind(i, k);
+        let result = self.profile(i, &extra, opportunity);
+        (self.pair, self.target) = prior;
+        result?;
+        Ok(true)
     }
+
 
     /// abilities.Turn.feat_receipt: the first passed row of that name. A
     /// receipt whose hash is empty grants nothing, as in the reference.

@@ -272,6 +272,13 @@ SCENES["summon-fight"] = (dict(cl.SUMMON, gap=5, hob_hp=6), [[{"main": "Summon M
 SCENES["summon-twice"] = (SUMMONING, [[{"main": "Summon Monster I"}], [{}], [{}],
                                       [{"main": "Summon Monster I"}, {}]] + [[{}]] * 8)
 
+# A hobgoblin with (test-receipt) Cleave drops the rat and swings on at the
+# evoker beside it.
+SCENES["cleave"] = (dict(cl.SUMMON, gap=5, hob_feats=["Cleave"]), [[{"main": "Summon Monster I"}]] + [[{}]] * 30)
+SCENES["great-cleave"] = (dict(cl.SUMMON, gap=5, hob_feats=["Cleave", "Great Cleave"]),
+                          [[{"main": "Summon Monster I"}]] + [[{}]] * 30)
+
+
 
 def build(setup):
     return (cl.summon_state if setup.get("fixture") == "controls-summon" else cl.control_state)(setup)
