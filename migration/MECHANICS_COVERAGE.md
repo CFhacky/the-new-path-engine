@@ -9,4 +9,4 @@
 | Ordinary soldier | Needed as a small control | Hand-check one full exchange |
 | Caster and summon | Needed for cross-actor effects | Test ownership, duration, interruption and removal |
 
-Only scheduling has a native implementation. A listed ability requires separate tests for import, eligibility, selection, resolution and reporting. See ../MONK.md for earlier measured counts. Never infer use from a sheet entry.
+Scheduling, retained dice checks and critical classification have native implementations. A listed ability requires separate tests for import, eligibility, selection, resolution and reporting. See ../MONK.md for earlier measured counts. Never infer use from a sheet entry.

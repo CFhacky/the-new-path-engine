@@ -11,3 +11,9 @@ Success contains state and result. Error contains error text. Retain the previou
 ## Proposed sheet contract
 
 Record source ID, edition, revision, evidence location, original value, conversion rule, authority stamp, resolved value and dependencies per field. Abilities require eligibility, timing, costs, targets, effect sequence, stacking, expiry and test IDs. Distinguish absent, unresolved, unsupported and explicitly disabled. A run manifest should pin sheet hashes, engine revision, profile, scenario and dice source.
+
+## Additional version 1 requests
+
+All requests retain version and scope. A tape request sends cursor, length, requested die size and face as [sides, value]. The caller owns the immutable tape. Rust returns the next cursor and value. Explicit closure sends null for requested and face and requires cursor equal to length. Close only at the end of the whole replay.
+
+A critical request sends location, severity, packet, max_hp and no_brain. The result has the same consequence fields as fused_round. The optional backend applies within its context only. Python retains turn clocks, anatomy rerolls, injuries and action selection.

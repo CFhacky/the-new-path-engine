@@ -191,14 +191,7 @@ class Turn(a.Turn):
     def die(self, n):
         if "tape" not in self.s:
             return super().die(n)
-        cursor = self.s.get("cursor", 0)
-        require(cursor < len(self.s["tape"]), "retained dice exhausted")
-        sides, value = self.s["tape"][cursor]
-        require(
-            sides == n and type(value) is int and 1 <= value <= n,
-            "retained die mismatch at " + str(cursor),
-        )
-        self.s["cursor"] = cursor + 1
+        value = clock.draw(self.s,n)
         self.dice.append([n, value])
         return value
 

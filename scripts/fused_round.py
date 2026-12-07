@@ -197,9 +197,15 @@ CRIPPLE_EFFECTS = {
 }
 
 
+_critical_backend = ContextVar("critical_backend", default=None)
+
+
 def critical_consequence(location: str, severity_total: int, packet: int,
                          max_hp: int, no_brain: bool) -> Dict[str, Any]:
     """Apply the Part IX amendment to one crit-table result. Pure function."""
+    backend = _critical_backend.get()
+    if backend is not None:
+        return backend(location, severity_total, packet, max_hp, no_brain)
     if severity_total >= 7:
         return {"effect": "lethal", "note": "Lethal — instant severe consequence (unchanged)"}
     if severity_total < 5:

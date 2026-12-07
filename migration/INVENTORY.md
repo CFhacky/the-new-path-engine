@@ -56,6 +56,12 @@ Reproducible simulation baseline. Excludes imports, compilation and report rende
 
 Imports argparse, cProfile, hashlib, json, pathlib, pit, platform, pstats, statistics, sys, time
 
+### migration/compare_pits.py
+
+Require complete Python/native equality for the scoped pit fixtures.
+
+Imports argparse, collections, json, pathlib, pit, sys
+
 ### migration/compare_rehearsal.py
 
 Compare complete private rehearsal histories with both schedulers.
@@ -108,7 +114,7 @@ Imports argparse, json, math, os, secrets, sys, typing
 
 Compile, inspect and run portable character sheets. See CHARACTERS.md.
 
-Imports .abilities,sheets, abilities, argparse, collections, hashlib, json, pathlib, sheets
+Imports .abilities,sheets,rule_sources, abilities, argparse, collections, hashlib, json, pathlib, rule_sources, sheets
 
 ### scripts/combat_registry.py
 
@@ -282,7 +288,7 @@ Imports __future__, argparse, dataclasses, json, pathlib, re, sys, tempfile, typ
 
 Scoped scheduler selection for simulations and archived replays.
 
-Imports .initiative, contextlib, contextvars, initiative, json, subprocess
+Imports .fused_round,initiative, contextlib, contextvars, fused_round, initiative, json, subprocess
 
 ### scripts/maneuver_harvest.py
 
@@ -421,6 +427,12 @@ Imports __future__, argparse, dataclasses, datetime, pathlib, re, typing
 Seeded multi-actor encounters on the shared character resolver.
 
 Imports .abilities,characters,kernel_bridge,terrain, abilities, argparse, characters, copy, dataclasses, json, kernel_bridge, math, pathlib, random, terrain
+
+### scripts/rule_sources.py
+
+Edition-specific source evidence for sheet compilation. Never executes source text.
+
+Imports argparse, base64, collections, gzip, hashlib, importlib.util, json, pathlib, re, sys
 
 ### scripts/session_open.py
 
@@ -606,7 +618,7 @@ Imports json, test_roster, unittest
 
 See implementation.
 
-Imports copy, os, pathlib, random, scripts, shutil, subprocess, unittest
+Imports copy, itertools, os, pathlib, random, scripts, scripts.fused_round, shutil, subprocess, test_rule_sources, unittest
 
 ### tests/test_openings.py
 
@@ -649,6 +661,12 @@ Imports __future__, importlib.util, pathlib, re, sys, unittest
 See implementation.
 
 Imports copy, json, pathlib, replay, roster, sys, test_characters, unittest
+
+### tests/test_rule_sources.py
+
+See implementation.
+
+Imports base64, gzip, json, pathlib, scripts, tempfile, unittest
 
 ### tests/test_scene.py
 
