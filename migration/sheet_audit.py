@@ -147,12 +147,24 @@ def run():
                 [(x["level"], x["name"], x["status"]) for x in report["fighter_checks"]],
             )
         print("### Resources\n")
+        pool_rows = []
+        for k, v in sorted(c.get("pools", {}).items()):
+            source = v.get("reset_source")
+            if source:
+                evidence = source["name"] + " " + source["sha256"][:12]
+                status = "verified"
+            elif "reset" in v:
+                evidence = ""
+                status = "declared; source open"
+            else:
+                evidence = ""
+                status = "unresolved"
+            pool_rows.append(
+                (k, v["max"], v.get("reset", "unspecified"), evidence, status)
+            )
         table(
-            ["Pool", "Maximum", "Reset in sheet"],
-            [
-                (k, v["max"], v.get("reset", "unspecified"))
-                for k, v in sorted(c.get("pools", {}).items())
-            ],
+            ["Pool", "Maximum", "Reset cadence", "Cadence evidence", "Audit state"],
+            pool_rows,
         )
         if c.get("forms"):
             print("### Equipment and forms\n")

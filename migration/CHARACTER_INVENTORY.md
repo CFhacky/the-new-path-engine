@@ -37,27 +37,27 @@ Notion 2fbe821484b081a79c20db298627cd04 and mastery ruling 42ee821484b081bab0b3d
 
 ### Resources
 
-| Pool | Maximum | Reset in sheet |
-|---|---|---|
-| Balor wings | 3 | unspecified |
-| Pauldron wings | 1 | unspecified |
-| balor | 1 | unspecified |
-| burst | 1 | unspecified |
-| calls | 3 | unspecified |
-| command | 3 | unspecified |
-| deflect | 1 | round |
-| healing | 22 | unspecified |
-| image | 1 | unspecified |
-| ki | 1 | turn |
-| luck | 1 | unspecified |
-| pact | 2 | unspecified |
-| rend | 1 | unspecified |
-| resistance | 4 | unspecified |
-| return | 1 | round |
-| souls | 3 | unspecified |
-| sovereign | 4 | round |
-| stun_daily | 13 | unspecified |
-| stun_round | 1 | round |
+| Pool | Maximum | Reset cadence | Cadence evidence | Audit state |
+|---|---|---|---|---|
+| Balor wings | 3 | unspecified |  | unresolved |
+| Pauldron wings | 1 | unspecified |  | unresolved |
+| balor | 1 | unspecified |  | unresolved |
+| burst | 1 | unspecified |  | unresolved |
+| calls | 3 | unspecified |  | unresolved |
+| command | 3 | unspecified |  | unresolved |
+| deflect | 1 | round | Deflect Arrows 3bc7e17a1e24 | verified |
+| healing | 22 | unspecified |  | unresolved |
+| image | 1 | unspecified |  | unresolved |
+| ki | 1 | turn |  | declared; source open |
+| luck | 1 | unspecified |  | unresolved |
+| pact | 2 | unspecified |  | unresolved |
+| rend | 1 | unspecified |  | unresolved |
+| resistance | 4 | unspecified |  | unresolved |
+| return | 1 | round |  | declared; source open |
+| souls | 3 | unspecified |  | unresolved |
+| sovereign | 4 | round |  | declared; source open |
+| stun_daily | 13 | day | Stunning Fist 04104943696f | verified |
+| stun_round | 1 | round | Stunning Fist 04104943696f | verified |
 
 ### Equipment and forms
 
@@ -192,11 +192,11 @@ Proposed CP total 840. The compiler checks this against the individual entries.
 
 ### Resources
 
-| Pool | Maximum | Reset in sheet |
-|---|---|---|
-| Dancing Lights | 1 | unspecified |
-| Drow darkness | 1 | unspecified |
-| Faerie Fire | 1 | unspecified |
+| Pool | Maximum | Reset cadence | Cadence evidence | Audit state |
+|---|---|---|---|---|
+| Dancing Lights | 1 | unspecified |  | unresolved |
+| Drow darkness | 1 | unspecified |  | unresolved |
+| Faerie Fire | 1 | unspecified |  | unresolved |
 
 ### Executable rules
 

@@ -677,11 +677,29 @@ def validate(report):
         errors.append("trait flags must be boolean")
     for k, p in pools.items():
         try:
-            require(not set(p) - {"max", "current", "reset", "regen"}, "unknown pool field")
+            require(
+                not set(p) - {"max", "current", "reset", "regen", "reset_source"},
+                "unknown pool field",
+            )
             integer(p["max"], 0)
             integer(p.get("current", p["max"]), 0, p["max"])
             integer(p.get("regen", 0), 0)
-            require(p.get("reset", "manual") in ("round", "turn", "manual"), "unknown reset")
+            require(
+                p.get("reset", "manual") in ("round", "turn", "day", "manual"),
+                "unknown reset",
+            )
+            if "reset_source" in p:
+                receipt = p["reset_source"]
+                require(
+                    "reset" in p
+                    and isinstance(receipt, dict)
+                    and set(receipt) == {"name", "sha256"}
+                    and isinstance(receipt["name"], str)
+                    and bool(receipt["name"].strip())
+                    and isinstance(receipt["sha256"], str)
+                    and re.fullmatch(r"[0-9a-f]{64}", receipt["sha256"]),
+                    "invalid reset source",
+                )
         except (ValueError, KeyError, TypeError) as exc:
             errors.append(f"pool {k}: {exc}")
     for name, raw in abilities.items():

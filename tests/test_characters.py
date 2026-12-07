@@ -135,6 +135,27 @@ class Intake(unittest.TestCase):
 
 
 class Runtime(unittest.TestCase):
+    def test_daily_reset_is_external_and_source_backed(self):
+        source = {"name": "Test daily rule", "sha256": "a" * 64}
+        x = card(
+            pools={
+                "daily": {
+                    "max": 3,
+                    "current": 1,
+                    "reset": "day",
+                    "reset_source": source,
+                }
+            }
+        )
+        self.assertTrue(x["ready"], x["errors"])
+        state = setup(x)
+        for _ in range(4):
+            state, _ = a.step(state, {"main": "pass"})
+        self.assertEqual(state["units"][0]["left"]["daily"], 1)
+        self.assertFalse(
+            card(pools={"daily": {"max": 1, "reset_source": source}})["ready"]
+        )
+
     def test_atomic_rejection(self):
         state = setup(card())
         old = copy.deepcopy(state)

@@ -158,7 +158,15 @@ def prepare(mode, school, source=None, single_check=False, native_patient=False)
     aa["Afterimage"] = dict(template="Afterimage", additional=True)
     aa["Deflect"] = transcribed.deflect_arrows(ar, monk_bonus=True)
     forms["monk"]["free_hand"] = True
-    ar["pools"]["deflect"] = {"max": 1, "reset": "round"}
+    deflect_source = transcribed.evidence("Deflect Arrows")
+    ar["pools"]["deflect"] = {
+        "max": 1,
+        "reset": "round",
+        "reset_source": {
+            "name": deflect_source["name"],
+            "sha256": deflect_source["sha256"],
+        },
+    }
     if carrier:
         ar["pools"]["essence"] = {"max": 1}
         ar["survival_pool"] = "essence"
