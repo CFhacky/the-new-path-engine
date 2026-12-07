@@ -560,7 +560,8 @@ def fight(reports, mode, school, gap, seed, *, adaptive=False, trace=False, zone
     while not s["winner"] and s["index"] < 120:
         t = r.Turn(s)
         i = t.i
-        x, y = t.people[i]["position"][0], t.people[1 - i]["position"][0]
+        x = t.people[i]["position"][0]
+        y = t.people[1 - i]["position"][0] if t.sees(i, 1 - i) else x
         plan = {}
         if (
             abs(x - y) > 5

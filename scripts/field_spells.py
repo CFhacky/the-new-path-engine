@@ -4,7 +4,15 @@ import hashlib, json, re
 from pathlib import Path
 from functools import lru_cache
 
-SUPPORTED = {"Darkness", "Silence", "Pass without Trace", "Faerie Fire", "Dancing Lights"}
+SUPPORTED = {
+    "Invisibility",
+    "Invisibility, Greater",
+    "Darkness",
+    "Silence",
+    "Pass without Trace",
+    "Faerie Fire",
+    "Dancing Lights",
+}
 
 
 @lru_cache(maxsize=1)
@@ -22,6 +30,7 @@ def compile_spell(name, level, *, cost=None, rounds=None):
     duration = re.search(r"^Duration: (.+)$", text, re.M)[1]
     if rounds is None:
         rates = {
+            "1 round/level (D)": level,
             "1 min./level (D)": 10 * level,
             "10 min./level (D)": 100 * level,
             "1 hour/level (D)": 600 * level,
@@ -33,7 +42,9 @@ def compile_spell(name, level, *, cost=None, rounds=None):
     spec = dict(time="main", manual=True, cost=cost or {})
     effect = dict(op="mod", stat="ac", value=0, group=name.casefold(), until="end", turns=rounds)
     field = None
-    if name == "Faerie Fire":
+    if name in ("Invisibility", "Invisibility, Greater"):
+        effect.update(stat="invisible", value=1, until="start")
+    elif name == "Faerie Fire":
         effect.update(target="other", sr=True, cl=level)
     elif name == "Pass without Trace":
         effect.update(stat="trackless", value=1)

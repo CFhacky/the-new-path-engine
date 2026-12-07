@@ -31,6 +31,7 @@ TIMES = {
     "save",
 }
 MODS = {
+    "invisible",
     "trackless",
     "forgo_turn",
     "flight",

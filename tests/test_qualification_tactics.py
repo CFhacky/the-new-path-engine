@@ -245,3 +245,62 @@ class Integration(unittest.TestCase):
                     invalid = pit.a.validate(pit.sheets.compile_sheet(inputs))
                     self.assertFalse(invalid["ready"])
                     self.assertTrue(any("changed source" in e for e in invalid["errors"]))
+
+    def test_visibility_lifecycle(self):
+        for spell in ("Invisibility", "Invisibility, Greater"):
+            card = copy.deepcopy(self.cards[0]["sources"][0])
+            card["abilities"]["Vanish"] = dict(transcription=spell, params=dict(level=2))
+            card["policy"].append("Vanish")
+            report = pit.a.validate(pit.sheets.compile_sheet(card))
+            self.assertTrue(report["ready"], report["errors"])
+            state = r.start([report, self.cards[1]], pit.actors(self.cards, 5), 1, True)
+            state["order"] = [0, 1]
+            state, _ = r.step(state, dict(main="Vanish", swift="pass"))
+            self.assertNotIn("Arik", r.observation(state, "Rilvyr"))
+            with self.assertRaises(ValueError):
+                r.step(state, dict(target="Arik", main="Ordinary"))
+            t = r.Turn(state)
+            self.assertTrue(t.sees(0, 0))
+            t.people[1]["true_sight"] = 5
+            self.assertTrue(t.sees(1, 0))
+            t.people[1]["true_sight"] = 4
+            self.assertFalse(t.sees(1, 0))
+            t.u[0]["mods"].append(
+                dict(group="faerie fire", stat="ac", value=0, until="end", expiry=99)
+            )
+            self.assertTrue(t.sees(1, 0))
+            t.u[0]["mods"].pop()
+            t.u[0]["turns"] += 2 if spell.endswith("Greater") else 20
+            t.expire(0, "start")
+            self.assertTrue(t.sees(1, 0))
+            fresh = copy.deepcopy(self.cards)
+            fresh[0] = report
+            state = r.start(fresh, pit.actors(fresh, 5), 1, True)
+            state["order"] = [0, 1]
+            state, _ = r.step(state, dict(main="Vanish", swift="pass"))
+            state, _ = r.step(state, dict(main="pass", swift="pass"))
+            state, _ = r.step(state, dict(main="narrow routine", swift="pass"))
+            self.assertEqual("Arik" in r.observation(state, "Rilvyr"), spell == "Invisibility")
+
+    def test_ready_vanish_invalidates_target(self):
+        card = copy.deepcopy(self.cards[0]["sources"][0])
+        card["abilities"]["Vanish"] = dict(transcription="Invisibility", params=dict(level=2))
+        card["policy"].append("Vanish")
+        reports = [pit.a.validate(pit.sheets.compile_sheet(card)), self.cards[1]]
+        actors = pit.actors(reports, 5)
+        actors[0]["standard"].append("Vanish")
+        state = r.start(reports, actors, 1, True)
+        state["order"] = [0, 1]
+        state, _ = r.step(
+            state, dict(swift="pass", ready=dict(against="Rilvyr", when="Single", action="Vanish"))
+        )
+        revealed, _ = r.step(copy.deepcopy(state), dict(swift="pass", main="Single"))
+        self.assertIn("Arik", r.observation(revealed, "Rilvyr"))
+        state["preserve_concealment"] = ["Arik"]
+        remaining = state["units"][0]["left"]["sovereign"]
+        state, log = r.step(state, dict(swift="pass", main="Single"))
+        self.assertTrue(any(e.get("cancelled") == "Single" for e in log["events"]))
+        self.assertNotIn("Arik", r.observation(state, "Rilvyr"))
+        self.assertEqual(state["units"][0]["left"]["sovereign"], remaining)
+        state, _ = r.step(state, dict(main="narrow routine", swift="pass"))
+        self.assertIn("Arik", r.observation(state, "Rilvyr"))
