@@ -8,6 +8,7 @@ same compiled card is listed in ``migration/RILVYR_REPERTOIRE.md``.
 """
 
 import copy
+from contextlib import contextmanager
 import sys
 import unittest
 from pathlib import Path
@@ -38,6 +39,13 @@ def turn(school, actor, seed=1, gap=5):
     return t
 
 
+@contextmanager
+def dice(t):
+    """Draw from the turn's seeded stream, as roster.step does, not live dice."""
+    with pit.a.f.using_dice(t.die), pit.a.skill_check.using_dice(t.die):
+        yield
+
+
 def snapshot(t):
     return copy.deepcopy((t.u[RILVYR], t.window, t.d[RILVYR].hp, t.d[ARIK].hp))
 
@@ -65,7 +73,7 @@ class Entries(unittest.TestCase):
                 rolls.append((expr, out))
                 return out
 
-            with patch.object(pit.a.f, "roll_dice_expr", side_effect=spy):
+            with patch.object(pit.a.f, "roll_dice_expr", side_effect=spy), dice(t):
                 self.assertTrue(t.fire(RILVYR, "main", name))
             hit = next(
                 (e for e in t.events if e.get("attacker") == "Rilvyr" and "raw_damage_before_dr" in e),
@@ -144,6 +152,9 @@ class Entries(unittest.TestCase):
         self.assertEqual(hit["raw_damage_before_dr"], face + 31)
         self.assertNotIn("riders", hit)  # Punishing adds nothing to the replaced damage.
         self.assertIn("Insightful Strike", t.u[RILVYR]["spent"])
+        # Rejection on a fresh turn, independent of the strike's aftermath.
+        t = turn("D-QMIS", RILVYR)
+        t.u[RILVYR]["spent"].append("Insightful Strike")
         self.assertRejected(t, "main", "Insightful Strike", "spent or cooling down")
         t = turn("D-QMIS", RILVYR)
         t.lock = True
@@ -154,6 +165,9 @@ class Entries(unittest.TestCase):
         face = sum(next(out for expr, out in rolls if expr == "1d20")[1])
         self.assertEqual(hit["raw_damage_before_dr"], 2 * (face + 31))
         self.assertIn("Greater Insightful Strike", t.u[RILVYR]["spent"])
+        # Rejection on a fresh turn, independent of the strike's aftermath.
+        t = turn("P-WFGS", RILVYR)
+        t.u[RILVYR]["spent"].append("Greater Insightful Strike")
         self.assertRejected(t, "main", "Greater Insightful Strike", "spent or cooling down")
         t = turn("P-WFGS", RILVYR)
         t.lock = True
@@ -186,7 +200,8 @@ class Entries(unittest.TestCase):
         for t, rider in ((press, True), (guard, False)):
             for seed in range(1, 60):
                 t = turn("D-WFGI" if rider else "P-WFGS", RILVYR, seed)
-                t.fire(RILVYR, "main", "Ordinary")
+                with dice(t):
+                    t.fire(RILVYR, "main", "Ordinary")
                 hits = [e for e in t.events if e.get("attacker") == "Rilvyr" and "raw_damage_before_dr" in e]
                 if hits:
                     break
