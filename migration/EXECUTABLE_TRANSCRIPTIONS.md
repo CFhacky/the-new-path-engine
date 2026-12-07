@@ -28,7 +28,7 @@ For a qualifying melee profile add the following inside its effect object before
 
     "declare": {"transcription": "Stunning Fist", "monk_bonus": true}
 
-The monk grant is an explicit fixture assumption. Ordinary acquisition uses false and checks Dexterity, Wisdom, BAB and Improved Unarmed Strike. Supply class levels and Wisdom. Existing current pool balances survive expansion. An incompatible pool maximum blocks compilation. The daily pool uses the campaign's manual day reset. Recompile after permanent statistic changes.
+The monk grant is an explicit fixture assumption. Ordinary acquisition uses false and checks Dexterity, Wisdom, BAB and Improved Unarmed Strike. Supply class levels and Wisdom. Existing current pool balances survive expansion. An incompatible pool maximum or cadence blocks compilation. The daily and once-per-round pools carry the pinned Stunning Fist receipt. `day` is an external cadence: it does not refill on a turn or round boundary, and the importing sheet or campaign-state owner must preserve `current` until a real day/rest reset is established. Recompile after permanent statistic changes.
 
 Compile with scripts/characters.py as usual. The generated report includes executable source receipts. The optional --references lookup remains available for broader research. A source match alone never activates an ability.
 
