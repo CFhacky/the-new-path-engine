@@ -69,7 +69,7 @@ FIVE = {
     "survival": "Survival",
 }
 FIELDS = set(
-    "fighter_first_selections feat_selections proficiencies warblade_features stunned_dex_loss cp_ledger per_swing_power_cap slow_fall_ft reference_pins audit_feats free_hand training passive_feats grapple survival_pool lethal_triggers fatigue_attack_ladder effect_immunities displacement_protections attribute_adjustments dex_denial_loss natural_limits forms initial_form contests save_context name system source status scope class attributes skills classes mastery bab level cp hp max_hp ac dr defense dodge repeat initiative saves features omitted pools abilities policy reviewed notes touch sr reactions prepared_limit traits native_hp native_skills native_attributes equipment inventory library parameters resistance progression source_dc class_level hd spell_level stat_mod proficiency legacy_saves edition_data loadout thac0 descending_ac ac_base speed combat_reflexes enhanced_parry parry_skill".split()
+    "fighter_first_selections feat_selections proficiencies warblade_features stunned_dex_loss cp_ledger per_swing_power_cap slow_fall_ft reference_pins audit_feats free_hand training passive_feats grapple survival_pool lethal_triggers fatigue_attack_ladder effect_immunities displacement_protections attribute_adjustments dex_denial_loss natural_limits forms initial_form contests save_context name system source status scope class attributes skills skill_ranks classes mastery bab level cp hp max_hp ac dr defense dodge repeat initiative saves features omitted pools abilities policy reviewed notes touch sr reactions prepared_limit traits native_hp native_skills native_attributes equipment inventory library parameters resistance progression source_dc class_level hd spell_level stat_mod proficiency legacy_saves edition_data loadout thac0 descending_ac ac_base speed combat_reflexes enhanced_parry parry_skill".split()
 )
 
 
@@ -217,7 +217,10 @@ def text_fields(text):
             out["unparsed"].append(raw)
             continue
         key, val = match.groups()
-        key = aliases.get(key.lower(), key.lower().replace(" ", "_"))
+        if key.lower().startswith("skill_ranks."):
+            key = "skill_ranks." + key.split(".", 1)[1].strip()
+        else:
+            key = aliases.get(key.lower(), key.lower().replace(" ", "_"))
         if key in "str dex con int wis cha st dx iq ht will per".split():
             key = "attributes." + key
         if key in ("fort", "ref"):
@@ -233,11 +236,13 @@ def text_fields(text):
         if (
             not sub
             and root
-            in ("native_skills", "attributes", "skills", "classes", "abilities", "saves", "pools")
+            in ("native_skills", "attributes", "skills", "skill_ranks", "classes", "abilities", "saves", "pools")
             and not isinstance(value, dict)
         ):
             out["unparsed"].append(raw)
             continue
+        if key == "system" and value == 35:
+            value = "35"
         record(key, value)
     return out
 
@@ -301,6 +306,21 @@ def combine(inputs, overlay=None):
     return out, history, sorted(conflicts)
 
 
+def skill_ranks(card):
+    """Explicit purchased ranks only. Never infer ranks from a skill check total."""
+    values = card.get("skill_ranks", {})
+    if not isinstance(values, dict) or (values and card.get("system") not in ("35", "hybrid")):
+        raise ValueError("skill_ranks requires a 3.5 or hybrid mapping")
+    result = {}
+    for name, value in values.items():
+        if not isinstance(name, str) or not name.strip() or name.strip().casefold() in result:
+            raise ValueError("empty or duplicate skill rank name")
+        if type(value) not in (int, float) or value < 0 or (isinstance(value, float) and value % 0.5):
+            raise ValueError("skill ranks must be nonnegative whole or half ranks")
+        result[name.strip().casefold()] = value
+    return result
+
+
 def compile_sheet(source, overlay=None, *, catalog=None):
     if not isinstance(source, list):
         source = [source]
@@ -325,6 +345,10 @@ def compile_sheet(source, overlay=None, *, catalog=None):
         raise ValueError("keep foreign system tag and supply target values separately")
     card, changes, conflicts = combine(parts, overlay)
     errors = ["conflicting " + x for x in conflicts]
+    try:
+        skill_ranks(card)
+    except ValueError as exc:
+        errors.append(str(exc))
     notes = []
     derived = {}
     suggest = {}

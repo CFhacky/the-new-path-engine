@@ -5,9 +5,9 @@ from copy import deepcopy
 from functools import lru_cache
 
 if __package__:
-    from . import transcribed as t
+    from . import sheets, transcribed as t
 else:
-    import transcribed as t
+    import sheets, transcribed as t
 
 
 def warblade(classes, history, prepared, limit):
@@ -321,6 +321,7 @@ def feat_audit(card, names):
     if not isinstance(names, list) or not all(isinstance(n, str) for n in names):
         raise ValueError("expected feat list")
     index = feat_index()
+    ranks = sheets.skill_ranks(card)
     owned = {s.casefold() for s in names}
     result = []
     for name in names:
@@ -350,6 +351,12 @@ def feat_audit(card, names):
                 status = (
                     "review" if type(actual) != int else "pass" if actual >= int(m[2]) else "fail"
                 )
+            elif rank := re.fullmatch(r"([A-Za-z][A-Za-z '()-]*?) (\d+) ranks?", part, re.I):
+                actual = ranks.get(rank[1].casefold())
+                minimum = int(rank[2])
+                status = "review" if actual is None else "pass" if actual >= minimum else "fail"
+                checks.append(dict(requirement=part, status=status, ranks=actual, minimum=minimum))
+                continue
             elif part.casefold() in index:
                 status = "pass" if part.casefold() in owned else "fail"
             else:
@@ -365,15 +372,15 @@ def feat_audit(card, names):
         changed = False
         states = {x["name"].casefold(): x["status"] for x in result}
         for item in result:
-            if item["status"] != "pass":
-                continue
             for check in item["checks"]:
                 dep = states.get(check["requirement"].casefold())
                 if dep in ("fail", "review"):
-                    item["status"] = dep
                     check["status"] = dep
-                    changed = True
-                    break
+            statuses = {check["status"] for check in item["checks"]}
+            status = "fail" if "fail" in statuses else "review" if "review" in statuses else "pass"
+            if status != item["status"]:
+                item["status"] = status
+                changed = True
     return result
 
 

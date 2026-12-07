@@ -56,3 +56,18 @@ The private December pit dossier Rilvyr.md (SHA-256 0cc85a4ad9d034eaef185f35c7df
 For the equipped fixture, Tumble and Balance each have 10 ranks and Dexterity 24 contributes +7. The 15 Jump ranks give Tumble +2. The 10 Tumble ranks give Balance +2. The mithral shirt reduces the ordinary chain shirt check penalty to zero. Both totals are therefore +19. This assumes the stated loadout and unrestricted movement. Recalculate after gear or load changes. The maximum Dexterity allowance for AC does not cap either skill. Native Acrobatics remains separate.
 
 Rules used include [Jump](https://www.d20srd.org/srd/skills/jump.htm), [Tumble](https://www.d20srd.org/srd/skills/tumble.htm), [armor](https://www.d20srd.org/srd/equipment/armor.htm) and [mithral](https://www.d20srd.org/srd/specialMaterials.htm).
+
+## Importing ranks separately from check totals
+
+A 3.5 or hybrid text sheet can include these fields.
+
+    system: 35
+    skill_ranks.Ride: 1
+    skill_ranks.Martial Lore: 8
+    skills.Tumble: 14
+
+JSON accepts the corresponding nested mappings. The same text reader handles DOCX paragraphs. Whole and half ranks are accepted. Duplicate case variants, negative values and booleans fail validation. Missing ranks remain unknown. Explicit zero fails a positive minimum. Check totals and native GURPS values cannot satisfy a rank prerequisite.
+
+The current SRD index supplies rank clauses for Mounted Combat, Mounted Archery, Ride-By Attack, Spirited Charge and Trample. The audit propagates unresolved and failed dependencies through chains. This checks current prerequisites only. It neither validates acquisition dates nor implements those feats in combat.
+
+Rilvyr's proposed dossier allocates 75 Fighter and 56 Warblade points. The nine rank entries preserve those allocations, including the combined Intimidate investment. The fixture gains no mounted feat. Arik has explicit movement totals without inferred purchased ranks.

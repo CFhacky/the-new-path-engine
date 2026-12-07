@@ -179,6 +179,20 @@ Sheet Tumble +14.
 
 December pit dossier, proposed reconstruction
 
+Proposed purchased ranks. These do not grant any feat.
+
+| Skill | Ranks |
+|---|---|
+| Balance | 10 |
+| Climb | 15 |
+| Concentration | 23 |
+| Intimidate | 20 |
+| Jump | 15 |
+| Martial Lore | 8 |
+| Ride | 15 |
+| Swim | 15 |
+| Tumble | 10 |
+
 Sheet Tumble +19.
 
 17 compiled rules. BAB 20, HP 228, AC 34, Dodge 12, base defense 16. Form and encounter modifiers can change these values.

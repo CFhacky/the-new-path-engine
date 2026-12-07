@@ -71,7 +71,9 @@ def sheet_tumble(card):
     """Only explicit d20 totals qualify. Native Acrobatics is a separate scale."""
     if card.get("system") not in ("35", "hybrid"):
         return None
-    total = card.get("skills", {}).get("Tumble")
+    matches = [v for k, v in card.get("skills", {}).items() if k.strip().casefold() == "tumble"]
+    require(len(matches) <= 1, "ambiguous Tumble totals")
+    total = matches[0] if matches else None
     if total is not None:
         a.integer(total)
     return total
