@@ -1521,6 +1521,9 @@ class Turn:
     def other(self, i):
         return 1 - i
 
+    def struck(self, i, j, event, effect):
+        """Hook after a strike resolves. The pair engine has no sensing."""
+
     def concealment(self, i, j):
         return 0
 
@@ -2704,6 +2707,7 @@ class Turn:
             reply = self.window.get("reply")
             self.window = old
             self.events.append(event)
+            self.struck(i, j, event, e)
             if self.adaptive(j):
                 u["incoming"] = u.get("incoming", 0) + 1
             if self.form(j).get("limb") in t.crippled:

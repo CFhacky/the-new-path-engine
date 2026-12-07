@@ -31,7 +31,7 @@ Use a trusted campaign-development-vault checkout at 5ecbbed07391500404e23cf183e
     python scripts/replay_dragon.py ../historical-vault/projects/in-progress/arik-force-dragon
     python scripts/replay_dragon.py ../historical-vault/projects/in-progress/arik-force-dragon/intervention
 
-The external journals and frozen checkout are separate dependencies. Unit tests run without them. The next portability work is to move scenario state and automatic rulings into reusable abilities, beginning with spell interruption, movement triggers and independent sensing.
+The external journals and frozen checkout are separate dependencies. Unit tests run without them. The next portability work is to move scenario state and automatic rulings into reusable abilities, beginning with spell interruption, movement triggers and independent sensing. All three now run on the independent control sheets ([controls](migration/CONTROL_FIXTURES.md)). The historical Retsu sensing is still unresolved, so the rehearsal keeps its declared knowledge.
 
 ## Run all four checks
 
