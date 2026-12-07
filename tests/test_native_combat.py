@@ -44,6 +44,7 @@ SUITES = [
     "test_quicksilver_equipment",
     "test_weapon_disarm",
     "test_qualification_tactics",
+    "test_catalog",
 ]
 
 
