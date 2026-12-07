@@ -35,7 +35,7 @@ enum Transition {
     },
     PowerAttack {
         amount: u32,
-        category: String,
+        category: Option<String>,
     },
     Damage {
         hp: i64,
@@ -223,7 +223,7 @@ pub fn resolve(line: &str) -> Result<Value, String> {
             json!(rejection)
         }
         Transition::PowerAttack { amount, category } => {
-            let factor = match category.as_str() {
+            let factor = match category.as_deref().unwrap_or("") {
                 "light" => 0,
                 "unarmed" | "natural" | "one_hand" => 1,
                 "two_hand" => 2,
