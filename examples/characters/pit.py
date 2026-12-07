@@ -591,8 +591,8 @@ def prepare(mode, school, source=None, single_check=False, native_patient=False)
     return reports
 
 
-def actors(reports, gap):
-    return [
+def actors(reports, gap, death_throes=None):
+    people = [
         dict(
             id="Arik",
             team="Arik",
@@ -688,6 +688,10 @@ def actors(reports, gap):
             opportunity="Single",
         ),
     ]
+    if death_throes is not None:
+        people[0]["omitted_lethal_triggers"].pop("Death Throes")
+        people[0]["lethal_bindings"] = {"Death Throes": cp(death_throes)}
+    return people
 
 
 def fight(
@@ -704,8 +708,9 @@ def fight(
     delay_stun=False,
     reserve_save=False,
     stun_duration="current",
+    death_throes=None,
 ):
-    s = r.start(reports, actors(reports, gap), seed, True, zones=zones)
+    s = r.start(reports, actors(reports, gap, death_throes), seed, True, zones=zones)
     if stun_duration != "current":
         if stun_duration != "next_target_end":
             raise ValueError("unknown stun duration")
@@ -790,14 +795,39 @@ def monk_audit(logs):
     return dict(tally)
 
 
-def batch(mode, school, gap, count, seed, source, out, single_check=False, native_patient=False):
+def batch(
+    mode,
+    school,
+    gap,
+    count,
+    seed,
+    source,
+    out,
+    single_check=False,
+    native_patient=False,
+    *,
+    death_throes=None,
+    adaptive_v2=False,
+):
     reports = prepare(mode, school, source, single_check, native_patient)
     records = []
     results = Counter()
+    scoped = Counter()
+    omissions = Counter()
+    monk = Counter()
     triggers = Counter()
     examples = {}
     for n in range(seed, seed + count):
-        state, logs = fight(reports, mode, school, gap, n)
+        state, logs = fight(
+            reports,
+            mode,
+            school,
+            gap,
+            n,
+            death_throes=death_throes,
+            adaptive=adaptive_v2,
+            revision=2 if adaptive_v2 else 1,
+        )
         winner = state["winner"] or "unresolved"
         results[winner] += 1
         disarmed = False
@@ -808,12 +838,27 @@ def batch(mode, school, gap, count, seed, source, out, single_check=False, nativ
                     disarmed = True
                 if "ability" in e:
                     used.add(e["ability"])
+                if "lethal_trigger" in e:
+                    used.add(e["lethal_trigger"])
                 if "survival" in e:
                     used.add(e["survival"])
                 if "transition" in e:
                     used.add("to " + e["transition"])
                 if "damage_pairs" in e:
                     used.add("Ruffian roll")
+        missing = sorted(
+            {
+                e["lethal_trigger_omitted"]
+                for t in logs
+                for e in t["events"]
+                if "lethal_trigger_omitted" in e
+            }
+        )
+        omissions.update(missing)
+        outcome = "pending_lethal_resolution" if missing else winner
+        scoped[outcome] += 1
+        tally = monk_audit(logs)
+        monk.update(tally)
         triggers.update(sorted(used))
         if disarmed:
             results["disarmed_then_" + winner] += 1
@@ -821,10 +866,12 @@ def batch(mode, school, gap, count, seed, source, out, single_check=False, nativ
             dict(
                 seed=n,
                 winner=winner,
+                scoped_outcome=outcome,
+                omitted_lethal_triggers=missing,
                 round=logs[-1]["round"],
                 hp=[u["native"]["hp"] for u in state["units"]],
                 disarmed=disarmed,
-                monk=monk_audit(logs),
+                monk=tally,
                 used=sorted(used),
             )
         )
@@ -834,7 +881,13 @@ def batch(mode, school, gap, count, seed, source, out, single_check=False, nativ
     label = f"{mode}-{school}-{gap}"
     (out / (label + ".json")).write_text(
         json.dumps(
-            dict(sheets=reports, actors=actors(reports, gap), examples=examples, records=records),
+            dict(
+                sheets=reports,
+                actors=actors(reports, gap, death_throes),
+                adaptive_v2=adaptive_v2,
+                examples=examples,
+                records=records,
+            ),
             indent=2,
         )
     )
@@ -847,6 +900,11 @@ def batch(mode, school, gap, count, seed, source, out, single_check=False, nativ
         count=count,
         seed=seed,
         results=dict(results),
+        outcomes_accounting_for_omissions=dict(scoped),
+        bouts_with_omission=dict(omissions),
+        monk=dict(monk),
+        adaptive_v2=adaptive_v2,
+        death_throes=death_throes,
         used=dict(triggers),
     )
 
@@ -887,7 +945,14 @@ if __name__ == "__main__":
             "layered:default:5",
         ],
     )
+    p.add_argument("--adaptive-v2", action="store_true", help="Use revision 2 for both actors")
+    p.add_argument("--death-throes", type=Path, help="Private JSON scene binding for Arik")
     args = p.parse_args()
+    binding = None
+    if args.death_throes:
+        binding = sheets.decode(args.death_throes.read_text(encoding="utf8"))
+        if not isinstance(binding, dict):
+            p.error("Death Throes requires a scene binding object")
     if args.count < 1:
         p.error("count must be positive")
     args.out.mkdir()
@@ -931,5 +996,7 @@ if __name__ == "__main__":
                     args.out,
                     args.single_check,
                     args.native_patient,
+                    death_throes=binding,
+                    adaptive_v2=args.adaptive_v2,
                 )
                 print(json.dumps(result), file=stream, flush=True)

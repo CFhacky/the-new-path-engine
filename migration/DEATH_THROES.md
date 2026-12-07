@@ -13,3 +13,17 @@ The controlled four-actor case proves the stated ordering, two affected targets,
 Recompile old sheets and rebuild saved scenes. Supply both new fields explicitly. The test choices have no campaign authority. The resolver stabilizes before reactions, rolls once, applies each save to the total, rounds halves down and assigns any remaining odd point to the declared type before resistances. Reflex evasion applies to half-on-success bindings. The event records the original roll and both choices. Old tapes with independent rolls need fresh recording.
 
 Next, verify the missing scene declarations against a ruling before counting pit deaths as final. Independently audit the next unclassified sheet effect against its source. Retsu, dragon and native parity remain unverified by this change.
+
+## Pit intake and outcome accounting
+
+Run the measured regression from the repository root with a fresh private output directory.
+
+    python examples/characters/pit.py "$OUT" --adaptive-v2 --seed 5000 --count 250 --cases measured:default:5
+
+The default leaves the missing ruling open. To test a supplied scene declaration, append `--death-throes "$PRIVATE_JSON"`. Pass the binding object directly with `save` (fort, ref or will), integer `dc`, `targets` (actor IDs), `success` (half or negate) and `odd_to` (fire or negative). This applies only to that run. The caller owns the authority of those inputs. A synthetic integration test exercises stabilization, the shared burst and the target receipt. It establishes no default.
+
+Use `outcomes_accounting_for_omissions` for mutually exclusive counts. Each record includes its scoped outcome and any omitted lethal triggers that actually arose. Legacy `results` preserves the original simulated winners and overlapping disarm subtotals for comparison. Keep outputs private.
+
+On 7 December the measured run returned 164 Arik outcomes and 86 pending lethal resolutions. Every apparent Rilvyr win reached the omitted trigger. This sample cannot establish a full-ability win rate. Other sheet gaps apply even to bouts without a lethal omission.
+
+Across the same 250 tests Arik attempted 1,287 Dodges with 621 successes and 1,022 Parries with 904 successes. Of 2,247 Flurry attacks, 286 dealt damage. Stunning Fist was declared 1,476 times. Of those, 1,364 never triggered a save, 105 were saved and seven applied. The level-11 monk fixture does not qualify for level-15 Quivering Palm.

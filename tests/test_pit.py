@@ -47,6 +47,32 @@ class Pit(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "unsupported racial ability"):
             racial_traits.daily_pool("drow", "Levitate")
 
+    def test_pit_distinguishes_omitted_lethal_outcomes_and_runs_explicit_binding(self):
+        import json
+        import tempfile
+
+        with tempfile.TemporaryDirectory() as folder:
+            out = Path(folder)
+            args = ("measured", "default", 5, 1, 0, None, out)
+            omitted = pit.batch(*args)
+            self.assertEqual(omitted["bouts_with_omission"], {"Death Throes": 1})
+            self.assertEqual(
+                omitted["outcomes_accounting_for_omissions"], {"pending_lethal_resolution": 1}
+            )
+            binding = dict(save="fort", dc=100, targets=["Rilvyr"], success="half", odd_to="fire")
+            bound = pit.batch(*args, death_throes=binding)
+            self.assertEqual(bound["bouts_with_omission"], {})
+            self.assertEqual(bound["used"]["Death Throes"], 1)
+            saved = json.loads((out / "measured-default-5.json").read_text())
+            self.assertEqual(saved["actors"][0]["lethal_bindings"]["Death Throes"], binding)
+            logs = next(iter(saved["examples"].values()))["logs"]
+            bursts = [e for t in logs for e in t["events"] if e.get("lethal_trigger")]
+            self.assertEqual(len(bursts), 1)
+            self.assertEqual(bursts[0]["stabilized"], 1)
+            self.assertEqual(bursts[0]["affected"], ["Rilvyr"])
+            with self.assertRaises(ValueError):
+                pit.batch(*args, death_throes={"dc": 100})
+
     def test_preparation(self):
         from itertools import combinations
 

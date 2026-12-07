@@ -2,6 +2,10 @@
 
 Follow [phase status](STATUS.md) and [original acceptance criteria](ROADMAP.md) first. Earlier next-step notes below are historical. Update phase status on every pass.
 
+## Phase 4 pit intake
+
+The pit accepts a private Death Throes declaration. Default measured seeds 5000–5249 yield 164 Arik outcomes and 86 pending resolutions. See DEATH_THROES.md for the command, ability counts and limitations. Continue independent nested reaction work while scene authority remains open.
+
 ## Phase 4 rank evidence
 
 The compiler separates purchased ranks from skill totals. See DATED_SHEETS.md and the refreshed character inventory. The dated Multiattack ruling limits its natural classification to that prerequisite. It cannot establish the Power Attack category for nested Talon replies. Next audit conditional replies under active exchanges, preserving defense and exposing unresolved effects. No new campaign ruling.
