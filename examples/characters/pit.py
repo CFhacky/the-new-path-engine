@@ -454,19 +454,20 @@ def prepare(mode, school, source=None, single_check=False, native_patient=False)
             if key in rr:
                 rr[key]["effects"][0]["multiplier"] = 1
     ri["policy"] = first + [k for k in rr if k not in first]
+    if not source:
+        # Preserve provenance for composed rules and scenario overrides on reload.
+        ar["reference_pins"] = {
+            n: transcribed.evidence(n)["sha256"] for n in ("Stunning Fist", "Deflect Arrows")
+        }
+        ri["reference_pins"] = {
+            n: transcribed.evidence(n)["sha256"]
+            for n in [*rr, "Punishing Stance"]
+            if n in transcribed.sources()
+        }
     reports = [
         a.validate(sheets.compile_sheet(src, c if source else None))
         for src, c in zip(sources, cards)
     ]
-    if not source:
-        reports[0]["transcriptions"].extend(
-            transcribed.evidence(n) for n in ("Stunning Fist", "Deflect Arrows")
-        )
-        reports[1]["transcriptions"] += [
-            transcribed.evidence(n)
-            for n in dict.fromkeys([*rr, "Punishing Stance"])
-            if n in transcribed.sources()
-        ]
     for rep in reports:
         if not rep["ready"]:
             raise ValueError(rep["errors"])

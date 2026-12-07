@@ -4,13 +4,13 @@ Start from current main. Check open branches and PRs before changing files. Cont
 
 ## Last verified state
 
-PR 21 added qualification checks, optional tactical choices and paired trials. See [coverage](ABILITY_AND_TACTICS.md) and [actual decisions](DECISIONS_IN_PLAY.md). This change moves pit field definitions into reproducible sheet inputs. Both characters now retain field definitions and spell receipts after reload. A regression casts Silence through the roster after removing redundant actor metadata. Regenerate older pit exports from their original scenario inputs. Missing source recipes cannot be recovered from an old placeholder effect alone.
+PR 21 added qualification checks, optional tactical choices and paired trials. See [coverage](ABILITY_AND_TACTICS.md) and [actual decisions](DECISIONS_IN_PLAY.md). PR 22 moved pit field definitions into reproducible sheet inputs. Both characters now retain field definitions and spell receipts after reload. A regression casts Silence through the roster after removing redundant actor metadata. Regenerate older pit exports from their original scenario inputs. Missing source recipes cannot be recovered from an old placeholder effect alone.
 
-Local suite discovered 165 tests, with 164 passing and one private corpus skip. Keep Rust on PATH for differential tests. No campaign outcomes changed.
+The following pass moved composed ability source hashes into sheet inputs and checks reconstructed evidence, training, fields and spell receipts on reload. Regenerate older exports if they fail the stronger stale-file check. Local verification covered 280 sheet round trips across both dated profiles, both stances and all 35 preparations, plus 30 Python/native comparisons. The suite discovered 166 tests, with 165 passing and one private corpus skip. Keep Rust on PATH for differential tests. No campaign outcomes changed.
 
 ## Next executable work
 
-1. Extend the same save, load and execute test to every executable mapping. Pit-specific manoeuvre receipts still get attached after compilation. Preserve their provenance through reconstruction, reject changed source digests and check both ordinary and conditional Arik profiles.
+1. Next implement the missing visibility lifecycle in roster combat. Check the dated activation and concentration sources for Cloak of Shadows and One with Shadows. Independently test target loss, movement, expiry, true sight, Faerie Fire and Ready interruption with generic fixtures. Continue into flight expiry and safe landing adjudication. Preserve source uncertainty.
 2. Audit every feature against dated sheets. Track grant, compilation, prerequisites, legal windows, actual use and effect independently. Make missing mechanics explicit in generated reports. Test manual options in constructed scenarios. Never enable a power merely to raise its use count.
 3. Expand the tactical environment. Test caster movement, expiring flight, awareness, sustained effects and resource sharing. Compare alternative policies on fresh seeds. Preserve private observations. Reproduce decision counts and investigate every unexplained divergence.
 4. Extend source adapters and Rust resolution according to ROADMAP.md. Keep Python defaults until parity and timing justify promotion. Test the Retsu and dragon archives when accessible. Record skips explicitly.

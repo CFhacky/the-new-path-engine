@@ -69,7 +69,7 @@ FIVE = {
     "survival": "Survival",
 }
 FIELDS = set(
-    "audit_feats free_hand training passive_feats grapple survival_pool fatigue_attack_ladder effect_immunities dex_denial_loss natural_limits forms initial_form contests save_context name system source status scope class attributes skills classes mastery bab level cp hp max_hp ac dr defense dodge repeat initiative saves features omitted pools abilities policy reviewed notes touch sr reactions prepared_limit traits native_hp native_skills native_attributes equipment library parameters resistance progression source_dc class_level hd spell_level stat_mod proficiency legacy_saves edition_data loadout thac0 descending_ac ac_base speed combat_reflexes enhanced_parry parry_skill".split()
+    "reference_pins audit_feats free_hand training passive_feats grapple survival_pool fatigue_attack_ladder effect_immunities dex_denial_loss natural_limits forms initial_form contests save_context name system source status scope class attributes skills classes mastery bab level cp hp max_hp ac dr defense dodge repeat initiative saves features omitted pools abilities policy reviewed notes touch sr reactions prepared_limit traits native_hp native_skills native_attributes equipment library parameters resistance progression source_dc class_level hd spell_level stat_mod proficiency legacy_saves edition_data loadout thac0 descending_ac ac_base speed combat_reflexes enhanced_parry parry_skill".split()
 )
 
 
