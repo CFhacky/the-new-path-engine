@@ -34,7 +34,7 @@ The existing Codex is the source for repertoire entries. The compiler can [bind 
 - [x] Record architecture, input and ability schemas, provenance and migration boundaries. [Architecture](ARCHITECTURE.md) · [Schema](SCHEMA.md) · [Authority](../AUTHORITY.md)
 - [x] Record acceptance criteria, baseline benchmarks, validation evidence and unresolved rulings. [Roadmap](ROADMAP.md) · [Benchmarks](BENCHMARKS.md) · [Validation](VALIDATION.md) · [Rulings](GM_RULINGS_REQUIRED.md)
 - [ ] Complete the inventory across campaign mechanics, hardcoded behavior, external data dependencies and bottlenecks. It must cover hybrid actions, defenses, anatomy and critical injuries, transformations, shared bodies, persistence, equipment, reactions, sentient items, summons, travel and concealed knowledge.
-- [ ] Complete the representative fixture set. Arik, Rilvyr, Retsu, the adult force dragon and Arauthator have scoped fixtures or historical evidence. A dedicated caster, ordinary soldier and summon still need distinct end-to-end acceptance fixtures.
+- [x] Complete the representative fixture set. Arik, Rilvyr, Retsu, the adult force dragon and Arauthator have scoped fixtures or historical evidence. The ordinary hobgoblin, constructed evoker and Summon Monster I dire rat have sheet-to-fight acceptance tests in the shared roster. [Controls](CONTROL_FIXTURES.md)
 
 ## Milestone 1 — Rust foundation
 
@@ -55,7 +55,7 @@ The existing Codex is the source for repertoire entries. The compiler can [bind 
 ## Milestone 4 — Advanced encounters
 
 - [x] Exercise scoped spatial terrain, visibility, equipment, forms, Ready and interrupts.
-- [ ] Verify shared-body ownership, sustained effects, summons and independent participants across the required fixtures.
+- [ ] Verify shared-body ownership, sustained effects, summons and independent participants across the required fixtures. Summon Monster I arrival, order, duration, failure and expiry are verified on the control fixtures ([controls](CONTROL_FIXTURES.md)). Summons in the campaign fixtures, templates and dismissal remain open.
 - [ ] Reproduce the full Retsu and dragon encounters using the shared resolver without their historical controllers. The existing four archived replays provide evidence of bounded reproduction. [Replays](../REPLAYS.md)
 
 ## Milestone 5 — Character translation

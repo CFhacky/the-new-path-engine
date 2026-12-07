@@ -4,6 +4,10 @@ The [original milestone checklist](MILESTONE_CHECKLIST.md) records the acceptanc
 
 Follow [phase status](STATUS.md) and [original acceptance criteria](ROADMAP.md) first. Earlier next-step notes below are historical. Update phase status on every pass.
 
+## Phase 6 independent controls
+
+[CONTROL_FIXTURES.md](CONTROL_FIXTURES.md) adds the ordinary, caster and summon controls. The roster gains Summon Monster I: a `summon` operation, `summoned_by` actors and expiry that settles the winner. Arik's linked-page scan found items to reconcile next: the Dodecahedron in the Cloak pocket, the cup state, Tempest's 54 souls, and the glove core at 26/26, which is dated on the forward equipment branch rather than the level-20 lane. Next is that reconciliation, then the Retsu and dragon replays without their historical controllers.
+
 ## Phase 4 Arik per-ability coverage
 
 [ARIK_ABILITIES.md](ARIK_ABILITIES.md) is generated from `REGISTRY` in `tests/test_arik_abilities_live.py`. Run `python scripts/arik_ability_table.py --write` after changing it. All 67 compiled rules have a legal case, which asserts the effect and pools spent, and a rejected case, which asserts the reason and unchanged state. The form families are generated per form. `Completeness` fails on any unregistered rule or stale table. No resolver change was needed.

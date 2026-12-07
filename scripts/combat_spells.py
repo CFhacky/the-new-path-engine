@@ -28,7 +28,8 @@ CONES = {
     "Burning Hands": ("fire", 4, 5, 15),
     "Cone of Cold": ("cold", 6, 15, 60),
 }
-SUPPORTED = CURES.keys() | RAYS.keys() | VOLLEYS | CONES.keys()
+SUMMONS = {"Summon Monster I": 1}
+SUPPORTED = CURES.keys() | RAYS.keys() | VOLLEYS | CONES.keys() | SUMMONS.keys()
 
 
 @lru_cache(maxsize=1)
@@ -95,6 +96,17 @@ def compile_spell(name, level, *, spell_level, concentration, cost, attack=None,
             half=True,
         )
         scope = "visible aim anchor with three-dimensional creature geometry"
+    elif name in SUMMONS:
+        if attack is not None:
+            raise ValueError("a summoning spell does not use an attack bonus")
+        if spell_level < SUMMONS[name]:
+            raise ValueError("summoning spell below its listed level")
+        # Casting time 1 round is a full-round action that still provokes as
+        # casting does. The creature appears at the start of the caster's next
+        # turn, acts on that turn and lasts one round per caster level.
+        effect = dict(op="summon", duration=level)
+        rule["full_round"] = True
+        scope = "one creature the encounter declares from the spell's list"
     elif name in VOLLEYS:
         if attack is not None:
             raise ValueError("Magic Missile does not use an attack bonus")

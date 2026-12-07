@@ -1,0 +1,30 @@
+{
+  "name": "Evoker",
+  "system": "35",
+  "status": "caster control (constructed)",
+  "scope": "Constructed 3rd-level wizard control, not a campaign character. Only the pinned SRD spells below and a quarterstaff are executable.",
+  "source": "Constructed from SRD 3.5 wizard progression: 3rd level, Int 16 (three 1st-level slots), Dex 14, Con 12",
+  "reviewed": true,
+  "hp": 12,
+  "ac": 12,
+  "touch": 12,
+  "dr": 0,
+  "sr": 0,
+  "defense": 10,
+  "initiative": 2,
+  "bab": 1,
+  "saves": {"fort": 2, "ref": 3, "will": 3},
+  "pools": {"slot1": {"max": 3, "reset": "day"}, "cantrip": {"max": 4, "reset": "day"}},
+  "abilities": {
+    "Magic Missile": {"transcription": "Magic Missile",
+      "params": {"level": 3, "spell_level": 1, "concentration": 4, "cost": {"slot1": 1}}},
+    "Ray of Frost": {"transcription": "Ray of Frost",
+      "params": {"level": 3, "spell_level": 0, "concentration": 4, "cost": {"cantrip": 1}, "attack": 3}},
+    "Summon Monster I": {"transcription": "Summon Monster I",
+      "params": {"level": 3, "spell_level": 1, "concentration": 4, "cost": {"slot1": 1}}},
+    "Quarterstaff": {"time": "main", "effects": [
+      {"op": "profile", "accuracy": 1, "dice": "1d6", "bonus": 0, "critical": 20, "power_category": "two_hand"}
+    ]}
+  },
+  "omitted": ["Familiar", "Spellbook and preparation beyond the listed spells", "Second-level slots"]
+}
