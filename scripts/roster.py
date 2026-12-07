@@ -763,7 +763,8 @@ class Turn(a.Turn):
                 self.events.append(dict(actor=i, cancelled="pick up an item"))
                 return True
             del drops[name]
-            self.u[i]["statuses"].remove("disarmed")
+            if "disarmed" in self.u[i]["statuses"]:
+                self.u[i]["statuses"].remove("disarmed")
             self.change(i, name, "retrieved")
             self.moved = True
             spent = not x.get("standard")
@@ -884,6 +885,12 @@ class Turn(a.Turn):
     def pay_transition_actions(self, i, steps, spent_main):
         """Pay explicit move/main equipment costs inside the spatial turn."""
         for step in steps:
+            if step["operation"] == "drop":
+                require(step["action"] == "free", "drop must be a free action")
+                self.s.setdefault("dropped", {}).setdefault(self.ids[i], {})[
+                    self.u[i]["form"]
+                ] = list(self.people[i]["position"])
+                continue
             if step["operation"] == "stow" and not self.provoke_action(i, "sheathe a weapon")[0]:
                 self.events.append(dict(actor=i, cancelled="sheathe a weapon"))
                 self.transition_interrupted = True
@@ -1121,6 +1128,7 @@ class Turn(a.Turn):
                 "expertise",
                 "withdraw",
                 "tumble",
+                "drop_item",
             },
             "unknown declaration",
         )
