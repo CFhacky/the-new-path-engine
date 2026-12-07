@@ -129,5 +129,25 @@ class KernelPit(unittest.TestCase):
             self.assertIn(text, seen)
 
 
+    def test_trip_and_prone_replay(self):
+        """Arik's Trip in talons form: the trip contest, the follow-up attack
+        against a prone Rilvyr (-4 AC in melee), and Rilvyr standing up, which
+        spends his move and provokes. A Power Attack on Trip is refused first,
+        as the Talon category awaits a ruling."""
+        tries = [{"main": "Trip", "power_attack": 2}, {"main": "Trip"}]
+        seen = ""
+        for seed in (1, 6, 8):
+            setup = dict(fixture="pit", mode="talons", school="default", gap=5, seed=seed, adaptive=True, trace=True)
+            trace, _, _ = cl.record(cl.pit_state(setup), cl.pit_planner("talons", 10, {k: tries for k in range(10)}),
+                                    setup=setup)
+            with self.subTest(seed=seed), bridge.native(self.exe, "replay"):
+                matched, reason, result = prefix(trace, cl.pit_state(setup))
+                self.assertIsNone(reason, f"attempt {matched}")
+                self.assertFalse(result["diverged"], result)
+            seen += json.dumps([a.get("events") for a in trace["attempts"]])
+        for text in ('"contest": "trip"', '"stood": true', '"provoked_by_action": "stand up from prone"'):
+            self.assertIn(text, seen)
+
+
 if __name__ == "__main__":
     unittest.main()

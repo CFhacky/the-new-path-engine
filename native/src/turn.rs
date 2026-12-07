@@ -98,6 +98,7 @@ const CARD_KEYS: &[&str] = &[
     "policy", "forms", "initial_form",
 ];
 const UNIT_KEYS: &[&str] = &[
+    "prone",
     "holding",
     "held_by",
     "hold_until",
@@ -211,7 +212,8 @@ const FORM_KEYS: &[&str] = &[
     "item_source", "draw_action", "draw_source", "stow_action", "stow_source", "switch_main",
 ];
 /// skill_check.ACTIONS_TABLE rows the slice can provoke with (provokes_aoo True).
-const PROVOKING: [&str; 4] = [CASTING, "move more than 5 feet", "sheathe a weapon", "pick up an item"];
+const PROVOKING: [&str; 5] =
+    [CASTING, "move more than 5 feet", "sheathe a weapon", "pick up an item", "stand up from prone"];
 const CASTING: &str = "cast a spell (1 action casting time)";
 /// skill_check.ACTIONS_TABLE["_source"].
 const ACTION_SOURCE: &str = "PH p.133-160";
@@ -1201,6 +1203,9 @@ impl Turn {
             if !ok {
                 return unsupported("grapple hold");
             }
+        }
+        if !u.get("prone").map_or(true, Value::is_boolean) {
+            return unsupported("prone flag");
         }
         if !u.get("held_by").map_or(true, Value::is_u64)
             || !u.get("hold_until").map_or(true, Value::is_i64)
@@ -2305,6 +2310,24 @@ impl Turn {
         {
             return reject("held movement");
         }
+        // roster.Turn.prepare_action: standing up from prone spends the move and provokes.
+        if self.s["units"][i].get("prone") == Some(&json!(true)) {
+            if ["path", "move", "retrieve"].iter().any(|k| plan.contains_key(*k)) {
+                return reject("standing spends move");
+            }
+            let at = self.pos(i);
+            self.provoke_threats(i, at, &mut Vec::new(), "stand up from prone", None, false)?;
+            if !self.present(i) || self.disabled(i) || self.done() {
+                self.event(json!({"actor": i, "cancelled": "stand up from prone"}));
+                return Ok(true);
+            }
+            if let Some(u) = self.s["units"][i].as_object_mut() {
+                u.remove("prone");
+            }
+            self.moved = true;
+            spent = self.standard(i).is_empty();
+            self.event(json!({"actor": i, "stood": true}));
+        }
         if plan.contains_key("move") || plan.contains_key("path") {
             if plan.contains_key("move") && plan.contains_key("path") {
                 return reject("choose one route");
@@ -2913,7 +2936,7 @@ impl Turn {
                 return Ok(false);
             }
             if w == "move" {
-                if self.s["units"][i].get("held_by").is_some() {
+                if self.s["units"][i].get("held_by").is_some() || self.s["units"][i].get("prone") == Some(&json!(true)) {
                     return Ok(false);
                 }
                 continue;
@@ -3703,8 +3726,14 @@ impl Turn {
                 self.event(json!({"actor": i, "contest": op, "total": x, "opposed": y}));
                 if x > y {
                     if op == "trip" {
-                        // A prone creature's standing, movement and defense are not ported.
-                        return unsupported("prone");
+                        self.s["units"][j]["prone"] = json!(true);
+                        let follow = e.get("follow").cloned().ok_or_else(|| Stop::Unsupported("trip follow-up".into()))?;
+                        if let Some(blocker) = self.power_blocker(i, std::slice::from_ref(&follow)) {
+                            self.event(json!({"actor": i, "target": j, "trip_follow_up_skipped": blocker}));
+                        } else {
+                            self.effect(i, &follow)?;
+                        }
+                        return Ok(());
                     }
                     if !e["escape"].is_i64() || !e["pulse"].is_object() {
                         return unsupported("grapple hold");
@@ -4254,7 +4283,13 @@ impl Turn {
             dodge_bonus += unit.get("expertise").and_then(Value::as_i64).unwrap_or(0);
         }
         let cunning = self.cunning(i, j, e);
-        let ac = base + self.mod_sum(j, "ac") + dodge_bonus - denied;
+        // A prone defender: +4 against ranged attacks, -4 against melee.
+        let prone = if unit.get("prone") == Some(&json!(true)) {
+            if e.get("ranged").is_some_and(crate::turn::truthy) { 4 } else { -4 }
+        } else {
+            0
+        };
+        let ac = base + self.mod_sum(j, "ac") + dodge_bonus - denied + prone;
         let old_window = std::mem::replace(&mut self.window, Map::new());
         let flat_footed = unit.get("flat_footed") == Some(&json!(true));
         let dex_denial_zero = card.get("dex_denial_loss") == Some(&json!(0));
