@@ -123,6 +123,8 @@ def run():
         rows = inventory(report)
         print("## " + c["name"] + "\n")
         print(str(c["source"]) + "\n")
+        tumble = pit.r.sheet_tumble(c)
+        print("Sheet Tumble " + ("unresolved" if tumble is None else f"{tumble:+d}") + ".\n")
         print(
             f"{len(rows)} compiled rules. BAB {c['bab']}, HP {c['max_hp']}, AC {c['ac']}, Dodge {c['dodge']}, base defense {c['defense']}. Form and encounter modifiers can change these values.\n"
         )

@@ -8,6 +8,8 @@ Decision counts use seeds 5000–5024 with adaptive revision 2. Legal and reject
 
 Notion 2fbe821484b081a79c20db298627cd04 and mastery ruling 42ee821484b081bab0b3d0dddeb16aff
 
+Sheet Tumble +14.
+
 63 compiled rules. BAB 20, HP 232, AC 33, Dodge 10, base defense 13. Form and encounter modifiers can change these values.
 
 - Open — Untranslated spells, artifact triggers, summons, wider grapple options, social reactions and persistent costs
@@ -176,6 +178,8 @@ Notion 2fbe821484b081a79c20db298627cd04 and mastery ruling 42ee821484b081bab0b3d
 ## Rilvyr
 
 December pit dossier, proposed reconstruction
+
+Sheet Tumble +19.
 
 17 compiled rules. BAB 20, HP 228, AC 34, Dodge 12, base defense 16. Form and encounter modifiers can change these values.
 
