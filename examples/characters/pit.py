@@ -7,6 +7,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts"))
 import roster as r, abilities as a, sheets, transcribed, qualification, racial_traits
+import kernel_bridge
 from surface import arik_resets, bind_resets, build, rule, mod, profile
 
 MANEUVERS = {
@@ -790,7 +791,16 @@ def fight(
     stun_duration="next_target_end",
     death_throes=None,
     omit_death_throes=False,
+    kernel=False,
 ):
+    """A scripted pit fight: (final state, turn logs).
+
+    With ``kernel`` every turn runs on the Rust kernel turn
+    (``kernel_bridge.turn`` inside ``kernel_bridge.native``), rolling the
+    reference's seeded dice: the same fight, data for data, with no Python
+    fallback. The kernel keeps the compiled sheets between turns, and the
+    returned mappings keep the kernel's key order.
+    """
     s = r.start(reports, actors(reports, gap, death_throes, omit_death_throes), seed, True, zones=zones)
     if stun_duration not in ("current", "next_target_end"):
         raise ValueError("unknown stun duration")
@@ -809,7 +819,12 @@ def fight(
     logs = []
     while not s["winner"] and s["index"] < 120:
         t = r.Turn(s)
-        logs.append(t.run(choose(t, mode, logs)))
+        plan = choose(t, mode, logs)
+        if kernel:
+            s, log = kernel_bridge.turn(s, plan, shared_sheets=True, ordered=False)
+        else:
+            log = t.run(plan)
+        logs.append(log)
     return s, logs
 
 

@@ -1,5 +1,6 @@
 """Scoped scheduler selection for simulations and archived replays."""
 
+import itertools
 import json
 import subprocess
 from contextlib import contextmanager
@@ -21,6 +22,7 @@ def native(executable, scope="simulation"):
     with subprocess.Popen(
         [str(executable)], stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True, encoding="utf8"
     ) as proc:
+        _kept.pop(id(proc), None)
         token = _backend.set((proc, scope))
         transition_token = fused_round._transition_backend.set(_transition)
         critical_token = fused_round._critical_backend.set(_critical)
@@ -30,6 +32,7 @@ def native(executable, scope="simulation"):
             fused_round._transition_backend.reset(transition_token)
             fused_round._critical_backend.reset(critical_token)
             _backend.reset(token)
+            _kept.pop(id(proc), None)
             proc.stdin.close()
 
 
@@ -177,7 +180,7 @@ def _events_like(value, plan):
     return value
 
 
-def turn(state, plan=None, counts=None):
+def turn(state, plan=None, counts=None, *, shared_sheets=False, ordered=True):
     """One roster turn executed by the kernel, with ``roster.step``'s contract.
 
     The kernel owns turn order, eligibility, costs, reaction ordering, effect
@@ -187,6 +190,14 @@ def turn(state, plan=None, counts=None):
     ``event_trace.capture`` the kernel's checkpoints are recorded, so
     ``combat_log`` records a kernel turn as it records a Python one.
     ``counts`` (a Counter) receives the kernel transitions the turn used.
+
+    With ``shared_sheets`` the returned state holds the same ``sheets``
+    object as ``state`` instead of a copy, and the kernel keeps the sheets it
+    was last sent: while a caller steps the state it got back, the sheets
+    cross the pipe once. The caller must not change those sheets in place.
+    With ``ordered=False`` the returned state and log keep the kernel's key
+    order (sorted) instead of Python's: equal as data, cheaper for a caller
+    that feeds the state straight back in.
     """
     if _backend.get() is None:
         raise RuntimeError("the kernel turn needs kernel_bridge.native")
@@ -197,8 +208,25 @@ def turn(state, plan=None, counts=None):
     # The turn never writes the static keys (sheets, tape, bundles): encode
     # each state key once, send the request, and decode the static ones from
     # that text instead of asking the kernel to echo them back.
-    texts = {k: json.dumps(v) for k, v in state.items()} if isinstance(state, dict) else None
+    keep = None
+    if shared_sheets and isinstance(state, dict) and "sheets" in state:
+        # The kernel holds the sheets last sent with a token; ``snapshot`` is
+        # a private copy of them. The same object is trusted (the caller does
+        # not change shared sheets); another object must equal the copy.
+        kept = _kept.get(id(proc))
+        sheets = state["sheets"]
+        if kept is not None and (kept[0] is sheets or kept[2] == sheets):
+            _kept[id(proc)] = (sheets, kept[1], kept[2])
+            keep = ', "kept_sheets": ' + json.dumps(kept[1])
+        else:
+            token = str(next(_tokens))
+            _kept[id(proc)] = (sheets, token, None)
+            keep = ', "keep_sheets": ' + json.dumps(token)
+    texts = {k: json.dumps(v) for k, v in state.items()
+             if not (keep and "kept_sheets" in keep and k == "sheets")} if isinstance(state, dict) else None
     if texts is None or not all(isinstance(k, str) for k in texts):
+        if keep:
+            raise ValueError("shared_sheets needs a state mapping with string keys")
         request = dict(version=1, scope=scope,
                        turn=dict(state=state, plan=plan or {}, checkpoints=sink is not None))
         line, texts = json.dumps(request), None
@@ -208,7 +236,7 @@ def turn(state, plan=None, counts=None):
             ", ".join(f"{json.dumps(k)}: {v}" for k, v in texts.items()),
             '}, "plan": ', json.dumps(plan or {}),
             ', "checkpoints": ', "true" if sink is not None else "false",
-            ', "echo_static": false}}',
+            ', "echo_static": false', keep or "", '}}',
         ))
     print(line, file=proc.stdin, flush=True)
     reply = json.loads(proc.stdout.readline())
@@ -231,13 +259,32 @@ def turn(state, plan=None, counts=None):
             sink["checkpoints"].append(point)
     if "rejected" in reply:
         raise ValueError(reply["rejected"])
+    if keep and "keep_sheets" in keep:
+        sheets, token, _ = _kept[id(proc)]
+        _kept[id(proc)] = (sheets, token, json.loads(texts["sheets"]))
+    if not ordered:
+        after = reply["state"]
+        if texts is not None:
+            for k in _STATIC:
+                if k == "sheets" and keep:
+                    after[k] = state["sheets"]
+                elif k in texts:
+                    after[k] = json.loads(texts[k])
+        return after, reply["log"]
     after = _like(reply["state"], reference)
     if texts is not None:
-        static = {k: json.loads(texts[k]) for k in _STATIC if k in texts}
+        static = {k: json.loads(texts[k]) for k in _STATIC if k in texts and not (keep and k == "sheets")}
+        if keep:
+            static["sheets"] = state["sheets"]
         after = {k: static[k] if k in static else after[k]
                  for k in [*reference, *after] if k in static or k in after}
     return after, _events_like(reply["log"], plan)
 
+
+# The sheets each kernel process keeps (kernel_bridge.turn shared_sheets):
+# id(process) -> (sheets object, token, private copy of what was sent).
+_kept = {}
+_tokens = itertools.count()
 
 # State keys the kernel turn reads but never writes (turn.rs STATIC_KEYS).
 _STATIC = ("sheets", "tape", "bundles")

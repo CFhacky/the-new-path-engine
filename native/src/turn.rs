@@ -40,6 +40,7 @@
 //! Checkpoints follow `scripts/event_trace.py`, so the Python combat log can
 //! record and render a kernel turn exactly as it records a Python one.
 
+use std::rc::Rc;
 use serde_json::{json, Map, Value};
 
 use crate::{critical, transitions};
@@ -485,7 +486,7 @@ pub fn resolve(mut v: Value) -> Result<Value, String> {
         .get_mut("turn")
         .and_then(Value::as_object_mut)
         .ok_or("turn request needs a state and a plan")?;
-    if turn.keys().any(|k| !matches!(k.as_str(), "state" | "plan" | "checkpoints" | "echo_static")) {
+    if turn.keys().any(|k| !matches!(k.as_str(), "state" | "plan" | "checkpoints" | "echo_static" | "keep_sheets" | "kept_sheets")) {
         return Err("unknown turn request field".into());
     }
     // Checkpoints are recorded unless the caller declines them (nothing is
@@ -502,15 +503,45 @@ pub fn resolve(mut v: Value) -> Result<Value, String> {
         Some(Value::Bool(b)) => b,
         Some(_) => return Err("echo_static must be true or false".into()),
     };
-    let state = turn.remove("state").ok_or("turn request needs a state")?;
+    let mut state = turn.remove("state").ok_or("turn request needs a state")?;
+    // A caller stepping one encounter many times can send its compiled
+    // sheets once ("keep_sheets": token) and name them afterwards
+    // ("kept_sheets": token) with the state's "sheets" left out.
+    let token = |v: Option<Value>, name: &str| match v {
+        None => Ok(None),
+        Some(Value::String(t)) => Ok(Some(t)),
+        Some(_) => Err(format!("{name} must be a string")),
+    };
+    let keep = token(turn.remove("keep_sheets"), "keep_sheets")?;
+    let kept = token(turn.remove("kept_sheets"), "kept_sheets")?;
+    let object = state.as_object_mut().ok_or("the state must be a mapping")?;
+    let sheets = if let Some(kept) = kept {
+        if keep.is_some() || object.contains_key("sheets") {
+            return Err("kept_sheets replaces the state's sheets".into());
+        }
+        KEPT.with(|k| match &*k.borrow() {
+            Some((t, sheets)) if *t == kept => Some(Rc::clone(sheets)),
+            _ => None,
+        })
+        .ok_or("kept sheets not found")?
+    } else {
+        let sheets = Rc::new(object.remove("sheets").unwrap_or(Value::Null));
+        if let Some(keep) = keep {
+            KEPT.with(|k| *k.borrow_mut() = Some((keep, Rc::clone(&sheets))));
+        }
+        sheets
+    };
     let plan = match turn.remove("plan") {
         None | Some(Value::Null) => Map::new(),
         Some(Value::Object(m)) => m,
         Some(_) => return Err("a declaration must be a mapping".into()),
     };
-    let mut reply = run(state, plan, capture);
-    if !echo {
-        if let Some(state) = reply.get_mut("state").and_then(Value::as_object_mut) {
+    let mut reply = run(state, Rc::clone(&sheets), plan, capture);
+    if let Some(state) = reply.get_mut("state").and_then(Value::as_object_mut) {
+        if echo {
+            // The turn is over, so only the cache can still share the sheets.
+            state.insert("sheets".into(), Rc::try_unwrap(sheets).unwrap_or_else(|rc| (*rc).clone()));
+        } else {
             for key in STATIC_KEYS {
                 state.remove(*key);
             }
@@ -519,11 +550,21 @@ pub fn resolve(mut v: Value) -> Result<Value, String> {
     Ok(reply)
 }
 
+thread_local! {
+    /// The sheets last sent with "keep_sheets", by their token.
+    static KEPT: std::cell::RefCell<Option<(String, Rc<Value>)>> = const { std::cell::RefCell::new(None) };
+}
+
+thread_local! {
+    /// The last sheets that passed Turn::check_sheet.
+    static CHECKED: std::cell::RefCell<std::rc::Weak<Value>> = const { std::cell::RefCell::new(std::rc::Weak::new()) };
+}
+
 /// State keys a turn reads but never writes.
 pub const STATIC_KEYS: &[&str] = &["sheets", "tape", "bundles"];
 
-pub fn run(state: Value, plan: Map<String, Value>, capture: bool) -> Value {
-    let mut t = match Turn::new(state) {
+pub fn run(state: Value, sheets: Rc<Value>, plan: Map<String, Value>, capture: bool) -> Value {
+    let mut t = match Turn::new(state, sheets) {
         Ok(t) => t,
         Err(Stop::Unsupported(why)) => return json!({ "unsupported": why }),
         Err(Stop::Rejected(why)) => return json!({"rejected": why, "checkpoints": []}),
@@ -565,8 +606,31 @@ struct Tumbling {
     penalty: i64,
 }
 
+/// A unit's current form record, read from the shared sheets ({} when the
+/// unit has no form or the card lacks it).
+#[derive(Clone)]
+struct FormRef {
+    sheets: Rc<Value>,
+    k: usize,
+    name: Option<String>,
+}
+
+static EMPTY_FORM: std::sync::LazyLock<Value> = std::sync::LazyLock::new(|| json!({}));
+
+impl std::ops::Deref for FormRef {
+    type Target = Value;
+    fn deref(&self) -> &Value {
+        self.name
+            .as_deref()
+            .and_then(|f| self.sheets[self.k]["card"].get("forms").and_then(|forms| forms.get(f)))
+            .unwrap_or(&EMPTY_FORM)
+    }
+}
+
 struct Turn {
     s: Value,
+    /// The compiled sheets: read-only, shared with the kept-sheets cache.
+    sheets: Rc<Value>,
     n: usize,
     /// The reference's tape-less dice; None when a retained tape is replayed.
     rng: Option<crate::pyrandom::Random>,
@@ -622,7 +686,8 @@ struct Turn {
 }
 
 impl Turn {
-    fn new(mut s: Value) -> R<Turn> {
+    fn new(mut s: Value, sheets: Rc<Value>) -> R<Turn> {
+        let sh: &Value = &sheets;
         let state = match s.as_object() {
             Some(m) => m,
             None => return unsupported("state must be a mapping"),
@@ -664,7 +729,7 @@ impl Turn {
         }
         let units = state.get("units").and_then(Value::as_array).map_or(0, Vec::len);
         let actors = state.get("actors").and_then(Value::as_array).map_or(0, Vec::len);
-        let sheets = state.get("sheets").and_then(Value::as_array).map_or(0, Vec::len);
+        let sheet_count = sh.as_array().map_or(0, Vec::len);
         let order: Vec<usize> = state
             .get("order")
             .and_then(Value::as_array)
@@ -673,7 +738,7 @@ impl Turn {
         let n = units;
         let mut sorted = order.clone();
         sorted.sort_unstable();
-        if !(2..=4).contains(&n) || actors != n || sheets != n || sorted != (0..n).collect::<Vec<_>>() {
+        if !(2..=4).contains(&n) || actors != n || sheet_count != n || sorted != (0..n).collect::<Vec<_>>() {
             return unsupported("roster size other than two to four creatures");
         }
         let index = match state.get("index").and_then(Value::as_u64) {
@@ -875,7 +940,7 @@ impl Turn {
                         return unsupported("invalid pool owner");
                     }
                     let (li, lj) = (&state["units"][i]["left"], &state["units"][j]["left"]);
-                    let (pi, pj) = (&state["sheets"][i]["card"]["pools"], &state["sheets"][j]["card"]["pools"]);
+                    let (pi, pj) = (&sh[i]["card"]["pools"], &sh[j]["card"]["pools"]);
                     if li.get(k).is_none() || lj.get(k).is_none() || pi.get(k).is_none() || pi.get(k) != pj.get(k) {
                         return unsupported("pool definitions differ");
                     }
@@ -935,13 +1000,19 @@ impl Turn {
         if !state.get("activity").map_or(true, |a| a.as_object().is_some_and(|a| a.values().all(Value::is_object))) {
             return unsupported("activity record");
         }
-        for sheet in state["sheets"].as_array().into_iter().flatten() {
-            Self::check_sheet(sheet)?;
+        // The sheets alone decide check_sheet, so kept sheets that passed
+        // once are not checked again.
+        let checked = CHECKED.with(|c| c.borrow().upgrade().is_some_and(|rc| Rc::ptr_eq(&rc, &sheets)));
+        if !checked {
+            for sheet in sh.as_array().into_iter().flatten() {
+                Self::check_sheet(sheet)?;
+            }
+            CHECKED.with(|c| *c.borrow_mut() = Rc::downgrade(&sheets));
         }
         // Each dropped item belongs to an actor and names one of its forms.
         for (id, forms) in state.get("dropped").and_then(Value::as_object).into_iter().flatten() {
             let k = state["actors"].as_array().and_then(|l| l.iter().position(|x| x["id"] == json!(id)));
-            let card = k.and_then(|k| state["sheets"].get(k)).map(|s| &s["card"]["forms"]);
+            let card = k.and_then(|k| sh.get(k)).map(|s| &s["card"]["forms"]);
             let known = |f: &String| card.is_some_and(|c| c.get(f.as_str()).is_some());
             if !forms.as_object().is_some_and(|m| m.keys().all(known)) {
                 return unsupported("dropped items");
@@ -949,18 +1020,18 @@ impl Turn {
         }
         for (k, unit) in state["units"].as_array().into_iter().flatten().enumerate() {
             Self::check_unit(unit)?;
-            let pools = state["sheets"][k]["card"]["pools"].as_object();
+            let pools = sh[k]["card"]["pools"].as_object();
             let left = unit["left"].as_object();
             if pools.map(|p| p.keys().collect::<Vec<_>>()) != left.map(|l| l.keys().collect::<Vec<_>>()) {
                 return unsupported("pool balances other than the card's pools");
             }
             // Every form: a transition can reach any of them mid-turn
             // (abilities.Turn.form: a missing name reads as {}).
-            let names: Vec<String> = state["sheets"][k]["card"]["forms"]
+            let names: Vec<String> = sh[k]["card"]["forms"]
                 .as_object()
                 .map(|f| f.keys().cloned().collect())
                 .unwrap_or_default();
-            for form in state["sheets"][k]["card"]["forms"].as_object().into_iter().flat_map(|f| f.values()) {
+            for form in sh[k]["card"]["forms"].as_object().into_iter().flat_map(|f| f.values()) {
                 let form = form.as_object().expect("checked form record");
                 if let Some(key) = form.keys().find(|key| !FORM_KEYS.contains(&key.as_str())) {
                     return unsupported(format!("form key {key}"));
@@ -988,9 +1059,9 @@ impl Turn {
                     return unsupported("form numbers");
                 }
             }
-            Self::check_threat(&state["actors"][k], &state["sheets"][k]["rules"])?;
+            Self::check_threat(&state["actors"][k], &sh[k]["rules"])?;
             // roster.start: requires_ground names scene abilities.
-            let rules = &state["sheets"][k]["rules"];
+            let rules = &sh[k]["rules"];
             if state["actors"][k].get("requires_ground").and_then(Value::as_object).is_some_and(|g| g.keys().any(|r| rules.get(r).is_none())) {
                 return unsupported("requires_ground names an unknown rule");
             }
@@ -1067,11 +1138,12 @@ impl Turn {
                 }
             }
         }
-        let sensing = s["sheets"].as_array().into_iter().flatten().any(|sh| {
+        let sensing = sh.as_array().into_iter().flatten().any(|sh| {
             sh["card"].get("senses").and_then(Value::as_object).is_some_and(|x| !x.is_empty())
         });
         Ok(Turn {
             s,
+            sheets,
             n,
             rng,
             pair: None,
@@ -1543,17 +1615,17 @@ impl Turn {
         self.s["actors"][k]["team"].as_str().unwrap_or("")
     }
     fn rule(&self, k: usize, name: &str) -> &Value {
-        &self.s["sheets"][k]["rules"][name]
+        &self.sheets[k]["rules"][name]
     }
     fn policy(&self, k: usize) -> Vec<String> {
-        self.s["sheets"][k]["card"]["policy"]
+        self.sheets[k]["card"]["policy"]
             .as_array()
             .map(|p| p.iter().filter_map(|x| x.as_str().map(String::from)).collect())
             .unwrap_or_default()
     }
     /// Every rule name on the sheet (order-free uses only: the map is sorted).
     fn policy_all(&self, k: usize) -> Vec<String> {
-        self.s["sheets"][k]["rules"].as_object().map(|r| r.keys().cloned().collect()).unwrap_or_default()
+        self.sheets[k]["rules"].as_object().map(|r| r.keys().cloned().collect()).unwrap_or_default()
     }
     fn pos(&self, k: usize) -> P {
         coords(&self.s["actors"][k]["position"]).unwrap_or([0.0; 3])
@@ -1641,7 +1713,7 @@ impl Turn {
     fn pools(&self, k: usize, regen: bool) -> (Vec<String>, Vec<Value>) {
         let mut names = Vec::new();
         let mut rows = Vec::new();
-        for (name, pool) in self.s["sheets"][k]["card"]["pools"].as_object().into_iter().flatten() {
+        for (name, pool) in self.sheets[k]["card"]["pools"].as_object().into_iter().flatten() {
             // roster.owns_pool: a shared pool is kept by its owner's upkeep.
             if self.pool_owner[k].contains_key(name) {
                 continue;
@@ -1691,12 +1763,12 @@ impl Turn {
             .sum()
     }
     /// abilities.Turn.form: the active form's record, or {}.
-    fn form(&self, k: usize) -> Value {
-        self.s["units"][k]["form"]
-            .as_str()
-            .and_then(|f| self.s["sheets"][k]["card"].get("forms").and_then(|forms| forms.get(f)))
-            .cloned()
-            .unwrap_or(json!({}))
+    fn form(&self, k: usize) -> FormRef {
+        FormRef {
+            sheets: Rc::clone(&self.sheets),
+            k,
+            name: self.s["units"][k]["form"].as_str().map(String::from),
+        }
     }
     /// Defender.nonlethal_condition: None without nonlethal damage, else the
     /// kernel's staggered / unconscious verdict.
@@ -2061,7 +2133,7 @@ impl Turn {
                 let up = self.op(
                     "round_upkeep",
                     json!({
-                        "reactions": self.s["sheets"][j]["card"].get("reactions").cloned().unwrap_or(json!(1)),
+                        "reactions": self.sheets[j]["card"].get("reactions").cloned().unwrap_or(json!(1)),
                         "opportunity_max": self.s["units"][j]["opportunity_max"],
                         "hp": self.ni(j, "hp"),
                         "max_hp": self.ni(j, "max_hp"),
@@ -2130,19 +2202,19 @@ impl Turn {
             self.event(json!({"actor": i, "turn_suppression": causes}));
         }
         // Combat Expertise and Power Attack declarations.
-        let bab = self.s["sheets"][i]["card"]["bab"].as_i64().unwrap_or(0);
+        let bab = self.sheets[i]["card"]["bab"].as_i64().unwrap_or(0);
         let expertise = integer(plan.get("expertise").unwrap_or(&json!(0)), 0, 5_i64.min(bab.max(0)))?;
         self.pending_expertise = None;
         if expertise != 0 {
             let label = plan.get("main").cloned().unwrap_or(Value::Null);
             let melee = label.as_str().is_some_and(|l| {
-                self.s["sheets"][i]["rules"].get(l).is_some_and(|r| r.get("melee_attack_action") == Some(&json!(true)))
+                self.sheets[i]["rules"].get(l).is_some_and(|r| r.get("melee_attack_action") == Some(&json!(true)))
             });
             if skipped || !melee {
                 return reject("Combat Expertise requires a named melee attack action");
             }
             // abilities.Turn.feat_receipt: the passing row's hash, empty or not.
-            let row = self.s["sheets"][i].get("feat_checks").and_then(Value::as_array).and_then(|rows| {
+            let row = self.sheets[i].get("feat_checks").and_then(Value::as_array).and_then(|rows| {
                 rows.iter().find(|r| {
                     r["name"].as_str().is_some_and(|n| n.to_lowercase() == "combat expertise") && r["status"] == json!("pass")
                 })
@@ -2156,7 +2228,7 @@ impl Turn {
             self.pending_expertise = Some((label.as_str().unwrap_or("").to_string(), expertise, source));
         }
         // Per-swing Power Attack: one amount per melee slot, capped by the sheet.
-        let cap = self.s["sheets"][i]["card"].get("per_swing_power_cap").and_then(Value::as_i64);
+        let cap = self.sheets[i]["card"].get("per_swing_power_cap").and_then(Value::as_i64);
         let maximum = cap.map_or(bab.max(0), |c| c.min(bab.max(0)));
         let amount = plan.get("power_attack").cloned().unwrap_or(json!(0));
         let declared = if let Some(list) = amount.as_array() {
@@ -2176,7 +2248,7 @@ impl Turn {
             if skipped {
                 return reject("cannot declare Power Attack on a lost turn");
             }
-            let qualified = self.s["sheets"][i]
+            let qualified = self.sheets[i]
                 .get("feat_checks")
                 .and_then(Value::as_array)
                 .is_some_and(|rows| {
@@ -2188,7 +2260,7 @@ impl Turn {
             if !qualified {
                 return reject("requires qualified Power Attack");
             }
-            let row = self.s["sheets"][i]["feat_checks"]
+            let row = self.sheets[i]["feat_checks"]
                 .as_array()
                 .and_then(|rows| {
                     rows.iter().find(|r| {
@@ -2376,7 +2448,7 @@ impl Turn {
         if pending.len() > 1 {
             return unsupported("more than one pending summons");
         }
-        let rules: Vec<String> = self.s["sheets"][i]["rules"]
+        let rules: Vec<String> = self.sheets[i]["rules"]
             .as_object()
             .map(|r| {
                 r.iter()
@@ -2568,7 +2640,7 @@ impl Turn {
             _ => return reject("invalid trigger"),
         }
         let action = &r["action"];
-        let policy = self.s["sheets"][i]["card"]["policy"].as_array().is_some_and(|p| p.contains(action));
+        let policy = self.sheets[i]["card"]["policy"].as_array().is_some_and(|p| p.contains(action));
         if !(self.standard(i).contains(action) && policy) {
             return reject("Ready needs standard action");
         }
@@ -2800,7 +2872,7 @@ impl Turn {
                 return reject("retrieval spends move");
             }
             let name = name.as_str().unwrap_or("").to_string();
-            let limb = self.s["sheets"][i]["card"]["forms"][name.as_str()].get("limb").cloned();
+            let limb = self.sheets[i]["card"]["forms"][name.as_str()].get("limb").cloned();
             if limb.is_some_and(|l| self.crippled(i, &l)) {
                 return reject("impaired");
             }
@@ -2896,7 +2968,8 @@ impl Turn {
     fn transition(&mut self, plan: &Map<String, Value>, mut spent_main: bool) -> R<bool> {
         let i = self.i;
         let form = self.form(i).clone();
-        let forms = self.s["sheets"][i]["card"]["forms"].clone();
+        let sheets = Rc::clone(&self.sheets);
+        let forms = &sheets[i]["card"]["forms"];
         let crippled = self.nat(i, "crippled").clone();
         let lame = |name: &Value| {
             forms[name.as_str().unwrap_or("")].get("limb").is_some_and(|l| crippled.as_array().is_some_and(|c| c.contains(l)))
@@ -3073,7 +3146,8 @@ impl Turn {
             if left == 0 || self.disabled(attacker) {
                 continue;
             }
-            let spec = self.rule(attacker, &rule).clone();
+            let spec_sheets = Rc::clone(&self.sheets);
+            let spec = &spec_sheets[attacker]["rules"][rule.as_str()];
             if spec.get("forms").and_then(Value::as_array).is_some_and(|f| !f.contains(&self.s["units"][attacker]["form"])) {
                 continue;
             }
@@ -3352,11 +3426,12 @@ impl Turn {
         if self.s["actors"][k].get("requires_ground").and_then(|g| g.get(name)).is_some_and(truthy) {
             return no("terrain");
         }
-        let rule = self.rule(k, name).clone();
+        let rule_sheets = Rc::clone(&self.sheets);
+        let rule = &rule_sheets[k]["rules"][name];
         // roster.eligible: an action on oneself must be harmless, unfielded,
         // in an ordinary window, and declared with no opponent in sight.
         if k == j {
-            let effects = rule["effects"].as_array().cloned().unwrap_or_default();
+            let effects: &[Value] = rule["effects"].as_array().map_or(&[], Vec::as_slice);
             let hostile = effects.iter().any(|e| e["target"] == "other" || matches!(e["op"].as_str(), Some("profile" | "guard")));
             let fielded = self.s["actors"][k].get("fields").and_then(|f| f.get(name)).and_then(|f| f.get("target")).is_some_and(truthy);
             let ordinary = matches!(rule["time"].as_str(), Some("swift" | "main" | "start" | "end"));
@@ -3386,8 +3461,8 @@ impl Turn {
         if limit.is_some_and(|l| distance > l) {
             return no("ability range");
         }
-        let effects = rule["effects"].as_array().cloned().unwrap_or_default();
-        for e in &effects {
+        let effects: &[Value] = rule["effects"].as_array().map_or(&[], Vec::as_slice);
+        for e in effects {
             let max_range = e.get("max_range").and_then(Value::as_f64);
             match e["op"].as_str() {
                 Some("energy") if max_range.is_some_and(|m| distance > m) => {
@@ -3403,10 +3478,9 @@ impl Turn {
         // abilities.Turn.eligible, in the reference order.
         let flag = |key: &str| rule.get(key).is_some_and(|v| !matches!(v, Value::Null | Value::Bool(false)));
         let wflag = |t: &Turn, key: &str| t.window.get(key).is_some_and(|v| !matches!(v, Value::Null | Value::Bool(false)));
-        let unit = self.s["units"][k].clone();
         let crippled = self.nat(k, "crippled").clone();
         let lame = |limb: &str| crippled.as_array().is_some_and(|c| c.contains(&json!(limb)));
-        if let Some(blocker) = self.power_blocker(k, &effects) {
+        if let Some(blocker) = self.power_blocker(k, effects) {
             return Ok(Some(blocker));
         }
         if window == "targeted" && !wflag(self, "reflect_tag") {
@@ -3414,10 +3488,10 @@ impl Turn {
         }
         if flag("deflect") {
             let free_hand = self.form(k).get("free_hand").cloned()
-                .or_else(|| self.s["sheets"][k]["card"].get("free_hand").cloned())
+                .or_else(|| self.sheets[k]["card"].get("free_hand").cloned())
                 .is_some_and(|v| v == json!(true));
             if !(wflag(self, "deflectable") && wflag(self, "ranged") && free_hand
-                && unit.get("holding").is_none() && unit.get("held_by").is_none() && !lame("Arm/Weapon Hand"))
+                && self.s["units"][k].get("holding").is_none() && self.s["units"][k].get("held_by").is_none() && !lame("Arm/Weapon Hand"))
             {
                 return no("requires ordinary projectile, awareness and free hand");
             }
@@ -3428,13 +3502,13 @@ impl Turn {
         if flag("stance_change") && self.lock {
             return no("recovery lock");
         }
-        if flag("holding") && unit.get("holding").map(|h| h["target"].clone()) != Some(json!(j)) {
+        if flag("holding") && self.s["units"][k].get("holding").map(|h| h["target"].clone()) != Some(json!(j)) {
             return no("holding target");
         }
-        if flag("held") && unit.get("held_by").is_none() {
+        if flag("held") && self.s["units"][k].get("held_by").is_none() {
             return no("not held");
         }
-        if flag("requires_free") && (unit.get("held_by").is_some() || unit.get("holding").is_some()) {
+        if flag("requires_free") && (self.s["units"][k].get("held_by").is_some() || self.s["units"][k].get("holding").is_some()) {
             return no("grapple restriction");
         }
         if flag("stride") && !self.paying_stride {
@@ -3450,7 +3524,7 @@ impl Turn {
             if wflag(self, "loses_dodge") {
                 return no("Dexterity to AC denied");
             }
-            let disarmed = unit["statuses"].as_array().is_some_and(|s| s.contains(&json!("disarmed")));
+            let disarmed = self.s["units"][k]["statuses"].as_array().is_some_and(|s| s.contains(&json!("disarmed")));
             if disarmed || lame("Arm/Weapon Hand") {
                 return no("melee weapon unavailable");
             }
@@ -3465,10 +3539,10 @@ impl Turn {
         if rule.get("save_only").is_some() && self.window.get("save_type") != rule.get("save_only") {
             return no("wrong save type");
         }
-        let mods = unit["mods"].as_array().cloned().unwrap_or_default();
-        let active = |g: &Value| mods.iter().any(|m| &m["group"] == g);
+        // The unit is read in place (copying it costs more than the check).
+        let active = |t: &Turn, g: &Value| t.s["units"][k]["mods"].as_array().is_some_and(|ms| ms.iter().any(|m| &m["group"] == g));
         if effects.iter().any(|e| {
-            e["op"] == json!("purge") && !e["groups"].as_array().is_some_and(|gs| gs.iter().any(|g| active(g)))
+            e["op"] == json!("purge") && !e["groups"].as_array().is_some_and(|gs| gs.iter().any(|g| active(self, g)))
         }) {
             return no("no qualifying condition");
         }
@@ -3492,28 +3566,28 @@ impl Turn {
             return no("range");
         }
         if let Some(forms) = rule.get("forms").and_then(Value::as_array) {
-            if !forms.contains(&unit["form"]) {
+            if !forms.contains(&self.s["units"][k]["form"]) {
                 return no("wrong form");
             }
         }
-        if rule.get("unless_effect").is_some_and(|g| !g.is_null() && active(g)) {
+        if rule.get("unless_effect").is_some_and(|g| !g.is_null() && active(self, g)) {
             return no("effect already active");
         }
         let reaction = matches!(window.as_str(), "before" | "hurt" | "miss" | "save" | "pre_save" | "targeted");
         if reaction && self.mod_sum(k, "silence_reactions") != 0 && !flag("free") {
             return no("reactions silenced");
         }
-        let statuses = unit["statuses"].as_array().cloned().unwrap_or_default();
-        if rule.get("needs_status").is_some_and(|x| !statuses.contains(x))
-            || rule.get("blocked_status").is_some_and(|x| statuses.contains(x))
+        let has_status = |t: &Turn, x: &Value| t.s["units"][k]["statuses"].as_array().is_some_and(|l| l.contains(x));
+        if rule.get("needs_status").is_some_and(|x| !has_status(self, x))
+            || rule.get("blocked_status").is_some_and(|x| has_status(self, x))
         {
             return no("status");
         }
         if let Some(o) = rule.get("opening") {
             let status = o["status"].clone();
             let after = o["after_rounds"].as_i64().unwrap_or(0);
-            let observed = unit.get("observed").and_then(Value::as_array).is_some_and(|l| l.contains(&json!(name)));
-            let contested = self.s["sheets"][j]["card"].get("contests").and_then(|c| c.get(status.as_str().unwrap_or(""))).is_some();
+            let observed = self.s["units"][k].get("observed").and_then(Value::as_array).is_some_and(|l| l.contains(&json!(name)));
+            let contested = self.sheets[j]["card"].get("contests").and_then(|c| c.get(status.as_str().unwrap_or(""))).is_some();
             let protected = self.form(j).get("protected").and_then(Value::as_array).is_some_and(|p| p.contains(&status));
             let has = self.s["units"][j]["statuses"].as_array().is_some_and(|l| l.contains(&status));
             if self.round - 1 < after || observed || !contested || protected || has || self.disabled(j) {
@@ -3526,10 +3600,10 @@ impl Turn {
         // abilities.availability_blocker: spent, cooling down, short of a
         // pool, or (lock_prepared) short of the card's reactions.
         let costs = self.costs(k, name);
-        let spent = unit["spent"].as_array().is_some_and(|s| s.contains(&json!(name)));
-        let cooldown = unit["cool"].get(name).and_then(Value::as_i64).unwrap_or(0);
+        let spent = self.s["units"][k]["spent"].as_array().is_some_and(|s| s.contains(&json!(name)));
+        let cooldown = self.s["units"][k]["cool"].get(name).and_then(Value::as_i64).unwrap_or(0);
         let required = if flag("lock_prepared") {
-            self.s["sheets"][k]["card"].get("reactions").cloned().unwrap_or(json!(1))
+            self.sheets[k]["card"].get("reactions").cloned().unwrap_or(json!(1))
         } else {
             Value::Null
         };
@@ -3537,8 +3611,8 @@ impl Turn {
             let pools: Vec<Value> = costs.iter().map(|(p, n)| json!([self.left(k, p), n])).collect();
             let blocker = self.op(
                 "ability_availability",
-                json!({"spent": spent, "cooldown_until": cooldown, "turns": unit["turns"],
-                       "pools": pools, "reactions": unit["reactions"], "required_reactions": required}),
+                json!({"spent": spent, "cooldown_until": cooldown, "turns": self.s["units"][k]["turns"],
+                       "pools": pools, "reactions": self.s["units"][k]["reactions"], "required_reactions": required}),
             )?;
             if let Some(b) = blocker.as_str() {
                 return no(b);
@@ -3546,7 +3620,7 @@ impl Turn {
         }
         if let Some(effect) = rule.get("requires_effect").filter(|g| !g.is_null()) {
             let dreaming = effect == &json!("dream") && self.dream(k)["active"] == json!(true);
-            if !dreaming && !active(effect) {
+            if !dreaming && !active(self, effect) {
                 return no("required effect absent");
             }
         }
@@ -3554,7 +3628,7 @@ impl Turn {
             return no("recovery lock");
         }
         let haste = |g: &Value| g.as_str().is_some_and(|g| g.starts_with("haste."));
-        if effects.iter().any(|e| e.get("group").is_some_and(haste)) && mods.iter().any(|m| haste(&m["group"])) {
+        if effects.iter().any(|e| e.get("group").is_some_and(haste)) && self.s["units"][k]["mods"].as_array().is_some_and(|ms| ms.iter().any(|m| haste(&m["group"]))) {
             return no("haste active");
         }
         if window == "before" && wflag(self, "ranged") && has_op("guard") {
@@ -3582,8 +3656,8 @@ impl Turn {
                 "free": flag("free"),
                 "own_turn": k == self.i,
                 "swift": self.swift,
-                "swift_debt": unit["swift_debt"],
-                "reactions": unit["reactions"],
+                "swift_debt": self.s["units"][k]["swift_debt"],
+                "reactions": self.s["units"][k]["reactions"],
             }),
         )?;
         if blocker == json!("swift unavailable") {
@@ -3592,7 +3666,8 @@ impl Turn {
         if window == "swift" && flag("lock_prepared") {
             let mut follow = false;
             for n in self.policy_all(k) {
-                let r = self.rule(k, &n).clone();
+                let r_sheets = Rc::clone(&self.sheets);
+                let r = &r_sheets[k]["rules"][n.as_str()];
                 if r["time"] == json!("main") && r.get("prepared") != Some(&json!(true)) && self.eligible(k, &n, manual)?.is_none() {
                     follow = true;
                     break;
@@ -3614,9 +3689,9 @@ impl Turn {
         }
         match rule.get("when").and_then(Value::as_str) {
             Some("critical_hp") if self.ni(k, "hp") * 4 > self.ni(k, "max_hp") => no("above critical health"),
-            Some("first_turn") if unit["turns"] != json!(1) => no("opening turn passed"),
+            Some("first_turn") if self.s["units"][k]["turns"] != json!(1) => no("opening turn passed"),
             Some("injured") if self.ni(k, "hp") >= self.ni(k, "max_hp") => no("uninjured"),
-            Some("spent") if unit["spent"].as_array().is_some_and(Vec::is_empty) => no("nothing spent"),
+            Some("spent") if self.s["units"][k]["spent"].as_array().is_some_and(Vec::is_empty) => no("nothing spent"),
             Some("would_hit") if !wflag(self, "would_hit") => no("no incoming hit"),
             _ => Ok(None),
         }
@@ -3628,7 +3703,16 @@ impl Turn {
     fn select(&mut self, i: usize, window: &str, legal: &[String]) -> R<(Vec<String>, Map<String, Value>)> {
         let hp = self.ni(i, "hp");
         let maximum = self.ni(i, "max_hp");
-        let u = self.s["units"][i].clone();
+        let u: Value = {
+            let unit = &self.s["units"][i];
+            let mut m = Map::new();
+            for key in ["assessed", "pressure", "saw_idle"] {
+                if let Some(v) = unit.get(key) {
+                    m.insert(key.into(), v.clone());
+                }
+            }
+            Value::Object(m)
+        };
         let cautious = self.cautious;
         if u.get("assessed").is_some() {
             return unsupported("assessed resistances");
@@ -3639,7 +3723,8 @@ impl Turn {
         let mut reasons = Map::new();
         let mut scores = Vec::new();
         for name in legal {
-            let rule = self.rule(i, name).clone();
+            let rule_sheets = Rc::clone(&self.sheets);
+            let rule = &rule_sheets[i]["rules"][name];
             let effects = rule["effects"].as_array().cloned().unwrap_or_default();
             let has = |op: &str| effects.iter().any(|e| e["op"] == json!(op));
             let flag = |k: &str| rule.get(k).is_some_and(|v| !matches!(v, Value::Null | Value::Bool(false)));
@@ -3656,7 +3741,8 @@ impl Turn {
             } else if window == "swift" && flag("lock_prepared") {
                 let mut ready = false;
                 for n in self.policy_all(i) {
-                    let r = self.rule(i, &n).clone();
+                    let r_sheets = Rc::clone(&self.sheets);
+                    let r = &r_sheets[i]["rules"][n.as_str()];
                     if r.get("prepared") == Some(&json!(true))
                         && r["time"] == json!("main")
                         && self.eligible(i, &n, false)?.is_none()
@@ -3798,7 +3884,8 @@ impl Turn {
         if !self.before_action(k, window, &name)? {
             return Ok(false);
         }
-        let rule = self.rule(k, &name).clone();
+        let rule_sheets = Rc::clone(&self.sheets);
+        let rule = &rule_sheets[k]["rules"][name.as_str()];
         if let Some((label, amount, source)) = self.pending_expertise.clone() {
             if k == self.i && window == "main" && name == label {
                 self.s["units"][k]["expertise"] = json!(amount);
@@ -3811,7 +3898,7 @@ impl Turn {
         if let Some(o) = rule.get("opening") {
             let j = self.other(k).expect("eligible opening has a target");
             let status = o["status"].as_str().unwrap_or("").to_string();
-            let target = self.s["sheets"][j]["card"]["contests"][status.as_str()].clone();
+            let target = self.sheets[j]["card"]["contests"][status.as_str()].clone();
             let at = |key: &str| o[key].as_i64().unwrap_or(0);
             let unit = self.s["units"][k].as_object_mut().expect("validated unit");
             let observed = unit.entry("observed").or_insert_with(|| json!([]));
@@ -4038,7 +4125,7 @@ impl Turn {
         }
         let condition = e.get("condition").filter(|v| truthy(v));
         let tag = condition.or(e.get("kind")).cloned().unwrap_or(Value::Null);
-        let immune = self.s["sheets"][j]["card"].get("effect_immunities").and_then(Value::as_array)
+        let immune = self.sheets[j]["card"].get("effect_immunities").and_then(Value::as_array)
             .is_some_and(|l| l.contains(&tag));
         if immune {
             self.event(json!({"actor": j, "immune": tag}));
@@ -4073,14 +4160,14 @@ impl Turn {
                 }
                 let strength = self.ability_mod(j, "str");
                 let defense = if op == "trip" {
-                    let immune = self.s["sheets"][j]["card"].get("effect_immunities").and_then(Value::as_array)
+                    let immune = self.sheets[j]["card"].get("effect_immunities").and_then(Value::as_array)
                         .is_some_and(|l| l.contains(&json!("trip")));
                     if immune {
                         return Ok(());
                     }
                     strength.max(self.ability_mod(j, "dex"))
                 } else {
-                    let card = &self.s["sheets"][j]["card"];
+                    let card = &self.sheets[j]["card"];
                     let defense = match card.get("grapple") {
                         Some(g) => g.as_i64().ok_or_else(|| Stop::Unsupported("grapple bonus".into()))?,
                         None => card["bab"].as_i64().unwrap_or(0) + strength,
@@ -4132,7 +4219,7 @@ impl Turn {
             if self.mod_sum(i, "sovereignty") != 0 {
                 x = x.max(self.die(20)?);
             }
-            let sr = self.s["sheets"][j]["card"].get("sr").cloned().unwrap_or(json!(0));
+            let sr = self.sheets[j]["card"].get("sr").cloned().unwrap_or(json!(0));
             let Some(target) = sr.as_i64() else {
                 return unsupported("spell resistance");
             };
@@ -4223,7 +4310,7 @@ impl Turn {
                 let mut resistance = if truthy(e.get("bypass").unwrap_or(&Value::Null)) {
                     json!(0)
                 } else {
-                    self.s["sheets"][j]["card"].get("resistance").and_then(|r| r.get(kind)).cloned().unwrap_or(json!(0))
+                    self.sheets[j]["card"].get("resistance").and_then(|r| r.get(kind)).cloned().unwrap_or(json!(0))
                 };
                 if resistance == json!("immune") && truthy(e.get("ignore_immunity").unwrap_or(&Value::Null)) {
                     resistance = json!(0);
@@ -4262,7 +4349,7 @@ impl Turn {
                 let Some(pool) = e.get("pool").and_then(Value::as_str) else {
                     return unsupported("restore without a pool");
                 };
-                let max = self.s["sheets"][j]["card"]["pools"][pool]["max"].clone();
+                let max = self.sheets[j]["card"]["pools"][pool]["max"].clone();
                 let out = self.op("restore", json!({"left": self.left(j, pool), "max": max, "value": value}))?;
                 self.set_left(j, &pool, out);
             }
@@ -4350,7 +4437,7 @@ impl Turn {
         let mut offsets: Vec<i64> = match e.get("offsets") {
             None => vec![0],
             Some(Value::String(x)) if x == "iterative" => {
-                let bab = self.s["sheets"][i]["card"]["bab"].as_i64().unwrap_or(0);
+                let bab = self.sheets[i]["card"]["bab"].as_i64().unwrap_or(0);
                 let extra = e.get("extra_slots").and_then(Value::as_i64).unwrap_or(0);
                 let mut bonuses = Vec::new();
                 let mut b = bab;
@@ -4383,7 +4470,7 @@ impl Turn {
 
     /// abilities.Turn.warblade_bonus.
     fn warblade_bonus(&self, i: usize, feature: &str) -> i64 {
-        let c = &self.s["sheets"][i]["card"];
+        let c = &self.sheets[i]["card"];
         if !c.get("warblade_features").and_then(Value::as_array).is_some_and(|f| f.contains(&json!(feature))) {
             return 0;
         }
@@ -4412,7 +4499,8 @@ impl Turn {
     /// abilities.Turn.save: the pre-save window, a substitute, the d20 with
     /// sovereignty's favour, then the save window's pass or reroll.
     fn save(&mut self, j: usize, k: &str, dc: i64, contexts: &[Value]) -> R<bool> {
-        let card = self.s["sheets"][j]["card"].clone();
+        let sheets = Rc::clone(&self.sheets);
+        let card = &sheets[j]["card"];
         let mut bonus = card["saves"][k].as_i64().unwrap_or(0) + self.mod_sum(j, k);
         if k == "ref" {
             bonus += self.warblade_bonus(j, "Battle Clarity");
@@ -4465,7 +4553,8 @@ impl Turn {
     /// abilities.Turn.survive: a survival pool holds the creature at 1 HP;
     /// otherwise a lethal trigger (roster.Turn.lethal_trigger).
     fn survive(&mut self, j: usize) -> R<()> {
-        let card = self.s["sheets"][j]["card"].clone();
+        let sheets = Rc::clone(&self.sheets);
+        let card = &sheets[j]["card"];
         if let Some(pool) = card.get("survival_pool").and_then(Value::as_str) {
             if self.ni(j, "hp") <= 0 && self.left(j, pool) > 0 {
                 let left = self.left(j, pool);
@@ -4537,7 +4626,7 @@ impl Turn {
                 excluded.push(json!(target));
                 continue;
             }
-            if self.s["sheets"][k]["card"]["saves"].get(&save).is_none() {
+            if self.sheets[k]["card"]["saves"].get(&save).is_none() {
                 self.pair = old;
                 return reject("missing lethal target save");
             }
@@ -4690,7 +4779,7 @@ impl Turn {
         let dream = self.dream(i);
         if dream["active"] == json!(true) && i == self.i && dream["round"] != turns {
             let adapted = self.save(j, "will", 22, &[])?;
-            let loss = self.s["sheets"][j]["card"].get("dex_denial_loss").and_then(Value::as_i64).unwrap_or(0);
+            let loss = self.sheets[j]["card"].get("dex_denial_loss").and_then(Value::as_i64).unwrap_or(0);
             let used = dream["used"].as_i64().unwrap_or(0) + 1;
             let precision = adapted && loss > 0;
             for (key, v) in [("engaged", json!(true)), ("learned", json!(adapted)), ("used", json!(used)),
@@ -4699,9 +4788,19 @@ impl Turn {
             }
             self.event(json!({"actor": i, "dream_round": used, "adapted": adapted, "precision": precision}));
         }
-        let card = self.s["sheets"][j]["card"].clone();
-        let unit = self.s["units"][j].clone();
-        let mods: Vec<Value> = unit["mods"].as_array().cloned().unwrap_or_default();
+        let sheets = Rc::clone(&self.sheets);
+        let card = &sheets[j]["card"];
+        let unit: Value = {
+            let u = &self.s["units"][j];
+            let mut m = Map::new();
+            for key in ["dodge_target", "expertise", "prone", "flat_footed"] {
+                if let Some(v) = u.get(key) {
+                    m.insert(key.into(), v.clone());
+                }
+            }
+            Value::Object(m)
+        };
+        let mods: Vec<Value> = self.s["units"][j]["mods"].as_array().cloned().unwrap_or_default();
         let base = if e.get("touch") == Some(&json!(true)) {
             match card.get("touch").and_then(Value::as_i64) {
                 Some(t) => t,
@@ -4752,7 +4851,7 @@ impl Turn {
 
         let form_j = self.form(j);
         let phase = self.mod_sum(j, "phase").max(form_j.get("phase").and_then(Value::as_i64).unwrap_or(0));
-        let ladder: Vec<i64> = self.s["sheets"][i]["card"].get("fatigue_attack_ladder").and_then(Value::as_array)
+        let ladder: Vec<i64> = self.sheets[i]["card"].get("fatigue_attack_ladder").and_then(Value::as_array)
             .map(|l| l.iter().filter_map(Value::as_i64).collect()).unwrap_or_else(|| vec![0]);
         let fatigue = self.s["units"][i]["fatigue"].as_i64().unwrap_or(0).max(0) as usize;
         let penalty = if e.get("fatigue_exempt") == Some(&json!(true)) || ladder.is_empty() {
@@ -4770,7 +4869,7 @@ impl Turn {
         let melee_penalty = if into_melee && e.get("precise_shot") == Some(&json!(false)) {
             4
         } else if into_melee {
-            let row = self.s["sheets"][i].get("feat_checks").and_then(Value::as_array).and_then(|rows| {
+            let row = self.sheets[i].get("feat_checks").and_then(Value::as_array).and_then(|rows| {
                 rows.iter().find(|r| {
                     r["name"].as_str().is_some_and(|n| n.to_lowercase() == "precise shot") && r["status"] == json!("pass")
                 })
@@ -4796,7 +4895,7 @@ impl Turn {
             .is_some_and(|m| m.iter().any(|m| m["group"] == json!("punishing")));
         let favored = self.mod_sum(i, "sovereignty") != 0;
         let mut immune_base = self.mod_sum(j, "sovereignty") != 0;
-        let natural = truthy(self.s["sheets"][i]["card"].get("natural_limits"));
+        let natural = truthy(self.sheets[i]["card"].get("natural_limits"));
         let confirm = e.get("confirm").and_then(Value::as_i64).unwrap_or(0) + self.mod_sum(i, "confirm");
         let deceptive = e.get("deceptive").and_then(Value::as_i64).unwrap_or(0);
         if deceptive != 0 && (deceptive % 4 != 0 || deceptive > 0) {
@@ -5279,7 +5378,7 @@ impl Turn {
             if let (Some(k), Some(d)) = (declared, &declaration) {
                 let immune = d.get("immunity") == Some(&json!("stun"))
                     && (crit_immune
-                        || self.s["sheets"][j]["card"].get("effect_immunities").and_then(Value::as_array)
+                        || self.sheets[j]["card"].get("effect_immunities").and_then(Value::as_array)
                             .is_some_and(|l| l.contains(&json!("stun"))));
                 let saved = if immune {
                     false
@@ -5363,7 +5462,8 @@ impl Turn {
     /// abilities.Turn.change: a form transition.
     fn change(&mut self, i: usize, name: &Value, reason: &str) -> R<()> {
         // roster.Turn.change: no switching into an item still on the ground.
-        let forms = self.s["sheets"][i]["card"]["forms"].clone();
+        let sheets = Rc::clone(&self.sheets);
+        let forms = &sheets[i]["card"]["forms"];
         let item = |k: &str| forms[k].get("item").cloned().unwrap_or_else(|| json!(k));
         let wanted = item(name.as_str().unwrap_or(""));
         if self.drops(i).keys().any(|k| item(k) == wanted) {
@@ -5458,7 +5558,7 @@ impl Turn {
     }
     /// roster.Turn.disarm_feat: the Improved Disarm receipt, if any.
     fn disarm_feat(&self, k: usize) -> R<Value> {
-        let rows = self.s["sheets"][k].get("feat_checks").and_then(Value::as_array).cloned().unwrap_or_default();
+        let rows = self.sheets[k].get("feat_checks").and_then(Value::as_array).cloned().unwrap_or_default();
         let row = rows.into_iter().find(|r| {
             r["name"].as_str().is_some_and(|n| n.to_lowercase() == "improved disarm") && r["status"] == json!("pass")
         });
@@ -5542,7 +5642,7 @@ impl Turn {
     }
     /// The card's ability modifier, floored as Python's // does.
     fn ability_mod(&self, k: usize, stat: &str) -> i64 {
-        (self.s["sheets"][k]["card"]["attributes"].get(stat).and_then(Value::as_i64).unwrap_or(10) - 10).div_euclid(2)
+        (self.sheets[k]["card"]["attributes"].get(stat).and_then(Value::as_i64).unwrap_or(10) - 10).div_euclid(2)
     }
     /// Forms whose item lies dropped for this creature.
     fn drops(&self, i: usize) -> Map<String, Value> {
@@ -5551,7 +5651,7 @@ impl Turn {
 
     /// roster.sheet_tumble: an explicit d20 Tumble total on a 3.5 or hybrid card.
     fn sheet_tumble(&self, k: usize) -> R<Option<Value>> {
-        let card = &self.s["sheets"][k]["card"];
+        let card = &self.sheets[k]["card"];
         if !matches!(card["system"].as_str(), Some("35" | "hybrid")) {
             return Ok(None);
         }
@@ -5655,7 +5755,7 @@ impl Turn {
             return Ok(false);
         }
         let mut feats: Map<String, Value> = Map::new();
-        for row in self.s["sheets"][i].get("feat_checks").and_then(Value::as_array).cloned().unwrap_or_default() {
+        for row in self.sheets[i].get("feat_checks").and_then(Value::as_array).cloned().unwrap_or_default() {
             if row["status"] != json!("pass") {
                 continue;
             }
@@ -5719,7 +5819,7 @@ impl Turn {
     /// abilities.Turn.feat_receipt: the first passed row of that name. A
     /// receipt whose hash is empty grants nothing, as in the reference.
     fn feat_receipt(&self, k: usize, name: &str) -> R<Option<String>> {
-        let rows = self.s["sheets"][k].get("feat_checks").and_then(Value::as_array).cloned().unwrap_or_default();
+        let rows = self.sheets[k].get("feat_checks").and_then(Value::as_array).cloned().unwrap_or_default();
         for row in rows {
             if row["name"].as_str().is_some_and(|n| n.to_lowercase() == name.to_lowercase()) && row["status"] == json!("pass") {
                 return match row.get("sha256") {

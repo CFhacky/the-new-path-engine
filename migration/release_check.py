@@ -100,10 +100,10 @@ def kernel_memory():
 # ---------------------------------------------------------------- workloads
 
 
-def pit_batch(sheets, mode, count):
+def pit_batch(sheets, mode, count, kernel=False):
     rows = []
     for seed in range(count):
-        state, log = pit.fight(sheets[mode], mode, "default", 5, seed)
+        state, log = pit.fight(sheets[mode], mode, "default", 5, seed, kernel=kernel)
         rows.append([state["winner"], len(log), [u["native"]["hp"] for u in state["units"]],
                      sum(len(t["dice"]) for t in log)])
     return rows
@@ -124,7 +124,7 @@ def pit_performance(exe, count, repeats):
             with context:
                 for _ in range(repeats):
                     start = time.perf_counter()
-                    rows = pit_batch(sheets, mode, count)
+                    rows = pit_batch(sheets, mode, count, kernel=side == "native")
                     times.append(time.perf_counter() - start)
                     if reference is not None and rows != reference:
                         raise RuntimeError(f"{side} {mode}: non-repeatable endpoints")

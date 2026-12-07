@@ -209,8 +209,8 @@ class KernelTurn(unittest.TestCase):
         title = cl.SAMPLES["duel-0"][0]
         path = ROOT / "migration" / "combat_log" / "duel-0.trace.json"
         committed = json.loads(path.read_text(encoding="utf8"))
-        # The kernel draws only from a retained tape, so it records the duel
-        # against the committed dice; the digests then omit the tape itself.
+        # Record the duel against the committed dice as a retained tape; the
+        # digests then omit the tape itself.
         state = cl.duel_state(committed["setup"])
         state["tape"], state["cursor"] = [list(f) for f in committed["tape"]], 0
         with self.native():
@@ -244,8 +244,9 @@ class KernelTurn(unittest.TestCase):
             # The reference refuses with an interpreter-specific message.
             (state, {"move": [5, 0]}, "route point other than three numbers"),
             (dict(state, zones=[]), {}, "state key zones"),
-            ({k: v for k, v in state.items() if k not in ("tape", "cursor")}, {},
-             "dice without a retained tape"),
+            # Without a tape the kernel rolls the reference's seeded dice
+            # (test_native_seeded); a tape that is not a list is refused.
+            (dict(state, tape={}), {}, "dice without a retained tape"),
         ]
         with self.native():
             for s, plan, why in cases:
