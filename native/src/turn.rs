@@ -94,6 +94,10 @@ const CARD_KEYS: &[&str] = &[
     "proficiencies", "enhanced_parry", "cp_ledger", "notes", "skill_ranks", "fighter_first_selections",
     "mastery", "combat_reflexes", "native_attributes", "cp", "parry_skill", "native_hp", "native_skills",
     "senses",
+    // Recorded by the sheet translators (5e, AD&D, 3.5 legacy); no turn reads them.
+    "class_level", "stat_mod", "hd", "thac0", "proficiency", "legacy_saves",
+    // Read only by abilities.validate, which has already compiled them into rules.
+    "features", "parameters", "library", "unparsed",
     "name", "system", "status", "scope", "source", "reviewed", "hp", "max_hp", "ac", "touch",
     "dr", "sr", "defense", "initiative", "bab", "saves", "skills", "abilities", "omitted", "pools",
     "policy", "forms", "initial_form",
@@ -466,8 +470,8 @@ fn lerp(a: P, b: P, t: f64) -> Value {
     json!([a[0] + t * (b[0] - a[0]), a[1] + t * (b[1] - a[1]), a[2] + t * (b[2] - a[2])])
 }
 
-pub fn resolve(line: &str) -> Result<Value, String> {
-    let v: Value = serde_json::from_str(line).map_err(|e| e.to_string())?;
+/// A parsed turn request (main.rs `dispatch` has already parsed the line).
+pub fn resolve(mut v: Value) -> Result<Value, String> {
     if v.get("version") != Some(&json!(1))
         || !matches!(
             v.get("scope").and_then(Value::as_str),
@@ -477,16 +481,16 @@ pub fn resolve(line: &str) -> Result<Value, String> {
         return Err("unsupported protocol or scope".into());
     }
     let turn = v
-        .get("turn")
-        .and_then(Value::as_object)
+        .get_mut("turn")
+        .and_then(Value::as_object_mut)
         .ok_or("turn request needs a state and a plan")?;
     if turn.keys().any(|k| k != "state" && k != "plan") {
         return Err("unknown turn request field".into());
     }
-    let state = turn.get("state").cloned().ok_or("turn request needs a state")?;
-    let plan = match turn.get("plan") {
+    let state = turn.remove("state").ok_or("turn request needs a state")?;
+    let plan = match turn.remove("plan") {
         None | Some(Value::Null) => Map::new(),
-        Some(Value::Object(m)) => m.clone(),
+        Some(Value::Object(m)) => m,
         Some(_) => return Err("a declaration must be a mapping".into()),
     };
     Ok(run(state, plan))
@@ -503,11 +507,22 @@ pub fn run(state: Value, plan: Map<String, Value>) -> Value {
         Ok(log) => {
             t.checkpoint("end", log.clone());
             t.settle();
-            json!({"state": t.s, "log": log, "checkpoints": t.checkpoints, "transitions": t.ops})
+            // Move the state and checkpoints into the reply: json! would
+            // serialize them by reference, re-encoding all of them.
+            let mut reply = Map::new();
+            reply.insert("state".into(), std::mem::take(&mut t.s));
+            reply.insert("log".into(), log);
+            reply.insert("checkpoints".into(), Value::Array(std::mem::take(&mut t.checkpoints)));
+            reply.insert("transitions".into(), Value::Object(std::mem::take(&mut t.ops)));
+            Value::Object(reply)
         }
         Err(Stop::Rejected(why)) => {
             t.checkpoint("exception", json!({"type": "ValueError", "message": why}));
-            json!({"rejected": why, "checkpoints": t.checkpoints, "transitions": t.ops})
+            let mut reply = Map::new();
+            reply.insert("rejected".into(), json!(why));
+            reply.insert("checkpoints".into(), Value::Array(std::mem::take(&mut t.checkpoints)));
+            reply.insert("transitions".into(), Value::Object(std::mem::take(&mut t.ops)));
+            Value::Object(reply)
         }
         Err(Stop::Unsupported(why)) => json!({ "unsupported": why }),
     }
@@ -1041,7 +1056,9 @@ impl Turn {
         if !card.get("forms").map_or(true, |f| f.as_object().is_some_and(|f| f.values().all(Value::is_object))) {
             return unsupported("form record");
         }
-        if !card.get("touch").is_some_and(is_int) {
+        // A card may omit touch AC (the 5e translation does); a touch
+        // attack against it is then refused where the reference would fail.
+        if !card.get("touch").map_or(true, is_int) {
             return unsupported("touch AC");
         }
         if !card.get("bab").is_some_and(Value::is_i64) {
@@ -1722,10 +1739,16 @@ impl Turn {
     }
 
     fn checkpoint(&mut self, kind: &str, payload: Value) {
-        let mut state = self.s.as_object().cloned().unwrap_or_default();
-        for k in ["sheets", "tape", "bundles"] {
-            state.remove(k);
-        }
+        // Copy the state without the sheets, tape and bundles, rather than
+        // cloning them only to drop them.
+        let state: Map<String, Value> = self
+            .s
+            .as_object()
+            .into_iter()
+            .flatten()
+            .filter(|(k, _)| !matches!(k.as_str(), "sheets" | "tape" | "bundles"))
+            .map(|(k, v)| (k.clone(), v.clone()))
+            .collect();
         let cursor = self
             .s
             .get("cursor")
@@ -4387,7 +4410,10 @@ impl Turn {
         let unit = self.s["units"][j].clone();
         let mods: Vec<Value> = unit["mods"].as_array().cloned().unwrap_or_default();
         let base = if e.get("touch") == Some(&json!(true)) {
-            card["touch"].as_i64().unwrap_or(0)
+            match card.get("touch").and_then(Value::as_i64) {
+                Some(t) => t,
+                None => return unsupported("touch AC"),
+            }
         } else {
             self.ni(j, "ac")
         };

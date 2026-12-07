@@ -120,7 +120,7 @@ fn dispatch(line: &str) -> Result<Value, String> {
         return transitions::resolve(line);
     }
     if v.get("turn").is_some() {
-        return turn::resolve(line);
+        return turn::resolve(v);
     }
     if v.get("location").is_some() {
         return critical::resolve(line);
