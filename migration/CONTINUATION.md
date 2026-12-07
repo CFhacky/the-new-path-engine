@@ -4,6 +4,10 @@ The [original milestone checklist](MILESTONE_CHECKLIST.md) records the acceptanc
 
 Follow [phase status](STATUS.md) and [original acceptance criteria](ROADMAP.md) first. Earlier next-step notes below are historical. Update phase status on every pass.
 
+## Rilvyr unarmed fallback
+
+The opt-in dated pit accepts a declared lethal unarmed strike in the empty equipment state. The proposed character has BAB +20, Strength modifier +5 and Improved Unarmed Strike. The [3.5e combat action rules](https://www.d20srd.org/srd/combat/actionsInCombat.htm#unarmedAttacks) supply the Medium 1d3 base and the feat’s lethal option. The resolver uses Dodge 12 and verifies pickup while both weapons are on the ground. No native unarmed Parry value is sourced. Nonlethal accounting, opportunistic strikes and automatic fallback selection are open.
+
 ## Rilvyr reserve transition
 
 The opt-in pit now draws the proposed reserve with a move and tests the standard attack and restored parry profile. Next verify the unarmed fallback and its eligibility when neither sword is available.

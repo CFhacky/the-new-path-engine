@@ -113,6 +113,38 @@ class Pit(unittest.TestCase):
         self.assertFalse(any("opportunity_attack" in e for e in log["events"]))
         self.assertEqual(sum(e.get("attacker") == "Rilvyr" for e in log["events"]), 1)
 
+    def test_rilvyr_unarmed_strike_after_both_weapon_losses(self):
+        cards = pit.prepare("measured", "default", weapon_disarm=True)
+        strike = {"main": "Unarmed strike (lethal)", "swift": "pass"}
+        for seed in (0, 2):
+            with self.subTest(seed=seed):
+                state = pit.r.start(cards, pit.actors(cards, 5), seed, scoped=True)
+                state["order"] = [1, 0]
+                with self.assertRaisesRegex(ValueError, "wrong form"):
+                    pit.r.step(state, strike)
+                turn = pit.r.Turn(state)
+                turn.u[1]["statuses"].append("disarmed")
+                turn.lost(1, "disarmed")
+                state, _ = pit.r.step(state, dict(form="reserve_sword", main="pass", swift="pass"))
+                state["order"] = [0, 1]
+                turn = pit.r.Turn(state)
+                turn.u[1]["statuses"].append("disarmed")
+                turn.lost(1, "disarmed")
+                self.assertEqual(set(state["dropped"]["Rilvyr"]), {"widow", "reserve_sword"})
+                self.assertEqual(turn.form(1)["defense"], 0)
+                _, log = pit.r.step(state, strike)
+                self.assertTrue(any(e.get("opportunity_exemption") == "Improved Unarmed Strike"
+                                    for e in log["events"]))
+                attack = next(e for e in log["events"] if e.get("attacker") == "Rilvyr")
+                self.assertEqual(attack["to_hit_mod"], 26)  # +25 base, +1 from the fixture's haste.
+                self.assertEqual(attack["damage_dealt"], 2 if seed == 0 else 0)
+                if seed == 0:
+                    after, pickup = pit.r.step(state, dict(retrieve="widow", main="Single", swift="pass"))
+                    attack = next(e for e in pickup["events"] if e.get("attacker") == "Arik")
+                    self.assertEqual((attack["active_defense"], attack["defense_target"]), ("Dodge", 12))
+                    self.assertEqual(after["units"][1]["form"], "widow")
+                    self.assertEqual(set(after["dropped"]["Rilvyr"]), {"reserve_sword"})
+
     def test_preparation(self):
         from itertools import combinations
 

@@ -598,6 +598,11 @@ def prepare(mode, school, source=None, single_check=False, native_patient=False,
         rr["Reserve single"] = rule(
             "main", dict(rr["Reserve"]["effects"][0], offsets=[0]), forms=["reserve_sword"]
         )
+        rr["Unarmed strike (lethal)"] = rule(
+            "main", profile(25, "1d3", 5, power_category="unarmed"),
+            forms=["empty"], manual=True, melee_attack_action=True,
+            provokes="attack (unarmed)", opportunity_exemption="Improved Unarmed Strike",
+        )
         rr["Weapon Disarm"] = rule(
             "main", dict(op="disarm", target="other"), manual=True, forms=["widow"]
         )
@@ -741,7 +746,7 @@ def actors(reports, gap, death_throes=None):
             },
             opportunity={"widow": "Single", "reserve_sword": "Reserve single"},
         )
-        people[1]["standard"].append("Reserve single")
+        people[1]["standard"].extend(["Reserve single", "Unarmed strike (lethal)"])
     if death_throes is not None:
         people[0]["omitted_lethal_triggers"].pop("Death Throes")
         people[0]["lethal_bindings"] = {"Death Throes": cp(death_throes)}
