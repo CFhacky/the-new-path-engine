@@ -1564,6 +1564,7 @@ class Turn:
             self.events.append(dict(actor=i, paid_slot=paid))
         applied = False
         original_form = self.u[i].get("form")
+        saw_parry = False
         for slot, delta in enumerate(offsets):
             if original_form != self.u[i].get("form"):
                 break
@@ -1572,6 +1573,24 @@ class Turn:
             if self.done() or self.disabled(i) or not self.present(j):
                 break
             declaration = e.get("declare")
+            if (
+                declaration
+                and declaration["name"] == "Stunning Fist"
+                and i in self.s.get("delay_stun", [])
+                and not saw_parry
+                and any(later >= delta for later in offsets[slot + 1 :])
+                and all(self.u[i]["left"][key] >= n for key, n in declaration["cost"].items())
+            ):
+                if self.s.get("trace_choices"):
+                    self.events.append(
+                        dict(
+                            actor=i,
+                            withheld="Stunning Fist",
+                            reason="later comparable attack",
+                            slot=slot,
+                        )
+                    )
+                declaration = None
             declared = None
             assessed = self.u[i].get("assessed", {}).get(str(j), {})
             if (
@@ -1848,6 +1867,7 @@ class Turn:
             if method and event.get("defense_rolled"):
                 if self.s.get("trace_choices"):
                     event["defense_options"] = options
+                saw_parry |= method == "Parry"
                 event["active_defense"] = method
                 event["defense_note"] = method + " " + event["defense_note"].split(" ", 1)[1]
             if slot in e.get("flurry_slots", []):

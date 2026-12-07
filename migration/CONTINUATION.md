@@ -1,8 +1,16 @@
 # New Path Engine continuing work
 
+## Stunning Fist timing
+
+Run python migration/stun_timing.py for the [paired trial](STUN_TIMING.md). Scenario JSON accepts delay_stun as actor IDs. In live state these become roster indices. In pit.fight use delay_stun=True for Arik. The policy waits within one attack sequence until an observed Parry roll or the last comparable attack bonus. It never inspects future dice. Withholding costs nothing. A declaration still spends both resources before the roll.
+
+Waiting forced 113 saves versus 65 at identical expenditure. Applications rose from two to four. Only two winners changed, both against Arik. This sample gives little reason to change the default. Later random draws can diverge after an extra save. Compare independently seeded batches before drawing stronger conclusions. Local verification passed 176 tests with one private corpus skip and 30 matching delayed-policy native traces.
+
+Next audit Rilvyr’s recovery, counters and reaction competition. Trace every failed save through reroll availability and actual consequences. Continue the sheet and source work below.
+
 ## Monk eligibility and actual outcomes
 
-Run python migration/decision_audit.py to reproduce [250 measured bouts](DECISIONS_IN_PLAY.md). The validator reports three Monk thresholds independently of executable bindings. This is diagnostic only. Separate grants and alternative implementations still require evidence. All 1,083 declarations that did not trigger now have recorded reasons. Of those, 594 were parried. Test an optional policy that conserves uses until defense pressure rises, comparing actual applications and wins on fresh seeds. Keep the declaration before the roll and avoid private defender information. Continue the feature audit for both sheets.
+Run python migration/decision_audit.py to reproduce [250 measured bouts](DECISIONS_IN_PLAY.md). The validator reports three Monk thresholds independently of executable bindings. This is diagnostic only. Separate grants and alternative implementations still require evidence. All 1,083 declarations that did not trigger now have recorded reasons. Of those, 594 were parried. The timing experiment above follows this finding. Keep the declaration before the roll and avoid private defender information. Continue the feature audit for both sheets.
 
 Local verification passed 175 tests with one private corpus skip. All 90 paired comparisons matched. The measured scenario remains scoped.
 

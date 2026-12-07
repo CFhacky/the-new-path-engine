@@ -550,8 +550,22 @@ def actors(reports, gap):
     ]
 
 
-def fight(reports, mode, school, gap, seed, *, adaptive=False, trace=False, zones=None, revision=1):
+def fight(
+    reports,
+    mode,
+    school,
+    gap,
+    seed,
+    *,
+    adaptive=False,
+    trace=False,
+    zones=None,
+    revision=1,
+    delay_stun=False,
+):
     s = r.start(reports, actors(reports, gap), seed, True, zones=zones)
+    if delay_stun:
+        s["delay_stun"] = [0]
     if adaptive:
         s.update(adaptive=adaptive, tactics_revision=revision)
     if trace:
