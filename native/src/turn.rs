@@ -10,10 +10,16 @@
 //!
 //! Supported slice: two actors on opposing teams whose sheets hold main-action
 //! abilities (melee and touch-ray profiles, energy spells, summons) with a
-//! hybrid Parry and daily spell pools, and no modifiers, forms, senses,
-//! terrain or opportunity-attack rules. Turns may move along a declared route,
-//! cast with Concentration, and declare or trigger Ready on the initiative
-//! timeline (`main.rs` scheduler). Anything else returns
+//! hybrid Parry and daily spell pools, and no modifiers, forms, senses or
+//! terrain. Turns may move along a declared route, cast with Concentration,
+//! and declare or trigger Ready on the initiative timeline (`main.rs`
+//! scheduler). A creature with a named melee opportunity rule takes its
+//! attack of opportunity when an adjacent enemy casts; damage forces
+//! Concentration, and a caster the attack disables keeps the slot. A resolved
+//! single-target energy spell runs in the kernel (spell resistance, packets,
+//! typed damage). Opportunity attacks against movement, Mobility, an energy
+//! drop to zero HP, summoning and ray damage stay unsupported. Anything else
+//! returns
 //! `{"unsupported": reason}` before the turn starts, or at the step that needs
 //! it, so a test can never pass by handing execution back to Python.
 //!
@@ -64,7 +70,8 @@ const CARD_KEYS: [&str; 21] = [
     "dr", "sr", "defense", "initiative", "bab", "saves", "skills", "abilities", "omitted", "pools",
     "policy",
 ];
-const UNIT_KEYS: [&str; 19] = [
+const UNIT_KEYS: [&str; 20] = [
+    "flat_footed",
     "form",
     "fatigue",
     "committed",
@@ -133,7 +140,12 @@ const ENERGY_KEYS: [&str; 9] =
 const RULE_KEYS: [&str; 8] =
     ["time", "effects", "manual", "verbal", "cost", "provokes", "needs_sight", "full_round"];
 /// skill_check.ACTIONS_TABLE rows the slice can provoke with (provokes_aoo True).
-const PROVOKING: [&str; 2] = ["cast a spell (1 action casting time)", "move more than 5 feet"];
+const PROVOKING: [&str; 2] = [CASTING, "move more than 5 feet"];
+const CASTING: &str = "cast a spell (1 action casting time)";
+/// skill_check.ACTIONS_TABLE["_source"].
+const ACTION_SOURCE: &str = "PH p.133-160";
+const ACTOR_KEYS: [&str; 8] =
+    ["id", "team", "position", "speed", "spells", "standard", "opportunity", "flat_footed"];
 /// Every declaration key the roster accepts (roster.py `run`).
 const DECLARATIONS: [&str; 23] = [
     "toward",
@@ -475,7 +487,7 @@ impl Turn {
             };
             if let Some(k) = a
                 .keys()
-                .find(|k| !matches!(k.as_str(), "id" | "team" | "position" | "speed" | "spells" | "standard"))
+                .find(|k| !ACTOR_KEYS.contains(&k.as_str()))
             {
                 return unsupported(format!("actor key {k}"));
             }
@@ -525,6 +537,7 @@ impl Turn {
             if pools.map(|p| p.keys().collect::<Vec<_>>()) != left.map(|l| l.keys().collect::<Vec<_>>()) {
                 return unsupported("pool balances other than the card's pools");
             }
+            Self::check_threat(&state["actors"][k], &state["sheets"][k]["rules"])?;
         }
         // The initiative timeline and held Ready actions (roster.Turn with clock).
         let timeline = state.get("timeline");
@@ -702,6 +715,9 @@ impl Turn {
                     if e.get("target").is_some_and(|t| t != "other") {
                         return unsupported(format!("energy target on {name}"));
                     }
+                    if !Self::energy_shape(e) {
+                        return unsupported(format!("energy shape on {name}"));
+                    }
                     continue;
                 }
                 Some("summon") => {
@@ -742,6 +758,61 @@ impl Turn {
         Ok(())
     }
 
+    /// A single-target energy effect the kernel resolves: aimed at the
+    /// opponent, no save, area, bypass or physical damage, and a value that
+    /// can never be negative.
+    fn energy_shape(e: &Map<String, Value>) -> bool {
+        fn at_least(v: &Value, low: i64) -> bool {
+            is_int(v) && v.as_i64().is_some_and(|x| x >= low)
+        }
+        let value = match e.get("value") {
+            None => true,
+            Some(Value::String(s)) => {
+                parse_dice(s).is_some_and(|(count, sides, modifier)| sides >= 1 && count + modifier >= 0)
+            }
+            Some(v) => at_least(v, 0),
+        };
+        let sr = match e.get("sr") {
+            None | Some(Value::Bool(false)) => true,
+            Some(Value::Bool(true)) => e.get("cl").is_some_and(Value::is_i64),
+            Some(_) => false,
+        };
+        e.get("target") == Some(&json!("other"))
+            && e.get("kind").and_then(Value::as_str).is_some_and(|k| k != "physical")
+            && value
+            && sr
+            && e.get("packets").map_or(true, |p| at_least(p, 1))
+            && e.get("max_range").map_or(true, Value::is_i64)
+            && e.get("cl").map_or(true, Value::is_i64)
+            && e.get("condition").map_or(true, Value::is_string)
+    }
+
+    /// The actor's attack of opportunity (roster.Turn.opportunity_rule): one
+    /// named ordinary melee profile, and a declared flat-footed opening.
+    fn check_threat(actor: &Value, rules: &Value) -> R<()> {
+        match actor.get("opportunity") {
+            None => {}
+            Some(Value::Object(_)) => return unsupported("opportunity by form"),
+            Some(Value::String(name)) => {
+                let e = &rules[name.as_str()]["effects"][0];
+                if e["op"] != json!("profile")
+                    || e.get("ranged") == Some(&json!(true))
+                    || e.get("touch") == Some(&json!(true))
+                    || e.get("max_range").is_some()
+                    || e.get("damage_kind").is_some()
+                    || e.get("ray_cl").is_some()
+                {
+                    return unsupported("opportunity rule");
+                }
+            }
+            Some(_) => return unsupported("opportunity rule"),
+        }
+        if actor.get("flat_footed").is_some_and(|f| f != &json!(true)) {
+            return unsupported("flat-footed flag");
+        }
+        Ok(())
+    }
+
     fn check_unit(unit: &Value) -> R<()> {
         let u = match unit.as_object() {
             Some(u) => u,
@@ -763,6 +834,12 @@ impl Turn {
         }
         if !u.get("left").is_some_and(|l| l.as_object().is_some_and(|l| l.values().all(is_int))) {
             return unsupported("pool balances");
+        }
+        if u.get("flat_footed").is_some_and(|f| f != &json!(true)) {
+            return unsupported("flat-footed flag");
+        }
+        if !u.get("opportunity_source").map_or(true, Value::is_null) {
+            return unsupported("opportunity source");
         }
         if u.get("fatigue") != Some(&json!(0)) {
             return unsupported("fatigue");
@@ -1102,6 +1179,10 @@ impl Turn {
         if !self.present(i) {
             return unsupported("absent actor's turn");
         }
+        // A declared flat-footed opening ends when the creature first acts.
+        if let Some(u) = self.s["units"][i].as_object_mut() {
+            u.remove("flat_footed");
+        }
         // Turn upkeep, start-of-turn expiry (no modifiers), then the own turn.
         let (names, pools) = self.pools(i, true);
         let up = self.op(
@@ -1437,6 +1518,7 @@ impl Turn {
         if !PROVOKING.contains(&reason) {
             return unsupported(format!("provoking action {reason}"));
         }
+        let mut damage = Vec::new();
         for attacker in self.enemies(mover) {
             if candidates.is_some_and(|c| c != attacker) || provoked.contains(&attacker) || !self.present(attacker) {
                 continue;
@@ -1444,9 +1526,70 @@ impl Turn {
             if dist(self.pos(attacker), origin) > 5.0 + 1e-9 {
                 continue;
             }
-            // opportunity_rule(attacker) is None: no attack.
+            // roster.Turn.opportunity_rule: a single named melee rule (a rule
+            // by form is refused when the state is read).
+            let Some(rule) = self.s["actors"][attacker].get("opportunity").and_then(Value::as_str).map(String::from)
+            else {
+                continue;
+            };
+            if !self.sees(attacker, mover) {
+                continue;
+            }
+            let source = self.s["units"][attacker].get("opportunity_source").cloned().unwrap_or(Value::Null);
+            if self.s["units"][attacker].get("flat_footed") == Some(&json!(true)) && source.is_null() {
+                continue;
+            }
+            let left = self.s["units"][attacker]["opportunity_left"].as_i64().unwrap_or(0);
+            if left == 0 || self.disabled(attacker) {
+                continue;
+            }
+            if reason != CASTING {
+                return unsupported("attack of opportunity on movement");
+            }
+            // profile(_opportunity): Mobility's dodge bonus against the attack
+            // is not ported.
+            let mobility = self.s["sheets"][mover]
+                .get("feat_checks")
+                .and_then(Value::as_array)
+                .is_some_and(|rows| {
+                    rows.iter().any(|r| {
+                        r["name"].as_str().is_some_and(|n| n.to_lowercase() == "mobility") && r["status"] == json!("pass")
+                    })
+                });
+            if mobility {
+                return unsupported("Mobility against an attack of opportunity");
+            }
+            provoked.push(attacker);
+            self.s["units"][attacker]["opportunity_left"] = json!(left - 1);
+            let prior = self.target;
+            let (hp, nonlethal) = (self.ni(mover, "hp"), self.ni(mover, "nonlethal"));
+            self.bind(attacker, mover);
+            self.event(json!({
+                "actor": attacker,
+                "opportunity_attack": rule,
+                "provoked_by": self.ids[mover],
+                "provoked_by_action": reason,
+                // Casting provokes from the caster's own square, as recorded.
+                "origin": self.s["actors"][mover]["position"],
+                "action_source": ACTION_SOURCE,
+                "remaining": left - 1,
+                "source": source,
+            }));
+            // The strike itself, as the attacker's ordinary melee profile: no
+            // {effect: profile} record follows, as in the reference.
+            let attack = self.rule(attacker, &rule)["effects"][0].clone();
+            let struck = self.profile(attacker, &attack);
+            self.target = prior;
+            struck?;
+            let taken = hp - self.ni(mover, "hp") + self.ni(mover, "nonlethal") - nonlethal;
+            if taken > 0 {
+                damage.push(taken);
+            }
+            if !self.present(mover) || self.disabled(mover) || self.done() {
+                return Ok(damage);
+            }
         }
-        Ok(Vec::new())
+        Ok(damage)
     }
 
     /// roster.Turn.crossed_threats for an ordinary (non-Tumble) segment.
@@ -1795,6 +1938,7 @@ impl Turn {
     fn effect(&mut self, k: usize, e: &Value) -> R<()> {
         match e["op"].as_str() {
             Some("profile") => {}
+            Some("energy") => return self.energy(k, e),
             Some(op) => return unsupported(format!("{op} effect")),
             None => return unsupported("effect without an op"),
         }
@@ -1805,6 +1949,82 @@ impl Turn {
         let value = self.op("halve", json!({"value": 0, "halve": false}))?;
         self.profile(k, e)?;
         self.event(json!({"actor": k, "target": k, "effect": "profile", "value": value}));
+        Ok(())
+    }
+
+    fn full_effect(&mut self) -> R<()> {
+        let outcome = self.op(
+            "save_outcome",
+            json!({"saved": false, "half": false, "evasion_window": false, "evasion": false, "improved": false}),
+        )?;
+        if outcome != json!("full") {
+            return unsupported("save outcome");
+        }
+        Ok(())
+    }
+
+    /// abilities.Turn.effect for a single-target energy effect: spell
+    /// resistance once, then each packet (no immunities or resistances in
+    /// the slice's cards).
+    fn energy(&mut self, i: usize, e: &Value) -> R<()> {
+        let Some(j) = self.other(i) else {
+            return unsupported("energy without a target");
+        };
+        if e.get("sr") == Some(&json!(true)) {
+            let x = self.die(20)?;
+            let sr = self.s["sheets"][j]["card"].get("sr").cloned().unwrap_or(json!(0));
+            if !sr.is_i64() {
+                return unsupported("spell resistance");
+            }
+            let cl = e["cl"].as_i64().unwrap_or(0);
+            self.event(json!({"sr": sr, "roll": x, "cl": e["cl"]}));
+            let pierced = self.op("d20_check", json!({"raw": x, "total": x + cl, "target": sr, "natural": false}))?;
+            if pierced != json!(true) {
+                return Ok(());
+            }
+        }
+        self.full_effect()?;
+        match e.get("packets").and_then(Value::as_i64) {
+            Some(n) => {
+                for _ in 0..n {
+                    self.full_effect()?;
+                    self.energy_packet(i, j, e)?;
+                }
+                Ok(())
+            }
+            None => self.energy_packet(i, j, e),
+        }
+    }
+
+    /// One energy packet: roll, typed damage, hit points, score, record.
+    fn energy_packet(&mut self, i: usize, j: usize, e: &Value) -> R<()> {
+        let rolled = match e.get("value") {
+            Some(Value::String(expr)) => {
+                let (count, sides, modifier) = parse_dice(expr).unwrap_or((0, 1, 0));
+                let mut total = modifier;
+                for _ in 0..count {
+                    total += self.die(sides)?;
+                }
+                total
+            }
+            Some(v) => v.as_i64().unwrap_or(0),
+            None => 0,
+        };
+        let value = self.op("halve", json!({"value": rolled, "halve": false}))?;
+        let value = self.op("typed_damage", json!({"raw": value, "resistance": 0, "immune": false}))?;
+        let v = value.as_i64().unwrap_or(0);
+        let hp = self.op("damage", json!({"hp": self.ni(j, "hp"), "amount": v}))?;
+        self.set_nat(j, "hp", hp.clone());
+        if v != 0 && j != i {
+            let score = self.s["score"][i].as_i64().unwrap_or(0);
+            self.s["score"][i] = json!(score + 1);
+        }
+        if hp.as_i64().unwrap_or(0) <= 0 && !self.nb(j, "critical_immune") {
+            // The energy critical, survival and lethal triggers (Death
+            // Throes) are not ported.
+            return unsupported("energy drop to zero HP");
+        }
+        self.event(json!({"actor": i, "target": j, "effect": "energy", "value": v}));
         Ok(())
     }
 
