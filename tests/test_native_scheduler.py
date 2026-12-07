@@ -14,6 +14,21 @@ class Scheduler(unittest.TestCase):
             / "target/debug"
             / ("new-path-kernel.exe" if os.name == "nt" else "new-path-kernel")
         )
+        from itertools import product
+        from scripts.fused_round import critical_consequence as critical
+
+        cases = list(
+            product(
+                ["Head", "Neck", "Torso", "Arm/Weapon Hand", "Leg"],
+                [4, 5, 6, 7],
+                [4, 5, 6],
+                [10, 11],
+                [False, True],
+            )
+        )
+        expected = [critical(*x) for x in cases]
+        with bridge.native(exe):
+            self.assertEqual(expected, [critical(*x) for x in cases])
         rng = random.Random(18)
         a = py.start(["Arik", "Aspect", "Retsu"])
         b = copy.deepcopy(a)
@@ -26,6 +41,9 @@ class Scheduler(unittest.TestCase):
             pass
         for _ in range(2):
             with bridge.native(exe, "replay"):
+                from test_rule_sources import check_tape
+
+                check_tape(self)
                 for _ in range(100):
                     step("begin")
                     with self.assertRaises(ValueError):

@@ -301,7 +301,7 @@ def combine(inputs, overlay=None):
     return out, history, sorted(conflicts)
 
 
-def compile_sheet(source, overlay=None):
+def compile_sheet(source, overlay=None, *, catalog=None):
     if not isinstance(source, list):
         source = [source]
     parts = [edition_import.normalize(x) for x in source]
@@ -547,4 +547,18 @@ def compile_sheet(source, overlay=None):
         notes=notes,
         errors=errors,
         sources=copy.deepcopy(source),
+        **(
+            {
+                "source_evidence": [
+                    catalog.evidence(part.get("system") or "unknown", name)
+                    for part in parts
+                    for name in dict.fromkeys(
+                        [*part.get("features", []), *part.get("abilities", {})]
+                    )
+                    if isinstance(name, str)
+                ]
+            }
+            if catalog is not None
+            else {}
+        ),
     )

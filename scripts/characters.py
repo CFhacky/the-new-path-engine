@@ -7,13 +7,13 @@ from pathlib import Path
 from collections import Counter
 
 if __package__:
-    from . import abilities as engine, sheets
+    from . import abilities as engine, sheets, rule_sources
 else:
     import abilities as engine
-    import sheets
+    import sheets, rule_sources
 
 
-def compile_files(paths, overlay=None, layout=None, catalogs=()):
+def compile_files(paths, overlay=None, layout=None, catalogs=(), references=None):
     pairs = [sheets.read(p) for p in paths]
     patch, stamp = sheets.read(overlay) if overlay else ({}, None)
     sources = [x for x, _ in pairs]
@@ -35,7 +35,14 @@ def compile_files(paths, overlay=None, layout=None, catalogs=()):
     if layout:
         mapping, meta = sheets.read(layout)
         sources = [sheets.edition_import.map_export(sources[0], mapping)] + sources[1:]
-    result = engine.validate(sheets.compile_sheet(sources, patch))
+    catalog = None
+    if references:
+        catalog = rule_sources.Catalog(
+            rule_sources.registry()
+            if references == "registry"
+            else rule_sources.exported(references)
+        )
+    result = engine.validate(sheets.compile_sheet(sources, patch, catalog=catalog))
     if layout:
         result["layout"] = mapping
         result["layout_input"] = meta
@@ -227,6 +234,22 @@ def render(r):
                 "```",
                 "",
             ]
+    if "source_evidence" in r:
+        lines.extend(
+            [
+                "",
+                "## Edition references",
+                "",
+                "Matches document provenance only. Check executable coverage separately.",
+                "",
+            ]
+        )
+        for e in r["source_evidence"]:
+            lines.append(f"- {e['name']} ({e['system']}) — {e['status']}")
+            for hit in e["matches"]:
+                lines.append(
+                    f"  - {hit['family']} · {hit['book'] or hit['source']} {hit['page'] or ''}".rstrip()
+                )
     return "\n".join(lines)
 
 
@@ -270,6 +293,7 @@ def main():
     sub = p.add_subparsers(dest="cmd", required=True)
     c = sub.add_parser("compile")
     c.add_argument("sheets", nargs="+")
+    c.add_argument("--references", help="registry or local Codex JSON/HTML")
     c.add_argument("--overlay")
     c.add_argument("--layout")
     c.add_argument("--catalog", action="append", default=[])
@@ -331,13 +355,13 @@ def main():
         )
         return
     if args.cmd == "compile":
-        r = compile_files(args.sheets, args.overlay, args.layout, args.catalog)
+        r = compile_files(args.sheets, args.overlay, args.layout, args.catalog, args.references)
         dest = Path(args.o)
         if dest.suffix.lower() != ".json":
             raise ValueError("choose a .json destination")
         if any(
             Path(x).resolve() in (dest.resolve(), dest.with_suffix(".md").resolve())
-            for x in args.sheets + [args.overlay, args.layout] + args.catalog
+            for x in args.sheets + [args.overlay, args.layout, args.references] + args.catalog
             if x
         ):
             raise ValueError("output would overwrite source")

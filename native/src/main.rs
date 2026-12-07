@@ -1,3 +1,4 @@
+mod critical;
 use serde::{Deserialize, Serialize};
 use serde_json::{json, Value};
 use std::{
@@ -89,11 +90,44 @@ fn run(line: &str) -> Result<Value, String> {
     };
     Ok(json!({"state":state,"result":result}))
 }
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct Tape {
+    version: u8,
+    scope: String,
+    cursor: u64,
+    length: u64,
+    face: Option<(u64, u64)>,
+    requested: Option<u64>,
+}
+fn dispatch(line: &str) -> Result<Value, String> {
+    let v: Value = serde_json::from_str(line).map_err(|e| e.to_string())?;
+    if v.get("location").is_some() {
+        return critical::resolve(line);
+    }
+    if v.get("cursor").is_none() {
+        return run(line);
+    }
+    let t: Tape = serde_json::from_str(line).map_err(|e| e.to_string())?;
+    if t.version != 1 || !matches!(t.scope.as_str(), "simulation" | "replay") {
+        return Err("unsupported protocol or scope".into());
+    }
+    match (t.requested, t.face) {
+        (None, None) if t.cursor == t.length => Ok(json!({"cursor":t.cursor,"value":null})),
+        (Some(n), Some((s, f))) if t.cursor < t.length && n == s && f > 0 && f <= s => {
+            Ok(json!({"cursor":t.cursor+1,"value":f}))
+        }
+        _ => Err(format!(
+            "retained die mismatch at {} requested {:?}, found {:?}, length {}",
+            t.cursor, t.requested, t.face, t.length
+        )),
+    }
+}
 fn main() -> io::Result<()> {
     for line in io::stdin().lock().lines() {
         println!(
             "{}",
-            run(&line?).unwrap_or_else(|error| json!({"error":error}))
+            dispatch(&line?).unwrap_or_else(|error| json!({"error":error}))
         )
     }
     Ok(())

@@ -1,8 +1,9 @@
 # New Path engineering handoff
 
-Baseline a5db6f3. Python remains the default. The first optional Rust component runs ordinary turns and Ready interrupts inside the roster runner. The pit still runs in Python. No campaign changes.
+Baseline a5db6f3. Python remains the default. The optional Rust process handles turn scheduling, retained dice validation and critical classification. Python runs the surrounding simulation. No campaign changes.
 
 * [Architecture](ARCHITECTURE.md) and [wire format](SCHEMA.md)
+* [Using existing Engine and Codex transcriptions](SOURCES.md)
 * [Module inventory](INVENTORY.md) and [coverage](MECHANICS_COVERAGE.md)
 * [Decisions](DECISIONS.md) and [open rulings](GM_RULINGS_REQUIRED.md)
 * [Validation](VALIDATION.md), [timings](BENCHMARKS.md) and [next work](ROADMAP.md)

@@ -180,6 +180,7 @@ def run(path):
     )
     check(state["played"] == [x["event_id"] for x in rows], "event order")
     hp = [u["native"]["hp"] for u in state["units"]]
+    roster.clock.finish_tape(state)
     check(hp == [270, -2, 270] and state["cursor"] == 230, "endpoint")
     return dict(hp=hp, dice=state["cursor"], turns=history)
 
