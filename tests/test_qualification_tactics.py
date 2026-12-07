@@ -661,7 +661,10 @@ class Integration(unittest.TestCase):
 
     def test_racial_light_cost_and_expiry(self):
         t = self.turn(1)
-        t.people[0]["position"] = [10, 0, 0]
+        # This case isolates resource cost and field expiry. Keep Arik outside
+        # his five-foot threat so the separate spell-like disruption test owns
+        # the opportunity/concentration branch.
+        t.people[0]["position"] = [15, 0, 0]
         t.fire(1, "main", "Dancing Lights")
         self.assertIn("light", terrain.tags(t.zones, t.people[1]["position"]))
         with self.assertRaises(ValueError):

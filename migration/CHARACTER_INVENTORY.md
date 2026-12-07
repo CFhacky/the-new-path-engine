@@ -66,9 +66,12 @@ Notion 2fbe821484b081a79c20db298627cd04 and mastery ruling 42ee821484b081bab0b3d
 | Cloak of Wandering Thunder | worn | worn (slot unspecified) | Arik level-20 sheet: Cloak of Wandering Thunder worn 464b514925d7 |  | non-executable; not copied into encounter pools |
 | Compass of New Paths | carried | fitted case | Arik level-20 sheet: four Cloak anchors carried in fitted cases f213bf0b0e32 |  | non-executable; not copied into encounter pools |
 | Crown of Living Lightning | carried | fitted case | Arik level-20 sheet: four Cloak anchors carried in fitted cases f213bf0b0e32 |  | non-executable; not copied into encounter pools |
+| Lambda substrate | integrated | body (second skin) | Arik level-20 sheet: Lambda substrate is a second skin, not armor e4fac2d1cb0a |  | non-executable; not copied into encounter pools |
 | Luck Blade | carried | belt | Arik level-20 sheet: Luck Blade at the belt 041e1f3e40c9, Arik level-20 sheet: Luck Blade owned and carried b94686b47157 | wishes 2/2 protected | non-executable; not copied into encounter pools |
 | Obsidian Signet Ring | carried | fitted case | Arik level-20 sheet: four Cloak anchors carried in fitted cases f213bf0b0e32 |  | non-executable; not copied into encounter pools |
+| Original Pauldrons / Sabatons | worn | default armor slots | Arik level-20 sheet: original Pauldrons and Sabatons are default armor pieces c723ee40e6c0 |  | non-executable; not copied into encounter pools |
 | Staff of the Unmarked Road | carried | fitted case | Arik level-20 sheet: four Cloak anchors carried in fitted cases f213bf0b0e32 |  | non-executable; not copied into encounter pools |
+| Stormheart | integrated | body (integrated personal system) | Arik level-20 sheet: Stormheart is integrated and non-removable 2b678f8fb019 |  | non-executable; not copied into encounter pools |
 
 ### Equipment and forms
 

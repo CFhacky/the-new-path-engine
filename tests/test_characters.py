@@ -200,6 +200,18 @@ class Intake(unittest.TestCase):
         self.assertTrue(
             all(report["card"]["inventory"][name]["location"] == "fitted case" for name in anchors)
         )
+        self.assertEqual(
+            {
+                name: report["card"]["inventory"][name]["state"]
+                for name in ("Original Pauldrons / Sabatons", "Stormheart", "Lambda substrate")
+            },
+            {
+                "Original Pauldrons / Sabatons": "worn",
+                "Stormheart": "integrated",
+                "Lambda substrate": "integrated",
+            },
+        )
+        self.assertNotIn("Stride articulated torso", report["card"]["inventory"])
 
 
 class Runtime(unittest.TestCase):

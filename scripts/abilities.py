@@ -549,7 +549,8 @@ def validate_inventory(inventory):
             "invalid inventory record " + item,
         )
         require(
-            record.get("state") in {"carried", "held", "worn", "stored", "lost"},
+            record.get("state")
+            in {"carried", "held", "worn", "integrated", "stored", "lost"},
             "invalid inventory state " + item,
         )
         require(
