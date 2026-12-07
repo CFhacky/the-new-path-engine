@@ -9,7 +9,7 @@
   "adaptive": true,
   "trace": true
  },
- "initial_sha256": "2866fc3562eaa356dcaadbbfb671675a181b008aae5ef257f94345e5726ea5eb",
+ "initial_sha256": "f2450f9fb69abe71d1d39ee2947efddb4a8f6badea1c0b13800f143ed21d43de",
  "provenance": [
   {},
   {}
@@ -444,9 +444,9 @@
        "talons single": "wrong form",
        "tempest single": "wrong form",
        "storm single": "wrong form",
+       "storm talons single": "wrong form",
        "Trip": "wrong form",
        "Kicks and Talons": "wrong form",
-       "storm talons single": "wrong form",
        "Narrow both single": "wrong form"
       },
       "reasons": {},
@@ -590,8 +590,8 @@
        "talons Perfect Parry": "requires opponent",
        "tempest Perfect Parry": "requires opponent",
        "storm Perfect Parry": "requires opponent",
-       "Deflect": "requires opponent",
-       "storm talons Perfect Parry": "requires opponent"
+       "storm talons Perfect Parry": "requires opponent",
+       "Deflect": "requires opponent"
       },
       "reasons": {},
       "preferred": null
@@ -870,10 +870,10 @@
        "monk single": "wrong form",
        "talons single": "wrong form",
        "tempest single": "wrong form",
+       "storm talons single": "wrong form",
        "Trip": "wrong form",
        "Paired Narrow": "movement restriction",
        "Kicks and Talons": "movement restriction",
-       "storm talons single": "wrong form",
        "Narrow both single": "wrong form"
       },
       "reasons": {},
@@ -1049,11 +1049,11 @@
        "talons single": "wrong form",
        "tempest single": "wrong form",
        "storm single": "wrong form",
+       "storm talons single": "wrong form",
        "Trip": "wrong form",
        "Paired Narrow": "manual only",
        "Kicks and Talons": "wrong form",
        "Shadow Arts darkness": "manual only",
-       "storm talons single": "wrong form",
        "Shadow Arts silence": "manual only",
        "Shadow Arts passage": "manual only",
        "Darkness invocation": "manual only",
@@ -1761,8 +1761,8 @@
        "talons Perfect Parry": "wrong form",
        "tempest Perfect Parry": "wrong form",
        "storm Perfect Parry": "wrong form",
-       "Deflect": "requires ordinary projectile, awareness and free hand",
-       "storm talons Perfect Parry": "wrong form"
+       "storm talons Perfect Parry": "wrong form",
+       "Deflect": "requires ordinary projectile, awareness and free hand"
       },
       "reasons": {},
       "preferred": null
@@ -2187,11 +2187,11 @@
        "talons single": "wrong form",
        "tempest single": "wrong form",
        "storm single": "wrong form",
+       "storm talons single": "wrong form",
        "Trip": "wrong form",
        "Paired Narrow": "manual only",
        "Kicks and Talons": "wrong form",
        "Shadow Arts darkness": "manual only",
-       "storm talons single": "wrong form",
        "Shadow Arts silence": "manual only",
        "Shadow Arts passage": "manual only",
        "Darkness invocation": "manual only",
@@ -2968,8 +2968,8 @@
        "talons Perfect Parry": "wrong form",
        "tempest Perfect Parry": "wrong form",
        "storm Perfect Parry": "wrong form",
-       "Deflect": "requires ordinary projectile, awareness and free hand",
-       "storm talons Perfect Parry": "wrong form"
+       "storm talons Perfect Parry": "wrong form",
+       "Deflect": "requires ordinary projectile, awareness and free hand"
       },
       "reasons": {},
       "preferred": null
@@ -3052,8 +3052,8 @@
        "talons Perfect Parry": "wrong form",
        "tempest Perfect Parry": "wrong form",
        "storm Perfect Parry": "wrong form",
-       "Deflect": "requires ordinary projectile, awareness and free hand",
-       "storm talons Perfect Parry": "wrong form"
+       "storm talons Perfect Parry": "wrong form",
+       "Deflect": "requires ordinary projectile, awareness and free hand"
       },
       "reasons": {},
       "preferred": null
@@ -3757,11 +3757,11 @@
        "talons single": "wrong form",
        "tempest single": "wrong form",
        "storm single": "wrong form",
+       "storm talons single": "wrong form",
        "Trip": "wrong form",
        "Paired Narrow": "manual only",
        "Kicks and Talons": "wrong form",
        "Shadow Arts darkness": "manual only",
-       "storm talons single": "wrong form",
        "Shadow Arts silence": "manual only",
        "Shadow Arts passage": "manual only",
        "Darkness invocation": "manual only",
@@ -4625,6 +4625,6 @@
    ]
   }
  ],
- "final_sha256": "426e5a8e66b58b24895bc9958c7bd7b8603d344f5253fdcc8721bacf61bddeed",
+ "final_sha256": "77508c8c3a7ab242272cc19f55b63925625c5ecacfd6bfa46b0becfb5426f959",
  "winner": null
 }
