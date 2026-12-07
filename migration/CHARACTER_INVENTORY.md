@@ -69,6 +69,7 @@ Notion 2fbe821484b081a79c20db298627cd04 and mastery ruling 42ee821484b081bab0b3d
 | Crown of Living Lightning | carried | fitted case | Arik level-20 sheet: four Cloak anchors carried in fitted cases f213bf0b0e32 |  | non-executable; not copied into encounter pools |
 | Dimensional Anchor Pendant | worn | throat | Arik level-20 sheet: Dimensional Anchor Pendant worn at throat b78cc3129bf8 |  | non-executable; not copied into encounter pools |
 | Lambda substrate | integrated | body (second skin) | Arik level-20 sheet: Lambda substrate is a second skin, not armor e4fac2d1cb0a |  | non-executable; not copied into encounter pools |
+| Linked Bag | carried | on body (container unspecified) | Arik level-20 sheet: Arik's Linked Bag on his body 89fa495c9d42 |  | non-executable; not copied into encounter pools |
 | Luck Blade | carried | belt | Arik level-20 sheet: Luck Blade at the belt 041e1f3e40c9, Arik level-20 sheet: Luck Blade owned and carried b94686b47157 | wishes 2/2 protected | non-executable; not copied into encounter pools |
 | Mask of Varn | carried | on person (slot unspecified) | Arik level-20 sheet: Mask of Varn carried a4097e271a34 |  | non-executable; not copied into encounter pools |
 | Medallion from Between Planes | carried | packed pouch | Arik level-20 sheet: medallion carried packed in pouch 5c90ac129931 |  | non-executable; not copied into encounter pools |
