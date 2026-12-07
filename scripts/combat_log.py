@@ -645,9 +645,17 @@ def summon_state(setup, directory=None):
     actors = [dict(id="Evoker", team="a", position=[0, 0, 0], speed=30),
               dict(id="Rat", team="a", position=[gap - 5, 0, 0], summoned_by="Evoker"),
               dict(id="Hob", team="b", position=[gap, 0, 0], speed=30, standard=["Longsword"])]
+    if setup.get("opportunity"):
+        actors[2]["opportunity"] = setup["opportunity"]
+    if setup.get("rat_opportunity"):
+        actors[1]["opportunity"] = setup["rat_opportunity"]
     state = r.start(sheets, actors, setup["seed"], scoped=True)
     state["order"] = [0, 1, 2]
     state["units"][2]["native"]["hp"] = setup.get("hob_hp", 60)
+    # Test-only feat receipts (no source hash) for feats the control sheet lacks.
+    for name in setup.get("hob_feats", []):
+        state["sheets"][2].setdefault("feat_checks", []).append(
+            dict(name=name, status="pass", sha256="test receipt"))
     return state
 
 
@@ -782,9 +790,11 @@ def opportunity_state(setup, directory=None):
     sheets = [characters.compile_files([controls / f"{n}.json"]) for n in ("evoker", "hobgoblin-warrior")]
     state = r.start(
         sheets,
-        [dict(id="Evoker", team="a", position=[0, 0, 0], speed=30),
+        [dict(id="Evoker", team="a", position=[0, 0, 0], speed=30,
+              **({"tumble": setup["tumble"]} if "tumble" in setup else {})),
          dict(id="Hob", team="b", position=[setup.get("gap", 5), 0, 0], speed=30,
-              standard=["Longsword"], opportunity="auto")],
+              standard=["Longsword"], opportunity="auto",
+              **({"reach": setup["reach"]} if "reach" in setup else {}))],
         setup["seed"], scoped=True,
     )
     state["order"] = [1, 0]

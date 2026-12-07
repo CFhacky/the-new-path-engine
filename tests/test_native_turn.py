@@ -210,17 +210,12 @@ class KernelTurn(unittest.TestCase):
 
     def test_unsupported_steps_are_explicit(self):
         state = opening(0)
-        reach = cl.control_state(dict(seed=7))
-        reach["tape"], reach["cursor"] = [], 0
-        reach["actors"][1]["reach"] = 10
         cases = [
-            (state, {"tumble": True, "move": [5, 0, 0]}, "declaration tumble"),
             # The reference refuses with an interpreter-specific message.
             (state, {"move": [5, 0]}, "route point other than three numbers"),
             (dict(state, zones=[]), {}, "state key zones"),
             ({k: v for k, v in state.items() if k not in ("tape", "cursor")}, {},
              "dice without a retained tape"),
-            (reach, {}, "actor key reach"),
         ]
         with self.native():
             for s, plan, why in cases:
@@ -272,9 +267,52 @@ SCENES["summon-fight"] = (dict(cl.SUMMON, gap=5, hob_hp=6), [[{"main": "Summon M
 SCENES["summon-twice"] = (SUMMONING, [[{"main": "Summon Monster I"}], [{}], [{}],
                                       [{"main": "Summon Monster I"}, {}]] + [[{}]] * 8)
 
+# A hobgoblin with (test-receipt) Cleave drops the rat and swings on at the
+# evoker beside it.
+SCENES["cleave"] = (dict(cl.SUMMON, gap=5, hob_feats=["Cleave"]), [[{"main": "Summon Monster I"}]] + [[{}]] * 30)
+SCENES["great-cleave"] = (dict(cl.SUMMON, gap=5, hob_feats=["Cleave", "Great Cleave"]),
+                          [[{"main": "Summon Monster I"}]] + [[{}]] * 30)
+
+
+# The hobgoblin declares Power Attack (test receipt) on its turns; the
+# declaration also prices its opportunity attacks and any Cleave swing.
+POWER = dict(cl.SUMMON, gap=5, hob_feats=["Power Attack", "Cleave"])
+SCENES["power-attack"] = (POWER, [[{"main": "Summon Monster I"}], [{}], [{"power_attack": 1}, {}]]
+                          + [[{}], [{}], [{"power_attack": 2}, {}]] * 8)
+SCENES["power-attack-guard"] = (dict(POWER, opportunity="auto"),
+                                [[{"main": "Summon Monster I"}], [{}], [{"power_attack": 1}, {}]]
+                                + [[{"main": "Magic Missile"}, {}], [{}], [{"power_attack": 1}, {}]] * 6)
+
+
+# A 10 ft reach threatens the evoker's square at 10 ft and the squares it
+# moves through.
+REACH = dict(cl.OPPORTUNITY, gap=10, reach=10)
+CAST = [{"main": "Magic Missile"}, {"main": "Quarterstaff"}, {}]
+SCENES["reach-cast"] = (REACH, [[{"main": "pass"}], CAST] * 6)
+SCENES["reach-withdraw"] = (REACH, [[{"main": "pass"}], [{"move": [-15, 0, 0]}], [{}], CAST])
+# The rat threatens the hobgoblin, so the evoker's ray fires into melee (-4).
+TUMBLER = dict(cl.OPPORTUNITY, tumble=8)
+SCENES["tumble"] = (TUMBLER, [[{"main": "pass"}], [{"move": [-15, 0, 0], "tumble": True}], [{}], CAST] * 3)
+SCENES["tumble-fast"] = (TUMBLER, [[{"main": "pass"}], [{"move": [-30, 0, 0], "tumble": True,
+                                                          "accelerated_tumble": True}], [{}], CAST] * 3)
+SCENES["tumble-past"] = (TUMBLER, [[{"main": "pass"}], [{"move": [10, 5, 0], "tumble": True,
+                                                          "tumble_order": ["Hob"]}], [{}], CAST] * 3)
+SCENES["tumble-unskilled"] = (cl.OPPORTUNITY, [[{"main": "pass"}], [{"move": [-15, 0, 0], "tumble": True},
+                                                                    {"move": [-15, 0, 0]}], [{}], CAST])
+SCENES["tumble-bad"] = (TUMBLER, [[{"main": "pass"}], [{"move": [-15, 0, 0], "tumble": True, "withdraw": True},
+                                                       {"accelerated_tumble": True},
+                                                       {"move": [-15, 0, 0], "tumble": True, "tumble_order": ["Nobody"]},
+                                                       {"move": [-15, 0, 0], "tumble": "x"},
+                                                       {"move": [-15, 0, 0], "tumble": True}], [{}], CAST])
+SCENES["into-melee"] = (dict(cl.SUMMON, gap=10, rat_opportunity="auto"),
+                        [[{"main": "Summon Monster I"}], [{}], [{}]]
+                        + [[{"main": "Ray of Frost"}, {}], [{}], [{}]] * 8)
+
+
 
 def build(setup):
-    return (cl.summon_state if setup.get("fixture") == "controls-summon" else cl.control_state)(setup)
+    states = {"controls-summon": cl.summon_state, "controls-opportunity": cl.opportunity_state}
+    return states.get(setup.get("fixture"), cl.control_state)(setup)
 
 
 # What a scene may reach that the kernel turn does not resolve yet.
@@ -890,8 +928,6 @@ class KernelMovement(unittest.TestCase):
 
     def test_movement_outside_the_slice_is_explicit(self):
         base = taped(moving(2), scripted([{"move": [-20, 0, 0]}]), 2)
-        reach = copy.deepcopy(base)
-        reach["actors"][1]["reach"] = 10
         by_form = copy.deepcopy(base)
         by_form["actors"][1]["opportunity"] = {"*": "Longsword"}
         unarmed = copy.deepcopy(base)
@@ -899,13 +935,9 @@ class KernelMovement(unittest.TestCase):
         receipt = copy.deepcopy(base)
         receipt["sheets"][0]["feat_checks"] = [dict(name="Mobility", status="pass")]
         cases = [
-            (base, {"move": [-20, 0, 0], "tumble": True}, "declaration tumble"),
-            (base, {"move": [-20, 0, 0], "tumble": False}, "declaration tumble"),
-            (base, {"move": [-20, 0, 0], "accelerated_tumble": True}, "declaration accelerated_tumble"),
             (base, {"stride": True, "move": [-20, 0, 0]}, "declaration stride"),
             (base, {"move": [1, 2]}, "route point other than three numbers"),
             (base, {"move": None}, "route point other than three numbers"),
-            (reach, {"move": [-20, 0, 0]}, "actor key reach"),
             (by_form, {}, "opportunity by form"),
             (unarmed, {}, "opportunity rule"),
             (receipt, {"move": [-20, 0, 0]}, "Mobility receipt"),

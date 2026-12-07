@@ -84,7 +84,9 @@ const CARD_KEYS: [&str; 24] = [
     "dr", "sr", "defense", "initiative", "bab", "saves", "skills", "abilities", "omitted", "pools",
     "policy", "forms", "initial_form",
 ];
-const UNIT_KEYS: [&str; 20] = [
+const UNIT_KEYS: [&str; 22] = [
+    "power_attack",
+    "cleave_used",
     "flat_footed",
     "form",
     "fatigue",
@@ -166,8 +168,8 @@ const PROVOKING: [&str; 2] = [CASTING, "move more than 5 feet"];
 const CASTING: &str = "cast a spell (1 action casting time)";
 /// skill_check.ACTIONS_TABLE["_source"].
 const ACTION_SOURCE: &str = "PH p.133-160";
-const ACTOR_KEYS: [&str; 9] =
-    ["id", "team", "position", "speed", "spells", "standard", "opportunity", "flat_footed", "summoned_by"];
+const ACTOR_KEYS: [&str; 11] =
+    ["tumble", "reach", "id", "team", "position", "speed", "spells", "standard", "opportunity", "flat_footed", "summoned_by"];
 /// Every declaration key the roster accepts (roster.py `run`).
 const DECLARATIONS: [&str; 23] = [
     "toward",
@@ -194,8 +196,10 @@ const DECLARATIONS: [&str; 23] = [
     "drop_item",
     "note_scent",
 ];
-const SUPPORTED_DECLARATIONS: [&str; 9] =
-    ["main", "swift", "target", "power_attack", "expertise", "move", "path", "ready", "withdraw"];
+const SUPPORTED_DECLARATIONS: [&str; 12] = [
+    "main", "swift", "target", "power_attack", "expertise", "move", "path", "ready", "withdraw", "tumble",
+    "tumble_order", "accelerated_tumble",
+];
 const SEVERITY: [&str; 4] = [
     "Light — no lasting effect, GM narrates the graze",
     "Serious — bleeding/penalty, GM narrates the wound",
@@ -437,6 +441,16 @@ pub fn run(state: Value, plan: Map<String, Value>) -> Value {
     }
 }
 
+#[derive(Default)]
+struct Tumbling {
+    /// Actors in declared tie order (tumble_order).
+    priority: Vec<usize>,
+    /// Opponents already rolled against on this move (+2 DC each).
+    checked: Vec<usize>,
+    /// Accelerated Tumble: -10.
+    penalty: i64,
+}
+
 struct Turn {
     s: Value,
     n: usize,
@@ -455,6 +469,10 @@ struct Turn {
     declaration: Option<Value>,
     /// The move action was spent moving (roster.Turn.moved).
     moved: bool,
+    /// The Tumble check under way for this move (roster `check`).
+    tumbling: Tumbling,
+    /// roster.Turn.pair: who faces whom during a Cleave swing.
+    pair: Option<(usize, usize)>,
     /// HP lost by a caster while a summoning is under way (roster Body.watch).
     watch: Vec<Option<Vec<i64>>>,
     /// A sense on some sheet (roster.Turn.sensing_active).
@@ -523,6 +541,12 @@ impl Turn {
             }
             if !a.get("speed").map_or(true, |s| is_int(s) && s.as_i64().is_some_and(|s| s >= 0)) {
                 return unsupported("actor speed");
+            }
+            if !a.get("reach").map_or(true, |s| is_int(s) && s.as_i64().is_some_and(|s| s >= 0)) {
+                return unsupported("actor reach");
+            }
+            if !a.get("tumble").map_or(true, is_int) {
+                return unsupported("actor Tumble bonus");
             }
             if !a.get("standard").map_or(true, |s| s.as_array().is_some_and(|s| s.iter().all(Value::is_string))) {
                 return unsupported("standard actions");
@@ -710,6 +734,8 @@ impl Turn {
         Ok(Turn {
             s,
             n,
+            pair: None,
+            tumbling: Tumbling::default(),
             watch,
             sensing,
             i,
@@ -1015,6 +1041,12 @@ impl Turn {
         if u.get("flat_footed").is_some_and(|f| f != &json!(true)) {
             return unsupported("flat-footed flag");
         }
+        if !u.get("power_attack").map_or(true, |a| a.as_u64().is_some()) {
+            return unsupported("per-swing Power Attack");
+        }
+        if u.get("cleave_used").is_some_and(|c| c != &json!(true)) {
+            return unsupported("cleave flag");
+        }
         if !u.get("opportunity_source").map_or(true, Value::is_null) {
             return unsupported("opportunity source");
         }
@@ -1115,6 +1147,22 @@ impl Turn {
     }
     fn pos(&self, k: usize) -> P {
         coords(&self.s["actors"][k]["position"]).unwrap_or([0.0; 3])
+    }
+    /// The actor's reach in feet (roster default 5).
+    fn reach(&self, k: usize) -> f64 {
+        self.s["actors"][k].get("reach").and_then(Value::as_f64).unwrap_or(5.0)
+    }
+    /// roster.Turn.target_engaged_in_melee: a creature on the attacker's side
+    /// with an opportunity rule threatens the target.
+    fn engaged(&self, i: usize, j: usize) -> bool {
+        (0..self.n).any(|k| {
+            k != j
+                && self.present(k)
+                && self.team(k) == self.team(i)
+                && self.s["actors"][k].get("opportunity").and_then(Value::as_str).is_some_and(|r| !r.is_empty())
+                && self.sees(k, j)
+                && self.dist(k, j) <= self.reach(k)
+        })
     }
     fn dist(&self, a: usize, b: usize) -> f64 {
         dist(self.pos(a), self.pos(b))
@@ -1244,6 +1292,11 @@ impl Turn {
         true
     }
     fn other(&self, k: usize) -> Option<usize> {
+        match self.pair {
+            Some((a, b)) if k == a => return Some(b),
+            Some((a, b)) if k == b => return Some(a),
+            _ => {}
+        }
         if k == self.i {
             self.target
         } else {
@@ -1368,6 +1421,24 @@ impl Turn {
                 return reject("full-round casting excludes movement");
             }
         }
+        let truthy = |v: Option<&Value>| match v {
+            None | Some(Value::Null) | Some(Value::Bool(false)) => false,
+            Some(Value::Number(n)) => n.as_f64() != Some(0.0),
+            Some(Value::String(x)) => !x.is_empty(),
+            Some(Value::Array(x)) => !x.is_empty(),
+            Some(Value::Object(x)) => !x.is_empty(),
+            Some(_) => true,
+        };
+        let routed = plan.contains_key("move") || plan.contains_key("path");
+        if !plan.get("accelerated_tumble").map_or(true, Value::is_boolean) {
+            return reject("invalid acceleration flag");
+        }
+        if plan.get("accelerated_tumble") == Some(&json!(true)) && !(truthy(plan.get("tumble")) && routed) {
+            return reject("acceleration requires a tumbling route");
+        }
+        if plan.contains_key("tumble_order") && !(truthy(plan.get("tumble")) && routed) {
+            return reject("Tumble tie order requires a tumbling route");
+        }
         if let Some(r) = plan.get("ready").cloned() {
             self.declare_ready(i, &r, &plan)?;
             plan.insert("main".into(), json!("auto"));
@@ -1437,6 +1508,7 @@ impl Turn {
         // A declared flat-footed opening ends when the creature first acts.
         if let Some(u) = self.s["units"][i].as_object_mut() {
             u.remove("flat_footed");
+            u.remove("power_attack");
         }
         // Turn upkeep, start-of-turn expiry (no modifiers), then the own turn.
         let (names, pools) = self.pools(i, true);
@@ -1490,10 +1562,24 @@ impl Turn {
                             && r["status"] == json!("pass")
                     })
                 });
-            if qualified {
-                return unsupported("Power Attack");
+            if !qualified {
+                return reject("requires qualified Power Attack");
             }
-            return reject("requires qualified Power Attack");
+            let row = self.s["sheets"][i]["feat_checks"]
+                .as_array()
+                .and_then(|rows| {
+                    rows.iter().find(|r| {
+                        r["name"].as_str().is_some_and(|n| n.to_lowercase() == "power attack") && r["status"] == json!("pass")
+                    })
+                })
+                .cloned()
+                .unwrap_or(Value::Null);
+            let Some(receipt) = row.get("sha256").filter(|v| v.is_string()).cloned() else {
+                return unsupported("feat receipt without a hash");
+            };
+            let amount = amount.as_i64().unwrap_or(0);
+            self.s["units"][i]["power_attack"] = json!(amount);
+            self.event(json!({"actor": i, "power_attack_declaration": amount, "source": receipt}));
         }
         self.target = None;
         if !skipped && !self.done() {
@@ -1828,15 +1914,26 @@ impl Turn {
                 return reject("choose one route");
             }
             // Withdrawal (PH p.143): a full-round move at double speed whose
-            // first square does not provoke. Tumble is outside the slice.
-            let withdraw = match plan.get("withdraw") {
-                None => false,
-                Some(Value::Bool(b)) => *b,
-                Some(_) => return reject("movement mode flag"),
+            // first square does not provoke. Tumble (PH p.85): a full-round
+            // move at half speed (full when accelerated, at -10) that rolls
+            // against each threat instead of provoking.
+            let flag = |k: &str| match plan.get(k) {
+                None => Some(false),
+                Some(Value::Bool(b)) => Some(*b),
+                Some(_) => None,
             };
-            if withdraw {
+            let (Some(withdraw), Some(tumble)) = (flag("withdraw"), flag("tumble")) else {
+                return reject("movement mode flag");
+            };
+            if withdraw && tumble {
+                return reject("choose withdrawal or Tumble");
+            }
+            if withdraw || tumble {
                 if self.condition(i).as_deref() == Some("staggered") {
                     return reject("staggered: full-round movement");
+                }
+                if plan.contains_key("stride") || plan.contains_key("form") {
+                    return reject("full-round movement conflict");
                 }
                 let main = plan.get("main").cloned().unwrap_or(json!("pass"));
                 if !(main == "pass" || main == "auto") {
@@ -1848,6 +1945,9 @@ impl Turn {
                 if lame {
                     return reject("impaired movement mode");
                 }
+            }
+            if tumble && self.s["actors"][i].get("tumble").is_none() && self.sheet_tumble(i)?.is_none() {
+                return reject("missing Tumble skill");
             }
             let route: Vec<Value> = match plan.get("path") {
                 Some(Value::Array(r)) if !r.is_empty() => r.clone(),
@@ -1871,9 +1971,30 @@ impl Turn {
                 route_distance += dist(prev, p);
                 prev = p;
             }
+            let order = plan.get("tumble_order").cloned().unwrap_or(json!([]));
+            let names: Option<Vec<usize>> = order
+                .as_array()
+                .and_then(|o| o.iter().map(|n| n.as_str().and_then(|n| self.ids.iter().position(|x| x == n))).collect());
+            let valid = names.as_ref().is_some_and(|v| (1..v.len()).all(|k| !v[..k].contains(&v[k])))
+                && (tumble || !plan.contains_key("tumble_order"));
+            if !valid {
+                return reject("invalid Tumble tie order");
+            }
+            let accelerated = plan.get("accelerated_tumble") == Some(&json!(true));
+            self.tumbling = Tumbling {
+                priority: names.unwrap_or_default(),
+                checked: Vec::new(),
+                penalty: if accelerated { 10 } else { 0 },
+            };
             let mut provoked: Vec<usize> = Vec::new();
             let (mut distance, mut budget) = (0.0f64, 0.0f64);
-            let limit = if withdraw { 2.0 } else { 1.0 };
+            let limit = if tumble {
+                if accelerated { 1.0 } else { 0.5 }
+            } else if withdraw {
+                2.0
+            } else {
+                1.0
+            };
             for (segment, (dest, &end)) in route.iter().zip(&points).enumerate() {
                 if dest.as_array().is_some_and(|d| d.iter().any(Value::is_boolean)) {
                     return reject("expected finite [x,y,z]");
@@ -1896,12 +2017,12 @@ impl Turn {
                 }
                 if feet != 0.0 && route_distance > 5.0 {
                     if !(withdraw && segment == 0) {
-                        self.provoke_threats(i, start, &mut provoked, "move more than 5 feet", None)?;
+                        self.provoke_threats(i, start, &mut provoked, "move more than 5 feet", None, tumble)?;
                         if self.movement_interrupted(i, start) {
                             return Ok(true);
                         }
                     }
-                    if self.crossed_threats(i, start, end, &mut provoked)? {
+                    if self.crossed_threats(i, start, end, &mut provoked, tumble)? {
                         self.moved = true;
                         return Ok(true);
                     }
@@ -1920,9 +2041,9 @@ impl Turn {
             if budget > limit + 1e-10 {
                 return reject("movement exceeds speed");
             }
-            spent = (distance != 0.0 && withdraw) || distance > 5.0;
+            spent = (distance != 0.0 && (withdraw || tumble)) || distance > 5.0;
             self.moved = spent;
-            if spent && !withdraw {
+            if spent && !(withdraw || tumble) {
                 let standard = self.standard(i);
                 let main = plan.get("main").cloned().unwrap_or(json!("pass"));
                 if !(main == "pass" || main == "auto" || standard.contains(&main)) {
@@ -1932,7 +2053,7 @@ impl Turn {
             }
             self.event(json!({
                 "actor": i, "origin": origin, "move": route.last(), "feet": distance,
-                "spent_main": spent, "withdrawal": withdraw, "tumbled": false,
+                "spent_main": spent, "withdrawal": withdraw, "tumbled": tumble,
             }));
         }
         let enemies: Vec<usize> = self.enemies(i).into_iter().filter(|&j| self.sees(i, j)).collect();
@@ -1983,16 +2104,23 @@ impl Turn {
         provoked: &mut Vec<usize>,
         reason: &str,
         candidates: Option<usize>,
+        tumble: bool,
     ) -> R<Vec<i64>> {
         if !PROVOKING.contains(&reason) {
             return unsupported(format!("provoking action {reason}"));
         }
         let mut damage = Vec::new();
-        for attacker in self.enemies(mover) {
+        let mut enemies = self.enemies(mover);
+        if tumble {
+            let rank = |j: usize, p: &Vec<usize>| p.iter().position(|&x| x == j).unwrap_or(p.len());
+            let p = self.tumbling.priority.clone();
+            enemies.sort_by_key(|&j| rank(j, &p));
+        }
+        for attacker in enemies {
             if candidates.is_some_and(|c| c != attacker) || provoked.contains(&attacker) || !self.present(attacker) {
                 continue;
             }
-            if dist(self.pos(attacker), origin) > 5.0 + 1e-9 {
+            if dist(self.pos(attacker), origin) > self.reach(attacker) + 1e-9 {
                 continue;
             }
             // roster.Turn.opportunity_rule: a single named melee rule (a rule
@@ -2012,7 +2140,15 @@ impl Turn {
             if left == 0 || self.disabled(attacker) {
                 continue;
             }
+            let attack = self.rule(attacker, &rule)["effects"][0].clone();
+            if let Some(blocker) = self.power_blocker(attacker, std::slice::from_ref(&attack)) {
+                self.event(json!({"actor": attacker, "target": mover, "opportunity_skipped": rule, "reason": blocker}));
+                continue;
+            }
             provoked.push(attacker);
+            if tumble && self.tumble_roll(mover, attacker, &self.s["actors"][mover]["position"].clone(), 15)? {
+                continue;
+            }
             self.s["units"][attacker]["opportunity_left"] = json!(left - 1);
             let prior = self.target;
             let (hp, nonlethal) = (self.ni(mover, "hp"), self.ni(mover, "nonlethal"));
@@ -2031,7 +2167,6 @@ impl Turn {
             }));
             // The strike itself, as the attacker's ordinary melee profile: no
             // {effect: profile} record follows, as in the reference.
-            let attack = self.rule(attacker, &rule)["effects"][0].clone();
             let struck = self.profile(attacker, &attack, true);
             self.target = prior;
             struck?;
@@ -2047,19 +2182,26 @@ impl Turn {
     }
 
     /// roster.Turn.crossed_threats for an ordinary (non-Tumble) segment.
-    fn crossed_threats(&mut self, mover: usize, start: P, end: P, provoked: &mut Vec<usize>) -> R<bool> {
+    fn crossed_threats(&mut self, mover: usize, start: P, end: P, provoked: &mut Vec<usize>, tumble: bool) -> R<bool> {
         let mut times: Vec<(usize, f64)> = Vec::new();
         for enemy in self.enemies(mover) {
             if provoked.contains(&enemy) {
                 continue;
             }
-            if let Some(f) = crossed_reach_exit(start, end, self.pos(enemy), 5.0) {
+            if let Some(f) = crossed_reach_exit(start, end, self.pos(enemy), self.reach(enemy)) {
                 times.push((enemy, f));
             }
         }
         let mut order = self.enemies(mover);
         let time = |j: usize| times.iter().find(|(k, _)| *k == j).map_or(2.0, |(_, f)| *f);
-        order.sort_by(|a, b| time(*a).partial_cmp(&time(*b)).unwrap_or(std::cmp::Ordering::Equal));
+        let priority = if tumble { self.tumbling.priority.clone() } else { Vec::new() };
+        let rank = |j: usize| priority.iter().position(|&x| x == j).unwrap_or(priority.len());
+        order.sort_by(|a, b| {
+            time(*a)
+                .partial_cmp(&time(*b))
+                .unwrap_or(std::cmp::Ordering::Equal)
+                .then(rank(*a).cmp(&rank(*b)))
+        });
         for enemy in order {
             let Some(&(_, fraction)) = times.iter().find(|(k, _)| *k == enemy) else {
                 continue;
@@ -2070,7 +2212,7 @@ impl Turn {
             let point = lerp(start, end, fraction);
             let at = coords(&point).unwrap_or(start);
             self.s["actors"][mover]["position"] = point;
-            self.provoke_threats(mover, at, provoked, "move more than 5 feet", Some(enemy))?;
+            self.provoke_threats(mover, at, provoked, "move more than 5 feet", Some(enemy), tumble)?;
             if self.movement_interrupted(mover, at) {
                 return Ok(true);
             }
@@ -2122,7 +2264,7 @@ impl Turn {
         if acting {
             if let Some(reason) = self.rule(i, name).get("provokes").and_then(Value::as_str).map(String::from) {
                 let at = self.pos(i);
-                let damage = self.provoke_threats(i, at, &mut Vec::new(), &reason, None)?;
+                let damage = self.provoke_threats(i, at, &mut Vec::new(), &reason, None, false)?;
                 let active = self.present(i) && !self.disabled(i) && !self.done();
                 if !active {
                     self.event(json!({"cancelled": name, "actor": i, "reason": "opportunity"}));
@@ -2256,9 +2398,12 @@ impl Turn {
                 Some("energy") if max_range.is_some_and(|m| distance > m) => {
                     return no("spell range or blocked path");
                 }
-                Some("profile") if distance > max_range.unwrap_or(5.0) => return no("profile range"),
+                Some("profile") if distance > max_range.unwrap_or(self.reach(k)) => return no("profile range"),
                 _ => {}
             }
+        }
+        if let Some(blocker) = self.power_blocker(k, &effects) {
+            return Ok(Some(blocker));
         }
         if self.unconscious(k) {
             return no("unconscious from nonlethal damage");
@@ -2524,7 +2669,19 @@ impl Turn {
         }
         let accuracy = e["accuracy"].as_i64().unwrap_or(0);
         let (count, sides, dice_mod) = parse_dice(e["dice"].as_str().unwrap_or("")).unwrap_or((0, 1, 0));
-        let weapon_bonus = e.get("bonus").and_then(Value::as_i64).unwrap_or(0) + self.mod_sum(i, "bonus");
+        let ranged_profile = e.get("ranged") == Some(&json!(true));
+        let amount = match e.get("_cleave_exchange") {
+            Some(x) => x.as_i64().unwrap_or(0),
+            None => self.s["units"][i].get("power_attack").and_then(Value::as_i64).unwrap_or(0),
+        };
+        // abilities.power_exchange: the attack penalty and the damage bonus.
+        let (exchange, extra_damage) = if amount == 0 || ranged_profile {
+            (0, 0)
+        } else {
+            let pair = self.op("power_attack", json!({"amount": amount, "category": e.get("power_category")}))?;
+            (pair[0].as_i64().unwrap_or(0), pair[1].as_i64().unwrap_or(0))
+        };
+                let weapon_bonus = e.get("bonus").and_then(Value::as_i64).unwrap_or(0) + self.mod_sum(i, "bonus") + extra_damage;
         let packets = e.get("nonlethal_packets").and_then(Value::as_array).cloned().unwrap_or_default();
         let (nonlethal_base, nonlethal_fury) = (packets.contains(&json!("base")), packets.contains(&json!("fury")));
         // The defender's form and active effects, for this strike only.
@@ -2535,8 +2692,7 @@ impl Turn {
         let crit_mult = e.get("multiplier").and_then(Value::as_i64).unwrap_or(2);
         let ranged = e.get("ranged") == Some(&json!(true));
         let fury = e.get("fury") != Some(&json!(false));
-        // A touch attack aims at the defender's touch AC. Shooting into melee
-        // costs nothing here: no ally of the attacker threatens the target.
+        // A touch attack aims at the defender's touch AC.
         let base = if e.get("touch") == Some(&json!(true)) {
             self.s["sheets"][j]["card"]["touch"].as_i64().unwrap_or(0)
         } else {
@@ -2546,7 +2702,26 @@ impl Turn {
         // the slice denies the defender its dodge bonus).
         let mobility = if opportunity { self.feat_receipt(j, "mobility")? } else { None };
         let ac = base + self.mod_sum(j, "ac") + if mobility.is_some() { 4 } else { 0 };
-        let to_hit = accuracy + self.mod_sum(i, "accuracy");
+        // Firing into melee: -4 unless Precise Shot, whose import is an open
+        // owner ruling.
+        let into_melee = e.get("shoot_into_melee") == Some(&json!(true)) && self.engaged(i, j);
+        let melee_penalty = if into_melee {
+            let precise = self.s["sheets"][i].get("feat_checks").and_then(Value::as_array).is_some_and(|rows| {
+                rows.iter().any(|r| {
+                    r["status"] == json!("pass") && r["name"].as_str().is_some_and(|n| n.to_lowercase() == "precise shot")
+                })
+            });
+            if precise {
+                return unsupported("Precise Shot");
+            }
+            4
+        } else {
+            0
+        };
+        let to_hit = e
+            .get("_cleave_bonus")
+            .and_then(Value::as_i64)
+            .unwrap_or(accuracy + self.mod_sum(i, "accuracy") - exchange - melee_penalty);
 
         let mut x = Map::new();
         x.insert("attacker".into(), json!(self.name(i)));
@@ -2773,6 +2948,15 @@ impl Turn {
         if let Some(sha) = mobility {
             x.insert("mobility".into(), json!({"bonus": 4, "source": sha}));
         }
+        if into_melee {
+            x.insert("firing_into_melee".into(), json!({"penalty": -melee_penalty, "precise_shot": null}));
+        }
+        if exchange != 0 {
+            x.insert(
+                "power_attack".into(),
+                json!({"penalty": exchange, "damage_bonus": extra_damage, "category": e["power_category"]}),
+            );
+        }
         // Back in profile: name the defense that was rolled.
         if let (Some(m), true) = (method, x.get("defense_rolled") == Some(&json!(true))) {
             if self.trace {
@@ -2789,15 +2973,8 @@ impl Turn {
         if dealt + fury_damage > 0 {
             let score = self.s["score"][i].as_i64().unwrap_or(0);
             self.s["score"][i] = json!(score + 1);
-            // roster.Turn.after_drop: only a Cleave feat strikes again.
-            if self.ni(j, "hp") <= 0
-                && !self.done()
-                && e.get("ranged") != Some(&json!(true))
-                && !self.disabled(i)
-                && self.present(i)
-                && self.qualified_any(i, &["cleave"])
-            {
-                return unsupported("Cleave after a drop");
+            if self.ni(j, "hp") <= 0 && !self.done() && self.after_drop(i, j, e, to_hit, exchange, opportunity)? {
+                return Ok(());
             }
             if self.done() {
                 return Ok(());
@@ -2809,14 +2986,150 @@ impl Turn {
         Ok(())
     }
 
-    /// A passed feat check of any of these names (casefolded).
-    fn qualified_any(&self, k: usize, names: &[&str]) -> bool {
-        self.s["sheets"][k].get("feat_checks").and_then(Value::as_array).is_some_and(|rows| {
-            rows.iter().any(|r| {
-                r["status"] == json!("pass") && r["name"].as_str().is_some_and(|n| names.contains(&n.to_lowercase().as_str()))
-            })
-        })
+    /// roster.sheet_tumble: an explicit d20 Tumble total on a 3.5 or hybrid card.
+    fn sheet_tumble(&self, k: usize) -> R<Option<Value>> {
+        let card = &self.s["sheets"][k]["card"];
+        if !matches!(card["system"].as_str(), Some("35" | "hybrid")) {
+            return Ok(None);
+        }
+        let found: Vec<&Value> = card["skills"]
+            .as_object()
+            .map(|m| m.iter().filter(|(k, _)| k.trim().to_lowercase() == "tumble").map(|(_, v)| v).collect())
+            .unwrap_or_default();
+        if found.len() > 1 {
+            return reject("ambiguous Tumble totals");
+        }
+        match found.first() {
+            None => Ok(None),
+            Some(v) if is_int(v) => Ok(Some((*v).clone())),
+            Some(_) => unsupported("Tumble total other than a whole number"),
+        }
     }
+
+    /// roster.Turn.tumble_roll: d20 + Tumble against 15 (or 25 through an
+    /// occupied space), +2 per opponent already checked on this move.
+    fn tumble_roll(&mut self, mover: usize, enemy: usize, origin: &Value, base: i64) -> R<bool> {
+        let dc = base + 2 * self.tumbling.checked.len() as i64;
+        if !self.tumbling.checked.contains(&enemy) {
+            self.tumbling.checked.push(enemy);
+        }
+        let face = self.die(20)?;
+        let sheet = self.sheet_tumble(mover)?;
+        let scene = self.s["actors"][mover].get("tumble").cloned();
+        let bonus = scene.clone().or(sheet.clone()).and_then(|v| v.as_i64()).unwrap_or(0);
+        let total = face + bonus - self.tumbling.penalty;
+        self.event(json!({
+            "surface": {},
+            "speed_penalty": self.tumbling.penalty,
+            "actor": mover,
+            "opponent": self.ids[enemy],
+            "origin": origin,
+            "face": face,
+            "tumble": total,
+            "base_dc": base,
+            "dc": dc,
+            "success": total >= dc,
+            "bonus": scene.clone().or(sheet.clone()).unwrap_or(Value::Null),
+            "sheet_bonus": sheet.unwrap_or(Value::Null),
+            "bonus_source": if scene.is_some() { "scene" } else { "sheet" },
+            "source": "PH p.85",
+        }));
+        Ok(total >= dc)
+    }
+
+    /// abilities.Turn.power_blocker: a declared Power Attack cannot reach a
+    /// direct melee profile without a category.
+    fn power_blocker(&self, k: usize, effects: &[Value]) -> Option<String> {
+        let amount = self.s["units"][k].get("power_attack").and_then(Value::as_i64).unwrap_or(0);
+        if amount == 0 {
+            return None;
+        }
+        let mut cursor = 0;
+        for (index, e) in effects.iter().enumerate() {
+            if e["op"] != json!("profile") || e.get("ranged") == Some(&json!(true)) {
+                continue;
+            }
+            let known = e.get("power_category").and_then(Value::as_str).is_some_and(|c| {
+                matches!(c, "light" | "unarmed" | "natural" | "one_hand" | "two_hand")
+            });
+            if !known {
+                return Some(format!(
+                    "Power Attack needs an explicit melee category (effect {}, swing {})",
+                    index + 1,
+                    cursor + 1
+                ));
+            }
+            cursor += 1;
+        }
+        None
+    }
+
+    /// roster.Turn.after_drop: Cleave (and Great Cleave once Cleave is used
+    /// this round) swings at the nearest other enemy in reach. True when a
+    /// swing was made, which ends the dropping profile.
+    fn after_drop(&mut self, i: usize, j: usize, e: &Value, bonus: i64, exchange: i64, opportunity: bool) -> R<bool> {
+        if e.get("ranged") == Some(&json!(true)) || self.disabled(i) || !self.present(i) {
+            return Ok(false);
+        }
+        let mut feats: Map<String, Value> = Map::new();
+        for row in self.s["sheets"][i].get("feat_checks").and_then(Value::as_array).cloned().unwrap_or_default() {
+            if row["status"] != json!("pass") {
+                continue;
+            }
+            let Some(sha) = row.get("sha256").filter(|v| v.is_string()) else {
+                return unsupported("feat receipt without a hash");
+            };
+            feats.insert(row["name"].as_str().unwrap_or("").to_lowercase(), sha.clone());
+        }
+        let used = self.s["units"][i].get("cleave_used") == Some(&json!(true));
+        if !feats.contains_key("cleave") || (used && !feats.contains_key("great cleave")) {
+            return Ok(false);
+        }
+        if ["once", "contact", "on_hit", "ray_cl", "scale", "check_bonus", "touch", "nightmare"]
+            .iter()
+            .any(|k| e.get(*k).is_some_and(|v| !(v.is_null() || v == &json!(false) || v == &json!(0))))
+        {
+            self.event(json!({"actor": i, "cleave_skipped": "special profile requires a separate ordinary attack"}));
+            return Ok(false);
+        }
+        let reach = e.get("max_range").and_then(Value::as_f64).map_or(self.reach(i), |r| r.min(self.reach(i)));
+        let order = self.order();
+        let origin = self.pos(i);
+        let mut best: Option<(f64, usize, usize)> = None;
+        for k in self.enemies(i) {
+            if k == j || !self.sees(i, k) {
+                continue;
+            }
+            let d = dist(origin, self.pos(k));
+            if d > reach {
+                continue;
+            }
+            let rank = order.iter().position(|&x| x == k).unwrap_or(usize::MAX);
+            if best.map_or(true, |(bd, br, _)| d < bd || (d == bd && rank < br)) {
+                best = Some((d, rank, k));
+            }
+        }
+        let Some((_, _, k)) = best else {
+            return Ok(false);
+        };
+        let feat = if used { "great cleave" } else { "cleave" };
+        self.s["units"][i]["cleave_used"] = json!(true);
+        self.event(json!({
+            "actor": i, "cleave": feat, "source": feats[feat], "dropped": self.ids[j],
+            "next_target": self.ids[k], "bonus": bonus,
+        }));
+        let mut extra = e.clone();
+        extra["_cleave_bonus"] = json!(bonus);
+        extra["_cleave_exchange"] = json!(exchange);
+        let prior = (self.pair, self.target);
+        self.pair = Some((i, k));
+        self.bind(i, k);
+        let result = self.profile(i, &extra, opportunity);
+        (self.pair, self.target) = prior;
+        result?;
+        Ok(true)
+    }
+
 
     /// abilities.Turn.feat_receipt: the first passed row of that name. A
     /// receipt whose hash is empty grants nothing, as in the reference.
