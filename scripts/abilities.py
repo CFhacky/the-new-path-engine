@@ -1444,10 +1444,48 @@ class Turn:
         self.rejection = reason
         return False
 
+    def profile_offsets(self, i, e):
+        offsets = e.get("offsets", [0])
+        if offsets == "iterative":
+            offsets = [0] * e.get("extra_slots", 0) + [
+                b - self.c[i]["bab"]
+                for b in f.bab_iteratives(self.c[i]["bab"], haste=self.mod(i, "extra") > 0)
+            ]
+        if e.get("_spent_slot"):
+            offsets = offsets[1:]
+        return offsets
+
+    def power_blocker(self, i, rule):
+        """Preview direct melee slots without spending dice, pools or declarations."""
+        amount = self.u[i].get("power_attack", 0)
+        if not amount:
+            return
+        remaining = self.u[i]["left"].copy()
+        cursor = 0
+        for index, effect in enumerate(rule.get("effects", []), 1):
+            if effect["op"] != "profile" or effect.get("ranged"):
+                continue
+            if effect.get("requires_limb") in self.d[i].crippled:
+                continue
+            count = len(self.profile_offsets(i, effect))
+            paid = effect.get("paid_slot")
+            if paid and remaining.get(paid, 0):
+                remaining[paid] -= 1
+                count += 1
+            if effect.get("power_category") not in POWER_FACTORS:
+                for slot in range(cursor, cursor + count):
+                    if isinstance(amount, list) and (slot >= len(amount) or not amount[slot]):
+                        continue
+                    return f"Power Attack needs an explicit melee category (effect {index}, swing {slot + 1})"
+            cursor += count
+
     def eligible(self, i, name):
         u = self.u[i]
         a = self.rules[i][name]
         w = a["time"]
+        blocker = self.power_blocker(i, a)
+        if blocker:
+            return self.reject(blocker)
         if w == "targeted" and not self.window.get("reflect_tag"):
             return self.reject("no qualifying targeted effect")
         if a.get("deflect") and not (
@@ -1653,7 +1691,8 @@ class Turn:
             )
         self.window["manual"] = previous
         if chosen is not None:
-            require(chosen in choices, f"illegal {w} action {chosen}")
+            reason = rejected.get(chosen, "unavailable")
+            require(chosen in choices, f"illegal {w} action {chosen} ({reason})")
             choices = [chosen]
         if w == "hurt" and chosen is None:
             primary = next((n for n in choices if not self.rules[i][n].get("additional")), None)
@@ -2025,14 +2064,7 @@ class Turn:
         c = self.c[j]
         if e.get("requires_limb") in self.d[i].crippled:
             return
-        offsets = e.get("offsets", [0])
-        if offsets == "iterative":
-            offsets = [0] * e.get("extra_slots", 0) + [
-                b - self.c[i]["bab"]
-                for b in f.bab_iteratives(self.c[i]["bab"], haste=self.mod(i, "extra") > 0)
-            ]
-        if e.get("_spent_slot"):
-            offsets = offsets[1:]
+        offsets = self.profile_offsets(i, e)
         paid = e.get("paid_slot")
         if paid and self.u[i]["left"][paid] > 0:
             self.u[i]["left"][paid] -= 1

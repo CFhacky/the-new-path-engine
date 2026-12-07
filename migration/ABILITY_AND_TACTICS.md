@@ -74,3 +74,9 @@ Rilvyr can change stances as a swift action. Leaving Pearl clears its accumulate
 * Reflection handles tagged single-target charm, fear or command modifiers once, consuming a reaction. Command implements halt only. Protection from Evil, other command choices, full invisibility and concentration, magic investigation, summons, Aspect autonomy, artifact exceptions and strategic natural-language powers remain incomplete.
 * Tempest confirms the trained Will 22 fear cone and ally exclusion. The retrieved text does not specify the exact HD-gap bands or complete duration table. Those outcomes remain unassigned. Name the Truth and Planar Override require scene-specific adjudication. Later Evening’s Edge installations stay in their own dated branch.
 * The engine can resolve additional manual choices that neither automatic policy pursues. There is no claim of complete autonomous character coverage. The separate fourth-edition D&D and Pathfinder compilations remain unverified.
+
+## Phase 4 mixed routines
+
+Arik can declare Power Attack on the classified opening kicks of Kicks and Talons and leave later swings at zero. A positive exchange on an unclassified direct profile now excludes that routine before selection. A manual request identifies the effect and swing. The preview shares iterative expansion with execution, skips ranged profiles and unavailable limbs, and counts a shared paid slot only while its pool lasts. It consumes no rolls or resources.
+
+The live regression exercises rejection and successful execution into the later profiles. A second test checks shared slots and ranged exclusion. This supplies no missing category or new character grant. The preview assumes uninterrupted direct effects and current resources. Conditional follow-ups and intervening state changes still require runtime checks. Next, inspect those paths and preserve declaration alignment when a profile ends early.
