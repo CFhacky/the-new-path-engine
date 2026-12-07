@@ -9,3 +9,5 @@ No decision here changes a sheet. Check current ratifications before escalating 
 * What precision does each sense permit? Separate awareness from exact targeting.
 
 These questions do not block scheduler work. Label affected runs provisional.
+
+* How long should a stun inflicted during the target’s own turn last? See [the paired duration trial](STUN_DURATION.md). The critical injury turn-loss rule is independent.

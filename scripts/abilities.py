@@ -1924,6 +1924,15 @@ class Turn:
                         )
                     if not immune and not saved:
                         for sub in declaration["effects"]:
+                            if (
+                                self.s.get("stun_duration") == "next_target_end"
+                                and j == self.i
+                                and declaration.get("immunity") == "stun"
+                                and sub.get("op") == "mod"
+                                and sub.get("target") == "other"
+                                and sub.get("until") == "end"
+                            ):
+                                sub = dict(sub, turns=sub.get("turns", 1) + 1)
                             self.effect(i, sub)
                 if not applied or not e.get("once"):
                     for sub in e.get("on_hit", []):
@@ -1987,6 +1996,14 @@ class Turn:
                     else min(p["max"], u["left"][k] + p.get("regen", 0))
                 )
             skipped = actor.begin_own_turn() or self.disabled(i) or bool(self.mod(i, "forgo_turn"))
+            if skipped and self.s.get("trace_choices"):
+                causes = ["incapacitated"] if actor.incapacitated else []
+                causes.extend(
+                    m["group"]
+                    for m in u["mods"]
+                    if m["stat"] in ("skip", "forgo_turn") and m["value"] > 0
+                )
+                self.events.append(dict(actor=i, turn_suppression=sorted(set(causes))))
             self.start_effects(i)
             hold = u.get("holding")
             if hold:

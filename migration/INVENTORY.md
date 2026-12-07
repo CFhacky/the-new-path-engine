@@ -80,6 +80,12 @@ Run from the checkout root after staging new modules.
 
 Imports ast, pathlib, subprocess
 
+### migration/stun_duration.py
+
+Compare two duration interpretations without changing campaign rules.
+
+Imports collections, pathlib, pit, sys
+
 ### migration/stun_timing.py
 
 Reproduce a paired, hypothetical comparison of Stunning Fist timing.

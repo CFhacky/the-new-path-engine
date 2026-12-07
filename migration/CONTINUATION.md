@@ -1,5 +1,11 @@
 # New Path Engine continuing work
 
+## Turn suppression and Rilvyr’s saves
+
+The [decision audit](DECISIONS_IN_PLAY.md) now separates failed saves, unavailable Iron Heart Focus reactions, applications and subsequent suppressed turns. In this sample three failures occurred during critical suppression, two with no reaction and one during recovery. Only two subsequent turns were suppressed solely by stun under the existing duration. The [duration comparison](STUN_DURATION.md) isolates an optional scenario interpretation. Set stun_duration to next_target_end in roster JSON or pit.fight to test it. Default remains current. No campaign ruling changed.
+
+Reproduce with python migration/stun_duration.py. All twelve affected seed and policy combinations matched native traces. Local suite passed 178 with one private corpus skip. Next examine reaction spending before the two no-reaction saves, verify recovery legality and test whether reserving a reaction improves outcomes without giving Rilvyr access to future rolls. Continue the source and character coverage work below.
+
 ## Stunning Fist timing
 
 Run python migration/stun_timing.py for the [paired trial](STUN_TIMING.md). Scenario JSON accepts delay_stun as actor IDs. In live state these become roster indices. In pit.fight use delay_stun=True for Arik. The policy waits within one attack sequence until an observed Parry roll or the last comparable attack bonus. It never inspects future dice. Withholding costs nothing. A declaration still spends both resources before the roll.

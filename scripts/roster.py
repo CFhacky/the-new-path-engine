@@ -896,6 +896,9 @@ def run(path, rounds, seed, scoped):
         scoped,
         data.get("zones"),
     )
+    if "stun_duration" in data:
+        require(data["stun_duration"] in ("current", "next_target_end"), "unknown stun duration")
+        state["stun_duration"] = data["stun_duration"]
     if "fall_policy" in data:
         require(data["fall_policy"] in ("physical_d6", "safe"), "unknown fall policy")
         state["fall_policy"] = data["fall_policy"]

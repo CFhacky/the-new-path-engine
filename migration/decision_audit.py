@@ -12,6 +12,7 @@ def run():
     stats = [{n: collections.Counter() for n in c["rules"]} for c in cards]
     openings = collections.Counter()
     failed = []
+    applications = []
     reasons = collections.Counter()
     wins = collections.Counter()
     totals, bouts = collections.Counter(), collections.Counter()
@@ -23,7 +24,23 @@ def run():
         observations = pit.monk_audit(logs)
         totals.update(observations)
         bouts.update(k for k, v in observations.items() if v)
-        for turn in logs:
+        for index, turn in enumerate(logs):
+            if any(
+                e.get("ability") == "Stunning Fist" and e.get("result") == "applied"
+                for e in turn["events"]
+            ):
+                following = next((t for t in logs[index + 1 :] if t["actor"] == 1), None)
+                outcome = "no subsequent Rilvyr turn"
+                if following:
+                    causes = [
+                        reason
+                        for event in following["events"]
+                        for reason in event.get("turn_suppression", [])
+                    ]
+                    outcome = ", ".join(causes) or "next turn available"
+                    if following["skipped"] and not causes:
+                        raise ValueError("unexplained skipped turn")
+                applications.append((seed, turn["round"], outcome))
             for e in turn["events"]:
                 if e.get("ability") == "Stunning Fist" and e.get("result") == "no trigger":
                     reasons[e["no_trigger_reason"]] += 1
@@ -87,6 +104,14 @@ def run():
     print("\n## Failed saves and Iron Heart Focus\n")
     for seed, turn, why in failed:
         print(f"- Seed {seed}, round {turn} — {why}")
+    if len(applications) != totals["Stun applied"]:
+        raise ValueError("application count mismatch")
+    print("\n## Rilvyr’s next scheduled turn after each stun\n")
+    print(
+        "Multiple causes can suppress the same turn. A fight that ends first provides no evidence of a lost subsequent turn.\n"
+    )
+    for seed, turn, outcome in applications:
+        print(f"- Seed {seed}, application in round {turn} — {outcome}")
     print("\n## Decision counts\n")
     print(
         "Available counts policy evaluations, including repeated checks during reactions. Used counts executions. Initial passives are installed outside action selection. A zero can mean the window never arose. The last column gives the most frequent exclusion. Manual choices require an explicit declaration in this profile.\n"
