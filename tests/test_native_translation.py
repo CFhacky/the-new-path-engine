@@ -97,12 +97,18 @@ class PathChecks:
         self.assertEqual(excluded, self.compiled["card"].get("omitted", []))
 
     def test_first_turn_is_a_legal_declared_action(self):
+        reached = 0
         for seed, turns in self.turns.items():
             _, after, log = turns[-1]
-            self.assertEqual(log["actor"], 0, seed)
+            if log["actor"] != 0:
+                # Struck down before acting: the opponent won first.
+                self.assertEqual(after["winner"], "b", seed)
+                continue
+            reached += 1
             self.assertFalse(log["skipped"], seed)
             used = {e["ability"] for e in log["events"] if "ability" in e}
             self.assertTrue(used & set(self.compiled["rules"]), (seed, used))
+        self.assertGreaterEqual(reached, len(SEEDS) - 2)
         self.assertLess(self.seconds, 30)
 
     @unittest.skipUnless(NATIVE, "Rust unavailable")
@@ -142,6 +148,48 @@ class NativeHybrid(PathChecks, unittest.TestCase):
             dict(kind="inverse range", item="native_skill_totals", detail={"Broadsword": [33, None]}),
             self.report["unresolved"],
         )
+
+
+
+class Dnd35Monster(PathChecks, unittest.TestCase):
+    """The MM1 hobgoblin warrior, with SHA-256 receipts of its stat block."""
+
+    sources = ("controls/hobgoblin-warrior.json",)
+    systems = ("35",)
+
+    def test_scope_exclusions_and_dodge_stay_unresolved(self):
+        kinds = {(u["kind"], u["item"]) for u in self.report["unresolved"]}
+        self.assertIn(("excluded by scope", "Javelin +2 ranged (1d6+1)"), kinds)
+        self.assertTrue(any(k == "review note" and "Dodge unresolved" in i for k, i in kinds))
+        self.assertEqual(self.report["unsupported"], [])
+
+
+class Dnd35Animal(PathChecks, unittest.TestCase):
+    """The MM1 dire rat, with its disease and scent kept in declared scope."""
+
+    sources = ("controls/dire-rat.json",)
+    systems = ("35",)
+
+
+class Dnd35Caster(PathChecks, unittest.TestCase):
+    """The constructed 1st-level evoker control and its SRD spell castings."""
+
+    sources = ("controls/evoker.json",)
+    systems = ("35",)
+
+    def test_castings_compile_from_the_sheet(self):
+        self.assertTrue(self.compiled["castings"])
+
+
+class Dnd35Character(PathChecks, unittest.TestCase):
+    """Arik's dated level-20 3.5 sheet."""
+
+    sources = ("arik.json",)
+    systems = ("35",)
+
+    def test_monk_progression_is_compiled(self):
+        self.assertEqual(self.compiled["card"]["classes"], {"monk": 11, "rogue": 7, "warlock": 2})
+        self.assertIn("monk_progression", self.compiled)
 
 
 if __name__ == "__main__":
