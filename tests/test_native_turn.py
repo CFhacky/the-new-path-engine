@@ -78,6 +78,15 @@ REFUSED = [
     {"power_attack": [1]},
     {"expertise": 1},
     {"expertise": "x"},
+    # Movement and Ready: the duel hobgoblins have no speed or standard action.
+    {"move": [5, 0, 0]},
+    {"move": [True, 0, 0]},
+    {"path": []},
+    {"path": "x"},
+    {"move": [5, 0, 0], "path": [[5, 0, 0]]},
+    {"ready": 5},
+    {"ready": {"against": "Nobody", "when": "Longsword", "action": "Longsword"}},
+    {"ready": {"against": "H2", "when": "Longsword", "action": "Longsword"}, "main": "Longsword"},
 ]
 
 
@@ -201,23 +210,152 @@ class KernelTurn(unittest.TestCase):
 
     def test_unsupported_steps_are_explicit(self):
         state = opening(0)
+        reach = cl.control_state(dict(seed=7))
+        reach["tape"], reach["cursor"] = [], 0
+        reach["actors"][1]["reach"] = 10
         cases = [
-            (state, {"move": [5, 0, 0]}, "declaration move"),
+            (state, {"tumble": True, "move": [5, 0, 0]}, "declaration tumble"),
+            # The reference refuses with an interpreter-specific message.
+            (state, {"move": [5, 0]}, "route point other than three numbers"),
             (dict(state, zones=[]), {}, "state key zones"),
             ({k: v for k, v in state.items() if k not in ("tape", "cursor")}, {},
              "dice without a retained tape"),
+            (reach, {}, "actor key reach"),
         ]
-        # An independent control fixture outside the slice: the evoker roster.
-        evoker = cl.control_state(dict(seed=7))
-        evoker["tape"], evoker["cursor"] = [], 0
-        cases.append((evoker, {}, ""))
         with self.native():
             for s, plan, why in cases:
                 with self.subTest(why=why), self.assertRaises(bridge.Unsupported) as caught:
                     cl.attempt(copy.deepcopy(s), plan, 0, bridge.turn)
                 self.assertIn(why, str(caught.exception))
-        # The Python resolver refuses the move; the kernel does not pretend to.
-        self.assertEqual(refusal(r.step, state, {"move": [5, 0, 0]})[0], "unavailable movement")
+        self.assertIsNotNone(refusal(r.step, state, {"move": [5, 0]})[0])
+
+
+def planner(plans):
+    def choose(state, history):
+        done = sum(1 for e in history if e["kind"] == "turn")
+        return plans[done] if done < len(plans) else None
+
+    return choose
+
+
+def ready(when, within=5, action="Longsword"):
+    return {"ready": {"against": "Evoker", "when": when, "action": action, "within": within}}
+
+
+# Scenes on the independent evoker and hobgoblin control fixtures. The first
+# two are the committed samples' scripts; the rest vary the route, the range
+# and the readied trigger.
+SCENES = {
+    "interrupt": (cl.INTERRUPT, cl.INTERRUPT_PLANS),
+    "passing": (cl.PASSING, cl.PASSING_PLANS),
+    "passing-wide": (cl.PASSING, [[ready("@move", 10)], [{"move": [20, 4, 0]}]]),
+    "path": (cl.PASSING, [[ready("@move")], [{"path": [[5, 4, 0], [20, 4, 0]]}]]),
+    "through": (cl.PASSING, [[ready("@move")], [{"move": [25, 0, 0]}]]),
+    "retreat": (cl.INTERRUPT, [[ready("Magic Missile")], [{"move": [-20, 0, 0]}], [{}]]),
+    "ray": (cl.INTERRUPT, [
+        [ready("Ray of Frost")],
+        [{"main": "Ray of Frost", "move": [5, 0, 0]}, {"main": "Quarterstaff", "move": [5, 0, 0]}],
+        [{}],
+    ]),
+}
+# What a scene may reach that the kernel turn does not resolve yet.
+OPEN = {"energy effect", "ray or energy damage"}
+
+
+@unittest.skipUnless(NATIVE, "Rust unavailable")
+class KernelInterrupt(unittest.TestCase):
+    """Ready, movement, spell interruption and Concentration on the kernel turn."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.exe = kernel()
+
+    def native(self):
+        return bridge.native(self.exe, "replay")
+
+    def test_samples_come_from_kernel_events(self):
+        for name in ("interrupt-7", "passing-0"):
+            title = cl.SAMPLES[name][0]
+            path = ROOT / "migration" / "combat_log" / f"{name}.trace.json"
+            committed = json.loads(path.read_text(encoding="utf8"))
+            plans = cl.INTERRUPT_PLANS if name.startswith("interrupt") else cl.PASSING_PLANS
+            state = cl.control_state(committed["setup"])
+            state["tape"], state["cursor"] = [list(f) for f in committed["tape"]], 0
+            counts = collections.Counter()
+            with self.native():
+                trace, final, initial = cl.record(
+                    state, planner(plans), setup=dict(committed["setup"]),
+                    step=lambda s, p: bridge.turn(s, p, counts), retained=True)
+                check = cl.replay(committed, cl.control_state(committed["setup"]), step=bridge.turn)
+            with self.subTest(sample=name):
+                self.assertFalse(check["diverged"], check)
+                strip = lambda s: {k: v for k, v in s.items() if k not in ("tape", "cursor")}  # noqa: E731
+                trace["initial_sha256"] = cl.digest(strip(initial))
+                trace["final_sha256"] = cl.digest(strip(final))
+                trace["provenance"] = committed["provenance"]
+                self.assertIsNone(difference(committed, trace))
+                command = f"python scripts/combat_log.py verify migration/combat_log/{name}.trace.json"
+                rendered = cl.markdown(trace, title, command)
+                self.assertEqual(rendered, (ROOT / "migration" / "combat_log" / f"{name}.md")
+                                 .read_text(encoding="utf8"))
+                self.assertGreater(counts["clock"], 0)
+                self.assertGreater(counts["attack_roll"], 0)
+
+    def test_scenes_replay_on_the_kernel(self):
+        reached = collections.Counter()
+        replayed = collections.Counter()
+        for scene, (setup, plans) in SCENES.items():
+            for seed in range(16):
+                setup_seed = dict(setup, seed=seed)
+                trace, _, _ = cl.record(cl.control_state(setup_seed), planner(plans),
+                                        setup=setup_seed)
+                with self.subTest(scene=scene, seed=seed), self.native():
+                    try:
+                        check = cl.replay(trace, cl.control_state(setup_seed), step=bridge.turn)
+                    except bridge.Unsupported as exc:
+                        self.assertIn(str(exc), OPEN)
+                        reached[str(exc)] += 1
+                        continue
+                    self.assertFalse(check["diverged"], check)
+                    replayed[scene] += 1
+        # Every scene replays in full on some seeds; the rest stop only at a
+        # named step the kernel does not resolve yet.
+        for scene in SCENES:
+            self.assertGreater(replayed[scene], 0, (scene, reached))
+
+    def test_refused_declarations_spend_nothing(self):
+        opening = cl.control_state(dict(cl.INTERRUPT, seed=3))
+        opening["tape"], opening["cursor"] = [], 0
+        held = copy.deepcopy(opening)
+        held, _ = r.step(held, ready("Magic Missile"))
+        held["cursor"] = 0
+        cases = [
+            (opening, {"ready": 5}),
+            (opening, dict(ready("Magic Missile"), main="Longsword")),
+            (opening, {"ready": {"against": "Nobody", "when": "Magic Missile", "action": "Longsword"}}),
+            (opening, {"ready": {"against": "Hob", "when": "Magic Missile", "action": "Longsword"}}),
+            (opening, ready("Fireball")),
+            (opening, ready(5)),
+            (opening, ready("Quarterstaff", action="Javelin")),
+            (opening, ready("@move", -1)),
+            (opening, ready("@move", True)),
+            (opening, {"path": []}),
+            (opening, {"move": [5, 0, 0], "path": [[5, 0, 0]]}),
+            (opening, {"move": [True, 0, 0]}),
+            (held, {"main": "Summon Monster I", "move": [5, 0, 0]}),
+            (held, {"main": "Magic Missile", "move": [60, 0, 0]}),
+            (held, {"main": "Magic Missile", "move": [20, 0, 0]}),
+            (held, {"main": "Quarterstaff"}),
+            (held, {"ready": {"against": "Hob", "when": "Longsword", "action": "Quarterstaff"}}),
+        ]
+        for state, plan in cases:
+            expected = refusal(r.step, state, plan)
+            with self.native():
+                actual = refusal(bridge.turn, state, plan)
+            with self.subTest(plan=plan):
+                self.assertIsNotNone(expected[0])
+                self.assertEqual(expected, actual)
+                self.assertTrue(actual[1])
 
 
 if __name__ == "__main__":

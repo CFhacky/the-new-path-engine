@@ -8,9 +8,12 @@
 //! the end of the turn. Python supplies the state and renders the log; it is
 //! never asked whether an action is legal or what step comes next.
 //!
-//! Supported slice: two actors on opposing teams whose sheets hold ordinary
-//! melee `profile` abilities and a hybrid Parry, with no modifiers, pools,
-//! forms, senses, terrain, movement or reaction rules. Anything else returns
+//! Supported slice: two actors on opposing teams whose sheets hold main-action
+//! abilities (melee and touch-ray profiles, energy spells, summons) with a
+//! hybrid Parry and daily spell pools, and no modifiers, forms, senses,
+//! terrain or opportunity-attack rules. Turns may move along a declared route,
+//! cast with Concentration, and declare or trigger Ready on the initiative
+//! timeline (`main.rs` scheduler). Anything else returns
 //! `{"unsupported": reason}` before the turn starts, or at the step that needs
 //! it, so a test can never pass by handing execution back to Python.
 //!
@@ -39,7 +42,7 @@ fn unsupported<T>(why: impl Into<String>) -> R<T> {
     Err(Stop::Unsupported(why.into()))
 }
 
-const STATE_KEYS: [&str; 13] = [
+const STATE_KEYS: [&str; 15] = [
     "actors",
     "sheets",
     "units",
@@ -53,6 +56,8 @@ const STATE_KEYS: [&str; 13] = [
     "tape",
     "cursor",
     "trace_choices",
+    "timeline",
+    "held",
 ];
 const CARD_KEYS: [&str; 21] = [
     "name", "system", "status", "scope", "source", "reviewed", "hp", "max_hp", "ac", "touch",
@@ -107,7 +112,7 @@ const NATIVE_KEYS: [&str; 25] = [
     "critical_immune",
     "nonlethal",
 ];
-const PROFILE_KEYS: [&str; 7] = [
+const PROFILE_KEYS: [&str; 14] = [
     "op",
     "accuracy",
     "dice",
@@ -115,7 +120,20 @@ const PROFILE_KEYS: [&str; 7] = [
     "critical",
     "multiplier",
     "power_category",
+    "damage_kind",
+    "ranged",
+    "touch",
+    "fury",
+    "max_range",
+    "shoot_into_melee",
+    "ray_cl",
 ];
+const ENERGY_KEYS: [&str; 9] =
+    ["op", "value", "packets", "max_range", "target", "kind", "cl", "sr", "condition"];
+const RULE_KEYS: [&str; 8] =
+    ["time", "effects", "manual", "verbal", "cost", "provokes", "needs_sight", "full_round"];
+/// skill_check.ACTIONS_TABLE rows the slice can provoke with (provokes_aoo True).
+const PROVOKING: [&str; 2] = ["cast a spell (1 action casting time)", "move more than 5 feet"];
 /// Every declaration key the roster accepts (roster.py `run`).
 const DECLARATIONS: [&str; 23] = [
     "toward",
@@ -142,7 +160,8 @@ const DECLARATIONS: [&str; 23] = [
     "drop_item",
     "note_scent",
 ];
-const SUPPORTED_DECLARATIONS: [&str; 5] = ["main", "swift", "target", "power_attack", "expertise"];
+const SUPPORTED_DECLARATIONS: [&str; 8] =
+    ["main", "swift", "target", "power_attack", "expertise", "move", "path", "ready"];
 const SEVERITY: [&str; 4] = [
     "Light — no lasting effect, GM narrates the graze",
     "Serious — bleeding/penalty, GM narrates the wound",
@@ -220,6 +239,123 @@ fn parse_dice(expr: &str) -> Option<(i64, i64, i64)> {
     Some((count, sides, modifier))
 }
 
+// ---------------------------------------------------------------- geometry
+
+type P = [f64; 3];
+
+/// A JSON number as Python reads it in arithmetic (bools count as 0 and 1).
+fn real(v: &Value) -> Option<f64> {
+    match v {
+        Value::Bool(b) => Some(f64::from(u8::from(*b))),
+        _ => v.as_f64(),
+    }
+}
+
+fn coords(v: &Value) -> Option<P> {
+    match v.as_array().map(Vec::as_slice) {
+        Some([x, y, z]) => Some([real(x)?, real(y)?, real(z)?]),
+        _ => None,
+    }
+}
+
+/// Python's `math.dist`: the square root of the exact sum of squares,
+/// correctly rounded. The sum is kept as a double-double and the root gets
+/// one Newton correction, so integer and half-integer layouts match exactly.
+fn dist(a: P, b: P) -> f64 {
+    let (mut hi, mut lo) = (0.0f64, 0.0f64);
+    for c in 0..3 {
+        let d = a[c] - b[c];
+        let p = d * d;
+        let e = d.mul_add(d, -p);
+        let s = hi + p;
+        let v = s - hi;
+        lo += (hi - (s - v)) + (p - v) + e;
+        hi = s;
+    }
+    let s = hi + lo;
+    let l = lo - (s - hi);
+    if s <= 0.0 {
+        return 0.0;
+    }
+    let r = s.sqrt();
+    r + ((-r).mul_add(r, s) + l) / (2.0 * r)
+}
+
+/// roster.range_entry: earliest fraction of a→b within `radius` of `centre`.
+fn range_entry(a: P, b: P, centre: P, radius: Option<f64>) -> Option<f64> {
+    let Some(radius) = radius else {
+        return Some(0.0);
+    };
+    let d = [b[0] - a[0], b[1] - a[1], b[2] - a[2]];
+    let f = [a[0] - centre[0], a[1] - centre[1], a[2] - centre[2]];
+    let aa = d[0] * d[0] + d[1] * d[1] + d[2] * d[2];
+    let bb = 2.0 * (f[0] * d[0] + f[1] * d[1] + f[2] * d[2]);
+    let cc = (f[0] * f[0] + f[1] * f[1] + f[2] * f[2]) - radius * radius;
+    if cc <= 1e-9 {
+        return Some(0.0);
+    }
+    if aa == 0.0 {
+        return None;
+    }
+    let disc = bb * bb - 4.0 * aa * cc;
+    if disc < 0.0 {
+        return None;
+    }
+    let t = (-bb - disc.sqrt()) / (2.0 * aa);
+    (0.0..=1.0).contains(&t).then_some(t)
+}
+
+/// terrain.interval for a reach sphere (its bounding box plus the radius).
+fn sphere_interval(a: P, b: P, centre: P, radius: f64) -> Option<(f64, f64)> {
+    let (mut lo, mut hi) = (0.0f64, 1.0f64);
+    for c in 0..3 {
+        let (x, y, l, h) = (a[c], b[c], centre[c] - radius, centre[c] + radius);
+        if x == y {
+            if !(l <= x && x <= h) {
+                return None;
+            }
+        } else {
+            let (p, q) = ((l - x) / (y - x), (h - x) / (y - x));
+            let (u, v) = if q < p { (q, p) } else { (p, q) };
+            lo = lo.max(u);
+            hi = hi.min(v);
+            if lo > hi {
+                return None;
+            }
+        }
+    }
+    let mid = |c: usize| ((centre[c] - radius) + (centre[c] + radius)) / 2.0;
+    let delta = [b[0] - a[0], b[1] - a[1], b[2] - a[2]];
+    let offset = [a[0] - mid(0), a[1] - mid(1), a[2] - mid(2)];
+    let aa = delta[0] * delta[0] + delta[1] * delta[1] + delta[2] * delta[2];
+    let bb = delta[0] * offset[0] + delta[1] * offset[1] + delta[2] * offset[2];
+    let cc = (offset[0] * offset[0] + offset[1] * offset[1] + offset[2] * offset[2]) - radius * radius;
+    if aa == 0.0 {
+        return (cc <= 0.0).then_some((lo, hi));
+    }
+    let disc = bb * bb - aa * cc;
+    if disc < 0.0 {
+        return None;
+    }
+    lo = lo.max((-bb - disc.sqrt()) / aa);
+    hi = hi.min((-bb + disc.sqrt()) / aa);
+    (lo <= hi).then_some((lo, hi))
+}
+
+/// terrain.crossed_reach_exit: the fraction where a segment that starts and
+/// ends outside a reach sphere leaves it.
+fn crossed_reach_exit(start: P, end: P, centre: P, reach: f64) -> Option<f64> {
+    if reach <= 0.0 || dist(start, centre).min(dist(end, centre)) <= reach {
+        return None;
+    }
+    let (lo, hi) = sphere_interval(start, end, centre, reach)?;
+    (hi - lo > 1e-10).then_some(hi)
+}
+
+fn lerp(a: P, b: P, t: f64) -> Value {
+    json!([a[0] + t * (b[0] - a[0]), a[1] + t * (b[1] - a[1]), a[2] + t * (b[2] - a[2])])
+}
+
 pub fn resolve(line: &str) -> Result<Value, String> {
     let v: Value = serde_json::from_str(line).map_err(|e| e.to_string())?;
     if v.get("version") != Some(&json!(1))
@@ -280,6 +416,10 @@ struct Turn {
     swift: bool,
     trace: bool,
     ops: Map<String, Value>,
+    /// A Ready declared this turn (roster.Turn.declaration).
+    declaration: Option<Value>,
+    /// The move action was spent moving (roster.Turn.moved).
+    moved: bool,
 }
 
 impl Turn {
@@ -333,8 +473,30 @@ impl Turn {
                 Some(a) => a,
                 None => return unsupported("actor record"),
             };
-            if let Some(k) = a.keys().find(|k| !matches!(k.as_str(), "id" | "team" | "position")) {
+            if let Some(k) = a
+                .keys()
+                .find(|k| !matches!(k.as_str(), "id" | "team" | "position" | "speed" | "spells" | "standard"))
+            {
                 return unsupported(format!("actor key {k}"));
+            }
+            if !a.get("speed").map_or(true, |s| is_int(s) && s.as_i64().is_some_and(|s| s >= 0)) {
+                return unsupported("actor speed");
+            }
+            if !a.get("standard").map_or(true, |s| s.as_array().is_some_and(|s| s.iter().all(Value::is_string))) {
+                return unsupported("standard actions");
+            }
+            if !a.get("spells").map_or(true, |s| {
+                s.as_object().is_some_and(|s| {
+                    s.values().all(|x| {
+                        x.as_object().is_some_and(|x| {
+                            x.len() == 2
+                                && x.get("level").is_some_and(is_int)
+                                && x.get("concentration").is_some_and(is_int)
+                        })
+                    })
+                })
+            }) {
+                return unsupported("spell record");
             }
             let (Some(id), Some(team)) = (a.get("id").and_then(Value::as_str), a.get("team").and_then(Value::as_str))
             else {
@@ -343,9 +505,9 @@ impl Turn {
             if !a
                 .get("position")
                 .and_then(Value::as_array)
-                .is_some_and(|p| p.len() == 3 && p.iter().all(Value::is_i64))
+                .is_some_and(|p| p.len() == 3 && p.iter().all(Value::is_number))
             {
-                return unsupported("non-integer position");
+                return unsupported("position");
             }
             ids.push(id.to_string());
             teams.push(team.to_string());
@@ -356,10 +518,64 @@ impl Turn {
         for sheet in state["sheets"].as_array().into_iter().flatten() {
             Self::check_sheet(sheet)?;
         }
-        for unit in state["units"].as_array().into_iter().flatten() {
+        for (k, unit) in state["units"].as_array().into_iter().flatten().enumerate() {
             Self::check_unit(unit)?;
+            let pools = state["sheets"][k]["card"]["pools"].as_object();
+            let left = unit["left"].as_object();
+            if pools.map(|p| p.keys().collect::<Vec<_>>()) != left.map(|l| l.keys().collect::<Vec<_>>()) {
+                return unsupported("pool balances other than the card's pools");
+            }
         }
-        let i = order[(index % 2) as usize];
+        // The initiative timeline and held Ready actions (roster.Turn with clock).
+        let timeline = state.get("timeline");
+        if timeline.is_some() != state.get("held").is_some() {
+            return unsupported("timeline without held actions");
+        }
+        let (i, round) = if let Some(tl) = timeline {
+            let strings = |k: &str| -> Option<Vec<String>> {
+                tl.get(k)?.as_array()?.iter().map(|x| x.as_str().map(String::from)).collect()
+            };
+            let (Some(tl_order), Some(pending)) = (strings("order"), strings("pending")) else {
+                return unsupported("timeline record");
+            };
+            let ready = tl.get("ready").and_then(Value::as_object);
+            if tl.as_object().map_or(0, Map::len) != 5
+                || !tl.get("round").is_some_and(|r| is_int(r) && r.as_i64().is_some_and(|r| r >= 1))
+                || tl.get("opened") != Some(&json!(false))
+                || ready.is_none()
+                || tl_order.len() != 2
+                || ids.iter().any(|x| !tl_order.contains(x))
+                || pending.is_empty()
+            {
+                return unsupported("timeline record");
+            }
+            let held = match state["held"].as_object() {
+                Some(h) => h,
+                None => return unsupported("held actions"),
+            };
+            for (key, h) in held {
+                let ok = ids.contains(key)
+                    && h.as_object().is_some_and(|h| {
+                        let n = h.len();
+                        (n == 3 || (n == 4 && h.get("within").is_some_and(is_int)))
+                            && ["against", "when", "action"].iter().all(|k| h.get(*k).is_some_and(Value::is_string))
+                    })
+                    && ready.and_then(|r| r.get(key)) == h.get("when");
+                if !ok {
+                    return unsupported("inconsistent Ready state");
+                }
+            }
+            if ready.is_some_and(|r| r.keys().any(|k| !held.contains_key(k))) {
+                return unsupported("inconsistent Ready state");
+            }
+            let first = ids.iter().position(|x| *x == pending[0]);
+            match first {
+                Some(k) => (k, tl["round"].as_i64().unwrap_or(1)),
+                None => return unsupported("timeline record"),
+            }
+        } else {
+            (order[(index % 2) as usize], 1 + (index / 2) as i64)
+        };
         // Defender.__post_init__ normalisation.
         for k in 0..2 {
             let native = &mut s["units"][k]["native"];
@@ -375,7 +591,7 @@ impl Turn {
             s,
             n: 2,
             i,
-            round: 1 + (index / 2) as i64,
+            round,
             ids,
             target: None,
             events: Vec::new(),
@@ -385,6 +601,8 @@ impl Turn {
             swift: false,
             trace,
             ops: Map::new(),
+            declaration: None,
+            moved: false,
         })
     }
 
@@ -396,8 +614,23 @@ impl Turn {
         if let Some(k) = card.keys().find(|k| !CARD_KEYS.contains(&k.as_str())) {
             return unsupported(format!("card key {k}"));
         }
-        if !card.get("pools").is_some_and(|p| p.as_object().is_some_and(Map::is_empty)) {
-            return unsupported("resource pools");
+        let pools = match card.get("pools").and_then(Value::as_object) {
+            Some(p) => p,
+            None => return unsupported("resource pools"),
+        };
+        for pool in pools.values() {
+            let ok = pool.as_object().is_some_and(|p| {
+                p.keys().all(|k| matches!(k.as_str(), "max" | "reset" | "regen"))
+                    && p.get("max").is_some_and(is_int)
+                    && p.get("reset").map_or(true, Value::is_string)
+                    && p.get("regen").map_or(true, is_int)
+            });
+            if !ok {
+                return unsupported("resource pool record");
+            }
+        }
+        if !card.get("touch").is_some_and(is_int) {
+            return unsupported("touch AC");
         }
         if !card.get("bab").is_some_and(Value::is_i64) {
             return unsupported("base attack bonus");
@@ -427,8 +660,24 @@ impl Turn {
                 Some(r) => r,
                 None => return unsupported(format!("rule {name}")),
             };
-            if let Some(k) = rule.keys().find(|k| !matches!(k.as_str(), "time" | "effects")) {
+            if let Some(k) = rule.keys().find(|k| !RULE_KEYS.contains(&k.as_str())) {
                 return unsupported(format!("rule key {k} on {name}"));
+            }
+            for k in ["manual", "verbal", "needs_sight", "full_round"] {
+                if !rule.get(k).map_or(true, Value::is_boolean) {
+                    return unsupported(format!("rule flag {k} on {name}"));
+                }
+            }
+            if !rule.get("provokes").map_or(true, Value::is_string) {
+                return unsupported(format!("provoking action on {name}"));
+            }
+            let costs_ok = rule.get("cost").map_or(true, |c| {
+                c.as_object().is_some_and(|c| {
+                    c.iter().all(|(k, n)| pools.contains_key(k) && is_int(n) && n.as_i64().is_some_and(|n| n >= 0))
+                })
+            });
+            if !costs_ok {
+                return unsupported(format!("cost on {name}"));
             }
             if rule.get("time").and_then(Value::as_str) != Some("main") {
                 return unsupported(format!("rule timing other than main on {name}"));
@@ -441,8 +690,38 @@ impl Turn {
                 Some(e) => e,
                 None => return unsupported(format!("effect on {name}")),
             };
-            if e.get("op").and_then(Value::as_str) != Some("profile") {
-                return unsupported(format!("effect other than a melee profile on {name}"));
+            match e.get("op").and_then(Value::as_str) {
+                Some("profile") => {}
+                Some("energy") => {
+                    if let Some(k) = e.keys().find(|k| !ENERGY_KEYS.contains(&k.as_str())) {
+                        return unsupported(format!("energy key {k} on {name}"));
+                    }
+                    if !e.get("max_range").map_or(true, Value::is_number) {
+                        return unsupported(format!("spell range on {name}"));
+                    }
+                    if e.get("target").is_some_and(|t| t != "other") {
+                        return unsupported(format!("energy target on {name}"));
+                    }
+                    continue;
+                }
+                Some("summon") => {
+                    if e.keys().any(|k| k != "op" && k != "duration") {
+                        return unsupported(format!("summon record on {name}"));
+                    }
+                    continue;
+                }
+                _ => return unsupported(format!("effect other than a profile, energy or summon on {name}")),
+            }
+            for k in ["ranged", "touch", "fury", "shoot_into_melee"] {
+                if !e.get(k).map_or(true, Value::is_boolean) {
+                    return unsupported(format!("profile flag {k} on {name}"));
+                }
+            }
+            if !e.get("max_range").map_or(true, Value::is_number)
+                || !e.get("damage_kind").map_or(true, Value::is_string)
+                || !e.get("ray_cl").map_or(true, is_int)
+            {
+                return unsupported(format!("ranged profile numbers on {name}"));
             }
             if let Some(k) = e.keys().find(|k| !PROFILE_KEYS.contains(&k.as_str())) {
                 return unsupported(format!("profile key {k} on {name}"));
@@ -479,8 +758,11 @@ impl Turn {
         if !empty_list("mods") {
             return unsupported("active modifiers");
         }
-        if !empty_list("statuses") || !empty_list("spent") || !empty_map("cool") || !empty_map("left") {
-            return unsupported("statuses, spent abilities, cooldowns or pools");
+        if !empty_list("statuses") || !empty_list("spent") || !empty_map("cool") {
+            return unsupported("statuses, spent abilities or cooldowns");
+        }
+        if !u.get("left").is_some_and(|l| l.as_object().is_some_and(|l| l.values().all(is_int))) {
+            return unsupported("pool balances");
         }
         if u.get("fatigue") != Some(&json!(0)) {
             return unsupported("fatigue");
@@ -569,11 +851,43 @@ impl Turn {
             .map(|p| p.iter().filter_map(|x| x.as_str().map(String::from)).collect())
             .unwrap_or_default()
     }
+    fn pos(&self, k: usize) -> P {
+        coords(&self.s["actors"][k]["position"]).unwrap_or([0.0; 3])
+    }
     fn dist(&self, a: usize, b: usize) -> f64 {
-        let p = |k: usize, c: usize| self.s["actors"][k]["position"][c].as_i64().unwrap_or(0) as f64;
-        // Integer coordinates: the sum is exact, so one correctly rounded
-        // square root equals Python's math.dist.
-        (0..3).map(|c| (p(a, c) - p(b, c)).powi(2)).sum::<f64>().sqrt()
+        dist(self.pos(a), self.pos(b))
+    }
+    /// roster.Turn.distance: from `k` to the creature it is bound to.
+    fn distance(&self, k: usize) -> f64 {
+        self.other(k).map_or(f64::INFINITY, |j| self.dist(k, j))
+    }
+    fn standard(&self, k: usize) -> Vec<Value> {
+        self.s["actors"][k].get("standard").and_then(Value::as_array).cloned().unwrap_or_default()
+    }
+    fn costs(&self, k: usize, name: &str) -> Vec<(String, i64)> {
+        self.rule(k, name)
+            .get("cost")
+            .and_then(Value::as_object)
+            .map(|c| c.iter().map(|(p, n)| (p.clone(), n.as_i64().unwrap_or(0))).collect())
+            .unwrap_or_default()
+    }
+    fn left(&self, k: usize, pool: &str) -> i64 {
+        self.s["units"][k]["left"][pool].as_i64().unwrap_or(0)
+    }
+    /// The card's pools as round_upkeep and turn_upkeep read them.
+    fn pools(&self, k: usize, regen: bool) -> (Vec<String>, Vec<Value>) {
+        let mut names = Vec::new();
+        let mut rows = Vec::new();
+        for (name, pool) in self.s["sheets"][k]["card"]["pools"].as_object().into_iter().flatten() {
+            let reset = pool.get("reset").cloned().unwrap_or(json!("manual"));
+            let mut row = vec![json!(self.left(k, name)), pool["max"].clone(), reset];
+            if regen {
+                row.push(pool.get("regen").cloned().unwrap_or(json!(0)));
+            }
+            names.push(name.clone());
+            rows.push(Value::Array(row));
+        }
+        (names, rows)
     }
 
     /// roster.Turn.alive: positive HP, not conceded, not escaped.
@@ -702,8 +1016,9 @@ impl Turn {
 
     // ------------------------------------------------------------ the turn
 
-    fn turn(&mut self, plan: Map<String, Value>) -> R<Value> {
+    fn turn(&mut self, mut plan: Map<String, Value>) -> R<Value> {
         let i = self.i;
+        self.moved = false;
         // roster.Turn.run: declaration checks, in the reference order.
         if plan.keys().any(|k| !DECLARATIONS.contains(&k.as_str())) {
             return reject("unknown declaration");
@@ -719,12 +1034,43 @@ impl Turn {
                 return unsupported("non-scalar window choice");
             }
         }
+        if let Some(main) = plan.get("main").and_then(Value::as_str) {
+            if self.rule(i, main).get("full_round") == Some(&json!(true))
+                && (plan.contains_key("move") || plan.contains_key("path"))
+            {
+                return reject("full-round casting excludes movement");
+            }
+        }
+        if let Some(r) = plan.get("ready").cloned() {
+            self.declare_ready(i, &r, &plan)?;
+            plan.insert("main".into(), json!("auto"));
+            if self.s.get("timeline").is_none() {
+                let order: Vec<Value> = self.order().iter().map(|&k| json!(self.ids[k])).collect();
+                let index = self.s["index"].as_u64().unwrap_or(0) as usize % self.n;
+                self.s["timeline"] = json!({
+                    "order": order, "pending": order[index..].to_vec(), "round": self.round,
+                    "ready": {}, "opened": false,
+                });
+                self.s["held"] = json!({});
+            }
+        }
+        if self.s.get("timeline").is_some() {
+            let key = self.clock(json!({"op": "begin"}))?;
+            let key = key.as_str().unwrap_or("").to_string();
+            if self.s["held"].as_object_mut().and_then(|h| h.remove(&key)).is_some() {
+                self.event(json!({"expired": key}));
+            }
+        }
         // abilities.Turn.run
         if self.done() {
             return reject("encounter already over");
         }
         // Round upkeep at the first turn of a round.
-        if self.s["index"].as_u64().unwrap_or(0) % self.n as u64 == 0 {
+        let round_start = match self.s.get("timeline") {
+            Some(tl) => tl["pending"] == tl["order"],
+            None => self.s["index"].as_u64().unwrap_or(0) % self.n as u64 == 0,
+        };
+        if round_start {
             for j in 0..self.n {
                 if let Some(u) = self.s["units"][j].as_object_mut() {
                     u.remove("cleave_used");
@@ -740,7 +1086,7 @@ impl Turn {
                         "hp": self.ni(j, "hp"),
                         "max_hp": self.ni(j, "max_hp"),
                         "recovery": 0,
-                        "pools": [],
+                        "pools": self.pools(j, false).1,
                     }),
                 )?;
                 if up["restored"] != json!(0) {
@@ -748,21 +1094,28 @@ impl Turn {
                 }
                 self.s["units"][j]["reactions"] = up["reactions"].clone();
                 self.s["units"][j]["opportunity_left"] = up["opportunity_left"].clone();
+                for (name, n) in self.pools(j, false).0.into_iter().zip(up["pools"].as_array().cloned().unwrap_or_default()) {
+                    self.s["units"][j]["left"][name] = n;
+                }
             }
         }
         if !self.present(i) {
             return unsupported("absent actor's turn");
         }
         // Turn upkeep, start-of-turn expiry (no modifiers), then the own turn.
+        let (names, pools) = self.pools(i, true);
         let up = self.op(
             "turn_upkeep",
-            json!({"turns": self.s["units"][i]["turns"], "swift_debt": self.s["units"][i]["swift_debt"], "pools": []}),
+            json!({"turns": self.s["units"][i]["turns"], "swift_debt": self.s["units"][i]["swift_debt"], "pools": pools}),
         )?;
         self.s["units"][i]["turns"] = up["turns"].clone();
         self.s["units"][i]["parries"] = json!(0);
         self.s["units"][i]["committed"] = json!(false);
         self.swift = up["swift"].as_bool().unwrap_or(false);
         self.s["units"][i]["swift_debt"] = up["swift_debt"].clone();
+        for (name, n) in names.into_iter().zip(up["pools"].as_array().cloned().unwrap_or_default()) {
+            self.s["units"][i]["left"][name] = n;
+        }
         let skipped = self.begin_own_turn(i)? || self.disabled(i);
         if skipped && self.trace {
             let causes: Vec<&str> = if self.nb(i, "incapacitated") { vec!["incapacitated"] } else { vec![] };
@@ -799,9 +1152,12 @@ impl Turn {
         }
         self.target = None;
         if !skipped && !self.done() {
-            self.prepare_action(&plan)?;
+            let spent_main = self.prepare_action(&plan)?;
             self.fire(i, "start", None)?;
             for w in ["swift", "main"] {
+                if spent_main && w == "main" {
+                    continue;
+                }
                 let declared = plan.get(w).cloned().unwrap_or(json!("auto"));
                 if declared == json!("pass") || self.done() || self.disabled(i) {
                     continue;
@@ -825,6 +1181,24 @@ impl Turn {
         self.end_own_turn(i)?;
         let index = self.s["index"].as_u64().unwrap_or(0);
         self.s["index"] = json!(index + 1);
+        // roster.Turn.run after the abilities turn: close the timeline turn,
+        // keep a Ready declared this turn, and follow the timeline's order.
+        if self.s.get("timeline").is_some() {
+            let held = self.s["held"].get(&self.ids[i]).cloned();
+            if self.declaration.is_some() && held.is_none() && !skipped && !self.done() {
+                return reject("Ready requires available main");
+            }
+            let when = held.map_or(Value::Null, |h| h["when"].clone());
+            self.clock(json!({"op": "finish", "ready": when}))?;
+            let order: Vec<Value> = self.s["timeline"]["order"]
+                .as_array()
+                .cloned()
+                .unwrap_or_default()
+                .iter()
+                .map(|k| json!(self.ids.iter().position(|x| Some(x.as_str()) == k.as_str()).unwrap_or(0)))
+                .collect();
+            self.s["order"] = Value::Array(order);
+        }
         self.done();
         Ok(json!({
             "actor": i,
@@ -870,9 +1244,155 @@ impl Turn {
         Ok(())
     }
 
-    /// roster.Turn.prepare_action, without movement: choose and bind the target.
-    fn prepare_action(&mut self, plan: &Map<String, Value>) -> R<()> {
+    fn order(&self) -> Vec<usize> {
+        self.s["order"]
+            .as_array()
+            .map(|o| o.iter().filter_map(|x| x.as_u64().map(|x| x as usize)).collect())
+            .unwrap_or_default()
+    }
+
+    /// One initiative-timeline transition on the kernel scheduler.
+    fn clock(&mut self, action: Value) -> R<Value> {
+        let seen = self.ops.entry("clock").or_insert(json!(0));
+        *seen = json!(seen.as_u64().unwrap_or(0) + 1);
+        let (state, result) = crate::clock(&self.s["timeline"], action).map_err(Stop::Rejected)?;
+        self.s["timeline"] = state;
+        Ok(result)
+    }
+
+    /// roster.Turn.run: the Ready declaration checks, in the reference order.
+    fn declare_ready(&mut self, i: usize, r: &Value, plan: &Map<String, Value>) -> R<()> {
+        let shape = r.as_object().is_some_and(|r| {
+            let keys: Vec<&str> = r.keys().map(String::as_str).collect();
+            keys == ["action", "against", "when"] || keys == ["action", "against", "when", "within"]
+        });
+        if !shape {
+            return reject("bad Ready");
+        }
+        if plan.contains_key("main") {
+            return reject("Ready spends main");
+        }
+        let Some(j) = r["against"].as_str().and_then(|a| self.ids.iter().position(|x| x == a)) else {
+            return reject("unknown trigger actor");
+        };
+        if j == i || !self.present(j) || !self.sees(i, j) {
+            return reject("unavailable trigger actor");
+        }
+        match &r["when"] {
+            Value::String(w) => {
+                let time = self.rule(j, w).get("time").and_then(Value::as_str);
+                if w != "@move" && !matches!(time, Some("main" | "swift")) {
+                    return reject("invalid trigger");
+                }
+            }
+            Value::Array(_) | Value::Object(_) => return unsupported("unhashable Ready trigger"),
+            _ => return reject("invalid trigger"),
+        }
+        let action = &r["action"];
+        let policy = self.s["sheets"][i]["card"]["policy"].as_array().is_some_and(|p| p.contains(action));
+        if !(self.standard(i).contains(action) && policy) {
+            return reject("Ready needs standard action");
+        }
+        if let Some(w) = r.get("within") {
+            integer(w, 0, 100000)?;
+        }
+        self.declaration = Some(r.clone());
+        Ok(())
+    }
+
+    /// roster.Turn.prepare_action: an optional route, then choose and bind
+    /// the target. Returns whether the main action was spent moving.
+    fn prepare_action(&mut self, plan: &Map<String, Value>) -> R<bool> {
         let i = self.i;
+        let mut spent = false;
+        if plan.contains_key("move") || plan.contains_key("path") {
+            if plan.contains_key("move") && plan.contains_key("path") {
+                return reject("choose one route");
+            }
+            let route: Vec<Value> = match plan.get("path") {
+                Some(Value::Array(r)) if !r.is_empty() => r.clone(),
+                Some(_) => return reject("empty route"),
+                None => vec![plan["move"].clone()],
+            };
+            let origin = self.s["actors"][i]["position"].clone();
+            // The route's length first (terrain.cost over math.dist). A point
+            // that is not three numbers fails there in the reference with an
+            // interpreter-specific message, so the kernel does not imitate it.
+            let mut points = Vec::new();
+            for dest in &route {
+                match coords(dest) {
+                    Some(p) => points.push(p),
+                    None => return unsupported("route point other than three numbers"),
+                }
+            }
+            let mut route_distance = 0.0;
+            let mut prev = self.pos(i);
+            for &p in &points {
+                route_distance += dist(prev, p);
+                prev = p;
+            }
+            let mut provoked: Vec<usize> = Vec::new();
+            let (mut distance, mut budget) = (0.0f64, 0.0f64);
+            let limit = 1.0;
+            for (dest, &end) in route.iter().zip(&points) {
+                if dest.as_array().is_some_and(|d| d.iter().any(Value::is_boolean)) {
+                    return reject("expected finite [x,y,z]");
+                }
+                let start = self.pos(i);
+                let fly = end[2] != 0.0 || start[2] != 0.0;
+                let speed = if fly {
+                    0.0
+                } else {
+                    self.s["actors"][i].get("speed").and_then(Value::as_f64).unwrap_or(0.0)
+                };
+                let feet = dist(start, end);
+                if speed == 0.0 && feet != 0.0 {
+                    return reject("unavailable movement");
+                }
+                budget += feet / if speed == 0.0 { 1.0 } else { speed };
+                distance += feet;
+                if budget > limit + 1e-10 {
+                    return reject("movement exceeds speed");
+                }
+                if feet != 0.0 && route_distance > 5.0 {
+                    self.provoke_threats(i, start, &mut provoked, "move more than 5 feet", None)?;
+                    if self.movement_interrupted(i, start) {
+                        return Ok(true);
+                    }
+                    if self.crossed_threats(i, start, end, &mut provoked)? {
+                        self.moved = true;
+                        return Ok(true);
+                    }
+                }
+                if self.s.get("timeline").is_some() && feet != 0.0 && self.ready_crossing(i, start, end)? {
+                    return Ok(true);
+                }
+                self.s["actors"][i]["position"] = dest.clone();
+                if self.s.get("timeline").is_some() {
+                    self.target = Some(i);
+                    if !self.before_action(i, "move", "@move")? {
+                        return Ok(true);
+                    }
+                }
+            }
+            if budget > limit + 1e-10 {
+                return reject("movement exceeds speed");
+            }
+            spent = distance > 5.0;
+            self.moved = spent;
+            if spent {
+                let standard = self.standard(i);
+                let main = plan.get("main").cloned().unwrap_or(json!("pass"));
+                if !(main == "pass" || main == "auto" || standard.contains(&main)) {
+                    return reject("action requires stationary turn");
+                }
+                spent = standard.is_empty();
+            }
+            self.event(json!({
+                "actor": i, "origin": origin, "move": route.last(), "feet": distance,
+                "spent_main": spent, "withdrawal": false, "tumbled": false,
+            }));
+        }
         let enemies: Vec<usize> = self.enemies(i).into_iter().filter(|&j| self.sees(i, j)).collect();
         let j = if let Some(t) = plan.get("target") {
             match t.as_str().and_then(|t| self.ids.iter().position(|x| x == t)) {
@@ -892,31 +1412,272 @@ impl Turn {
             return unsupported("no visible opponent");
         };
         self.bind(i, j);
-        let distance = self.dist(i, j);
+        let distance = self.distance(i);
         self.event(json!({"actor": i, "target_id": self.ids[j], "distance": distance}));
-        Ok(())
+        Ok(spent)
     }
 
-    /// Why `name` cannot be used now, or None. The reference checks that can
-    /// fire inside the slice, in the reference order.
-    fn eligible(&mut self, k: usize, name: &str, window: &str) -> R<Option<String>> {
+    /// roster.Turn.movement_interrupted.
+    fn movement_interrupted(&mut self, mover: usize, at: P) -> bool {
+        !self.present(mover) || self.disabled(mover) || self.done() || self.pos(mover) != at
+    }
+
+    /// roster.Turn.provoke_threats: one opportunity per threatening enemy.
+    /// No creature in the slice has an opportunity-attack rule, so every
+    /// threatening enemy is examined and none attacks; the damage list stays
+    /// empty. A provoking action outside the verified table is unsupported.
+    fn provoke_threats(
+        &mut self,
+        mover: usize,
+        origin: P,
+        provoked: &mut Vec<usize>,
+        reason: &str,
+        candidates: Option<usize>,
+    ) -> R<Vec<i64>> {
+        if !PROVOKING.contains(&reason) {
+            return unsupported(format!("provoking action {reason}"));
+        }
+        for attacker in self.enemies(mover) {
+            if candidates.is_some_and(|c| c != attacker) || provoked.contains(&attacker) || !self.present(attacker) {
+                continue;
+            }
+            if dist(self.pos(attacker), origin) > 5.0 + 1e-9 {
+                continue;
+            }
+            // opportunity_rule(attacker) is None: no attack.
+        }
+        Ok(Vec::new())
+    }
+
+    /// roster.Turn.crossed_threats for an ordinary (non-Tumble) segment.
+    fn crossed_threats(&mut self, mover: usize, start: P, end: P, provoked: &mut Vec<usize>) -> R<bool> {
+        let mut times: Vec<(usize, f64)> = Vec::new();
+        for enemy in self.enemies(mover) {
+            if provoked.contains(&enemy) {
+                continue;
+            }
+            if let Some(f) = crossed_reach_exit(start, end, self.pos(enemy), 5.0) {
+                times.push((enemy, f));
+            }
+        }
+        let mut order = self.enemies(mover);
+        let time = |j: usize| times.iter().find(|(k, _)| *k == j).map_or(2.0, |(_, f)| *f);
+        order.sort_by(|a, b| time(*a).partial_cmp(&time(*b)).unwrap_or(std::cmp::Ordering::Equal));
+        for enemy in order {
+            let Some(&(_, fraction)) = times.iter().find(|(k, _)| *k == enemy) else {
+                continue;
+            };
+            if !self.present(enemy) {
+                continue;
+            }
+            let point = lerp(start, end, fraction);
+            let at = coords(&point).unwrap_or(start);
+            self.s["actors"][mover]["position"] = point;
+            self.provoke_threats(mover, at, provoked, "move more than 5 feet", Some(enemy))?;
+            if self.movement_interrupted(mover, at) {
+                return Ok(true);
+            }
+        }
+        Ok(false)
+    }
+
+    /// roster.Turn.ready_crossing: fire a movement Ready where the mover
+    /// first comes within its range. True when the movement is interrupted.
+    fn ready_crossing(&mut self, i: usize, start: P, end: P) -> R<bool> {
+        let mut fired: Vec<String> = Vec::new();
+        loop {
+            let mut best: Option<(f64, String)> = None;
+            let held = self.s["held"].as_object().cloned().unwrap_or_default();
+            for (key, h) in &held {
+                if h["against"] != json!(self.ids[i]) || h["when"] != "@move" || fired.contains(key) {
+                    continue;
+                }
+                let Some(j) = self.ids.iter().position(|x| x == key) else {
+                    continue;
+                };
+                if !self.present(j) {
+                    continue;
+                }
+                let within = h.get("within").and_then(Value::as_f64);
+                if let Some(t) = range_entry(start, end, self.pos(j), within) {
+                    if t < 1.0 && best.as_ref().map_or(true, |(b, _)| t < *b) {
+                        best = Some((t, key.clone()));
+                    }
+                }
+            }
+            let Some((t, key)) = best else {
+                return Ok(false);
+            };
+            fired.push(key);
+            self.s["actors"][i]["position"] = lerp(start, end, t);
+            self.target = Some(i);
+            if !self.before_action(i, "move", "@move")? {
+                return Ok(true);
+            }
+        }
+    }
+
+    /// roster.Turn.before_action: provoked opportunities, then any Ready held
+    /// against this action, each followed by Concentration for the damage it
+    /// dealt. False cancels the action.
+    fn before_action(&mut self, i: usize, w: &str, name: &str) -> R<bool> {
+        let acting = i == self.i && matches!(w, "main" | "swift" | "move");
+        if acting {
+            if let Some(reason) = self.rule(i, name).get("provokes").and_then(Value::as_str).map(String::from) {
+                let at = self.pos(i);
+                let damage = self.provoke_threats(i, at, &mut Vec::new(), &reason, None)?;
+                let active = self.present(i) && !self.disabled(i) && !self.done();
+                if !active {
+                    self.event(json!({"cancelled": name, "actor": i, "reason": "opportunity"}));
+                    return Ok(false);
+                }
+                for amount in damage {
+                    if !self.concentration_check(i, name, amount)? {
+                        return Ok(false);
+                    }
+                }
+            }
+        }
+        if self.s.get("timeline").is_none() || !acting {
+            return Ok(true);
+        }
+        let original = self.target;
+        let mut hp = self.ni(i, "hp");
+        let keys: Vec<String> = self.s["timeline"]["order"]
+            .as_array()
+            .map(|o| o.iter().filter_map(|k| k.as_str().map(String::from)).collect())
+            .unwrap_or_default();
+        for key in keys {
+            let Some(held) = self.s["held"].get(&key).cloned() else {
+                continue;
+            };
+            if held["against"] != json!(self.ids[i]) || held["when"] != json!(name) {
+                continue;
+            }
+            let Some(j) = self.ids.iter().position(|x| *x == key) else {
+                continue;
+            };
+            if !self.present(j) || self.disabled(j) || !self.sees(j, i) {
+                continue;
+            }
+            let within = held.get("within").and_then(Value::as_f64).unwrap_or(f64::INFINITY);
+            if self.dist(j, i) > within + 1e-9 {
+                continue;
+            }
+            self.bind(i, j);
+            let action = held["action"].as_str().unwrap_or("").to_string();
+            if self.eligible(j, &action, true)?.is_some() {
+                self.rebind(i, original);
+                continue;
+            }
+            let interrupt = self.clock(json!({"op": "interrupt", "actor": key, "event": name}))?;
+            self.event(json!({ "interrupt": interrupt }));
+            if let Some(h) = self.s["held"].as_object_mut() {
+                h.remove(&key);
+            }
+            self.fire(j, "main", Some(json!(action)))?;
+            self.rebind(i, original);
+            let gone = original.map_or(true, |o| !self.present(o));
+            if self.done() || !self.present(i) || self.disabled(i) || gone {
+                self.event(json!({"cancelled": name, "actor": i}));
+                return Ok(false);
+            }
+            let damage = hp - self.ni(i, "hp");
+            hp = self.ni(i, "hp");
+            if damage > 0 && !self.concentration_check(i, name, damage)? {
+                return Ok(false);
+            }
+            if w == "move" {
+                continue;
+            }
+            if self.eligible(i, name, true)?.is_some() {
+                self.event(json!({"cancelled": name, "actor": i}));
+                return Ok(false);
+            }
+        }
+        Ok(true)
+    }
+
+    fn rebind(&mut self, i: usize, original: Option<usize>) {
+        match original {
+            Some(o) => self.bind(i, o),
+            None => self.target = None,
+        }
+    }
+
+    /// roster.Turn.concentration_check: DC 10 + damage + spell level. A
+    /// failed check loses the spell and its cost.
+    fn concentration_check(&mut self, i: usize, name: &str, damage: i64) -> R<bool> {
+        let spell = self.s["actors"][i].get("spells").and_then(|s| s.get(name)).cloned();
+        let Some(spell) = spell else {
+            return Ok(true);
+        };
+        let dc = 10 + damage + spell["level"].as_i64().unwrap_or(0);
+        let total = self.die(20)? + spell["concentration"].as_i64().unwrap_or(0);
+        self.event(json!({"actor": i, "concentration": total, "dc": dc, "interrupted": name}));
+        if total >= dc {
+            return Ok(true);
+        }
+        for (pool, n) in self.costs(i, name) {
+            let left = self.left(i, &pool);
+            self.s["units"][i]["left"][pool] = json!(left - n);
+        }
+        self.event(json!({"actor": i, "cancelled": name, "reason": "concentration"}));
+        Ok(false)
+    }
+
+    /// Why `name` cannot be used now, or None: roster.Turn.eligible then
+    /// abilities.Turn.eligible, with the checks that can fire inside the
+    /// slice, in the reference order. `manual` is the window's manual flag
+    /// (an explicitly chosen or readied action).
+    fn eligible(&mut self, k: usize, name: &str, manual: bool) -> R<Option<String>> {
+        let no = |why: &str| Ok(Some(why.to_string()));
         let j = match self.other(k) {
             Some(j) if self.present(k) && self.present(j) => j,
-            _ => return Ok(Some("no perceived target".into())),
+            _ => return no("no perceived target"),
         };
         if k == j {
-            return Ok(Some("requires opponent".into()));
+            return no("requires opponent");
         }
-        // Melee profiles reach 5 ft (no sheet reach or range in the slice).
-        if self.dist(k, j) > 5.0 {
-            return Ok(Some("profile range".into()));
+        let rule = self.rule(k, name).clone();
+        let window = rule["time"].as_str().unwrap_or("").to_string();
+        if self.moved && k == self.i && window == "main" && !self.standard(k).contains(&json!(name)) {
+            return no("movement restriction");
+        }
+        let distance = self.distance(k);
+        let effects = rule["effects"].as_array().cloned().unwrap_or_default();
+        for e in &effects {
+            let max_range = e.get("max_range").and_then(Value::as_f64);
+            match e["op"].as_str() {
+                Some("energy") if max_range.is_some_and(|m| distance > m) => {
+                    return no("spell range or blocked path");
+                }
+                Some("profile") if distance > max_range.unwrap_or(5.0) => return no("profile range"),
+                _ => {}
+            }
         }
         if self.disabled(k) || self.done() {
-            return Ok(Some(
-                if self.nb(k, "incapacitated") { "critical turn suppression" } else { "encounter ended" }.into(),
-            ));
+            return no(if self.nb(k, "incapacitated") { "critical turn suppression" } else { "encounter ended" });
         }
-        let _ = name;
+        if effects.iter().any(|e| e.get("max_range").and_then(Value::as_f64).is_some_and(|m| distance > m)) {
+            return no("range");
+        }
+        let costs = self.costs(k, name);
+        if !costs.is_empty() {
+            let pools: Vec<Value> = costs.iter().map(|(p, n)| json!([self.left(k, p), n])).collect();
+            let blocker = self.op(
+                "ability_availability",
+                json!({"spent": false, "cooldown_until": 0, "turns": self.s["units"][k]["turns"],
+                       "pools": pools, "reactions": self.s["units"][k]["reactions"],
+                       "required_reactions": null}),
+            )?;
+            if let Some(b) = blocker.as_str() {
+                return no(b);
+            }
+        }
+        if rule.get("manual") == Some(&json!(true)) && !manual {
+            return no("manual only");
+        }
         let blocker = self.op(
             "action_window",
             json!({
@@ -933,12 +1694,20 @@ impl Turn {
 
     /// abilities.Turn.fire for one window.
     fn fire(&mut self, k: usize, window: &str, chosen: Option<Value>) -> R<bool> {
+        // roster.Turn.fire: a Ready declared this turn takes the main action.
+        if k == self.i && window == "main" {
+            if let Some(declaration) = self.declaration.clone() {
+                self.s["held"][self.ids[k].clone()] = declaration.clone();
+                self.event(json!({"actor": k, "ready": declaration}));
+                return Ok(true);
+            }
+        }
         let mut entries = Vec::new();
         for name in self.policy(k) {
             if self.rule(k, &name)["time"] != json!(window) {
                 continue;
             }
-            let reason = self.eligible(k, &name, window)?;
+            let reason = self.eligible(k, &name, chosen.is_some())?;
             entries.push(json!([name, reason]));
         }
         let named = chosen.as_ref().and_then(|c| c.as_str().map(String::from));
@@ -990,10 +1759,26 @@ impl Turn {
         if self.depth >= 12 {
             return reject("cyclic reaction chain");
         }
+        if !self.before_action(k, window, &name)? {
+            return Ok(false);
+        }
         if window != "main" {
             return unsupported(format!("{window} ability"));
         }
-        self.event(json!({"actor": k, "ability": name, "time": window, "cost": {}}));
+        // commit_ability: pay the pools (no cooldowns or prepared abilities).
+        let costs = self.costs(k, &name);
+        if !costs.is_empty() {
+            let pools: Vec<Value> = costs.iter().map(|(p, n)| json!([self.left(k, p), n])).collect();
+            let out = self.op(
+                "commit_ability",
+                json!({"turns": self.s["units"][k]["turns"], "cooldown": 0, "prepared": false, "pools": pools}),
+            )?;
+            for ((pool, _), balance) in costs.iter().zip(out[0].as_array().cloned().unwrap_or_default()) {
+                self.s["units"][k]["left"][pool] = balance;
+            }
+        }
+        let cost = self.rule(k, &name).get("cost").cloned().unwrap_or(json!({}));
+        self.event(json!({"actor": k, "ability": name, "time": window, "cost": cost}));
         self.depth += 1;
         let effects = self.rule(k, &name)["effects"].as_array().cloned().unwrap_or_default();
         for e in effects {
@@ -1008,6 +1793,11 @@ impl Turn {
 
     /// abilities.Turn.effect for a profile: no save, no value, then the strike.
     fn effect(&mut self, k: usize, e: &Value) -> R<()> {
+        match e["op"].as_str() {
+            Some("profile") => {}
+            Some(op) => return unsupported(format!("{op} effect")),
+            None => return unsupported("effect without an op"),
+        }
         self.op(
             "save_outcome",
             json!({"saved": false, "half": false, "evasion_window": false, "evasion": false, "improved": false}),
@@ -1032,7 +1822,15 @@ impl Turn {
         let weapon_bonus = e.get("bonus").and_then(Value::as_i64).unwrap_or(0);
         let threat = e.get("critical").and_then(Value::as_i64).unwrap_or(20);
         let crit_mult = e.get("multiplier").and_then(Value::as_i64).unwrap_or(2);
-        let ac = self.ni(j, "ac");
+        let ranged = e.get("ranged") == Some(&json!(true));
+        let fury = e.get("fury") != Some(&json!(false));
+        // A touch attack aims at the defender's touch AC. Shooting into melee
+        // costs nothing here: no ally of the attacker threatens the target.
+        let ac = if e.get("touch") == Some(&json!(true)) {
+            self.s["sheets"][j]["card"]["touch"].as_i64().unwrap_or(0)
+        } else {
+            self.ni(j, "ac")
+        };
         let to_hit = accuracy;
 
         let mut x = Map::new();
@@ -1100,7 +1898,12 @@ impl Turn {
                 Some("all_out") => format!("{} is All-Out this round — no active defenses.", self.name(j)),
                 _ => {
                     // The sheet has no Dodge, so the best Parry defends; each
-                    // parry this round counts against the next.
+                    // parry this round counts against the next. Nothing parries
+                    // a ranged attack, and a missing Dodge is never read as
+                    // zero: the exchange is refused, as in the reference.
+                    if ranged {
+                        return reject(format!("hybrid Dodge unresolved for {}", self.name(j)));
+                    }
                     let prior = self.s["units"][j]["parries"].as_i64().unwrap_or(0);
                     let best = self.ni(j, "defense_value");
                     self.s["units"][j]["parries"] = json!(prior + 1);
@@ -1143,6 +1946,9 @@ impl Turn {
                 x.insert("result".into(), json!("DEFENDED (GURPS contest)"));
                 x.insert("damage_dealt".into(), json!(0));
             } else {
+                if ranged || e.get("damage_kind").is_some() || e.get("ray_cl").is_some() {
+                    return unsupported("ray or energy damage");
+                }
                 let mut dmg_rolls = Vec::new();
                 for _ in 0..count {
                     dmg_rolls.push(self.die(sides)?);
@@ -1183,7 +1989,7 @@ impl Turn {
                     let table = self.critical_table(j, packet)?;
                     x.insert("crit_table".into(), table);
                 }
-                if !dmg_rolls.is_empty() && dmg_rolls.iter().all(|&r| r == sides) {
+                if fury && !dmg_rolls.is_empty() && dmg_rolls.iter().all(|&r| r == sides) {
                     let bonus = self.die(sides)?;
                     let left = self.op("damage", json!({"hp": self.ni(j, "hp"), "amount": bonus}))?;
                     self.set_nat(j, "hp", left.clone());

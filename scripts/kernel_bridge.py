@@ -122,6 +122,30 @@ def _like(value, reference):
     return value
 
 
+# Key order of records the kernel creates, as roster.py creates them.
+_TIMELINE = dict.fromkeys(("order", "pending", "round", "ready", "opened"))
+_READY = dict.fromkeys(("against", "when", "action", "within"))
+
+
+def _reference(state, plan):
+    """The input state, extended with templates for records a turn may add."""
+    ready = plan.get("ready") if isinstance(plan.get("ready"), dict) else _READY
+    held = {x["id"]: ready for x in state.get("actors", []) if isinstance(x, dict) and "id" in x}
+    held.update(state.get("held") or {})
+    return dict(state, timeline=state.get("timeline") or _TIMELINE, held=held)
+
+
+def _events_like(value, plan):
+    """Order each declared Ready inside events as the declaration orders it."""
+    ready = plan.get("ready") if isinstance(plan.get("ready"), dict) else _READY
+    if isinstance(value, dict):
+        if isinstance(value.get("events"), list):
+            value["events"] = [_events_like(e, plan) for e in value["events"]]
+        if isinstance(value.get("ready"), dict):
+            value["ready"] = _like(value["ready"], ready)
+    return value
+
+
 def turn(state, plan=None, counts=None):
     """One roster turn executed by the kernel, with ``roster.step``'s contract.
 
@@ -145,15 +169,18 @@ def turn(state, plan=None, counts=None):
         raise Unsupported(reply["unsupported"])
     if counts is not None:
         counts.update(reply.get("transitions", {}))
+    plan = plan or {}
+    reference = _reference(state, plan)
     sink = event_trace._sink.get()
     if sink is not None:
         sink.setdefault("initial", event_trace.frozen(state))
         for point in reply["checkpoints"]:
-            point["state"] = _like(point["state"], state)
+            point["state"] = _like(point["state"], reference)
+            point["payload"] = _events_like(point["payload"], plan)
             sink["checkpoints"].append(point)
     if "rejected" in reply:
         raise ValueError(reply["rejected"])
-    return _like(reply["state"], state), reply["log"]
+    return _like(reply["state"], reference), _events_like(reply["log"], plan)
 
 
 def _critical(location, severity, packet, max_hp, no_brain):
