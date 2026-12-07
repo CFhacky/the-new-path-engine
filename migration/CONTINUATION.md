@@ -2,6 +2,12 @@
 
 Follow [phase status](STATUS.md) and [original acceptance criteria](ROADMAP.md) first. Earlier next-step notes below are historical. Update phase status on every pass.
 
+## Phase 4 resource reset provenance
+
+Pools can now declare a `day` cadence without receiving an in-encounter refill. An optional source receipt binds a cadence to an exact rule hash; malformed or source-only declarations fail compilation. The generated inventory separates verified cadences, unsupported declarations and wholly unresolved pools. A controlled runtime test carries a depleted daily balance across multiple turn and round boundaries.
+
+Arik now has three verified clocks: Deflect Arrows per round, Stunning Fist per day and the Stunning Fist once-per-round limiter. His `ki`, `return` and `sovereign` clocks remain declared without receipts, and thirteen other pools remain unresolved. Rilvyr's three racial spell pools remain unresolved because no selected repository source pins their daily use. The measured revision-2 regression remains 125–125 for the adaptive-both configuration on seeds 5000–5249. Phase 4 remains active. Next trace the three declared Arik cadences to dated sheet or item evidence, then continue remaining item/grant reconciliation without inventing rest recovery.
+
 ## Phase 4 Precise Shot resolver and binding blocker
 
 Ranged profiles can now explicitly opt into the firing-into-melee rule. The roster detects a target threatened by the shooter’s team, applies the standard -4 and records the condition. A passing Precise Shot receipt removes exactly four points; removing the receipt restores them. A target outside melee receives neither the penalty nor the feat adjustment. The controlled test uses Arik’s existing ranged-touch profile only as a constructed carrier for the declaration.
@@ -22,7 +28,7 @@ Controlled tests cover starting-square withdrawal, a later threatened square, Tu
 
 ## Phase 4 declared ranged and spell-like actions
 
-Compiled abilities can now carry an exact `provokes` declaration validated against the existing Player’s Handbook action table. Rilvyr’s Drow darkness, Dancing Lights and Faerie Fire transcriptions declare spell-like activation and equivalent spell levels. The encounter must supply his sourced Concentration +31. A damaging opportunity makes one DC 10 + damage + spell-level check per hit; failure spends the daily use and cancels the effect. Controlled tests cover failure, success, missing concentration data and a constructed ordinary ranged declaration.
+Compiled abilities can now carry an exact `provokes` declaration validated against the existing Player’s Handbook action table. Rilvyr’s Drow darkness, Dancing Lights and Faerie Fire transcriptions declare spell-like activation and equivalent spell levels. The encounter must supply his sourced Concentration +31. A damaging opportunity makes one DC 10 + damage + spell-level check per hit; failure spends the limited-use charge and cancels the effect. Controlled tests cover failure, success, missing concentration data and a constructed ordinary ranged declaration. The reset cadence is not established by this activation receipt.
 
 The measured 250-bout fixture remains 125–125 because the cautious automatic policy does not choose the three manual drow abilities. Arik’s Lightning Arsenal was used only as a constructed ranged regression: its actual extraordinary, supernatural or spell-like category is not verified and the fixture does not claim one. Phase 4 remains active. Later sections record subsequent work.
 
