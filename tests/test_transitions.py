@@ -58,6 +58,27 @@ class Transitions(unittest.TestCase):
                                 ("one_hand", 3), ("two_hand", 6)):
             self.assertEqual(abilities.power_exchange(3, {"power_category": category}), (3, bonus))
         self.assertEqual(abilities.power_exchange(3, {"ranged": True}), (0, 0))
+        rule = {"cost": {"pool": 2}, "lock_prepared": True}
+        unit = {"spent": ["Strike"], "cool": {"Strike": 3}, "turns": 2,
+                "left": {"pool": 1}, "reactions": 0}
+        def blocker():
+            return abilities.availability_blocker("Strike", rule, unit, {})
+        self.assertEqual(blocker(), "spent or cooling down")
+        unit["spent"].clear()
+        self.assertEqual(blocker(), "spent or cooling down")
+        unit["turns"] = 3
+        self.assertEqual(blocker(), "insufficient resources")
+        unit["left"]["pool"] = 2
+        self.assertEqual(blocker(), "recovery reaction cost")
+        unit["reactions"] = 1
+        self.assertIsNone(blocker())
+        rule.update(prepared=True, cooldown=2)
+        abilities.commit_ability("Strike", rule, unit)
+        self.assertEqual((unit["left"]["pool"], unit["spent"], unit["cool"]["Strike"]),
+                         (0, ["Strike"], 6))
+        with self.assertRaises(ValueError):
+            abilities.commit_ability("Strike", rule, unit)
+        self.assertEqual(unit["spent"], ["Strike"])
         d.take_mixed_packet(0, 10)
         self.assertEqual((d.hp, d.nonlethal), (10, 10))
         d.take_mixed_packet(2, 3)

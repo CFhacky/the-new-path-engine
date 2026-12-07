@@ -12,6 +12,20 @@ struct Request {
 #[derive(Deserialize)]
 #[serde(tag = "op", rename_all = "snake_case", deny_unknown_fields)]
 enum Transition {
+    CommitAbility {
+        turns: u64,
+        cooldown: u64,
+        prepared: bool,
+        pools: Vec<[u64; 2]>,
+    },
+    AbilityAvailability {
+        spent: bool,
+        cooldown_until: i64,
+        turns: i64,
+        pools: Vec<[i64; 2]>,
+        reactions: i64,
+        required_reactions: Option<i64>,
+    },
     PowerAttack {
         amount: u32,
         category: String,
@@ -86,6 +100,47 @@ pub fn resolve(line: &str) -> Result<Value, String> {
         return Err("unsupported protocol or scope".into());
     }
     let value = match req.transition {
+        Transition::CommitAbility {
+            turns,
+            cooldown,
+            prepared,
+            pools,
+        } => {
+            let balances = pools
+                .into_iter()
+                .map(|[balance, cost]| balance.checked_sub(cost).ok_or("insufficient resources"))
+                .collect::<Result<Vec<_>, _>>()?;
+            let expiry = if cooldown == 0 {
+                None
+            } else {
+                Some(
+                    turns
+                        .checked_add(cooldown)
+                        .and_then(|v| v.checked_add(1))
+                        .ok_or("cooldown overflow")?,
+                )
+            };
+            json!([balances, prepared, expiry])
+        }
+        Transition::AbilityAvailability {
+            spent,
+            cooldown_until,
+            turns,
+            pools,
+            reactions,
+            required_reactions,
+        } => {
+            let rejection = if spent || cooldown_until > turns {
+                Some("spent or cooling down")
+            } else if pools.iter().any(|[balance, cost]| balance < cost) {
+                Some("insufficient resources")
+            } else if required_reactions.is_some_and(|needed| reactions < needed) {
+                Some("recovery reaction cost")
+            } else {
+                None
+            };
+            json!(rejection)
+        }
         Transition::PowerAttack { amount, category } => {
             let factor = match category.as_str() {
                 "light" => 0,
