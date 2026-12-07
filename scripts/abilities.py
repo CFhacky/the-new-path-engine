@@ -519,6 +519,9 @@ def validate(report):
     errors = report["errors"]
     requested = {}
     try:
+        for field in ("per_swing_power_cap", "slow_fall_ft"):
+            if field in c:
+                integer(c[field], 1)
         if "audit_feats" in c:
             report["feat_checks"] = qualification.feat_audit(c, c["audit_feats"])
             errors.extend(
@@ -577,7 +580,7 @@ def validate(report):
             require(
                 not set(form)
                 - set(
-                    "free_hand defense dodge repeat recovery unbalanced lost choices auto phase limb switch_hp switch_main protected spare_defense critical_immune item".split()
+                    "grips free_hand defense dodge repeat recovery unbalanced lost choices auto phase limb switch_hp switch_main protected spare_defense critical_immune item".split()
                 ),
                 "unknown form field",
             )
@@ -590,6 +593,13 @@ def validate(report):
                 integer(form["spare_defense"], 0)
             for name in form.get("choices", []) + list(form.get("lost", {}).values()):
                 require(name in forms, "unknown transition")
+            for other in form.get("grips", []):
+                require(
+                    other in form.get("choices", [])
+                    and form.get("item")
+                    and forms[other].get("item") == form["item"],
+                    "grip transition requires the same item",
+                )
             if "auto" in form:
                 require(form["auto"] in form.get("choices", []), "invalid automatic transition")
     rules = {}
@@ -1576,7 +1586,6 @@ class Turn:
         c = self.c[j]
         if e.get("requires_limb") in self.d[i].crippled:
             return
-        exchange, extra_damage = power_exchange(self.u[i].get("power_attack", 0), e)
         offsets = e.get("offsets", [0])
         if offsets == "iterative":
             offsets = [0] * e.get("extra_slots", 0) + [
@@ -1600,6 +1609,12 @@ class Turn:
                 self.u[i]["committed"] = True
             if self.done() or self.disabled(i) or not self.present(j):
                 break
+            amount = self.u[i].get("power_attack", 0)
+            if "_cleave_exchange" in e:
+                amount = e["_cleave_exchange"]
+            elif isinstance(amount, list):
+                amount = amount.pop(0) if amount and not e.get("ranged") else 0
+            exchange, extra_damage = power_exchange(amount, e)
             declaration = e.get("declare")
             if (
                 declaration
@@ -1934,7 +1949,11 @@ class Turn:
                 )
             if damaging:
                 self.s["score"][i] += 1
-                if t.hp <= 0 and not self.done() and self.after_drop(i, j, e, bonus):
+                if (
+                    t.hp <= 0
+                    and not self.done()
+                    and self.after_drop(i, j, dict(e, _cleave_exchange=exchange), bonus)
+                ):
                     if declared is not None:
                         declared["no_trigger_reason"] = "target dropped before save"
                     break
@@ -2067,11 +2086,20 @@ class Turn:
                     expertise,
                     self.feat_receipt(i, "Combat Expertise"),
                 )
-            amount = integer(plan.get("power_attack", 0), 0, max(0, self.c[i].get("bab", 0)))
+            cap = self.c[i].get("per_swing_power_cap")
+            maximum = max(0, self.c[i].get("bab", 0))
+            if cap is not None:
+                maximum = min(maximum, cap)
+            amount = plan.get("power_attack", 0)
+            if isinstance(amount, list):
+                require(cap is not None, "sheet does not grant per-swing Power Attack")
+                amount = [integer(n, 0, maximum) for n in amount]
+            else:
+                amount = integer(amount, 0, maximum)
             if amount:
                 require(not skipped, "cannot declare Power Attack on a lost turn")
                 receipt = self.feat_receipt(i, "Power Attack")
-                u["power_attack"] = amount
+                u["power_attack"] = deepcopy(amount)
                 self.events.append(dict(actor=i, power_attack_declaration=amount, source=receipt))
             self.start_effects(i)
             hold = u.get("holding")
@@ -2101,11 +2129,17 @@ class Turn:
                         self.c[i]["forms"][desired].get("limb") not in actor.crippled,
                         "form unavailable",
                     )
+                    grip = desired in self.form(i).get("grips", [])
                     require(
-                        not (spent_main and self.form(i).get("switch_main", False)),
+                        not grip or not ("holding" in u or "held_by" in u),
+                        "hands unavailable for grip change",
+                    )
+                    switch_main = self.form(i).get("switch_main", False) and not grip
+                    require(
+                        not (spent_main and switch_main),
                         "main already spent",
                     )
-                    spent_main = spent_main or self.form(i).get("switch_main", False)
+                    spent_main = spent_main or switch_main
                     if spent_main:
                         require(
                             plan.get("main", "auto") in ("pass", "auto"), "transition spends main"

@@ -1,5 +1,98 @@
 {
- "system":"gurps4","name":"Rilvyr","cp":840,"hp":20,
- "attributes":{"st":17,"dx":17,"iq":13,"ht":15,"will":16,"per":17},
- "skills":{"Broadsword":23},"parry_skill":23,"combat_reflexes":1,"enhanced_parry":1,"repeat":2
+  "system": "gurps4",
+  "name": "Rilvyr",
+  "cp": 840,
+  "hp": 20,
+  "attributes": {
+    "st": 17,
+    "dx": 17,
+    "iq": 13,
+    "ht": 15,
+    "will": 16,
+    "per": 17
+  },
+  "skills": {
+    "Broadsword": 23
+  },
+  "parry_skill": 23,
+  "combat_reflexes": 1,
+  "enhanced_parry": 1,
+  "repeat": 2,
+  "cp_ledger": {
+    "Attributes": {
+      "ST17": 70,
+      "DX17": 140,
+      "IQ13": 60,
+      "HT15": 50,
+      "HP20": 6,
+      "FP17": 6,
+      "Will16": 15,
+      "Per17": 20
+    },
+    "Advantages": {
+      "Combat Reflexes, both systems": 15,
+      "Weapon Master, narrow specialty": 20,
+      "Enhanced Parry 1, specialty": 5,
+      "Ambidexterity": 5,
+      "High Pain Threshold": 10,
+      "Very Fit": 15,
+      "Acute Hearing 2": 4,
+      "Wealthy": 20,
+      "Independent Income 5": 5,
+      "Common Sense": 10,
+      "Pit and merchant contacts, package": 5,
+      "Reputation, local package": 15
+    },
+    "Skills": {
+      "Broadsword": 24,
+      "Wrestling": 16,
+      "Judo": 16,
+      "Acrobatics": 16,
+      "Tactics": 16,
+      "Meditation": 16,
+      "Observation": 16,
+      "Detect-Lies": 16,
+      "Leadership": 8,
+      "Intimidation": 8,
+      "Diplomacy": 8,
+      "Body-Language": 8,
+      "Fast-Talk": 8,
+      "Streetwise": 8,
+      "Running": 8,
+      "Stealth": 8,
+      "Climbing": 8,
+      "Shortsword": 8,
+      "Riding": 4,
+      "Swimming": 4,
+      "First-Aid": 4,
+      "Savoir-Faire": 4,
+      "Merchant": 4,
+      "Gambling": 4,
+      "Teaching": 4,
+      "Strategy": 4,
+      "Carousing": 4,
+      "Area-Knowledge": 4
+    },
+    "Ancestry": {
+      "Drow campaign package, net of attributes": 38
+    },
+    "Disadvantages": {
+      "Professional code": -5,
+      "Household duty": -5,
+      "Overconfidence": -5,
+      "Stubbornness": -5,
+      "Vanity, conspicuous spending, jewellery, independence, keeps purse records": -5
+    },
+    "Purchases": {
+      "Dodge": 10,
+      "Mobility": 10,
+      "Improved Unarmed Strike": 10,
+      "Blind-Fight": 10,
+      "Iron Will": 10,
+      "Skill Focus (Concentration)": 10,
+      "Combat Familiarity incl. recognition check": 15,
+      "Combat Reflexes already charged": 0,
+      "Fighter and Warblade grants": 0
+    }
+  }
 }

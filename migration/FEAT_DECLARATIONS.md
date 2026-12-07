@@ -4,9 +4,7 @@ Use the existing turn plan in the roster or two-character resolver. Both declara
 
 ## Arik
 
-Supply `{"main":"narrow routine","power_attack":2}`. The exchange is declared before attacks and expires at the start of the next own turn. The ceiling is BAB. Ranged profiles ignore it. The melee attack penalty applies even when the damage factor is zero. Explicit categories are light (zero), unarmed, natural and one_hand (one), and two_hand (two). An unknown category rejects resolution so a changed form cannot silently inherit another profile’s multiplier.
-
-The measured fixture identifies Monk unarmed and one-handed Narrow profiles. Mixed routines need each component classified. Talon and artifact categories remain unresolved. The seed 9 regression compares the same opening with and without the declaration. Attack falls by two and damage before DR rises from 14 to 16.
+The [dated character rule](DATED_SHEETS.md) overrides the generic BAB ceiling. Declare individual swing values up to five. The generic profile exchange remains available to qualified sheets without this override. Light profiles receive no extra damage. Unarmed, natural and one-handed profiles receive the amount spent. Two-handed profiles receive twice that amount. Ranged profiles ignore the exchange. An unknown melee category rejects a nonzero exchange. Recompile older pit exports before use.
 
 ## Rilvyr
 
@@ -26,6 +24,6 @@ The four-actor test uses fragile synthetic opponents. It checks the same attack 
 
 ## Controlled coverage
 
-The [preparation audit](PREPARATION_COVERAGE.md) counts automatic decisions. Separate tests in tests/test_qualification_tactics.py enter explicit action windows. The form matrix checks 34 measured, 34 open and 36 bound profile or guard cases. It rejects a wrong form, activates Dream Knowledge where required, verifies execution and checks resource spending. This proves access under constructed conditions. It does not independently verify every numeric modifier or prove that automatic play will choose the action.
+The [preparation audit](PREPARATION_COVERAGE.md) counts automatic decisions. Separate tests in tests/test_qualification_tactics.py enter explicit action windows. The expanded form matrix checks 38 measured, 38 open and 40 bound profile or guard cases. It rejects a wrong form, activates Dream Knowledge where required, verifies execution and checks resource spending. This proves access under constructed conditions. It does not independently verify every numeric modifier or prove that automatic play will choose the action.
 
 Additional cases exercise Rilvyr’s movement resource, Surge exclusions, escape contest, alternate attacks, initial speed and stance effects, racial light and expiry. Arik cases include healing depletion, Afterimage expiry and terrain-dependent Detonation.

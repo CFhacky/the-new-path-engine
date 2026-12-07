@@ -106,6 +106,12 @@ def run():
         print(
             f"{len(rows)} compiled rules. BAB {c['bab']}, HP {c['max_hp']}, AC {c['ac']}, Dodge {c['dodge']}, base defense {c['defense']}. Form and encounter modifiers can change these values.\n"
         )
+        if "cp_ledger" in report["derived"]:
+            ledger = report["derived"]["cp_ledger"]
+            print(
+                f"Proposed CP total {ledger['total']}. The compiler checks this against the individual entries.\n"
+            )
+            table(["Account", "CP"], list(ledger["categories"].items()))
         for omission in c.get("omitted", []):
             print("- Open — " + omission)
         print("\n### Feat qualification\n")

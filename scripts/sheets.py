@@ -69,7 +69,7 @@ FIVE = {
     "survival": "Survival",
 }
 FIELDS = set(
-    "reference_pins audit_feats free_hand training passive_feats grapple survival_pool fatigue_attack_ladder effect_immunities dex_denial_loss natural_limits forms initial_form contests save_context name system source status scope class attributes skills classes mastery bab level cp hp max_hp ac dr defense dodge repeat initiative saves features omitted pools abilities policy reviewed notes touch sr reactions prepared_limit traits native_hp native_skills native_attributes equipment library parameters resistance progression source_dc class_level hd spell_level stat_mod proficiency legacy_saves edition_data loadout thac0 descending_ac ac_base speed combat_reflexes enhanced_parry parry_skill".split()
+    "cp_ledger per_swing_power_cap slow_fall_ft reference_pins audit_feats free_hand training passive_feats grapple survival_pool fatigue_attack_ladder effect_immunities dex_denial_loss natural_limits forms initial_form contests save_context name system source status scope class attributes skills classes mastery bab level cp hp max_hp ac dr defense dodge repeat initiative saves features omitted pools abilities policy reviewed notes touch sr reactions prepared_limit traits native_hp native_skills native_attributes equipment library parameters resistance progression source_dc class_level hd spell_level stat_mod proficiency legacy_saves edition_data loadout thac0 descending_ac ac_base speed combat_reflexes enhanced_parry parry_skill".split()
 )
 
 
@@ -455,6 +455,29 @@ def compile_sheet(source, overlay=None, *, catalog=None):
         )
     if native and "dex" in attrs and "initiative" not in card:
         suggest["unmodified_initiative"] = (attrs["dex"] - 10) // 2
+    if "cp_ledger" in card:
+        ledger = card["cp_ledger"]
+        try:
+            if not isinstance(ledger, dict) or not ledger:
+                raise ValueError("expected nonempty categories")
+            totals = {}
+            for group, entries in ledger.items():
+                if (
+                    not group.strip()
+                    or not isinstance(entries, dict)
+                    or not entries
+                    or any(not k.strip() for k in entries)
+                ):
+                    raise ValueError("expected named entries")
+                totals[group] = sum(integer(n) for n in entries.values())
+            total = sum(totals.values())
+            derived["cp_ledger"] = dict(categories=totals, total=total)
+            if "cp" not in card:
+                card["cp"] = total
+            elif integer(card["cp"]) != total:
+                errors.append(f"CP ledger totals {total}, sheet declares {card['cp']}")
+        except ValueError as exc:
+            errors.append("invalid CP ledger " + str(exc))
     if "cp" in card:
         derived["tier_by_points"] = band(
             [(0, 6), (100, 5), (150, 4), (250, 3), (400, 2), (600, 1), (1000, 0)], card["cp"]

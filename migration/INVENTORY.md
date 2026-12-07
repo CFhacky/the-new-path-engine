@@ -96,7 +96,7 @@ Imports ast, pathlib, subprocess
 
 Inventory rules across pit configurations and count decision evidence by configuration.
 
-Imports collections, itertools, json, pathlib, pit, sys
+Imports collections, itertools, json, pathlib, pit, sys, tempfile
 
 ### migration/sheet_audit.py
 

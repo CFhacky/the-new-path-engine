@@ -50,6 +50,7 @@ def prepare(mode, school, source=None, single_check=False, native_patient=False)
             "Improved Disarm",
             "Combat Reflexes",
         ]
+        ar.update(per_swing_power_cap=5, slow_fall_ft=50)
         ar["audit_feats"] = [
             "Power Attack",
             "Cleave",
@@ -386,12 +387,33 @@ def prepare(mode, school, source=None, single_check=False, native_patient=False)
     if not source:
         for label, spec in aa.items():
             category = {"monk": "unarmed", "narrow": "one_hand"}.get(label.split()[0])
+            if label.split()[0] in ("tempest", "storm"):
+                for effect in spec.get("effects", []):
+                    if effect.get("op") == "profile" and effect.get("primary"):
+                        effect["power_category"] = "two_hand"
             if category:
                 for effect in spec.get("effects", []):
                     if effect["op"] == "profile" and not effect.get("ranged"):
                         effect["power_category"] = category
         aa["Paired Narrow"]["effects"][0]["power_category"] = "one_hand"
         aa["Kicks and Talons"]["effects"][0]["power_category"] = "unarmed"
+        narrow = forms["narrow"]
+        narrow["item"] = "Narrow Measure"
+        both = cp(narrow)
+        both.update(defense=14, unbalanced=False, free_hand=False)
+        forms["Narrow both"] = both
+        narrow["choices"].append("Narrow both")
+        both["choices"].append("narrow")
+        narrow["grips"] = ["Narrow both"]
+        both["grips"] = ["narrow"]
+        for suffix in ("routine", "single", "response", "Sovereign"):
+            variant = cp(aa["narrow " + suffix])
+            variant["forms"] = ["Narrow both"]
+            for effect in variant["effects"]:
+                if effect.get("op") == "profile":
+                    effect["bonus"] += 2
+                    effect["power_category"] = "two_hand"
+            aa["Narrow both " + suffix] = variant
     first = [
         n
         for n in (
