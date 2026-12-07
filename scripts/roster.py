@@ -49,6 +49,24 @@ def point(p):
     return p
 
 
+def tumble_surface(zones, origin, destination):
+    require(terrain.clear(zones, origin, destination, {"deep_bog"}), "cannot Tumble in deep bog")
+    tags = terrain.tags(zones, destination)
+    modifiers = a.skill_check.TUMBLE_DCS["modifiers"]
+    result = {}
+    for family in ("obstructed", "slippery"):
+        for severity in ("severely", "lightly"):
+            tag = severity + "_" + family
+            if tag in tags:
+                result[tag] = next(
+                    v for k, v in modifiers.items() if k.startswith(tag.replace("_", " "))
+                )
+                break
+    if "sloped" in tags:
+        result["sloped"] = modifiers["sloped or angled"]
+    return result
+
+
 def sheet_tumble(card):
     """Only explicit d20 totals qualify. Native Acrobatics is a separate scale."""
     if card.get("system") not in ("35", "hybrid"):
@@ -744,7 +762,10 @@ class Turn(a.Turn):
                 "invalid Tumble tie order",
             )
             priority = {self.ids.index(name): rank for rank, name in enumerate(order)}
-            limit = 2 if withdraw else 0.5 if tumble else 1 + bool(stride)
+            accelerated = plan.get("accelerated_tumble", False)
+            limit = 2 if withdraw else 1 + bool(stride)
+            if tumble:
+                limit = 1 if accelerated else 0.5
             for segment, dest in enumerate(route):
                 point(dest)
                 prev = x["position"]
@@ -757,9 +778,16 @@ class Turn(a.Turn):
                 budget += feet / (speed or 1)
                 distance += feet
                 require(budget <= limit + 1e-10, "movement exceeds speed")
+                check = None
+                if tumble:
+                    check = dict(
+                        priority=priority,
+                        penalty=10 if accelerated else 0,
+                        surface=tumble_surface(self.zones, prev, dest),
+                    )
                 protected = withdraw and segment == 0
                 if feet and route_distance > 5 and not protected:
-                    self.provoke_movement(i, prev, provoked, priority if tumble else None)
+                    self.provoke_movement(i, prev, provoked, check)
                     if not self.present(i):
                         return True
                 x["position"] = list(dest)
@@ -864,7 +892,8 @@ class Turn(a.Turn):
         damage = []
         enemies = self.enemies(mover)
         if tumble is not None:
-            enemies = sorted(enemies, key=lambda j: tumble.get(j, len(tumble)))
+            priority = tumble["priority"]
+            enemies = sorted(enemies, key=lambda j: priority.get(j, len(priority)))
         for attacker in enemies:
             if attacker in provoked or not self.present(attacker):
                 continue
@@ -887,19 +916,29 @@ class Turn(a.Turn):
             # Check each eligible opponent once per move, even on success.
             provoked.add(attacker)
             if tumble is not None:
-                dc = 15 + 2 * (len(provoked) - 1)
+                dc = 15 + 2 * (len(provoked) - 1) + sum(tumble["surface"].values())
                 face = self.die(20)
                 actor = self.people[mover]
                 sheet_bonus = sheet_tumble(self.c[mover])
                 bonus = actor.get("tumble", sheet_bonus)
-                total = face + bonus
-                self.events.append(dict(
-                    actor=mover, opponent=self.ids[attacker], origin=list(origin),
-                    face=face, tumble=total, dc=dc, success=total >= dc,
-                    bonus=bonus, sheet_bonus=sheet_bonus,
-                    bonus_source="scene" if "tumble" in actor else "sheet",
-                    source=a.skill_check.TUMBLE_DCS["source"],
-                ))
+                total = face + bonus - tumble["penalty"]
+                self.events.append(
+                    dict(
+                        surface=tumble["surface"],
+                        speed_penalty=tumble["penalty"],
+                        actor=mover,
+                        opponent=self.ids[attacker],
+                        origin=list(origin),
+                        face=face,
+                        tumble=total,
+                        dc=dc,
+                        success=total >= dc,
+                        bonus=bonus,
+                        sheet_bonus=sheet_bonus,
+                        bonus_source="scene" if "tumble" in actor else "sheet",
+                        source=a.skill_check.TUMBLE_DCS["source"],
+                    )
+                )
                 if total >= dc:
                     continue
             unit["opportunity_left"] -= 1
@@ -1193,15 +1232,24 @@ class Turn(a.Turn):
                 "withdraw",
                 "tumble",
                 "tumble_order",
+                "accelerated_tumble",
                 "drop_item",
             },
             "unknown declaration",
         )
         i = self.i
         require(self.present(i) or not plan, "absent actor cannot declare actions")
+        require(type(plan.get("accelerated_tumble", False)) is bool, "invalid acceleration flag")
+        if plan.get("accelerated_tumble"):
+            require(
+                plan.get("tumble") and ("move" in plan or "path" in plan),
+                "acceleration requires a tumbling route",
+            )
         if "tumble_order" in plan:
-            require(plan.get("tumble") and ("move" in plan or "path" in plan),
-                    "Tumble tie order requires a tumbling route")
+            require(
+                plan.get("tumble") and ("move" in plan or "path" in plan),
+                "Tumble tie order requires a tumbling route",
+            )
         if "form" in plan:
             require(
                 plan["form"] not in self.s.get("dropped", {}).get(self.ids[i], {}),

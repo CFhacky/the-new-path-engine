@@ -1208,6 +1208,36 @@ class Integration(unittest.TestCase):
             self.assertEqual(event["bonus_source"], "sheet" if override is None else "scene")
             self.assertEqual(event["tumble"], event["face"] + (14 if override is None else override))
 
+    def test_accelerated_tumble_and_destination_surface(self):
+        actors = pit.actors(self.cards, 5)
+        zone = dict(min=[39, -1, -1], max=[41, 1, 1], tags=["severely_slippery"])
+        state = r.start(self.cards, actors, 54, True, zones=[zone])
+        state["order"] = [0, 1]
+        plan = dict(move=[40, 0, 0], tumble=True, accelerated_tumble=True)
+        _, log = r.step(state, plan)
+        check = next(e for e in log["events"] if "tumble" in e)
+        self.assertEqual((check["dc"], check["speed_penalty"]), (20, 10))
+        self.assertEqual(check["tumble"], check["face"] + 14 - 10)
+        with self.assertRaisesRegex(ValueError, "exceeds speed"):
+            r.step(state, dict(plan, accelerated_tumble=False))
+        with self.assertRaisesRegex(ValueError, "exceeds speed"):
+            r.step(state, dict(plan, move=[71, 0, 0]))
+        zone.update(min=[15, -1, -1], max=[16, 1, 1], tags=["deep_bog"])
+        state = r.start(self.cards, actors, 54, True, zones=[zone])
+        state["order"] = [0, 1]
+        with self.assertRaisesRegex(ValueError, "deep bog"):
+            r.step(state, plan)
+
+    def test_tumble_surface_reads_only_current_destination_modifiers(self):
+        box = dict(min=[4, -1, -1], max=[6, 1, 1])
+        zones = [
+            dict(box, tags=["lightly_slippery", "lightly_obstructed", "sloped"]),
+            dict(box, tags=["severely_slippery", "sloped"]),
+        ]
+        self.assertEqual(r.tumble_surface(zones, [0, 0, 0], [5, 0, 0]),
+                         {"severely_slippery": 5, "lightly_obstructed": 2, "sloped": 2})
+        self.assertEqual(r.tumble_surface(zones, [0, 0, 0], [10, 0, 0]), {})
+
     def test_unthreatened_tumble_has_no_check(self):
         actors = pit.actors(self.cards, 40)
         actors[0]["tumble"] = 0

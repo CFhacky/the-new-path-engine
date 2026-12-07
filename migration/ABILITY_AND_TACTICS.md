@@ -87,4 +87,12 @@ The [3.5 Tumble rule](https://www.d20srd.org/srd/skills/tumble.htm) and the repo
 
 Use `tumble_order` with actor IDs to choose between simultaneous threats. Listed IDs take priority within a tie. Remaining ties follow encounter iteration order. Each event records opponent, departure, die, total, DC and result. Earlier single-check tapes may diverge.
 
-The three-actor regression uses synthetic skill totals. Seed 8 avoids Second and gives Rilvyr the sole opportunity. Seed 54 checks repeated exposure and later entry. The synthetic examples are independent of the dated Arik +14 binding. Supply waypoints at threatened departures. Continuous segment detection, occupied-space passage and surface modifiers remain open.
+The three-actor regression uses synthetic skill totals. Seed 8 avoids Second and gives Rilvyr the sole opportunity. Seed 54 checks repeated exposure and later entry. The synthetic examples are independent of the dated Arik +14 binding. Supply waypoints at threatened departures. Continuous threat detection and occupied-space passage remain open.
+
+### Speed and surfaces
+
+Set both `tumble` and `accelerated_tumble` to true to move up to full speed with a −10 check penalty. This uses the same [3.5 skill entry](https://www.d20srd.org/srd/skills/tumble.htm). The engine retains its existing full-round action cost pending reconciliation with the SRD normal-movement wording.
+
+Destination zone tags `lightly_obstructed`, `severely_obstructed`, `lightly_slippery`, `severely_slippery` and `sloped` use the existing PH table. Events show the applied modifiers separately from the speed penalty. For overlapping tags the implementation takes the greater severity within a family and adds different families. This combination policy is a simulation assumption. A segment intersecting `deep_bog` rejects tumbling. The general `rough` travel tag alone supplies no skill modifier.
+
+Give a waypoint for each relevant surface and threatened departure. Tests cover crossing a bog between endpoints, overlapping tags, moving past a surface, the full-speed cap and a live check on ice.
