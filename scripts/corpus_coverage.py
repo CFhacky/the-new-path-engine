@@ -15,15 +15,17 @@ else:
 
 
 def coverage(rows):
-    adapters = {}
+    spell_text = {}
     for name in combat_spells.SUPPORTED:
-        adapters[("35", "spell", rule_sources.key(name))] = combat_spells.evidence(name)
+        spell_text[rule_sources.key(name)] = combat_spells.evidence(name)
     for name in field_spells.SUPPORTED:
-        adapters[("35", "spell", rule_sources.key(name))] = hashlib.sha256(
+        spell_text[rule_sources.key(name)] = hashlib.sha256(
             field_spells.records()[name.casefold()]["text"].encode()
         ).hexdigest()
-    for name, row in transcribed.sources().items():
-        adapters[("35", row["fam"], rule_sources.key(name))] = transcribed.digest(row)
+    pinned = {
+        (row["fam"], rule_sources.key(name)): row
+        for name, row in transcribed.sources().items()
+    }
 
     counts = defaultdict(Counter)
     results = []
@@ -32,16 +34,26 @@ def coverage(rows):
         family = row["fam"]
         name = row["name"]
         full = row.get("full")
-        digest = adapters.get((edition, family, rule_sources.key(name)))
-        if digest and digest == transcribed.digest(row):
-            status = "source_matches_adapter" if full else "metadata_matches_adapter"
-        elif digest and full:
-            actual = hashlib.sha256(full.encode()).hexdigest()
-            status = "source_matches_adapter" if actual == digest else "source_differs_from_adapter"
+        identity = rule_sources.key(name)
+        source = pinned.get((family, identity)) if edition == "35" else None
+        expected = spell_text.get(identity) if (
+            edition == "35" and family == "spell" and row.get("book") == "SRD 3.5"
+        ) else None
+        same_source = source is not None and (row.get("book"), str(row.get("page") or "")) == (
+            source.get("book"), str(source.get("page") or "")
+        )
+        indexed_only = same_source and not source.get("full")
+        if same_source and not indexed_only:
+            expected = hashlib.sha256(source["full"].encode()).hexdigest()
+        if indexed_only:
+            status = "metadata_match_with_new_text" if full else "metadata_matches_adapter"
         elif not full:
             status = "missing_full_text"
-        else:
+        elif expected is None:
             status = "needs_adapter"
+        else:
+            actual = hashlib.sha256(full.encode()).hexdigest()
+            status = "source_matches_adapter" if actual == expected else "source_differs_from_adapter"
         counts[edition, family][status] += 1
         results.append(dict(edition=edition, family=family, name=name,
                             book=row.get("book"), page=row.get("page"), status=status))

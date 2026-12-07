@@ -581,6 +581,11 @@ def build(report=False):
         srd = json.loads(SRD_JSON.read_text(encoding="utf-8"))
         srd_text = {k.lower(): (v.get("text") or "") for k, v in srd.items()}
 
+    bundled_feats = json.loads(
+        (REPO / "scripts/feats_srd35.json").read_text(encoding="utf-8")
+    )
+    srd_feats = {row["name"].casefold(): row["text"] for row in bundled_feats.values()}
+
     def slice_full(book, start, end, name, source_file=None, transform=None, limit=CAP):
         if end - start < 2:
             return ""
@@ -659,6 +664,8 @@ def build(report=False):
                 full = r["special_rules"].strip()
             elif fam == "spell":
                 full = spell_full(r)
+            elif fam == "feat" and r.get("book") == "SRD 3.5" and r["name"].casefold() in srd_feats:
+                full = srd_feats[r["name"].casefold()]
             elif fam == "creature" and r.get("description_spans"):
                 full = slice_full_spans(
                     r.get("book", ""), r["description_spans"], r["name"],

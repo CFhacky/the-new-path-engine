@@ -20,3 +20,11 @@ The committed registry reports 7,575 D&D 3.5 entries, 1,194 D&D 5e entries and 2
 * The standalone Rilvyr example requires its native defense data. The pit prepares its own scoped inputs. Neither example establishes complete campaign coverage.
 
 Next, bind reviewed source hashes to executable ability definitions and tests. Track original edition separately from target edition for individually converted features. Record the source revision, prerequisites, exceptions, resource costs, policy decisions and outcomes. Keep missing source evidence distinct from missing implementation.
+
+## Verified Windows OCR route
+
+On 7 December 2026 a clean Windows checkout at 85a8262 built directly from `I:\Sourcebooks\_text` and `I:\Sourcebooks\_md`. It produced 18,352 entries and 14,361 full-text attachments. Coverage included 1,869 of 1,869 3.5 spell rows, 208 of 208 maneuver rows, 406 of 409 psionic power rows, 70 epic spells and 1,454 of 1,454 magic-item rows. GURPS 4e had 557 of 557 spell rows and D&D 5e had 57 of 102 spell rows with text.
+
+Use the Windows source drive for this audit. If using the backup route, see [PR 6](https://github.com/CFhacky/the-new-path-engine/pull/6) and preserve its provenance. The Linux checkout sees the smaller checked-in source registry. Export the Codex and run the coverage inventory locally. Keep book text and absolute paths out of Git.
+
+The Windows export carries ten named maneuvers whose existing adapters pin index metadata. They can now be compared against OCR from the same book and page. The coverage command distinguishes these from both text drift and proof of an executable text mapping. The export did not label any rows as D&D 4e or Pathfinder. The OCR manifest name search did not identify those edition sources.
