@@ -1,6 +1,12 @@
 # New Path Engine continuing work
 
+The [original milestone checklist](MILESTONE_CHECKLIST.md) records the acceptance gate. The active gate is Milestone 3 and Phase 4.
+
 Follow [phase status](STATUS.md) and [original acceptance criteria](ROADMAP.md) first. Earlier next-step notes below are historical. Update phase status on every pass.
+
+## Milestone 3 acceptance checklist
+
+Rilvyr’s Iron Heart Surge now selects one active eligible effect, rejects absent or disallowed groups, and verifies bonus expiry. The original acceptance checklist is linked from STATUS.md. Next audit Rilvyr’s general Improved Disarm mechanics independently from Combat Familiarity.
 
 ## Quicksilver equipment recovery
 

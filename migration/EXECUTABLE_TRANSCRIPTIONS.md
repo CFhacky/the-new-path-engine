@@ -127,3 +127,7 @@ The measured 250-bout pit audit retains 164 scoped Arik outcomes and 86 unresolv
 The existing Codex entry grants an extra move action, including ordinary opportunities. Set `stride` to the prepared maneuver and `retrieve` to the dropped form. With no ordinary travel using the extra move, the pickup uses it and leaves the full attack available. The pickup provokes before it changes equipment. When actual travel uses the extra move, a pickup still needs the normal move.
 
 The live test traces swift expenditure, the opportunity, the pickup and both attacks in order. It also rejects issuing the maneuver without a supported move and attempting the same pickup and full attack without the extra move. The existing Codex text hash is pinned. This adds retrieval alongside travel. Other move actions need their own integration.
+
+### Iron Heart Surge condition choice
+
+An explicit main action can specify `purge_group` from the maneuver's compiled eligible effect list. The resolver removes that active effect only. An absent or disallowed choice never falls back to a different group. Without an explicit choice the current ordered policy still applies. The live roster checks both selection and rejection, then verifies the attack bonus expires at the end of the next own turn. The scenario's supported purge groups remain unchanged.

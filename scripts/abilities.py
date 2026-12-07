@@ -1545,6 +1545,10 @@ class Turn:
                     return f"Power Attack needs an explicit melee category (effect {index}, swing {slot + 1})"
             cursor += count
 
+    def selected_purge_group(self, i, name):
+        selection = getattr(self, "purge_selection", None)
+        return selection[2] if selection and selection[:2] == (i, name) else None
+
     def eligible(self, i, name):
         u = self.u[i]
         a = self.rules[i][name]
@@ -1596,8 +1600,12 @@ class Turn:
             return self.reject("not Will")
         if "save_only" in a and self.window.get("save_type") != a["save_only"]:
             return self.reject("wrong save type")
+        purge_group = self.selected_purge_group(i, name)
         if any(
-            e["op"] == "purge" and not any(m["group"] in e["groups"] for m in u["mods"])
+            e["op"] == "purge" and not any(
+                m["group"] in ([purge_group] if purge_group is not None else e["groups"])
+                for m in u["mods"]
+            )
             for e in a["effects"]
         ):
             return self.reject("no qualifying condition")
@@ -1788,6 +1796,10 @@ class Turn:
             return False
         a = self.rules[i][name]
         u = self.u[i]
+        purge_group = self.selected_purge_group(i, name)
+        if purge_group is not None and not any(m["group"] == purge_group for m in u["mods"]):
+            self.events.append(dict(actor=i, cancelled=name, reason="selected condition expired"))
+            return False
         pending = getattr(self, "pending_expertise", None)
         if pending and i == self.i and w == "main" and name == pending[0]:
             _, u["expertise"], source = pending
@@ -1849,6 +1861,8 @@ class Turn:
                 break
             if "forms" in a and u.get("form") not in a["forms"]:
                 break
+            if purge_group is not None and e["op"] == "purge":
+                e = dict(e, groups=[purge_group])
             self.effect(i, dict(e, _spent_slot=True) if "opening" in a else e)
         if a.get("fatigue"):
             u["fatigue"] = u.get("fatigue", 0) + a["fatigue"]
@@ -2779,6 +2793,17 @@ class Turn:
         u = self.u[i]
         actor = self.d[i]
         require(not self.done(), "encounter already over")
+        if "purge_group" in plan:
+            name = plan.get("main")
+            rule = self.rules[i].get(name, {}) if isinstance(name, str) else {}
+            effects = [e for e in rule.get("effects", []) if e["op"] == "purge"]
+            group = plan["purge_group"]
+            require(
+                rule.get("time") == "main" and len(effects) == 1
+                and isinstance(group, str) and group in effects[0]["groups"],
+                "purge choice requires an explicit main action and supported condition",
+            )
+            self.purge_selection = (i, name, group)
         with f.using_dice(self.die), skill_check.using_dice(self.die):
             if self.round_start():
                 for j, unit_state in enumerate(self.u):
@@ -2936,7 +2961,7 @@ class Turn:
 def step(state, plan=None):
     """Transactional. A rejected declaration leaves the input checkpoint intact."""
     require(
-        not set(plan or {}) - {"swift", "main", "form", "power_attack", "expertise"},
+        not set(plan or {}) - {"swift", "main", "form", "power_attack", "expertise", "purge_group"},
         "unknown action window",
     )
     new = deepcopy(state)

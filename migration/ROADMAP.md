@@ -1,5 +1,7 @@
 # Implementation order and release criteria
 
+The [original milestone checklist](MILESTONE_CHECKLIST.md) records the acceptance gate. The active gate is Milestone 3 and Phase 4.
+
 1. Baseline and scheduler. Preserve the Python fallback and run recorded Ready histories. Add Windows verification before distributing binaries.
 2. Add strict dice tapes and first-divergence reporting. Reject wrong sides, invalid faces, premature exhaustion and leftovers. Compare state after each event.
 3. Port defense and injury transitions. Test critical turn loss through the next own turn, limb thresholds, missing anatomy rerolls and overlapping conditions. Check expected values independently.
