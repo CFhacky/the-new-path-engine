@@ -1,0 +1,413 @@
+diff --git a/examples/characters/pit.py b/examples/characters/pit.py
+index a9521d7..a3d518c 100644
+--- a/examples/characters/pit.py
++++ b/examples/characters/pit.py
+@@ -519,17 +519,6 @@ def prepare(mode, school, source=None, single_check=False, native_patient=False,
+     if source:
+         rr["Pearl of Black Doubt"] = dict(template="Pearl of Black Doubt")
+         rr["Wall of Blades"]["when"] = "would_hit"
+-    else:
+-        for name in (
+-            "Pearl of Black Doubt",
+-            "Wall of Blades",
+-            "Iron Heart Focus",
+-            "Greater Insightful Strike",
+-        ):
+-            rr[name] = transcribed.maneuver(
+-                name, attack=30, concentration=31, critical=17, confirm=3
+-            )
+-    rr["Iron Heart Surge"] = transcribed.maneuver("Iron Heart Surge")
+     rr["Escape"] = rule("main", dict(op="release"), held=True)
+     rr["Single"] = rule("main", profile(30, "1d8", 12, 17, confirm=3))
+     rr["Reserve"] = rule("main", profile(27, "1d6", 7, confirm=3, offsets="iterative"), manual=True)
+@@ -543,17 +532,24 @@ def prepare(mode, school, source=None, single_check=False, native_patient=False,
+         or not set(chosen) <= MANEUVERS.keys()
+     ):
+         raise ValueError("invalid preparation")
+-    rr["Moment of Perfect Mind"] = transcribed.maneuver("Moment of Perfect Mind", concentration=31)
+-    rr["Quicksilver Motion"] = transcribed.maneuver("Quicksilver Motion")
+-    rr["Insightful Strike"] = transcribed.maneuver(
+-        "Insightful Strike", attack=30, concentration=31, critical=17, confirm=3
+-    )
+-    for key, name in MANEUVERS.items():
+-        if key not in chosen:
+-            del rr[name]
+-    if stance == "D":
+-        del rr["Pearl of Black Doubt"]
+-        rr["Punishing Stance"] = transcribed.maneuver("Punishing Stance")
++    if source:
++        rr["Iron Heart Surge"] = transcribed.maneuver("Iron Heart Surge")
++        rr["Moment of Perfect Mind"] = transcribed.maneuver("Moment of Perfect Mind", concentration=31)
++        rr["Quicksilver Motion"] = transcribed.maneuver("Quicksilver Motion")
++        rr["Insightful Strike"] = transcribed.maneuver(
++            "Insightful Strike", attack=30, concentration=31, critical=17, confirm=3
++        )
++        for key, name in MANEUVERS.items():
++            if key not in chosen:
++                del rr[name]
++        if stance == "D":
++            del rr["Pearl of Black Doubt"]
++            rr["Punishing Stance"] = transcribed.maneuver("Punishing Stance")
++    else:
++        selection = read("rilvyr-preparation")["warblade_preparation"]
++        selection["readied"] = [MANEUVERS[key] for key in chosen]
++        selection["stance"] = "Punishing Stance" if stance == "D" else "Pearl of Black Doubt"
++        qualification.prepare_repertoire(ri, selection)
+     first = [
+         k
+         for k in (
+@@ -566,8 +562,6 @@ def prepare(mode, school, source=None, single_check=False, native_patient=False,
+         )
+         if k in rr
+     ]
+-    if not source:
+-        transcribed.stance_options(rr)
+     if single_check:
+         for key in ("Insightful Strike", "Greater Insightful Strike"):
+             if key in rr:
+diff --git a/native/src/main.rs b/native/src/main.rs
+index 6858e5e..13d939e 100644
+--- a/native/src/main.rs
++++ b/native/src/main.rs
+@@ -1,5 +1,6 @@
+ mod critical;
+ mod transitions;
++mod warblade;
+ use serde::{Deserialize, Serialize};
+ use serde_json::{json, Value};
+ use std::{
+diff --git a/native/src/transitions.rs b/native/src/transitions.rs
+index e916000..5d20d51 100644
+--- a/native/src/transitions.rs
++++ b/native/src/transitions.rs
+@@ -12,6 +12,13 @@ struct Request {
+ #[derive(Deserialize)]
+ #[serde(tag = "op", rename_all = "snake_case", deny_unknown_fields)]
+ enum Transition {
++    WarbladePreparation {
++        fighter: u32,
++        warblade: u8,
++        history: Vec<crate::warblade::Acquisition>,
++        readied: Vec<String>,
++        limit: usize,
++    },
+     CommitAbility {
+         turns: u64,
+         cooldown: u64,
+@@ -104,6 +111,13 @@ pub fn resolve(line: &str) -> Result<Value, String> {
+         return Err("unsupported protocol or scope".into());
+     }
+     let value = match req.transition {
++        Transition::WarbladePreparation {
++            fighter,
++            warblade,
++            history,
++            readied,
++            limit,
++        } => crate::warblade::prepare(fighter, warblade, history, readied, limit)?,
+         Transition::CommitAbility {
+             turns,
+             cooldown,
+diff --git a/scripts/abilities.py b/scripts/abilities.py
+index 157bc00..35552b0 100644
+--- a/scripts/abilities.py
++++ b/scripts/abilities.py
+@@ -899,6 +899,9 @@ def validate(report):
+                 for x in report["feat_checks"]
+                 if x["status"] != "pass"
+             )
++        repertoire_sources = []
++        if "warblade_preparation" in c:
++            repertoire_sources = qualification.prepare_repertoire(c, c["warblade_preparation"])
+         requested = {
+             label: rule["transcription"]
+             for label, rule in c.get("abilities", {}).items()
+@@ -928,7 +931,7 @@ def validate(report):
+             if field:
+                 report.setdefault("fields", {})[label] = field
+             del requested[label]
+-        mapped = qualification.passive(c) + transcribed.expand(c)
++        mapped = qualification.passive(c) + transcribed.expand(c) + repertoire_sources
+         pins = c.get("reference_pins", {})
+         require(isinstance(pins, dict), "expected named source hashes")
+         for name, expected in sorted(pins.items()):
+diff --git a/scripts/qualification.py b/scripts/qualification.py
+index 03e39b8..d8e9e9c 100644
+--- a/scripts/qualification.py
++++ b/scripts/qualification.py
+@@ -5,9 +5,25 @@ from copy import deepcopy
+ from functools import lru_cache
+ 
+ if __package__:
+-    from . import sheets, transcribed as t
++    from . import fused_round, sheets, transcribed as t
+ else:
+-    import sheets, transcribed as t
++    import fused_round, sheets, transcribed as t
++
++
++def acquisition(step):
++    row = t.sources()[step["learn"]]["record"]
++    if not row.get("discipline"):
++        raise ValueError("expected a maneuver or stance")
++    rank = re.search(r"warblade (\d+)", row["level"], re.I)
++    prerequisite = None
++    if row["prerequisite"]:
++        match = re.fullmatch(r"(One|Two|Three) (.+) maneuvers?", row["prerequisite"])
++        if not match:
++            raise ValueError("unmapped prerequisite " + step["learn"])
++        prerequisite = (("One", "Two", "Three").index(match[1]) + 1, match[2])
++    return dict(level=t.number(step["level"]), learn=step["learn"], replace=step.get("replace"),
++                rank=int(rank[1]) if rank else None, discipline=row["discipline"],
++                stance=row["type"] == "Stance", prerequisite=prerequisite)
+ 
+ 
+ def warblade(classes, history, prepared, limit):
+@@ -19,27 +35,32 @@ def warblade(classes, history, prepared, limit):
+     fighter = t.number(classes.get("fighter", 0))
+     if fighter < 0:
+         raise ValueError("negative Fighter level")
++    entries = [acquisition(step) for step in history]
++    backend = fused_round._transition_backend.get()
++    if backend:
++        result = backend("warblade_preparation", fighter=fighter, warblade=classes["warblade"],
++                         history=entries, readied=prepared, limit=limit)
++        result["checks"] = [dict(step, **check, source=t.evidence(step["learn"]))
++                            for step, check in zip(history, result["checks"])]
++        return result
+     known = set()
+     stances = set()
+     checks = []
+     last = 0
+-    for step in history:
+-        level = t.number(step["level"])
++    for step, entry in zip(history, entries):
++        level = entry["level"]
+         if not last <= level <= classes["warblade"] or level < 1:
+             raise ValueError("acquisition order")
+         last = level
+         name = step["learn"]
+         if name in known | stances:
+             raise ValueError("duplicate acquisition " + name)
+-        rec = t.sources()[name]["record"]
+-        if not rec.get("discipline"):
+-            raise ValueError("expected a maneuver or stance")
+-        rank = re.search(r"warblade (\d+)", rec["level"], re.I)
++        rank = entry["rank"]
+         il = level + fighter // 2
+-        if not rank or int(rank[1]) > (il + 1) // 2:
++        if rank is None or rank > (il + 1) // 2:
+             raise ValueError("initiator level too low for " + name)
+-        stance = rec["type"] == "Stance"
+-        if stance and not stances and int(rank[1]) != 1:
++        stance = entry["stance"]
++        if stance and not stances and rank != 1:
+             raise ValueError("first stance must be level one")
+         if "replace" in step:
+             if (
+@@ -52,13 +73,10 @@ def warblade(classes, history, prepared, limit):
+             known.remove(step["replace"])
+         required = 0
+         support = []
+-        if rec["prerequisite"]:
+-            match = re.fullmatch(r"(One|Two|Three) (.+) maneuvers?", rec["prerequisite"])
+-            if not match:
+-                raise ValueError("unmapped prerequisite " + name)
+-            required = ["", "One", "Two", "Three"].index(match[1])
++        if entry["prerequisite"]:
++            required, discipline = entry["prerequisite"]
+             support = sorted(
+-                n for n in known | stances if t.sources()[n]["record"]["discipline"] == match[2]
++                n for n in known | stances if t.sources()[n]["record"]["discipline"] == discipline
+             )
+             if len(support) < required:
+                 raise ValueError("discipline prerequisite " + name)
+@@ -79,6 +97,37 @@ def warblade(classes, history, prepared, limit):
+     return dict(known=sorted(known), stances=sorted(stances), checks=checks)
+ 
+ 
++def prepare_repertoire(card, selection):
++    """Bind an explicit selection to the acquired Warblade ledger and pinned adapters."""
++    if card.get("system") not in ("35", "hybrid"):
++        raise ValueError("Warblade preparation requires a 3.5 or hybrid sheet")
++    if not isinstance(selection, dict) or set(selection) != {"readied", "stance", "parameters"}:
++        raise ValueError("expected readied maneuvers, starting stance and parameters")
++    readied = selection["readied"]
++    if not isinstance(readied, list) or any(not isinstance(name, str) for name in readied):
++        raise ValueError("expected a list of readied maneuver names")
++    ledger = warblade(card["classes"], card["training"], readied, card["prepared_limit"])
++    stance = selection["stance"]
++    if stance not in ledger["stances"]:
++        raise ValueError("unlearned starting stance")
++    params = selection["parameters"]
++    if not isinstance(params, dict) or set(params) - set(ledger["known"]):
++        raise ValueError("parameters require a currently known maneuver")
++    mapped = {name: t.maneuver(name, **params.get(name, {})) for name in readied}
++    mapped[stance] = t.maneuver(stance)
++    if set(ledger["stances"]) == {"Pearl of Black Doubt", "Punishing Stance"}:
++        t.stance_options(mapped)
++    rules = card["abilities"]
++    for name in ledger["known"] + ledger["stances"]:
++        if name not in mapped:
++            rules.pop(name, None)
++    rules.update(mapped)
++    if "policy" in card:
++        card["policy"] = [n for n in card["policy"] if n in rules]
++        card["policy"].extend(n for n in rules if n not in card["policy"])
++    return [t.evidence(n) for n in dict.fromkeys([*readied, *ledger["stances"]])]
++
++
+ def passive(card):
+     """Apply only explicitly uncounted bonuses to supplied base totals."""
+     grants = card.get("passive_feats", {})
+diff --git a/scripts/sheets.py b/scripts/sheets.py
+index 5ad134b..7dc21cb 100644
+--- a/scripts/sheets.py
++++ b/scripts/sheets.py
+@@ -69,7 +69,7 @@ FIVE = {
+     "survival": "Survival",
+ }
+ FIELDS = set(
+-    "fighter_first_selections feat_selections proficiencies warblade_features stunned_dex_loss cp_ledger per_swing_power_cap slow_fall_ft reference_pins audit_feats free_hand training passive_feats grapple survival_pool lethal_triggers fatigue_attack_ladder effect_immunities displacement_protections attribute_adjustments dex_denial_loss natural_limits forms initial_form contests save_context name system source status scope class attributes skills skill_ranks classes mastery bab level cp hp max_hp ac dr defense dodge repeat initiative saves features omitted pools abilities policy reviewed notes touch sr reactions prepared_limit traits native_hp native_skills native_attributes equipment inventory library parameters resistance progression source_dc class_level hd spell_level stat_mod proficiency legacy_saves edition_data loadout thac0 descending_ac ac_base speed combat_reflexes enhanced_parry parry_skill".split()
++    "fighter_first_selections feat_selections proficiencies warblade_features stunned_dex_loss cp_ledger per_swing_power_cap slow_fall_ft reference_pins audit_feats free_hand training warblade_preparation passive_feats grapple survival_pool lethal_triggers fatigue_attack_ladder effect_immunities displacement_protections attribute_adjustments dex_denial_loss natural_limits forms initial_form contests save_context name system source status scope class attributes skills skill_ranks classes mastery bab level cp hp max_hp ac dr defense dodge repeat initiative saves features omitted pools abilities policy reviewed notes touch sr reactions prepared_limit traits native_hp native_skills native_attributes equipment inventory library parameters resistance progression source_dc class_level hd spell_level stat_mod proficiency legacy_saves edition_data loadout thac0 descending_ac ac_base speed combat_reflexes enhanced_parry parry_skill".split()
+ )
+ 
+ 
+@@ -265,7 +265,15 @@ def read(path):
+         obj = text_fields("\n".join(lines))
+     else:
+         text = raw.decode("utf-8-sig")
+-        obj = decode(text) if text.lstrip().startswith("{") else text_fields(text)
++        if path.suffix.lower() == ".json" and text.lstrip().startswith("["):
++            steps = decode(text)
++            if not steps or not all(isinstance(step, dict) and set(step) in (
++                {"level", "learn"}, {"level", "learn", "replace"}
++            ) for step in steps):
++                raise ValueError("expected a sheet object or Warblade acquisition ledger")
++            obj = {"training": steps}
++        else:
++            obj = decode(text) if text.lstrip().startswith("{") else text_fields(text)
+     if not isinstance(obj, dict):
+         raise ValueError("expected a sheet object")
+     return obj, dict(file=path.name, sha256=hashlib.sha256(raw).hexdigest())
+diff --git a/examples/characters/rilvyr-preparation.json b/examples/characters/rilvyr-preparation.json
+new file mode 100644
+index 0000000..53804e1
+--- /dev/null
++++ b/examples/characters/rilvyr-preparation.json
+@@ -0,0 +1,12 @@
++{
++  "warblade_preparation": {
++    "readied": ["Wall of Blades", "Iron Heart Focus", "Greater Insightful Strike", "Iron Heart Surge"],
++    "stance": "Pearl of Black Doubt",
++    "parameters": {
++      "Wall of Blades": {"attack": 30},
++      "Moment of Perfect Mind": {"concentration": 31},
++      "Greater Insightful Strike": {"attack": 30, "concentration": 31, "critical": 17, "confirm": 3},
++      "Insightful Strike": {"attack": 30, "concentration": 31, "critical": 17, "confirm": 3}
++    }
++  }
++}
+diff --git a/native/src/warblade.rs b/native/src/warblade.rs
+new file mode 100644
+index 0000000..4dd512f
+--- /dev/null
++++ b/native/src/warblade.rs
+@@ -0,0 +1,97 @@
++use serde::Deserialize;
++use serde_json::{json, Value};
++use std::collections::{BTreeMap, BTreeSet};
++
++#[derive(Deserialize)]
++#[serde(deny_unknown_fields)]
++pub struct Acquisition {
++    level: u8,
++    learn: String,
++    replace: Option<String>,
++    rank: Option<u8>,
++    discipline: String,
++    stance: bool,
++    prerequisite: Option<(usize, String)>,
++}
++
++// Fighter levels in this supported ledger precede the first Warblade level.
++pub fn prepare(
++    fighter: u32,
++    warblade: u8,
++    history: Vec<Acquisition>,
++    prepared: Vec<String>,
++    limit: usize,
++) -> Result<Value, String> {
++    const KNOWN: [usize; 9] = [0, 3, 4, 5, 5, 6, 6, 7, 7];
++    if !(1..=8).contains(&warblade) {
++        return Err("unsupported Warblade progression".into());
++    }
++    let mut known = BTreeMap::new();
++    let mut stances = BTreeMap::new();
++    let mut exchanges = BTreeSet::new();
++    let mut checks = Vec::new();
++    let mut last = 0;
++    for step in history {
++        let level = step.level;
++        if level < last || !(1..=warblade).contains(&level) {
++            return Err("acquisition order".into());
++        }
++        last = level;
++        let name = step.learn;
++        if known.contains_key(&name) || stances.contains_key(&name) {
++            return Err(format!("duplicate acquisition {name}"));
++        }
++        let initiator = u32::from(level) + fighter / 2;
++        let rank = step
++            .rank
++            .ok_or_else(|| format!("initiator level too low for {name}"))?;
++        if u32::from(rank) > initiator.div_ceil(2) {
++            return Err(format!("initiator level too low for {name}"));
++        }
++        if step.stance && stances.is_empty() && rank != 1 {
++            return Err("first stance must be level one".into());
++        }
++        if let Some(old) = step.replace {
++            if step.stance
++                || !matches!(level, 4 | 6 | 8)
++                || !exchanges.insert(level)
++                || known.remove(&old).is_none()
++            {
++                return Err("illegal exchange".into());
++            }
++        }
++        let mut support = Vec::new();
++        let mut required = 0;
++        if let Some((count, discipline)) = step.prerequisite {
++            required = count;
++            support = known
++                .iter()
++                .chain(&stances)
++                .filter(|(_, school)| *school == &discipline)
++                .map(|(key, _)| key.clone())
++                .collect();
++            support.sort();
++            if support.len() < required {
++                return Err(format!("discipline prerequisite {name}"));
++            }
++        }
++        if step.stance {
++            stances.insert(name, step.discipline);
++        } else {
++            known.insert(name, step.discipline);
++        }
++        if known.len() > KNOWN[usize::from(level)] || stances.len() > if level < 4 { 1 } else { 2 }
++        {
++            return Err("too many acquisitions".into());
++        }
++        checks.push(json!({"initiator":initiator, "required":required, "support":support}));
++    }
++    if prepared.len() > limit.min(if warblade < 5 { 3 } else { 4 })
++        || prepared.iter().collect::<BTreeSet<_>>().len() != prepared.len()
++        || prepared.iter().any(|name| !known.contains_key(name))
++    {
++        return Err("illegal preparation".into());
++    }
++    Ok(json!({"known":known.into_keys().collect::<Vec<_>>(),
++              "stances":stances.into_keys().collect::<Vec<_>>(), "checks":checks}))
++}
