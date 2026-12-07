@@ -1326,7 +1326,7 @@ def arrival_fixture(arrival=None):
     return state
 
 
-def taped(state, plans):
+def with_tape(state, plans):
     """state with the reference's dice for these turns on its tape."""
     sim, dice = copy.deepcopy(state), []
     for plan in plans:
@@ -1362,14 +1362,14 @@ class KernelArrivalExit(unittest.TestCase):
     def test_exit_matches_the_reference(self):
         state = arrival_fixture()
         state["order"] = [2, 0, 1]
-        state = taped(state, [{"move": [0, 0, 25], "exit": True}])
+        state = with_tape(state, [{"move": [0, 0, 25], "exit": True}])
         played = self.parity(state, [{"move": [0, 0, 25], "exit": True}])
         after, log = played[0]
         self.assertEqual((after["escaped"], after["winner"]), (["visitor"], "pair"))
         self.assertIn({"escaped": "visitor"}, log["events"])
 
     def test_exit_refusals_match_the_reference(self):
-        state = taped(arrival_fixture(), [])
+        state = with_tape(arrival_fixture(), [])
         state["order"] = [2, 0, 1]
         for plan, reason in [
             ({"exit": True}, "exit point not reached"),
@@ -1388,7 +1388,7 @@ class KernelArrivalExit(unittest.TestCase):
 
     def test_late_arrival_matches_the_reference(self):
         plans = [{}] * 21
-        state = taped(arrival_fixture(arrival=3), plans)
+        state = with_tape(arrival_fixture(arrival=3), plans)
         played = self.parity(state, plans)
         absent = [log for _, log in played if log.get("absent")]
         self.assertEqual([log["round"] for log in absent], [1, 2])
@@ -1407,12 +1407,12 @@ class KernelArrivalExit(unittest.TestCase):
                         people, 0, True)
         state.update(order=[0, 1, 2], index=38)
         state["units"][1]["native"]["hp"] = -12
-        state = taped(state, [dict(move=dest, exit=True)])
+        state = with_tape(state, [dict(move=dest, exit=True)])
         after, log = self.parity(state, [dict(move=dest, exit=True)])[0]
         self.assertEqual((after["escaped"], after["winner"], log["round"]), (["Arauthator"], "Arik", 13))
 
     def test_escaped_state_is_validated(self):
-        state = taped(arrival_fixture(), [])
+        state = with_tape(arrival_fixture(), [])
         for escaped, ok in ((["visitor"], True), (["nobody"], False), (["visitor", "visitor"], False), ([1], False)):
             with self.subTest(escaped=escaped), bridge.native(self.exe, "replay"):
                 s = dict(copy.deepcopy(state), escaped=escaped, order=[0, 1, 2])
@@ -1459,7 +1459,7 @@ class KernelSharedBody(unittest.TestCase):
     def test_shared_track_matches_the_reference(self):
         for target in ("primary", "aspect"):
             plans = [{}, {}, {"target": target}] * 6
-            state = taped(shared_fixture(), plans)
+            state = with_tape(shared_fixture(), plans)
             with self.subTest(target=target):
                 played = self.parity(state, plans)
                 after = played[2][0]
@@ -1487,7 +1487,7 @@ class KernelSharedBody(unittest.TestCase):
         self.assertEqual([u["native"]["hp"] for u in after["units"]], [270, -2, 270])
 
     def test_shared_records_are_validated(self):
-        base = taped(shared_fixture(), [])
+        base = with_tape(shared_fixture(), [])
         cases = [
             (lambda s: s["actors"][1].__setitem__("shared_hp", "nobody"), "shared HP owner"),
             (lambda s: s["actors"][1].__setitem__("shared_hp", "visitor"), "invalid HP owner"),
@@ -1532,7 +1532,7 @@ class KernelLanding(unittest.TestCase):
         for z, policy, lapse in [(35, "physical_d6", "start"), (35, "safe", "start"), (5, None, "start"),
                                  (35.5, "physical_d6", "end"), (250, "physical_d6", "start")]:
             with self.subTest(z=z, policy=policy, lapse=lapse):
-                state = taped(aloft(z, policy, lapse), [{}])
+                state = with_tape(aloft(z, policy, lapse), [{}])
                 after, log = self.parity(state, [{}])[0]
                 fall = next(e for e in log["events"] if "fall" in e)
                 self.assertEqual(after["actors"][2]["position"], [0, 0, 0])
@@ -1541,7 +1541,7 @@ class KernelLanding(unittest.TestCase):
                 self.assertEqual(len(log["dice"]) > 0, dice > 0)
 
     def test_landing_without_a_policy_is_refused(self):
-        state = taped(aloft(35), [])
+        state = with_tape(aloft(35), [])
         expected, _ = refusal(r.step, copy.deepcopy(state), {})
         with bridge.native(self.exe, "replay"):
             actual, unchanged = refusal(bridge.turn, copy.deepcopy(state), {})
@@ -1556,7 +1556,7 @@ class KernelLanding(unittest.TestCase):
              "requires_ground names an unknown rule"),
         ]:
             with self.subTest(reason=reason), bridge.native(self.exe, "replay"):
-                s = taped(arrival_fixture(), [])
+                s = with_tape(arrival_fixture(), [])
                 change(s)
                 with self.assertRaises(bridge.Unsupported) as cm:
                     bridge.turn(s, {})
