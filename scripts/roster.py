@@ -1186,6 +1186,8 @@ class Turn(a.Turn):
         )
         flying = self.travel(i)["fly"]
         super().change(i, name, reason)
+        if name in self.people[i].get("disarm_profiles", {}) and "disarmed" in self.u[i]["statuses"]:
+            self.u[i]["statuses"].remove("disarmed")
         self.check_landing(i, flying)
 
     def lost(self, i, status):

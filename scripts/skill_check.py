@@ -274,6 +274,7 @@ ACTIONS_TABLE = {
     "ready a shield": {"type": "move", "provokes_aoo": False},
     "retrieve a stowed item": {"type": "move", "provokes_aoo": True},
     "run": {"type": "full-round", "provokes_aoo": True},
+    "draw a weapon": {"type": "move", "provokes_aoo": False},
     "sheathe a weapon": {"type": "move", "provokes_aoo": True},
     "speak": {"type": "free", "provokes_aoo": False},
     "stabilize a dying creature (using heal skill)": {"type": "standard", "provokes_aoo": True},

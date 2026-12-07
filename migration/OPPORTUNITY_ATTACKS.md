@@ -54,3 +54,9 @@ The opt-in fixture binds the proposed Widow’s Allowance longsword at its exist
 Seeds 0 and 1 exercise failure and success. A dropped primary disables its dependent attacks and Wall of Blades. The reserve and unarmed transitions remain open. Batch output separates general attempts and successes from the scenario opening and retains the Death Throes omission accounting.
 
 The measured 250-bout run on seeds 5000–5249 logged 250 general attempts and 150 successes. It returned 206 scoped Arik outcomes and 44 pending lethal resolutions. Those are outcomes under the declared test policy and omissions. The corresponding 30 paired scheduler bouts matched across 3,401 checkpoints.
+
+### Reserve after primary loss
+
+The opt-in pit fixture can now draw the proposed reserve, The Second Solicitor, after the primary is lost. It uses the documented +27 attack, 1d6+7 damage and provisional reserve Parry 13. The reserve starts accessible for this fixture. Drawing takes the normal move and does not provoke. The draw turn permits the single standard attack. The full reserve routine is available on a subsequent stationary turn. A dropped primary remains on the ground. The fixture uses Dodge while no sourced parry profile is available.
+
+The controlled test begins with Rilvyr disarmed and verifies the standard attack, the rejected full attack on the draw turn, and the restored held-weapon state. Unarmed damage and unarmed active defense require distinct sourced bindings.

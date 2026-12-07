@@ -579,7 +579,13 @@ def prepare(mode, school, source=None, single_check=False, native_patient=False,
                 "item": "Widow's Allowance", "lost": {"disarmed": "empty", "impaired": "empty"},
                 "limb": "Arm/Weapon Hand",
             },
-            "empty": {},
+            "empty": {"defense": 0, "choices": ["reserve_sword"]},
+            "reserve_sword": {
+                "item": "The Second Solicitor", "defense": 13,
+                "lost": {"disarmed": "empty", "impaired": "empty"},
+                "limb": "Arm/Weapon Hand", "draw_action": "move",
+                "draw_source": a.action_evidence("draw a weapon"),
+            },
         }
         # The proposed primary attack totals are for the longsword in one hand.
         # Do not retain an executable weapon attack after the sword is dropped.
@@ -588,7 +594,10 @@ def prepare(mode, school, source=None, single_check=False, native_patient=False,
                 isinstance(spec, dict) and any(e["op"] == "profile" for e in spec.get("effects", []))
             ):
                 spec["forms"] = ["widow"]
-        rr.pop("Reserve", None)
+        rr["Reserve"].update(forms=["reserve_sword"], manual=False)
+        rr["Reserve single"] = rule(
+            "main", dict(rr["Reserve"]["effects"][0], offsets=[0]), forms=["reserve_sword"]
+        )
         rr["Weapon Disarm"] = rule(
             "main", dict(op="disarm", target="other"), manual=True, forms=["widow"]
         )
@@ -723,11 +732,16 @@ def actors(reports, gap, death_throes=None):
                 profiles[form] = dict(attack=profile["accuracy"], grip=profile["power_category"])
         people[0].update(disarm_size=0, disarm_profiles=profiles)
         primary = reports[1]["rules"]["Single"]["effects"][0]
+        reserve = reports[1]["rules"]["Reserve single"]["effects"][0]
         people[1].update(
             disarm_size=0,
-            disarm_profiles={"widow": dict(attack=primary["accuracy"], grip="one_hand")},
-            opportunity={"widow": "Single"},
+            disarm_profiles={
+                "widow": dict(attack=primary["accuracy"], grip="one_hand"),
+                "reserve_sword": dict(attack=reserve["accuracy"], grip="light"),
+            },
+            opportunity={"widow": "Single", "reserve_sword": "Reserve single"},
         )
+        people[1]["standard"].append("Reserve single")
     if death_throes is not None:
         people[0]["omitted_lethal_triggers"].pop("Death Throes")
         people[0]["lethal_bindings"] = {"Death Throes": cp(death_throes)}
@@ -810,6 +824,15 @@ def fight(
                 and r.terrain.clear(t.zones, origin, dest, {"no_teleport"})
             ):
                 plan = dict(shadow=dest)
+        if (
+            i == 1 and not plan and "Reserve single" in t.rules[i]
+            and t.u[i].get("form") == "empty"
+            and t.sees(i, 0)
+            and t.distance(i) <= t.people[i].get("reach", 5)
+            and "Arm/Weapon Hand" not in t.d[i].crippled
+            and "reserve_sword" not in s.get("dropped", {}).get("Rilvyr", {})
+        ):
+            plan = dict(form="reserve_sword", main="Reserve single", target="Arik")
         if (
             i == 1 and not plan and "Weapon Disarm" in t.rules[i]
             and t.disarm_available(i, 0)
