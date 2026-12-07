@@ -929,6 +929,74 @@ class Integration(unittest.TestCase):
         suppressed = target_ac(reports, stunned=True)
         self.assertNotIn("mobility", suppressed)
 
+    def test_standing_and_retrieval_provoke_before_state_change(self):
+        reports = pit.prepare("measured", "default")
+
+        state = r.start(reports, pit.actors(reports, 5), 46, True)
+        state["order"] = [0, 1]
+        state["units"][0]["prone"] = True
+        result, log = r.step(state, dict(main="pass", swift="pass"))
+        event = next(e for e in log["events"] if "opportunity_attack" in e)
+        self.assertEqual(event["provoked_by_action"], "stand up from prone")
+        self.assertEqual(event["action_source"], "PH p.133-160")
+        attack = next(e for e in log["events"] if e.get("attacker") == "Rilvyr")
+        self.assertEqual(attack["target_ac"], reports[0]["card"]["ac"] - 4)
+        self.assertNotIn("prone", result["units"][0])
+
+        state = r.start(reports, pit.actors(reports, 5), 47, True)
+        state["order"] = [0, 1]
+        turn = r.Turn(state)
+        turn.lost(0, "disarmed")
+        turn.u[0]["statuses"].append("disarmed")
+        for body, unit in zip(turn.d, turn.u):
+            unit["native"] = pit.a.asdict(body)
+        state = turn.s
+        result, log = r.step(
+            state, dict(retrieve="narrow", main="pass", swift="pass")
+        )
+        event = next(e for e in log["events"] if "opportunity_attack" in e)
+        self.assertEqual(event["provoked_by_action"], "pick up an item")
+        self.assertLess(log["events"].index(event), next(
+            n for n, e in enumerate(log["events"]) if e.get("reason") == "retrieved"
+        ))
+        self.assertEqual(result["units"][0]["form"], "narrow")
+
+    def test_stowing_provokes_but_quick_draw_does_not(self):
+        reports = pit.prepare("measured", "default")
+        state = r.start(reports, pit.actors(reports, 5), 48, True)
+        state["order"] = [0, 1]
+        result, log = r.step(
+            state, dict(form="talons", main="talons single", swift="pass")
+        )
+        event = next(e for e in log["events"] if "opportunity_attack" in e)
+        self.assertEqual(event["provoked_by_action"], "sheathe a weapon")
+        self.assertLess(log["events"].index(event), next(
+            n for n, e in enumerate(log["events"]) if e.get("reason") == "own turn"
+        ))
+        self.assertEqual(result["units"][0]["form"], "talons")
+
+        reports = pit.prepare("unarmed", "default")
+        state = r.start(reports, pit.actors(reports, 5), 49, True)
+        state["order"] = [0, 1]
+        _, log = r.step(
+            state, dict(form="tempest", main="tempest routine", swift="pass")
+        )
+        self.assertTrue(any("quick_draw" in e for e in log["events"]))
+        self.assertFalse(any("opportunity_attack" in e for e in log["events"]))
+
+    def test_opportunity_interrupt_cancels_the_provoking_transition(self):
+        reports = pit.prepare("measured", "default")
+        attack = reports[1]["rules"]["Single"]["effects"][0]
+        attack.update(accuracy=100, bonus=500, dice="1d6")
+        state = r.start(reports, pit.actors(reports, 5), 51, True)
+        state["order"] = [0, 1]
+        result, log = r.step(
+            state, dict(form="talons", main="talons single", swift="pass")
+        )
+        self.assertLessEqual(result["units"][0]["native"]["hp"], 0)
+        self.assertEqual(result["units"][0]["form"], "narrow")
+        self.assertTrue(any(e.get("cancelled") == "sheathe a weapon" for e in log["events"]))
+
     def test_designation_and_stun_are_distinct_from_native_dodge(self):
         def ac(designated, stunned):
             t = self.turn()

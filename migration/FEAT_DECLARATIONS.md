@@ -34,6 +34,8 @@ The live roster derives a separate attack-of-opportunity budget from the passing
 
 Mobility uses its own passing receipt on the moving target. It adds four dodge AC only to the opportunity strike. The implemented stun and Dexterity-denial states suppress the bonus.
 
+The shared source action table also drives standing, picking up a dropped item and sheathing a weapon. These trigger before the state change. Quick Draw itself remains non-provoking. Other listed provoking actions require their own live declarations before the resolver can call them.
+
 ## Controlled coverage
 
 The [preparation audit](PREPARATION_COVERAGE.md) counts automatic decisions. Separate tests in tests/test_qualification_tactics.py enter explicit action windows. The expanded form matrix checks 38 measured, 38 open and 40 bound profile or guard cases. It rejects a wrong form, activates Dream Knowledge where required, verifies execution and checks resource spending. This proves access under constructed conditions. It does not independently verify every numeric modifier or prove that automatic play will choose the action.

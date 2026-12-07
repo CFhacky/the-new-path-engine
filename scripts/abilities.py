@@ -2263,15 +2263,17 @@ class Turn:
                     )
                     steps = self.transition_actions(i, desired, grip)
                     spent_main = self.pay_transition_actions(i, steps, spent_main)
-                    if steps:
+                    interrupted = getattr(self, "transition_interrupted", False)
+                    if steps and not interrupted:
                         self.events.append(
                             dict(actor=i, equipment_transition=desired, actions=steps)
                         )
-                    if spent_main:
+                    if spent_main and not interrupted:
                         require(
                             plan.get("main", "auto") in ("pass", "auto"), "transition spends main"
                         )
-                    self.change(i, desired, "own turn")
+                    if not interrupted:
+                        self.change(i, desired, "own turn")
                 self.fire(i, "start")
                 for w in ("swift", "main"):
                     if spent_main and w == "main":

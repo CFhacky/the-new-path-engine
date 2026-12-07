@@ -15,17 +15,19 @@ Each cell gives Arik wins in 250 measured bouts. Rilvyr won the remainder. Each 
 | Rilvyr |123|145|136|
 | Both |121|136|135|
 
+These policy experiments predate the explicit draw/stow and non-movement opportunity timing corrections. The current Phase 4 regression is 125 Arik wins and 125 Rilvyr wins on seeds 5000–5249; [the generated decision audit](DECISIONS_IN_PLAY.md) is authoritative for current event counts. No new policy comparison was run while character compilation remains incomplete.
+
 The first experiment exposed a cost to Rilvyr's stance changes. With only Rilvyr adaptive he entered Punishing 176 times and lost 12 more bouts than under fixed choices. Several decisions changed together, so the experiment cannot assign every reversal to the stance. The second policy waits for a turn without incoming attacks before pressing. It also makes Arik less willing to spend a main action healing under pressure. I chose those changes before testing seeds 5000–5249. On those seeds, changing both actors to the cautious policy reversed ten outcomes, four in Arik's favour and six in Rilvyr's. That difference is too small to justify a new default.
 
 The open and bound comparisons each gave Arik 250 wins in all four first-policy configurations. Those scenarios start with different capabilities available. They do not establish an unconditional probability of victory.
 
 ## What happened inside the cautious fights
 
-Rilvyr checked for an opening 214 times. He recognized 140 opportunities, won the attention contest 76 times and completed 36 disarms. Arik spent Luck on 48 contests. One encounter can supply at most one recognition attempt under this proposed rule.
+Rilvyr checked for an opening 216 times. He recognized 142 opportunities, made 76 disarm contests and completed 36 disarms. One encounter can supply at most one recognition attempt under this proposed rule.
 
-Arik made 1,139 Dodge rolls and succeeded 548 times. He parried 760 of 847 times. His 1,957 additional Flurry attacks dealt damage 243 times. These counts exclude ordinary attacks.
+Arik made 1,225 Dodge rolls and succeeded 587 times. He parried 752 of 857 times. His 1,822 additional Flurry attacks dealt damage 229 times. These counts exclude ordinary attacks.
 
-Of 1,164 Stunning Fist declarations, 1,080 never reached a save. Rilvyr saved 78 times and suffered six applications. All six failed saves occurred when Iron Heart Focus was unavailable. Three occurred during critical turn suppression, two after reactions ran out and one during recovery. Seed 5026, round 12 is the recovery example. An application can overlap an existing impairment.
+Of 1,181 Stunning Fist declarations, 1,084 never reached a save. Rilvyr saved 91 times and suffered six applications. An application can overlap an existing impairment. The generated audit records the current failure paths without treating these hypothetical bouts as campaign events.
 
 See [the per-ability audit](DECISIONS_IN_PLAY.md), including zero-use options. See [first trials](tactical_results.jsonl) and [independent comparison](tactical_holdout.jsonl) for the aggregate machine-readable evidence.
 
@@ -62,7 +64,7 @@ Rilvyr can change stances as a swift action. Leaving Pearl clears its accumulate
 ## Remaining boundaries
 
 * Rilvyr's progression, CP reconstruction and equipment remain proposed. The pit assumes Undercommon comprehension, living participants and racial caster level 20. See [conditional defenses](DATED_SHEETS.md) for designation and class modifiers. Equipment contingencies and social choices remain incomplete.
-* The pit treats wing activation as a standard action pending confirmation. Clear vertical landings use an explicit scenario policy. Deflection requires an explicitly eligible projectile, awareness and a free hand. Only the Monk form asserts that hand by default. Luck does not yet cover every possible roll. Equipment timing covers tagged own-turn draws and stows. Opportunity attacks cover movement out of threatened squares. Interrupted equipment changes, deliberate drops and other provoking actions remain incomplete.
+* The pit treats wing activation as a standard action pending confirmation. Clear vertical landings use an explicit scenario policy. Deflection requires an explicitly eligible projectile, awareness and a free hand. Only the Monk form asserts that hand by default. Luck does not yet cover every possible roll. Equipment timing covers tagged own-turn draws and stows. Opportunity attacks cover movement, standing, dropped-item recovery and sheathing. Deliberate drops and other provoking actions remain incomplete.
 * Darkness and light use stationary areas. Silence is a stationary point effect. Faerie Fire handles a selected visible subject. Pass without Trace records the tracking state. Moving light sources, full dispelling, area targeting, investigations and tracking contests need additional resolution. Shadow Arts darkness retains the earlier 110-round scenario duration. Blind-Fight covers the implemented melee concealment check.
 * Reflection handles tagged single-target charm, fear or command modifiers once, consuming a reaction. Command implements halt only. Protection from Evil, other command choices, full invisibility and concentration, magic investigation, summons, Aspect autonomy, artifact exceptions and strategic natural-language powers remain incomplete.
 * Tempest confirms the trained Will 22 fear cone and ally exclusion. The retrieved text does not specify the exact HD-gap bands or complete duration table. Those outcomes remain unassigned. Name the Truth and Planar Override require scene-specific adjudication. Later Evening’s Edge installations stay in their own dated branch.
