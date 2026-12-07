@@ -202,9 +202,11 @@ def start(reports, actors, seed=0, scoped=False, zones=None):
         for trigger_name, binding in bindings.items():
             require(
                 isinstance(binding, dict)
-                and set(binding) == {"save", "dc", "targets"}
+                and set(binding) == {"save", "dc", "targets", "success", "odd_to"}
+                and binding["success"] in ("half", "negate")
+                and binding["odd_to"] in triggers[trigger_name]["kinds"]
                 and binding["save"] in {"fort", "ref", "will"},
-                "lethal trigger needs GM-supplied save, DC and targets",
+                "lethal trigger needs GM-supplied save, DC, targets, success and odd_to",
             )
             a.integer(binding["dc"], 0)
             require(
@@ -213,6 +215,9 @@ def start(reports, actors, seed=0, scoped=False, zones=None):
                 and all(target in names for target in binding["targets"]),
                 "invalid lethal trigger targets",
             )
+            for target in binding["targets"]:
+                saves = reports[names.index(target)]["card"].get("saves", {})
+                require(binding["save"] in saves, "missing lethal target save")
         require(
             all(isinstance(reason, str) and reason.strip() for reason in omissions.values()),
             "lethal trigger omission needs a reason",
@@ -1305,6 +1310,8 @@ class Turn(a.Turn):
         require(binding is not None, "lethal trigger requires scene binding: " + name)
         pool = spec["pool"]
         self.u[j]["left"][pool] -= 1
+        self.d[j].hp = spec["stabilize"]
+        burst = a.roll(spec["burst"])
         origin = self.people[j]["position"]
         affected = []
         excluded = []
@@ -1325,32 +1332,35 @@ class Turn(a.Turn):
                 saved = self.save(k, binding["save"], binding["dc"])
                 evade = False
                 halve = saved
-                if binding["save"] == "ref" and not self.disabled(k):
+                if binding["success"] == "half" and binding["save"] == "ref" and not self.disabled(k):
                     improved = self.mod(k, "improved_evasion") > 0
                     evade = saved and (improved or self.mod(k, "evasion") > 0)
                     halve = saved or improved
                 if evade:
                     self.events.append(dict(actor=k, effect="evasion", value=0))
-                else:
-                    for packet in spec["packets"]:
-                        value = a.roll(packet["value"]) // (2 if halve else 1)
+                elif not (saved and binding["success"] == "negate"):
+                    total = burst // (2 if halve else 1)
+                    for kind in spec["kinds"]:
+                        value = total // 2 + (total % 2 if kind == binding["odd_to"] else 0)
+                        if not value:
+                            continue
                         super().effect(
                             j,
                             dict(
                                 op="energy",
                                 target="other",
-                                kind=packet["kind"],
+                                kind=kind,
                                 value=value,
                             ),
                         )
                 affected.append(target_id)
         finally:
             self.pair = old
-        self.d[j].hp = spec["stabilize"]
         self.events.append(
             dict(
                 actor=j,
                 lethal_trigger=name,
+                burst=burst, success=binding["success"], odd_to=binding["odd_to"],
                 pool=pool,
                 radius=spec["radius"],
                 save=binding["save"],
