@@ -2,6 +2,10 @@
 
 Follow [phase status](STATUS.md) and [original acceptance criteria](ROADMAP.md) first. Earlier next-step notes below are historical. Update phase status on every pass.
 
+## Windows OCR available
+
+Use the Windows build documented in SOURCES.md for full-text validation. Compare the ten mapped Tome of Battle entries against its OCR first. Use verified source groups to expand executable coverage. Keep raw book text on the source machine.
+
 ## Batch spell coverage
 
 The registry and Codex export share a batch coverage command. Eight pinned spells now compile and run in the roster. Single-target Magic Missile adds a reusable packet volley. Burning Hands and Cone of Cold add a shared creature cone contract. Next extend to caster-aimed point bursts and line geometry for further families. See EXECUTABLE_TRANSCRIPTIONS.md for counts, source gaps and live scopes.

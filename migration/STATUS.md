@@ -11,13 +11,13 @@
 | 5. Encounter behavior | Ready, disarm, movement, visibility, flight loss, defense and stun traces, paired policies | Finish coverage from Phase 4, publish full representative transcripts and uncertainty estimates across configurations |
 | 6. Historical and independent fights | [Four-case regression](../REPLAYS.md) passed after PR 63, including both frozen dragon result comparisons. Retsu rounds 3–9 matched across schedulers. Additional Bankai and dragon checks used Python | Complete event parity, autonomous alternatives and ordinary, caster and summon controls |
 | 7. Performance and release | Linux Python baseline recorded | Comparable release throughput, memory, platform checks, rollback and zero unexplained differences before promotion |
-| 8. Sheet import across editions | Registry and exported Codex batch coverage reports preserve editions. Text rank import and live Tumble lookup tested. Partial sheet compilation, source lookup and export checks | Real edition-specific round trips, unsupported-field reports and import-to-first-turn timing. Locate separately labelled 4e and Pathfinder material |
+| 8. Sheet import across editions | Windows OCR Codex rebuilt with 14,361 full-text attachments before SRD feat export repair. Registry and exported Codex batch coverage reports preserve editions. Text rank import and live Tumble lookup tested. Partial sheet compilation, source lookup and export checks | Real edition-specific round trips, unsupported-field reports and import-to-first-turn timing. Locate separately labelled 4e and Pathfinder material |
 
 ## Verified checkpoint with conditional riposte handling
 
 Use the current main branch and open pull requests to resume. Earlier chat reports describe older commits. PRs 59 through 70 are successive changes on the same migration. Phase 4 remains active.
 
-With Cargo on PATH, 262 tests passed and one owned sourcebook extraction test skipped. All four [private histories](../REPLAYS.md) passed. The 30 paired pits matched 3,160 checkpoints. Python still owns most combat rules. These comparisons cannot expose shared omissions.
+With Cargo on PATH, 269 tests passed and one owned sourcebook extraction test skipped. All four [private histories](../REPLAYS.md) passed. The 30 paired pits matched 3,160 checkpoints. Python still owns most combat rules. These comparisons cannot expose shared omissions.
 
 The 250 measured adaptive bouts produced 164 Arik outcomes and 86 pending Death Throes resolutions. The archived raw 164–86 tally counts the latter as losses. Use the omission-aware result. No full-ability win rate is established.
 
