@@ -2,6 +2,10 @@
 
 Follow [phase status](STATUS.md) and [original acceptance criteria](ROADMAP.md) first. Earlier next-step notes below are historical. Update phase status on every pass.
 
+## Batch spell coverage
+
+The registry and Codex export share a batch coverage command. Eight pinned spells now compile and run in the roster. Next implement explicitly scoped spell target and save contracts for further families. See EXECUTABLE_TRANSCRIPTIONS.md for counts, source gaps and live scopes.
+
 ## Phase 4 conditional ripostes
 
 Perfect Parry now resolves its guard even when a positive exchange blocks an unclassified riposte. The live regression covers skipped, zero-exchange and classified replies. Trip retains prone when its follow-up is blocked. Movement proceeds past a blocked opportunity without spending its budget. Next inspect any remaining conditional attack paths and reconcile resource cadence evidence. Sovereign Talon category authority remains open.

@@ -31,7 +31,11 @@ def registry():
     c = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(c)
     feats = json.loads((ROOT / "scripts/feats_srd35.json").read_text(encoding="utf8"))
-    srd = {key(v["name"]): v["text"] for v in feats.values()}
+    spells = json.loads((ROOT / "scripts/spells_srd35.json").read_text(encoding="utf8"))
+    core_text = {
+        "feat": {key(v["name"]): v["text"] for v in feats.values()},
+        "spell": {key(v["name"]): v["text"] for v in spells.values()},
+    }
 
     for spec in c._family_specs():
         fam = spec["id"]
@@ -50,8 +54,8 @@ def registry():
                 source=spec["json"],
                 record=r,
                 full=(
-                    srd.get(key(r["name"]))
-                    if fam == "feat" and r.get("book") == "SRD 3.5"
+                    core_text[fam].get(key(r["name"]))
+                    if fam in core_text and r.get("book") == "SRD 3.5"
                     else r.get("special_rules")
                 ),
             )

@@ -55,3 +55,33 @@ From the Engine checkout on a machine with those files, the following optional d
     python scripts/find_compilations.py codex/build "I:\Sourcebooks" > compilation_inventory.jsonl
 
 It reads Codex JSON or embedded HTML, searches names and the first 64 KiB of common text formats, and checks ZIP member names. It emits no book passages. Filename and text hints need review, particularly GURPS 4e and other games with fourth editions. A missing root stops the scan. A negative result cannot exclude unlabelled material or other formats.
+
+## Batch coverage and the first instant-spell group
+
+Run the inventory from the Engine root.
+
+    python scripts/corpus_coverage.py --entries ./local-coverage.jsonl
+    python scripts/corpus_coverage.py --export codex/build/engine_data.json
+
+The inventory scans all registered families and accepts local Codex JSON or HTML exports. It separates matching full-text evidence, matching metadata for existing adapters, changed sources, full text awaiting an adapter, and missing full text. An adapter match proves source identity. The selected sheet still needs legal acquisition, parameters and a live effect test. Keep the optional per-entry file local.
+
+The 18,352-row checked-in registry had 36 full-text adapter matches, 10 metadata adapter matches, 1,132 rows with full text awaiting an adapter, and 17,174 rows whose full text was unavailable via this registry reader. The spell family has 605 bundled SRD texts. Fifteen match existing spell adapters, including the eight below. A private Codex export can improve text coverage. No independently labelled D&D 4e or Pathfinder source rows were available in this registry.
+
+| Group | Entries | Live scope |
+|---|---|---|
+| Cure wounds | Minor, Light, Moderate, Serious, Critical | Willing living caster. Standard action. Native dice and capped caster-level bonus. |
+| Instant ranged touch damage | Acid Splash, Ray of Frost, Polar Ray | One enemy. Range scales with caster level. Rays check SR where the source calls for it. Damage uses the typed base packet, ordinary hybrid active defenses and native critical resolution. |
+
+Add a learned or prepared spell to a 3.5 or hybrid sheet as follows.
+
+    "Cold ray": {
+      "transcription": "Ray of Frost",
+      "params": {
+        "level": 5, "spell_level": 0, "concentration": 8,
+        "attack": 6, "cost": {"arcane_slots": 1}
+      }
+    }
+
+Define that pool on the sheet. Choose the attack total, spell level and Concentration from the casting source. Compilation supplies the roster's casting metadata. A conflicting scene override is rejected. A self cure omits the attack parameter and the actor declares `living: true`. Costs, interruption and verbal suppression use the ordinary roster paths. Components and acquisition remain sheet authority. The cure scope excludes healing allies and attacking undead. No spell is granted to either pit character by this batch.
+
+Next extend the spell families with shared save and target contracts. Multi-missile effects need one resistance check per target with separately accounted packets. Geometry and target eligibility need their own fixtures before publishing area spell mappings.

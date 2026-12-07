@@ -213,6 +213,8 @@ class Integration(unittest.TestCase):
         t.fire(0, "main", "Balor wings")
         self.assertEqual(t.mod(0, "flight"), 60)
         self.assertEqual(t.u[0]["left"]["Balor wings"], 2)
+        # This test checks flight movement independently of an opportunity attack.
+        t.people[1]["position"] = [15, 0, 0]
         t.prepare_action(dict(move=[0, 0, 30]))
         self.assertEqual(t.people[0]["position"][2], 30)
         t = self.turn()
