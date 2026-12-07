@@ -52,7 +52,7 @@ class Pit(unittest.TestCase):
         import tempfile
 
         reports = pit.prepare("measured", "default")
-        ruled = dict(save="ref", dc=23, targets="burst", success="half", odd_to="fire")
+        ruled = dict(save="ref", dc=26, targets="burst", success="half", odd_to="fire")
         self.assertEqual(pit.ratified_death_throes(reports[0]), ruled)
         with tempfile.TemporaryDirectory() as folder:
             out = Path(folder)

@@ -133,7 +133,7 @@ Tests: [`tests/test_sensing.py`](../tests/test_sensing.py). They cover:
 ### Retsu
 
 - **Historical replay.** The rehearsal keeps its recorded state. Retsu knows another body exists and lacks its location. The scene enables no hearing and declares no senses (`RetsuRecordedState`, run with the private journal).
-- **Fresh run.** Retsu's spiritual sense needs a scene declaration with its source and what it determines about the Aspect. Hearing applies to the Aspect only on turns when it makes sound; mark it `audible: false` if the source says it is silent. Until that evidence is supplied, the sense stays [unresolved](GM_RULINGS_REQUIRED.md).
+- **Fresh run.** By [owner ruling](GM_RULINGS_REQUIRED.md#retsu-spiritual-sense-fresh-runs-7-december-2026) (7 December 2026) her spiritual sense gives presence and direction within 60 ft, walls do not block it, and it allows no targeted attack on its own. `examples/roster/retsu_fresh.py` declares it (`determines: "direction"`) and refuses the historical replay state; `RetsuFreshSense` in `tests/test_sensing.py` covers it. Hearing applies to the Aspect only on turns when it makes sound; mark it `audible: false` if the source says it is silent.
 
 **Temple+ comparison.** Temple+ (GrognardsFromHell/TemplePlus `critter.cpp`, `combat.cpp`) is the existing 3.5 implementation checked for these mechanics. It has no Listen detection of invisible creatures, no tremorsense and no scent, so those come from the SRD tables with nothing to reuse. Temple+ excludes ethereal targets; here, ethereal actors are already on another plane. Its range test is strict (`<`). The SRD's "out to a range" is read here as inclusive (`<=`).
 

@@ -2,10 +2,11 @@
 
 No decision here changes a sheet. Check current ratifications before escalating any surviving conflict.
 
-The owner answered every open item on 7 December 2026 (sections below). Two rulings are ratified but cannot run until the owner supplies a missing value:
+The owner answered every open item on 7 December 2026 (sections below). One ruling is ratified but cannot run until the owner supplies a missing value:
 
 * **Native unarmed Parry**: the dated sheet has no unarmed skill to derive it from. See [below](#native-unarmed-parry-7-december-2026).
-* **Retsu's spiritual sense, fresh runs**: the sense has no range. See [below](#retsu-spiritual-sense-fresh-runs-7-december-2026).
+
+Also still with the owner: Storm Form's source ability, its duration, and whether it carries over to the surface fixture ([below](#storm-form-through-disarm-7-december-2026)).
 
 Still open, unchanged:
 
@@ -23,11 +24,11 @@ The owner's words are quoted. No book text is involved, and no SHA-256 receipt c
 
 ### Death Throes scene terms (7 December 2026)
 
-Owner ruling: "1 as suggested". Arik's Death Throes resolves as a Reflex save by every creature in the 30-foot burst that passes the presence, plane, distance and path checks, allies included and Arik excluded, against DC 10 + half Arik's Hit Dice + his Con modifier. A success halves the damage (Evasion and Improved Evasion apply), and the odd point goes to fire. On the measured card that is HD 20 (monk 11, rogue 7, warlock 2) and Con 16: DC 23. The bound card's Con 22 gives DC 26.
+Owner ruling: "1 as suggested". Arik's Death Throes resolves as a Reflex save by every creature in the 30-foot burst that passes the presence, plane, distance and path checks, allies included and Arik excluded, against DC 10 + half Arik's Hit Dice + his Con modifier. A success halves the damage (Evasion and Improved Evasion apply), and the odd point goes to fire. The owner then ruled the Con to use: 22, the bound card's ("26"). With HD 20 (monk 11, rogue 7, warlock 2) the DC is 26 on every pit card.
 
 This is the pit's default binding (`pit.ratified_death_throes`). The roster accepts `targets: "burst"`, and the kernel resolves the trigger. `--omit-death-throes` restores the old omission for comparison; `--death-throes PRIVATE_JSON` still overrides. See [DEATH_THROES.md](DEATH_THROES.md).
 
-Measured pit, adaptive revision 2, seeds 5000–5249, all 7 December rulings applied: Arik 221, Rilvyr 29, no pending bouts; Death Throes fires in 49. With `--omit-death-throes`: Arik 201, 49 pending. Before the rulings: Arik 164, 86 pending.
+Measured pit, adaptive revision 2, seeds 5000–5249, all 7 December rulings applied: Arik 222, Rilvyr 28, no pending bouts; Death Throes fires in 49 (at DC 23 it was 221–29). With `--omit-death-throes`: Arik 201, 49 pending. Before the rulings: Arik 164, 86 pending.
 
 ### Precise Shot (7 December 2026)
 
@@ -59,11 +60,11 @@ Owner ruling: "lasts through the targets next turn". A stun applied during the t
 
 ### Retsu spiritual sense, fresh runs (7 December 2026)
 
-Owner ruling: "presence plus direction". She knows something is there and its direction, but not its exact location, and cannot target it precisely. The historical replay is unchanged. **Ratified but not implemented**: a sense needs a numeric range, and no source gives one. Supply the range, whether walls block it, and confirm that "cannot target it precisely" means no targeted attack at all. A fresh run also needs a Retsu sheet or scene; the repository has only the journal playback.
+Owner ruling: "presence plus direction". She knows something is there and its direction, but not its exact location, and cannot target it precisely. The historical replay is unchanged. The owner's follow-up answers: range 60 ft, not blocked by walls, and no targeted attack against the Aspect from this sense alone. Implemented as an unpublished sense with `determines: "direction"` and no line-of-effect test (`examples/roster/retsu_fresh.py`); `RetsuFreshSense` in `tests/test_sensing.py` covers direction without a pinpoint, the refused attack, the range and a wall. A fresh run still needs a Retsu sheet or scene; the repository has only the journal playback.
 
 ### Talon Power Attack category (7 December 2026)
 
-Owner ruling: "talons are magical and certainly not natural". Every Talon swing takes one-handed Power Attack (1:1). The shared claw profile carries `power_category: "one_hand"`, so all 23 Talon locations inherit it. The trip touch attack is not a Talon swing and stays unclassified. This supersedes the dated Multiattack ruling that treated the Talons as natural for that prerequisite. Multiattack is not in any code; say whether Arik keeps it, and from what source.
+Owner ruling: "talons are magical and certainly not natural". Every Talon swing takes one-handed Power Attack (1:1). The shared claw profile carries `power_category: "one_hand"`, so all 23 Talon locations inherit it. The trip touch attack is not a Talon swing and stays unclassified. This supersedes the dated Multiattack ruling that treated the Talons as natural for that prerequisite, and the owner dropped Multiattack from Arik ("drop"). No code or sheet value carried it.
 
 ### Hybrid Dodge for converted 3.5 creatures (7 December 2026)
 

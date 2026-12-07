@@ -6,9 +6,9 @@ Owner ruling ("1 as suggested", [GM_RULINGS_REQUIRED.md](GM_RULINGS_REQUIRED.md#
 
     dict(save="ref", dc=10 + HD // 2 + (Con - 10) // 2, targets="burst", success="half", odd_to="fire")
 
-The measured card has HD 20 (monk 11, rogue 7, warlock 2) and Con 16, so DC 23; the bound card's Con 22 gives DC 26. Both values come from the dated sheet fixture, which carries no separate receipt for them. `pit.ratified_death_throes` computes the binding, the pit binds it by default, and the roster resolves `targets: "burst"` as every actor except the source, in actor order. The kernel resolves the trigger the same way (`tests/test_native_pit.py`, `test_death_throes_replays`).
+The owner ruled Con 22 (the bound card's) for the DC, so with HD 20 (monk 11, rogue 7, warlock 2) it is DC 26 on every pit card (`pit.RULED_DEATH_THROES_CON`). `pit.ratified_death_throes` computes the binding, the pit binds it by default, and the roster resolves `targets: "burst"` as every actor except the source, in actor order. The kernel resolves the trigger the same way (`tests/test_native_pit.py`, `test_death_throes_replays`).
 
-The measured regression below, with every 7 December ruling applied, returned Arik 221 and Rilvyr 29 with no pending bouts. Death Throes fired in 49 bouts, Immortal Essence in 93. `--omit-death-throes` restores the earlier omission for comparison: Arik 201 and 49 pending. The sections below are the history before the ruling.
+The measured regression below, with every 7 December ruling applied, returned Arik 222 and Rilvyr 28 with no pending bouts (221–29 at the earlier DC 23). Death Throes fired in 49 bouts, Immortal Essence in 93. `--omit-death-throes` restores the earlier omission for comparison: Arik 201 and 49 pending. The sections below are the history before the ruling.
 
 Arik's dated level-20 sheet marks Death Throes live and establishes the complete automatic core: it triggers when he reaches 0 HP, uses a 30-foot burst, deals 10d6 split evenly between fire and negative energy, stabilizes him at 1 HP and can occur once per day. The base card records that as one shared 10d6 roll and a sourced daily pool. Immortal Essence resolves first, so its successful prevention leaves Arik above the Death Throes threshold.
 

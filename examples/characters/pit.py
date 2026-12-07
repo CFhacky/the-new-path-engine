@@ -632,12 +632,17 @@ RATIFIED_DEATH_THROES_RULING = "GM_RULINGS_REQUIRED Death Throes scene terms, ra
 OMITTED_DEATH_THROES = "comparison run: Death Throes left unresolved (--omit-death-throes)"
 
 
+# The owner ruled Con 22 (the bound card's) for the DC on 7 December 2026.
+RULED_DEATH_THROES_CON = 22
+
+
 def ratified_death_throes(report):
     """The owner's ruled Death Throes terms (7 December 2026): a Reflex save
     against 10 + half Hit Dice + Con modifier by every creature in the burst,
-    half on a success, the odd point to fire."""
+    half on a success, the odd point to fire. HD 20 and the ruled Con 22 give
+    DC 26 on every pit card."""
     card = report["card"]
-    dc = 10 + sum(card["classes"].values()) // 2 + (card["attributes"]["con"] - 10) // 2
+    dc = 10 + sum(card["classes"].values()) // 2 + (RULED_DEATH_THROES_CON - 10) // 2
     return dict(save="ref", dc=dc, targets="burst", success="half", odd_to="fire")
 
 
