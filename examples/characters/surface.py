@@ -169,6 +169,8 @@ def build(arik, rilvyr, mode):
     rules["Patient Defense"] = old["Patient Defense"]
     rules["Afterimage"] = old["Afterimage"]
     rules["Legendary Resistance"] = old["Legendary Resistance"]
+    if "Good Fortune" in old:
+        rules["Good Fortune"] = old["Good Fortune"]
     if mode == "command":
         p["command"] = {"max": 3}
         rules["Cosmic Assertion"] = dict(
