@@ -116,3 +116,5 @@ Tests cover entry at 12.5 feet, both outcomes, boundary contact, illegal endpoin
 ### Perfect Parry and an active Power Attack exchange
 
 The guard applies its +4 AC before the incoming attack resolves. When that attack misses, the resolver checks the riposte against the remaining Power Attack declaration. If a positive exchange reaches an unclassified profile, the log records the skipped reply and the declaration stays available. A zero exchange allows the ordinary reply. A classified reply uses the normal exchange. The engine assigns no category to Arik's Sovereign Talons from this change.
+
+A successful Trip also keeps its prone result if a positive exchange blocks the conditional follow-up. A movement opportunity with an unsupported exchange is skipped before it spends the opportunity budget. Neither path consumes the exchange for a skipped attack. The audit still reports unclassified profiles separately.

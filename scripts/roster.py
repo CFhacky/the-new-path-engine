@@ -930,6 +930,13 @@ class Turn(a.Turn):
             rule = self.rules[attacker][name]
             if rule.get("forms") and unit.get("form") not in rule["forms"]:
                 continue
+            attack = dict(rule["effects"][0], offsets=[0], _opportunity=True)
+            blocker = self.power_blocker(attacker, {"effects": [attack]})
+            if blocker:
+                self.events.append(
+                    dict(actor=attacker, target=mover, opportunity_skipped=name, reason=blocker)
+                )
+                continue
             # Check each eligible opponent once per move, even on success.
             provoked.add(attacker)
             if tumble is not None:
@@ -957,9 +964,6 @@ class Turn(a.Turn):
                         source=source,
                     )
                 )
-                attack = deepcopy(rule["effects"][0])
-                attack["offsets"] = [0]
-                attack["_opportunity"] = True
                 self.profile(attacker, attack)
             finally:
                 self.target = prior

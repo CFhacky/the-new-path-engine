@@ -4,7 +4,7 @@ Follow [phase status](STATUS.md) and [original acceptance criteria](ROADMAP.md) 
 
 ## Phase 4 conditional ripostes
 
-Perfect Parry now resolves its guard even when a positive exchange blocks an unclassified riposte. The live regression covers skipped, zero-exchange and classified replies. Next audit Trip follow-ups and movement opportunities under active exchanges. Sovereign Talon category authority remains open.
+Perfect Parry now resolves its guard even when a positive exchange blocks an unclassified riposte. The live regression covers skipped, zero-exchange and classified replies. Trip retains prone when its follow-up is blocked. Movement proceeds past a blocked opportunity without spending its budget. Next inspect any remaining conditional attack paths and reconcile resource cadence evidence. Sovereign Talon category authority remains open.
 
 ## Resume after PR 70
 
