@@ -36,6 +36,16 @@ class Surface(unittest.TestCase):
         y, _ = a.step(t.s, {"main": "pass"})
         self.assertEqual(y["units"][0]["form"], "talons")
 
+    def test_storm_form_persists_through_disarm(self):
+        # Owner ruling, 7 December 2026: only Tempest drops; the body form stays.
+        t = a.Turn(state("storm"))
+        t.u[0]["form"] = "storm"
+        t.lost(0, "disarmed")
+        self.assertEqual(t.u[0]["form"], "storm talons")
+        self.assertTrue(t.form(0)["critical_immune"])
+        self.assertTrue(t.eligible(0, "storm talons routine"))
+        self.assertFalse(t.eligible(0, "storm routine"))
+
     def test_illegal_change(self):
         x = state("control")
         with self.assertRaises(ValueError):

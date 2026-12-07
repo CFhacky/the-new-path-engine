@@ -2,7 +2,7 @@
 
 No decision here changes a sheet. Check current ratifications before escalating any surviving conflict.
 
-The owner answered every open item on 7 December 2026 (sections below). Still with the owner: whether Storm Form's persistence through disarm carries over to the surface fixture, and whether Assertion, storm Balor and storm Wave come from the body or the blade ([below](#storm-form-through-disarm-7-december-2026)).
+The owner answered every open item on 7 December 2026 (sections below). Still with the owner: whether Assertion, storm Balor and storm Wave come from the body or the blade ([below](#storm-form-through-disarm-7-december-2026)).
 
 Still open, unchanged:
 
@@ -32,7 +32,7 @@ Owner ruling: "3 yes, Lightning Arsenal no". Arik has Precise Shot. It binds to 
 
 ### Native unarmed Parry (7 December 2026)
 
-Owner ruling: "derive it from his unarmed skill", by the standard GURPS formula skill/2 + 3, rounded down. The owner then supplied the skill ("26 skill"): Arik's unarmed skill is 26, so his native unarmed Parry is 16. This owner-supplied value, ruled 7 December 2026, is its receipt; the skill's name was not given, and the formula is the same for Karate or Brawling. The monk form's Parry is now derived from it (`surface.ARIK_UNARMED_SKILL`, `surface.unarmed_parry`), up from the former fixed 14. The configuration's unreceipted Karate 22 is unused by the resolver and is not the ruled skill. The ruling does not cover Rilvyr ("no"): his empty-hand Parry stays unsourced. Measured regression with Parry 16: Arik 222, Rilvyr 28, no pending bouts.
+Owner ruling: "derive it from his unarmed skill", by the standard GURPS formula skill/2 + 3, rounded down. The owner then supplied the skill ("26 skill"): Arik's unarmed skill is 26, so his native unarmed Parry is 16. This owner-supplied value, ruled 7 December 2026, is its receipt; the owner then named the skill ("karate 26"). The monk form's Parry is now derived from it (`surface.ARIK_UNARMED_SKILL`, `surface.unarmed_parry`), up from the former fixed 14. The configuration's former unreceipted Karate 22 is replaced by the ruled Karate 26. The ruling does not cover Rilvyr ("no"): his empty-hand Parry stays unsourced. Measured regression with Parry 16: Arik 222, Rilvyr 28, no pending bouts.
 
 ### Patient Defense (7 December 2026)
 
@@ -44,7 +44,7 @@ Owner rulings: Punishing Stance's +1d6 "exclude", and substituted damage on a cr
 
 ### Storm Form through disarm (7 December 2026)
 
-Owner ruling: "yes". The body form persists while Tempest drops: the pit maps `storm` disarmed to `storm talons`, blade routines stop, and retrieval returns to `storm`. The owner named the source ("stormform is from the stormheart node"). The dated sheet lists Storm Form under the Stormheart Node as a free toggle, "Sustained at will, no Fatigue cost" (receipt: "Arik level-20 sheet: Storm Form sustained at will", sha256 `4c944102258ef3e77cfba043549bbfd63d83769e6bd9d7ffd792d4c40a79520b`, the exact UTF-8 claim text), so it has no duration: it lasts until Arik ends it, impairment or the end of the encounter, as the engine already models. Not yet settled: the sheet does not say whether the surface fixture, which still drops Storm Form to monk on a disarm, should follow the pit, nor whether Assertion, storm Balor and storm Wave come from the body or the blade.
+Owner ruling: "yes". The body form persists while Tempest drops: the pit maps `storm` disarmed to `storm talons`, blade routines stop, and retrieval returns to `storm`. The owner named the source ("stormform is from the stormheart node"). The dated sheet lists Storm Form under the Stormheart Node as a free toggle, "Sustained at will, no Fatigue cost" (receipt: "Arik level-20 sheet: Storm Form sustained at will", sha256 `4c944102258ef3e77cfba043549bbfd63d83769e6bd9d7ffd792d4c40a79520b`, the exact UTF-8 claim text), so it has no duration: it lasts until Arik ends it, impairment or the end of the encounter, as the engine already models. The owner then ruled that the surface fixture follows the pit ("1 yes"): its Storm Form now drops to `storm talons` on a disarm instead of monk, with the same Talon routines, Perfect Parry, response and Sovereign as touch attacks carrying Storm Form's +6d6 lightning (`tests/test_surface.py`, `test_storm_form_persists_through_disarm`). Not yet settled: whether Assertion, storm Balor and storm Wave come from the body or the blade.
 
 ### Ready (7 December 2026)
 

@@ -58,8 +58,7 @@ def arik_resets():
 
 
 # Owner-supplied value, ruling of 7 December 2026 (GM_RULINGS_REQUIRED.md,
-# "Native unarmed Parry"): Arik's unarmed skill is 26. The skill's name was
-# not given; the formula is the same for Karate or Brawling.
+# "Native unarmed Parry"): Arik's unarmed skill is Karate 26.
 ARIK_UNARMED_SKILL = 26
 
 
@@ -86,12 +85,13 @@ def build(arik, rilvyr, mode):
     a.pop("dodge", None)
     a.update(
         native_attributes=dict(dx=17, ht=13),
-        native_skills={"Karate": 22, "Broadsword": 21, "Two-Handed Sword": 22, "Talons": 22},
+        # Karate 26: owner ruling, 7 December 2026 (native unarmed Parry 16).
+        native_skills={"Karate": 26, "Broadsword": 21, "Two-Handed Sword": 22, "Talons": 22},
         combat_reflexes=0,
     )
     a["notes"] = [
         "Surface sheet 2fbe821484b081a79c20db298627cd04, November level-20 table. Attack totals already include applicable modifiers. Stormheart adds a slot only. Native DX 17 and HT 13 converted from 24 and 16. No extra native Combat Reflexes purchase inferred. Dodge 10 assumes normal speed and no encumbrance.",
-        "Parry 13U uses Dodge after commitment. Monk uses native unarmed Parry 16 (unarmed skill 26, owner ruling 7 December 2026); revealed profiles use 14. Reuse penalty four. Switching after loss waits until the next available own turn. No automatic identity inference.",
+        "Parry 13U uses Dodge after commitment. Monk uses native unarmed Parry 16 (Karate 26, owner ruling 7 December 2026); revealed profiles use 14. Reuse penalty four. Switching after loss waits until the next available own turn. No automatic identity inference.",
     ]
     if carrier:
         a["effect_immunities"] = ["magical_paralysis"]
@@ -133,8 +133,18 @@ def build(arik, rilvyr, mode):
             recovery=5,
             phase=50,
             critical_immune=True,
-            lost=dict(impaired="monk", disarmed="monk"),
+            # Owner ruling 2026-12-07: Storm Form (from the Stormheart Node)
+            # persists through a disarm; only Tempest drops.
+            lost=dict(impaired="monk", disarmed="storm talons"),
             choices=["tempest"],
+        ),
+        "storm talons": dict(
+            defense=14,
+            limb=LIMB,
+            phase=50,
+            critical_immune=True,
+            lost=dict(impaired="monk"),
+            choices=["talons"],
         ),
     }
     a["initial_form"] = "narrow"
@@ -217,7 +227,7 @@ def build(arik, rilvyr, mode):
             ],
         )
     for name in forms:
-        storm = name == "storm"
+        storm = name in ("storm", "storm talons")
 
         def packet(attack):
             x = cp(attack)
@@ -236,6 +246,7 @@ def build(arik, rilvyr, mode):
             "narrow": profile(31, "1d10", 7, 19, requires_limb=LIMB),
             "monk": profile(24, "1d10", 4),
             "talons": claw,
+            "storm talons": claw,
         }.get(
             name,
             profile(
@@ -258,7 +269,7 @@ def build(arik, rilvyr, mode):
         if name == "monk" and decl:
             main["declare"] = decl
         routine = dict(main, offsets="iterative")
-        if name in ("monk", "talons"):
+        if name in ("monk", "talons", "storm talons"):
             routine["extra_slots"] = 2
         effects = [routine]
         if name in ("storm", "tempest"):
@@ -284,7 +295,7 @@ def build(arik, rilvyr, mode):
             forms=[name],
             cost={"sovereign": 1} if name in ("storm", "tempest") else {}
         )
-        if name in ("talons", "tempest", "storm"):
+        if name in ("talons", "tempest", "storm", "storm talons"):
             rules[name + " Perfect Parry"] = rule(
                 "before", dict(op="guard", value=4, reply=packet(claw)), forms=[name]
             )
