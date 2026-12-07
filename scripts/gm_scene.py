@@ -97,7 +97,12 @@ def engage_npc(lane:str,subject:str,at:int,role:str="",area:dict|None=None,area_
         r["proposed_event"]={"kind":"profile","profile":r["profile"],"source":r["profile"]["source"]}
     return r
 def decide_npc(lane:str,subject:str,at:int,ask:dict,area:dict|None=None,role:str="",area_key:str|None=None)->dict:
-    """Evaluate trade, an independent favor, or a civilian choice from that NPC's own history."""
+    """Call when a player engages an NPC with a request, including a novel one.
+
+    For free speech use ask={kind: request, topic: the request}. When the result
+    is consider_responses, use its private evidence to compose responses and call
+    again in the same turn. The player only hears what their character perceives.
+    """
     r=engage_npc(lane,subject,at,role,area,area_key)
     if "error" in r:return r
     return engine("decide",profile=r["profile"],episodes=rows(lane,subject,at),at=at,ask=ask)

@@ -23,7 +23,7 @@ For places that recur, configure `GM_SCENE_AREAS` as the path to a JSON map of a
 
 1. Call `engage_npc(lane,subject,at,role,area)` when the player singles someone out. An established record wins. Otherwise the supplied area's role pools generate a stable name, activity, values and obligations, along with authored beliefs, limits, contacts and options. The same lane, slot, role and area material yield the same profile. To use an existing named character, record their sourced profile directly. A generation preview alone does not establish the person.
 2. Pass the returned `proposed_event` to `remember_scene` when this becomes the person actually played. Use a stable event ID. Resubmit with the returned confirmation to save it. Changing any detail or intervening history invalidates the confirmation. Same-ID retries with identical content have no further effect.
-3. Call `decide_npc` on a request, a genuine change of circumstances, or a need belonging to the NPC. The only input types currently evaluated are trade, an independent favor and a profile-defined civilian request. The assistant interprets free speech into these inputs. Keep the reasoning backstage and narrate only what the PC could perceive.
+3. Call `decide_npc` on a request, a genuine change of circumstances, or a need belonging to the NPC. Use trade, favor, or request. For a request outside the authored list, the GM can pass the player's words as the topic. Complete the deliberation below in the same turn and narrate only what the PC could perceive.
 4. Record what actually happened. The NPC's observation records actor, domain, basis, observer, voluntary choice, cost and whether it helped. Distinguish firsthand, hearsay and inference. A belief can change when new evidence arrives. No actor inherits another person's memories. Sampling the future or previewing an option writes nothing.
 5. End the decision after an offer, refusal or intended approach. Sending a runner, arrival, acceptance, payment and any later consequences each need their own evidence. The NPC does not run continuously. For an NPC who has a due delivery, the scene caller supplies the delivery event. No wall-clock scheduler is installed.
 
@@ -34,6 +34,15 @@ For places that recur, configure `GM_SCENE_AREAS` as the path to a JSON map of a
 | trade | buyer, good, quantity, cash or credit, dated inventory with stock / reserved / source. Optional witnessed signed guarantee by a known guarantor | uncommitted stock, personal credit, arrears, supplier inquiry and terms. A supplier inquiry never creates stock. A played invoice or payment is a separate event. |
 | favor | open need, own resources, job, deadline and current routes keyed by contact with reachability / minutes / via | choose a feasible known contact. An NPC who values reciprocity can prioritize someone they personally saw take voluntary trouble in the same domain. A shorter deadline can change the choice. |
 | request | concrete topic matching the person's authored options | exclude alternatives contradicted by the NPC's beliefs, mark missing evidence, compare the feasible actions by supported values and obligations. Ties stay open for a ruling. |
+| request | any other topic | returns the person's private decision brief. The GM proposes plausible responses in a second call. The engine returns its assessment and supporting evidence. |
+
+### An unanticipated request
+
+The GM interprets what is being asked. Keep the first call's lane, subject, time and topic for the follow-up. Build the choices from this person's current work, beliefs, means, and obligations. Include a limited answer or a practical counteroffer when plausible. Each option names an action, its required facts and their basis, the exact profile motives it serves or conflicts with, and its cost to this person. Use the same standard of specificity and cost across options. Store a witnessed development separately after it occurs.
+
+For example, the GM might offer to name a porter only if the NPC personally saw the porter change a tally. Use a separate option for repeating what somebody else reported, attributed as hearsay. If the NPC only saw a torn tag, the limited answer can describe that tag. A request from a PC supplies no evidence of who changed it.
+
+For open requests the default decision convention excludes an action that breaks a listed obligation or lacks its required evidence. Each distinct supported motive adds one, each opposing value subtracts one, and cost subtracts zero, one or two for none, minor or substantial. An equal ranking remains visible to the GM. This weighting is a tool default. A binding campaign ruling or character sheet governs play. Reviewing alternatives never records an event.
 
 The [wharf fixture](../../examples/gm_tools/wharf_area.json) includes an ordinary chandler and a yard porter. This is a structured decision model. It does not infer arbitrary biographies, local stock, or contacts from prose.
 

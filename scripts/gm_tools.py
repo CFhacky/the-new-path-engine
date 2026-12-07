@@ -339,7 +339,12 @@ def serve():
         from mcp.server.fastmcp import FastMCP
     except ImportError:
         raise SystemExit("Install the Python mcp package to serve these tools.") from None
-    server = FastMCP("new-path-gm-tools")
+    server = FastMCP("new-path-gm-tools", instructions=(
+        "During campaign play, when the player engages a civilian, call engage_npc "
+        "and use decide_npc for their decision. If it returns consider_responses, "
+        "complete its follow-up yourself before narrating. Keep private evidence "
+        "backstage. Use remember_scene for what was actually played."
+    ))
     server.add_tool(load_gm_skill)
     server.add_tool(lookup_canon)
     server.add_tool(check_triggers)

@@ -1,6 +1,8 @@
 //! Structured GM decisions, one request per input line. Pure evaluation.
 use serde_json::{json, Value as V};
 use std::io::{self, BufRead};
+#[path = "../gm_deliberation.rs"]
+mod deliberation;
 #[path = "../gm_procedures.rs"]
 mod procedures;
 type R = Result<V, String>;
@@ -197,6 +199,9 @@ fn decide(x: &V) -> R {
     }
     // A civilian's decision is evaluated against their own witnessed facts and values.
     let ask = s(q, "topic")?;
+    if !arr(p, "options")?.iter().any(|o| o["topic"] == ask) {
+        return deliberation::evaluate(p, episodes, q);
+    }
     let mut feasible = vec![];
     let mut waiting = vec![];
     for o in arr(p, "options")? {
