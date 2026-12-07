@@ -603,6 +603,9 @@ def prepare(mode, school, source=None, single_check=False, native_patient=False,
             forms=["empty"], manual=True, melee_attack_action=True,
             provokes="attack (unarmed)", opportunity_exemption="Improved Unarmed Strike",
         )
+        rr["Unarmed strike (restrained)"] = cp(rr["Unarmed strike (lethal)"])
+        rr["Unarmed strike (restrained)"]["manual"] = False
+        rr["Unarmed strike (restrained)"]["effects"][0]["nonlethal_packets"] = ["base", "fury"]
         rr["Weapon Disarm"] = rule(
             "main", dict(op="disarm", target="other"), manual=True, forms=["widow"]
         )
@@ -744,9 +747,10 @@ def actors(reports, gap, death_throes=None):
                 "widow": dict(attack=primary["accuracy"], grip="one_hand"),
                 "reserve_sword": dict(attack=reserve["accuracy"], grip="light"),
             },
-            opportunity={"widow": "Single", "reserve_sword": "Reserve single"},
+            opportunity={"widow": "Single", "reserve_sword": "Reserve single",
+                         "empty": "Unarmed strike (restrained)"},
         )
-        people[1]["standard"].extend(["Reserve single", "Unarmed strike (lethal)"])
+        people[1]["standard"].extend(["Reserve single", "Unarmed strike (lethal)", "Unarmed strike (restrained)"])
     if death_throes is not None:
         people[0]["omitted_lethal_triggers"].pop("Death Throes")
         people[0]["lethal_bindings"] = {"Death Throes": cp(death_throes)}
@@ -838,7 +842,8 @@ def fight(
             and "Arm/Weapon Hand" not in t.d[i].crippled
             and "reserve_sword" not in s.get("dropped", {}).get("Rilvyr", {})
         ):
-            plan = dict(form="reserve_sword", main="Reserve single", target="Arik")
+            main = "pass" if t.d[i].nonlethal_condition() == "staggered" else "Reserve single"
+            plan = dict(form="reserve_sword", main=main, target="Arik")
         if (
             i == 1 and not plan and "Weapon Disarm" in t.rules[i]
             and t.u[i]["form"] in t.rules[i]["Weapon Disarm"]["forms"]

@@ -351,6 +351,7 @@ EXTRA = {
         "riders",
         "ray_cl",
         "damage_kind",
+        "nonlethal_packets",
         "point_blank",
         "shoot_into_melee",
         "deflectable",
@@ -593,6 +594,9 @@ def validate_effect(e, pools, depth=0):
                 e.get("ranged") and len(e.get("riders", [])) == 1,
                 "close-range totals need a single ranged packet",
             )
+        if "nonlethal_packets" in e:
+            require(e["nonlethal_packets"] in (["base"], ["base", "fury"]),
+                    "specify nonlethal base and optional Fury")
         if "damage_kind" in e:
             require(e["damage_kind"] in {"acid", "cold", "electricity", "fire", "force", "sonic"},
                     "unsupported attack damage type")
@@ -1500,7 +1504,8 @@ class Turn:
         return sum(m["value"] for m in self.u[i]["mods"] if m["stat"] == k)
 
     def disabled(self, i):
-        return self.d[i].incapacitated or self.mod(i, "skip") > 0
+        return (self.d[i].incapacitated or self.mod(i, "skip") > 0
+                or self.d[i].nonlethal_condition() == "unconscious")
 
     def learned_against(self, i, j, dream):
         return dream.get("engaged") and dream.get("learned")
@@ -1533,6 +1538,7 @@ class Turn:
         for i in range(2):
             if (
                 self.d[i].hp <= 0
+                or self.d[i].nonlethal_condition() == "unconscious"
                 or self.u[i]["conceded"]
                 or self.goal
                 and self.s["score"][1 - i] >= self.goal
@@ -1669,6 +1675,8 @@ class Turn:
             for e in a["effects"]
         ):
             return self.reject("no qualifying condition")
+        if self.d[i].nonlethal_condition() == "unconscious":
+            return self.reject("unconscious from nonlethal damage")
         if (self.disabled(i) and not (w in ("save", "pre_save") and a.get("free"))) or self.done():
             if self.d[i].incapacitated:
                 return self.reject("critical turn suppression")
@@ -2577,6 +2585,8 @@ class Turn:
                 rating=rating,
                 damage=damage,
                 fury=not substituted and e.get("fury", True),
+                nonlethal_base="base" in e.get("nonlethal_packets", []),
+                nonlethal_fury="fury" in e.get("nonlethal_packets", []),
                 strike_multiplier=focus_multiplier,
                 extra_weapon_damage=focus_extra,
             )

@@ -79,9 +79,12 @@ class Transitions(unittest.TestCase):
         with self.assertRaises(ValueError):
             abilities.commit_ability("Strike", rule, unit)
         self.assertEqual(unit["spent"], ["Strike"])
+        self.assertIsNone(d.nonlethal_condition())
         d.take_mixed_packet(0, 10)
+        self.assertEqual(d.nonlethal_condition(), "staggered")
         self.assertEqual((d.hp, d.nonlethal), (10, 10))
         d.take_mixed_packet(2, 3)
+        self.assertEqual(d.nonlethal_condition(), "unconscious")
         self.assertEqual((d.hp, d.nonlethal), (8, 13))
         with self.assertRaises(ValueError):
             d.take_mixed_packet(3, -1)

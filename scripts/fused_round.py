@@ -359,6 +359,16 @@ class Defender:
         if self.incapacitated and self.critical_expires_after_own_turn is None:
             self.critical_expires_after_own_turn = self.own_turns_completed + 1
 
+    def nonlethal_condition(self):
+        if not self.nonlethal:
+            return None
+        backend = _transition_backend.get()
+        if backend:
+            return backend("nonlethal_condition", hp=self.hp, nonlethal=self.nonlethal)
+        if self.hp <= 0 or self.nonlethal < self.hp:
+            return None
+        return "staggered" if self.nonlethal == self.hp else "unconscious"
+
     def take_packet(self, amount):
         backend = _transition_backend.get()
         if type(amount) is not int or amount < 0:
@@ -595,11 +605,13 @@ def resolve_strike(attacker: Attacker, defender: Defender, strike: Strike,
     defense_target = None
     defended = False
 
-    gate = defense_gate(bool(confirmed_crit), defender.incapacitated, defender.all_out)
+    unconscious = defender.nonlethal_condition() == "unconscious"
+    gate = defense_gate(bool(confirmed_crit), defender.incapacitated or unconscious, defender.all_out)
     if gate == "critical":
         entry["defense_note"] = "Confirmed crit — undefendable, no 3d6 rolled."
     elif gate == "suppressed":
-        entry["defense_note"] = "Critical suppression through the next affected own turn."
+        entry["defense_note"] = ("Unconscious from nonlethal damage." if unconscious else
+                                 "Critical suppression through the next affected own turn.")
     elif gate == "all_out":
         entry["defense_note"] = f"{defender.name} is All-Out this round — no active defenses."
     else:

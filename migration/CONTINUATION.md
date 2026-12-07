@@ -4,7 +4,11 @@ The [original milestone checklist](MILESTONE_CHECKLIST.md) records the acceptanc
 
 Follow [phase status](STATUS.md) and [original acceptance criteria](ROADMAP.md) first. Earlier next-step notes below are historical. Update phase status on every pass.
 
-## Phase 4 restraint
+## Phase 4 restraint and equipment loss
+
+The proposed pit chooses a restrained strike after both swords become unavailable. A deliberate lethal strike remains available. The restraint fixture routes base damage and Fury to the nonlethal total and leaves damage riders on their own track. This choice is a simulation assumption. The Rust kernel and Python reference apply the combat registry’s positive-HP stagger and unconsciousness thresholds. A knockout on an opportunity stops movement and leaves lethal triggers untouched. Rebuild and run `python migration/compare_pits.py native/target/debug/new-path-kernel --count 10 --weapon-disarm` for both controlled knockouts and the paired bouts. Next compile the complete proposed preparation ledger through the shared import path.
+
+## Earlier Phase 4 restraint implementation
 
 The Rust ability availability transition rejects spent or cooling-down actions, insufficient balances and recovery reaction shortages in the existing order. Activation through the live resolver commits all declared pool debits, prepared expenditure and cooldown expiry using the same backend. Both implementations test the exact cooldown and resource boundaries, including rejection without a partial debit. The Rust backend now resolves disarm from the two recorded faces, weapon grips, size difference, accuracy, locked grip and feat, and applies mixed injury packets atomically. Python still orchestrates eligibility and chooses actions. The shared strike resolver accepts explicit base and Fury damage modes and retains separate lethal riders after damage reduction. The controlled strike regression exercises both Fury modes. Neither mode establishes a campaign ruling. Continue in the same implementation PR with roster health thresholds, turn restrictions, opportunity eligibility and dated pit restraint tests. Keep the checklist item open until the whole sequence passes.
 

@@ -34,6 +34,10 @@ enum Transition {
         hp: i64,
         amount: u64,
     },
+    NonlethalCondition {
+        hp: i64,
+        nonlethal: u64,
+    },
     InjuryPacket {
         hp: i64,
         nonlethal: u64,
@@ -152,6 +156,15 @@ pub fn resolve(line: &str) -> Result<Value, String> {
         }
         Transition::Damage { hp, amount } => {
             json!(hp.checked_sub_unsigned(amount).ok_or("hp overflow")?)
+        }
+        Transition::NonlethalCondition { hp, nonlethal } => {
+            if hp <= 0 || nonlethal == 0 || nonlethal < hp as u64 {
+                Value::Null
+            } else if nonlethal == hp as u64 {
+                json!("staggered")
+            } else {
+                json!("unconscious")
+            }
         }
         Transition::InjuryPacket {
             hp,
