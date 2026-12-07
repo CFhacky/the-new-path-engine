@@ -4,7 +4,7 @@ Follow [phase status](STATUS.md) and [original acceptance criteria](ROADMAP.md) 
 
 ## Batch spell coverage
 
-The registry and Codex export share a batch coverage command. Eight pinned spells now compile and run in the roster. Next implement explicitly scoped spell target and save contracts for further families. See EXECUTABLE_TRANSCRIPTIONS.md for counts, source gaps and live scopes.
+The registry and Codex export share a batch coverage command. Eight pinned spells now compile and run in the roster. Single-target Magic Missile adds a reusable packet volley. Burning Hands and Cone of Cold add a shared creature cone contract. Next extend to caster-aimed point bursts and line geometry for further families. See EXECUTABLE_TRANSCRIPTIONS.md for counts, source gaps and live scopes.
 
 ## Phase 4 conditional ripostes
 

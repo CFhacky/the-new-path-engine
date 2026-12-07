@@ -263,6 +263,9 @@ EXTRA = {
         "limit",
         "center",
         "ignore_immunity",
+        "packets",
+        "cone",
+        "max_range",
     },
     "native_check": {"skill", "modifier", "effects"},
     "opposed": {"modifier", "opponent", "effects"},
@@ -410,6 +413,16 @@ def validate_effect(e, pools, depth=0):
         require(e["from_pool"] in pools, "missing healing pool")
     if op == "energy":
         require(isinstance(e.get("kind"), str), "energy requires a type")
+        if "max_range" in e:
+            integer(e["max_range"], 1)
+        if "cone" in e:
+            integer(e["cone"], 1)
+            require(e.get("target") == "other" and "radius" not in e and "max_range" not in e,
+                    "cone requires an aim target and an independent length")
+        if "packets" in e:
+            integer(e["packets"], 1, 100)
+            require(not ({"radius", "cone", "save"} & e.keys()),
+                    "packet volley requires a single target without a save")
         if "radius" in e:
             integer(e["radius"], 0)
             require(
@@ -1898,6 +1911,7 @@ class Turn:
         return result
 
     def effect(self, i, e):
+        require("cone" not in e, "use roster for area geometry")
         op = e["op"]
         j = self.other(i) if e.get("target") == "other" else i
         u = self.u[j]
@@ -1999,6 +2013,12 @@ class Turn:
                 self.events.append(dict(actor=j, effect="evasion", value=0))
                 return
             halve = saved or improved
+        if op == "energy" and "packets" in e:
+            # Immunity and resistance to the spell are checked once above.
+            packet = {k: v for k, v in e.items() if k not in {"packets", "sr", "cl"}}
+            for _ in range(e["packets"]):
+                self.effect(i, packet)
+            return
         value = roll(e.get("value", 0)) // (2 if halve else 1)
         if op in ("heal", "restore", "energy"):
             require(value >= 0, "negative restoration")

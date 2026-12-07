@@ -65,7 +65,7 @@ Run the inventory from the Engine root.
 
 The inventory scans all registered families and accepts local Codex JSON or HTML exports. It separates matching full-text evidence, matching metadata for existing adapters, changed sources, full text awaiting an adapter, and missing full text. An adapter match proves source identity. The selected sheet still needs legal acquisition, parameters and a live effect test. Keep the optional per-entry file local.
 
-The 18,352-row checked-in registry had 36 full-text adapter matches, 10 metadata adapter matches, 1,132 rows with full text awaiting an adapter, and 17,174 rows whose full text was unavailable via this registry reader. The spell family has 605 bundled SRD texts. Fifteen match existing spell adapters, including the eight below. A private Codex export can improve text coverage. No independently labelled D&D 4e or Pathfinder source rows were available in this registry.
+The 18,352-row checked-in registry had 39 full-text adapter matches, 10 metadata adapter matches, 1,129 rows with full text awaiting an adapter, and 17,174 rows whose full text was unavailable via this registry reader. The spell family has 605 bundled SRD texts. Eighteen match existing spell adapters, including the eight below. A private Codex export can improve text coverage. No independently labelled D&D 4e or Pathfinder source rows were available in this registry.
 
 | Group | Entries | Live scope |
 |---|---|---|
@@ -85,3 +85,11 @@ Add a learned or prepared spell to a 3.5 or hybrid sheet as follows.
 Define that pool on the sheet. Choose the attack total, spell level and Concentration from the casting source. Compilation supplies the roster's casting metadata. A conflicting scene override is rejected. A self cure omits the attack parameter and the actor declares `living: true`. Costs, interruption and verbal suppression use the ordinary roster paths. Components and acquisition remain sheet authority. The cure scope excludes healing allies and attacking undead. No spell is granted to either pit character by this batch.
 
 Next extend the spell families with shared save and target contracts. Multi-missile effects need one resistance check per target with separately accounted packets. Geometry and target eligibility need their own fixtures before publishing area spell mappings.
+
+### Packet volleys
+
+Magic Missile compiles one to five force packets from caster level. The current binding sends all missiles to one visible enemy. It checks range and line of effect, spends the casting resource, and makes one SR check before rolling separate damage packets. Declare verified Shield protection with the `magic missile` effect immunity. Split targeting and automatic Shield casting remain open.
+
+### Damage cones
+
+Burning Hands and Cone of Cold use the same area resolver. Supply the casting save DC. Select a visible actor to establish the aim direction. The point model uses a 90-degree cone and treats solid or barrier geometry as blocking. The caster is outside the target set. Both allies and opponents inside the cone receive the same damage roll, with separate SR and Reflex checks. The live tests verify an allied save, an opponent's SR, and exclusion by range, rear angle and cover. This scope covers creatures. Object ignition, grid templates and free point aiming remain open.
