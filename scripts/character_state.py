@@ -551,6 +551,19 @@ def cmd_level_up(path: str, cname: str) -> None:
     save(path, st)
 
 
+def natural_healing(hp: int, hp_max: int, level: int, hours: int, bed: bool) -> int:
+    """PH 146: 1 hp per character level per night (8 hours); x2 for full bed
+    rest. Never above maximum; already above maximum stays as it is."""
+    if hours < 8 or hp >= hp_max:
+        return hp
+    return min(hp_max, hp + level * (2 if bed else 1))
+
+
+def nonlethal_recovery(nonlethal: int, level: int, hours: int) -> int:
+    """PH 146: nonlethal damage heals 1 point per hour per character level."""
+    return max(0, nonlethal - level * hours)
+
+
 def cmd_rest(path: str, hours: int, bed: bool) -> None:
     st = load(path)
     rounds = hours * 600
@@ -560,12 +573,9 @@ def cmd_rest(path: str, hours: int, bed: bool) -> None:
         e["rounds_left"] -= rounds
     st["effects"] = [e for e in st["effects"] if e["rounds_left"] > 0]
     lvl = max(1, sum(st.get("classes", {}).values()))
-    healed = 0
-    if hours >= 8:
-        rate = lvl * (2 if bed else 1)
-        cur = st["base"].get("hp_cur", st["base"]["hp_max"])
-        healed = min(rate, st["base"]["hp_max"] - cur)
-        st["base"]["hp_cur"] = cur + healed
+    cur = st["base"].get("hp_cur", st["base"]["hp_max"])
+    st["base"]["hp_cur"] = natural_healing(cur, st["base"]["hp_max"], lvl, hours, bed)
+    healed = st["base"]["hp_cur"] - cur
     save(path, st)
     print(f"{st['name']}: rested {hours}h"
           + (" (full bed rest)" if bed else "") + f" — +{rounds} rounds.")

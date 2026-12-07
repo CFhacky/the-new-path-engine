@@ -8,6 +8,7 @@ record is canon.
 
 import copy
 import json
+import os
 import shutil
 import sys
 import tempfile
@@ -282,6 +283,116 @@ class ReportAndJournal(unittest.TestCase):
                                    .read_text(encoding="utf8"))
                 self.assertEqual(saved["authority"], "simulation")
                 self.assertIs(saved["canon"], False)
+
+
+class Rest(unittest.TestCase):
+    def test_rest_heals_by_the_character_state_rule_and_restores_named_pools(self):
+        rec, t, _ = record("duel-wounds-0")
+        h.intervene(rec, by="GM", kind="rest", actor="H2", hours=8, level=1,
+                    note="slept off the beating")
+        h2 = h.actors(h.resolved(rec))["H2"]
+        self.assertEqual(h2["injury"]["nonlethal"], 14)  # 22 - 1/hour/level x 8
+        self.assertEqual(h2["rested_hours"], 8)
+        state = h.load(rec, fresh(t), authority="simulation")
+        state, _ = r.step(state, {})  # no longer over: H2 is awake
+
+        rec, t, _ = record("opportunity-7")
+        with self.assertRaisesRegex(ValueError, "restore names"):
+            h.intervene(rec, by="GM", kind="rest", actor="Evoker", hours=8, level=3,
+                        restore=["grit"], note="x")
+        with self.assertRaisesRegex(ValueError, "character level"):
+            h.intervene(rec, by="GM", kind="rest", actor="Evoker", hours=8, note="x")
+        h.intervene(rec, by="GM", kind="rest", actor="Evoker", hours=8, level=3,
+                    restore=["slot1"], note="a night's rest and preparation")
+        evoker = h.actors(h.resolved(rec))["Evoker"]
+        self.assertEqual(evoker["resources"]["pools"]["slot1"]["current"], 3)
+        self.assertEqual(evoker["injury"]["hp"], 43)  # above the sheet maximum: unchanged
+        state = h.load(rec, fresh(t), authority="simulation")
+        state, _ = r.step(state, dict(main="pass"))
+        r.step(state, dict(main="Magic Missile"))
+        # Without a named pool the GM has not ruled it restored.
+        rec, _, _ = record("opportunity-7")
+        h.intervene(rec, by="GM", kind="rest", actor="Evoker", hours=8, level=3, note="no prep")
+        self.assertEqual(h.actors(h.resolved(rec))["Evoker"]["resources"]["pools"]["slot1"]["current"], 0)
+
+    def test_healing_rule_is_shared_with_character_state(self):
+        import character_state as cs
+
+        self.assertEqual(cs.natural_healing(2, 6, 1, 7, False), 2)
+        self.assertEqual(cs.natural_healing(2, 6, 1, 8, False), 3)
+        self.assertEqual(cs.natural_healing(2, 6, 3, 8, True), 6)
+        self.assertEqual(cs.natural_healing(-1, 6, 1, 8, False), 0)
+        self.assertEqual(cs.nonlethal_recovery(5, 2, 2), 1)
+        self.assertEqual(cs.nonlethal_recovery(5, 2, 3), 0)
+
+
+class Summons(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        def planner(state, history):
+            return [{}] if sum(e["kind"] == "turn" for e in history) < 3 else None
+
+        cls.trace, final, initial = cl.record(cl.summon_state(cl.SUMMON), planner,
+                                              setup=dict(cl.SUMMON))
+        cls.record = h.export(cls.trace, initial, final, authority="simulation",
+                              encounter="summon-4")
+
+    def test_summons_need_a_ruling(self):
+        rec = copy.deepcopy(self.record)
+        self.assertEqual(h.actors(rec)["Rat"]["open_effects"],
+                         [dict(kind="summon", name="summoned")])
+        with self.assertRaisesRegex(ValueError, "rule on open effects"):
+            h.load(rec, cl.summon_state(cl.SUMMON), authority="simulation")
+        kept = copy.deepcopy(rec)
+        h.intervene(kept, by="GM", kind="keep", actor="Rat", effect="summoned",
+                    note="the spell is still running")
+        state = h.load(kept, cl.summon_state(cl.SUMMON), authority="simulation")
+        self.assertEqual(state["units"][1]["native"]["hp"], h.actors(rec)["Rat"]["injury"]["hp"])
+        h.intervene(rec, by="GM", kind="expire", actor="Rat", effect="summoned",
+                    note="the spell ended between fights")
+        with self.assertRaisesRegex(ValueError, "expired summons Rat"):
+            h.load(rec, cl.summon_state(cl.SUMMON), authority="simulation")
+
+
+class Sheets(unittest.TestCase):
+    def sheet(self, **extra):
+        return dict(name="Hobgoblin Warrior", base=dict(hp_max=6, hp_cur=6),
+                    cp=dict(unspent=0, log=[]), **extra)
+
+    def test_actual_play_result_reaches_a_campaign_sheet_once(self):
+        rec, _, _ = record("duel-0")
+        play = dict(copy.deepcopy(rec), authority="actual-play")
+        h.intervene(play, by="GM", kind="award", actor="H2", amount=3, unit="CP",
+                    source="session log", note="survived")
+        h.intervene(play, by="GM", kind="award", actor="H2", amount=50, source="session log",
+                    note="survived")
+        sheet = h.apply_to_sheet(play, "H2", self.sheet())
+        self.assertEqual((sheet["base"]["hp_cur"], sheet["injuries"]), (-1, ["Leg"]))
+        self.assertEqual(sheet["cp"]["unspent"], 3)
+        self.assertEqual(sheet["xp"]["total"], 50)
+        self.assertIn("GM GM", sheet["xp"]["log"][0])
+        with self.assertRaisesRegex(ValueError, "already applied"):
+            h.apply_to_sheet(play, "H2", sheet)
+
+    def test_simulation_never_reaches_a_campaign_sheet(self):
+        rec, _, _ = record("duel-0")
+        with self.assertRaisesRegex(ValueError, "cannot change a actual-play sheet"):
+            h.apply_to_sheet(rec, "H2", self.sheet())
+        test_sheet = h.apply_to_sheet(rec, "H2", self.sheet(authority="simulation"))
+        self.assertEqual(test_sheet["base"]["hp_cur"], -1)
+
+
+@unittest.skipUnless(os.environ.get("NEW_PATH_RETSU_JOURNAL"),
+                     "private Retsu rehearsal journal not supplied")
+class PrivateReplay(unittest.TestCase):
+    def test_retsu_playback_exports_as_replay_and_stays_out_of_git(self):
+        trace, final, initial, _ = cl.retsu(os.environ["NEW_PATH_RETSU_JOURNAL"])
+        rec = h.export(trace, initial, final, authority="replay", encounter="retsu-playback")
+        self.assertTrue(rec["actors"])
+        with self.assertRaisesRegex(ValueError, "stay out of the repository"):
+            h.save(rec, ROOT / "migration" / "retsu.json")
+        with self.assertRaisesRegex(ValueError, "cannot open a simulation"):
+            h.load(rec, initial, authority="simulation")
 
 
 class Authority(unittest.TestCase):
