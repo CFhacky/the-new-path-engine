@@ -2,6 +2,10 @@
 
 Follow [phase status](STATUS.md) and [original acceptance criteria](ROADMAP.md) first. Earlier next-step notes below are historical. Update phase status on every pass.
 
+## Phase 4 in progress
+
+Regenerate CHARACTER_INVENTORY.md with python migration/sheet_audit.py. It lists measured rules, resources, form transitions, feat checks and 25 seeded decision traces. See FEAT_DECLARATIONS.md for two newly executable choices and their limits. Local suite passed 188 with one private corpus skip. Thirty default pairs matched, plus 40 event checkpoints across explicit feat declarations. Phase 4 remains open. Next add controlled positive and negative tests for unobserved abilities and source-backed multi-target feat triggers. Expand the inventory beyond the measured preparation.
+
 ## Phase 3 transitions and Phase 4 entry
 
 Rebuild the optional kernel with cargo build --locked --release --manifest-path native/Cargo.toml. The [protocol](SCHEMA.md) lists the new transitions. Identical independent boundary expectations run against both implementations. An unavailable primary defense no longer inflates the displayed spare rating to the Dodge value. Selection still favors Dodge on ties. Local suite passed 185 with one private corpus skip. The 90 pit pairs and Retsu rehearsal matched at 10,026 checkpoints. No throughput claim or default change.
