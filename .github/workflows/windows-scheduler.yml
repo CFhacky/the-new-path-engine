@@ -17,5 +17,6 @@ jobs:
           python-version: "3.11"
       - run: cargo build --locked --release --manifest-path native/Cargo.toml
       - run: python -m unittest discover -s tests -p test_native_scheduler.py -v
+      - run: python -m unittest discover -s tests -p test_transitions.py -v
       - run: python -m unittest discover -s tests -p test_live_ready.py -v
       - run: python migration/compare_pits.py native/target/release/new-path-kernel.exe --count 10

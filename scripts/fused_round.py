@@ -197,6 +197,7 @@ CRIPPLE_EFFECTS = {
 }
 
 
+_transition_backend = ContextVar("transition_backend", default=None)
 _critical_backend = ContextVar("critical_backend", default=None)
 
 
@@ -228,6 +229,53 @@ def location_lookup(d10_roll: int) -> str:
         if lo <= d10_roll <= hi:
             return name
     return "Torso"
+
+
+def draw_location(defender):
+    backend = _transition_backend.get()
+    faces = []
+    while True:
+        face = roll_die(10)
+        faces.append(face)
+        if backend:
+            loc = backend("location", face=face, no_head=defender.no_head, no_neck=defender.no_neck)
+        else:
+            loc = location_lookup(face)
+            if (loc == "Head" and defender.no_head) or (loc == "Neck" and defender.no_neck):
+                loc = None
+        if loc is not None:
+            return loc, faces
+
+
+def select_defense(dodge, primary, spare, prior, repeat, spare_repeat):
+    backend = _transition_backend.get()
+    if backend:
+        return tuple(backend("select", dodge=dodge, primary=primary, spare=spare,
+                             prior=prior, repeat=repeat, spare_repeat=spare_repeat))
+    best = max((base - prior * penalty for base, penalty in
+                ((primary, repeat), (spare, spare_repeat)) if base is not None), default=None)
+    if best is not None and best > dodge:
+        return "Parry", best, best, prior + 1
+    return "Dodge", best, dodge, prior
+
+
+def defense_gate(confirmed, suppressed, all_out):
+    backend = _transition_backend.get()
+    if backend:
+        return backend("gate", confirmed=confirmed, suppressed=suppressed, all_out=all_out)
+    return "critical" if confirmed else "suppressed" if suppressed else "all_out" if all_out else "roll"
+
+
+def defense_contest(target, total, halve, limits):
+    backend = _transition_backend.get()
+    if backend:
+        return tuple(backend("contest", target=target, total=total, halve=halve, limits=limits))
+    if halve:
+        target = (target + 1) // 2
+    success = total <= target
+    if limits:
+        success = total <= 4 or (total < 17 and success)
+    return target, success
 
 
 def severity_lookup(total: int) -> str:
@@ -310,11 +358,31 @@ class Defender:
         if self.incapacitated and self.critical_expires_after_own_turn is None:
             self.critical_expires_after_own_turn = self.own_turns_completed + 1
 
+    def take_packet(self, amount):
+        backend = _transition_backend.get()
+        if type(amount) is not int or amount < 0:
+            raise ValueError("expected nonnegative damage packet")
+        self.hp = backend("damage", hp=self.hp, amount=amount) if backend else self.hp - amount
+
+    def apply_consequence(self, consequence):
+        if consequence["effect"] == "incapacitated":
+            self.apply_critical_turn_loss()
+        elif consequence["effect"] == "crippled":
+            location = consequence["limb"]
+            if location not in CRIT_LIMB_LOCATIONS:
+                raise ValueError("unknown limb")
+            backend = _transition_backend.get()
+            if backend:
+                self.crippled[:] = backend("cripple", limbs=self.crippled, location=location)
+            elif location not in self.crippled:
+                self.crippled.append(location)
+
     def apply_critical_turn_loss(self):
+        backend = _transition_backend.get()
+        expiry = (backend("apply", completed=self.own_turns_completed, active=self.own_turn_active)
+                  if backend else self.own_turns_completed + (2 if self.own_turn_active else 1))
         self.incapacitated = True
-        # A reaction during an already-started own turn affects the NEXT own turn.
-        self.critical_expires_after_own_turn = (
-            self.own_turns_completed + (2 if self.own_turn_active else 1))
+        self.critical_expires_after_own_turn = expiry
 
     def begin_own_turn(self) -> bool:
         """Return whether this own turn is lost. Keep defenses off through its end."""
@@ -343,6 +411,13 @@ class Defender:
         """Only an explicitly begun OWN turn advances the Critical expiry clock."""
         if not self.own_turn_active:
             raise ValueError(f"{self.name}: no own turn active")
+        backend = _transition_backend.get()
+        if backend:
+            self.own_turns_completed, self.incapacitated, self.critical_expires_after_own_turn = backend(
+                "finish", completed=self.own_turns_completed, active=self.own_turn_active,
+                expiry=self.critical_expires_after_own_turn, suppressed=self.incapacitated)
+            self.own_turn_active = False
+            return
         self.own_turns_completed += 1
         self.own_turn_active = False
         expiry = self.critical_expires_after_own_turn
@@ -351,6 +426,10 @@ class Defender:
             self.critical_expires_after_own_turn = None
 
     def effective_defense_target(self, deceptive_penalty: int) -> int:
+        backend = _transition_backend.get()
+        if backend:
+            return backend("target", rating=self.defense_value, penalty=deceptive_penalty,
+                           threats=self.multi_threat_count)
         mt_penalty = min(self.multi_threat_count, 3)  # cap -3
         target = self.defense_value - deceptive_penalty - mt_penalty
         return max(target, 0)
@@ -498,11 +577,12 @@ def resolve_strike(attacker: Attacker, defender: Defender, strike: Strike,
     defense_target = None
     defended = False
 
-    if confirmed_crit:
+    gate = defense_gate(bool(confirmed_crit), defender.incapacitated, defender.all_out)
+    if gate == "critical":
         entry["defense_note"] = "Confirmed crit — undefendable, no 3d6 rolled."
-    elif defender.incapacitated:
+    elif gate == "suppressed":
         entry["defense_note"] = "Critical suppression through the next affected own turn."
-    elif defender.all_out:
+    elif gate == "all_out":
         entry["defense_note"] = f"{defender.name} is All-Out this round — no active defenses."
     else:
         rating_source = defender
@@ -510,13 +590,11 @@ def resolve_strike(attacker: Attacker, defender: Defender, strike: Strike,
             temporary.defense_value = hooks.rating()
             rating_source = temporary
         defense_target = rating_source.effective_defense_target(deceptive_bonus_vs_defense)
-        if getattr(hooks, "halve_defense", False):
-            defense_target = (defense_target + 1) // 2
         defense_total, defense_rolls = roll_3d6()
         defense_rolled = True
-        defended = defense_total <= defense_target
-        if getattr(hooks, "defense_limits", False):
-            defended = defense_total <= 4 or (defense_total < 17 and defended)
+        defense_target, defended = defense_contest(
+            defense_target, defense_total, bool(getattr(hooks, "halve_defense", False)),
+            bool(getattr(hooks, "defense_limits", False)))
         entry["defense_note"] = (
             f"{defender.defense_skill} {defense_total} ({'+'.join(map(str, defense_rolls))}) "
             f"vs target {defense_target} -> {'DEFENDED' if defended else 'FAILED'}"
@@ -585,7 +663,7 @@ def resolve_strike(attacker: Attacker, defender: Defender, strike: Strike,
     if hooks and getattr(hooks, "riders", None):
         entry["riders"] = hooks.riders()
         final_damage += sum(x["applied"] for x in entry["riders"])
-    defender.hp -= final_damage
+    defender.take_packet(final_damage)
 
     entry.update({
         "dmg_rolls": dmg_rolls,
@@ -605,18 +683,11 @@ def resolve_strike(attacker: Attacker, defender: Defender, strike: Strike,
         targeted_info and targeted_info.get("forces_crit_table")
     )
     if goes_to_crit_table and not getattr(hooks, "defer_injury", False) and not defender.critical_immune and not (immune_base and not final_damage):
-        locations = []
-        while True:
-            loc_raw = roll_die(10)
-            locations.append(loc_raw)
-            loc = location_lookup(loc_raw)
-            if not ((loc == "Head" and defender.no_head) or
-                    (loc == "Neck" and defender.no_neck)):
-                break
+        location, locations = draw_location(defender)
+        loc_raw = locations[-1]
         sev_raw = roll_die(6)
         sev_bonus = 1 if TALENT_STRIKE_TO_INJURE in attacker.talents else 0
         sev_total = sev_raw + sev_bonus
-        location = location_lookup(loc_raw)
         severity = severity_lookup(sev_total)
         entry["crit_table"] = {
             "location_rolls_d10": locations,
@@ -631,10 +702,7 @@ def resolve_strike(attacker: Attacker, defender: Defender, strike: Strike,
         consequence = critical_consequence(location, sev_total, final_damage,
                                            defender.max_hp, defender.no_brain)
         entry["crit_table"]["consequence"] = consequence
-        if consequence["effect"] == "incapacitated":
-            defender.apply_critical_turn_loss()
-        elif consequence["effect"] == "crippled" and location not in defender.crippled:
-            defender.crippled.append(location)
+        defender.apply_consequence(consequence)
 
     # ---- Fury (maxed base dice) ----
     widened = TALENT_BLOOD_RITE_FURY in attacker.talents
@@ -643,7 +711,7 @@ def resolve_strike(attacker: Attacker, defender: Defender, strike: Strike,
     fury_triggered = any_maxed if widened else all_maxed
     if fury_triggered and not immune_base and (not hooks or hooks.fury):
         fury_total, fury_rolls, _, _ = roll_dice_expr(f"1d{die_sides}")
-        defender.hp -= fury_total
+        defender.take_packet(fury_total)
         entry["fury"] = {
             "trigger_rule": "any single die maxed (Blood-Rite Fury)" if widened
                              else "all base dice maxed",

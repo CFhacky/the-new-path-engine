@@ -2,6 +2,12 @@
 
 Follow [phase status](STATUS.md) and [original acceptance criteria](ROADMAP.md) first. Earlier next-step notes below are historical. Update phase status on every pass.
 
+## Phase 3 transitions and Phase 4 entry
+
+Rebuild the optional kernel with cargo build --locked --release --manifest-path native/Cargo.toml. The [protocol](SCHEMA.md) lists the new transitions. Identical independent boundary expectations run against both implementations. An unavailable primary defense no longer inflates the displayed spare rating to the Dodge value. Selection still favors Dodge on ties. Local suite passed 185 with one private corpus skip. The 90 pit pairs and Retsu rehearsal matched at 10,026 checkpoints. No throughput claim or default change.
+
+Proceed to Phase 4. Inventory character grants, resources, transitions and conditional values. Separate source proof, qualification, binding, observed use and positive and negative tests. Keep unresolved character material explicit.
+
 ## Phase 2 comparison evidence and Phase 3 entry
 
 Both paired runners now capture initial state, turn inputs, emitted events, live defender and resource state, dice positions and exceptions. Private mismatch files include both histories and code fingerprints. Local comparisons matched 9,894 checkpoints over 90 pit pairs and 132 checkpoints over 230 Retsu dice. Injected transient differences and failures on both sides produced evidence. Local suite passed 183 with one private corpus skip.
