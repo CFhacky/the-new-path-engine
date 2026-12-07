@@ -164,7 +164,7 @@ Proposed CP total 840. The compiler checks this against the individual entries.
 |---|---|---|---|
 | Improved Initiative | pass | 514422dd893d | Included in supplied totals. |
 | Dodge | pass | d232cb715bdd | Opening designation and reassignment tested. Separate from native Dodge. |
-| Mobility | pass | 01b3fdea381e | Verify movement-triggered AC and exclusions. |
+| Mobility | pass | 01b3fdea381e | Adds four dodge AC against movement opportunities and suppresses with Dexterity denial. |
 | Improved Unarmed Strike | pass | f938f8980e14 | Verify opportunity and unarmed status rules. |
 | Blind-Fight | pass | 924525842ee7 | Melee concealment reroll only. Other benefits need review. |
 | Iron Will | pass | 30e5da8f7ac0 | Included in supplied totals. |

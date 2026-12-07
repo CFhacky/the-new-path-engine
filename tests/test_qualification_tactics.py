@@ -900,6 +900,35 @@ class Integration(unittest.TestCase):
         _, log = r.step(state, dict(move=[15, 0, 0], main="pass", swift="pass"))
         self.assertTrue(any("opportunity_attack" in e for e in log["events"]))
 
+    def test_mobility_applies_only_to_eligible_opportunity_ac(self):
+        reports = pit.prepare("measured", "default")
+
+        def target_ac(cards, stunned=False):
+            cards = copy.deepcopy(cards)
+            if stunned:
+                cards[1]["card"]["dex_denial_loss"] = 7
+            actors = pit.actors(cards, 5)
+            state = r.start(cards, actors, 45, True)
+            state["order"] = [1, 0]
+            if stunned:
+                state["units"][0]["dreams"] = {
+                    "Rilvyr": dict(engaged=True, learned=True, used=1)
+                }
+            _, log = r.step(state, dict(move=[15, 0, 0], main="pass", swift="pass"))
+            attack = next(e for e in log["events"] if e.get("attacker") == "Arik")
+            return attack
+
+        mobile = target_ac(reports)
+        self.assertEqual(mobile["mobility"]["bonus"], 4)
+        no_mobility = copy.deepcopy(reports)
+        no_mobility[1]["feat_checks"] = [
+            x for x in no_mobility[1]["feat_checks"] if x["name"] != "Mobility"
+        ]
+        ordinary = target_ac(no_mobility)
+        self.assertEqual(mobile["target_ac"], ordinary["target_ac"] + 4)
+        suppressed = target_ac(reports, stunned=True)
+        self.assertNotIn("mobility", suppressed)
+
     def test_designation_and_stun_are_distinct_from_native_dodge(self):
         def ac(designated, stunned):
             t = self.turn()

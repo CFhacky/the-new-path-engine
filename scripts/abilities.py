@@ -1749,6 +1749,14 @@ class Turn:
                 denied = max(denied, c.get("stunned_dex_loss", 0))
             loses_dodge = stunned or bool(denied)
             dodge_bonus = int(u.get("dodge_target") == i)
+            mobility = None
+            if e.get("_opportunity") and not loses_dodge:
+                try:
+                    mobility = self.feat_receipt(j, "Mobility")
+                except ValueError:
+                    pass
+                if mobility:
+                    dodge_bonus += 4
             if loses_dodge:
                 dodge_bonus = -sum(
                     m["value"]
@@ -1974,6 +1982,8 @@ class Turn:
             )
             if cunning:
                 event["battle_cunning"] = cunning
+            if mobility:
+                event["mobility"] = dict(bonus=4, source=mobility)
             if u.get("dodge_target") == i and not loses_dodge:
                 event["designated_dodge"] = 1
             if exchange:

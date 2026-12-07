@@ -32,6 +32,8 @@ The controlled Arik test enters Tempest from the unarmed form and completes the 
 
 The live roster derives a separate attack-of-opportunity budget from the passing feat receipt and the sheet’s Dexterity. The movement trigger resolves one ordinary melee profile before the mover leaves a threatened square. Five-foot movement does not provoke. A qualified actor can use the budget while flat-footed. See [the controlled evidence and remaining triggers](OPPORTUNITY_ATTACKS.md).
 
+Mobility uses its own passing receipt on the moving target. It adds four dodge AC only to the opportunity strike. The implemented stun and Dexterity-denial states suppress the bonus.
+
 ## Controlled coverage
 
 The [preparation audit](PREPARATION_COVERAGE.md) counts automatic decisions. Separate tests in tests/test_qualification_tactics.py enter explicit action windows. The expanded form matrix checks 38 measured, 38 open and 40 bound profile or guard cases. It rejects a wrong form, activates Dream Knowledge where required, verifies execution and checks resource spending. This proves access under constructed conditions. It does not independently verify every numeric modifier or prove that automatic play will choose the action.
