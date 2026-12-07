@@ -32,6 +32,17 @@ TIMES = {
     "end",
     "save",
 }
+POWER_FACTORS = {"light": 0, "unarmed": 1, "natural": 1, "one_hand": 1, "two_hand": 2}
+
+
+def power_exchange(amount, e):
+    if not amount or e.get("ranged"):
+        return 0, 0
+    category = e.get("power_category")
+    require(category in POWER_FACTORS, "Power Attack needs an explicit melee category")
+    return amount, amount * POWER_FACTORS[category]
+
+
 MODS = {
     "invisible",
     "trackless",
@@ -152,6 +163,7 @@ BUILTINS = {
     ),
 }
 KEYS = {
+    "melee_attack_action",
     "stance_change",
     "deflect",
     "adaptive_use",
@@ -239,6 +251,7 @@ EXTRA = {
     "profile": {
         "contact",
         "flurry_slots",
+        "power_category",
         "best_pair",
         "precision",
         "bypass_electric",
@@ -404,6 +417,11 @@ def validate_effect(e, pools, depth=0):
         for sub in e["effects"]:
             validate_effect(sub, pools, depth + 1)
     if op == "profile":
+        if "power_category" in e:
+            require(
+                not e.get("ranged") and e["power_category"] in POWER_FACTORS,
+                "invalid Power Attack category",
+            )
         if "precision" in e:
             amount(e["precision"])
         integer(e["accuracy"])
@@ -675,6 +693,16 @@ def validate(report):
             if "max_current_hp" in spec:
                 integer(spec["max_current_hp"], 1)
             require(isinstance(spec["effects"], list) and spec["effects"], "empty effects")
+            if "melee_attack_action" in spec:
+                require(
+                    spec["melee_attack_action"] is True
+                    and spec["time"] == "main"
+                    and not spec.get("prepared")
+                    and all(
+                        e.get("op") == "profile" and not e.get("ranged") for e in spec["effects"]
+                    ),
+                    "invalid melee attack action",
+                )
             for k, n in spec.get("cost", {}).items():
                 require(k in pools, "missing pool " + k)
                 integer(n, 1, pools[k]["max"])
@@ -1252,6 +1280,11 @@ class Turn:
             return False
         a = self.rules[i][name]
         u = self.u[i]
+        pending = getattr(self, "pending_expertise", None)
+        if pending and i == self.i and w == "main" and name == pending[0]:
+            _, u["expertise"], source = pending
+            self.pending_expertise = None
+            self.events.append(dict(actor=i, expertise_declaration=u["expertise"], source=source))
         if "opening" in a:
             o = a["opening"]
             status = o["status"]
@@ -1543,6 +1576,7 @@ class Turn:
         c = self.c[j]
         if e.get("requires_limb") in self.d[i].crippled:
             return
+        exchange, extra_damage = power_exchange(self.u[i].get("power_attack", 0), e)
         offsets = e.get("offsets", [0])
         if offsets == "iterative":
             offsets = [0] * e.get("extra_slots", 0) + [
@@ -1645,6 +1679,7 @@ class Turn:
             ac = (
                 base
                 + self.mod(j, "ac")
+                + (0 if stunned or self.learned_against(i, j, dream) else u.get("expertise", 0))
                 - denied
                 + ((4 if e.get("ranged") else -4) if u.get("prone") else 0)
             )
@@ -1697,7 +1732,7 @@ class Turn:
                     precision = roll(e["precision"])
                 if e.get("best_pair"):
                     alt, faces, _, _ = f.roll_dice_expr(e["dice"])
-                    alt += e.get("bonus", 0) + self.mod(i, "bonus")
+                    alt += e.get("bonus", 0) + self.mod(i, "bonus") + extra_damage
                     extra = (
                         roll(e["precision"]) if e.get("precision") and not t.critical_immune else 0
                     )
@@ -1764,6 +1799,8 @@ class Turn:
             bonus = (
                 close
                 + e["accuracy"]
+                - exchange
+                - self.u[i].get("expertise", 0)
                 + delta
                 + self.mod(i, "accuracy")
                 - penalty
@@ -1833,7 +1870,7 @@ class Turn:
             w = f.Weapon(
                 "profile",
                 e["dice"],
-                close + e.get("bonus", 0) + self.mod(i, "bonus"),
+                close + e.get("bonus", 0) + self.mod(i, "bonus") + extra_damage,
                 e.get("critical", 20),
                 e.get("multiplier", 2),
             )
@@ -1851,6 +1888,10 @@ class Turn:
                 f.STANCES["Guarded"],
                 hooks,
             )
+            if exchange:
+                event["power_attack"] = dict(
+                    penalty=exchange, damage_bonus=extra_damage, category=e["power_category"]
+                )
             if method and event.get("defense_rolled"):
                 if self.s.get("trace_choices"):
                     event["defense_options"] = options
@@ -1938,6 +1979,12 @@ class Turn:
                 if reply and not self.disabled(j) and not self.done():
                     self.profile(j, reply)
 
+    def feat_receipt(self, i, name):
+        for row in self.s["sheets"][i].get("feat_checks", []):
+            if row["name"].casefold() == name.casefold() and row["status"] == "pass":
+                return row["sha256"]
+        raise ValueError("requires qualified " + name)
+
     @event_trace.traced
     def run(self, plan):
         i = self.i
@@ -1969,6 +2016,8 @@ class Turn:
                 incoming = u.pop("incoming", 0)
                 u["pressure"] = incoming >= 3
                 u["saw_idle"] = u["turns"] > 0 and incoming == 0
+            u.pop("expertise", None)
+            u.pop("power_attack", None)
             u["turns"] += 1
             u["parries"] = 0
             u["committed"] = False
@@ -1992,6 +2041,27 @@ class Turn:
                     if m["stat"] in ("skip", "forgo_turn") and m["value"] > 0
                 )
                 self.events.append(dict(actor=i, turn_suppression=sorted(set(causes))))
+            self.pending_expertise = None
+            expertise = integer(
+                plan.get("expertise", 0), 0, min(5, max(0, self.c[i].get("bab", 0)))
+            )
+            if expertise:
+                label = plan.get("main")
+                require(
+                    not skipped and self.rules[i].get(label, {}).get("melee_attack_action"),
+                    "Combat Expertise requires a named melee attack action",
+                )
+                self.pending_expertise = (
+                    label,
+                    expertise,
+                    self.feat_receipt(i, "Combat Expertise"),
+                )
+            amount = integer(plan.get("power_attack", 0), 0, max(0, self.c[i].get("bab", 0)))
+            if amount:
+                require(not skipped, "cannot declare Power Attack on a lost turn")
+                receipt = self.feat_receipt(i, "Power Attack")
+                u["power_attack"] = amount
+                self.events.append(dict(actor=i, power_attack_declaration=amount, source=receipt))
             self.start_effects(i)
             hold = u.get("holding")
             if hold:
@@ -2054,7 +2124,10 @@ class Turn:
 
 def step(state, plan=None):
     """Transactional. A rejected declaration leaves the input checkpoint intact."""
-    require(not set(plan or {}) - {"swift", "main", "form"}, "unknown action window")
+    require(
+        not set(plan or {}) - {"swift", "main", "form", "power_attack", "expertise"},
+        "unknown action window",
+    )
     new = deepcopy(state)
     event = Turn(new, new.get("goal", 0)).run(plan or {})
     return new, event

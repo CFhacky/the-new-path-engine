@@ -474,3 +474,65 @@ class Integration(unittest.TestCase):
         t.u[1]["reactions"] = 1
         self.assertTrue(t.fire(1, "before", "Wall of Blades"))
         self.assertEqual(t.u[1]["reactions"], 0)
+
+    def test_power_attack_live_exchange(self):
+        state = r.start(self.cards, pit.actors(self.cards, 5), 9, True)
+        state["order"] = [0, 1]
+
+        def attack(amount):
+            result, log = r.step(
+                state, dict(main="narrow routine", swift="pass", power_attack=amount)
+            )
+            return result, next(e for e in log["events"] if e.get("attacker") == "Arik")
+
+        _, base = attack(0)
+        after, changed = attack(2)
+        self.assertEqual(changed["to_hit_mod"], base["to_hit_mod"] - 2)
+        self.assertEqual(changed["raw_damage_before_dr"], base["raw_damage_before_dr"] + 2)
+        self.assertEqual(after["units"][0]["power_attack"], 2)
+        after, _ = r.step(after, dict(main="pass", swift="pass"))
+        after, _ = r.step(after, dict(main="pass", swift="pass"))
+        self.assertNotIn("power_attack", after["units"][0])
+        for illegal in (-1, True, 21):
+            with self.assertRaises(ValueError):
+                attack(illegal)
+        state["order"] = [1, 0]
+        with self.assertRaisesRegex(ValueError, "qualified Power Attack"):
+            r.step(state, dict(main="Ordinary", power_attack=1))
+
+    def test_power_categories(self):
+        for category, factor in [
+            ("light", 0),
+            ("unarmed", 1),
+            ("natural", 1),
+            ("one_hand", 1),
+            ("two_hand", 2),
+        ]:
+            self.assertEqual(
+                pit.a.power_exchange(3, dict(power_category=category)), (3, 3 * factor)
+            )
+        self.assertEqual(pit.a.power_exchange(3, dict(ranged=True)), (0, 0))
+        with self.assertRaisesRegex(ValueError, "explicit melee category"):
+            pit.a.power_exchange(3, {})
+
+    def test_expertise_in_live_exchange(self):
+        state = r.start(self.cards, pit.actors(self.cards, 5), 1, True)
+        state["order"] = [1, 0]
+
+        def attack(amount):
+            result, log = r.step(state, dict(main="Ordinary", swift="pass", expertise=amount))
+            attacks = [e for e in log["events"] if "attacker" in e]
+            return result, attacks[0], next(e for e in attacks if e["attacker"] == "Arik")
+
+        _, base, response = attack(0)
+        result, changed, counter = attack(3)
+        self.assertEqual(changed["to_hit_mod"], base["to_hit_mod"] - 3)
+        self.assertEqual(counter["target_ac"], response["target_ac"] + 3)
+        self.assertEqual(result["units"][1]["expertise"], 3)
+        result, _ = r.step(result, dict(main="pass", swift="pass"))
+        result, _ = r.step(result, dict(main="pass", swift="pass"))
+        self.assertNotIn("expertise", result["units"][1])
+        with self.assertRaises(ValueError):
+            attack(6)
+        with self.assertRaisesRegex(ValueError, "named melee"):
+            r.step(state, dict(main="Greater Insightful Strike", expertise=2))

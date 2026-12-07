@@ -754,6 +754,8 @@ class Turn(a.Turn):
                 "main",
                 "swift",
                 "ready",
+                "power_attack",
+                "expertise",
             },
             "unknown declaration",
         )

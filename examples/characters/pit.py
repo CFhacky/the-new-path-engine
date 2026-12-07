@@ -383,6 +383,15 @@ def prepare(mode, school, source=None, single_check=False, native_patient=False)
                     if effect.get("declare", {}).get("name") == "Stunning Fist":
                         effect["declare"]["dc"] = derived_stun["dc"]
     # Prioritize the eligible counter before Afterimage. Prefer full routines when adjacent.
+    if not source:
+        for label, spec in aa.items():
+            category = {"monk": "unarmed", "narrow": "one_hand"}.get(label.split()[0])
+            if category:
+                for effect in spec.get("effects", []):
+                    if effect["op"] == "profile" and not effect.get("ranged"):
+                        effect["power_category"] = category
+        aa["Paired Narrow"]["effects"][0]["power_category"] = "one_hand"
+        aa["Kicks and Talons"]["effects"][0]["power_category"] = "unarmed"
     first = [
         n
         for n in (
@@ -416,6 +425,8 @@ def prepare(mode, school, source=None, single_check=False, native_patient=False)
     rr["Escape"] = rule("main", dict(op="release"), held=True)
     rr["Single"] = rule("main", profile(30, "1d8", 12, 17, confirm=3))
     rr["Reserve"] = rule("main", profile(27, "1d6", 7, confirm=3, offsets="iterative"), manual=True)
+    for label in ("Ordinary", "Single", "Reserve"):
+        rr[label]["melee_attack_action"] = True
     stance, chosen = SETS.get(school, school).split("-")
     if (
         stance not in ("P", "D")
