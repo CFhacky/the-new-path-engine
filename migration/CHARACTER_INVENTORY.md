@@ -26,7 +26,7 @@ Notion 2fbe821484b081a79c20db298627cd04 and mastery ruling 42ee821484b081bab0b3d
 | Combat Reflexes | pass | 41e605b5a08b | Movement opportunity budget and flat-footed use are live. Other triggers remain open. |
 | Blind-Fight | pass | 924525842ee7 | Melee concealment reroll only. Other benefits need review. |
 | Point Blank Shot | pass | b6cb40010183 | Tagged close-range profiles only. |
-| Precise Shot | pass | e15f69ccd09a | Verify firing into melee and exclusions. |
+| Precise Shot | pass | e15f69ccd09a | Declared ranged profiles remove the firing-into-melee penalty. Arik profile binding awaits category evidence. |
 | Two-Weapon Fighting | pass | 0ca69e16987b | Fixed paired profiles. Verify derivation and alternate configurations. |
 | Improved Two-Weapon Fighting | pass | 8eee475b5732 | Verify iterative off-hand slots by profile. |
 | Greater Two-Weapon Fighting | pass | e4aae84214e2 | Verify iterative off-hand slots by profile. |

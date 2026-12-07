@@ -1126,6 +1126,31 @@ class Integration(unittest.TestCase):
             event["provoked_by_action"], "grapple foe (grab, grapple, damage, or pin)"
         )
 
+    def test_precise_shot_removes_only_a_declared_firing_into_melee_penalty(self):
+        def attack(reports, gap):
+            state = r.start(reports, pit.actors(reports, gap), 57, True)
+            state["order"] = [0, 1]
+            _, log = r.step(state, dict(main="Eldritch Blast", swift="pass"))
+            return next(e for e in log["events"] if e.get("attacker") == "Arik")
+
+        reports = pit.prepare("measured", "default")
+        reports[0]["rules"]["Eldritch Blast"]["effects"][0]["shoot_into_melee"] = True
+        qualified = attack(reports, 5)
+        self.assertEqual(qualified["firing_into_melee"]["penalty"], 0)
+        self.assertTrue(qualified["firing_into_melee"]["precise_shot"])
+
+        unqualified = copy.deepcopy(reports)
+        unqualified[0]["feat_checks"] = [
+            row for row in unqualified[0]["feat_checks"] if row["name"] != "Precise Shot"
+        ]
+        penalized = attack(unqualified, 5)
+        self.assertEqual(penalized["firing_into_melee"]["penalty"], -4)
+        self.assertEqual(qualified["to_hit_mod"] - penalized["to_hit_mod"], 4)
+
+        clear = attack(unqualified, 10)
+        self.assertNotIn("firing_into_melee", clear)
+        self.assertEqual(clear["to_hit_mod"], qualified["to_hit_mod"])
+
     def test_designation_and_stun_are_distinct_from_native_dodge(self):
         def ac(designated, stunned):
             t = self.turn()

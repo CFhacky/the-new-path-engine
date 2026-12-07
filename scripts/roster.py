@@ -320,6 +320,18 @@ class Turn(a.Turn):
     def distance(self, i):
         return math.dist(self.people[i]["position"], self.people[self.other(i)]["position"])
 
+    def target_engaged_in_melee(self, i, j):
+        return any(
+            k != j
+            and self.present(k)
+            and self.people[k]["team"] == self.people[i]["team"]
+            and self.opportunity_rule(k)
+            and self.sees(k, j)
+            and math.dist(self.people[k]["position"], self.people[j]["position"])
+            <= self.people[k].get("reach", 5)
+            for k in range(len(self.people))
+        )
+
     def learned_against(self, i, j, dream):
         # A target condition can persist for another actor. The caller's personal
         # counter suppression and precision packet remain on the caller alone.
