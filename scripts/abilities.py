@@ -538,6 +538,64 @@ def bind(value, params):
     return value
 
 
+def validate_inventory(inventory):
+    """Validate sourced property without turning it into encounter state."""
+    require(isinstance(inventory, dict), "inventory must be a named object")
+    for item, record in inventory.items():
+        require(isinstance(item, str) and item.strip(), "invalid inventory item name")
+        require(
+            isinstance(record, dict)
+            and not set(record) - {"state", "location", "sources", "counters"},
+            "invalid inventory record " + item,
+        )
+        require(
+            record.get("state") in {"carried", "held", "worn", "stored", "lost"},
+            "invalid inventory state " + item,
+        )
+        require(
+            isinstance(record.get("location"), str) and bool(record["location"].strip()),
+            "inventory location required " + item,
+        )
+        sources = record.get("sources")
+        require(isinstance(sources, list) and bool(sources), "inventory sources required " + item)
+        for receipt in sources:
+            require(
+                isinstance(receipt, dict)
+                and set(receipt) == {"name", "url", "sha256"}
+                and isinstance(receipt["name"], str)
+                and bool(receipt["name"].strip())
+                and isinstance(receipt["url"], str)
+                and receipt["url"].startswith("https://")
+                and isinstance(receipt["sha256"], str)
+                and bool(re.fullmatch(r"[0-9a-f]{64}", receipt["sha256"])),
+                "invalid inventory source " + item,
+            )
+        counters = record.get("counters", {})
+        require(isinstance(counters, dict), "invalid inventory counters " + item)
+        for counter, spec in counters.items():
+            require(isinstance(counter, str) and counter.strip(), "invalid inventory counter")
+            require(
+                isinstance(spec, dict)
+                and set(spec) == {"current", "max", "protected", "source"},
+                "invalid inventory counter " + item + "." + counter,
+            )
+            integer(spec["max"], 0)
+            integer(spec["current"], 0, spec["max"])
+            require(type(spec["protected"]) is bool, "protected must be boolean")
+            receipt = spec["source"]
+            require(
+                isinstance(receipt, dict)
+                and set(receipt) == {"name", "url", "sha256"}
+                and isinstance(receipt["name"], str)
+                and bool(receipt["name"].strip())
+                and isinstance(receipt["url"], str)
+                and receipt["url"].startswith("https://")
+                and isinstance(receipt["sha256"], str)
+                and bool(re.fullmatch(r"[0-9a-f]{64}", receipt["sha256"])),
+                "invalid inventory counter source " + item + "." + counter,
+            )
+
+
 def validate(report):
     c = report["card"]
     errors = report["errors"]
@@ -608,6 +666,10 @@ def validate(report):
         integer(value, 0)
     integer(c.get("dex_denial_loss", 0), 0)
     require(isinstance(c.get("effect_immunities", []), list), "invalid effect immunities")
+    try:
+        validate_inventory(c.get("inventory", {}))
+    except (ValueError, KeyError, TypeError) as exc:
+        errors.append("inventory: " + str(exc))
     forms = c.get("forms", {})
     require(
         all(type(x.get("free_hand", False)) is bool for x in [c, *forms.values()]),
