@@ -149,6 +149,39 @@
           "sha256": "f213bf0b0e3246567b5b75cdc9e12f98c94904fa6115f98de473a341aac5a654"
         }
       ]
+    },
+    "Original Pauldrons / Sabatons": {
+      "state": "worn",
+      "location": "default armor slots",
+      "sources": [
+        {
+          "name": "Arik level-20 sheet: original Pauldrons and Sabatons are default armor pieces",
+          "url": "https://app.notion.com/p/2fbe821484b081a79c20db298627cd04",
+          "sha256": "c723ee40e6c0299f010cfddd41406d49ae06647a4456e05301f77431c1d3bf85"
+        }
+      ]
+    },
+    "Stormheart": {
+      "state": "integrated",
+      "location": "body (integrated personal system)",
+      "sources": [
+        {
+          "name": "Arik level-20 sheet: Stormheart is integrated and non-removable",
+          "url": "https://app.notion.com/p/2fbe821484b081a79c20db298627cd04",
+          "sha256": "2b678f8fb01980c8057613a3689dee65f2874ccd44272ac57a92b813c772266c"
+        }
+      ]
+    },
+    "Lambda substrate": {
+      "state": "integrated",
+      "location": "body (second skin)",
+      "sources": [
+        {
+          "name": "Arik level-20 sheet: Lambda substrate is a second skin, not armor",
+          "url": "https://app.notion.com/p/2fbe821484b081a79c20db298627cd04",
+          "sha256": "e4fac2d1cb0aa408fc8f09ea7a0cf9e39c21fe4dd8f3d6e36555b32813b9766e"
+        }
+      ]
     }
   },
   "abilities": {
