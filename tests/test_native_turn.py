@@ -1298,3 +1298,129 @@ class KernelInjury(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+def replay_card(name, hp, maximum=None, **extra):
+    """examples/roster/replay.card, with the touch AC the kernel reads."""
+    sys.path.insert(0, str(ROOT / "examples" / "roster"))
+    import replay
+    return replay.card(name, hp, maximum, touch=10, **extra)
+
+
+def arrival_fixture(arrival=None):
+    """Two on one side, a flyer on the other with an exit point (no dice in
+    an exit; the strikes are recorded on a tape first)."""
+    reports = [
+        replay_card(x, 40, abilities={"pulse": dict(time="main", effects=[dict(op="energy", kind="light", value=7, target="other")])})
+        for x in ("Primary", "Second", "Visitor")
+    ]
+    people = [
+        dict(id="primary", team="pair", position=[0, 0, 0], speed=20),
+        dict(id="second", team="pair", position=[0, 5, 0], speed=20),
+        dict(id="visitor", team="other", position=[0, 0, 5], fly=20, exit=[0, 0, 25.0]),
+    ]
+    if arrival:
+        people[2]["arrival"] = arrival
+    state = r.start(reports, people, 4, True)
+    state["order"] = [0, 1, 2]
+    return state
+
+
+def taped(state, plans):
+    """state with the reference's dice for these turns on its tape."""
+    sim, dice = copy.deepcopy(state), []
+    for plan in plans:
+        if sim["winner"] is not None:
+            break
+        sim, log = r.step(sim, plan)
+        dice += log["dice"]
+    state = copy.deepcopy(state)
+    state["tape"], state["cursor"] = [list(f) for f in dice], 0
+    return state
+
+
+@unittest.skipUnless(NATIVE, "Rust unavailable")
+class KernelArrivalExit(unittest.TestCase):
+    """roster arrival, exit and escape: a late arrival takes no turn, does not
+    threaten and is not a target until its round, yet still holds its side; an
+    actor at its exit point leaves, spends main, and no longer counts."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.exe = kernel()
+
+    def parity(self, state, plans):
+        reference = turns(r.step, copy.deepcopy(state), plans)
+        with bridge.native(self.exe, "replay"):
+            native = turns(bridge.turn, copy.deepcopy(state), plans)
+        self.assertEqual(len(reference), len(native))
+        for (a, la), (b, lb) in zip(reference, native):
+            self.assertEqual(dumps(la), dumps(lb))
+            self.assertEqual(dumps(a), dumps(b))
+        return native
+
+    def test_exit_matches_the_reference(self):
+        state = arrival_fixture()
+        state["order"] = [2, 0, 1]
+        state = taped(state, [{"move": [0, 0, 25], "exit": True}])
+        played = self.parity(state, [{"move": [0, 0, 25], "exit": True}])
+        after, log = played[0]
+        self.assertEqual((after["escaped"], after["winner"]), (["visitor"], "pair"))
+        self.assertIn({"escaped": "visitor"}, log["events"])
+
+    def test_exit_refusals_match_the_reference(self):
+        state = taped(arrival_fixture(), [])
+        state["order"] = [2, 0, 1]
+        for plan, reason in [
+            ({"exit": True}, "exit point not reached"),
+            ({"move": [0, 0, 25], "exit": True, "main": "pass"}, "exit ends this turn"),
+            ({"move": [0, 0, 25], "exit": True, "target": "primary"}, "exit ends this turn"),
+            ({"move": [0, 0, 25], "exit": True, "ready": {"action": "pulse", "against": "primary", "when": "attacks"}},
+             "Ready spends main"),
+        ]:
+            with self.subTest(plan=plan):
+                expected, _ = refusal(r.step, copy.deepcopy(state), plan)
+                with bridge.native(self.exe, "replay"):
+                    actual, unchanged = refusal(bridge.turn, copy.deepcopy(state), plan)
+                self.assertEqual(expected, reason)
+                self.assertEqual(actual, reason)
+                self.assertTrue(unchanged)
+
+    def test_late_arrival_matches_the_reference(self):
+        plans = [{}] * 21
+        state = taped(arrival_fixture(arrival=3), plans)
+        played = self.parity(state, plans)
+        absent = [log for _, log in played if log.get("absent")]
+        self.assertEqual([log["round"] for log in absent], [1, 2])
+        self.assertEqual(next(log["round"] for _, log in played if log["id"] == "visitor" and not log.get("absent")), 3)
+        self.assertEqual(played[-1][0]["cursor"], len(state["tape"]))
+
+    def test_withdrawal_excerpt_matches_the_reference(self):
+        origin = [1.4151353070226982, 508.3111705492873, 50.80068676914135]
+        dest = [1.4151353070226982, 608.3111705492872, 50.80068676914135]
+        people = [
+            dict(id="Arik", team="Arik", position=[0, 0, 0]),
+            dict(id="Force", team="Force", position=[0, 0, 0]),
+            dict(id="Arauthator", team="Arauthator", arrival=7, position=origin, fly=100, exit=dest),
+        ]
+        state = r.start([replay_card("Arik", 196), replay_card("Force", 1, 877), replay_card("Arauthator", 313)],
+                        people, 0, True)
+        state.update(order=[0, 1, 2], index=38)
+        state["units"][1]["native"]["hp"] = -12
+        state = taped(state, [dict(move=dest, exit=True)])
+        after, log = self.parity(state, [dict(move=dest, exit=True)])[0]
+        self.assertEqual((after["escaped"], after["winner"], log["round"]), (["Arauthator"], "Arik", 13))
+
+    def test_escaped_state_is_validated(self):
+        state = taped(arrival_fixture(), [])
+        for escaped, ok in ((["visitor"], True), (["nobody"], False), (["visitor", "visitor"], False), ([1], False)):
+            with self.subTest(escaped=escaped), bridge.native(self.exe, "replay"):
+                s = dict(copy.deepcopy(state), escaped=escaped, order=[0, 1, 2])
+                try:
+                    bridge.turn(s, {})
+                    reason = None
+                except bridge.Unsupported as exc:
+                    reason = str(exc)
+                except ValueError:
+                    reason = None
+                self.assertEqual(reason is None, ok, reason)

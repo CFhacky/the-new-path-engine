@@ -229,8 +229,8 @@ const PROVOKING: [&str; 6] = [
 const CASTING: &str = "cast a spell (1 action casting time)";
 /// skill_check.ACTIONS_TABLE["_source"].
 const ACTION_SOURCE: &str = "PH p.133-160";
-const ACTOR_KEYS: [&str; 25] =
-    ["lethal_bindings", "disarm_profiles", "disarm_size", "counter_disarm", "languages", "living", "darkvision", "shadow_step", "dodge_target", "omitted_lethal_triggers", "fields",
+const ACTOR_KEYS: [&str; 28] =
+    ["arrival", "exit", "fly", "lethal_bindings", "disarm_profiles", "disarm_size", "counter_disarm", "languages", "living", "darkvision", "shadow_step", "dodge_target", "omitted_lethal_triggers", "fields",
      "mobility", "ranges", "requires_ground", "tumble", "reach", "id", "team", "position", "speed", "spells", "standard", "opportunity", "flat_footed", "summoned_by"];
 /// Every declaration key the roster accepts (roster.py `run`).
 const DECLARATIONS: [&str; 23] = [
@@ -258,8 +258,8 @@ const DECLARATIONS: [&str; 23] = [
     "drop_item",
     "note_scent",
 ];
-const SUPPORTED_DECLARATIONS: [&str; 15] = [
-    "main", "swift", "target", "power_attack", "expertise", "move", "path", "ready", "withdraw", "tumble",
+const SUPPORTED_DECLARATIONS: [&str; 16] = [
+    "exit", "main", "swift", "target", "power_attack", "expertise", "move", "path", "ready", "withdraw", "tumble",
     "tumble_order", "accelerated_tumble", "form", "drop_item", "retrieve",
 ];
 /// abilities.action_evidence("drop an item"): the pinned action-table row's receipt.
@@ -627,7 +627,13 @@ impl Turn {
             Some(x) => x,
             None => return unsupported("turn index"),
         };
-        if state.get("escaped").and_then(Value::as_array).map_or(true, |e| !e.is_empty()) {
+        // roster: escaped actors are ids that left by their exit point.
+        let escaped_ok = state.get("escaped").and_then(Value::as_array).is_some_and(|e| {
+            let ids: Vec<&str> = state["actors"].as_array().into_iter().flatten().filter_map(|a| a["id"].as_str()).collect();
+            e.iter().all(|x| x.as_str().is_some_and(|x| ids.contains(&x)))
+                && e.iter().enumerate().all(|(n, x)| !e[..n].contains(x))
+        });
+        if !escaped_ok {
             return unsupported("escaped actors");
         }
         if !state
@@ -676,6 +682,18 @@ impl Turn {
             }
             if !a.get("reach").map_or(true, |s| is_int(s) && s.as_i64().is_some_and(|s| s >= 0)) {
                 return unsupported("actor reach");
+            }
+            if !a.get("fly").map_or(true, |s| is_int(s) && s.as_i64().is_some_and(|s| s >= 0)) {
+                return unsupported("actor fly speed");
+            }
+            if !a.get("arrival").map_or(true, |s| is_int(s) && s.as_i64().is_some_and(|s| s >= 1)) {
+                return unsupported("actor arrival");
+            }
+            if !a.get("exit").map_or(true, |x| coords(x).is_some_and(|p| p.iter().all(|c| c.is_finite()))) {
+                return unsupported("actor exit point");
+            }
+            if a.contains_key("summoned_by") && a.contains_key("arrival") {
+                return unsupported("summoned creature with arrival");
             }
             if !a.get("tumble").map_or(true, is_int) {
                 return unsupported("actor Tumble bonus");
@@ -1508,7 +1526,10 @@ impl Turn {
 
     /// roster.Turn.alive: positive HP, not conceded, not escaped.
     fn alive(&self, k: usize) -> bool {
-        self.ni(k, "hp") > 0 && self.s["units"][k]["conceded"] != json!(true) && self.summoned(k)
+        self.ni(k, "hp") > 0
+            && self.s["units"][k]["conceded"] != json!(true)
+            && !self.s["escaped"].as_array().is_some_and(|e| e.contains(&json!(self.ids[k])))
+            && self.summoned(k)
     }
     /// roster.Turn.summoned: an unsummoned, failed or expired creature is not
     /// in the encounter.
@@ -1522,9 +1543,9 @@ impl Turn {
             }
         }
     }
-    /// roster.Turn.present (no delayed arrivals in the slice).
+    /// roster.Turn.present: alive and arrived (arrival round, default 1).
     fn present(&self, k: usize) -> bool {
-        self.alive(k)
+        self.alive(k) && self.s["actors"][k].get("arrival").and_then(Value::as_i64).unwrap_or(1) <= self.round
     }
     /// abilities.Turn.mod: the sum of the active modifiers to one stat.
     fn mod_sum(&self, k: usize, stat: &str) -> i64 {
@@ -1792,7 +1813,7 @@ impl Turn {
         }
         if let Some(main) = plan.get("main").and_then(Value::as_str) {
             if self.rule(i, main).get("full_round") == Some(&json!(true))
-                && (plan.contains_key("move") || plan.contains_key("path") || plan.contains_key("retrieve"))
+                && ["move", "path", "retrieve", "exit"].iter().any(|k| plan.contains_key(*k))
             {
                 return reject("full-round casting excludes movement");
             }
@@ -2330,7 +2351,7 @@ impl Turn {
         if !shape {
             return reject("bad Ready");
         }
-        if plan.contains_key("main") {
+        if plan.contains_key("main") || plan.get("exit").is_some_and(truthy) {
             return reject("Ready spends main");
         }
         let Some(j) = r["against"].as_str().and_then(|a| self.ids.iter().position(|x| x == a)) else {
@@ -2573,6 +2594,23 @@ impl Turn {
                 return reject("retrieval spends move");
             }
         }
+        // roster.prepare_action: leaving by the declared exit point ends the
+        // turn and spends main.
+        if plan.get("exit").is_some_and(truthy) {
+            if ["target", "form", "swift", "main"].iter().any(|k| plan.contains_key(*k)) {
+                return reject("exit ends this turn");
+            }
+            let goal = self.s["actors"][i].get("exit").and_then(coords);
+            if goal.is_none() || goal != coords(&self.s["actors"][i]["position"]) {
+                return reject("exit point not reached");
+            }
+            let id = json!(self.ids[i]);
+            if let Some(e) = self.s["escaped"].as_array_mut() {
+                e.push(id.clone());
+            }
+            self.event(json!({"escaped": id}));
+            return Ok(true);
+        }
         let enemies: Vec<usize> = self.enemies(i).into_iter().filter(|&j| self.sees(i, j)).collect();
         let j = if let Some(t) = plan.get("target") {
             match t.as_str().and_then(|t| self.ids.iter().position(|x| x == t)) {
@@ -2589,7 +2627,16 @@ impl Turn {
             }
             best.0
         } else {
-            return unsupported("no visible opponent");
+            // roster.prepare_action: with no visible opponent the turn passes
+            // unless main or swift names an action, which then targets the
+            // actor itself (not ported).
+            if plan.contains_key("target") {
+                return reject("no visible opponent");
+            }
+            if ["main", "swift"].iter().any(|k| plan.get(*k).is_some_and(|v| v != "pass")) {
+                return unsupported("no visible opponent");
+            }
+            return Ok(true);
         };
         self.bind(i, j);
         let distance = self.distance(i);
