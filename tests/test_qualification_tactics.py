@@ -577,6 +577,31 @@ class Integration(unittest.TestCase):
         self.assertEqual(attacks[0]["power_attack"]["damage_bonus"], 1)
         self.assertNotIn("power_attack", attacks[count])
 
+    def test_talon_guard_keeps_ac_when_power_exchange_blocks_reply(self):
+        cases = (([2], None, False), ([0, 2], None, True), ([2, 2], "one_hand", True))
+        for exchanges, category, expected_reply in cases:
+            with self.subTest(exchanges=exchanges, category=category):
+                t = self.turn(i=1)
+                t.u[0]["form"] = "talons"
+                t.u[0]["power_attack"] = exchanges.copy()
+                guard = "talons Perfect Parry"
+                t.c[0]["policy"] = [guard]
+                if category:
+                    t.rules[0][guard]["effects"][0]["reply"]["power_category"] = category
+                attack = dict(op="profile", accuracy=23, dice="1d6")
+                with pit.a.f.using_dice(lambda sides: min(10, sides)):
+                    t.profile(1, attack)
+                self.assertTrue(any(e.get("ability") == guard for e in t.events))
+                incoming = next(e for e in t.events if e.get("attacker") == "Rilvyr")
+                self.assertEqual(incoming["target_ac"], 37)
+                self.assertFalse(incoming["hit_chassis"])
+                reply = next((e for e in t.events if e.get("attacker") == "Arik"), None)
+                self.assertEqual(reply is not None, expected_reply)
+                if category:
+                    self.assertEqual(reply["power_attack"]["damage_bonus"], 2)
+                self.assertEqual(any("riposte_skipped" in e for e in t.events), not expected_reply)
+                self.assertEqual(t.u[0]["power_attack"], [2])
+
     def test_power_preview_tracks_shared_slots_without_spending(self):
         t = self.turn()
         t.u[0]["left"]["sample"] = 1

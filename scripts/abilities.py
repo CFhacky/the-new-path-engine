@@ -2514,7 +2514,13 @@ class Turn:
                 self.fire(j, "miss")
                 self.window = old_window
                 if reply and not self.disabled(j) and not self.done():
-                    self.profile(j, reply)
+                    blocker = self.power_blocker(j, {"effects": [reply]})
+                    if blocker:
+                        self.events.append(
+                            dict(actor=j, target=i, riposte_skipped=blocker)
+                        )
+                    else:
+                        self.profile(j, reply)
 
     def after_drop(self, i, j, e, bonus):
         # Two-actor encounters have no second target.
