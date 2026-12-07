@@ -2930,7 +2930,10 @@ class Turn:
                     if not immune and not saved:
                         for sub in declaration["effects"]:
                             if (
-                                self.s.get("stun_duration") == "next_target_end"
+                                # Owner ruling 2026-12-07: a stun lasts through
+                                # the target's next turn; "current" is the
+                                # paired comparison.
+                                self.s.get("stun_duration", "next_target_end") == "next_target_end"
                                 and j == self.i
                                 and declaration.get("immunity") == "stun"
                                 and sub.get("op") == "mod"

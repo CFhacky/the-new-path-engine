@@ -2215,6 +2215,8 @@ def run(path, rounds, seed, scoped):
         scoped,
         data.get("zones"),
     )
+    # Absent means next_target_end (owner ruling, 7 December 2026); "current"
+    # is the paired comparison.
     if "stun_duration" in data:
         require(data["stun_duration"] in ("current", "next_target_end"), "unknown stun duration")
         state["stun_duration"] = data["stun_duration"]

@@ -59,8 +59,9 @@ fn unsupported<T>(why: impl Into<String>) -> R<T> {
     Err(Stop::Unsupported(why.into()))
 }
 
-const STATE_KEYS: [&str; 20] = [
+const STATE_KEYS: [&str; 21] = [
     "dropped",
+    "stun_duration",
     "adaptive",
     "tactics_revision",
     "summons",
@@ -575,6 +576,11 @@ impl Turn {
         for k in state.keys() {
             if !STATE_KEYS.contains(&k.as_str()) {
                 return unsupported(format!("state key {k}"));
+            }
+        }
+        if let Some(d) = state.get("stun_duration") {
+            if !matches!(d.as_str(), Some("current" | "next_target_end")) {
+                return unsupported("stun duration");
             }
         }
         if !state.get("tape").is_some_and(Value::is_array) {
@@ -4873,7 +4879,22 @@ impl Turn {
                     }
                 }
                 if !immune && !saved {
-                    for sub in d["effects"].as_array().cloned().unwrap_or_default() {
+                    // Owner ruling 2026-12-07: a stun lasts through the
+                    // target's next turn, so one applied during the target's
+                    // own turn gains a turn; "current" is the comparison.
+                    let extend = self.s.get("stun_duration").and_then(Value::as_str).unwrap_or("next_target_end")
+                        == "next_target_end"
+                        && j == self.i
+                        && d.get("immunity") == Some(&json!("stun"));
+                    for mut sub in d["effects"].as_array().cloned().unwrap_or_default() {
+                        if extend
+                            && sub.get("op") == Some(&json!("mod"))
+                            && sub.get("target") == Some(&json!("other"))
+                            && sub.get("until") == Some(&json!("end"))
+                        {
+                            let n = sub.get("turns").and_then(Value::as_i64).unwrap_or(1);
+                            sub["turns"] = json!(n + 1);
+                        }
                         self.effect(i, &sub)?;
                     }
                 }

@@ -768,13 +768,15 @@ def fight(
     revision=1,
     delay_stun=False,
     reserve_save=False,
-    stun_duration="current",
+    stun_duration="next_target_end",
     death_throes=None,
 ):
     s = r.start(reports, actors(reports, gap, death_throes), seed, True, zones=zones)
-    if stun_duration != "current":
-        if stun_duration != "next_target_end":
-            raise ValueError("unknown stun duration")
+    if stun_duration not in ("current", "next_target_end"):
+        raise ValueError("unknown stun duration")
+    if stun_duration == "current":
+        # The ruled default (7 December 2026) is next_target_end; the key is
+        # written only for the paired comparison.
         s["stun_duration"] = stun_duration
     if reserve_save:
         s["reserve_save"] = [1]

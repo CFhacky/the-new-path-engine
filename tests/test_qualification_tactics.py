@@ -512,6 +512,9 @@ class Integration(unittest.TestCase):
             self.assertEqual(
                 any("stun.skip" in e.get("turn_suppression", []) for e in turn["events"]), expected
             )
+        # Owner ruling 2026-12-07: next_target_end is the default.
+        _, logs = pit.fight(cards, "measured", "default", 5, 5052, adaptive=True, trace=True, revision=2)
+        self.assertTrue(next(t for t in logs if t["round"] == 9 and t["actor"] == 1)["skipped"])
 
     def test_save_reserve_obeys_availability_and_manual_choice(self):
         t = self.turn()

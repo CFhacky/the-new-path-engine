@@ -550,8 +550,11 @@ def pit_state(setup):
 
     options = dict(weapon_disarm=True) if setup.get("weapon_disarm") else {}
     reports = pit.prepare(setup["mode"], setup["school"], **options)
-    return pit.setup(reports, setup["gap"], setup["seed"], adaptive=setup["adaptive"],
-                     trace=setup["trace"])
+    state = pit.setup(reports, setup["gap"], setup["seed"], adaptive=setup["adaptive"],
+                      trace=setup["trace"], revision=setup.get("revision", 1))
+    if "stun_duration" in setup:
+        state["stun_duration"] = setup["stun_duration"]
+    return state
 
 
 def pit_planner(mode, turns, extra=None):

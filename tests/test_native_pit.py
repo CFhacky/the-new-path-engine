@@ -130,6 +130,29 @@ class KernelPit(unittest.TestCase):
             self.assertRegex(shot["precise_shot"], "^[0-9a-f]{64}$")
 
 
+    def test_mid_turn_stun_duration_replays(self):
+        """Owner ruling 2026-12-07: Arik's Stunning Fist landing during
+        Rilvyr's own turn lasts through Rilvyr's next turn; "current" ends it
+        with the turn. Both replay on the kernel through the application."""
+        expiry = {}
+        for duration in ("next_target_end", "current"):
+            setup = dict(fixture="pit", mode="measured", school="default", gap=5, seed=5052, adaptive=True,
+                         trace=True, revision=2, stun_duration=duration)
+            trace, _, _ = cl.record(cl.pit_state(setup), cl.pit_planner("measured", 60), setup=setup)
+            applied = next(n for n, a in enumerate(trace["attempts"]) for e in a.get("events") or []
+                           if "Rilvyr.mods.stun.skip" in e.get("changes", {}))
+            self.assertEqual(trace["attempts"][applied]["actor"], "Rilvyr")
+            expiry[duration] = next(e["changes"]["Rilvyr.mods.stun.skip"][1] for e in trace["attempts"][applied]["events"]
+                                    if "Rilvyr.mods.stun.skip" in e.get("changes", {}))
+            with self.subTest(duration=duration), bridge.native(self.exe, "replay"):
+                matched, reason, result = prefix(trace, cl.pit_state(setup))
+                self.assertGreater(matched, applied)
+                if reason is None:
+                    self.assertFalse(result["diverged"], result)
+                else:
+                    self.assertEqual(reason, "modifier group stun.skip")
+        self.assertNotEqual(expiry["next_target_end"], expiry["current"])
+
     def test_grapple_hold_replays(self):
         """Arik's Grasp holds Rilvyr: the hold contest and its recharge, the
         turn-start pulse, Rend on the held foe, and Rilvyr's escape checks
