@@ -1,5 +1,7 @@
 # New Path Engine continuing work
 
+Follow [phase status](STATUS.md) and [original acceptance criteria](ROADMAP.md) first. Earlier next-step notes below are historical. Update phase status on every pass.
+
 ## Rilvyr’s reaction choice
 
 In seeds 5208 and 5220 Wall of Blades spent the last reaction before a failed save. Run python migration/compare_save.py for the [independent comparison](SAVE_RESERVE.md). Set reserve_save to adaptive actor IDs in roster JSON or pass reserve_save=True to pit.fight for adaptive Rilvyr. The option defers paid before-attack reactions while a paid reroll is available and only one reaction remains. Manual choices remain legal. Default unchanged.
