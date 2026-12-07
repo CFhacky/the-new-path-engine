@@ -43,6 +43,12 @@ In a roster manifest, set adaptive to a list of actor IDs, tactics_revision to 1
 
 The controller considers its own condition, recent pressure, resources, observed immunity and information gained by inspection. It ranks available actions and uses sheet order for ties. It does not search future turns. The pit movement driver supports the simple arena and qualifying shadow movement. It is unsuitable for general hidden-opponent pursuit. Explicit GM declarations remain available.
 
+## Independent choices audit
+
+    python migration/independent_choices.py --count 24 --start 5000
+
+This runs both actors adaptive (revision 2) with the choice trace on. For each actor it reports the plans the pit driver supplied, legal and refused options with their reasons, declined options, overrides of sheet order, distinct choice sequences and choices that rely on observed information. Use `--gap 40` to include the approach, where the driver supplies routes only. Use `--school` to compare preparations. [The tests](../tests/test_independent_choices.py) pin the findings recorded in the checklist. The audit changes no sheet, policy or rule.
+
 ## Import and qualification
 
 The source adapters are reusable in the Engine. Use the [first release guide](EXECUTABLE_TRANSCRIPTIONS.md) for the original recipe format.
