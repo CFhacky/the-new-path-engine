@@ -333,7 +333,7 @@ def check_triggers(call, lane, at, phase="On event", evidence=None, hypothetical
     }
 
 
-def preview_atiesh(call, sockets):
+def preview_atiesh(call, sockets, same_tenday=None):
     from .gm_tools import ProviderError
 
     allowed = {"major_arcane", "major_mind", "relic"}
@@ -347,16 +347,21 @@ def preview_atiesh(call, sockets):
     arcane = matching(passages, "Raven Form installation")
     mind = matching(candlekeep, "Major Mind Socket unlock")
     general = matching(passages, "one or more sockets")
+    both = {"major_arcane", "major_mind"} <= set(sockets)
     return {
         "status": "hypothetical", "assumed_installed": sorted(set(sockets)),
+        "assumed_same_tenday": same_tenday,
         "major_arcane": "assumed" if "major_arcane" in sockets else "requires Hall of Cinders channel-stone",
         "major_mind": "assumed" if "major_mind" in sockets else "requires Candlekeep Restricted Vault procedure",
         "raven_form": (
             "eligible" if "major_arcane" in sockets and arcane else
             "needs_ruling_on_single_socket" if sockets else "sealed"
         ),
-        "paired_operation": "eligible" if {"major_arcane", "major_mind"} <= set(sockets) and mind
-        else "waiting_on_both_major_sockets",
+        "paired_operation": (
+            "waiting_on_both_major_sockets" if not both else
+            "same_tenday_required" if same_tenday is not True else
+            "eligible" if mind else "source_evidence_missing"
+        ),
         "evidence": (arcane + general + mind)[:16],
         "sources": [staff["url"], book["url"]], "complete": complete and prep_complete,
     }
