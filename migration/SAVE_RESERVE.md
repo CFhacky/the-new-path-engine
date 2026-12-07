@@ -4,12 +4,12 @@ Measured pit, five feet, default preparation, adaptive revision 2. Seeds 82000�
 
 | Policy | Rilvyr wins | Arik wins | Wall of Blades | Iron Heart Focus | Recover | Stuns applied |
 |---|---:|---:|---:|---:|---:|---:|
-| Default | 112 | 138 | 1097 | 0 | 936 | 1 |
-| Reserve | 116 | 134 | 2 | 2 | 933 | 1 |
+| Default | 29 | 221 | 1357 | 3 | 1184 | 2 |
+| Reserve | 19 | 231 | 5 | 5 | 1173 | 2 |
 
 ## Matched winners
 
-- Default Arik, reserve Arik — 113
-- Default Arik, reserve Rilvyr — 25
-- Default Rilvyr, reserve Arik — 21
-- Default Rilvyr, reserve Rilvyr — 91
+- Default Arik, reserve Arik — 217
+- Default Arik, reserve Rilvyr — 4
+- Default Rilvyr, reserve Arik — 14
+- Default Rilvyr, reserve Rilvyr — 15
