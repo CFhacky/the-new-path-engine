@@ -10,6 +10,12 @@ class Transcriptions(unittest.TestCase):
         c = dict(classes=dict(monk=11, rogue=7, warlock=2), attributes=dict(wis=18))
         pools, d = t.stunning_fist(c, monk_bonus=True)
         self.assertEqual((pools["stun_daily"]["max"], d["dc"]), (13, 24))
+        self.assertEqual(pools["stun_daily"]["reset"], "day")
+        self.assertEqual(pools["stun_round"]["reset"], "round")
+        self.assertEqual(
+            pools["stun_daily"]["reset_source"],
+            pools["stun_round"]["reset_source"],
+        )
         c.update(classes=dict(monk=5), attributes=dict(wis=15))
         pools, d = t.stunning_fist(c, monk_bonus=True)
         self.assertEqual((pools["stun_daily"]["max"], d["dc"]), (5, 14))
