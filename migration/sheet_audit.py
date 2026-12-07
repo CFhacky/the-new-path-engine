@@ -166,6 +166,30 @@ def run():
             ["Pool", "Maximum", "Reset cadence", "Cadence evidence", "Audit state"],
             pool_rows,
         )
+        if c.get("inventory"):
+            print("### Carried inventory\n")
+            carried_rows = []
+            for item, record in sorted(c["inventory"].items()):
+                counters = []
+                for name, spec in sorted(record.get("counters", {}).items()):
+                    counters.append(
+                        f"{name} {spec['current']}/{spec['max']}"
+                        + (" protected" if spec["protected"] else "")
+                    )
+                carried_rows.append(
+                    (
+                        item,
+                        record["state"],
+                        record["location"],
+                        ", ".join(source["name"] + " " + source["sha256"][:12] for source in record["sources"]),
+                        ", ".join(counters),
+                        "non-executable; not copied into encounter pools",
+                    )
+                )
+            table(
+                ["Item", "State", "Location", "Evidence", "Protected counters", "Runtime boundary"],
+                carried_rows,
+            )
         if c.get("forms"):
             print("### Equipment and forms\n")
 
