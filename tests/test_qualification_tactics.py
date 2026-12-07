@@ -874,6 +874,41 @@ class Integration(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "changed draw action source"):
             pit.a.validate(pit.sheets.compile_sheet([source]))
 
+    def test_deliberate_drop_is_free_sourced_and_recoverable(self):
+        reports = pit.prepare("measured", "default")
+        state = r.start(reports, pit.actors(reports, 5), 33, True)
+        state["order"] = [0, 1]
+        result, log = r.step(
+            state,
+            dict(
+                form="talons",
+                drop_item=True,
+                main="talons routine",
+                swift="pass",
+                power_attack=[0] * 10,
+            ),
+        )
+        transition = next(e for e in log["events"] if "equipment_transition" in e)
+        drop = transition["actions"][0]
+        self.assertEqual((drop["operation"], drop["item"], drop["action"]), ("drop", "Narrow Measure", "free"))
+        self.assertEqual(drop["action_source"]["name"], "drop an item")
+        self.assertEqual(drop["item_source"]["sha256"], pit.ITEM_SOURCES["Narrow Measure"]["sha256"])
+        self.assertFalse(any("opportunity_attack" in e for e in log["events"]))
+        self.assertTrue(any(e.get("ability") == "talons routine" for e in log["events"]))
+        self.assertEqual(result["dropped"]["Arik"]["narrow"], [0, 0, 0])
+        turn = r.Turn(result)
+        with self.assertRaisesRegex(ValueError, "retrieve item before switching"):
+            turn.change(0, "narrow", "fixture")
+
+        result["order"] = [0, 1]
+        result["index"] = 0
+        recovered, recovery_log = r.step(
+            result, dict(retrieve="narrow", main="pass", swift="pass")
+        )
+        self.assertEqual(recovered["units"][0]["form"], "narrow")
+        self.assertNotIn("narrow", recovered["dropped"]["Arik"])
+        self.assertTrue(any(e.get("reason") == "retrieved" for e in recovery_log["events"]))
+
     def test_combat_reflexes_opportunity_budget_and_movement(self):
         reports = pit.prepare("measured", "default")
         actors = pit.actors(reports, 5)

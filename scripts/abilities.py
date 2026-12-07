@@ -2208,7 +2208,7 @@ class Turn:
                 return row["sha256"]
         raise ValueError("requires qualified " + name)
 
-    def transition_actions(self, i, name, grip):
+    def transition_actions(self, i, name, grip, drop_item=False):
         """Return explicit equipment actions for one form transition.
 
         Forms opt in to draw and stow timing.  Omitted fields remain free because
@@ -2222,7 +2222,18 @@ class Turn:
         target_item = target.get("item")
         steps = []
         if current_item != target_item:
-            if current.get("stow_action"):
+            if drop_item:
+                require(current_item, "drop requires a held item")
+                steps.append(
+                    dict(
+                        operation="drop",
+                        item=current_item,
+                        action="free",
+                        item_source=current.get("item_source"),
+                        action_source=action_evidence("drop an item"),
+                    )
+                )
+            elif current.get("stow_action"):
                 steps.append(
                     dict(
                         operation="stow",
@@ -2266,6 +2277,8 @@ class Turn:
     def pay_transition_actions(self, i, steps, spent_main):
         """Conservative non-spatial fallback: move actions consume the main."""
         for step in steps:
+            if step["action"] == "free":
+                continue
             require(not spent_main, "transition actions unavailable")
             spent_main = True
         return spent_main
@@ -2392,7 +2405,10 @@ class Turn:
                         not grip or not ("holding" in u or "held_by" in u),
                         "hands unavailable for grip change",
                     )
-                    steps = self.transition_actions(i, desired, grip)
+                    drop_item = plan.get("drop_item", False)
+                    require(type(drop_item) is bool, "drop_item must be boolean")
+                    require(not drop_item or not grip, "cannot drop during a grip change")
+                    steps = self.transition_actions(i, desired, grip, drop_item)
                     spent_main = self.pay_transition_actions(i, steps, spent_main)
                     interrupted = getattr(self, "transition_interrupted", False)
                     if steps and not interrupted:

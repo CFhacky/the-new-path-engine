@@ -149,6 +149,12 @@ The Arik fixture borrows the spell for testing only. Verify actual activation, c
 
 Start from current main. Check open branches and PRs before changing files. Continue unfinished work without asking for routine approval. Update this record with tested changes, failures, remaining work and the next executable test. A merged PR is a checkpoint. Keep working while independent tasks remain.
 
+## Phase 4 deliberate drop and recovery
+
+An own-turn form transition can now declare `drop_item: true`. The current held item is released using the pinned PH `drop an item` free-action row instead of paying or provoking for a stow. The roster records the item on the actor's exact square, blocks every form sharing that item and requires the existing move-action, provoking pickup before reuse. Retrieval no longer assumes that every dropped item came from a disarm condition.
+
+The controlled Arik case drops Narrow Measure, enters Talons, executes the full Talon routine, proves no opportunity attack arose from the drop, rejects reuse through the Narrow alias, and then recovers the blade through the ordinary pickup path. The controller never chooses the drop automatically. Phase 4 remains active. Next reconcile the Luck Blade and other carried-item state without inventing combat forms, activations or resource recovery.
+
 ## Phase 4 equipment-transition provenance
 
 Narrow Measure and Tempest now carry independent ownership, draw-action and stow-action receipts. The ownership digests bind only the selected dated claims from Arik's private level-20 page; no private page body is copied into the repository. Draw timing recalculates against the bundled SRD Quick Draw record. Stow timing recalculates against the pinned PH action-table row. Changed internal receipts fail compilation.
