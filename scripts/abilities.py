@@ -523,8 +523,17 @@ def validate(report):
                 report.setdefault("fields", {})[label] = field
             del requested[label]
         mapped = qualification.passive(c) + transcribed.expand(c)
+        pins = c.get("reference_pins", {})
+        require(isinstance(pins, dict), "expected named source hashes")
+        for name, expected in sorted(pins.items()):
+            receipt = transcribed.evidence(name)
+            require(receipt["sha256"] == expected, "changed source " + name)
+            if not any(item["name"] == name for item in mapped):
+                mapped.append(receipt)
         if mapped:
-            report["transcriptions"] = mapped
+            report["transcriptions"] = sorted(mapped, key=lambda item: item["name"])
+        if report.get("spell_sources"):
+            report["spell_sources"].sort(key=lambda x: (x["name"], x["level"], x["rounds"]))
     except (ValueError, KeyError, TypeError) as exc:
         errors.append("transcription: " + str(exc))
     ladder = c.get("fatigue_attack_ladder", [0])

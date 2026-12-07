@@ -206,6 +206,7 @@ class Integration(unittest.TestCase):
 
     def test_pit_fields_survive_recompile(self):
         import tempfile
+
         with tempfile.TemporaryDirectory() as folder:
             loaded = []
             for i, report in enumerate(self.cards):
@@ -222,3 +223,25 @@ class Integration(unittest.TestCase):
             state["order"] = [0, 1]
             state, _ = r.step(state, {"main": "Shadow Arts silence"})
             self.assertIn("silent", terrain.tags(state["zones"], [0, 0, 0]))
+
+    def test_reloaded_evidence_and_drift(self):
+        import tempfile
+
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "sheet.json"
+            for mode in ("measured", "bound"):
+                for report in pit.prepare(mode, "P-FSMQ"):
+                    path.write_text(json.dumps(report), encoding="utf8")
+                    restored = r.cli.load(path)
+                    self.assertEqual(report["transcriptions"], restored["transcriptions"])
+                    altered = copy.deepcopy(report)
+                    altered["transcriptions"][0]["sha256"] = "0" * 64
+                    path.write_text(json.dumps(altered), encoding="utf8")
+                    with self.assertRaisesRegex(ValueError, "stale"):
+                        r.cli.load(path)
+                    inputs = copy.deepcopy(report["sources"])
+                    name = next(iter(inputs[0]["reference_pins"]))
+                    inputs[0]["reference_pins"][name] = "0" * 64
+                    invalid = pit.a.validate(pit.sheets.compile_sheet(inputs))
+                    self.assertFalse(invalid["ready"])
+                    self.assertTrue(any("changed source" in e for e in invalid["errors"]))

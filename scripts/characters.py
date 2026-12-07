@@ -60,8 +60,18 @@ def load(path):
         if obj.get("version") != 1:
             raise ValueError("unsupported compiled version")
         fresh = engine.validate(sheets.compile_sheet(obj["sources"], obj.get("overlay")))
-        for key in ("card", "rules", "ready", "errors"):
-            if fresh[key] != obj[key]:
+        for key in (
+            "card",
+            "rules",
+            "ready",
+            "errors",
+            "transcriptions",
+            "spell_sources",
+            "fields",
+            "qualification",
+            "feat_checks",
+        ):
+            if fresh.get(key) != obj.get(key):
                 raise ValueError("stale or edited compiled file, recompile " + str(path))
         return fresh
     return engine.validate(sheets.compile_sheet(obj))
