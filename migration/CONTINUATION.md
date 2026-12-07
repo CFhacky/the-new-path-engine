@@ -2,6 +2,10 @@
 
 Follow [phase status](STATUS.md) and [original acceptance criteria](ROADMAP.md) first. Earlier next-step notes below are historical. Update phase status on every pass.
 
+## Phase 4 occupied passage
+
+Explicit enemy boxes now support one passage per opponent. No default box is inferred. Four pinned histories and 30 paired pits still match. Next return to character compilation and trace the remaining unclassified nested profiles to their dated sources. Preserve unresolved categories where evidence is missing. The movement action cost and load restrictions remain open.
+
 ## Phase 4 interior crossings
 
 Stationary reach crossings now resolve inside long moves. The interruption regression preserves the exit position. All four private histories and 30 paired pits passed (3160 checkpoints). Next implement explicit occupied footprints, DC 25 passage and failure before entry. Keep ordinary reach separate from occupancy. No character completeness claim.
