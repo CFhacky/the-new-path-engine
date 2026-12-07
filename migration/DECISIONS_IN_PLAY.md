@@ -54,6 +54,17 @@ Flurry counts extra attack rolls. Dodge and Parry count actual defense rolls. St
 - Seed 5220, round 6 — no reactions
 - Seed 5232, round 6 — critical turn suppression
 
+## Rilvyr’s next scheduled turn after each stun
+
+Multiple causes can suppress the same turn. A fight that ends first provides no evidence of a lost subsequent turn.
+
+- Seed 5026, application in round 12 — no subsequent Rilvyr turn
+- Seed 5194, application in round 4 — next turn available
+- Seed 5208, application in round 13 — stun.skip
+- Seed 5215, application in round 9 — next turn available
+- Seed 5220, application in round 6 — stun.skip
+- Seed 5232, application in round 6 — next turn available
+
 ## Decision counts
 
 Available counts policy evaluations, including repeated checks during reactions. Used counts executions. Initial passives are installed outside action selection. A zero can mean the window never arose. The last column gives the most frequent exclusion. Manual choices require an explicit declaration in this profile.

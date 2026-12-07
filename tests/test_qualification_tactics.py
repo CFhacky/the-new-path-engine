@@ -425,3 +425,33 @@ class Integration(unittest.TestCase):
             initial = self.cards[0]["card"]["pools"]["stun_daily"]["max"]
             self.assertEqual(s["units"][0]["left"]["stun_daily"], initial - len(declarations))
             self.assertTrue(all(e["time"] == "declare" for e in declarations))
+
+    def test_suppression_trace_preserves_overlapping_causes(self):
+        t = self.turn()
+        t.d[0].apply_critical_turn_loss()
+        t.u[0]["mods"].append(dict(stat="skip", group="stun.skip", value=1, until="end", expiry=1))
+        log = t.run({})
+        self.assertTrue(log["skipped"])
+        self.assertEqual(
+            [e["turn_suppression"] for e in log["events"] if "turn_suppression" in e],
+            [["incapacitated", "stun.skip"]],
+        )
+
+    def test_mid_turn_stun_duration_is_explicit(self):
+        for mode, expected in [("current", False), ("next_target_end", True)]:
+            _, logs = pit.fight(
+                self.cards,
+                "measured",
+                "default",
+                5,
+                5194,
+                adaptive=True,
+                trace=True,
+                revision=2,
+                stun_duration=mode,
+            )
+            turn = next(t for t in logs if t["round"] == 5 and t["actor"] == 1)
+            self.assertEqual(turn["skipped"], expected)
+            self.assertEqual(
+                any("stun.skip" in e.get("turn_suppression", []) for e in turn["events"]), expected
+            )
