@@ -568,6 +568,8 @@ struct Tumbling {
 struct Turn {
     s: Value,
     n: usize,
+    /// The reference's tape-less dice; None when a retained tape is replayed.
+    rng: Option<crate::pyrandom::Random>,
     i: usize,
     round: i64,
     ids: Vec<String>,
@@ -635,9 +637,24 @@ impl Turn {
                 return unsupported("stun duration");
             }
         }
-        if !state.get("tape").is_some_and(Value::is_array) {
-            return unsupported("dice without a retained tape");
-        }
+        // Without a retained tape the reference rolls
+        // random.Random(f"{seed}/ability/{index}"), as abilities.Turn does.
+        let rng = match state.get("tape") {
+            Some(t) if t.is_array() => None,
+            Some(_) => return unsupported("dice without a retained tape"),
+            None => {
+                let seed = match state.get("seed") {
+                    Some(Value::String(x)) => x.clone(),
+                    Some(x) if is_int(x) => x.to_string(),
+                    _ => return unsupported("dice seed"),
+                };
+                let index = match state.get("index") {
+                    Some(x) if is_int(x) => x.to_string(),
+                    _ => return unsupported("dice index"),
+                };
+                Some(crate::pyrandom::Random::from_str(&format!("{seed}/ability/{index}")))
+            }
+        };
         // roster's dropped items: actor id -> form -> where it lies.
         let point = |p: &Value| p.as_array().is_some_and(|p| p.len() == 3 && p.iter().all(Value::is_number));
         if !state.get("dropped").map_or(true, |d| {
@@ -1056,6 +1073,7 @@ impl Turn {
         Ok(Turn {
             s,
             n,
+            rng,
             pair: None,
             tumbling: Tumbling::default(),
             adaptive,
@@ -1853,8 +1871,20 @@ impl Turn {
         transitions::apply(args).map_err(Stop::Rejected)
     }
 
-    /// One die from the retained tape, with the reference error text.
+    /// One die from the retained tape, with the reference error text, or
+    /// from the reference's seeded generator when there is no tape.
     fn die(&mut self, n: i64) -> R<i64> {
+        if let Some(rng) = self.rng.as_mut() {
+            let Ok(sides) = u32::try_from(n) else {
+                return unsupported(format!("d{n} without a retained tape"));
+            };
+            if sides == 0 {
+                return unsupported("d0 without a retained tape");
+            }
+            let value = rng.die(sides) as i64;
+            self.dice.push(json!([n, value]));
+            return Ok(value);
+        }
         let len = self.s["tape"].as_array().map_or(0, Vec::len);
         let cursor = self.s.get("cursor").cloned().unwrap_or(json!(0));
         let i = match cursor.as_u64() {
