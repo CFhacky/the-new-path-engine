@@ -14,6 +14,11 @@ import zipfile
 from pathlib import Path
 from xml.etree import ElementTree as ET
 
+try:
+    from . import sensing
+except ImportError:
+    import sensing
+
 SYSTEMS = "35 gurps4 hybrid 3e 5e 5e24 adnd1 adnd2 basic 4e pf1 pf2".split()
 SKILL = [
     (0, 8),
@@ -69,7 +74,7 @@ FIVE = {
     "survival": "Survival",
 }
 FIELDS = set(
-    "fighter_first_selections feat_selections proficiencies warblade_features stunned_dex_loss cp_ledger per_swing_power_cap slow_fall_ft reference_pins audit_feats free_hand training warblade_preparation passive_feats grapple survival_pool lethal_triggers fatigue_attack_ladder effect_immunities displacement_protections attribute_adjustments dex_denial_loss natural_limits forms initial_form contests save_context name system source status scope class attributes skills skill_ranks classes mastery bab level cp hp max_hp ac dr defense dodge repeat initiative saves features omitted pools abilities policy reviewed notes touch sr reactions prepared_limit traits native_hp native_skills native_attributes equipment inventory library parameters resistance progression source_dc class_level hd spell_level stat_mod proficiency legacy_saves edition_data loadout thac0 descending_ac ac_base speed combat_reflexes enhanced_parry parry_skill".split()
+    "fighter_first_selections feat_selections proficiencies warblade_features stunned_dex_loss cp_ledger per_swing_power_cap slow_fall_ft reference_pins audit_feats free_hand training warblade_preparation passive_feats grapple survival_pool lethal_triggers fatigue_attack_ladder effect_immunities displacement_protections attribute_adjustments dex_denial_loss natural_limits forms initial_form contests save_context name system source status scope class attributes skills skill_ranks classes mastery bab level cp hp max_hp ac dr defense dodge repeat initiative saves features omitted pools abilities policy reviewed notes touch sr reactions prepared_limit traits native_hp native_skills native_attributes equipment inventory library parameters resistance progression source_dc class_level hd spell_level stat_mod proficiency legacy_saves edition_data loadout thac0 descending_ac ac_base speed combat_reflexes enhanced_parry parry_skill senses".split()
 )
 
 
@@ -574,6 +579,11 @@ def compile_sheet(source, overlay=None, *, catalog=None):
             "Hybrid Dodge unresolved: supply a sourced value, native inputs (speed or DX and HT) "
             "or a labelled fixture override where Dodge is needed"
         )
+    if "senses" in card:
+        try:
+            sensing.validate_senses(card["senses"])
+        except ValueError as exc:
+            errors.append(str(exc))
     if "defense" not in card and "dodge" in card:
         card["defense"] = card["dodge"]
     if "hp" in card:

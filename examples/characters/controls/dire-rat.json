@@ -2,8 +2,8 @@
   "name": "Dire Rat",
   "system": "35",
   "status": "summon control",
-  "scope": "Independent summoned-creature control. Bite only.",
-  "source": "MM1 p.65 Dire Rat; Hit Dice to Saves span sha256 1768a7a96e9853a8a7855ebf20d694704feee8f59b699a7a1d984d379947bd39",
+  "scope": "Independent summoned-creature control. Bite, Listen, Move Silently and scent only.",
+  "source": "MM1 p.65 Dire Rat; Hit Dice to Saves span sha256 1768a7a96e9853a8a7855ebf20d694704feee8f59b699a7a1d984d379947bd39; Skills span sha256 06909c547718a665a825ac809dcae7d318b4907f5d46488bd3e40b9f7c0f011a",
   "reviewed": true,
   "hp": 5,
   "ac": 15,
@@ -14,6 +14,8 @@
   "initiative": 3,
   "bab": 0,
   "saves": {"fort": 3, "ref": 5, "will": 3},
+  "skills": {"Listen": 4, "Move Silently": 4},
+  "senses": {"scent": {"range": 30, "source": "MM1 p.65 Special Qualities: scent; SRD 3.5 Scent (30 ft, wind not modelled)"}},
   "abilities": {
     "Bite": {"time": "main", "effects": [
       {"op": "profile", "accuracy": 4, "dice": "1d4", "bonus": 0, "critical": 20, "power_category": "natural"}
@@ -22,6 +24,6 @@
   "omitted": [
     "Filth fever: its 1d3-day incubation falls outside the encounter",
     "The celestial or fiendish template for a Summon Monster I creature; the pinned SRD spell text does not carry the creature table",
-    "Climb, swim, scent and low-light vision"
+    "Climb, Hide, Spot, swim and low-light vision"
   ]
 }

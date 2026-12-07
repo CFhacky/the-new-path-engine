@@ -239,6 +239,7 @@ KEYS = {
     "adaptive_use",
     "verbal",
     "living_self",
+    "needs_sight",
     "spoken_command",
     "melee_trigger",
     "weapon_counter",

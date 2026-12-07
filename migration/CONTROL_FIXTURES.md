@@ -79,8 +79,64 @@ Before this change, an unseen creature could be targeted only if the referee edi
 
 `roster.awareness(state, id)` reports `located`, `pinpointed` and `unlocated` creatures. `Sensing` in [the control tests](../tests/test_control_fixtures.py) covers hits and misses, the concealment roll, the fix ending on movement, and reach. `SensingReceipts` re-derives the pins where the local extraction exists, and is skipped otherwise.
 
-Not implemented:
-- **Listen DCs for locating by sound.** The extraction's Listen table is OCR-damaged: the movement rows and the door modifier are illegible. Those rules are not pinned or run.
-- **Special senses** (blindsense, tremorsense, scent and campaign senses). Their precision still needs a [ruling](GM_RULINGS_REQUIRED.md).
-- **Retsu.** Whether her senses pinpoint the Aspect in the historical scenario stays unresolved. The rehearsal keeps its declared knowledge ("knows another body exists but lacks a location").
+### Hearing and special senses (SRD 3.5)
 
+The shared sensing rules are in `scripts/sensing.py`. Their source is the published SRD 3.5 "Special Abilities and Conditions" page: Invisibility with its Listen table, Blindsight and Blindsense, Tremorsense and Scent. The mirror used was `https://srd.dndtools.org/srd/basic/abilitiesAndConditions.html`, because d20srd.org refuses automated fetches. SHA-256 receipts of the four spans are in `scripts/srd_sensing_pins.json`. The SRD table resolves the rows that the private DMG extraction garbled: a door is +5, not the OCR's +4, and the full-speed row is the Move Silently result −4.
+
+Four levels of knowledge stay distinct in `roster.awareness`:
+- **Aware** (`unlocated`): the observer knows the creature exists.
+- **Direction** (`direction`, a bearing): heard or smelled "over there somewhere" since the observer's last turn.
+- **Pinpointed** (`pinpointed`): the square is known. Actions that can legally use it may target it, and an unseen creature keeps total concealment (a 50% miss chance). Pinpointed creatures are never chosen automatically. A fix from a hit or a Listen check ends when the creature moves.
+- **Located** (`located`): seen. Sight, or blindsight in range, overcomes concealment.
+
+An action that needs sight is refused against a creature that is only pinpointed ("requires sight of the target"). Magic Missile is one: the SRD lets it strike unerringly except against total concealment. The cone spells are the other, since they aim at a visible anchor. Attack rolls such as the quarterstaff may use the pinpoint.
+
+**Hearing.** When the scene sets `hearing`, each creature makes a free Listen check at the start of its turn against every enemy it neither sees nor locates by a sense. It hears only enemies that made sound since its last turn. The event records:
+- the table row;
+- the Move Silently roll, bonus and total, where the row uses it;
+- the base DC, the distance modifier (+1 per 10 ft) and the obstacle modifier (each `door` zone crossed +5, each `stone wall` zone +15), and the resulting DC;
+- the Listen roll, bonus and total;
+- the result: `not heard`, `detected` (awareness and direction) or `pinpointed` (beats the DC by 20).
+
+Rules and interpretations:
+- **Totals.** Listen and Move Silently come from the sheet's `skills` totals. A missing total records `unresolved` and rolls no dice. The SRD's untrained Dexterity-check fallback needs the sheet's armor check penalty, which no control sheet carries.
+- **Activity rows.**
+  - A creature that used an ability is "in combat" (DC 0).
+  - Movement up to half its speed uses the Move Silently result; more than half uses the result −4. The table's movement modifiers are used as the speed penalty, so the Move Silently skill's own speed penalties are not added again.
+  - The roster has no run or charge action, so the −20 row is never produced.
+  - A creature that held still has no table row and makes no sound.
+  - An actor with `audible: false` is never heard.
+- **Off by default.** Hearing is off unless the scene enables it, so recorded replays draw no extra dice.
+
+**Special senses** apply only when the sheet's or scene actor's `senses` names them, with a range from the creature's description:
+- Blindsight in range with line of effect sees.
+- Blindsense in range with line of effect pinpoints, and an unseen target still has total concealment.
+- Tremorsense pinpoints creatures within range that are on the ground and acted or moved since its last turn, while the sensing creature is itself on the ground.
+- Scent within range gives awareness. Declaring `note_scent` (a move action, so no movement that turn) gives the direction. Scent within 5 ft pinpoints.
+- Wind and strong odours are not modelled, so scent uses its 30 ft base.
+
+The dire rat control now carries scent from its MM1 stat block. The control sheets' Listen and Move Silently totals come from their MM1 Skills lines (receipts in each `source`). The evoker's totals are labelled constructed values.
+
+**Unpublished senses.** Any other sense must state its `source` and what it `determines`: presence, direction, location or sight. Without them the sheet or scene is rejected ("unsourced sense").
+
+Tests: [`tests/test_sensing.py`](../tests/test_sensing.py). They cover:
+- every part of a Listen check, including its dice;
+- detection without a position, and pinpointing on combat noise;
+- a stale fix after movement;
+- obstacles and the movement rows;
+- an unresolved skill, and hearing off by default;
+- a Magic Missile refused against a pinpoint while an attack roll proceeds;
+- each published sense, and the sourcing rule for unpublished ones.
+
+`Receipts` re-derives the pins from a saved copy of the page when `NEW_PATH_SRD_PAGE` names it. The DMG struck/pinpointed receipts in `scripts/sensing_pins.json` are unchanged.
+
+### Retsu
+
+- **Historical replay.** The rehearsal keeps its recorded state. Retsu knows another body exists and lacks its location. The scene enables no hearing and declares no senses (`RetsuRecordedState`, run with the private journal).
+- **Fresh run.** Retsu's spiritual sense needs a scene declaration with its source and what it determines about the Aspect. Hearing applies to the Aspect only on turns when it makes sound; mark it `audible: false` if the source says it is silent. Until that evidence is supplied, the sense stays [unresolved](GM_RULINGS_REQUIRED.md).
+
+Not implemented:
+- Spot-based noticing (DC 20 within 30 ft, +20 to pinpoint).
+- Groping into two squares.
+- Attacking an unpinpointed square.
+- Wind and strong odours for scent.

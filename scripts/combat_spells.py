@@ -95,6 +95,7 @@ def compile_spell(name, level, *, spell_level, concentration, cost, attack=None,
             dc=dc,
             half=True,
         )
+        rule["needs_sight"] = True
         scope = "visible aim anchor with three-dimensional creature geometry"
     elif name in SUMMONS:
         if attack is not None:
@@ -121,6 +122,9 @@ def compile_spell(name, level, *, spell_level, concentration, cost, attack=None,
             sr=True,
             condition="magic missile",
         )
+        # SRD: the missile strikes unerringly unless the target has total
+        # concealment, which an unseen, merely pinpointed creature has.
+        rule["needs_sight"] = True
         scope = "all missiles to one visible enemy"
     else:
         if type(attack) is not int:
