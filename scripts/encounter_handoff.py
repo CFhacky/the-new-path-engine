@@ -23,11 +23,16 @@ or writes it. An actual-play record is mutable session state, so ``save``
 refuses to write it inside the repository, and a record of one authority
 cannot be loaded into an encounter of another.
 
+``report`` and ``journal`` render the readable encounter report and a journal
+entry from the same trace events; both cite the same events fingerprint.
+
 Usage:
-  python scripts/encounter_handoff.py TRACE.json [--out PATH]
+  python scripts/encounter_handoff.py export TRACE.json [--out PATH]
+  python scripts/encounter_handoff.py sample [--out-dir DIR]
 """
 
 from copy import deepcopy
+import hashlib
 import json
 from pathlib import Path
 import sys
@@ -290,6 +295,132 @@ def load(record, state, *, authority, same_field=False):
     return out
 
 
+# ---------------------------------------------------------------- report and journal
+
+BANNER = {
+    "simulation": "SIMULATION. Not campaign canon; do not enter it in Notion.",
+    "replay": "REPLAY of archived play. Evidence only; Notion holds the canon record.",
+    "actual-play": "ACTUAL PLAY, proposed for the GM to record in Notion. "
+                   "Not canon until it is recorded there.",
+}
+
+
+def narrated(trace):
+    """Every committed action as ``(round, actor, text)``, from the trace events."""
+    return [
+        (a["round"], a["actor"], action["text"])
+        for a in trace["attempts"] if a["kind"] == "turn"
+        for action in cl.actions(trace, a)
+        if action["text"] != "End of turn"
+    ]
+
+
+def events_sha256(trace):
+    """Fingerprint of the committed events shared by the report and the journal."""
+    events = [x for a in trace["attempts"] if a["kind"] == "turn" for x in a["events"]]
+    text = json.dumps(events, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
+    return hashlib.sha256(text.encode("utf8")).hexdigest()
+
+
+def check_pair(record, trace):
+    require(record["source"]["final_sha256"] == trace["final_sha256"]
+            and record["source"]["initial_sha256"] == trace["initial_sha256"],
+            "the record does not belong to this trace")
+
+
+def injury_text(entry):
+    x = entry["injury"]
+    parts = [f"HP {x['hp']}/{x['max_hp']}"]
+    if x["nonlethal"]:
+        parts.append(f"nonlethal {x['nonlethal']}")
+    if x["crippled"]:
+        parts.append("crippled " + ", ".join(x["crippled"]))
+    if entry["fatigue"]:
+        parts.append(f"fatigue {entry['fatigue']}")
+    return "; ".join(parts)
+
+
+def spent_text(spent):
+    return ", ".join(f"{k} {v}" for k, v in spent.items()) or "none"
+
+
+def intervention_text(x):
+    detail = {k: v for k, v in x.items() if k not in ("authority", "by", "kind", "actor", "note")}
+    tail = " ".join(f"{k}={json.dumps(v, ensure_ascii=False)}" for k, v in detail.items())
+    return f"[{x['authority']}: {x['by']}] {x['kind']} {x['actor']} {tail}".rstrip() + f": {x['note']}"
+
+
+def report(record, trace):
+    """The readable encounter report: outcome, end state, interventions, actions."""
+    check_pair(record, trace)
+    src = record["source"]
+    out = [
+        f"# Encounter report: {record['encounter']}",
+        "",
+        f"**Authority: {record['authority']}.** {BANNER[record['authority']]}",
+        "",
+        f"Trace `{src['initial_sha256'][:12]}` → `{src['final_sha256'][:12]}`; "
+        f"events `{events_sha256(trace)[:12]}`; {src['turns']} turns, {src['rejected']} refused "
+        f"declarations, {src['dice']} dice. Winning team: {src['winner'] or 'none'}.",
+        "",
+        "## Committed result",
+        "",
+        "| Actor | Sheet | Condition | Daily/manual spent | Encounter-local spent "
+        "| Left behind | Open effects |",
+        "|---|---|---|---|---|---|---|",
+    ]
+    for e in record["actors"]:
+        left = ", ".join(f"{k} at {v}" for k, v in e["left_behind"].items()) or "none"
+        effects = ", ".join(x["name"] for x in e["open_effects"]) or "none"
+        out.append(f"| {e['id']} | {e['sheet']} | {injury_text(e)} "
+                   f"| {spent_text(e['spent']['external'])} "
+                   f"| {spent_text(e['spent']['encounter_local'])} | {left} | {effects} |")
+    out += ["", "## GM interventions", ""]
+    out += [f"- {intervention_text(x)}" for x in record["interventions"]] or ["- None."]
+    if record["interventions"]:
+        out += ["", "After interventions:", ""]
+        out += [f"- {e['id']}: {injury_text(e)}" for e in resolved(record)["actors"]]
+    out += ["", "## Progression", ""]
+    out += [f"- {p['actor']}: {p['amount']} {p['unit']} (source: {p['source']}; "
+            f"{p['authority']}: {p['by']})" for p in record["progression"]] or [
+        "- None awarded. The engine does not compute awards."]
+    out += ["", "## Actions", ""]
+    out += [f"- Round {rnd}, {actor}: {text}" for rnd, actor, text in narrated(trace)]
+    return "\n".join(out) + "\n"
+
+
+def journal(record, trace, *, date):
+    """A journal entry written from the same events as the report."""
+    check_pair(record, trace)
+    out = [
+        f"## {date}: {record['encounter']}",
+        "",
+        f"*{BANNER[record['authority']]}* Events `{events_sha256(trace)[:12]}`.",
+        "",
+    ]
+    by_round = {}
+    for rnd, _, text in narrated(trace):
+        by_round.setdefault(rnd, []).append(text)
+    for rnd, texts in by_round.items():
+        out += [f"Round {rnd}. " + " ".join(t.rstrip(".") + "." for t in texts), ""]
+    winner = record["source"]["winner"]
+    out.append("The encounter closed " + (f"with team {winner} standing." if winner
+                                          else "without a winner."))
+    for e in resolved(record)["actors"]:
+        line = f"{e['id']}: {injury_text(e)}"
+        if e["spent"]["external"]:
+            line += f"; spent {spent_text(e['spent']['external'])} until restored"
+        if e["left_behind"]:
+            line += "; left behind " + ", ".join(e["left_behind"])
+        if e.get("lost"):
+            line += "; lost " + ", ".join(e["lost"])
+        out.append(f"- {line}.")
+    out += [f"- GM ({x['by']}, {x['kind']}): {x['note']}" for x in record["interventions"]]
+    out += [f"- {p['actor']} gains {p['amount']} {p['unit']} ({p['source']})."
+            for p in record["progression"]]
+    return "\n".join(out) + "\n"
+
+
 # ---------------------------------------------------------------- save
 
 
@@ -305,16 +436,60 @@ def save(record, path):
     return path
 
 
+# Committed samples: simulation records of control traces, with labelled
+# demonstration interventions. Nothing here is a campaign award or ruling.
+SAMPLE_DATE = "2026-12-07"
+SAMPLES = {
+    "duel-0": [
+        dict(by="fixture GM", kind="ruling", actor="H2",
+             note="H2 is dying at -1 HP; no stabilization ruling is made here"),
+        dict(by="fixture GM", kind="award", actor="H1", amount=100,
+             source="control-fixture demonstration; not a campaign award",
+             note="demonstration of a sourced award"),
+    ],
+    "opportunity-7": [
+        dict(by="fixture GM", kind="ruling", actor="Evoker",
+             note="no rest before the next encounter; spent slots stay spent"),
+    ],
+}
+
+
+def sample(stem, out_dir=None):
+    path = ROOT / "migration" / "combat_log" / f"{stem}.trace.json"
+    trace = json.loads(path.read_text(encoding="utf8"))
+    record = export(trace, *committed(trace), authority="simulation", encounter=stem)
+    for item in SAMPLES[stem]:
+        intervene(record, **item)
+    texts = {
+        f"{stem}.handoff.json": json.dumps(record, indent=1, ensure_ascii=False) + "\n",
+        f"{stem}.report.md": report(record, trace),
+        f"{stem}.journal.md": journal(record, trace, date=SAMPLE_DATE),
+    }
+    if out_dir is not None:
+        out_dir.mkdir(parents=True, exist_ok=True)
+        for name, text in texts.items():
+            (out_dir / name).write_text(text, encoding="utf8", newline="\n")
+    return texts
+
+
 def main(argv):
     import argparse
 
     p = argparse.ArgumentParser()
-    p.add_argument("trace", type=Path)
-    p.add_argument("--out", type=Path)
+    sub = p.add_subparsers(dest="cmd", required=True)
+    e = sub.add_parser("export")
+    e.add_argument("trace", type=Path)
+    e.add_argument("--out", type=Path)
+    s = sub.add_parser("sample")
+    s.add_argument("--out-dir", type=Path, default=ROOT / "migration" / "handoff")
     args = p.parse_args(argv)
+    if args.cmd == "sample":
+        for stem in SAMPLES:
+            sample(stem, args.out_dir)
+            print(f"wrote {stem} to {args.out_dir}")
+        return 0
     trace = json.loads(args.trace.read_text(encoding="utf8"))
-    initial, final = committed(trace)
-    record = export(trace, initial, final, authority="simulation", encounter=args.trace.stem)
+    record = export(trace, *committed(trace), authority="simulation", encounter=args.trace.stem)
     if args.out:
         print(save(record, args.out))
     else:
