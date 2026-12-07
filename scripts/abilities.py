@@ -231,6 +231,7 @@ OPS = {
     "hold",
     "release",
     "trip",
+    "disarm",
     "dream_call",
     "guard",
     "adapt",
@@ -350,6 +351,8 @@ def validate_effect(e, pools, depth=0):
     unknown = set(e) - COMMON - EXTRA.get(op, set())
     require(not unknown, "unknown effect fields " + str(unknown))
     require(e.get("target", "self") in ("self", "other"), "invalid target")
+    if op == "disarm":
+        require(e == {"op": "disarm", "target": "other"}, "disarm requires a selected opponent")
     if "reflect_tag" in e:
         require(
             e["reflect_tag"] in ("charm", "fear", "command")
@@ -1168,6 +1171,9 @@ def validate(report):
                     )
                 if e["op"] in ("substitute", "save_bonus"):
                     require(spec["time"] == "pre_save", "save modifier must precede the roll")
+                if e["op"] == "disarm":
+                    require(spec["time"] == "main" and len(spec["effects"]) == 1,
+                            "disarm requires its own main action")
                 if e["op"] == "recover":
                     require(
                         spec["time"] == "swift" and spec.get("lock_prepared"),
@@ -1977,6 +1983,7 @@ class Turn:
     def effect(self, i, e):
         require("cone" not in e, "use roster for area geometry")
         op = e["op"]
+        require(op != "disarm", "weapon disarm requires the spatial roster")
         j = self.other(i) if e.get("target") == "other" else i
         u = self.u[j]
         d = self.d[j]

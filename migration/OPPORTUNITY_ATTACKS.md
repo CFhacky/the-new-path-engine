@@ -32,3 +32,13 @@ The controlled tests prove the following cases.
 - Improved Grapple suppresses Grasp’s grapple-start trigger; removing its receipt restores it.
 
 This implementation covers movement out of a threatened square, withdrawal, the basic half-speed Tumble case, standing, recovering a dropped item, sheathing a weapon, declared unarmed and grapple-start actions, explicitly declared ranged attacks and Rilvyr’s three sourced spell-like abilities. It does not infer an activation category for Arik’s Lightning Arsenal or other unclassified powers. Arik now uses the dated +14 total. Rilvyr uses the proposed equipped +19. Mixed unarmed/natural routines, moving occupied spaces, armor or encumbrance restrictions, ordinary spellcasting, other grapple operations, disarm, sunder, other item manipulation, cover, concealment and reach changes remain incomplete. Opportunity profiles are encounter inputs because the current sheets contain several weapon forms. This creates no campaign event or approval.
+
+### General weapon disarm
+
+The spatial resolver accepts a named main action with the effect `{"op":"disarm","target":"other"}`. Each participant supplies an explicit `disarm_size` and a `disarm_profiles` entry for the currently held form. A profile declares the ordinary attack bonus, `light`, `one_hand` or `two_hand` grip, and optional `locked` gauntlet. Each form must identify the held item and its disarmed fallback. Larger size and grip modify the opposed roll. The locked gauntlet modifies resistance to disarm only.
+
+A qualified Improved Disarm receipt adds +4, prevents the target's pre-attempt opportunity and prevents a retaliatory disarm. An ordinary attempt stops if the target's opportunity deals damage. An ordinary failure can give a defender with `counter_disarm: true` one immediate opposed attempt. Successful attempts record and drop the tracked weapon through the existing equipment transition. Combat Familiarity stays a separate scenario opening.
+
+This scope covers an explicitly bound armed attempt against a tracked melee weapon. Move-and-attack plans require the usual spatial action declaration. In-iterative substitution, unarmed capture, grabs of held objects and further roll modifier combinations remain open. Default pit actors receive no new weapon bindings or choices.
+
+Rules references are [Disarm](https://www.d20srd.org/srd/combat/specialAttacks.htm#disarm) and [Improved Disarm](https://www.d20srd.org/srd/feats.htm#improvedDisarm).

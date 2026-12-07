@@ -120,7 +120,7 @@ def start(reports, actors, seed=0, scoped=False, zones=None):
         require(
             not set(x)
             - set(
-                "flat_footed dodge_target living languages id team sheet position plane speed fly reach occupied_half arrival exit shared_hp shared_pools ranges standard opportunity perceived sight true_sight darkvision invisible mobility shadow_step tumble requires_ground spells regeneration regen_start fields sustain known lethal_bindings omitted_lethal_triggers".split()
+                "flat_footed dodge_target living languages id team sheet position plane speed fly reach occupied_half disarm_profiles disarm_size counter_disarm arrival exit shared_hp shared_pools ranges standard opportunity perceived sight true_sight darkvision invisible mobility shadow_step tumble requires_ground spells regeneration regen_start fields sustain known lethal_bindings omitted_lethal_triggers".split()
             ),
             "unknown actor option",
         )
@@ -184,6 +184,21 @@ def start(reports, actors, seed=0, scoped=False, zones=None):
             require(all(v > 0 for v in x["occupied_half"]), "invalid occupied half extents")
         if "tumble" in x:
             a.integer(x["tumble"])
+        profiles = x.get("disarm_profiles", {})
+        require(isinstance(profiles, dict), "invalid disarm profiles")
+        for name, profile in profiles.items():
+            form = reports[i]["card"].get("forms", {}).get(name, {})
+            require(
+                isinstance(profile, dict) and set(profile) <= {"attack", "grip", "locked"}
+                and profile.get("grip") in ("light", "one_hand", "two_hand")
+                and type(profile.get("locked", False)) is bool
+                and form.get("item") and "disarmed" in form.get("lost", {}),
+                "disarm profile needs a held weapon and a tracked loss form",
+            )
+            a.integer(profile.get("attack"))
+        if profiles or "disarm_size" in x:
+            a.integer(x.get("disarm_size"), -4, 4)
+        require(type(x.get("counter_disarm", False)) is bool, "invalid disarm counter policy")
         for k in ("requires_ground", "spells", "fields", "sustain"):
             require(set(x.get(k, {})) <= set(reports[i]["rules"]), "unknown scene ability")
         concentration_actions = {
@@ -559,6 +574,8 @@ class Turn(a.Turn):
             or "silent" in terrain.tags(self.zones, self.people[j]["position"])
         ):
             return self.reject("requires living listener and shared audible language")
+        if any(e["op"] == "disarm" for e in r["effects"]) and not self.disarm_available(i, j):
+            return self.reject("disarm requires two equipped melee weapons in reach")
         if r.get("living_self") and x.get("living") is not True:
             return self.reject("requires a living caster")
         if r.get("verbal") and "silent" in terrain.tags(self.zones, x["position"]):
@@ -1490,7 +1507,72 @@ class Turn(a.Turn):
         finally:
             self.pair = prior
 
+    def held_disarm_profile(self, actor):
+        unit = self.u[actor]
+        if "disarmed" in unit.get("statuses", []) or "Arm/Weapon Hand" in self.d[actor].crippled:
+            return None
+        return self.people[actor].get("disarm_profiles", {}).get(unit.get("form"))
+
+    def disarm_available(self, attacker, defender):
+        first, second = self.people[attacker], self.people[defender]
+        return (
+            attacker != defender and self.present(attacker) and self.present(defender)
+            and not self.disabled(attacker) and self.sees(attacker, defender)
+            and math.dist(first["position"], second["position"]) <= first.get("reach", 5)
+            and terrain.clear(self.zones, first["position"], second["position"], {"solid", "barrier"})
+            and self.held_disarm_profile(attacker) is not None
+            and self.held_disarm_profile(defender) is not None
+            and "disarmed" not in self.form(defender).get("protected", [])
+        )
+
+    def disarm_feat(self, actor):
+        try:
+            return self.feat_receipt(actor, "Improved Disarm")
+        except ValueError:
+            return None
+
+    def disarm_contest(self, attacker, defender, feat, counter=False):
+        scale = self.people[attacker]["disarm_size"] - self.people[defender]["disarm_size"]
+        grip = {"light": -4, "one_hand": 0, "two_hand": 4}
+        attack = self.held_disarm_profile(attacker)
+        defense = self.held_disarm_profile(defender)
+        attack_bonus = attack["attack"] + grip[attack["grip"]] + 4 * max(0, scale)
+        defend_bonus = defense["attack"] + grip[defense["grip"]] + 4 * max(0, -scale)
+        attack_bonus += self.mod(attacker, "accuracy") - self.u[attacker].get("expertise", 0)
+        defend_bonus += self.mod(defender, "accuracy") - self.u[defender].get("expertise", 0)
+        attack_bonus += 4 if feat else 0
+        defend_bonus += 10 if defense.get("locked") else 0
+        faces = [self.die(20), self.die(20)]
+        success = faces[0] + attack_bonus > faces[1] + defend_bonus
+        self.events.append(dict(
+            actor=attacker, target=defender, disarm="counter" if counter else "attempt",
+            faces=faces, bonuses=[attack_bonus, defend_bonus], improved_disarm=feat, success=success,
+        ))
+        if success:
+            self.u[defender].setdefault("statuses", []).append("disarmed")
+            self.lost(defender, "disarmed")
+        return success
+
+    def disarm(self, attacker, defender):
+        feat = self.disarm_feat(attacker)
+        if not feat:
+            damage = self.provoke_threats(
+                attacker, self.people[attacker]["position"], set(), "disarm foe", candidates={defender}
+            )
+            if damage or not self.disarm_available(attacker, defender):
+                self.events.append(dict(actor=attacker, target=defender, disarm="interrupted"))
+                return
+        if self.disarm_contest(attacker, defender, feat):
+            return
+        if not feat and self.people[defender].get("counter_disarm") and self.disarm_available(defender, attacker):
+            self.disarm_contest(defender, attacker, self.disarm_feat(defender), counter=True)
+
     def effect(self, i, e):
+        if e["op"] == "disarm":
+            target = self.other(i)
+            if self.disarm_available(i, target):
+                self.disarm(i, target)
+            return
         if e["op"] == "energy" and "cone" in e:
             self.cone_effect(i, e)
             return

@@ -252,7 +252,7 @@ Proposed CP total 840. The compiler checks this against the individual entries.
 | Blind-Fight | pass | 924525842ee7 | Melee concealment reroll only. Other benefits need review. |
 | Iron Will | pass | 30e5da8f7ac0 | Included in supplied totals. |
 | Combat Expertise | pass | 361c98b1d795 | Manual exchange on explicitly marked attacks. Duration is provisional. |
-| Improved Disarm | pass | bc79d8c84005 | Scenario contest exists. Verify all feat modifiers and counterplay. |
+| Improved Disarm | pass | bc79d8c84005 | Improved Disarm rules tested on explicit weapon fixtures. Pit weapon bindings and tactical selection remain open. |
 | Combat Reflexes | pass | 41e605b5a08b | Movement opportunity budget and flat-footed use are live. Other triggers remain open. |
 | Weapon Focus (primary) | pass | 14d965d37e5a | Included in proposed primary totals. Fighter slot checked. |
 | Weapon Specialization (primary) | pass | 26530314b61c | Included in proposed primary totals. Fighter slot checked. |
