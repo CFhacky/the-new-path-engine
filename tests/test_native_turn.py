@@ -259,7 +259,7 @@ SCENES = {
     ]),
 }
 # What a scene may reach that the kernel turn does not resolve yet.
-OPEN = {"energy effect", "ray or energy damage"}
+OPEN = {"ray or energy damage"}
 
 
 @unittest.skipUnless(NATIVE, "Rust unavailable")
@@ -356,6 +356,280 @@ class KernelInterrupt(unittest.TestCase):
                 self.assertIsNotNone(expected[0])
                 self.assertEqual(expected, actual)
                 self.assertTrue(actual[1])
+
+
+# ---------------------------------------------------------------- spell interruption
+
+CONTROLS = ROOT / "examples" / "characters" / "controls"
+COMBAT_LOG = ROOT / "migration" / "combat_log"
+
+
+def control_sheet(name):
+    import characters
+
+    report = characters.compile_files([CONTROLS / f"{name}.json"])
+    assert report["ready"], report["errors"]
+    return report
+
+
+EVOKER, HOB = control_sheet("evoker"), control_sheet("hobgoblin-warrior")
+# The hobgoblin holds its first turn, the evoker casts in its reach, the
+# hobgoblin swings, and the evoker casts again.
+CASTING = [{"main": "pass"}, {"main": "Magic Missile"}, {}, {"main": "Magic Missile"}]
+
+
+def caster_duel(seed, opportunity="auto", hob_first=True, gap=5, trace_choices=False):
+    """test_control_fixtures.Interruption.duel: the evoker and a hobgoblin
+    that may threaten it with an attack of opportunity."""
+    hob = dict(id="Hob", team="b", position=[gap, 0, 0], speed=30, standard=["Longsword"])
+    if not hob_first:
+        hob["flat_footed"] = True
+    if opportunity:
+        hob["opportunity"] = opportunity
+    state = r.start(
+        [copy.deepcopy(EVOKER), copy.deepcopy(HOB)],
+        [dict(id="Evoker", team="a", position=[0, 0, 0], speed=30), hob], seed, scoped=True,
+    )
+    state["order"] = [1, 0] if hob_first else [0, 1]
+    for u in state["units"]:
+        u["native"]["hp"] = 60
+    if trace_choices:
+        state["trace_choices"] = True
+    return state
+
+
+def retained(state, plans):
+    """The state with the dice of its live reference turns as a retained tape."""
+    sim, dice = copy.deepcopy(state), []
+    for plan in plans:
+        if sim["winner"] is not None:
+            break
+        sim, log = r.step(sim, plan)
+        dice += log["dice"]
+    out = copy.deepcopy(state)
+    out["tape"], out["cursor"] = [list(f) for f in dice], 0
+    return out
+
+
+def turns(step, state, plans):
+    out = []
+    for plan in plans:
+        if state["winner"] is not None:
+            break
+        state, log = step(state, plan)
+        out.append((state, log))
+    return out
+
+
+def at_cast(seed=7, **kw):
+    """The evoker to act, after the hobgoblin's held turn (no dice)."""
+    state = retained(caster_duel(seed, **kw), CASTING[:1])
+    state, _ = r.step(state, CASTING[0])
+    return state
+
+
+def outcome(log, state):
+    events = log["events"]
+    if dict(cancelled="Magic Missile", actor=0, reason="opportunity") in events:
+        return "opportunity"
+    if dict(actor=0, cancelled="Magic Missile", reason="concentration") in events:
+        return "lost"
+    return "kept" if any("concentration" in e for e in events) else "unhurt"
+
+
+@unittest.skipUnless(NATIVE, "Rust unavailable")
+class KernelSpellInterruption(unittest.TestCase):
+    """Casting in a threatened square, owned by the kernel: the attack of
+    opportunity, the Concentration check, the slot and the energy effect."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.exe = kernel()
+
+    def native(self):
+        return bridge.native(self.exe, "replay")
+
+    def parity(self, state, plans, counts=None):
+        reference = turns(r.step, copy.deepcopy(state), plans)
+        with self.native():
+            kernel_turns = turns(lambda s, p: bridge.turn(s, p, counts), copy.deepcopy(state), plans)
+        self.assertEqual(len(reference), len(kernel_turns))
+        for (a, la), (b, lb) in zip(reference, kernel_turns):
+            self.assertEqual(dumps(la), dumps(lb))
+            self.assertEqual(dumps(a), dumps(b))
+        self.assertEqual(kernel_turns[-1][0]["cursor"], len(state["tape"]))
+        return kernel_turns
+
+    def test_casting_under_threat_matches_the_reference(self):
+        counts = collections.Counter()
+        seen = collections.defaultdict(set)
+        for seed in range(40):
+            for trace_choices in (False, True):
+                state = retained(caster_duel(seed, trace_choices=trace_choices), CASTING)
+                with self.subTest(seed=seed, trace_choices=trace_choices):
+                    played = self.parity(state, CASTING, counts)
+                    after, log = played[1]
+                    self.assertEqual(log["events"][1 + trace_choices]["opportunity_attack"], "Longsword")
+                    kind = outcome(log, after)
+                    seen[kind].add(seed)
+                    slot = after["units"][0]["left"]["slot1"]
+                    missiles = [e for e in log["events"] if e.get("effect") == "energy"]
+                    if kind == "opportunity":
+                        self.assertEqual(slot, 3)
+                        self.assertTrue(after["units"][0]["native"]["incapacitated"])
+                    else:
+                        self.assertEqual(slot, 2)
+                        self.assertEqual(len(missiles), 0 if kind == "lost" else 2)
+                    if kind == "lost":
+                        self.assertEqual(after["units"][1]["native"]["hp"], 60)
+        self.assertEqual(set(seen), {"opportunity", "lost", "kept", "unhurt"})
+        for kind, seed in (("opportunity", 12), ("lost", 7), ("kept", 0), ("unhurt", 1)):
+            self.assertIn(seed, seen[kind], kind)
+        for op in ("commit_ability", "ability_availability", "d20_check", "save_outcome", "halve",
+                   "typed_damage", "damage", "attack_roll", "contest", "round_upkeep", "turn_upkeep"):
+            self.assertGreater(counts[op], 0, op)
+
+    def test_unthreatened_casts_match(self):
+        cases = [
+            (caster_duel(7, hob_first=False), [{"main": "Magic Missile"}, {}]),  # flat-footed
+            (caster_duel(7, opportunity=None), CASTING),
+            (caster_duel(3, gap=10), CASTING),
+        ]
+        for k, (state, plans) in enumerate(cases):
+            state = retained(state, plans)
+            played = self.parity(state, plans)
+            casts = [log for _, log in played if log["id"] == "Evoker" and not log["skipped"]]
+            self.assertTrue(casts)
+            for log in casts:
+                events = log["events"]
+                self.assertFalse(any("opportunity_attack" in e or "concentration" in e for e in events))
+                self.assertEqual(sum(e.get("effect") == "energy" for e in events), 2)
+            if k == 0:
+                # The flat-footed flag ends when the hobgoblin first acts.
+                self.assertTrue(state["units"][1]["flat_footed"])
+                self.assertNotIn("flat_footed", played[-1][0]["units"][1])
+
+    def test_refused_casts_spend_nothing(self):
+        plans = [
+            ({"main": "Fireball"}, "illegal main action Fireball (unavailable)"),
+            ({"main": "Magic Missile", "target": "Evoker"}, "target unavailable"),
+            ({"power_attack": 1}, "requires qualified Power Attack"),
+            ({"defensive": True}, "unknown declaration"),
+            ({"expertise": 1}, "Combat Expertise requires a named melee attack action"),
+        ]
+        empty = at_cast(7)
+        empty["units"][0]["left"]["slot1"] = 0
+        cases = [(at_cast(7, trace_choices=t), plan, why) for t in (False, True) for plan, why in plans]
+        cases += [
+            (empty, {"main": "Magic Missile"}, "illegal main action Magic Missile (insufficient resources)"),
+            (at_cast(7, gap=40), {"main": "Ray of Frost"}, "illegal main action Ray of Frost (profile range)"),
+            (at_cast(7, gap=10), {"main": "Quarterstaff"}, "illegal main action Quarterstaff (profile range)"),
+        ]
+        for state, plan, why in cases:
+            with self.subTest(plan=plan):
+                expected = refusal(r.step, state, plan)
+                self.assertEqual(expected, (why, True))
+                with self.native():
+                    self.assertEqual(refusal(bridge.turn, state, plan), expected)
+                a, _ = cl.attempt(copy.deepcopy(state), plan, 0)
+                with self.native():
+                    b, _ = cl.attempt(copy.deepcopy(state), plan, 0, bridge.turn)
+                self.assertIsNone(difference(a, b), plan)
+                self.assertEqual((b["kind"], b["dice_consumed"], b["dice_drawn_in_discarded_copy"]),
+                                 ("rejected", 0, []))
+                self.assertTrue(b["committed_state_unchanged"])
+                self.assertFalse(any(".left." in k for k in b["discarded_changes"]))
+
+    def test_retained_replay_and_log_from_kernel_events(self):
+        stem = "opportunity-7"
+        title = cl.SAMPLES[stem][0]
+        committed = json.loads((COMBAT_LOG / f"{stem}.trace.json").read_text(encoding="utf8"))
+        state = cl.opportunity_state(committed["setup"])
+        state["tape"], state["cursor"] = [list(f) for f in committed["tape"]], 0
+        with self.native():
+            trace, final, initial = cl.record(state, cl.opportunity_planner,
+                                              setup=dict(committed["setup"]),
+                                              step=bridge.turn, retained=True)
+            check = cl.replay(committed, cl.opportunity_state(committed["setup"]), step=bridge.turn)
+        self.assertFalse(check["diverged"], check)
+        self.assertEqual(final["cursor"], len(committed["tape"]))
+        strip = lambda s: {k: v for k, v in s.items() if k not in ("tape", "cursor")}  # noqa: E731
+        trace["initial_sha256"] = cl.digest(strip(initial))
+        trace["final_sha256"] = cl.digest(strip(final))
+        trace["provenance"] = committed["provenance"]
+        self.assertIsNone(difference(committed, trace))
+        command = f"python scripts/combat_log.py verify migration/combat_log/{stem}.trace.json"
+        rendered = cl.markdown(trace, title, command)
+        self.assertEqual(rendered, (COMBAT_LOG / f"{stem}.md").read_text(encoding="utf8"))
+        for text in (
+            "takes an attack of opportunity with Longsword (Evoker: cast a spell (1 action casting time))",
+            "Concentration 11 vs DC 18: loses Magic Missile",
+            "Evoker's Magic Missile is lost (concentration)",
+            "Evoker.left.slot1 3 → 2",
+            "keeps Magic Missile",
+            "Evoker → Hob: energy",
+            "illegal main action Magic Missile (insufficient resources)",
+            "Dice consumed from the tape: 0",
+        ):
+            self.assertIn(text, rendered)
+
+    def test_spell_steps_outside_the_slice_are_explicit(self):
+        base = at_cast(7)
+        sheet_rule = copy.deepcopy(base)
+        sheet_rule["sheets"][0]["rules"]["Magic Missile"]["provokes"] = "stand up from prone"
+        mobile = copy.deepcopy(base)
+        mobile["sheets"][0]["feat_checks"] = [dict(name="Mobility", status="pass", sha256="0")]
+        by_form = copy.deepcopy(base)
+        by_form["actors"][1]["opportunity"] = {"*": "Longsword"}
+        source = copy.deepcopy(base)
+        source["units"][1]["opportunity_source"] = "x"
+        frail = at_cast(7, gap=10)
+        frail["units"][1]["native"]["hp"] = 1
+        frail["tape"], frail["cursor"] = [[20, 10], [4, 1], [4, 1], [4, 1]], 0
+        cases = [
+            # Leaving the hobgoblin's reach provokes too; only casting is ported.
+            (base, {"move": [-20, 0, 0]}, "attack of opportunity on movement"),
+            (at_cast(7, gap=10), {"main": "Summon Monster I"}, "summon effect"),
+            (dict(base, summons={}), {}, "state key summons"),
+            (by_form, {}, "opportunity by form"),
+            (source, {}, "opportunity source"),
+            (mobile, {"main": "Magic Missile"}, "Mobility against an attack of opportunity"),
+            (sheet_rule, {"main": "Magic Missile"}, "provoking action stand up from prone"),
+            # An energy drop to zero HP would reach Death Throes, which stays open.
+            (frail, {"main": "Magic Missile"}, "energy drop to zero HP"),
+        ]
+        with self.native():
+            for s, plan, why in cases:
+                with self.subTest(why=why), self.assertRaises(bridge.Unsupported) as caught:
+                    cl.attempt(copy.deepcopy(s), plan, 0, bridge.turn)
+                self.assertIn(why, str(caught.exception))
+
+    def test_threatened_scenes_replay_on_the_kernel(self):
+        # Live reference recordings replayed on the kernel, refused
+        # declarations included: the ray drawn under threat is refused by the
+        # reference (no hybrid Dodge) after its dice, or misses outright.
+        scenes = {
+            "ray": [[{"main": "pass"}], [{"main": "Ray of Frost"}, {"main": "Quarterstaff"}], [{}]],
+            "staff": [[{"main": "pass"}], [{}], [{}], [{}]],
+            "cast": [[{"main": "pass"}], [{"main": "Magic Missile"}], [{}], [{"main": "Magic Missile"}]],
+        }
+        replayed, rejected = collections.Counter(), 0
+        for scene, plans in scenes.items():
+            for seed in range(16):
+                setup = dict(cl.OPPORTUNITY, seed=seed)
+                trace, _, _ = cl.record(cl.opportunity_state(setup), planner(plans), setup=setup)
+                rejected += sum(a["kind"] == "rejected" for a in trace["attempts"])
+                with self.subTest(scene=scene, seed=seed), self.native():
+                    try:
+                        check = cl.replay(trace, cl.opportunity_state(setup), step=bridge.turn)
+                    except bridge.Unsupported as exc:
+                        self.assertEqual(str(exc), "ray or energy damage")
+                        continue
+                    self.assertFalse(check["diverged"], check)
+                    replayed[scene] += 1
+        for scene in scenes:
+            self.assertGreater(replayed[scene], 0, scene)
+        self.assertGreater(rejected, 0)
 
 
 if __name__ == "__main__":

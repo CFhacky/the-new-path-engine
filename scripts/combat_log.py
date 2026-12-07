@@ -693,7 +693,53 @@ def duel_sample(step=r.step):
     return record(duel_state(DUEL), duel_planner, setup=dict(DUEL), step=step)
 
 
-BUILDERS = {"pit": pit_state, "controls-interrupt": control_state, "controls-duel": duel_state}
+OPPORTUNITY = dict(fixture="controls-opportunity", seed=7, trace_choices=True)
+
+
+def opportunity_state(setup, directory=None):
+    """The evoker casting next to a hobgoblin that threatens it with its
+    longsword (opportunity "auto"): the kernel-owned spell interruption."""
+    import characters
+
+    controls = Path(directory) if directory else ROOT / "examples" / "characters" / "controls"
+    sheets = [characters.compile_files([controls / f"{n}.json"]) for n in ("evoker", "hobgoblin-warrior")]
+    state = r.start(
+        sheets,
+        [dict(id="Evoker", team="a", position=[0, 0, 0], speed=30),
+         dict(id="Hob", team="b", position=[setup.get("gap", 5), 0, 0], speed=30,
+              standard=["Longsword"], opportunity="auto")],
+        setup["seed"], scoped=True,
+    )
+    state["order"] = [1, 0]
+    for u in state["units"]:
+        u["native"]["hp"] = 60
+    if setup.get("trace_choices"):
+        state["trace_choices"] = True
+    return state
+
+
+def opportunity_planner(state, history):
+    """The hobgoblin holds its first turn; the evoker then casts in reach."""
+    done = sum(1 for e in history if e["kind"] == "turn")
+    if done >= 8:
+        return None
+    actor = state["actors"][state["order"][state["index"] % len(state["order"])]]["id"]
+    if done == 0:
+        return [dict(main="pass")]
+    if done == 1:
+        # A spell the sheet lacks, itself as a target, an unqualified feat.
+        return [dict(main="Fireball"), dict(main="Magic Missile", target="Evoker"),
+                dict(power_attack=1), dict(main="Magic Missile")]
+    return [dict(main="Magic Missile"), {}] if actor == "Evoker" else [{}]
+
+
+def opportunity_sample(step=r.step):
+    return record(opportunity_state(OPPORTUNITY), opportunity_planner, setup=dict(OPPORTUNITY),
+                  step=step)
+
+
+BUILDERS = {"pit": pit_state, "controls-interrupt": control_state, "controls-duel": duel_state,
+            "controls-opportunity": opportunity_state}
 SAMPLES = {
     "pit-5001": ("Arik and Rilvyr, measured pit, seed 5001",
                  lambda: sample(extra=SAMPLE_REJECTIONS)),
@@ -703,6 +749,8 @@ SAMPLES = {
                   passing_sample),
     "duel-0": ("Hobgoblin duel: refused declarations, Parry and injury (control fixtures, seed 0)",
                duel_sample),
+    "opportunity-7": ("Attack of opportunity breaks a spell (control fixtures, seed 7)",
+                      opportunity_sample),
 }
 
 
