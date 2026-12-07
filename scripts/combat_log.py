@@ -667,9 +667,12 @@ def duel_state(setup, directory=None):
 
     controls = Path(directory) if directory else ROOT / "examples" / "characters" / "controls"
     hob = characters.compile_files([controls / "hobgoblin-warrior.json"])
+    # Optional movement options, copied onto both hobgoblins.
+    options = {k: deepcopy(setup[k]) for k in ("speed", "opportunity", "standard") if k in setup}
     state = r.start(
         [hob, deepcopy(hob)],
-        [dict(id="H1", team="a", position=[0, 0, 0]), dict(id="H2", team="b", position=[5, 0, 0])],
+        [dict(id="H1", team="a", position=[0, 0, 0], **deepcopy(options)),
+         dict(id="H2", team="b", position=[5, 0, 0], **deepcopy(options))],
         setup["seed"], scoped=True,
     )
     if setup.get("trace_choices"):
@@ -691,6 +694,30 @@ def duel_planner(state, history):
 
 def duel_sample(step=r.step):
     return record(duel_state(DUEL), duel_planner, setup=dict(DUEL), step=step)
+
+
+DUEL_MOVE = dict(fixture="controls-duel", seed=2, trace_choices=True, speed=30, opportunity="auto")
+
+
+def duel_move_planner(state, history):
+    """The first hobgoblin retreats out of reach and takes the attack of
+    opportunity; the other closes from outside reach (no attack)."""
+    done = sum(1 for e in history if e["kind"] == "turn")
+    i = state["order"][state["index"] % len(state["order"])]
+    x = state["actors"][i]["position"]
+    if done == 0:
+        away = [x[0] - 20 if i == 0 else x[0] + 20, x[1], x[2]]
+        # Flying without a fly speed, then a swing after the move, then the move.
+        return [dict(move=[x[0], x[1], 5]), dict(move=away, main="Longsword"), dict(move=away)]
+    if done == 1:
+        foe = state["actors"][1 - i]["position"]
+        step = 5 if foe[0] > x[0] else -5
+        return [dict(move=[foe[0] - step, foe[1], foe[2]])]
+    return [{}]
+
+
+def duel_move_sample(step=r.step):
+    return record(duel_state(DUEL_MOVE), duel_move_planner, setup=dict(DUEL_MOVE), step=step)
 
 
 OPPORTUNITY = dict(fixture="controls-opportunity", seed=7, trace_choices=True)
@@ -749,6 +776,8 @@ SAMPLES = {
                   passing_sample),
     "duel-0": ("Hobgoblin duel: refused declarations, Parry and injury (control fixtures, seed 0)",
                duel_sample),
+    "duel-move-2": ("Hobgoblin duel: refused moves, attack of opportunity on retreat "
+                    "(control fixtures, seed 2)", duel_move_sample),
     "opportunity-7": ("Attack of opportunity breaks a spell (control fixtures, seed 7)",
                       opportunity_sample),
 }

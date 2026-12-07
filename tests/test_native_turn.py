@@ -577,8 +577,8 @@ class KernelSpellInterruption(unittest.TestCase):
         base = at_cast(7)
         sheet_rule = copy.deepcopy(base)
         sheet_rule["sheets"][0]["rules"]["Magic Missile"]["provokes"] = "stand up from prone"
-        mobile = copy.deepcopy(base)
-        mobile["sheets"][0]["feat_checks"] = [dict(name="Mobility", status="pass", sha256="0")]
+        receipt = copy.deepcopy(base)
+        receipt["sheets"][0]["feat_checks"] = [dict(name="Mobility", status="pass")]
         by_form = copy.deepcopy(base)
         by_form["actors"][1]["opportunity"] = {"*": "Longsword"}
         source = copy.deepcopy(base)
@@ -587,13 +587,11 @@ class KernelSpellInterruption(unittest.TestCase):
         frail["units"][1]["native"]["hp"] = 1
         frail["tape"], frail["cursor"] = [[20, 10], [4, 1], [4, 1], [4, 1]], 0
         cases = [
-            # Leaving the hobgoblin's reach provokes too; only casting is ported.
-            (base, {"move": [-20, 0, 0]}, "attack of opportunity on movement"),
             (at_cast(7, gap=10), {"main": "Summon Monster I"}, "summon effect"),
             (dict(base, summons={}), {}, "state key summons"),
             (by_form, {}, "opportunity by form"),
             (source, {}, "opportunity source"),
-            (mobile, {"main": "Magic Missile"}, "Mobility against an attack of opportunity"),
+            (receipt, {"main": "Magic Missile"}, "Mobility receipt"),
             (sheet_rule, {"main": "Magic Missile"}, "provoking action stand up from prone"),
             # An energy drop to zero HP would reach Death Throes, which stays open.
             (frail, {"main": "Magic Missile"}, "energy drop to zero HP"),
@@ -630,6 +628,276 @@ class KernelSpellInterruption(unittest.TestCase):
         for scene in scenes:
             self.assertGreater(replayed[scene], 0, scene)
         self.assertGreater(rejected, 0)
+
+
+# ---------------------------------------------------------------- movement
+
+def moving(seed, trace_choices=False, first=0, **opts):
+    """The duel with speed 30 and opportunity attacks; `first` acts first."""
+    state = cl.duel_state(dict(seed=seed, trace_choices=trace_choices, speed=30,
+                               opportunity="auto", **opts))
+    state["order"] = [first, 1 - first]
+    return state
+
+
+def mover_plan(state, done):
+    """Retreat 20 ft out of reach, then close to 5 ft from outside reach."""
+    i = state["order"][state["index"] % 2]
+    x, foe = state["actors"][i]["position"], state["actors"][1 - i]["position"]
+    if done == 0:
+        return {"move": [x[0] - 20 if foe[0] > x[0] else x[0] + 20, x[1], x[2]]}
+    if done == 1:
+        step = 5 if foe[0] > x[0] else -5
+        return {"move": [foe[0] - step, foe[1], foe[2]]}
+    return {}
+
+
+def drive(step, state, choose, limit=60):
+    out = []
+    while state["winner"] is None and len(out) < limit:
+        state, log = step(state, choose(state, len(out)))
+        out.append((state, log))
+    return out
+
+
+def taped(state, choose, limit=60):
+    """The state with the dice of its reference fight as a retained tape."""
+    dice = [f for _, log in drive(r.step, copy.deepcopy(state), choose, limit) for f in log["dice"]]
+    out = copy.deepcopy(state)
+    out["tape"], out["cursor"] = [list(f) for f in dice], 0
+    return out
+
+
+def scripted(plans):
+    return lambda state, done: plans[done] if done < len(plans) else {}
+
+
+@unittest.skipUnless(NATIVE, "Rust unavailable")
+class KernelMovement(unittest.TestCase):
+    """Movement on the kernel turn: the speed budget, the move/main trade,
+    withdrawal, and the attack of opportunity a move out of reach provokes."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.exe = kernel()
+
+    def native(self):
+        return bridge.native(self.exe, "replay")
+
+    def parity(self, state, choose, counts=None, limit=60):
+        state = taped(state, choose, limit)
+        reference = drive(r.step, copy.deepcopy(state), choose, limit)
+        with self.native():
+            played = drive(lambda s, p: bridge.turn(s, p, counts), copy.deepcopy(state), choose, limit)
+        self.assertEqual(len(reference), len(played))
+        for (a, la), (b, lb) in zip(reference, played):
+            self.assertEqual(dumps(la), dumps(lb))
+            self.assertEqual(dumps(a), dumps(b))
+        self.assertEqual(played[-1][0]["cursor"], len(state["tape"]))
+        return played
+
+    def test_provoked_move_matches_the_reference(self):
+        counts = collections.Counter()
+        seen = collections.defaultdict(set)
+        for seed in range(30):
+            for trace_choices in (False, True):
+                state = cl.duel_state(dict(seed=seed, trace_choices=trace_choices, speed=30,
+                                           opportunity="auto"))
+                with self.subTest(seed=seed, trace_choices=trace_choices):
+                    played = self.parity(state, mover_plan, counts)
+                    events = played[0][1]["events"]
+                    kinds = [next(iter(k for k in ("opportunity_attack", "move", "target_id")
+                                       if k in e), "strike" if "attacker" in e else None)
+                             for e in events]
+                    self.assertEqual(kinds[:2], ["opportunity_attack", "strike"])
+                    strike = events[1]
+                    if "move" not in kinds:
+                        seen["interrupted"].add(seed)
+                        self.assertNotIn("target_id", kinds)
+                    elif not strike["hit_chassis"]:
+                        seen["miss"].add(seed)
+                    elif strike.get("defended"):
+                        seen["defended"].add(seed)
+                    else:
+                        seen["hit"].add(seed)
+                    if "move" in kinds:
+                        self.assertEqual([k for k in kinds if k][:4],
+                                         ["opportunity_attack", "strike", "move", "target_id"])
+                        move = events[kinds.index("move")]
+                        self.assertEqual((move["feet"], move["spent_main"]), (20.0, True))
+                        # The main action was spent moving: no second swing.
+                        self.assertEqual(kinds.count("strike"), 1)
+                    # Closing from outside reach provokes nothing.
+                    if len(played) > 1:
+                        self.assertFalse(any("opportunity_attack" in e for e in played[1][1]["events"]))
+        for kind, seed in (("miss", 0), ("hit", 2), ("defended", 7), ("interrupted", 4)):
+            self.assertIn(seed, seen[kind], kind)
+        for op in ("attack_roll", "contest", "injury_packet", "location", "critical", "hurt_split",
+                   "round_upkeep", "window_choices"):
+            self.assertGreater(counts[op], 0, op)
+
+    def test_move_trade_and_steps(self):
+        stand = moving(2, standard=["Longsword"])
+        stand["actors"][1]["position"] = [20, 0, 0]
+        exhausted = moving(2)  # index 1: H2 acts, after H1
+        exhausted["index"] = 1
+        exhausted["units"][0]["opportunity_left"] = 0
+        mobile = moving(2, trace_choices=True)
+        mobile["sheets"][0]["feat_checks"] = [dict(name="Mobility", status="pass", sha256="test")]
+        sturdy = moving(34)
+        for u in sturdy["units"]:
+            u["native"]["hp"] = 60
+        crossing = moving(0)
+        crossing["actors"][0]["position"] = [-5, 4, 0]
+        cases = {
+            "standard": (stand, [{"move": [15, 0, 0], "main": "Longsword"}]),
+            "step": (moving(2), [{"move": [3, 4, 0]}]),
+            "withdraw": (moving(2), [{"move": [-20, 0, 0], "withdraw": True}]),
+            "withdraw alone": (moving(2), [{"withdraw": "x"}]),
+            "exhausted": (exhausted, [{"move": [25, 0, 0]}]),
+            "mobility": (mobile, [{"move": [-20, 0, 0]}]),
+            "incapacitated": (sturdy, [{"move": [-20, 0, 0]}]),
+            "crossing": (crossing, [{"move": [15, 4, 0]}]),
+        }
+        for name, (state, plans) in cases.items():
+            with self.subTest(name):
+                played = self.parity(state, scripted(plans), limit=4)
+                events = played[0][1]["events"]
+                moves = [e for e in events if "move" in e]
+                aoo = [e for e in events if "opportunity_attack" in e]
+                swings = [e for e in events if e.get("ability") == "Longsword"]
+                if name == "standard":
+                    self.assertEqual(moves[0]["spent_main"], False)
+                    self.assertEqual(len(swings), 1)
+                elif name == "step":
+                    self.assertEqual((moves[0]["feet"], aoo), (5.0, []))
+                    self.assertEqual(len(swings), 1)
+                elif name == "withdraw":
+                    self.assertEqual((moves[0]["withdrawal"], moves[0]["spent_main"], aoo, swings),
+                                     (True, True, [], []))
+                elif name == "withdraw alone":
+                    self.assertEqual((moves, len(swings)), ([], 1))
+                elif name == "exhausted":
+                    self.assertEqual((played[0][1]["id"], aoo, len(moves)), ("H2", [], 1))
+                elif name == "mobility":
+                    strike = events[events.index(aoo[0]) + 1]
+                    self.assertEqual(strike["mobility"], {"bonus": 4, "source": "test"})
+                    self.assertEqual(strike["target_ac"], state["units"][0]["native"]["ac"] + 4)
+                elif name == "incapacitated":
+                    after = played[0][0]
+                    self.assertEqual(moves, [])
+                    self.assertTrue(after["units"][0]["native"]["incapacitated"])
+                    self.assertGreater(after["units"][0]["native"]["hp"], 0)
+                    self.assertEqual(after["actors"][0]["position"], [0, 0, 0])
+                elif name == "crossing":
+                    self.assertEqual(aoo[0]["origin"], [8.0, 4.0, 0.0])
+                    self.assertEqual(played[0][0]["actors"][0]["position"], [15, 4, 0])
+
+    def test_casting_with_mobility_matches(self):
+        state = caster_duel(12, trace_choices=True)
+        state["sheets"][0]["feat_checks"] = [dict(name="Mobility", status="pass", sha256="m")]
+        state = retained(state, CASTING)
+        reference = turns(r.step, copy.deepcopy(state), CASTING)
+        with self.native():
+            played = turns(bridge.turn, copy.deepcopy(state), CASTING)
+        for (a, la), (b, lb) in zip(reference, played):
+            self.assertEqual(dumps(la), dumps(lb))
+            self.assertEqual(dumps(a), dumps(b))
+        self.assertTrue(any(e.get("mobility") == {"bonus": 4, "source": "m"}
+                            for _, log in played for e in log["events"]))
+
+    def test_refused_movement_spends_nothing(self):
+        base = moving(2)
+        lame = moving(2)
+        lame["units"][0]["native"]["crippled"] = ["Right Leg"]
+        away = [-20, 0, 0]
+        cases = [
+            (base, {"move": [0, 0, 5]}, "unavailable movement", False),
+            (base, {"move": [-200, 0, 0]}, "movement exceeds speed", False),
+            (base, {"move": [-70, 0, 0], "withdraw": True}, "movement exceeds speed", False),
+            (base, {"move": away, "withdraw": 1}, "movement mode flag", False),
+            (base, {"move": away, "withdraw": True, "main": "Longsword"}, "full-round movement", False),
+            (base, {"move": away, "withdraw": True, "main": None}, "full-round movement", False),
+            (lame, {"move": away, "withdraw": True}, "impaired movement mode", False),
+            (base, {"move": away, "main": "Longsword"}, "action requires stationary turn", True),
+            (base, {"move": away, "main": None}, "action requires stationary turn", True),
+            (base, {"move": away, "target": "H9"}, "target unavailable", True),
+            (opening(0), {"move": [5, 0, 0]}, "unavailable movement", False),
+        ]
+        for state, plan, why, drawn in cases:
+            state = taped(state, scripted([{"move": away}]), 2) if "tape" not in state else state
+            with self.subTest(plan=plan, why=why):
+                expected = refusal(r.step, state, plan)
+                self.assertEqual(expected, (why, True))
+                with self.native():
+                    self.assertEqual(refusal(bridge.turn, state, plan), expected)
+                a, _ = cl.attempt(copy.deepcopy(state), plan, 0)
+                with self.native():
+                    b, _ = cl.attempt(copy.deepcopy(state), plan, 0, bridge.turn)
+                self.assertIsNone(difference(a, b), plan)
+                self.assertEqual((b["kind"], b["dice_consumed"]), ("rejected", 0))
+                self.assertTrue(b["committed_state_unchanged"])
+                self.assertEqual(bool(b["dice_drawn_in_discarded_copy"]), drawn)
+
+    def test_retained_movement_log_comes_from_kernel_events(self):
+        stem = "duel-move-2"
+        title = cl.SAMPLES[stem][0]
+        committed = json.loads((COMBAT_LOG / f"{stem}.trace.json").read_text(encoding="utf8"))
+        state = cl.duel_state(committed["setup"])
+        state["tape"], state["cursor"] = [list(f) for f in committed["tape"]], 0
+        with self.native():
+            trace, final, initial = cl.record(state, cl.duel_move_planner,
+                                              setup=dict(committed["setup"]),
+                                              step=bridge.turn, retained=True)
+            check = cl.replay(committed, cl.duel_state(committed["setup"]), step=bridge.turn)
+        self.assertFalse(check["diverged"], check)
+        self.assertEqual(final["cursor"], len(committed["tape"]))
+        strip = lambda s: {k: v for k, v in s.items() if k not in ("tape", "cursor")}  # noqa: E731
+        trace["initial_sha256"] = cl.digest(strip(initial))
+        trace["final_sha256"] = cl.digest(strip(final))
+        trace["provenance"] = committed["provenance"]
+        self.assertIsNone(difference(committed, trace))
+        kinds = collections.Counter(a["kind"] for a in trace["attempts"])
+        self.assertEqual(kinds["rejected"], 2)
+        command = f"python scripts/combat_log.py verify migration/combat_log/{stem}.trace.json"
+        rendered = cl.markdown(trace, title, command)
+        self.assertEqual(rendered, (COMBAT_LOG / f"{stem}.md").read_text(encoding="utf8"))
+        for text in (
+            "takes an attack of opportunity with Longsword (H2: move more than 5 feet)",
+            "moves [5, 0, 0] → [25, 0, 0] (20.0 ft)",
+            "unavailable movement",
+            "action requires stationary turn",
+            "Dice consumed from the tape: 0",
+        ):
+            self.assertIn(text, rendered)
+
+    def test_movement_outside_the_slice_is_explicit(self):
+        base = taped(moving(2), scripted([{"move": [-20, 0, 0]}]), 2)
+        reach = copy.deepcopy(base)
+        reach["actors"][1]["reach"] = 10
+        by_form = copy.deepcopy(base)
+        by_form["actors"][1]["opportunity"] = {"*": "Longsword"}
+        unarmed = copy.deepcopy(base)
+        unarmed["sheets"][1]["rules"]["Longsword"]["provokes"] = "attack (unarmed)"
+        receipt = copy.deepcopy(base)
+        receipt["sheets"][0]["feat_checks"] = [dict(name="Mobility", status="pass")]
+        cases = [
+            (base, {"move": [-20, 0, 0], "tumble": True}, "declaration tumble"),
+            (base, {"move": [-20, 0, 0], "tumble": False}, "declaration tumble"),
+            (base, {"move": [-20, 0, 0], "accelerated_tumble": True}, "declaration accelerated_tumble"),
+            (base, {"stride": True, "move": [-20, 0, 0]}, "declaration stride"),
+            (base, {"move": [1, 2]}, "route point other than three numbers"),
+            (base, {"move": None}, "route point other than three numbers"),
+            (reach, {"move": [-20, 0, 0]}, "actor key reach"),
+            (by_form, {}, "opportunity by form"),
+            (unarmed, {}, "opportunity rule"),
+            (receipt, {"move": [-20, 0, 0]}, "Mobility receipt"),
+        ]
+        with self.native():
+            for s, plan, why in cases:
+                with self.subTest(why=why), self.assertRaises(bridge.Unsupported) as caught:
+                    cl.attempt(copy.deepcopy(s), plan, 0, bridge.turn)
+                self.assertIn(why, str(caught.exception))
 
 
 if __name__ == "__main__":
