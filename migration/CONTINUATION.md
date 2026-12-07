@@ -2,6 +2,12 @@
 
 Follow [phase status](STATUS.md) and [original acceptance criteria](ROADMAP.md) first. Earlier next-step notes below are historical. Update phase status on every pass.
 
+## Phase 4 external resource round trip
+
+The new resource-state adapter exports only externally owned balances and can apply them to a source sheet before compilation. Daily, manual and unresolved pools persist; round and turn clocks stay encounter-local. Actor identity and the complete pool definition, including cadence receipts, must match. Controlled tests carry depleted daily and unresolved balances through export, import, recompilation and live-unit initialization while rejecting a changed maximum and a different actor.
+
+Repository search confirms that Arik's renewable defensive ki token is explicitly a test assumption. No selected repository text establishes the `return` or `sovereign` cadences. They remain declared/source-open rather than receiving fabricated receipts. Phase 4 remains active. Next reconcile source ownership for Narrow Measure and Tempest form transitions, then continue other item/grant gaps.
+
 ## Phase 4 resource reset provenance
 
 Pools can now declare a `day` cadence without receiving an in-encounter refill. An optional source receipt binds a cadence to an exact rule hash; malformed or source-only declarations fail compilation. The generated inventory separates verified cadences, unsupported declarations and wholly unresolved pools. A controlled runtime test carries a depleted daily balance across multiple turn and round boundaries.
