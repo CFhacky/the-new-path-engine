@@ -109,8 +109,8 @@ Rules and interpretations:
 - **Off by default.** Hearing is off unless the scene enables it, so recorded replays draw no extra dice.
 
 **Special senses** apply only when the sheet's or scene actor's `senses` names them, with a range from the creature's description:
-- Blindsight in range with line of effect sees.
-- Blindsense in range with line of effect pinpoints, and an unseen target still has total concealment.
+- Blindsight in range sees. This matches Temple+ (`CanSeeWithBlindsight`): no line-of-effect test and no concealment miss chance.
+- Blindsense in range with line of effect pinpoints, and an unseen target still has total concealment. Temple+ (`CanSenseWithBlindsense`) agrees on targeting and concealment. It omits the SRD's line-of-effect condition, which is kept here.
 - Tremorsense pinpoints creatures within range that are on the ground and acted or moved since its last turn, while the sensing creature is itself on the ground.
 - Scent within range gives awareness. Declaring `note_scent` (a move action, so no movement that turn) gives the direction. Scent within 5 ft pinpoints.
 - Wind and strong odours are not modelled, so scent uses its 30 ft base.
@@ -134,6 +134,8 @@ Tests: [`tests/test_sensing.py`](../tests/test_sensing.py). They cover:
 
 - **Historical replay.** The rehearsal keeps its recorded state. Retsu knows another body exists and lacks its location. The scene enables no hearing and declares no senses (`RetsuRecordedState`, run with the private journal).
 - **Fresh run.** Retsu's spiritual sense needs a scene declaration with its source and what it determines about the Aspect. Hearing applies to the Aspect only on turns when it makes sound; mark it `audible: false` if the source says it is silent. Until that evidence is supplied, the sense stays [unresolved](GM_RULINGS_REQUIRED.md).
+
+**Temple+ comparison.** Temple+ (GrognardsFromHell/TemplePlus `critter.cpp`, `combat.cpp`) is the existing 3.5 implementation checked for these mechanics. It has no Listen detection of invisible creatures, no tremorsense and no scent, so those come from the SRD tables with nothing to reuse. Temple+ excludes ethereal targets; here, ethereal actors are already on another plane. Its range test is strict (`<`). The SRD's "out to a range" is read here as inclusive (`<=`).
 
 Not implemented:
 - Spot-based noticing (DC 20 within 30 ft, +20 to pinpoint).

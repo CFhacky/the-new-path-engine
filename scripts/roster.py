@@ -585,7 +585,9 @@ class Turn(a.Turn):
         for name, spec in self.senses(i).items():
             if not self.within_sense(i, j, name):
                 continue
-            if name == "blindsight" and self.line_of_effect(i, j):
+            # Temple+ CanSeeWithBlindsight: range only, no line-of-effect test
+            # (the SRD blindsight text names none either).
+            if name == "blindsight":
                 return True
             if name not in sensing.PUBLISHED and spec["determines"] == "sight" and (
                 not spec.get("line_of_effect") or self.line_of_effect(i, j)
