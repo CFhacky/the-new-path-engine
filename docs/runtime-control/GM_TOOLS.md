@@ -64,6 +64,8 @@ evidence are available in `hypothetical` mode. Neither mode writes. For a specif
 Atiesh scenario, call with `{"atiesh_sockets":["major_arcane"]}` or use
 `major_mind` or `relic`. This compares the scenario to the staff and Candlekeep
 records and surfaces uncertainty about the cascade for a single non-Arcane socket.
+The paired unlock also requires both major sockets in the same tenday. Set
+`atiesh_same_tenday: true` only when that is part of the hypothetical.
 
 For a check, use this request shape. The governing sheet links are fetched live.
 The GM supplies the exact sheet values and costs. A `replay_seed` makes an
