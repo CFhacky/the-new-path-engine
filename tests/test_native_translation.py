@@ -87,7 +87,7 @@ class PathChecks:
 
     def test_conversion_report_accounts_for_every_input_field(self):
         for i, source in enumerate(self.compiled["sources"]):
-            listed = {f["field"] for f in self.report["fields"] if f["input"] == i}
+            listed = {f["field"] for f in self.report["fields"] if f["input"] == i and "stage" not in f}
             self.assertLessEqual(set(conversion.edition_import.normalize(source)), listed)
         dispositions = {f["disposition"] for f in self.report["fields"]}
         self.assertLessEqual(
@@ -280,7 +280,7 @@ class Dnd5eSynthetic(PathChecks, unittest.TestCase):
 
     def test_fields_outside_the_layout_are_unsupported(self):
         self.assertIn(
-            dict(input=0, field="edition", disposition="unsupported", detail="not read by the layout"),
+            dict(input=0, stage="export", field="edition", disposition="unsupported", detail="not read by the layout"),
             self.report["unsupported"],
         )
 

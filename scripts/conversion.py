@@ -79,7 +79,9 @@ def _unmapped_export(compiled):
     out = []
     for key in sorted(original):
         if (key,) not in read:
-            out.append(dict(input=0, field=key, disposition="unsupported", detail="not read by the layout"))
+            out.append(
+                dict(input=0, stage="export", field=key, disposition="unsupported", detail="not read by the layout")
+            )
         elif isinstance(original[key], dict):
             used = {tuple(p[:2]) for p in compiled["layout"]["fields"].values() if len(p) > 1}
             for sub in sorted(original[key]):
@@ -87,6 +89,7 @@ def _unmapped_export(compiled):
                     out.append(
                         dict(
                             input=0,
+                            stage="export",
                             field=key + "." + sub,
                             disposition="unsupported",
                             detail="not read by the layout",
@@ -144,6 +147,58 @@ def report(compiled):
         unsupported=[f for f in fields if f["disposition"] == "unsupported"],
         unresolved=unresolved,
     )
+
+
+ROOT = Path(__file__).resolve().parents[1]
+# Real source rows already harvested into the reference layer, with the
+# layout that reads them. Rows keep their book and page; no text is copied.
+INDEXES = {
+    "5e": ("reference/dnd5e_creature_index.json", "sources", "monsters", "dnd5e-creature"),
+    "gurps4": ("reference/gurps_creature_index.json", "sources", "creatures", "gurps4-creature"),
+    "adnd2": ("reference/ad2e_monster_index.json", None, "monsters", "adnd2-monster"),
+}
+
+
+def index_rows(edition):
+    """Every harvested row for an edition, in index order."""
+    path, outer, inner, _ = INDEXES[edition]
+    data = json.loads((ROOT / path).read_text(encoding="utf8"))
+    groups = data[outer] if outer else [data]
+    return [row for group in groups for row in group[inner]]
+
+
+def _integer(value):
+    """A harvested row stores numbers as text; plain integers become numbers."""
+    text = value.strip() if isinstance(value, str) else None
+    if text and text.lstrip("-").isdigit() and len(text) < 10:
+        return int(text)
+    return value
+
+
+def compile_row(edition, row, overlay=None):
+    """Compile one harvested row through its committed layout, as ``compile_files`` would."""
+    if __package__:
+        from . import abilities
+    else:
+        import abilities
+    layout_path = ROOT / "examples" / "characters" / "editions" / (INDEXES[edition][3] + ".layout.json")
+    layout = json.loads(layout_path.read_text(encoding="utf8"))
+    original = {k: _integer(v) for k, v in row.items()}
+    mapped = edition_import.map_export(original, layout)
+    empty = []
+    for dest in layout["fields"]:
+        *path, leaf = dest.split(".")
+        parent = mapped
+        for key in path:
+            parent = parent[key]
+        if parent[leaf] is None:
+            del parent[leaf]
+            empty.append(dest)
+    result = abilities.validate(sheets.compile_sheet([mapped], overlay))
+    result["notes"].extend("source row has no value for " + d for d in empty)
+    result.update(layout=layout, original_export=original, inputs=[dict(file=layout_path.name)])
+    result.setdefault("changes", [])
+    return result
 
 
 def first_turn(reports, actors, seed=0, scoped=True, plan=None, step=None):
