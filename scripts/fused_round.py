@@ -365,6 +365,18 @@ class Defender:
             raise ValueError("expected nonnegative damage packet")
         self.hp = backend("damage", hp=self.hp, amount=amount) if backend else self.hp - amount
 
+    def take_mixed_packet(self, lethal, nonlethal):
+        if any(type(amount) is not int or amount < 0 for amount in (lethal, nonlethal)):
+            raise ValueError("expected nonnegative damage packets")
+        backend = _transition_backend.get()
+        if backend:
+            self.hp, self.nonlethal = backend(
+                "injury_packet", hp=self.hp, nonlethal=self.nonlethal,
+                lethal_damage=lethal, nonlethal_damage=nonlethal)
+        else:
+            self.hp -= lethal
+            self.nonlethal += nonlethal
+
     def apply_consequence(self, consequence):
         if consequence["effect"] == "incapacitated":
             self.apply_critical_turn_loss()
@@ -686,9 +698,8 @@ def resolve_strike(attacker: Attacker, defender: Defender, strike: Strike,
     if hooks and getattr(hooks, "riders", None):
         entry["riders"] = hooks.riders()
         final_damage += sum(x["applied"] for x in entry["riders"])
-    defender.take_packet(final_damage - base_nonlethal)
+    defender.take_mixed_packet(final_damage - base_nonlethal, base_nonlethal)
     if getattr(hooks, "nonlethal_base", False):
-        defender.nonlethal += base_nonlethal
         entry["nonlethal_damage"] = base_nonlethal
 
     entry.update({
@@ -738,7 +749,7 @@ def resolve_strike(attacker: Attacker, defender: Defender, strike: Strike,
     if fury_triggered and not immune_base and (not hooks or hooks.fury):
         fury_total, fury_rolls, _, _ = roll_dice_expr(f"1d{die_sides}")
         if getattr(hooks, "nonlethal_fury", False):
-            defender.nonlethal += fury_total
+            defender.take_mixed_packet(0, fury_total)
             entry["nonlethal_damage"] = entry.get("nonlethal_damage", 0) + fury_total
         else:
             defender.take_packet(fury_total)

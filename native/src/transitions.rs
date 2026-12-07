@@ -12,9 +12,28 @@ struct Request {
 #[derive(Deserialize)]
 #[serde(tag = "op", rename_all = "snake_case", deny_unknown_fields)]
 enum Transition {
+    PowerAttack {
+        amount: u32,
+        category: String,
+    },
     Damage {
         hp: i64,
         amount: u64,
+    },
+    InjuryPacket {
+        hp: i64,
+        nonlethal: u64,
+        lethal_damage: u64,
+        nonlethal_damage: u64,
+    },
+    DisarmContest {
+        attacks: [i32; 2],
+        grips: [String; 2],
+        size_difference: i32,
+        accuracy: [i32; 2],
+        improved: bool,
+        locked: bool,
+        faces: [u8; 2],
     },
     Cripple {
         limbs: Vec<String>,
@@ -67,8 +86,60 @@ pub fn resolve(line: &str) -> Result<Value, String> {
         return Err("unsupported protocol or scope".into());
     }
     let value = match req.transition {
+        Transition::PowerAttack { amount, category } => {
+            let factor = match category.as_str() {
+                "light" => 0,
+                "unarmed" | "natural" | "one_hand" => 1,
+                "two_hand" => 2,
+                _ => return Err("Power Attack needs an explicit melee category".into()),
+            };
+            json!([amount, u64::from(amount) * factor])
+        }
         Transition::Damage { hp, amount } => {
             json!(hp.checked_sub_unsigned(amount).ok_or("hp overflow")?)
+        }
+        Transition::InjuryPacket {
+            hp,
+            nonlethal,
+            lethal_damage,
+            nonlethal_damage,
+        } => json!([
+            hp.checked_sub_unsigned(lethal_damage)
+                .ok_or("hp overflow")?,
+            nonlethal
+                .checked_add(nonlethal_damage)
+                .ok_or("nonlethal overflow")?
+        ]),
+        Transition::DisarmContest {
+            attacks,
+            grips,
+            size_difference,
+            accuracy,
+            improved,
+            locked,
+            faces,
+        } => {
+            if !faces.iter().all(|face| (1..=20).contains(face)) {
+                return Err("invalid disarm die".into());
+            }
+            let mut bonuses = [0_i64; 2];
+            for i in 0..2 {
+                let size = i64::from(size_difference) * if i == 0 { 1 } else { -1 };
+                let grip = match grips[i].as_str() {
+                    "light" => -4,
+                    "one_hand" => 0,
+                    "two_hand" => 4,
+                    _ => return Err("invalid weapon grip".into()),
+                };
+                bonuses[i] =
+                    i64::from(attacks[i]) + i64::from(accuracy[i]) + grip + 4 * size.max(0);
+            }
+            bonuses[0] += if improved { 4 } else { 0 };
+            bonuses[1] += if locked { 10 } else { 0 };
+            json!([
+                bonuses,
+                bonuses[0] + i64::from(faces[0]) > bonuses[1] + i64::from(faces[1])
+            ])
         }
         Transition::Cripple {
             mut limbs,

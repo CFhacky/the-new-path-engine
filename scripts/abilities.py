@@ -56,6 +56,9 @@ def power_exchange(amount, e):
     if not amount or e.get("ranged"):
         return 0, 0
     category = e.get("power_category")
+    backend = f._transition_backend.get()
+    if backend:
+        return tuple(backend("power_attack", amount=amount, category=category))
     require(category in POWER_FACTORS, "Power Attack needs an explicit melee category")
     return amount, amount * POWER_FACTORS[category]
 

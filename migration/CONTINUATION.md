@@ -6,7 +6,7 @@ Follow [phase status](STATUS.md) and [original acceptance criteria](ROADMAP.md) 
 
 ## Phase 4 restraint
 
-The shared strike resolver accepts explicit base and Fury damage modes and retains separate lethal riders after damage reduction. The controlled strike regression exercises both Fury modes. Neither mode establishes a campaign ruling. Continue in the same implementation PR with roster health thresholds, turn restrictions, opportunity eligibility and dated pit restraint tests. Keep the checklist item open until the whole sequence passes.
+The Rust backend now resolves disarm from the two recorded faces, weapon grips, size difference, accuracy, locked grip and feat, and applies mixed injury packets atomically. Python still orchestrates eligibility and chooses actions. The shared strike resolver accepts explicit base and Fury damage modes and retains separate lethal riders after damage reduction. The controlled strike regression exercises both Fury modes. Neither mode establishes a campaign ruling. Continue in the same implementation PR with roster health thresholds, turn restrictions, opportunity eligibility and dated pit restraint tests. Keep the checklist item open until the whole sequence passes.
 
 ## Rilvyr unarmed fallback
 

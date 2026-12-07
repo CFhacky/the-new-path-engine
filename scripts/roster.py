@@ -1538,14 +1538,22 @@ class Turn(a.Turn):
         grip = {"light": -4, "one_hand": 0, "two_hand": 4}
         attack = self.held_disarm_profile(attacker)
         defense = self.held_disarm_profile(defender)
-        attack_bonus = attack["attack"] + grip[attack["grip"]] + 4 * max(0, scale)
-        defend_bonus = defense["attack"] + grip[defense["grip"]] + 4 * max(0, -scale)
-        attack_bonus += self.mod(attacker, "accuracy") - self.u[attacker].get("expertise", 0)
-        defend_bonus += self.mod(defender, "accuracy") - self.u[defender].get("expertise", 0)
-        attack_bonus += 4 if feat else 0
-        defend_bonus += 10 if defense.get("locked") else 0
+        accuracy = [self.mod(i, "accuracy") - self.u[i].get("expertise", 0)
+                    for i in (attacker, defender)]
         faces = [self.die(20), self.die(20)]
-        success = faces[0] + attack_bonus > faces[1] + defend_bonus
+        backend = a.f._transition_backend.get()
+        if backend:
+            (attack_bonus, defend_bonus), success = backend(
+                "disarm_contest", attacks=[attack["attack"], defense["attack"]],
+                grips=[attack["grip"], defense["grip"]], size_difference=scale,
+                accuracy=accuracy, improved=bool(feat), locked=bool(defense.get("locked")),
+                faces=faces)
+        else:
+            attack_bonus = attack["attack"] + grip[attack["grip"]] + 4 * max(0, scale)
+            defend_bonus = defense["attack"] + grip[defense["grip"]] + 4 * max(0, -scale)
+            attack_bonus += accuracy[0] + (4 if feat else 0)
+            defend_bonus += accuracy[1] + (10 if defense.get("locked") else 0)
+            success = faces[0] + attack_bonus > faces[1] + defend_bonus
         self.events.append(dict(
             actor=attacker, target=defender, disarm="counter" if counter else "attempt",
             faces=faces, bonuses=[attack_bonus, defend_bonus], improved_disarm=feat, success=success,
