@@ -100,10 +100,12 @@ class EvidenceTests(unittest.TestCase):
         with patch.object(gm_evidence, "page_text", return_value=(page(SOURCE, {}), {}, passages, True)):
             arcane = gm_evidence.preview_atiesh(None, ["major_arcane"])
             mind = gm_evidence.preview_atiesh(None, ["major_mind"])
-            both = gm_evidence.preview_atiesh(None, ["major_arcane", "major_mind"])
+            untimed = gm_evidence.preview_atiesh(None, ["major_arcane", "major_mind"])
+            both = gm_evidence.preview_atiesh(None, ["major_arcane", "major_mind"], same_tenday=True)
         self.assertEqual(arcane["raven_form"], "eligible")
         self.assertEqual(arcane["paired_operation"], "waiting_on_both_major_sockets")
         self.assertEqual(mind["raven_form"], "needs_ruling_on_single_socket")
+        self.assertEqual(untimed["paired_operation"], "same_tenday_required")
         self.assertEqual(both["paired_operation"], "eligible")
 
 
