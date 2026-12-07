@@ -125,12 +125,14 @@ BUILTINS = {
     "Legendary Resistance": dict(time="save", cost={"resistance": 1}, effects=[dict(op="pass")]),
     "Iron Heart Focus": dict(time="save", prepared=True, effects=[dict(op="reroll")]),
     "Wall of Blades": dict(
-        time="before", prepared=True, effects=[dict(op="replace_ac", value="$opposed_roll")]
+        time="before", prepared=True, weapon_counter=True,
+        effects=[dict(op="replace_ac", value="$opposed_roll")]
     ),
     "Pearl of Black Doubt": dict(
         time="miss",
         free=True,
-        effects=[dict(op="mod", stat="ac", value=2, until="start", stack=True)],
+        melee_trigger="any_reach",
+        effects=[dict(op="mod", stat="ac", value=2, until="start", stack=True, group="pearl")],
     ),
     "Afterimage": dict(
         time="hurt",
@@ -188,6 +190,7 @@ KEYS = {
     "living_self",
     "spoken_command",
     "melee_trigger",
+    "weapon_counter",
     "will_only",
     "save_only",
     "stride",
@@ -1068,6 +1071,14 @@ def validate(report):
                 )
             integer(spec.get("fatigue", 0), 0)
             require(spec["time"] in TIMES, "invalid window")
+            if "melee_trigger" in spec:
+                require(
+                    type(spec["melee_trigger"]) is bool or spec["melee_trigger"] == "any_reach",
+                    "invalid melee trigger",
+                )
+            if "weapon_counter" in spec:
+                require(spec["weapon_counter"] is True and spec["time"] == "before",
+                        "weapon counter requires an incoming attack window")
             if "save_only" in spec:
                 require(spec["time"] == "pre_save" and spec["save_only"] in ("fort", "ref", "will"),
                         "invalid save filter")
@@ -1567,9 +1578,18 @@ class Turn:
         if a.get("ranged_trigger") and not self.window.get("ranged"):
             return self.reject("not ranged")
         if a.get("melee_trigger") and (
-            not self.window.get("melee_contact") or self.distance(i) > 5
+            not self.window.get("melee_contact")
+            or (a["melee_trigger"] is True and self.distance(i) > 5)
         ):
-            return self.reject("not adjacent melee")
+            return self.reject("no eligible melee attack")
+        if a.get("weapon_counter"):
+            if self.window.get("loses_dodge"):
+                return self.reject("Dexterity to AC denied")
+            if (
+                "disarmed" in u.get("statuses", [])
+                or "Arm/Weapon Hand" in self.d[i].crippled
+            ):
+                return self.reject("melee weapon unavailable")
         if self.window.get("loses_dodge") and any(e["op"] == "dodge_ac" for e in a["effects"]):
             return self.reject("dodge bonus unavailable")
         if a.get("will_only") and self.window.get("save_type") != "will":

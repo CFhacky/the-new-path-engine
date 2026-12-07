@@ -113,3 +113,11 @@ Prepared expenditure, hit and miss, natural-one Concentration checks and additiv
 Zephyr Dance spends one prepared immediate reaction to grant +4 dodge AC against the incoming attack. It cannot grant that dodge bonus while the resolver marks dodge AC unavailable. The modifier lives only in that attack's window. The live test checks that an otherwise successful attack misses, and that a flat-footed defender with denied dodge receives no bonus and spends no reaction.
 
 Insightful Strike and Greater Insightful Strike now use the Concentration result as their full pre-armor damage. The replacement excludes ordinary damage modifiers, precision dice and damage riders. The live test adds +11 ordinary damage to the attacker and checks that the two maneuvers still deal exactly the check result and twice that result. The existing hybrid armor, critical and injury rules stay in place. Private Codex hashes now verify all three source entries.
+
+### Existing Wall of Blades and Pearl of Black Doubt bindings
+
+The original Codex text now supplies exact receipts for both historical maneuvers. Wall of Blades checks the incoming attack window, rejects denied Dexterity and respects tracked disarm and weapon-hand impairment. The supplied attack bonus represents the declared held weapon. The stated counter retains the higher of ordinary AC and the counter roll. Alternate weapon selection after item loss remains a sheet or scene binding.
+
+Pearl of Black Doubt gains +2 dodge AC on a qualifying melee attack that misses chassis AC, including reach beyond five feet. Ranged attacks do not qualify. Bonuses accumulate in a distinct modifier group and expire at the start of the owner's next turn. Turning off the stance removes the bonuses. The hybrid active-defense layer still follows the ordinary attack resolution.
+
+The measured 250-bout pit audit retains 164 scoped Arik outcomes and 86 unresolved lethal outcomes. All remain unplayed. No new item, resource or ability was granted.

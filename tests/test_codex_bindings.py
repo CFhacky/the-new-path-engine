@@ -75,7 +75,7 @@ class CodexBindings(unittest.TestCase):
             before = cli.compile_files([path])
             after = cli.compile_files([path], references="registry", bind_codex=True)
         self.assertEqual(after["rules"], before["rules"])
-        self.assertEqual(after["codex_bindings"][0]["status"], "existing rule matched")
+        self.assertEqual(after["codex_bindings"][0]["status"], "existing rule retained")
         self.assertEqual(after["codex_bindings"][0]["label"], "Guard")
 
     @unittest.skipUnless(

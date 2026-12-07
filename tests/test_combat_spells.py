@@ -49,8 +49,8 @@ class CombatSpells(unittest.TestCase):
     def test_exported_ocr_is_separate_from_a_pinned_maneuver_index(self):
         from scripts import corpus_coverage
 
-        row = dict(sys="D&D 3.5e", fam="maneuver", name="Wall of Blades",
-                   book="Tome of Battle", page="70", full="private OCR")
+        row = dict(sys="D&D 3.5e", fam="maneuver", name="Iron Heart Focus",
+                   book="Tome of Battle", page="68", full="private OCR")
         _, results = corpus_coverage.coverage([row, dict(row, page="71")])
         self.assertEqual([r["status"] for r in results],
                          ["metadata_match_with_new_text", "needs_adapter"])

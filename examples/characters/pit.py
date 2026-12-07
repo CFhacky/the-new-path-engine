@@ -515,7 +515,7 @@ def prepare(mode, school, source=None, single_check=False, native_patient=False)
     ]
     ar["policy"] = first + [k for k in aa if k not in first]
     if source:
-        rr["Pearl of Black Doubt"] = dict(template="Pearl of Black Doubt", melee_trigger=True)
+        rr["Pearl of Black Doubt"] = dict(template="Pearl of Black Doubt")
         rr["Wall of Blades"]["when"] = "would_hit"
     else:
         for name in (

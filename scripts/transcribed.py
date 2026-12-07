@@ -205,6 +205,7 @@ def maneuver(
                 time="before",
                 when="would_hit",
                 prepared=True,
+                weapon_counter=True,
                 effects=[dict(op="replace_ac", value=f"1d20{number(attack):+d}")],
             )
     if action == "1 standard action" and name in ("Insightful Strike", "Greater Insightful Strike"):
@@ -226,8 +227,8 @@ def maneuver(
         return dict(
             time="miss",
             free=True,
-            melee_trigger=True,
-            effects=[dict(op="mod", stat="ac", value=2, until="start", stack=True)],
+            melee_trigger="any_reach",
+            effects=[dict(op="mod", stat="ac", value=2, until="start", stack=True, group="pearl")],
         )
     raise ValueError("unsupported mapping " + name)
 
@@ -316,7 +317,6 @@ def stance_options(rules):
     """Install mutually exclusive swift changes for a character trained in both stances."""
     pearl = maneuver("Pearl of Black Doubt")
     pearl["unless_effect"] = "punishing"
-    pearl["effects"][0]["group"] = "pearl"
     rules["Pearl of Black Doubt"] = pearl
     rules["Enter Punishing"] = dict(
         time="swift",
