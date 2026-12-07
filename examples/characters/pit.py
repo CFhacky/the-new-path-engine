@@ -6,7 +6,7 @@ from copy import deepcopy as cp
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts"))
-import roster as r, abilities as a, sheets, transcribed, field_spells
+import roster as r, abilities as a, sheets, transcribed
 from surface import build, rule, mod, profile
 
 MANEUVERS = {
@@ -357,8 +357,6 @@ def prepare(mode, school, source=None, single_check=False, native_patient=False)
     for form in ("tempest", "storm"):
         aa[form + " routine"]["effects"][1]["flurry_slots"] = [0, 1]
     aa["Kicks and Talons"]["effects"][1]["flurry_slots"] = [0, 1]
-    fields = [{}, {}]
-    receipts = [[], []]
     if not source:
         for idx, label, name, level, rounds in [
             (0, "Shadow Arts darkness", "Darkness", 11, 110),
@@ -373,13 +371,9 @@ def prepare(mode, school, source=None, single_check=False, native_patient=False)
             if idx:
                 cards[idx].setdefault("pools", {})[label] = {"max": 1}
                 cost = {label: 1}
-            ability, field, receipt = field_spells.compile_spell(
-                name, level, cost=cost, rounds=rounds
+            cards[idx]["abilities"][label] = dict(
+                transcription=name, params=dict(level=level, cost=cost, rounds=rounds)
             )
-            cards[idx]["abilities"][label] = ability
-            if field:
-                fields[idx][label] = field
-            receipts[idx].append(receipt)
         if carrier:
             _, derived_stun = transcribed.stunning_fist(ar, monk_bonus=True)
             for rule_spec in aa.values():
@@ -473,10 +467,6 @@ def prepare(mode, school, source=None, single_check=False, native_patient=False)
             for n in dict.fromkeys([*rr, "Punishing Stance"])
             if n in transcribed.sources()
         ]
-    if not source:
-        for idx, rep in enumerate(reports):
-            rep["fields"] = fields[idx]
-            rep["spell_sources"] = receipts[idx]
     for rep in reports:
         if not rep["ready"]:
             raise ValueError(rep["errors"])
