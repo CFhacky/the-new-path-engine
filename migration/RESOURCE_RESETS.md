@@ -18,7 +18,7 @@ An optional `reset_source` contains exactly a source name and SHA-256 receipt. T
 
 | Character | Verified | Declared, source open | Unresolved | Notes |
 |---|---:|---:|---:|---|
-| Arik | 20 | 0 | 1 | `souls` is open by design |
+| Arik | 21 | 0 | 0 | `souls` bound to "3 souls/day"; the 54-soul stock is recorded separately |
 | Rilvyr | 3 | 0 | 0 | Three drow racial pools, once per day |
 
 PR 89 binds 14 Arik clocks to exact claims on the dated level-20 page. They are listed in [arik-reset-sources.json](../examples/characters/arik-reset-sources.json). Each receipt is the SHA-256 of the claim text, and no page text is stored.
@@ -30,10 +30,10 @@ PR 89 binds 14 Arik clocks to exact claims on the dated level-20 page. They are 
 
 `surface.bind_resets` applies the table to whatever pools a mode compiles. A pool that already declares a different cadence fails the build.
 
-`souls` remains unresolved. The sheet records souls as a held stock (54 on the dated page), spent one per Dream Knowledge call and replenished by Soul Consumption, not by a reset. The fixture's cap of 3 has no source. In an encounter the daily `calls` limit of 3 binds first, so the cap doesn't change outcomes. Modelling the stock needs a non-renewing balance owned by campaign state.
+`souls` is now bound to the sheet's Combat Techniques entry, "Dream Knowledge (3 souls/day)". The receipt hashes that entry as fetched, with its bold markup kept. The held stock is a separate fact: 54 souls in Tempest, per the "Soul Consumption" entry (receipt `fd9c0058c72e…`, the sentence alone). It is replenished by Soul Consumption, not by a reset. Within a day the 3/day spend and the daily `calls` limit of 3 bind long before the stock does. Persisting the stock across days still needs a non-renewing balance owned by campaign state.
 
 The measured adaptive-both regression is unchanged at 164 Arik outcomes and 86 pending lethal resolutions (seeds 5000–5249), and the 210-configuration preparation audit is identical. The receipts change provenance, not behaviour.
 
 ## Next executable work
 
-Arik's cadences are bound except the `souls` stock. Rilvyr's racial clocks, Luck Blade possession, Good Fortune, Immortal Essence and Death Throes are bound. Death Throes remains unavailable in a particular scene until the GM supplies its unstated save category and DC plus the affected target list. Do not add automatic day or rest recovery until campaign state has an explicit elapsed-time owner.
+All of Arik's cadences are bound. The cross-day souls stock is a campaign-state item, not a cadence. Rilvyr's racial clocks, Luck Blade possession, Good Fortune, Immortal Essence and Death Throes are bound. Death Throes remains unavailable in a particular scene until the GM supplies its unstated save category and DC plus the affected target list. Do not add automatic day or rest recovery until campaign state has an explicit elapsed-time owner.

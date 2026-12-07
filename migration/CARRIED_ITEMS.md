@@ -69,8 +69,24 @@ The default vault state and a temporary operation loadout are both true at diffe
 
 Compiling the dated overlay does not mutate `arik.json`, create a dagger form, supply an attack profile, copy `quantity` into encounter resources or authorize the loadout at any other date. This is the reusable pattern for later operation cards: preserve default ownership in the base sheet and override only the explicitly dated possession/location facts.
 
+## Linked-page reconciliation (7 December 2026)
+
+The item pages and operation records linked from the dated level-20 sheet were read. Receipts follow the existing convention: SHA-256 of `<row label> | <cell sentence>` for table rows. Re-hashing the Dimensional Anchor Pendant row reproduces the stored receipt `b78cc3129bf8…`.
+
+- **Added:** the Dodecahedron, carried in the Cloak of Wandering Thunder's inner pocket on the Stride ensemble (`78b1281ef2f1…`). It holds Lethrask's soul whole (`7ad6201475c7…`).
+- **Recorded, not an encounter resource:** Lethrask is also the XP cup, `Cup: 259,200 − 10,950 = 248,250 left` by Kythorn 1497 DR (`779897c860b5…`). It is spent one level per monthly sip. It exceeds the inventory counter range and does not belong in combat, so it stays in campaign state.
+- **Excluded:** the Sovereign glove blast core. Its 26/26 charges and Powerstrike 1/1 are dated 8 Hammer 1504 DR on the forward equipment branch. The level-20 sheet places the Last Door and blast core on a "completed later commissioning horizon" (`3f4d7f689462…`), so they are not backdated.
+- **Conflicts resolved toward the dated sheet:**
+  - The Pendant's and Boots' Notion location properties were last set on 3 February 2026 and only say "carried". The level-20 sheet's later rows stand.
+  - An older operation reference says one Luck Blade Wish remains. The sheet's 29 October 2026 ruling of two protected Wishes stands.
+  - The original Blast Scepter's own page records 35 charges in Shi'van's custody. It remains excluded from Arik's card either way.
+- **Stored state on existing items:** Tempest's 54 souls (see [resource resets](RESOURCE_RESETS.md)), its two installed runes and one empty socket, and the Mask's recognition meter are descriptive. None is an expendable encounter counter.
+- **Future, not present:** Sister's Revenge cigars are a 1506 design, unplayed.
+
+No linked page establishes present ammunition or consumables.
+
 ## Remaining item work
 
-This pass binds only the selected dated possession statements above. Linked subpages, dated operation cards and other campaign assets still require item-by-item reconciliation for any remaining stored property, ammunition and consumables. An inventory record is not evidence that an item is usable, available in the current scene or approved for expenditure.
+The linked item pages are reconciled. The older operation reports (BS-I, EE and GEX series), the glove subpages and the Pale Name pages were not read item by item; their end-of-test states are historical, and the sheet repeats them under historical sections. An inventory record is not evidence that an item is usable, available in the current scene or approved for expenditure.
 
 No campaign event, Wish use, item transfer or new combat form is created by this work.

@@ -89,7 +89,7 @@ Sheet Tumble +14.
 | rend | 1 | encounter | Arik level-20 sheet: Sovereign's Rend once per encounter 353940c0e4b4 | verified |
 | resistance | 4 | day | Arik level-20 sheet: Legendary Resistance four a day fcb29545cda0 | verified |
 | return | 1 | round | Arik level-20 sheet: Retaliate one per round e45b20655638 | verified |
-| souls | 3 | unspecified |  | unresolved |
+| souls | 3 | day | Arik level-20 sheet: Dream Knowledge 3 souls/day 11becb6488d9 | verified |
 | sovereign | 4 | round | Arik level-20 sheet: Sovereign four shared points per round 4ca241adfd8e | verified |
 | stun_daily | 13 | day | Stunning Fist 04104943696f | verified |
 | stun_round | 1 | round | Stunning Fist 04104943696f | verified |
@@ -109,6 +109,7 @@ Sheet Tumble +14.
 | Compass of New Paths | carried | fitted case | Arik level-20 sheet: four Cloak anchors carried in fitted cases f213bf0b0e32 |  | non-executable; not copied into encounter pools |
 | Crown of Living Lightning | carried | fitted case | Arik level-20 sheet: four Cloak anchors carried in fitted cases f213bf0b0e32 |  | non-executable; not copied into encounter pools |
 | Dimensional Anchor Pendant | worn | throat | Arik level-20 sheet: Dimensional Anchor Pendant worn at throat b78cc3129bf8 |  | non-executable; not copied into encounter pools |
+| Dodecahedron | carried | Cloak of Wandering Thunder inner pocket (Stride ensemble) | Arik level-20 sheet: Dodecahedron in the Cloak's inner pocket 78b1281ef2f1, Arik level-20 sheet: Lethrask's soul held whole in the Dodecahedron 7ad6201475c7 |  | non-executable; not copied into encounter pools |
 | Lambda substrate | integrated | body (second skin) | Arik level-20 sheet: Lambda substrate is a second skin, not armor e4fac2d1cb0a |  | non-executable; not copied into encounter pools |
 | Linked Bag | carried | on body (container unspecified) | Arik level-20 sheet: Arik's Linked Bag on his body 89fa495c9d42 |  | non-executable; not copied into encounter pools |
 | Luck Blade | carried | belt | Arik level-20 sheet: Luck Blade at the belt 041e1f3e40c9, Arik level-20 sheet: Luck Blade owned and carried b94686b47157 | wishes 2/2 protected | non-executable; not copied into encounter pools |

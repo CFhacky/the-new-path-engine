@@ -15,3 +15,7 @@ These questions do not block scheduler work. Label affected runs provisional.
 * For the measured Death Throes pit, the scene still needs an authoritative save type, DC, success effect, odd-point assignment and affected targets. The default batch identifies the affected bouts as pending lethal resolution. See [the binding contract](DEATH_THROES.md).
 
 * Does Punishing Stance's extra 1d6 add to Insightful Strike's replacement damage? The engine currently excludes it, and [the repertoire coverage](RILVYR_REPERTOIRE.md) pins that behaviour. The result is provisional until ratified.
+
+* Which Power Attack category applies to Arik's Sovereign Talons? Twenty-four Talon profiles are listed under "Unclassified melee profiles" in the [character inventory](CHARACTER_INVENTORY.md). The dated Multiattack ruling makes the Talons natural only for that prerequisite. Until a ruling, Talon Power Attack entries must stay zero.
+
+* Arik's Precise Shot profile and a native unarmed Parry value both lack source evidence on the dated sheet. Supply the category and value, or confirm that they are absent.

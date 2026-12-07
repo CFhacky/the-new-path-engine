@@ -16,9 +16,9 @@ from test_characters import a, card, setup  # noqa: E402
 import pit, resource_state, roster as r, surface  # noqa: E402
 
 TABLE = surface.arik_resets()
-# The sheet records souls as a held stock spent one per Dream Knowledge call,
-# not a renewing pool. Its cadence stays open by design.
-OPEN = {"souls"}
+# Every pool is bound. Souls follow the sheet's "3 souls/day" for Dream
+# Knowledge; the 54-soul stock in Tempest never binds within one day.
+OPEN = set()
 
 
 class EncounterCadence(unittest.TestCase):
