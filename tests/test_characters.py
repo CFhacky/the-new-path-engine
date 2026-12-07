@@ -255,6 +255,30 @@ class Intake(unittest.TestCase):
         ):
             self.assertNotIn(excluded, report["card"]["inventory"])
 
+    def test_dated_inventory_overlay_does_not_change_default_or_grant_execution(self):
+        default = cli.compile_files([EX / "arik.json"])
+        operation = cli.compile_files(
+            [EX / "arik.json"], overlay=EX / "arik-unohana-inventory.json"
+        )
+        self.assertTrue(default["ready"], default["errors"])
+        self.assertTrue(operation["ready"], operation["errors"])
+        self.assertEqual(
+            (
+                default["card"]["inventory"]["Six soul-enhanced daggers"]["state"],
+                default["card"]["inventory"]["Six soul-enhanced daggers"]["location"],
+            ),
+            ("stored", "heir reserve vault"),
+        )
+        daggers = operation["card"]["inventory"]["Six soul-enhanced daggers"]
+        self.assertEqual((daggers["state"], daggers["location"]), ("carried", "belt roll"))
+        self.assertEqual(daggers["counters"]["quantity"]["current"], 6)
+        self.assertEqual(
+            daggers["sources"][0]["sha256"],
+            "139af41438b7e3ae96906777f21ef8b4b3b4834a12ce2fdb2e2d6fffa142ef20",
+        )
+        self.assertNotIn("Six soul-enhanced daggers", operation["card"].get("forms", {}))
+        self.assertNotIn("quantity", a.unit(operation)["left"])
+
 
 class Runtime(unittest.TestCase):
     def test_daily_reset_is_external_and_source_backed(self):
