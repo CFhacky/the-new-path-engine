@@ -2,6 +2,12 @@
 
 Follow [phase status](STATUS.md) and [original acceptance criteria](ROADMAP.md) first. Earlier next-step notes below are historical. Update phase status on every pass.
 
+## Phase 4 stored and packed property
+
+Arik's dated sheet now records five additional non-executable possession states: the Dimensional Anchor Pendant worn at the throat, six soul-enhanced daggers stored in the heir-reserve vault, the Medallion from Between Planes packed in a carried pouch, the Boots of Temporal Displacement as a packed alternate and the Mask of Varn carried at an unspecified slot. The dagger brace retains an external `quantity 6/6` counter which never becomes ammunition or an encounter pool.
+
+The default card deliberately excludes the transferred Linked Bag, the later-horizon Last Door assembly, the unequipped Second Landing / Open Wing prototypes with no recorded default storage location, and Nightwind / the original Blast Scepter after their transfers. A bounded source search found no present Arik ammunition or consumable quantity/location claim: nearby potion, scroll and ammunition references belong to historical scenes, unit logistics or another assignee. Controlled tests enforce the five states, count, unchanged Charisma, non-executable boundary and four exclusions. Phase 4 remains active. Next inspect the linked item and dated-operation records for any remaining current stored property or consumable state; do not treat a past scene loadout as present availability.
+
 ## Phase 4 default armor and integrated systems
 
 The inventory schema now admits an explicit `integrated` state. Arik's dated sheet records the Original Pauldrons / Sabatons as his default armor pieces, Stormheart as an integrated personal system rather than a removable stone and Lambda as a second skin rather than armor. The compiled inventory preserves those distinctions and deliberately excludes the Stride articulated torso, which the same source calls an alternate frame rather than default kit.
