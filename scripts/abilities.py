@@ -197,6 +197,7 @@ KEYS = {
     "group",
     "requires_effect",
     "lock_prepared",
+    "provokes",
 }
 OPS = {
     "reflect",
@@ -693,6 +694,9 @@ def validate(report):
                 )
             integer(spec.get("fatigue", 0), 0)
             require(spec["time"] in TIMES, "invalid window")
+            if "provokes" in spec:
+                action = skill_check.ACTIONS_TABLE.get(spec["provokes"])
+                require(action and action["provokes_aoo"] is True, "unverified provoking action")
             for key in ("needs_status", "blocked_status"):
                 if key in spec:
                     require(isinstance(spec[key], str) and spec[key], "invalid status")

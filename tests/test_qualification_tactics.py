@@ -175,10 +175,12 @@ class Integration(unittest.TestCase):
 
     def test_light_and_outline(self):
         t = self.turn(1)
+        t.people[0]["position"] = [10, 0, 0]
         t.fire(1, "main", "Drow darkness")
         self.assertEqual(t.concealment(1, 0), 20)
         self.assertEqual(t.u[1]["left"]["Drow darkness"], 0)
         t = self.turn(1)
+        t.people[0]["position"] = [10, 0, 0]
         t.c[0]["sr"] = 0
         t.fire(1, "main", "Faerie Fire")
         t.people[0]["invisible"] = True
@@ -996,6 +998,47 @@ class Integration(unittest.TestCase):
         self.assertLessEqual(result["units"][0]["native"]["hp"], 0)
         self.assertEqual(result["units"][0]["form"], "narrow")
         self.assertTrue(any(e.get("cancelled") == "sheathe a weapon" for e in log["events"]))
+
+    def test_spell_like_opportunity_can_disrupt_rilvyr(self):
+        reports = pit.prepare("measured", "default")
+        for name in ("Drow darkness", "Dancing Lights", "Faerie Fire"):
+            self.assertEqual(reports[1]["rules"][name]["provokes"], "use spell-like ability")
+        incomplete = pit.actors(reports, 5)
+        del incomplete[1]["spells"]["Drow darkness"]
+        with self.assertRaisesRegex(ValueError, "requires concentration data"):
+            r.start(reports, incomplete, 1, True)
+        reports[0]["rules"]["narrow single"]["effects"][0].update(
+            accuracy=100, bonus=20, dice="1d6"
+        )
+        actors = pit.actors(reports, 5)
+        actors[1]["spells"]["Drow darkness"]["concentration"] = -100
+        state = r.start(reports, actors, 1, True)
+        state["order"] = [1, 0]
+        result, log = r.step(state, dict(main="Drow darkness", swift="pass"))
+        event = next(e for e in log["events"] if "opportunity_attack" in e)
+        self.assertEqual(event["provoked_by_action"], "use spell-like ability")
+        self.assertTrue(any(e.get("reason") == "concentration" for e in log["events"]))
+        self.assertFalse(any("created" in e for e in log["events"]))
+        self.assertEqual(result["units"][1]["left"]["Drow darkness"], 0)
+
+        actors = pit.actors(reports, 5)
+        actors[1]["spells"]["Drow darkness"]["concentration"] = 100
+        state = r.start(reports, actors, 1, True)
+        state["order"] = [1, 0]
+        _, log = r.step(state, dict(main="Drow darkness", swift="pass"))
+        self.assertTrue(any("concentration" in e for e in log["events"]))
+        self.assertTrue(any("created" in e for e in log["events"]))
+
+    def test_declared_ranged_attack_provokes_without_magic_data(self):
+        reports = pit.prepare("measured", "default")
+        reports[0]["rules"]["Lightning Arsenal at 30 ft"]["provokes"] = "attack (ranged)"
+        state = r.start(reports, pit.actors(reports, 5), 52, True)
+        state["order"] = [0, 1]
+        _, log = r.step(
+            state, dict(main="Lightning Arsenal at 30 ft", swift="pass")
+        )
+        event = next(e for e in log["events"] if "opportunity_attack" in e)
+        self.assertEqual(event["provoked_by_action"], "attack (ranged)")
 
     def test_designation_and_stun_are_distinct_from_native_dodge(self):
         def ac(designated, stunned):

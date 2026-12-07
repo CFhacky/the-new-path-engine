@@ -144,6 +144,16 @@ def start(reports, actors, seed=0, scoped=False, zones=None):
                 a.integer(x[k], 0)
         for k in ("requires_ground", "spells", "fields", "sustain"):
             require(set(x.get(k, {})) <= set(reports[i]["rules"]), "unknown scene ability")
+        concentration_actions = {
+            name
+            for name, rule in reports[i]["rules"].items()
+            if rule.get("provokes")
+            in ("cast a spell (1 action casting time)", "use spell-like ability")
+        }
+        require(
+            concentration_actions <= set(x.get("spells", {})),
+            "provoking magic requires concentration data",
+        )
         for spec in x.get("spells", {}).values():
             a.integer(spec["level"], 0)
             a.integer(spec["concentration"])
@@ -564,7 +574,7 @@ class Turn(a.Turn):
             require(
                 not set(plan).intersection({"path", "move", "retrieve"}), "standing spends move"
             )
-            if not self.provoke_action(i, "stand up from prone"):
+            if not self.provoke_action(i, "stand up from prone")[0]:
                 self.events.append(dict(actor=i, cancelled="stand up from prone"))
                 return True
             self.u[i].pop("prone", None)
@@ -685,7 +695,7 @@ class Turn(a.Turn):
             )
             require(not self.moved and "form" not in plan, "retrieval spends move")
             require(self.c[i]["forms"][name].get("limb") not in self.d[i].crippled, "impaired")
-            if not self.provoke_action(i, "pick up an item"):
+            if not self.provoke_action(i, "pick up an item")[0]:
                 self.events.append(dict(actor=i, cancelled="pick up an item"))
                 return True
             del drops[name]
@@ -735,6 +745,7 @@ class Turn(a.Turn):
         """Resolve one opportunity per threatening enemy for one provoking action."""
         action = a.skill_check.ACTIONS_TABLE.get(reason)
         require(action and action["provokes_aoo"] is True, "unverified provoking action")
+        damage = []
         for attacker in self.enemies(mover):
             if attacker in provoked or not self.present(attacker):
                 continue
@@ -758,6 +769,7 @@ class Turn(a.Turn):
             unit["opportunity_left"] -= 1
             prior = self.target
             dreams = [u.get("dream") for u in self.u]
+            hp = self.d[mover].hp
             try:
                 self.bind(attacker, mover)
                 self.events.append(
@@ -782,20 +794,24 @@ class Turn(a.Turn):
                         entry.pop("dream", None)
                     else:
                         entry["dream"] = dream
+            if hp > self.d[mover].hp:
+                damage.append(hp - self.d[mover].hp)
             if not self.present(mover) or self.disabled(mover) or self.done():
-                return
+                return damage
+        return damage
 
     def provoke_movement(self, mover, origin, provoked):
         self.provoke_threats(mover, origin, provoked, "move more than 5 feet")
 
     def provoke_action(self, actor, reason):
-        self.provoke_threats(actor, self.people[actor]["position"], set(), reason)
-        return self.present(actor) and not self.disabled(actor) and not self.done()
+        damage = self.provoke_threats(actor, self.people[actor]["position"], set(), reason)
+        active = self.present(actor) and not self.disabled(actor) and not self.done()
+        return active, damage
 
     def pay_transition_actions(self, i, steps, spent_main):
         """Pay explicit move/main equipment costs inside the spatial turn."""
         for step in steps:
-            if step["operation"] == "stow" and not self.provoke_action(i, "sheathe a weapon"):
+            if step["operation"] == "stow" and not self.provoke_action(i, "sheathe a weapon")[0]:
                 self.events.append(dict(actor=i, cancelled="sheathe a weapon"))
                 self.transition_interrupted = True
                 return True
@@ -910,6 +926,16 @@ class Turn(a.Turn):
         self.target = None
 
     def before_action(self, i, w, name):
+        if i == self.i and w in ("main", "swift", "move"):
+            reason = self.rules[i].get(name, {}).get("provokes")
+            if reason:
+                active, damage = self.provoke_action(i, reason)
+                if not active:
+                    self.events.append(dict(cancelled=name, actor=i, reason="opportunity"))
+                    return False
+                for amount in damage:
+                    if not self.concentration_check(i, name, amount):
+                        return False
         if not self.timeline or i != self.i or w not in ("main", "swift", "move"):
             return True
         original = self.target
@@ -942,18 +968,10 @@ class Turn(a.Turn):
             if self.done() or not self.present(i) or self.disabled(i) or not self.present(original):
                 self.events.append(dict(cancelled=name, actor=i))
                 return False
-            spell = self.people[i].get("spells", {}).get(name)
             damage = hp - self.d[i].hp
             hp = self.d[i].hp
-            if spell and damage > 0:
-                dc = 10 + damage + spell["level"]
-                total = self.die(20) + spell["concentration"]
-                self.events.append(dict(actor=i, concentration=total, dc=dc))
-                if total < dc:
-                    for pool, n in self.rules[i][name].get("cost", {}).items():
-                        self.u[i]["left"][pool] -= n
-                    self.events.append(dict(actor=i, cancelled=name, reason="concentration"))
-                    return False
+            if damage > 0 and not self.concentration_check(i, name, damage):
+                return False
             if w == "move":
                 if "held_by" in self.u[i] or self.u[i].get("prone"):
                     return False
@@ -966,6 +984,20 @@ class Turn(a.Turn):
                 self.events.append(dict(cancelled=name, actor=i))
                 return False
         return True
+
+    def concentration_check(self, i, name, damage):
+        spell = self.people[i].get("spells", {}).get(name)
+        if not spell:
+            return True
+        dc = 10 + damage + spell["level"]
+        total = self.die(20) + spell["concentration"]
+        self.events.append(dict(actor=i, concentration=total, dc=dc, interrupted=name))
+        if total >= dc:
+            return True
+        for pool, n in self.rules[i][name].get("cost", {}).items():
+            self.u[i]["left"][pool] -= n
+        self.events.append(dict(actor=i, cancelled=name, reason="concentration"))
+        return False
 
     def opposing_windows(self, i):
         if not self.present(i):
