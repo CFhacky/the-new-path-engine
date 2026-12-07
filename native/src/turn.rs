@@ -168,8 +168,8 @@ const PROVOKING: [&str; 2] = [CASTING, "move more than 5 feet"];
 const CASTING: &str = "cast a spell (1 action casting time)";
 /// skill_check.ACTIONS_TABLE["_source"].
 const ACTION_SOURCE: &str = "PH p.133-160";
-const ACTOR_KEYS: [&str; 9] =
-    ["id", "team", "position", "speed", "spells", "standard", "opportunity", "flat_footed", "summoned_by"];
+const ACTOR_KEYS: [&str; 10] =
+    ["reach", "id", "team", "position", "speed", "spells", "standard", "opportunity", "flat_footed", "summoned_by"];
 /// Every declaration key the roster accepts (roster.py `run`).
 const DECLARATIONS: [&str; 23] = [
     "toward",
@@ -527,6 +527,9 @@ impl Turn {
             }
             if !a.get("speed").map_or(true, |s| is_int(s) && s.as_i64().is_some_and(|s| s >= 0)) {
                 return unsupported("actor speed");
+            }
+            if !a.get("reach").map_or(true, |s| is_int(s) && s.as_i64().is_some_and(|s| s >= 0)) {
+                return unsupported("actor reach");
             }
             if !a.get("standard").map_or(true, |s| s.as_array().is_some_and(|s| s.iter().all(Value::is_string))) {
                 return unsupported("standard actions");
@@ -1126,6 +1129,22 @@ impl Turn {
     }
     fn pos(&self, k: usize) -> P {
         coords(&self.s["actors"][k]["position"]).unwrap_or([0.0; 3])
+    }
+    /// The actor's reach in feet (roster default 5).
+    fn reach(&self, k: usize) -> f64 {
+        self.s["actors"][k].get("reach").and_then(Value::as_f64).unwrap_or(5.0)
+    }
+    /// roster.Turn.target_engaged_in_melee: a creature on the attacker's side
+    /// with an opportunity rule threatens the target.
+    fn engaged(&self, i: usize, j: usize) -> bool {
+        (0..self.n).any(|k| {
+            k != j
+                && self.present(k)
+                && self.team(k) == self.team(i)
+                && self.s["actors"][k].get("opportunity").and_then(Value::as_str).is_some_and(|r| !r.is_empty())
+                && self.sees(k, j)
+                && self.dist(k, j) <= self.reach(k)
+        })
     }
     fn dist(&self, a: usize, b: usize) -> f64 {
         dist(self.pos(a), self.pos(b))
@@ -2023,7 +2042,7 @@ impl Turn {
             if candidates.is_some_and(|c| c != attacker) || provoked.contains(&attacker) || !self.present(attacker) {
                 continue;
             }
-            if dist(self.pos(attacker), origin) > 5.0 + 1e-9 {
+            if dist(self.pos(attacker), origin) > self.reach(attacker) + 1e-9 {
                 continue;
             }
             // roster.Turn.opportunity_rule: a single named melee rule (a rule
@@ -2088,7 +2107,7 @@ impl Turn {
             if provoked.contains(&enemy) {
                 continue;
             }
-            if let Some(f) = crossed_reach_exit(start, end, self.pos(enemy), 5.0) {
+            if let Some(f) = crossed_reach_exit(start, end, self.pos(enemy), self.reach(enemy)) {
                 times.push((enemy, f));
             }
         }
@@ -2291,7 +2310,7 @@ impl Turn {
                 Some("energy") if max_range.is_some_and(|m| distance > m) => {
                     return no("spell range or blocked path");
                 }
-                Some("profile") if distance > max_range.unwrap_or(5.0) => return no("profile range"),
+                Some("profile") if distance > max_range.unwrap_or(self.reach(k)) => return no("profile range"),
                 _ => {}
             }
         }
@@ -2585,8 +2604,7 @@ impl Turn {
         let crit_mult = e.get("multiplier").and_then(Value::as_i64).unwrap_or(2);
         let ranged = e.get("ranged") == Some(&json!(true));
         let fury = e.get("fury") != Some(&json!(false));
-        // A touch attack aims at the defender's touch AC. Shooting into melee
-        // costs nothing here: no ally of the attacker threatens the target.
+        // A touch attack aims at the defender's touch AC.
         let base = if e.get("touch") == Some(&json!(true)) {
             self.s["sheets"][j]["card"]["touch"].as_i64().unwrap_or(0)
         } else {
@@ -2596,7 +2614,26 @@ impl Turn {
         // the slice denies the defender its dodge bonus).
         let mobility = if opportunity { self.feat_receipt(j, "mobility")? } else { None };
         let ac = base + self.mod_sum(j, "ac") + if mobility.is_some() { 4 } else { 0 };
-        let to_hit = e.get("_cleave_bonus").and_then(Value::as_i64).unwrap_or(accuracy + self.mod_sum(i, "accuracy") - exchange);
+        // Firing into melee: -4 unless Precise Shot, whose import is an open
+        // owner ruling.
+        let into_melee = e.get("shoot_into_melee") == Some(&json!(true)) && self.engaged(i, j);
+        let melee_penalty = if into_melee {
+            let precise = self.s["sheets"][i].get("feat_checks").and_then(Value::as_array).is_some_and(|rows| {
+                rows.iter().any(|r| {
+                    r["status"] == json!("pass") && r["name"].as_str().is_some_and(|n| n.to_lowercase() == "precise shot")
+                })
+            });
+            if precise {
+                return unsupported("Precise Shot");
+            }
+            4
+        } else {
+            0
+        };
+        let to_hit = e
+            .get("_cleave_bonus")
+            .and_then(Value::as_i64)
+            .unwrap_or(accuracy + self.mod_sum(i, "accuracy") - exchange - melee_penalty);
 
         let mut x = Map::new();
         x.insert("attacker".into(), json!(self.name(i)));
@@ -2823,6 +2860,9 @@ impl Turn {
         if let Some(sha) = mobility {
             x.insert("mobility".into(), json!({"bonus": 4, "source": sha}));
         }
+        if into_melee {
+            x.insert("firing_into_melee".into(), json!({"penalty": -melee_penalty, "precise_shot": null}));
+        }
         if exchange != 0 {
             x.insert(
                 "power_attack".into(),
@@ -2913,7 +2953,7 @@ impl Turn {
             self.event(json!({"actor": i, "cleave_skipped": "special profile requires a separate ordinary attack"}));
             return Ok(false);
         }
-        let reach = e.get("max_range").and_then(Value::as_f64).map_or(5.0, |r| r.min(5.0));
+        let reach = e.get("max_range").and_then(Value::as_f64).map_or(self.reach(i), |r| r.min(self.reach(i)));
         let order = self.order();
         let origin = self.pos(i);
         let mut best: Option<(f64, usize, usize)> = None;
