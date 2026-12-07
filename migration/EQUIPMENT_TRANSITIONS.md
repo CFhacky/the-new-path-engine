@@ -19,12 +19,13 @@ Live transition events now carry the item receipt and action receipt independent
 
 - Quick Draw records the qualifying feat receipt, the target item's ownership receipt and the ordinary draw-action receipt.
 - A paid draw or stow records both the item and action receipt in `equipment_transition.actions`.
+- An explicit `drop_item: true` replaces the current item's stow with the sourced free `drop an item` action. The spatial roster records the exact square, prevents reuse through an alias form and requires ordinary retrieval before the item can be held again.
 - A provoking stow can still be interrupted before the form changes. No successful transition event is emitted after a lethal interruption.
 - JSON sheet round-trips preserve all receipts. A changed Quick Draw or action-table hash fails closed.
 
 ## Still open
 
-- The pages do not establish scabbard location, hands already occupied, deliberate drop policy or the path for recovering a stowed weapon.
+- The pages do not establish scabbard location, hands already occupied or the path for recovering a stowed weapon. Deliberate drop is now supported only when explicitly declared; the controller never chooses it automatically.
 - Tempest's sentient objection to being sheathed is established narrative/mechanical material but is not yet an automatic ego contest in the resolver.
 - Talons and Monk forms are body states, not held-item declarations. This work does not assign them a draw, stow or ownership receipt.
 - Luck Blade and other carried equipment are not combat forms in the pit fixture. Their possession does not authorize a new transition or activation.
