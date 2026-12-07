@@ -13,6 +13,7 @@ Sequenced as the roadmap asks: native hybrid first.
 import copy
 import json
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 from time import perf_counter
@@ -61,11 +62,15 @@ class PathChecks:
     kernel_unsupported = None
 
     @classmethod
+    def overlay_file(cls):
+        return None
+
+    @classmethod
     def setUpClass(cls):
         start = perf_counter()
         cls.compiled = characters.compile_files(
             [EX / p for p in cls.sources],
-            EX / cls.overlay if cls.overlay else None,
+            EX / cls.overlay if cls.overlay else cls.overlay_file(),
             EX / cls.layout if cls.layout else None,
         )
         cls.report = conversion.report(cls.compiled)
@@ -119,7 +124,8 @@ class PathChecks:
                 s = taped(state, log)
                 reference = r.step(copy.deepcopy(s), {})
                 with bridge.native(exe, "replay"):
-                    if self.kernel_unsupported and turns[-1][2] is log:
+                    if self.kernel_unsupported:
+                        # Outside the kernel's slice: refused by name, never a fallback.
                         with self.assertRaises(bridge.Unsupported) as ctx:
                             bridge.turn(copy.deepcopy(s), {})
                         self.assertIn(self.kernel_unsupported, str(ctx.exception))
@@ -190,6 +196,93 @@ class Dnd35Character(PathChecks, unittest.TestCase):
     def test_monk_progression_is_compiled(self):
         self.assertEqual(self.compiled["card"]["classes"], {"monk": 11, "rogue": 7, "warlock": 2})
         self.assertIn("monk_progression", self.compiled)
+
+
+
+class Gurps4Native(unittest.TestCase):
+    """Rilvyr's native GURPS 4e sheet on its own: refused until reviewed."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.compiled = characters.compile_files([EX / "rilvyr-native.json"])
+        cls.report = conversion.report(cls.compiled)
+
+    def test_report_lists_every_missing_fused_value(self):
+        self.assertFalse(self.report["ready"])
+        blocking = {u["item"] for u in self.report["unresolved"] if u["kind"] == "blocking"}
+        for key in ("hp", "max_hp", "ac", "dr", "initiative", "bab"):
+            self.assertIn("missing fused " + key, blocking)
+        self.assertIn("supply a reviewed fused overlay for this edition", blocking)
+        self.assertIn("no executable main action", blocking)
+        awaiting = {f["field"] for f in self.report["fields"] if f["disposition"] == "unresolved"}
+        self.assertEqual(awaiting, {"hp", "repeat"})
+        # GURPS attributes give d20 candidate ranges only, never totals.
+        ranges = {u["item"]: u["detail"] for u in self.report["unresolved"] if u["kind"] == "inverse range"}
+        self.assertEqual(ranges["dex"], [24, 25])
+        self.assertNotIn("bab", self.compiled["card"])
+
+    def test_roster_refuses_the_unreviewed_sheet(self):
+        with self.assertRaisesRegex(ValueError, "unresolved sheet"):
+            conversion.first_turn([self.compiled, HOB], ACTORS)
+        with self.assertRaises(ValueError):
+            r.start([self.compiled, HOB], ACTORS, 0, scoped=True)
+
+
+# Test-only fused values: they exercise the path once a reviewer supplies the
+# fused layer. They are not a conversion of Rilvyr's GURPS numbers and settle
+# no ruling; the open question is in GM_RULINGS_REQUIRED.md.
+TEST_ONLY_FUSED = dict(
+    reviewed=True,
+    scope="Test-only fused values. Not a conversion and not a ruling.",
+    hp=40, max_hp=40, ac=15, touch=11, dr=0, sr=0, initiative=2, bab=5,
+    saves=dict(fort=4, ref=4, will=4),
+    abilities=dict(Broadsword=dict(time="main", effects=[dict(
+        op="profile", accuracy=8, dice="1d8", bonus=3, critical=19, power_category="one_hand",
+    )])),
+)
+
+
+class Gurps4WithFusedOverlay(PathChecks, unittest.TestCase):
+    """The same GURPS sheet with a test-only reviewed fused overlay."""
+
+    sources = ("rilvyr-native.json",)
+    systems = ("gurps4",)
+
+    @classmethod
+    def overlay_file(cls):
+        cls.folder = tempfile.TemporaryDirectory()
+        path = Path(cls.folder.name) / "fused.json"
+        path.write_text(json.dumps(TEST_ONLY_FUSED), encoding="utf8")
+        return path
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.folder.cleanup()
+
+    def test_native_values_are_kept_beside_the_fused_layer(self):
+        card = self.compiled["card"]
+        self.assertEqual(card["system"], "gurps4")
+        self.assertEqual((card["hp"], card["native_hp"]), (40, 20))
+        fields = {f["field"]: f for f in self.report["fields"]}
+        self.assertEqual(fields["hp"]["disposition"], "overridden")
+        # Nothing in the overlay maps the GURPS Rapid Strike repeat.
+        self.assertEqual(fields["repeat"]["disposition"], "unresolved")
+
+
+class Dnd5eSynthetic(PathChecks, unittest.TestCase):
+    """The synthetic 5e export, layout and reviewed overlay. No real 5e sheet exists."""
+
+    sources = ("foreign/source.json",)
+    overlay = "foreign/overlay.json"
+    layout = "foreign/layout.json"
+    systems = ("5e",)
+    kernel_unsupported = "class_level"
+
+    def test_fields_outside_the_layout_are_unsupported(self):
+        self.assertIn(
+            dict(input=0, field="edition", disposition="unsupported", detail="not read by the layout"),
+            self.report["unsupported"],
+        )
 
 
 if __name__ == "__main__":
