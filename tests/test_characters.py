@@ -317,6 +317,58 @@ class Intake(unittest.TestCase):
         self.assertNotIn("Six soul-enhanced daggers", operation["card"].get("forms", {}))
         self.assertNotIn("quantity", a.unit(operation)["left"])
 
+    def test_mask_of_varn_worn_overlay_is_conditional_and_source_bound(self):
+        default = cli.compile_files([EX / "arik.json"])
+        worn = cli.compile_files(
+            [EX / "arik.json"], overlay=EX / "arik-mask-of-varn-worn.json"
+        )
+        self.assertTrue(default["ready"], default["errors"])
+        self.assertTrue(worn["ready"], worn["errors"])
+        self.assertEqual(
+            (
+                default["card"]["inventory"]["Mask of Varn"]["state"],
+                default["card"]["attributes"]["cha"],
+            ),
+            ("carried", 20),
+        )
+        self.assertEqual(
+            (
+                worn["card"]["inventory"]["Mask of Varn"]["state"],
+                worn["card"]["attributes"]["cha"],
+            ),
+            ("worn", 22),
+        )
+        adjustment = worn["card"]["attribute_adjustments"][0]
+        self.assertEqual(
+            {
+                key: adjustment[key]
+                for key in ("item", "attribute", "base", "bonus", "effective", "keyed_delta")
+            },
+            {
+                "item": "Mask of Varn",
+                "attribute": "cha",
+                "base": 20,
+                "bonus": 2,
+                "effective": 22,
+                "keyed_delta": 1,
+            },
+        )
+        self.assertEqual(
+            adjustment["source"]["sha256"],
+            "b980be2836389958bc3752d20926108937a0a0842bf988eb1582dd658cc01555",
+        )
+        self.assertEqual(default["card"]["saves"], worn["card"]["saves"])
+        self.assertEqual(default["rules"], worn["rules"])
+
+        base, _ = s.read(EX / "arik.json")
+        overlay, _ = s.read(EX / "arik-mask-of-varn-worn.json")
+        invalid = copy.deepcopy(overlay)
+        invalid["inventory"]["Mask of Varn"]["state"] = "carried"
+        self.assertFalse(a.validate(s.compile_sheet(base, invalid))["ready"])
+        invalid = copy.deepcopy(overlay)
+        invalid["attributes"]["cha"] = 20
+        self.assertFalse(a.validate(s.compile_sheet(base, invalid))["ready"])
+
 
 class Runtime(unittest.TestCase):
     def test_daily_reset_is_external_and_source_backed(self):

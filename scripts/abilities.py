@@ -667,6 +667,63 @@ def validate_displacement_protections(card):
         )
 
 
+def validate_attribute_adjustments(card):
+    """Bind an effective d20 attribute to an equipped, sourced item."""
+    adjustments = card.get("attribute_adjustments", [])
+    require(isinstance(adjustments, list), "attribute adjustments must be a list")
+    require(
+        not adjustments or card.get("system") in {"35", "hybrid"},
+        "attribute adjustments require a d20 target",
+    )
+    inventory = card.get("inventory", {})
+    seen = set()
+    for spec in adjustments:
+        require(
+            isinstance(spec, dict)
+            and set(spec)
+            == {"item", "attribute", "base", "bonus", "effective", "keyed_delta", "source"},
+            "invalid attribute adjustment",
+        )
+        item = spec["item"]
+        attribute = spec["attribute"]
+        require(
+            item in inventory and inventory[item]["state"] in {"worn", "integrated"},
+            "attribute adjustment requires worn item " + str(item),
+        )
+        require(attribute in {"str", "dex", "con", "int", "wis", "cha"}, "unknown attribute")
+        require((item, attribute) not in seen, "duplicate attribute adjustment")
+        seen.add((item, attribute))
+        for field in ("base", "bonus", "effective", "keyed_delta"):
+            integer(spec[field])
+        require(spec["bonus"] != 0, "attribute adjustment cannot be zero")
+        require(
+            spec["base"] + spec["bonus"] == spec["effective"],
+            "attribute adjustment arithmetic disagrees",
+        )
+        expected_delta = (spec["effective"] - 10) // 2 - (spec["base"] - 10) // 2
+        require(spec["keyed_delta"] == expected_delta, "attribute modifier delta disagrees")
+        require(
+            card.get("attributes", {}).get(attribute) == spec["effective"],
+            "effective attribute is not applied",
+        )
+        source = spec["source"]
+        require(
+            isinstance(source, dict)
+            and set(source) == {"name", "url", "sha256"}
+            and isinstance(source["name"], str)
+            and bool(source["name"].strip())
+            and isinstance(source["url"], str)
+            and source["url"].startswith("https://")
+            and isinstance(source["sha256"], str)
+            and bool(re.fullmatch(r"[0-9a-f]{64}", source["sha256"])),
+            "invalid attribute adjustment source",
+        )
+        require(
+            source in inventory[item].get("sources", []),
+            "attribute adjustment source is not attached to item",
+        )
+
+
 def validate(report):
     c = report["card"]
     errors = report["errors"]
@@ -745,6 +802,10 @@ def validate(report):
         validate_displacement_protections(c)
     except (ValueError, KeyError, TypeError) as exc:
         errors.append("displacement protection: " + str(exc))
+    try:
+        validate_attribute_adjustments(c)
+    except (ValueError, KeyError, TypeError) as exc:
+        errors.append("attribute adjustment: " + str(exc))
     forms = c.get("forms", {})
     require(
         all(type(x.get("free_hand", False)) is bool for x in [c, *forms.values()]),

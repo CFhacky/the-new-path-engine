@@ -245,3 +245,9 @@ Proposed CP total 840. The compiler checks this against the individual entries.
 | Single | main | False |  | unclassified |  | 218 | 0 | 0 |
 | Speed | initial | False |  |  |  | 0 | 0 | 0 |
 | Wall of Blades | before | False |  |  |  | 111 | 673 | 111 |
+
+## Dated conditional attribute imports
+
+| Overlay | Item state | Attribute | Base | Effective | Keyed delta | Evidence | Runtime boundary |
+|---|---|---|---|---|---|---|---|
+| Mask of Varn worn | worn | Charisma | 20 | 22 | +1 | Arik level-20 sheet: Mask of Varn worn Charisma state b980be283638 | raw score applied; unresolved precomputed keyed totals unchanged |

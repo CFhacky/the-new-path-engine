@@ -2,6 +2,12 @@
 
 Follow [phase status](STATUS.md) and [original acceptance criteria](ROADMAP.md) first. Earlier next-step notes below are historical. Update phase status on every pass.
 
+## Phase 4 conditional attribute import
+
+The source-bound Mask of Varn overlay preserves Arik's default carried state and Charisma 20, then imports the separately stated worn state as Charisma 22 with a verified +1 d20 modifier delta. A reusable validator requires the item to be equipped and checks the base, bonus, effective score, modifier delta and source receipt. No handling action or precise slot is inferred.
+
+Only the raw score is applied. The selected card does not identify every precomputed Charisma-keyed total, so its supplied saves and rules remain unchanged rather than receiving an indiscriminate +1. The generated Phase 4 inventory records that boundary. Next promote the already-injected Immortal Essence survival mechanic onto the sourced base card with its dated once-per-day cadence, while preserving its stated ordering before Death Throes and leaving the latter's unstated save DC unresolved.
+
 ## Phase 4 planar-displacement protection
 
 The roster now executes source-bound cross-plane relocation and passive displacement protection. Arik's worn Dimensional Anchor Pendant blocks involuntary planar relocation, allows voluntary self-transit and admits the exact Dark Prince Mass Teleport bypass. The card fails closed if the pendant is not worn. No radius, action, caster level, spell equivalent or general teleport immunity is inferred.

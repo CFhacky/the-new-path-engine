@@ -1,0 +1,33 @@
+{
+  "inventory": {
+    "Mask of Varn": {
+      "state": "worn",
+      "location": "worn (slot not recorded)",
+      "sources": [
+        {
+          "name": "Arik level-20 sheet: Mask of Varn worn Charisma state",
+          "url": "https://app.notion.com/p/2fbe821484b081a79c20db298627cd04",
+          "sha256": "b980be2836389958bc3752d20926108937a0a0842bf988eb1582dd658cc01555"
+        }
+      ]
+    }
+  },
+  "attributes": {
+    "cha": 22
+  },
+  "attribute_adjustments": [
+    {
+      "item": "Mask of Varn",
+      "attribute": "cha",
+      "base": 20,
+      "bonus": 2,
+      "effective": 22,
+      "keyed_delta": 1,
+      "source": {
+        "name": "Arik level-20 sheet: Mask of Varn worn Charisma state",
+        "url": "https://app.notion.com/p/2fbe821484b081a79c20db298627cd04",
+        "sha256": "b980be2836389958bc3752d20926108937a0a0842bf988eb1582dd658cc01555"
+      }
+    }
+  ]
+}
