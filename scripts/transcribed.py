@@ -32,10 +32,15 @@ def sources():
     return found
 
 
+@lru_cache(maxsize=1)
+def maneuver_text_pins():
+    return json.loads(PINS.with_name("maneuver_text_pins.json").read_text(encoding="utf8"))
+
+
 def evidence(name):
     row = sources()[name]
     record = row["record"]
-    return dict(
+    receipt = dict(
         name=name,
         system=row["sys"],
         book=row["book"],
@@ -49,6 +54,11 @@ def evidence(name):
             else "indexed timing and campaign effect mapping"
         ),
     )
+
+    if name in maneuver_text_pins():
+        receipt["ocr_sha256"] = maneuver_text_pins()[name]
+        receipt["basis"] = "reviewed OCR and pinned maneuver metadata"
+    return receipt
 
 
 def number(x):
@@ -98,7 +108,7 @@ def stunning_fist(card, *, monk_bonus):
     return pools, declaration
 
 
-def maneuver(name, *, attack=None, concentration=None, critical=20, confirm=0):
+def maneuver(name, *, attack=None, concentration=None, critical=20, confirm=0, initiator_level=None):
     rec = sources()[name]["record"]
     action = rec["initiation_action"]
     if name == "Iron Heart Surge" and action == "1 standard action":
@@ -133,6 +143,17 @@ def maneuver(name, *, attack=None, concentration=None, critical=20, confirm=0):
                 will_only=True,
                 effects=[dict(op="substitute", value=number(concentration))],
             )
+        if name in ("Action Before Thought", "Mind Over Body"):
+            return dict(
+                time="pre_save", prepared=True,
+                save_only={"Action Before Thought": "ref", "Mind Over Body": "fort"}[name],
+                effects=[dict(op="substitute", value=number(concentration))],
+            )
+        if name == "Diamond Defense":
+            if number(initiator_level) < 15:
+                raise ValueError("Diamond Defense requires initiator level 15")
+            return dict(time="pre_save", prepared=True,
+                        effects=[dict(op="save_bonus", value=initiator_level)])
         if name == "Wall of Blades":
             return dict(
                 time="before",

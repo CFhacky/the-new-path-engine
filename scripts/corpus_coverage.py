@@ -42,13 +42,14 @@ def coverage(rows):
         same_source = source is not None and (row.get("book"), str(row.get("page") or "")) == (
             source.get("book"), str(source.get("page") or "")
         )
-        indexed_only = same_source and not source.get("full")
+        ocr_pin = transcribed.maneuver_text_pins().get(name) if same_source else None
+        indexed_only = same_source and not source.get("full") and not ocr_pin
         if same_source and not indexed_only:
-            expected = hashlib.sha256(source["full"].encode()).hexdigest()
+            expected = ocr_pin or hashlib.sha256(source["full"].encode()).hexdigest()
         if indexed_only:
             status = "metadata_match_with_new_text" if full else "metadata_matches_adapter"
         elif not full:
-            status = "missing_full_text"
+            status = "metadata_matches_adapter" if same_source else "missing_full_text"
         elif expected is None:
             status = "needs_adapter"
         else:

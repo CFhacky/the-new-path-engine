@@ -27,4 +27,6 @@ On 7 December 2026 a clean Windows checkout at 85a8262 built directly from `I:\S
 
 Use the Windows source drive for this audit. If using the backup route, see [PR 6](https://github.com/CFhacky/the-new-path-engine/pull/6) and preserve its provenance. The Linux checkout sees the smaller checked-in source registry. Export the Codex and run the coverage inventory locally. Keep book text and absolute paths out of Git.
 
+The export repair on PR 76 added the 110 omitted bundled feat texts. The Windows rebuild produced 14,471 full-text attachments.
+
 The Windows export carries ten named maneuvers whose existing adapters pin index metadata. They can now be compared against OCR from the same book and page. The coverage command distinguishes these from both text drift and proof of an executable text mapping. The export did not label any rows as D&D 4e or Pathfinder. The OCR manifest name search did not identify those edition sources.

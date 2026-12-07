@@ -93,3 +93,9 @@ Magic Missile compiles one to five force packets from caster level. The current 
 ### Damage cones
 
 Burning Hands and Cone of Cold use the same area resolver. Supply the casting save DC. Select a visible actor to establish the aim direction. The point model uses a 90-degree cone and treats solid or barrier geometry as blocking. The caster is outside the target set. Both allies and opponents inside the cone receive the same damage roll, with separate SR and Reflex checks. The live tests verify an allied save, an opponent's SR, and exclusion by range, rear angle and cover. This scope covers creatures. Object ignition, grid templates and free point aiming remain open.
+
+### Diamond Mind save counters from Windows OCR
+
+The Windows Codex text for Tome of Battle pp. 62 and 64 was used to implement Action Before Thought, Mind Over Body, and Diamond Defense. Compilation records the OCR digest and the index receipt separately. Action Before Thought replaces a Reflex save with Concentration. Mind Over Body does the same for Fortitude. The replacement keeps the skill check's natural-one behavior. Diamond Defense adds the supplied initiator level to one actual saving throw. The usual save face rules still apply. Declare `concentration` or `initiator_level` in the spell-style `transcription` parameters. Diamond Defense requires at least initiator level 15.
+
+All three use prepared immediate reactions before the roll. The tests use live targeted consequences and retained faces, including wrong save types and natural ones. The compiled adapters do not add these maneuvers to the selected characters. No OCR passages are bundled.

@@ -2,6 +2,10 @@
 
 Follow [phase status](STATUS.md) and [original acceptance criteria](ROADMAP.md) first. Earlier next-step notes below are historical. Update phase status on every pass.
 
+## OCR-verified save counters
+
+Three Diamond Mind counters now compile from reviewed Windows OCR and pinned metadata. See EXECUTABLE_TRANSCRIPTIONS.md. Continue the counter batch with the ten OCR-backed historical mappings and implement the verified constraints without expanding either pit sheet.
+
 ## Windows OCR available
 
 Use the Windows build documented in SOURCES.md for full-text validation. Compare the ten mapped Tome of Battle entries against its OCR first. Use verified source groups to expand executable coverage. Keep raw book text on the source machine.
