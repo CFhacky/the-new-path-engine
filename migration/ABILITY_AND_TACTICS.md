@@ -54,6 +54,7 @@ The source adapters are reusable in the Engine. Use the [first release guide](EX
 * A field spell uses the same explicit ability syntax, for example {"transcription":"Silence","params":{"level":11}}. The roster attaches spatial effects when loading compiled sheets. A field needs the roster environment. The five supported SRD entries are Silence, Darkness, Dancing Lights, Faerie Fire and Pass without Trace. Spell receipts record text hashes and duration. These are scoped effects.
 * Resource pools now distinguish an executable cadence from its evidence. `round` and `turn` reset in combat; a sourced `day` cadence must be restored by external campaign state and never refills inside an encounter. The [resource audit](RESOURCE_RESETS.md) records three verified Arik clocks, three declared but unproven clocks, thirteen unresolved Arik pools and three unresolved Rilvyr pools. No cadence is inferred from a pool name.
 * [Equipment-transition provenance](EQUIPMENT_TRANSITIONS.md) now separates possession from action timing. Narrow Measure and Tempest ownership bind to dated character-page claims; their draw and stow costs bind independently to the bundled Quick Draw and PH action records. Live transition events retain both receipts. Same-item grip/form changes still pay no item action.
+* Deliberate drop is an explicit sourced free action, not a controller preference. The roster leaves the held item on the actor's square, blocks all forms sharing it and uses the existing provoking retrieval path to recover it.
 
 ## Character coverage
 
