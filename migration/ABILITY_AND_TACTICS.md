@@ -47,7 +47,7 @@ The controller considers its own condition, recent pressure, resources, observed
 
     python migration/independent_choices.py --count 24 --start 5000
 
-This runs both actors adaptive (revision 2) with the choice trace on. For each actor it reports the plans the pit driver supplied, legal and refused options with their reasons, declined options, overrides of sheet order, distinct choice sequences and choices that rely on observed information. Use `--gap 40` to include the approach, where the driver supplies routes only. Use `--school` to compare preparations. [The tests](../tests/test_independent_choices.py) pin the findings recorded in the checklist. The audit changes no sheet, policy or rule.
+This runs both actors adaptive (revision 2) with the choice trace on. For each actor it reports the plans the pit driver supplied, legal and refused options with their reasons, declined options, overrides of sheet order, distinct choice sequences and choices that rely on observed information. It follows each preferred choice to the ability that resolved it, counts Rilvyr's opening opportunities and their effect on Arik's form and next decision, and checks each Wall of Blades replacement against the guarded attack. Use `--gap 40` to include the approach, where the driver supplies routes only. Use `--school` to compare preparations. [The tests](../tests/test_independent_choices.py) pin the findings recorded in the checklist. The audit changes no sheet, policy or rule.
 
 ## Import and qualification
 

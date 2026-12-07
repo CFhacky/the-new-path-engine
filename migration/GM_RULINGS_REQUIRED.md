@@ -12,6 +12,12 @@ Still open, unchanged:
 
 * What fused d20 values does a standalone GURPS 4e sheet take in an encounter? Rilvyr's native GURPS sheet compiles, but it is refused for play until a reviewed overlay supplies fused HP, max HP, AC, DR, initiative, BAB, saves and an executable main action, and maps or excludes Rapid Strike (`repeat`). Its attributes give only candidate d20 ranges. The [translation test](../tests/test_native_translation.py) runs the path with labelled test-only values. Those values are not a conversion.
 
+* What do personality, familiarity and skill level mean for a combat policy, and where does each value come from? Milestone 6 asks for them for Arik and Rilvyr. No sheet, source or ruling defines them.
+  * Personality: the policy could read the bands in `scripts/personality_roll.py` (Baseline, Pressured, Breaking) and the Notion axis state. It could instead take named tactical traits such as caution or aggression.
+  * Familiarity: this could be prior knowledge of a specific opponent, carried from earlier encounters or journals. It could instead be familiarity with a style of fighting.
+  * Skill level: this could be tiers of tactical competence, for example a novice who takes the first legal option and a veteran who uses the full revision 2 ranking. It could instead follow the character's own sheet skills.
+  The independent-choices audit (`migration/independent_choices.py`) will measure whichever is chosen. Until then, the engine leaves these inputs out and adds no numbers for them.
+
 These questions do not block scheduler work. Label affected runs provisional.
 
 ## Ratified 7 December 2026
