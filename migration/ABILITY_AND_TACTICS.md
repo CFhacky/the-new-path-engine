@@ -112,3 +112,7 @@ An actor may declare `occupied_half: [2.5, 2.5, 2.5]` in feet for a centered fiv
 For a stationary declared enemy box the mover's center must pass through its interior to trigger the [occupied-space Tumble rule](https://www.d20srd.org/srd/skills/tumble.htm). A tangent does not enter. Passage replaces ordinary avoidance against that enemy and uses DC 25, plus two per earlier opponent checked and applicable surface modifiers. Failure stops at the entry boundary, spends movement and offers the blocker its ordinary opportunity if eligible. Success permits continuation. A depleted response budget does not waive the passage check.
 
 Tests cover entry at 12.5 feet, both outcomes, boundary contact, illegal endpoints and a DC 27 second opponent. This model assumes stationary boxes and a point mover. It rejects repeated entry, overlapping starts and ordinary passage without Tumble. Allied occupancy, alternate passage permissions, moving blockers and finite mover dimensions remain open.
+
+### Perfect Parry and an active Power Attack exchange
+
+The guard applies its +4 AC before the incoming attack resolves. When that attack misses, the resolver checks the riposte against the remaining Power Attack declaration. If a positive exchange reaches an unclassified profile, the log records the skipped reply and the declaration stays available. A zero exchange allows the ordinary reply. A classified reply uses the normal exchange. The engine assigns no category to Arik's Sovereign Talons from this change.

@@ -2,6 +2,10 @@
 
 Follow [phase status](STATUS.md) and [original acceptance criteria](ROADMAP.md) first. Earlier next-step notes below are historical. Update phase status on every pass.
 
+## Phase 4 conditional ripostes
+
+Perfect Parry now resolves its guard even when a positive exchange blocks an unclassified riposte. The live regression covers skipped, zero-exchange and classified replies. Next audit Trip follow-ups and movement opportunities under active exchanges. Sovereign Talon category authority remains open.
+
 ## Resume after PR 70
 
 The current checkpoint is in STATUS.md. The following entries are chronological notes with the newest first. Their next steps and counts can be superseded. Fetch main and check open work before choosing a task.
