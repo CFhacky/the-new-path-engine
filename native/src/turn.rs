@@ -259,8 +259,8 @@ const DECLARATIONS: [&str; 23] = [
     "drop_item",
     "note_scent",
 ];
-const SUPPORTED_DECLARATIONS: [&str; 16] = [
-    "exit", "main", "swift", "target", "power_attack", "expertise", "move", "path", "ready", "withdraw", "tumble",
+const SUPPORTED_DECLARATIONS: [&str; 17] = [
+    "stride", "exit", "main", "swift", "target", "power_attack", "expertise", "move", "path", "ready", "withdraw", "tumble",
     "tumble_order", "accelerated_tumble", "form", "drop_item", "retrieve",
 ];
 /// abilities.action_evidence("drop an item"): the pinned action-table row's receipt.
@@ -2156,7 +2156,7 @@ impl Turn {
             }
         }
         if !skipped && !self.done() {
-            let spent_main = self.prepare_action(&plan)?;
+            let spent_main = self.prepare_action(&mut plan)?;
             let spent_main = self.transition(&plan, spent_main)?;
             self.fire(i, "start", None)?;
             for w in ["swift", "main"] {
@@ -2519,7 +2519,7 @@ impl Turn {
 
     /// roster.Turn.prepare_action: an optional route, then choose and bind
     /// the target. Returns whether the main action was spent moving.
-    fn prepare_action(&mut self, plan: &Map<String, Value>) -> R<bool> {
+    fn prepare_action(&mut self, plan: &mut Map<String, Value>) -> R<bool> {
         let i = self.i;
         let mut spent = false;
         let unit = &self.s["units"][i];
@@ -2546,6 +2546,39 @@ impl Turn {
             spent = self.standard(i).is_empty();
             self.event(json!({"actor": i, "stood": true}));
         }
+        if self.condition(i).as_deref() == Some("staggered") && plan.contains_key("stride") {
+            return reject("staggered: extra move action unavailable");
+        }
+        // roster.prepare_action: a stride maneuver pays for an extra move
+        // with the swift action, fired now against the chosen opponent.
+        let stride = plan.get("stride").filter(|v| truthy(v)).cloned();
+        let mut stride_used_for_route = false;
+        if let Some(name) = &stride {
+            if !["path", "move", "retrieve"].iter().any(|k| plan.contains_key(*k)) {
+                return reject("extra move requires movement or retrieval");
+            }
+            let valid = name.as_str().is_some_and(|n| {
+                let rule = self.rule(i, n);
+                !rule.is_null() && rule.get("stride").is_some_and(truthy) && rule["time"] == json!("swift")
+            }) && plan.get("swift").map_or(true, |v| v == "pass");
+            if !valid {
+                return reject("invalid extra move");
+            }
+            let j = match plan.get("target") {
+                Some(t) => t.as_str().and_then(|t| self.ids.iter().position(|x| x == t)),
+                None => self.enemies(i).into_iter().find(|&j| self.sees(i, j)),
+            };
+            let Some(j) = j.filter(|j| self.enemies(i).contains(j)) else {
+                return reject("stride target");
+            };
+            self.bind(i, j);
+            self.paying_stride = true;
+            if !self.fire(i, "swift", Some(name.clone()))? {
+                return reject("stride interrupted");
+            }
+            self.paying_stride = false;
+            plan.insert("swift".into(), json!("pass"));
+        }
         if plan.contains_key("move") || plan.contains_key("path") {
             if plan.contains_key("move") && plan.contains_key("path") {
                 return reject("choose one route");
@@ -2569,7 +2602,7 @@ impl Turn {
                 if self.condition(i).as_deref() == Some("staggered") {
                     return reject("staggered: full-round movement");
                 }
-                if plan.contains_key("stride") || plan.contains_key("form") {
+                if stride.is_some() || plan.contains_key("form") {
                     return reject("full-round movement conflict");
                 }
                 let main = plan.get("main").cloned().unwrap_or(json!("pass"));
@@ -2630,7 +2663,7 @@ impl Turn {
             } else if withdraw {
                 2.0
             } else {
-                1.0
+                1.0 + stride.is_some() as i64 as f64
             };
             for (segment, (dest, &end)) in route.iter().zip(&points).enumerate() {
                 if dest.as_array().is_some_and(|d| d.iter().any(Value::is_boolean)) {
@@ -2674,7 +2707,9 @@ impl Turn {
             if budget > limit + 1e-10 {
                 return reject("movement exceeds speed");
             }
-            spent = (distance != 0.0 && (withdraw || tumble)) || distance > 5.0;
+            stride_used_for_route = stride.is_some() && distance > 5.0;
+            spent = (distance != 0.0 && (withdraw || tumble))
+                || (distance > 5.0 && (stride.is_none() || budget > 1.0 + 1e-10));
             self.moved = spent;
             if spent && !(withdraw || tumble) {
                 let standard = self.standard(i);
@@ -2722,11 +2757,15 @@ impl Turn {
                 }
             }
             self.change(i, &json!(name), "retrieved")?;
-            self.moved = true;
-            spent = self.standard(i).is_empty();
-            let main = plan.get("main").cloned().unwrap_or(json!("pass"));
-            if !(main == "pass" || main == "auto" || self.standard(i).contains(&main)) {
-                return reject("retrieval spends move");
+            if let (Some(source), false) = (&stride, stride_used_for_route) {
+                self.event(json!({"actor": i, "extra_move": "retrieve", "source": source}));
+            } else {
+                self.moved = true;
+                spent = self.standard(i).is_empty();
+                let main = plan.get("main").cloned().unwrap_or(json!("pass"));
+                if !(main == "pass" || main == "auto" || self.standard(i).contains(&main)) {
+                    return reject("retrieval spends move");
+                }
             }
         }
         // roster.prepare_action: leaving by the declared exit point ends the
