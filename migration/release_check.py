@@ -19,8 +19,13 @@ and reports, as JSON:
   closed instead of falling back;
 - **platform:** Python version, operating system and machine.
 
-The thresholds for promotion are the owner's. This script measures; the
-``passed`` field covers only the zero-difference and rollback gates.
+``passed`` covers the zero-difference and rollback gates and sets the exit
+status. ``acceptance`` applies the owner's release thresholds (ratified
+7 December 2026, see BENCHMARKS.md): native throughput at least 1.0x Python
+on the measured pit and on the control-trace replays, and a kernel peak
+working set of at most 32 MB with no growth across repeated batches. Each
+gate reports pass or fail; ``--require-acceptance`` makes a failed gate fail
+the run, which is the promotion check.
 
 Usage:
   python migration/release_check.py native/target/release/new-path-kernel[.exe] [--count N]
@@ -270,11 +275,52 @@ def rollback(exe):
                 missing_kernel_fails_closed=fails_closed)
 
 
+# Owner release thresholds, ratified 7 December 2026 ("speed 1.0x, memory 32").
+MIN_SPEED = 1.0
+MAX_KERNEL_MB = 32
+# "No growth": resident memory after the last batch may exceed the first by
+# at most 256 KiB in one kernel process. Repeated identical batches move by
+# 8 to 64 KiB on Windows; a per-fight leak over 100 fights would not fit.
+# The allowance is the engine's reading of "no growth", not an owner figure.
+GROWTH_GRAIN = 256 * 1024
+
+
+def acceptance(report):
+    """Each owner release gate as pass or fail, with the measured value."""
+    measured = report["pit"]["measured"]["ratio_native_to_python"]
+    replays = report["traces"]["ratio_native_to_python"]
+    samples = [m for row in report["pit"].values() for m in row["native"]["kernel_memory_by_batch"]]
+    samples.append(report["traces"]["native"]["kernel_memory"])
+    known = all(m is not None for m in samples)
+    peak = max(m["peak"] for m in samples) if known else None
+    growth = {
+        mode: row["native"]["kernel_memory_by_batch"][-1]["resident"]
+        - row["native"]["kernel_memory_by_batch"][0]["resident"]
+        for mode, row in report["pit"].items()
+    } if known else None
+    gates = dict(
+        speed_measured_pit=dict(threshold=f">= {MIN_SPEED}x", value=measured,
+                                passed=measured >= MIN_SPEED),
+        speed_control_replays=dict(threshold=f">= {MIN_SPEED}x", value=replays,
+                                   passed=replays >= MIN_SPEED),
+        kernel_peak_memory=dict(threshold=f"<= {MAX_KERNEL_MB} MB",
+                                value=None if peak is None else round(peak / 2**20, 2),
+                                passed=peak is not None and peak <= MAX_KERNEL_MB * 2**20),
+        kernel_memory_growth=dict(threshold=f"<= {GROWTH_GRAIN} bytes per process", value=growth,
+                                  passed=growth is not None
+                                  and all(g <= GROWTH_GRAIN for g in growth.values())),
+    )
+    gates["passed"] = all(g["passed"] for g in gates.values())
+    return gates
+
+
 def main(argv):
     p = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     p.add_argument("exe", type=Path)
     p.add_argument("--count", type=int, default=20)
     p.add_argument("--repeats", type=int, default=3)
+    p.add_argument("--require-acceptance", action="store_true",
+                   help="fail unless every owner release threshold passes")
     args = p.parse_args(argv)
     if min(args.count, args.repeats) < 1:
         p.error("positive sample sizes required")
@@ -301,7 +347,10 @@ def main(argv):
                         and turns["endpoints_match"]
                         and not traces["python"]["divergent"] and not traces["native"]["divergent"]
                         and all(back.values()))
+    report["acceptance"] = acceptance(report)
     print(json.dumps(report, indent=1))
+    if args.require_acceptance and not report["acceptance"]["passed"]:
+        return 1
     return 0 if report["passed"] else 1
 
 

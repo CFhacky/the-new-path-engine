@@ -63,9 +63,26 @@ So about two thirds of the native cost is inside the kernel process, and the res
 
 The reply building costs more than the turn. `json!({"state": t.s, "log": log, "checkpoints": t.checkpoints, ...})` re-serializes every owned value, and each checkpoint copies the whole state, including the sheets it then removes. Moving the values into the reply map instead cut the kernel's run from 1.52 to 0.78 ms per turn in the scratch build. All 64 replies stayed identical. Those changes are in `native/src/turn.rs`, which is owned by the Milestone 2 kernel work, so this PR records them and does not make them.
 
+### Owner release thresholds (ratified 7 December 2026)
+
+The owner set the thresholds as "speed 1.0x, memory 32". The coordinating session relayed them on 7 December 2026.
+
+- **Throughput:** native must reach at least 1.0× Python on the measured pit and on the control-trace replays.
+- **Memory:** the kernel's peak working set must stay at or below 32 MB, with no growth across repeated batches.
+
+`release_check.py` reports each threshold as a gate under `acceptance`, with its measured value and `passed`. For "no growth", resident memory after the last batch may exceed the first batch by at most 256 KiB in one kernel process. Repeated identical batches move by 8–64 KiB on Windows, and a leak of per-fight state over a batch would exceed that. The 256 KiB allowance is the engine's reading of "no growth", not an owner figure. `--require-acceptance` makes any failed gate fail the run, and is the promotion check. CI runs without it, so the gates are reported on every build but do not block unrelated work.
+
+Windows, `--count 10 --repeats 3`, 7 December 2026:
+
+| Gate | Threshold | Measured | Result |
+|---|---|---:|---|
+| Measured pit speed | ≥ 1.0× | 0.397× | **fail** |
+| Control-trace replay speed | ≥ 1.0× | 0.763× | **fail** |
+| Kernel peak working set | ≤ 32 MB | 5.65 MB | pass |
+| Kernel memory growth | ≤ 256 KiB | 8–64 KiB | pass |
+
 ### Open before promotion
 
-- Throughput is not comparable yet: native runs at 0.40–0.78 of Python. The owner has not set a promotion threshold. The kernel turn's reply building and double parse (see above) are the measured, fixable part.
-- Memory is measured but has no recorded limit.
+- Both throughput gates fail. The kernel turn's reply building and double parse (see above) are the measured, fixable part. That fix is in `native/src/turn.rs`, which belongs to the Milestone 2 kernel work. The measured pit runs on the native scheduler, where every combat decision is a separate pipe round trip, so it also needs fewer, larger requests.
 - Linux and Windows both run the check in CI. No other platform is listed as supported.
 - Rollback and zero differences pass on these workloads only. The pit fight on the kernel turn is still a ratchet (`tests/test_native_pit.py`), so that path cannot be measured yet.
