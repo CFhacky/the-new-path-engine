@@ -15,7 +15,8 @@ Use the [character inventory](CHARACTER_INVENTORY.md), [preparation evidence](PR
 - [x] Iron Heart Surge removes a declared eligible group, preserves the others, rejects unavailable choices and expires its +2 attack modifier at the end of Rilvyr's next turn. [Live resolver tests](../tests/test_qualification_tactics.py)
 - [x] Quicksilver Motion can spend the extra move on a pickup while preserving the normal opportunity and full attack. [Live resolver test](../tests/test_quicksilver_equipment.py)
 - [x] General armed disarm has live tests for Rilvyr’s qualified Improved Disarm, opposed modifiers, the ordinary opportunity, retaliation and the dropped weapon transition. [Resolver evidence](../tests/test_weapon_disarm.py)
-- [ ] **Next executable item.** Bind the dated weapon profiles and tactical selection for general disarm on the actual pit sheets. Verify ordinary and improved attempts without substituting the Combat Familiarity opening.
+- [x] The dated pit can opt into general Improved Disarm. Rilvyr’s primary longsword and Arik’s held forms use explicit attack and grip profiles. Seeds 0 and 1 verify a failed and successful attempt independently of Combat Familiarity. [Pit tests](../tests/test_pit.py)
+- [ ] **Next executable item.** Bind and test Rilvyr’s reserve and unarmed responses after primary weapon loss. The proposed reserve supplies attack and weapon identity. Its draw, stow and policy timing still need evidence or named assumptions.
 - [ ] Continue Arik's equipment and resource receipts. The unsupplied Death Throes scene rulings are in the [ruling register](GM_RULINGS_REQUIRED.md).
 
 
