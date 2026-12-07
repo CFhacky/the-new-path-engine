@@ -1548,22 +1548,9 @@ class Turn(a.Turn):
                 self.events.append(dict(actor=i, cancelled="sheathe a weapon"))
                 self.transition_interrupted = True
                 return True
-            if self.d[i].nonlethal_condition() == "staggered":
-                require(not self.moved and not spent_main, "staggered: equipment action unavailable")
-                spent_main = True
-                self.moved = True
-                continue
-            if step["action"] == "main":
-                require(not spent_main, "main already spent")
-                spent_main = True
-                continue
-            require(step["action"] == "move", "unsupported transition action")
-            if not self.moved:
-                self.moved = True
-            elif not spent_main:
-                spent_main = True
-            else:
-                raise ValueError("transition actions unavailable")
+            self.moved, spent_main = a.pay_action(
+                step["action"], self.d[i].nonlethal_condition() == "staggered",
+                bool(self.moved), bool(spent_main))
         return spent_main
 
     def change(self, i, name, reason):

@@ -128,6 +128,34 @@ enum Transition {
         ignores_armor: bool,
         multiplier: i64,
     },
+    ActionWindow {
+        window: String,
+        free: bool,
+        own_turn: bool,
+        swift: bool,
+        swift_debt: bool,
+        reactions: i64,
+    },
+    SpendWindow {
+        window: String,
+        free: bool,
+        own_turn: bool,
+        swift: bool,
+        swift_debt: bool,
+        reactions: i64,
+    },
+    PayAction {
+        action: String,
+        staggered: bool,
+        moved: bool,
+        spent_main: bool,
+    },
+}
+
+/// Windows answered with the creature's reaction (one per round, as Temple+'s
+/// attack-of-opportunity count); the last one borrows the next swift action.
+fn is_reaction(window: &str) -> bool {
+    matches!(window, "before" | "miss" | "hurt" | "save" | "pre_save" | "targeted")
 }
 
 /// A d20 test against a target. With natural limits a natural 20 always
@@ -420,6 +448,86 @@ pub fn resolve(line: &str) -> Result<Value, String> {
             };
             let total = after.checked_mul(multiplier).ok_or("damage overflow")?;
             json!({"dr_applied": applied, "after_dr": after, "final": total})
+        }
+        Transition::ActionWindow {
+            window,
+            free,
+            own_turn,
+            swift,
+            swift_debt,
+            reactions,
+        } => {
+            let blocker = if window == "swift" && !swift {
+                Some("swift unavailable")
+            } else if is_reaction(&window) && !free {
+                if swift_debt && reactions == 1 {
+                    Some("swift debt")
+                } else if reactions <= 0 {
+                    Some("no reactions")
+                } else if own_turn && reactions == 1 && !swift {
+                    Some("own swift spent")
+                } else {
+                    None
+                }
+            } else {
+                None
+            };
+            json!(blocker)
+        }
+        Transition::SpendWindow {
+            window,
+            free,
+            own_turn,
+            swift,
+            swift_debt,
+            reactions,
+        } => {
+            let (mut swift, mut debt, mut left) = (swift, swift_debt, reactions);
+            if window == "swift" {
+                swift = false;
+            }
+            if is_reaction(&window) && !free {
+                if left <= 0 {
+                    return Err("no reactions".into());
+                }
+                left -= 1;
+                if left == 0 {
+                    if own_turn {
+                        swift = false;
+                    } else {
+                        debt = true;
+                    }
+                }
+            }
+            json!([swift, debt, left])
+        }
+        Transition::PayAction {
+            action,
+            staggered,
+            moved,
+            spent_main,
+        } => {
+            // A move action can be paid with the main (standard) action, as
+            // Temple+'s turn status converts a standard into a move.
+            if staggered {
+                if moved || spent_main {
+                    return Err("staggered: equipment action unavailable".into());
+                }
+                json!([true, true])
+            } else if action == "main" {
+                if spent_main {
+                    return Err("main already spent".into());
+                }
+                json!([moved, true])
+            } else if action != "move" {
+                return Err("unsupported transition action".into());
+            } else if !moved {
+                json!([true, spent_main])
+            } else if !spent_main {
+                json!([moved, true])
+            } else {
+                return Err("transition actions unavailable".into());
+            }
         }
     };
     Ok(json!({"result":value}))
