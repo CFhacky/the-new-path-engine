@@ -4,6 +4,10 @@ The [original milestone checklist](MILESTONE_CHECKLIST.md) records the acceptanc
 
 Follow [phase status](STATUS.md) and [original acceptance criteria](ROADMAP.md) first. Earlier next-step notes below are historical. Update phase status on every pass.
 
+## Phase 4 repertoire compilation
+
+The archived repertoire patch was applied to main 2ebccbd and finished in PR 89. The native validator needed explicit map types to fix the E0282 failure. A ledger entry without a source record now reports `no source record for <name>` instead of a bare `KeyError`. Compile with `python scripts/characters.py compile examples/characters/rilvyr.json examples/characters/rilvyr-native.json examples/characters/rilvyr-training.json examples/characters/rilvyr-preparation.json -o rilvyr.ready.json`. The preparation audit is unchanged from main. The committed report had been stale since PRs 85–88 and has been regenerated. Next link a legal and a rejected live test to each compiled maneuver and stance, then continue the Arik grant and item audit.
+
 ## Phase 4 restraint and equipment loss
 
 The proposed pit chooses a restrained strike after both swords become unavailable. A deliberate lethal strike remains available. The restraint fixture routes base damage and Fury to the nonlethal total and leaves damage riders on their own track. This choice is a simulation assumption. The Rust kernel and Python reference apply the combat registry’s positive-HP stagger and unconsciousness thresholds. A knockout on an opportunity stops movement and leaves lethal triggers untouched. Rebuild and run `python migration/compare_pits.py native/target/debug/new-path-kernel --count 10 --weapon-disarm` for both controlled knockouts and the paired bouts. Next compile the complete proposed preparation ledger through the shared import path.
