@@ -20,7 +20,7 @@ from time import perf_counter
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / "scripts"), str(ROOT / "tests")]
-import characters, conversion, kernel_bridge as bridge, roster as r  # noqa: E402
+import characters, conversion, kernel_bridge as bridge, prepare_party, roster as r  # noqa: E402
 from test_native_combat import NATIVE, kernel  # noqa: E402
 
 EX = ROOT / "examples" / "characters"
@@ -283,6 +283,39 @@ class Dnd5eSynthetic(PathChecks, unittest.TestCase):
             dict(input=0, field="edition", disposition="unsupported", detail="not read by the layout"),
             self.report["unsupported"],
         )
+
+
+
+class PreparedParty(unittest.TestCase):
+    """The party manifest to a readiness index, conversion reports and a turn."""
+
+    def test_index_carries_the_conversion_report_and_cards_play(self):
+        with tempfile.TemporaryDirectory() as folder:
+            out = Path(folder) / "ready"
+            self.assertTrue(prepare_party.prepare(EX / "party.json", out))
+            index = json.loads((out / "index.json").read_text(encoding="utf8"))
+            self.assertEqual([x["id"] for x in index], ["arik", "rilvyr"])
+            for record in index:
+                self.assertTrue(record["ready"])
+                report = json.loads(
+                    (out / (record["id"] + ".conversion.json")).read_text(encoding="utf8")
+                )
+                self.assertEqual(record["unresolved"], len(report["unresolved"]))
+                self.assertEqual(record["unsupported"], [f["field"] for f in report["unsupported"]])
+                self.assertEqual(
+                    [u["item"] for u in report["unresolved"] if u["kind"] == "excluded by scope"],
+                    record["excluded"],
+                )
+            # The prepared cards reload and take a first turn.
+            cards = [characters.load(out / (x["id"] + ".json")) for x in index]
+            _, after, log = conversion.first_turn(
+                cards, [dict(ACTORS[0]), dict(ACTORS[1], id="R")], 0
+            )
+            self.assertFalse(log["skipped"])
+            self.assertTrue(
+                {e["ability"] for e in log["events"] if "ability" in e}
+                & set(cards[log["actor"]]["rules"])
+            )
 
 
 if __name__ == "__main__":
