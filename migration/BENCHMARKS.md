@@ -63,6 +63,22 @@ So about two thirds of the native cost is inside the kernel process, and the res
 
 The reply building costs more than the turn. `json!({"state": t.s, "log": log, "checkpoints": t.checkpoints, ...})` re-serializes every owned value, and each checkpoint copies the whole state, including the sheets it then removes. Moving the values into the reply map instead cut the kernel's run from 1.52 to 0.78 ms per turn in the scratch build. All 64 replies stayed identical. Those changes are in `native/src/turn.rs`, owned by the Milestone 2 kernel work, which made them on 7 December 2026: the reply now moves the state, checkpoints and transition counts into its map, each checkpoint copies the state without the sheets, tape and bundles instead of cloning and then removing them, and `turn::resolve` takes the request `dispatch` already parsed and moves the state and plan out of it instead of parsing the line again and cloning. Piping the same 64 recorded requests into release builds of both kernels (median of seven runs, process start subtracted): 2.25 ms per turn before, 1.25 ms after, and every reply byte-identical. The table above predates the change.
 
+### After the reply fix (#143)
+
+The same check on main after #143: Windows 10 AMD64, Python 3.13.4, `--count 100 --repeats 3`, 7 December 2026. Every endpoint matched, no replay diverged and rollback passed.
+
+| Workload | Python | Native | Native / Python |
+|---|---:|---:|---:|
+| measured pit (fights/s) | 13.91 | 5.44 | 0.391 |
+| open pit (fights/s) | 66.71 | 38.75 | 0.581 |
+| bound pit (fights/s) | 49.32 | 26.48 | 0.537 |
+| control-trace replays (traces/s) | 16.51 | 15.44 | 0.935 |
+| kernel turn (ms per turn; ratio is Python ms / native ms) | 1.19 | 1.97 | 0.603 |
+| kernel alone (ms per turn) | | 1.36 | |
+
+- **Kernel turn:** the kernel's own time fell from 2.37 to 1.36 ms per turn, close to Python's 1.19 ms. Python's encoding, decoding and key reordering add another 0.6 ms per turn through `kernel_bridge.turn`. Replies are still 27.3 kB against 9.1 kB requests, because every checkpoint carries a full copy of the state.
+- **Pit workloads:** the reply fix does not touch the pit workloads. They run on the native scheduler, not the kernel turn: a measured pit fight makes about 1,078 separate requests through `kernel_bridge._request`. Each round trip adds about 100 µs over Python's in-process call, and that is the 0.39× ratio. Closing that gap needs fewer, larger requests (moving the pit onto the kernel turn) or a cheaper transport. Both are in `kernel_bridge.py` and the kernel-turn ratchet, which belong to the Milestone 2 kernel work.
+
 ### Owner release thresholds (ratified 7 December 2026)
 
 The owner set the thresholds as "speed 1.0x, memory 32". The coordinating session relayed them on 7 December 2026.
@@ -81,8 +97,10 @@ Windows, `--count 10 --repeats 3`, 7 December 2026:
 | Kernel peak working set | ≤ 32 MB | 5.65 MB | pass |
 | Kernel memory growth | ≤ 256 KiB | 8–64 KiB | pass |
 
+After #143, `--count 100 --repeats 3`: measured pit 0.391× (**fail**), control-trace replays 0.935× (**fail**), kernel peak 4.92 MB (pass), growth 16–32 KiB (pass).
+
 ### Open before promotion
 
-- Both throughput gates fail. The kernel turn's reply building and double parse (see above) are the measured, fixable part. That fix is in `native/src/turn.rs`, which belongs to the Milestone 2 kernel work. The measured pit runs on the native scheduler, where every combat decision is a separate pipe round trip, so it also needs fewer, larger requests.
+- Both throughput gates still fail after #143: replays at 0.935× and the measured pit at 0.391×. For the replays, the remaining cost is the full-state checkpoints in each reply and Python's re-encoding in `kernel_bridge.turn`. For the measured pit, it is about 1,078 scheduler round trips per fight. The measured pit runs on the native scheduler, where every combat decision is a separate pipe round trip, so it also needs fewer, larger requests.
 - Linux and Windows both run the check in CI. No other platform is listed as supported.
 - Rollback and zero differences pass on these workloads only. The pit fight on the kernel turn is still a ratchet (`tests/test_native_pit.py`), so that path cannot be measured yet.
