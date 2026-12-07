@@ -51,6 +51,26 @@ def point(p):
     return p
 
 
+def range_entry(a, b, centre, radius):
+    """Earliest fraction of segment a→b within ``radius`` of ``centre``."""
+    if radius == math.inf:
+        return 0.0
+    d = [y - x for x, y in zip(a, b)]
+    f = [x - c for x, c in zip(a, centre)]
+    A = sum(v * v for v in d)
+    B = 2 * sum(u * v for u, v in zip(f, d))
+    C = sum(v * v for v in f) - radius * radius
+    if C <= 1e-9:
+        return 0.0
+    if A == 0:
+        return None
+    disc = B * B - 4 * A * C
+    if disc < 0:
+        return None
+    t = (-B - math.sqrt(disc)) / (2 * A)
+    return t if 0 <= t <= 1 else None
+
+
 def tumble_surface(zones, origin, destination):
     require(terrain.clear(zones, origin, destination, {"deep_bog"}), "cannot Tumble in deep bog")
     tags = terrain.tags(zones, destination)
@@ -966,6 +986,8 @@ class Turn(a.Turn):
                     if self.crossed_threats(i, prev, dest, provoked, check, entries, route_distance > 5):
                         self.moved = True
                         return True
+                if self.timeline and feet and self.ready_crossing(i, prev, dest):
+                    return True
                 x["position"] = list(dest)
                 if self.timeline:
                     self.target = i
@@ -1221,6 +1243,35 @@ class Turn(a.Turn):
         )
         return total >= dc
 
+    def ready_crossing(self, i, start, end):
+        """Fire movement-triggered Ready where the mover first comes in range.
+
+        A waypoint check alone misses a mover whose straight segment passes
+        within a holder's range but ends outside it. Returns True when the
+        movement is interrupted.
+        """
+        fired = set()
+        while True:
+            best = None
+            for key, held in self.s["held"].items():
+                if held["against"] != self.ids[i] or held["when"] != "@move" or key in fired:
+                    continue
+                j = self.ids.index(key)
+                if not self.present(j):
+                    continue
+                t = range_entry(start, end, self.people[j]["position"],
+                                  held.get("within", math.inf))
+                if t is not None and t < 1 and (best is None or t < best[0]):
+                    best = (t, key)
+            if best is None:
+                return False
+            t, key = best
+            fired.add(key)
+            self.people[i]["position"] = [a + t * (b - a) for a, b in zip(start, end)]
+            self.target = i
+            if not self.before_action(i, "move", "@move"):
+                return True
+
     def crossed_threats(self, mover, start, end, provoked, check, entries, ordinary):
         times = dict(entries)
         for enemy in self.enemies(mover):
@@ -1445,7 +1496,7 @@ class Turn(a.Turn):
                 continue
             if math.dist(self.people[j]["position"], self.people[i]["position"]) > held.get(
                 "within", math.inf
-            ):
+            ) + 1e-9:
                 continue
             self.bind(i, j)
             old = self.window, self.lock, self.pending_recovery

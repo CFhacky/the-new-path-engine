@@ -346,6 +346,52 @@ class Interruption(unittest.TestCase):
         self.assertEqual(outcomes, {"unhurt", "kept", "lost"})
 
 
+class MovementTrigger(unittest.TestCase):
+    """Ready against movement fires where the mover first comes in range."""
+
+    def held(self, seed, hp=60, within=5):
+        state = r.start(
+            [EVOKER, HOB],
+            [dict(id="Evoker", team="a", position=[0, 4, 0], speed=30),
+             dict(id="Hob", team="b", position=[10, 0, 0], speed=30, standard=["Longsword"])],
+            seed, scoped=True,
+        )
+        state["order"] = [1, 0]
+        state["units"][0]["native"]["hp"] = hp
+        state, _ = r.step(state, dict(
+            ready=dict(against="Evoker", when="@move", action="Longsword", within=within)))
+        return state
+
+    def test_passing_through_range_triggers_mid_segment(self):
+        # The straight move ends 10.8 ft away, but crosses 5 ft at x = 7.
+        for seed in range(10):
+            state = self.held(seed)
+            after, log = r.step(state, dict(move=[20, 4, 0]))
+            interrupts = [e["interrupt"] for e in log["events"] if "interrupt" in e]
+            self.assertEqual(interrupts, [dict(actor="Hob", before="Evoker", event="@move",
+                                               ordinary=False)])
+            self.assertEqual(len([e for e in log["events"] if "attacker" in e]), 1)
+            self.assertEqual(after["held"], {})
+            if after["units"][0]["native"]["hp"] > 0:
+                self.assertEqual(after["actors"][0]["position"], [20, 4, 0])
+
+    def test_out_of_range_path_does_not_trigger(self):
+        state = self.held(0, within=5)
+        state["actors"][0]["position"] = [0, 6, 0]
+        after, log = r.step(state, dict(move=[20, 6, 0]))
+        self.assertFalse(any("interrupt" in e for e in log["events"]))
+        self.assertIn("Hob", after["held"])
+
+    def test_disabled_mover_stops_where_it_was_struck(self):
+        for seed in range(30):
+            after, log = r.step(self.held(seed, hp=1), dict(move=[20, 4, 0]))
+            if after["units"][0]["native"]["hp"] <= 0:
+                self.assertEqual(after["actors"][0]["position"], [7.0, 4.0, 0.0])
+                self.assertIn(dict(cancelled="@move", actor=0), log["events"])
+                return
+        self.fail("no seed dropped the mover")
+
+
 @unittest.skipUnless(
     os.path.isdir(monster_lookup.DEFAULT_BESTIARY), "local MM1 extraction not available"
 )

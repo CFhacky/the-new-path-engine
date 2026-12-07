@@ -31,6 +31,8 @@ The command rebuilds the opening state from the recorded setup, checks its diges
 
 [`combat_log/interrupt-7.md`](combat_log/interrupt-7.md) is a second sample, built from the independent control sheets. The hobgoblin readies its longsword against Magic Missile. The evoker's first declaration, a 60 ft move, is rejected. The evoker then takes a five-foot step and casts, the readied attack hits for 7, and the evoker's Concentration of 11 against DC 18 loses the spell. On the evoker's next turn Ray of Frost is rejected ("hybrid Dodge unresolved for Hobgoblin Warrior") instead of being resolved against an invented Dodge of 0, and the evoker swings its quarterstaff. Verify with `python scripts/combat_log.py verify migration/combat_log/interrupt-7.trace.json`.
 
+[`combat_log/passing-0.md`](combat_log/passing-0.md) is a third sample. The hobgoblin readies against movement, and the evoker's straight move passes within 5 ft without ending there. The Ready fires at [7, 4, 0]. Verify with `python scripts/combat_log.py verify migration/combat_log/passing-0.trace.json`.
+
 Two findings came from reading the logs, both in [CONTROL_FIXTURES.md](CONTROL_FIXTURES.md#spell-interruption-retsu-round-seven-mechanic-on-independent-sheets). First, converted sheets had no Dodge, and the resolver silently used 0; that Dodge is now tracked as unresolved, see [hybrid Dodge](CONTROL_FIXTURES.md#hybrid-dodge-basis). Second, flat-footedness is a declaration.
 
 Tests ([`tests/test_combat_log.py`](../tests/test_combat_log.py)) check the following:

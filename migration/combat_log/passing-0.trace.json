@@ -1,0 +1,477 @@
+{
+ "format": "new-path-combat-trace/2",
+ "setup": {
+  "fixture": "controls-interrupt",
+  "seed": 0,
+  "evoker": [
+   0,
+   4,
+   0
+  ],
+  "hob": [
+   10,
+   0,
+   0
+  ]
+ },
+ "initial_sha256": "153a7a1e174e5bc1687eb6b8cc18df5d5f9815bb7d7c2b89c34123b36ace7456",
+ "provenance": [
+  {
+   "inputs": [
+    {
+     "file": "evoker.json",
+     "sha256": "744126f84f6ccc282abe89b78e869ee7ca1be07bb4c9ee51530fe39367aa2a8e"
+    }
+   ],
+   "catalog_inputs": [],
+   "overlay_input": null
+  },
+  {
+   "inputs": [
+    {
+     "file": "hobgoblin-warrior.json",
+     "sha256": "1bfb0c38e3f884c179021dc2f701cb8e28aca67882cb6db6bff686f709a33dac"
+    }
+   ],
+   "catalog_inputs": [],
+   "overlay_input": null
+  }
+ ],
+ "ids": [
+  "Evoker",
+  "Hob"
+ ],
+ "tape": [
+  [
+   20,
+   14
+  ],
+  [
+   6,
+   6
+  ],
+  [
+   6,
+   5
+  ],
+  [
+   6,
+   5
+  ],
+  [
+   8,
+   1
+  ]
+ ],
+ "attempts": [
+  {
+   "kind": "turn",
+   "actor": "Hob",
+   "round": 1,
+   "plan": {
+    "ready": {
+     "against": "Evoker",
+     "when": "@move",
+     "action": "Longsword",
+     "within": 5
+    }
+   },
+   "skipped": false,
+   "cursor": 0,
+   "dice": [],
+   "events": [
+    {
+     "cursor": 0,
+     "dice": [],
+     "changes": {
+      "Hob.own_turn_active": [
+       false,
+       true
+      ],
+      "Hob.turns": [
+       0,
+       1
+      ],
+      "timeline.order": [
+       null,
+       [
+        "Hob",
+        "Evoker"
+       ]
+      ],
+      "timeline.pending": [
+       null,
+       [
+        "Hob",
+        "Evoker"
+       ]
+      ],
+      "timeline.round": [
+       null,
+       1
+      ],
+      "timeline.opened": [
+       null,
+       true
+      ]
+     },
+     "event": {
+      "actor": 1,
+      "target_id": "Evoker",
+      "distance": 10.770329614269007
+     }
+    },
+    {
+     "cursor": 0,
+     "dice": [],
+     "changes": {
+      "held.Hob.against": [
+       null,
+       "Evoker"
+      ],
+      "held.Hob.when": [
+       null,
+       "@move"
+      ],
+      "held.Hob.action": [
+       null,
+       "Longsword"
+      ],
+      "held.Hob.within": [
+       null,
+       5
+      ]
+     },
+     "event": {
+      "actor": 1,
+      "ready": {
+       "against": "Evoker",
+       "when": "@move",
+       "action": "Longsword",
+       "within": 5
+      }
+     }
+    },
+    {
+     "cursor": 0,
+     "dice": [],
+     "changes": {
+      "timeline.pending": [
+       [
+        "Hob",
+        "Evoker"
+       ],
+       [
+        "Evoker"
+       ]
+      ],
+      "timeline.opened": [
+       true,
+       false
+      ],
+      "Hob.own_turns_completed": [
+       0,
+       1
+      ],
+      "Hob.own_turn_active": [
+       true,
+       false
+      ],
+      "timeline.ready.Hob": [
+       null,
+       "@move"
+      ]
+     },
+     "end": true
+    }
+   ]
+  },
+  {
+   "kind": "turn",
+   "actor": "Evoker",
+   "round": 1,
+   "plan": {
+    "move": [
+     20,
+     4,
+     0
+    ]
+   },
+   "skipped": false,
+   "cursor": 0,
+   "dice": [
+    [
+     20,
+     14
+    ],
+    [
+     6,
+     6
+    ],
+    [
+     6,
+     5
+    ],
+    [
+     6,
+     5
+    ],
+    [
+     8,
+     1
+    ]
+   ],
+   "events": [
+    {
+     "cursor": 0,
+     "dice": [],
+     "changes": {
+      "Evoker.position": [
+       [
+        0,
+        4,
+        0
+       ],
+       [
+        7.0,
+        4.0,
+        0.0
+       ]
+      ],
+      "timeline.ready.Hob": [
+       "@move",
+       null
+      ],
+      "timeline.opened": [
+       false,
+       true
+      ],
+      "Evoker.own_turn_active": [
+       false,
+       true
+      ],
+      "Evoker.turns": [
+       0,
+       1
+      ]
+     },
+     "event": {
+      "interrupt": {
+       "actor": "Hob",
+       "before": "Evoker",
+       "event": "@move",
+       "ordinary": false
+      }
+     }
+    },
+    {
+     "cursor": 0,
+     "dice": [],
+     "changes": {
+      "held.Hob.against": [
+       "Evoker",
+       null
+      ],
+      "held.Hob.when": [
+       "@move",
+       null
+      ],
+      "held.Hob.action": [
+       "Longsword",
+       null
+      ],
+      "held.Hob.within": [
+       5,
+       null
+      ]
+     },
+     "event": {
+      "actor": 1,
+      "ability": "Longsword",
+      "time": "main",
+      "cost": {}
+     }
+    },
+    {
+     "cursor": 0,
+     "dice": [
+      [
+       20,
+       14
+      ],
+      [
+       6,
+       6
+      ],
+      [
+       6,
+       5
+      ],
+      [
+       6,
+       5
+      ],
+      [
+       8,
+       1
+      ]
+     ],
+     "changes": {
+      "Evoker.hp": [
+       60,
+       58
+      ],
+      "Evoker.parries": [
+       0,
+       1
+      ]
+     },
+     "event": {
+      "attacker": "Hobgoblin Warrior",
+      "target": "Evoker",
+      "label": "",
+      "initial_d20": 14,
+      "to_hit_mod": 2,
+      "d20_raw": 14,
+      "d20_total": 16,
+      "target_ac": 12,
+      "hit_chassis": true,
+      "deceptive_spend": 0,
+      "deceptive_bonus_vs_defense": 0,
+      "targeted": null,
+      "threatened": false,
+      "confirm_modifier": 2,
+      "confirm_raw": null,
+      "confirm_total": null,
+      "confirmed_crit": false,
+      "defense_note": "Parry 16 (6+5+5) vs target 10 -> FAILED",
+      "defense_rolled": true,
+      "defense_total": 16,
+      "defense_rolls": [
+       6,
+       5,
+       5
+      ],
+      "defense_target": 10,
+      "defended": false,
+      "dmg_rolls": [
+       1
+      ],
+      "dmg_mod": 0,
+      "mighty_blow_applied": false,
+      "raw_damage_before_dr": 2,
+      "dr_applied": 0,
+      "damage_after_dr": 2,
+      "multiplier": 1,
+      "multiplier_source": null,
+      "damage_dealt": 2,
+      "target_hp_after": 58,
+      "result": "HIT — damage dealt",
+      "active_defense": "Parry"
+     }
+    },
+    {
+     "cursor": 5,
+     "dice": [],
+     "changes": {
+      "score": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        1
+       ]
+      ]
+     },
+     "event": {
+      "actor": 1,
+      "target": 1,
+      "effect": "profile",
+      "value": 0
+     }
+    },
+    {
+     "cursor": 5,
+     "dice": [],
+     "changes": {
+      "Evoker.position": [
+       [
+        7.0,
+        4.0,
+        0.0
+       ],
+       [
+        20,
+        4,
+        0
+       ]
+      ]
+     },
+     "event": {
+      "actor": 0,
+      "origin": [
+       0,
+       4,
+       0
+      ],
+      "move": [
+       20,
+       4,
+       0
+      ],
+      "feet": 20.0,
+      "spent_main": true,
+      "withdrawal": false,
+      "tumbled": false
+     }
+    },
+    {
+     "cursor": 5,
+     "dice": [],
+     "changes": {},
+     "event": {
+      "actor": 0,
+      "target_id": "Hob",
+      "distance": 10.770329614269007
+     }
+    },
+    {
+     "cursor": 5,
+     "dice": [],
+     "changes": {
+      "timeline.pending": [
+       [
+        "Evoker"
+       ],
+       [
+        "Hob",
+        "Evoker"
+       ]
+      ],
+      "timeline.round": [
+       1,
+       2
+      ],
+      "timeline.opened": [
+       true,
+       false
+      ],
+      "Evoker.own_turns_completed": [
+       0,
+       1
+      ],
+      "Evoker.own_turn_active": [
+       true,
+       false
+      ]
+     },
+     "end": true
+    }
+   ]
+  }
+ ],
+ "final_sha256": "8fd6099c885ed4af220cb295542d0a80b34cc2763c17dad384029c8974c42033",
+ "winner": null
+}

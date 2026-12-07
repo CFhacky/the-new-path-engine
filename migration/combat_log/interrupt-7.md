@@ -45,7 +45,7 @@ Declared <code>{"main": "Magic Missile", "move": [5, 0, 0]}</code>; dice #0 to #
 
 </details>
 
-<details><summary>Hob interrupts: readied {"actor": "Hob", "before": "Evoker", "event": "Magic Missile", "ordinary": false}</summary>
+<details><summary>Hob's readied action interrupts Evoker (trigger: Magic Missile)</summary>
 
 - Record: `{"interrupt": {"actor": "Hob", "before": "Evoker", "event": "Magic Missile", "ordinary": false}}`
 - State: timeline.ready.Hob Magic Missile → None
