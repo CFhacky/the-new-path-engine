@@ -9,6 +9,7 @@ This checklist restores the original engineering plan supplied by the project ow
 - [ ] Build Rilvyr's complete martial repertoire from data, including alternative preparations, without character-specific Rust functions.
 - [ ] Account for every sourced Arik and Rilvyr grant, item, resource, modifier and timing rule. Record unresolved authority separately.
 - [ ] Provide a linked legal-use and rejected-use test for each executable entry. Feature presence, one observed use and scheduler agreement are distinct evidence.
+  - Progress (7 December 2026): every rule `pit.prepare` compiles for Rilvyr has a linked legal and rejected live case. That is 25 rules across the measured, open and bound modes, all 70 preparations under both stances, and the weapon-disarm fixture. Sixteen new cases cover his attack profiles, Combat Familiarity, Speed, stance changes, Recover, Escape, the three drow spell-likes, the unarmed strikes and Weapon Disarm. The nine maneuvers and stances link their existing cases. A completeness test fails on any unregistered rule or changed window. Arik already has the same coverage ([table](ARIK_ABILITIES.md)). [Rilvyr table](RILVYR_RULES.md) · [Tests](../tests/test_rilvyr_rules_live.py)
 
 Use the [character inventory](CHARACTER_INVENTORY.md), [preparation evidence](PREPARATION_COVERAGE.md) and [mechanical coverage](MECHANICS_COVERAGE.md) to check off each entry.
 
