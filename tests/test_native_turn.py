@@ -1287,6 +1287,8 @@ class KernelInjury(unittest.TestCase):
              "nonlethal packets on Longsword"),
             (lambda s: s["units"][0]["native"].__setitem__("nonlethal", -1), "nonlethal damage"),
             (lambda s: s["actors"][0].__setitem__("regeneration", 1), "actor key regeneration"),
+            (lambda s: sword(s, 0).__setitem__("melee_attack_action", 1), "rule flag melee_attack_action on Longsword"),
+            (lambda s: s.__setitem__("dropped", {s["actors"][0]["id"]: {"no such form": [0, 0, 0]}}), "dropped items"),
         ]
         with self.native():
             for change, why in cases:

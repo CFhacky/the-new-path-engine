@@ -758,6 +758,15 @@ impl Turn {
         for sheet in state["sheets"].as_array().into_iter().flatten() {
             Self::check_sheet(sheet)?;
         }
+        // Each dropped item belongs to an actor and names one of its forms.
+        for (id, forms) in state.get("dropped").and_then(Value::as_object).into_iter().flatten() {
+            let k = state["actors"].as_array().and_then(|l| l.iter().position(|x| x["id"] == json!(id)));
+            let card = k.and_then(|k| state["sheets"].get(k)).map(|s| &s["card"]["forms"]);
+            let known = |f: &String| card.is_some_and(|c| c.get(f.as_str()).is_some());
+            if !forms.as_object().is_some_and(|m| m.keys().all(known)) {
+                return unsupported("dropped items");
+            }
+        }
         for (k, unit) in state["units"].as_array().into_iter().flatten().enumerate() {
             Self::check_unit(unit)?;
             let pools = state["sheets"][k]["card"]["pools"].as_object();
@@ -1022,7 +1031,7 @@ impl Turn {
             if let Some(k) = rule.keys().find(|k| !RULE_KEYS.contains(&k.as_str())) {
                 return unsupported(format!("rule key {k} on {name}"));
             }
-            for k in ["manual", "verbal", "needs_sight", "full_round"] {
+            for k in ["manual", "verbal", "needs_sight", "full_round", "melee_attack_action"] {
                 if !rule.get(k).map_or(true, Value::is_boolean) {
                     return unsupported(format!("rule flag {k} on {name}"));
                 }
@@ -1876,10 +1885,19 @@ impl Turn {
             if skipped || !melee {
                 return reject("Combat Expertise requires a named melee attack action");
             }
-            let Some(source) = self.feat_receipt(i, "Combat Expertise")? else {
+            // abilities.Turn.feat_receipt: the passing row's hash, empty or not.
+            let row = self.s["sheets"][i].get("feat_checks").and_then(Value::as_array).and_then(|rows| {
+                rows.iter().find(|r| {
+                    r["name"].as_str().is_some_and(|n| n.to_lowercase() == "combat expertise") && r["status"] == json!("pass")
+                })
+            }).cloned();
+            let Some(row) = row else {
                 return reject("requires qualified Combat Expertise");
             };
-            self.pending_expertise = Some((label.as_str().unwrap_or("").to_string(), expertise, json!(source)));
+            let Some(source) = row.get("sha256").filter(|v| v.is_string()).cloned() else {
+                return unsupported("feat receipt without a hash");
+            };
+            self.pending_expertise = Some((label.as_str().unwrap_or("").to_string(), expertise, source));
         }
         // Per-swing Power Attack: one amount per melee slot, capped by the sheet.
         let cap = self.s["sheets"][i]["card"].get("per_swing_power_cap").and_then(Value::as_i64);
@@ -2458,7 +2476,9 @@ impl Turn {
                 d.remove(&name);
             }
             if let Some(st) = self.s["units"][i]["statuses"].as_array_mut() {
-                st.retain(|x| x != "disarmed");
+                if let Some(p) = st.iter().position(|x| x == "disarmed") {
+                    st.remove(p);
+                }
             }
             self.change(i, &json!(name), "retrieved")?;
             self.moved = true;
@@ -2554,7 +2574,7 @@ impl Turn {
             let (current_item, target_item) = (form.get("item").cloned(), target.get("item").cloned());
             if current_item != target_item {
                 if drop_item {
-                    if current_item.is_none() {
+                    if current_item.as_ref().map_or(true, |v| !crate::turn::truthy(v)) {
                         return reject("drop requires a held item");
                     }
                     steps.push(json!({
@@ -3554,7 +3574,11 @@ impl Turn {
                 .partial_cmp(&((*b != primary), dist(center, self.pos(*b))))
                 .unwrap_or(std::cmp::Ordering::Equal)
         });
-        let limit = e.get("limit").and_then(Value::as_u64).unwrap_or(999) as usize;
+        let limit = match e.get("limit") {
+            None => 999.0,
+            Some(v) if v.is_number() => v.as_f64().unwrap_or(999.0),
+            Some(_) => return unsupported("area limit"),
+        };
         let old = self.pair;
         let mut count = 0;
         for j in targets {
@@ -3565,7 +3589,12 @@ impl Turn {
             let mut sub = e.clone();
             sub.as_object_mut().expect("effect record").remove("radius");
             if j != primary {
-                sub["value"] = e.get("secondary").cloned().unwrap_or_else(|| e["value"].clone());
+                // roster reads value first, so an area without one fails there.
+                let Some(v) = e.get("value") else {
+                    self.pair = old;
+                    return unsupported("area without a value");
+                };
+                sub["value"] = e.get("secondary").cloned().unwrap_or_else(|| v.clone());
             }
             let result = self.base_effect(i, &sub, "energy");
             if result.is_err() {
@@ -3573,7 +3602,7 @@ impl Turn {
                 return result;
             }
             count += 1;
-            if count >= limit {
+            if count as f64 >= limit {
                 break;
             }
         }
@@ -3597,7 +3626,7 @@ impl Turn {
             self.window.insert("reflected".into(), json!(true));
             return Ok(());
         }
-        let tag = e.get("reflect_tag").filter(|t| !matches!(t, Value::Null | Value::Bool(false))).cloned();
+        let tag = e.get("reflect_tag").filter(|t| truthy(t)).cloned();
         if let Some(tag) = tag.filter(|_| i != j) {
             let mut fresh = Map::new();
             fresh.insert("reflect_tag".into(), tag.clone());
@@ -3630,8 +3659,10 @@ impl Turn {
                     .filter(|&o| o < self.ids.len()) else {
                     return unsupported("release without a hold");
                 };
+                let Some(dc) = self.s["units"][owner].get("holding").and_then(|h| h.get("escape")).cloned() else {
+                    return unsupported("release without a hold");
+                };
                 let total = self.die(20)? + self.ability_mod(j, "str");
-                let dc = self.s["units"][owner]["holding"]["escape"].clone();
                 self.event(json!({"escape": total, "dc": dc}));
                 if dc.as_i64().is_some_and(|dc| total >= dc) {
                     self.release(owner);
@@ -3873,8 +3904,12 @@ impl Turn {
             _ => {
                 // mod / remove
                 let stat = e["stat"].as_str().unwrap_or("");
-                let group = e.get("group").filter(|g| !g.is_null()).cloned().unwrap_or(json!(stat));
-                if !e.get("stack").is_some_and(|x| x == &json!(true)) {
+                let group = match e.get("group") {
+                    Some(g) if g.is_string() => g.clone(),
+                    Some(_) => return unsupported("modifier group"),
+                    None => json!(stat),
+                };
+                if !e.get("stack").is_some_and(truthy) {
                     let mods = self.s["units"][j]["mods"].as_array().cloned().unwrap_or_default();
                     let kept: Vec<Value> = mods.into_iter().filter(|m| m["group"] != group).collect();
                     self.s["units"][j]["mods"] = Value::Array(kept);
@@ -4037,7 +4072,7 @@ impl Turn {
                 let left = self.left(j, pool);
                 self.s["units"][j]["left"][pool] = json!(left - 1);
                 let mut event = json!({"actor": j, "survival": pool, "prevented_endpoint": self.ni(j, "hp")});
-                if let Some(source) = card["pools"][pool].get("reset_source").filter(|s| !s.is_null()) {
+                if let Some(source) = card["pools"][pool].get("reset_source").filter(|s| truthy(s)) {
                     event["source"] = source.clone();
                 }
                 self.event(event);
