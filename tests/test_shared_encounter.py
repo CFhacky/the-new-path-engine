@@ -33,6 +33,18 @@ class Shared(unittest.TestCase):
         b.end_own_turn()
         self.assertFalse(b.incapacitated)
 
+    def test_nonlethal_strike_keeps_rider_and_fury_packets_separate(self):
+        for nonlethal_fury in (True, False):
+            target = f.Defender('b', hp=30, dr=2, all_out=True)
+            hooks = f.StrikeHooks(nonlethal_base=True, nonlethal_fury=nonlethal_fury,
+                                  riders=lambda: [dict(applied=3)])
+            with scripted(15, 8, 4):
+                result = event(target, hooks)
+            base = result['damage_after_dr']
+            self.assertEqual(target.nonlethal, base + (4 if nonlethal_fury else 0))
+            self.assertEqual(result['nonlethal_damage'], target.nonlethal)
+            self.assertEqual(target.hp, 27 if nonlethal_fury else 23)
+
     def test_interrupt(self):
         b=f.Defender('b')
         b.begin_own_turn()

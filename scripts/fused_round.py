@@ -350,6 +350,7 @@ class Defender:
     stance: Optional[str] = None
     stance_defense_delta: int = 0
     critical_immune: bool = False
+    nonlethal: int = 0
 
     def __post_init__(self):
         if self.max_hp is None:
@@ -493,6 +494,8 @@ class StrikeHooks:
     base_packet: Any = None
     strike_multiplier: int = 1
     extra_weapon_damage: Any = None
+    nonlethal_base: bool = False
+    nonlethal_fury: bool = False
 
 
 def resolve_strike(attacker: Attacker, defender: Defender, strike: Strike,
@@ -679,10 +682,14 @@ def resolve_strike(attacker: Attacker, defender: Defender, strike: Strike,
     if base_packet is not None:
         entry["base_packet"] = base_packet(final_damage)
         final_damage = entry["base_packet"]["applied"]
+    base_nonlethal = final_damage if getattr(hooks, "nonlethal_base", False) else 0
     if hooks and getattr(hooks, "riders", None):
         entry["riders"] = hooks.riders()
         final_damage += sum(x["applied"] for x in entry["riders"])
-    defender.take_packet(final_damage)
+    defender.take_packet(final_damage - base_nonlethal)
+    if getattr(hooks, "nonlethal_base", False):
+        defender.nonlethal += base_nonlethal
+        entry["nonlethal_damage"] = base_nonlethal
 
     entry.update({
         "dmg_rolls": dmg_rolls,
@@ -730,7 +737,11 @@ def resolve_strike(attacker: Attacker, defender: Defender, strike: Strike,
     fury_triggered = any_maxed if widened else all_maxed
     if fury_triggered and not immune_base and (not hooks or hooks.fury):
         fury_total, fury_rolls, _, _ = roll_dice_expr(f"1d{die_sides}")
-        defender.take_packet(fury_total)
+        if getattr(hooks, "nonlethal_fury", False):
+            defender.nonlethal += fury_total
+            entry["nonlethal_damage"] = entry.get("nonlethal_damage", 0) + fury_total
+        else:
+            defender.take_packet(fury_total)
         entry["fury"] = {
             "trigger_rule": "any single die maxed (Blood-Rite Fury)" if widened
                              else "all base dice maxed",

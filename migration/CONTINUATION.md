@@ -4,6 +4,10 @@ The [original milestone checklist](MILESTONE_CHECKLIST.md) records the acceptanc
 
 Follow [phase status](STATUS.md) and [original acceptance criteria](ROADMAP.md) first. Earlier next-step notes below are historical. Update phase status on every pass.
 
+## Phase 4 restraint
+
+The shared strike resolver accepts explicit base and Fury damage modes and retains separate lethal riders after damage reduction. The controlled strike regression exercises both Fury modes. Neither mode establishes a campaign ruling. Continue in the same implementation PR with roster health thresholds, turn restrictions, opportunity eligibility and dated pit restraint tests. Keep the checklist item open until the whole sequence passes.
+
 ## Rilvyr unarmed fallback
 
 The opt-in dated pit accepts a declared lethal unarmed strike in the empty equipment state. The proposed character has BAB +20, Strength modifier +5 and Improved Unarmed Strike. The [3.5e combat action rules](https://www.d20srd.org/srd/combat/actionsInCombat.htm#unarmedAttacks) supply the Medium 1d3 base and the feat’s lethal option. The resolver uses Dodge 12 and verifies pickup while both weapons are on the ground. A full bout starting from empty checks that the reserve draw is selected without attempting the primary-only disarm on subsequent turns. No native unarmed Parry value is sourced. Nonlethal accounting, opportunistic strikes and automatic fallback selection are open.
