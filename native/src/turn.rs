@@ -59,7 +59,8 @@ fn unsupported<T>(why: impl Into<String>) -> R<T> {
     Err(Stop::Unsupported(why.into()))
 }
 
-const STATE_KEYS: [&str; 21] = [
+const STATE_KEYS: [&str; 22] = [
+    "fall_policy",
     "dropped",
     "stun_duration",
     "adaptive",
@@ -934,6 +935,14 @@ impl Turn {
                 }
             }
             Self::check_threat(&state["actors"][k], &state["sheets"][k]["rules"])?;
+            // roster.start: requires_ground names scene abilities.
+            let rules = &state["sheets"][k]["rules"];
+            if state["actors"][k].get("requires_ground").and_then(Value::as_object).is_some_and(|g| g.keys().any(|r| rules.get(r).is_none())) {
+                return unsupported("requires_ground names an unknown rule");
+            }
+        }
+        if !state.get("fall_policy").map_or(true, |p| matches!(p.as_str(), Some("physical_d6" | "safe"))) {
+            return unsupported("fall policy");
         }
         // The initiative timeline and held Ready actions (roster.Turn with clock).
         let timeline = state.get("timeline");
@@ -1658,6 +1667,8 @@ impl Turn {
         if mods.is_empty() {
             return Ok(());
         }
+        // roster.Turn.expire: a lapsed flight lands.
+        let flying = self.travel(k, true) > 0.0;
         let pairs: Vec<Value> = mods.iter().map(|m| json!([m["until"], m["expiry"]])).collect();
         let keep = self.op("expire", json!({"at": at, "turns": self.s["units"][k]["turns"], "mods": pairs}))?;
         let kept: Vec<Value> = mods
@@ -1676,7 +1687,7 @@ impl Turn {
             })
             .collect();
         self.s["units"][k]["mods"] = Value::Array(kept);
-        Ok(())
+        self.check_landing(k, flying)
     }
     /// roster.Turn.done. Records the winner once one side is left; an
     /// unconscious creature no longer holds its side.
@@ -2244,7 +2255,13 @@ impl Turn {
         let record = json!({
             "index": self.s["index"],
             "feet": feet_json,
-            "speed": self.s["actors"][i].get("speed").cloned().unwrap_or(json!(0)),
+            "speed": self.s["actors"][i]
+                .get("mobility")
+                .and_then(|m| m.get(self.s["units"][i]["form"].as_str().unwrap_or("")))
+                .and_then(|m| m.get("speed"))
+                .or_else(|| self.s["actors"][i].get("speed"))
+                .cloned()
+                .unwrap_or(json!(0)),
             "combat": !fired.is_empty(),
             "speaking": speaking,
             "physical": !fired.is_empty() || feet != 0.0,
@@ -3208,8 +3225,9 @@ impl Turn {
         if disarms && !self.disarm_available(k, j) {
             return no("disarm requires two equipped melee weapons in reach");
         }
-        // requires_ground: no supported state has ground tags (zones).
-        if self.s["actors"][k].get("requires_ground").and_then(|g| g.get(name)).is_some() {
+        // requires_ground: no supported state has ground tags (zones), so a
+        // tagged rule is always out of terrain.
+        if self.s["actors"][k].get("requires_ground").and_then(|g| g.get(name)).is_some_and(truthy) {
             return no("terrain");
         }
         if k == j {
@@ -5239,9 +5257,34 @@ impl Turn {
                 st.remove(p);
             }
         }
-        // A landing after lost flight is terrain the kernel does not resolve.
-        if flying && self.travel(i, true) == 0.0 && self.pos(i)[2] > 0.0 {
-            return unsupported("landing after a form change");
+        self.check_landing(i, flying)
+    }
+
+    /// roster.Turn.check_landing: a creature that loses flight aloft falls
+    /// to the ground below (no zones: nothing obstructs, no wall slows it),
+    /// taking the scene's fall policy.
+    fn check_landing(&mut self, i: usize, flying: bool) -> R<()> {
+        let z = self.pos(i)[2];
+        if !flying || self.travel(i, true) > 0.0 || z <= 0.0 {
+            return Ok(());
+        }
+        if self.s.get("zones").is_some() {
+            return unsupported("landing over terrain");
+        }
+        let origin = self.s["actors"][i]["position"].clone();
+        let fall = origin[2].clone();
+        let dice = ((z / 10.0).floor() as i64).min(20);
+        let policy = self.s.get("fall_policy").cloned().unwrap_or(Value::Null);
+        let physical = policy == json!("physical_d6");
+        if dice != 0 && !(physical || policy == json!("safe")) {
+            return reject("flight lost aloft; select scenario fall_policy physical_d6 or safe");
+        }
+        let ground = json!([origin[0].clone(), origin[1].clone(), 0]);
+        self.s["actors"][i]["position"] = ground.clone();
+        self.event(json!({"actor": i, "fall": fall, "slow_fall": 0, "effective_drop": fall, "landing": ground,
+                          "policy": policy, "dice": if physical { dice } else { 0 }}));
+        if dice != 0 && physical {
+            self.effect(i, &json!({"op": "energy", "kind": "physical", "value": format!("{dice}d6")}))?;
         }
         Ok(())
     }

@@ -1502,3 +1502,62 @@ class KernelSharedBody(unittest.TestCase):
                 with self.assertRaises(bridge.Unsupported) as cm:
                     bridge.turn(s, {})
                 self.assertEqual(str(cm.exception), reason)
+
+
+def aloft(z, policy=None, lapse="start"):
+    """The visitor flies only on a borrowed flight that lapses at the
+    given boundary of its own turn, z feet above the ground."""
+    state = arrival_fixture()
+    state["order"] = [2, 0, 1]
+    state["actors"][2]["fly"] = 0
+    state["actors"][2]["position"] = [0, 0, z]
+    state["units"][2]["mods"].append(dict(stat="flight", value=30, group="borrowed wings", until=lapse, expiry=0))
+    if policy:
+        state["fall_policy"] = policy
+    return state
+
+
+@unittest.skipUnless(NATIVE, "Rust unavailable")
+class KernelLanding(unittest.TestCase):
+    """roster.check_landing: a flight that lapses in the air drops the
+    creature to the ground below, under the scene's fall policy."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.exe = kernel()
+
+    parity = KernelArrivalExit.parity
+
+    def test_landing_matches_the_reference(self):
+        for z, policy, lapse in [(35, "physical_d6", "start"), (35, "safe", "start"), (5, None, "start"),
+                                 (35.5, "physical_d6", "end"), (250, "physical_d6", "start")]:
+            with self.subTest(z=z, policy=policy, lapse=lapse):
+                state = taped(aloft(z, policy, lapse), [{}])
+                after, log = self.parity(state, [{}])[0]
+                fall = next(e for e in log["events"] if "fall" in e)
+                self.assertEqual(after["actors"][2]["position"], [0, 0, 0])
+                dice = min(20, int(z // 10)) if policy == "physical_d6" else 0
+                self.assertEqual((fall["fall"], fall["dice"], fall["policy"]), (z, dice, policy))
+                self.assertEqual(len(log["dice"]) > 0, dice > 0)
+
+    def test_landing_without_a_policy_is_refused(self):
+        state = taped(aloft(35), [])
+        expected, _ = refusal(r.step, copy.deepcopy(state), {})
+        with bridge.native(self.exe, "replay"):
+            actual, unchanged = refusal(bridge.turn, copy.deepcopy(state), {})
+        self.assertEqual(expected, "flight lost aloft; select scenario fall_policy physical_d6 or safe")
+        self.assertEqual(actual, expected)
+        self.assertTrue(unchanged)
+
+    def test_fall_policy_and_ground_rules_are_validated(self):
+        for change, reason in [
+            (lambda s: s.__setitem__("fall_policy", "soft"), "fall policy"),
+            (lambda s: s["actors"][0].__setitem__("requires_ground", {"stomp": "earth"}),
+             "requires_ground names an unknown rule"),
+        ]:
+            with self.subTest(reason=reason), bridge.native(self.exe, "replay"):
+                s = taped(arrival_fixture(), [])
+                change(s)
+                with self.assertRaises(bridge.Unsupported) as cm:
+                    bridge.turn(s, {})
+                self.assertEqual(str(cm.exception), reason)
