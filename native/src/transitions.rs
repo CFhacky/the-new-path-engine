@@ -12,6 +12,13 @@ struct Request {
 #[derive(Deserialize)]
 #[serde(tag = "op", rename_all = "snake_case", deny_unknown_fields)]
 enum Transition {
+    WarbladePreparation {
+        fighter: u32,
+        warblade: u8,
+        history: Vec<crate::warblade::Acquisition>,
+        readied: Vec<String>,
+        limit: usize,
+    },
     CommitAbility {
         turns: u64,
         cooldown: u64,
@@ -104,6 +111,13 @@ pub fn resolve(line: &str) -> Result<Value, String> {
         return Err("unsupported protocol or scope".into());
     }
     let value = match req.transition {
+        Transition::WarbladePreparation {
+            fighter,
+            warblade,
+            history,
+            readied,
+            limit,
+        } => crate::warblade::prepare(fighter, warblade, history, readied, limit)?,
         Transition::CommitAbility {
             turns,
             cooldown,

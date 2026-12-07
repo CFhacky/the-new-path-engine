@@ -519,17 +519,6 @@ def prepare(mode, school, source=None, single_check=False, native_patient=False,
     if source:
         rr["Pearl of Black Doubt"] = dict(template="Pearl of Black Doubt")
         rr["Wall of Blades"]["when"] = "would_hit"
-    else:
-        for name in (
-            "Pearl of Black Doubt",
-            "Wall of Blades",
-            "Iron Heart Focus",
-            "Greater Insightful Strike",
-        ):
-            rr[name] = transcribed.maneuver(
-                name, attack=30, concentration=31, critical=17, confirm=3
-            )
-    rr["Iron Heart Surge"] = transcribed.maneuver("Iron Heart Surge")
     rr["Escape"] = rule("main", dict(op="release"), held=True)
     rr["Single"] = rule("main", profile(30, "1d8", 12, 17, confirm=3))
     rr["Reserve"] = rule("main", profile(27, "1d6", 7, confirm=3, offsets="iterative"), manual=True)
@@ -543,17 +532,24 @@ def prepare(mode, school, source=None, single_check=False, native_patient=False,
         or not set(chosen) <= MANEUVERS.keys()
     ):
         raise ValueError("invalid preparation")
-    rr["Moment of Perfect Mind"] = transcribed.maneuver("Moment of Perfect Mind", concentration=31)
-    rr["Quicksilver Motion"] = transcribed.maneuver("Quicksilver Motion")
-    rr["Insightful Strike"] = transcribed.maneuver(
-        "Insightful Strike", attack=30, concentration=31, critical=17, confirm=3
-    )
-    for key, name in MANEUVERS.items():
-        if key not in chosen:
-            del rr[name]
-    if stance == "D":
-        del rr["Pearl of Black Doubt"]
-        rr["Punishing Stance"] = transcribed.maneuver("Punishing Stance")
+    if source:
+        rr["Iron Heart Surge"] = transcribed.maneuver("Iron Heart Surge")
+        rr["Moment of Perfect Mind"] = transcribed.maneuver("Moment of Perfect Mind", concentration=31)
+        rr["Quicksilver Motion"] = transcribed.maneuver("Quicksilver Motion")
+        rr["Insightful Strike"] = transcribed.maneuver(
+            "Insightful Strike", attack=30, concentration=31, critical=17, confirm=3
+        )
+        for key, name in MANEUVERS.items():
+            if key not in chosen:
+                del rr[name]
+        if stance == "D":
+            del rr["Pearl of Black Doubt"]
+            rr["Punishing Stance"] = transcribed.maneuver("Punishing Stance")
+    else:
+        selection = read("rilvyr-preparation")["warblade_preparation"]
+        selection["readied"] = [MANEUVERS[key] for key in chosen]
+        selection["stance"] = "Punishing Stance" if stance == "D" else "Pearl of Black Doubt"
+        qualification.prepare_repertoire(ri, selection)
     first = [
         k
         for k in (
@@ -566,8 +562,6 @@ def prepare(mode, school, source=None, single_check=False, native_patient=False,
         )
         if k in rr
     ]
-    if not source:
-        transcribed.stance_options(rr)
     if single_check:
         for key in ("Insightful Strike", "Greater Insightful Strike"):
             if key in rr:

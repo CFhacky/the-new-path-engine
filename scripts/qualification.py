@@ -5,9 +5,28 @@ from copy import deepcopy
 from functools import lru_cache
 
 if __package__:
-    from . import sheets, transcribed as t
+    from . import fused_round, sheets, transcribed as t
 else:
-    import sheets, transcribed as t
+    import fused_round, sheets, transcribed as t
+
+
+def acquisition(step):
+    source = t.sources().get(step["learn"])
+    if source is None:
+        raise ValueError("no source record for " + step["learn"])
+    row = source["record"]
+    if not row.get("discipline"):
+        raise ValueError("expected a maneuver or stance")
+    rank = re.search(r"warblade (\d+)", row["level"], re.I)
+    prerequisite = None
+    if row["prerequisite"]:
+        match = re.fullmatch(r"(One|Two|Three) (.+) maneuvers?", row["prerequisite"])
+        if not match:
+            raise ValueError("unmapped prerequisite " + step["learn"])
+        prerequisite = (("One", "Two", "Three").index(match[1]) + 1, match[2])
+    return dict(level=t.number(step["level"]), learn=step["learn"], replace=step.get("replace"),
+                rank=int(rank[1]) if rank else None, discipline=row["discipline"],
+                stance=row["type"] == "Stance", prerequisite=prerequisite)
 
 
 def warblade(classes, history, prepared, limit):
@@ -19,27 +38,32 @@ def warblade(classes, history, prepared, limit):
     fighter = t.number(classes.get("fighter", 0))
     if fighter < 0:
         raise ValueError("negative Fighter level")
+    entries = [acquisition(step) for step in history]
+    backend = fused_round._transition_backend.get()
+    if backend:
+        result = backend("warblade_preparation", fighter=fighter, warblade=classes["warblade"],
+                         history=entries, readied=prepared, limit=limit)
+        result["checks"] = [dict(step, **check, source=t.evidence(step["learn"]))
+                            for step, check in zip(history, result["checks"])]
+        return result
     known = set()
     stances = set()
     checks = []
     last = 0
-    for step in history:
-        level = t.number(step["level"])
+    for step, entry in zip(history, entries):
+        level = entry["level"]
         if not last <= level <= classes["warblade"] or level < 1:
             raise ValueError("acquisition order")
         last = level
         name = step["learn"]
         if name in known | stances:
             raise ValueError("duplicate acquisition " + name)
-        rec = t.sources()[name]["record"]
-        if not rec.get("discipline"):
-            raise ValueError("expected a maneuver or stance")
-        rank = re.search(r"warblade (\d+)", rec["level"], re.I)
+        rank = entry["rank"]
         il = level + fighter // 2
-        if not rank or int(rank[1]) > (il + 1) // 2:
+        if rank is None or rank > (il + 1) // 2:
             raise ValueError("initiator level too low for " + name)
-        stance = rec["type"] == "Stance"
-        if stance and not stances and int(rank[1]) != 1:
+        stance = entry["stance"]
+        if stance and not stances and rank != 1:
             raise ValueError("first stance must be level one")
         if "replace" in step:
             if (
@@ -52,13 +76,10 @@ def warblade(classes, history, prepared, limit):
             known.remove(step["replace"])
         required = 0
         support = []
-        if rec["prerequisite"]:
-            match = re.fullmatch(r"(One|Two|Three) (.+) maneuvers?", rec["prerequisite"])
-            if not match:
-                raise ValueError("unmapped prerequisite " + name)
-            required = ["", "One", "Two", "Three"].index(match[1])
+        if entry["prerequisite"]:
+            required, discipline = entry["prerequisite"]
             support = sorted(
-                n for n in known | stances if t.sources()[n]["record"]["discipline"] == match[2]
+                n for n in known | stances if t.sources()[n]["record"]["discipline"] == discipline
             )
             if len(support) < required:
                 raise ValueError("discipline prerequisite " + name)
@@ -77,6 +98,37 @@ def warblade(classes, history, prepared, limit):
     ):
         raise ValueError("illegal preparation")
     return dict(known=sorted(known), stances=sorted(stances), checks=checks)
+
+
+def prepare_repertoire(card, selection):
+    """Bind an explicit selection to the acquired Warblade ledger and pinned adapters."""
+    if card.get("system") not in ("35", "hybrid"):
+        raise ValueError("Warblade preparation requires a 3.5 or hybrid sheet")
+    if not isinstance(selection, dict) or set(selection) != {"readied", "stance", "parameters"}:
+        raise ValueError("expected readied maneuvers, starting stance and parameters")
+    readied = selection["readied"]
+    if not isinstance(readied, list) or any(not isinstance(name, str) for name in readied):
+        raise ValueError("expected a list of readied maneuver names")
+    ledger = warblade(card["classes"], card["training"], readied, card["prepared_limit"])
+    stance = selection["stance"]
+    if stance not in ledger["stances"]:
+        raise ValueError("unlearned starting stance")
+    params = selection["parameters"]
+    if not isinstance(params, dict) or set(params) - set(ledger["known"]):
+        raise ValueError("parameters require a currently known maneuver")
+    mapped = {name: t.maneuver(name, **params.get(name, {})) for name in readied}
+    mapped[stance] = t.maneuver(stance)
+    if set(ledger["stances"]) == {"Pearl of Black Doubt", "Punishing Stance"}:
+        t.stance_options(mapped)
+    rules = card["abilities"]
+    for name in ledger["known"] + ledger["stances"]:
+        if name not in mapped:
+            rules.pop(name, None)
+    rules.update(mapped)
+    if "policy" in card:
+        card["policy"] = [n for n in card["policy"] if n in rules]
+        card["policy"].extend(n for n in rules if n not in card["policy"])
+    return [t.evidence(n) for n in dict.fromkeys([*readied, *ledger["stances"]])]
 
 
 def passive(card):

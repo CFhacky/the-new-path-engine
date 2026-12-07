@@ -1,0 +1,12 @@
+{
+  "warblade_preparation": {
+    "readied": ["Wall of Blades", "Iron Heart Focus", "Greater Insightful Strike", "Iron Heart Surge"],
+    "stance": "Pearl of Black Doubt",
+    "parameters": {
+      "Wall of Blades": {"attack": 30},
+      "Moment of Perfect Mind": {"concentration": 31},
+      "Greater Insightful Strike": {"attack": 30, "concentration": 31, "critical": 17, "confirm": 3},
+      "Insightful Strike": {"attack": 30, "concentration": 31, "critical": 17, "confirm": 3}
+    }
+  }
+}

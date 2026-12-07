@@ -899,6 +899,9 @@ def validate(report):
                 for x in report["feat_checks"]
                 if x["status"] != "pass"
             )
+        repertoire_sources = []
+        if "warblade_preparation" in c:
+            repertoire_sources = qualification.prepare_repertoire(c, c["warblade_preparation"])
         requested = {
             label: rule["transcription"]
             for label, rule in c.get("abilities", {}).items()
@@ -928,7 +931,7 @@ def validate(report):
             if field:
                 report.setdefault("fields", {})[label] = field
             del requested[label]
-        mapped = qualification.passive(c) + transcribed.expand(c)
+        mapped = qualification.passive(c) + transcribed.expand(c) + repertoire_sources
         pins = c.get("reference_pins", {})
         require(isinstance(pins, dict), "expected named source hashes")
         for name, expected in sorted(pins.items()):
