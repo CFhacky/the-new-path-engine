@@ -7,6 +7,7 @@ named unsupported reason pinned here. Widening the kernel moves the pin
 forward; a regression moves it back and fails.
 """
 
+import copy
 import json
 import sys
 import unittest
@@ -166,6 +167,46 @@ class KernelPit(unittest.TestCase):
                 self.assertEqual(matched, len(trace["attempts"]))
                 self.assertIsNone(reason, f"attempt {matched}")
                 self.assertFalse(result["diverged"], result)
+
+    def test_stride_replays(self):
+        """The mobile school's stride: a swift maneuver that pays for an extra
+        move, fired against the chosen opponent before the route."""
+        for mode, gap, seed, adaptive, extra in (("lapse", 10, 7027, False, dict(revision=2, weapon_disarm=True)),
+                                                  ("layered", 10, 7028, False, {}),
+                                                  ("recover", 30, 7032, [0], {})):
+            setup = dict(fixture="pit", mode=mode, school="mobile", gap=gap, seed=seed, adaptive=adaptive,
+                         trace=True, **extra)
+            trace, _, _ = cl.record(cl.pit_state(setup), cl.pit_planner(mode, 200), setup=setup)
+            self.assertTrue(any("stride" in (a.get("plan") or {}) for a in trace["attempts"]), (mode, seed))
+            with self.subTest(mode=mode, seed=seed), bridge.native(self.exe, "replay"):
+                matched, reason, result = prefix(trace, cl.pit_state(setup))
+                self.assertIsNone(reason, f"attempt {matched}")
+                self.assertEqual(matched, len(trace["attempts"]))
+                self.assertFalse(result["diverged"], result)
+
+    def test_stride_refusals_match_the_reference(self):
+        """Rilvyr opens (mobile school): stride declarations the reference
+        refuses are refused by the kernel with the same reason, spending nothing."""
+        from test_native_turn import refusal
+        setup = dict(fixture="pit", mode="layered", school="mobile", gap=10, seed=7028, adaptive=False, trace=True)
+        state = cl.pit_state(setup)
+        state["tape"], state["cursor"] = [], 0
+        q = "Quicksilver Motion"
+        cases = [
+            {"stride": q},
+            {"stride": "Insightful Strike", "move": [20, 0, 0]},
+            {"stride": q, "move": [20, 0, 0], "swift": q},
+            {"stride": q, "move": [20, 0, 0], "withdraw": True},
+            {"stride": q, "move": [-60, 0, 0]},
+        ]
+        for plan in cases:
+            with self.subTest(plan=plan):
+                expected, _ = refusal(cl.r.step, copy.deepcopy(state), plan)
+                with bridge.native(self.exe, "replay"):
+                    actual, unchanged = refusal(bridge.turn, copy.deepcopy(state), plan)
+                self.assertIsNotNone(expected)
+                self.assertEqual(actual, expected)
+                self.assertTrue(unchanged)
 
     def test_death_throes_replays(self):
         """Owner ruling 2026-12-07: Arik's Death Throes resolves by default as
