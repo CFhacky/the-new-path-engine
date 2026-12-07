@@ -941,7 +941,7 @@ class KernelMovement(unittest.TestCase):
         receipt = copy.deepcopy(base)
         receipt["sheets"][0]["feat_checks"] = [dict(name="Mobility", status="pass")]
         cases = [
-            (base, {"stride": True, "move": [-20, 0, 0]}, "declaration stride"),
+            (base, {"toward": [-20, 0, 0]}, "declaration toward"),
             (base, {"move": [1, 2]}, "route point other than three numbers"),
             (base, {"move": None}, "route point other than three numbers"),
             (by_form, {}, "opportunity rule"),
