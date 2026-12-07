@@ -6,7 +6,7 @@ Follow [phase status](STATUS.md) and [original acceptance criteria](ROADMAP.md) 
 
 ## Rilvyr unarmed fallback
 
-The opt-in dated pit accepts a declared lethal unarmed strike in the empty equipment state. The proposed character has BAB +20, Strength modifier +5 and Improved Unarmed Strike. The [3.5e combat action rules](https://www.d20srd.org/srd/combat/actionsInCombat.htm#unarmedAttacks) supply the Medium 1d3 base and the feat’s lethal option. The resolver uses Dodge 12 and verifies pickup while both weapons are on the ground. No native unarmed Parry value is sourced. Nonlethal accounting, opportunistic strikes and automatic fallback selection are open.
+The opt-in dated pit accepts a declared lethal unarmed strike in the empty equipment state. The proposed character has BAB +20, Strength modifier +5 and Improved Unarmed Strike. The [3.5e combat action rules](https://www.d20srd.org/srd/combat/actionsInCombat.htm#unarmedAttacks) supply the Medium 1d3 base and the feat’s lethal option. The resolver uses Dodge 12 and verifies pickup while both weapons are on the ground. A full bout starting from empty checks that the reserve draw is selected without attempting the primary-only disarm on subsequent turns. No native unarmed Parry value is sourced. Nonlethal accounting, opportunistic strikes and automatic fallback selection are open.
 
 ## Rilvyr reserve transition
 

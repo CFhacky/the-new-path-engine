@@ -113,6 +113,14 @@ class Pit(unittest.TestCase):
         self.assertFalse(any("opportunity_attack" in e for e in log["events"]))
         self.assertEqual(sum(e.get("attacker") == "Rilvyr" for e in log["events"]), 1)
 
+    def test_rilvyr_pit_policy_draws_reserve_from_empty(self):
+        cards = pit.prepare("measured", "default", weapon_disarm=True)
+        cards[1]["card"]["initial_form"] = "empty"
+        _, logs = pit.fight(cards, "measured", "default", 5, 0)
+        events = [event for turn in logs for event in turn["events"]]
+        self.assertTrue(any(e.get("equipment_transition") == "reserve_sword" for e in events))
+        self.assertFalse(any(e.get("ability") == "Weapon Disarm" for e in events))
+
     def test_rilvyr_unarmed_strike_after_both_weapon_losses(self):
         cards = pit.prepare("measured", "default", weapon_disarm=True)
         strike = {"main": "Unarmed strike (lethal)", "swift": "pass"}

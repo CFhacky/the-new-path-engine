@@ -19,7 +19,7 @@ The [original milestone checklist](MILESTONE_CHECKLIST.md) records the acceptanc
 
 Use the current main branch and open pull requests to resume. Earlier chat reports describe older commits. PRs 59 through 70 are successive changes on the same migration. Phase 4 remains active.
 
-With Cargo on PATH, 289 tests passed and six private-source tests skipped. All four [private histories](../REPLAYS.md) passed. The PR 85 default paired pits matched 3,160 checkpoints. The 30 weapon-disarm opt-in pairs including the reserve change matched 3,401 checkpoints. Python still owns most combat rules. These comparisons cannot expose shared omissions.
+With Cargo on PATH, 290 tests passed and six private-source tests skipped. All four [private histories](../REPLAYS.md) passed. The PR 85 default paired pits matched 3,160 checkpoints. The 30 weapon-disarm opt-in pairs including the reserve change matched 3,401 checkpoints. Python still owns most combat rules. These comparisons cannot expose shared omissions.
 
 The 250 measured adaptive bouts produced 164 Arik outcomes and 86 pending Death Throes resolutions. The archived raw 164–86 tally counts the latter as losses. Use the omission-aware result. No full-ability win rate is established.
 

@@ -833,13 +833,15 @@ def fight(
             i == 1 and not plan and "Reserve single" in t.rules[i]
             and t.u[i].get("form") == "empty"
             and t.sees(i, 0)
-            and t.distance(i) <= t.people[i].get("reach", 5)
+            and math.dist(t.people[i]["position"], t.people[0]["position"])
+                <= t.people[i].get("reach", 5)
             and "Arm/Weapon Hand" not in t.d[i].crippled
             and "reserve_sword" not in s.get("dropped", {}).get("Rilvyr", {})
         ):
             plan = dict(form="reserve_sword", main="Reserve single", target="Arik")
         if (
             i == 1 and not plan and "Weapon Disarm" in t.rules[i]
+            and t.u[i]["form"] in t.rules[i]["Weapon Disarm"]["forms"]
             and t.disarm_available(i, 0)
             and not any(
                 e.get("ability") == "Weapon Disarm"
