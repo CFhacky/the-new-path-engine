@@ -61,11 +61,14 @@ def start(reports, actors, seed=0, scoped=False, zones=None):
     require(len({x["team"] for x in actors}) > 1, "need opposing teams")
     units = [a.unit(r) for r in reports]
     for i, x in enumerate(actors):
+        for label, field in reports[i].get("fields", {}).items():
+            existing = x.setdefault("fields", {}).setdefault(label, deepcopy(field))
+            require(existing == field, "conflicting field " + label)
         require(scoped or reports[i]["coverage"] != "scoped", "use --scoped for restricted sheets")
         require(
             not set(x)
             - set(
-                "id team sheet position speed fly reach arrival exit shared_hp shared_pools ranges standard perceived sight true_sight darkvision invisible mobility shadow_step requires_ground spells regeneration regen_start fields sustain known".split()
+                "living languages id team sheet position speed fly reach arrival exit shared_hp shared_pools ranges standard perceived sight true_sight darkvision invisible mobility shadow_step requires_ground spells regeneration regen_start fields sustain known".split()
             ),
             "unknown actor option",
         )
@@ -77,6 +80,11 @@ def start(reports, actors, seed=0, scoped=False, zones=None):
             require(
                 isinstance(values, list) and all(v in allowed for v in values), "invalid " + field
             )
+        require(
+            isinstance(x.get("languages", []), list)
+            and all(isinstance(v, str) and v for v in x.get("languages", [])),
+            "invalid languages",
+        )
         point(x["position"])
         require(
             "solid" not in terrain.tags(terrain.active(zones, 1), x["position"]), "inside solid"
@@ -191,7 +199,7 @@ class Turn(a.Turn):
     def die(self, n):
         if "tape" not in self.s:
             return super().die(n)
-        value = clock.draw(self.s,n)
+        value = clock.draw(self.s, n)
         self.dice.append([n, value])
         return value
 
@@ -210,9 +218,19 @@ class Turn(a.Turn):
     def zones(self):
         return terrain.active(self.s.get("zones", []), self.round)
 
+    def outlined(self, j):
+        return any(m["group"] == "faerie fire" for m in self.u[j]["mods"])
+
+    def concealment(self, i, j):
+        if self.outlined(j):
+            return 0
+        return 20 if "shadowy" in terrain.tags(self.zones, self.people[j]["position"]) else 0
+
     def sees(self, i, j):
         return self.ids[j] in self.people[i].get("perceived", self.ids) and terrain.visible(
-            self.zones, self.people[i], self.people[j]
+            self.zones,
+            self.people[i],
+            dict(self.people[j], invisible=False) if self.outlined(j) else self.people[j],
         )
 
     def enemies(self, i):
@@ -268,14 +286,22 @@ class Turn(a.Turn):
             or not self.present(j)
             or (i != j and not self.sees(i, j))
         ):
-            return False
+            return self.reject("no perceived target")
         x = self.people[i]
         r = self.rules[i][name]
+        if r.get("spoken_command") and (
+            self.people[j].get("living") is not True
+            or not set(x.get("languages", [])).intersection(self.people[j].get("languages", []))
+            or "silent" in terrain.tags(self.zones, self.people[j]["position"])
+        ):
+            return self.reject("requires living listener and shared audible language")
+        if r.get("verbal") and "silent" in terrain.tags(self.zones, x["position"]):
+            return self.reject("verbal component suppressed")
         tag = x.get("requires_ground", {}).get(name)
         if name in x.get("sustain", {}) and self.distance(i) > x["sustain"][name]["range"]:
-            return False
+            return self.reject("sustain range")
         if tag and (x["position"][2] != 0 or tag not in terrain.tags(self.zones, x["position"])):
-            return False
+            return self.reject("terrain")
         hostile = any(
             e.get("target") == "other" or e["op"] in ("profile", "guard") for e in r["effects"]
         )
@@ -286,33 +312,33 @@ class Turn(a.Turn):
             or r["time"] not in ("swift", "main", "start", "end")
             or not getattr(self, "self_actions", False)
         ):
-            return False
+            return self.reject("requires opponent")
         if hostile and not terrain.clear(
             self.zones, x["position"], self.people[j]["position"], {"barrier"}
         ):
-            return False
+            return self.reject("barrier")
         if (
             getattr(self, "moved", False)
             and i == self.i
             and r["time"] == "main"
             and name not in x.get("standard", [])
         ):
-            return False
+            return self.reject("movement restriction")
         if self.dream_rounds(i, j) >= 3 and any(e["op"] == "dream_call" for e in r["effects"]):
-            return False
+            return self.reject("dream limit")
         if getattr(self, "moved", False) and i == self.i and r.get("lock_prepared"):
-            return False
+            return self.reject("moved before recovery")
         dist = self.distance(i)
         limit = x.get("ranges", {}).get(name)
         if limit is not None and dist > limit:
-            return False
+            return self.reject("ability range")
         for e in r["effects"]:
             if e["op"] == "profile" and dist > e.get(
                 "max_range", limit if limit is not None else x.get("reach", 5)
             ):
-                return False
+                return self.reject("profile range")
             if e["op"] == "guard" and dist > x.get("reach", 5):
-                return False
+                return self.reject("guard range")
         return super().eligible(i, name)
 
     def bind(self, i, j):
@@ -334,7 +360,8 @@ class Turn(a.Turn):
             self.moved = True
             spent = not x.get("standard")
             self.events.append(dict(actor=i, stood=True))
-        travel = x.get("mobility", {}).get(self.u[i].get("form"), {})
+        travel = dict(x.get("mobility", {}).get(self.u[i].get("form"), {}))
+        travel["fly"] = max(travel.get("fly", x.get("fly", 0)), self.mod(i, "flight"))
         if "toward" in plan:
             require(
                 not set(plan).intersection({"move", "path", "shadow", "stride"}), "choose one route"
@@ -535,6 +562,8 @@ class Turn(a.Turn):
                 start=self.round,
                 end=self.round + field["rounds"] - 1,
             )
+            if "radius" in field:
+                zone["radius"] = field["radius"]
             terrain.validate([zone])
             self.s.setdefault("zones", []).append(zone)
             self.events.append(dict(actor=i, created=zone))
@@ -795,6 +824,18 @@ def run(path, rounds, seed, scoped):
         scoped,
         data.get("zones"),
     )
+    if "adaptive" in data:
+        names = data["adaptive"]
+        require(
+            isinstance(names, list) and set(names) <= set(x["id"] for x in actors),
+            "unknown adaptive actor",
+        )
+        state["adaptive"] = [i for i, x in enumerate(actors) if x["id"] in names]
+    if "tactics_revision" in data:
+        require(data["tactics_revision"] in (1, 2), "unsupported tactical revision")
+        state["tactics_revision"] = data["tactics_revision"]
+    if data.get("trace_choices"):
+        state["trace_choices"] = True
     history = []
     plans = data.get("plans", {})
     for _ in range(rounds * len(actors)):

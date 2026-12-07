@@ -234,13 +234,29 @@ def render(r):
                 "```",
                 "",
             ]
+    if r.get("spell_sources"):
+        lines.extend(["", "## Scoped spell effects", ""])
+        for spell in r["spell_sources"]:
+            lines.append(
+                f"- {spell['name']} — caster level {spell['level']}, {spell['rounds']} rounds. Use the roster for spatial effects."
+            )
+    if r.get("qualification"):
+        lines.extend(["", "## Training history", ""])
+        for step in r["qualification"]["checks"]:
+            lines.append(
+                f"- Warblade {step['level']}, initiator {step['initiator']} — {step['learn']} ({len(step['support'])} supporting choices, {step['required']} required)"
+            )
+    if r.get("feat_checks"):
+        lines.extend(["", "## Current feat prerequisites", ""])
+        for check in r["feat_checks"]:
+            lines.append(f"- {check['name']} — {check['status']}")
     if r.get("transcriptions"):
         lines.extend(
             [
                 "",
                 "## Executable transcriptions",
                 "",
-                "The sheet supplies the grant. Acquisition prerequisites are listed for review.",
+                "The sheet supplies the grant. See the training and prerequisite checks where available.",
                 "",
             ]
         )

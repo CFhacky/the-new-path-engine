@@ -1,0 +1,69 @@
+# Arik and Rilvyr — qualification, decisions and limits
+
+These are unplayed tests of the level-20 surface fixture and proposed opponent. The carrier is a separate conditional configuration. No campaign resources, Wishes, grants or outcomes change.
+
+## What the experiments support
+
+Keep the original ordered policy as the default. The alternatives make decisions inspectable and let the DM express different priorities. Neither consistently improves the acting character's win rate. Never select a policy because it manufactures the desired disarm.
+
+Each cell gives Arik wins in 250 measured bouts. Rilvyr won the remainder. Each column reuses the same starting seeds across rows. Decisions can change the subsequent dice consumed.
+
+| Actors using adaptive choices | First policy, seeds 0–249 | First policy, seeds 5000–5249 | Cautious policy, seeds 5000–5249 |
+|---|---:|---:|---:|
+| Neither |111|137|137|
+| Arik |109|136|138|
+| Rilvyr |123|145|136|
+| Both |121|136|135|
+
+The first experiment exposed a cost to Rilvyr's stance changes. With only Rilvyr adaptive he entered Punishing 176 times and lost 12 more bouts than under fixed choices. Several decisions changed together, so the experiment cannot assign every reversal to the stance. The second policy waits for a turn without incoming attacks before pressing. It also makes Arik less willing to spend a main action healing under pressure. I chose those changes before testing seeds 5000–5249. On those seeds, changing both actors to the cautious policy reversed ten outcomes, four in Arik's favour and six in Rilvyr's. That difference is too small to justify a new default.
+
+The open and bound comparisons each gave Arik 250 wins in all four first-policy configurations. Those scenarios start with different capabilities available. They do not establish an unconditional probability of victory.
+
+## What happened inside the cautious fights
+
+Rilvyr checked for an opening 214 times. He recognized 140 opportunities, won the attention contest 76 times and completed 36 disarms. Arik spent Luck on 48 contests. One encounter can supply at most one recognition attempt under this proposed rule.
+
+Arik made 1,140 Dodge rolls and succeeded 549 times. He parried 761 of 848 times. His 1,961 additional Flurry attacks dealt damage 243 times. These counts exclude ordinary attacks.
+
+Of 1,167 Stunning Fist declarations, 1,083 never reached a save. Rilvyr saved 78 times and suffered six applications. All six failed saves occurred when Iron Heart Focus was unavailable. Three occurred during critical turn suppression, two after reactions ran out and one during recovery. Seed 5026, round 12 is the recovery example. An application can overlap an existing impairment.
+
+See [the per-ability audit](DECISIONS_IN_PLAY.md), including zero-use options. See [first trials](tactical_results.jsonl) and [independent comparison](tactical_holdout.jsonl) for the aggregate machine-readable evidence.
+
+## Reproduce from the repository root
+
+    python migration/tactical_trials.py --count 250
+    python migration/tactical_trials.py --count 250 --start 5000 --modes measured --revision 2
+    python migration/tactical_trials.py --count 250 --start 5000 --modes measured --revision 1
+    python migration/tactical_trials.py --trace 5026 --modes measured --revision 2
+    python migration/decision_audit.py
+
+In a roster manifest, set adaptive to a list of actor IDs, tactics_revision to 1 or 2, and trace_choices to true. Leave adaptive absent to retain ordered choices. A trace records candidates, the first exclusion per rejected option, the preferred choice and the actual resolution separately. A Ready interrupt can prevent a preferred action. Manual restrictions are scenario policy. Private inspection results and referee traces must stay out of player narration.
+
+The controller considers its own condition, recent pressure, resources, observed immunity and information gained by inspection. It ranks available actions and uses sheet order for ties. It does not search future turns. The pit movement driver supports the simple arena and qualifying shadow movement. It is unsuitable for general hidden-opponent pursuit. Explicit GM declarations remain available.
+
+## Import and qualification
+
+The source adapters are reusable in the Engine. Use the [first release guide](EXECUTABLE_TRANSCRIPTIONS.md) for the original recipe format.
+
+* The SRD audit has 110 exact feat records with bundled text. Set audit_feats to the relevant acquired names including supporting feats. It checks current attributes, BAB and named dependencies transitively. Unrecognized clauses and missing records require review. The list is an acquisition claim supplied by the sheet. Passing this check does not grant an executable effect or prove historical qualification. Class exceptions must use their specific grant path.
+* The pit checks 11 named Arik feats and eight Rilvyr feats. Monk bonus grants for Stunning Fist and Deflect Arrows use separate rules. Quivering Palm remains unavailable at Monk 11 without a separate grant.
+* Set training to a chronological list like [Rilvyr's proposed ledger](../examples/characters/rilvyr-training.json). The supported progression is Fighter first, then Warblade 1–8. It checks initiator level, discipline support, first stance, acquisition limits, exchanges and preparation membership. Missing history leaves explicit grants unverified. At Warblade 8 Rilvyr exchanges Sapphire Nightmare Blade and retains four Diamond Mind sources against three required for Quicksilver Motion. His final pool has seven manoeuvres, two stances and four prepared slots.
+* Set passive_feats to a map such as {"Improved Initiative":"included","Iron Will":"add"}. Included preserves a precomputed total. Add requires supplied base totals. The adapter reads 15 paired skill bonuses, three save feats and Improved Initiative from the pinned SRD wording. Missing or ambiguous totals stop conversion. This changes d20 totals only. GURPS CP and native defenses remain separate.
+* A field spell uses the same explicit ability syntax, for example {"transcription":"Silence","params":{"level":11}}. The roster attaches spatial effects when loading compiled sheets. A field needs the roster environment. The five supported SRD entries are Silence, Darkness, Dancing Lights, Faerie Fire and Pass without Trace. Spell receipts record text hashes and duration. These are scoped effects.
+
+## Character coverage
+
+[Arik's dated sheet](https://app.notion.com/p/2fbe821484b081a79c20db298627cd04) and [Tempest](https://app.notion.com/p/2fbe821484b081c68673f5d9c16da7c2) govern the selected campaign interpretation.
+
+Arik gains executable inspection, explicit projectile deflection, poison immunity for tagged effects, targeted Pale Rebuke, shared Luck for saves or disarm, a ranged touch Blast, verbal Pact Command halt, field magic and timed flight grants. The Node pays Patient Defense. Rebuke uses Reflex 16, range 60 and caster level 2. Stunning Fist derives DC 24 or conditional DC 26. The original reaction, equipment, Dream and form paths remain available within their scenario limits.
+
+Rilvyr can change stances as a swift action. Leaving Pearl clears its accumulated bonus. Punishing applies its AC cost and additional physical packet on eligible ordinary profiles. Recovery excludes stance changes and prepared actions. Surge removes one supported ongoing group. Quicksilver pays for movement through the roster. His three racial spells have separate daily pools. Iron Will and Arik's Improved Initiative are already included.
+
+## Remaining boundaries
+
+* Rilvyr's progression, CP reconstruction and equipment remain proposed. The pit assumes Undercommon comprehension, living participants and racial caster level 20. The Dodge designation and several class modifiers are already in duel totals. Multi-target reassignment, full equipment contingencies and social choices remain incomplete.
+* The pit treats wing activation as a standard action pending confirmation. Landing on expiry is unresolved. Deflection requires an explicitly eligible projectile, awareness and a free hand. Only the Monk form asserts that hand by default. Luck does not yet cover every possible roll.
+* Darkness and light use stationary areas. Silence is a stationary point effect. Faerie Fire handles a selected visible subject. Pass without Trace records the tracking state. Moving light sources, full dispelling, area targeting, investigations and tracking contests need additional resolution. Shadow Arts darkness retains the earlier 110-round scenario duration. Blind-Fight covers the implemented melee concealment check.
+* Reflection handles tagged single-target charm, fear or command modifiers once, consuming a reaction. Command implements halt only. Protection from Evil, other command choices, full invisibility and concentration, magic investigation, summons, Aspect autonomy, artifact exceptions and strategic natural-language powers remain incomplete.
+* Tempest confirms the trained Will 22 fear cone and ally exclusion. The retrieved text does not specify the exact HD-gap bands or complete duration table. Those outcomes remain unassigned. Name the Truth and Planar Override require scene-specific adjudication. Later Evening’s Edge installations stay in their own dated branch.
+* The engine can resolve additional manual choices that neither automatic policy pursues. There is no claim of complete autonomous character coverage. The separate fourth-edition D&D and Pathfinder compilations remain unverified.

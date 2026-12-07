@@ -9,15 +9,16 @@ import re
 import secrets
 
 if __package__:
-    from . import fused_round as f, skill_check, transcribed
+    from . import fused_round as f, skill_check, transcribed, qualification, tactics, field_spells
     from .sheets import integer
 else:
     import fused_round as f
-    import skill_check, transcribed
+    import skill_check, transcribed, qualification, tactics, field_spells
     from sheets import integer
 
 TIMES = {
     "initial",
+    "targeted",
     "pre_save",
     "opponent_end",
     "main",
@@ -30,6 +31,9 @@ TIMES = {
     "save",
 }
 MODS = {
+    "trackless",
+    "forgo_turn",
+    "flight",
     "dodge",
     "sovereignty",
     "silence_reactions",
@@ -145,6 +149,11 @@ BUILTINS = {
     ),
 }
 KEYS = {
+    "stance_change",
+    "deflect",
+    "adaptive_use",
+    "verbal",
+    "spoken_command",
     "melee_trigger",
     "will_only",
     "stride",
@@ -175,6 +184,8 @@ KEYS = {
     "lock_prepared",
 }
 OPS = {
+    "reflect",
+    "inspect_resistance",
     "substitute",
     "purge",
     "hold",
@@ -199,7 +210,7 @@ OPS = {
     "cancel",
     "remove",
 }
-COMMON = {"condition", "contexts", "op", "target", "save", "dc", "half", "sr", "cl"}
+COMMON = {"reflect_tag", "condition", "contexts", "op", "target", "save", "dc", "half", "sr", "cl"}
 EXTRA = {
     "hold": {"bonus", "escape", "pulse", "recharge"},
     "trip": {"bonus", "follow"},
@@ -240,6 +251,9 @@ EXTRA = {
         "max_range",
         "close_range",
         "riders",
+        "ray_cl",
+        "point_blank",
+        "deflectable",
         "ranged",
         "paid_slot",
         "extra_slots",
@@ -278,6 +292,13 @@ def validate_effect(e, pools, depth=0):
     unknown = set(e) - COMMON - EXTRA.get(op, set())
     require(not unknown, "unknown effect fields " + str(unknown))
     require(e.get("target", "self") in ("self", "other"), "invalid target")
+    if "reflect_tag" in e:
+        require(
+            e["reflect_tag"] in ("charm", "fear", "command")
+            and op == "mod"
+            and e.get("target") == "other",
+            "reflection requires a single targeted modifier",
+        )
     if "contexts" in e:
         require(
             "save" in e
@@ -354,6 +375,8 @@ def validate_effect(e, pools, depth=0):
                 amount(e["secondary"])
     if op == "restore":
         require(e["pool"] in pools, "missing pool " + e["pool"])
+    if op == "inspect_resistance":
+        require(e.get("target") == "other", "inspection requires opponent")
     if op == "dream_call":
         require(e.get("target") == "other", "dream needs an opponent")
     if op == "adapt":
@@ -402,6 +425,19 @@ def validate_effect(e, pools, depth=0):
             require(
                 e.get("ranged") and len(e.get("riders", [])) == 1,
                 "close-range totals need a single ranged packet",
+            )
+        if "ray_cl" in e:
+            integer(e["ray_cl"], 1)
+            require(
+                e.get("ranged") and e.get("touch") and not e.get("deflectable"),
+                "ray needs ranged touch",
+            )
+        if "point_blank" in e:
+            require(e.get("ranged") and type(e["point_blank"]) is bool, "ranged bonus only")
+        if "deflectable" in e:
+            require(
+                type(e["deflectable"]) is bool and e.get("ranged"),
+                "deflectable requires ranged profile",
             )
         if "declare" in e:
             d = e["declare"]
@@ -460,8 +496,33 @@ def bind(value, params):
 def validate(report):
     c = report["card"]
     errors = report["errors"]
+    requested = {}
     try:
-        mapped = transcribed.expand(c)
+        if "audit_feats" in c:
+            report["feat_checks"] = qualification.feat_audit(c, c["audit_feats"])
+            errors.extend(
+                "feat " + x["name"] + " " + x["status"]
+                for x in report["feat_checks"]
+                if x["status"] != "pass"
+            )
+        requested = {
+            label: rule["transcription"]
+            for label, rule in c.get("abilities", {}).items()
+            if isinstance(rule, dict) and "transcription" in rule
+        }
+        for label, name in list(requested.items()):
+            if name not in field_spells.SUPPORTED:
+                continue
+            require(c.get("system") in ("35", "hybrid"), "3.5 spell requires native target")
+            raw = c["abilities"][label]
+            require(not set(raw) - {"transcription", "params"}, "unexpected field spell override")
+            rule, field, receipt = field_spells.compile_spell(name, **raw.get("params", {}))
+            c["abilities"][label] = rule
+            report.setdefault("spell_sources", []).append(receipt)
+            if field:
+                report.setdefault("fields", {})[label] = field
+            del requested[label]
+        mapped = qualification.passive(c) + transcribed.expand(c)
         if mapped:
             report["transcriptions"] = mapped
     except (ValueError, KeyError, TypeError) as exc:
@@ -476,13 +537,17 @@ def validate(report):
     integer(c.get("dex_denial_loss", 0), 0)
     require(isinstance(c.get("effect_immunities", []), list), "invalid effect immunities")
     forms = c.get("forms", {})
+    require(
+        all(type(x.get("free_hand", False)) is bool for x in [c, *forms.values()]),
+        "free_hand must be explicit boolean",
+    )
     if forms or "initial_form" in c:
         require(c.get("initial_form") in forms, "unknown initial form")
         for label, form in forms.items():
             require(
                 not set(form)
                 - set(
-                    "defense dodge repeat recovery unbalanced lost choices auto phase limb switch_hp switch_main protected spare_defense critical_immune item".split()
+                    "free_hand defense dodge repeat recovery unbalanced lost choices auto phase limb switch_hp switch_main protected spare_defense critical_immune item".split()
                 ),
                 "unknown form field",
             )
@@ -616,6 +681,11 @@ def validate(report):
                     )
             for e in spec["effects"]:
                 validate_effect(e, pools)
+                if e["op"] == "reflect" or spec["time"] == "targeted":
+                    require(
+                        spec["time"] == "targeted" and e == {"op": "reflect"},
+                        "invalid reflection window",
+                    )
                 if e["op"] == "substitute":
                     require(spec["time"] == "pre_save", "substitution precedes save")
                 if e["op"] == "recover":
@@ -652,10 +722,43 @@ def validate(report):
         require(set(values) <= {"fort", "ref", "will"}, "invalid contextual save")
         for value in values.values():
             integer(value)
+    if "training" in c:
+        try:
+            prepared = [requested.get(n, n) for n, r in rules.items() if r.get("prepared")]
+            report["qualification"] = qualification.warblade(
+                c["classes"], c["training"], prepared, c["prepared_limit"]
+            )
+            if any(r.get("stance_change") for r in rules.values()):
+                require(
+                    set(report["qualification"]["stances"])
+                    == {"Pearl of Black Doubt", "Punishing Stance"},
+                    "both stances required",
+                )
+            for stance in ("Pearl of Black Doubt", "Punishing Stance"):
+                require(
+                    (stance not in rules and stance not in requested.values())
+                    or stance in report["qualification"]["stances"],
+                    "unlearned stance " + stance,
+                )
+        except (KeyError, ValueError, TypeError) as exc:
+            errors.append("training: " + str(exc))
+    elif requested and any(
+        r.get("prepared") or requested.get(n) in ("Punishing Stance", "Pearl of Black Doubt")
+        for n, r in rules.items()
+    ):
+        report.setdefault("notes", []).append(
+            "Warblade acquisition history absent. Explicit grants only, no training verification."
+        )
+        report["training_unverified"] = True
     policy = c.get("policy", list(rules))
     if not isinstance(policy, list) or len(policy) != len(set(policy)) or set(policy) != set(rules):
         errors.append("policy must order every enabled ability exactly once")
-    for name in set(c.get("features", [])) - set(rules) - set(c.get("omitted", [])):
+    for name in (
+        set(c.get("features", []))
+        - set(rules)
+        - set(c.get("omitted", []))
+        - set(c.get("passive_feats", {}))
+    ):
         errors.append("unmapped ability " + name)
     groups = [
         e.get("group", e["stat"])
@@ -719,7 +822,13 @@ def validate(report):
         rules=rules,
         ready=not errors,
         coverage=(
-            "scoped" if c.get("omitted") or c.get("unparsed") or c.get("scope") else "declared"
+            "scoped"
+            if report.get("spell_sources")
+            or report.get("training_unverified")
+            or c.get("omitted")
+            or c.get("unparsed")
+            or c.get("scope")
+            else "declared"
         ),
     )
     return report
@@ -768,6 +877,10 @@ def unit(report):
 
 
 def start(reports, seed=None):
+    require(
+        not any(r.get("fields") or r.get("spell_sources") for r in reports),
+        "use roster for spatial spell effects",
+    )
     require(len(reports) == 2, "duel requires two sheets")
     names = [x["card"]["name"] for x in reports]
     require(len(set(names)) == 2, "duplicate participant")
@@ -836,6 +949,9 @@ class Turn:
     def other(self, i):
         return 1 - i
 
+    def concealment(self, i, j):
+        return 0
+
     def distance(self, i):
         return self.s.get("distance_ft", 0)
 
@@ -884,52 +1000,79 @@ class Turn:
         if status in self.form(i).get("lost", {}):
             self.change(i, self.form(i)["lost"][status], status)
 
+    def adaptive(self, i):
+        mode = self.s.get("adaptive", False)
+        return mode is True or isinstance(mode, list) and i in mode
+
+    def reject(self, reason):
+        self.rejection = reason
+        return False
+
     def eligible(self, i, name):
         u = self.u[i]
         a = self.rules[i][name]
         w = a["time"]
+        if w == "targeted" and not self.window.get("reflect_tag"):
+            return self.reject("no qualifying targeted effect")
+        if a.get("deflect") and not (
+            self.window.get("deflectable")
+            and self.window.get("ranged")
+            and self.form(i).get("free_hand", self.c[i].get("free_hand", False))
+            and not u.get("holding")
+            and "held_by" not in u
+            and "Arm/Weapon Hand" not in self.d[i].crippled
+        ):
+            return self.reject("requires ordinary projectile, awareness and free hand")
+        if a.get("stance_change") and not (self.adaptive(i) or self.window.get("manual")):
+            return self.reject("fixed stance policy")
+        if a.get("stance_change") and self.lock:
+            return self.reject("recovery lock")
         if a.get("holding") and u.get("holding", {}).get("target") != self.other(i):
-            return False
+            return self.reject("holding target")
         if a.get("held") and "held_by" not in u:
-            return False
+            return self.reject("not held")
         if a.get("requires_free") and ("held_by" in u or "holding" in u):
-            return False
+            return self.reject("grapple restriction")
         if a.get("stride") and not getattr(self, "paying_stride", False):
-            return False
+            return self.reject("movement declaration required")
         if a.get("ranged_trigger") and not self.window.get("ranged"):
-            return False
+            return self.reject("not ranged")
         if a.get("melee_trigger") and (
             not self.window.get("melee_contact") or self.distance(i) > 5
         ):
-            return False
+            return self.reject("not adjacent melee")
         if a.get("will_only") and self.window.get("save_type") != "will":
-            return False
+            return self.reject("not Will")
         if any(
             e["op"] == "purge" and not any(m["group"] in e["groups"] for m in u["mods"])
             for e in a["effects"]
         ):
-            return False
+            return self.reject("no qualifying condition")
         if (self.disabled(i) and not (w in ("save", "pre_save") and a.get("free"))) or self.done():
-            return False
+            if self.d[i].incapacitated:
+                return self.reject("critical turn suppression")
+            if self.mod(i, "skip"):
+                return self.reject("turn suppressed by active effect")
+            return self.reject("encounter ended")
         if any(e.get("from_pool") and not u["left"][e["from_pool"]] for e in a["effects"]):
-            return False
+            return self.reject("empty effect pool")
         if any("max_range" in e and self.distance(i) > e["max_range"] for e in a["effects"]):
-            return False
+            return self.reject("range")
         if "forms" in a and u.get("form") not in a["forms"]:
-            return False
+            return self.reject("wrong form")
         if a.get("unless_effect") and any(m["group"] == a["unless_effect"] for m in u["mods"]):
-            return False
+            return self.reject("effect already active")
         if (
-            w in ("before", "hurt", "miss", "save", "pre_save")
+            w in ("before", "hurt", "miss", "save", "pre_save", "targeted")
             and self.mod(i, "silence_reactions")
             and not a.get("free")
         ):
-            return False
+            return self.reject("reactions silenced")
         statuses = u.get("statuses", [])
         if ("needs_status" in a and a["needs_status"] not in statuses) or a.get(
             "blocked_status"
         ) in statuses:
-            return False
+            return self.reject("status")
         if "opening" in a:
             o = a["opening"]
             status = o["status"]
@@ -942,51 +1085,57 @@ class Turn:
                 or status in self.u[j].get("statuses", [])
                 or self.disabled(j)
             ):
-                return False
+                return self.reject("opening unavailable")
         if any(e.get("requires_limb") in self.d[i].crippled for e in a["effects"]):
-            return False
+            return self.reject("impaired limb")
         if name in u["spent"] or u["cool"].get(name, 0) > u["turns"]:
-            return False
+            return self.reject("spent or cooling down")
         if any(u["left"][k] < n for k, n in a.get("cost", {}).items()):
-            return False
+            return self.reject("insufficient resources")
         if a.get("lock_prepared") and (u["reactions"] < self.c[i].get("reactions", 1)):
-            return False
+            return self.reject("recovery reaction cost")
         if a.get("requires_effect") == "dream" and u.get("dream", {}).get("active"):
             pass
         elif a.get("requires_effect") and not any(
             m["group"] == a["requires_effect"] for m in u["mods"]
         ):
-            return False
+            return self.reject("required effect absent")
         if (
             self.lock
             and i == self.i
-            and (a.get("prepared") or w in ("save", "hurt", "miss", "before", "pre_save"))
+            and (
+                a.get("prepared") or w in ("save", "hurt", "miss", "before", "pre_save", "targeted")
+            )
         ):
-            return False
+            return self.reject("recovery lock")
         if any(e.get("group", "").startswith("haste.") for e in a["effects"]) and any(
             m["group"].startswith("haste.") for m in u["mods"]
         ):
-            return False
+            return self.reject("haste active")
         if (
             w == "before"
             and self.window.get("ranged")
             and any(e["op"] == "guard" for e in a["effects"])
         ):
-            return False
-        if a.get("manual") and not self.window.get("manual"):
-            return False
+            return self.reject("ranged guard restriction")
+        if (
+            a.get("manual")
+            and not self.window.get("manual")
+            and not (self.adaptive(i) and a.get("adaptive_use"))
+        ):
+            return self.reject("manual only")
         if any(e["op"] == "dream_call" for e in a["effects"]):
             dream = u.get("dream", {})
             if dream.get("active") or dream.get("used", 0) >= 3:
-                return False
+                return self.reject("dream limit")
         if (
             w in ("before", "miss", "hurt")
             and self.u[self.other(i)].get("dream", {}).get("engaged")
             and not a.get("free")
         ):
-            return False
+            return self.reject("engaged")
         if w == "swift" and not self.swift:
-            return False
+            return self.reject("swift unavailable")
         if (
             w == "swift"
             and a.get("lock_prepared")
@@ -995,27 +1144,34 @@ class Turn:
                 for n, r in self.rules[i].items()
             )
         ):
-            return False
-        if w in ("before", "miss", "hurt", "save", "pre_save") and not a.get("free"):
+            return self.reject("no recovery follow-up")
+        if w in ("before", "miss", "hurt", "save", "pre_save", "targeted") and not a.get("free"):
             if u["swift_debt"] and u["reactions"] == 1:
-                return False
+                return self.reject("swift debt")
             if not u["reactions"]:
-                return False
+                return self.reject("no reactions")
             if i == self.i and u["reactions"] == 1 and not self.swift:
-                return False
-        if "max_current_hp" in a and self.d[i].hp > a["max_current_hp"]:
-            return False
+                return self.reject("own swift spent")
+        hp_limit = a.get("max_current_hp")
+        if (
+            self.adaptive(i)
+            and hp_limit is not None
+            and any(e["op"] == "heal" for e in a["effects"])
+        ):
+            hp_limit = max(hp_limit, self.d[i].max_hp // 4)
+        if hp_limit is not None and self.d[i].hp > hp_limit:
+            return self.reject("health threshold")
         when = a.get("when")
         if when == "critical_hp" and self.d[i].hp * 4 > self.d[i].max_hp:
-            return False
+            return self.reject("above critical health")
         if when == "first_turn" and u["turns"] != 1:
-            return False
+            return self.reject("opening turn passed")
         if when == "injured" and self.d[i].hp >= self.d[i].max_hp:
-            return False
+            return self.reject("uninjured")
         if when == "spent" and not u["spent"]:
-            return False
+            return self.reject("nothing spent")
         if when == "would_hit" and not self.window.get("would_hit"):
-            return False
+            return self.reject("no incoming hit")
         return True
 
     def begin_effects(self, i, name):
@@ -1034,7 +1190,31 @@ class Turn:
         policy = self.c[i].get("policy", list(self.rules[i]))
         previous = self.window.get("manual", False)
         self.window["manual"] = chosen is not None
-        choices = [n for n in policy if self.rules[i][n]["time"] == w and self.eligible(i, n)]
+        choices = []
+        rejected = {}
+        for n in policy:
+            if self.rules[i][n]["time"] != w:
+                continue
+            self.rejection = "unavailable"
+            if self.eligible(i, n):
+                choices.append(n)
+            else:
+                rejected[n] = self.rejection
+        legal = choices[:]
+        reasons = {}
+        if self.adaptive(i) and chosen is None:
+            choices, reasons = tactics.select(self, i, w, choices)
+        if self.s.get("trace_choices") and (legal or rejected):
+            self.events.append(
+                dict(
+                    decision=w,
+                    actor=i,
+                    legal=legal,
+                    rejected=rejected,
+                    reasons=reasons,
+                    preferred=chosen if chosen is not None else next(iter(choices), None),
+                )
+            )
         self.window["manual"] = previous
         if chosen is not None:
             require(chosen in choices, f"illegal {w} action {chosen}")
@@ -1086,7 +1266,7 @@ class Turn:
                 self.lost(j, status)
         if w == "swift":
             self.swift = False
-        if w in ("before", "miss", "hurt", "save", "pre_save") and not a.get("free"):
+        if w in ("before", "miss", "hurt", "save", "pre_save", "targeted") and not a.get("free"):
             u["reactions"] -= 1
             if not u["reactions"]:
                 if i == self.i:
@@ -1168,8 +1348,34 @@ class Turn:
         j = self.other(i) if e.get("target") == "other" else i
         u = self.u[j]
         d = self.d[j]
-        if e.get("condition") in self.c[j].get("effect_immunities", []):
-            self.events.append(dict(actor=j, immune=e["condition"]))
+        if op == "reflect":
+            self.window["reflected"] = True
+            return
+        if e.get("reflect_tag") and i != j:
+            old = self.window
+            self.window = {"reflect_tag": e["reflect_tag"]}
+            try:
+                self.fire(j, "targeted")
+                reflected = self.window.get("reflected", False)
+            finally:
+                self.window = old
+            if reflected:
+                self.events.append(dict(actor=j, reflected=e["reflect_tag"], target=i))
+                return self.effect(i, dict(e, target="self", reflect_tag=None))
+        if (e.get("condition") or e.get("kind")) in self.c[j].get("effect_immunities", []):
+            self.events.append(dict(actor=j, immune=e.get("condition") or e.get("kind")))
+            return
+        if op == "inspect_resistance":
+            target = self.c[j]
+            known = dict(
+                resistance=deepcopy(target.get("resistance", {})),
+                immunities=list(target.get("effect_immunities", [])),
+                sr=target.get("sr", 0),
+                critical=bool(d.critical_immune or self.form(j).get("critical_immune")),
+                sovereignty=bool(self.mod(j, "sovereignty")),
+            )
+            self.u[i].setdefault("assessed", {})[str(j)] = known
+            self.events.append(dict(actor=i, assessed=j, private_to=i, knowledge=known))
             return
         if op == "release":
             owner = u["held_by"]
@@ -1351,6 +1557,25 @@ class Turn:
                 break
             declaration = e.get("declare")
             declared = None
+            assessed = self.u[i].get("assessed", {}).get(str(j), {})
+            if (
+                declaration
+                and self.adaptive(i)
+                and (
+                    [j, declaration["name"]] in self.u[i].get("observed_immunity", [])
+                    or declaration.get("immunity") == "stun"
+                    and (assessed.get("critical") or "stun" in assessed.get("immunities", []))
+                )
+            ):
+                if self.s.get("trace_choices"):
+                    self.events.append(
+                        dict(
+                            actor=i,
+                            withheld=declaration["name"],
+                            reason="known immunity on this target",
+                        )
+                    )
+                declaration = None
             if declaration and all(
                 self.u[i]["left"][key] >= n for key, n in declaration["cost"].items()
             ):
@@ -1384,14 +1609,19 @@ class Turn:
                 )
             old = self.window
             base = c["touch"] if e.get("touch") else t.ac
-            denied = c.get("dex_denial_loss", 0) if self.learned_against(i, j, dream) else 0
+            stunned = any(m["group"] == "stun.skip" for m in u["mods"])
+            denied = (
+                c.get("dex_denial_loss", 0) if stunned or self.learned_against(i, j, dream) else 0
+            )
             ac = (
                 base
                 + self.mod(j, "ac")
                 - denied
                 + ((4 if e.get("ranged") else -4) if u.get("prone") else 0)
             )
-            self.window = dict(ac=ac, ranged=e.get("ranged", False))
+            self.window = dict(
+                ac=ac, ranged=e.get("ranged", False), deflectable=e.get("deflectable", False)
+            )
 
             def before(x, temp):
                 self.window["would_hit"] = x + bonus + e.get("deceptive", 0) >= ac
@@ -1403,6 +1633,7 @@ class Turn:
                 return x
 
             method = None
+            options = {}
 
             def rating():
                 nonlocal method
@@ -1415,6 +1646,17 @@ class Turn:
                     best = floor
                 if not e.get("ranged") and form.get("spare_defense"):
                     best = max(best, form["spare_defense"] - u["parries"] * c.get("repeat", 0))
+                options.update(
+                    dodge=floor,
+                    parry=(
+                        None
+                        if e.get("ranged") or (form.get("unbalanced") and u.get("committed"))
+                        else best
+                    ),
+                    prior_parries=u["parries"],
+                )
+                if not e.get("ranged") and form.get("spare_defense"):
+                    options["parry"] = best
                 method = "Parry" if best > floor else "Dodge"
                 if best > floor:
                     u["parries"] += 1
@@ -1446,9 +1688,17 @@ class Turn:
 
             beyond_close = "close_range" in e and self.distance(i) > e["close_range"]
 
+            punishing = (
+                not e.get("ranged")
+                and "check_bonus" not in e
+                and any(m["group"] == "punishing" for m in self.u[i]["mods"])
+            )
+
             def riders():
                 packets = []
                 parts = list(e.get("riders", []))
+                if punishing:
+                    parts.append(dict(kind="physical", value="1d6"))
                 if precision:
                     parts.append(dict(kind="precision", value=precision))
                 if (
@@ -1488,18 +1738,43 @@ class Turn:
             penalty = (
                 0 if e.get("fatigue_exempt") else ladder[min(self.u[i]["fatigue"], len(ladder) - 1)]
             )
-            bonus = e["accuracy"] + delta + self.mod(i, "accuracy") - penalty - int(beyond_close)
+            close = int(bool(e.get("point_blank")) and self.distance(i) <= 30)
+            bonus = (
+                close
+                + e["accuracy"]
+                + delta
+                + self.mod(i, "accuracy")
+                - penalty
+                - int(beyond_close)
+            )
+
+            def miss():
+                if self.window.get("cancel", False) or bool(phase and f.roll_die(100) <= phase):
+                    return True
+                chance = self.concealment(i, j)
+                if not chance:
+                    return False
+                rolls = [f.roll_die(100)]
+                if (
+                    rolls[0] <= chance
+                    and not e.get("ranged")
+                    and "Blind-Fight" in self.c[i].get("audit_feats", [])
+                ):
+                    rolls.append(f.roll_die(100))
+                self.events.append(dict(actor=i, concealment=chance, rolls=rolls))
+                return rolls[-1] <= chance
+
             hooks = f.StrikeHooks(
                 before=before,
                 favored=bool(self.mod(i, "sovereignty")),
                 immune_base=bool(self.mod(j, "sovereignty")),
                 natural_limits=self.c[i].get("natural_limits", False),
                 confirm=e.get("confirm", 0) + self.mod(i, "confirm"),
-                phase_miss=lambda: self.window.get("cancel", False)
-                or bool(phase and f.roll_die(100) <= phase),
+                phase_miss=miss,
                 riders=(
                     riders
-                    if e.get("riders")
+                    if punishing
+                    or e.get("riders")
                     or e.get("precision")
                     or self.mod(i, "sovereignty")
                     or dream.get("precision")
@@ -1509,13 +1784,39 @@ class Turn:
                 damage=damage,
                 fury=e.get("fury", True),
             )
+            if "ray_cl" in e:
+
+                def resisted():
+                    sr = c.get("sr", 0)
+                    if not sr:
+                        return False
+                    face = f.roll_d20()
+                    if self.mod(i, "sovereignty"):
+                        face = max(face, f.roll_d20())
+                    failed = face + e["ray_cl"] < sr
+                    self.events.append(
+                        dict(
+                            actor=i,
+                            target=j,
+                            ray=True,
+                            sr=sr,
+                            roll=face,
+                            cl=e["ray_cl"],
+                            resisted=failed,
+                        )
+                    )
+                    return failed
+
+                hooks.after_defense = resisted
             w = f.Weapon(
                 "profile",
                 e["dice"],
-                e.get("bonus", 0) + self.mod(i, "bonus"),
+                close + e.get("bonus", 0) + self.mod(i, "bonus"),
                 e.get("critical", 20),
                 e.get("multiplier", 2),
             )
+            if "ray_cl" in e:
+                w.ignores_armor = True
             actor = f.Attacker(self.d[i].name, bab=self.c[i]["bab"], weapon=w)
             old_immune = t.critical_immune
             t.critical_immune = old_immune or self.form(j).get("critical_immune", False)
@@ -1529,6 +1830,8 @@ class Turn:
                 hooks,
             )
             if method and event.get("defense_rolled"):
+                if self.s.get("trace_choices"):
+                    event["defense_options"] = options
                 event["active_defense"] = method
                 event["defense_note"] = method + " " + event["defense_note"].split(" ", 1)[1]
             if slot in e.get("flurry_slots", []):
@@ -1539,12 +1842,14 @@ class Turn:
             reply = self.window.get("reply")
             self.window = old
             self.events.append(event)
+            if self.adaptive(j):
+                u["incoming"] = u.get("incoming", 0) + 1
             if self.form(j).get("limb") in t.crippled:
                 self.lost(j, "impaired")
             if (
                 event.get("hit_chassis")
                 and not event.get("defended")
-                and event.get("result") != "phase"
+                and event.get("result") not in ("phase", "negated after defense")
                 and e.get("contact")
             ):
                 for sub in e["contact"]:
@@ -1564,6 +1869,10 @@ class Turn:
                         False if immune else self.save(j, declaration["save"], declaration["dc"])
                     )
                     declared["result"] = "immune" if immune else "saved" if saved else "applied"
+                    if immune and self.adaptive(i):
+                        self.u[i].setdefault("observed_immunity", []).append(
+                            [j, declaration["name"]]
+                        )
                     if not immune and not saved:
                         for sub in declaration["effects"]:
                             self.effect(i, sub)
@@ -1610,6 +1919,10 @@ class Turn:
             if dream.get("engaged"):
                 dream["active"] = not dream["learned"] and dream["used"] < 3
                 dream.update(engaged=False, precision=False)
+            if self.adaptive(i):
+                incoming = u.pop("incoming", 0)
+                u["pressure"] = incoming >= 3
+                u["saw_idle"] = u["turns"] > 0 and incoming == 0
             u["turns"] += 1
             u["parries"] = 0
             u["committed"] = False
@@ -1624,7 +1937,7 @@ class Turn:
                     if p.get("reset") == "turn"
                     else min(p["max"], u["left"][k] + p.get("regen", 0))
                 )
-            skipped = actor.begin_own_turn() or self.disabled(i)
+            skipped = actor.begin_own_turn() or self.disabled(i) or bool(self.mod(i, "forgo_turn"))
             self.start_effects(i)
             hold = u.get("holding")
             if hold:

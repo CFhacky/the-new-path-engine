@@ -1,0 +1,205 @@
+import copy, json, sys, unittest
+from pathlib import Path
+from unittest.mock import patch
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path[:0] = [str(ROOT / "scripts"), str(ROOT / "examples/characters")]
+import pit, qualification as q, transcribed as tr, roster as r, terrain
+
+
+class Integration(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.cards = pit.prepare("measured", "default")
+
+    def turn(self, i=0, gap=5):
+        s = r.start(self.cards, pit.actors(self.cards, gap), 1, True)
+        s.update(order=[i, 1 - i], adaptive=True, trace_choices=True)
+        t = r.Turn(s)
+        t.bind(i, 1 - i)
+        t.swift = True
+        t.moved = False
+        return t
+
+    def test_history(self):
+        c = self.cards[1]["card"]
+        history = c["training"]
+        report = self.cards[1]["qualification"]
+        self.assertEqual(len(report["known"]), 7)
+        self.assertNotIn("Sapphire Nightmare Blade", report["known"])
+        self.assertEqual(report["checks"][-1]["initiator"], 14)
+        for classes, steps, prepared in [
+            (dict(warblade=8), history, []),
+            (c["classes"], history[2:], []),
+            (c["classes"], history, ["Sapphire Nightmare Blade"]),
+            (c["classes"], history, ["Iron Heart Focus"] * 2),
+        ]:
+            with self.assertRaises(ValueError):
+                q.warblade(classes, steps, prepared, 4)
+
+    def test_feat_chain(self):
+        c = dict(system="35", attributes=dict(str=12), bab=20)
+        checks = q.feat_audit(c, ["Great Cleave", "Cleave", "Power Attack", "Improved Critical"])
+        self.assertEqual([x["status"] for x in checks], ["fail", "fail", "fail", "review"])
+        c["attributes"]["str"] = 18
+        self.assertTrue(
+            all(
+                x["status"] == "pass"
+                for x in q.feat_audit(c, ["Great Cleave", "Cleave", "Power Attack"])
+            )
+        )
+
+    def test_all_passives(self):
+        skills = "Jump|Tumble|Balance|Escape Artist|Listen|Spot|Handle Animal|Ride|Climb|Swim|Disguise|Forgery|Sleight of Hand|Use Rope|Appraise|Decipher Script|Gather Information|Search|Spellcraft|Use Magic Device|Diplomacy|Sense Motive|Disable Device|Open Lock|Bluff|Intimidate|Heal|Survival|Hide|Move Silently"
+        grants = {
+            n: "add"
+            for n, row in tr.sources().items()
+            if (row["full"] or "").startswith("**Benefit:**")
+        }
+        c = dict(
+            system="35",
+            passive_feats=grants,
+            initiative=7,
+            saves=dict(fort=2, ref=2, will=2),
+            skills=dict.fromkeys(skills.lower().split("|"), 1),
+        )
+        self.assertEqual(len(q.passive(c)), 19)
+        q.passive(c)
+        self.assertEqual(c["initiative"], 11)
+        self.assertEqual(set(c["skills"].values()), {3})
+        self.assertEqual(set(c["saves"].values()), {4})
+
+    def test_stances(self):
+        t = self.turn(1)
+        t.fire(1, "swift", "Enter Punishing")
+        self.assertEqual(t.mod(1, "ac"), -1)
+        self.assertFalse(t.eligible(1, "Enter Pearl"))
+        t.swift = True
+        t.fire(1, "swift", "Enter Pearl")
+        self.assertEqual(t.mod(1, "ac"), 1)
+        t.lock = True
+        self.assertFalse(t.eligible(1, "Enter Punishing"))
+
+    def test_deflect(self):
+        t = self.turn(1)
+        t.u[0]["form"] = "monk"
+        t.window = dict(ranged=True, would_hit=True, deflectable=False)
+        self.assertFalse(t.eligible(0, "Deflect"))
+        t.window["deflectable"] = True
+        self.assertTrue(t.fire(0, "before", "Deflect"))
+        self.assertTrue(t.window["cancel"])
+        self.assertFalse(t.eligible(0, "Deflect"))
+
+    def test_silence(self):
+        t = self.turn()
+        t.fire(0, "main", "Shadow Arts silence")
+        self.assertIn("silent", terrain.tags(t.zones, [20, 0, 0]))
+        self.assertNotIn("silent", terrain.tags(t.zones, [18, 18, 0]))
+        t.eligible(0, "Rebuke")
+        self.assertEqual(t.rejection, "verbal component suppressed")
+
+    def test_ray(self):
+        for gap, bonus in [(30, 1), (31, 0)]:
+            t = self.turn(gap=gap)
+            with patch.object(
+                pit.a.f, "resolve_strike", return_value=dict(hit_chassis=False, damage_dealt=0)
+            ) as strike:
+                t.fire(0, "main", "Eldritch Blast")
+            actor, _, attack, _, hooks = strike.call_args.args
+            self.assertTrue(actor.weapon.ignores_armor)
+            self.assertEqual(attack.iterative_bonus, 22 + bonus + t.mod(0, "accuracy"))
+            with patch.object(pit.a.f, "roll_d20", return_value=20):
+                self.assertTrue(hooks.after_defense())
+
+    def test_trace_preserves_dice(self):
+        states = []
+        for trace in (False, True):
+            s, log = pit.fight(self.cards, "measured", "default", 5, 2, adaptive=True, trace=trace)
+            states.append((s["winner"], [turn["dice"] for turn in log]))
+        self.assertEqual(*states)
+        events = [e for turn in log for e in turn["events"]]
+        self.assertTrue(any(e.get("rejected") for e in events))
+        self.assertTrue(any("defense_options" in e for e in events))
+
+    def test_shadow(self):
+        zones = [dict(min=[-5, -5, -5], max=[100, 5, 5], tags=["dark"])]
+        for seed in range(20):
+            s, log = pit.fight(
+                self.cards, "measured", "default", 30, seed, adaptive=True, zones=zones
+            )
+            if any("shadow" in e for e in log[0]["events"]):
+                return
+        self.fail("no shadow movement")
+
+    def test_reflection(self):
+        t = self.turn(1)
+        before = t.u[0]["reactions"]
+        with patch.object(t, "save", return_value=False):
+            t.effect(
+                1,
+                dict(
+                    op="mod",
+                    stat="forgo_turn",
+                    value=1,
+                    target="other",
+                    until="end",
+                    reflect_tag="command",
+                    save="will",
+                    dc=16,
+                ),
+            )
+        self.assertEqual(t.mod(0, "forgo_turn"), 0)
+        self.assertEqual(t.mod(1, "forgo_turn"), 1)
+        self.assertEqual(t.u[0]["reactions"], before - 1)
+
+    def test_inspection_and_command(self):
+        t = self.turn()
+        t.fire(0, "swift", "Insightful Manipulator")
+        self.assertEqual(t.u[0]["assessed"]["1"]["sr"], 31)
+        self.assertNotIn("assessed", t.u[1])
+        t.people[1]["languages"] = []
+        with self.assertRaises(ValueError):
+            t.fire(0, "main", "Pact Command halt")
+        self.assertEqual(t.u[0]["left"]["pact"], 2)
+
+    def test_wings_and_passage(self):
+        t = self.turn()
+        t.fire(0, "main", "Balor wings")
+        self.assertEqual(t.mod(0, "flight"), 60)
+        self.assertEqual(t.u[0]["left"]["Balor wings"], 2)
+        t.prepare_action(dict(move=[0, 0, 30]))
+        self.assertEqual(t.people[0]["position"][2], 30)
+        t = self.turn()
+        t.fire(0, "main", "Shadow Arts passage")
+        self.assertEqual(t.mod(0, "trackless"), 1)
+
+    def test_light_and_outline(self):
+        t = self.turn(1)
+        t.fire(1, "main", "Drow darkness")
+        self.assertEqual(t.concealment(1, 0), 20)
+        self.assertEqual(t.u[1]["left"]["Drow darkness"], 0)
+        t = self.turn(1)
+        t.c[0]["sr"] = 0
+        t.fire(1, "main", "Faerie Fire")
+        t.people[0]["invisible"] = True
+        self.assertTrue(t.sees(1, 0))
+
+    def test_imported_spell(self):
+        card = copy.deepcopy(self.cards[0]["sources"][0])
+        card["abilities"]["Quiet"] = dict(transcription="Silence", params=dict(level=3))
+        card["policy"].append("Quiet")
+        report = pit.a.validate(pit.sheets.compile_sheet(card))
+        self.assertTrue(report["ready"], report["errors"])
+        self.assertEqual(report["fields"]["Quiet"]["rounds"], 30)
+        with self.assertRaisesRegex(ValueError, "use roster"):
+            pit.a.start([report, self.cards[1]], 1)
+        actors = pit.actors(self.cards, 5)
+        state = r.start([report, self.cards[1]], actors, 1, True)
+        self.assertEqual(state["actors"][0]["fields"]["Quiet"]["radius"], 20)
+
+    def test_dated_modifiers(self):
+        for mode, dc in [("measured", 24), ("bound", 26)]:
+            card = pit.prepare(mode, "default")[0]
+            self.assertEqual(card["rules"]["talons routine"]["effects"][0]["declare"]["dc"], dc)
+            self.assertEqual(card["rules"]["Rebuke"]["effects"][0]["dc"], 16)
+            self.assertFalse(card["rules"]["Patient Defense"]["cost"])

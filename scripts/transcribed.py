@@ -97,6 +97,28 @@ def stunning_fist(card, *, monk_bonus):
 def maneuver(name, *, attack=None, concentration=None, critical=20, confirm=0):
     rec = sources()[name]["record"]
     action = rec["initiation_action"]
+    if name == "Iron Heart Surge" and action == "1 standard action":
+        return dict(
+            time="main",
+            prepared=True,
+            effects=[
+                dict(op="purge", groups=["slow", "blind", "silenced", "weakened"]),
+                dict(op="mod", stat="accuracy", value=2, until="end", turns=2, group="surge"),
+            ],
+        )
+    if name == "Quicksilver Motion" and action == "1 swift action":
+        return dict(
+            time="swift",
+            prepared=True,
+            manual=True,
+            stride=True,
+            effects=[dict(op="mod", stat="ac", value=0, group="extra-move", until="end")],
+        )
+    if name == "Punishing Stance" and rec["duration"] == "Stance":
+        return dict(
+            time="initial",
+            effects=[dict(op="mod", stat="ac", value=-2, group="punishing", until="encounter")],
+        )
     if action == "1 immediate action":
         if name == "Iron Heart Focus":
             return dict(time="save", prepared=True, effects=[dict(op="reroll")])
@@ -156,7 +178,13 @@ def expand(card):
             if set(raw) - {"transcription", "params"}:
                 raise ValueError("unexpected maneuver override")
             name = raw["transcription"]
-            pending[label] = maneuver(name, **raw.get("params", {}))
+            if name == "Deflect Arrows":
+                pending[label] = deflect_arrows(card, **raw.get("params", {}))
+                pool = pools.setdefault("deflect", dict(max=1, reset="round"))
+                if pool.get("max") != 1 or pool.get("reset") != "round":
+                    raise ValueError("invalid Deflect Arrows pool")
+            else:
+                pending[label] = maneuver(name, **raw.get("params", {}))
             used[name] = evidence(name)
             continue
         for i, e in enumerate(raw.get("effects", []) or []):
@@ -185,3 +213,43 @@ def expand(card):
         abilities.update(pending)
         card["pools"] = pools
     return list(used.values())
+
+
+def deflect_arrows(card, monk_bonus=False):
+    sources()["Deflect Arrows"]
+    if monk_bonus:
+        if card.get("classes", {}).get("monk", 0) < 2:
+            raise ValueError("Deflect Arrows monk grant requires Monk 2")
+    elif card.get("attributes", {}).get("dex", 0) < 13 or "Improved Unarmed Strike" not in card.get(
+        "features", []
+    ):
+        raise ValueError("Deflect Arrows prerequisites")
+    return dict(
+        time="before",
+        effects=[dict(op="cancel")],
+        when="would_hit",
+        ranged_trigger=True,
+        deflect=True,
+        free=True,
+        cost={"deflect": 1},
+    )
+
+
+def stance_options(rules):
+    """Install mutually exclusive swift changes for a character trained in both stances."""
+    pearl = maneuver("Pearl of Black Doubt")
+    pearl["unless_effect"] = "punishing"
+    pearl["effects"][0]["group"] = "pearl"
+    rules["Pearl of Black Doubt"] = pearl
+    rules["Enter Punishing"] = dict(
+        time="swift",
+        stance_change="press",
+        unless_effect="punishing",
+        effects=[dict(op="remove", group="pearl"), *maneuver("Punishing Stance")["effects"]],
+    )
+    rules["Enter Pearl"] = dict(
+        time="swift",
+        stance_change="guard",
+        requires_effect="punishing",
+        effects=[dict(op="remove", group="punishing")],
+    )
