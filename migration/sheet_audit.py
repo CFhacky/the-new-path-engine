@@ -20,6 +20,22 @@ def walk(x):
             yield from walk(value)
 
 
+def missing_categories(report):
+    """Locate every unclassified melee node, including conditional replies."""
+    def visit(node, path):
+        if isinstance(node, list):
+            for i, child in enumerate(node):
+                yield from visit(child, f"{path}[{i}]")
+        elif isinstance(node, dict):
+            if node.get("op") == "profile" and not node.get("ranged") and not node.get("power_category"):
+                yield path
+            for key, child in node.items():
+                yield from visit(child, f"{path}.{key}" if path else key)
+
+    return [(name, path) for name, rule in sorted(report["rules"].items())
+            for path in visit(rule, "")]
+
+
 def inventory(report):
     c = report["card"]
     rules = report["rules"]
@@ -153,6 +169,13 @@ def run():
                 ["Fighter level", "Selection", "At that level"],
                 [(x["level"], x["name"], x["status"]) for x in report["fighter_checks"]],
             )
+        gaps = missing_categories(report)
+        print("### Unclassified melee profiles\n")
+        print(f"{len(gaps)} compiled locations need review. Reused profiles can share a source. "
+              "A missing category matters for a nonzero Power Attack exchange. "
+              "Locations are zero-based within each compiled rule.\n")
+        if gaps:
+            table(["Rule", "Profile path"], gaps)
         print("### Resources\n")
         pool_rows = []
         for k, v in sorted(c.get("pools", {}).items()):

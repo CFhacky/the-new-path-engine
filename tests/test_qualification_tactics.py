@@ -588,6 +588,15 @@ class Integration(unittest.TestCase):
         t.u[0]["power_attack"][-1] = 0
         self.assertIsNone(t.power_blocker(0, rule))
 
+    def test_audit_identifies_conditional_replies_without_extending_multiattack(self):
+        from migration.sheet_audit import missing_categories
+
+        gaps = missing_categories(self.cards[0])
+        self.assertIn(("storm Perfect Parry", "effects[0].reply"), gaps)
+        self.assertIn(("Paired Narrow", "effects[1]"), gaps)
+        self.assertNotIn(("Paired Narrow", "effects[0]"), gaps)
+        self.assertNotIn(("Lightning Arsenal at 30 ft", "effects[0]"), gaps)
+
     def test_power_categories(self):
         for category, factor in [
             ("light", 0),
