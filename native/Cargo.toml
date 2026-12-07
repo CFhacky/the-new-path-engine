@@ -2,6 +2,7 @@
 name = "new-path-kernel"
 version = "0.1.0"
 edition = "2021"
+default-run = "new-path-kernel"
 rust-version = "1.85"
 publish = false
 

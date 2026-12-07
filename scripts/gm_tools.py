@@ -22,6 +22,12 @@ if not __package__:
     sys.modules["scripts.gm_tools"] = sys.modules[__name__]
 
 from . import gm_evidence, gm_recorder, gm_rules
+from .gm_close import reconcile_session_close
+from .gm_impact import ruling_impact_report
+from .gm_planning import check_adventure_branch, check_continuity, npc_decision_brief, trace_information
+
+PLANNING_TOOLS = (check_adventure_branch, check_continuity, npc_decision_brief,
+                  trace_information, ruling_impact_report, reconcile_session_close)
 
 VAULT = "CFhacky/campaign-development-vault"
 VAULT_REV = "2ec811b93ca8c3af5192a79327a40a1deee9aa43"
@@ -338,6 +344,8 @@ def serve():
     server.add_tool(check_triggers)
     server.add_tool(resolve_rule)
     server.add_tool(record_campaign_change)
+    for tool in PLANNING_TOOLS:
+        server.add_tool(tool)
     server.run(transport="stdio")
 
 
@@ -361,6 +369,7 @@ def main():
         "check-triggers": check_triggers,
         "resolve-rule": resolve_rule,
         "record-campaign-change": record_campaign_change,
+        **{tool.__name__.replace("_", "-"): tool for tool in PLANNING_TOOLS},
     }
     for name in extra:
         command = commands.add_parser(name)
@@ -379,12 +388,13 @@ def main():
         try:
             payload = json.loads(args.input.read_text(encoding="utf-8-sig") if args.input else sys.stdin.read())
             result = extra[args.command](**payload)
-        except (OSError, TypeError, ValueError) as exc:
+        except (KeyError, OSError, TypeError, ValueError) as exc:
             result = {"status": "invalid_request", "error": str(exc)}
 
     print(json.dumps(result, indent=2))
     return 1 if result.get("complete") is False or "error" in result or result.get("status") in {
-        "ruling_required", "writer_waiting", "blocked", "incomplete", "needs_reconciliation"
+        "ruling_required", "writer_waiting", "blocked", "incomplete", "needs_reconciliation",
+        "needs_review", "conflict", "artifact_pending",
     } else 0
 
 

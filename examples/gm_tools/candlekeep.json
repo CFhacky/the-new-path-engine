@@ -1,0 +1,308 @@
+{
+  "scope": "Candlekeep Phase II • second tenday of Hammer 1499 DR • dated acceptance example, checked 2026-12-07. Prepared and proposed entries are scenario inputs.",
+  "sources": {
+    "roster": {
+      "url": "https://app.notion.com/p/378e821484b08108aad7c0f0d8984b1b",
+      "locator": "Governing party correction, 10 November 2026"
+    },
+    "vault": {
+      "url": "https://app.notion.com/p/378e821484b08108aad7c0f0d8984b1b",
+      "locator": "Phase II objectives and Restricted Vault procedure"
+    },
+    "periphery": {
+      "url": "https://app.notion.com/p/378e821484b08108aad7c0f0d8984b1b",
+      "locator": "IX. Lirien's Periphery Work; player choice 8"
+    },
+    "contact": {
+      "url": "https://app.notion.com/p/378e821484b08108aad7c0f0d8984b1b",
+      "locator": "Twisted Rune approach and advance briefing choice"
+    },
+    "reports": {
+      "url": "https://app.notion.com/p/378e821484b08108aad7c0f0d8984b1b",
+      "locator": "Emergency Cables (4) and Priority Reports (3)"
+    },
+    "trail": {
+      "url": "https://app.notion.com/p/42be821484b081928bd1e086ea1258cd",
+      "locator": "Proposed cadre meeting and open call C-7"
+    },
+    "raid": {
+      "url": "https://app.notion.com/p/42be821484b081929df5f8782107c883",
+      "locator": "LOG-1164 governing outcome"
+    }
+  },
+  "facts": {
+    "ithric_escaped": {
+      "value": true,
+      "status": "confirmed",
+      "source": "raid"
+    },
+    "ketil_present": {
+      "value": false,
+      "status": "locked_prep",
+      "source": "roster"
+    },
+    "frieren_present": {
+      "value": true,
+      "status": "locked_prep",
+      "source": "roster"
+    },
+    "sigrun_has_atiesh": {
+      "value": true,
+      "status": "locked_prep",
+      "source": "roster"
+    },
+    "vault_access": {
+      "value": null,
+      "status": "unknown",
+      "source": "vault"
+    },
+    "arcane_installed_in_tenday": {
+      "value": null,
+      "status": "unknown",
+      "source": "vault"
+    },
+    "lirien_on_periphery": {
+      "value": true,
+      "status": "locked_prep",
+      "source": "roster"
+    },
+    "advance_brief": {
+      "value": null,
+      "status": "proposed",
+      "source": "contact"
+    },
+    "contact_occurs": {
+      "value": null,
+      "status": "unknown",
+      "source": "contact"
+    },
+    "approach_opportunity": {
+      "value": null,
+      "status": "unknown",
+      "source": "reports"
+    },
+    "trajectory_update": {
+      "value": null,
+      "status": "unknown",
+      "source": "reports"
+    },
+    "vault_observed": {
+      "value": null,
+      "status": "unknown",
+      "source": "reports"
+    }
+  },
+  "scenes": {
+    "vault": {
+      "name": "Frieren reads in the Restricted Vault",
+      "actors": [
+        "Frieren",
+        "Sigrún"
+      ],
+      "status": "prepared",
+      "requires": {
+        "frieren_present": true,
+        "sigrun_has_atiesh": true,
+        "vault_access": true
+      },
+      "source": "vault"
+    },
+    "paired": {
+      "name": "Paired socket operation",
+      "actors": [
+        "cadre"
+      ],
+      "status": "prepared",
+      "requires": {
+        "arcane_installed_in_tenday": true
+      },
+      "after": [
+        "vault"
+      ],
+      "source": "vault"
+    },
+    "pursuit": {
+      "name": "Ithric encounters Ketil at Candlekeep",
+      "actors": [
+        "Ithric",
+        "Ketil"
+      ],
+      "status": "proposed",
+      "requires": {
+        "ithric_escaped": true,
+        "ketil_present": true
+      },
+      "decision": "Who, if anyone, pursues Ithric with Ketil elsewhere? The trail requires a ruling.",
+      "source": "trail"
+    },
+    "watch": {
+      "name": "Lirien watches the approach from outside",
+      "actors": [
+        "Lirien"
+      ],
+      "status": "prepared",
+      "requires": {
+        "lirien_on_periphery": true,
+        "advance_brief": true,
+        "contact_occurs": true
+      },
+      "source": "periphery"
+    }
+  },
+  "continuity": [
+    {
+      "kind": "assignment",
+      "entity": "Lirien",
+      "place": "periphery",
+      "source": "periphery",
+      "start": 1,
+      "end": 11,
+      "status": "locked_prep",
+      "clock": "Hammer 1499 operation day",
+      "lane": "Candlekeep"
+    },
+    {
+      "kind": "assignment",
+      "entity": "Frieren",
+      "place": "Candlekeep",
+      "source": "roster",
+      "start": 1,
+      "end": 11,
+      "status": "locked_prep",
+      "clock": "Hammer 1499 operation day",
+      "lane": "Candlekeep"
+    },
+    {
+      "kind": "assignment",
+      "entity": "Sigrún",
+      "place": "Candlekeep",
+      "source": "roster",
+      "start": 1,
+      "end": 11,
+      "status": "locked_prep",
+      "clock": "Hammer 1499 operation day",
+      "lane": "Candlekeep"
+    },
+    {
+      "kind": "custody",
+      "entity": "Atiesh",
+      "place": "Candlekeep",
+      "source": "roster",
+      "start": 1,
+      "end": 11,
+      "status": "locked_prep",
+      "clock": "Hammer 1499 operation day",
+      "lane": "Candlekeep",
+      "holder": "Sigrún"
+    }
+  ],
+  "routes": [],
+  "npcs": {
+    "Lirien": {
+      "constraints": {
+        "objective": {
+          "text": "Identify the embed and monitor outside traffic.",
+          "source": "periphery"
+        },
+        "orders": {
+          "text": "Operate from the periphery.",
+          "source": "roster"
+        },
+        "means": {
+          "text": "Veil personnel and the Inn of the Last Welcome contacts.",
+          "source": "periphery"
+        },
+        "loyalties": {
+          "text": "Acts for the dynasty through the Veil.",
+          "source": "periphery"
+        },
+        "risk": {
+          "text": "Deployment has full, reduced and minimum-exposure options.",
+          "source": "periphery"
+        }
+      },
+      "beliefs": {
+        "recognizes_signatures": {
+          "value": true,
+          "source": "contact"
+        }
+      },
+      "moves": [
+        {
+          "move": "Pattern-match the approach from the periphery",
+          "requires": {
+            "lirien_on_periphery": true,
+            "advance_brief": true,
+            "contact_occurs": true
+          },
+          "believes": {
+            "recognizes_signatures": true
+          },
+          "priority": 1,
+          "cost": "Assign Veil attention to this contact.",
+          "abandon_if": "The approach never occurs or the team cannot observe it.",
+          "basis": "GM interpretation of the prepared observation task",
+          "source": "contact"
+        },
+        {
+          "move": "Continue watching gate traffic",
+          "requires": {
+            "lirien_on_periphery": true
+          },
+          "priority": 2,
+          "cost": "Keeps observers committed outside.",
+          "abandon_if": "Minimum-exposure deployment cuts gate monitoring.",
+          "basis": "GM interpretation of the deployment options",
+          "source": "periphery"
+        }
+      ]
+    }
+  },
+  "channels": [
+    {
+      "from": "Aelindra Amaranthe",
+      "to": "Silverymoon Lord Council",
+      "channel": "priority report",
+      "requires": {
+        "trajectory_update": true
+      },
+      "facts": [
+        "Atiesh sighting"
+      ],
+      "clock": "Hammer 1499 operation day",
+      "minimum_delay": null,
+      "distortion": "Framed through Aelindra's favorable view of the dynasty.",
+      "source": "reports"
+    },
+    {
+      "from": "Twisted Rune embed",
+      "to": "Rune cabal",
+      "channel": "emergency cable",
+      "requires": {
+        "approach_opportunity": true
+      },
+      "facts": [
+        "Atiesh sighting"
+      ],
+      "clock": "Hammer 1499 operation day",
+      "minimum_delay": null,
+      "distortion": "Frames the dynasty through a potential recruitment opportunity.",
+      "source": "reports"
+    },
+    {
+      "from": "Mystran agents",
+      "to": "Mystra (apparatus)",
+      "channel": "priority report",
+      "requires": {
+        "vault_observed": true
+      },
+      "facts": [
+        "Atiesh sighting"
+      ],
+      "clock": "Hammer 1499 operation day",
+      "minimum_delay": null,
+      "distortion": "Focus on the structural Weave implications.",
+      "source": "reports"
+    }
+  ]
+}
