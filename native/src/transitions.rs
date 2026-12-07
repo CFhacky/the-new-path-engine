@@ -150,6 +150,30 @@ enum Transition {
         moved: bool,
         spent_main: bool,
     },
+    Expire {
+        at: String,
+        turns: i64,
+        mods: Vec<(String, i64)>,
+    },
+    ModExpiry {
+        turns: i64,
+        duration: i64,
+        until: String,
+        own_turn: bool,
+    },
+    TurnUpkeep {
+        turns: i64,
+        swift_debt: bool,
+        pools: Vec<(i64, i64, String, i64)>,
+    },
+    RoundUpkeep {
+        reactions: i64,
+        opportunity_max: i64,
+        hp: i64,
+        max_hp: i64,
+        recovery: i64,
+        pools: Vec<(i64, i64, String)>,
+    },
 }
 
 /// Windows answered with the creature's reaction (one per round, as Temple+'s
@@ -528,6 +552,53 @@ pub fn resolve(line: &str) -> Result<Value, String> {
             } else {
                 return Err("transition actions unavailable".into());
             }
+        }
+        Transition::Expire { at, turns, mods } => json!(mods
+            .iter()
+            .map(|(until, expiry)| *until != at || *expiry > turns)
+            .collect::<Vec<_>>()),
+        Transition::ModExpiry {
+            turns,
+            duration,
+            until,
+            own_turn,
+        } => json!(turns + duration - i64::from(until == "end" && own_turn)),
+        Transition::TurnUpkeep {
+            turns,
+            swift_debt,
+            pools,
+        } => {
+            let balances: Vec<i64> = pools
+                .iter()
+                .map(|(left, max, reset, regen)| {
+                    if reset == "turn" {
+                        *max
+                    } else {
+                        (*max).min(left + regen)
+                    }
+                })
+                .collect();
+            json!({"turns": turns + 1, "swift": !swift_debt, "swift_debt": false, "pools": balances})
+        }
+        Transition::RoundUpkeep {
+            reactions,
+            opportunity_max,
+            hp,
+            max_hp,
+            recovery,
+            pools,
+        } => {
+            let restored = if recovery > 0 && hp < max_hp {
+                recovery.min(max_hp - hp)
+            } else {
+                0
+            };
+            let balances: Vec<i64> = pools
+                .iter()
+                .map(|(left, max, reset)| if reset == "round" { *max } else { *left })
+                .collect();
+            json!({"reactions": reactions, "opportunity_left": opportunity_max,
+                   "restored": restored, "pools": balances})
         }
     };
     Ok(json!({"result":value}))
