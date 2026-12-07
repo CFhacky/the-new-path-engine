@@ -790,7 +790,8 @@ def opportunity_state(setup, directory=None):
     sheets = [characters.compile_files([controls / f"{n}.json"]) for n in ("evoker", "hobgoblin-warrior")]
     state = r.start(
         sheets,
-        [dict(id="Evoker", team="a", position=[0, 0, 0], speed=30),
+        [dict(id="Evoker", team="a", position=[0, 0, 0], speed=30,
+              **({"tumble": setup["tumble"]} if "tumble" in setup else {})),
          dict(id="Hob", team="b", position=[setup.get("gap", 5), 0, 0], speed=30,
               standard=["Longsword"], opportunity="auto",
               **({"reach": setup["reach"]} if "reach" in setup else {}))],

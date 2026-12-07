@@ -211,7 +211,6 @@ class KernelTurn(unittest.TestCase):
     def test_unsupported_steps_are_explicit(self):
         state = opening(0)
         cases = [
-            (state, {"tumble": True, "move": [5, 0, 0]}, "declaration tumble"),
             # The reference refuses with an interpreter-specific message.
             (state, {"move": [5, 0]}, "route point other than three numbers"),
             (dict(state, zones=[]), {}, "state key zones"),
@@ -292,6 +291,19 @@ CAST = [{"main": "Magic Missile"}, {"main": "Quarterstaff"}, {}]
 SCENES["reach-cast"] = (REACH, [[{"main": "pass"}], CAST] * 6)
 SCENES["reach-withdraw"] = (REACH, [[{"main": "pass"}], [{"move": [-15, 0, 0]}], [{}], CAST])
 # The rat threatens the hobgoblin, so the evoker's ray fires into melee (-4).
+TUMBLER = dict(cl.OPPORTUNITY, tumble=8)
+SCENES["tumble"] = (TUMBLER, [[{"main": "pass"}], [{"move": [-15, 0, 0], "tumble": True}], [{}], CAST] * 3)
+SCENES["tumble-fast"] = (TUMBLER, [[{"main": "pass"}], [{"move": [-30, 0, 0], "tumble": True,
+                                                          "accelerated_tumble": True}], [{}], CAST] * 3)
+SCENES["tumble-past"] = (TUMBLER, [[{"main": "pass"}], [{"move": [10, 5, 0], "tumble": True,
+                                                          "tumble_order": ["Hob"]}], [{}], CAST] * 3)
+SCENES["tumble-unskilled"] = (cl.OPPORTUNITY, [[{"main": "pass"}], [{"move": [-15, 0, 0], "tumble": True},
+                                                                    {"move": [-15, 0, 0]}], [{}], CAST])
+SCENES["tumble-bad"] = (TUMBLER, [[{"main": "pass"}], [{"move": [-15, 0, 0], "tumble": True, "withdraw": True},
+                                                       {"accelerated_tumble": True},
+                                                       {"move": [-15, 0, 0], "tumble": True, "tumble_order": ["Nobody"]},
+                                                       {"move": [-15, 0, 0], "tumble": "x"},
+                                                       {"move": [-15, 0, 0], "tumble": True}], [{}], CAST])
 SCENES["into-melee"] = (dict(cl.SUMMON, gap=10, rat_opportunity="auto"),
                         [[{"main": "Summon Monster I"}], [{}], [{}]]
                         + [[{"main": "Ray of Frost"}, {}], [{}], [{}]] * 8)
@@ -923,9 +935,6 @@ class KernelMovement(unittest.TestCase):
         receipt = copy.deepcopy(base)
         receipt["sheets"][0]["feat_checks"] = [dict(name="Mobility", status="pass")]
         cases = [
-            (base, {"move": [-20, 0, 0], "tumble": True}, "declaration tumble"),
-            (base, {"move": [-20, 0, 0], "tumble": False}, "declaration tumble"),
-            (base, {"move": [-20, 0, 0], "accelerated_tumble": True}, "declaration accelerated_tumble"),
             (base, {"stride": True, "move": [-20, 0, 0]}, "declaration stride"),
             (base, {"move": [1, 2]}, "route point other than three numbers"),
             (base, {"move": None}, "route point other than three numbers"),
