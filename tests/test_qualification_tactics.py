@@ -403,3 +403,25 @@ class Integration(unittest.TestCase):
         self.assertTrue(any(e["result"] == "no trigger" for e in attempts))
         for event in attempts:
             self.assertEqual(bool(event.get("no_trigger_reason")), event["result"] == "no trigger")
+
+    def test_delayed_stun_spends_only_on_declaration(self):
+        for delay in (False, True):
+            s, logs = pit.fight(
+                self.cards,
+                "measured",
+                "default",
+                5,
+                81000,
+                adaptive=True,
+                revision=2,
+                trace=True,
+                delay_stun=delay,
+            )
+            events = [e for turn in logs for e in turn["events"]]
+            waits = [e for e in events if e.get("reason") == "later comparable attack"]
+            self.assertEqual(bool(waits), delay)
+            declarations = [e for e in events if e.get("ability") == "Stunning Fist"]
+            self.assertTrue(declarations)
+            initial = self.cards[0]["card"]["pools"]["stun_daily"]["max"]
+            self.assertEqual(s["units"][0]["left"]["stun_daily"], initial - len(declarations))
+            self.assertTrue(all(e["time"] == "declare" for e in declarations))
