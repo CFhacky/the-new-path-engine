@@ -189,6 +189,7 @@ KEYS = {
     "spoken_command",
     "melee_trigger",
     "will_only",
+    "save_only",
     "stride",
     "additional",
     "ranged_trigger",
@@ -222,6 +223,7 @@ OPS = {
     "reflect",
     "inspect_resistance",
     "substitute",
+    "save_bonus",
     "purge",
     "hold",
     "release",
@@ -251,6 +253,7 @@ EXTRA = {
     "hold": {"bonus", "escape", "pulse", "recharge"},
     "trip": {"bonus", "follow"},
     "substitute": {"value"},
+    "save_bonus": {"value"},
     "purge": {"groups"},
     "guard": {"value", "reply"},
     "adapt": {"group"},
@@ -401,7 +404,7 @@ def validate_effect(e, pools, depth=0):
             validate_effect(e["pulse"], pools, depth + 1)
         else:
             validate_effect(e["follow"], pools, depth + 1)
-    if op == "substitute":
+    if op in ("substitute", "save_bonus"):
         integer(e["value"])
     if op == "purge":
         require(isinstance(e["groups"], list) and e["groups"], "need removable groups")
@@ -1046,6 +1049,9 @@ def validate(report):
                 )
             integer(spec.get("fatigue", 0), 0)
             require(spec["time"] in TIMES, "invalid window")
+            if "save_only" in spec:
+                require(spec["time"] == "pre_save" and spec["save_only"] in ("fort", "ref", "will"),
+                        "invalid save filter")
             if "provokes" in spec:
                 action = skill_check.ACTIONS_TABLE.get(spec["provokes"])
                 exemption = spec.get("opportunity_exemption")
@@ -1130,8 +1136,8 @@ def validate(report):
                         spec["time"] == "targeted" and e == {"op": "reflect"},
                         "invalid reflection window",
                     )
-                if e["op"] == "substitute":
-                    require(spec["time"] == "pre_save", "substitution precedes save")
+                if e["op"] in ("substitute", "save_bonus"):
+                    require(spec["time"] == "pre_save", "save modifier must precede the roll")
                 if e["op"] == "recover":
                     require(
                         spec["time"] == "swift" and spec.get("lock_prepared"),
@@ -1547,6 +1553,8 @@ class Turn:
             return self.reject("not adjacent melee")
         if a.get("will_only") and self.window.get("save_type") != "will":
             return self.reject("not Will")
+        if "save_only" in a and self.window.get("save_type") != a["save_only"]:
+            return self.reject("wrong save type")
         if any(
             e["op"] == "purge" and not any(m["group"] in e["groups"] for m in u["mods"])
             for e in a["effects"]
@@ -1887,6 +1895,7 @@ class Turn:
         self.window = {"save_type": k}
         self.fire(j, "pre_save")
         substitute = self.window.get("substitute")
+        bonus += self.window.get("save_bonus", 0)
         self.window = old
         if substitute is not None:
             x = f.roll_d20()
@@ -2056,8 +2065,8 @@ class Turn:
         elif op == "restore":
             k = e["pool"]
             u["left"][k] = min(self.c[j]["pools"][k]["max"], u["left"][k] + value)
-        elif op == "substitute":
-            self.window["substitute"] = value
+        elif op in ("substitute", "save_bonus"):
+            self.window[op] = value
         elif op == "purge":
             group = next(k for k in e["groups"] if any(m["group"] == k for m in u["mods"]))
             u["mods"] = [m for m in u["mods"] if m["group"] != group]
