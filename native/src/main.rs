@@ -1,4 +1,5 @@
 mod critical;
+mod pyrandom;
 mod transitions;
 mod turn;
 mod warblade;

@@ -90,6 +90,25 @@ The same check on main after #143: Windows 10 AMD64, Python 3.13.4, `--count 100
 
 The replay gate passes, narrowly. Replays capture a trace, so they still receive checkpoints. The measured pit gate is unchanged, because the pit still runs on the native scheduler.
 
+### The pit on the kernel turn
+
+The measured pit used to run on the native scheduler: a Python turn whose every transition was a separate pipe round trip (about 1,078 per fight). It now runs every turn on the kernel (`pit.fight(kernel=True)`), and `release_check.py` measures that path. Four changes make it fast enough:
+
+- **Seeded dice.** Without a retained tape, the kernel rolls the reference's `random.Random(f"{seed}/ability/{index}").randint(1, n)`. `native/src/pyrandom.rs` ports CPython's str seeding (the text and its SHA-512 digest as one big-endian integer, fed to `init_by_array`), MT19937 and `_randbelow`. Pit fights need no tape.
+- **Kept sheets.** The compiled sheets are about 188 kB of a 193 kB pit state. `kernel_bridge.turn(shared_sheets=True)` sends them once with `"keep_sheets"` and names them afterwards with `"kept_sheets"`. The returned state shares the caller's sheets object. Another object that equals the bridge's private copy of the kept sheets is recognised, so a new fight's sheets are not sent again.
+- **Shared reads in the kernel.** The turn holds the sheets as an `Rc<Value>` outside the mutable state, so reading a card, rule or form no longer clones it. Sheets that passed `check_sheet` are not checked again. `eligible` and `swing` read the unit in place instead of copying it.
+- **Kernel key order.** `ordered=False` skips re-ordering the returned state into Python's key order. The pit feeds the state straight back in, and the two orders are equal as data.
+
+On every seed tried (measured, open and bound, 20 seeds each), the kernel fight equals the Python fight in final state and turn logs (`tests/test_native_seeded.py`). Windows, release kernel, `--count 100 --repeats 3`, 7 December 2026:
+
+| Workload | Python (fights/s) | Kernel turn (fights/s) | Native / Python |
+|---|---:|---:|---:|
+| measured pit | 13.85 | 19.26 | 1.391 |
+| open pit | 67.18 | 70.39 | 1.048 |
+| bound pit | 51.17 | 54.91 | 1.073 |
+
+Endpoints match, and the kernel's peak working set is 7.0 MB. Open and bound fights last one to four turns, so the shared `roster.start` deep copy dominates both sides. The control-trace replay ratio moves between about 0.86× and 1.30× from run to run on the same build, so a single reading near 1.0 is noise. Piped kernel-only time for the 64 control turns is 1.15 ms per turn, against 1.24 ms before these changes.
+
 ### Owner release thresholds (ratified 7 December 2026)
 
 The owner set the thresholds as "speed 1.0x, memory 32". The coordinating session relayed them on 7 December 2026.
@@ -112,6 +131,6 @@ After #143, `--count 100 --repeats 3`: measured pit 0.391× (**fail**), control-
 
 ### Open before promotion
 
-- The measured pit gate still fails (0.391×): about 1,078 scheduler round trips per fight. The control-trace replay gate passes after the lean replies (1.022×). The measured pit runs on the native scheduler, where every combat decision is a separate pipe round trip, so it also needs fewer, larger requests.
+- Both speed gates pass on the measurements above: the measured pit on the kernel turn at 1.391× and the control-trace replays at 1.022×. The replay margin is small next to the run-to-run spread.
 - Linux and Windows both run the check in CI. No other platform is listed as supported.
-- Rollback and zero differences pass on these workloads only. The pit fight on the kernel turn is still a ratchet (`tests/test_native_pit.py`), so that path cannot be measured yet.
+- Rollback and zero differences pass on these workloads only.
