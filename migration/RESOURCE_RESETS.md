@@ -18,13 +18,13 @@ An optional `reset_source` contains exactly a source name and SHA-256 receipt. T
 
 | Character | Verified | Declared, source open | Unresolved | Exact verified clocks |
 |---|---:|---:|---:|---|
-| Arik | 3 | 3 | 13 | Deflect Arrows per round; Stunning Fist per day; Stunning Fist once per round |
+| Arik | 4 | 3 | 12 | Deflect Arrows per round; Good Fortune per day; Stunning Fist per day; Stunning Fist once per round |
 | Rilvyr | 0 | 0 | 3 | None |
 
-The Stunning Fist adapter derives both clocks from the pinned SRD feat record. The Deflect Arrows pool uses the pinned feat receipt. Controlled runtime coverage proves that a `day` pool initialized below maximum does not refill on a turn or round boundary.
+The Stunning Fist adapter derives both clocks from the pinned SRD feat record. The Deflect Arrows pool uses the pinned feat receipt. Good Fortune's daily cadence is bound to Arik's dated level-20 sheet. Controlled runtime coverage proves that a `day` pool initialized below maximum does not refill on a turn or round boundary.
 
-Rilvyr's `Drow darkness`, `Dancing Lights` and `Faerie Fire` pools remain unresolved. Existing notes call them daily, but no selected repository source currently pins the racial use cadence. Arik's `ki`, `return` and `sovereign` cadences are declared fixture inputs without reset receipts. The Arik fixture explicitly calls the renewable defensive ki token a test assumption; repository search found no cadence text for `return` or `sovereign`. The other thirteen Arik pools have no compiled cadence. These are Phase 4 gaps, not implicit manual or encounter resets.
+Rilvyr's `Drow darkness`, `Dancing Lights` and `Faerie Fire` pools remain unresolved. Existing notes call them daily, but no selected repository source currently pins the racial use cadence. Arik's `ki`, `return` and `sovereign` cadences are declared fixture inputs without reset receipts. The Arik fixture explicitly calls the renewable defensive ki token a test assumption; repository search found no cadence text for `return` or `sovereign`. The other twelve Arik pools have no compiled cadence. These are Phase 4 gaps, not implicit manual or encounter resets.
 
 ## Next executable work
 
-The three declared Arik cadences have no attachable repository receipt. Keep that blocker and proceed through the remaining item/grant reconciliation, beginning with source ownership for the Narrow Measure and Tempest form transitions. Do not add automatic day or rest recovery until campaign state has an explicit elapsed-time owner.
+The three declared Arik cadences have no attachable repository receipt. Keep that blocker and proceed through the remaining item/grant reconciliation. Luck Blade possession and Good Fortune cadence are now bound; other carried equipment remains item-by-item work. Do not add automatic day or rest recovery until campaign state has an explicit elapsed-time owner.
