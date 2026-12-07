@@ -103,6 +103,21 @@ class KernelParityFixes(unittest.TestCase):
         with bridge.native(self.exe), self.assertRaisesRegex(ValueError, "full-round casting excludes movement"):
             bridge.turn(copy.deepcopy(s), plan)
 
+    def test_rejection_reprs(self):
+        s = r.start(self.sheets, pit.actors(self.sheets, 5, None, False), 3, True)
+        s.update(tape=[], cursor=0)
+        values = [1e-05, 2.5, 0.0001, 1e16, 1e15 + 0.5, 1.5e22, -0.0, 3.0, 0.1 + 0.2, "x'y", 'a"b\'c', "t\tab", [1.0, {"k": 1e-07}]]
+        with bridge.native(self.exe):
+            for value in values:
+                plan = {"main": "Ordinary", "expertise": value}
+                with self.subTest(value=value):
+                    with self.assertRaises(ValueError) as python:
+                        r.step(copy.deepcopy(s), plan)
+                    with self.assertRaises(ValueError) as native:
+                        bridge.turn(copy.deepcopy(s), plan)
+                    self.assertIn("expected integer", str(python.exception))
+                    self.assertEqual(str(python.exception), str(native.exception))
+
 
 if __name__ == "__main__":
     unittest.main()
