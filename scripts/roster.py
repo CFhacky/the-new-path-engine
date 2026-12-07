@@ -115,7 +115,7 @@ def start(reports, actors, seed=0, scoped=False, zones=None):
         require(
             not set(x)
             - set(
-                "flat_footed dodge_target living languages id team sheet position plane speed fly reach arrival exit shared_hp shared_pools ranges standard opportunity perceived sight true_sight darkvision invisible mobility shadow_step tumble requires_ground spells regeneration regen_start fields sustain known lethal_bindings omitted_lethal_triggers".split()
+                "flat_footed dodge_target living languages id team sheet position plane speed fly reach occupied_half arrival exit shared_hp shared_pools ranges standard opportunity perceived sight true_sight darkvision invisible mobility shadow_step tumble requires_ground spells regeneration regen_start fields sustain known lethal_bindings omitted_lethal_triggers".split()
             ),
             "unknown actor option",
         )
@@ -174,6 +174,9 @@ def start(reports, actors, seed=0, scoped=False, zones=None):
         for k in ("sight", "true_sight", "darkvision", "shadow_step", "regeneration"):
             if k in x:
                 a.integer(x[k], 0)
+        if "occupied_half" in x:
+            point(x["occupied_half"])
+            require(all(v > 0 for v in x["occupied_half"]), "invalid occupied half extents")
         if "tumble" in x:
             a.integer(x["tumble"])
         for k in ("requires_ground", "spells", "fields", "sustain"):
@@ -738,6 +741,7 @@ class Turn(a.Turn):
             require(not (withdraw and tumble), "choose withdrawal or Tumble")
             if withdraw or tumble:
                 require(not stride and "form" not in plan, "full-round movement conflict")
+                require(plan.get("main", "pass") in ("pass", "auto"), "full-round movement")
                 require(
                     not any("Leg" in limb for limb in self.d[i].crippled),
                     "impaired movement mode",
@@ -748,7 +752,10 @@ class Turn(a.Turn):
             require(isinstance(route, list) and route, "empty route")
             origin = x["position"]
             distance = budget = 0
-            provoked = set()
+            passages = self.occupied_passages(i, origin, route, tumble)
+            # Passage replaces the ordinary avoidance roll against the same opponent.
+            provoked = set(passages)
+            checked = set()
             route_distance = sum(
                 terrain.cost(self.zones, a, b)
                 for a, b in zip([origin, *route[:-1]], route)
@@ -781,7 +788,7 @@ class Turn(a.Turn):
                 check = None
                 if tumble:
                     check = dict(
-                        priority=priority,
+                        priority=priority, checked=checked,
                         penalty=10 if accelerated else 0,
                         surface=tumble_surface(self.zones, prev, dest),
                     )
@@ -791,7 +798,10 @@ class Turn(a.Turn):
                         self.provoke_movement(i, prev, provoked, check)
                         if self.movement_interrupted(i, prev):
                             return True
-                    if self.crossed_threats(i, prev, dest, provoked, check):
+                entries = {j: t for j, (n, t) in passages.items() if n == segment}
+                if feet and (route_distance > 5 or entries):
+                    if self.crossed_threats(i, prev, dest, provoked, check, entries, route_distance > 5):
+                        self.moved = True
                         return True
                 x["position"] = list(dest)
                 if self.timeline:
@@ -806,7 +816,6 @@ class Turn(a.Turn):
             if spent:
                 standard = x.get("standard", [])
                 if withdraw or tumble:
-                    require(plan.get("main", "pass") in ("pass", "auto"), "full-round movement")
                     spent = True
                 else:
                     require(
@@ -881,14 +890,16 @@ class Turn(a.Turn):
             return spec.get(self.u[i].get("form"), spec.get("*"))
         return spec
 
-    def provoke_threats(self, mover, origin, provoked, reason, conditional=False, tumble=None, candidates=None):
+    def provoke_threats(
+        self, mover, origin, provoked, reason, conditional=False, tumble=None, candidates=None
+    ):
         """Resolve one opportunity per threatening enemy for one provoking action."""
-        action = a.skill_check.ACTIONS_TABLE.get(reason)
+        passage = reason == "failed occupied Tumble"
+        action = {"provokes_aoo": True} if passage else a.skill_check.ACTIONS_TABLE.get(reason)
         require(
             action
             and (
-                action["provokes_aoo"] is True
-                or conditional and action["provokes_aoo"] == "varies"
+                action["provokes_aoo"] is True or conditional and action["provokes_aoo"] == "varies"
             ),
             "unverified provoking action",
         )
@@ -920,30 +931,7 @@ class Turn(a.Turn):
             # Check each eligible opponent once per move, even on success.
             provoked.add(attacker)
             if tumble is not None:
-                dc = 15 + 2 * (len(provoked) - 1) + sum(tumble["surface"].values())
-                face = self.die(20)
-                actor = self.people[mover]
-                sheet_bonus = sheet_tumble(self.c[mover])
-                bonus = actor.get("tumble", sheet_bonus)
-                total = face + bonus - tumble["penalty"]
-                self.events.append(
-                    dict(
-                        surface=tumble["surface"],
-                        speed_penalty=tumble["penalty"],
-                        actor=mover,
-                        opponent=self.ids[attacker],
-                        origin=list(origin),
-                        face=face,
-                        tumble=total,
-                        dc=dc,
-                        success=total >= dc,
-                        bonus=bonus,
-                        sheet_bonus=sheet_bonus,
-                        bonus_source="scene" if "tumble" in actor else "sheet",
-                        source=a.skill_check.TUMBLE_DCS["source"],
-                    )
-                )
-                if total >= dc:
+                if self.tumble_roll(mover, attacker, origin, tumble, 15):
                     continue
             unit["opportunity_left"] -= 1
             prior = self.target
@@ -958,7 +946,11 @@ class Turn(a.Turn):
                         provoked_by=self.ids[mover],
                         provoked_by_action=reason,
                         origin=list(origin),
-                        action_source=a.skill_check.ACTIONS_TABLE["_source"],
+                        action_source=(
+                            a.skill_check.TUMBLE_DCS["source"]
+                            if passage
+                            else a.skill_check.ACTIONS_TABLE["_source"]
+                        ),
                         remaining=unit["opportunity_left"],
                         source=source,
                     )
@@ -982,30 +974,109 @@ class Turn(a.Turn):
 
     def movement_interrupted(self, mover, point):
         return (
-            not self.present(mover) or self.disabled(mover) or self.done()
+            not self.present(mover)
+            or self.disabled(mover)
+            or self.done()
             or self.people[mover]["position"] != point
         )
 
-    def crossed_threats(self, mover, start, end, provoked, check):
-        exits = {}
+    def occupied_passages(self, mover, origin, route, tumble):
+        passages = {}
         for enemy in self.enemies(mover):
-            if enemy in provoked:
+            actor = self.people[enemy]
+            half = actor.get("occupied_half")
+            if not half or not self.same_plane(mover, enemy):
+                continue
+            center = actor["position"]
+            box = dict(
+                min=[x - h for x, h in zip(center, half)], max=[x + h for x, h in zip(center, half)]
+            )
+
+            def inside(p):
+                return all(abs(x - y) < h for x, y, h in zip(p, center, half))
+
+            require(not inside(origin), "movement starts inside enemy space")
+            require(not inside(route[-1]), "cannot end inside enemy space")
+            for n, (start, end) in enumerate(zip([origin, *route[:-1]], route)):
+                span = terrain.interval(start, end, box)
+                if not span or span[0] == span[1]:
+                    continue
+                mid = sum(span) / 2
+                if not inside([x + mid * (y - x) for x, y in zip(start, end)]):
+                    continue
+                require(tumble, "occupied enemy passage requires Tumble")
+                if enemy in passages:
+                    require(inside(start), "repeated occupied entry needs separate movement")
+                    continue
+                passages[enemy] = (n, span[0])
+        return passages
+
+    def tumble_roll(self, mover, enemy, origin, check, base):
+        dc = base + 2 * len(check["checked"]) + sum(check["surface"].values())
+        check["checked"].add(enemy)
+        face = self.die(20)
+        actor = self.people[mover]
+        sheet_bonus = sheet_tumble(self.c[mover])
+        bonus = actor.get("tumble", sheet_bonus)
+        total = face + bonus - check["penalty"]
+        self.events.append(
+            dict(
+                surface=check["surface"],
+                speed_penalty=check["penalty"],
+                actor=mover,
+                opponent=self.ids[enemy],
+                origin=list(origin),
+                face=face,
+                tumble=total,
+                base_dc=base,
+                dc=dc,
+                success=total >= dc,
+                bonus=bonus,
+                sheet_bonus=sheet_bonus,
+                bonus_source="scene" if "tumble" in actor else "sheet",
+                source=a.skill_check.TUMBLE_DCS["source"],
+            )
+        )
+        return total >= dc
+
+    def crossed_threats(self, mover, start, end, provoked, check, entries, ordinary):
+        times = dict(entries)
+        for enemy in self.enemies(mover):
+            if not ordinary or enemy in provoked:
                 continue
             actor = self.people[enemy]
             fraction = terrain.crossed_reach_exit(
                 start, end, actor["position"], actor.get("reach", 5)
             )
             if fraction is not None:
-                exits.setdefault(fraction, set()).add(enemy)
-        for fraction, candidates in sorted(exits.items()):
+                times[enemy] = fraction
+        priority = check["priority"] if check else {}
+        order = sorted(
+            self.enemies(mover), key=lambda j: (times.get(j, 2), priority.get(j, len(priority)))
+        )
+        for enemy in order:
+            if enemy not in times or not self.present(enemy):
+                continue
+            fraction = times[enemy]
             point = [a + fraction * (b - a) for a, b in zip(start, end)]
             self.people[mover]["position"] = list(point)
-            local = check
-            if check is not None:
-                local = dict(check, surface=tumble_surface(self.zones, start, point))
+            local = (
+                None
+                if check is None
+                else dict(check, surface=tumble_surface(self.zones, start, point))
+            )
+            if enemy in entries:
+                if self.tumble_roll(mover, enemy, point, local, 25):
+                    continue
+                self.events.append(
+                    dict(actor=mover, passage_stopped=self.ids[enemy], position=list(point))
+                )
+                self.provoke_threats(
+                    mover, point, set(), "failed occupied Tumble", candidates={enemy}
+                )
+                return True
             self.provoke_threats(
-                mover, point, provoked, "move more than 5 feet",
-                tumble=local, candidates=candidates,
+                mover, point, provoked, "move more than 5 feet", tumble=local, candidates={enemy}
             )
             if self.movement_interrupted(mover, point):
                 return True

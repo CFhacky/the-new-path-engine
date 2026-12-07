@@ -1284,6 +1284,38 @@ class Integration(unittest.TestCase):
         self.assertEqual([(e["opponent"], e["dc"]) for e in checks],
                          [("Near", 17), ("Rilvyr", 17)])
 
+    def test_occupied_passage_stops_before_entry_or_continues(self):
+        actors = pit.actors(self.cards, 15)
+        actors[1].update(position=[15, 0, 0], occupied_half=[2.5, 2.5, 2.5])
+        for bonus, success in ((100, True), (-100, False)):
+            actors[0]["tumble"] = bonus
+            state = r.start(self.cards, actors, 54, True)
+            state["order"] = [0, 1]
+            after, log = r.step(state, dict(path=[[10, 0, 0], [30, 0, 0]], tumble=True))
+            checks = [e for e in log["events"] if "tumble" in e]
+            self.assertEqual([(e["dc"], e["success"]) for e in checks], [(25, success)])
+            self.assertEqual(after["actors"][0]["position"], [30 if success else 12.5, 0, 0])
+            self.assertEqual(sum("opportunity_attack" in e for e in log["events"]), int(not success))
+        with self.assertRaisesRegex(ValueError, "end inside"):
+            r.step(state, dict(move=[15, 0, 0], tumble=True))
+        with self.assertRaisesRegex(ValueError, "requires Tumble"):
+            r.step(state, dict(move=[30, 0, 0]))
+        _, log = r.step(state, dict(path=[[0, 2.5, 0], [30, 2.5, 0]], tumble=True))
+        self.assertFalse(any(e.get("base_dc") == 25 for e in log["events"]))
+
+    def test_occupied_check_counts_prior_opponent_even_without_available_response(self):
+        actors = pit.actors(self.cards, 10)
+        actors[0]["tumble"] = 100
+        actors[1]["position"] = [7, 3, 0]
+        actors.append(dict(actors[1], id="Blocker", position=[20, 0, 0],
+                           occupied_half=[2.5, 2.5, 2.5]))
+        state = r.start([*self.cards, self.cards[1]], actors, 54, True)
+        state["order"] = [0, 1, 2]
+        state["units"][2]["opportunity_left"] = 0
+        _, log = r.step(state, dict(move=[30, 0, 0], tumble=True))
+        self.assertEqual([(e["opponent"], e["dc"]) for e in log["events"] if "tumble" in e],
+                         [("Rilvyr", 15), ("Blocker", 27)])
+
     def test_unthreatened_tumble_has_no_check(self):
         actors = pit.actors(self.cards, 40)
         actors[0]["tumble"] = 0

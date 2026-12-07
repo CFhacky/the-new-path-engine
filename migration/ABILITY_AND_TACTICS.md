@@ -87,7 +87,7 @@ The [3.5 Tumble rule](https://www.d20srd.org/srd/skills/tumble.htm) and the repo
 
 Use `tumble_order` with actor IDs to choose between simultaneous threats. Listed IDs take priority within a tie. Remaining ties follow encounter iteration order. Each event records opponent, departure, die, total, DC and result. Earlier single-check tapes may diverge.
 
-The three-actor regression uses synthetic skill totals. Seed 8 avoids Second and gives Rilvyr the sole opportunity. Seed 54 checks repeated exposure and later entry. The synthetic examples are independent of the dated Arik +14 binding. Supply waypoints at threatened departures. See the crossing rules below. Occupied-space passage remains open.
+The three-actor regression uses synthetic skill totals. Seed 8 avoids Second and gives Rilvyr the sole opportunity. Seed 54 checks repeated exposure and later entry. The synthetic examples are independent of the dated Arik +14 binding. Supply waypoints at threatened departures. See the crossing and passage rules below.
 
 ### Speed and surfaces
 
@@ -103,4 +103,12 @@ A segment starting and ending outside a stationary opponent's reach can cross th
 
 The live interruption fixture starts Rilvyr at 1 HP. His declared destination is 25 feet along the route. The opportunity resolves at 19 feet and incapacitates him there. The final position stays at 19. A separate two-opponent test verifies local slope and check order.
 
-This extends the existing waypoint departure model. It does not model occupied footprints, moving threat centers during the same segment, or continuous Ready triggers. Explicit waypoints still matter for those movement boundaries.
+This extends the existing waypoint departure model. It does not model moving threat centers during the same segment, or continuous Ready triggers. Explicit waypoints still matter for those movement boundaries.
+
+### Passage through an occupied enemy space
+
+An actor may declare `occupied_half: [2.5, 2.5, 2.5]` in feet for a centered five-foot box. Use actual scene dimensions. Omission preserves point movement. Reach remains independent. No fixture acquires an assumed size.
+
+For a stationary declared enemy box the mover's center must pass through its interior to trigger the [occupied-space Tumble rule](https://www.d20srd.org/srd/skills/tumble.htm). A tangent does not enter. Passage replaces ordinary avoidance against that enemy and uses DC 25, plus two per earlier opponent checked and applicable surface modifiers. Failure stops at the entry boundary, spends movement and offers the blocker its ordinary opportunity if eligible. Success permits continuation. A depleted response budget does not waive the passage check.
+
+Tests cover entry at 12.5 feet, both outcomes, boundary contact, illegal endpoints and a DC 27 second opponent. This model assumes stationary boxes and a point mover. It rejects repeated entry, overlapping starts and ordinary passage without Tumble. Allied occupancy, alternate passage permissions, moving blockers and finite mover dimensions remain open.
