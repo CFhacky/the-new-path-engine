@@ -4,6 +4,10 @@ The [original milestone checklist](MILESTONE_CHECKLIST.md) records the acceptanc
 
 Follow [phase status](STATUS.md) and [original acceptance criteria](ROADMAP.md) first. Earlier next-step notes below are historical. Update phase status on every pass.
 
+## Phase 4 repertoire live coverage
+
+[RILVYR_REPERTOIRE.md](RILVYR_REPERTOIRE.md) links a legal and a rejected live case to each of Rilvyr's nine compiled repertoire entries. The new cases are in `tests/test_rilvyr_repertoire_live.py`. The existing pit-card tests cover Surge, Quicksilver and the stance swaps. A rejected `fire` no longer leaves `manual: False` in the open window. Punishing's interaction with Insightful damage is in the ruling register. Next is Arik's per-ability completeness table.
+
 ## Phase 4 repertoire compilation
 
 The archived repertoire patch was applied to main 2ebccbd and finished in PR 89. The native validator needed explicit map types to fix the E0282 failure. A ledger entry without a source record now reports `no source record for <name>` instead of a bare `KeyError`. Compile with `python scripts/characters.py compile examples/characters/rilvyr.json examples/characters/rilvyr-native.json examples/characters/rilvyr-training.json examples/characters/rilvyr-preparation.json -o rilvyr.ready.json`. The preparation audit is unchanged from main. The committed report had been stale since PRs 85–88 and has been regenerated. Next link a legal and a rejected live test to each compiled maneuver and stance, then continue the Arik grant and item audit.

@@ -1817,7 +1817,7 @@ class Turn:
 
     def fire(self, i, w, chosen=None):
         policy = self.c[i].get("policy", list(self.rules[i]))
-        previous = self.window.get("manual", False)
+        previous = self.window.get("manual", None)
         self.window["manual"] = chosen is not None
         choices = []
         rejected = {}
@@ -1844,7 +1844,10 @@ class Turn:
                     preferred=chosen if chosen is not None else next(iter(choices), None),
                 )
             )
-        self.window["manual"] = previous
+        if previous is None:
+            self.window.pop("manual", None)
+        else:
+            self.window["manual"] = previous
         if chosen is not None:
             reason = rejected.get(chosen, "unavailable")
             require(chosen in choices, f"illegal {w} action {chosen} ({reason})")
