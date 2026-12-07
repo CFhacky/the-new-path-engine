@@ -2,6 +2,10 @@
 
 Follow [phase status](STATUS.md) and [original acceptance criteria](ROADMAP.md) first. Earlier next-step notes below are historical. Update phase status on every pass.
 
+## Phase 4 movement and mixed routines
+
+PR 62 added direct exchange validation. Movement now checks each eligible opponent once at threatened departures. See ABILITY_AND_TACTICS.md for the route contract. The two character totals still need sourced bindings. Next independent work is detecting threats between supplied waypoints and handling occupied spaces. Preserve separate checks, movement costs and interruption on failure.
+
 ## Phase 4 Rilvyr racial cadence
 
 Rilvyr's three racial spell-like pools now bind to the pinned 3.5e drow rule: Dancing Lights, Darkness and Faerie Fire are each once per day. The reusable racial adapter verifies the short source record's system, URL, ability roster and exact digest before producing a daily pool receipt. Unsupported abilities fail closed. This resolves all three previously unknown Rilvyr pool cadences without changing their separately sourced activations or effects.

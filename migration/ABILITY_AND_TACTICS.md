@@ -80,3 +80,11 @@ Rilvyr can change stances as a swift action. Leaving Pearl clears its accumulate
 Arik can declare Power Attack on the classified opening kicks of Kicks and Talons and leave later swings at zero. A positive exchange on an unclassified direct profile now excludes that routine before selection. A manual request identifies the effect and swing. The preview shares iterative expansion with execution, skips ranged profiles and unavailable limbs, and counts a shared paid slot only while its pool lasts. It consumes no rolls or resources.
 
 The live regression exercises rejection and successful execution into the later profiles. A second test checks shared slots and ranged exclusion. This supplies no missing category or new character grant. The preview assumes uninterrupted direct effects and current resources. Conditional follow-ups and intervening state changes still require runtime checks. Next, inspect those paths and preserve declaration alignment when a profile ends early.
+
+## Phase 4 movement checks
+
+The [3.5 Tumble rule](https://www.d20srd.org/srd/skills/tumble.htm) and the repository PH p.85 table govern half-speed avoidance. At each supplied departure point, the roster checks each eligible opponent once per move, starting at DC 15 and adding two per subsequent opponent. A success protects against that opponent alone. A failure permits the ordinary opportunity response. An unthreatened departure consumes no check.
+
+Use `tumble_order` with actor IDs to choose between simultaneous threats. Listed IDs take priority within a tie. Remaining ties follow encounter iteration order. Each event records opponent, departure, die, total, DC and result. Earlier single-check tapes may diverge.
+
+The three-actor regression uses synthetic skill totals. Seed 8 avoids Second and gives Rilvyr the sole opportunity. Seed 54 checks repeated exposure and later entry. Neither character gains a skill total. Supply waypoints at threatened departures. Continuous segment detection, occupied-space passage and surface modifiers remain open.
