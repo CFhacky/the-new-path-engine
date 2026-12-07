@@ -28,7 +28,7 @@ Live transition events now carry the item receipt and action receipt independent
 - The pages do not establish scabbard location, hands already occupied or the path for recovering a stowed weapon. Deliberate drop is now supported only when explicitly declared; the controller never chooses it automatically.
 - Tempest's sentient objection to being sheathed is established narrative/mechanical material but is not yet an automatic ego contest in the resolver.
 - Talons and Monk forms are body states, not held-item declarations. This work does not assign them a draw, stow or ownership receipt.
-- Luck Blade and other carried equipment are not combat forms in the pit fixture. Their possession does not authorize a new transition or activation.
+- Luck Blade possession and its protected two-Wish balance now use the separate [carried-item schema](CARRIED_ITEMS.md). It is not a combat form, and possession does not authorize a transition or activation. Other carried equipment remains item-by-item work.
 - A source receipt proves provenance, not campaign expenditure, refreshed resources or an unplayed action.
 
 No campaign event, item transfer or approval is created by this audit.

@@ -133,6 +133,74 @@ class Intake(unittest.TestCase):
         self.assertIn("Afterimage", r["rules"])
         self.assertFalse(card(equipment={"one": kit, "two": kit}, loadout=["one", "two"])["ready"])
 
+    def test_carried_inventory_is_non_executable_and_fail_closed(self):
+        receipt = {
+            "name": "Pinned inventory statement",
+            "url": "https://example.invalid/source",
+            "sha256": "a" * 64,
+        }
+        inventory = {
+            "sealed blade": {
+                "state": "carried",
+                "location": "belt",
+                "sources": [receipt],
+                "counters": {
+                    "charges": {
+                        "current": 2,
+                        "max": 2,
+                        "protected": True,
+                        "source": receipt,
+                    }
+                },
+            }
+        }
+        report = card(inventory=inventory)
+        self.assertTrue(report["ready"], report["errors"])
+        self.assertEqual(report["card"]["inventory"], inventory)
+        self.assertEqual(set(report["rules"]), {"base"})
+        self.assertNotIn("charges", a.unit(report)["left"])
+        round_trip = a.validate(s.compile_sheet(json.loads(json.dumps(report["card"]))))
+        self.assertTrue(round_trip["ready"], round_trip["errors"])
+        self.assertEqual(round_trip["card"]["inventory"], inventory)
+
+        invalid = copy.deepcopy(inventory)
+        invalid["sealed blade"]["counters"]["charges"]["current"] = 3
+        self.assertFalse(card(inventory=invalid)["ready"])
+        invalid = copy.deepcopy(inventory)
+        invalid["sealed blade"]["activate"] = "main"
+        self.assertFalse(card(inventory=invalid)["ready"])
+
+    def test_arik_luck_blade_state_is_protected_but_good_fortune_is_live(self):
+        report = cli.compile_files([EX / "arik.json"])
+        blade = report["card"]["inventory"]["Luck Blade"]
+        self.assertEqual((blade["state"], blade["location"]), ("carried", "belt"))
+        self.assertEqual(
+            blade["counters"]["wishes"],
+            {
+                "current": 2,
+                "max": 2,
+                "protected": True,
+                "source": blade["counters"]["wishes"]["source"],
+            },
+        )
+        self.assertEqual(report["card"]["pools"]["luck"]["reset"], "day")
+        self.assertIn("Good Fortune", report["rules"])
+        self.assertNotIn("wishes", a.unit(report)["left"])
+        self.assertNotIn("Luck Blade", report["card"].get("forms", {}))
+        self.assertEqual(
+            report["card"]["inventory"]["Cloak of Wandering Thunder"]["state"], "worn"
+        )
+        anchors = {
+            "Crown of Living Lightning",
+            "Staff of the Unmarked Road",
+            "Obsidian Signet Ring",
+            "Compass of New Paths",
+        }
+        self.assertTrue(anchors <= set(report["card"]["inventory"]))
+        self.assertTrue(
+            all(report["card"]["inventory"][name]["location"] == "fitted case" for name in anchors)
+        )
+
 
 class Runtime(unittest.TestCase):
     def test_daily_reset_is_external_and_source_backed(self):

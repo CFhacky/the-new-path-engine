@@ -56,9 +56,116 @@
     "sovereign": {
       "max": 4,
       "reset": "round"
+    },
+    "luck": {
+      "max": 1,
+      "reset": "day",
+      "reset_source": {
+        "name": "Arik level-20 sheet: Good Fortune once a day",
+        "sha256": "953a4c616ea345b982f4d643b3bca147222067662779871e6d8a96828604552b"
+      }
+    }
+  },
+  "inventory": {
+    "Luck Blade": {
+      "state": "carried",
+      "location": "belt",
+      "sources": [
+        {
+          "name": "Arik level-20 sheet: Luck Blade at the belt",
+          "url": "https://app.notion.com/p/2fbe821484b081a79c20db298627cd04",
+          "sha256": "041e1f3e40c9bec3e946263161aa49445d167adce424f069da1d8c02d312eaea"
+        },
+        {
+          "name": "Arik level-20 sheet: Luck Blade owned and carried",
+          "url": "https://app.notion.com/p/2fbe821484b081a79c20db298627cd04",
+          "sha256": "b94686b47157d1128e3aa3d63e9388dbec41a5683cda51146cc8836a3c77f736"
+        }
+      ],
+      "counters": {
+        "wishes": {
+          "current": 2,
+          "max": 2,
+          "protected": true,
+          "source": {
+            "name": "Arik level-20 sheet: two protected Wishes at live boundary",
+            "url": "https://app.notion.com/p/2fbe821484b081a79c20db298627cd04",
+            "sha256": "a61a2a1ea352de142c0180cad3dbd3fcb3581d53d151fc87f37cf04971acae70"
+          }
+        }
+      }
+    },
+    "Cloak of Wandering Thunder": {
+      "state": "worn",
+      "location": "worn (slot unspecified)",
+      "sources": [
+        {
+          "name": "Arik level-20 sheet: Cloak of Wandering Thunder worn",
+          "url": "https://app.notion.com/p/2fbe821484b081a79c20db298627cd04",
+          "sha256": "464b514925d7eeefce46724b5ca7d1a491d147b7c2004fa77218ab0fc93770e0"
+        }
+      ]
+    },
+    "Crown of Living Lightning": {
+      "state": "carried",
+      "location": "fitted case",
+      "sources": [
+        {
+          "name": "Arik level-20 sheet: four Cloak anchors carried in fitted cases",
+          "url": "https://app.notion.com/p/2fbe821484b081a79c20db298627cd04",
+          "sha256": "f213bf0b0e3246567b5b75cdc9e12f98c94904fa6115f98de473a341aac5a654"
+        }
+      ]
+    },
+    "Staff of the Unmarked Road": {
+      "state": "carried",
+      "location": "fitted case",
+      "sources": [
+        {
+          "name": "Arik level-20 sheet: four Cloak anchors carried in fitted cases",
+          "url": "https://app.notion.com/p/2fbe821484b081a79c20db298627cd04",
+          "sha256": "f213bf0b0e3246567b5b75cdc9e12f98c94904fa6115f98de473a341aac5a654"
+        }
+      ]
+    },
+    "Obsidian Signet Ring": {
+      "state": "carried",
+      "location": "fitted case",
+      "sources": [
+        {
+          "name": "Arik level-20 sheet: four Cloak anchors carried in fitted cases",
+          "url": "https://app.notion.com/p/2fbe821484b081a79c20db298627cd04",
+          "sha256": "f213bf0b0e3246567b5b75cdc9e12f98c94904fa6115f98de473a341aac5a654"
+        }
+      ]
+    },
+    "Compass of New Paths": {
+      "state": "carried",
+      "location": "fitted case",
+      "sources": [
+        {
+          "name": "Arik level-20 sheet: four Cloak anchors carried in fitted cases",
+          "url": "https://app.notion.com/p/2fbe821484b081a79c20db298627cd04",
+          "sha256": "f213bf0b0e3246567b5b75cdc9e12f98c94904fa6115f98de473a341aac5a654"
+        }
+      ]
     }
   },
   "abilities": {
+    "Good Fortune": {
+      "time": "save",
+      "free": true,
+      "manual": true,
+      "adaptive_use": true,
+      "cost": {
+        "luck": 1
+      },
+      "effects": [
+        {
+          "op": "reroll"
+        }
+      ]
+    },
     "Patient Defense": "Patient Defense",
     "Wholeness of Body": {
       "template": "Wholeness of Body",
@@ -137,7 +244,6 @@
   "omitted": [
     "Other equipment and forms",
     "Pact and Dream options",
-    "Luck",
     "Movement and control",
     "Additional damage riders",
     "Alternative reaction windows",
@@ -156,6 +262,7 @@
     "Speed",
     "Improved Evasion",
     "Greater Flurry",
+    "Good Fortune",
     "Ordinary"
   ]
 }

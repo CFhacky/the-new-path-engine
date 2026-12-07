@@ -279,9 +279,6 @@ def prepare(mode, school, source=None, single_check=False, native_patient=False)
             ),
             manual=public,
         )
-        aa["Good Fortune"] = rule(
-            "save", dict(op="reroll"), free=True, cost={"luck": 1}, manual=True, adaptive_use=True
-        )
         # The Node pays ki. Timing still consumes the swift action.
         patient = (
             cp(a.BUILTINS["Patient Defense"])
