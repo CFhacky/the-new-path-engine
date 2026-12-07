@@ -455,3 +455,22 @@ class Integration(unittest.TestCase):
             self.assertEqual(
                 any("stun.skip" in e.get("turn_suppression", []) for e in turn["events"]), expected
             )
+
+    def test_save_reserve_obeys_availability_and_manual_choice(self):
+        t = self.turn()
+        t.s["reserve_save"] = [1]
+        t.u[1]["reactions"] = 1
+        t.window = {"would_hit": True, "ac": 30}
+
+        def choices():
+            return pit.a.tactics.select(t, 1, "before", ["Wall of Blades"])[0]
+
+        self.assertEqual(choices(), [])
+        t.u[1]["spent"].append("Iron Heart Focus")
+        self.assertEqual(choices(), ["Wall of Blades"])
+        t.u[1]["spent"].clear()
+        t.u[1]["reactions"] = 2
+        self.assertEqual(choices(), ["Wall of Blades"])
+        t.u[1]["reactions"] = 1
+        self.assertTrue(t.fire(1, "before", "Wall of Blades"))
+        self.assertEqual(t.u[1]["reactions"], 0)

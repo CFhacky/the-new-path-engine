@@ -1,5 +1,13 @@
 # New Path Engine continuing work
 
+## Rilvyr’s reaction choice
+
+In seeds 5208 and 5220 Wall of Blades spent the last reaction before a failed save. Run python migration/compare_save.py for the [independent comparison](SAVE_RESERVE.md). Set reserve_save to adaptive actor IDs in roster JSON or pass reserve_save=True to pit.fight for adaptive Rilvyr. The option defers paid before-attack reactions while a paid reroll is available and only one reaction remains. Manual choices remain legal. Default unchanged.
+
+Reserving won 25 previously lost seeds and lost 21 previously won seeds. Iron Heart Focus fired just twice. Different decisions alter subsequent dice consumption. There is insufficient evidence to recommend blanket reservation. Local tests passed 179 with one private corpus skip and 32 matching native traces.
+
+Next prioritize source conversion and outstanding sheet coverage. Check the separate Codex and dated scenario archives, implement additional sourced mechanics and verify use in live fights. The policy comparisons above are complete for these fixtures. Keep unverified grants separate.
+
 ## Turn suppression and Rilvyr’s saves
 
 The [decision audit](DECISIONS_IN_PLAY.md) now separates failed saves, unavailable Iron Heart Focus reactions, applications and subsequent suppressed turns. In this sample three failures occurred during critical suppression, two with no reaction and one during recovery. Only two subsequent turns were suppressed solely by stun under the existing duration. The [duration comparison](STUN_DURATION.md) isolates an optional scenario interpretation. Set stun_duration to next_target_end in roster JSON or pit.fight to test it. Default remains current. No campaign ruling changed.
