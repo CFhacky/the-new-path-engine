@@ -17,7 +17,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / "scripts"), str(ROOT / "tests")]
-import characters, conversion  # noqa: E402
+import characters, conversion, kernel_bridge as bridge, roster as r  # noqa: E402
+import test_native_translation as nt  # noqa: E402
+from test_native_combat import NATIVE, kernel  # noqa: E402
 
 EX = ROOT / "examples" / "characters"
 HOB = characters.compile_files([EX / "controls" / "hobgoblin-warrior.json"])
@@ -95,6 +97,20 @@ class EditionIntake(unittest.TestCase):
                 self.assertFalse(log["skipped"])
                 used = {e["ability"] for e in log["events"] if "ability" in e}
                 self.assertTrue(used & ({"Strike"} if log["actor"] == 0 else {"Longsword"}), used)
+
+    @unittest.skipUnless(NATIVE, "Rust unavailable")
+    def test_kernel_takes_the_same_first_turn(self):
+        # Foreign record-only card keys reach the kernel since #143.
+        exe = kernel()
+        for edition, rows in self.rows.items():
+            c = conversion.compile_row(edition, rows[0], copy.deepcopy(TEST_ONLY_FUSED))
+            for seed in range(4):
+                state, _, log = conversion.first_turn([c, HOB], ACTORS, seed)
+                s = nt.taped(state, log)
+                reference = r.step(copy.deepcopy(s), {})
+                with bridge.native(exe, "replay"):
+                    native = bridge.turn(copy.deepcopy(s), {})
+                self.assertEqual(nt.dumps(native), nt.dumps(reference), (edition, seed))
 
 
 if __name__ == "__main__":
