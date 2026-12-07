@@ -19,7 +19,7 @@ Choose a fresh output directory. To run only selected policies add --modes monk 
     python scripts/characters.py catalog
     python -m unittest discover -s tests
 
-Open index.json for readiness, the Markdown sheets for review and the JSON cards for execution. Retain the source revision, overlay, engine revision, seed and encounter settings. Increase count for repeated trials. For interactive play use start with the same two cards and --scoped -o state.json, then step state.json -o next.json. Use step --help for plan overrides. Keep earlier states to replay a decision.
+For a per-field conversion report of one character run python scripts/conversion.py with its sheets (and --overlay or --layout). It lists what was compiled, kept as record only, overridden, unresolved or unsupported. Open index.json for readiness, the Markdown sheets for review and the JSON cards for execution. Retain the source revision, overlay, engine revision, seed and encounter settings. Increase count for repeated trials. For interactive play use start with the same two cards and --scoped -o state.json, then step state.json -o next.json. Use step --help for plan overrides. Keep earlier states to replay a decision.
 
 ## Bring another roster
 

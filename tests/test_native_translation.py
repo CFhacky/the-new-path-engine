@@ -1,0 +1,148 @@
+"""Input sheet to first legal turn, per input kind (Milestone 5).
+
+Each case starts from the sheet files under ``examples/characters``, compiles
+them with the ordinary compiler, checks the conversion report and readiness,
+and plays the translated actor's first turn in the shared roster against the
+MM1 hobgoblin control. Where Rust is available, every turn up to and including
+that one also runs on the kernel turn with the same dice and must match the
+Python reference in events, dice, costs, next state and cursor.
+
+Sequenced as the roadmap asks: native hybrid first.
+"""
+
+import copy
+import json
+import sys
+import unittest
+from pathlib import Path
+from time import perf_counter
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path[:0] = [str(ROOT / "scripts"), str(ROOT / "tests")]
+import characters, conversion, kernel_bridge as bridge, roster as r  # noqa: E402
+from test_native_combat import NATIVE, kernel  # noqa: E402
+
+EX = ROOT / "examples" / "characters"
+HOB = characters.compile_files([EX / "controls" / "hobgoblin-warrior.json"])
+SEEDS = range(8)
+ACTORS = [
+    dict(id="X", team="a", position=[0, 0, 0]),
+    dict(id="H", team="b", position=[5, 0, 0]),
+]
+
+
+def dumps(x):
+    return json.dumps(x, sort_keys=True)
+
+
+def until_first_turn(compiled, seed):
+    """Every turn up to the translated actor's first: [(state, plan, next, log)]."""
+    state, after, log = conversion.first_turn([compiled, HOB], ACTORS, seed)
+    turns = [(state, after, log)]
+    while log["actor"] != 0 and after["winner"] is None:
+        state = after
+        after, log = r.step(copy.deepcopy(state), {})
+        turns.append((state, after, log))
+    return turns
+
+
+def taped(state, log):
+    s = copy.deepcopy(state)
+    s["tape"], s["cursor"] = [list(f) for f in log["dice"]], 0
+    return s
+
+
+class PathChecks:
+    """Shared checks; each test case names its sources and expectations."""
+
+    sources = ()
+    overlay = layout = None
+    systems = ()
+    kernel_unsupported = None
+
+    @classmethod
+    def setUpClass(cls):
+        start = perf_counter()
+        cls.compiled = characters.compile_files(
+            [EX / p for p in cls.sources],
+            EX / cls.overlay if cls.overlay else None,
+            EX / cls.layout if cls.layout else None,
+        )
+        cls.report = conversion.report(cls.compiled)
+        cls.turns = {s: until_first_turn(cls.compiled, s) for s in SEEDS}
+        cls.seconds = (perf_counter() - start) / len(SEEDS)
+
+    def test_compiles_ready_from_the_input_sheets(self):
+        self.assertTrue(self.compiled["ready"], self.compiled["errors"])
+        self.assertEqual(self.report["input_systems"], list(self.systems))
+        self.assertEqual(
+            [x["file"] for x in self.report["inputs"]], [Path(p).name for p in self.sources]
+        )
+        self.assertTrue(self.report["executable"])
+
+    def test_conversion_report_accounts_for_every_input_field(self):
+        for i, source in enumerate(self.compiled["sources"]):
+            listed = {f["field"] for f in self.report["fields"] if f["input"] == i}
+            self.assertLessEqual(set(conversion.edition_import.normalize(source)), listed)
+        dispositions = {f["disposition"] for f in self.report["fields"]}
+        self.assertLessEqual(
+            dispositions, {"compiled", "record only", "overridden", "unresolved", "unsupported"}
+        )
+        self.assertEqual(
+            self.report["unsupported"],
+            [f for f in self.report["fields"] if f["disposition"] == "unsupported"],
+        )
+        # Every scope exclusion on the sheet is listed as unresolved.
+        excluded = [u["item"] for u in self.report["unresolved"] if u["kind"] == "excluded by scope"]
+        self.assertEqual(excluded, self.compiled["card"].get("omitted", []))
+
+    def test_first_turn_is_a_legal_declared_action(self):
+        for seed, turns in self.turns.items():
+            _, after, log = turns[-1]
+            self.assertEqual(log["actor"], 0, seed)
+            self.assertFalse(log["skipped"], seed)
+            used = {e["ability"] for e in log["events"] if "ability" in e}
+            self.assertTrue(used & set(self.compiled["rules"]), (seed, used))
+        self.assertLess(self.seconds, 30)
+
+    @unittest.skipUnless(NATIVE, "Rust unavailable")
+    def test_kernel_takes_the_same_first_turn(self):
+        exe = kernel()
+        for seed, turns in self.turns.items():
+            for state, after, log in turns:
+                s = taped(state, log)
+                reference = r.step(copy.deepcopy(s), {})
+                with bridge.native(exe, "replay"):
+                    if self.kernel_unsupported and turns[-1][2] is log:
+                        with self.assertRaises(bridge.Unsupported) as ctx:
+                            bridge.turn(copy.deepcopy(s), {})
+                        self.assertIn(self.kernel_unsupported, str(ctx.exception))
+                        continue
+                    native = bridge.turn(copy.deepcopy(s), {})
+                self.assertEqual(dumps(native), dumps(reference), seed)
+                self.assertEqual(native[0]["cursor"], len(s["tape"]), seed)
+
+
+class NativeHybrid(PathChecks, unittest.TestCase):
+    """Rilvyr: the dated 3.5 sheet merged with his native GURPS supplement."""
+
+    sources = ("rilvyr.json", "rilvyr-native.json")
+    systems = ("35", "gurps4")
+
+    def test_native_values_stay_native(self):
+        card = self.compiled["card"]
+        self.assertEqual(card["system"], "hybrid")
+        self.assertEqual(card["native_hp"], 20)
+        self.assertEqual(card["native_skills"], {"Broadsword": 23})
+        native = [f for f in self.report["fields"] if f["input"] == 1]
+        self.assertEqual({f["disposition"] for f in native}, {"compiled"})
+        # The GURPS skill has only an inverse band in d20 terms; it stays a
+        # listed candidate, never a converted total.
+        self.assertIn(
+            dict(kind="inverse range", item="native_skill_totals", detail={"Broadsword": [33, None]}),
+            self.report["unresolved"],
+        )
+
+
+if __name__ == "__main__":
+    unittest.main()
