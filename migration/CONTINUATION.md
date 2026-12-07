@@ -2,6 +2,12 @@
 
 Follow [phase status](STATUS.md) and [original acceptance criteria](ROADMAP.md) first. Earlier next-step notes below are historical. Update phase status on every pass.
 
+## Phase 4 default armor and integrated systems
+
+The inventory schema now admits an explicit `integrated` state. Arik's dated sheet records the Original Pauldrons / Sabatons as his default armor pieces, Stormheart as an integrated personal system rather than a removable stone and Lambda as a second skin rather than armor. The compiled inventory preserves those distinctions and deliberately excludes the Stride articulated torso, which the same source calls an alternate frame rather than default kit.
+
+No listed resistance, movement, command, kick, Raiton, Haste, Form, Mana-Edge or concealment effect is granted by these possession records. Controlled compilation verifies the three states and the Stride exclusion; the generated inventory exposes them as non-executable. The full 235-test suite still passes with three environment skips, the 18,352-row reference audit reports zero errors and the adaptive-both regression remains 125–125 on seeds 5000–5249. Phase 4 remains active. Next continue the dated item audit with stored property, ammunition and consumables, keeping possession distinct from availability and expenditure.
+
 ## Phase 4 carried-item state and protected counters
 
 The compiler now validates a sourced `inventory` object independently from executable equipment, held-weapon forms and combat pools. Each record requires an explicit state, location and source receipt. Optional finite counters retain current, maximum and protection state but are never copied into encounter balances. Unknown activation fields, malformed receipts and out-of-range counters fail closed.
