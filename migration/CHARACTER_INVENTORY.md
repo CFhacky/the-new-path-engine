@@ -16,6 +16,9 @@ Notion 2fbe821484b081a79c20db298627cd04 and mastery ruling 42ee821484b081bab0b3d
 
 | Feat | Current prerequisites | Source SHA prefix | Execution review |
 |---|---|---|---|
+| Quick Draw | pass | a8ae51fba800 | Grant verified. Full draw and sheath timing remains open. |
+| Improved Unarmed Strike | pass | f938f8980e14 | Verify opportunity and unarmed status rules. |
+| Improved Grapple | pass | e096f17e44a1 | Included in the supplied contest total. Verify opportunity rules. |
 | Power Attack | pass | bb7eb20bc872 | Manual exchange for classified melee profiles. See declaration tests. |
 | Cleave | pass | ea848c8b3ae3 | Roster follow-up tested after a qualifying drop. Special profiles remain limited. |
 | Great Cleave | pass | be1b626373e3 | Repeated follow-ups tested in a controlled four-actor encounter. |
@@ -27,6 +30,10 @@ Notion 2fbe821484b081a79c20db298627cd04 and mastery ruling 42ee821484b081bab0b3d
 | Two-Weapon Fighting | pass | 0ca69e16987b | Fixed paired profiles. Verify derivation and alternate configurations. |
 | Improved Two-Weapon Fighting | pass | 8eee475b5732 | Verify iterative off-hand slots by profile. |
 | Greater Two-Weapon Fighting | pass | e4aae84214e2 | Verify iterative off-hand slots by profile. |
+| Exotic Weapon Proficiency (bastard sword) | pass | cbb2c52b0f7f | Grant checked against prerequisites. |
+| Weapon Focus (bastard sword) | pass | 14d965d37e5a | Included in Narrow totals. |
+| Weapon Focus (Tempest) | pass | 14d965d37e5a | Included in Tempest totals. Bond supplies proficiency. |
+| Improved Critical (Tempest) | pass | 4f4d44757a2d | Included in the threat range. |
 
 ### Resources
 
@@ -155,6 +162,7 @@ Proposed CP total 840. The compiler checks this against the individual entries.
 
 | Feat | Current prerequisites | Source SHA prefix | Execution review |
 |---|---|---|---|
+| Improved Initiative | pass | 514422dd893d | Included in supplied totals. |
 | Dodge | pass | d232cb715bdd | Opening designation and reassignment tested. Separate from native Dodge. |
 | Mobility | pass | 01b3fdea381e | Verify movement-triggered AC and exclusions. |
 | Improved Unarmed Strike | pass | f938f8980e14 | Verify opportunity and unarmed status rules. |
@@ -163,6 +171,24 @@ Proposed CP total 840. The compiler checks this against the individual entries.
 | Combat Expertise | pass | 361c98b1d795 | Manual exchange on explicitly marked attacks. Duration is provisional. |
 | Improved Disarm | pass | bc79d8c84005 | Scenario contest exists. Verify all feat modifiers and counterplay. |
 | Combat Reflexes | pass | 41e605b5a08b | Verify opportunity triggers and budget separately from native reactions. |
+| Weapon Focus (primary) | pass | 14d965d37e5a | Included in proposed primary totals. Fighter slot checked. |
+| Weapon Specialization (primary) | pass | 26530314b61c | Included in proposed primary totals. Fighter slot checked. |
+| Greater Weapon Focus (primary) | pass | 7c6028076171 | Included in proposed primary totals. Fighter slot checked. |
+| Improved Critical (primary) | pass | 4f4d44757a2d | Included in proposed primary totals. Fighter slot checked. |
+| Greater Weapon Specialization (primary) | pass | 3a75abca11e0 | Included in proposed primary totals. Fighter slot checked. |
+| Skill Focus (Concentration) | pass | 21ea8cecbab5 | Included in proposed Concentration +31. |
+
+### Proposed Fighter bonus selections
+
+| Fighter level | Selection | At that level |
+|---|---|---|
+| 1 | Weapon Focus (primary) | pass |
+| 2 | Combat Expertise | pass |
+| 4 | Weapon Specialization (primary) | pass |
+| 6 | Improved Disarm | pass |
+| 8 | Greater Weapon Focus (primary) | pass |
+| 10 | Improved Critical (primary) | pass |
+| 12 | Greater Weapon Specialization (primary) | pass |
 
 ### Resources
 

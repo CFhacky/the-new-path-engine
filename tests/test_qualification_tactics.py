@@ -881,3 +881,44 @@ class Integration(unittest.TestCase):
         self.assertEqual(flank["raw_damage_before_dr"], ordinary["raw_damage_before_dr"] + 3)
         with self.assertRaises(ValueError):
             attack(flanking="Rilvyr")
+
+    def test_selected_feat_chain(self):
+        c = copy.deepcopy(self.cards[1]["card"])
+        checks = q.selected_feats(c)
+        self.assertEqual(len(checks), 6)
+        self.assertTrue(all(x["status"] == "pass" for x in checks))
+        c["classes"]["fighter"] = 7
+        states = {r["name"]: r["status"] for r in q.selected_feats(c)}
+        self.assertEqual(states["Greater Weapon Focus (primary)"], "fail")
+        self.assertEqual(states["Greater Weapon Specialization (primary)"], "fail")
+        c["classes"]["fighter"] = 12
+        c["proficiencies"]["other"] = "fixture"
+        c["feat_selections"][0]["choice"] = "other"
+        states = {r["name"]: r["status"] for r in q.selected_feats(c)}
+        self.assertEqual(states["Weapon Focus (other)"], "pass")
+        self.assertEqual(states["Weapon Specialization (primary)"], "fail")
+        self.assertEqual(states["Greater Weapon Specialization (primary)"], "fail")
+
+    def test_qualified_grants_are_separate(self):
+        c = copy.deepcopy(self.cards[0]["card"])
+        c["attributes"]["str"] = 12
+        c["proficiencies"].clear()
+        states = {r["name"]: r["status"] for r in q.selected_feats(c)}
+        self.assertEqual(states["Weapon Focus (bastard sword)"], "fail")
+        self.assertEqual(states["Weapon Focus (Tempest)"], "review")
+        self.assertEqual(states["Improved Critical (Tempest)"], "review")
+        c["feat_selections"].append(copy.deepcopy(c["feat_selections"][0]))
+        with self.assertRaisesRegex(ValueError, "duplicate"):
+            q.selected_feats(c)
+
+    def test_fighter_history_uses_only_earlier_grants(self):
+        c = copy.deepcopy(self.cards[1]["card"])
+        self.assertEqual([x["level"] for x in q.fighter_history(c)], [1, 2, 4, 6, 8, 10, 12])
+        history = c["fighter_first_selections"]
+        history[1]["name"], history[3]["name"] = history[3]["name"], history[1]["name"]
+        with self.assertRaisesRegex(ValueError, "Fighter 2"):
+            q.fighter_history(c)
+        history[1]["name"], history[3]["name"] = history[3]["name"], history[1]["name"]
+        history[2]["level"] = 2
+        with self.assertRaisesRegex(ValueError, "slot"):
+            q.fighter_history(c)

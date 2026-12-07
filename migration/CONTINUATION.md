@@ -2,6 +2,10 @@
 
 Follow [phase status](STATUS.md) and [original acceptance criteria](ROADMAP.md) first. Earlier next-step notes below are historical. Update phase status on every pass.
 
+## Phase 4 feat acquisition
+
+The compiler checks 33 qualifications and reconstructs seven proposed Fighter bonus slots. Next reconcile remaining class grants and test Quick Draw and equipment timing in live turns. Complete character coverage remains open.
+
 ## Phase 4 conditional defenses
 
 DATED_SHEETS.md now records Rilvyr’s AC components and Warblade conditions. The regenerated decision and duration reports supersede earlier counts below. The measured winners remain 135 and 115. One subsequent turn was suppressed solely by stun under the default timing. In seed 5220 the corrected AC let the encounter end before the next turn. Local verification covered 208 passing tests, one private corpus skip, 90 matching pit pairs and the private rehearsal.

@@ -34,3 +34,7 @@ Use actor dodge_target for an opening designation or a visible enemy ID in an ow
 Tome of Battle, Warblade class features, pp. 22–24, distinguishes Battle Cunning from generic loss of Dexterity. The proposed fixture follows the published flat-footed or flanked trigger. Explicit opening flat_footed lasts until that actor’s turn. To adjudicate a flank for the acting character this turn, supply flanking with the affected enemy ID. No automatic geometry inference is made. The +3 melee damage excludes ranged and replacement-damage profiles. The generic flanking attack modifier and complete surprise rules remain outside this scoped feature. Battle Clarity is suppressed while flat-footed. Insight stacking against future overlapping sources still needs review.
 
 Alternate equipment, additional conditional grants and proposed package prices remain open. Earlier exported sheets retain their original assumptions. Recompile from the updated pit inputs to use the new treatment.
+
+## Feat acquisition
+
+Recompile older exports to include selection evidence. The pit fixture records the proficiency choices separately so a prerequisite for one choice cannot qualify another. The checks add no second bonus to existing totals. Rilvyr’s proposed Fighter-first history checks all seven slots against the assumed starting attributes and proficiencies and only previously acquired selections. This demonstrates a possible progression under those assumptions. It grants no campaign approval.

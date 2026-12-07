@@ -141,6 +141,171 @@ def feat_index():
     }
 
 
+def selected_feats(card):
+    """Check current qualification within each named selection, without adding bonuses."""
+    index = feat_index()
+    entries = card.get("feat_selections", [])
+    sources = card.get("proficiencies", {})
+    if not isinstance(entries, list) or not isinstance(sources, dict):
+        raise ValueError("invalid selected feat inputs")
+    if any(
+        not isinstance(k, str) or not k.strip() or not isinstance(v, str) or not v.strip()
+        for k, v in sources.items()
+    ):
+        raise ValueError("proficiencies require named evidence")
+    known = {k.strip().casefold(): v for k, v in sources.items()}
+    if len(known) != len(sources):
+        raise ValueError("duplicate proficiency")
+    nodes = {}
+    for entry in entries:
+        if (
+            not isinstance(entry, dict)
+            or set(entry) != {"name", "choice"}
+            or any(not isinstance(v, str) or not v.strip() for v in entry.values())
+        ):
+            raise ValueError("expected named feat and choice")
+        key = tuple(entry[k].strip().casefold() for k in ("name", "choice"))
+        if key in nodes:
+            raise ValueError("duplicate selected feat")
+        nodes[key] = entry
+    supported = {
+        "weapon focus",
+        "greater weapon focus",
+        "weapon specialization",
+        "greater weapon specialization",
+        "improved critical",
+        "skill focus",
+        "exotic weapon proficiency",
+    }
+    cache = {}
+
+    def check(key):
+        if key in cache:
+            return cache[key]
+        name, choice = key
+        row = index.get(name)
+        if name not in supported or not row:
+            raise ValueError("unsupported selected feat " + name)
+        checks = []
+
+        def minimum(label, actual, need):
+            checks.append(
+                dict(
+                    requirement=label,
+                    actual=actual,
+                    status=(
+                        "review" if type(actual) != int else "pass" if actual >= need else "fail"
+                    ),
+                )
+            )
+
+        text = row["record"].get("prerequisite") or ""
+        for clause in filter(None, re.split(r",\s*", text.rstrip("."))):
+            part = clause.casefold()
+            if part in ("proficiency with selected weapon", "proficient with weapon"):
+                grant = ("exotic weapon proficiency", choice)
+                if grant in nodes:
+                    status = check(grant)["status"]
+                    evidence = nodes[grant]["name"]
+                else:
+                    evidence = known.get(choice)
+                    status = "pass" if evidence else "review"
+                checks.append(dict(requirement=clause, evidence=evidence, status=status))
+            elif part.endswith(" with selected weapon"):
+                dep = (part.removesuffix(" with selected weapon"), choice)
+                checks.append(
+                    dict(
+                        requirement=clause, status=check(dep)["status"] if dep in nodes else "fail"
+                    )
+                )
+            elif m := re.fullmatch(r"fighter level (\d+)(?:st|nd|rd|th)", part):
+                minimum(clause, card.get("classes", {}).get("fighter", 0), int(m[1]))
+            elif m := re.fullmatch(r"base attack bonus \+(\d+)", part):
+                minimum(clause, card.get("bab"), int(m[1]))
+            elif (
+                name == "exotic weapon proficiency"
+                and part == "base attack bonus +1 (plus str 13 for bastard sword or dwarven waraxe)"
+            ):
+                minimum("BAB +1", card.get("bab"), 1)
+                if choice in ("bastard sword", "dwarven waraxe"):
+                    minimum("Str 13", card.get("attributes", {}).get("str"), 13)
+                else:
+                    checks.append(dict(requirement="verify selected category", status="review"))
+            else:
+                checks.append(dict(requirement=clause, status="review"))
+        status = next(
+            (v for v in ("fail", "review") if any(r["status"] == v for r in checks)), "pass"
+        )
+        entry = nodes[key]
+        result = dict(
+            name=entry["name"] + " (" + entry["choice"] + ")",
+            status=status,
+            checks=checks,
+            sha256=t.digest(row),
+        )
+        cache[key] = result
+        return result
+
+    return [check(key) for key in nodes]
+
+
+def fighter_history(card):
+    """Check a Fighter-first selection ledger at purchase time, not just final level."""
+    history = card.get("fighter_first_selections", [])
+    if not isinstance(history, list):
+        raise ValueError("expected Fighter selection history")
+    owned = card.get("feat_selections", [])
+    previous = 0
+    slots = set()
+    acquired = []
+    ordinary = []
+    results = []
+    for step in history:
+        if not isinstance(step, dict) or set(step) != {"level", "name", "choice"}:
+            raise ValueError("invalid Fighter selection")
+        level = t.number(step["level"])
+        if (
+            level < previous
+            or level < 1
+            or level > card.get("classes", {}).get("fighter", 0)
+            or (level != 1 and level % 2)
+            or level in slots
+        ):
+            raise ValueError("invalid Fighter bonus slot")
+        snapshot = dict(card, bab=level, classes={"fighter": level}, feat_selections=acquired)
+        if step["choice"] is None:
+            name = step["name"]
+            if (
+                name not in ("Combat Expertise", "Improved Disarm")
+                or name not in card.get("audit_feats", [])
+                or name in ordinary
+            ):
+                raise ValueError("unsupported or repeated Fighter bonus feat")
+            ordinary.append(name)
+            check = feat_audit(snapshot, ordinary)[-1]
+        else:
+            entry = dict(name=step["name"], choice=step["choice"])
+            if entry not in owned or entry in acquired:
+                raise ValueError("selection absent or repeated")
+            if entry["name"].casefold() not in (
+                "weapon focus",
+                "weapon specialization",
+                "greater weapon focus",
+                "greater weapon specialization",
+                "improved critical",
+                "exotic weapon proficiency",
+            ):
+                raise ValueError("unsupported Fighter bonus selection")
+            acquired.append(entry)
+            check = selected_feats(snapshot)[-1]
+        if check["status"] != "pass":
+            raise ValueError(f"Fighter {level} cannot certify {step['name']}")
+        results.append(dict(level=level, **check))
+        previous = level
+        slots.add(level)
+    return results
+
+
 def feat_audit(card, names):
     """Current qualification only. Unknown clauses always require review."""
     if card.get("system") not in ("35", "hybrid"):
