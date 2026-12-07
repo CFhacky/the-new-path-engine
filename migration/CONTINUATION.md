@@ -2,6 +2,12 @@
 
 Follow [phase status](STATUS.md) and [original acceptance criteria](ROADMAP.md) first. Earlier next-step notes below are historical. Update phase status on every pass.
 
+## Phase 4 Rilvyr racial cadence
+
+Rilvyr's three racial spell-like pools now bind to the pinned 3.5e drow rule: Dancing Lights, Darkness and Faerie Fire are each once per day. The reusable racial adapter verifies the short source record's system, URL, ability roster and exact digest before producing a daily pool receipt. Unsupported abilities fail closed. This resolves all three previously unknown Rilvyr pool cadences without changing their separately sourced activations or effects.
+
+Daily resources remain external and do not refill in combat. The measured adaptive-both regression remains 164–86 on seeds 5000–5249. Local verification discovers 242 tests, with 239 passing and three environment skips; the 18,352-row reference audit remains clean. Phase 4 remains active. Next continue the current Arik grant/item and quantitative-dependency audit; his three declared unreceipted cadences and twelve unresolved pools remain explicit.
+
 ## Phase 4 Death Throes
 
 Death Throes is now a sourced automatic base-card trigger backed by its own daily pool. Immortal Essence retains first priority. If Arik later reaches 0 HP with that pool spent, the spatial resolver can apply the recorded 30-foot burst as 5d6 fire plus 5d6 negative energy, then stabilize him at 1 HP. Each typed packet uses the ordinary resistance, immunity, survival and hybrid-injury paths. The trigger source remains in the event record.

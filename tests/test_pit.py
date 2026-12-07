@@ -3,9 +3,27 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "examples" / "characters"))
 import pit
+import racial_traits
 
 
 class Pit(unittest.TestCase):
+    def test_rilvyr_racial_spell_like_cadence_is_source_bound(self):
+        _, rilvyr = pit.prepare("measured", "default")
+        for label in ("Drow darkness", "Dancing Lights", "Faerie Fire"):
+            self.assertEqual(
+                rilvyr["card"]["pools"][label],
+                {
+                    "max": 1,
+                    "reset": "day",
+                    "reset_source": {
+                        "name": "Drow spell-like abilities once per day",
+                        "sha256": "3afc652ddbfc6178c213054788b22771d44e1cbc938d32e0504301898dd7cd41",
+                    },
+                },
+            )
+        with self.assertRaisesRegex(ValueError, "unsupported racial ability"):
+            racial_traits.daily_pool("drow", "Levitate")
+
     def test_preparation(self):
         from itertools import combinations
 
