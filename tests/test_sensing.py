@@ -194,6 +194,12 @@ class SpecialSenses(unittest.TestCase):
     def test_blindsight_overcomes_invisibility(self):
         state = self.duel(1, dict(blindsight=dict(range=30)))
         self.assertIn("Hob", r.awareness(state, "Evoker")["located"])
+        # As in Temple+, blindsight has no line-of-effect test.
+        walled = r.start([EVOKER, HOB], [
+            dict(id="Evoker", team="a", position=[0, 0, 0], senses=dict(blindsight=dict(range=30))),
+            dict(id="Hob", team="b", position=[20, 0, 0], invisible=True)], 1, scoped=True,
+            zones=[dict(min=[9, -5, 0], max=[10, 5, 10], tags=["barrier"])])
+        self.assertIn("Hob", r.awareness(walled, "Evoker")["located"])
         _, log = r.step(dict(state, order=[0, 1]), dict(main="Magic Missile", target="Hob"))
         self.assertTrue(any(e.get("ability") == "Magic Missile" for e in log["events"]))
 
