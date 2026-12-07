@@ -6,7 +6,9 @@ and reports, as JSON:
 - **performance:** pit fights per second with the Python scheduler and with
   the native scheduler (``kernel_bridge.native``) on the same seeds, and
   committed control traces replayed per second with ``roster.step`` and with
-  the kernel turn (``kernel_bridge.turn``);
+  the kernel turn (``kernel_bridge.turn``); the same accepted turns stepped
+  directly, in milliseconds per turn, with the kernel's own time measured
+  separately by piping the recorded requests into it;
 - **differences:** endpoint digests of both pit runs and replay divergences
   of both trace runs. Any difference fails the check;
 - **memory:** the Python heap peak (``tracemalloc``) for one pit batch, and the
@@ -173,6 +175,79 @@ def trace_performance(exe, repeats):
     return out
 
 
+def kernel_turns(exe, repeats):
+    """Whole turns on the kernel against the Python roster, and the kernel alone.
+
+    Every accepted turn of the committed control traces is stepped with its
+    retained dice. The kernel-only time pipes the same turn requests into a
+    fresh kernel process from a file, so it excludes Python's encoding,
+    decoding and key reordering.
+    """
+    import subprocess
+    import tempfile
+
+    traces = {stem: json.loads((ROOT / "migration" / "combat_log" / f"{stem}.trace.json")
+                               .read_text(encoding="utf8")) for stem in CONTROL_TRACES}
+    openings = {}
+    for stem, t in traces.items():
+        state = cl.BUILDERS[t["setup"]["fixture"]](t["setup"])
+        state["tape"], state["cursor"] = [list(f) for f in t["tape"]], 0
+        openings[stem] = state
+
+    def run(step, requests=None):
+        finals = {}
+        for stem, t in traces.items():
+            state = deepcopy(openings[stem])
+            for entry in t["attempts"]:
+                if entry["kind"] == "turn":
+                    if requests is not None:
+                        requests.append(json.dumps(dict(version=1, scope="replay",
+                                                        turn=dict(state=state, plan=entry["plan"]))))
+                    state, _ = step(state, entry["plan"])
+            finals[stem] = cl.digest(state) == t["final_sha256"]
+        return finals
+
+    requests = []
+    finals = run(cl.r.step, requests)
+    out = dict(turns=len(requests),
+               request_bytes=round(statistics.mean(len(x) for x in requests)))
+    for side in ("python", "native"):
+        step = bridge.turn if side == "native" else cl.r.step
+        times = []
+        with bridge.native(exe, "replay") if side == "native" else nullcontext():
+            for _ in range(repeats):
+                start = time.perf_counter()
+                result = run(step)
+                times.append(time.perf_counter() - start)
+                if result != finals or not all(result.values()):
+                    raise RuntimeError(f"{side} kernel turns do not reach the trace endpoints")
+        out[side] = dict(ms_per_turn=round(1000 * statistics.median(times) / len(requests), 3))
+    with tempfile.TemporaryFile("w+b") as feed:
+        feed.write(("\n".join(requests) + "\n").encode("utf8"))
+        times = []
+        for _ in range(repeats):
+            feed.seek(0)
+            start = time.perf_counter()
+            done = subprocess.run([str(exe)], stdin=feed, capture_output=True, check=True)
+            times.append(time.perf_counter() - start)
+        # Process start and exit, measured with no requests, is not turn time.
+        startup = []
+        for _ in range(repeats):
+            start = time.perf_counter()
+            subprocess.run([str(exe)], input=b"", capture_output=True, check=True)
+            startup.append(time.perf_counter() - start)
+    times = [t - statistics.median(startup) for t in times]
+    replies = [json.loads(x) for x in done.stdout.decode("utf8").splitlines()]
+    if len(replies) != len(requests) or any("state" not in x for x in replies):
+        raise RuntimeError("the kernel refused a recorded turn")
+    out["kernel_only"] = dict(ms_per_turn=round(1000 * statistics.median(times) / len(requests), 3),
+                              reply_bytes=round(statistics.mean(len(json.dumps(x)) for x in replies)))
+    out["endpoints_match"] = all(finals.values())
+    out["ratio_native_to_python"] = round(out["python"]["ms_per_turn"]
+                                          / out["native"]["ms_per_turn"], 3)
+    return out
+
+
 def rollback(exe):
     """A kernel-recorded duel replays on Python; a missing kernel fails closed."""
     python_trace, _, initial = cl.duel_sample()
@@ -208,6 +283,7 @@ def main(argv):
         p.error(f"no kernel at {exe}")
     pits = pit_performance(exe, args.count, args.repeats)
     traces = trace_performance(exe, args.repeats)
+    turns = kernel_turns(exe, args.repeats)
     back = rollback(exe)
     report = dict(
         platform=dict(python=platform.python_version(), system=platform.system(),
@@ -217,10 +293,12 @@ def main(argv):
         repeats=args.repeats,
         pit=pits,
         traces=traces,
+        kernel_turns=turns,
         python_heap=python_heap(args.count),
         rollback=back,
     )
     report["passed"] = (all(row["endpoints_match"] for row in pits.values())
+                        and turns["endpoints_match"]
                         and not traces["python"]["divergent"] and not traces["native"]["divergent"]
                         and all(back.values()))
     print(json.dumps(report, indent=1))

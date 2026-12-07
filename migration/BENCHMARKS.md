@@ -35,9 +35,37 @@ Windows 10 AMD64, Python 3.13.4, release kernel (1.88 MB), `--count 100 --repeat
 
 The native paths are slower than Python on every workload. Every combat decision crosses a JSON pipe to the kernel process, while Python still owns most of the turn. This machine's Python numbers are not comparable with the Linux baseline above (a different Python, operating system and machine).
 
+### Where the kernel turn spends its time
+
+`release_check.py` also steps every accepted turn of the six control traces directly, with retained dice. That is 64 turns, averaging 9.1 kB per request and 27.3 kB per reply. It times them three ways:
+
+- with `roster.step`;
+- with `kernel_bridge.turn`;
+- by piping the same recorded requests into a fresh kernel process. This last run minus the process start, measured with no requests, is the kernel's own time.
+
+On Windows (`--repeats 5`) the results were:
+
+| Path | ms per turn |
+|---|---:|
+| Python `roster.step` | 1.30 |
+| Kernel turn through `kernel_bridge` | 3.56 |
+| Kernel alone | 2.37 |
+
+So about two thirds of the native cost is inside the kernel process, and the rest is Python's encoding, decoding and key reordering. Timers were added to a scratch build that was not committed. They split one kernel turn as follows (medians, µs):
+
+| Step | µs |
+|---|---:|
+| Parse and route the request (`dispatch`, then `turn::resolve` parses again and clones the state) | about 500 |
+| `Turn::new` | 43 |
+| The turn itself | 618 |
+| Building the reply in `turn::run` | about 860 |
+| Writing the reply | 125 |
+
+The reply building costs more than the turn. `json!({"state": t.s, "log": log, "checkpoints": t.checkpoints, ...})` re-serializes every owned value, and each checkpoint copies the whole state, including the sheets it then removes. Moving the values into the reply map instead cut the kernel's run from 1.52 to 0.78 ms per turn in the scratch build. All 64 replies stayed identical. Those changes are in `native/src/turn.rs`, which is owned by the Milestone 2 kernel work, so this PR records them and does not make them.
+
 ### Open before promotion
 
-- Throughput is not comparable yet: native runs at 0.40–0.78 of Python. The owner has not set a promotion threshold.
+- Throughput is not comparable yet: native runs at 0.40–0.78 of Python. The owner has not set a promotion threshold. The kernel turn's reply building and double parse (see above) are the measured, fixable part.
 - Memory is measured but has no recorded limit.
 - Linux and Windows both run the check in CI. No other platform is listed as supported.
 - Rollback and zero differences pass on these workloads only. The pit fight on the kernel turn is still a ratchet (`tests/test_native_pit.py`), so that path cannot be measured yet.
