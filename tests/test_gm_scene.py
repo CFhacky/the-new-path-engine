@@ -1,0 +1,108 @@
+"""Live Rust process + SQLite integration. All data is synthetic and scoped to a temp dir."""
+import json
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import tempfile
+import unittest
+from unittest.mock import patch
+from scripts import gm_scene as g
+
+@unittest.skipUnless(shutil.which("cargo") or os.environ.get("GM_SCENE_BIN"),"Rust toolchain required")
+class SceneTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        if not os.environ.get("GM_SCENE_BIN"):
+            subprocess.run(["cargo","build","--locked","--release","--manifest-path",str(g.ROOT/"native/Cargo.toml"),"--bin","gm-scene"],check=True)
+        cls.area=json.loads((g.ROOT/"examples/gm_tools/wharf_area.json").read_text())
+    def setUp(self):
+        self.tmp=tempfile.TemporaryDirectory();self.addCleanup(self.tmp.cleanup)
+        self.path=Path(self.tmp.name)/"scene.sqlite3";p=patch.dict(os.environ,{"GM_SCENE_JOURNAL":str(self.path)})
+        p.start();self.addCleanup(p.stop);self.l="U2/harbor/days";self.sub="dock chandler"
+    def event(self,i,kind,at=1,**data):
+        e=dict(kind=kind,source="fixture:played",**data)
+        args=(self.l,self.sub,at,i,e);pre=g.remember_scene(*args)
+        if pre["status"]=="recorded" or pre["status"]=="already_recorded":return pre
+        return g.remember_scene(*args,confirm=pre["confirmation"])
+    def profile(self,role="chandler"):
+        p=g.engage_npc(self.l,self.sub,0,role,self.area)["proposed_event"]["profile"]
+        self.event("id","profile",0,profile=p);return p
+    def decide(self,q,at=91):
+        return g.decide_npc(self.l,self.sub,at,q)
+    def proc(self,op,at=10,**facts):
+        r=g.run_gm_procedure(op,self.l,self.sub,at,dict(source="fixture:rule",**facts));self.assertNotIn("error",r);return r
+    def test_area_and_persistence(self):
+        a=g.engage_npc(self.l,self.sub,0,"chandler",self.area);self.assertEqual(a,g.engage_npc(self.l,self.sub,0,"chandler",self.area));self.assertFalse(self.path.exists())
+        self.assertEqual(self.profile(),a["profile"]);self.assertEqual(g.engage_npc(self.l,self.sub,12)["origin"],"remembered")
+        self.assertEqual(g.rows("U1/same",self.sub,10),[])
+    def test_trade(self):
+        self.profile();q={"kind":"trade","buyer":"Arik","good":"rope","quantity":6,"payment":"credit","inventory":{"stock":8,"reserved":4,"source":"fixture:stock"}}
+        a=self.decide(q);self.assertEqual((a["available"],a["on_credit"],a["ask_supplier_for"]),(4,4,2))
+        q["guarantee"]={"by":"purser","signed":False,"witnessed":True};self.assertEqual(a,self.decide(q))
+        q["guarantee"]["signed"]=True;self.assertEqual(self.decide(q)["extra_terms"],"accepted guarantee if found")
+        self.event("bill","invoice",actor="Arik",amount=4,good="rope",due=2);self.assertEqual(self.decide(q,2)["arrears"],0);self.assertEqual(self.decide(q)["on_credit"],0)
+        self.event("paid","payment",92,actor="Arik",good="rope",invoice="bill");self.assertEqual(self.decide(q,93)["arrears"],0);self.assertEqual(self.decide(q,91)["arrears"],4)
+    def test_civilian_uses_own_beliefs(self):
+        self.profile("porter");q={"kind":"request","topic":"look for a lost parcel"}
+        a=self.decide(q);self.assertEqual(a["action"],"offer to check personally");self.assertIn("apprentice safe",a["waiting"][0]["missing"])
+        self.event("safe","belief",observer=self.sub,fact="apprentice safe",value=True,basis="firsthand");self.assertIn("apprentice to check",self.decide(q)["action"])
+    def test_favor(self):
+        self.profile();route=lambda n:dict(via="known office",reachable=True,minutes=n)
+        q=dict(kind="favor",need_open=True,own_resources_suffice=False,job="cart",within=60,routes={"Arik":route(25),"Nella":route(25),"carter":route(15)})
+        obs=dict(observer=self.sub,domain="cart",voluntary=True,costly=True,helped=True)
+        self.assertEqual(self.decide(q)["who"],"carter")
+        self.event("rumor","observation",actor="Arik",basis="hearsay",**obs);self.assertEqual(self.decide(q)["who"],"carter")
+        self.event("witness","observation",actor="Nella",basis="firsthand",**obs);self.assertEqual(self.decide(q)["who"],"Nella")
+        q["within"]=20;self.assertEqual(self.decide(q)["who"],"carter");q["own_resources_suffice"]=True;self.assertEqual(self.decide(q)["action"],"use own resources")
+        q["need_open"]=False;self.assertEqual(self.decide(q)["action"],"none")
+    def test_retries_and_receipts(self):
+        self.event("X","effect",key="hazard");self.assertEqual(self.event("X","effect",key="hazard")["status"],"already_recorded")
+        with self.assertRaises(ValueError):self.event("X","effect",key="other")
+        with self.assertRaises(ValueError):self.event("Y","effect",key="hazard")
+        with self.assertRaises(ValueError):self.event("Z","observation",actor="A",observer="another",basis="firsthand",domain="cart",voluntary=True,costly=True,helped=True)
+        ev=dict(source="fixture",kind="effect",key="unique");args=self.l,self.sub,2,"z",ev
+        p=g.remember_scene(*args);self.event("W","effect",key="third")
+        with self.assertRaises(ValueError):g.remember_scene(*args,confirm=p["confirmation"])
+    def test_contact(self):
+        a=dict(observer="Arik",target="hidden watcher",cues=[dict(resolution="perceived",percept="boot scrape",identifies=False,pinpoints=False)])
+        b=dict(observer="watcher",target="Arik",perceived_identity="lantern bearer",location="doorway",cues=[dict(resolution="perceived",percept="lantern",identifies=True,pinpoints=True)])
+        c=dict(observer="rear guard",target="watcher",cues=[dict(resolution="pending",check="Listen")])
+        r=self.proc("first_contact",observations=[a,b,c]);self.assertNotIn("watcher",json.dumps(r["views"]["Arik"]));self.assertIsNone(r["views"]["Arik"][0]["location"]);self.assertEqual(r["opening_awareness"]["rear guard"],"pending check")
+        a["location"]="alcove";a["cues"][0]["pinpoints"]=True;self.assertEqual(self.proc("first_contact",observations=[a])["views"]["Arik"][0]["location"],"alcove")
+    def test_divination(self):
+        q=dict(ability="consult",question="Who has the key?",answer_source="witness",reach="yes",ward="clear",knowledge="knows",permitted_answer="The keeper")
+        self.assertEqual(self.proc("divination",**q)["player"]["answer"],"The keeper")
+        q["knowledge"]="does_not_know";self.assertIsNone(self.proc("divination",**q)["player"]["answer"])
+        q.update(knowledge="knows",ward="blocks",ward_source="fixture:ward");self.assertNotIn("keeper",json.dumps(self.proc("divination",**q)["player"]))
+    def test_exposure(self):
+        q=dict(actor="A",hazard="cold",clock="minutes",start=0,interval=5,protected=[{"from":0,"until":7}],check="cold check")
+        a=self.proc("exposure",15,**q);self.assertEqual([v["at"] for v in a["due"]],[10,15])
+        self.event("receipt","effect",10,key=a["due"][0]["key"]);self.assertEqual([v["at"] for v in self.proc("exposure",15,**q)["due"]],[15])
+        q["actor"]="B";q["protected"]=[];self.assertEqual(len(self.proc("exposure",15,**q)["due"]),3);q["end"]=12;self.assertIsNone(self.proc("exposure",25,**q)["next_boundary"])
+    def test_pursuit_and_planes(self):
+        self.assertEqual(self.proc("pursuit",fleeing=True,pursuer_follows=False)["status"],"inactive")
+        q=dict(fleeing=True,pursuer_follows=True,lead=4,elapsed=2,continuous_contact=False,last_known="fork",routes=["east","west"])
+        self.assertIsNone(self.proc("pursuit",**q)["fixed_location"]);q.update(continuous_contact=True,fugitive_speed=2,pursuer_speed=4,unit="squares");self.assertEqual(self.proc("pursuit",**q)["gap"],0)
+        p=dict(destination="test plane",crossing="forced",entry="allowed",displacement_result="blocked",requested_traits=["time","gravity"],destination_traits={"gravity":"light"})
+        self.assertFalse(self.proc("planar_arrival",**p)["apply_traits"]);p["displacement_result"]="passed";r=self.proc("planar_arrival",**p);self.assertTrue(r["apply_traits"]);self.assertIsNone(r["traits"]["time"]);self.assertIsNone(r["return_route"])
+    def test_trap_and_awards(self):
+        q=dict(feature="bell",observer="scout",action="bypass",initial="armed",bypass_valid=True)
+        self.assertEqual(self.proc("site_feature",**q)["now"],"armed");q.update(action="discover",successful=True)
+        d=self.proc("site_feature",**q)["proposed_events"][0];self.event("saw",**d)
+        q.update(observer="stranger",action="trigger",trigger_met=True,auto_reset=False,responders=[dict(name="distant",received=True,travel=4,elapsed=1)])
+        r=self.proc("site_feature",**q);self.assertFalse(r["known_to_observer"]);self.assertEqual(r["responders_in_reach"],[]);self.event("spent",**r["proposed_events"][0]);self.assertEqual(self.proc("site_feature",**q)["was"],"spent")
+        q=dict(stage="played",participants=["scout"],opposition=["trap"],objective="cross",overcome=True,encounter="E",per_participant={"scout":20})
+        a=self.proc("encounter_review",**q)["recommended"][0];self.event("award-receipt","award",key=a["key"]);self.assertFalse(self.proc("encounter_review",**q)["recommended"])
+    def test_tempest(self):
+        q=dict(item="Tempest",wielder="Arik",action="draw",perceived=True,triggers=["spare foe"],wielder_test="Charisma",item_test="Ego",duration_rule="item sheet")
+        self.assertEqual(self.proc("item_conflict",**q)["status"],"inactive");q["action"]="spare foe";self.assertEqual(self.proc("item_conflict",**q)["wielder_test"],"Charisma")
+        self.event("prior","item_outcome",item="Tempest",wielder="Arik",until=15,outcome="Arik holds");self.assertEqual(self.proc("item_conflict",**q)["outcome"],"Arik holds");self.assertEqual(self.proc("item_conflict",15,**q)["status"],"contest due")
+    def test_other_procedures(self):
+        self.assertIsNone(self.proc("unusual_action",intent="open door",feasibility="certain")["check"])
+        q=dict(quantity=5,stock=8,committed=4,unit_price=10,buyer_funds=20,deadline=2,suppliers=[dict(arrival=3,who="yard",quantity=3,source="fixture")])
+        r=self.proc("local_market",**q);self.assertFalse(r["buyer_can_pay"]);self.assertEqual((r["available_now"],r["leads_by_deadline"]),(4,[]))
+        self.event("learn","identification",item="ring",holder="A",property="glow")
+        q=dict(action="examine",item="ring",holder="B",observed_clues=["warm"],properties=["glow"]);self.assertEqual(self.proc("item_work",**q)["player"]["identified"],[])
+        q=dict(action="commission",item="ring",maker="smith",prerequisites={"lore":True},funded=True,worked=2,required=2,completion_verified=False,cost=30);self.assertEqual(self.proc("item_work",**q)["stage"],"funded order")
+        self.assertFalse(self.proc("social_advancement",action="training",training_adopted=False)["grant"])

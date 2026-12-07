@@ -1,0 +1,1489 @@
+{
+ "format": "new-path-combat-trace/2",
+ "setup": {
+  "fixture": "controls-duel",
+  "seed": 2,
+  "trace_choices": true,
+  "speed": 30,
+  "opportunity": "auto"
+ },
+ "initial_sha256": "130aae8bb8383faa502e41bdc47cf146743412d29484a9a8ec441d6d74892e85",
+ "provenance": [
+  {
+   "inputs": [
+    {
+     "file": "hobgoblin-warrior.json",
+     "sha256": "12484bd27082d5d3fee901870f8138b793f1890a45d5be6d875646474bcee694"
+    }
+   ],
+   "catalog_inputs": [],
+   "overlay_input": null
+  },
+  {
+   "inputs": [
+    {
+     "file": "hobgoblin-warrior.json",
+     "sha256": "12484bd27082d5d3fee901870f8138b793f1890a45d5be6d875646474bcee694"
+    }
+   ],
+   "catalog_inputs": [],
+   "overlay_input": null
+  }
+ ],
+ "ids": [
+  "H1",
+  "H2"
+ ],
+ "tape": [
+  [
+   20,
+   17
+  ],
+  [
+   6,
+   4
+  ],
+  [
+   6,
+   6
+  ],
+  [
+   6,
+   4
+  ],
+  [
+   8,
+   1
+  ],
+  [
+   20,
+   18
+  ],
+  [
+   6,
+   4
+  ],
+  [
+   6,
+   1
+  ],
+  [
+   6,
+   5
+  ],
+  [
+   20,
+   5
+  ],
+  [
+   20,
+   9
+  ],
+  [
+   20,
+   9
+  ],
+  [
+   20,
+   7
+  ],
+  [
+   20,
+   13
+  ],
+  [
+   6,
+   6
+  ],
+  [
+   6,
+   2
+  ],
+  [
+   6,
+   4
+  ],
+  [
+   8,
+   6
+  ],
+  [
+   10,
+   9
+  ],
+  [
+   6,
+   2
+  ]
+ ],
+ "attempts": [
+  {
+   "kind": "rejected",
+   "actor": "H2",
+   "plan": {
+    "move": [
+     5,
+     0,
+     5
+    ]
+   },
+   "reason": "unavailable movement",
+   "cursor": 0,
+   "dice_drawn_in_discarded_copy": [],
+   "discarded_changes": {},
+   "dice_consumed": 0,
+   "committed_state_unchanged": true,
+   "discarded_events": []
+  },
+  {
+   "kind": "rejected",
+   "actor": "H2",
+   "plan": {
+    "move": [
+     25,
+     0,
+     0
+    ],
+    "main": "Longsword"
+   },
+   "reason": "action requires stationary turn",
+   "cursor": 0,
+   "dice_drawn_in_discarded_copy": [
+    [
+     20,
+     17
+    ],
+    [
+     6,
+     4
+    ],
+    [
+     6,
+     6
+    ],
+    [
+     6,
+     4
+    ],
+    [
+     8,
+     1
+    ]
+   ],
+   "discarded_changes": {
+    "H2.hp": [
+     6,
+     4
+    ]
+   },
+   "dice_consumed": 0,
+   "committed_state_unchanged": true,
+   "discarded_events": [
+    {
+     "cursor": 0,
+     "dice": [],
+     "changes": {
+      "H1.opportunity_left": [
+       1,
+       0
+      ],
+      "H2.own_turn_active": [
+       false,
+       true
+      ],
+      "H2.turns": [
+       0,
+       1
+      ]
+     },
+     "event": {
+      "actor": 0,
+      "opportunity_attack": "Longsword",
+      "provoked_by": "H2",
+      "provoked_by_action": "move more than 5 feet",
+      "origin": [
+       5,
+       0,
+       0
+      ],
+      "action_source": "PH p.133-160",
+      "remaining": 0,
+      "source": null
+     }
+    },
+    {
+     "cursor": 0,
+     "dice": [
+      [
+       20,
+       17
+      ],
+      [
+       6,
+       4
+      ],
+      [
+       6,
+       6
+      ],
+      [
+       6,
+       4
+      ],
+      [
+       8,
+       1
+      ]
+     ],
+     "changes": {
+      "H2.hp": [
+       6,
+       4
+      ],
+      "H2.parries": [
+       0,
+       1
+      ]
+     },
+     "event": {
+      "attacker": "Hobgoblin Warrior",
+      "target": "Hobgoblin Warrior",
+      "label": "",
+      "initial_d20": 17,
+      "to_hit_mod": 2,
+      "d20_raw": 17,
+      "d20_total": 19,
+      "target_ac": 15,
+      "hit_chassis": true,
+      "deceptive_spend": 0,
+      "deceptive_bonus_vs_defense": 0,
+      "targeted": null,
+      "threatened": false,
+      "confirm_modifier": 2,
+      "confirm_raw": null,
+      "confirm_total": null,
+      "confirmed_crit": false,
+      "defense_note": "Parry 14 (4+6+4) vs target 10 -> FAILED",
+      "defense_rolled": true,
+      "defense_total": 14,
+      "defense_rolls": [
+       4,
+       6,
+       4
+      ],
+      "defense_target": 10,
+      "defended": false,
+      "dmg_rolls": [
+       1
+      ],
+      "dmg_mod": 0,
+      "mighty_blow_applied": false,
+      "raw_damage_before_dr": 2,
+      "dr_applied": 0,
+      "damage_after_dr": 2,
+      "multiplier": 1,
+      "multiplier_source": null,
+      "damage_dealt": 2,
+      "target_hp_after": 4,
+      "result": "HIT — damage dealt",
+      "defense_options": {
+       "dodge": "unresolved",
+       "parry": 10,
+       "prior_parries": 0
+      },
+      "active_defense": "Parry"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "turn",
+   "actor": "H2",
+   "round": 1,
+   "plan": {
+    "move": [
+     25,
+     0,
+     0
+    ]
+   },
+   "skipped": false,
+   "cursor": 0,
+   "dice": [
+    [
+     20,
+     17
+    ],
+    [
+     6,
+     4
+    ],
+    [
+     6,
+     6
+    ],
+    [
+     6,
+     4
+    ],
+    [
+     8,
+     1
+    ]
+   ],
+   "events": [
+    {
+     "cursor": 0,
+     "dice": [],
+     "changes": {
+      "H1.opportunity_left": [
+       1,
+       0
+      ],
+      "H2.own_turn_active": [
+       false,
+       true
+      ],
+      "H2.turns": [
+       0,
+       1
+      ]
+     },
+     "event": {
+      "actor": 0,
+      "opportunity_attack": "Longsword",
+      "provoked_by": "H2",
+      "provoked_by_action": "move more than 5 feet",
+      "origin": [
+       5,
+       0,
+       0
+      ],
+      "action_source": "PH p.133-160",
+      "remaining": 0,
+      "source": null
+     }
+    },
+    {
+     "cursor": 0,
+     "dice": [
+      [
+       20,
+       17
+      ],
+      [
+       6,
+       4
+      ],
+      [
+       6,
+       6
+      ],
+      [
+       6,
+       4
+      ],
+      [
+       8,
+       1
+      ]
+     ],
+     "changes": {
+      "H2.hp": [
+       6,
+       4
+      ],
+      "H2.parries": [
+       0,
+       1
+      ]
+     },
+     "event": {
+      "attacker": "Hobgoblin Warrior",
+      "target": "Hobgoblin Warrior",
+      "label": "",
+      "initial_d20": 17,
+      "to_hit_mod": 2,
+      "d20_raw": 17,
+      "d20_total": 19,
+      "target_ac": 15,
+      "hit_chassis": true,
+      "deceptive_spend": 0,
+      "deceptive_bonus_vs_defense": 0,
+      "targeted": null,
+      "threatened": false,
+      "confirm_modifier": 2,
+      "confirm_raw": null,
+      "confirm_total": null,
+      "confirmed_crit": false,
+      "defense_note": "Parry 14 (4+6+4) vs target 10 -> FAILED",
+      "defense_rolled": true,
+      "defense_total": 14,
+      "defense_rolls": [
+       4,
+       6,
+       4
+      ],
+      "defense_target": 10,
+      "defended": false,
+      "dmg_rolls": [
+       1
+      ],
+      "dmg_mod": 0,
+      "mighty_blow_applied": false,
+      "raw_damage_before_dr": 2,
+      "dr_applied": 0,
+      "damage_after_dr": 2,
+      "multiplier": 1,
+      "multiplier_source": null,
+      "damage_dealt": 2,
+      "target_hp_after": 4,
+      "result": "HIT — damage dealt",
+      "defense_options": {
+       "dodge": "unresolved",
+       "parry": 10,
+       "prior_parries": 0
+      },
+      "active_defense": "Parry"
+     }
+    },
+    {
+     "cursor": 5,
+     "dice": [],
+     "changes": {
+      "H2.position": [
+       [
+        5,
+        0,
+        0
+       ],
+       [
+        25,
+        0,
+        0
+       ]
+      ],
+      "score": [
+       [
+        0,
+        0
+       ],
+       [
+        1,
+        0
+       ]
+      ]
+     },
+     "event": {
+      "actor": 1,
+      "origin": [
+       5,
+       0,
+       0
+      ],
+      "move": [
+       25,
+       0,
+       0
+      ],
+      "feet": 20.0,
+      "spent_main": true,
+      "withdrawal": false,
+      "tumbled": false
+     }
+    },
+    {
+     "cursor": 5,
+     "dice": [],
+     "changes": {},
+     "event": {
+      "actor": 1,
+      "target_id": "H1",
+      "distance": 25.0
+     }
+    },
+    {
+     "cursor": 5,
+     "dice": [],
+     "changes": {
+      "H2.own_turns_completed": [
+       0,
+       1
+      ],
+      "H2.own_turn_active": [
+       true,
+       false
+      ]
+     },
+     "end": true
+    }
+   ]
+  },
+  {
+   "kind": "turn",
+   "actor": "H1",
+   "round": 1,
+   "plan": {
+    "move": [
+     20,
+     0,
+     0
+    ]
+   },
+   "skipped": false,
+   "cursor": 5,
+   "dice": [],
+   "events": [
+    {
+     "cursor": 5,
+     "dice": [],
+     "changes": {
+      "H1.position": [
+       [
+        0,
+        0,
+        0
+       ],
+       [
+        20,
+        0,
+        0
+       ]
+      ],
+      "H1.own_turn_active": [
+       false,
+       true
+      ],
+      "H1.turns": [
+       0,
+       1
+      ]
+     },
+     "event": {
+      "actor": 0,
+      "origin": [
+       0,
+       0,
+       0
+      ],
+      "move": [
+       20,
+       0,
+       0
+      ],
+      "feet": 20.0,
+      "spent_main": true,
+      "withdrawal": false,
+      "tumbled": false
+     }
+    },
+    {
+     "cursor": 5,
+     "dice": [],
+     "changes": {},
+     "event": {
+      "actor": 0,
+      "target_id": "H2",
+      "distance": 5.0
+     }
+    },
+    {
+     "cursor": 5,
+     "dice": [],
+     "changes": {
+      "H1.own_turns_completed": [
+       0,
+       1
+      ],
+      "H1.own_turn_active": [
+       true,
+       false
+      ]
+     },
+     "end": true
+    }
+   ]
+  },
+  {
+   "kind": "turn",
+   "actor": "H2",
+   "round": 2,
+   "plan": {},
+   "skipped": false,
+   "cursor": 5,
+   "dice": [
+    [
+     20,
+     18
+    ],
+    [
+     6,
+     4
+    ],
+    [
+     6,
+     1
+    ],
+    [
+     6,
+     5
+    ]
+   ],
+   "events": [
+    {
+     "cursor": 5,
+     "dice": [],
+     "changes": {
+      "H1.opportunity_left": [
+       0,
+       1
+      ],
+      "H2.own_turn_active": [
+       false,
+       true
+      ],
+      "H2.parries": [
+       1,
+       0
+      ],
+      "H2.turns": [
+       1,
+       2
+      ]
+     },
+     "event": {
+      "actor": 1,
+      "target_id": "H1",
+      "distance": 5.0
+     }
+    },
+    {
+     "cursor": 5,
+     "dice": [],
+     "changes": {},
+     "event": {
+      "decision": "main",
+      "actor": 1,
+      "legal": [
+       "Longsword"
+      ],
+      "rejected": {},
+      "reasons": {},
+      "preferred": "Longsword"
+     }
+    },
+    {
+     "cursor": 5,
+     "dice": [],
+     "changes": {},
+     "event": {
+      "actor": 1,
+      "ability": "Longsword",
+      "time": "main",
+      "cost": {}
+     }
+    },
+    {
+     "cursor": 5,
+     "dice": [
+      [
+       20,
+       18
+      ],
+      [
+       6,
+       4
+      ],
+      [
+       6,
+       1
+      ],
+      [
+       6,
+       5
+      ]
+     ],
+     "changes": {
+      "H1.parries": [
+       0,
+       1
+      ]
+     },
+     "event": {
+      "attacker": "Hobgoblin Warrior",
+      "target": "Hobgoblin Warrior",
+      "label": "",
+      "initial_d20": 18,
+      "to_hit_mod": 2,
+      "d20_raw": 18,
+      "d20_total": 20,
+      "target_ac": 15,
+      "hit_chassis": true,
+      "deceptive_spend": 0,
+      "deceptive_bonus_vs_defense": 0,
+      "targeted": null,
+      "threatened": false,
+      "confirm_modifier": 2,
+      "confirm_raw": null,
+      "confirm_total": null,
+      "confirmed_crit": false,
+      "defense_note": "Parry 10 (4+1+5) vs target 10 -> DEFENDED",
+      "defense_rolled": true,
+      "defense_total": 10,
+      "defense_rolls": [
+       4,
+       1,
+       5
+      ],
+      "defense_target": 10,
+      "defended": true,
+      "result": "DEFENDED (GURPS contest)",
+      "damage_dealt": 0,
+      "defense_options": {
+       "dodge": "unresolved",
+       "parry": 10,
+       "prior_parries": 0
+      },
+      "active_defense": "Parry"
+     }
+    },
+    {
+     "cursor": 9,
+     "dice": [],
+     "changes": {},
+     "event": {
+      "actor": 1,
+      "target": 1,
+      "effect": "profile",
+      "value": 0
+     }
+    },
+    {
+     "cursor": 9,
+     "dice": [],
+     "changes": {
+      "H2.own_turns_completed": [
+       1,
+       2
+      ],
+      "H2.own_turn_active": [
+       true,
+       false
+      ]
+     },
+     "end": true
+    }
+   ]
+  },
+  {
+   "kind": "turn",
+   "actor": "H1",
+   "round": 2,
+   "plan": {},
+   "skipped": false,
+   "cursor": 9,
+   "dice": [
+    [
+     20,
+     5
+    ]
+   ],
+   "events": [
+    {
+     "cursor": 9,
+     "dice": [],
+     "changes": {
+      "H1.own_turn_active": [
+       false,
+       true
+      ],
+      "H1.parries": [
+       1,
+       0
+      ],
+      "H1.turns": [
+       1,
+       2
+      ]
+     },
+     "event": {
+      "actor": 0,
+      "target_id": "H2",
+      "distance": 5.0
+     }
+    },
+    {
+     "cursor": 9,
+     "dice": [],
+     "changes": {},
+     "event": {
+      "decision": "main",
+      "actor": 0,
+      "legal": [
+       "Longsword"
+      ],
+      "rejected": {},
+      "reasons": {},
+      "preferred": "Longsword"
+     }
+    },
+    {
+     "cursor": 9,
+     "dice": [],
+     "changes": {},
+     "event": {
+      "actor": 0,
+      "ability": "Longsword",
+      "time": "main",
+      "cost": {}
+     }
+    },
+    {
+     "cursor": 9,
+     "dice": [
+      [
+       20,
+       5
+      ]
+     ],
+     "changes": {},
+     "event": {
+      "attacker": "Hobgoblin Warrior",
+      "target": "Hobgoblin Warrior",
+      "label": "",
+      "initial_d20": 5,
+      "to_hit_mod": 2,
+      "d20_raw": 5,
+      "d20_total": 7,
+      "target_ac": 15,
+      "hit_chassis": false,
+      "deceptive_spend": 0,
+      "deceptive_bonus_vs_defense": 0,
+      "targeted": null,
+      "threatened": false,
+      "confirm_modifier": 2,
+      "confirm_raw": null,
+      "confirm_total": null,
+      "confirmed_crit": false,
+      "result": "MISS (chassis)",
+      "damage_dealt": 0
+     }
+    },
+    {
+     "cursor": 10,
+     "dice": [],
+     "changes": {},
+     "event": {
+      "actor": 0,
+      "target": 0,
+      "effect": "profile",
+      "value": 0
+     }
+    },
+    {
+     "cursor": 10,
+     "dice": [],
+     "changes": {
+      "H1.own_turns_completed": [
+       1,
+       2
+      ],
+      "H1.own_turn_active": [
+       true,
+       false
+      ]
+     },
+     "end": true
+    }
+   ]
+  },
+  {
+   "kind": "turn",
+   "actor": "H2",
+   "round": 3,
+   "plan": {},
+   "skipped": false,
+   "cursor": 10,
+   "dice": [
+    [
+     20,
+     9
+    ]
+   ],
+   "events": [
+    {
+     "cursor": 10,
+     "dice": [],
+     "changes": {
+      "H2.own_turn_active": [
+       false,
+       true
+      ],
+      "H2.turns": [
+       2,
+       3
+      ]
+     },
+     "event": {
+      "actor": 1,
+      "target_id": "H1",
+      "distance": 5.0
+     }
+    },
+    {
+     "cursor": 10,
+     "dice": [],
+     "changes": {},
+     "event": {
+      "decision": "main",
+      "actor": 1,
+      "legal": [
+       "Longsword"
+      ],
+      "rejected": {},
+      "reasons": {},
+      "preferred": "Longsword"
+     }
+    },
+    {
+     "cursor": 10,
+     "dice": [],
+     "changes": {},
+     "event": {
+      "actor": 1,
+      "ability": "Longsword",
+      "time": "main",
+      "cost": {}
+     }
+    },
+    {
+     "cursor": 10,
+     "dice": [
+      [
+       20,
+       9
+      ]
+     ],
+     "changes": {},
+     "event": {
+      "attacker": "Hobgoblin Warrior",
+      "target": "Hobgoblin Warrior",
+      "label": "",
+      "initial_d20": 9,
+      "to_hit_mod": 2,
+      "d20_raw": 9,
+      "d20_total": 11,
+      "target_ac": 15,
+      "hit_chassis": false,
+      "deceptive_spend": 0,
+      "deceptive_bonus_vs_defense": 0,
+      "targeted": null,
+      "threatened": false,
+      "confirm_modifier": 2,
+      "confirm_raw": null,
+      "confirm_total": null,
+      "confirmed_crit": false,
+      "result": "MISS (chassis)",
+      "damage_dealt": 0
+     }
+    },
+    {
+     "cursor": 11,
+     "dice": [],
+     "changes": {},
+     "event": {
+      "actor": 1,
+      "target": 1,
+      "effect": "profile",
+      "value": 0
+     }
+    },
+    {
+     "cursor": 11,
+     "dice": [],
+     "changes": {
+      "H2.own_turns_completed": [
+       2,
+       3
+      ],
+      "H2.own_turn_active": [
+       true,
+       false
+      ]
+     },
+     "end": true
+    }
+   ]
+  },
+  {
+   "kind": "turn",
+   "actor": "H1",
+   "round": 3,
+   "plan": {},
+   "skipped": false,
+   "cursor": 11,
+   "dice": [
+    [
+     20,
+     9
+    ]
+   ],
+   "events": [
+    {
+     "cursor": 11,
+     "dice": [],
+     "changes": {
+      "H1.own_turn_active": [
+       false,
+       true
+      ],
+      "H1.turns": [
+       2,
+       3
+      ]
+     },
+     "event": {
+      "actor": 0,
+      "target_id": "H2",
+      "distance": 5.0
+     }
+    },
+    {
+     "cursor": 11,
+     "dice": [],
+     "changes": {},
+     "event": {
+      "decision": "main",
+      "actor": 0,
+      "legal": [
+       "Longsword"
+      ],
+      "rejected": {},
+      "reasons": {},
+      "preferred": "Longsword"
+     }
+    },
+    {
+     "cursor": 11,
+     "dice": [],
+     "changes": {},
+     "event": {
+      "actor": 0,
+      "ability": "Longsword",
+      "time": "main",
+      "cost": {}
+     }
+    },
+    {
+     "cursor": 11,
+     "dice": [
+      [
+       20,
+       9
+      ]
+     ],
+     "changes": {},
+     "event": {
+      "attacker": "Hobgoblin Warrior",
+      "target": "Hobgoblin Warrior",
+      "label": "",
+      "initial_d20": 9,
+      "to_hit_mod": 2,
+      "d20_raw": 9,
+      "d20_total": 11,
+      "target_ac": 15,
+      "hit_chassis": false,
+      "deceptive_spend": 0,
+      "deceptive_bonus_vs_defense": 0,
+      "targeted": null,
+      "threatened": false,
+      "confirm_modifier": 2,
+      "confirm_raw": null,
+      "confirm_total": null,
+      "confirmed_crit": false,
+      "result": "MISS (chassis)",
+      "damage_dealt": 0
+     }
+    },
+    {
+     "cursor": 12,
+     "dice": [],
+     "changes": {},
+     "event": {
+      "actor": 0,
+      "target": 0,
+      "effect": "profile",
+      "value": 0
+     }
+    },
+    {
+     "cursor": 12,
+     "dice": [],
+     "changes": {
+      "H1.own_turns_completed": [
+       2,
+       3
+      ],
+      "H1.own_turn_active": [
+       true,
+       false
+      ]
+     },
+     "end": true
+    }
+   ]
+  },
+  {
+   "kind": "turn",
+   "actor": "H2",
+   "round": 4,
+   "plan": {},
+   "skipped": false,
+   "cursor": 12,
+   "dice": [
+    [
+     20,
+     7
+    ]
+   ],
+   "events": [
+    {
+     "cursor": 12,
+     "dice": [],
+     "changes": {
+      "H2.own_turn_active": [
+       false,
+       true
+      ],
+      "H2.turns": [
+       3,
+       4
+      ]
+     },
+     "event": {
+      "actor": 1,
+      "target_id": "H1",
+      "distance": 5.0
+     }
+    },
+    {
+     "cursor": 12,
+     "dice": [],
+     "changes": {},
+     "event": {
+      "decision": "main",
+      "actor": 1,
+      "legal": [
+       "Longsword"
+      ],
+      "rejected": {},
+      "reasons": {},
+      "preferred": "Longsword"
+     }
+    },
+    {
+     "cursor": 12,
+     "dice": [],
+     "changes": {},
+     "event": {
+      "actor": 1,
+      "ability": "Longsword",
+      "time": "main",
+      "cost": {}
+     }
+    },
+    {
+     "cursor": 12,
+     "dice": [
+      [
+       20,
+       7
+      ]
+     ],
+     "changes": {},
+     "event": {
+      "attacker": "Hobgoblin Warrior",
+      "target": "Hobgoblin Warrior",
+      "label": "",
+      "initial_d20": 7,
+      "to_hit_mod": 2,
+      "d20_raw": 7,
+      "d20_total": 9,
+      "target_ac": 15,
+      "hit_chassis": false,
+      "deceptive_spend": 0,
+      "deceptive_bonus_vs_defense": 0,
+      "targeted": null,
+      "threatened": false,
+      "confirm_modifier": 2,
+      "confirm_raw": null,
+      "confirm_total": null,
+      "confirmed_crit": false,
+      "result": "MISS (chassis)",
+      "damage_dealt": 0
+     }
+    },
+    {
+     "cursor": 13,
+     "dice": [],
+     "changes": {},
+     "event": {
+      "actor": 1,
+      "target": 1,
+      "effect": "profile",
+      "value": 0
+     }
+    },
+    {
+     "cursor": 13,
+     "dice": [],
+     "changes": {
+      "H2.own_turns_completed": [
+       3,
+       4
+      ],
+      "H2.own_turn_active": [
+       true,
+       false
+      ]
+     },
+     "end": true
+    }
+   ]
+  },
+  {
+   "kind": "turn",
+   "actor": "H1",
+   "round": 4,
+   "plan": {},
+   "skipped": false,
+   "cursor": 13,
+   "dice": [
+    [
+     20,
+     13
+    ],
+    [
+     6,
+     6
+    ],
+    [
+     6,
+     2
+    ],
+    [
+     6,
+     4
+    ],
+    [
+     8,
+     6
+    ],
+    [
+     10,
+     9
+    ],
+    [
+     6,
+     2
+    ]
+   ],
+   "events": [
+    {
+     "cursor": 13,
+     "dice": [],
+     "changes": {
+      "H1.own_turn_active": [
+       false,
+       true
+      ],
+      "H1.turns": [
+       3,
+       4
+      ]
+     },
+     "event": {
+      "actor": 0,
+      "target_id": "H2",
+      "distance": 5.0
+     }
+    },
+    {
+     "cursor": 13,
+     "dice": [],
+     "changes": {},
+     "event": {
+      "decision": "main",
+      "actor": 0,
+      "legal": [
+       "Longsword"
+      ],
+      "rejected": {},
+      "reasons": {},
+      "preferred": "Longsword"
+     }
+    },
+    {
+     "cursor": 13,
+     "dice": [],
+     "changes": {},
+     "event": {
+      "actor": 0,
+      "ability": "Longsword",
+      "time": "main",
+      "cost": {}
+     }
+    },
+    {
+     "cursor": 13,
+     "dice": [
+      [
+       20,
+       13
+      ],
+      [
+       6,
+       6
+      ],
+      [
+       6,
+       2
+      ],
+      [
+       6,
+       4
+      ],
+      [
+       8,
+       6
+      ],
+      [
+       10,
+       9
+      ],
+      [
+       6,
+       2
+      ]
+     ],
+     "changes": {
+      "H2.hp": [
+       4,
+       -3
+      ],
+      "H2.parries": [
+       0,
+       1
+      ]
+     },
+     "event": {
+      "attacker": "Hobgoblin Warrior",
+      "target": "Hobgoblin Warrior",
+      "label": "",
+      "initial_d20": 13,
+      "to_hit_mod": 2,
+      "d20_raw": 13,
+      "d20_total": 15,
+      "target_ac": 15,
+      "hit_chassis": true,
+      "deceptive_spend": 0,
+      "deceptive_bonus_vs_defense": 0,
+      "targeted": null,
+      "threatened": false,
+      "confirm_modifier": 2,
+      "confirm_raw": null,
+      "confirm_total": null,
+      "confirmed_crit": false,
+      "defense_note": "Parry 12 (6+2+4) vs target 10 -> FAILED",
+      "defense_rolled": true,
+      "defense_total": 12,
+      "defense_rolls": [
+       6,
+       2,
+       4
+      ],
+      "defense_target": 10,
+      "defended": false,
+      "dmg_rolls": [
+       6
+      ],
+      "dmg_mod": 0,
+      "mighty_blow_applied": false,
+      "raw_damage_before_dr": 7,
+      "dr_applied": 0,
+      "damage_after_dr": 7,
+      "multiplier": 1,
+      "multiplier_source": null,
+      "damage_dealt": 7,
+      "target_hp_after": -3,
+      "crit_table": {
+       "location_rolls_d10": [
+        9
+       ],
+       "location_d10": 9,
+       "location": "Leg",
+       "severity_d6": 2,
+       "strike_to_injure_bonus": 0,
+       "severity_total": 2,
+       "severity": "Light — no lasting effect, GM narrates the graze",
+       "consequence": {
+        "effect": "wound",
+        "note": "no Critical result"
+       }
+      },
+      "result": "HIT — damage dealt",
+      "defense_options": {
+       "dodge": "unresolved",
+       "parry": 10,
+       "prior_parries": 0
+      },
+      "active_defense": "Parry"
+     }
+    },
+    {
+     "cursor": 20,
+     "dice": [],
+     "changes": {
+      "score": [
+       [
+        1,
+        0
+       ],
+       [
+        2,
+        0
+       ]
+      ],
+      "winner": [
+       null,
+       "a"
+      ]
+     },
+     "event": {
+      "actor": 0,
+      "target": 0,
+      "effect": "profile",
+      "value": 0
+     }
+    },
+    {
+     "cursor": 20,
+     "dice": [],
+     "changes": {
+      "H1.own_turns_completed": [
+       3,
+       4
+      ],
+      "H1.own_turn_active": [
+       true,
+       false
+      ]
+     },
+     "end": true
+    }
+   ]
+  }
+ ],
+ "final_sha256": "c016ab0101e647a4e65f0992a6509589bbca656a265d3ca8ab1fefd8d8fac9ea",
+ "winner": "a"
+}

@@ -6,9 +6,9 @@ from contextlib import contextmanager
 from contextvars import ContextVar
 
 if __package__:
-    from . import fused_round, initiative
+    from . import event_trace, fused_round, initiative
 else:
-    import fused_round, initiative
+    import event_trace, fused_round, initiative
 
 start = initiative.start
 _backend = ContextVar("scheduler", default=None)
@@ -103,6 +103,96 @@ def _tape(state, n):
     if n is not None:
         state["cursor"] = end
     return value
+
+
+class Unsupported(NotImplementedError):
+    """The kernel turn does not cover this state or declaration.
+
+    Not a ValueError, so a combat log never records it as a rejected
+    declaration and nothing falls back to the Python resolver."""
+
+
+def _like(value, reference):
+    """``value`` with its mapping keys in ``reference``'s order, new keys last."""
+    if isinstance(value, dict) and isinstance(reference, dict):
+        keys = [k for k in reference if k in value] + [k for k in value if k not in reference]
+        return {k: _like(value[k], reference.get(k)) for k in keys}
+    if isinstance(value, list) and isinstance(reference, list):
+        return [_like(v, reference[i] if i < len(reference) else None) for i, v in enumerate(value)]
+    return value
+
+
+# Key order of records the kernel creates, as roster.py creates them.
+_TIMELINE = dict.fromkeys(("order", "pending", "round", "ready", "opened"))
+_READY = dict.fromkeys(("against", "when", "action", "within"))
+_SUMMON = dict.fromkeys(("by", "state", "rule", "from", "duration", "until"))
+_ACTIVITY = dict.fromkeys(("index", "feet", "speed", "combat", "speaking", "physical", "silent"))
+
+
+def _reference(state, plan):
+    """The input state, extended with templates for records a turn may add."""
+    ready = plan.get("ready") if isinstance(plan.get("ready"), dict) else _READY
+    held = {x["id"]: ready for x in state.get("actors", []) if isinstance(x, dict) and "id" in x}
+    held.update(state.get("held") or {})
+    extra = {}
+    if isinstance(state.get("summons"), dict):
+        extra["summons"] = {k: _SUMMON for k in state["summons"]}
+    ids = [x["id"] for x in state.get("actors", []) if isinstance(x, dict) and "id" in x]
+    activity = {k: _ACTIVITY for k in ids}
+    activity.update(state.get("activity") or {})
+    return dict(state, timeline=state.get("timeline") or _TIMELINE, held=held, activity=activity,
+                **extra)
+
+
+def _events_like(value, plan):
+    """Order each declared Ready inside events as the declaration orders it."""
+    ready = plan.get("ready") if isinstance(plan.get("ready"), dict) else _READY
+    if isinstance(value, dict):
+        if isinstance(value.get("events"), list):
+            value["events"] = [_events_like(e, plan) for e in value["events"]]
+        if isinstance(value.get("ready"), dict):
+            value["ready"] = _like(value["ready"], ready)
+    return value
+
+
+def turn(state, plan=None, counts=None):
+    """One roster turn executed by the kernel, with ``roster.step``'s contract.
+
+    The kernel owns turn order, eligibility, costs, reaction ordering, effect
+    execution and state changes. Returns ``(next_state, log)``. A refused
+    declaration raises ValueError and leaves ``state`` untouched; a state or
+    declaration outside the kernel's slice raises ``Unsupported``. Under an
+    ``event_trace.capture`` the kernel's checkpoints are recorded, so
+    ``combat_log`` records a kernel turn as it records a Python one.
+    ``counts`` (a Counter) receives the kernel transitions the turn used.
+    """
+    if _backend.get() is None:
+        raise RuntimeError("the kernel turn needs kernel_bridge.native")
+    proc, scope = _backend.get()
+    request = dict(version=1, scope=scope, turn=dict(state=state, plan=plan or {}))
+    print(json.dumps(request), file=proc.stdin, flush=True)
+    reply = json.loads(proc.stdout.readline())
+    if "error" in reply:
+        raise RuntimeError("kernel turn protocol: " + reply["error"])
+    if "unsupported" in reply:
+        raise Unsupported(reply["unsupported"])
+    if counts is not None:
+        counts.update(reply.get("transitions", {}))
+    plan = plan or {}
+    reference = _reference(state, plan)
+    # event_trace.Events.record snapshots the units last.
+    snapshot = {k: v for k, v in reference.items() if k != "units"}
+    snapshot["units"] = reference.get("units")
+    sink = event_trace._sink.get()
+    if sink is not None:
+        sink.setdefault("initial", event_trace.frozen(state))
+        for point in reply["checkpoints"]:
+            point["state"] = _like(point["state"], snapshot)
+            point["payload"] = _events_like(point["payload"], plan)
+            sink["checkpoints"].append(point)
+    if "rejected" in reply:
+        raise ValueError(reply["rejected"])
+    return _like(reply["state"], reference), _events_like(reply["log"], plan)
 
 
 def _critical(location, severity, packet, max_hp, no_brain):

@@ -318,13 +318,20 @@ WINDOWS = {
 }
 
 
-def line(trace, entry):
-    """The short line for one event, or None for bookkeeping events."""
+def line(trace, entry, bound=None):
+    """The short line for one event, or None for bookkeeping events.
+
+    ``bound`` is the (attacker id, target id) of the turn's last targeting
+    record. It names the two sides of a strike between creatures from the same
+    sheet, whose strike records carry only the sheet name."""
     e = entry.get("event")
     if e is None:
         return None
     if "attacker" in e:
-        who = f"{e['attacker']} → {e['target']}: {e.get('label') or 'attack'}"
+        attacker, target = e["attacker"], e["target"]
+        if attacker == target and bound:
+            attacker, target = bound
+        who = f"{attacker} → {target}: {e.get('label') or 'attack'}"
         roll = f"{e['d20_raw']}{e['to_hit_mod']:+d}={e['d20_total']} vs AC {e['target_ac']}"
         if not e.get("hit_chassis"):
             return f"{who} — {roll}: miss"
@@ -336,7 +343,7 @@ def line(trace, entry):
                         f"{e['defense_target']}: {'defended' if e.get('defended') else 'failed'}")
         if not e.get("defended"):
             bonus = (e.get("fury") or {}).get("bonus_damage", 0)
-            bits.append(f"{e['damage_dealt'] + bonus} damage ({e['target']} {e['target_hp_after']} HP)")
+            bits.append(f"{e['damage_dealt'] + bonus} damage ({target} {e['target_hp_after']} HP)")
         return f"{who} — " + "; ".join(bits)
     if "ability" in e:
         cost = ", ".join(f"{k} {v}" for k, v in (e.get("cost") or {}).items())
@@ -406,7 +413,7 @@ def actions(trace, attempt):
     their dice and state changes to the next action, so no die and no change
     is dropped from the log. An effect record joins the ability that caused it.
     """
-    out, dice, change, decision = [], [], {}, None
+    out, dice, change, decision, bound = [], [], {}, None, None
     for entry in attempt["events"]:
         e = entry.get("event")
         dice += [[entry["cursor"] + k, *f] for k, f in enumerate(entry["dice"])]
@@ -414,7 +421,9 @@ def actions(trace, attempt):
         if e is not None and "decision" in e:
             decision = e
             continue
-        text = line(trace, entry)
+        if e is not None and "target_id" in e:
+            bound = (name(trace, e.get("actor")), e["target_id"])
+        text = line(trace, entry, bound)
         if text is None and not entry.get("end"):
             continue
         last = out[-1] if out else None
@@ -620,6 +629,26 @@ def control_state(setup, directory=None):
     return state
 
 
+SUMMON = dict(fixture="controls-summon", seed=4)
+
+
+def summon_state(setup, directory=None):
+    """The evoker with a declared Summon Monster I dire rat, against the hobgoblin."""
+    import characters
+
+    controls = Path(directory) if directory else ROOT / "examples" / "characters" / "controls"
+    sheets = [characters.compile_files([controls / f"{n}.json"])
+              for n in ("evoker", "dire-rat", "hobgoblin-warrior")]
+    gap = setup.get("gap", 30)
+    actors = [dict(id="Evoker", team="a", position=[0, 0, 0], speed=30),
+              dict(id="Rat", team="a", position=[gap - 5, 0, 0], summoned_by="Evoker"),
+              dict(id="Hob", team="b", position=[gap, 0, 0], speed=30, standard=["Longsword"])]
+    state = r.start(sheets, actors, setup["seed"], scoped=True)
+    state["order"] = [0, 1, 2]
+    state["units"][2]["native"]["hp"] = setup.get("hob_hp", 60)
+    return state
+
+
 def interrupt_planner():
     def planner(state, history):
         done = sum(1 for e in history if e["kind"] == "turn")
@@ -649,7 +678,115 @@ def passing_sample():
     return record(control_state(PASSING), planner, setup=dict(PASSING))
 
 
-BUILDERS = {"pit": pit_state, "controls-interrupt": control_state}
+DUEL = dict(fixture="controls-duel", seed=0, trace_choices=True)
+
+
+def duel_state(setup, directory=None):
+    """Two hobgoblin warriors 5 ft apart: the kernel-owned control turn."""
+    import characters
+
+    controls = Path(directory) if directory else ROOT / "examples" / "characters" / "controls"
+    hob = characters.compile_files([controls / "hobgoblin-warrior.json"])
+    # Optional movement options, copied onto both hobgoblins.
+    options = {k: deepcopy(setup[k]) for k in ("speed", "opportunity", "standard") if k in setup}
+    state = r.start(
+        [hob, deepcopy(hob)],
+        [dict(id="H1", team="a", position=[0, 0, 0], **deepcopy(options)),
+         dict(id="H2", team="b", position=[5, 0, 0], **deepcopy(options))],
+        setup["seed"], scoped=True,
+    )
+    if setup.get("trace_choices"):
+        state["trace_choices"] = True
+    return state
+
+
+def duel_planner(state, history):
+    """Refused declarations first, then each side's scripted default."""
+    done = sum(1 for e in history if e["kind"] == "turn")
+    actor = state["actors"][state["order"][state["index"] % len(state["order"])]]["id"]
+    if done == 0:
+        # A weapon the sheet does not have, then a feat it does not qualify for.
+        return [dict(main="Javelin"), dict(power_attack=1), {}]
+    if done == 1:
+        return [dict(target=actor), {}]  # itself is not an opponent
+    return [{}]
+
+
+def duel_sample(step=r.step):
+    return record(duel_state(DUEL), duel_planner, setup=dict(DUEL), step=step)
+
+
+DUEL_MOVE = dict(fixture="controls-duel", seed=2, trace_choices=True, speed=30, opportunity="auto")
+
+
+def duel_move_planner(state, history):
+    """The first hobgoblin retreats out of reach and takes the attack of
+    opportunity; the other closes from outside reach (no attack)."""
+    done = sum(1 for e in history if e["kind"] == "turn")
+    i = state["order"][state["index"] % len(state["order"])]
+    x = state["actors"][i]["position"]
+    if done == 0:
+        away = [x[0] - 20 if i == 0 else x[0] + 20, x[1], x[2]]
+        # Flying without a fly speed, then a swing after the move, then the move.
+        return [dict(move=[x[0], x[1], 5]), dict(move=away, main="Longsword"), dict(move=away)]
+    if done == 1:
+        foe = state["actors"][1 - i]["position"]
+        step = 5 if foe[0] > x[0] else -5
+        return [dict(move=[foe[0] - step, foe[1], foe[2]])]
+    return [{}]
+
+
+def duel_move_sample(step=r.step):
+    return record(duel_state(DUEL_MOVE), duel_move_planner, setup=dict(DUEL_MOVE), step=step)
+
+
+OPPORTUNITY = dict(fixture="controls-opportunity", seed=7, trace_choices=True)
+
+
+def opportunity_state(setup, directory=None):
+    """The evoker casting next to a hobgoblin that threatens it with its
+    longsword (opportunity "auto"): the kernel-owned spell interruption."""
+    import characters
+
+    controls = Path(directory) if directory else ROOT / "examples" / "characters" / "controls"
+    sheets = [characters.compile_files([controls / f"{n}.json"]) for n in ("evoker", "hobgoblin-warrior")]
+    state = r.start(
+        sheets,
+        [dict(id="Evoker", team="a", position=[0, 0, 0], speed=30),
+         dict(id="Hob", team="b", position=[setup.get("gap", 5), 0, 0], speed=30,
+              standard=["Longsword"], opportunity="auto")],
+        setup["seed"], scoped=True,
+    )
+    state["order"] = [1, 0]
+    for u in state["units"]:
+        u["native"]["hp"] = 60
+    if setup.get("trace_choices"):
+        state["trace_choices"] = True
+    return state
+
+
+def opportunity_planner(state, history):
+    """The hobgoblin holds its first turn; the evoker then casts in reach."""
+    done = sum(1 for e in history if e["kind"] == "turn")
+    if done >= 8:
+        return None
+    actor = state["actors"][state["order"][state["index"] % len(state["order"])]]["id"]
+    if done == 0:
+        return [dict(main="pass")]
+    if done == 1:
+        # A spell the sheet lacks, itself as a target, an unqualified feat.
+        return [dict(main="Fireball"), dict(main="Magic Missile", target="Evoker"),
+                dict(power_attack=1), dict(main="Magic Missile")]
+    return [dict(main="Magic Missile"), {}] if actor == "Evoker" else [{}]
+
+
+def opportunity_sample(step=r.step):
+    return record(opportunity_state(OPPORTUNITY), opportunity_planner, setup=dict(OPPORTUNITY),
+                  step=step)
+
+
+BUILDERS = {"pit": pit_state, "controls-interrupt": control_state, "controls-duel": duel_state,
+            "controls-opportunity": opportunity_state}
 SAMPLES = {
     "pit-5001": ("Arik and Rilvyr, measured pit, seed 5001",
                  lambda: sample(extra=SAMPLE_REJECTIONS)),
@@ -657,6 +794,12 @@ SAMPLES = {
                     interrupt_sample),
     "passing-0": ("Readied attack against movement that passes within reach (control fixtures, seed 0)",
                   passing_sample),
+    "duel-0": ("Hobgoblin duel: refused declarations, Parry and injury (control fixtures, seed 0)",
+               duel_sample),
+    "duel-move-2": ("Hobgoblin duel: refused moves, attack of opportunity on retreat "
+                    "(control fixtures, seed 2)", duel_move_sample),
+    "opportunity-7": ("Attack of opportunity breaks a spell (control fixtures, seed 7)",
+                      opportunity_sample),
 }
 
 

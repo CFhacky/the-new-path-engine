@@ -1,6 +1,7 @@
 # Campaign GM tools
 
-The server exposes eleven tools. See [adventure planning and session close](GM_PLANNING.md)
+The server exposes sixteen tools. See [on-demand NPC and DMG decisions](GM_SCENES.md)
+for the five scene interfaces and twelve conditional procedures. See [adventure planning and session close](GM_PLANNING.md)
 for the six planning and review tools, the Rust branch evaluator, and worked examples.
 Run any tool through a local MCP client or the Python CLI. They use the
 [Play Contract](https://app.notion.com/p/3c4e821484b0818f93c0df1da2e52043)

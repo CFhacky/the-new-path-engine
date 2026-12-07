@@ -1,0 +1,1982 @@
+{
+ "format": "new-path-combat-trace/2",
+ "setup": {
+  "fixture": "controls-opportunity",
+  "seed": 7,
+  "trace_choices": true
+ },
+ "initial_sha256": "a22f311a561094cd0169419d0c4f296f98dfd9c2daa165c8b51180ac70be80d1",
+ "provenance": [
+  {
+   "inputs": [
+    {
+     "file": "evoker.json",
+     "sha256": "0c0e0d8c0bdb07b71597519f06ee5a15ed082c8ed30317c119f9bd6be1389fda"
+    }
+   ],
+   "catalog_inputs": [],
+   "overlay_input": null
+  },
+  {
+   "inputs": [
+    {
+     "file": "hobgoblin-warrior.json",
+     "sha256": "12484bd27082d5d3fee901870f8138b793f1890a45d5be6d875646474bcee694"
+    }
+   ],
+   "catalog_inputs": [],
+   "overlay_input": null
+  }
+ ],
+ "ids": [
+  "Evoker",
+  "Hob"
+ ],
+ "tape": [
+  [
+   20,
+   16
+  ],
+  [
+   6,
+   4
+  ],
+  [
+   6,
+   3
+  ],
+  [
+   6,
+   6
+  ],
+  [
+   8,
+   6
+  ],
+  [
+   20,
+   7
+  ],
+  [
+   20,
+   11
+  ],
+  [
+   6,
+   3
+  ],
+  [
+   6,
+   4
+  ],
+  [
+   6,
+   2
+  ],
+  [
+   20,
+   19
+  ],
+  [
+   20,
+   20
+  ],
+  [
+   8,
+   2
+  ],
+  [
+   10,
+   4
+  ],
+  [
+   6,
+   3
+  ],
+  [
+   20,
+   18
+  ],
+  [
+   20,
+   15
+  ],
+  [
+   4,
+   2
+  ],
+  [
+   4,
+   3
+  ],
+  [
+   20,
+   12
+  ],
+  [
+   6,
+   2
+  ],
+  [
+   6,
+   4
+  ],
+  [
+   6,
+   6
+  ],
+  [
+   8,
+   3
+  ],
+  [
+   20,
+   12
+  ],
+  [
+   6,
+   1
+  ],
+  [
+   6,
+   2
+  ],
+  [
+   6,
+   3
+  ],
+  [
+   20,
+   20
+  ],
+  [
+   4,
+   4
+  ],
+  [
+   4,
+   4
+  ],
+  [
+   20,
+   10
+  ],
+  [
+   6,
+   2
+  ],
+  [
+   6,
+   2
+  ],
+  [
+   6,
+   6
+  ],
+  [
+   20,
+   17
+  ],
+  [
+   6,
+   6
+  ],
+  [
+   6,
+   4
+  ],
+  [
+   6,
+   3
+  ],
+  [
+   6,
+   2
+  ]
+ ],
+ "attempts": [
+  {
+   "kind": "turn",
+   "actor": "Hob",
+   "round": 1,
+   "plan": {
+    "main": "pass"
+   },
+   "skipped": false,
+   "cursor": 0,
+   "dice": [],
+   "events": [
+    {
+     "cursor": 0,
+     "dice": [],
+     "changes": {
+      "Hob.own_turn_active": [
+       false,
+       true
+      ],
+      "Hob.turns": [
+       0,
+       1
+      ]
+     },
+     "event": {
+      "actor": 1,
+      "target_id": "Evoker",
+      "distance": 5.0
+     }
+    },
+    {
+     "cursor": 0,
+     "dice": [],
+     "changes": {
+      "Hob.own_turns_completed": [
+       0,
+       1
+      ],
+      "Hob.own_turn_active": [
+       true,
+       false
+      ]
+     },
+     "end": true
+    }
+   ]
+  },
+  {
+   "kind": "rejected",
+   "actor": "Evoker",
+   "plan": {
+    "main": "Fireball"
+   },
+   "reason": "illegal main action Fireball (unavailable)",
+   "cursor": 0,
+   "dice_drawn_in_discarded_copy": [],
+   "discarded_changes": {},
+   "dice_consumed": 0,
+   "committed_state_unchanged": true,
+   "discarded_events": [
+    {
+     "cursor": 0,
+     "dice": [],
+     "changes": {
+      "Evoker.own_turn_active": [
+       false,
+       true
+      ],
+      "Evoker.turns": [
+       0,
+       1
+      ]
+     },
+     "event": {
+      "actor": 0,
+      "target_id": "Hob",
+      "distance": 5.0
+     }
+    },
+    {
+     "cursor": 0,
+     "dice": [],
+     "changes": {},
+     "event": {
+      "decision": "main",
+      "actor": 0,
+      "legal": [
+       "Magic Missile",
+       "Ray of Frost",
+       "Summon Monster I",
+       "Quarterstaff"
+      ],
+      "rejected": {},
+      "reasons": {},
+      "preferred": "Fireball"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "rejected",
+   "actor": "Evoker",
+   "plan": {
+    "main": "Magic Missile",
+    "target": "Evoker"
+   },
+   "reason": "target unavailable",
+   "cursor": 0,
+   "dice_drawn_in_discarded_copy": [],
+   "discarded_changes": {},
+   "dice_consumed": 0,
+   "committed_state_unchanged": true,
+   "discarded_events": []
+  },
+  {
+   "kind": "rejected",
+   "actor": "Evoker",
+   "plan": {
+    "power_attack": 1
+   },
+   "reason": "requires qualified Power Attack",
+   "cursor": 0,
+   "dice_drawn_in_discarded_copy": [],
+   "discarded_changes": {},
+   "dice_consumed": 0,
+   "committed_state_unchanged": true,
+   "discarded_events": []
+  },
+  {
+   "kind": "turn",
+   "actor": "Evoker",
+   "round": 1,
+   "plan": {
+    "main": "Magic Missile"
+   },
+   "skipped": false,
+   "cursor": 0,
+   "dice": [
+    [
+     20,
+     16
+    ],
+    [
+     6,
+     4
+    ],
+    [
+     6,
+     3
+    ],
+    [
+     6,
+     6
+    ],
+    [
+     8,
+     6
+    ],
+    [
+     20,
+     7
+    ]
+   ],
+   "events": [
+    {
+     "cursor": 0,
+     "dice": [],
+     "changes": {
+      "Evoker.own_turn_active": [
+       false,
+       true
+      ],
+      "Evoker.turns": [
+       0,
+       1
+      ]
+     },
+     "event": {
+      "actor": 0,
+      "target_id": "Hob",
+      "distance": 5.0
+     }
+    },
+    {
+     "cursor": 0,
+     "dice": [],
+     "changes": {},
+     "event": {
+      "decision": "main",
+      "actor": 0,
+      "legal": [
+       "Magic Missile",
+       "Ray of Frost",
+       "Summon Monster I",
+       "Quarterstaff"
+      ],
+      "rejected": {},
+      "reasons": {},
+      "preferred": "Magic Missile"
+     }
+    },
+    {
+     "cursor": 0,
+     "dice": [],
+     "changes": {
+      "Hob.opportunity_left": [
+       1,
+       0
+      ]
+     },
+     "event": {
+      "actor": 1,
+      "opportunity_attack": "Longsword",
+      "provoked_by": "Evoker",
+      "provoked_by_action": "cast a spell (1 action casting time)",
+      "origin": [
+       0,
+       0,
+       0
+      ],
+      "action_source": "PH p.133-160",
+      "remaining": 0,
+      "source": null
+     }
+    },
+    {
+     "cursor": 0,
+     "dice": [
+      [
+       20,
+       16
+      ],
+      [
+       6,
+       4
+      ],
+      [
+       6,
+       3
+      ],
+      [
+       6,
+       6
+      ],
+      [
+       8,
+       6
+      ]
+     ],
+     "changes": {
+      "Evoker.hp": [
+       60,
+       53
+      ],
+      "Evoker.parries": [
+       0,
+       1
+      ]
+     },
+     "event": {
+      "attacker": "Hobgoblin Warrior",
+      "target": "Evoker",
+      "label": "",
+      "initial_d20": 16,
+      "to_hit_mod": 2,
+      "d20_raw": 16,
+      "d20_total": 18,
+      "target_ac": 12,
+      "hit_chassis": true,
+      "deceptive_spend": 0,
+      "deceptive_bonus_vs_defense": 0,
+      "targeted": null,
+      "threatened": false,
+      "confirm_modifier": 2,
+      "confirm_raw": null,
+      "confirm_total": null,
+      "confirmed_crit": false,
+      "defense_note": "Parry 13 (4+3+6) vs target 10 -> FAILED",
+      "defense_rolled": true,
+      "defense_total": 13,
+      "defense_rolls": [
+       4,
+       3,
+       6
+      ],
+      "defense_target": 10,
+      "defended": false,
+      "dmg_rolls": [
+       6
+      ],
+      "dmg_mod": 0,
+      "mighty_blow_applied": false,
+      "raw_damage_before_dr": 7,
+      "dr_applied": 0,
+      "damage_after_dr": 7,
+      "multiplier": 1,
+      "multiplier_source": null,
+      "damage_dealt": 7,
+      "target_hp_after": 53,
+      "result": "HIT — damage dealt",
+      "defense_options": {
+       "dodge": "unresolved",
+       "parry": 10,
+       "prior_parries": 0
+      },
+      "active_defense": "Parry"
+     }
+    },
+    {
+     "cursor": 5,
+     "dice": [
+      [
+       20,
+       7
+      ]
+     ],
+     "changes": {
+      "score": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        1
+       ]
+      ]
+     },
+     "event": {
+      "actor": 0,
+      "concentration": 11,
+      "dc": 18,
+      "interrupted": "Magic Missile"
+     }
+    },
+    {
+     "cursor": 6,
+     "dice": [],
+     "changes": {
+      "Evoker.left.slot1": [
+       3,
+       2
+      ]
+     },
+     "event": {
+      "actor": 0,
+      "cancelled": "Magic Missile",
+      "reason": "concentration"
+     }
+    },
+    {
+     "cursor": 6,
+     "dice": [],
+     "changes": {
+      "Evoker.own_turns_completed": [
+       0,
+       1
+      ],
+      "Evoker.own_turn_active": [
+       true,
+       false
+      ]
+     },
+     "end": true
+    }
+   ]
+  },
+  {
+   "kind": "turn",
+   "actor": "Hob",
+   "round": 2,
+   "plan": {},
+   "skipped": false,
+   "cursor": 6,
+   "dice": [
+    [
+     20,
+     11
+    ],
+    [
+     6,
+     3
+    ],
+    [
+     6,
+     4
+    ],
+    [
+     6,
+     2
+    ]
+   ],
+   "events": [
+    {
+     "cursor": 6,
+     "dice": [],
+     "changes": {
+      "Hob.own_turn_active": [
+       false,
+       true
+      ],
+      "Hob.opportunity_left": [
+       0,
+       1
+      ],
+      "Hob.turns": [
+       1,
+       2
+      ]
+     },
+     "event": {
+      "actor": 1,
+      "target_id": "Evoker",
+      "distance": 5.0
+     }
+    },
+    {
+     "cursor": 6,
+     "dice": [],
+     "changes": {},
+     "event": {
+      "decision": "main",
+      "actor": 1,
+      "legal": [
+       "Longsword"
+      ],
+      "rejected": {},
+      "reasons": {},
+      "preferred": "Longsword"
+     }
+    },
+    {
+     "cursor": 6,
+     "dice": [],
+     "changes": {},
+     "event": {
+      "actor": 1,
+      "ability": "Longsword",
+      "time": "main",
+      "cost": {}
+     }
+    },
+    {
+     "cursor": 6,
+     "dice": [
+      [
+       20,
+       11
+      ],
+      [
+       6,
+       3
+      ],
+      [
+       6,
+       4
+      ],
+      [
+       6,
+       2
+      ]
+     ],
+     "changes": {
+      "Evoker.parries": [
+       1,
+       2
+      ]
+     },
+     "event": {
+      "attacker": "Hobgoblin Warrior",
+      "target": "Evoker",
+      "label": "",
+      "initial_d20": 11,
+      "to_hit_mod": 2,
+      "d20_raw": 11,
+      "d20_total": 13,
+      "target_ac": 12,
+      "hit_chassis": true,
+      "deceptive_spend": 0,
+      "deceptive_bonus_vs_defense": 0,
+      "targeted": null,
+      "threatened": false,
+      "confirm_modifier": 2,
+      "confirm_raw": null,
+      "confirm_total": null,
+      "confirmed_crit": false,
+      "defense_note": "Parry 9 (3+4+2) vs target 10 -> DEFENDED",
+      "defense_rolled": true,
+      "defense_total": 9,
+      "defense_rolls": [
+       3,
+       4,
+       2
+      ],
+      "defense_target": 10,
+      "defended": true,
+      "result": "DEFENDED (GURPS contest)",
+      "damage_dealt": 0,
+      "defense_options": {
+       "dodge": "unresolved",
+       "parry": 10,
+       "prior_parries": 1
+      },
+      "active_defense": "Parry"
+     }
+    },
+    {
+     "cursor": 10,
+     "dice": [],
+     "changes": {},
+     "event": {
+      "actor": 1,
+      "target": 1,
+      "effect": "profile",
+      "value": 0
+     }
+    },
+    {
+     "cursor": 10,
+     "dice": [],
+     "changes": {
+      "Hob.own_turns_completed": [
+       1,
+       2
+      ],
+      "Hob.own_turn_active": [
+       true,
+       false
+      ]
+     },
+     "end": true
+    }
+   ]
+  },
+  {
+   "kind": "turn",
+   "actor": "Evoker",
+   "round": 2,
+   "plan": {
+    "main": "Magic Missile"
+   },
+   "skipped": false,
+   "cursor": 10,
+   "dice": [
+    [
+     20,
+     19
+    ],
+    [
+     20,
+     20
+    ],
+    [
+     8,
+     2
+    ],
+    [
+     10,
+     4
+    ],
+    [
+     6,
+     3
+    ],
+    [
+     20,
+     18
+    ],
+    [
+     20,
+     15
+    ],
+    [
+     4,
+     2
+    ],
+    [
+     4,
+     3
+    ]
+   ],
+   "events": [
+    {
+     "cursor": 10,
+     "dice": [],
+     "changes": {
+      "Evoker.own_turn_active": [
+       false,
+       true
+      ],
+      "Evoker.parries": [
+       2,
+       0
+      ],
+      "Evoker.turns": [
+       1,
+       2
+      ]
+     },
+     "event": {
+      "actor": 0,
+      "target_id": "Hob",
+      "distance": 5.0
+     }
+    },
+    {
+     "cursor": 10,
+     "dice": [],
+     "changes": {},
+     "event": {
+      "decision": "main",
+      "actor": 0,
+      "legal": [
+       "Magic Missile",
+       "Ray of Frost",
+       "Summon Monster I",
+       "Quarterstaff"
+      ],
+      "rejected": {},
+      "reasons": {},
+      "preferred": "Magic Missile"
+     }
+    },
+    {
+     "cursor": 10,
+     "dice": [],
+     "changes": {
+      "Hob.opportunity_left": [
+       1,
+       0
+      ]
+     },
+     "event": {
+      "actor": 1,
+      "opportunity_attack": "Longsword",
+      "provoked_by": "Evoker",
+      "provoked_by_action": "cast a spell (1 action casting time)",
+      "origin": [
+       0,
+       0,
+       0
+      ],
+      "action_source": "PH p.133-160",
+      "remaining": 0,
+      "source": null
+     }
+    },
+    {
+     "cursor": 10,
+     "dice": [
+      [
+       20,
+       19
+      ],
+      [
+       20,
+       20
+      ],
+      [
+       8,
+       2
+      ],
+      [
+       10,
+       4
+      ],
+      [
+       6,
+       3
+      ]
+     ],
+     "changes": {
+      "Evoker.hp": [
+       53,
+       47
+      ]
+     },
+     "event": {
+      "attacker": "Hobgoblin Warrior",
+      "target": "Evoker",
+      "label": "",
+      "initial_d20": 19,
+      "to_hit_mod": 2,
+      "d20_raw": 19,
+      "d20_total": 21,
+      "target_ac": 12,
+      "hit_chassis": true,
+      "deceptive_spend": 0,
+      "deceptive_bonus_vs_defense": 0,
+      "targeted": null,
+      "threatened": true,
+      "confirm_modifier": 2,
+      "confirm_raw": 20,
+      "confirm_total": 22,
+      "confirmed_crit": true,
+      "defense_note": "Confirmed crit — undefendable, no 3d6 rolled.",
+      "defense_rolled": false,
+      "defense_total": null,
+      "defense_rolls": null,
+      "defense_target": null,
+      "defended": false,
+      "dmg_rolls": [
+       2
+      ],
+      "dmg_mod": 0,
+      "mighty_blow_applied": false,
+      "raw_damage_before_dr": 3,
+      "dr_applied": 0,
+      "damage_after_dr": 3,
+      "multiplier": 2,
+      "multiplier_source": "confirmed crit x2",
+      "damage_dealt": 6,
+      "target_hp_after": 47,
+      "crit_table": {
+       "location_rolls_d10": [
+        4
+       ],
+       "location_d10": 4,
+       "location": "Neck",
+       "severity_d6": 3,
+       "strike_to_injure_bonus": 0,
+       "severity_total": 3,
+       "severity": "Serious — bleeding/penalty, GM narrates the wound",
+       "consequence": {
+        "effect": "wound",
+        "note": "no Critical result"
+       }
+      },
+      "result": "HIT — damage dealt"
+     }
+    },
+    {
+     "cursor": 15,
+     "dice": [
+      [
+       20,
+       18
+      ]
+     ],
+     "changes": {
+      "score": [
+       [
+        0,
+        1
+       ],
+       [
+        0,
+        2
+       ]
+      ]
+     },
+     "event": {
+      "actor": 0,
+      "concentration": 22,
+      "dc": 17,
+      "interrupted": "Magic Missile"
+     }
+    },
+    {
+     "cursor": 16,
+     "dice": [],
+     "changes": {
+      "Evoker.left.slot1": [
+       2,
+       1
+      ]
+     },
+     "event": {
+      "actor": 0,
+      "ability": "Magic Missile",
+      "time": "main",
+      "cost": {
+       "slot1": 1
+      }
+     }
+    },
+    {
+     "cursor": 16,
+     "dice": [
+      [
+       20,
+       15
+      ]
+     ],
+     "changes": {},
+     "event": {
+      "sr": 0,
+      "roll": 15,
+      "cl": 3
+     }
+    },
+    {
+     "cursor": 17,
+     "dice": [
+      [
+       4,
+       2
+      ]
+     ],
+     "changes": {
+      "score": [
+       [
+        0,
+        2
+       ],
+       [
+        1,
+        2
+       ]
+      ],
+      "Hob.hp": [
+       60,
+       57
+      ]
+     },
+     "event": {
+      "actor": 0,
+      "target": 1,
+      "effect": "energy",
+      "value": 3
+     }
+    },
+    {
+     "cursor": 18,
+     "dice": [
+      [
+       4,
+       3
+      ]
+     ],
+     "changes": {
+      "score": [
+       [
+        1,
+        2
+       ],
+       [
+        2,
+        2
+       ]
+      ],
+      "Hob.hp": [
+       57,
+       53
+      ]
+     },
+     "event": {
+      "actor": 0,
+      "target": 1,
+      "effect": "energy",
+      "value": 4
+     }
+    },
+    {
+     "cursor": 19,
+     "dice": [],
+     "changes": {
+      "Evoker.own_turns_completed": [
+       1,
+       2
+      ],
+      "Evoker.own_turn_active": [
+       true,
+       false
+      ]
+     },
+     "end": true
+    }
+   ]
+  },
+  {
+   "kind": "turn",
+   "actor": "Hob",
+   "round": 3,
+   "plan": {},
+   "skipped": false,
+   "cursor": 19,
+   "dice": [
+    [
+     20,
+     12
+    ],
+    [
+     6,
+     2
+    ],
+    [
+     6,
+     4
+    ],
+    [
+     6,
+     6
+    ],
+    [
+     8,
+     3
+    ]
+   ],
+   "events": [
+    {
+     "cursor": 19,
+     "dice": [],
+     "changes": {
+      "Hob.own_turn_active": [
+       false,
+       true
+      ],
+      "Hob.opportunity_left": [
+       0,
+       1
+      ],
+      "Hob.turns": [
+       2,
+       3
+      ]
+     },
+     "event": {
+      "actor": 1,
+      "target_id": "Evoker",
+      "distance": 5.0
+     }
+    },
+    {
+     "cursor": 19,
+     "dice": [],
+     "changes": {},
+     "event": {
+      "decision": "main",
+      "actor": 1,
+      "legal": [
+       "Longsword"
+      ],
+      "rejected": {},
+      "reasons": {},
+      "preferred": "Longsword"
+     }
+    },
+    {
+     "cursor": 19,
+     "dice": [],
+     "changes": {},
+     "event": {
+      "actor": 1,
+      "ability": "Longsword",
+      "time": "main",
+      "cost": {}
+     }
+    },
+    {
+     "cursor": 19,
+     "dice": [
+      [
+       20,
+       12
+      ],
+      [
+       6,
+       2
+      ],
+      [
+       6,
+       4
+      ],
+      [
+       6,
+       6
+      ],
+      [
+       8,
+       3
+      ]
+     ],
+     "changes": {
+      "Evoker.hp": [
+       47,
+       43
+      ],
+      "Evoker.parries": [
+       0,
+       1
+      ]
+     },
+     "event": {
+      "attacker": "Hobgoblin Warrior",
+      "target": "Evoker",
+      "label": "",
+      "initial_d20": 12,
+      "to_hit_mod": 2,
+      "d20_raw": 12,
+      "d20_total": 14,
+      "target_ac": 12,
+      "hit_chassis": true,
+      "deceptive_spend": 0,
+      "deceptive_bonus_vs_defense": 0,
+      "targeted": null,
+      "threatened": false,
+      "confirm_modifier": 2,
+      "confirm_raw": null,
+      "confirm_total": null,
+      "confirmed_crit": false,
+      "defense_note": "Parry 12 (2+4+6) vs target 10 -> FAILED",
+      "defense_rolled": true,
+      "defense_total": 12,
+      "defense_rolls": [
+       2,
+       4,
+       6
+      ],
+      "defense_target": 10,
+      "defended": false,
+      "dmg_rolls": [
+       3
+      ],
+      "dmg_mod": 0,
+      "mighty_blow_applied": false,
+      "raw_damage_before_dr": 4,
+      "dr_applied": 0,
+      "damage_after_dr": 4,
+      "multiplier": 1,
+      "multiplier_source": null,
+      "damage_dealt": 4,
+      "target_hp_after": 43,
+      "result": "HIT — damage dealt",
+      "defense_options": {
+       "dodge": "unresolved",
+       "parry": 10,
+       "prior_parries": 0
+      },
+      "active_defense": "Parry"
+     }
+    },
+    {
+     "cursor": 24,
+     "dice": [],
+     "changes": {
+      "score": [
+       [
+        2,
+        2
+       ],
+       [
+        2,
+        3
+       ]
+      ]
+     },
+     "event": {
+      "actor": 1,
+      "target": 1,
+      "effect": "profile",
+      "value": 0
+     }
+    },
+    {
+     "cursor": 24,
+     "dice": [],
+     "changes": {
+      "Hob.own_turns_completed": [
+       2,
+       3
+      ],
+      "Hob.own_turn_active": [
+       true,
+       false
+      ]
+     },
+     "end": true
+    }
+   ]
+  },
+  {
+   "kind": "turn",
+   "actor": "Evoker",
+   "round": 3,
+   "plan": {
+    "main": "Magic Missile"
+   },
+   "skipped": false,
+   "cursor": 24,
+   "dice": [
+    [
+     20,
+     12
+    ],
+    [
+     6,
+     1
+    ],
+    [
+     6,
+     2
+    ],
+    [
+     6,
+     3
+    ],
+    [
+     20,
+     20
+    ],
+    [
+     4,
+     4
+    ],
+    [
+     4,
+     4
+    ]
+   ],
+   "events": [
+    {
+     "cursor": 24,
+     "dice": [],
+     "changes": {
+      "Evoker.own_turn_active": [
+       false,
+       true
+      ],
+      "Evoker.parries": [
+       1,
+       0
+      ],
+      "Evoker.turns": [
+       2,
+       3
+      ]
+     },
+     "event": {
+      "actor": 0,
+      "target_id": "Hob",
+      "distance": 5.0
+     }
+    },
+    {
+     "cursor": 24,
+     "dice": [],
+     "changes": {},
+     "event": {
+      "decision": "main",
+      "actor": 0,
+      "legal": [
+       "Magic Missile",
+       "Ray of Frost",
+       "Summon Monster I",
+       "Quarterstaff"
+      ],
+      "rejected": {},
+      "reasons": {},
+      "preferred": "Magic Missile"
+     }
+    },
+    {
+     "cursor": 24,
+     "dice": [],
+     "changes": {
+      "Hob.opportunity_left": [
+       1,
+       0
+      ]
+     },
+     "event": {
+      "actor": 1,
+      "opportunity_attack": "Longsword",
+      "provoked_by": "Evoker",
+      "provoked_by_action": "cast a spell (1 action casting time)",
+      "origin": [
+       0,
+       0,
+       0
+      ],
+      "action_source": "PH p.133-160",
+      "remaining": 0,
+      "source": null
+     }
+    },
+    {
+     "cursor": 24,
+     "dice": [
+      [
+       20,
+       12
+      ],
+      [
+       6,
+       1
+      ],
+      [
+       6,
+       2
+      ],
+      [
+       6,
+       3
+      ]
+     ],
+     "changes": {
+      "Evoker.parries": [
+       0,
+       1
+      ]
+     },
+     "event": {
+      "attacker": "Hobgoblin Warrior",
+      "target": "Evoker",
+      "label": "",
+      "initial_d20": 12,
+      "to_hit_mod": 2,
+      "d20_raw": 12,
+      "d20_total": 14,
+      "target_ac": 12,
+      "hit_chassis": true,
+      "deceptive_spend": 0,
+      "deceptive_bonus_vs_defense": 0,
+      "targeted": null,
+      "threatened": false,
+      "confirm_modifier": 2,
+      "confirm_raw": null,
+      "confirm_total": null,
+      "confirmed_crit": false,
+      "defense_note": "Parry 6 (1+2+3) vs target 10 -> DEFENDED",
+      "defense_rolled": true,
+      "defense_total": 6,
+      "defense_rolls": [
+       1,
+       2,
+       3
+      ],
+      "defense_target": 10,
+      "defended": true,
+      "result": "DEFENDED (GURPS contest)",
+      "damage_dealt": 0,
+      "defense_options": {
+       "dodge": "unresolved",
+       "parry": 10,
+       "prior_parries": 0
+      },
+      "active_defense": "Parry"
+     }
+    },
+    {
+     "cursor": 28,
+     "dice": [],
+     "changes": {
+      "Evoker.left.slot1": [
+       1,
+       0
+      ]
+     },
+     "event": {
+      "actor": 0,
+      "ability": "Magic Missile",
+      "time": "main",
+      "cost": {
+       "slot1": 1
+      }
+     }
+    },
+    {
+     "cursor": 28,
+     "dice": [
+      [
+       20,
+       20
+      ]
+     ],
+     "changes": {},
+     "event": {
+      "sr": 0,
+      "roll": 20,
+      "cl": 3
+     }
+    },
+    {
+     "cursor": 29,
+     "dice": [
+      [
+       4,
+       4
+      ]
+     ],
+     "changes": {
+      "score": [
+       [
+        2,
+        3
+       ],
+       [
+        3,
+        3
+       ]
+      ],
+      "Hob.hp": [
+       53,
+       48
+      ]
+     },
+     "event": {
+      "actor": 0,
+      "target": 1,
+      "effect": "energy",
+      "value": 5
+     }
+    },
+    {
+     "cursor": 30,
+     "dice": [
+      [
+       4,
+       4
+      ]
+     ],
+     "changes": {
+      "score": [
+       [
+        3,
+        3
+       ],
+       [
+        4,
+        3
+       ]
+      ],
+      "Hob.hp": [
+       48,
+       43
+      ]
+     },
+     "event": {
+      "actor": 0,
+      "target": 1,
+      "effect": "energy",
+      "value": 5
+     }
+    },
+    {
+     "cursor": 31,
+     "dice": [],
+     "changes": {
+      "Evoker.own_turns_completed": [
+       2,
+       3
+      ],
+      "Evoker.own_turn_active": [
+       true,
+       false
+      ]
+     },
+     "end": true
+    }
+   ]
+  },
+  {
+   "kind": "turn",
+   "actor": "Hob",
+   "round": 4,
+   "plan": {},
+   "skipped": false,
+   "cursor": 31,
+   "dice": [
+    [
+     20,
+     10
+    ],
+    [
+     6,
+     2
+    ],
+    [
+     6,
+     2
+    ],
+    [
+     6,
+     6
+    ]
+   ],
+   "events": [
+    {
+     "cursor": 31,
+     "dice": [],
+     "changes": {
+      "Hob.own_turn_active": [
+       false,
+       true
+      ],
+      "Hob.opportunity_left": [
+       0,
+       1
+      ],
+      "Hob.turns": [
+       3,
+       4
+      ]
+     },
+     "event": {
+      "actor": 1,
+      "target_id": "Evoker",
+      "distance": 5.0
+     }
+    },
+    {
+     "cursor": 31,
+     "dice": [],
+     "changes": {},
+     "event": {
+      "decision": "main",
+      "actor": 1,
+      "legal": [
+       "Longsword"
+      ],
+      "rejected": {},
+      "reasons": {},
+      "preferred": "Longsword"
+     }
+    },
+    {
+     "cursor": 31,
+     "dice": [],
+     "changes": {},
+     "event": {
+      "actor": 1,
+      "ability": "Longsword",
+      "time": "main",
+      "cost": {}
+     }
+    },
+    {
+     "cursor": 31,
+     "dice": [
+      [
+       20,
+       10
+      ],
+      [
+       6,
+       2
+      ],
+      [
+       6,
+       2
+      ],
+      [
+       6,
+       6
+      ]
+     ],
+     "changes": {
+      "Evoker.parries": [
+       1,
+       2
+      ]
+     },
+     "event": {
+      "attacker": "Hobgoblin Warrior",
+      "target": "Evoker",
+      "label": "",
+      "initial_d20": 10,
+      "to_hit_mod": 2,
+      "d20_raw": 10,
+      "d20_total": 12,
+      "target_ac": 12,
+      "hit_chassis": true,
+      "deceptive_spend": 0,
+      "deceptive_bonus_vs_defense": 0,
+      "targeted": null,
+      "threatened": false,
+      "confirm_modifier": 2,
+      "confirm_raw": null,
+      "confirm_total": null,
+      "confirmed_crit": false,
+      "defense_note": "Parry 10 (2+2+6) vs target 10 -> DEFENDED",
+      "defense_rolled": true,
+      "defense_total": 10,
+      "defense_rolls": [
+       2,
+       2,
+       6
+      ],
+      "defense_target": 10,
+      "defended": true,
+      "result": "DEFENDED (GURPS contest)",
+      "damage_dealt": 0,
+      "defense_options": {
+       "dodge": "unresolved",
+       "parry": 10,
+       "prior_parries": 1
+      },
+      "active_defense": "Parry"
+     }
+    },
+    {
+     "cursor": 35,
+     "dice": [],
+     "changes": {},
+     "event": {
+      "actor": 1,
+      "target": 1,
+      "effect": "profile",
+      "value": 0
+     }
+    },
+    {
+     "cursor": 35,
+     "dice": [],
+     "changes": {
+      "Hob.own_turns_completed": [
+       3,
+       4
+      ],
+      "Hob.own_turn_active": [
+       true,
+       false
+      ]
+     },
+     "end": true
+    }
+   ]
+  },
+  {
+   "kind": "rejected",
+   "actor": "Evoker",
+   "plan": {
+    "main": "Magic Missile"
+   },
+   "reason": "illegal main action Magic Missile (insufficient resources)",
+   "cursor": 35,
+   "dice_drawn_in_discarded_copy": [],
+   "discarded_changes": {},
+   "dice_consumed": 0,
+   "committed_state_unchanged": true,
+   "discarded_events": [
+    {
+     "cursor": 35,
+     "dice": [],
+     "changes": {
+      "Evoker.own_turn_active": [
+       false,
+       true
+      ],
+      "Evoker.parries": [
+       2,
+       0
+      ],
+      "Evoker.turns": [
+       3,
+       4
+      ]
+     },
+     "event": {
+      "actor": 0,
+      "target_id": "Hob",
+      "distance": 5.0
+     }
+    },
+    {
+     "cursor": 35,
+     "dice": [],
+     "changes": {},
+     "event": {
+      "decision": "main",
+      "actor": 0,
+      "legal": [
+       "Ray of Frost",
+       "Quarterstaff"
+      ],
+      "rejected": {
+       "Magic Missile": "insufficient resources",
+       "Summon Monster I": "insufficient resources"
+      },
+      "reasons": {},
+      "preferred": "Magic Missile"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "turn",
+   "actor": "Evoker",
+   "round": 4,
+   "plan": {},
+   "skipped": false,
+   "cursor": 35,
+   "dice": [
+    [
+     20,
+     17
+    ],
+    [
+     6,
+     6
+    ],
+    [
+     6,
+     4
+    ],
+    [
+     6,
+     3
+    ],
+    [
+     6,
+     2
+    ]
+   ],
+   "events": [
+    {
+     "cursor": 35,
+     "dice": [],
+     "changes": {
+      "Evoker.own_turn_active": [
+       false,
+       true
+      ],
+      "Evoker.parries": [
+       2,
+       0
+      ],
+      "Evoker.turns": [
+       3,
+       4
+      ]
+     },
+     "event": {
+      "actor": 0,
+      "target_id": "Hob",
+      "distance": 5.0
+     }
+    },
+    {
+     "cursor": 35,
+     "dice": [],
+     "changes": {},
+     "event": {
+      "decision": "main",
+      "actor": 0,
+      "legal": [
+       "Quarterstaff"
+      ],
+      "rejected": {
+       "Magic Missile": "insufficient resources",
+       "Ray of Frost": "manual only",
+       "Summon Monster I": "insufficient resources"
+      },
+      "reasons": {},
+      "preferred": "Quarterstaff"
+     }
+    },
+    {
+     "cursor": 35,
+     "dice": [],
+     "changes": {},
+     "event": {
+      "actor": 0,
+      "ability": "Quarterstaff",
+      "time": "main",
+      "cost": {}
+     }
+    },
+    {
+     "cursor": 35,
+     "dice": [
+      [
+       20,
+       17
+      ],
+      [
+       6,
+       6
+      ],
+      [
+       6,
+       4
+      ],
+      [
+       6,
+       3
+      ],
+      [
+       6,
+       2
+      ]
+     ],
+     "changes": {
+      "Hob.hp": [
+       43,
+       41
+      ],
+      "Hob.parries": [
+       0,
+       1
+      ]
+     },
+     "event": {
+      "attacker": "Evoker",
+      "target": "Hobgoblin Warrior",
+      "label": "",
+      "initial_d20": 17,
+      "to_hit_mod": 1,
+      "d20_raw": 17,
+      "d20_total": 18,
+      "target_ac": 15,
+      "hit_chassis": true,
+      "deceptive_spend": 0,
+      "deceptive_bonus_vs_defense": 0,
+      "targeted": null,
+      "threatened": false,
+      "confirm_modifier": 1,
+      "confirm_raw": null,
+      "confirm_total": null,
+      "confirmed_crit": false,
+      "defense_note": "Parry 13 (6+4+3) vs target 10 -> FAILED",
+      "defense_rolled": true,
+      "defense_total": 13,
+      "defense_rolls": [
+       6,
+       4,
+       3
+      ],
+      "defense_target": 10,
+      "defended": false,
+      "dmg_rolls": [
+       2
+      ],
+      "dmg_mod": 0,
+      "mighty_blow_applied": false,
+      "raw_damage_before_dr": 2,
+      "dr_applied": 0,
+      "damage_after_dr": 2,
+      "multiplier": 1,
+      "multiplier_source": null,
+      "damage_dealt": 2,
+      "target_hp_after": 41,
+      "result": "HIT — damage dealt",
+      "defense_options": {
+       "dodge": "unresolved",
+       "parry": 10,
+       "prior_parries": 0
+      },
+      "active_defense": "Parry"
+     }
+    },
+    {
+     "cursor": 40,
+     "dice": [],
+     "changes": {
+      "score": [
+       [
+        4,
+        3
+       ],
+       [
+        5,
+        3
+       ]
+      ]
+     },
+     "event": {
+      "actor": 0,
+      "target": 0,
+      "effect": "profile",
+      "value": 0
+     }
+    },
+    {
+     "cursor": 40,
+     "dice": [],
+     "changes": {
+      "Evoker.own_turns_completed": [
+       3,
+       4
+      ],
+      "Evoker.own_turn_active": [
+       true,
+       false
+      ]
+     },
+     "end": true
+    }
+   ]
+  }
+ ],
+ "final_sha256": "d3882ad2b2b8c6fe74a93ae6ab097e66e7efb963add3c2a8571127761bd13073",
+ "winner": null
+}

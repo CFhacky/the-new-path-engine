@@ -6,7 +6,7 @@ use serde_json::{json, Value};
 struct Request {
     version: u8,
     scope: String,
-    transition: Transition,
+    transition: Value,
 }
 
 #[derive(Deserialize)]
@@ -227,7 +227,14 @@ pub fn resolve(line: &str) -> Result<Value, String> {
     if req.version != 1 || !matches!(req.scope.as_str(), "simulation" | "replay") {
         return Err("unsupported protocol or scope".into());
     }
-    let value = match req.transition {
+    Ok(json!({"result": apply(req.transition)?}))
+}
+
+/// One transition, tagged by `op`. The JSON protocol above and the kernel's
+/// own turn (`turn.rs`) both answer through here.
+pub fn apply(transition: Value) -> Result<Value, String> {
+    let transition: Transition = serde_json::from_value(transition).map_err(|e| e.to_string())?;
+    let value = match transition {
         Transition::WarbladePreparation {
             fighter,
             warblade,
@@ -699,5 +706,5 @@ pub fn resolve(line: &str) -> Result<Value, String> {
             json!([primary, additional])
         }
     };
-    Ok(json!({"result":value}))
+    Ok(value)
 }

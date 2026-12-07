@@ -1,0 +1,149 @@
+{
+  "first_contact": {
+    "observations": [
+      {
+        "observer": "traveler",
+        "target": "hidden watcher",
+        "cues": [
+          {
+            "resolution": "perceived",
+            "percept": "a boot scrapes stone",
+            "identifies": false,
+            "pinpoints": false
+          }
+        ]
+      }
+    ],
+    "source": "fixture:replace-with-governing-source"
+  },
+  "divination": {
+    "ability": "test oracle",
+    "question": "Who has the seal?",
+    "answer_source": "witness",
+    "reach": "yes",
+    "ward": "clear",
+    "knowledge": "knows",
+    "permitted_answer": "The messenger.",
+    "source": "fixture:replace-with-governing-source"
+  },
+  "exposure": {
+    "actor": "traveler",
+    "hazard": "cold",
+    "clock": "local minutes",
+    "start": 0,
+    "interval": 5,
+    "protected": [
+      {
+        "from": 0,
+        "until": 7
+      }
+    ],
+    "check": "governing exposure ruling",
+    "source": "fixture:replace-with-governing-source"
+  },
+  "pursuit": {
+    "fleeing": true,
+    "pursuer_follows": true,
+    "lead": 8,
+    "elapsed": 1,
+    "continuous_contact": false,
+    "last_known": "fork",
+    "routes": [
+      "east",
+      "west"
+    ],
+    "source": "fixture:replace-with-governing-source"
+  },
+  "planar_arrival": {
+    "crossing": "forced",
+    "entry": "allowed",
+    "displacement_result": "blocked",
+    "destination": "example plane",
+    "requested_traits": [
+      "time",
+      "gravity"
+    ],
+    "destination_traits": {
+      "gravity": "light"
+    },
+    "known_return": null,
+    "source": "fixture:replace-with-governing-source"
+  },
+  "unusual_action": {
+    "intent": "unfasten a seized hatch under time pressure",
+    "feasibility": "uncertain",
+    "uncertainty": "corroded bolts",
+    "rule": "governing skill",
+    "difficulty": "GM-established DC",
+    "failure_cost": "lose a turn",
+    "retry": "new tool or more time",
+    "source": "fixture:replace-with-governing-source"
+  },
+  "site_feature": {
+    "feature": "bell",
+    "observer": "scout",
+    "action": "bypass",
+    "initial": "armed",
+    "bypass_valid": true,
+    "source": "fixture:replace-with-governing-source"
+  },
+  "encounter_review": {
+    "stage": "prep",
+    "objective": "cross bridge",
+    "participants": [
+      "scout"
+    ],
+    "opposition": [
+      "custodian"
+    ],
+    "terrain": "narrow bridge",
+    "resources": "scout has no remaining healing",
+    "source": "fixture:replace-with-governing-source"
+  },
+  "item_conflict": {
+    "item": "example blade",
+    "wielder": "wielder",
+    "action": "show mercy",
+    "perceived": true,
+    "triggers": [
+      "show mercy"
+    ],
+    "wielder_test": "sheet's opposed check",
+    "item_test": "item's check",
+    "duration_rule": "governing item text",
+    "source": "fixture:replace-with-governing-source"
+  },
+  "local_market": {
+    "quantity": 6,
+    "stock": 8,
+    "committed": 4,
+    "unit_price": 10,
+    "buyer_funds": 50,
+    "deadline": 20,
+    "suppliers": [],
+    "source": "fixture:replace-with-governing-source"
+  },
+  "item_work": {
+    "action": "examine",
+    "item": "ring",
+    "holder": "scout",
+    "properties": [
+      "warmth"
+    ],
+    "observed_clues": [
+      "warm to touch"
+    ],
+    "source": "fixture:replace-with-governing-source"
+  },
+  "social_advancement": {
+    "action": "training",
+    "training_adopted": true,
+    "teacher": "guild clerk",
+    "requirements": {
+      "access": true
+    },
+    "required": 8,
+    "spent": 3,
+    "source": "fixture:replace-with-governing-source"
+  }
+}

@@ -1,5 +1,6 @@
 mod critical;
 mod transitions;
+mod turn;
 mod warblade;
 use serde::{Deserialize, Serialize};
 use serde_json::{json, Value};
@@ -9,7 +10,7 @@ use std::{
 };
 #[derive(Deserialize, Serialize)]
 #[serde(deny_unknown_fields)]
-struct State {
+pub struct State {
     order: Vec<String>,
     pending: Vec<String>,
     round: u64,
@@ -18,7 +19,7 @@ struct State {
 }
 #[derive(Deserialize)]
 #[serde(tag = "op", rename_all = "snake_case", deny_unknown_fields)]
-enum Op {
+pub enum Op {
     Begin,
     Finish { ready: Option<String> },
     Interrupt { actor: String, event: String },
@@ -41,7 +42,18 @@ fn run(line: &str) -> Result<Value, String> {
     if version != 1 || !matches!(scope.as_str(), "simulation" | "replay") {
         return Err("unsupported protocol or scope".into());
     }
-    let s = &mut state;
+    let result = schedule(&mut state, action)?;
+    Ok(json!({"state":state,"result":result}))
+}
+/// One scheduler transition, for the kernel turn: the timeline state and the
+/// operation as JSON, the next state and the result back.
+pub fn clock(state: &Value, action: Value) -> Result<(Value, Value), String> {
+    let mut s: State = serde_json::from_value(state.clone()).map_err(|e| e.to_string())?;
+    let action: Op = serde_json::from_value(action).map_err(|e| e.to_string())?;
+    let result = schedule(&mut s, action)?;
+    Ok((serde_json::to_value(&s).map_err(|e| e.to_string())?, result))
+}
+fn schedule(s: &mut State, action: Op) -> Result<Value, String> {
     let unique = |v: &Vec<String>| v.iter().collect::<HashSet<_>>().len() == v.len();
     if !unique(&s.order)
         || !unique(&s.pending)
@@ -90,7 +102,7 @@ fn run(line: &str) -> Result<Value, String> {
         }
         _ => return Err("illegal turn transition".into()),
     };
-    Ok(json!({"state":state,"result":result}))
+    Ok(result)
 }
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
@@ -106,6 +118,9 @@ fn dispatch(line: &str) -> Result<Value, String> {
     let v: Value = serde_json::from_str(line).map_err(|e| e.to_string())?;
     if v.get("transition").is_some() {
         return transitions::resolve(line);
+    }
+    if v.get("turn").is_some() {
+        return turn::resolve(line);
     }
     if v.get("location").is_some() {
         return critical::resolve(line);

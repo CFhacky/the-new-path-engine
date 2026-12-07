@@ -1,0 +1,2686 @@
+//! One complete roster turn owned by the kernel.
+//!
+//! The request carries the encounter state (compiled sheets included), the
+//! declaration and a retained dice tape. The kernel runs the turn from the
+//! declaration to the committed events and next state: round and turn upkeep,
+//! declaration checks, target choice, eligibility, the window sequence, costs,
+//! the strike with its active defense, injury, the critical table, expiry and
+//! the end of the turn. Python supplies the state and renders the log; it is
+//! never asked whether an action is legal or what step comes next.
+//!
+//! Supported slice: two actors on opposing teams whose sheets hold main-action
+//! abilities (melee and touch-ray profiles, energy spells, summons) with a
+//! hybrid Parry and daily spell pools, and no modifiers, forms, senses or
+//! terrain. Turns may move along a declared route, cast with Concentration,
+//! and declare or trigger Ready on the initiative timeline (`main.rs`
+//! scheduler). A creature with a named melee opportunity rule takes its
+//! attack of opportunity when an adjacent enemy casts; damage forces
+//! Concentration, and a caster the attack disables keeps the slot. A resolved
+//! single-target energy spell runs in the kernel (spell resistance, packets,
+//! typed damage). Leaving a threatened square by more than 5 ft (or passing
+//! through a reach sphere) provokes the same attack of opportunity, resolved
+//! before the mover's position changes; a withdrawal protects its first
+//! square, the move/main trade follows the actor's `standard` list, and a
+//! passed Mobility receipt adds +4 AC against the attack. An energy drop to
+//! zero HP, summoning and ray damage stay unsupported. Anything else
+//! returns
+//! `{"unsupported": reason}` before the turn starts, or at the step that needs
+//! it, so a test can never pass by handing execution back to Python.
+//!
+//! Replies: `{"state", "log", "checkpoints", "transitions"}` for an accepted
+//! turn; `{"rejected", "checkpoints", "transitions"}` for a declaration the
+//! rules refuse (the caller's state is untouched); `{"unsupported"}`.
+//! Checkpoints follow `scripts/event_trace.py`, so the Python combat log can
+//! record and render a kernel turn exactly as it records a Python one.
+
+use serde_json::{json, Map, Value};
+
+use crate::{critical, transitions};
+
+pub enum Stop {
+    Rejected(String),
+    Unsupported(String),
+}
+
+type R<T> = Result<T, Stop>;
+
+fn reject<T>(why: impl Into<String>) -> R<T> {
+    Err(Stop::Rejected(why.into()))
+}
+
+fn unsupported<T>(why: impl Into<String>) -> R<T> {
+    Err(Stop::Unsupported(why.into()))
+}
+
+const STATE_KEYS: [&str; 17] = [
+    "summons",
+    "activity",
+    "actors",
+    "sheets",
+    "units",
+    "seed",
+    "index",
+    "score",
+    "initiative",
+    "order",
+    "winner",
+    "escaped",
+    "tape",
+    "cursor",
+    "trace_choices",
+    "timeline",
+    "held",
+];
+const CARD_KEYS: [&str; 22] = [
+    "senses",
+    "name", "system", "status", "scope", "source", "reviewed", "hp", "max_hp", "ac", "touch",
+    "dr", "sr", "defense", "initiative", "bab", "saves", "skills", "abilities", "omitted", "pools",
+    "policy",
+];
+const UNIT_KEYS: [&str; 20] = [
+    "flat_footed",
+    "form",
+    "fatigue",
+    "committed",
+    "native",
+    "left",
+    "spent",
+    "cool",
+    "mods",
+    "swift_debt",
+    "reactions",
+    "opportunity_max",
+    "opportunity_left",
+    "opportunity_source",
+    "parries",
+    "statuses",
+    "observed",
+    "conceded",
+    "turns",
+    "dreams",
+];
+const NATIVE_KEYS: [&str; 25] = [
+    "name",
+    "ac",
+    "dr",
+    "defense_skill",
+    "defense_value",
+    "hp",
+    "all_out",
+    "multi_threat_count",
+    "is_mob",
+    "mob_count",
+    "mob_starting_count",
+    "leader_down",
+    "max_hp",
+    "no_brain",
+    "incapacitated",
+    "crippled",
+    "no_head",
+    "no_neck",
+    "own_turns_completed",
+    "own_turn_active",
+    "critical_expires_after_own_turn",
+    "stance",
+    "stance_defense_delta",
+    "critical_immune",
+    "nonlethal",
+];
+const PROFILE_KEYS: [&str; 14] = [
+    "op",
+    "accuracy",
+    "dice",
+    "bonus",
+    "critical",
+    "multiplier",
+    "power_category",
+    "damage_kind",
+    "ranged",
+    "touch",
+    "fury",
+    "max_range",
+    "shoot_into_melee",
+    "ray_cl",
+];
+const ENERGY_KEYS: [&str; 9] =
+    ["op", "value", "packets", "max_range", "target", "kind", "cl", "sr", "condition"];
+const RULE_KEYS: [&str; 8] =
+    ["time", "effects", "manual", "verbal", "cost", "provokes", "needs_sight", "full_round"];
+/// skill_check.ACTIONS_TABLE rows the slice can provoke with (provokes_aoo True).
+const PROVOKING: [&str; 2] = [CASTING, "move more than 5 feet"];
+const CASTING: &str = "cast a spell (1 action casting time)";
+/// skill_check.ACTIONS_TABLE["_source"].
+const ACTION_SOURCE: &str = "PH p.133-160";
+const ACTOR_KEYS: [&str; 9] =
+    ["id", "team", "position", "speed", "spells", "standard", "opportunity", "flat_footed", "summoned_by"];
+/// Every declaration key the roster accepts (roster.py `run`).
+const DECLARATIONS: [&str; 23] = [
+    "toward",
+    "stride",
+    "path",
+    "retrieve",
+    "shadow",
+    "target",
+    "move",
+    "exit",
+    "form",
+    "main",
+    "swift",
+    "ready",
+    "dodge_target",
+    "flanking",
+    "power_attack",
+    "expertise",
+    "purge_group",
+    "withdraw",
+    "tumble",
+    "tumble_order",
+    "accelerated_tumble",
+    "drop_item",
+    "note_scent",
+];
+const SUPPORTED_DECLARATIONS: [&str; 9] =
+    ["main", "swift", "target", "power_attack", "expertise", "move", "path", "ready", "withdraw"];
+const SEVERITY: [&str; 4] = [
+    "Light — no lasting effect, GM narrates the graze",
+    "Serious — bleeding/penalty, GM narrates the wound",
+    "Critical — apply the location consequence",
+    "Lethal — instant severe consequence (Strike to Injure escalation)",
+];
+
+/// Python `repr`, for error text that must match the reference byte for byte.
+fn py_repr(v: &Value) -> String {
+    match v {
+        Value::Null => "None".into(),
+        Value::Bool(b) => (if *b { "True" } else { "False" }).into(),
+        Value::Number(n) => match n.as_f64() {
+            Some(f) if n.is_f64() && f.fract() == 0.0 && f.abs() < 1e16 => format!("{f:.1}"),
+            _ => n.to_string(),
+        },
+        Value::String(s) => format!("'{}'", s.replace('\\', "\\\\").replace('\'', "\\'")),
+        Value::Array(a) => format!("[{}]", a.iter().map(py_repr).collect::<Vec<_>>().join(", ")),
+        Value::Object(m) => format!(
+            "{{{}}}",
+            m.iter()
+                .map(|(k, v)| format!("'{}': {}", k, py_repr(v)))
+                .collect::<Vec<_>>()
+                .join(", ")
+        ),
+    }
+}
+
+/// Python `str`.
+fn py_str(v: &Value) -> String {
+    match v {
+        Value::String(s) => s.clone(),
+        _ => py_repr(v),
+    }
+}
+
+fn is_int(v: &Value) -> bool {
+    v.is_i64() || v.is_u64()
+}
+
+/// `sheets.integer`: an exact int in range, else the reference message.
+fn integer(v: &Value, low: i64, high: i64) -> R<i64> {
+    match v.as_i64() {
+        Some(x) if is_int(v) && low <= x && x <= high => Ok(x),
+        _ => reject(format!("expected integer {low}..{high}, got {}", py_repr(v))),
+    }
+}
+
+/// `NdM[+K]` as `fused_round.roll_dice_expr` reads it.
+fn parse_dice(expr: &str) -> Option<(i64, i64, i64)> {
+    let s = expr.trim();
+    let d = s.find(['d', 'D'])?;
+    let count: i64 = s[..d].parse().ok().filter(|_| s[..d].bytes().all(|b| b.is_ascii_digit()))?;
+    let rest = &s[d + 1..];
+    let digits = rest.bytes().take_while(u8::is_ascii_digit).count();
+    if digits == 0 {
+        return None;
+    }
+    let sides: i64 = rest[..digits].parse().ok()?;
+    let tail = rest[digits..].trim();
+    let modifier = if tail.is_empty() {
+        0
+    } else {
+        let sign = match tail.as_bytes()[0] {
+            b'+' => 1,
+            b'-' => -1,
+            _ => return None,
+        };
+        let n = tail[1..].trim();
+        if n.is_empty() || !n.bytes().all(|b| b.is_ascii_digit()) {
+            return None;
+        }
+        sign * n.parse::<i64>().ok()?
+    };
+    Some((count, sides, modifier))
+}
+
+// ---------------------------------------------------------------- geometry
+
+type P = [f64; 3];
+
+/// A JSON number as Python reads it in arithmetic (bools count as 0 and 1).
+fn real(v: &Value) -> Option<f64> {
+    match v {
+        Value::Bool(b) => Some(f64::from(u8::from(*b))),
+        _ => v.as_f64(),
+    }
+}
+
+fn coords(v: &Value) -> Option<P> {
+    match v.as_array().map(Vec::as_slice) {
+        Some([x, y, z]) => Some([real(x)?, real(y)?, real(z)?]),
+        _ => None,
+    }
+}
+
+/// Python's `math.dist`: the square root of the exact sum of squares,
+/// correctly rounded. The sum is kept as a double-double and the root gets
+/// one Newton correction, so integer and half-integer layouts match exactly.
+fn dist(a: P, b: P) -> f64 {
+    let (mut hi, mut lo) = (0.0f64, 0.0f64);
+    for c in 0..3 {
+        let d = a[c] - b[c];
+        let p = d * d;
+        let e = d.mul_add(d, -p);
+        let s = hi + p;
+        let v = s - hi;
+        lo += (hi - (s - v)) + (p - v) + e;
+        hi = s;
+    }
+    let s = hi + lo;
+    let l = lo - (s - hi);
+    if s <= 0.0 {
+        return 0.0;
+    }
+    let r = s.sqrt();
+    r + ((-r).mul_add(r, s) + l) / (2.0 * r)
+}
+
+/// roster.range_entry: earliest fraction of a→b within `radius` of `centre`.
+fn range_entry(a: P, b: P, centre: P, radius: Option<f64>) -> Option<f64> {
+    let Some(radius) = radius else {
+        return Some(0.0);
+    };
+    let d = [b[0] - a[0], b[1] - a[1], b[2] - a[2]];
+    let f = [a[0] - centre[0], a[1] - centre[1], a[2] - centre[2]];
+    let aa = d[0] * d[0] + d[1] * d[1] + d[2] * d[2];
+    let bb = 2.0 * (f[0] * d[0] + f[1] * d[1] + f[2] * d[2]);
+    let cc = (f[0] * f[0] + f[1] * f[1] + f[2] * f[2]) - radius * radius;
+    if cc <= 1e-9 {
+        return Some(0.0);
+    }
+    if aa == 0.0 {
+        return None;
+    }
+    let disc = bb * bb - 4.0 * aa * cc;
+    if disc < 0.0 {
+        return None;
+    }
+    let t = (-bb - disc.sqrt()) / (2.0 * aa);
+    (0.0..=1.0).contains(&t).then_some(t)
+}
+
+/// terrain.interval for a reach sphere (its bounding box plus the radius).
+fn sphere_interval(a: P, b: P, centre: P, radius: f64) -> Option<(f64, f64)> {
+    let (mut lo, mut hi) = (0.0f64, 1.0f64);
+    for c in 0..3 {
+        let (x, y, l, h) = (a[c], b[c], centre[c] - radius, centre[c] + radius);
+        if x == y {
+            if !(l <= x && x <= h) {
+                return None;
+            }
+        } else {
+            let (p, q) = ((l - x) / (y - x), (h - x) / (y - x));
+            let (u, v) = if q < p { (q, p) } else { (p, q) };
+            lo = lo.max(u);
+            hi = hi.min(v);
+            if lo > hi {
+                return None;
+            }
+        }
+    }
+    let mid = |c: usize| ((centre[c] - radius) + (centre[c] + radius)) / 2.0;
+    let delta = [b[0] - a[0], b[1] - a[1], b[2] - a[2]];
+    let offset = [a[0] - mid(0), a[1] - mid(1), a[2] - mid(2)];
+    let aa = delta[0] * delta[0] + delta[1] * delta[1] + delta[2] * delta[2];
+    let bb = delta[0] * offset[0] + delta[1] * offset[1] + delta[2] * offset[2];
+    let cc = (offset[0] * offset[0] + offset[1] * offset[1] + offset[2] * offset[2]) - radius * radius;
+    if aa == 0.0 {
+        return (cc <= 0.0).then_some((lo, hi));
+    }
+    let disc = bb * bb - aa * cc;
+    if disc < 0.0 {
+        return None;
+    }
+    lo = lo.max((-bb - disc.sqrt()) / aa);
+    hi = hi.min((-bb + disc.sqrt()) / aa);
+    (lo <= hi).then_some((lo, hi))
+}
+
+/// terrain.crossed_reach_exit: the fraction where a segment that starts and
+/// ends outside a reach sphere leaves it.
+fn crossed_reach_exit(start: P, end: P, centre: P, reach: f64) -> Option<f64> {
+    if reach <= 0.0 || dist(start, centre).min(dist(end, centre)) <= reach {
+        return None;
+    }
+    let (lo, hi) = sphere_interval(start, end, centre, reach)?;
+    (hi - lo > 1e-10).then_some(hi)
+}
+
+fn lerp(a: P, b: P, t: f64) -> Value {
+    json!([a[0] + t * (b[0] - a[0]), a[1] + t * (b[1] - a[1]), a[2] + t * (b[2] - a[2])])
+}
+
+pub fn resolve(line: &str) -> Result<Value, String> {
+    let v: Value = serde_json::from_str(line).map_err(|e| e.to_string())?;
+    if v.get("version") != Some(&json!(1))
+        || !matches!(
+            v.get("scope").and_then(Value::as_str),
+            Some("simulation" | "replay")
+        )
+    {
+        return Err("unsupported protocol or scope".into());
+    }
+    let turn = v
+        .get("turn")
+        .and_then(Value::as_object)
+        .ok_or("turn request needs a state and a plan")?;
+    if turn.keys().any(|k| k != "state" && k != "plan") {
+        return Err("unknown turn request field".into());
+    }
+    let state = turn.get("state").cloned().ok_or("turn request needs a state")?;
+    let plan = match turn.get("plan") {
+        None | Some(Value::Null) => Map::new(),
+        Some(Value::Object(m)) => m.clone(),
+        Some(_) => return Err("a declaration must be a mapping".into()),
+    };
+    Ok(run(state, plan))
+}
+
+pub fn run(state: Value, plan: Map<String, Value>) -> Value {
+    let mut t = match Turn::new(state) {
+        Ok(t) => t,
+        Err(Stop::Unsupported(why)) => return json!({ "unsupported": why }),
+        Err(Stop::Rejected(why)) => return json!({"rejected": why, "checkpoints": []}),
+    };
+    t.checkpoint("begin", Value::Object(plan.clone()));
+    match t.turn(plan) {
+        Ok(log) => {
+            t.checkpoint("end", log.clone());
+            t.settle();
+            json!({"state": t.s, "log": log, "checkpoints": t.checkpoints, "transitions": t.ops})
+        }
+        Err(Stop::Rejected(why)) => {
+            t.checkpoint("exception", json!({"type": "ValueError", "message": why}));
+            json!({"rejected": why, "checkpoints": t.checkpoints, "transitions": t.ops})
+        }
+        Err(Stop::Unsupported(why)) => json!({ "unsupported": why }),
+    }
+}
+
+struct Turn {
+    s: Value,
+    n: usize,
+    i: usize,
+    round: i64,
+    ids: Vec<String>,
+    target: Option<usize>,
+    events: Vec<Value>,
+    dice: Vec<Value>,
+    checkpoints: Vec<Value>,
+    depth: u32,
+    swift: bool,
+    trace: bool,
+    ops: Map<String, Value>,
+    /// A Ready declared this turn (roster.Turn.declaration).
+    declaration: Option<Value>,
+    /// The move action was spent moving (roster.Turn.moved).
+    moved: bool,
+    /// HP lost by a caster while a summoning is under way (roster Body.watch).
+    watch: Vec<Option<Vec<i64>>>,
+    /// A sense on some sheet (roster.Turn.sensing_active).
+    sensing: bool,
+}
+
+impl Turn {
+    fn new(mut s: Value) -> R<Turn> {
+        let state = match s.as_object() {
+            Some(m) => m,
+            None => return unsupported("state must be a mapping"),
+        };
+        for k in state.keys() {
+            if !STATE_KEYS.contains(&k.as_str()) {
+                return unsupported(format!("state key {k}"));
+            }
+        }
+        if !state.get("tape").is_some_and(Value::is_array) {
+            return unsupported("dice without a retained tape");
+        }
+        let units = state.get("units").and_then(Value::as_array).map_or(0, Vec::len);
+        let actors = state.get("actors").and_then(Value::as_array).map_or(0, Vec::len);
+        let sheets = state.get("sheets").and_then(Value::as_array).map_or(0, Vec::len);
+        let order: Vec<usize> = state
+            .get("order")
+            .and_then(Value::as_array)
+            .map(|o| o.iter().filter_map(|x| x.as_u64().map(|x| x as usize)).collect())
+            .unwrap_or_default();
+        let n = units;
+        let mut sorted = order.clone();
+        sorted.sort_unstable();
+        if !(2..=4).contains(&n) || actors != n || sheets != n || sorted != (0..n).collect::<Vec<_>>() {
+            return unsupported("roster size other than two to four creatures");
+        }
+        let index = match state.get("index").and_then(Value::as_u64) {
+            Some(x) => x,
+            None => return unsupported("turn index"),
+        };
+        if state.get("escaped").and_then(Value::as_array).map_or(true, |e| !e.is_empty()) {
+            return unsupported("escaped actors");
+        }
+        if !state
+            .get("score")
+            .and_then(Value::as_array)
+            .is_some_and(|x| x.len() == n && x.iter().all(Value::is_i64))
+        {
+            return unsupported("score");
+        }
+        let trace = match state.get("trace_choices") {
+            None => false,
+            Some(Value::Bool(b)) => *b,
+            Some(_) => return unsupported("trace_choices flag"),
+        };
+        let mut ids = Vec::new();
+        let mut teams = Vec::new();
+        for a in state["actors"].as_array().into_iter().flatten() {
+            let a = match a.as_object() {
+                Some(a) => a,
+                None => return unsupported("actor record"),
+            };
+            if let Some(k) = a
+                .keys()
+                .find(|k| !ACTOR_KEYS.contains(&k.as_str()))
+            {
+                return unsupported(format!("actor key {k}"));
+            }
+            if !a.get("speed").map_or(true, |s| is_int(s) && s.as_i64().is_some_and(|s| s >= 0)) {
+                return unsupported("actor speed");
+            }
+            if !a.get("standard").map_or(true, |s| s.as_array().is_some_and(|s| s.iter().all(Value::is_string))) {
+                return unsupported("standard actions");
+            }
+            if !a.get("spells").map_or(true, |s| {
+                s.as_object().is_some_and(|s| {
+                    s.values().all(|x| {
+                        x.as_object().is_some_and(|x| {
+                            x.len() == 2
+                                && x.get("level").is_some_and(is_int)
+                                && x.get("concentration").is_some_and(is_int)
+                        })
+                    })
+                })
+            }) {
+                return unsupported("spell record");
+            }
+            let (Some(id), Some(team)) = (a.get("id").and_then(Value::as_str), a.get("team").and_then(Value::as_str))
+            else {
+                return unsupported("actor id or team");
+            };
+            if !a
+                .get("position")
+                .and_then(Value::as_array)
+                .is_some_and(|p| p.len() == 3 && p.iter().all(Value::is_number))
+            {
+                return unsupported("position");
+            }
+            ids.push(id.to_string());
+            teams.push(team.to_string());
+        }
+        if teams.iter().all(|t| *t == teams[0]) {
+            return unsupported("actors on one team");
+        }
+        if (1..n).any(|k| ids[..k].contains(&ids[k])) {
+            return unsupported("duplicate actor ids");
+        }
+        // Summoned creatures (roster.start): one pending-or-later record per
+        // creature declared summoned_by a teammate.
+        let summoned: Vec<(String, String)> = state["actors"]
+            .as_array()
+            .into_iter()
+            .flatten()
+            .filter_map(|a| Some((a["id"].as_str()?.to_string(), a.get("summoned_by")?.clone())))
+            .map(|(id, by)| (id, by.as_str().unwrap_or("").to_string()))
+            .collect();
+        for (id, by) in &summoned {
+            let (Some(a), Some(b)) = (ids.iter().position(|x| x == id), ids.iter().position(|x| x == by)) else {
+                return unsupported("summoned_by names no actor");
+            };
+            if a == b || teams[a] != teams[b] {
+                return unsupported("summoned_by names no teammate");
+            }
+        }
+        match state.get("summons") {
+            None if summoned.is_empty() => {}
+            Some(Value::Object(records)) if records.len() == summoned.len() => {
+                for (id, by) in &summoned {
+                    let Some(r) = records.get(id).and_then(Value::as_object) else {
+                        return unsupported("summons record");
+                    };
+                    let st = r.get("state").and_then(Value::as_str).unwrap_or("");
+                    let mut want: Vec<&str> = vec!["by", "state"];
+                    match st {
+                        "pending" => {}
+                        "casting" | "failed" if !r.contains_key("until") => want.extend(["rule", "from", "duration"]),
+                        "failed" | "active" => want.extend(["rule", "from", "duration", "until"]),
+                        _ => return unsupported("summons record"),
+                    }
+                    let ints_ok = ["from", "duration", "until"].iter().all(|k| r.get(*k).map_or(true, is_int));
+                    let caster = ids.iter().position(|x| x == by).unwrap_or(0);
+                    let spell_ok = r.get("rule").map_or(true, |rule| {
+                        rule.as_str().is_some_and(|rule| state["actors"][caster]["spells"].get(rule).is_some())
+                    });
+                    if r.len() != want.len() || want.iter().any(|k| !r.contains_key(*k)) || r["by"] != json!(by)
+                        || !ints_ok || !spell_ok
+                    {
+                        return unsupported("summons record");
+                    }
+                }
+            }
+            _ => return unsupported("summons record"),
+        }
+        if !state.get("activity").map_or(true, |a| a.as_object().is_some_and(|a| a.values().all(Value::is_object))) {
+            return unsupported("activity record");
+        }
+        for sheet in state["sheets"].as_array().into_iter().flatten() {
+            Self::check_sheet(sheet)?;
+        }
+        for (k, unit) in state["units"].as_array().into_iter().flatten().enumerate() {
+            Self::check_unit(unit)?;
+            let pools = state["sheets"][k]["card"]["pools"].as_object();
+            let left = unit["left"].as_object();
+            if pools.map(|p| p.keys().collect::<Vec<_>>()) != left.map(|l| l.keys().collect::<Vec<_>>()) {
+                return unsupported("pool balances other than the card's pools");
+            }
+            Self::check_threat(&state["actors"][k], &state["sheets"][k]["rules"])?;
+        }
+        // The initiative timeline and held Ready actions (roster.Turn with clock).
+        let timeline = state.get("timeline");
+        if timeline.is_some() != state.get("held").is_some() {
+            return unsupported("timeline without held actions");
+        }
+        let (i, round) = if let Some(tl) = timeline {
+            let strings = |k: &str| -> Option<Vec<String>> {
+                tl.get(k)?.as_array()?.iter().map(|x| x.as_str().map(String::from)).collect()
+            };
+            let (Some(tl_order), Some(pending)) = (strings("order"), strings("pending")) else {
+                return unsupported("timeline record");
+            };
+            let ready = tl.get("ready").and_then(Value::as_object);
+            if tl.as_object().map_or(0, Map::len) != 5
+                || !tl.get("round").is_some_and(|r| is_int(r) && r.as_i64().is_some_and(|r| r >= 1))
+                || tl.get("opened") != Some(&json!(false))
+                || ready.is_none()
+                || tl_order.len() != n
+                || ids.iter().any(|x| !tl_order.contains(x))
+                || pending.is_empty()
+            {
+                return unsupported("timeline record");
+            }
+            let held = match state["held"].as_object() {
+                Some(h) => h,
+                None => return unsupported("held actions"),
+            };
+            for (key, h) in held {
+                let ok = ids.contains(key)
+                    && h.as_object().is_some_and(|h| {
+                        let n = h.len();
+                        (n == 3 || (n == 4 && h.get("within").is_some_and(is_int)))
+                            && ["against", "when", "action"].iter().all(|k| h.get(*k).is_some_and(Value::is_string))
+                    })
+                    && ready.and_then(|r| r.get(key)) == h.get("when");
+                if !ok {
+                    return unsupported("inconsistent Ready state");
+                }
+            }
+            if ready.is_some_and(|r| r.keys().any(|k| !held.contains_key(k))) {
+                return unsupported("inconsistent Ready state");
+            }
+            let first = ids.iter().position(|x| *x == pending[0]);
+            match first {
+                Some(k) => (k, tl["round"].as_i64().unwrap_or(1)),
+                None => return unsupported("timeline record"),
+            }
+        } else {
+            (order[(index % n as u64) as usize], 1 + (index / n as u64) as i64)
+        };
+        // Defender.__post_init__ normalisation.
+        for k in 0..n {
+            let native = &mut s["units"][k]["native"];
+            if native["max_hp"].is_null() {
+                native["max_hp"] = native["hp"].clone();
+            }
+            if native["incapacitated"] == json!(true) && native["critical_expires_after_own_turn"].is_null() {
+                native["critical_expires_after_own_turn"] =
+                    json!(native["own_turns_completed"].as_i64().unwrap_or(0) + 1);
+            }
+        }
+        let mut watch = vec![None; n];
+        for r in s.get("summons").and_then(Value::as_object).into_iter().flat_map(|m| m.values()) {
+            if r["state"] == json!("casting") {
+                if let Some(k) = ids.iter().position(|x| Some(x.as_str()) == r["by"].as_str()) {
+                    watch[k] = Some(Vec::new());
+                }
+            }
+        }
+        let sensing = s["sheets"].as_array().into_iter().flatten().any(|sh| {
+            sh["card"].get("senses").and_then(Value::as_object).is_some_and(|x| !x.is_empty())
+        });
+        Ok(Turn {
+            s,
+            n,
+            watch,
+            sensing,
+            i,
+            round,
+            ids,
+            target: None,
+            events: Vec::new(),
+            dice: Vec::new(),
+            checkpoints: Vec::new(),
+            depth: 0,
+            swift: false,
+            trace,
+            ops: Map::new(),
+            declaration: None,
+            moved: false,
+        })
+    }
+
+    fn check_sheet(sheet: &Value) -> R<()> {
+        let card = match sheet.get("card").and_then(Value::as_object) {
+            Some(c) => c,
+            None => return unsupported("sheet without a card"),
+        };
+        if let Some(k) = card.keys().find(|k| !CARD_KEYS.contains(&k.as_str())) {
+            return unsupported(format!("card key {k}"));
+        }
+        if let Some(senses) = card.get("senses") {
+            // Scent only: with every creature in plain sight it locates nothing
+            // new (roster.Turn.notice and sense_sees), but it turns on the
+            // activity record.
+            let ok = senses.as_object().is_some_and(|x| {
+                x.iter().all(|(k, v)| {
+                    k == "scent"
+                        && v.as_object().is_some_and(|v| {
+                            v.keys().all(|k| k == "range" || k == "source") && v.get("range").is_some_and(Value::is_number)
+                        })
+                })
+            });
+            if !ok {
+                return unsupported("senses other than scent");
+            }
+        }
+        if !card.get("sr").map_or(true, |v| is_int(v) && v.as_i64().is_some_and(|v| v >= 0)) {
+            return unsupported("spell resistance other than a whole number");
+        }
+        let pools = match card.get("pools").and_then(Value::as_object) {
+            Some(p) => p,
+            None => return unsupported("resource pools"),
+        };
+        for pool in pools.values() {
+            let ok = pool.as_object().is_some_and(|p| {
+                p.keys().all(|k| matches!(k.as_str(), "max" | "reset" | "regen"))
+                    && p.get("max").is_some_and(is_int)
+                    && p.get("reset").map_or(true, Value::is_string)
+                    && p.get("regen").map_or(true, is_int)
+            });
+            if !ok {
+                return unsupported("resource pool record");
+            }
+        }
+        if !card.get("touch").is_some_and(is_int) {
+            return unsupported("touch AC");
+        }
+        if !card.get("bab").is_some_and(Value::is_i64) {
+            return unsupported("base attack bonus");
+        }
+        let rules = match sheet.get("rules").and_then(Value::as_object) {
+            Some(r) => r,
+            None => return unsupported("sheet without rules"),
+        };
+        let policy = match card.get("policy").and_then(Value::as_array) {
+            Some(p) => p,
+            None => return unsupported("card without a policy"),
+        };
+        for name in policy {
+            if !name.as_str().is_some_and(|n| rules.contains_key(n)) {
+                return unsupported("policy names an unknown rule");
+            }
+        }
+        if let Some(checks) = sheet.get("feat_checks") {
+            if !checks.as_array().is_some_and(|c| {
+                c.iter().all(|r| r.get("name").is_some_and(Value::is_string) && r.get("status").is_some())
+            }) {
+                return unsupported("feat check record");
+            }
+        }
+        for (name, rule) in rules {
+            let rule = match rule.as_object() {
+                Some(r) => r,
+                None => return unsupported(format!("rule {name}")),
+            };
+            if let Some(k) = rule.keys().find(|k| !RULE_KEYS.contains(&k.as_str())) {
+                return unsupported(format!("rule key {k} on {name}"));
+            }
+            for k in ["manual", "verbal", "needs_sight", "full_round"] {
+                if !rule.get(k).map_or(true, Value::is_boolean) {
+                    return unsupported(format!("rule flag {k} on {name}"));
+                }
+            }
+            if !rule.get("provokes").map_or(true, Value::is_string) {
+                return unsupported(format!("provoking action on {name}"));
+            }
+            let costs_ok = rule.get("cost").map_or(true, |c| {
+                c.as_object().is_some_and(|c| {
+                    c.iter().all(|(k, n)| pools.contains_key(k) && is_int(n) && n.as_i64().is_some_and(|n| n >= 0))
+                })
+            });
+            if !costs_ok {
+                return unsupported(format!("cost on {name}"));
+            }
+            if rule.get("time").and_then(Value::as_str) != Some("main") {
+                return unsupported(format!("rule timing other than main on {name}"));
+            }
+            let effects = rule.get("effects").and_then(Value::as_array);
+            let Some([e]) = effects.map(Vec::as_slice) else {
+                return unsupported(format!("rule {name} with other than one effect"));
+            };
+            let e = match e.as_object() {
+                Some(e) => e,
+                None => return unsupported(format!("effect on {name}")),
+            };
+            match e.get("op").and_then(Value::as_str) {
+                Some("profile") => {}
+                Some("energy") => {
+                    if let Some(k) = e.keys().find(|k| !ENERGY_KEYS.contains(&k.as_str())) {
+                        return unsupported(format!("energy key {k} on {name}"));
+                    }
+                    if !e.get("max_range").map_or(true, Value::is_number) {
+                        return unsupported(format!("spell range on {name}"));
+                    }
+                    if e.get("target").is_some_and(|t| t != "other") {
+                        return unsupported(format!("energy target on {name}"));
+                    }
+                    if !Self::energy_shape(e) {
+                        return unsupported(format!("energy shape on {name}"));
+                    }
+                    continue;
+                }
+                Some("summon") => {
+                    if e.keys().any(|k| k != "op" && k != "duration") {
+                        return unsupported(format!("summon record on {name}"));
+                    }
+                    continue;
+                }
+                _ => return unsupported(format!("effect other than a profile, energy or summon on {name}")),
+            }
+            for k in ["ranged", "touch", "fury", "shoot_into_melee"] {
+                if !e.get(k).map_or(true, Value::is_boolean) {
+                    return unsupported(format!("profile flag {k} on {name}"));
+                }
+            }
+            if !e.get("max_range").map_or(true, Value::is_number)
+                || !e.get("damage_kind").map_or(true, Value::is_string)
+                || !e.get("ray_cl").map_or(true, is_int)
+            {
+                return unsupported(format!("ranged profile numbers on {name}"));
+            }
+            if let Some(k) = e.keys().find(|k| !PROFILE_KEYS.contains(&k.as_str())) {
+                return unsupported(format!("profile key {k} on {name}"));
+            }
+            let dice = e.get("dice").and_then(Value::as_str).and_then(parse_dice);
+            if !dice.is_some_and(|(_, sides, _)| sides >= 1) {
+                return unsupported(format!("dice expression on {name}"));
+            }
+            let int_or_absent = |k: &str| e.get(k).map_or(true, Value::is_i64);
+            if !e.get("accuracy").is_some_and(Value::is_i64)
+                || !int_or_absent("bonus")
+                || !int_or_absent("critical")
+                || !e.get("multiplier").map_or(true, |m| m.as_i64().is_some_and(|m| m >= 1))
+            {
+                return unsupported(format!("profile numbers on {name}"));
+            }
+        }
+        Ok(())
+    }
+
+    /// A single-target energy effect the kernel resolves: aimed at the
+    /// opponent, no save, area, bypass or physical damage, and a value that
+    /// can never be negative.
+    fn energy_shape(e: &Map<String, Value>) -> bool {
+        fn at_least(v: &Value, low: i64) -> bool {
+            is_int(v) && v.as_i64().is_some_and(|x| x >= low)
+        }
+        let value = match e.get("value") {
+            None => true,
+            Some(Value::String(s)) => {
+                parse_dice(s).is_some_and(|(count, sides, modifier)| sides >= 1 && count + modifier >= 0)
+            }
+            Some(v) => at_least(v, 0),
+        };
+        let sr = match e.get("sr") {
+            None | Some(Value::Bool(false)) => true,
+            Some(Value::Bool(true)) => e.get("cl").is_some_and(Value::is_i64),
+            Some(_) => false,
+        };
+        e.get("target") == Some(&json!("other"))
+            && e.get("kind").and_then(Value::as_str).is_some_and(|k| k != "physical")
+            && value
+            && sr
+            && e.get("packets").map_or(true, |p| at_least(p, 1))
+            && e.get("max_range").map_or(true, Value::is_i64)
+            && e.get("cl").map_or(true, Value::is_i64)
+            && e.get("condition").map_or(true, Value::is_string)
+    }
+
+    /// The actor's attack of opportunity (roster.Turn.opportunity_rule): one
+    /// named ordinary melee profile, and a declared flat-footed opening.
+    fn check_threat(actor: &Value, rules: &Value) -> R<()> {
+        match actor.get("opportunity") {
+            None => {}
+            Some(Value::Object(_)) => return unsupported("opportunity by form"),
+            Some(Value::String(name)) => {
+                let e = &rules[name.as_str()]["effects"][0];
+                if e["op"] != json!("profile")
+                    || e.get("ranged") == Some(&json!(true))
+                    || e.get("touch") == Some(&json!(true))
+                    || e.get("max_range").is_some()
+                    || e.get("damage_kind").is_some()
+                    || e.get("ray_cl").is_some()
+                    || rules[name.as_str()].get("provokes").is_some()
+                {
+                    return unsupported("opportunity rule");
+                }
+            }
+            Some(_) => return unsupported("opportunity rule"),
+        }
+        if actor.get("flat_footed").is_some_and(|f| f != &json!(true)) {
+            return unsupported("flat-footed flag");
+        }
+        Ok(())
+    }
+
+    fn check_unit(unit: &Value) -> R<()> {
+        let u = match unit.as_object() {
+            Some(u) => u,
+            None => return unsupported("unit record"),
+        };
+        if let Some(k) = u.keys().find(|k| !UNIT_KEYS.contains(&k.as_str())) {
+            return unsupported(format!("unit key {k}"));
+        }
+        let empty_list = |k: &str| u.get(k).is_some_and(|v| v.as_array().is_some_and(Vec::is_empty));
+        let empty_map = |k: &str| u.get(k).is_some_and(|v| v.as_object().is_some_and(Map::is_empty));
+        if !u.get("form").is_some_and(Value::is_null) {
+            return unsupported("forms");
+        }
+        if !empty_list("mods") {
+            return unsupported("active modifiers");
+        }
+        if !empty_list("statuses") || !empty_list("spent") || !empty_map("cool") {
+            return unsupported("statuses, spent abilities or cooldowns");
+        }
+        if !u.get("left").is_some_and(|l| l.as_object().is_some_and(|l| l.values().all(is_int))) {
+            return unsupported("pool balances");
+        }
+        if u.get("flat_footed").is_some_and(|f| f != &json!(true)) {
+            return unsupported("flat-footed flag");
+        }
+        if !u.get("opportunity_source").map_or(true, Value::is_null) {
+            return unsupported("opportunity source");
+        }
+        if u.get("fatigue") != Some(&json!(0)) {
+            return unsupported("fatigue");
+        }
+        if let Some(d) = u.get("dreams") {
+            if !d.as_object().is_some_and(|d| d.values().all(|v| v.as_object().is_some_and(Map::is_empty))) {
+                return unsupported("dream state");
+            }
+        }
+        for k in ["turns", "parries", "reactions", "opportunity_max", "opportunity_left"] {
+            if !u.get(k).is_some_and(Value::is_i64) {
+                return unsupported(format!("unit {k}"));
+            }
+        }
+        for k in ["committed", "swift_debt", "conceded"] {
+            if !u.get(k).is_some_and(Value::is_boolean) {
+                return unsupported(format!("unit {k}"));
+            }
+        }
+        let native = match u.get("native").and_then(Value::as_object) {
+            Some(n) => n,
+            None => return unsupported("native record"),
+        };
+        if native.len() != NATIVE_KEYS.len() || NATIVE_KEYS.iter().any(|k| !native.contains_key(*k)) {
+            return unsupported("native record fields");
+        }
+        let f = |k: &str| native[k].clone();
+        if f("nonlethal") != json!(0) {
+            return unsupported("nonlethal damage");
+        }
+        for k in ["all_out", "is_mob", "no_head", "no_neck", "no_brain", "critical_immune", "leader_down"] {
+            if f(k) != json!(false) {
+                return unsupported(format!("defender {k}"));
+            }
+        }
+        if !f("stance").is_null() || f("stance_defense_delta") != json!(0) {
+            return unsupported("stance");
+        }
+        for k in ["ac", "dr", "defense_value", "hp", "multi_threat_count", "own_turns_completed"] {
+            if !f(k).is_i64() {
+                return unsupported(format!("defender {k}"));
+            }
+        }
+        if !(f("max_hp").is_i64() || f("max_hp").is_null()) || !f("name").is_string() || !f("defense_skill").is_string() {
+            return unsupported("defender name, skill or max HP");
+        }
+        if f("dr").as_i64().unwrap_or(0) < 0 {
+            return unsupported("negative DR");
+        }
+        if !f("crippled").as_array().is_some_and(|c| c.iter().all(Value::is_string)) {
+            return unsupported("crippled limbs");
+        }
+        let expiry = f("critical_expires_after_own_turn");
+        if !(expiry.is_null() || expiry.is_u64()) || !f("incapacitated").is_boolean() || !f("own_turn_active").is_boolean() {
+            return unsupported("critical turn state");
+        }
+        Ok(())
+    }
+
+    // ------------------------------------------------------------ state access
+
+    fn nat(&self, k: usize, f: &str) -> &Value {
+        &self.s["units"][k]["native"][f]
+    }
+    fn ni(&self, k: usize, f: &str) -> i64 {
+        self.nat(k, f).as_i64().unwrap_or(0)
+    }
+    fn nb(&self, k: usize, f: &str) -> bool {
+        self.nat(k, f).as_bool().unwrap_or(false)
+    }
+    fn set_nat(&mut self, k: usize, f: &str, v: Value) {
+        if f == "hp" {
+            let (old, new) = (self.ni(k, "hp"), v.as_i64().unwrap_or(0));
+            if let Some(w) = self.watch[k].as_mut() {
+                if new < old {
+                    w.push(old - new);
+                }
+            }
+        }
+        self.s["units"][k]["native"][f] = v;
+    }
+    fn name(&self, k: usize) -> String {
+        py_str(self.nat(k, "name"))
+    }
+    fn team(&self, k: usize) -> &str {
+        self.s["actors"][k]["team"].as_str().unwrap_or("")
+    }
+    fn rule(&self, k: usize, name: &str) -> &Value {
+        &self.s["sheets"][k]["rules"][name]
+    }
+    fn policy(&self, k: usize) -> Vec<String> {
+        self.s["sheets"][k]["card"]["policy"]
+            .as_array()
+            .map(|p| p.iter().filter_map(|x| x.as_str().map(String::from)).collect())
+            .unwrap_or_default()
+    }
+    fn pos(&self, k: usize) -> P {
+        coords(&self.s["actors"][k]["position"]).unwrap_or([0.0; 3])
+    }
+    fn dist(&self, a: usize, b: usize) -> f64 {
+        dist(self.pos(a), self.pos(b))
+    }
+    /// roster.Turn.distance: from `k` to the creature it is bound to.
+    fn distance(&self, k: usize) -> f64 {
+        self.other(k).map_or(f64::INFINITY, |j| self.dist(k, j))
+    }
+    fn standard(&self, k: usize) -> Vec<Value> {
+        self.s["actors"][k].get("standard").and_then(Value::as_array).cloned().unwrap_or_default()
+    }
+    fn costs(&self, k: usize, name: &str) -> Vec<(String, i64)> {
+        self.rule(k, name)
+            .get("cost")
+            .and_then(Value::as_object)
+            .map(|c| c.iter().map(|(p, n)| (p.clone(), n.as_i64().unwrap_or(0))).collect())
+            .unwrap_or_default()
+    }
+    fn left(&self, k: usize, pool: &str) -> i64 {
+        self.s["units"][k]["left"][pool].as_i64().unwrap_or(0)
+    }
+    /// The card's pools as round_upkeep and turn_upkeep read them.
+    fn pools(&self, k: usize, regen: bool) -> (Vec<String>, Vec<Value>) {
+        let mut names = Vec::new();
+        let mut rows = Vec::new();
+        for (name, pool) in self.s["sheets"][k]["card"]["pools"].as_object().into_iter().flatten() {
+            let reset = pool.get("reset").cloned().unwrap_or(json!("manual"));
+            let mut row = vec![json!(self.left(k, name)), pool["max"].clone(), reset];
+            if regen {
+                row.push(pool.get("regen").cloned().unwrap_or(json!(0)));
+            }
+            names.push(name.clone());
+            rows.push(Value::Array(row));
+        }
+        (names, rows)
+    }
+
+    /// roster.Turn.alive: positive HP, not conceded, not escaped.
+    fn alive(&self, k: usize) -> bool {
+        self.ni(k, "hp") > 0 && self.s["units"][k]["conceded"] != json!(true) && self.summoned(k)
+    }
+    /// roster.Turn.summoned: an unsummoned, failed or expired creature is not
+    /// in the encounter.
+    fn summoned(&self, k: usize) -> bool {
+        match self.s.get("summons").and_then(|m| m.get(&self.ids[k])) {
+            None => true,
+            Some(r) => {
+                r["state"] == json!("active")
+                    && r["from"].as_i64().is_some_and(|f| f <= self.round)
+                    && r["until"].as_i64().is_some_and(|u| self.round < u)
+            }
+        }
+    }
+    /// roster.Turn.present (no delayed arrivals in the slice).
+    fn present(&self, k: usize) -> bool {
+        self.alive(k)
+    }
+    /// abilities.Turn.disabled (no modifiers or nonlethal damage in the slice).
+    fn disabled(&self, k: usize) -> bool {
+        self.nb(k, "incapacitated")
+    }
+    /// roster.Turn.done. Records the winner once one side is left.
+    fn done(&mut self) -> bool {
+        let mut teams: Vec<String> = Vec::new();
+        for k in 0..self.n {
+            let team = self.team(k).to_string();
+            if self.alive(k) && !teams.contains(&team) {
+                teams.push(team);
+            }
+        }
+        if teams.len() > 1 {
+            return false;
+        }
+        self.s["winner"] = teams.first().map_or(json!("draw"), |t| json!(t));
+        true
+    }
+    fn other(&self, k: usize) -> Option<usize> {
+        if k == self.i {
+            self.target
+        } else {
+            Some(self.i)
+        }
+    }
+    fn enemies(&self, k: usize) -> Vec<usize> {
+        let order: Vec<usize> = self.s["order"]
+            .as_array()
+            .map(|o| o.iter().filter_map(|x| x.as_u64().map(|x| x as usize)).collect())
+            .unwrap_or_default();
+        order
+            .into_iter()
+            .filter(|&j| self.present(j) && self.team(j) != self.team(k))
+            .collect()
+    }
+    /// roster.Turn.sees: with no terrain, senses, planes or invisibility in
+    /// the slice, every present creature is seen.
+    fn sees(&self, _a: usize, _b: usize) -> bool {
+        true
+    }
+    /// roster.Turn.bind: both sides keep a (empty) dream record of the other.
+    fn bind(&mut self, a: usize, b: usize) {
+        self.target = Some(b);
+        for (x, y) in [(a, b), (b, a)] {
+            let key = self.ids[y].clone();
+            let unit = self.s["units"][x].as_object_mut().expect("validated unit");
+            let dreams = unit.entry("dreams").or_insert_with(|| json!({}));
+            if let Some(d) = dreams.as_object_mut() {
+                d.entry(key).or_insert_with(|| json!({}));
+            }
+        }
+    }
+
+    // ------------------------------------------------------------ kernel
+
+    /// A kernel transition, counted by name.
+    fn op(&mut self, name: &str, mut args: Value) -> R<Value> {
+        args["op"] = json!(name);
+        let seen = self.ops.entry(name).or_insert(json!(0));
+        *seen = json!(seen.as_u64().unwrap_or(0) + 1);
+        transitions::apply(args).map_err(Stop::Rejected)
+    }
+
+    /// One die from the retained tape, with the reference error text.
+    fn die(&mut self, n: i64) -> R<i64> {
+        let len = self.s["tape"].as_array().map_or(0, Vec::len);
+        let cursor = self.s.get("cursor").cloned().unwrap_or(json!(0));
+        let i = match cursor.as_u64() {
+            Some(i) if is_int(&cursor) && (i as usize) <= len => i as usize,
+            _ => return reject("invalid cursor"),
+        };
+        if i == len {
+            return reject(format!("retained dice exhausted at {i}"));
+        }
+        let face = self.s["tape"][i].clone();
+        let value = match face.as_array().map(Vec::as_slice) {
+            Some([s, v]) if is_int(s) && is_int(v) && s.as_i64() == Some(n) => v.as_i64().filter(|v| (1..=n).contains(v)),
+            _ => None,
+        };
+        let Some(value) = value else {
+            return reject(format!(
+                "retained die mismatch at {i} requested d{n}, found {}",
+                py_repr(&face)
+            ));
+        };
+        self.s["cursor"] = json!(i + 1);
+        self.dice.push(json!([n, value]));
+        Ok(value)
+    }
+
+    fn checkpoint(&mut self, kind: &str, payload: Value) {
+        let mut state = self.s.as_object().cloned().unwrap_or_default();
+        for k in ["sheets", "tape", "bundles"] {
+            state.remove(k);
+        }
+        let cursor = self
+            .s
+            .get("cursor")
+            .cloned()
+            .unwrap_or_else(|| json!(self.dice.len()));
+        self.checkpoints.push(json!({
+            "kind": kind,
+            "cursor": cursor,
+            "dice": self.dice,
+            "payload": payload,
+            "state": state,
+            "local": {"i": self.i},
+        }));
+    }
+
+    fn event(&mut self, e: Value) {
+        self.events.push(e.clone());
+        self.checkpoint("event", e);
+    }
+
+    // ------------------------------------------------------------ the turn
+
+    fn turn(&mut self, mut plan: Map<String, Value>) -> R<Value> {
+        let i = self.i;
+        self.moved = false;
+        // roster.Turn.run: declaration checks, in the reference order.
+        if plan.keys().any(|k| !DECLARATIONS.contains(&k.as_str())) {
+            return reject("unknown declaration");
+        }
+        self.complete_summons(i);
+        if !(self.present(i) || plan.is_empty()) {
+            return reject("absent actor cannot declare actions");
+        }
+        if let Some(k) = plan.keys().find(|k| !SUPPORTED_DECLARATIONS.contains(&k.as_str())) {
+            return unsupported(format!("declaration {k}"));
+        }
+        for w in ["main", "swift"] {
+            if plan.get(w).is_some_and(|v| v.is_array() || v.is_object()) {
+                return unsupported("non-scalar window choice");
+            }
+        }
+        if let Some(main) = plan.get("main").and_then(Value::as_str) {
+            if self.rule(i, main).get("full_round") == Some(&json!(true))
+                && (plan.contains_key("move") || plan.contains_key("path"))
+            {
+                return reject("full-round casting excludes movement");
+            }
+        }
+        if let Some(r) = plan.get("ready").cloned() {
+            self.declare_ready(i, &r, &plan)?;
+            plan.insert("main".into(), json!("auto"));
+            if self.s.get("timeline").is_none() {
+                let order: Vec<Value> = self.order().iter().map(|&k| json!(self.ids[k])).collect();
+                let index = self.s["index"].as_u64().unwrap_or(0) as usize % self.n;
+                self.s["timeline"] = json!({
+                    "order": order, "pending": order[index..].to_vec(), "round": self.round,
+                    "ready": {}, "opened": false,
+                });
+                self.s["held"] = json!({});
+            }
+        }
+        if self.s.get("timeline").is_some() {
+            let key = self.clock(json!({"op": "begin"}))?;
+            let key = key.as_str().unwrap_or("").to_string();
+            if self.s["held"].as_object_mut().and_then(|h| h.remove(&key)).is_some() {
+                self.event(json!({"expired": key}));
+            }
+        }
+        // abilities.Turn.run
+        if self.done() {
+            return reject("encounter already over");
+        }
+        // Round upkeep at the first turn of a round.
+        let round_start = match self.s.get("timeline") {
+            Some(tl) => tl["pending"] == tl["order"],
+            None => self.s["index"].as_u64().unwrap_or(0) % self.n as u64 == 0,
+        };
+        if round_start {
+            for j in 0..self.n {
+                if let Some(u) = self.s["units"][j].as_object_mut() {
+                    u.remove("cleave_used");
+                }
+                if !self.present(j) {
+                    continue;
+                }
+                let up = self.op(
+                    "round_upkeep",
+                    json!({
+                        "reactions": self.s["sheets"][j]["card"].get("reactions").cloned().unwrap_or(json!(1)),
+                        "opportunity_max": self.s["units"][j]["opportunity_max"],
+                        "hp": self.ni(j, "hp"),
+                        "max_hp": self.ni(j, "max_hp"),
+                        "recovery": 0,
+                        "pools": self.pools(j, false).1,
+                    }),
+                )?;
+                if up["restored"] != json!(0) {
+                    return unsupported("recovery");
+                }
+                self.s["units"][j]["reactions"] = up["reactions"].clone();
+                self.s["units"][j]["opportunity_left"] = up["opportunity_left"].clone();
+                for (name, n) in self.pools(j, false).0.into_iter().zip(up["pools"].as_array().cloned().unwrap_or_default()) {
+                    self.s["units"][j]["left"][name] = n;
+                }
+            }
+        }
+        if !self.present(i) {
+            let index = self.s["index"].as_u64().unwrap_or(0);
+            self.s["index"] = json!(index + 1);
+            return self.close_turn(i, json!({"actor": i, "absent": true}), false);
+        }
+        // A declared flat-footed opening ends when the creature first acts.
+        if let Some(u) = self.s["units"][i].as_object_mut() {
+            u.remove("flat_footed");
+        }
+        // Turn upkeep, start-of-turn expiry (no modifiers), then the own turn.
+        let (names, pools) = self.pools(i, true);
+        let up = self.op(
+            "turn_upkeep",
+            json!({"turns": self.s["units"][i]["turns"], "swift_debt": self.s["units"][i]["swift_debt"], "pools": pools}),
+        )?;
+        self.s["units"][i]["turns"] = up["turns"].clone();
+        self.s["units"][i]["parries"] = json!(0);
+        self.s["units"][i]["committed"] = json!(false);
+        self.swift = up["swift"].as_bool().unwrap_or(false);
+        self.s["units"][i]["swift_debt"] = up["swift_debt"].clone();
+        for (name, n) in names.into_iter().zip(up["pools"].as_array().cloned().unwrap_or_default()) {
+            self.s["units"][i]["left"][name] = n;
+        }
+        let skipped = self.begin_own_turn(i)? || self.disabled(i);
+        if skipped && self.trace {
+            let causes: Vec<&str> = if self.nb(i, "incapacitated") { vec!["incapacitated"] } else { vec![] };
+            self.event(json!({"actor": i, "turn_suppression": causes}));
+        }
+        // Combat Expertise and Power Attack declarations.
+        let bab = self.s["sheets"][i]["card"]["bab"].as_i64().unwrap_or(0);
+        let expertise = integer(plan.get("expertise").unwrap_or(&json!(0)), 0, 5_i64.min(bab.max(0)))?;
+        if expertise != 0 {
+            // No supported rule is a named melee attack action.
+            return reject("Combat Expertise requires a named melee attack action");
+        }
+        let amount = plan.get("power_attack").cloned().unwrap_or(json!(0));
+        if amount.is_array() {
+            return reject("sheet does not grant per-swing Power Attack");
+        }
+        if integer(&amount, 0, bab.max(0))? != 0 {
+            if skipped {
+                return reject("cannot declare Power Attack on a lost turn");
+            }
+            let qualified = self.s["sheets"][i]
+                .get("feat_checks")
+                .and_then(Value::as_array)
+                .is_some_and(|rows| {
+                    rows.iter().any(|r| {
+                        r["name"].as_str().is_some_and(|n| n.to_lowercase() == "power attack")
+                            && r["status"] == json!("pass")
+                    })
+                });
+            if qualified {
+                return unsupported("Power Attack");
+            }
+            return reject("requires qualified Power Attack");
+        }
+        self.target = None;
+        if !skipped && !self.done() {
+            let spent_main = self.prepare_action(&plan)?;
+            self.fire(i, "start", None)?;
+            for w in ["swift", "main"] {
+                if spent_main && w == "main" {
+                    continue;
+                }
+                let declared = plan.get(w).cloned().unwrap_or(json!("auto"));
+                if declared == json!("pass") || self.done() || self.disabled(i) {
+                    continue;
+                }
+                let chosen = if declared == json!("auto") || declared.is_null() {
+                    None
+                } else {
+                    Some(declared)
+                };
+                self.fire(i, w, chosen)?;
+            }
+            self.fire(i, "end", None)?;
+        }
+        // Opponents' end-of-turn windows.
+        if self.present(i) {
+            for j in self.enemies(i) {
+                self.bind(i, j);
+                self.fire(j, "opponent_end", None)?;
+            }
+        }
+        self.end_own_turn(i)?;
+        let index = self.s["index"].as_u64().unwrap_or(0);
+        self.s["index"] = json!(index + 1);
+        self.close_turn(i, json!({"actor": i, "skipped": skipped}), skipped)
+    }
+
+    /// roster.Turn.run after the abilities turn: the activity record, the
+    /// Concentration a summoning caster owes for damage, the timeline turn
+    /// (keeping a Ready declared this turn) and the encounter's end.
+    fn close_turn(&mut self, i: usize, head: Value, skipped: bool) -> R<Value> {
+        if self.sensing {
+            self.record_activity(i);
+        }
+        self.casting_concentration()?;
+        if self.s.get("timeline").is_some() {
+            let held = self.s["held"].get(&self.ids[i]).cloned();
+            if self.declaration.is_some() && held.is_none() && !skipped && !self.done() {
+                return reject("Ready requires available main");
+            }
+            let when = held.map_or(Value::Null, |h| h["when"].clone());
+            self.clock(json!({"op": "finish", "ready": when}))?;
+            let order: Vec<Value> = self.s["timeline"]["order"]
+                .as_array()
+                .cloned()
+                .unwrap_or_default()
+                .iter()
+                .map(|k| json!(self.ids.iter().position(|x| Some(x.as_str()) == k.as_str()).unwrap_or(0)))
+                .collect();
+            self.s["order"] = Value::Array(order);
+        }
+        self.done();
+        let mut log = head;
+        log["dice"] = json!(self.dice);
+        log["events"] = json!(self.events);
+        log["round"] = json!(self.round);
+        log["id"] = json!(self.ids[i]);
+        Ok(log)
+    }
+
+    /// roster.Turn.record_activity, for the senses that read it.
+    fn record_activity(&mut self, i: usize) {
+        let mine: Vec<&Value> = self.events.iter().filter(|e| e.get("actor") == Some(&json!(i))).collect();
+        let fired: Vec<String> =
+            mine.iter().filter_map(|e| e.get("ability").and_then(Value::as_str).map(String::from)).collect();
+        let feet: f64 = mine
+            .iter()
+            .filter(|e| e.get("move").is_some())
+            .map(|e| e.get("feet").and_then(Value::as_f64).unwrap_or(0.0))
+            .sum();
+        let feet_json = if mine.iter().filter(|e| e.get("move").is_some()).all(|e| e.get("feet").map_or(true, is_int)) {
+            json!(feet as i64)
+        } else {
+            json!(feet)
+        };
+        let speaking = fired.iter().any(|n| self.rule(i, n).get("verbal") == Some(&json!(true)));
+        let record = json!({
+            "index": self.s["index"],
+            "feet": feet_json,
+            "speed": self.s["actors"][i].get("speed").cloned().unwrap_or(json!(0)),
+            "combat": !fired.is_empty(),
+            "speaking": speaking,
+            "physical": !fired.is_empty() || feet != 0.0,
+            "silent": false,
+        });
+        let id = self.ids[i].clone();
+        if self.s.get("activity").is_none() {
+            self.s["activity"] = json!({});
+        }
+        self.s["activity"][id] = record;
+    }
+
+    /// roster.Turn.summon: the declared creature starts arriving next round.
+    fn summon(&mut self, i: usize, e: &Value) -> R<()> {
+        let me = json!(self.ids[i]);
+        let pending: Vec<String> = self
+            .s
+            .get("summons")
+            .and_then(Value::as_object)
+            .map(|m| {
+                m.iter()
+                    .filter(|(_, r)| r["by"] == me && r["state"] == json!("pending"))
+                    .map(|(k, _)| k.clone())
+                    .collect()
+            })
+            .unwrap_or_default();
+        if pending.is_empty() {
+            return reject("no declared creature to summon");
+        }
+        if pending.len() > 1 {
+            return unsupported("more than one pending summons");
+        }
+        let rules: Vec<String> = self.s["sheets"][i]["rules"]
+            .as_object()
+            .map(|r| {
+                r.iter()
+                    .filter(|(_, r)| {
+                        r["effects"].as_array().is_some_and(|x| x.iter().any(|x| x["op"] == json!("summon")))
+                    })
+                    .map(|(k, _)| k.clone())
+                    .collect()
+            })
+            .unwrap_or_default();
+        let [rule] = rules.as_slice() else {
+            return unsupported("summoning rules other than one");
+        };
+        if self.s["actors"][i]["spells"].get(rule).is_none() {
+            return unsupported("summoning without a spell record");
+        }
+        let key = &pending[0];
+        let from = self.round + 1;
+        let r = &mut self.s["summons"][key];
+        r["state"] = json!("casting");
+        r["rule"] = json!(rule);
+        r["from"] = json!(from);
+        r["duration"] = e["duration"].clone();
+        self.watch[i] = Some(Vec::new());
+        self.event(json!({"actor": i, "summoning": key, "arrives": from}));
+        Ok(())
+    }
+
+    /// roster.Turn.complete_summons, at the caster's turn.
+    fn complete_summons(&mut self, i: usize) {
+        let me = json!(self.ids[i]);
+        let keys: Vec<String> = self
+            .s
+            .get("summons")
+            .and_then(Value::as_object)
+            .map(|m| {
+                m.iter()
+                    .filter(|(_, r)| {
+                        r["by"] == me && r["state"] == json!("casting") && r["from"].as_i64().is_some_and(|f| f <= self.round)
+                    })
+                    .map(|(k, _)| k.clone())
+                    .collect()
+            })
+            .unwrap_or_default();
+        for key in keys {
+            if self.present(i) && !self.disabled(i) {
+                let r = &mut self.s["summons"][&key];
+                let until = r["from"].as_i64().unwrap_or(0) + r["duration"].as_i64().unwrap_or(0);
+                r["state"] = json!("active");
+                r["until"] = json!(until);
+                self.event(json!({"actor": i, "summoned": key, "until": until}));
+            } else {
+                self.s["summons"][&key]["state"] = json!("failed");
+                self.event(json!({"actor": i, "summon_failed": key}));
+            }
+        }
+    }
+
+    /// roster.Turn.casting_concentration: damage while a 1-round casting is
+    /// under way, DC 10 + damage + spell level.
+    fn casting_concentration(&mut self) -> R<()> {
+        let records: Vec<(String, Value)> = self
+            .s
+            .get("summons")
+            .and_then(Value::as_object)
+            .map(|m| m.iter().filter(|(_, r)| r["state"] == json!("casting")).map(|(k, r)| (k.clone(), r.clone())).collect())
+            .unwrap_or_default();
+        for (key, r) in &records {
+            let Some(i) = self.ids.iter().position(|x| Some(x.as_str()) == r["by"].as_str()) else {
+                continue;
+            };
+            let rule = r["rule"].as_str().unwrap_or("").to_string();
+            let spell = self.s["actors"][i]["spells"][&rule].clone();
+            let (level, bonus) = (spell["level"].as_i64().unwrap_or(0), spell["concentration"].as_i64().unwrap_or(0));
+            for damage in self.watch[i].take().unwrap_or_default() {
+                let dc = 10 + damage + level;
+                let total = self.die(20)? + bonus;
+                self.event(json!({"actor": i, "concentration": total, "dc": dc, "interrupted": rule}));
+                if total < dc {
+                    self.s["summons"][key]["state"] = json!("failed");
+                    self.event(json!({"actor": i, "summon_failed": key, "reason": "concentration"}));
+                    break;
+                }
+            }
+        }
+        for (_, r) in self.s.get("summons").and_then(Value::as_object).cloned().unwrap_or_default() {
+            if r["state"] == json!("casting") {
+                if let Some(k) = self.ids.iter().position(|x| Some(x.as_str()) == r["by"].as_str()) {
+                    self.watch[k] = Some(Vec::new());
+                }
+            }
+        }
+        Ok(())
+    }
+
+    /// roster.step's probe: a summons can expire at the next turn's round
+    /// boundary and leave a side with nobody present.
+    fn settle(&mut self) {
+        if self.s.get("summons").is_none() || !self.s["winner"].is_null() {
+            return;
+        }
+        let index = self.s["index"].as_u64().unwrap_or(0);
+        let round = match self.s.get("timeline") {
+            Some(tl) => tl["round"].as_i64().unwrap_or(1),
+            None => 1 + (index / self.n as u64) as i64,
+        };
+        let saved = self.round;
+        self.round = round;
+        self.done();
+        self.round = saved;
+    }
+
+    fn begin_own_turn(&mut self, k: usize) -> R<bool> {
+        if self.nb(k, "own_turn_active") {
+            return reject(format!("{}: own turn already active", self.name(k)));
+        }
+        self.set_nat(k, "own_turn_active", json!(true));
+        let delta = self.ni(k, "stance_defense_delta");
+        let defense = self.ni(k, "defense_value");
+        self.set_nat(k, "defense_value", json!(defense - delta));
+        self.set_nat(k, "stance_defense_delta", json!(0));
+        self.set_nat(k, "stance", Value::Null);
+        self.set_nat(k, "all_out", json!(false));
+        Ok(self.nb(k, "incapacitated"))
+    }
+
+    fn end_own_turn(&mut self, k: usize) -> R<()> {
+        if !self.nb(k, "own_turn_active") {
+            return reject(format!("{}: no own turn active", self.name(k)));
+        }
+        let out = self.op(
+            "finish",
+            json!({
+                "completed": self.nat(k, "own_turns_completed"),
+                "active": true,
+                "expiry": self.nat(k, "critical_expires_after_own_turn"),
+                "suppressed": self.nb(k, "incapacitated"),
+            }),
+        )?;
+        self.set_nat(k, "own_turns_completed", out[0].clone());
+        self.set_nat(k, "own_turn_active", json!(false));
+        self.set_nat(k, "incapacitated", out[1].clone());
+        self.set_nat(k, "critical_expires_after_own_turn", out[2].clone());
+        Ok(())
+    }
+
+    fn order(&self) -> Vec<usize> {
+        self.s["order"]
+            .as_array()
+            .map(|o| o.iter().filter_map(|x| x.as_u64().map(|x| x as usize)).collect())
+            .unwrap_or_default()
+    }
+
+    /// One initiative-timeline transition on the kernel scheduler.
+    fn clock(&mut self, action: Value) -> R<Value> {
+        let seen = self.ops.entry("clock").or_insert(json!(0));
+        *seen = json!(seen.as_u64().unwrap_or(0) + 1);
+        let (state, result) = crate::clock(&self.s["timeline"], action).map_err(Stop::Rejected)?;
+        self.s["timeline"] = state;
+        Ok(result)
+    }
+
+    /// roster.Turn.run: the Ready declaration checks, in the reference order.
+    fn declare_ready(&mut self, i: usize, r: &Value, plan: &Map<String, Value>) -> R<()> {
+        let shape = r.as_object().is_some_and(|r| {
+            let keys: Vec<&str> = r.keys().map(String::as_str).collect();
+            keys == ["action", "against", "when"] || keys == ["action", "against", "when", "within"]
+        });
+        if !shape {
+            return reject("bad Ready");
+        }
+        if plan.contains_key("main") {
+            return reject("Ready spends main");
+        }
+        let Some(j) = r["against"].as_str().and_then(|a| self.ids.iter().position(|x| x == a)) else {
+            return reject("unknown trigger actor");
+        };
+        if j == i || !self.present(j) || !self.sees(i, j) {
+            return reject("unavailable trigger actor");
+        }
+        match &r["when"] {
+            Value::String(w) => {
+                let time = self.rule(j, w).get("time").and_then(Value::as_str);
+                if w != "@move" && !matches!(time, Some("main" | "swift")) {
+                    return reject("invalid trigger");
+                }
+            }
+            Value::Array(_) | Value::Object(_) => return unsupported("unhashable Ready trigger"),
+            _ => return reject("invalid trigger"),
+        }
+        let action = &r["action"];
+        let policy = self.s["sheets"][i]["card"]["policy"].as_array().is_some_and(|p| p.contains(action));
+        if !(self.standard(i).contains(action) && policy) {
+            return reject("Ready needs standard action");
+        }
+        if let Some(w) = r.get("within") {
+            integer(w, 0, 100000)?;
+        }
+        self.declaration = Some(r.clone());
+        Ok(())
+    }
+
+    /// roster.Turn.prepare_action: an optional route, then choose and bind
+    /// the target. Returns whether the main action was spent moving.
+    fn prepare_action(&mut self, plan: &Map<String, Value>) -> R<bool> {
+        let i = self.i;
+        let mut spent = false;
+        if plan.contains_key("move") || plan.contains_key("path") {
+            if plan.contains_key("move") && plan.contains_key("path") {
+                return reject("choose one route");
+            }
+            // Withdrawal (PH p.143): a full-round move at double speed whose
+            // first square does not provoke. Tumble is outside the slice.
+            let withdraw = match plan.get("withdraw") {
+                None => false,
+                Some(Value::Bool(b)) => *b,
+                Some(_) => return reject("movement mode flag"),
+            };
+            if withdraw {
+                let main = plan.get("main").cloned().unwrap_or(json!("pass"));
+                if !(main == "pass" || main == "auto") {
+                    return reject("full-round movement");
+                }
+                let lame = self.nat(i, "crippled").as_array().is_some_and(|c| {
+                    c.iter().any(|l| l.as_str().is_some_and(|l| l.contains("Leg")))
+                });
+                if lame {
+                    return reject("impaired movement mode");
+                }
+            }
+            let route: Vec<Value> = match plan.get("path") {
+                Some(Value::Array(r)) if !r.is_empty() => r.clone(),
+                Some(_) => return reject("empty route"),
+                None => vec![plan["move"].clone()],
+            };
+            let origin = self.s["actors"][i]["position"].clone();
+            // The route's length first (terrain.cost over math.dist). A point
+            // that is not three numbers fails there in the reference with an
+            // interpreter-specific message, so the kernel does not imitate it.
+            let mut points = Vec::new();
+            for dest in &route {
+                match coords(dest) {
+                    Some(p) => points.push(p),
+                    None => return unsupported("route point other than three numbers"),
+                }
+            }
+            let mut route_distance = 0.0;
+            let mut prev = self.pos(i);
+            for &p in &points {
+                route_distance += dist(prev, p);
+                prev = p;
+            }
+            let mut provoked: Vec<usize> = Vec::new();
+            let (mut distance, mut budget) = (0.0f64, 0.0f64);
+            let limit = if withdraw { 2.0 } else { 1.0 };
+            for (segment, (dest, &end)) in route.iter().zip(&points).enumerate() {
+                if dest.as_array().is_some_and(|d| d.iter().any(Value::is_boolean)) {
+                    return reject("expected finite [x,y,z]");
+                }
+                let start = self.pos(i);
+                let fly = end[2] != 0.0 || start[2] != 0.0;
+                let speed = if fly {
+                    0.0
+                } else {
+                    self.s["actors"][i].get("speed").and_then(Value::as_f64).unwrap_or(0.0)
+                };
+                let feet = dist(start, end);
+                if speed == 0.0 && feet != 0.0 {
+                    return reject("unavailable movement");
+                }
+                budget += feet / if speed == 0.0 { 1.0 } else { speed };
+                distance += feet;
+                if budget > limit + 1e-10 {
+                    return reject("movement exceeds speed");
+                }
+                if feet != 0.0 && route_distance > 5.0 {
+                    if !(withdraw && segment == 0) {
+                        self.provoke_threats(i, start, &mut provoked, "move more than 5 feet", None)?;
+                        if self.movement_interrupted(i, start) {
+                            return Ok(true);
+                        }
+                    }
+                    if self.crossed_threats(i, start, end, &mut provoked)? {
+                        self.moved = true;
+                        return Ok(true);
+                    }
+                }
+                if self.s.get("timeline").is_some() && feet != 0.0 && self.ready_crossing(i, start, end)? {
+                    return Ok(true);
+                }
+                self.s["actors"][i]["position"] = dest.clone();
+                if self.s.get("timeline").is_some() {
+                    self.target = Some(i);
+                    if !self.before_action(i, "move", "@move")? {
+                        return Ok(true);
+                    }
+                }
+            }
+            if budget > limit + 1e-10 {
+                return reject("movement exceeds speed");
+            }
+            spent = (distance != 0.0 && withdraw) || distance > 5.0;
+            self.moved = spent;
+            if spent && !withdraw {
+                let standard = self.standard(i);
+                let main = plan.get("main").cloned().unwrap_or(json!("pass"));
+                if !(main == "pass" || main == "auto" || standard.contains(&main)) {
+                    return reject("action requires stationary turn");
+                }
+                spent = standard.is_empty();
+            }
+            self.event(json!({
+                "actor": i, "origin": origin, "move": route.last(), "feet": distance,
+                "spent_main": spent, "withdrawal": withdraw, "tumbled": false,
+            }));
+        }
+        let enemies: Vec<usize> = self.enemies(i).into_iter().filter(|&j| self.sees(i, j)).collect();
+        let j = if let Some(t) = plan.get("target") {
+            match t.as_str().and_then(|t| self.ids.iter().position(|x| x == t)) {
+                Some(k) if enemies.contains(&k) => k,
+                _ => return reject("target unavailable"),
+            }
+        } else if let Some(&first) = enemies.first() {
+            let mut best = (first, self.dist(i, first));
+            for &k in &enemies[1..] {
+                let d = self.dist(i, k);
+                if d < best.1 {
+                    best = (k, d);
+                }
+            }
+            best.0
+        } else {
+            return unsupported("no visible opponent");
+        };
+        self.bind(i, j);
+        let distance = self.distance(i);
+        self.event(json!({"actor": i, "target_id": self.ids[j], "distance": distance}));
+        Ok(spent)
+    }
+
+    /// roster.Turn.movement_interrupted.
+    fn movement_interrupted(&mut self, mover: usize, at: P) -> bool {
+        !self.present(mover) || self.disabled(mover) || self.done() || self.pos(mover) != at
+    }
+
+    /// roster.Turn.provoke_threats: one opportunity per threatening enemy.
+    /// No creature in the slice has an opportunity-attack rule, so every
+    /// threatening enemy is examined and none attacks; the damage list stays
+    /// empty. A provoking action outside the verified table is unsupported.
+    fn provoke_threats(
+        &mut self,
+        mover: usize,
+        origin: P,
+        provoked: &mut Vec<usize>,
+        reason: &str,
+        candidates: Option<usize>,
+    ) -> R<Vec<i64>> {
+        if !PROVOKING.contains(&reason) {
+            return unsupported(format!("provoking action {reason}"));
+        }
+        let mut damage = Vec::new();
+        for attacker in self.enemies(mover) {
+            if candidates.is_some_and(|c| c != attacker) || provoked.contains(&attacker) || !self.present(attacker) {
+                continue;
+            }
+            if dist(self.pos(attacker), origin) > 5.0 + 1e-9 {
+                continue;
+            }
+            // roster.Turn.opportunity_rule: a single named melee rule (a rule
+            // by form is refused when the state is read).
+            let Some(rule) = self.s["actors"][attacker].get("opportunity").and_then(Value::as_str).map(String::from)
+            else {
+                continue;
+            };
+            if !self.sees(attacker, mover) {
+                continue;
+            }
+            let source = self.s["units"][attacker].get("opportunity_source").cloned().unwrap_or(Value::Null);
+            if self.s["units"][attacker].get("flat_footed") == Some(&json!(true)) && source.is_null() {
+                continue;
+            }
+            let left = self.s["units"][attacker]["opportunity_left"].as_i64().unwrap_or(0);
+            if left == 0 || self.disabled(attacker) {
+                continue;
+            }
+            provoked.push(attacker);
+            self.s["units"][attacker]["opportunity_left"] = json!(left - 1);
+            let prior = self.target;
+            let (hp, nonlethal) = (self.ni(mover, "hp"), self.ni(mover, "nonlethal"));
+            self.bind(attacker, mover);
+            self.event(json!({
+                "actor": attacker,
+                "opportunity_attack": rule,
+                "provoked_by": self.ids[mover],
+                "provoked_by_action": reason,
+                // The provoking square: the caster's own, the square a move
+                // leaves, or the point where a segment exits reach.
+                "origin": self.s["actors"][mover]["position"],
+                "action_source": ACTION_SOURCE,
+                "remaining": left - 1,
+                "source": source,
+            }));
+            // The strike itself, as the attacker's ordinary melee profile: no
+            // {effect: profile} record follows, as in the reference.
+            let attack = self.rule(attacker, &rule)["effects"][0].clone();
+            let struck = self.profile(attacker, &attack, true);
+            self.target = prior;
+            struck?;
+            let taken = hp - self.ni(mover, "hp") + self.ni(mover, "nonlethal") - nonlethal;
+            if taken > 0 {
+                damage.push(taken);
+            }
+            if !self.present(mover) || self.disabled(mover) || self.done() {
+                return Ok(damage);
+            }
+        }
+        Ok(damage)
+    }
+
+    /// roster.Turn.crossed_threats for an ordinary (non-Tumble) segment.
+    fn crossed_threats(&mut self, mover: usize, start: P, end: P, provoked: &mut Vec<usize>) -> R<bool> {
+        let mut times: Vec<(usize, f64)> = Vec::new();
+        for enemy in self.enemies(mover) {
+            if provoked.contains(&enemy) {
+                continue;
+            }
+            if let Some(f) = crossed_reach_exit(start, end, self.pos(enemy), 5.0) {
+                times.push((enemy, f));
+            }
+        }
+        let mut order = self.enemies(mover);
+        let time = |j: usize| times.iter().find(|(k, _)| *k == j).map_or(2.0, |(_, f)| *f);
+        order.sort_by(|a, b| time(*a).partial_cmp(&time(*b)).unwrap_or(std::cmp::Ordering::Equal));
+        for enemy in order {
+            let Some(&(_, fraction)) = times.iter().find(|(k, _)| *k == enemy) else {
+                continue;
+            };
+            if !self.present(enemy) {
+                continue;
+            }
+            let point = lerp(start, end, fraction);
+            let at = coords(&point).unwrap_or(start);
+            self.s["actors"][mover]["position"] = point;
+            self.provoke_threats(mover, at, provoked, "move more than 5 feet", Some(enemy))?;
+            if self.movement_interrupted(mover, at) {
+                return Ok(true);
+            }
+        }
+        Ok(false)
+    }
+
+    /// roster.Turn.ready_crossing: fire a movement Ready where the mover
+    /// first comes within its range. True when the movement is interrupted.
+    fn ready_crossing(&mut self, i: usize, start: P, end: P) -> R<bool> {
+        let mut fired: Vec<String> = Vec::new();
+        loop {
+            let mut best: Option<(f64, String)> = None;
+            let held = self.s["held"].as_object().cloned().unwrap_or_default();
+            for (key, h) in &held {
+                if h["against"] != json!(self.ids[i]) || h["when"] != "@move" || fired.contains(key) {
+                    continue;
+                }
+                let Some(j) = self.ids.iter().position(|x| x == key) else {
+                    continue;
+                };
+                if !self.present(j) {
+                    continue;
+                }
+                let within = h.get("within").and_then(Value::as_f64);
+                if let Some(t) = range_entry(start, end, self.pos(j), within) {
+                    if t < 1.0 && best.as_ref().map_or(true, |(b, _)| t < *b) {
+                        best = Some((t, key.clone()));
+                    }
+                }
+            }
+            let Some((t, key)) = best else {
+                return Ok(false);
+            };
+            fired.push(key);
+            self.s["actors"][i]["position"] = lerp(start, end, t);
+            self.target = Some(i);
+            if !self.before_action(i, "move", "@move")? {
+                return Ok(true);
+            }
+        }
+    }
+
+    /// roster.Turn.before_action: provoked opportunities, then any Ready held
+    /// against this action, each followed by Concentration for the damage it
+    /// dealt. False cancels the action.
+    fn before_action(&mut self, i: usize, w: &str, name: &str) -> R<bool> {
+        let acting = i == self.i && matches!(w, "main" | "swift" | "move");
+        if acting {
+            if let Some(reason) = self.rule(i, name).get("provokes").and_then(Value::as_str).map(String::from) {
+                let at = self.pos(i);
+                let damage = self.provoke_threats(i, at, &mut Vec::new(), &reason, None)?;
+                let active = self.present(i) && !self.disabled(i) && !self.done();
+                if !active {
+                    self.event(json!({"cancelled": name, "actor": i, "reason": "opportunity"}));
+                    return Ok(false);
+                }
+                for amount in damage {
+                    if !self.concentration_check(i, name, amount)? {
+                        return Ok(false);
+                    }
+                }
+            }
+        }
+        if self.s.get("timeline").is_none() || !acting {
+            return Ok(true);
+        }
+        let original = self.target;
+        let mut hp = self.ni(i, "hp");
+        let keys: Vec<String> = self.s["timeline"]["order"]
+            .as_array()
+            .map(|o| o.iter().filter_map(|k| k.as_str().map(String::from)).collect())
+            .unwrap_or_default();
+        for key in keys {
+            let Some(held) = self.s["held"].get(&key).cloned() else {
+                continue;
+            };
+            if held["against"] != json!(self.ids[i]) || held["when"] != json!(name) {
+                continue;
+            }
+            let Some(j) = self.ids.iter().position(|x| *x == key) else {
+                continue;
+            };
+            if !self.present(j) || self.disabled(j) || !self.sees(j, i) {
+                continue;
+            }
+            let within = held.get("within").and_then(Value::as_f64).unwrap_or(f64::INFINITY);
+            if self.dist(j, i) > within + 1e-9 {
+                continue;
+            }
+            self.bind(i, j);
+            let action = held["action"].as_str().unwrap_or("").to_string();
+            if self.eligible(j, &action, true)?.is_some() {
+                self.rebind(i, original);
+                continue;
+            }
+            let interrupt = self.clock(json!({"op": "interrupt", "actor": key, "event": name}))?;
+            self.event(json!({ "interrupt": interrupt }));
+            if let Some(h) = self.s["held"].as_object_mut() {
+                h.remove(&key);
+            }
+            self.fire(j, "main", Some(json!(action)))?;
+            self.rebind(i, original);
+            let gone = original.map_or(true, |o| !self.present(o));
+            if self.done() || !self.present(i) || self.disabled(i) || gone {
+                self.event(json!({"cancelled": name, "actor": i}));
+                return Ok(false);
+            }
+            let damage = hp - self.ni(i, "hp");
+            hp = self.ni(i, "hp");
+            if damage > 0 && !self.concentration_check(i, name, damage)? {
+                return Ok(false);
+            }
+            if w == "move" {
+                continue;
+            }
+            if self.eligible(i, name, true)?.is_some() {
+                self.event(json!({"cancelled": name, "actor": i}));
+                return Ok(false);
+            }
+        }
+        Ok(true)
+    }
+
+    fn rebind(&mut self, i: usize, original: Option<usize>) {
+        match original {
+            Some(o) => self.bind(i, o),
+            None => self.target = None,
+        }
+    }
+
+    /// roster.Turn.concentration_check: DC 10 + damage + spell level. A
+    /// failed check loses the spell and its cost.
+    fn concentration_check(&mut self, i: usize, name: &str, damage: i64) -> R<bool> {
+        let spell = self.s["actors"][i].get("spells").and_then(|s| s.get(name)).cloned();
+        let Some(spell) = spell else {
+            return Ok(true);
+        };
+        let dc = 10 + damage + spell["level"].as_i64().unwrap_or(0);
+        let total = self.die(20)? + spell["concentration"].as_i64().unwrap_or(0);
+        self.event(json!({"actor": i, "concentration": total, "dc": dc, "interrupted": name}));
+        if total >= dc {
+            return Ok(true);
+        }
+        for (pool, n) in self.costs(i, name) {
+            let left = self.left(i, &pool);
+            self.s["units"][i]["left"][pool] = json!(left - n);
+        }
+        self.event(json!({"actor": i, "cancelled": name, "reason": "concentration"}));
+        Ok(false)
+    }
+
+    /// Why `name` cannot be used now, or None: roster.Turn.eligible then
+    /// abilities.Turn.eligible, with the checks that can fire inside the
+    /// slice, in the reference order. `manual` is the window's manual flag
+    /// (an explicitly chosen or readied action).
+    fn eligible(&mut self, k: usize, name: &str, manual: bool) -> R<Option<String>> {
+        let no = |why: &str| Ok(Some(why.to_string()));
+        let j = match self.other(k) {
+            Some(j) if self.present(k) && self.present(j) => j,
+            _ => return no("no perceived target"),
+        };
+        if k == j {
+            return no("requires opponent");
+        }
+        let rule = self.rule(k, name).clone();
+        let window = rule["time"].as_str().unwrap_or("").to_string();
+        if self.moved && k == self.i && window == "main" && !self.standard(k).contains(&json!(name)) {
+            return no("movement restriction");
+        }
+        let distance = self.distance(k);
+        let effects = rule["effects"].as_array().cloned().unwrap_or_default();
+        for e in &effects {
+            let max_range = e.get("max_range").and_then(Value::as_f64);
+            match e["op"].as_str() {
+                Some("energy") if max_range.is_some_and(|m| distance > m) => {
+                    return no("spell range or blocked path");
+                }
+                Some("profile") if distance > max_range.unwrap_or(5.0) => return no("profile range"),
+                _ => {}
+            }
+        }
+        if self.disabled(k) || self.done() {
+            return no(if self.nb(k, "incapacitated") { "critical turn suppression" } else { "encounter ended" });
+        }
+        if effects.iter().any(|e| e.get("max_range").and_then(Value::as_f64).is_some_and(|m| distance > m)) {
+            return no("range");
+        }
+        let costs = self.costs(k, name);
+        if !costs.is_empty() {
+            let pools: Vec<Value> = costs.iter().map(|(p, n)| json!([self.left(k, p), n])).collect();
+            let blocker = self.op(
+                "ability_availability",
+                json!({"spent": false, "cooldown_until": 0, "turns": self.s["units"][k]["turns"],
+                       "pools": pools, "reactions": self.s["units"][k]["reactions"],
+                       "required_reactions": null}),
+            )?;
+            if let Some(b) = blocker.as_str() {
+                return no(b);
+            }
+        }
+        if rule.get("manual") == Some(&json!(true)) && !manual {
+            return no("manual only");
+        }
+        let blocker = self.op(
+            "action_window",
+            json!({
+                "window": window,
+                "free": false,
+                "own_turn": k == self.i,
+                "swift": self.swift,
+                "swift_debt": self.s["units"][k]["swift_debt"],
+                "reactions": self.s["units"][k]["reactions"],
+            }),
+        )?;
+        Ok(blocker.as_str().map(String::from))
+    }
+
+    /// abilities.Turn.fire for one window.
+    fn fire(&mut self, k: usize, window: &str, chosen: Option<Value>) -> R<bool> {
+        // roster.Turn.fire: a Ready declared this turn takes the main action.
+        if k == self.i && window == "main" {
+            if let Some(declaration) = self.declaration.clone() {
+                self.s["held"][self.ids[k].clone()] = declaration.clone();
+                self.event(json!({"actor": k, "ready": declaration}));
+                return Ok(true);
+            }
+        }
+        let mut entries = Vec::new();
+        for name in self.policy(k) {
+            if self.rule(k, &name)["time"] != json!(window) {
+                continue;
+            }
+            let reason = self.eligible(k, &name, chosen.is_some())?;
+            entries.push(json!([name, reason]));
+        }
+        let named = chosen.as_ref().and_then(|c| c.as_str().map(String::from));
+        let out = self.op(
+            "window_choices",
+            json!({"window": window, "entries": entries, "chosen": named}),
+        )?;
+        let legal: Vec<String> = out["legal"]
+            .as_array()
+            .map(|l| l.iter().filter_map(|x| x.as_str().map(String::from)).collect())
+            .unwrap_or_default();
+        if self.trace && (!legal.is_empty() || out["rejected"].as_object().is_some_and(|r| !r.is_empty())) {
+            let preferred = match &chosen {
+                Some(c) => c.clone(),
+                None => legal.first().map_or(Value::Null, |n| json!(n)),
+            };
+            self.event(json!({
+                "decision": window,
+                "actor": k,
+                "legal": legal,
+                "rejected": out["rejected"],
+                "reasons": {},
+                "preferred": preferred,
+            }));
+        }
+        let choices = match &chosen {
+            Some(c) => {
+                if !c.is_string() {
+                    return reject(format!("illegal {window} action {} (unavailable)", py_str(c)));
+                }
+                if let Some(error) = out["error"].as_str() {
+                    return reject(error);
+                }
+                vec![py_str(c)]
+            }
+            None => legal,
+        };
+        if window == "hurt" && chosen.is_none() {
+            let pairs: Vec<Value> = choices.iter().map(|n| json!([n, false])).collect();
+            self.op("hurt_split", json!({ "choices": pairs }))?;
+            if !choices.is_empty() {
+                return unsupported("hurt reaction");
+            }
+            return Ok(false);
+        }
+        let Some(name) = choices.first().cloned() else {
+            return Ok(false);
+        };
+        if self.depth >= 12 {
+            return reject("cyclic reaction chain");
+        }
+        if !self.before_action(k, window, &name)? {
+            return Ok(false);
+        }
+        if window != "main" {
+            return unsupported(format!("{window} ability"));
+        }
+        // commit_ability: pay the pools (no cooldowns or prepared abilities).
+        let costs = self.costs(k, &name);
+        if !costs.is_empty() {
+            let pools: Vec<Value> = costs.iter().map(|(p, n)| json!([self.left(k, p), n])).collect();
+            let out = self.op(
+                "commit_ability",
+                json!({"turns": self.s["units"][k]["turns"], "cooldown": 0, "prepared": false, "pools": pools}),
+            )?;
+            for ((pool, _), balance) in costs.iter().zip(out[0].as_array().cloned().unwrap_or_default()) {
+                self.s["units"][k]["left"][pool] = balance;
+            }
+        }
+        let cost = self.rule(k, &name).get("cost").cloned().unwrap_or(json!({}));
+        self.event(json!({"actor": k, "ability": name, "time": window, "cost": cost}));
+        self.depth += 1;
+        let effects = self.rule(k, &name)["effects"].as_array().cloned().unwrap_or_default();
+        for e in effects {
+            if self.done() || self.disabled(k) {
+                break;
+            }
+            self.effect(k, &e)?;
+        }
+        self.depth -= 1;
+        Ok(true)
+    }
+
+    /// abilities.Turn.effect for a profile: no save, no value, then the strike.
+    fn effect(&mut self, k: usize, e: &Value) -> R<()> {
+        match e["op"].as_str() {
+            Some("profile") => {}
+            Some("energy") => return self.energy(k, e),
+            Some("summon") => return self.summon(k, e),
+            Some(op) => return unsupported(format!("{op} effect")),
+            None => return unsupported("effect without an op"),
+        }
+        self.op(
+            "save_outcome",
+            json!({"saved": false, "half": false, "evasion_window": false, "evasion": false, "improved": false}),
+        )?;
+        let value = self.op("halve", json!({"value": 0, "halve": false}))?;
+        self.profile(k, e, false)?;
+        self.event(json!({"actor": k, "target": k, "effect": "profile", "value": value}));
+        Ok(())
+    }
+
+    fn full_effect(&mut self) -> R<()> {
+        let outcome = self.op(
+            "save_outcome",
+            json!({"saved": false, "half": false, "evasion_window": false, "evasion": false, "improved": false}),
+        )?;
+        if outcome != json!("full") {
+            return unsupported("save outcome");
+        }
+        Ok(())
+    }
+
+    /// abilities.Turn.effect for a single-target energy effect: spell
+    /// resistance once, then each packet (no immunities or resistances in
+    /// the slice's cards).
+    fn energy(&mut self, i: usize, e: &Value) -> R<()> {
+        let Some(j) = self.other(i) else {
+            return unsupported("energy without a target");
+        };
+        if e.get("sr") == Some(&json!(true)) {
+            let x = self.die(20)?;
+            let sr = self.s["sheets"][j]["card"].get("sr").cloned().unwrap_or(json!(0));
+            if !sr.is_i64() {
+                return unsupported("spell resistance");
+            }
+            let cl = e["cl"].as_i64().unwrap_or(0);
+            self.event(json!({"sr": sr, "roll": x, "cl": e["cl"]}));
+            let pierced = self.op("d20_check", json!({"raw": x, "total": x + cl, "target": sr, "natural": false}))?;
+            if pierced != json!(true) {
+                return Ok(());
+            }
+        }
+        self.full_effect()?;
+        match e.get("packets").and_then(Value::as_i64) {
+            Some(n) => {
+                for _ in 0..n {
+                    self.full_effect()?;
+                    self.energy_packet(i, j, e)?;
+                }
+                Ok(())
+            }
+            None => self.energy_packet(i, j, e),
+        }
+    }
+
+    /// One energy packet: roll, typed damage, hit points, score, record.
+    fn energy_packet(&mut self, i: usize, j: usize, e: &Value) -> R<()> {
+        let rolled = match e.get("value") {
+            Some(Value::String(expr)) => {
+                let (count, sides, modifier) = parse_dice(expr).unwrap_or((0, 1, 0));
+                let mut total = modifier;
+                for _ in 0..count {
+                    total += self.die(sides)?;
+                }
+                total
+            }
+            Some(v) => v.as_i64().unwrap_or(0),
+            None => 0,
+        };
+        let value = self.op("halve", json!({"value": rolled, "halve": false}))?;
+        let value = self.op("typed_damage", json!({"raw": value, "resistance": 0, "immune": false}))?;
+        let v = value.as_i64().unwrap_or(0);
+        let hp = self.op("damage", json!({"hp": self.ni(j, "hp"), "amount": v}))?;
+        self.set_nat(j, "hp", hp.clone());
+        if v != 0 && j != i {
+            let score = self.s["score"][i].as_i64().unwrap_or(0);
+            self.s["score"][i] = json!(score + 1);
+        }
+        if hp.as_i64().unwrap_or(0) <= 0 && !self.nb(j, "critical_immune") {
+            // The energy critical, survival and lethal triggers (Death
+            // Throes) are not ported.
+            return unsupported("energy drop to zero HP");
+        }
+        self.event(json!({"actor": i, "target": j, "effect": "energy", "value": v}));
+        Ok(())
+    }
+
+    /// abilities.Turn.profile for one ordinary melee swing, with
+    /// fused_round.resolve_strike inside it.
+    fn profile(&mut self, i: usize, e: &Value, opportunity: bool) -> R<()> {
+        let Some(j) = self.other(i) else {
+            return unsupported("profile without a target");
+        };
+        if self.done() || self.disabled(i) || !self.present(j) {
+            return Ok(());
+        }
+        let accuracy = e["accuracy"].as_i64().unwrap_or(0);
+        let (count, sides, dice_mod) = parse_dice(e["dice"].as_str().unwrap_or("")).unwrap_or((0, 1, 0));
+        let weapon_bonus = e.get("bonus").and_then(Value::as_i64).unwrap_or(0);
+        let threat = e.get("critical").and_then(Value::as_i64).unwrap_or(20);
+        let crit_mult = e.get("multiplier").and_then(Value::as_i64).unwrap_or(2);
+        let ranged = e.get("ranged") == Some(&json!(true));
+        let fury = e.get("fury") != Some(&json!(false));
+        // A touch attack aims at the defender's touch AC. Shooting into melee
+        // costs nothing here: no ally of the attacker threatens the target.
+        let base = if e.get("touch") == Some(&json!(true)) {
+            self.s["sheets"][j]["card"]["touch"].as_i64().unwrap_or(0)
+        } else {
+            self.ni(j, "ac")
+        };
+        // Mobility: +4 dodge AC against an attack of opportunity (nothing in
+        // the slice denies the defender its dodge bonus).
+        let mobility = if opportunity { self.feat_receipt(j, "mobility")? } else { None };
+        let ac = base + if mobility.is_some() { 4 } else { 0 };
+        let to_hit = accuracy;
+
+        let mut x = Map::new();
+        x.insert("attacker".into(), json!(self.name(i)));
+        x.insert("target".into(), json!(self.name(j)));
+        x.insert("label".into(), json!(""));
+        let raw = self.die(20)?;
+        x.insert("initial_d20".into(), json!(raw));
+        if raw + to_hit >= ac {
+            // The defender's "before" window (no reaction rules in the slice).
+            self.fire(j, "before", None)?;
+        }
+        let roll = self.op(
+            "attack_roll",
+            json!({"raw": raw, "modifier": to_hit, "ac": ac, "threat_range": threat,
+                   "critical_immune": self.nb(j, "critical_immune"), "natural": false}),
+        )?;
+        let hit = roll["hit"].as_bool().unwrap_or(false);
+        let threatened = roll["threatened"].as_bool().unwrap_or(false);
+        let (mut confirmed, mut confirm_raw, mut confirm_total) = (false, Value::Null, Value::Null);
+        if threatened && hit {
+            let c = self.die(20)?;
+            let total = c + to_hit;
+            confirmed = self
+                .op("d20_check", json!({"raw": c, "total": total, "target": ac, "natural": false}))?
+                .as_bool()
+                .unwrap_or(false);
+            confirm_raw = json!(c);
+            confirm_total = json!(total);
+        }
+        for (k, v) in [
+            ("to_hit_mod", json!(to_hit)),
+            ("d20_raw", json!(raw)),
+            ("d20_total", roll["total"].clone()),
+            ("target_ac", json!(ac)),
+            ("hit_chassis", json!(hit)),
+            ("deceptive_spend", json!(0)),
+            ("deceptive_bonus_vs_defense", json!(0)),
+            ("targeted", Value::Null),
+            ("threatened", json!(threatened)),
+            ("confirm_modifier", json!(to_hit)),
+            ("confirm_raw", confirm_raw),
+            ("confirm_total", confirm_total),
+            ("confirmed_crit", json!(confirmed)),
+        ] {
+            x.insert(k.into(), v);
+        }
+        let mut method: Option<&str> = None;
+        let mut options = Value::Null;
+        let mut defended = false;
+        let mut fury_damage = 0;
+        if !hit {
+            x.insert("result".into(), json!("MISS (chassis)"));
+            x.insert("damage_dealt".into(), json!(0));
+        } else {
+            let gate = self.op(
+                "gate",
+                json!({"confirmed": confirmed, "suppressed": self.nb(j, "incapacitated"),
+                       "all_out": self.nb(j, "all_out")}),
+            )?;
+            let (mut rolled, mut total, mut rolls, mut target) = (false, Value::Null, Value::Null, Value::Null);
+            let note = match gate.as_str() {
+                Some("critical") => "Confirmed crit — undefendable, no 3d6 rolled.".to_string(),
+                Some("suppressed") => "Critical suppression through the next affected own turn.".to_string(),
+                Some("all_out") => format!("{} is All-Out this round — no active defenses.", self.name(j)),
+                _ => {
+                    // The sheet has no Dodge, so the best Parry defends; each
+                    // parry this round counts against the next. Nothing parries
+                    // a ranged attack, and a missing Dodge is never read as
+                    // zero: the exchange is refused, as in the reference.
+                    if ranged {
+                        return reject(format!("hybrid Dodge unresolved for {}", self.name(j)));
+                    }
+                    let prior = self.s["units"][j]["parries"].as_i64().unwrap_or(0);
+                    let best = self.ni(j, "defense_value");
+                    self.s["units"][j]["parries"] = json!(prior + 1);
+                    method = Some("Parry");
+                    options = json!({"dodge": "unresolved", "parry": best, "prior_parries": prior});
+                    let t = self.op(
+                        "target",
+                        json!({"rating": best, "penalty": 0, "threats": self.ni(j, "multi_threat_count")}),
+                    )?;
+                    let faces = [self.die(6)?, self.die(6)?, self.die(6)?];
+                    let sum: i64 = faces.iter().sum();
+                    let contest = self.op(
+                        "contest",
+                        json!({"target": t, "total": sum, "halve": false, "limits": false}),
+                    )?;
+                    defended = contest[1].as_bool().unwrap_or(false);
+                    rolled = true;
+                    total = json!(sum);
+                    rolls = json!(faces);
+                    target = contest[0].clone();
+                    format!(
+                        "{} {} ({}+{}+{}) vs target {} -> {}",
+                        py_str(self.nat(j, "defense_skill")),
+                        sum,
+                        faces[0],
+                        faces[1],
+                        faces[2],
+                        target,
+                        if defended { "DEFENDED" } else { "FAILED" }
+                    )
+                }
+            };
+            x.insert("defense_note".into(), json!(note));
+            x.insert("defense_rolled".into(), json!(rolled));
+            x.insert("defense_total".into(), total);
+            x.insert("defense_rolls".into(), rolls);
+            x.insert("defense_target".into(), target);
+            x.insert("defended".into(), json!(defended));
+            if defended {
+                x.insert("result".into(), json!("DEFENDED (GURPS contest)"));
+                x.insert("damage_dealt".into(), json!(0));
+            } else {
+                // A ray checks spell resistance after the defense.
+                let mut negated = false;
+                if let Some(cl) = e.get("ray_cl").and_then(Value::as_i64) {
+                    let sr = self.s["sheets"][j]["card"]["sr"].as_i64().unwrap_or(0);
+                    if sr != 0 {
+                        let face = self.die(20)?;
+                        let beat = self.op(
+                            "d20_check",
+                            json!({"raw": face, "total": face + cl, "target": sr, "natural": false}),
+                        )?;
+                        let failed = beat != json!(true);
+                        self.event(json!({"actor": i, "target": j, "ray": true, "sr": sr, "roll": face,
+                                          "cl": cl, "resisted": failed}));
+                        if failed {
+                            x.insert("result".into(), json!("negated after defense"));
+                            x.insert("damage_dealt".into(), json!(0));
+                            negated = true;
+                        }
+                    }
+                }
+                let ignores_armor = e.get("ray_cl").is_some() || e.get("damage_kind").is_some();
+                if !negated {
+                let mut dmg_rolls = Vec::new();
+                for _ in 0..count {
+                    dmg_rolls.push(self.die(sides)?);
+                }
+                let raw_damage = dmg_rolls.iter().sum::<i64>() + dice_mod + weapon_bonus;
+                let (multiplier, source) = if confirmed {
+                    (crit_mult, json!(format!("confirmed crit x{crit_mult}")))
+                } else {
+                    (1, Value::Null)
+                };
+                let armor = self.op(
+                    "armor_damage",
+                    json!({"raw": raw_damage, "dr": self.ni(j, "dr"), "ignores_armor": ignores_armor,
+                           "multiplier": multiplier}),
+                )?;
+                let mut packet = armor["final"].as_i64().unwrap_or(0);
+                // A damage kind becomes a typed base packet (no resistance on a
+                // supported card).
+                if let Some(kind) = e.get("damage_kind") {
+                    let applied = self
+                        .op("typed_damage", json!({"raw": packet, "resistance": 0, "immune": false}))?
+                        .as_i64()
+                        .unwrap_or(0);
+                    x.insert("base_packet".into(), json!({"kind": kind, "raw": packet, "applied": applied}));
+                    packet = applied;
+                }
+                let after = self.op(
+                    "injury_packet",
+                    json!({"hp": self.ni(j, "hp"), "nonlethal": 0, "lethal_damage": packet, "nonlethal_damage": 0}),
+                )?;
+                self.set_nat(j, "hp", after[0].clone());
+                self.set_nat(j, "nonlethal", after[1].clone());
+                let hp = self.ni(j, "hp");
+                for (k, v) in [
+                    ("dmg_rolls", json!(dmg_rolls)),
+                    ("dmg_mod", json!(dice_mod)),
+                    ("mighty_blow_applied", json!(false)),
+                    ("raw_damage_before_dr", json!(raw_damage)),
+                    ("dr_applied", armor["dr_applied"].clone()),
+                    ("damage_after_dr", armor["after_dr"].clone()),
+                    ("multiplier", json!(multiplier)),
+                    ("multiplier_source", source),
+                    ("damage_dealt", json!(packet)),
+                    ("target_hp_after", json!(hp)),
+                ] {
+                    x.insert(k.into(), v);
+                }
+                if (confirmed || hp <= 0) && !self.nb(j, "critical_immune") {
+                    let table = self.critical_table(j, packet)?;
+                    x.insert("crit_table".into(), table);
+                }
+                if fury && !dmg_rolls.is_empty() && dmg_rolls.iter().all(|&r| r == sides) {
+                    let bonus = self.die(sides)?;
+                    let left = self.op("damage", json!({"hp": self.ni(j, "hp"), "amount": bonus}))?;
+                    self.set_nat(j, "hp", left.clone());
+                    fury_damage = bonus;
+                    x.insert(
+                        "fury".into(),
+                        json!({"trigger_rule": "all base dice maxed", "bonus_roll": bonus,
+                               "bonus_damage": bonus, "target_hp_after_fury": left}),
+                    );
+                }
+                x.insert("result".into(), json!("HIT — damage dealt"));
+                }
+            }
+        }
+        if let Some(sha) = mobility {
+            x.insert("mobility".into(), json!({"bonus": 4, "source": sha}));
+        }
+        // Back in profile: name the defense that was rolled.
+        if let (Some(m), true) = (method, x.get("defense_rolled") == Some(&json!(true))) {
+            if self.trace {
+                x.insert("defense_options".into(), options);
+            }
+            x.insert("active_defense".into(), json!(m));
+            let note = x["defense_note"].as_str().unwrap_or("").to_string();
+            let rest = note.split_once(' ').map_or("", |(_, r)| r);
+            x.insert("defense_note".into(), json!(format!("{m} {rest}")));
+        }
+        // survive(j): no survival pool or lethal trigger in the slice.
+        self.event(Value::Object(x.clone()));
+        let dealt = x["damage_dealt"].as_i64().unwrap_or(0);
+        if dealt + fury_damage > 0 {
+            let score = self.s["score"][i].as_i64().unwrap_or(0);
+            self.s["score"][i] = json!(score + 1);
+            // roster.Turn.after_drop: only a Cleave feat strikes again.
+            if self.ni(j, "hp") <= 0
+                && !self.done()
+                && e.get("ranged") != Some(&json!(true))
+                && !self.disabled(i)
+                && self.present(i)
+                && self.qualified_any(i, &["cleave"])
+            {
+                return unsupported("Cleave after a drop");
+            }
+            if self.done() {
+                return Ok(());
+            }
+            self.fire(j, "hurt", None)?;
+        } else if !hit {
+            self.fire(j, "miss", None)?;
+        }
+        Ok(())
+    }
+
+    /// A passed feat check of any of these names (casefolded).
+    fn qualified_any(&self, k: usize, names: &[&str]) -> bool {
+        self.s["sheets"][k].get("feat_checks").and_then(Value::as_array).is_some_and(|rows| {
+            rows.iter().any(|r| {
+                r["status"] == json!("pass") && r["name"].as_str().is_some_and(|n| names.contains(&n.to_lowercase().as_str()))
+            })
+        })
+    }
+
+    /// abilities.Turn.feat_receipt: the first passed row of that name. A
+    /// receipt whose hash is empty grants nothing, as in the reference.
+    fn feat_receipt(&self, k: usize, name: &str) -> R<Option<String>> {
+        let rows = self.s["sheets"][k].get("feat_checks").and_then(Value::as_array).cloned().unwrap_or_default();
+        for row in rows {
+            if row["name"].as_str().is_some_and(|n| n.to_lowercase() == name) && row["status"] == json!("pass") {
+                return match row.get("sha256") {
+                    Some(Value::String(s)) => Ok((!s.is_empty()).then(|| s.clone())),
+                    _ => unsupported("Mobility receipt"),
+                };
+            }
+        }
+        Ok(None)
+    }
+
+    /// Location, severity and consequence, applied to the defender.
+    fn critical_table(&mut self, j: usize, packet: i64) -> R<Value> {
+        let mut faces = Vec::new();
+        let location = loop {
+            let face = self.die(10)?;
+            faces.push(face);
+            let found = self.op(
+                "location",
+                json!({"face": face, "no_head": self.nb(j, "no_head"), "no_neck": self.nb(j, "no_neck")}),
+            )?;
+            if let Some(l) = found.as_str() {
+                break l.to_string();
+            }
+        };
+        let severity = self.die(6)?;
+        let label = SEVERITY[match severity.clamp(1, 7) {
+            1 | 2 => 0,
+            3 | 4 => 1,
+            5 | 6 => 2,
+            _ => 3,
+        }];
+        let consequence = critical::consequence(
+            &location,
+            severity,
+            packet.max(0) as u64,
+            self.ni(j, "max_hp").max(0) as u64,
+            self.nb(j, "no_brain"),
+        )
+        .map_err(Stop::Rejected)?;
+        let seen = self.ops.entry("critical").or_insert(json!(0));
+        *seen = json!(seen.as_u64().unwrap_or(0) + 1);
+        match consequence["effect"].as_str() {
+            Some("incapacitated") => {
+                let expiry = self.op(
+                    "apply",
+                    json!({"completed": self.nat(j, "own_turns_completed"), "active": self.nb(j, "own_turn_active")}),
+                )?;
+                self.set_nat(j, "incapacitated", json!(true));
+                self.set_nat(j, "critical_expires_after_own_turn", expiry);
+            }
+            Some("crippled") => {
+                let limbs = self.op(
+                    "cripple",
+                    json!({"limbs": self.nat(j, "crippled"), "location": consequence["limb"]}),
+                )?;
+                self.set_nat(j, "crippled", limbs);
+            }
+            _ => {}
+        }
+        Ok(json!({
+            "location_rolls_d10": faces,
+            "location_d10": faces.last(),
+            "location": location,
+            "severity_d6": severity,
+            "strike_to_injure_bonus": 0,
+            "severity_total": severity,
+            "severity": label,
+            "consequence": consequence,
+        }))
+    }
+}

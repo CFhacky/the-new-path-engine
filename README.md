@@ -6,6 +6,11 @@ This repository holds resolvers, self-contained harvesters, generated mechanical
 indices, tests, stable runtime-control documents, and explicitly dated Notion
 mirror snapshots. It does **not** hold live campaign canon or mutable session state.
 
+For GM assistants, the [GM tools](docs/runtime-control/GM_TOOLS.md) include
+[NPC memory and on-demand DMG procedures](docs/runtime-control/GM_SCENES.md).
+Use them when a player engages a civilian, an NPC has a reason to act, or a
+specific scene event calls for a ruling.
+
 ---
 
 ## AUTHORITY ORDER — read first
