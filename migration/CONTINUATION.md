@@ -2,6 +2,12 @@
 
 Follow [phase status](STATUS.md) and [original acceptance criteria](ROADMAP.md) first. Earlier next-step notes below are historical. Update phase status on every pass.
 
+## Phase 4 Immortal Essence
+
+Immortal Essence is now a sourced base-card survival pool with a verified daily cadence. The pit's carrier-only unsourced injection was removed. Live damage resolution consumes it on the first packet that would leave Arik at 0 HP or below, records the source receipt and leaves him at 1 HP; a second lethal packet does not fire it again. Existing survival timing places it before defeated/critical processing, preserving the source's priority before Death Throes.
+
+The measured adaptive-both regression changed from 125–125 to 164 Arik wins and 86 Rilvyr wins on seeds 5000–5249; Immortal Essence fired in 125 bouts. This is evidence that an omitted sourced mechanic materially affected the fixture, not a certified win rate. Phase 4 remains active. Next bind Death Throes' recorded trigger, radius, split damage and daily limit while requiring the GM-supplied save DC at scene configuration; do not invent that DC or a campaign activation.
+
 ## Phase 4 conditional attribute import
 
 The source-bound Mask of Varn overlay preserves Arik's default carried state and Charisma 20, then imports the separately stated worn state as Charisma 22 with a verified +1 d20 modifier delta. A reusable validator requires the item to be equipped and checks the base, bonus, effective score, modifier delta and source receipt. No handling action or precise slot is inferred.

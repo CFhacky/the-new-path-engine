@@ -1053,6 +1053,7 @@ class Integration(unittest.TestCase):
         attack.update(accuracy=100, bonus=500, dice="1d6")
         state = r.start(reports, pit.actors(reports, 5), 51, True)
         state["order"] = [0, 1]
+        state["units"][0]["left"]["essence"] = 0
         result, log = r.step(
             state, dict(form="talons", main="talons single", swift="pass")
         )
