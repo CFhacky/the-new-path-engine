@@ -3,8 +3,9 @@
 Runs the existing workloads on the Python engine and on a native kernel build
 and reports, as JSON:
 
-- **performance:** pit fights per second with the Python scheduler and with
-  the native scheduler (``kernel_bridge.native``) on the same seeds, and
+- **performance:** pit fights per second on the Python engine and with every
+  turn on the kernel (``pit.fight(kernel=True)`` inside
+  ``kernel_bridge.native``) on the same seeds, and
   committed control traces replayed per second with ``roster.step`` and with
   the kernel turn (``kernel_bridge.turn``); the same accepted turns stepped
   directly, in milliseconds per turn, with the kernel's own time measured
