@@ -183,6 +183,9 @@ class KernelTurn(unittest.TestCase):
         strip = lambda s: {k: v for k, v in s.items() if k not in ("tape", "cursor")}  # noqa: E731
         trace["initial_sha256"] = cl.digest(strip(initial))
         trace["final_sha256"] = cl.digest(strip(final))
+        # Raw file hashes depend on the checkout's line endings; replay reports
+        # them and never compares them, so neither does this.
+        trace["provenance"] = committed["provenance"]
         self.assertIsNone(difference(committed, trace))
         kinds = collections.Counter(a["kind"] for a in trace["attempts"])
         self.assertEqual(kinds["rejected"], 3)
