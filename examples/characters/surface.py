@@ -215,7 +215,9 @@ def build(arik, rilvyr, mode):
                 x.setdefault("riders", []).append(lightning("6d6"))
             return x
 
-        claw = profile(30, "2d6", 17, riders=[lightning("1d6")], requires_limb=LIMB)
+        # Owner ruling 2026-12-07 (GM_RULINGS_REQUIRED.md): the Talons are
+        # magical, not natural weapons, and take one-handed Power Attack (1:1).
+        claw = profile(30, "2d6", 17, riders=[lightning("1d6")], requires_limb=LIMB, power_category="one_hand")
         if decl:
             claw["declare"] = decl
         secondary = dict(claw, accuracy=28, bonus=15, offsets=[0] * 3)
@@ -293,6 +295,10 @@ def build(arik, rilvyr, mode):
             fatigue_exempt=True,
             max_range=160,
             close_range=30,
+            # Owner ruling 2026-12-07: firing into melee costs -4, and
+            # Precise Shot does not apply to Lightning Arsenal.
+            shoot_into_melee=True,
+            precise_shot=False,
         ),
     )
     p["burst"] = {"max": 1}

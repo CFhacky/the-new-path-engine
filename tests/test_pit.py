@@ -47,14 +47,29 @@ class Pit(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "unsupported racial ability"):
             racial_traits.daily_pool("drow", "Levitate")
 
-    def test_pit_distinguishes_omitted_lethal_outcomes_and_runs_explicit_binding(self):
+    def test_pit_resolves_death_throes_by_ratified_default(self):
         import json
         import tempfile
 
+        reports = pit.prepare("measured", "default")
+        ruled = dict(save="ref", dc=23, targets="burst", success="half", odd_to="fire")
+        self.assertEqual(pit.ratified_death_throes(reports[0]), ruled)
         with tempfile.TemporaryDirectory() as folder:
             out = Path(folder)
             args = ("measured", "default", 5, 1, 0, None, out)
-            omitted = pit.batch(*args)
+            default = pit.batch(*args)
+            self.assertEqual(default["bouts_with_omission"], {})
+            self.assertEqual(default["death_throes"], ruled)
+            self.assertEqual(default["used"]["Death Throes"], 1)
+            saved = json.loads((out / "measured-default-5.json").read_text())
+            self.assertEqual(saved["actors"][0]["lethal_bindings"]["Death Throes"], ruled)
+            logs = next(iter(saved["examples"].values()))["logs"]
+            bursts = [e for t in logs for e in t["events"] if e.get("lethal_trigger")]
+            self.assertEqual(len(bursts), 1)
+            self.assertEqual(bursts[0]["stabilized"], 1)
+            self.assertEqual(bursts[0]["affected"], ["Rilvyr"])
+            # The comparison run before the ruling.
+            omitted = pit.batch(*args, omit_death_throes=True)
             self.assertEqual(omitted["bouts_with_omission"], {"Death Throes": 1})
             self.assertEqual(
                 omitted["outcomes_accounting_for_omissions"], {"pending_lethal_resolution": 1}
@@ -62,14 +77,7 @@ class Pit(unittest.TestCase):
             binding = dict(save="fort", dc=100, targets=["Rilvyr"], success="half", odd_to="fire")
             bound = pit.batch(*args, death_throes=binding)
             self.assertEqual(bound["bouts_with_omission"], {})
-            self.assertEqual(bound["used"]["Death Throes"], 1)
-            saved = json.loads((out / "measured-default-5.json").read_text())
-            self.assertEqual(saved["actors"][0]["lethal_bindings"]["Death Throes"], binding)
-            logs = next(iter(saved["examples"].values()))["logs"]
-            bursts = [e for t in logs for e in t["events"] if e.get("lethal_trigger")]
-            self.assertEqual(len(bursts), 1)
-            self.assertEqual(bursts[0]["stabilized"], 1)
-            self.assertEqual(bursts[0]["affected"], ["Rilvyr"])
+            self.assertEqual(bound["death_throes"], binding)
             with self.assertRaises(ValueError):
                 pit.batch(*args, death_throes={"dc": 100})
 
@@ -256,8 +264,8 @@ class Pit(unittest.TestCase):
         counts = pit.monk_audit(logs)
         self.assertEqual(counts["Dodge"], 2)
         self.assertEqual(counts["Parry"], 2)
-        self.assertEqual(counts["Flurry attacks"], 10)
-        self.assertEqual(counts["Stunning Fist"], 6)
+        self.assertEqual(counts["Flurry attacks"], 7)
+        self.assertEqual(counts["Stunning Fist"], 4)
         self.assertEqual(counts["Stun saved"], 1)
         for turn in logs:
             for e in turn["events"]:

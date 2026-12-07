@@ -1265,9 +1265,9 @@ class KernelInjury(unittest.TestCase):
         cases = [
             (unit(statuses=["prone"]), "statuses"),
             (unit(fatigue=-1), "fatigue"),
+            (lambda s: s.__setitem__("stun_duration", "later"), "stun duration"),
             (mod(stat="invisible"), "modifier stat invisible"),
             (mod(stat="speed"), "modifier stat speed"),
-            (mod(group="punishing"), "Punishing +1d6"),
             (mod(group="faerie fire", stat="ac"), "modifier group faerie fire"),
             (mod(group="stun.skip", stat="skip"), "modifier group stun.skip"),
             (lambda s: s["units"][0]["mods"].append({"stat": "ac", "value": 1}), "modifier record"),

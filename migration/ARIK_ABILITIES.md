@@ -13,7 +13,8 @@ rule cannot be added without both cases.
 
 No compiled rule is missing a source for its cases. Open items that sit
 outside the compiled card are in `MILESTONE_CHECKLIST.md`: souls stock,
-equipment receipts, Death Throes, native unarmed Parry and Precise Shot.
+equipment receipts and native unarmed Parry (ruled 7 December 2026, awaiting
+a sourced unarmed skill).
 
 | Rule | Mode | Window | Expenditure and effect | Legal case | Rejected case (reason) |
 |---|---|---|---|---|---|

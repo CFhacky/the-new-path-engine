@@ -18,4 +18,4 @@ Each rejection asserts its reason. It also asserts that Rilvyr's unit state (rea
 
 Resolver fix: a rejected `fire` used to add `manual: False` to the open window. The window is now restored exactly.
 
-Open authority: whether Punishing's +1d6 adds to Insightful replacement damage. The existing engine excludes it, and the tests pin that behaviour as current. This is not a campaign ruling.
+Ratified 7 December 2026 ([GM_RULINGS_REQUIRED.md](GM_RULINGS_REQUIRED.md#insightful-strike-7-december-2026)): Punishing's +1d6 does not add to Insightful replacement damage, and substituted damage applies once on a confirmed critical ([test_insightful_critical_applies_once](../tests/test_rilvyr_repertoire_live.py)). The kernel resolves both.

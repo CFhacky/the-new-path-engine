@@ -501,17 +501,20 @@ class Integration(unittest.TestCase):
                 "measured",
                 "default",
                 5,
-                5194,
+                5052,
                 adaptive=True,
                 trace=True,
                 revision=2,
                 stun_duration=mode,
             )
-            turn = next(t for t in logs if t["round"] == 5 and t["actor"] == 1)
+            turn = next(t for t in logs if t["round"] == 9 and t["actor"] == 1)
             self.assertEqual(turn["skipped"], expected)
             self.assertEqual(
                 any("stun.skip" in e.get("turn_suppression", []) for e in turn["events"]), expected
             )
+        # Owner ruling 2026-12-07: next_target_end is the default.
+        _, logs = pit.fight(cards, "measured", "default", 5, 5052, adaptive=True, trace=True, revision=2)
+        self.assertTrue(next(t for t in logs if t["round"] == 9 and t["actor"] == 1)["skipped"])
 
     def test_save_reserve_obeys_availability_and_manual_choice(self):
         t = self.turn()
@@ -558,17 +561,27 @@ class Integration(unittest.TestCase):
             r.step(state, dict(main="Ordinary", power_attack=1))
 
     def test_mixed_power_preflight_and_live_zero_exchange(self):
+        # The Talons are one-handed by owner ruling (7 December 2026); strip
+        # the category from effect 2 to keep the unclassified blocker covered.
         t = self.turn()
         rule = t.rules[0]["Kicks and Talons"]
+        rule["effects"][1].pop("power_category")
         count = len(t.profile_offsets(0, rule["effects"][0]))
         t.u[0]["power_attack"] = [1] * count + [2]
         before = copy.deepcopy(t.u[0])
         self.assertIn(f"swing {count + 1}", t.power_blocker(0, rule))
         self.assertEqual(t.u[0], before)
-        state = r.start(self.cards, pit.actors(self.cards, 5), 9, True)
-        state["order"] = [0, 1]
-        state["units"][0]["form"] = "talons"
-        state["units"][1]["native"]["hp"] = 10000
+
+        def talons(cards):
+            state = r.start(cards, pit.actors(cards, 5), 9, True)
+            state["order"] = [0, 1]
+            state["units"][0]["form"] = "talons"
+            state["units"][1]["native"]["hp"] = 10000
+            return state
+
+        cards = copy.deepcopy(self.cards)
+        cards[0]["rules"]["Kicks and Talons"]["effects"][1].pop("power_category")
+        state = talons(cards)
         plan = dict(main="Kicks and Talons", swift="pass", power_attack=2)
         with self.assertRaisesRegex(ValueError, f"effect 2, swing {count + 1}"):
             r.step(state, plan)
@@ -578,6 +591,11 @@ class Integration(unittest.TestCase):
         self.assertGreater(len(attacks), count)
         self.assertEqual(attacks[0]["power_attack"]["damage_bonus"], 1)
         self.assertNotIn("power_attack", attacks[count])
+        # As ruled, every Talon swing takes the declared amount 1:1.
+        _, log = r.step(talons(self.cards), dict(main="Kicks and Talons", swift="pass", power_attack=2))
+        attacks = [e for e in log["events"] if e.get("attacker") == "Arik"]
+        self.assertGreater(len(attacks), count)
+        self.assertEqual(attacks[count]["power_attack"]["damage_bonus"], 2)
 
     def test_talon_guard_keeps_ac_when_power_exchange_blocks_reply(self):
         cases = (([2], None, False), ([0, 2], None, True), ([2, 2], "one_hand", True))
@@ -588,8 +606,12 @@ class Integration(unittest.TestCase):
                 t.u[0]["power_attack"] = exchanges.copy()
                 guard = "talons Perfect Parry"
                 t.c[0]["policy"] = [guard]
+                reply_profile = t.rules[0][guard]["effects"][0]["reply"]
                 if category:
-                    t.rules[0][guard]["effects"][0]["reply"]["power_category"] = category
+                    # The ruled default (7 December 2026).
+                    self.assertEqual(reply_profile["power_category"], category)
+                else:
+                    reply_profile.pop("power_category")
                 attack = dict(op="profile", accuracy=23, dice="1d6")
                 with pit.a.f.using_dice(lambda sides: min(10, sides)):
                     t.profile(1, attack)
@@ -608,7 +630,9 @@ class Integration(unittest.TestCase):
         t = self.turn()
         t.u[0]["form"] = "talons"
         t.u[0]["power_attack"] = [2]
-        trip = t.rules[0]["Trip"]["effects"][0]["contact"][0]
+        trip = copy.deepcopy(t.rules[0]["Trip"]["effects"][0]["contact"][0])
+        self.assertEqual(trip["follow"]["power_category"], "one_hand")
+        trip["follow"].pop("power_category")
         with pit.a.f.using_dice(lambda sides: min(10, sides)):
             t.effect(0, trip)
         self.assertTrue(t.u[1]["prone"])
@@ -616,7 +640,9 @@ class Integration(unittest.TestCase):
         self.assertTrue(any("trip_follow_up_skipped" in e for e in t.events))
 
     def test_unclassified_opportunity_does_not_abort_movement(self):
-        state = r.start(self.cards, pit.actors(self.cards, 5), 9, True)
+        cards = copy.deepcopy(self.cards)
+        cards[0]["rules"]["talons single"]["effects"][0].pop("power_category")
+        state = r.start(cards, pit.actors(cards, 5), 9, True)
         state["order"] = [1, 0]
         state["units"][0]["form"] = "talons"
         state["units"][0]["power_attack"] = [2]
@@ -638,12 +664,15 @@ class Integration(unittest.TestCase):
         t.u[0]["power_attack"][-1] = 0
         self.assertIsNone(t.power_blocker(0, rule))
 
-    def test_audit_identifies_conditional_replies_without_extending_multiattack(self):
+    def test_audit_leaves_only_the_trip_touch_unclassified(self):
         from migration.sheet_audit import missing_categories
 
+        # The Talons are one-handed by owner ruling (7 December 2026); the
+        # trip touch attack is not a Talon swing and stays unclassified.
         gaps = missing_categories(self.cards[0])
-        self.assertIn(("storm Perfect Parry", "effects[0].reply"), gaps)
-        self.assertIn(("Paired Narrow", "effects[1]"), gaps)
+        self.assertEqual(gaps, [("Trip", "effects[0]")])
+        self.assertNotIn(("storm Perfect Parry", "effects[0].reply"), gaps)
+        self.assertNotIn(("Paired Narrow", "effects[1]"), gaps)
         self.assertNotIn(("Paired Narrow", "effects[0]"), gaps)
         self.assertNotIn(("Lightning Arsenal at 30 ft", "effects[0]"), gaps)
 
@@ -1219,6 +1248,7 @@ class Integration(unittest.TestCase):
         state = r.start(reports, pit.actors(reports, 5), 51, True)
         state["order"] = [0, 1]
         state["units"][0]["left"]["essence"] = 0
+        state["units"][0]["left"]["death_throes"] = 0
         result, log = r.step(
             state, dict(form="talons", main="talons single", swift="pass")
         )
@@ -1537,7 +1567,8 @@ class Integration(unittest.TestCase):
             return next(e for e in log["events"] if e.get("attacker") == "Arik")
 
         reports = pit.prepare("measured", "default")
-        reports[0]["rules"]["Eldritch Blast"]["effects"][0]["shoot_into_melee"] = True
+        # Owner ruling 2026-12-07 binds Precise Shot to the blast by default.
+        self.assertIs(reports[0]["rules"]["Eldritch Blast"]["effects"][0]["shoot_into_melee"], True)
         qualified = attack(reports, 5)
         self.assertEqual(qualified["firing_into_melee"]["penalty"], 0)
         self.assertTrue(qualified["firing_into_melee"]["precise_shot"])
@@ -1553,6 +1584,18 @@ class Integration(unittest.TestCase):
         clear = attack(unqualified, 10)
         self.assertNotIn("firing_into_melee", clear)
         self.assertEqual(clear["to_hit_mod"], qualified["to_hit_mod"])
+
+    def test_lightning_arsenal_does_not_take_precise_shot(self):
+        # Owner ruling 2026-12-07: "Lightning Arsenal no".
+        reports = pit.prepare("measured", "default")
+        state = r.start(reports, pit.actors(reports, 5), 57, True)
+        state["order"] = [0, 1]
+        _, log = r.step(state, dict(main="Lightning Arsenal at 30 ft", swift="pass"))
+        shot = next(e for e in log["events"] if e.get("attacker") == "Arik")
+        self.assertEqual(shot["firing_into_melee"], {"penalty": -4, "precise_shot": None})
+        bad = dict(reports[0]["rules"]["Eldritch Blast"]["effects"][0], precise_shot=True)
+        with self.assertRaisesRegex(ValueError, "withholds Precise Shot"):
+            pit.a.validate_effect(bad, {})
 
     def test_designation_and_stun_are_distinct_from_native_dodge(self):
         def ac(designated, stunned):
@@ -1608,14 +1651,14 @@ class Integration(unittest.TestCase):
             "measured",
             "default",
             5,
-            5194,
+            5041,
             adaptive=True,
             trace=True,
             revision=2,
             stun_duration="next_target_end",
         )
         self.assertEqual(state["winner"], "Arik")
-        self.assertEqual(logs[-1]["round"], 4)
+        self.assertEqual(logs[-1]["round"], 14)
         self.assertTrue(any(e.get("target_ac") == 25 for e in logs[-1]["events"]))
 
     def test_flanking_damage_in_live_action(self):

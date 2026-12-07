@@ -98,6 +98,45 @@ class Scene(unittest.TestCase):
         self.assertLessEqual(state["units"][1]["native"]["hp"], 0)
         self.assertFalse(any(event.get("lethal_trigger") for event in third["events"]))
 
+    def test_death_throes_burst_takes_every_creature_but_the_source(self):
+        """Owner ruling 2026-12-07: "burst" targets every creature in the
+        radius, allies included, but not Arik himself."""
+        attacker = card(
+            "Lethal source",
+            saves={"fort": 0, "ref": 0, "will": 0},
+            abilities={
+                "Lethal pulse": dict(
+                    time="main",
+                    effects=[dict(op="energy", target="other", kind="force", value=500)],
+                )
+            },
+        )
+        arik = cli.compile_files([EX / "arik.json"])
+        ally = card("Ally", saves={"fort": 0, "ref": 0, "will": 0})
+        binding = dict(save="fort", dc=100, targets="burst", success="half", odd_to="fire")
+        actors = [
+            dict(id="attacker", team="hostile", position=[5, 0, 0]),
+            dict(id="arik", team="arik", position=[0, 0, 0], lethal_bindings={"Death Throes": binding}),
+            dict(id="ally", team="arik", position=[10, 0, 0]),
+            dict(id="far", team="hostile", position=[40, 0, 0]),
+        ]
+        state = r.start([attacker, arik, ally, attacker], actors, 121, scoped=True)
+        state["order"] = [0, 1, 2, 3]
+        state["units"][1]["left"]["essence"] = 0
+        before = [state["units"][i]["native"]["hp"] for i in (0, 2, 3)]
+        state, log = r.step(state, {"target": "arik", "main": "Lethal pulse"})
+        trigger = next(e for e in log["events"] if e.get("lethal_trigger"))
+        self.assertEqual(trigger["affected"], ["attacker", "ally"])
+        self.assertEqual(trigger["excluded"], ["far"])
+        self.assertEqual(state["units"][1]["native"]["hp"], 1)
+        self.assertLess(state["units"][0]["native"]["hp"], before[0])
+        self.assertLess(state["units"][2]["native"]["hp"], before[1])
+        self.assertEqual(state["units"][3]["native"]["hp"], before[2])
+        bad = [dict(x) for x in actors]
+        bad[1]["lethal_bindings"] = {"Death Throes": dict(binding, targets="everyone")}
+        with self.assertRaisesRegex(ValueError, "invalid lethal trigger targets"):
+            r.start([attacker, arik, ally, attacker], bad, 1, scoped=True)
+
     def test_death_throes_rejects_missing_or_invented_scene_authority(self):
         arik = cli.compile_files([EX / "arik.json"])
         actors = [

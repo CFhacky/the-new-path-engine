@@ -111,6 +111,66 @@ class KernelPit(unittest.TestCase):
             self.assertIn('"reason": "retrieved"', events)
 
 
+    def test_precise_shot_replay(self):
+        """Owner ruling 2026-12-07: Arik's Eldritch Blast fired at a foe he
+        threatens in melee takes no -4, and the event cites his Precise Shot
+        receipt."""
+        setup = dict(fixture="pit", mode="measured", school="default", gap=5, seed=3, adaptive=True, trace=True)
+        tries = {k: [{"main": "Eldritch Blast"}] for k in range(4)}
+        trace, _, _ = cl.record(cl.pit_state(setup), cl.pit_planner("measured", 4, tries), setup=setup)
+        with bridge.native(self.exe, "replay"):
+            matched, reason, result = prefix(trace, cl.pit_state(setup))
+            self.assertIsNone(reason, f"attempt {matched}")
+            self.assertFalse(result["diverged"], result)
+        shots = [e["event"]["firing_into_melee"] for a in trace["attempts"] for e in a.get("events") or []
+                 if "firing_into_melee" in e.get("event", {})]
+        self.assertTrue(shots)
+        for shot in shots:
+            self.assertEqual(shot["penalty"], 0)
+            self.assertRegex(shot["precise_shot"], "^[0-9a-f]{64}$")
+
+
+    def test_mid_turn_stun_duration_replays(self):
+        """Owner ruling 2026-12-07: Arik's Stunning Fist landing during
+        Rilvyr's own turn lasts through Rilvyr's next turn; "current" ends it
+        with the turn. Both replay on the kernel through the application."""
+        expiry = {}
+        for duration in ("next_target_end", "current"):
+            setup = dict(fixture="pit", mode="measured", school="default", gap=5, seed=5052, adaptive=True,
+                         trace=True, revision=2, stun_duration=duration)
+            trace, _, _ = cl.record(cl.pit_state(setup), cl.pit_planner("measured", 60), setup=setup)
+            applied = next(n for n, a in enumerate(trace["attempts"]) for e in a.get("events") or []
+                           if "Rilvyr.mods.stun.skip" in e.get("changes", {}))
+            self.assertEqual(trace["attempts"][applied]["actor"], "Rilvyr")
+            expiry[duration] = next(e["changes"]["Rilvyr.mods.stun.skip"][1] for e in trace["attempts"][applied]["events"]
+                                    if "Rilvyr.mods.stun.skip" in e.get("changes", {}))
+            with self.subTest(duration=duration), bridge.native(self.exe, "replay"):
+                matched, reason, result = prefix(trace, cl.pit_state(setup))
+                self.assertGreater(matched, applied)
+                if reason is None:
+                    self.assertFalse(result["diverged"], result)
+                else:
+                    self.assertEqual(reason, "modifier group stun.skip")
+        self.assertNotEqual(expiry["next_target_end"], expiry["current"])
+
+    def test_death_throes_replays(self):
+        """Owner ruling 2026-12-07: Arik's Death Throes resolves by default as
+        a Reflex save (DC 10 + half Hit Dice + Con) for every creature in the
+        burst but him, half on a success, the odd point to fire."""
+        for seed in (8, 19):
+            setup = dict(fixture="pit", mode="measured", school="default", gap=5, seed=seed, adaptive=True,
+                         trace=True)
+            trace, _, _ = cl.record(cl.pit_state(setup), cl.pit_planner("measured", 200), setup=setup)
+            fired = [e["event"] for a in trace["attempts"] for e in a.get("events") or []
+                     if "lethal_trigger" in e.get("event", {})]
+            self.assertEqual([(e["save"], e["dc"], e["affected"]) for e in fired], [("ref", 23, ["Rilvyr"])])
+            self.assertLess(next(n for n, a in enumerate(trace["attempts"]) if "lethal_trigger" in json.dumps(a)),
+                            len(trace["attempts"]) - 1)
+            with self.subTest(seed=seed), bridge.native(self.exe, "replay"):
+                matched, reason, result = prefix(trace, cl.pit_state(setup))
+                self.assertIsNone(reason, f"attempt {matched}")
+                self.assertFalse(result["diverged"], result)
+
     def test_grapple_hold_replays(self):
         """Arik's Grasp holds Rilvyr: the hold contest and its recharge, the
         turn-start pulse, Rend on the held foe, and Rilvyr's escape checks
@@ -132,8 +192,8 @@ class KernelPit(unittest.TestCase):
     def test_trip_and_prone_replay(self):
         """Arik's Trip in talons form: the trip contest, the follow-up attack
         against a prone Rilvyr (-4 AC in melee), and Rilvyr standing up, which
-        spends his move and provokes. A Power Attack on Trip is refused first,
-        as the Talon category awaits a ruling."""
+        spends his move and provokes. A Power Attack on Trip is refused first:
+        the trip touch attack is not a Talon swing and has no melee category."""
         tries = [{"main": "Trip", "power_attack": 2}, {"main": "Trip"}]
         seen = ""
         for seed in (1, 6, 8):

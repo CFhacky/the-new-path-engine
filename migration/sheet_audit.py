@@ -120,7 +120,7 @@ NOTES = {
     "Cleave": "Roster follow-up tested after a qualifying drop. Special profiles remain limited.",
     "Great Cleave": "Repeated follow-ups tested in a controlled four-actor encounter.",
     "Mobility": "Adds four dodge AC against movement opportunities and suppresses with Dexterity denial.",
-    "Precise Shot": "Declared ranged profiles remove the firing-into-melee penalty. Arik profile binding awaits category evidence.",
+    "Precise Shot": "Declared ranged profiles remove the firing-into-melee penalty. Bound to Eldritch Blast, not Lightning Arsenal (owner ruling, 7 December 2026).",
     "Improved Unarmed Strike": "Suppresses the sourced opportunity trigger on declared unarmed attacks.",
 }
 
@@ -140,7 +140,7 @@ def run():
         print("## " + c["name"] + "\n")
         print(str(c["source"]) + "\n")
         if c["name"] == "Rilvyr":
-            print("The separate opt-in weapon-disarm fixture includes the primary and reserve forms, deliberate lethal and restrained unarmed strikes, and the restrained movement opportunity. Empty-hand Dodge is 12. A native unarmed Parry rating remains unsourced. See [pit tests](../tests/test_pit.py).\n")
+            print("The separate opt-in weapon-disarm fixture includes the primary and reserve forms, deliberate lethal and restrained unarmed strikes, and the restrained movement opportunity. Empty-hand Dodge is 12. A native unarmed Parry rating remains unsourced: the 7 December 2026 ruling derives it from an unarmed skill the sheet does not give. See [pit tests](../tests/test_pit.py).\n")
         if c.get("skill_ranks"):
             print("Proposed purchased ranks. These do not grant any feat.\n")
             table(["Skill", "Ranks"], sorted(c["skill_ranks"].items()))

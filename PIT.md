@@ -28,13 +28,13 @@ Voluntarily switching at the HP threshold spends the main action. After an actua
 
 ## A reproducible bout
 
-In the measured policy, seed 2, Rilvyr opens with Greater Insightful Strike for 172 damage under the baseline critical rule. Arik loses his first turn. Rilvyr wins the disarm in round two. Arik can already answer through Monk training before the Talon routine becomes available. He uses Wholeness in round five and wins in seven. With the same starting seed and continued restraint, Rilvyr wins. The later rolls can diverge once the decisions change.
+In the measured policy, seed 2, Rilvyr opens with Greater Insightful Strike for 172 damage under the former doubled critical rule, before the 7 December 2026 ruling. Arik loses his first turn. Rilvyr wins the disarm in round two. Arik can already answer through Monk training before the Talon routine becomes available. He uses Wholeness in round five and wins in seven. With the same starting seed and continued restraint, Rilvyr wins. The later rolls can diverge once the decisions change.
 
-## The most important unresolved ruling
+## Substituted damage on a critical (ratified 7 December 2026)
 
-Greater Insightful Strike substitutes twice the Concentration check for normal damage. The baseline inherits the campaign experiment’s additional critical multiplier. The alternative preserves confirmation, defense consequences and injury rolls while applying that substituted packet once. The alternative also covers lesser Insightful Strike. I recommend reviewing this ruling before using the apparent balance to adjust either character.
+Greater Insightful Strike substitutes twice the Concentration check for normal damage. The owner ruled on 7 December 2026 that substituted damage does not multiply on a critical: confirmation, defense consequences and injury rolls are kept, and the packet applies once, for lesser Insightful Strike too. That is now the default; the table below is the earlier comparison, run before the ruling, and its "Baseline" column is no longer the engine's behaviour.
 
-| Arik wins out of 1,000 | Baseline | Single substituted packet |
+| Arik wins out of 1,000 | Former baseline (×2) | Single substituted packet (ruled) |
 |---|---:|---:|
 | Narrow and Monk | 105 | 155 |
 | Talons at 116 HP or disarm | 474 | 651 |
@@ -48,7 +48,7 @@ Rilvyr is the proposed Fighter 12 / Warblade 8, 228 HP, BAB +20, native Parry 16
 
 For each of the 70 combinations the sweep reuses seeds 1000–1099. These are paired policy comparisons using 100 distinct seeds. In the 232 HP profile Rilvyr disarmed Arik 18 times in 7,000 fights. In the conditional carrier profile he did so 636 times in 7,000. Arik won every completed bout in both sweeps. The carrier spends an opening full action activating Sovereignty, which often gives Rilvyr time to reach the recognition window. Disarm frequency alone is a poor measure of danger.
 
-An earlier development pass gave Rilvyr three open-profile wins. Inspection showed the fallback removed Storm Form and stranded Arik in Monk mode. The corrected model assumes the body transformation persists after losing the actual blade. Tempest recovery and blade routines cease. Storm Talons remain available. Retrieval requires reach and movement. Seed 1080 with P-FSMQ is a permanent regression for this distinction. This interpretation is a referee assumption.
+An earlier development pass gave Rilvyr three open-profile wins. Inspection showed the fallback removed Storm Form and stranded Arik in Monk mode. The corrected model assumes the body transformation persists after losing the actual blade. Tempest recovery and blade routines cease. Storm Talons remain available. Retrieval requires reach and movement. Seed 1080 with P-FSMQ is a permanent regression for this distinction. The owner ratified this on 7 December 2026 (Storm Form persists through disarm).
 
 ## Coverage and limits
 
@@ -59,18 +59,17 @@ The engine now supports more of the sheet, including a separate Retaliate precis
 These are scoped simulations. A full-sheet certification remains unavailable. In particular,
 
 - The controllers use ordered choices. They do not infer intent, optimize every action, switch stances during a fight or model surrender. An enabled manual action need not occur. The default arena has no obstacles. The main results do not test the whole terrain library.
-- The 232 HP open profile starts transformed with Tempest and Dream available. The 312 HP carrier is a separate conditional package. Raiton reactions, defense reuse, the qualifying equipment and transition timing remain scenario assumptions. The temporary benefit of retaining Storm Form after disarm needs referee review.
+- The 232 HP open profile starts transformed with Tempest and Dream available. The 312 HP carrier is a separate conditional package. Raiton reactions, defense reuse, the qualifying equipment and transition timing remain scenario assumptions. Retaining Storm Form after disarm is ratified (7 December 2026); whether it has a duration is still open.
 - Untranslated spell and item contingencies, Aspect decision-making, summons, the later dated Evening’s Edge installations, fear and reflection exceptions, alternate Luck uses, contested transfers, persistent inventory and full grapple rules remain outside these cards. The engine does not silently combine equipment from incompatible dates.
 - Rilvyr’s ancestry magic, wider feat contingencies, reserve draw and adaptive stance policy remain incomplete. The preparation sweep measures the implemented policy for each selection. The current Surge effect removes one listed eligible group only. The ordinary disarm opportunity uses the proposed Familiarity procedure.
 - Historical dragon movement and knowledge policies still depend on the frozen controllers. The corrected Bankai journal still supplies automatic rulings. See SCENES.md and REPLAYS.md.
 
 ## Reproduce
 
-Run from the repository root with Python 3.12. Supply fresh output directories. The commands below generate 14,000 baseline fights, 14,000 preparation comparisons and 5,000 critical sensitivity fights.
+Run from the repository root with Python 3.12. Supply fresh output directories. The commands below generate 14,000 baseline fights and 14,000 preparation comparisons. The former critical sensitivity run (`sensitivity --single-check`) now matches the default and is retired.
 
     python examples/characters/pit.py baseline --count 1000
     python examples/characters/pit.py sweep --cases open:all:5 bound:all:5 --seed 1000 --count 100
-    python examples/characters/pit.py sensitivity --single-check --count 1000 --cases quiet:default:5 measured:default:5 layered:default:5 open:default:5 bound:default:5
     python examples/characters/pit.py example --cases measured:default:5 --seed 2 --count 1
     python -m unittest discover -s tests
 

@@ -341,13 +341,19 @@ def start(reports, actors, seed=0, scoped=False, zones=None):
                 "lethal trigger needs GM-supplied save, DC, targets, success and odd_to",
             )
             a.integer(binding["dc"], 0)
+            # "burst": every creature in the radius but the source, allies
+            # included (owner ruling, 7 December 2026).
             require(
-                isinstance(binding["targets"], list)
-                and len(binding["targets"]) == len(set(binding["targets"]))
-                and all(target in names for target in binding["targets"]),
+                binding["targets"] == "burst"
+                or (
+                    isinstance(binding["targets"], list)
+                    and len(binding["targets"]) == len(set(binding["targets"]))
+                    and all(target in names for target in binding["targets"])
+                ),
                 "invalid lethal trigger targets",
             )
-            for target in binding["targets"]:
+            burst = [name for name in names if name != names[i]]
+            for target in burst if binding["targets"] == "burst" else binding["targets"]:
                 saves = reports[names.index(target)]["card"].get("saves", {})
                 require(binding["save"] in saves, "missing lethal target save")
         require(
@@ -2053,7 +2059,10 @@ class Turn(a.Turn):
         excluded = []
         old = getattr(self, "pair", None)
         try:
-            for target_id in binding["targets"]:
+            targets = binding["targets"]
+            if targets == "burst":
+                targets = [x for x in self.ids if x != self.ids[j]]
+            for target_id in targets:
                 k = self.ids.index(target_id)
                 position = self.people[k]["position"]
                 if (
@@ -2064,6 +2073,8 @@ class Turn(a.Turn):
                 ):
                     excluded.append(target_id)
                     continue
+                # A summoned creature can join the burst after the scene check.
+                require(binding["save"] in self.c[k].get("saves", {}), "missing lethal target save")
                 self.pair = {j: k, k: j}
                 saved = self.save(k, binding["save"], binding["dc"])
                 evade = False
@@ -2215,6 +2226,8 @@ def run(path, rounds, seed, scoped):
         scoped,
         data.get("zones"),
     )
+    # Absent means next_target_end (owner ruling, 7 December 2026); "current"
+    # is the paired comparison.
     if "stun_duration" in data:
         require(data["stun_duration"] in ("current", "next_target_end"), "unknown stun duration")
         state["stun_duration"] = data["stun_duration"]

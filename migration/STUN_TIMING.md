@@ -4,20 +4,21 @@ Measured pit, default preparation, adaptive revision 2, five feet apart. Each po
 
 | Outcome | Immediate | Wait |
 |---|---:|---:|
-| Arik | 122 | 120 |
-| Rilvyr | 128 | 130 |
+| Arik | 218 | 218 |
+| Rilvyr | 32 | 32 |
 | unresolved | 0 | 0 |
-| Stunning Fist | 1019 | 1015 |
-| Stun no trigger | 954 | 902 |
-| Stun saved | 63 | 109 |
-| Stun applied | 2 | 4 |
-| Flurry damaging | 238 | 239 |
-| Dodge success | 553 | 553 |
+| Stunning Fist | 1474 | 1469 |
+| Stun no trigger | 1345 | 1307 |
+| Stun saved | 126 | 157 |
+| Stun applied | 3 | 5 |
+| Flurry damaging | 359 | 356 |
+| Dodge success | 723 | 721 |
 
 ## Winners by matched seed
 
-- Immediate Arik, wait Arik — 120
+- Immediate Arik, wait Arik — 216
 - Immediate Arik, wait Rilvyr — 2
-- Immediate Rilvyr, wait Rilvyr — 128
+- Immediate Rilvyr, wait Arik — 2
+- Immediate Rilvyr, wait Rilvyr — 30
 
-Changed winners on seeds 81158, 81212
+Changed winners on seeds 81024, 81130, 81164, 81177

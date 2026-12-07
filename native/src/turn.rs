@@ -59,8 +59,9 @@ fn unsupported<T>(why: impl Into<String>) -> R<T> {
     Err(Stop::Unsupported(why.into()))
 }
 
-const STATE_KEYS: [&str; 20] = [
+const STATE_KEYS: [&str; 21] = [
     "dropped",
+    "stun_duration",
     "adaptive",
     "tactics_revision",
     "summons",
@@ -175,6 +176,7 @@ const PROFILE_KEYS: &[&str] = &[
     "fury",
     "max_range",
     "shoot_into_melee",
+    "precise_shot",
     "ray_cl",
     "nonlethal_packets",
 ];
@@ -223,8 +225,8 @@ const PROVOKING: [&str; 6] = [
 const CASTING: &str = "cast a spell (1 action casting time)";
 /// skill_check.ACTIONS_TABLE["_source"].
 const ACTION_SOURCE: &str = "PH p.133-160";
-const ACTOR_KEYS: [&str; 24] =
-    ["disarm_profiles", "disarm_size", "counter_disarm", "languages", "living", "darkvision", "shadow_step", "dodge_target", "omitted_lethal_triggers", "fields",
+const ACTOR_KEYS: [&str; 25] =
+    ["lethal_bindings", "disarm_profiles", "disarm_size", "counter_disarm", "languages", "living", "darkvision", "shadow_step", "dodge_target", "omitted_lethal_triggers", "fields",
      "mobility", "ranges", "requires_ground", "tumble", "reach", "id", "team", "position", "speed", "spells", "standard", "opportunity", "flat_footed", "summoned_by"];
 /// Every declaration key the roster accepts (roster.py `run`).
 const DECLARATIONS: [&str; 23] = [
@@ -577,6 +579,11 @@ impl Turn {
                 return unsupported(format!("state key {k}"));
             }
         }
+        if let Some(d) = state.get("stun_duration") {
+            if !matches!(d.as_str(), Some("current" | "next_target_end")) {
+                return unsupported("stun duration");
+            }
+        }
         if !state.get("tape").is_some_and(Value::is_array) {
             return unsupported("dice without a retained tape");
         }
@@ -684,6 +691,20 @@ impl Turn {
                 || !a.get("ranges").map_or(true, |v| table(v, &feet))
                 || !a.get("requires_ground").map_or(true, |v| table(v, &|t: &Value| t.is_string()))
                 || !a.get("omitted_lethal_triggers").map_or(true, |v| table(v, &|t: &Value| t.is_string()))
+                || !a.get("lethal_bindings").map_or(true, |v| {
+                    table(v, &|b: &Value| {
+                        b.as_object().is_some_and(|b| {
+                            b.len() == 5
+                                && matches!(b.get("save").and_then(Value::as_str), Some("fort" | "ref" | "will"))
+                                && b.get("dc").is_some_and(|d| d.as_i64().is_some_and(|d| d >= 0))
+                                && matches!(b.get("success").and_then(Value::as_str), Some("half" | "negate"))
+                                && b.get("odd_to").is_some_and(Value::is_string)
+                                && b.get("targets").is_some_and(|t| {
+                                    t == "burst" || t.as_array().is_some_and(|l| l.iter().all(Value::is_string))
+                                })
+                        })
+                    })
+                })
                 || !a.get("fields").map_or(true, Value::is_object)
                 || !a.get("mobility").map_or(true, |v| {
                     table(v, &|m: &Value| {
@@ -1106,7 +1127,7 @@ impl Turn {
                 // Every other op is resolved, or refused, by Turn::effect.
                 _ => continue,
             }
-            for k in ["ranged", "touch", "fury", "shoot_into_melee"] {
+            for k in ["ranged", "touch", "fury", "shoot_into_melee", "precise_shot"] {
                 if !e.get(k).map_or(true, Value::is_boolean) {
                     return unsupported(format!("profile flag {k} on {name}"));
                 }
@@ -1200,10 +1221,6 @@ impl Turn {
         }
         for m in mods {
             let (stat, group) = (m["stat"].as_str().unwrap_or(""), m["group"].as_str().unwrap_or(""));
-            // Punishing +1d6 is an open owner ruling: never resolved here.
-            if group == "punishing" {
-                return unsupported("Punishing +1d6");
-            }
             // Groups the reference reads by name (outlining, invisibility,
             // the stunned defender); haste and the pearl are ported.
             if matches!(group, "faerie fire" | "invisibility" | "stun.skip") {
@@ -4159,12 +4176,91 @@ impl Turn {
             }
             let (name, spec) = available.remove(0);
             let omitted = self.s["actors"][j].get("omitted_lethal_triggers").and_then(|o| o.get(&name)).cloned();
-            match omitted {
-                Some(reason) => self.event(json!({"actor": j, "lethal_trigger_omitted": name, "reason": reason,
-                                                   "source": spec["source"]})),
-                None => return unsupported(format!("lethal trigger {name}")),
+            if let Some(reason) = omitted {
+                self.event(json!({"actor": j, "lethal_trigger_omitted": name, "reason": reason,
+                                  "source": spec["source"]}));
+                return Ok(());
             }
+            self.lethal_trigger(j, &name, &spec)?;
         }
+        Ok(())
+    }
+
+    /// roster.Turn.lethal_trigger once the omission is ruled out: spend the
+    /// pool, stabilize, roll the burst, then save and damage each bound
+    /// target in range. The kernel has no planes or terrain, so those checks
+    /// pass.
+    fn lethal_trigger(&mut self, j: usize, name: &str, spec: &Value) -> R<()> {
+        let Some(binding) = self.s["actors"][j].get("lethal_bindings").and_then(|b| b.get(name)).cloned() else {
+            return reject(format!("lethal trigger requires scene binding: {name}"));
+        };
+        let pool = spec["pool"].as_str().unwrap_or("").to_string();
+        let left = self.left(j, &pool);
+        self.s["units"][j]["left"][pool.as_str()] = json!(left - 1);
+        self.set_nat(j, "hp", spec["stabilize"].clone());
+        let burst = self.roll(spec["burst"].as_str().unwrap_or(""))?;
+        let radius = spec["radius"].as_f64().unwrap_or(0.0);
+        let ids: Vec<String> = (0..self.n).map(|k| self.s["actors"][k]["id"].as_str().unwrap_or("").to_string()).collect();
+        let targets: Vec<String> = if binding["targets"] == "burst" {
+            ids.iter().filter(|x| **x != ids[j]).cloned().collect()
+        } else {
+            binding["targets"].as_array().into_iter().flatten().filter_map(Value::as_str).map(String::from).collect()
+        };
+        let (save, dc) = (binding["save"].as_str().unwrap_or("").to_string(), binding["dc"].as_i64().unwrap_or(0));
+        let success = binding["success"].as_str().unwrap_or("").to_string();
+        let odd_to = binding["odd_to"].clone();
+        let (mut affected, mut excluded) = (Vec::new(), Vec::new());
+        let old = self.pair;
+        for target in targets {
+            let Some(k) = ids.iter().position(|x| *x == target) else {
+                self.pair = old;
+                return reject(format!("invalid lethal trigger target {target}"));
+            };
+            if (k != j && !self.present(k)) || self.dist(j, k) > radius {
+                excluded.push(json!(target));
+                continue;
+            }
+            if self.s["sheets"][k]["card"]["saves"].get(&save).is_none() {
+                self.pair = old;
+                return reject("missing lethal target save");
+            }
+            self.pair = Some((j, k));
+            let saved = match self.save(k, &save, dc, &[]) {
+                Ok(v) => v,
+                Err(err) => {
+                    self.pair = old;
+                    return Err(err);
+                }
+            };
+            let mut evade = false;
+            let mut halve = saved;
+            if success == "half" && save == "ref" && !self.disabled(k) {
+                let improved = self.mod_sum(k, "improved_evasion") > 0;
+                evade = saved && (improved || self.mod_sum(k, "evasion") > 0);
+                halve = saved || improved;
+            }
+            if evade {
+                self.event(json!({"actor": k, "effect": "evasion", "value": 0}));
+            } else if !(saved && success == "negate") {
+                let total = burst / if halve { 2 } else { 1 };
+                for kind in spec["kinds"].as_array().cloned().unwrap_or_default() {
+                    let value = total / 2 + if kind == odd_to { total % 2 } else { 0 };
+                    if value == 0 {
+                        continue;
+                    }
+                    let e = json!({"op": "energy", "target": "other", "kind": kind, "value": value});
+                    if let Err(err) = self.base_effect(j, &e, "energy") {
+                        self.pair = old;
+                        return Err(err);
+                    }
+                }
+            }
+            affected.push(json!(target));
+        }
+        self.pair = old;
+        self.event(json!({"actor": j, "lethal_trigger": name, "burst": burst, "success": success, "odd_to": odd_to,
+                          "pool": pool, "radius": spec["radius"], "save": save, "dc": dc, "affected": affected,
+                          "excluded": excluded, "stabilized": spec["stabilize"], "source": spec["source"]}));
         Ok(())
     }
 
@@ -4347,14 +4443,26 @@ impl Turn {
         let distance = self.distance(i);
         let close = (e.get("point_blank") == Some(&json!(true)) && distance <= 30.0) as i64;
         let beyond_close = e.get("close_range").and_then(Value::as_f64).is_some_and(|r| distance > r);
-        // Firing into melee: -4 unless Precise Shot, whose import is an open
-        // owner ruling.
+        // Firing into melee: -4, removed by a passing Precise Shot receipt
+        // (abilities.Turn.feat_receipt keeps an empty hash as a receipt).
         let into_melee = e.get("shoot_into_melee") == Some(&json!(true)) && self.engaged(i, j);
-        let melee_penalty = if into_melee {
-            if self.feat_receipt(i, "precise shot")?.is_some() {
-                return unsupported("Precise Shot");
-            }
+        let mut precise = Value::Null;
+        let melee_penalty = if into_melee && e.get("precise_shot") == Some(&json!(false)) {
             4
+        } else if into_melee {
+            let row = self.s["sheets"][i].get("feat_checks").and_then(Value::as_array).and_then(|rows| {
+                rows.iter().find(|r| {
+                    r["name"].as_str().is_some_and(|n| n.to_lowercase() == "precise shot") && r["status"] == json!("pass")
+                })
+            }).cloned();
+            match row.map(|r| r.get("sha256").cloned()) {
+                None => 4,
+                Some(Some(Value::String(h))) => {
+                    precise = json!(h);
+                    0
+                }
+                Some(_) => return unsupported("feat receipt without a hash"),
+            }
         } else {
             0
         };
@@ -4390,7 +4498,9 @@ impl Turn {
             None => return unsupported("profile dice"),
         };
         let threat = e.get("critical").and_then(Value::as_i64).unwrap_or(20);
-        let crit_mult = e.get("multiplier").and_then(Value::as_i64).unwrap_or(2);
+        // Owner ruling 2026-12-07: substituted (Insightful) damage confirms
+        // and skips the defense, but applies once on a critical.
+        let crit_mult = if substituted { 1 } else { e.get("multiplier").and_then(Value::as_i64).unwrap_or(2) };
         let fury = !substituted && e.get("fury") != Some(&json!(false));
         let packets = e.get("nonlethal_packets").and_then(Value::as_array).cloned().unwrap_or_default();
         let (nonlethal_base, nonlethal_fury) = (packets.contains(&json!("base")), packets.contains(&json!("fury")));
@@ -4767,7 +4877,7 @@ impl Turn {
             x.insert("mobility".into(), json!({"bonus": 4, "source": sha}));
         }
         if into_melee {
-            x.insert("firing_into_melee".into(), json!({"penalty": -melee_penalty, "precise_shot": null}));
+            x.insert("firing_into_melee".into(), json!({"penalty": -melee_penalty, "precise_shot": precise}));
         }
         if self.s["units"][j].get("dodge_target") == Some(&json!(i)) && !loses_dodge {
             x.insert("designated_dodge".into(), json!(1));
@@ -4865,7 +4975,22 @@ impl Turn {
                     }
                 }
                 if !immune && !saved {
-                    for sub in d["effects"].as_array().cloned().unwrap_or_default() {
+                    // Owner ruling 2026-12-07: a stun lasts through the
+                    // target's next turn, so one applied during the target's
+                    // own turn gains a turn; "current" is the comparison.
+                    let extend = self.s.get("stun_duration").and_then(Value::as_str).unwrap_or("next_target_end")
+                        == "next_target_end"
+                        && j == self.i
+                        && d.get("immunity") == Some(&json!("stun"));
+                    for mut sub in d["effects"].as_array().cloned().unwrap_or_default() {
+                        if extend
+                            && sub.get("op") == Some(&json!("mod"))
+                            && sub.get("target") == Some(&json!("other"))
+                            && sub.get("until") == Some(&json!("end"))
+                        {
+                            let n = sub.get("turns").and_then(Value::as_i64).unwrap_or(1);
+                            sub["turns"] = json!(n + 1);
+                        }
                         self.effect(i, &sub)?;
                     }
                 }
