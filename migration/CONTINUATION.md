@@ -2,6 +2,10 @@
 
 Follow [phase status](STATUS.md) and [original acceptance criteria](ROADMAP.md) first. Earlier next-step notes below are historical. Update phase status on every pass.
 
+## Direct Codex binding
+
+The compiler can bind explicit features in a sheet or party manifest against the existing Windows export and registered executable adapters. Existing custom rules retain precedence. See CHARACTERS.md for the normal intake. Next group reported missing operations by effect family and reuse known executable catalogs before writing additional adapters.
+
 ## OCR-verified save counters
 
 Three Diamond Mind counters now compile from reviewed Windows OCR and pinned metadata. See EXECUTABLE_TRANSCRIPTIONS.md. Continue the counter batch with the ten OCR-backed historical mappings and implement the verified constraints without expanding either pit sheet.
