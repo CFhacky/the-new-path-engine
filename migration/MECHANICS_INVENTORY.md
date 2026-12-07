@@ -124,8 +124,8 @@ The `roster.observation` and `roster.awareness` helpers ([roster.py:2159](../scr
 
 | Mechanic | Where | Kind | Depends on | Owner | Tests | Gap or bottleneck |
 |---|---|---|---|---|---|---|
-| `shared_hp`: one HP track aliased across actors | [roster.py:357](../scripts/roster.py#L357), [428](../scripts/roster.py#L428), [19](../scripts/roster.py#L19) | Data (actor key) | none | Py | `test_roster` `test_link`, `test_shared_defeat` | **GAP** on the kernel ([turn.rs:1657](../native/src/turn.rs#L1657)); the alias is the measured hot spot above |
-| `shared_pools` | [roster.py:365](../scripts/roster.py#L365), [471](../scripts/roster.py#L471) | Data | none | Py | `test_shared_pool_spent_before_trigger` | **GAP** on the kernel |
+| `shared_hp`: one HP track aliased across actors | [roster.py:357](../scripts/roster.py#L357), [428](../scripts/roster.py#L428), [19](../scripts/roster.py#L19) | Data (actor key) | none | Both | `test_roster` `test_link`, `test_shared_defeat`; `test_native_turn` `KernelSharedBody` | Kernel parity (7 December 2026), including the round-nine volley; the alias is the measured hot spot above |
+| `shared_pools` | [roster.py:365](../scripts/roster.py#L365), [471](../scripts/roster.py#L471) | Data | none | Both | `test_shared_pool_spent_before_trigger`; `test_native_turn` `KernelSharedBody` | Kernel parity (7 December 2026) |
 | Separate initiative and reaction budgets per body | [initiative.py](../scripts/initiative.py); [rehearsal.py:176](../examples/roster/rehearsal.py#L176) | Data | none | Both (scheduler) | `test_rehearsal`; `test_no_shared_reaction_budget` | **GAP:** no control swap or possession |
 | Dream knowledge via the HP owner | [roster.py:785](../scripts/roster.py#L785) | Hardcoded | none | Py | `test_aspect_sees_condition_but_owns_no_dream` | — |
 | Arik and Aspect rehearsal | [rehearsal.py:95](../examples/roster/rehearsal.py#L95), [replay.py:45](../examples/roster/replay.py#L45); [scene.json](../examples/roster/scene.json) | Hardcoded | Private Retsu journal (`NEW_PATH_RETSU_JOURNAL`) | Py | `test_combat_log` `Retsu` (skipped without the journal) | Retsu's sense of the Aspect: ruling l.10–11 |
