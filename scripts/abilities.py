@@ -2664,6 +2664,8 @@ class Turn:
 
             beyond_close = "close_range" in e and self.distance(i) > e["close_range"]
 
+            # Owner ruling 2026-12-07: Punishing +1d6 never reaches
+            # substituted (Insightful) damage.
             punishing = (
                 not e.get("ranged")
                 and "check_bonus" not in e
@@ -2814,7 +2816,10 @@ class Turn:
                     else close + e.get("bonus", 0) + self.mod(i, "bonus") + extra_damage + cunning
                 ),
                 e.get("critical", 20),
-                e.get("multiplier", 2),
+                # Owner ruling 2026-12-07: substituted damage keeps the
+                # confirmation, the defense skip and the injury table, but
+                # the packet applies once on a critical.
+                1 if substituted else e.get("multiplier", 2),
             )
             if "ray_cl" in e or "damage_kind" in e:
                 w.ignores_armor = True

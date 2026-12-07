@@ -160,6 +160,21 @@ class Entries(unittest.TestCase):
         t.lock = True
         self.assertRejected(t, "main", "Insightful Strike", "recovery lock")
 
+    def test_insightful_critical_applies_once(self):
+        """Owner ruling 2026-12-07: a confirmed critical on substituted damage
+        still skips the defense, but the packet applies once."""
+        for seed in range(1, 2000):
+            t = turn("D-QMIS", RILVYR, seed)
+            with dice(t):
+                t.fire(RILVYR, "main", "Insightful Strike")
+            crit = next((e for e in t.events if e.get("attacker") == "Rilvyr"
+                         and str(e.get("multiplier_source", "")).startswith("confirmed crit")), None)
+            if crit:
+                self.assertEqual(crit["multiplier_source"], "confirmed crit x1")
+                self.assertEqual(crit["multiplier"], 1)
+                return
+        self.fail("no confirmed critical in 1999 seeds")
+
     def test_greater_insightful_strike(self):
         t, hit, rolls = self.strike("P-WFGS", "Greater Insightful Strike")
         face = sum(next(out for expr, out in rolls if expr == "1d20")[1])

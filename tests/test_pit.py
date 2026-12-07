@@ -256,8 +256,8 @@ class Pit(unittest.TestCase):
         counts = pit.monk_audit(logs)
         self.assertEqual(counts["Dodge"], 2)
         self.assertEqual(counts["Parry"], 2)
-        self.assertEqual(counts["Flurry attacks"], 10)
-        self.assertEqual(counts["Stunning Fist"], 6)
+        self.assertEqual(counts["Flurry attacks"], 7)
+        self.assertEqual(counts["Stunning Fist"], 4)
         self.assertEqual(counts["Stun saved"], 1)
         for turn in logs:
             for e in turn["events"]:

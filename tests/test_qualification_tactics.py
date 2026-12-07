@@ -501,13 +501,13 @@ class Integration(unittest.TestCase):
                 "measured",
                 "default",
                 5,
-                5194,
+                5052,
                 adaptive=True,
                 trace=True,
                 revision=2,
                 stun_duration=mode,
             )
-            turn = next(t for t in logs if t["round"] == 5 and t["actor"] == 1)
+            turn = next(t for t in logs if t["round"] == 9 and t["actor"] == 1)
             self.assertEqual(turn["skipped"], expected)
             self.assertEqual(
                 any("stun.skip" in e.get("turn_suppression", []) for e in turn["events"]), expected
@@ -1537,7 +1537,8 @@ class Integration(unittest.TestCase):
             return next(e for e in log["events"] if e.get("attacker") == "Arik")
 
         reports = pit.prepare("measured", "default")
-        reports[0]["rules"]["Eldritch Blast"]["effects"][0]["shoot_into_melee"] = True
+        # Owner ruling 2026-12-07 binds Precise Shot to the blast by default.
+        self.assertIs(reports[0]["rules"]["Eldritch Blast"]["effects"][0]["shoot_into_melee"], True)
         qualified = attack(reports, 5)
         self.assertEqual(qualified["firing_into_melee"]["penalty"], 0)
         self.assertTrue(qualified["firing_into_melee"]["precise_shot"])
@@ -1608,14 +1609,14 @@ class Integration(unittest.TestCase):
             "measured",
             "default",
             5,
-            5194,
+            5041,
             adaptive=True,
             trace=True,
             revision=2,
             stun_duration="next_target_end",
         )
         self.assertEqual(state["winner"], "Arik")
-        self.assertEqual(logs[-1]["round"], 4)
+        self.assertEqual(logs[-1]["round"], 14)
         self.assertTrue(any(e.get("target_ac") == 25 for e in logs[-1]["events"]))
 
     def test_flanking_damage_in_live_action(self):

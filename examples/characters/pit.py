@@ -275,6 +275,9 @@ def prepare(mode, school, source=None, single_check=False, native_patient=False,
                 point_blank=True,
                 ray_cl=2,
                 fury=False,
+                # Owner ruling 2026-12-07: Precise Shot binds to the blast,
+                # removing only the -4 for firing into melee.
+                shoot_into_melee=True,
             ),
             manual=public,
         )
@@ -1035,7 +1038,7 @@ if __name__ == "__main__":
     p.add_argument(
         "--single-check",
         action="store_true",
-        help="Keep substituted Concentration damage at one packet on confirmed criticals",
+        help="No outcome change: substituted damage applies once on a critical by owner ruling (7 December 2026)",
     )
     p.add_argument("--seed", type=int, default=0)
     p.add_argument("--count", type=int, default=100)

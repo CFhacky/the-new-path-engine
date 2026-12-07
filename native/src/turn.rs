@@ -1200,10 +1200,6 @@ impl Turn {
         }
         for m in mods {
             let (stat, group) = (m["stat"].as_str().unwrap_or(""), m["group"].as_str().unwrap_or(""));
-            // Punishing +1d6 is an open owner ruling: never resolved here.
-            if group == "punishing" {
-                return unsupported("Punishing +1d6");
-            }
             // Groups the reference reads by name (outlining, invisibility,
             // the stunned defender); haste and the pearl are ported.
             if matches!(group, "faerie fire" | "invisibility" | "stun.skip") {
@@ -4347,14 +4343,24 @@ impl Turn {
         let distance = self.distance(i);
         let close = (e.get("point_blank") == Some(&json!(true)) && distance <= 30.0) as i64;
         let beyond_close = e.get("close_range").and_then(Value::as_f64).is_some_and(|r| distance > r);
-        // Firing into melee: -4 unless Precise Shot, whose import is an open
-        // owner ruling.
+        // Firing into melee: -4, removed by a passing Precise Shot receipt
+        // (abilities.Turn.feat_receipt keeps an empty hash as a receipt).
         let into_melee = e.get("shoot_into_melee") == Some(&json!(true)) && self.engaged(i, j);
+        let mut precise = Value::Null;
         let melee_penalty = if into_melee {
-            if self.feat_receipt(i, "precise shot")?.is_some() {
-                return unsupported("Precise Shot");
+            let row = self.s["sheets"][i].get("feat_checks").and_then(Value::as_array).and_then(|rows| {
+                rows.iter().find(|r| {
+                    r["name"].as_str().is_some_and(|n| n.to_lowercase() == "precise shot") && r["status"] == json!("pass")
+                })
+            }).cloned();
+            match row.map(|r| r.get("sha256").cloned()) {
+                None => 4,
+                Some(Some(Value::String(h))) => {
+                    precise = json!(h);
+                    0
+                }
+                Some(_) => return unsupported("feat receipt without a hash"),
             }
-            4
         } else {
             0
         };
@@ -4390,7 +4396,9 @@ impl Turn {
             None => return unsupported("profile dice"),
         };
         let threat = e.get("critical").and_then(Value::as_i64).unwrap_or(20);
-        let crit_mult = e.get("multiplier").and_then(Value::as_i64).unwrap_or(2);
+        // Owner ruling 2026-12-07: substituted (Insightful) damage confirms
+        // and skips the defense, but applies once on a critical.
+        let crit_mult = if substituted { 1 } else { e.get("multiplier").and_then(Value::as_i64).unwrap_or(2) };
         let fury = !substituted && e.get("fury") != Some(&json!(false));
         let packets = e.get("nonlethal_packets").and_then(Value::as_array).cloned().unwrap_or_default();
         let (nonlethal_base, nonlethal_fury) = (packets.contains(&json!("base")), packets.contains(&json!("fury")));
@@ -4767,7 +4775,7 @@ impl Turn {
             x.insert("mobility".into(), json!({"bonus": 4, "source": sha}));
         }
         if into_melee {
-            x.insert("firing_into_melee".into(), json!({"penalty": -melee_penalty, "precise_shot": null}));
+            x.insert("firing_into_melee".into(), json!({"penalty": -melee_penalty, "precise_shot": precise}));
         }
         if self.s["units"][j].get("dodge_target") == Some(&json!(i)) && !loses_dodge {
             x.insert("designated_dodge".into(), json!(1));

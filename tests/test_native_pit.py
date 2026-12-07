@@ -111,6 +111,25 @@ class KernelPit(unittest.TestCase):
             self.assertIn('"reason": "retrieved"', events)
 
 
+    def test_precise_shot_replay(self):
+        """Owner ruling 2026-12-07: Arik's Eldritch Blast fired at a foe he
+        threatens in melee takes no -4, and the event cites his Precise Shot
+        receipt."""
+        setup = dict(fixture="pit", mode="measured", school="default", gap=5, seed=3, adaptive=True, trace=True)
+        tries = {k: [{"main": "Eldritch Blast"}] for k in range(4)}
+        trace, _, _ = cl.record(cl.pit_state(setup), cl.pit_planner("measured", 4, tries), setup=setup)
+        with bridge.native(self.exe, "replay"):
+            matched, reason, result = prefix(trace, cl.pit_state(setup))
+            self.assertIsNone(reason, f"attempt {matched}")
+            self.assertFalse(result["diverged"], result)
+        shots = [e["event"]["firing_into_melee"] for a in trace["attempts"] for e in a.get("events") or []
+                 if "firing_into_melee" in e.get("event", {})]
+        self.assertTrue(shots)
+        for shot in shots:
+            self.assertEqual(shot["penalty"], 0)
+            self.assertRegex(shot["precise_shot"], "^[0-9a-f]{64}$")
+
+
     def test_grapple_hold_replays(self):
         """Arik's Grasp holds Rilvyr: the hold contest and its recharge, the
         turn-start pulse, Rend on the held foe, and Rilvyr's escape checks
