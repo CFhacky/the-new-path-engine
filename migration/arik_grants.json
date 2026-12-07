@@ -1,0 +1,2111 @@
+{
+ "source": "https://app.notion.com/p/2fbe821484b081a79c20db298627cd04",
+ "extracted": "2026-12-07",
+ "note": "Names and categories only. Section is the heading on the dated sheet. No sheet text is copied.",
+ "grants": [
+  {
+   "name": "Exceptional martial mastery (full Monk BAB)",
+   "category": "class_feature",
+   "section": "Martial mastery · December 2026",
+   "status": "total",
+   "target": "bab"
+  },
+  {
+   "name": "Drow darkvision",
+   "category": "racial_or_template",
+   "section": "1. At the table",
+   "status": "out",
+   "reason": "utility spell, sense or detection not imported; the card omits untranslated spells"
+  },
+  {
+   "name": "Drow spell resistance",
+   "category": "racial_or_template",
+   "section": "1. At the table",
+   "status": "card",
+   "target": "sr"
+  },
+  {
+   "name": "Drow save bonus vs spells",
+   "category": "racial_or_template",
+   "section": "1. At the table",
+   "status": "card",
+   "target": "save_context"
+  },
+  {
+   "name": "Drow light blindness suppressed",
+   "category": "conditional_modifier",
+   "section": "1. At the table",
+   "status": "out",
+   "reason": "the sheet records no numeric rule to execute"
+  },
+  {
+   "name": "Dancing lights (drow)",
+   "category": "spell_or_sla",
+   "section": "1. At the table",
+   "status": "out",
+   "reason": "utility spell, sense or detection not imported; the card omits untranslated spells"
+  },
+  {
+   "name": "Darkness (drow)",
+   "category": "spell_or_sla",
+   "section": "1. At the table",
+   "status": "out",
+   "reason": "utility spell, sense or detection not imported; the card omits untranslated spells"
+  },
+  {
+   "name": "Faerie fire (drow)",
+   "category": "spell_or_sla",
+   "section": "1. At the table",
+   "status": "out",
+   "reason": "utility spell, sense or detection not imported; the card omits untranslated spells"
+  },
+  {
+   "name": "Languages",
+   "category": "racial_or_template",
+   "section": "4. Character",
+   "status": "out",
+   "reason": "social, downtime, travel or narrative effect; outside encounter scope"
+  },
+  {
+   "name": "Pale Name true seeing",
+   "category": "other",
+   "section": "1. At the table",
+   "status": "out",
+   "reason": "utility spell, sense or detection not imported; the card omits untranslated spells"
+  },
+  {
+   "name": "Electricity immunity",
+   "category": "other",
+   "section": "1. At the table",
+   "status": "card",
+   "target": "resistance"
+  },
+  {
+   "name": "Charm protection",
+   "category": "other",
+   "section": "1. At the table",
+   "status": "card",
+   "target": "save_context"
+  },
+  {
+   "name": "Pale Name fear/charm immunity",
+   "category": "other",
+   "section": "1. At the table",
+   "status": "open",
+   "reason": "fear immunity is limited to non-divine sources; the card has no fear effect or source tag to apply it to"
+  },
+  {
+   "name": "Energy resistances",
+   "category": "other",
+   "section": "1. At the table",
+   "status": "card",
+   "target": "resistance"
+  },
+  {
+   "name": "Leadership trait",
+   "category": "other",
+   "section": "1. At the table",
+   "status": "out",
+   "reason": "social, downtime, travel or narrative effect; outside encounter scope"
+  },
+  {
+   "name": "Ki (Node-paid)",
+   "category": "resource_pool",
+   "section": "1. At the table",
+   "status": "pool",
+   "target": "ki"
+  },
+  {
+   "name": "Stunning Fist uses",
+   "category": "resource_pool",
+   "section": "1. At the table",
+   "status": "pool",
+   "target": "stun_daily"
+  },
+  {
+   "name": "Wholeness of Body pool",
+   "category": "resource_pool",
+   "section": "1. At the table",
+   "status": "pool",
+   "target": "healing"
+  },
+  {
+   "name": "Legendary Resistance",
+   "category": "resource_pool",
+   "section": "1. At the table",
+   "status": "rule",
+   "target": [
+    "Legendary Resistance"
+   ]
+  },
+  {
+   "name": "Dream Knowledge calls",
+   "category": "resource_pool",
+   "section": "1. At the table",
+   "status": "pool",
+   "target": "calls"
+  },
+  {
+   "name": "Pact activations",
+   "category": "resource_pool",
+   "section": "1. At the table",
+   "status": "pool",
+   "target": "pact"
+  },
+  {
+   "name": "Cosmic Command uses",
+   "category": "resource_pool",
+   "section": "1. At the table",
+   "status": "pool",
+   "target": "command"
+  },
+  {
+   "name": "Sovereign points",
+   "category": "resource_pool",
+   "section": "1. At the table",
+   "status": "pool",
+   "target": "sovereign"
+  },
+  {
+   "name": "Fatigue 1 (Span lane)",
+   "category": "conditional_modifier",
+   "section": "1. At the table",
+   "status": "out",
+   "reason": "persistent cost or between-encounter state; not encounter state"
+  },
+  {
+   "name": "Karate 22 (GURPS)",
+   "category": "skill_trick_or_technique",
+   "section": "1. At the table",
+   "status": "card",
+   "target": "native_skills"
+  },
+  {
+   "name": "Ordinary kick 20 (GURPS)",
+   "category": "skill_trick_or_technique",
+   "section": "1. At the table",
+   "status": "open",
+   "reason": "a native kick skill with no fused profile; kicks run inside Kicks and Talons only"
+  },
+  {
+   "name": "Two-Handed Sword 22 (GURPS)",
+   "category": "skill_trick_or_technique",
+   "section": "1. At the table",
+   "status": "card",
+   "target": "native_skills"
+  },
+  {
+   "name": "Broadsword 21 (GURPS, learned)",
+   "category": "skill_trick_or_technique",
+   "section": "1. At the table",
+   "status": "card",
+   "target": "native_skills"
+  },
+  {
+   "name": "Talons 22 (GURPS)",
+   "category": "skill_trick_or_technique",
+   "section": "1. At the table",
+   "status": "card",
+   "target": "native_skills"
+  },
+  {
+   "name": "Tactics 18 (GURPS)",
+   "category": "skill_trick_or_technique",
+   "section": "1. At the table",
+   "status": "out",
+   "reason": "native GURPS or Lambda technique; no fused executable mapping yet"
+  },
+  {
+   "name": "Innate Attack (Beam) 16 (GURPS)",
+   "category": "skill_trick_or_technique",
+   "section": "1. At the table",
+   "status": "out",
+   "reason": "native GURPS or Lambda technique; no fused executable mapping yet"
+  },
+  {
+   "name": "Mana Control 15 / Mana Tempo 15 / Mana Compression 15 (GURPS)",
+   "category": "skill_trick_or_technique",
+   "section": "1. At the table",
+   "status": "out",
+   "reason": "native GURPS or Lambda technique; no fused executable mapping yet"
+  },
+  {
+   "name": "Routine: Tempest and Talons (Storm's Cadence)",
+   "category": "skill_trick_or_technique",
+   "section": "2. Actions > Attacks and full routines",
+   "status": "rule",
+   "target": [
+    "storm routine",
+    "tempest routine",
+    "storm talons routine"
+   ]
+  },
+  {
+   "name": "Routine: Kicks and Talons",
+   "category": "skill_trick_or_technique",
+   "section": "2. Actions > Attacks and full routines",
+   "status": "rule",
+   "target": [
+    "Kicks and Talons"
+   ]
+  },
+  {
+   "name": "Routine: Talons, other hand reserved",
+   "category": "skill_trick_or_technique",
+   "section": "2. Actions > Attacks and full routines",
+   "status": "rule",
+   "target": [
+    "talons routine"
+   ]
+  },
+  {
+   "name": "Routine: Narrow, claw reserved",
+   "category": "skill_trick_or_technique",
+   "section": "2. Actions > Attacks and full routines",
+   "status": "rule",
+   "target": [
+    "narrow routine"
+   ]
+  },
+  {
+   "name": "Routine: Narrow with attacking claw",
+   "category": "skill_trick_or_technique",
+   "section": "2. Actions > Attacks and full routines",
+   "status": "rule",
+   "target": [
+    "Paired Narrow",
+    "Narrow both routine"
+   ]
+  },
+  {
+   "name": "Balor Cadence",
+   "category": "skill_trick_or_technique",
+   "section": "2. Actions > Attacks and full routines",
+   "status": "rule",
+   "target": [
+    "storm Balor",
+    "tempest Balor"
+   ]
+  },
+  {
+   "name": "Wave of Sorrow",
+   "category": "rune_or_artifact",
+   "section": "2. Actions > Attacks and full routines",
+   "status": "rule",
+   "target": [
+    "storm Wave (one action)",
+    "tempest Wave (one action)"
+   ]
+  },
+  {
+   "name": "Lightning Arsenal",
+   "category": "rune_or_artifact",
+   "section": "2. Actions > Attacks and full routines",
+   "status": "rule",
+   "target": [
+    "Lightning Arsenal at 30 ft"
+   ]
+  },
+  {
+   "name": "Monk unarmed strike",
+   "category": "class_feature",
+   "section": "2. Actions > Attacks and full routines",
+   "status": "rule",
+   "target": [
+    "monk single",
+    "monk routine"
+   ]
+  },
+  {
+   "name": "Sneak Attack 4d6",
+   "category": "class_feature",
+   "section": "2. Actions > Attacks and full routines",
+   "status": "open",
+   "reason": "conditional Sneak Attack is a listed limitation; no rider compiles"
+  },
+  {
+   "name": "Power Attack",
+   "category": "feat",
+   "section": "2. Actions > Attacks and full routines",
+   "status": "feat",
+   "target": "Power Attack"
+  },
+  {
+   "name": "Tempest Storm Overflow",
+   "category": "item_power",
+   "section": "2. Actions > Attacks and full routines",
+   "status": "rule",
+   "target": [
+    "tempest routine",
+    "tempest single"
+   ]
+  },
+  {
+   "name": "Tempest Chain Lightning Eruption",
+   "category": "item_power",
+   "section": "2. Actions > Attacks and full routines",
+   "status": "out",
+   "reason": "artifact or item trigger not translated; the card omits artifact triggers"
+  },
+  {
+   "name": "Stormheart Haste",
+   "category": "rune_or_artifact",
+   "section": "[historical] 6. Records > Combat Abilities",
+   "status": "rule",
+   "target": [
+    "Stormheart"
+   ]
+  },
+  {
+   "name": "Storm Form lightning rider",
+   "category": "form_or_stance",
+   "section": "2. Actions > Attacks and full routines",
+   "status": "form",
+   "target": "storm"
+  },
+  {
+   "name": "Storm Form",
+   "category": "form_or_stance",
+   "section": "2. Actions > Movement, setup and control",
+   "status": "rule",
+   "target": [
+    "storm single",
+    "storm routine"
+   ]
+  },
+  {
+   "name": "The Lariat (Storm Form sweep)",
+   "category": "form_or_stance",
+   "section": "[historical] 6. Records > Combat Abilities",
+   "status": "out",
+   "reason": "artifact or item trigger not translated; the card omits artifact triggers"
+  },
+  {
+   "name": "Shadow Step",
+   "category": "class_feature",
+   "section": "2. Actions > Movement, setup and control",
+   "status": "out",
+   "reason": "utility spell, sense or detection not imported; the card omits untranslated spells"
+  },
+  {
+   "name": "Patient Defense",
+   "category": "class_feature",
+   "section": "2. Actions > Movement, setup and control",
+   "status": "rule",
+   "target": [
+    "Patient Defense"
+   ]
+  },
+  {
+   "name": "Shadow Arts",
+   "category": "class_feature",
+   "section": "2. Actions > Movement, setup and control",
+   "status": "rule",
+   "target": [
+    "Shadow Arts darkness",
+    "Shadow Arts passage",
+    "Shadow Arts silence"
+   ]
+  },
+  {
+   "name": "Insightful Manipulator",
+   "category": "class_feature",
+   "section": "2. Actions > Movement, setup and control",
+   "status": "rule",
+   "target": [
+    "Insightful Manipulator"
+   ]
+  },
+  {
+   "name": "Dream Knowledge (Tempest)",
+   "category": "item_power",
+   "section": "2. Actions > Movement, setup and control",
+   "status": "rule",
+   "target": [
+    "Dream Knowledge"
+   ]
+  },
+  {
+   "name": "Stunning Fist",
+   "category": "feat",
+   "section": "2. Actions > Movement, setup and control",
+   "status": "pool",
+   "target": "stun_daily"
+  },
+  {
+   "name": "Improved Trip",
+   "category": "feat",
+   "section": "2. Actions > Movement, setup and control",
+   "status": "rule",
+   "target": [
+    "Trip"
+   ]
+  },
+  {
+   "name": "Lightning Grasp (Talons)",
+   "category": "item_power",
+   "section": "2. Actions > Movement, setup and control",
+   "status": "rule",
+   "target": [
+    "Grasp"
+   ]
+  },
+  {
+   "name": "Sovereign's Rend (Talons)",
+   "category": "item_power",
+   "section": "2. Actions > Movement, setup and control",
+   "status": "rule",
+   "target": [
+    "Rend"
+   ]
+  },
+  {
+   "name": "Stormheart Detonation",
+   "category": "rune_or_artifact",
+   "section": "2. Actions > Movement, setup and control",
+   "status": "rule",
+   "target": [
+    "Detonation on conductive ground"
+   ]
+  },
+  {
+   "name": "Wholeness of Body",
+   "category": "class_feature",
+   "section": "2. Actions > Movement, setup and control",
+   "status": "rule",
+   "target": [
+    "Wholeness"
+   ]
+  },
+  {
+   "name": "Cloak of Shadows",
+   "category": "class_feature",
+   "section": "2. Actions > Movement, setup and control",
+   "status": "out",
+   "reason": "utility spell, sense or detection not imported; the card omits untranslated spells"
+  },
+  {
+   "name": "One with Shadows",
+   "category": "class_feature",
+   "section": "2. Actions > Movement, setup and control",
+   "status": "out",
+   "reason": "utility spell, sense or detection not imported; the card omits untranslated spells"
+  },
+  {
+   "name": "Frightful Presence (Vorshakhi-extracted)",
+   "category": "skill_trick_or_technique",
+   "section": "2. Actions > Movement, setup and control",
+   "status": "open",
+   "reason": "operational as a swift action, but the sheet gives no save, DC or effect to execute"
+  },
+  {
+   "name": "Ash Veil (THREAD+)",
+   "category": "skill_trick_or_technique",
+   "section": "2. Actions > Movement, setup and control",
+   "status": "out",
+   "reason": "the sheet records no numeric rule to execute"
+  },
+  {
+   "name": "Balor rune Demon Wings",
+   "category": "rune_or_artifact",
+   "section": "2. Actions > Movement, setup and control",
+   "status": "rule",
+   "target": [
+    "Balor wings"
+   ]
+  },
+  {
+   "name": "Talon full extension",
+   "category": "skill_trick_or_technique",
+   "section": "2. Actions > Movement, setup and control",
+   "status": "form",
+   "target": "talons"
+  },
+  {
+   "name": "Retaliate (Zhentarim Tactics)",
+   "category": "feat",
+   "section": "2. Actions > Reactions and Sovereign options",
+   "status": "rule",
+   "target": [
+    "monk response",
+    "narrow response",
+    "storm response",
+    "talons response",
+    "tempest response",
+    "storm talons response",
+    "Narrow both response"
+   ]
+  },
+  {
+   "name": "Zhentarim Ruffian",
+   "category": "feat",
+   "section": "2. Actions > Reactions and Sovereign options",
+   "status": "open",
+   "reason": "the per-opportunity bonus has no compiled rider"
+  },
+  {
+   "name": "Perfect Parry (Talons)",
+   "category": "item_power",
+   "section": "2. Actions > Reactions and Sovereign options",
+   "status": "rule",
+   "target": [
+    "talons Perfect Parry",
+    "storm Perfect Parry",
+    "tempest Perfect Parry",
+    "storm talons Perfect Parry"
+   ]
+  },
+  {
+   "name": "Deflect Arrows",
+   "category": "feat",
+   "section": "2. Actions > Reactions and Sovereign options",
+   "status": "rule",
+   "target": [
+    "Deflect"
+   ]
+  },
+  {
+   "name": "Afterimage Defense",
+   "category": "other",
+   "section": "2. Actions > Reactions and Sovereign options",
+   "status": "rule",
+   "target": [
+    "Afterimage"
+   ]
+  },
+  {
+   "name": "Pale Rebuke",
+   "category": "other",
+   "section": "2. Actions > Reactions and Sovereign options",
+   "status": "rule",
+   "target": [
+    "Pale Rebuke"
+   ]
+  },
+  {
+   "name": "Sovereign Move",
+   "category": "other",
+   "section": "2. Actions > Reactions and Sovereign options",
+   "status": "open",
+   "reason": "the Sovereign window runs strikes only; movement in it is not modelled"
+  },
+  {
+   "name": "Sovereign Strike",
+   "category": "other",
+   "section": "2. Actions > Reactions and Sovereign options",
+   "status": "rule",
+   "target": [
+    "monk Sovereign",
+    "narrow Sovereign",
+    "storm Sovereign",
+    "talons Sovereign",
+    "tempest Sovereign",
+    "storm talons Sovereign",
+    "Narrow both Sovereign"
+   ]
+  },
+  {
+   "name": "Sovereign Shadow Step",
+   "category": "other",
+   "section": "2. Actions > Reactions and Sovereign options",
+   "status": "open",
+   "reason": "the Sovereign window runs strikes only; Shadow Step is not modelled"
+  },
+  {
+   "name": "Cosmic Assertion",
+   "category": "other",
+   "section": "2. Actions > Reactions and Sovereign options",
+   "status": "rule",
+   "target": [
+    "Assertion"
+   ]
+  },
+  {
+   "name": "Selected passive rune recovery",
+   "category": "rune_or_artifact",
+   "section": "2. Actions > Reactions and Sovereign options",
+   "status": "pool",
+   "target": "return"
+  },
+  {
+   "name": "Raiton additional reactions",
+   "category": "other",
+   "section": "1. At the table",
+   "status": "total",
+   "target": "reactions"
+  },
+  {
+   "name": "Fiend Warlock 2 casting",
+   "category": "class_feature",
+   "section": "2. Actions > Casting and cosmic authority",
+   "status": "pool",
+   "target": "pact"
+  },
+  {
+   "name": "Command",
+   "category": "spell_or_sla",
+   "section": "2. Actions > Casting and cosmic authority",
+   "status": "rule",
+   "target": [
+    "Pact Command halt",
+    "Halt"
+   ]
+  },
+  {
+   "name": "Protection from Evil",
+   "category": "spell_or_sla",
+   "section": "2. Actions > Casting and cosmic authority",
+   "status": "out",
+   "reason": "utility spell, sense or detection not imported; the card omits untranslated spells"
+  },
+  {
+   "name": "Hellish Rebuke",
+   "category": "spell_or_sla",
+   "section": "2. Actions > Casting and cosmic authority",
+   "status": "rule",
+   "target": [
+    "Rebuke"
+   ]
+  },
+  {
+   "name": "Eldritch Blast",
+   "category": "class_feature",
+   "section": "2. Actions > Casting and cosmic authority",
+   "status": "rule",
+   "target": [
+    "Eldritch Blast"
+   ]
+  },
+  {
+   "name": "Mage Hand",
+   "category": "spell_or_sla",
+   "section": "2. Actions > Casting and cosmic authority",
+   "status": "out",
+   "reason": "utility spell, sense or detection not imported; the card omits untranslated spells"
+  },
+  {
+   "name": "Darkness (invocation)",
+   "category": "invocation",
+   "section": "2. Actions > Casting and cosmic authority",
+   "status": "rule",
+   "target": [
+    "Darkness invocation"
+   ]
+  },
+  {
+   "name": "Beguiling Influence",
+   "category": "invocation",
+   "section": "2. Actions > Casting and cosmic authority",
+   "status": "out",
+   "reason": "social, downtime, travel or narrative effect; outside encounter scope"
+  },
+  {
+   "name": "Detect Magic",
+   "category": "spell_or_sla",
+   "section": "2. Actions > Casting and cosmic authority",
+   "status": "out",
+   "reason": "utility spell, sense or detection not imported; the card omits untranslated spells"
+  },
+  {
+   "name": "Cosmic Command (Pale Name)",
+   "category": "other",
+   "section": "2. Actions > Casting and cosmic authority",
+   "status": "rule",
+   "target": [
+    "Command (halt)"
+   ]
+  },
+  {
+   "name": "Planar Override (Pale Name)",
+   "category": "other",
+   "section": "2. Actions > Casting and cosmic authority",
+   "status": "out",
+   "reason": "artifact or item trigger not translated; the card omits artifact triggers"
+  },
+  {
+   "name": "Name the Truth (Pale Name)",
+   "category": "other",
+   "section": "2. Actions > Casting and cosmic authority",
+   "status": "out",
+   "reason": "social, downtime, travel or narrative effect; outside encounter scope"
+  },
+  {
+   "name": "Abyssal Sovereignty",
+   "category": "rune_or_artifact",
+   "section": "2. Actions > Casting and cosmic authority",
+   "status": "rule",
+   "target": [
+    "Abyssal Sovereignty"
+   ]
+  },
+  {
+   "name": "Native custom spells (GURPS)",
+   "category": "skill_trick_or_technique",
+   "section": "2. Actions > Casting and cosmic authority",
+   "status": "out",
+   "reason": "native GURPS or Lambda technique; no fused executable mapping yet"
+  },
+  {
+   "name": "Concentration +24",
+   "category": "skill_trick_or_technique",
+   "section": "2. Actions > Casting and cosmic authority",
+   "status": "open",
+   "reason": "Concentration is not on the fused card; no Arik casting check reads it yet"
+  },
+  {
+   "name": "Monk unarmed training / Improved Unarmed Strike",
+   "category": "class_feature",
+   "section": "3. Abilities and equipment",
+   "status": "feat",
+   "target": "Improved Unarmed Strike"
+  },
+  {
+   "name": "Flurry of Blows / Greater Flurry",
+   "category": "class_feature",
+   "section": "3. Abilities and equipment",
+   "status": "rule",
+   "target": [
+    "monk routine"
+   ]
+  },
+  {
+   "name": "Improved Evasion",
+   "category": "class_feature",
+   "section": "3. Abilities and equipment",
+   "status": "rule",
+   "target": [
+    "Improved Evasion"
+   ]
+  },
+  {
+   "name": "Still Mind",
+   "category": "class_feature",
+   "section": "3. Abilities and equipment",
+   "status": "card",
+   "target": "save_context"
+  },
+  {
+   "name": "Ki Strike (magic, lawful)",
+   "category": "class_feature",
+   "section": "3. Abilities and equipment",
+   "status": "open",
+   "reason": "no damage-reduction type model; Ki Strike's material bypass has nothing to act on"
+  },
+  {
+   "name": "Purity of Body",
+   "category": "class_feature",
+   "section": "3. Abilities and equipment",
+   "status": "card",
+   "target": "effect_immunities"
+  },
+  {
+   "name": "Diamond Body",
+   "category": "class_feature",
+   "section": "3. Abilities and equipment",
+   "status": "card",
+   "target": "effect_immunities"
+  },
+  {
+   "name": "Slow Fall",
+   "category": "class_feature",
+   "section": "3. Abilities and equipment",
+   "status": "card",
+   "target": "slow_fall_ft"
+  },
+  {
+   "name": "Fast Movement",
+   "category": "class_feature",
+   "section": "[historical] 6. Records > Combat Abilities",
+   "status": "out",
+   "reason": "the sheet records no numeric rule to execute"
+  },
+  {
+   "name": "Monk AC bonus and Wis to AC",
+   "category": "class_feature",
+   "section": "1. At the table",
+   "status": "total",
+   "target": "ac"
+  },
+  {
+   "name": "Uncanny Dodge",
+   "category": "class_feature",
+   "section": "1. At the table",
+   "status": "open",
+   "reason": "no flat-footed retention rule for Arik on the card"
+  },
+  {
+   "name": "Devil's Sight",
+   "category": "class_feature",
+   "section": "1. At the table",
+   "status": "out",
+   "reason": "utility spell, sense or detection not imported; the card omits untranslated spells"
+  },
+  {
+   "name": "Master of Intrigue",
+   "category": "class_feature",
+   "section": "[historical] 6. Records > Enhanced Class Features",
+   "status": "out",
+   "reason": "social, downtime, travel or narrative effect; outside encounter scope"
+  },
+  {
+   "name": "Soul Reader",
+   "category": "class_feature",
+   "section": "3. Abilities and equipment",
+   "status": "out",
+   "reason": "social, downtime, travel or narrative effect; outside encounter scope"
+  },
+  {
+   "name": "Network Destroyer",
+   "category": "class_feature",
+   "section": "3. Abilities and equipment",
+   "status": "out",
+   "reason": "social, downtime, travel or narrative effect; outside encounter scope"
+  },
+  {
+   "name": "Pale Name cosmic recognition",
+   "category": "other",
+   "section": "3. Abilities and equipment",
+   "status": "out",
+   "reason": "social, downtime, travel or narrative effect; outside encounter scope"
+  },
+  {
+   "name": "Name-invocation awareness",
+   "category": "other",
+   "section": "3. Abilities and equipment",
+   "status": "out",
+   "reason": "social, downtime, travel or narrative effect; outside encounter scope"
+  },
+  {
+   "name": "TF-16 guise",
+   "category": "other",
+   "section": "3. Abilities and equipment",
+   "status": "out",
+   "reason": "social, downtime, travel or narrative effect; outside encounter scope"
+  },
+  {
+   "name": "Burning Lightning",
+   "category": "rune_or_artifact",
+   "section": "3. Abilities and equipment",
+   "status": "form",
+   "target": "storm"
+  },
+  {
+   "name": "Improved Unarmed Strike",
+   "category": "feat",
+   "section": "5. Training and advancement > Build ledger",
+   "status": "feat",
+   "target": "Improved Unarmed Strike"
+  },
+  {
+   "name": "Combat Reflexes",
+   "category": "feat",
+   "section": "5. Training and advancement > Build ledger",
+   "status": "feat",
+   "target": "Combat Reflexes"
+  },
+  {
+   "name": "Cleave",
+   "category": "feat",
+   "section": "5. Training and advancement > Build ledger",
+   "status": "feat",
+   "target": "Cleave"
+  },
+  {
+   "name": "Great Cleave",
+   "category": "feat",
+   "section": "5. Training and advancement > Build ledger",
+   "status": "feat",
+   "target": "Great Cleave"
+  },
+  {
+   "name": "Blind-Fight",
+   "category": "feat",
+   "section": "5. Training and advancement > Build ledger",
+   "status": "feat",
+   "target": "Blind-Fight"
+  },
+  {
+   "name": "Point Blank Shot",
+   "category": "feat",
+   "section": "5. Training and advancement > Build ledger",
+   "status": "feat",
+   "target": "Point Blank Shot"
+  },
+  {
+   "name": "Precise Shot",
+   "category": "feat",
+   "section": "5. Training and advancement > Build ledger",
+   "status": "feat",
+   "target": "Precise Shot"
+  },
+  {
+   "name": "Improved Initiative",
+   "category": "feat",
+   "section": "5. Training and advancement > Build ledger",
+   "status": "feat",
+   "target": "Improved Initiative"
+  },
+  {
+   "name": "Quick Draw",
+   "category": "feat",
+   "section": "5. Training and advancement > Build ledger",
+   "status": "feat",
+   "target": "Quick Draw"
+  },
+  {
+   "name": "Weapon Focus (Tempest)",
+   "category": "feat",
+   "section": "5. Training and advancement > Build ledger",
+   "status": "feat",
+   "target": "Weapon Focus (Tempest)"
+  },
+  {
+   "name": "Exotic Weapon Proficiency (bastard sword)",
+   "category": "feat",
+   "section": "5. Training and advancement > Build ledger",
+   "status": "feat",
+   "target": "Exotic Weapon Proficiency (bastard sword)"
+  },
+  {
+   "name": "Weapon Focus (Narrow Measure)",
+   "category": "feat",
+   "section": "5. Training and advancement > Build ledger",
+   "status": "feat",
+   "target": "Weapon Focus (bastard sword)"
+  },
+  {
+   "name": "Improved Critical (Tempest)",
+   "category": "feat",
+   "section": "5. Training and advancement > Build ledger",
+   "status": "feat",
+   "target": "Improved Critical (Tempest)"
+  },
+  {
+   "name": "Improved Toughness",
+   "category": "feat",
+   "section": "5. Training and advancement > Build ledger",
+   "status": "total",
+   "target": "hp"
+  },
+  {
+   "name": "Improved Grapple",
+   "category": "feat",
+   "section": "5. Training and advancement > Build ledger",
+   "status": "feat",
+   "target": "Improved Grapple"
+  },
+  {
+   "name": "Two-Weapon Fighting",
+   "category": "feat",
+   "section": "5. Training and advancement > Build ledger",
+   "status": "feat",
+   "target": "Two-Weapon Fighting"
+  },
+  {
+   "name": "Improved Two-Weapon Fighting",
+   "category": "feat",
+   "section": "5. Training and advancement > Build ledger",
+   "status": "feat",
+   "target": "Improved Two-Weapon Fighting"
+  },
+  {
+   "name": "Greater Two-Weapon Fighting",
+   "category": "feat",
+   "section": "5. Training and advancement > Build ledger",
+   "status": "feat",
+   "target": "Greater Two-Weapon Fighting"
+  },
+  {
+   "name": "Multiattack",
+   "category": "feat",
+   "section": "5. Training and advancement > Build ledger",
+   "status": "card",
+   "target": "natural_limits"
+  },
+  {
+   "name": "Martial Weapon Proficiency (Tempest) via bond",
+   "category": "other",
+   "section": "5. Training and advancement > Build ledger",
+   "status": "card",
+   "target": "proficiencies"
+  },
+  {
+   "name": "Dream-Enhanced Reflexes",
+   "category": "conditional_modifier",
+   "section": "5. Training and advancement > Build ledger",
+   "status": "total",
+   "target": "saves"
+  },
+  {
+   "name": "Natural armor +1",
+   "category": "conditional_modifier",
+   "section": "5. Training and advancement > Build ledger",
+   "status": "total",
+   "target": "ac"
+  },
+  {
+   "name": "Carried-over HP",
+   "category": "conditional_modifier",
+   "section": "5. Training and advancement > Build ledger",
+   "status": "total",
+   "target": "hp"
+  },
+  {
+   "name": "Raiton Body Reflex bonus",
+   "category": "conditional_modifier",
+   "section": "5. Training and advancement > Build ledger",
+   "status": "total",
+   "target": "saves"
+  },
+  {
+   "name": "Cloak deflection (non-stacking)",
+   "category": "conditional_modifier",
+   "section": "5. Training and advancement > Build ledger",
+   "status": "total",
+   "target": "ac"
+  },
+  {
+   "name": "Tempest (Storm Greatsword +3)",
+   "category": "item",
+   "section": "3. Abilities and equipment > Equipment conditions",
+   "status": "form",
+   "target": "tempest"
+  },
+  {
+   "name": "Tempest demon bane",
+   "category": "item_power",
+   "section": "2. Actions > Attacks and full routines",
+   "status": "open",
+   "reason": "no creature-type tags; bane damage has no target to apply to"
+  },
+  {
+   "name": "Tempest Soul Consumption",
+   "category": "item_power",
+   "section": "3. Abilities and equipment > The Aspect",
+   "status": "pool",
+   "target": "souls"
+  },
+  {
+   "name": "Tempest Dream Hunting",
+   "category": "item_power",
+   "section": "3. Abilities and equipment > The Aspect",
+   "status": "out",
+   "reason": "persistent cost or between-encounter state; not encounter state"
+  },
+  {
+   "name": "Tempest sentience",
+   "category": "item_power",
+   "section": "[historical] 6. Records > Artifact Integration",
+   "status": "out",
+   "reason": "social, downtime, travel or narrative effect; outside encounter scope"
+  },
+  {
+   "name": "Tempest rune access",
+   "category": "item_power",
+   "section": "3. Abilities and equipment > Equipment conditions",
+   "status": "out",
+   "reason": "artifact or item trigger not translated; the card omits artifact triggers"
+  },
+  {
+   "name": "Tempest thunder deafness",
+   "category": "item_power",
+   "section": "[historical] 6. Records > Combat Evolution: Dis Gambit",
+   "status": "out",
+   "reason": "artifact or item trigger not translated; the card omits artifact triggers"
+  },
+  {
+   "name": "Sovereign Evening's Edge Talons (+3 articulated finger-claws)",
+   "category": "item",
+   "section": "3. Abilities and equipment > Equipment conditions",
+   "status": "rule",
+   "target": [
+    "talons single",
+    "storm talons single"
+   ]
+  },
+  {
+   "name": "Talon transformation",
+   "category": "item_power",
+   "section": "[historical] 6. Records > Artifact Integration",
+   "status": "form",
+   "target": "talons"
+  },
+  {
+   "name": "Talon lightning requires Node",
+   "category": "conditional_modifier",
+   "section": "Rulings from the Throne Slayer build (Chad, 11–12 Nov 2026)",
+   "status": "form",
+   "target": "storm talons"
+  },
+  {
+   "name": "Narrow Measure (+3 mithral bastard sword)",
+   "category": "item",
+   "section": "3. Abilities and equipment > Equipment conditions",
+   "status": "rule",
+   "target": [
+    "narrow single",
+    "Narrow both single"
+   ]
+  },
+  {
+   "name": "Luck Blade (+2 short sword)",
+   "category": "item",
+   "section": "3. Abilities and equipment > Equipment conditions",
+   "status": "item",
+   "target": "Luck Blade"
+  },
+  {
+   "name": "Luck Blade luck bonus",
+   "category": "item_power",
+   "section": "3. Abilities and equipment > Equipment conditions",
+   "status": "total",
+   "target": "saves"
+  },
+  {
+   "name": "Luck Blade good fortune",
+   "category": "item_power",
+   "section": "3. Abilities and equipment > Equipment conditions",
+   "status": "rule",
+   "target": [
+    "Good Fortune"
+   ]
+  },
+  {
+   "name": "Luck Blade Wishes",
+   "category": "item_power",
+   "section": "3. Abilities and equipment > Equipment conditions",
+   "status": "item",
+   "target": "Luck Blade"
+  },
+  {
+   "name": "Stormheart Node (fully integrated)",
+   "category": "rune_or_artifact",
+   "section": "3. Abilities and equipment > Equipment conditions",
+   "status": "item",
+   "target": "Stormheart"
+  },
+  {
+   "name": "Raiton Body",
+   "category": "rune_or_artifact",
+   "section": "[historical] 6. Records > Combat Abilities",
+   "status": "total",
+   "target": "reactions"
+  },
+  {
+   "name": "Lambda substrate (Slime Suit)",
+   "category": "item",
+   "section": "3. Abilities and equipment > Equipment conditions",
+   "status": "item",
+   "target": "Lambda substrate"
+  },
+  {
+   "name": "Lambda Mana-Edge",
+   "category": "item_power",
+   "section": "3. Abilities and equipment > Equipment conditions",
+   "status": "out",
+   "reason": "native GURPS or Lambda technique; no fused executable mapping yet"
+  },
+  {
+   "name": "Lambda Stealth Magery",
+   "category": "item_power",
+   "section": "3. Abilities and equipment > Equipment conditions",
+   "status": "out",
+   "reason": "native GURPS or Lambda technique; no fused executable mapping yet"
+  },
+  {
+   "name": "Original Pauldrons of Battlefield Dominance",
+   "category": "item",
+   "section": "[historical] 6. Records > REVOLUTIONARY COMMAND — DRAGONCRAFT FORGE (Hammer 1495 DR)",
+   "status": "item",
+   "target": "Original Pauldrons / Sabatons"
+  },
+  {
+   "name": "Pauldrons wings flight",
+   "category": "item_power",
+   "section": "2. Actions > Movement, setup and control",
+   "status": "rule",
+   "target": [
+    "Pauldron wings"
+   ]
+  },
+  {
+   "name": "Pauldrons wing blades",
+   "category": "item_power",
+   "section": "[historical] 6. Records > REVOLUTIONARY COMMAND — DRAGONCRAFT FORGE (Hammer 1495 DR)",
+   "status": "out",
+   "reason": "artifact or item trigger not translated; the card omits artifact triggers"
+  },
+  {
+   "name": "Pauldrons intimidation",
+   "category": "item_power",
+   "section": "[historical] 6. Records > REVOLUTIONARY COMMAND — DRAGONCRAFT FORGE (Hammer 1495 DR)",
+   "status": "out",
+   "reason": "social, downtime, travel or narrative effect; outside encounter scope"
+  },
+  {
+   "name": "Pauldrons prone burst",
+   "category": "item_power",
+   "section": "[historical] 6. Records > REVOLUTIONARY COMMAND — DRAGONCRAFT FORGE (Hammer 1495 DR)",
+   "status": "out",
+   "reason": "artifact or item trigger not translated; the card omits artifact triggers"
+  },
+  {
+   "name": "Adaptive Wings switch",
+   "category": "item_power",
+   "section": "[historical] 6. Records > REVOLUTIONARY COMMAND — DRAGONCRAFT FORGE (Hammer 1495 DR)",
+   "status": "out",
+   "reason": "artifact or item trigger not translated; the card omits artifact triggers"
+  },
+  {
+   "name": "Original Sabatons of Divine Wrath",
+   "category": "item",
+   "section": "[historical] 6. Records > REVOLUTIONARY COMMAND — DRAGONCRAFT FORGE (Hammer 1495 DR)",
+   "status": "item",
+   "target": "Original Pauldrons / Sabatons"
+  },
+  {
+   "name": "Sabatons consecrated steps",
+   "category": "item_power",
+   "section": "[historical] 6. Records > REVOLUTIONARY COMMAND — DRAGONCRAFT FORGE (Hammer 1495 DR)",
+   "status": "out",
+   "reason": "artifact or item trigger not translated; the card omits artifact triggers"
+  },
+  {
+   "name": "Sabatons landing terrain",
+   "category": "item_power",
+   "section": "[historical] 6. Records > REVOLUTIONARY COMMAND — DRAGONCRAFT FORGE (Hammer 1495 DR)",
+   "status": "out",
+   "reason": "artifact or item trigger not translated; the card omits artifact triggers"
+  },
+  {
+   "name": "Sabatons ally speed aura",
+   "category": "item_power",
+   "section": "[historical] 6. Records > Combat Abilities",
+   "status": "out",
+   "reason": "summons or second body; the measured pit fixture runs Arik alone"
+  },
+  {
+   "name": "Planar Earthquake",
+   "category": "item_power",
+   "section": "[historical] 6. Records > REVOLUTIONARY COMMAND — DRAGONCRAFT FORGE (Hammer 1495 DR)",
+   "status": "out",
+   "reason": "artifact or item trigger not translated; the card omits artifact triggers"
+  },
+  {
+   "name": "Revolutionary Command set: ally extra attack",
+   "category": "item_power",
+   "section": "[historical] 6. Records > REVOLUTIONARY COMMAND — DRAGONCRAFT FORGE (Hammer 1495 DR)",
+   "status": "out",
+   "reason": "summons or second body; the measured pit fixture runs Arik alone"
+  },
+  {
+   "name": "Revolutionary Command set: wing-blade bonus",
+   "category": "item_power",
+   "section": "[historical] 6. Records > REVOLUTIONARY COMMAND — DRAGONCRAFT FORGE (Hammer 1495 DR)",
+   "status": "out",
+   "reason": "artifact or item trigger not translated; the card omits artifact triggers"
+  },
+  {
+   "name": "Revolutionary Command set: initiative aura",
+   "category": "item_power",
+   "section": "[historical] 6. Records > REVOLUTIONARY COMMAND — DRAGONCRAFT FORGE (Hammer 1495 DR)",
+   "status": "total",
+   "target": "initiative"
+  },
+  {
+   "name": "Revolutionary Command set: posture switch",
+   "category": "item_power",
+   "section": "[historical] 6. Records > REVOLUTIONARY COMMAND — DRAGONCRAFT FORGE (Hammer 1495 DR)",
+   "status": "out",
+   "reason": "artifact or item trigger not translated; the card omits artifact triggers"
+  },
+  {
+   "name": "Demonic Angel Armor partial set",
+   "category": "item_power",
+   "section": "[historical] 6. Records > REVOLUTIONARY COMMAND — DRAGONCRAFT FORGE (Hammer 1495 DR)",
+   "status": "out",
+   "reason": "the sheet records no numeric rule to execute"
+  },
+  {
+   "name": "Stride articulated torso",
+   "category": "item",
+   "section": "3. Abilities and equipment > Equipment conditions",
+   "status": "out",
+   "reason": "future, unbought or forward-branch entry; not a current encounter grant"
+  },
+  {
+   "name": "Cloak of Wandering Thunder",
+   "category": "item",
+   "section": "3. Abilities and equipment > Equipment conditions",
+   "status": "item",
+   "target": "Cloak of Wandering Thunder"
+  },
+  {
+   "name": "Cloak deflection",
+   "category": "item_power",
+   "section": "3. Abilities and equipment > Equipment conditions",
+   "status": "total",
+   "target": "ac"
+  },
+  {
+   "name": "Cloak identity protection",
+   "category": "item_power",
+   "section": "3. Abilities and equipment > Equipment conditions",
+   "status": "out",
+   "reason": "social, downtime, travel or narrative effect; outside encounter scope"
+  },
+  {
+   "name": "Sequential Shifting",
+   "category": "item_power",
+   "section": "3. Abilities and equipment > Equipment conditions",
+   "status": "out",
+   "reason": "social, downtime, travel or narrative effect; outside encounter scope"
+  },
+  {
+   "name": "Crown of Living Lightning (Storm King anchor)",
+   "category": "item",
+   "section": "3. Abilities and equipment > Equipment conditions",
+   "status": "item",
+   "target": "Crown of Living Lightning"
+  },
+  {
+   "name": "Staff of the Unmarked Road (Wanderer anchor)",
+   "category": "item",
+   "section": "3. Abilities and equipment > Equipment conditions",
+   "status": "item",
+   "target": "Staff of the Unmarked Road"
+  },
+  {
+   "name": "Compass of New Paths (Architect anchor)",
+   "category": "item",
+   "section": "3. Abilities and equipment > Equipment conditions",
+   "status": "item",
+   "target": "Compass of New Paths"
+  },
+  {
+   "name": "Obsidian Signet Ring (Shadow anchor)",
+   "category": "item",
+   "section": "3. Abilities and equipment > Equipment conditions",
+   "status": "item",
+   "target": "Obsidian Signet Ring"
+  },
+  {
+   "name": "Signet Shadowstep",
+   "category": "item_power",
+   "section": "3. Abilities and equipment > Equipment conditions",
+   "status": "out",
+   "reason": "5e mechanic on the sheet, not converted to the fused layer"
+  },
+  {
+   "name": "Signet Unmemorable",
+   "category": "item_power",
+   "section": "3. Abilities and equipment > Equipment conditions",
+   "status": "out",
+   "reason": "5e mechanic on the sheet, not converted to the fused layer"
+  },
+  {
+   "name": "Signet Stealth in dim light",
+   "category": "item_power",
+   "section": "3. Abilities and equipment > Equipment conditions",
+   "status": "out",
+   "reason": "5e mechanic on the sheet, not converted to the fused layer"
+  },
+  {
+   "name": "Signet Forgotten Blade",
+   "category": "item_power",
+   "section": "3. Abilities and equipment > Equipment conditions",
+   "status": "out",
+   "reason": "5e mechanic on the sheet, not converted to the fused layer"
+  },
+  {
+   "name": "Dimensional Anchor Pendant",
+   "category": "item",
+   "section": "3. Abilities and equipment > Equipment conditions",
+   "status": "item",
+   "target": "Dimensional Anchor Pendant"
+  },
+  {
+   "name": "Six soul-enhanced throwing daggers",
+   "category": "item",
+   "section": "3. Abilities and equipment > Equipment conditions",
+   "status": "item",
+   "target": "Six soul-enhanced daggers"
+  },
+  {
+   "name": "Linked Bag of Holding",
+   "category": "item",
+   "section": "3. Abilities and equipment > Equipment conditions",
+   "status": "item",
+   "target": "Linked Bag"
+  },
+  {
+   "name": "Medallion from Between Planes",
+   "category": "item",
+   "section": "3. Abilities and equipment > Equipment conditions",
+   "status": "item",
+   "target": "Medallion from Between Planes"
+  },
+  {
+   "name": "Boots of Temporal Displacement",
+   "category": "item",
+   "section": "3. Abilities and equipment > Equipment conditions",
+   "status": "item",
+   "target": "Boots of Temporal Displacement"
+  },
+  {
+   "name": "Mask of Varn",
+   "category": "item",
+   "section": "3. Abilities and equipment > Equipment conditions",
+   "status": "item",
+   "target": "Mask of Varn"
+  },
+  {
+   "name": "Dark Prince rune binding",
+   "category": "rune_or_artifact",
+   "section": "3. Abilities and equipment > Equipment conditions",
+   "status": "pool",
+   "target": "authority"
+  },
+  {
+   "name": "Immortal Essence (Dark Prince rune)",
+   "category": "rune_or_artifact",
+   "section": "3. Abilities and equipment > Equipment conditions",
+   "status": "pool",
+   "target": "essence"
+  },
+  {
+   "name": "Death Throes (Balor rune)",
+   "category": "rune_or_artifact",
+   "section": "3. Abilities and equipment > Equipment conditions",
+   "status": "pool",
+   "target": "death_throes"
+  },
+  {
+   "name": "Pit Fiend rune DR",
+   "category": "rune_or_artifact",
+   "section": "[historical] 6. Records > Combat Abilities",
+   "status": "total",
+   "target": "dr"
+  },
+  {
+   "name": "Last Door (EE-C01 pouch charm)",
+   "category": "item",
+   "section": "[historical] 6. Records > EE-C01 — The Last Door completed and equipped",
+   "status": "out",
+   "reason": "future, unbought or forward-branch entry; not a current encounter grant"
+  },
+  {
+   "name": "Last Door fixed wards",
+   "category": "item_power",
+   "section": "[historical] 6. Records > EE-C01 — The Last Door completed and equipped",
+   "status": "out",
+   "reason": "future, unbought or forward-branch entry; not a current encounter grant"
+  },
+  {
+   "name": "Last Door Freedom of Movement",
+   "category": "item_power",
+   "section": "[historical] 6. Records > EE-C01 — The Last Door completed and equipped",
+   "status": "out",
+   "reason": "future, unbought or forward-branch entry; not a current encounter grant"
+  },
+  {
+   "name": "Last Door Word of Recall",
+   "category": "item_power",
+   "section": "[historical] 6. Records > EE-C01 — The Last Door completed and equipped",
+   "status": "out",
+   "reason": "future, unbought or forward-branch entry; not a current encounter grant"
+  },
+  {
+   "name": "Returning Sight (EE-C02)",
+   "category": "item",
+   "section": "3. Abilities and equipment > Equipment conditions",
+   "status": "out",
+   "reason": "future, unbought or forward-branch entry; not a current encounter grant"
+  },
+  {
+   "name": "Second Landing / The Open Wing",
+   "category": "item",
+   "section": "[historical] 6. Records > EE01 — completed experimental replacements",
+   "status": "out",
+   "reason": "future, unbought or forward-branch entry; not a current encounter grant"
+  },
+  {
+   "name": "Sovereign gloves blast core (BS-M01)",
+   "category": "item",
+   "section": "[historical] 6. Records > BS-I03 to BS-I07 / Current source powers (forward commission branch, 1502-1503)",
+   "status": "out",
+   "reason": "future, unbought or forward-branch entry; not a current encounter grant"
+  },
+  {
+   "name": "Stunning Touch (core)",
+   "category": "item_power",
+   "section": "[historical] 6. Records > BS-I03 to BS-I07 / Current source powers (forward commission branch, 1502-1503)",
+   "status": "out",
+   "reason": "future, unbought or forward-branch entry; not a current encounter grant"
+  },
+  {
+   "name": "Shock Wave (core)",
+   "category": "item_power",
+   "section": "[historical] 6. Records > BS-I03 to BS-I07 / Current source powers (forward commission branch, 1502-1503)",
+   "status": "out",
+   "reason": "future, unbought or forward-branch entry; not a current encounter grant"
+  },
+  {
+   "name": "Powerstrike (core)",
+   "category": "item_power",
+   "section": "[historical] 6. Records > BS-I03 to BS-I07 / Current source powers (forward commission branch, 1502-1503)",
+   "status": "out",
+   "reason": "future, unbought or forward-branch entry; not a current encounter grant"
+  },
+  {
+   "name": "Spell penetration module BS-PN01",
+   "category": "item_power",
+   "section": "[historical] Historical — BS-I08 / BS-I09 / BS-IPC01 / BS-GEX03 (forward commission branch, 1502-1504)",
+   "status": "out",
+   "reason": "future, unbought or forward-branch entry; not a current encounter grant"
+  },
+  {
+   "name": "Resistance amplifier BS-V01",
+   "category": "item_power",
+   "section": "[historical] Historical — BS-I08 / BS-I09 / BS-IPC01 / BS-GEX03 (forward commission branch, 1502-1504)",
+   "status": "out",
+   "reason": "future, unbought or forward-branch entry; not a current encounter grant"
+  },
+  {
+   "name": "Flame Guard BS-F01",
+   "category": "item_power",
+   "section": "[historical] 6. Records > BS-I03 to BS-I07 / Current source powers (forward commission branch, 1502-1503)",
+   "status": "out",
+   "reason": "future, unbought or forward-branch entry; not a current encounter grant"
+  },
+  {
+   "name": "Absorbed-energy harvest BS-H01",
+   "category": "item_power",
+   "section": "[historical] 6. Records > BS-I03 to BS-I07 / Current source powers (forward commission branch, 1502-1503)",
+   "status": "out",
+   "reason": "future, unbought or forward-branch entry; not a current encounter grant"
+  },
+  {
+   "name": "Passive Stormheart feed BS-P01",
+   "category": "item_power",
+   "section": "[historical] 6. Records > BS-I03 to BS-I07 / Current source powers (forward commission branch, 1502-1503)",
+   "status": "out",
+   "reason": "future, unbought or forward-branch entry; not a current encounter grant"
+  },
+  {
+   "name": "Direct feed BS-D01",
+   "category": "item_power",
+   "section": "[historical] 6. Records > BS-I03 to BS-I07 / Current source powers (forward commission branch, 1502-1503)",
+   "status": "out",
+   "reason": "future, unbought or forward-branch entry; not a current encounter grant"
+  },
+  {
+   "name": "Independent charger BS-IP01",
+   "category": "item_power",
+   "section": "[historical] Historical — BS-I08 / BS-I09 / BS-IPC01 / BS-GEX03 (forward commission branch, 1502-1504)",
+   "status": "out",
+   "reason": "future, unbought or forward-branch entry; not a current encounter grant"
+  },
+  {
+   "name": "Nightwind",
+   "category": "item",
+   "section": "[historical] 6. Records > Artifact Integration",
+   "status": "out",
+   "reason": "the sheet records no numeric rule to execute"
+  },
+  {
+   "name": "Blast Scepter (original)",
+   "category": "item",
+   "section": "[historical] 6. Records > Artifact Integration",
+   "status": "out",
+   "reason": "the sheet records no numeric rule to execute"
+  },
+  {
+   "name": "Dodecahedron of Devouring Whispers",
+   "category": "rune_or_artifact",
+   "section": "[historical] 6. Records > Artifact Integration",
+   "status": "item",
+   "target": "Dodecahedron"
+  },
+  {
+   "name": "Lethrask cup",
+   "category": "resource_pool",
+   "section": "5. Training and advancement > XP ledger (current)",
+   "status": "out",
+   "reason": "persistent cost or between-encounter state; not encounter state"
+  },
+  {
+   "name": "The King's Tear",
+   "category": "item",
+   "section": "[historical] 6. Records > FAITHLESS STARGAZER ACQUISITIONS (Hammer 1495 DR)",
+   "status": "out",
+   "reason": "the sheet records no numeric rule to execute"
+  },
+  {
+   "name": "Grail of Shargrailar",
+   "category": "item",
+   "section": "[historical] 6. Records > FAITHLESS STARGAZER ACQUISITIONS (Hammer 1495 DR)",
+   "status": "out",
+   "reason": "the sheet records no numeric rule to execute"
+  },
+  {
+   "name": "Capture kit (Necrotic Net, 2 Enlarge Object scrolls, the Cage)",
+   "category": "item",
+   "section": "[historical] 6. Records > POST-VORSHAKHI SESSION CLOSE / S074",
+   "status": "out",
+   "reason": "utility spell, sense or detection not imported; the card omits untranslated spells"
+  },
+  {
+   "name": "Sister's Revenge cigars",
+   "category": "item",
+   "section": "1506 — SMOKE, THE RAISING, AND THE FIRST HERO-CULT (unplayed build)",
+   "status": "out",
+   "reason": "social, downtime, travel or narrative effect; outside encounter scope"
+  },
+  {
+   "name": "The Sliding Hand",
+   "category": "class_feature",
+   "section": "3. Abilities and equipment > The Sliding Hand",
+   "status": "out",
+   "reason": "native GURPS or Lambda technique; no fused executable mapping yet"
+  },
+  {
+   "name": "Lambda flow capacity",
+   "category": "resource_pool",
+   "section": "3. Abilities and equipment > The Sliding Hand",
+   "status": "out",
+   "reason": "native GURPS or Lambda technique; no fused executable mapping yet"
+  },
+  {
+   "name": "Control 2: The Shift",
+   "category": "skill_trick_or_technique",
+   "section": "3. Abilities and equipment > The Sliding Hand",
+   "status": "out",
+   "reason": "native GURPS or Lambda technique; no fused executable mapping yet"
+  },
+  {
+   "name": "Control 2: loops",
+   "category": "skill_trick_or_technique",
+   "section": "3. Abilities and equipment > The Sliding Hand",
+   "status": "out",
+   "reason": "native GURPS or Lambda technique; no fused executable mapping yet"
+  },
+  {
+   "name": "Control 2: Edge Through",
+   "category": "skill_trick_or_technique",
+   "section": "3. Abilities and equipment > The Sliding Hand",
+   "status": "out",
+   "reason": "native GURPS or Lambda technique; no fused executable mapping yet"
+  },
+  {
+   "name": "Control 2: Reading the Current",
+   "category": "skill_trick_or_technique",
+   "section": "3. Abilities and equipment > The Sliding Hand",
+   "status": "out",
+   "reason": "native GURPS or Lambda technique; no fused executable mapping yet"
+  },
+  {
+   "name": "Tempo 2: fold gathering",
+   "category": "skill_trick_or_technique",
+   "section": "3. Abilities and equipment > The Sliding Hand",
+   "status": "out",
+   "reason": "native GURPS or Lambda technique; no fused executable mapping yet"
+  },
+  {
+   "name": "Compression 2: Dense flow",
+   "category": "skill_trick_or_technique",
+   "section": "3. Abilities and equipment > The Sliding Hand",
+   "status": "out",
+   "reason": "native GURPS or Lambda technique; no fused executable mapping yet"
+  },
+  {
+   "name": "Compression 2: Focus",
+   "category": "skill_trick_or_technique",
+   "section": "3. Abilities and equipment > The Sliding Hand",
+   "status": "out",
+   "reason": "native GURPS or Lambda technique; no fused executable mapping yet"
+  },
+  {
+   "name": "Compression 2: The Eye",
+   "category": "skill_trick_or_technique",
+   "section": "3. Abilities and equipment > The Sliding Hand",
+   "status": "out",
+   "reason": "native GURPS or Lambda technique; no fused executable mapping yet"
+  },
+  {
+   "name": "Held fold concentration",
+   "category": "skill_trick_or_technique",
+   "section": "3. Abilities and equipment > The Sliding Hand",
+   "status": "out",
+   "reason": "native GURPS or Lambda technique; no fused executable mapping yet"
+  },
+  {
+   "name": "Folded Stroke (not yet bought)",
+   "category": "feat",
+   "section": "3. Abilities and equipment > The Sliding Hand",
+   "status": "out",
+   "reason": "future, unbought or forward-branch entry; not a current encounter grant"
+  },
+  {
+   "name": "Shaping Hand (not yet bought)",
+   "category": "feat",
+   "section": "3. Abilities and equipment > The Sliding Hand",
+   "status": "out",
+   "reason": "future, unbought or forward-branch entry; not a current encounter grant"
+  },
+  {
+   "name": "Laying On (not yet bought)",
+   "category": "feat",
+   "section": "3. Abilities and equipment > The Sliding Hand",
+   "status": "out",
+   "reason": "future, unbought or forward-branch entry; not a current encounter grant"
+  },
+  {
+   "name": "Quiet Current (not yet bought)",
+   "category": "feat",
+   "section": "3. Abilities and equipment > The Sliding Hand",
+   "status": "out",
+   "reason": "future, unbought or forward-branch entry; not a current encounter grant"
+  },
+  {
+   "name": "The Atomic (not yet bought, epic)",
+   "category": "feat",
+   "section": "3. Abilities and equipment > The Sliding Hand",
+   "status": "out",
+   "reason": "future, unbought or forward-branch entry; not a current encounter grant"
+  },
+  {
+   "name": "Atomic Sword",
+   "category": "skill_trick_or_technique",
+   "section": "3. Abilities and equipment > The Sliding Hand",
+   "status": "out",
+   "reason": "future, unbought or forward-branch entry; not a current encounter grant"
+  },
+  {
+   "name": "Pattern: Cadence",
+   "category": "form_or_stance",
+   "section": "3. Abilities and equipment > The Sliding Hand > 3. Named patterns",
+   "status": "out",
+   "reason": "native GURPS or Lambda technique; no fused executable mapping yet"
+  },
+  {
+   "name": "Pattern: Shell",
+   "category": "form_or_stance",
+   "section": "3. Abilities and equipment > The Sliding Hand > 3. Named patterns",
+   "status": "out",
+   "reason": "native GURPS or Lambda technique; no fused executable mapping yet"
+  },
+  {
+   "name": "Pattern: Mender",
+   "category": "form_or_stance",
+   "section": "3. Abilities and equipment > The Sliding Hand > 3. Named patterns",
+   "status": "out",
+   "reason": "native GURPS or Lambda technique; no fused executable mapping yet"
+  },
+  {
+   "name": "Pattern: Grip",
+   "category": "form_or_stance",
+   "section": "3. Abilities and equipment > The Sliding Hand > 3. Named patterns",
+   "status": "out",
+   "reason": "native GURPS or Lambda technique; no fused executable mapping yet"
+  },
+  {
+   "name": "Pattern: Runner",
+   "category": "form_or_stance",
+   "section": "3. Abilities and equipment > The Sliding Hand > 3. Named patterns",
+   "status": "out",
+   "reason": "native GURPS or Lambda technique; no fused executable mapping yet"
+  },
+  {
+   "name": "Pattern: Flush",
+   "category": "form_or_stance",
+   "section": "3. Abilities and equipment > The Sliding Hand > 3. Named patterns",
+   "status": "out",
+   "reason": "native GURPS or Lambda technique; no fused executable mapping yet"
+  },
+  {
+   "name": "Pattern: Long arm",
+   "category": "form_or_stance",
+   "section": "3. Abilities and equipment > The Sliding Hand > 3. Named patterns",
+   "status": "out",
+   "reason": "native GURPS or Lambda technique; no fused executable mapping yet"
+  },
+  {
+   "name": "Pattern: Bare (fold held)",
+   "category": "form_or_stance",
+   "section": "3. Abilities and equipment > The Sliding Hand > 3. Named patterns",
+   "status": "out",
+   "reason": "native GURPS or Lambda technique; no fused executable mapping yet"
+  },
+  {
+   "name": "Vessel Edge caps",
+   "category": "other",
+   "section": "3. Abilities and equipment > The Sliding Hand",
+   "status": "out",
+   "reason": "native GURPS or Lambda technique; no fused executable mapping yet"
+  },
+  {
+   "name": "Nu suit (future, Hammer 1502)",
+   "category": "other",
+   "section": "3. Abilities and equipment > The Sliding Hand > 7. The Nu suit",
+   "status": "out",
+   "reason": "future, unbought or forward-branch entry; not a current encounter grant"
+  },
+  {
+   "name": "Dark Prince package",
+   "category": "conditional_modifier",
+   "section": "3. Abilities and equipment > Conditional profiles (not the default card)",
+   "status": "total",
+   "target": "hp"
+  },
+  {
+   "name": "Pit Fiend / Balor / Dark Prince rune stat grants",
+   "category": "conditional_modifier",
+   "section": "5. Training and advancement > Build ledger",
+   "status": "total",
+   "target": "hp"
+  },
+  {
+   "name": "Stride ensemble",
+   "category": "form_or_stance",
+   "section": "3. Abilities and equipment > Conditional profiles (not the default card)",
+   "status": "out",
+   "reason": "future, unbought or forward-branch entry; not a current encounter grant"
+  },
+  {
+   "name": "Cloak's Aspect projection",
+   "category": "other",
+   "section": "3. Abilities and equipment > The Aspect",
+   "status": "out",
+   "reason": "summons or second body; the measured pit fixture runs Arik alone"
+  },
+  {
+   "name": "Aspect shared HP and kit",
+   "category": "other",
+   "section": "3. Abilities and equipment > The Aspect",
+   "status": "out",
+   "reason": "summons or second body; the measured pit fixture runs Arik alone"
+  },
+  {
+   "name": "Sister's Binding safeguard",
+   "category": "other",
+   "section": "3. Abilities and equipment > The Aspect",
+   "status": "out",
+   "reason": "social, downtime, travel or narrative effect; outside encounter scope"
+  },
+  {
+   "name": "Aspect of the Pale Name meter",
+   "category": "resource_pool",
+   "section": "3. Abilities and equipment > The Aspect",
+   "status": "out",
+   "reason": "summons or second body; the measured pit fixture runs Arik alone"
+  },
+  {
+   "name": "Epic Boon: The Pale Name",
+   "category": "other",
+   "section": "4. Character > Epic Boons & Achievements (toggle)",
+   "status": "out",
+   "reason": "social, downtime, travel or narrative effect; outside encounter scope"
+  },
+  {
+   "name": "Epic Boon: Infernal Succession",
+   "category": "other",
+   "section": "[historical] 6. Records > Cosmic Abilities: The Pale Name",
+   "status": "out",
+   "reason": "social, downtime, travel or narrative effect; outside encounter scope"
+  },
+  {
+   "name": "The Maker's Will",
+   "category": "other",
+   "section": "[historical] 6. Records > Cosmic Abilities: The Pale Name",
+   "status": "open",
+   "reason": "dated 5 December 2026 with no action economy or numeric effect for an encounter"
+  },
+  {
+   "name": "Training banks",
+   "category": "resource_pool",
+   "section": "5. Training and advancement",
+   "status": "out",
+   "reason": "persistent cost or between-encounter state; not encounter state"
+  },
+  {
+   "name": "Skill: Acrobatics",
+   "category": "skill_trick_or_technique",
+   "section": "5. Training and advancement > Learned skills — current names and native values",
+   "status": "card",
+   "target": "skills"
+  },
+  {
+   "name": "Skill: Deception",
+   "category": "skill_trick_or_technique",
+   "section": "5. Training and advancement > Learned skills — current names and native values",
+   "status": "out",
+   "reason": "social, downtime, travel or narrative effect; outside encounter scope"
+  },
+  {
+   "name": "Skill: History",
+   "category": "skill_trick_or_technique",
+   "section": "5. Training and advancement > Learned skills — current names and native values",
+   "status": "out",
+   "reason": "social, downtime, travel or narrative effect; outside encounter scope"
+  },
+  {
+   "name": "Skill: Insight",
+   "category": "skill_trick_or_technique",
+   "section": "5. Training and advancement > Learned skills — current names and native values",
+   "status": "out",
+   "reason": "social, downtime, travel or narrative effect; outside encounter scope"
+  },
+  {
+   "name": "Skill: Investigation",
+   "category": "skill_trick_or_technique",
+   "section": "5. Training and advancement > Learned skills — current names and native values",
+   "status": "out",
+   "reason": "social, downtime, travel or narrative effect; outside encounter scope"
+  },
+  {
+   "name": "Skill: Perception",
+   "category": "skill_trick_or_technique",
+   "section": "5. Training and advancement > Learned skills — current names and native values",
+   "status": "out",
+   "reason": "utility spell, sense or detection not imported; the card omits untranslated spells"
+  },
+  {
+   "name": "Skill: Persuasion",
+   "category": "skill_trick_or_technique",
+   "section": "5. Training and advancement > Learned skills — current names and native values",
+   "status": "out",
+   "reason": "social, downtime, travel or narrative effect; outside encounter scope"
+  },
+  {
+   "name": "Skill: Sleight of Hand",
+   "category": "skill_trick_or_technique",
+   "section": "5. Training and advancement > Learned skills — current names and native values",
+   "status": "out",
+   "reason": "social, downtime, travel or narrative effect; outside encounter scope"
+  },
+  {
+   "name": "Skill: Stealth",
+   "category": "skill_trick_or_technique",
+   "section": "5. Training and advancement > Learned skills — current names and native values",
+   "status": "out",
+   "reason": "utility spell, sense or detection not imported; the card omits untranslated spells"
+  },
+  {
+   "name": "Skill: Ranged power handling",
+   "category": "skill_trick_or_technique",
+   "section": "5. Training and advancement > Learned skills — current names and native values",
+   "status": "total",
+   "target": "bab"
+  },
+  {
+   "name": "Skill: Disguise",
+   "category": "skill_trick_or_technique",
+   "section": "3. Abilities and equipment",
+   "status": "out",
+   "reason": "social, downtime, travel or narrative effect; outside encounter scope"
+  },
+  {
+   "name": "Planar Combat Adaptation",
+   "category": "other",
+   "section": "[historical] 6. Records > Combat Evolution: Dis Gambit",
+   "status": "out",
+   "reason": "the sheet records no numeric rule to execute"
+  },
+  {
+   "name": "Devil Fighting Techniques / Elimination Efficiency",
+   "category": "other",
+   "section": "[historical] 6. Records > Combat Evolution: Dis Gambit",
+   "status": "out",
+   "reason": "the sheet records no numeric rule to execute"
+  },
+  {
+   "name": "Dream hunting temporary combat bonuses",
+   "category": "other",
+   "section": "[historical] 6. Records > Combat Evolution: Dis Gambit",
+   "status": "out",
+   "reason": "persistent cost or between-encounter state; not encounter state"
+  },
+  {
+   "name": "Stormheart no-fatigue basics",
+   "category": "rune_or_artifact",
+   "section": "[historical] 6. Records > Artifact Integration",
+   "status": "card",
+   "target": "fatigue_attack_ladder"
+  }
+ ],
+ "conflicts": [
+  {
+   "topic": "BAB",
+   "card": "+20",
+   "status": "resolved",
+   "basis": "exceptional mastery ruling; older lines give +15 or +16 (DATED_SHEETS.md)"
+  },
+  {
+   "topic": "Touch and flat-footed AC",
+   "card": "touch 32",
+   "status": "resolved",
+   "basis": "level-20 card over the 10 November preamble"
+  },
+  {
+   "topic": "Ki",
+   "card": "Node-paid, one per turn",
+   "status": "resolved",
+   "basis": "current card; the movement section still says 9 a day"
+  },
+  {
+   "topic": "Stunning Fist",
+   "card": "13 a day, DC 24 (26 on Grasp)",
+   "status": "resolved",
+   "basis": "current card over the historical 11 a day at DC 23"
+  },
+  {
+   "topic": "Talon lightning",
+   "card": "only in storm talons form",
+   "status": "resolved",
+   "basis": "12 November ruling: only while the Stormheart Node is engaged"
+  },
+  {
+   "topic": "Deflect Arrows",
+   "card": "held, one a round",
+   "status": "resolved",
+   "basis": "9 November ruling"
+  },
+  {
+   "topic": "Lightning Grasp grapple",
+   "card": "grapple +28",
+   "status": "open",
+   "basis": "the Grasp line says +23; the card total is +28"
+  },
+  {
+   "topic": "Ranged touch",
+   "card": "Eldritch Blast +22, Lightning Arsenal +28",
+   "status": "open",
+   "basis": "learned skills give +22, the Arsenal line +27 or +28; historical lines +19. The card keeps each ability's own line"
+  },
+  {
+   "topic": "Sovereign's Rend save",
+   "card": "Fortitude DC 22",
+   "status": "open",
+   "basis": "one line says DC 22 Constitution, another Fortitude 22"
+  },
+  {
+   "topic": "Fear immunity",
+   "card": "not modelled",
+   "status": "open",
+   "basis": "historical list is unlimited; the current card limits it to non-divine sources"
+  },
+  {
+   "topic": "Cloak of Wandering Thunder, Wanderer mode",
+   "card": "item record only",
+   "status": "open",
+   "basis": "the Lambda page says Wanderer mode idles the suit; the Throne Slayer ruling says the suit supplies the Wanderer's face"
+  },
+  {
+   "topic": "Aspect of the Pale Name",
+   "card": "not modelled",
+   "status": "open",
+   "basis": "the sheet says its table was not reconciled with the 23 November ruling"
+  }
+ ]
+}
