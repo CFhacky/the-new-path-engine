@@ -38,6 +38,8 @@ The shared source action table also drives standing, picking up a dropped item a
 
 Ability rules can carry a validated provoking-action declaration. Rilvyr’s three drow spell-like transcriptions use it and require scene-level spell-equivalent level and Concentration data. Failed disruption spends the declared pool. A constructed ranged declaration proves the reusable nonmagical path without classifying Arik’s Lightning Arsenal.
 
+Feat exemptions are declarations rather than global inference. Arik’s pure Monk actions name Improved Unarmed Strike; Grasp names Improved Grapple. A passing qualification receipt records the exemption and prevents the opportunity. Removing that receipt from the compiled report restores the source-table trigger. Mixed Kicks and Talons remains outside this proof.
+
 ## Controlled coverage
 
 The [preparation audit](PREPARATION_COVERAGE.md) counts automatic decisions. Separate tests in tests/test_qualification_tactics.py enter explicit action windows. The expanded form matrix checks 38 measured, 38 open and 40 bound profile or guard cases. It rejects a wrong form, activates Dream Knowledge where required, verifies execution and checks resource spending. This proves access under constructed conditions. It does not independently verify every numeric modifier or prove that automatic play will choose the action.

@@ -324,6 +324,8 @@ def prepare(mode, school, source=None, single_check=False, native_patient=False)
         forms=["talons"],
         requires_free=True,
         manual=mode != "control",
+        provokes="grapple foe (grab, grapple, damage, or pin)",
+        opportunity_exemption="Improved Grapple",
     )
     ar["pools"]["rend"] = {"max": 1}
     aa["Rend"] = rule(
@@ -394,6 +396,11 @@ def prepare(mode, school, source=None, single_check=False, native_patient=False)
         aa["Afterimage"] = dict(template="Afterimage", manual=True)
     for form in ("monk", "talons", "storm talons"):
         aa[form + " routine"]["effects"][0]["flurry_slots"] = [0, 1]
+    for suffix in ("routine", "single"):
+        aa["monk " + suffix].update(
+            provokes="attack (unarmed)",
+            opportunity_exemption="Improved Unarmed Strike",
+        )
     for form in ("tempest", "storm"):
         aa[form + " routine"]["effects"][1]["flurry_slots"] = [0, 1]
     aa["Kicks and Talons"]["effects"][1]["flurry_slots"] = [0, 1]

@@ -793,10 +793,17 @@ class Turn(a.Turn):
             return spec.get(self.u[i].get("form"), spec.get("*"))
         return spec
 
-    def provoke_threats(self, mover, origin, provoked, reason):
+    def provoke_threats(self, mover, origin, provoked, reason, conditional=False):
         """Resolve one opportunity per threatening enemy for one provoking action."""
         action = a.skill_check.ACTIONS_TABLE.get(reason)
-        require(action and action["provokes_aoo"] is True, "unverified provoking action")
+        require(
+            action
+            and (
+                action["provokes_aoo"] is True
+                or conditional and action["provokes_aoo"] == "varies"
+            ),
+            "unverified provoking action",
+        )
         damage = []
         for attacker in self.enemies(mover):
             if attacker in provoked or not self.present(attacker):
@@ -855,8 +862,10 @@ class Turn(a.Turn):
     def provoke_movement(self, mover, origin, provoked):
         self.provoke_threats(mover, origin, provoked, "move more than 5 feet")
 
-    def provoke_action(self, actor, reason):
-        damage = self.provoke_threats(actor, self.people[actor]["position"], set(), reason)
+    def provoke_action(self, actor, reason, conditional=False):
+        damage = self.provoke_threats(
+            actor, self.people[actor]["position"], set(), reason, conditional
+        )
         active = self.present(actor) and not self.disabled(actor) and not self.done()
         return active, damage
 
@@ -979,9 +988,26 @@ class Turn(a.Turn):
 
     def before_action(self, i, w, name):
         if i == self.i and w in ("main", "swift", "move"):
-            reason = self.rules[i].get(name, {}).get("provokes")
+            rule = self.rules[i].get(name, {})
+            reason = rule.get("provokes")
+            exemption = rule.get("opportunity_exemption")
+            if reason and exemption:
+                try:
+                    source = self.feat_receipt(i, exemption)
+                except ValueError:
+                    source = None
+                if source:
+                    self.events.append(
+                        dict(
+                            actor=i,
+                            opportunity_exemption=exemption,
+                            action=reason,
+                            source=source,
+                        )
+                    )
+                    reason = None
             if reason:
-                active, damage = self.provoke_action(i, reason)
+                active, damage = self.provoke_action(i, reason, bool(exemption))
                 if not active:
                     self.events.append(dict(cancelled=name, actor=i, reason="opportunity"))
                     return False

@@ -6,6 +6,8 @@ An encounter actor supplies one ordinary melee profile or a form-to-profile map 
 
 Rilvyr’s three drow abilities declare `use spell-like ability`: Drow darkness at equivalent spell level 2, Dancing Lights at level 0 and Faerie Fire at level 1. Their scene binding must supply Concentration +31. Each damaging opportunity requires DC 10 + damage + equivalent spell level. Failure consumes the daily use and cancels the effect; success continues. The action table, spell transcriptions and proposed Concentration value remain separate receipts.
 
+An ability may declare a feat exemption without assuming that the actor owns it. A passing receipt suppresses the trigger and is recorded in the event stream. Arik’s pure Monk attacks use the Improved Unarmed Strike exemption; Grasp uses Improved Grapple against the action table’s conditional grapple entry. Removing the relevant receipt restores the normal trigger. This does not generalize the exemption to mixed or undeclared profiles.
+
 The controlled tests prove the following cases.
 
 - Combat Reflexes produces an eight-attack budget from Dexterity 24.
@@ -26,5 +28,7 @@ The controlled tests prove the following cases.
 - A constructed ranged-attack declaration triggers the same resolver without requiring magical Concentration data.
 - Withdrawal permits up to double movement and protects only the square where movement begins; leaving a later threatened square still provokes.
 - A declared Tumble check uses DC 15 plus 2 per additional enemy, PH p.85, and half-speed full-round movement. Success suppresses movement opportunities; failure does not.
+- Improved Unarmed Strike suppresses the declared trigger on Arik’s pure Monk actions; removing its receipt restores it.
+- Improved Grapple suppresses Grasp’s grapple-start trigger; removing its receipt restores it.
 
-This implementation covers movement out of a threatened square, withdrawal, the basic half-speed Tumble case, standing, recovering a dropped item, sheathing a weapon, explicitly declared ranged attacks and Rilvyr’s three sourced spell-like abilities. It does not infer an activation category for Arik’s Lightning Arsenal or other unclassified powers. Neither selected sheet supplies a verified Tumble total, so character use remains unbound. Tumbling through occupied squares, armor or encumbrance restrictions, ordinary spellcasting, unarmed attacks, grapple, disarm, sunder, other item manipulation, cover, concealment and reach changes remain incomplete. Opportunity profiles are encounter inputs because the current sheets contain several weapon forms. This creates no campaign event or approval.
+This implementation covers movement out of a threatened square, withdrawal, the basic half-speed Tumble case, standing, recovering a dropped item, sheathing a weapon, declared unarmed and grapple-start actions, explicitly declared ranged attacks and Rilvyr’s three sourced spell-like abilities. It does not infer an activation category for Arik’s Lightning Arsenal or other unclassified powers. Neither selected sheet supplies a verified Tumble total, so character use remains unbound. Mixed unarmed/natural routines, tumbling through occupied squares, armor or encumbrance restrictions, ordinary spellcasting, other grapple operations, disarm, sunder, other item manipulation, cover, concealment and reach changes remain incomplete. Opportunity profiles are encounter inputs because the current sheets contain several weapon forms. This creates no campaign event or approval.

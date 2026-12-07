@@ -17,8 +17,8 @@ Notion 2fbe821484b081a79c20db298627cd04 and mastery ruling 42ee821484b081bab0b3d
 | Feat | Current prerequisites | Source SHA prefix | Execution review |
 |---|---|---|---|
 | Quick Draw | pass | a8ae51fba800 | A verified draw can become free. Stowing remains a move action. |
-| Improved Unarmed Strike | pass | f938f8980e14 | Verify opportunity and unarmed status rules. |
-| Improved Grapple | pass | e096f17e44a1 | Included in the supplied contest total. Verify opportunity rules. |
+| Improved Unarmed Strike | pass | f938f8980e14 | Suppresses the sourced opportunity trigger on declared unarmed attacks. |
+| Improved Grapple | pass | e096f17e44a1 | Included in the supplied contest total and suppresses Grasp's grapple-start opportunity. |
 | Power Attack | pass | bb7eb20bc872 | Manual exchange for classified melee profiles. See declaration tests. |
 | Cleave | pass | ea848c8b3ae3 | Roster follow-up tested after a qualifying drop. Special profiles remain limited. |
 | Great Cleave | pass | be1b626373e3 | Repeated follow-ups tested in a controlled four-actor encounter. |
@@ -84,7 +84,7 @@ Notion 2fbe821484b081a79c20db298627cd04 and mastery ruling 42ee821484b081bab0b3d
 | Dream Knowledge | swift | False | calls, souls |  |  | 0 | 209 | 0 |
 | Eldritch Blast | main | True |  |  |  | 0 | 209 | 0 |
 | Good Fortune | save | True | luck |  |  | 0 | 0 | 0 |
-| Grasp | main | True | stun_daily, stun_round | unclassified |  | 0 | 209 | 0 |
+| Grasp | main | True | stun_daily, stun_round | unclassified | grapple foe (grab, grapple, damage, or pin) | 0 | 209 | 0 |
 | Halt | main | True | command |  |  | 0 | 209 | 0 |
 | Improved Evasion | initial | False |  |  |  | 0 | 0 | 0 |
 | Insightful Manipulator | swift | True |  |  |  | 197 | 12 | 0 |
@@ -110,8 +110,8 @@ Notion 2fbe821484b081a79c20db298627cd04 and mastery ruling 42ee821484b081bab0b3d
 | Wholeness | main | False |  |  |  | 29 | 180 | 6 |
 | monk Sovereign | opponent_end | False | sovereign, stun_daily, stun_round | unarmed |  | 7 | 199 | 7 |
 | monk response | hurt | False | return, stun_daily, stun_round | unarmed |  | 6 | 201 | 3 |
-| monk routine | main | False | stun_daily, stun_round | unarmed |  | 0 | 209 | 0 |
-| monk single | main | False | stun_daily, stun_round | unarmed |  | 0 | 209 | 0 |
+| monk routine | main | False | stun_daily, stun_round | unarmed | attack (unarmed) | 0 | 209 | 0 |
+| monk single | main | False | stun_daily, stun_round | unarmed | attack (unarmed) | 0 | 209 | 0 |
 | narrow Sovereign | opponent_end | False | sovereign | one_hand |  | 101 | 105 | 101 |
 | narrow response | hurt | False | return | one_hand |  | 100 | 107 | 50 |
 | narrow routine | main | False |  | one_hand |  | 94 | 115 | 94 |
@@ -165,7 +165,7 @@ Proposed CP total 840. The compiler checks this against the individual entries.
 | Improved Initiative | pass | 514422dd893d | Included in supplied totals. |
 | Dodge | pass | d232cb715bdd | Opening designation and reassignment tested. Separate from native Dodge. |
 | Mobility | pass | 01b3fdea381e | Adds four dodge AC against movement opportunities and suppresses with Dexterity denial. |
-| Improved Unarmed Strike | pass | f938f8980e14 | Verify opportunity and unarmed status rules. |
+| Improved Unarmed Strike | pass | f938f8980e14 | Suppresses the sourced opportunity trigger on declared unarmed attacks. |
 | Blind-Fight | pass | 924525842ee7 | Melee concealment reroll only. Other benefits need review. |
 | Iron Will | pass | 30e5da8f7ac0 | Included in supplied totals. |
 | Combat Expertise | pass | 361c98b1d795 | Manual exchange on explicitly marked attacks. Duration is provisional. |

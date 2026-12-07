@@ -1079,6 +1079,53 @@ class Integration(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "movement exceeds speed"):
             r.step(state, dict(move=[40, 0, 0], tumble=True))
 
+    def test_unarmed_and_grapple_feat_exemptions_are_live(self):
+        reports = pit.prepare("measured", "default")
+        state = r.start(reports, pit.actors(reports, 5), 55, True)
+        state["order"] = [0, 1]
+        state["units"][0]["form"] = "monk"
+        _, log = r.step(state, dict(form="monk", main="monk single", swift="pass"))
+        exempt = next(e for e in log["events"] if "opportunity_exemption" in e)
+        self.assertEqual(exempt["opportunity_exemption"], "Improved Unarmed Strike")
+        self.assertEqual(exempt["action"], "attack (unarmed)")
+        self.assertFalse(any("opportunity_attack" in e for e in log["events"]))
+
+        unqualified = copy.deepcopy(reports)
+        unqualified[0]["feat_checks"] = [
+            row
+            for row in unqualified[0]["feat_checks"]
+            if row["name"] != "Improved Unarmed Strike"
+        ]
+        state = r.start(unqualified, pit.actors(unqualified, 5), 55, True)
+        state["order"] = [0, 1]
+        state["units"][0]["form"] = "monk"
+        _, log = r.step(state, dict(form="monk", main="monk single", swift="pass"))
+        event = next(e for e in log["events"] if "opportunity_attack" in e)
+        self.assertEqual(event["provoked_by_action"], "attack (unarmed)")
+
+        state = r.start(reports, pit.actors(reports, 5), 56, True)
+        state["order"] = [0, 1]
+        state["units"][0]["form"] = "talons"
+        _, log = r.step(state, dict(main="Grasp", swift="pass"))
+        exempt = next(e for e in log["events"] if "opportunity_exemption" in e)
+        self.assertEqual(exempt["opportunity_exemption"], "Improved Grapple")
+        self.assertEqual(
+            exempt["action"], "grapple foe (grab, grapple, damage, or pin)"
+        )
+
+        unqualified = copy.deepcopy(reports)
+        unqualified[0]["feat_checks"] = [
+            row for row in unqualified[0]["feat_checks"] if row["name"] != "Improved Grapple"
+        ]
+        state = r.start(unqualified, pit.actors(unqualified, 5), 56, True)
+        state["order"] = [0, 1]
+        state["units"][0]["form"] = "talons"
+        _, log = r.step(state, dict(main="Grasp", swift="pass"))
+        event = next(e for e in log["events"] if "opportunity_attack" in e)
+        self.assertEqual(
+            event["provoked_by_action"], "grapple foe (grab, grapple, damage, or pin)"
+        )
+
     def test_designation_and_stun_are_distinct_from_native_dodge(self):
         def ac(designated, stunned):
             t = self.turn()
