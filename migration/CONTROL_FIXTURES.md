@@ -21,3 +21,22 @@ Open, recorded on the sheets:
 - The pinned SRD Summon Monster I text carries no creature table. The fixture therefore declares the dire rat but does not apply the celestial or fiendish template.
 - Filth fever's incubation falls outside the encounter.
 - Dismissal, directing the creature and the spell's range limit on placement are not modelled.
+
+## Spell interruption (Retsu round-seven mechanic on independent sheets)
+
+The Retsu rehearsal's round-seven exchange is a readied attack against a casting, followed by a Concentration check. It now runs on the evoker and the hobgoblin with ordinary roster abilities, without scenario bundles. `Interruption` in [the control tests](../tests/test_control_fixtures.py) checks each case below over forty seeds, and each test reaches all of its outcomes.
+
+- **Casting in a threatened square.** The hobgoblin makes its attack of opportunity with its longsword. A hit calls for Concentration against DC 10 + damage + spell level.
+  - On a failure the spell and its slot are lost, and no missile fires.
+  - On a success, or with no damage, both missiles fire and the slot is spent.
+  - A hybrid critical that incapacitates the caster stops the casting before it begins, and the slot is kept.
+- **Flat-footed or no declared profile.** If the threatening creature is declared flat-footed, or declares no opportunity profile, the casting is not provoked.
+- **Readied attack.** The hobgoblin readies its longsword against Magic Missile within 5 ft. The evoker takes a five-foot step and casts. The interrupt fires before the spell, the held action is spent, and a hit calls for the same Concentration check.
+
+New actor option `opportunity: "auto"`. A creature with exactly one ordinary melee profile, and no forms, makes its attacks of opportunity with that profile. Anything else must still name its profile, and `auto` is rejected. The option is explicit rather than a default because existing spell fixtures cast while adjacent and never declared an opportunity profile.
+
+The [combat log sample](combat_log/interrupt-7.md) shows the readied interrupt, the failed check (11 against DC 18) and a rejected over-long move on seed 7.
+
+Found through the log, still open:
+- Being flat-footed before a creature's first turn is a scenario declaration (`flat_footed`), not automatic.
+- The control sheets declare a Parry (`defense`) but no `dodge`. The resolver defaults a missing Dodge to 0, so a control creature cannot dodge a ray. The hybrid Dodge for converted 3.5 creatures needs a conversion rule; it is recorded in the [ruling register](GM_RULINGS_REQUIRED.md) rather than invented.

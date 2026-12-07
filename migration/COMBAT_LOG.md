@@ -27,6 +27,10 @@ python scripts/combat_log.py verify migration/combat_log/pit-5001.trace.json
 
 The command rebuilds the opening state from the recorded setup, checks its digest, replays all 128 records against the 74 retained dice, and prints `{"diverged": false, "events": 128, "cursor": 74}`. To regenerate both files, run `python scripts/combat_log.py sample`.
 
+[`combat_log/interrupt-7.md`](combat_log/interrupt-7.md) is a second sample, built from the independent control sheets. The hobgoblin readies its longsword against Magic Missile. The evoker's first declaration, a 60 ft move, is rejected. The evoker then takes a five-foot step and casts, the readied attack hits for 7, and the evoker's Concentration of 11 against DC 18 loses the spell. Verify with `python scripts/combat_log.py verify migration/combat_log/interrupt-7.trace.json`.
+
+Two findings came from reading the logs. Both are recorded in [CONTROL_FIXTURES.md](CONTROL_FIXTURES.md#spell-interruption-retsu-round-seven-mechanic-on-independent-sheets): the control sheets have no Dodge against rays, and flat-footedness is a declaration.
+
 Tests ([`tests/test_combat_log.py`](../tests/test_combat_log.py)) check the following:
 
 - The sample's contents and the rejection accounting.

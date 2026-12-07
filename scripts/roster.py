@@ -81,6 +81,16 @@ def sheet_tumble(card):
     return total
 
 
+def ordinary_melee(rule):
+    return (
+        rule["time"] == "main"
+        and not rule.get("cost")
+        and len(rule["effects"]) == 1
+        and rule["effects"][0].get("op") == "profile"
+        and not rule["effects"][0].get("ranged")
+    )
+
+
 def start(reports, actors, seed=0, scoped=False, zones=None):
     zones = deepcopy(zones or [])
     terrain.validate(zones)
@@ -135,6 +145,16 @@ def start(reports, actors, seed=0, scoped=False, zones=None):
                 isinstance(values, list) and all(v in allowed for v in values), "invalid " + field
             )
         opportunity = x.get("opportunity")
+        if opportunity == "auto":
+            # Ordinary 3.5 threat: a creature with exactly one ordinary melee
+            # profile makes its attacks of opportunity with it. Several
+            # profiles or forms need an explicit declaration.
+            melee = [k for k, v in reports[i]["rules"].items() if ordinary_melee(v)]
+            require(
+                len(melee) == 1 and not reports[i]["card"].get("forms"),
+                "automatic opportunity needs exactly one ordinary melee profile",
+            )
+            opportunity = x["opportunity"] = melee[0]
         if opportunity is not None:
             opportunity_names = (
                 list(opportunity.values())
@@ -156,13 +176,8 @@ def start(reports, actors, seed=0, scoped=False, zones=None):
                     "invalid opportunity form",
                 )
             for name in opportunity_names:
-                rule = reports[i]["rules"][name]
                 require(
-                    rule["time"] == "main"
-                    and not rule.get("cost")
-                    and len(rule["effects"]) == 1
-                    and rule["effects"][0].get("op") == "profile"
-                    and not rule["effects"][0].get("ranged"),
+                    ordinary_melee(reports[i]["rules"][name]),
                     "opportunity requires one ordinary melee profile",
                 )
         require(

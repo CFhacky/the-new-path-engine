@@ -152,14 +152,27 @@ class Replay(unittest.TestCase):
         self.assertTrue(result["diverged"])
         self.assertEqual(result["cursor"], 0)
 
-    def test_committed_sample_replays_and_renders(self):
-        trace = json.loads((SAMPLE / "pit-5001.trace.json").read_text(encoding="utf8"))
-        self.assertFalse(cl.replay(trace, cl.pit_state(trace["setup"]))["diverged"])
-        command = "python scripts/combat_log.py verify migration/combat_log/pit-5001.trace.json"
-        self.assertEqual(
-            (SAMPLE / "pit-5001.md").read_text(encoding="utf8"),
-            cl.markdown(trace, "Arik and Rilvyr, measured pit, seed 5001", command),
-        )
+    def test_committed_samples_replay_and_render(self):
+        for stem, (title, _) in cl.SAMPLES.items():
+            with self.subTest(stem):
+                trace = json.loads((SAMPLE / f"{stem}.trace.json").read_text(encoding="utf8"))
+                build = cl.BUILDERS[trace["setup"]["fixture"]]
+                self.assertFalse(cl.replay(trace, build(trace["setup"]))["diverged"])
+                command = f"python scripts/combat_log.py verify migration/combat_log/{stem}.trace.json"
+                self.assertEqual(
+                    (SAMPLE / f"{stem}.md").read_text(encoding="utf8"),
+                    cl.markdown(trace, title, command),
+                )
+
+    def test_interrupt_sample_loses_the_spell_to_the_readied_attack(self):
+        trace = json.loads((SAMPLE / "interrupt-7.trace.json").read_text(encoding="utf8"))
+        found = events(trace)
+        self.assertEqual(next(e for e in found if "ready" in e)["ready"]["when"], "Magic Missile")
+        check = next(e for e in found if "concentration" in e)
+        self.assertLess(check["concentration"], check["dc"])
+        self.assertIn(dict(actor=0, cancelled="Magic Missile", reason="concentration"), found)
+        rejected = [a for a in trace["attempts"] if a["kind"] == "rejected"]
+        self.assertEqual([a["reason"] for a in rejected], ["movement exceeds speed"])
 
 
 @unittest.skipUnless(
