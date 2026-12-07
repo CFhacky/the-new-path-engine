@@ -6,9 +6,10 @@ from pathlib import Path
 from time import perf_counter
 
 if __package__:
-    from . import characters, sheets
+    from . import characters, conversion, sheets
 else:
     import characters
+    import conversion
     import sheets
 
 
@@ -59,6 +60,10 @@ def prepare(manifest, folder):
         )
         outputs[target] = json.dumps(reports, indent=2, ensure_ascii=False) + "\n"
         outputs[target.with_suffix(".md")] = characters.render(reports)
+        converted = conversion.report(reports)
+        outputs[target.with_suffix(".conversion.json")] = (
+            json.dumps(converted, indent=2, ensure_ascii=False) + "\n"
+        )
         records.append(
             dict(
                 id=key,
@@ -66,6 +71,8 @@ def prepare(manifest, folder):
                 coverage=reports["coverage"],
                 excluded=reports["card"].get("omitted", []),
                 errors=reports["errors"],
+                unsupported=[f["field"] for f in converted["unsupported"]],
+                unresolved=len(converted["unresolved"]),
                 **({"codex_bindings": reports["codex_bindings"]} if bind_codex else {}),
             )
         )
