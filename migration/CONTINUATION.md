@@ -2,6 +2,10 @@
 
 Follow [phase status](STATUS.md) and [original acceptance criteria](ROADMAP.md) first. Earlier next-step notes below are historical. Update phase status on every pass.
 
+## Quicksilver equipment recovery
+
+Quicksilver Motion can spend its extra move on pickup. This preserves the ordinary opportunity before equipment changes and leaves the full attack available. Next expose the legal Iron Heart Surge purge group choice and recheck the actual effect boundary.
+
 ## Existing weapon counter and stance
 
 Wall of Blades now respects tracked weapon availability and Dexterity denial. Pearl of Black Doubt recognizes melee reach and keeps its distinct dodge modifier. The measured 250-bout audit remains 164 scoped Arik outcomes and 86 pending lethal resolutions. Next audit the original Codex timing and effect limits of the remaining metadata-backed maneuvers, especially Iron Heart Surge and Quicksilver Motion.

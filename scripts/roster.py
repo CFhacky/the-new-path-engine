@@ -719,7 +719,12 @@ class Turn(a.Turn):
                 travel.get("fly", x.get("fly", 0)),
             )
         stride = plan.get("stride")
+        stride_used_for_route = False
         if stride:
+            require(
+                set(plan).intersection({"path", "move", "retrieve"}),
+                "extra move requires movement or retrieval",
+            )
             require(
                 stride in self.rules[i]
                 and self.rules[i][stride].get("stride")
@@ -835,6 +840,7 @@ class Turn(a.Turn):
                     if not self.before_action(i, "move", "@move"):
                         return True
             require(budget <= limit + 1e-10, "movement exceeds speed")
+            stride_used_for_route = bool(stride and distance > 5)
             spent = bool(distance and (withdraw or tumble)) or (
                 distance > 5 and (not stride or budget > 1 + 1e-10)
             )
@@ -876,12 +882,15 @@ class Turn(a.Turn):
             if "disarmed" in self.u[i]["statuses"]:
                 self.u[i]["statuses"].remove("disarmed")
             self.change(i, name, "retrieved")
-            self.moved = True
-            spent = not x.get("standard")
-            require(
-                plan.get("main", "pass") in ("pass", "auto", *x.get("standard", [])),
-                "retrieval spends move",
-            )
+            if stride and not stride_used_for_route:
+                self.events.append(dict(actor=i, extra_move="retrieve", source=stride))
+            else:
+                self.moved = True
+                spent = not x.get("standard")
+                require(
+                    plan.get("main", "pass") in ("pass", "auto", *x.get("standard", [])),
+                    "retrieval spends move",
+                )
         if plan.get("exit"):
             require(
                 not set(plan).intersection({"target", "form", "swift", "main"}),
