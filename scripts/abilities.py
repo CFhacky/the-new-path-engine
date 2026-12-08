@@ -3420,13 +3420,15 @@ class Turn:
         self.sync_scores(j)
         self.events.append(dict(actor=j, entangle_ended=r["group"]))
 
-    def entangle_tick(self, i):
+    def entangle_tick(self, i, absent=False):
         """Start of i's turn, before its persistent areas act: each
         entanglement i laid counts down, or ends with the area that laid it,
         and each grapple by an effect makes its grapple check, applying its
         pulse when the check succeeds (SRD Black Tentacles, "each round on
         your turn"; PRC8 nw_s0_evardsc.nss:56-72). Creatures in index
-        order; nothing acts once the fight is over."""
+        order; nothing acts once the fight is over. On an ``absent`` turn
+        (the source is down or gone) the durations still run out on its
+        count, but no grapple check is made."""
         for j, u in enumerate(self.u):
             r = u.get("entangled")
             if not r or r["source"] != i or self.done() or not self.present(j):
@@ -3441,7 +3443,7 @@ class Turn:
             if ended:
                 self.end_entangle(j)
                 continue
-            if "pulse" in r:
+            if "pulse" in r and not absent:
                 with self.paired(i, j):
                     x = f.roll_d20() + r["grapple"]
                     y = f.roll_d20() + self.grapple_defense(j)
@@ -4264,6 +4266,7 @@ class Turn:
                     for k, n in zip(owned, upkeep["pools"]):
                         unit_state["left"][k] = n
             if not self.present(i):
+                self.entangle_tick(i, absent=True)
                 self.s["index"] += 1
                 return dict(actor=i, absent=True, dice=self.dice, events=self.events)
             dream = u.get("dream", {})

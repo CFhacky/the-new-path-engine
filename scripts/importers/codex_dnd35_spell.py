@@ -236,6 +236,18 @@ def find(name, book=None, family=None):
     raise KeyError(f"no Codex 3.5 spell {name}" + (f" in {book}" if book else ""))
 
 
+def lasting(e):
+    """An effect's duration in rounds: its ``turns``; an entanglement's
+    ``rounds``; a persistent area's ``rounds``, or longer when an effect it
+    lays outlasts it (Shadow Binding: a one-round burst whose entanglement
+    lasts 1 round/level)."""
+    if e["op"] == "area":
+        return max([e.get("rounds", 0)] + [lasting(x) for x in e["effects"]])
+    if e["op"] == "entangle":
+        return e.get("rounds", 0)
+    return e.get("turns", 0)
+
+
 def compile_entry(name, level, *, spell_level, concentration, cost, attack=None, dc=None,
                   energy=None, book=None, family=None):
     """Compile one translated row at a caster level. Returns (rule, receipt)."""
@@ -274,7 +286,7 @@ def compile_entry(name, level, *, spell_level, concentration, cost, attack=None,
         rule["provokes"] = "cast a spell (1 action casting time)"
     validate_rule(rule, cost)
     family_, book_, name_ = k.split("|", 2)
-    rounds = max([e.get("rounds" if e["op"] == "area" else "turns", 0) for e in rule["effects"]] + [0])
+    rounds = max([lasting(e) for e in rule["effects"]] + [0])
     receipt = dict(
         name=name_,
         book=book_,

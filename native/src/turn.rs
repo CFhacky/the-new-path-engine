@@ -1355,6 +1355,9 @@ pub fn run(state: Value, sheets: Rc<Value>, plan: Map<String, Value>, capture: b
             if !t.entangled_first.is_empty() {
                 reply.insert("entangled_first".into(), json!(std::mem::take(&mut t.entangled_first)));
             }
+            if !t.entangled_last.is_empty() {
+                reply.insert("entangled_last".into(), json!(std::mem::take(&mut t.entangled_last)));
+            }
             Value::Object(reply)
         }
         Err(Stop::Rejected(why)) => {
@@ -1426,6 +1429,11 @@ struct Turn {
     /// Units entangled this turn before they had dreams: roster inserts the
     /// record before bind's keys there (the reply's "entangled_first").
     entangled_first: Vec<usize>,
+    /// Units whose entanglement ended this turn: roster pops the record.
+    entangle_removed: Vec<usize>,
+    /// Units entangled again after such an end: roster's record then follows
+    /// every key the unit held (the reply's "entangled_last").
+    entangled_last: Vec<usize>,
     /// Record checkpoints (event_trace capture); off when nobody reads them.
     capture: bool,
     depth: u32,
@@ -2157,6 +2165,8 @@ impl Turn {
             checkpoints: Vec::new(),
             started: None,
             entangled_first: Vec::new(),
+            entangle_removed: Vec::new(),
+            entangled_last: Vec::new(),
             capture: true,
             depth: 0,
             swift: false,
@@ -4088,6 +4098,8 @@ impl Turn {
             }
         }
         if !self.present(i) {
+            // abilities.Turn.entangle_tick: the absent source's durations still run.
+            self.entangle_tick(i, true)?;
             let index = self.s["index"].as_u64().unwrap_or(0);
             self.s["index"] = json!(index + 1);
             return self.close_turn(i, json!({"actor": i, "absent": true}), false);
@@ -4229,7 +4241,7 @@ impl Turn {
         }
         // abilities.Turn.entangle_tick: the entanglements this actor laid,
         // before its persistent areas act.
-        self.entangle_tick(i)?;
+        self.entangle_tick(i, false)?;
         // roster.Turn.start_effects: each sustained spell resumes on its
         // target; one out of range or sight still spends its round. The
         // survivors are queued again one by one, after anything cast meanwhile.
@@ -7500,6 +7512,9 @@ impl Turn {
         if self.s["units"][j].get("dreams").is_none() && !self.entangled_first.contains(&j) {
             self.entangled_first.push(j);
         }
+        if self.entangle_removed.contains(&j) && !self.entangled_last.contains(&j) {
+            self.entangled_last.push(j);
+        }
         self.s["units"][j]["entangled"] = Value::Object(record);
         self.event(json!({"actor": i, "target": j, "effect": "entangle", "group": group, "anchored": anchored, "rounds": left}));
         if !grapple {
@@ -7578,6 +7593,9 @@ impl Turn {
     /// abilities.Turn.end_entangle: the record and its modifiers go.
     fn end_entangle(&mut self, j: usize) -> R<()> {
         let r = self.s["units"][j].as_object_mut().and_then(|u| u.remove("entangled")).unwrap_or(Value::Null);
+        if !self.entangle_removed.contains(&j) {
+            self.entangle_removed.push(j);
+        }
         let group = r["group"].clone();
         let mods = self.s["units"][j]["mods"].as_array().cloned().unwrap_or_default();
         self.s["units"][j]["mods"] = Value::Array(mods.into_iter().filter(|m| m["group"] != group).collect());
@@ -7590,7 +7608,8 @@ impl Turn {
     /// entanglement it laid counts down, or ends with its area, and each
     /// grapple by an effect makes its grapple check, applying its pulse on a
     /// success; creatures in index order.
-    fn entangle_tick(&mut self, i: usize) -> R<()> {
+    /// On an absent turn the durations run out but no grapple check is made.
+    fn entangle_tick(&mut self, i: usize, absent: bool) -> R<()> {
         for j in 0..self.n {
             let Some(r) = self.s["units"][j].get("entangled").cloned() else {
                 continue;
@@ -7618,7 +7637,7 @@ impl Turn {
                 self.end_entangle(j)?;
                 continue;
             }
-            if let Some(pulse) = r.get("pulse") {
+            if let Some(pulse) = r.get("pulse").filter(|_| !absent) {
                 let Some(g) = r["grapple"].as_i64() else {
                     return unsupported("entanglement record");
                 };

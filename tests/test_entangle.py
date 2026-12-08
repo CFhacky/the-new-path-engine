@@ -44,13 +44,17 @@ WEB = dict(op="entangle", target="other", save="ref", dc=14, anchored=True,
 ESCAPE = dict(time="main", held=True, cost={}, effects=[dict(op="release")])
 
 
-def scene(seed, rule, hobs=([5, 0, 0], [15, 0, 0]), escape=True):
+def scene(seed, rule, hobs=([5, 0, 0], [15, 0, 0]), escape=True, ally=False):
     """The evoker against hobgoblins, with ``rule`` as its "Snare" ability;
-    each hobgoblin has Strength 13, Dexterity 11 and a release rule."""
+    each hobgoblin has Strength 13, Dexterity 11 and a release rule. With
+    ``ally`` a second evoker stands with the first, acting after it."""
     sheets = [characters.compile_files([CONTROLS / "evoker.json"])]
     sheets[0]["rules"]["Snare"] = dict(time="main", manual=True, cost={}, effects=[rule])
     sheets[0]["card"]["policy"].append("Snare")
     people = [dict(id="Evoker", team="a", position=[0, 0, 0], speed=30)]
+    if ally:
+        sheets.append(characters.compile_files([CONTROLS / "evoker.json"]))
+        people.append(dict(id="Ally", team="a", position=[0, 10, 0], speed=30))
     for n, at in enumerate(hobs):
         sheet = characters.compile_files([CONTROLS / "hobgoblin-warrior.json"])
         sheet["card"]["attributes"] = dict(str=13, dex=11, con=12, int=10, wis=9, cha=8)
@@ -189,6 +193,44 @@ class Entangle(unittest.TestCase):
                             self.assertLessEqual(log["round"], 3)
                     ended += sum("entangle_ended" in e for e in log["events"] if log["actor"] == 0)
         self.assertGreater(ended, 0)
+
+    def test_area_reentangles_after_a_short_record(self):
+        """A one-round record laid by a longer area ends at the evoker's turn
+        start and the area's pulse lays it again in the same turn: the
+        reference pops the record and adds it back after the unit's dreams,
+        and the kernel's "entangled_last" tells the bridge so."""
+        plans = [{"main": "Snare"}, {}, {}] + [{"main": "pass"}, {}, {}] * 4
+        again = 0
+        for seed in SEEDS:
+            with self.subTest(seed=seed):
+                logs = self.parity(scene(seed, area(rounds=6, effects=(
+                    dict(PLANTS, rounds=1, dc=30),))), plans)
+                for _, log in logs:
+                    kinds = [("ended" if "entangle_ended" in e else "laid")
+                             for e in log["events"]
+                             if "entangle_ended" in e or e.get("effect") == "entangle"]
+                    again += log["actor"] == 0 and "ended" in kinds and "laid" in kinds
+        self.assertGreater(again, 0)
+
+    def test_absent_source_still_runs_out(self):
+        """A source that is down no longer acts, but its entanglement still
+        counts down on its absent turns and ends; its grapple checks stop."""
+        for rule in (dict(BIND, dc=40, rounds=2), dict(GRASP, rounds=2)):
+            ended = 0
+            for seed in SEEDS:
+                with self.subTest(rule=rule["group"], seed=seed):
+                    state = scene(seed, rule, hobs=([5, 0, 0],), ally=True)
+                    sim, _ = r.step(state, {"main": "Snare"})
+                    if "entangled" not in sim["units"][2]:
+                        continue
+                    sim["units"][0]["native"]["hp"] = -30
+                    logs = self.parity(sim, [{"main": "pass"}, {}] + [{}, {"main": "pass"}, {}] * 2)
+                    for _, log in logs:
+                        self.assertFalse(log["actor"] == 0 and any(
+                            e.get("contest") == "entangle" for e in log["events"]))
+                        ended += any("entangle_ended" in e for e in log["events"])
+                    self.assertNotIn("entangled", logs[-1][0]["units"][2])
+            self.assertGreater(ended, 0)
 
     def test_partial_save(self):
         """Web-like: a failed Reflex save anchors, a successful one leaves the
