@@ -414,10 +414,13 @@ fn valid_senses(senses: &Value) -> bool {
                 return spec.keys().all(|k| matches!(k.as_str(), "range" | "source" | "hearing"));
             }
             // str(spec.get("source", "")).strip(): only a missing or blank
-            // string source is empty.
+            // string source is empty. Python's strip() also removes
+            // U+001C..U+001F, which Rust's trim() keeps.
             let sourced = match spec.get("source") {
                 None => false,
-                Some(Value::String(x)) => !x.trim().is_empty(),
+                Some(Value::String(x)) => {
+                    !x.trim_matches(|c: char| c.is_whitespace() || ('\u{1c}'..='\u{1f}').contains(&c)).is_empty()
+                }
                 Some(_) => true,
             };
             sourced

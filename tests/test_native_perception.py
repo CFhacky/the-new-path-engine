@@ -17,7 +17,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / "scripts"), str(ROOT / "tests")]
-import combat_log as cl, kernel_bridge as bridge, roster as r  # noqa: E402
+import combat_log as cl, kernel_bridge as bridge, roster as r, sensing  # noqa: E402
 from test_native_combat import NATIVE, kernel  # noqa: E402
 from test_native_turn import dumps, opening, refusal  # noqa: E402
 
@@ -217,6 +217,25 @@ class KernelPerception(unittest.TestCase):
                         self.assertRaises(bridge.Unsupported) as caught:
                     cl.attempt(copy.deepcopy(s), {}, 0, bridge.turn)
                 self.assertIn(why, str(caught.exception))
+
+    def test_python_strip_set_blanks_a_source(self):
+        """str.strip() removes U+001C..U+001F, which Rust's trim() keeps: a
+        source of only those is unsourced on both sides."""
+        state = opening(0)
+        for ch in "\x1c\x1d\x1e\x1f":
+            sense = {"echo": {"range": 30, "source": ch + " " + ch, "determines": "presence"}}
+            a = copy.deepcopy(state)
+            a["actors"][0]["senses"] = sense
+            c = copy.deepcopy(state)
+            c["sheets"][0]["card"]["senses"] = sense
+            for s, why in ((a, "actor record"), (c, "card senses")):
+                with self.subTest(ch=hex(ord(ch)), why=why):
+                    with self.assertRaisesRegex(ValueError, "unsourced sense echo"):
+                        sensing.validate_senses(copy.deepcopy(sense))
+                    with bridge.native(self.exe, "replay"), \
+                            self.assertRaises(bridge.Unsupported) as caught:
+                        cl.attempt(copy.deepcopy(s), {}, 0, bridge.turn)
+                    self.assertIn(why, str(caught.exception))
 
 
 if __name__ == "__main__":
