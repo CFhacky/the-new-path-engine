@@ -38,6 +38,7 @@ import characters  # noqa: E402
 import combat_log  # noqa: E402
 import conversion  # noqa: E402
 import d35e_import  # noqa: E402
+from importers import codex_dnd35_subsystems  # noqa: E402
 from importers import codex_gurps3e  # noqa: E402
 from importers import codex_other_editions  # noqa: E402
 import kernel_bridge  # noqa: E402
@@ -149,6 +150,13 @@ def sheet(name, pit_cards):
     found = d35e_lookup(name)
     if found:
         report, actor, notes = d35e_sheet(*found)
+        D35E_NOTES[report["card"]["name"]] = notes
+        return report, actor
+    # Any converted Codex 3.5 power, maneuver, mystery, utterance, soulmeld or
+    # vestige fights as codex-<name> on the hobgoblin warrior control.
+    found = codex_dnd35_subsystems.fight_sheet(name)
+    if found:
+        report, actor, notes = found
         D35E_NOTES[report["card"]["name"]] = notes
         return report, actor
     found = codex_gurps3e.fight_sheet(name)
@@ -298,6 +306,8 @@ def main(argv=None):
         print("Fighters: " + ", ".join(names()))
         d35e = sorted(d35e_names())
         print(f"\nD35E creatures ({len(d35e)}): " + ", ".join(d35e))
+        codex = sorted(codex_dnd35_subsystems.fighter_index())
+        print(f"\nCodex 3.5 subsystems ({len(codex)}): " + ", ".join(codex))
         g3 = sorted(codex_gurps3e.creature_names())
         print(f"\nGURPS 3e creatures ({len(g3)}): " + ", ".join(g3))
         codex5e = sorted(codex_other_editions.fighter_names())
