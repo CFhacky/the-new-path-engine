@@ -131,6 +131,10 @@ After #143, `--count 100 --repeats 3`: measured pit 0.391× (**fail**), control-
 
 ### Open before promotion
 
-- Both speed gates pass on the measurements above: the measured pit on the kernel turn at 1.391× and the control-trace replays at 1.022×. The replay margin is small next to the run-to-run spread.
+- The measured pit gate passes: 1.391× on the kernel turn above, and 1.269× in a separate 20-seed run.
+- The control-trace replay gate fails narrowly. A single reading moved between about 0.86× and 1.30×, so `release_check.py` now times the replays in at least 15 interleaved rounds: Python and then the kernel, back to back, with garbage collection paused inside each timed run. The Python side runs outside the kernel context, because inside it `roster.step` sends its scheduler transitions to the kernel too. The gate uses the median of the per-round ratios, and `spread` reports the lowest and highest round.
+  - Four runs on Windows (7 December 2026, after #149) gave medians of 0.977×, 0.975×, 0.994× and 0.965×. Single rounds ranged from 0.863× to 1.131×.
+  - Over the same runs, the old single-ratio method read between 0.913× and 0.995×.
+  - So the earlier 1.022× reading was within the noise, and the replays run about 2–3% slower on the kernel turn than in Python.
 - Linux and Windows both run the check in CI. No other platform is listed as supported.
 - Rollback and zero differences pass on these workloads only.

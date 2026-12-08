@@ -154,30 +154,58 @@ def python_heap(count):
     return dict(workload=f"measured pit, {count} fights", current=current, peak=peak)
 
 
+# Replay rounds: each round times Python then the kernel back to back, so a
+# slow moment on the machine lands on both sides of one ratio.
+MIN_REPLAY_ROUNDS = 15
+
+
 def trace_performance(exe, repeats):
+    """Committed control traces replayed with ``roster.step`` and the kernel turn.
+
+    Python and the kernel are timed in interleaved rounds, with garbage
+    collection paused inside each timed run. The ratio
+    is the median of the per-round ratios; ``spread`` gives the lowest and
+    highest round.
+    """
+    import gc
+
     traces = {stem: json.loads((ROOT / "migration" / "combat_log" / f"{stem}.trace.json")
                                .read_text(encoding="utf8")) for stem in CONTROL_TRACES}
     initials = {stem: cl.BUILDERS[t["setup"]["fixture"]](t["setup"]) for stem, t in traces.items()}
-    out = {}
-    for side in ("python", "native"):
-        step = bridge.turn if side == "native" else cl.r.step
-        context = bridge.native(exe, "replay") if side == "native" else nullcontext()
-        times, divergent = [], {}
-        with context:
-            for _ in range(repeats):
-                start = time.perf_counter()
-                for stem, t in traces.items():
-                    check = cl.replay(t, deepcopy(initials[stem]), step)
-                    if check["diverged"]:
-                        divergent[stem] = check
-                times.append(time.perf_counter() - start)
+    divergent = {"python": {}, "native": {}}
+
+    def timed(side, step):
+        openings = {stem: deepcopy(initials[stem]) for stem in traces}
+        gc.collect()
+        gc.disable()
+        try:
+            start = time.perf_counter()
+            for stem, t in traces.items():
+                check = cl.replay(t, openings[stem], step)
+                if check["diverged"]:
+                    divergent[side][stem] = check
+            return time.perf_counter() - start
+        finally:
+            gc.enable()
+
+    # The Python side runs outside the kernel context: inside it, roster.step
+    # would send its scheduler transitions to the kernel too. Each native
+    # round opens its own kernel process before its timer starts.
+    times = {"python": [], "native": []}
+    memory = None
+    timed("python", cl.r.step)  # warm imports and caches
+    for _ in range(max(repeats, MIN_REPLAY_ROUNDS)):
+        times["python"].append(timed("python", cl.r.step))
+        with bridge.native(exe, "replay"):
+            times["native"].append(timed("native", bridge.turn))
             memory = kernel_memory()
-        out[side] = dict(traces_per_second=round(len(traces) / statistics.median(times), 2),
-                         divergent=sorted(divergent))
-        if side == "native":
-            out[side]["kernel_memory"] = memory
-    out["ratio_native_to_python"] = round(out["native"]["traces_per_second"]
-                                          / out["python"]["traces_per_second"], 3)
+    ratios = sorted(p / n for p, n in zip(times["python"], times["native"]))
+    out = {side: dict(traces_per_second=round(len(traces) / statistics.median(t), 2),
+                      divergent=sorted(divergent[side])) for side, t in times.items()}
+    out["native"]["kernel_memory"] = memory
+    out["rounds"] = len(ratios)
+    out["ratio_native_to_python"] = round(statistics.median(ratios), 3)
+    out["spread"] = [round(ratios[0], 3), round(ratios[-1], 3)]
     return out
 
 
