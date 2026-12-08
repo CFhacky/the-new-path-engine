@@ -66,12 +66,12 @@ descriptions or OCR text with no usable mechanics.
 <!-- generated: python scripts/importers/codex_dnd35_spell.py --markdown -->
 | Family | Rows | Converted | Gap |
 |---|---:|---:|---:|
-| spell | 1808 | 76 | 1732 |
-| epic_spell | 66 | 0 | 66 |
+| spell | 1772 | 74 | 1698 |
+| epic_spell | 64 | 0 | 64 |
 
 | Effect kind | Effects |
 |---|---:|
-| buff | 90 |
+| buff | 85 |
 | energy single | 7 |
 | energy burst | 6 |
 | energy cone | 5 |
@@ -81,30 +81,29 @@ descriptions or OCR text with no usable mechanics.
 
 | Gap | Rows |
 |---|---:|
-| no combat effect: utility | 185 |
+| no combat effect: utility | 183 |
 | casting time longer than a round | 154 |
-| no combat effect: divination | 93 |
+| no combat effect: divination | 88 |
 | needs primitive: summoned creature card | 72 |
 | source: casting time missing | 69 |
-| no combat effect: skill or ability check modifier | 63 |
+| no combat effect: skill or ability check modifier | 59 |
 | needs primitive: compulsion | 53 |
-| needs primitive: damage form outside the energy vocabulary | 47 |
 | needs primitive: wall (persistent area of effect) | 47 |
 | needs primitive: persistent area of effect | 46 |
-| needs primitive: epic spell effect | 41 |
+| needs primitive: damage form outside the energy vocabulary | 46 |
+| needs primitive: epic spell effect | 39 |
 | needs primitive: ability damage | 36 |
 | needs primitive: dispel magic | 35 |
-| needs primitive: ability score modifier | 34 |
-| needs primitive: polymorph | 32 |
-| needs primitive: spell resistance grant | 32 |
+| needs primitive: spell resistance grant | 31 |
 | needs primitive: teleport | 30 |
+| needs primitive: polymorph | 29 |
 | needs primitive: blinded condition | 29 |
 | needs primitive: death effect | 29 |
-| needs primitive: creature-type restriction | 26 |
+| needs primitive: ability score modifier | 25 |
+| needs primitive: creature-type restriction | 24 |
 | needs primitive: damage reduction | 22 |
-| needs primitive: illusion | 21 |
 | epic seed spell: needs primitive: epic spell development | 20 |
 | needs primitive: fear conditions | 20 |
 | needs primitive: damage on later rounds | 20 |
-
+| needs primitive: illusion | 19 |
 <!-- end generated -->

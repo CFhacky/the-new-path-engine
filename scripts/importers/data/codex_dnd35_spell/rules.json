@@ -154,11 +154,6 @@
   "spell_level": 10,
   "gap": "source: OCR text unreadable (epic seed)"
  },
- "epic_spell|Epic Level Handbook|Greater Ruin": {
-  "sha256": "c922630387e25a08e553d09d0a2a7d1b3921792dc8fdfe36a2da6f1e52821e2a",
-  "spell_level": 10,
-  "gap": "needs primitive: epic spell effect"
- },
  "epic_spell|Epic Level Handbook|Greater Spell Resistance": {
   "sha256": "cde8a3914638377f35079ed02b8bbbe8d333735a06e22dba1cd70fabce200eab",
   "spell_level": 10,
@@ -248,11 +243,6 @@
   "sha256": "e4ccc3328e03793a5dd4d5918c1de6da20bda6b4d802a38d68823afb83fddb62",
   "spell_level": 10,
   "gap": "epic seed spell: needs primitive: epic spell development"
- },
- "epic_spell|Epic Level Handbook|Ruin": {
-  "sha256": "59ffec780ab5bb5b779de452860b774836fbda1b9938b38d428c22e043138b0e",
-  "spell_level": 10,
-  "gap": "needs primitive: epic spell effect"
  },
  "epic_spell|Epic Level Handbook|Safe Time": {
   "sha256": "69a6d4dc92d0613b47fb24480dd377d10c32132e4adbe88fda283e66ef71db04",
@@ -433,11 +423,6 @@
   "sha256": "9e7a8e10a6b2a66de7a8cc917eec7e2b977aeeb9671438cc8f80e359a789735a",
   "spell_level": 3,
   "gap": "casting time longer than a round"
- },
- "spell|Complete Champion|Healing Circle": {
-  "sha256": "d3f5aa6dd5bea6af698c44ca9b4fbf8552111949a1a2545b20617ee560e83201",
-  "spell_level": 5,
-  "gap": "needs primitive: healing an ally at range"
  },
  "spell|Complete Champion|Iconic Manifestation": {
   "sha256": "912f3b6fe13b8b9cbc5ed1bc7157c214a9f7e88bc7ee8d690a3016536ffbd270",
@@ -2155,11 +2140,6 @@
   "spell_level": 2,
   "gap": "needs primitive: damage reduction"
  },
- "spell|SRD 3.5|Alter Self": {
-  "sha256": "968168d60ba363ad46958f6733caa190352978f05abfb8d60a60021350c79d9e",
-  "spell_level": 2,
-  "gap": "needs primitive: polymorph"
- },
  "spell|SRD 3.5|Analyze Dweomer": {
   "sha256": "5618165a7e3abfe855ce15b5c94a4e90b641677609e3ce1254fae7da2dc1a7eb",
   "spell_level": 6,
@@ -2316,11 +2296,6 @@
   "spell_level": 6,
   "gap": "needs primitive: fear conditions"
  },
- "spell|SRD 3.5|Bear's Endurance": {
-  "sha256": "320e49a9b65be06afe994d81203663fc6cb742e0b62e144cddb0bbf797a89445",
-  "spell_level": 2,
-  "gap": "needs primitive: ability score modifier"
- },
  "spell|SRD 3.5|Bear's Endurance, Mass": {
   "sha256": "fa06e4ae42c9893560196231472b8d2446fba859ae79efb288c229e00c9b51f4",
   "spell_level": 6,
@@ -2441,11 +2416,6 @@
   "spell_level": 4,
   "gap": "casting time longer than a round"
  },
- "spell|SRD 3.5|Bull's Strength": {
-  "sha256": "0763e03b892d0134c8a56b4af11de38bcc067329154ad9bb20d5ddbb3166f87c",
-  "spell_level": 2,
-  "gap": "needs primitive: ability score modifier"
- },
  "spell|SRD 3.5|Bull's Strength, Mass": {
   "sha256": "e2d031bd8a6a459a6372a023805f7fb118e69ac8b5ea58749c8cb5e5f430f128",
   "spell_level": 6,
@@ -2465,11 +2435,6 @@
   "sha256": "1a9219151a10dd1c299917b2f7796ab1a653349ab3b544246a3f65c0abc695b5",
   "spell_level": 2,
   "gap": "needs primitive: fear conditions"
- },
- "spell|SRD 3.5|Cat's Grace": {
-  "sha256": "47eb7f6b288a48da57226de6e9b381eb7750b965abad0a1eca4fa0ba347daa2e",
-  "spell_level": 2,
-  "gap": "needs primitive: ability score modifier"
  },
  "spell|SRD 3.5|Cat's Grace, Mass": {
   "sha256": "971830715093d6b4408084cf989f31b08941d5413beb57e774f7083c1cf9870e",
@@ -3142,11 +3107,6 @@
   "spell_level": 8,
   "gap": "casting time longer than a round"
  },
- "spell|SRD 3.5|Disguise Self": {
-  "sha256": "bbfeef458785da90fb03c30eafcfd630b8368859ed1e8f73cc54ee995184a8a1",
-  "spell_level": 1,
-  "gap": "needs primitive: illusion"
- },
  "spell|SRD 3.5|Disintegrate": {
   "sha256": "a9c8f7f1f1860716e912c7fc9ec3723f199bee205043189551ae433f4b383ced",
   "spell_level": 6,
@@ -3217,11 +3177,6 @@
    "cost"
   ]
  },
- "spell|SRD 3.5|Disrupt Undead": {
-  "sha256": "94ce0e9ffa061c1345ff23017dabe474ffb5f3e344132dc9efd602f28721ad94",
-  "spell_level": 0,
-  "gap": "needs primitive: creature-type restriction"
- },
  "spell|SRD 3.5|Disrupting Weapon": {
   "sha256": "4f1ab76c22f4248bde65221ee15c07bc1ab4bd1b9b47aa1252ace5b2aef81de0",
   "spell_level": 5,
@@ -3261,11 +3216,6 @@
   "sha256": "2d5f502b423aa305a04a4023cc4b4768241464dc3be855dfc335fff426c20728",
   "spell_level": 5,
   "gap": "casting time longer than a round"
- },
- "spell|SRD 3.5|Eagle's Splendor": {
-  "sha256": "fcbe7f19b58b4b5b69998121791ef490a6aebd86d27ccf1b458e08d484d3bb73",
-  "spell_level": 2,
-  "gap": "needs primitive: ability score modifier"
  },
  "spell|SRD 3.5|Eagle's Splendor, Mass": {
   "sha256": "d311d4d383e2268a403f0bf7298d939fbec95467061551e24a43efb3635539c2",
@@ -3382,11 +3332,6 @@
   "spell_level": 5,
   "gap": "needs primitive: feeblemind (Int and Cha drop)"
  },
- "spell|SRD 3.5|Find Traps": {
-  "sha256": "80a6d7f0a0b4d026ec44a6db29e286fc2f48d14db95021d2e4331d48cbb094f9",
-  "spell_level": 2,
-  "gap": "no combat effect: divination"
- },
  "spell|SRD 3.5|Find the Path": {
   "sha256": "19f806c250d7e984bb73bf403d2b69e9b57278da7bb3e251cee4d362e8c7eaa3",
   "spell_level": 6,
@@ -3476,11 +3421,6 @@
   "spell_level": 2,
   "gap": "needs primitive: movable effect over a duration"
  },
- "spell|SRD 3.5|Flare": {
-  "sha256": "5a64b821b68334ca7f9f398ab91deacfd0336b43c06f8592d6f3527f5e910ca3",
-  "spell_level": 0,
-  "gap": "no combat effect: utility"
- },
  "spell|SRD 3.5|Flesh to Stone": {
   "sha256": "a5d80785ef686c1de972f2941229e087546242d1c288476a17c1d3019f05a36d",
   "spell_level": 6,
@@ -3540,11 +3480,6 @@
   "sha256": "553745e71e1d93066b1b93ecdfc42f28538ef07876eeb523551cd215e1033bd0",
   "spell_level": 6,
   "gap": "no combat effect: skill or ability check modifier"
- },
- "spell|SRD 3.5|Fox's Cunning": {
-  "sha256": "eab1f5df7223e89d1cbe029bb1c5b668eb888884721187b64af7bfeb071d8b55",
-  "spell_level": 2,
-  "gap": "needs primitive: ability score modifier"
  },
  "spell|SRD 3.5|Fox's Cunning, Mass": {
   "sha256": "2380c6e985c09d7faa706595ccaa15055247ee07afaa9095f33aabf29bf7c487",
@@ -3645,11 +3580,6 @@
   "sha256": "480c3b6fb3eb7afd0122b5ea7a4787cd8ad08843e244fb106dd31f5bc1d397a3",
   "spell_level": 4,
   "gap": "needs primitive: compulsion"
- },
- "spell|SRD 3.5|Glibness": {
-  "sha256": "43b318b526016795f1b071fb67ad392423d1e8c960d530c3e05d0ef13b1649e9",
-  "spell_level": 3,
-  "gap": "no combat effect: divination"
  },
  "spell|SRD 3.5|Glitterdust": {
   "sha256": "7539ece3276efb04bcda6dd54f387b77674edae44a4c7ab979ccb47774bf3a41",
@@ -3908,83 +3838,6 @@
   "sha256": "809eab7567425f798263838b437a2d220cbce238a4b6dc2f01a9ba64d3e8976f",
   "spell_level": 6,
   "gap": "casting time longer than a round"
- },
- "spell|SRD 3.5|Heroism": {
-  "sha256": "444852282c932e87d5617078bb57582bdc01a7780624b159fffc37448427a769",
-  "spell_level": 2,
-  "rule": {
-   "time": "main",
-   "verbal": true,
-   "effects": [
-    {
-     "op": "mod",
-     "stat": "accuracy",
-     "value": 2,
-     "group": "codex.heroism.accuracy",
-     "until": "end",
-     "turns": {
-      "$turns": {
-       "per": 10,
-       "every": 1,
-       "unit": 10
-      }
-     }
-    },
-    {
-     "op": "mod",
-     "stat": "fort",
-     "value": 2,
-     "group": "codex.heroism.fort",
-     "until": "end",
-     "turns": {
-      "$turns": {
-       "per": 10,
-       "every": 1,
-       "unit": 10
-      }
-     }
-    },
-    {
-     "op": "mod",
-     "stat": "ref",
-     "value": 2,
-     "group": "codex.heroism.ref",
-     "until": "end",
-     "turns": {
-      "$turns": {
-       "per": 10,
-       "every": 1,
-       "unit": 10
-      }
-     }
-    },
-    {
-     "op": "mod",
-     "stat": "will",
-     "value": 2,
-     "group": "codex.heroism.will",
-     "until": "end",
-     "turns": {
-      "$turns": {
-       "per": 10,
-       "every": 1,
-       "unit": 10
-      }
-     }
-    }
-   ]
-  },
-  "params": [
-   "level",
-   "spell_level",
-   "concentration",
-   "cost"
-  ]
- },
- "spell|SRD 3.5|Heroism, Greater": {
-  "sha256": "45498a2309db32a3a46c1c3f9270f7a5520f4b3c1468d33ade742781310cd928",
-  "spell_level": 5,
-  "gap": "needs primitive: temporary hit points"
  },
  "spell|SRD 3.5|Hide from Animals": {
   "sha256": "8522d1734d179398e5c24a5147a2c64502f7d896fd23d3467e134956de31b4ed",
@@ -4381,11 +4234,6 @@
   "sha256": "5d55757b6d4e4683f3bda74b3215476500892fda23260bb8665dc78a6c7daa0f",
   "spell_level": 6,
   "gap": "needs primitive: spell resistance on a melee touch attack"
- },
- "spell|SRD 3.5|Jump": {
-  "sha256": "aa82b18720c1d10409024790d4972e0f8ab8cb4193d57a55ef1099be3cc74a19",
-  "spell_level": 1,
-  "gap": "no combat effect: skill or ability check modifier"
  },
  "spell|SRD 3.5|Keen Edge": {
   "sha256": "dd2e6f53de31ebff7519a1c4172cd0b4bcef1bd7903851013614d9a856692e79",
@@ -4852,16 +4700,6 @@
   "spell_level": 5,
   "gap": "casting time longer than a round"
  },
- "spell|SRD 3.5|Nondetection": {
-  "sha256": "0fbfdc01712d54fd9255a169b52e81a478bc41e172d97b81a86ef4d8caa0b0a8",
-  "spell_level": 3,
-  "gap": "no combat effect: divination"
- },
- "spell|SRD 3.5|Obscure Object": {
-  "sha256": "ef53825ba7d100dad33288f7a9f9e8fd8ca3abc4934ae4dedea29c0457edc4a7",
-  "spell_level": 1,
-  "gap": "no combat effect: divination"
- },
  "spell|SRD 3.5|Obscuring Mist": {
   "sha256": "3252ea69835057e1adcadf1645a297c19802b9c17e70dead713c2bd606c29386",
   "spell_level": 1,
@@ -4881,11 +4719,6 @@
   "sha256": "4a47799b85e43e10fb37ffce98e084af382cb26ef9c598116551a89ea1f0dad9",
   "spell_level": 5,
   "gap": "source: casting time missing"
- },
- "spell|SRD 3.5|Owl's Wisdom": {
-  "sha256": "635d89bdddf43bfb83b737a320d032add0e16a84b9ce0e1aaa3b43aecfa6d792",
-  "spell_level": 2,
-  "gap": "needs primitive: ability score modifier"
  },
  "spell|SRD 3.5|Owl's Wisdom, Mass": {
   "sha256": "66d7dccb012fda87ad08b522efa73aff9c03fed2b98887cfaf44308bc8d416ce",
@@ -4976,11 +4809,6 @@
   "sha256": "26ac9ffaaa1d038a65d9a4a9f364d0908c87c5679b8d4a91b96e91393071ce14",
   "spell_level": 3,
   "gap": "needs primitive: ability damage"
- },
- "spell|SRD 3.5|Polymorph": {
-  "sha256": "6a56be15331856761b09f24ccec9ae8fa462c90d23a61d624a280dc6d7364436",
-  "spell_level": 4,
-  "gap": "needs primitive: polymorph"
  },
  "spell|SRD 3.5|Polymorph Any Object": {
   "sha256": "c51f7bdb11c86102ec4f7340422729c82361e706d305ec2e2aadb12b2d817164",
@@ -5132,11 +4960,6 @@
   "spell_level": 0,
   "gap": "no combat effect: divination"
  },
- "spell|SRD 3.5|Reduce Animal": {
-  "sha256": "42c3bde06c45a3a3582468139130c1f10ce90b8db86c85e1519ce121d44d4d3d",
-  "spell_level": 2,
-  "gap": "needs primitive: damage form outside the energy vocabulary"
- },
  "spell|SRD 3.5|Reduce Person": {
   "sha256": "0c90f93f851d33e418224fea7cbb81bbb709434f05822cfda2a98e32e7681cfc",
   "spell_level": 1,
@@ -5237,11 +5060,6 @@
   "spell_level": 7,
   "gap": "needs primitive: healing another creature"
  },
- "spell|SRD 3.5|Righteous Might": {
-  "sha256": "9a049c5c1a9f0ae9b6b527e5845ffeb9cbe95a6a8be432afbe5c57dbfd940613",
-  "spell_level": 5,
-  "gap": "needs primitive: ability score modifier and size change"
- },
  "spell|SRD 3.5|Rope Trick": {
   "sha256": "7590276a65f1aacf1e15feb1419a26c92f276bf62b703db3f887ca085491ef11",
   "spell_level": 2,
@@ -5286,11 +5104,6 @@
   "sha256": "7992c54ab6fe3d3ce0a83d09aee0940231b633d5dd207646884ca11c778f047f",
   "spell_level": 3,
   "gap": "no combat effect: utility"
- },
- "spell|SRD 3.5|Searing Light": {
-  "sha256": "86bdfa472c5fc5d70e7a941627f51f26b58047a4ca8d137e5d88a21a9c3ef4c2",
-  "spell_level": 3,
-  "gap": "needs primitive: untyped damage on a ray"
  },
  "spell|SRD 3.5|Secret Chest": {
   "sha256": "85086185ec0d2cc6970c10497e9086d93222ff9fcc631e104ae807cecf438796",
@@ -5366,11 +5179,6 @@
   "sha256": "60d4ea3b3174aff0bf75a7d6d9c5cd20b4b87b1f321cb2c22776e561944d4908",
   "spell_level": 9,
   "gap": "needs primitive: summoned creature card"
- },
- "spell|SRD 3.5|Shapechange": {
-  "sha256": "1a4fdd1f7c11f7e589b0bc724b47862c3ed0b28df4fcda81295a6aa2187042cb",
-  "spell_level": 9,
-  "gap": "needs primitive: polymorph"
  },
  "spell|SRD 3.5|Shield Other": {
   "sha256": "1ff69e5e0e81324a290095ff5bf133f9d951b7631230e73d6d16a38082ee142e",
@@ -5919,11 +5727,6 @@
   "spell_level": 6,
   "gap": "no combat effect: utility"
  },
- "spell|SRD 3.5|Undetectable Alignment": {
-  "sha256": "8ed3850078d5135d5ba6b999134bf377f73c1068f6489dc3f8ed96fccd5a5945",
-  "spell_level": 1,
-  "gap": "no combat effect: divination"
- },
  "spell|SRD 3.5|Unhallow": {
   "sha256": "fa097d1e2883429327d7965efb3e4fa71ac166097e6c3d4cbe964dc79cff785a",
   "spell_level": 5,
@@ -6272,11 +6075,6 @@
   "spell_level": 3,
   "gap": "needs primitive: amorphous form"
  },
- "spell|Spell Compendium|Amplify": {
-  "sha256": "ea1e747d9ac403a5ba4ba4fc55e8f803c8fca26e5bbbd5940415147662f4c2f1",
-  "spell_level": 1,
-  "gap": "needs primitive: spell resistance grant"
- },
  "spell|Spell Compendium|Analyze Portal": {
   "sha256": "3c6bd62e4d56d2cb3b8fb8dbbe565ce7e8f61303eb4b2455555b3a42785f000d",
   "spell_level": 2,
@@ -6361,11 +6159,6 @@
   "sha256": "936d0f549f11a493ddb6d52ab0d4bb003632ebca10d587567b0d7aea1443a933",
   "spell_level": 6,
   "gap": "source: casting time missing"
- },
- "spell|Spell Compendium|Appraising Touch": {
-  "sha256": "87266bf0dd744e0a99fa16f85056aa2c0f3e0308fe065b85e75a9e43a9ea39b0",
-  "spell_level": 1,
-  "gap": "no combat effect: skill or ability check modifier"
  },
  "spell|Spell Compendium|Arc Of Lightning": {
   "sha256": "2e3f4febf7e26b881ee3e68384768aebdfb2e28d4faf77341608902596bff27d",
@@ -6730,11 +6523,6 @@
   "spell_level": 4,
   "gap": "needs primitive: persistent area of effect"
  },
- "spell|Spell Compendium|Blood Frenzy": {
-  "sha256": "8b24c5a8eaa127c102d5f9f7aa194e5de5f6f3dddd4a2a49d0ab0dbfb1cb05dc",
-  "spell_level": 2,
-  "gap": "no combat effect: utility"
- },
  "spell|Spell Compendium|Blood Sirocco": {
   "sha256": "73c99932f25322be19c117caf97323b04afbe503fe07068ede649cc278d23f1a",
   "spell_level": 6,
@@ -6960,11 +6748,6 @@
   "spell_level": 0,
   "gap": "needs primitive: caltrops area"
  },
- "spell|Spell Compendium|Camouflage": {
-  "sha256": "5ab92f9feca162d701b1f5a644786ba0fd99f09521eed1f2a3a5728f934f538e",
-  "spell_level": 1,
-  "gap": "no combat effect: skill or ability check modifier"
- },
  "spell|Spell Compendium|Camouflage, Mass": {
   "sha256": "3748089c411717f4fe550c5110364b25ecd29fec3c5e389a3dc92ba9e671adaa",
   "spell_level": 2,
@@ -7164,11 +6947,6 @@
   "spell_level": 2,
   "gap": "no combat effect: portal"
  },
- "spell|Spell Compendium|Close Wounds": {
-  "sha256": "969d9d1ac8992e282e265e00ccde45c080d387ba2759573061ad0d1ee7d9768a",
-  "spell_level": 2,
-  "gap": "casting time: immediate action"
- },
  "spell|Spell Compendium|Cloud Of Bewilderment": {
   "sha256": "8584af94a9e5101867241032abf8c0b73b05e80a81f696ca591a909e52f0de8a",
   "spell_level": 2,
@@ -7348,11 +7126,6 @@
   "sha256": "6d0c7841a3c74f5f3258554fd772bdbe64a83d071c8242e9ca339efd4b7fe37e",
   "spell_level": 8,
   "gap": "needs primitive: temporary hit points"
- },
- "spell|Spell Compendium|Crumble": {
-  "sha256": "99da7dd31b8a64fa08e25e22830f307de9b4d1f34e2620a8f2a8cdcc6f8c8c3d",
-  "spell_level": 3,
-  "gap": "needs primitive: creature-type restriction"
  },
  "spell|Spell Compendium|Curse Of Ill Fortune": {
   "sha256": "eca9200108f1c08a29dda3f114ac20583c478c8fd9efb0ac6a1d6ce1bec52806",
@@ -8350,11 +8123,6 @@
   "spell_level": 5,
   "gap": "no combat effect: utility"
  },
- "spell|Spell Compendium|Fist Of Stone": {
-  "sha256": "ad58f6644daeb347c90fddbe653e6eb02d60347966a36c2552d432030d83f788",
-  "spell_level": 1,
-  "gap": "needs primitive: ability score modifier"
- },
  "spell|Spell Compendium|Flame Dagger": {
   "sha256": "968f6cbef39599fb98606beea2821dc7d9dc435d55ebdbd1f877690ee0c12052",
   "spell_level": 2,
@@ -8425,30 +8193,6 @@
   "spell_level": 5,
   "gap": "source: casting time missing"
  },
- "spell|Spell Compendium|Focusing Chant": {
-  "sha256": "36477117ea7b871978b49f2d6924abee292cb7790a213d651d8b1e004d74ae1a",
-  "spell_level": 1,
-  "rule": {
-   "time": "swift",
-   "verbal": true,
-   "effects": [
-    {
-     "op": "mod",
-     "stat": "accuracy",
-     "value": 1,
-     "group": "codex.focusing_chant.accuracy",
-     "until": "end",
-     "turns": 10
-    }
-   ]
-  },
-  "params": [
-   "level",
-   "spell_level",
-   "concentration",
-   "cost"
-  ]
- },
  "spell|Spell Compendium|Foebane": {
   "sha256": "d71d04aa3cb80b18b03bba7ed5368c250027275de34cf57c172675bf96293061",
   "spell_level": 4,
@@ -8507,11 +8251,6 @@
   "sha256": "fb436aa709b16d1eaca2af9087dfa6442c8ab57f3aaa3669d85191e44194c65d",
   "spell_level": 4,
   "gap": "no combat effect: utility"
- },
- "spell|Spell Compendium|Forestfold": {
-  "sha256": "0314c0ce735be35c8244df4b39194bb517911b7caa2c5c4283238c032350514f",
-  "spell_level": 3,
-  "gap": "no combat effect: skill or ability check modifier"
  },
  "spell|Spell Compendium|Fortify Familiar": {
   "sha256": "b70d2da12351eef95889615e5bbd0c564d5897019abcbeab57712e6df03fa4a4",
@@ -9956,11 +9695,6 @@
   "spell_level": 9,
   "gap": "needs primitive: summoned creature card"
  },
- "spell|Spell Compendium|Owl’S Insight": {
-  "sha256": "d9968b682188f72396a4e2435a24f2e41f6916560e348856a08571fc16b4b965",
-  "spell_level": 5,
-  "gap": "needs primitive: ability score modifier"
- },
  "spell|Spell Compendium|Pavilion Of Grandeur": {
   "sha256": "78e29a8f6a889f7016d67bac268215e74a5a2449cda46117351ca64c64af00b5",
   "spell_level": 9,
@@ -10729,11 +10463,6 @@
   "sha256": "13969f89238e27a82ad820c985cb49f5931c8c90855ca06c392990b6c94fe1e1",
   "spell_level": 4,
   "gap": "needs primitive: blinded condition"
- },
- "spell|Spell Compendium|Serene Visage": {
-  "sha256": "57a3f4dfc2a34ca04ccd3c6ab11dfa0af110ffe022e2e073cb738be487663f7c",
-  "spell_level": 1,
-  "gap": "needs primitive: illusion"
  },
  "spell|Spell Compendium|Servant Horde": {
   "sha256": "9b6eacfd2503cc4c497eb126aaed3af4f0edadb2a58cb101798e9f57968e9ea0",
@@ -11742,11 +11471,6 @@
   "sha256": "e9a8d855152ad5ae9fa90aaf05742566b08cad4d4a834ddb232da2ec042e6b3f",
   "spell_level": 2,
   "gap": "needs primitive: spell resistance on a melee touch attack"
- },
- "spell|Spell Compendium|Towering Oak": {
-  "sha256": "531b69553d843e181cd79c39f2984a6fbddc52c15e3d06b8feebb610c40d223d",
-  "spell_level": 1,
-  "gap": "needs primitive: ability score modifier"
  },
  "spell|Spell Compendium|Train Animal": {
   "sha256": "be94b5149f0874642d400fa3f1bc702f805f58d7899f276a1cb2d6969337db05",
