@@ -751,6 +751,7 @@ KEYS = {
     "free",
     "cooldown",
     "recharge",
+    "seconds",
     "when",
     "requires",
     "source",
@@ -1071,6 +1072,27 @@ def gurps_success(total, target):
     success = total <= 4 or (total <= 16 and total <= target)
     critical = total <= 4 or (total == 5 and target >= 15) or (total == 6 and target >= 16)
     return success, critical
+
+
+# Multi-second casting (rule key "seconds": N >= 2): a GURPS spell that takes
+# N seconds to cast is N consecutive Concentrate maneuvers, the skill roll at
+# the end of the last (GURPS Basic Set 4e p. B236 "Time Required"; 3e revised
+# p. 148). One engine turn of a GURPS fighter is one second, as a one-second
+# spell is one main action (gcs_gurps.compile_spell). The first main action
+# starts the casting (unit record "casting"), each later own turn's main
+# action continues it, and the Nth fires the rule: its costs, fatigue and
+# effects are paid only then. Declaring another main action aborts at no
+# cost; a passed or lost turn breaks the concentration. Injury, or a rolled
+# active defense, while concentrating calls for a Will-3 roll on the next
+# second (Concentrate, B366): a failure loses the spell, which must start
+# over. Will is the card's native_attributes "will", else IQ.
+CONCENTRATION_PENALTY = 3
+
+
+def validate_seconds(spec):
+    integer(spec["seconds"], 2, 3600)
+    require(spec["time"] == "main" and not spec.get("full_round"),
+            "multi-second casting is a main action")
 
 
 def validate_effect(e, pools, depth=0):
@@ -2022,6 +2044,8 @@ def validate(report):
             integer(spec.get("cooldown", 0), 0)
             if "recharge" in spec:
                 validate_recharge(spec)
+            if "seconds" in spec:
+                validate_seconds(spec)
             if "max_current_hp" in spec:
                 integer(spec["max_current_hp"], 1)
             require(isinstance(spec["effects"], list) and spec["effects"], "empty effects")
@@ -2729,7 +2753,58 @@ class Turn:
     def round_start(self):
         return self.s["index"] % len(self.u) == 0
 
+    def casting_lost(self, i, reason):
+        casting = self.u[i].pop("casting")
+        self.events.append(dict(actor=i, casting_lost=casting["rule"], reason=reason))
+
+    def concentrate(self, i, chosen):
+        """The main action of a caster in the middle of a multi-second
+        casting (validate_seconds). Returns True when the main action is
+        spent, or the rule name to fire when the casting completes; None
+        when another declared action aborted it."""
+        u = self.u[i]
+        casting = u["casting"]
+        name = casting["rule"]
+        if chosen is not None and chosen != name:
+            self.casting_lost(i, "aborted")
+            return None
+        if casting.pop("distracted", False) or self.d[i].hp < casting["hp"]:
+            attrs = self.c[i].get("native_attributes", {})
+            will = attrs.get("will", attrs.get("iq"))
+            require(type(will) is int, "concentration needs the caster's Will")
+            target = will - CONCENTRATION_PENALTY
+            rolls = [self.die(6) for _ in range(3)]
+            kept, _ = gurps_success(sum(rolls), target)
+            self.events.append(dict(actor=i, concentration_roll=name, will=target, rolls=rolls,
+                                    kept=kept))
+            if not kept:
+                self.casting_lost(i, "concentration")
+                return True
+        casting.update(left=casting["left"] - 1, hp=self.d[i].hp, turn=u["turns"])
+        if casting["left"] > 0:
+            self.events.append(dict(actor=i, concentrating=name, left=casting["left"]))
+            return True
+        del u["casting"]
+        previous = self.window.get("manual", None)
+        self.window["manual"] = True
+        ready = self.eligible(i, name)
+        if previous is None:
+            self.window.pop("manual", None)
+        else:
+            self.window["manual"] = previous
+        if not ready:
+            self.events.append(dict(actor=i, casting_lost=name, reason=self.rejection))
+            return True
+        return name
+
     def fire(self, i, w, chosen=None):
+        completing = None
+        if w == "main" and i == self.i and "casting" in self.u[i]:
+            outcome = self.concentrate(i, chosen)
+            if outcome is True:
+                return True
+            if outcome is not None:
+                chosen = completing = outcome
         policy = self.c[i].get("policy", list(self.rules[i]))
         previous = self.window.get("manual", None)
         self.window["manual"] = chosen is not None
@@ -2782,6 +2857,11 @@ class Turn:
             return False
         a = self.rules[i][name]
         u = self.u[i]
+        if w == "main" and i == self.i and a.get("seconds", 1) > 1 and completing is None:
+            u["casting"] = dict(rule=name, left=a["seconds"] - 1, hp=self.d[i].hp, turn=u["turns"])
+            self.events.append(dict(actor=i, casting=name, seconds=a["seconds"],
+                                    left=a["seconds"] - 1))
+            return True
         purge_group = self.selected_purge_group(i, name)
         if purge_group is not None and not any(m["group"] == purge_group for m in u["mods"]):
             self.events.append(dict(actor=i, cancelled=name, reason="selected condition expired"))
@@ -3825,6 +3905,8 @@ class Turn:
             reply = self.window.get("reply")
             self.window = old
             self.events.append(event)
+            if event.get("defense_rolled") and "casting" in self.u[j]:
+                self.u[j]["casting"]["distracted"] = True
             self.struck(i, j, event, e)
             if self.adaptive(j):
                 u["incoming"] = u.get("incoming", 0) + 1
@@ -4076,6 +4158,8 @@ class Turn:
                     if m["stat"] in ("skip", "forgo_turn") and m["value"] > 0
                 )
                 self.events.append(dict(actor=i, turn_suppression=sorted(set(causes))))
+            if skipped and "casting" in u:
+                self.casting_lost(i, "turn lost")
             self.pending_expertise = None
             expertise = integer(
                 plan.get("expertise", 0), 0, min(5, max(0, self.c[i].get("bab", 0)))
@@ -4168,6 +4252,8 @@ class Turn:
                         "recovery requires a main action",
                     )
                     u["spent"].clear()
+                if "casting" in u and u["casting"]["turn"] != u["turns"]:
+                    self.casting_lost(i, "no concentration")
                 self.fire(i, "end")
             self.opposing_windows(i)
             self.expire(i, "end")
