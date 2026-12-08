@@ -1311,7 +1311,8 @@ class KernelInjury(unittest.TestCase):
                               s["units"][0].__setitem__("form", "guard"))
 
         cases = [
-            (unit(statuses=["prone"]), "statuses"),
+            # Statuses are names; any other value is outside the slice.
+            (unit(statuses=[5]), "statuses"),
             (unit(fatigue=-1), "fatigue"),
             (lambda s: s.__setitem__("stun_duration", "later"), "stun duration"),
             (mod(stat="invisible"), "modifier stat invisible"),

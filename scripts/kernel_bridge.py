@@ -150,6 +150,32 @@ class _Every(list):
         return self.item
 
 
+def _key_order(state):
+    """The mapping orders roster reads and the kernel's sorted maps lose.
+
+    roster.Turn walks ``summons`` in insertion order (which pending creature
+    a casting takes, arrivals, Concentration) and summons with the sheet's
+    first summoning rule. None when the state has no summons; the kernel
+    checks what it is sent.
+    """
+    if not isinstance(state, dict) or not isinstance(state.get("summons"), dict):
+        return None
+    order = {"summons": list(state["summons"])}
+    sheets = state.get("sheets")
+    if isinstance(sheets, list) and all(
+        isinstance(x, dict) and isinstance(x.get("rules"), dict) for x in sheets
+    ):
+        order["summon_rules"] = [
+            [
+                name for name, rule in x["rules"].items()
+                if isinstance(rule, dict) and isinstance(rule.get("effects"), list)
+                and any(isinstance(e, dict) and e.get("op") == "summon" for e in rule["effects"])
+            ]
+            for x in sheets
+        ]
+    return order
+
+
 def _reference(state, plan):
     """The input state, extended with templates for records a turn may add."""
     ready = plan.get("ready") if isinstance(plan.get("ready"), dict) else _READY
@@ -238,11 +264,13 @@ def turn(state, plan=None, counts=None, *, shared_sheets=False, ordered=True):
             keep = ', "keep_sheets": ' + json.dumps(token)
     texts = {k: json.dumps(v) for k, v in state.items()
              if not (keep and "kept_sheets" in keep and k == "sheets")} if isinstance(state, dict) else None
+    order = _key_order(state)
     if texts is None or not all(isinstance(k, str) for k in texts):
         if keep:
             raise ValueError("shared_sheets needs a state mapping with string keys")
         request = dict(version=1, scope=scope,
-                       turn=dict(state=state, plan=plan or {}, checkpoints=sink is not None))
+                       turn=dict(state=state, plan=plan or {}, checkpoints=sink is not None,
+                                 **({"key_order": order} if order else {})))
         line, texts = json.dumps(request), None
     else:
         line = "".join((
@@ -250,7 +278,8 @@ def turn(state, plan=None, counts=None, *, shared_sheets=False, ordered=True):
             ", ".join(f"{json.dumps(k)}: {v}" for k, v in texts.items()),
             '}, "plan": ', json.dumps(plan or {}),
             ', "checkpoints": ', "true" if sink is not None else "false",
-            ', "echo_static": false', keep or "", '}}',
+            ', "echo_static": false', keep or "",
+            ', "key_order": ' + json.dumps(order) if order else "", '}}',
         ))
     print(line, file=proc.stdin, flush=True)
     reply = json.loads(proc.stdout.readline())
