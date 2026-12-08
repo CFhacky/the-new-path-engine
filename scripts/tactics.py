@@ -73,7 +73,7 @@ def select(turn, i, window, legal):
             if any(e["op"] == "purge" for e in effects):
                 return score(85, "remove ongoing impairment")
             if any(e["op"] == "heal" for e in effects):
-                if cautious and hp > 22 and not u.get("saw_idle"):
+                if cautious and hp * 3 > maximum and not u.get("saw_idle"):
                     return score(-1, "preserve main action under pressure")
                 return score(
                     75 if hp * 4 <= maximum else -1, "reserve healing until quarter health"

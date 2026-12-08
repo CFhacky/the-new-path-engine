@@ -68,8 +68,10 @@ class Intelligence(Audited):
     def test_observed_information_changes_choices(self):
         arik = self.adaptive["actors"]["Arik"]
         rilvyr = self.adaptive["actors"]["Rilvyr"]
-        # Arik reads the opponent's last turns before spending a main action on healing.
-        self.assertGreater(arik["observed"].get("preserve main action under pressure", 0), 0)
+        # Owner ruling 6 (7 December 2026): healing is held back above a third
+        # of maximum HP. Arik may heal only at a quarter, below that cut-off,
+        # so his heal never waits on the opponent's last turns.
+        self.assertNotIn("preserve main action under pressure", arik["observed"])
         # Rilvyr acts on an opening he recognized in Arik's defense.
         self.assertGreater(rilvyr["observed"].get("test the observed opening", 0), 0)
         self.assertGreater(rilvyr["chosen"].get("main: Combat Familiarity", 0), 0)
