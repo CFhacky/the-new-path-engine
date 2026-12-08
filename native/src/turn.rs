@@ -141,6 +141,7 @@ const UNIT_KEYS: &[&str] = &[
     "turns",
     "dreams",
     "observed_immunity",
+    "assessed",
 ];
 const NATIVE_KEYS: [&str; 25] = [
     "name",
@@ -1629,6 +1630,22 @@ impl Turn {
         let pair = |p: &Value| p.as_array().is_some_and(|p| p.len() == 2 && p[0].is_u64() && p[1].is_string());
         if !u.get("observed_immunity").map_or(true, |l| l.as_array().is_some_and(|l| l.iter().all(pair))) {
             return unsupported("observed immunity");
+        }
+        // Inspected resistances by target index, as inspect_resistance
+        // writes them.
+        let knowledge = |(k, v): (&String, &Value)| {
+            k.parse::<usize>().is_ok_and(|n| n.to_string() == *k)
+                && v.as_object().is_some_and(|o| {
+                    o.len() == 5
+                        && o.get("resistance").is_some_and(Value::is_object)
+                        && o.get("immunities").is_some_and(Value::is_array)
+                        && o.get("sr").is_some_and(is_int)
+                        && o.get("critical").is_some_and(Value::is_boolean)
+                        && o.get("sovereignty").is_some_and(Value::is_boolean)
+                })
+        };
+        if !u.get("assessed").map_or(true, |a| a.as_object().is_some_and(|a| a.iter().all(knowledge))) {
+            return unsupported("assessed resistances");
         }
         if !u.get("prone").map_or(true, Value::is_boolean) {
             return unsupported("prone flag");
@@ -3951,9 +3968,7 @@ impl Turn {
             Value::Object(m)
         };
         let cautious = self.cautious;
-        if u.get("assessed").is_some() {
-            return unsupported("assessed resistances");
-        }
+        let known = self.other(i).and_then(|t| u.get("assessed").and_then(|a| a.get(t.to_string()))).cloned();
         let mut reasons = Map::new();
         let mut scores = Vec::new();
         for name in legal {
@@ -3962,14 +3977,33 @@ impl Turn {
             let effects = rule["effects"].as_array().cloned().unwrap_or_default();
             let has = |op: &str| effects.iter().any(|e| e["op"] == json!(op));
             let flag = |k: &str| rule.get(k).is_some_and(truthy);
+            // tactics.py: skip a spell-resistance effect whose best check
+            // cannot reach the observed resistance.
+            let mut beyond = false;
+            if let Some(k) = known.as_ref().filter(|k| truthy(k)) {
+                for e in &effects {
+                    if truthy(e.get("sr").unwrap_or(&Value::Null)) || e.get("ray_cl").is_some() {
+                        let cl = e.get("cl").or(e.get("ray_cl")).cloned().unwrap_or(json!(0));
+                        let (Some(cl), Some(sr)) = (cl.as_i64().filter(|_| is_int(&cl)), k["sr"].as_i64()) else {
+                            return unsupported("spell resistance check");
+                        };
+                        if cl + 20 < sr {
+                            beyond = true;
+                            break;
+                        }
+                    }
+                }
+            }
             let (score, why): (i64, &str) = if has("inspect_resistance") {
-                if !cautious {
+                if !cautious || known.is_some() {
                     (-1, "inspection unavailable by policy or already complete")
                 } else if self.distance(i) > 5.0 {
                     (15, "inspect at distance and reserve the swift action up close")
                 } else {
                     (-1, "inspect at distance and reserve the swift action up close")
                 }
+            } else if beyond {
+                (-1, "observed spell resistance exceeds maximum check")
             } else if window == "before" && !flag("free") && self.reserves_save(i)? {
                 (-1, "reserve last reaction for a save reroll")
             } else if flag("deflect") {
@@ -4379,7 +4413,23 @@ impl Turn {
             return Ok(());
         }
         match op.as_str() {
-            "inspect_resistance" => return unsupported("resistance inspection"),
+            "inspect_resistance" => {
+                // A private record of the target's resistances, kept on the
+                // inspecting unit by target index; no roll, no dice.
+                let card = &self.sheets[j]["card"];
+                let known = json!({
+                    "resistance": card.get("resistance").cloned().unwrap_or_else(|| json!({})),
+                    "immunities": card.get("effect_immunities").cloned().unwrap_or_else(|| json!([])),
+                    "sr": card.get("sr").cloned().unwrap_or(json!(0)),
+                    "critical": self.nb(j, "critical_immune") || truthy(&self.form(j)["critical_immune"]),
+                    "sovereignty": self.mod_sum(j, "sovereignty") != 0,
+                });
+                let unit = self.s["units"][i].as_object_mut().expect("validated unit");
+                let assessed = unit.entry("assessed").or_insert_with(|| json!({}));
+                assessed[j.to_string()] = known.clone();
+                self.event(json!({"actor": i, "assessed": j, "private_to": i, "knowledge": known}));
+                return Ok(());
+            }
             "release" => {
                 // An escape: Strength against the holder's DC.
                 let Some(owner) = self.s["units"][j].get("held_by").and_then(Value::as_u64).map(|o| o as usize)
@@ -5023,8 +5073,15 @@ impl Turn {
         }
         if declaration.is_some() && self.adaptive[i] {
             let name = declaration.as_ref().map(|d| d["name"].clone()).unwrap_or(Value::Null);
-            let observed = self.s["units"][i].get("observed_immunity").and_then(Value::as_array)
-                .is_some_and(|o| o.contains(&json!([j, name])));
+            let unit = &self.s["units"][i];
+            let assessed = unit.get("assessed").and_then(|a| a.get(j.to_string()));
+            let observed = unit.get("observed_immunity").and_then(Value::as_array)
+                .is_some_and(|o| o.contains(&json!([j, name])))
+                || declaration.as_ref().is_some_and(|d| d.get("immunity") == Some(&json!("stun")))
+                    && assessed.is_some_and(|a| {
+                        truthy(a.get("critical"))
+                            || a["immunities"].as_array().is_some_and(|l| l.contains(&json!("stun")))
+                    });
             if observed {
                 if self.trace {
                     self.event(json!({"actor": i, "withheld": name, "reason": "known immunity on this target"}));
