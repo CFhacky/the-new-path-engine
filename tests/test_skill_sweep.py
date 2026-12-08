@@ -60,9 +60,9 @@ def invented_mutation(effect):
 
 
 SPITTER = ("A sac of bile swells under the tongue. As a full action, you may hurl a gob of it "
-           "at an opponent up to 8 yards (4 squares) away. Use Ballistic Skill to resolve the "
-           "attack. On a successful hit, you deal a Damage 3 hit. You must wait 1d4 rounds "
-           "before you can hurl another gob.")
+           "at an opponent up to 8 yards (4 squares) away. A hit deals a Damage 3 hit. Use "
+           "Ballistic Skill to resolve the attack. You must wait 1d4 rounds before you can "
+           "hurl another gob.")
 
 
 class SkillAffixes(unittest.TestCase):
@@ -112,8 +112,8 @@ class SpitAttack(unittest.TestCase):
         self.assertIn("range-band test modifiers", receipt["omitted"])
 
     def test_ballistic_skill_without_a_stated_range_stays_a_gap(self):
-        row = invented_mutation("You may spit at foes. Use Ballistic Skill to resolve the attack. "
-                                "On a successful hit, you deal a Damage 3 hit.")
+        row = invented_mutation("You may spit at foes. A hit deals a Damage 3 hit. "
+                                "Use Ballistic Skill to resolve the attack.")
         with self.assertRaises(w.Unsupported) as ctx:
             w.parse_mutation(row)
         self.assertEqual(ctx.exception.tag, "needs converter: natural ranged attack")
