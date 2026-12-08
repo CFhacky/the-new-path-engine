@@ -1,6 +1,7 @@
 import { createHash, randomUUID, timingSafeEqual } from 'node:crypto';
 import { createServer } from 'node:http';
 import { setTimeout as sleep } from 'node:timers/promises';
+import { fixtureOAuth } from './fixture_mcp_oauth.mjs';
 
 const maxBytes = 128_000;
 const maxPending = 8;
@@ -20,10 +21,10 @@ function authorized(request, digests) {
   return digests.some(value => timingSafeEqual(Buffer.from(value, 'hex'), supplied));
 }
 
-function send(response, status, content) {
+function send(response, status, content, challenge = 'Bearer') {
   response.writeHead(status, {
     'Cache-Control': 'no-store',
-    ...(status === 401 ? { 'WWW-Authenticate': 'Bearer' } : {}),
+    ...(status === 401 ? { 'WWW-Authenticate': challenge } : {}),
     ...(status === 405 ? { Allow: 'POST' } : {}),
     ...(content ? { 'Content-Type': json } : {}),
   });
@@ -46,7 +47,7 @@ function rpcError(response, status, request, message) {
     error: { code: -32000, message } });
 }
 
-export function relay(clientDigests, workerDigest) {
+export function relay(clientDigests, workerDigest, oauth) {
   if (!clientDigests.length || clientDigests.includes(workerDigest)
       || [...clientDigests, workerDigest].some(value => !/^[0-9a-f]{64}$/.test(value ?? ''))) {
     throw new Error('Configure separate SHA-256 client and worker credentials.');
@@ -67,9 +68,13 @@ export function relay(clientDigests, workerDigest) {
     try {
       const path = request.url;
       if (path === '/health' && request.method === 'GET') return send(response, 200, { ok: true });
+      if (oauth && await oauth.route(request, response)) return;
       const completion = path.match(/^\/worker\/result\/([a-f0-9-]{36})$/);
       if (!['/mcp', '/worker/next'].includes(path) && !completion) return send(response, 404);
-      if (!authorized(request, path === '/mcp' ? clientDigests : [workerDigest])) return send(response, 401);
+      const mcp = path === '/mcp';
+      if (!authorized(request, mcp ? clientDigests : [workerDigest]) && !(mcp && oauth?.valid(request))) {
+        return send(response, 401, undefined, mcp ? oauth?.challenge : undefined);
+      }
       if (request.method !== 'POST') return send(response, 405);
       if (path === '/worker/next') {
         if (worker) return send(response, 409);
@@ -177,7 +182,10 @@ async function work() {
 }
 
 if (process.argv[2] === 'serve') {
-  relay(process.env.GM_RELAY_CLIENT_DIGESTS?.split(',') ?? [], process.env.GM_RELAY_WORKER_DIGEST)
+  const oauth = process.env.GM_RELAY_OAUTH_ENTRY_DIGEST
+    ? fixtureOAuth(`https://${process.env.RENDER_EXTERNAL_HOSTNAME}`, process.env.GM_RELAY_OAUTH_ENTRY_DIGEST)
+    : undefined;
+  relay(process.env.GM_RELAY_CLIENT_DIGESTS?.split(',') ?? [], process.env.GM_RELAY_WORKER_DIGEST, oauth)
     .listen(Number(process.env.PORT || 10000), '0.0.0.0');
 } else if (process.argv[2] === 'worker') {
   await work();
