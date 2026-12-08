@@ -1,0 +1,137 @@
+{
+ "source": "Rebuilt with 3.5 rules from the export's ability modifiers and listed gear, as the compiler's Pathfinder 2e notes direct; level-based PF2 totals are not copied. Level 1 is one d8 Hit Die at maximum plus Con, the MM1 hobgoblin warrior chassis. AC is 10 + breastplate 5 + heavy wooden shield 2 + Dex (within the breastplate's +3 maximum). BAB is +1 at level 1. The export gives save totals but no proficiency ranks, so every save is poor: ability modifier only. Longsword is BAB + Str, 3.5 longsword damage and threat range. Not an owner ruling.",
+ "reviewed": true,
+ "scope": "Melee longsword only.",
+ "hp": {
+  "$calc": [
+   "add",
+   8,
+   {
+    "$field": [
+     0,
+     "parameters",
+     "pf2_con"
+    ]
+   }
+  ]
+ },
+ "max_hp": {
+  "$calc": [
+   "add",
+   8,
+   {
+    "$field": [
+     0,
+     "parameters",
+     "pf2_con"
+    ]
+   }
+  ]
+ },
+ "ac": {
+  "$calc": [
+   "add",
+   17,
+   {
+    "$calc": [
+     "min",
+     3,
+     {
+      "$field": [
+       0,
+       "parameters",
+       "pf2_dex"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "touch": {
+  "$calc": [
+   "add",
+   10,
+   {
+    "$field": [
+     0,
+     "parameters",
+     "pf2_dex"
+    ]
+   }
+  ]
+ },
+ "dr": 0,
+ "sr": 0,
+ "defense": 10,
+ "initiative": {
+  "$field": [
+   0,
+   "parameters",
+   "pf2_dex"
+  ]
+ },
+ "bab": 1,
+ "saves": {
+  "fort": {
+   "$field": [
+    0,
+    "parameters",
+    "pf2_con"
+   ]
+  },
+  "ref": {
+   "$field": [
+    0,
+    "parameters",
+    "pf2_dex"
+   ]
+  },
+  "will": {
+   "$field": [
+    0,
+    "parameters",
+    "pf2_wis"
+   ]
+  }
+ },
+ "abilities": {
+  "Longsword": {
+   "time": "main",
+   "effects": [
+    {
+     "op": "profile",
+     "accuracy": {
+      "$calc": [
+       "add",
+       1,
+       {
+        "$field": [
+         0,
+         "parameters",
+         "pf2_str"
+        ]
+       }
+      ]
+     },
+     "dice": "1d8",
+     "bonus": {
+      "$field": [
+       0,
+       "parameters",
+       "pf2_str"
+      ]
+     },
+     "critical": 19,
+     "power_category": "one_hand"
+    }
+   ]
+  }
+ },
+ "omitted": [
+  "Formation (+1 AC and Reflex beside a Formation ally): no ally-adjacency trigger is executable",
+  "Reactive Strike: the PF2 reaction is not translated",
+  "Shield Block and the raised-shield AC 20: the PF2 shield action is not translated",
+  "Shortbow +8 ranged (1d6, deadly d10)",
+  "Darkvision"
+ ]
+}

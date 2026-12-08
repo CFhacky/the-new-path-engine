@@ -326,6 +326,29 @@ class Dnd5eSrd(PathChecks, unittest.TestCase):
         self.assertLessEqual({"actions", "special_abilities", "senses"}, unread)
 
 
+class Pf2Foundry(PathChecks, unittest.TestCase):
+    """The Pathfinder 2e hobgoblin soldier, as the Foundry pf2e system pack stores it."""
+
+    sources = ("editions/pf2-hobgoblin-soldier.json",)
+    overlay = "editions/pf2-hobgoblin-soldier.overlay.json"
+    layout = "editions/pf2-foundry-npc.layout.json"
+    systems = ("pf2",)
+
+    def test_level_based_totals_are_rebuilt_not_copied(self):
+        card, suggestions = self.compiled["card"], self.compiled["suggestions"]
+        self.assertEqual([card[k] for k in ("hp", "ac", "touch", "bab")], [10, 20, 13, 1])
+        self.assertEqual(card["saves"], dict(fort=2, ref=3, will=2))
+        self.assertEqual(card["abilities"]["Longsword"]["effects"][0]["accuracy"], 4)
+        self.assertEqual(suggestions["source.level"], 1)
+
+    def test_reactions_and_three_action_features_are_unresolved(self):
+        unresolved = json.dumps(self.report["unresolved"])
+        for name in ("Formation", "Reactive Strike", "Shield Block"):
+            self.assertIn(name, unresolved)
+        unread = {f["field"] for f in self.report["unsupported"] if f.get("stage") == "export"}
+        self.assertIn("items", unread)
+
+
 
 class PreparedParty(unittest.TestCase):
     """The party manifest to a readiness index, conversion reports and a turn."""
