@@ -299,6 +299,17 @@ class Gaps(Contract):
         self.assertEqual(reply, {"unsupported": "start input missing key position"})
         with self.assertRaises(KeyError):
             r.start(reports, actors, 0, True)
+        # abilities.unit builds "unresolved sheet " + str(report["errors"])
+        # before it checks "ready": a ready sheet without errors still stops
+        # the reference, so the kernel refuses it rather than answer.
+        actors = pit.actors(reports, 5)
+        bare = copy.deepcopy(reports)
+        del bare[0]["errors"]
+        reply = self.ask(dict(version=1, scope="simulation",
+                              start=dict(reports=bare, actors=actors, seed=0, scoped=True)))
+        self.assertEqual(reply, {"unsupported": "start input missing key errors"})
+        with self.assertRaises(KeyError):
+            r.start(bare, actors, 0, True)
 
     def test_native_run_to_the_winner(self):
         """{"version": 1, "scope", "run": {state, limit}} returns
