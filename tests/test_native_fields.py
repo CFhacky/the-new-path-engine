@@ -231,14 +231,13 @@ class KernelFields(unittest.TestCase):
         with bridge.native(self.exe, "replay"), self.assertRaises(bridge.Unsupported) as caught:
             bridge.turn(s, {"main": "Darkness"})
         self.assertEqual(str(caught.exception), "field zone")
-        # Darkness laid where a sense could act on an unseen foe: the slice
-        # leaves senses past hiding zones to the reference, as at load.
-        s = with_tape(base, [])
-        s["sheets"][1]["card"]["senses"] = {"scent": {"range": 30}}
-        with bridge.native(self.exe, "replay"), self.assertRaises(bridge.Unsupported) as caught:
-            bridge.turn(s, {"main": "Darkness"})
-        self.assertEqual(str(caught.exception), "senses with sight-blocking zones")
-        # Silence hides nobody: senses stay in the slice.
+        # Darkness laid where a sense acts on an unseen foe: senses past
+        # hiding zones run on the kernel too.
+        for seed in range(6):
+            s = scene(seed, [DARKNESS])
+            s["sheets"][1]["card"]["senses"] = {"scent": {"range": 30}}
+            self.parity(s, [{"main": "Darkness"}, {}, {}])
+        # Silence hides nobody.
         s = scene(0, [SILENCE])
         s["sheets"][1]["card"]["senses"] = {"scent": {"range": 30}}
         self.parity(s, [{"main": "Silence"}, {}])

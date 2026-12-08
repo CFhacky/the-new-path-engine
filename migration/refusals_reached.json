@@ -11,7 +11,7 @@
    "withdrawal": null
   },
   "campaign:retsu-fresh": {
-   "spiritual-sense": "actor key invisible"
+   "spiritual-sense": null
   },
   "committed": {
    "duel-0.trace.json": null,
@@ -135,15 +135,15 @@
    "dark-zone-duel": null
   },
   "sensing:invisible": {
-   "hearing=False": "actor key invisible",
-   "hearing=True": "actor key invisible",
-   "unseen-adjacent": "actor key invisible"
+   "hearing=False": null,
+   "hearing=True": null,
+   "unseen-adjacent": null
   },
   "sensing:senses": {
-   "blindsense": "actor key invisible",
-   "blindsight": "actor key invisible",
-   "scent": "actor key invisible",
-   "tremorsense": "actor key invisible"
+   "blindsense": null,
+   "blindsight": null,
+   "scent": null,
+   "tremorsense": null
   },
   "spells": {
    "Acid Splash": null,
