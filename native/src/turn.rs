@@ -4107,7 +4107,7 @@ impl Turn {
             } else if window == "main" && has("purge") {
                 (85, "remove ongoing impairment")
             } else if window == "main" && has("heal") {
-                if cautious && hp > 22 && u.get("saw_idle") != Some(&json!(true)) {
+                if cautious && hp * 3 > maximum && !u.get("saw_idle").is_some_and(truthy) {
                     (-1, "preserve main action under pressure")
                 } else {
                     (if hp * 4 <= maximum { 75 } else { -1 }, "reserve healing until quarter health")
