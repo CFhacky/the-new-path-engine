@@ -60,7 +60,7 @@ class HostedWitness(unittest.TestCase):
         self.assertEqual(reply["receipt"]["exit"],0)
     def test_http_invokes_the_binary(self):
         with self.post(json.dumps({"synthetic":True,"packet":packet()}).encode()) as r:self.check_receipt(json.load(r))
-    def test_mcp_exposes_only_readonly_witness(self):
+    def test_mcp_exposes_readonly_witness_and_identical_blank_format(self):
         from mcp import ClientSession
         from mcp.client.streamable_http import streamablehttp_client
         import httpx
@@ -70,12 +70,34 @@ class HostedWitness(unittest.TestCase):
             async with streamablehttp_client(self.url+"/mcp",httpx_client_factory=local_client) as (read,write,_), ClientSession(read,write) as c:
                 await c.initialize()
                 listing=(await c.list_tools()).tools
-                self.assertEqual([t.name for t in listing],["inspect_synthetic_witness"])
-                self.assertTrue(listing[0].annotations.readOnlyHint)
-                reply=await c.call_tool(listing[0].name,{"synthetic":True,"packet":packet()})
+                self.assertEqual({t.name for t in listing},{"inspect_synthetic_witness","get_gm_record_format"})
+                self.assertTrue(all(t.annotations.readOnlyHint for t in listing))
+                fields=next(t.inputSchema for t in listing if t.name=="get_gm_record_format")
+                self.assertEqual(fields.get("properties",{}),{})
+                form=await c.call_tool("get_gm_record_format",{})
+                self.assertFalse(form.isError,form)
+                content=form.structuredContent or json.loads(form.content[0].text)
+                with urllib.request.urlopen(self.url+"/v1/ordinary-record.md",timeout=4) as published:
+                    self.assertEqual(published.headers["X-Record-Format-Version"],"1.0.1")
+                    raw=published.read()
+                self.assertEqual(content["record_type"],"ordinary_note")
+                self.assertEqual(content["standard_version"],"1.0.1")
+                self.assertEqual(content["writes"],0)
+                self.assertEqual(raw.decode(),content["markdown"])
+                self.assertEqual([line for line in content["markdown"].splitlines() if line.startswith("## ")],
+                    ["## Scope and source","## Confirmed in play","## Pending and proposed","## Authority and corrections"])
+                self.assertEqual(hashlib.sha256(raw).hexdigest(),content["sha256"])
+                self.assertNotIn("https://",content["markdown"])
+                reply=await c.call_tool("inspect_synthetic_witness",{"synthetic":True,"packet":packet()})
                 self.assertFalse(reply.isError,reply)
                 self.check_receipt(reply.structuredContent or json.loads(reply.content[0].text))
         asyncio.run(exercise())
+    def test_format_rejects_input(self):
+        msg={"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_gm_record_format","arguments":{"note":"synthetic unwanted input"}}}
+        with self.post(json.dumps(msg).encode(),"/mcp") as response:
+            rejection=json.load(response)
+            self.assertEqual(rejection["error"]["code"],-32602)
+            self.assertNotIn("synthetic unwanted input",json.dumps(rejection))
     def test_reject_wrong_scope_duplicate_records_and_private_source_links(self):
         a=packet();b=packet();b["episodes"]*=2
         c=packet();c["episodes"][0]["source"]="https://example.org/private"

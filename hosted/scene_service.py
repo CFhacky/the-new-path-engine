@@ -1,4 +1,4 @@
-"""Stateless playtest transport. Only the witness evaluator is exposed."""
+"""Stateless playtest transport. A synthetic witness evaluator and a fixed blank record form."""
 import hashlib
 import json
 import logging
@@ -74,6 +74,40 @@ def inspect_synthetic_witness(synthetic:bool, packet:dict)->dict:
     """Check a fictional witness packet using Rust. No private or live data. Return the actual stdout receipt."""
     return verify(synthetic,packet)
 
+RECORD_FORMAT_VERSION = "1.0.1"
+ORDINARY_TEMPLATE = """## Scope and source
+Record ID: [existing stable ID or Notion page URL]
+Universe / lane / branch: [universe, lane, live or named synthetic branch]
+As of: [established in-world date and clock, or Unknown]
+Source: [stable URL or master file and exact heading, lines or event]
+
+## Confirmed in play
+- [What actually happened, who did or witnessed it, and existing tags.]
+- [A report, if relevant: who told whom what; do not confirm the underlying assertion.]
+
+## Pending and proposed
+- Proposed — [offer or unbooked possibility]
+- Pending — [what was accepted or submitted, who is responsible, and what is still missing]
+
+## Authority and corrections
+Controlling record: [canonical URL or uniquely resolvable record ID]
+Effect receipt: None
+Supersedes: None
+Superseded by: None
+"""
+TEMPLATE_SHA256 = hashlib.sha256(ORDINARY_TEMPLATE.encode("utf-8")).hexdigest()
+
+@mcp.tool(annotations=ToolAnnotations(readOnlyHint=True,destructiveHint=False,idempotentHint=True,openWorldHint=False))
+def get_gm_record_format()->dict:
+    """Return the blank ordinary GM note in Markdown. Call with no arguments. Never send campaign data. Filing uses the private destination and its native template."""
+    return {"standard_version": RECORD_FORMAT_VERSION, "record_type": "ordinary_note", "markdown": ORDINARY_TEMPLATE,
+            "sha256": TEMPLATE_SHA256, "writes": 0}
+
+@mcp.custom_route("/v1/ordinary-record.md",methods=["GET"])
+async def ordinary_record_form(request):
+    return PlainTextResponse(ORDINARY_TEMPLATE,headers={"X-Record-Format-Version": RECORD_FORMAT_VERSION,
+            "ETag": '"'+TEMPLATE_SHA256+'"', "X-Content-Type-Options":"nosniff"})
+
 @mcp.custom_route("/health",methods=["GET"])
 async def health(request):
     return JSONResponse({"service":"synthetic-witness","ready":BINARY.is_file()},status_code=200 if BINARY.is_file() else 503)
@@ -106,6 +140,16 @@ class BodyLimit:
             if len(data)>LIMIT:
                 return await PlainTextResponse("Request too large",status_code=413)(scope,receive,send)
             if not msg.get("more_body",False):break
+        if scope.get("path", "").rstrip("/") == "/mcp":
+            try:
+                message=json.loads(data)
+            except (ValueError, RecursionError):
+                message=None
+            params=message.get("params") if isinstance(message,dict) else None
+            if (isinstance(params,dict) and message.get("method")=="tools/call"
+                    and params.get("name")=="get_gm_record_format" and params.get("arguments",{})!={}):
+                error={"jsonrpc":"2.0","id":message.get("id"),"error":{"code":-32602,"message":"The blank form takes no arguments."}}
+                return await JSONResponse(error)(scope,receive,send)
         used=False
         async def replay():
             nonlocal used
