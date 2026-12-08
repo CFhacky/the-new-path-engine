@@ -66,9 +66,10 @@ UNRESOLVED = re.compile(r"lethal trigger requires (?:spatial )?scene binding: (.
 # Any creature the D35E import converts (bestiary first, then summon) fights
 # under its name in lower case with hyphens: owlbear, bear-brown, dire-rat-d35e
 # when a name above already takes it. D35E has no hybrid Parry and no sourced
-# 3.5 conversion is approved (GM_RULINGS_REQUIRED.md), so its defense is this
-# labelled fixture, and the fight prints it with the features the card leaves out.
-D35E_DEFENSE = 10
+# 3.5 conversion is approved (GM_RULINGS_REQUIRED.md). A 3.5 creature defends
+# with its AC alone, so it gets no active defense (0: no parry roll succeeds),
+# and the fight prints that with the features the card leaves out.
+D35E_DEFENSE = 0
 D35E_NOTES = {}
 
 
@@ -108,7 +109,7 @@ def d35e_sheet(pack, name):
         raise SystemExit(f"D35E {name} does not convert: {exc}") from None
     speed = d35e_import.creatures(pack)[d35e_import.rule_key(name)]["data"]["attributes"]["speed"]
     land = int((speed.get("land") or {}).get("total") or 0)
-    notes = [f"hybrid defense {D35E_DEFENSE} (fixture: no sourced 3.5 conversion)"]
+    notes = ["no hybrid parry (3.5 creature: AC only)"]
     notes += [f"left out: {item}" for item in report["card"].get("omitted", [])]
     return report, dict(speed=land or 30), notes
 
