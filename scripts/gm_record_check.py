@@ -108,7 +108,7 @@ def check(raw, *, expected_source=None, proposed_only=(), superseded_receipts=()
     report = {"standard": STANDARD, "scope": "ordinary_note", "writes": 0, "errors": errors}
     try:
         text = body(raw)
-    except (ValueError, KeyError, TypeError) as exc:
+    except (ValueError, KeyError, TypeError, AttributeError) as exc:
         err("readback", str(exc))
         return dict(report, status="invalid")
     sections = {}
@@ -180,6 +180,10 @@ def check(raw, *, expected_source=None, proposed_only=(), superseded_receipts=()
     for item in confirmed:
         if STATE.match(item) or canon(item) in ptexts:
             err(HEADINGS[1], "A proposed/pending entry cannot be filed as confirmed")
+        label = re.split(r"\s+[—–-]\s+|:\s+", item, maxsplit=1)[0].casefold()
+        if re.match(r"^(?:referee|gm)[ -](?:only\s+)?(?:evidence|audit|note)\b", label) and re.search(
+                r"\b(?:not played|unplayed|out[ -]of[ -]play)\b", label):
+            err(HEADINGS[1], "Explicitly unplayed referee evidence belongs under Authority and corrections")
         for needle in proposed_only:
             if canon(needle) and canon(needle) in canon(item):
                 err(HEADINGS[1], "A reviewer-supplied proposed-only assertion appears as confirmed")

@@ -81,6 +81,15 @@ class OrdinaryRecordTests(unittest.TestCase):
         self.assertEqual(check("## Opening rolls\n## Scene log\nCanon log: LOG-123")["status"], "outside_template")
         self.assertEqual(check("```markdown\n"+FORM+"```")["status"], "outside_template")
 
+    def test_explicitly_unplayed_referee_evidence_uses_authority_section(self):
+        audit = "Referee evidence (GM-only, not played) — The clerk later checked the order book."
+        wrong = FORM.replace("The keeper held the chain.", audit)
+        self.assertEqual(check(wrong)["errors"][0]["field"], "Confirmed in play")
+        fixed = FORM + "\n- " + audit
+        self.assertEqual(check(fixed)["status"], "valid_structure")
+        played = FORM.replace("The keeper held the chain.", "The keeper received and read a clerk's report. She was not told how the clerk learned it.")
+        self.assertEqual(check(played)["status"], "valid_structure")
+
     def test_cli_reads_source_without_writing(self):
         with tempfile.TemporaryDirectory() as d:
             f = Path(d) / "synthetic.md"

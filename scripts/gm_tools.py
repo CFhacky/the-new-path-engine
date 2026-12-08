@@ -24,6 +24,7 @@ if not __package__:
 from . import gm_evidence, gm_recorder, gm_rules
 from .gm_scene import SCENE_TOOLS
 from .gm_close import reconcile_session_close
+from .gm_record_check import check as check_ordinary_record
 from .gm_impact import ruling_impact_report
 from .gm_planning import check_adventure_branch, check_continuity, npc_decision_brief, trace_information
 
@@ -343,6 +344,23 @@ def record_campaign_change(event: dict, confirm: str | None = None) -> dict:
     return gm_recorder.record_campaign_change(notion_call, event, confirm)
 
 
+def validate_gm_record(readback: str | dict, expected_source: str | None = None,
+                       proposed_only: list[str] | None = None,
+                       superseded_receipts: list[str] | None = None,
+                       unsettled_effects: list[str] | None = None) -> dict:
+    """Check the ordinary Notion note after reading it back. Pass the saved Markdown
+    or full fetch JSON, with independent source/receipt evidence when available.
+    This private tool only checks supplied content and never reads a URL or writes.
+    A valid structure does not prove a narrated event or an applied resource change.
+    Specialized records and the handoff use their own formats.
+    """
+    raw = readback if isinstance(readback, str) else json.dumps(readback)
+    return check_ordinary_record(raw, expected_source=expected_source,
+                                 proposed_only=proposed_only or [],
+                                 superseded_receipts=superseded_receipts or [],
+                                 unsettled_effects=unsettled_effects or [])
+
+
 def serve():
     try:
         from mcp.server.fastmcp import FastMCP
@@ -352,13 +370,16 @@ def serve():
         "During campaign play, when the player engages a civilian, call engage_npc "
         "and use decide_npc for their decision. If it returns consider_responses, "
         "complete its follow-up yourself before narrating. Keep private evidence "
-        "backstage. Use remember_scene for what was actually played."
+        "backstage. Use remember_scene for what was actually played. Before reporting "
+        "an ordinary GM note verified, read the saved Notion page and call validate_gm_record. "
+        "Check claims and receipts independently."
     ))
     server.add_tool(load_gm_skill)
     server.add_tool(lookup_canon)
     server.add_tool(check_triggers)
     server.add_tool(resolve_rule)
     server.add_tool(record_campaign_change)
+    server.add_tool(validate_gm_record)
     for tool in (*PLANNING_TOOLS, *SCENE_TOOLS):
         server.add_tool(tool)
     server.run(transport="stdio")
@@ -384,6 +405,7 @@ def main():
         "check-triggers": check_triggers,
         "resolve-rule": resolve_rule,
         "record-campaign-change": record_campaign_change,
+        "validate-gm-record": validate_gm_record,
         **{tool.__name__.replace("_", "-"): tool for tool in (*PLANNING_TOOLS, *SCENE_TOOLS)},
     }
     for name in extra:
