@@ -196,7 +196,8 @@ def plan_gm_record(page_url: str, readback: dict, request: dict) -> dict:
         if action == "amend":
             reason = request.get("correction","").strip()
             source = normalized(request.get("correction_source","").strip())
-            if not reason or not source or "\n" in reason+source or source not in cleaned or reason not in cleaned.split("## "+HEADINGS[3])[-1]:
+            authority = cleaned.split("## "+HEADINGS[3])[-1]
+            if not reason or not source or "\n" in reason+source or source not in authority or reason not in authority:
                 raise ValueError("Include the correction and its source in Authority and corrections")
             if not (re.search(r'https://\S+', source) or re.search(r'\.md\b',source,re.I)):
                 raise ValueError("Supply a stable correction source")

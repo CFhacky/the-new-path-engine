@@ -116,7 +116,7 @@ class OrdinaryWriter(unittest.TestCase):
         a=Page()
         first=a.run(FILE)
         req=correction(first["revision"])
-        for bad in [dict(req,correction=""),dict(req,correction_source=SRC+"bad"),
+        for bad in [dict(req,correction=""),dict(req,correction_source=SRC+"bad"),dict(req,correction_source=SRC),
                     dict(req,note_markdown=req["note_markdown"].replace(" / Arik / "," / someone else / ")),
                     dict(req,note_markdown=req["note_markdown"].replace(SRC,ERR)),
                     dict(req,note_markdown=req["note_markdown"]+"\nGM record end PORT-8")]:
