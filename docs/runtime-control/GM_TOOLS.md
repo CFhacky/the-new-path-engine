@@ -1,5 +1,7 @@
 # Campaign GM tools
 
+Before producing or consuming a GM handoff, load the [versioned format](GM_HANDOFF_FORMAT.md). Compare the packet’s format and version with the [schema](../../schemas/gm-handoff/v1.schema.json) you can actually read. If they differ, preserve the original packet and report the mismatch before acting on it. The [shared GM handoff format](https://app.notion.com/p/430e821484b081069f11d7c27860a638) gives a private route for clients without a Git checkout.
+
 The server exposes sixteen tools. See [on-demand NPC and DMG decisions](GM_SCENES.md)
 for the five scene interfaces and twelve conditional procedures. See [adventure planning and session close](GM_PLANNING.md)
 for the six planning and review tools, the Rust branch evaluator, and worked examples.

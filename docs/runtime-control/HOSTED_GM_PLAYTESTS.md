@@ -2,6 +2,10 @@
 
 In the New Path GM Playtests projects, the game master can call the same `gm-scene` Rust binary from ChatGPT or Claude through the chat’s own sandbox. This route is for synthetic playtests. It has no connection to the live journal or session close. The `gm-scene` binary reads one JSON object per line from stdin and returns one JSON object per line.
 
+## Before passing a scene to another GM
+
+Open the [shared GM handoff format](https://app.notion.com/p/430e821484b081069f11d7c27860a638) from the project instructions when saving or resuming GM work. A checkout of this engine carries the same [format](GM_HANDOFF_FORMAT.md) and [schema](../../schemas/gm-handoff/v1.schema.json). Use the published version for the shared packet. If an installed skill predates this format, follow the shared reference for the packet and keep its existing scope and permissions. If you cannot read a supported version, report that gap before taking any action that depends on the packet. Keep session prose and private referee material on their respective surfaces.
+
 ## When a hosted GM resumes a transaction
 
 In a cross-GM playtest, the public witness endpoint evaluates fictional testimony only. Use the configured private recorder for a played debit. A connected Notion workspace can provide evidence without giving the chat the recorder or its journal.

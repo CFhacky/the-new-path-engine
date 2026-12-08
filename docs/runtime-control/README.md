@@ -9,6 +9,8 @@ This folder governs the boundary between live campaign state and the mechanics e
 3. `AUTHORITY_AND_MIRROR_POLICY.md` — why current state stays in Notion and GitHub stores dated exports only.
 4. `NOTION_INSTALLATION.md` — installed page IDs, router wiring, and mirror destinations.
 
+For a handoff between GMs or a retry after a lost reply, read the [handoff format](GM_HANDOFF_FORMAT.md) and its [machine schema](../../schemas/gm-handoff/v1.schema.json) before acting on the packet. This applies alongside the lane resume card and the existing close procedure. Hosted assistants can open the [shared GM handoff format](https://app.notion.com/p/430e821484b081069f11d7c27860a638).
+
 ## Runtime surfaces
 
 - **Notion hub:** [The New Path Engine — Runtime Control Layer](https://app.notion.com/p/3c4e821484b0814987e1cc411466bfe7)
