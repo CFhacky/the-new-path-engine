@@ -1,0 +1,127 @@
+# Codex D&D 3.5 magic items (magic_item, epic_item)
+
+`scripts/importers/codex_dnd35_items.py` turns 3.5 magic items from the Codex
+export into engine rules. Each converted item is checked by
+`abilities.py`. The table at
+`scripts/importers/data/codex_dnd35_items/rules.json` holds the rules and a
+sha256 of each row's full text. It does not hold the text itself.
+
+## What converts
+
+- **Weapons** (`weapon`): "+N <properties> <base weapon>" rows become a
+  profile on the SRD base weapon. Attack and damage come from the wielder,
+  plus the item's enhancement. Keen doubles the threat range. Flaming, frost,
+  shock and corrosive add a 1d6 energy rider. Ranged weapons keep their range
+  increment as their maximum range. Large and Small weapons scale their dice.
+- **Weapon properties** (`property`): the special ability on its own. It
+  takes the wielder's weapon (dice, critical, ranged) as parameters, so it
+  goes on any weapon.
+- **Worn static bonuses** (`worn`): deflection, natural armor, armor bonus,
+  insight and luck AC, saves and attack bonuses. These apply at the start of
+  the encounter. Rows priced "+1 to +N" take a `bonus` parameter that is
+  checked against the range.
+- **Charged or activated powers** (`activated`): N/day or charge powers
+  become manual abilities that pay from a named pool (`cx_<item>`, with max
+  and reset). Examples are Flame Tongue's ray, Gloves of Flame and Ring of
+  Avoidance.
+- **Staffs** (`staff`): every listed spell that the D35E or PRC8 spell
+  converters already compile is cast at the staff's caster level. It uses
+  that level's DC and pays from a 50-charge pool.
+
+Each item's receipt lists the parts the engine cannot run yet. Examples are
+burst critical dice, bane, holy and unholy, materials, and attacks of
+opportunity from staff casting. These parts are left out and are never
+approximated. Rows that `other_editions` already converts (Cloak of
+Resistance, Protection, Vest of the Archmagi and others) stay with it:
+`codex_converted` returns False for them.
+
+## Run it
+
+Fight with an item equipped on any control sheet or D35E creature:
+
+    python scripts/importers/codex_dnd35_items.py fight hobgoblin --item "Flame Tongue" vs owlbear --seed 3
+    python scripts/importers/codex_dnd35_items.py fight evoker --item "Gauntlets Of The Blazing Arc" --item "Ring Of Avoidance" vs hobgoblin --count 5
+    python scripts/importers/codex_dnd35_items.py fight hobgoblin --item "Energy Aura" vs dire-rat
+
+`--item` applies to the fighter named just before it. It can be repeated.
+The fight runs on the Rust kernel when one is built, and on the Python
+reference otherwise. If a charged power cannot resolve (for example a ray
+against a creature with no Dodge rating), the wielder uses its weapon.
+
+Other commands:
+
+    python scripts/importers/codex_dnd35_items.py --list            # every converted item and its kind
+    python scripts/importers/codex_dnd35_items.py --verify PATH     # receipts against a local export
+    python scripts/importers/codex_dnd35_items.py                   # the report below
+
+In code, `compile_item(name, book=None, **params)` returns the rules and a
+receipt, and `equip(card, name, book)` adds the item to a card. The sheet key
+is `codex_item`. Once the shared sheet-key hook is on main, register it in
+`SHEET_KEYS`:
+
+    "codex_item": (lambda name, params, raw: codex_dnd35_items.sheet_entry(name, params, raw),
+                   {"book", "family"}, True)
+
+## Rebuilding
+
+The table is built from the private export:
+
+    python -m scripts.importers.codex_dnd35_items_lib.build --export PATH
+
+Hand translations are in `codex_dnd35_items_lib/specs.py`. The parsers are in
+`parse.py` and `weapons.py`. Gap tags that start with "needs primitive" or
+"needs converter" were reviewed. "source: no combat effect found (keyword
+triage)" means only a keyword scan read the row. Many of those rows are
+utility items with no combat effect, but they have not been read one by one.
+
+## Tests
+
+`tests/test_codex_dnd35_items.py` runs without the export. It checks that
+every converted row validates, that the table holds no text, and that
+specific item numbers are correct. It also checks kernel parity: every
+converted row is equipped on the control hobgoblin, and its first turn must
+be identical on the Python reference and the Rust kernel. With
+`NATIVE_REQUIRED=1`, the parity test must run.
+
+<!-- generated: python scripts/importers/codex_dnd35_items.py -->
+| Family | Distinct rows | Converted here | Kept by other_editions | Gap named |
+|---|---:|---:|---:|---:|
+| magic_item | 1449 | 273 | 10 | 1166 |
+| epic_item | 130 | 4 | 3 | 123 |
+
+| Rule kind | Rows |
+|---|---:|
+| weapon | 200 |
+| worn | 35 |
+| activated | 26 |
+| property | 14 |
+| staff | 10 |
+
+| Gap | Rows |
+|---|---:|
+| source: no combat effect found (keyword triage) | 559 |
+| needs converter: spell effect not in a converted spell record | 155 |
+| needs primitive: skill modifier | 99 |
+| armor item (max Dex and check penalty) | 89 |
+| needs primitive: critical-hit damage rider | 55 |
+| needs primitive: damage reduction modifier | 48 |
+| needs primitive: speed modifier | 45 |
+| needs primitive: summoned creature | 32 |
+| needs primitive: condition on the target | 27 |
+| needs primitive: line area | 25 |
+| needs primitive: ability damage or drain | 24 |
+| source: full text unreadable (OCR) | 23 |
+| needs primitive: damage to a creature that strikes the wearer | 17 |
+| needs primitive: energy resistance modifier | 17 |
+| source: no listed staff spell converts | 16 |
+| needs primitive: ability score modifier | 14 |
+| needs primitive: spell resistance modifier | 14 |
+| needs primitive: modifier limited by target type or alignment | 9 |
+| source: staff caster level unreadable | 4 |
+| needs primitive: modifier limited by target type | 2 |
+| source: row is a fragment of another entry | 1 |
+| needs primitive: weapon property flamin | 1 |
+| needs primitive: weapon property flam ing | 1 |
+| needs primitive: Huge weapon damage scaling | 1 |
+| needs primitive: polymorph | 1 |
+<!-- end generated -->
