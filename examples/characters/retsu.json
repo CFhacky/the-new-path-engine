@@ -1,0 +1,44 @@
+{
+  "name": "Retsu",
+  "system": "35",
+  "status": "campaign NPC, values pending owner sign-off",
+  "scope": "Key 2 (Yachiru, Bankai unlocked), the key the Retsu rehearsals fought. Sealed Minazuki full attack, Parry and Dodge, DR, SR, saves and Kaido heal only. Every value the page marks pending (hp, DR, SR, deflection, ability scores, Bankai) is used as written and is not an owner ruling.",
+  "source": "The New Path NPCs: Retsu Unohana (Yachiru Unohana), https://app.notion.com/p/3d0e821484b0814f9ec8e8c15526ade5, last edited 2026-09-03, captured 2026-09-11 in CFhacky/campaign-development-vault projects/archived/combat-records/party-trials/sources/retsu.json at 5bcfc168f75f965f471ebf293ea1d39f9fc4bd8d, file sha256 81d1db5a456dedd5a961af47aa999d6fc1824cacecdfd7ca5fbefa04e74d340d. Minazuki: Artifacts page https://app.notion.com/p/3d0e821484b08117bf36e610340b6ef5, captured as party-trials/repertoire/authority/minazuki.json, file sha256 f5c86bffaffd44e918ad2f8fe285b38ac3b72234ff34216d27606821420a6d3f.",
+  "reviewed": true,
+  "attributes": {"str": 34, "dex": 26, "con": 28, "int": 24, "wis": 34, "cha": 22},
+  "hp": 295,
+  "ac": 30,
+  "touch": 30,
+  "dr": 15,
+  "sr": 31,
+  "defense": 19,
+  "dodge": 12,
+  "initiative": 12,
+  "bab": 20,
+  "saves": {"fort": 21, "ref": 14, "will": 24},
+  "skills": {"Listen": 15, "Spot": 25, "Concentration": 32, "Heal": 40},
+  "pools": {"slot6": {"max": 7, "reset": "day"}},
+  "abilities": {
+    "Minazuki": {"time": "main", "effects": [
+      {"op": "profile", "accuracy": 39, "dice": "1d10", "bonus": 21, "critical": 19, "power_category": "one_hand"},
+      {"op": "profile", "accuracy": 34, "dice": "1d10", "bonus": 21, "critical": 19, "power_category": "one_hand"},
+      {"op": "profile", "accuracy": 29, "dice": "1d10", "bonus": 21, "critical": 19, "power_category": "one_hand"},
+      {"op": "profile", "accuracy": 24, "dice": "1d10", "bonus": 21, "critical": 19, "power_category": "one_hand"}
+    ]},
+    "Kaido heal": {"time": "main", "cost": {"slot6": 1}, "effects": [{"op": "heal", "value": 150}]}
+  },
+  "omitted": [
+    "Bankai: 60-ft pool, liquid waves 6d6+12, blade sphere, fast healing 20 and its end on a blow to -1 (fast healing is declared per encounter as regeneration)",
+    "Shikai Minazuki",
+    "Hidden daggers and Hidden Blade",
+    "Hakuda unarmed strike and Hakuda Parry",
+    "Reiatsu Pressure",
+    "Shunpo",
+    "Eight Thousand Styles, Combat Expertise, Improved Disarm and Improved Trip",
+    "Master Healer and the Heal skill's restoration",
+    "Kido other than heal: Shakkaho, Raikoho, Sajo Sabaku, Danku, the cure line, regenerate, restoration; spell preparation (every 6th-level slot is counted for heal)",
+    "Eishohaki silent casting and defensive casting",
+    "Enhanced Durability nonlethal threshold and staggering immunity",
+    "Darkvision and Reiatsu sense"
+  ]
+}
