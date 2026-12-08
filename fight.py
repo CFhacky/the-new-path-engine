@@ -40,6 +40,7 @@ import conversion  # noqa: E402
 import d35e_import  # noqa: E402
 from importers import codex_gurps3e  # noqa: E402
 from importers import codex_dnd35_creature  # noqa: E402
+from importers import codex_other_editions  # noqa: E402
 import kernel_bridge  # noqa: E402
 import pit  # noqa: E402
 import retsu_fresh  # noqa: E402
@@ -161,6 +162,9 @@ def sheet(name, pit_cards):
         report, actor, notes = found
         D35E_NOTES["Codex " + report["card"]["name"]] = notes
         return report, actor
+    found = codex_other_editions.fighter(name)
+    if found:
+        return found
     raise SystemExit(f"unknown fighter {name!r}; try: {', '.join(names())} "
                      "or any D35E or Codex creature (python fight.py --list)")
 
@@ -304,6 +308,8 @@ def main(argv=None):
         print(f"\nGURPS 3e creatures ({len(g3)}): " + ", ".join(g3))
         cx = sorted(codex_dnd35_creature.creature_names())
         print(f"\nCodex 3.5 creatures ({len(cx)}): " + ", ".join(cx))
+        codex5e = sorted(codex_other_editions.fighter_names())
+        print(f"\n5e Codex creatures ({len(codex5e)}): " + ", ".join(codex5e))
         return 0
     side_a, side_b = teams([x.lower() for x in args.fighters])
     title = " and ".join(side_a) + " vs " + " and ".join(side_b)

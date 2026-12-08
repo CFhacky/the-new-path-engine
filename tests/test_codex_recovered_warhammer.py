@@ -1,0 +1,221 @@
+"""Recovered-text 40K Roleplay and WFRP rows: conversion, gaps and kernel parity.
+
+The recovered book text lives only in the owner's private Codex export, outside
+Git. Every test here skips, with the reason, when that export is absent (as on
+CI). Nothing read from it is written to the repository.
+"""
+
+import copy
+import json
+import sys
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path[:0] = [str(ROOT / "scripts"), str(ROOT / "tests")]
+
+import characters  # noqa: E402
+import kernel_bridge as bridge  # noqa: E402
+import roster as r  # noqa: E402
+from importers import codex_recovered_warhammer as m  # noqa: E402
+from native_gate import NATIVE, kernel  # noqa: E402
+
+CONTROLS = ROOT / "examples" / "characters" / "controls"
+SKIP = (f"no private Codex export with recovered text at {m.export_path()} "
+        "(set NEW_PATH_CODEX_EXPORT); book text is never in the repository")
+GAP_PREFIXES = ("needs primitive: ", "needs converter: ", "source: ", "no combat rule: ")
+FIXTURE = dict(attack=5, strength_bonus=3)  # labelled fixture wielder: attack +5, SB 3
+
+
+def dumps(x):
+    return json.dumps(x, sort_keys=True)
+
+
+def converted(kind):
+    for row in m.rows():
+        if m.kind(row) == kind and m.row_result(row)[0]:
+            yield row
+
+
+@unittest.skipUnless(m.available(), SKIP)
+class Conversion(unittest.TestCase):
+    def test_every_recovered_row_converts_or_names_its_gap(self):
+        rows = m.rows()
+        self.assertEqual(len(rows), 1934)
+        for row in rows:
+            ok, gap = m.row_result(row)
+            if not ok:
+                self.assertTrue(gap and gap.startswith(GAP_PREFIXES), (row["name"], gap))
+
+    def test_converted_counts(self):
+        counts, _, _ = m.report()
+        self.assertEqual({f: c["converted"] for f, c in counts.items()}, {
+            "wh40krp_weapon": 57, "wh40krp_armour": 29, "wfrp_gear": 17,
+            "wh40krp_gear": 0, "wh40krp_forcefield": 0, "wfrp_mutation": 0})
+
+    def test_only_recovered_rows_are_claimed(self):
+        import rule_sources
+
+        seen = 0
+        for row in rule_sources.exported(m.export_path()):
+            if row.get("fam") in m.FAMILIES and row.get("text_source") != "recovered":
+                key = (row["fam"], m.fold(row.get("book")), m.fold(row["name"]))
+                if key in m.recovered():
+                    continue  # a recovered twin shares the identity
+                edition = rule_sources.edition(row["sys"])
+                self.assertFalse(m.codex_converted(edition, row["fam"], row["book"], row["name"]))
+                self.assertIsNone(m.codex_gap(edition, row["fam"], row["book"], row["name"]))
+                seen += 1
+        self.assertGreater(seen, 50)
+
+    def test_profiles_take_the_source_numbers(self):
+        lasgun = next(x for x in m.rows() if x["name"] == "Lasgun"
+                      and x["book"].startswith("Dark Heresy") and "Core" in x["book"])
+        rule, receipt = m.compile_row(lasgun, **FIXTURE)
+        self.assertEqual(rule["effects"], [dict(op="profile", accuracy=5, dice="1d10", bonus=3,
+                                                multiplier=1, ranged=True, max_range=1312)])
+        self.assertEqual(receipt["text_source"], "recovered")
+        self.assertEqual(len(receipt["sha256"]), 64)
+        hand = next(x for x in m.rows() if x["name"] == "Hand Weapon")
+        rule, _ = m.compile_row(hand, **FIXTURE)
+        self.assertEqual(rule["effects"], [dict(op="profile", accuracy=5, dice="1d10", bonus=3,
+                                                multiplier=1)])
+        plate = next(x for x in m.rows() if x["name"] == "Full Plate Armour")
+        self.assertEqual(m.compile_row(plate)[0], {"dr": 5})
+
+    def test_weapons_need_the_wielder(self):
+        hand = next(x for x in m.rows() if x["name"] == "Hand Weapon")
+        with self.assertRaises(ValueError):
+            m.compile_row(hand)
+
+    def test_converted_rows_compile_on_a_sheet(self):
+        base = json.loads((CONTROLS / "hobgoblin-warrior.json").read_text(encoding="utf8"))
+        tmp = ROOT / "tests" / "_recovered_sheet.json"
+        try:
+            for kind in ("attack", "armour"):
+                for row in converted(kind):
+                    sheet = copy.deepcopy(base)
+                    if kind == "attack":
+                        rule, _ = m.compile_row(row, **FIXTURE)
+                        sheet["abilities"]["Recovered " + row["name"]] = rule
+                    else:
+                        sheet.update(m.compile_row(row)[0])
+                    tmp.write_text(json.dumps(sheet), encoding="utf8")
+                    report = characters.compile_files([tmp])
+                    self.assertTrue(report["ready"], (row["name"], report["errors"]))
+        finally:
+            tmp.unlink(missing_ok=True)
+
+    def test_no_recovered_text_in_the_repository_files(self):
+        """No 60-character run of any recovered text is in this converter's
+        committed files."""
+        files = [Path(m.__file__), Path(__file__),
+                 ROOT / "migration" / "IMPORT_codex_recovered_warhammer.md"]
+        committed = "\n".join(p.read_text(encoding="utf8") for p in files)
+        squash = lambda s: " ".join(s.split())  # noqa: E731
+        committed = squash(committed)
+        for row in m.rows():
+            text = squash(row["full"])
+            for start in range(0, max(1, len(text) - 60), 30):
+                self.assertNotIn(text[start:start + 60], committed, row["name"])
+
+    def test_import_report_matches_the_converter(self):
+        text = (ROOT / "migration" / "IMPORT_codex_recovered_warhammer.md").read_text(encoding="utf8")
+        marker = "<!-- generated: python scripts/importers/codex_recovered_warhammer.py --markdown -->"
+        start = text.index(marker)
+        body = text[text.index("\n", start) + 1:text.index("<!-- end generated -->")]
+        self.assertEqual(body.rstrip("\n"), m.markdown())
+
+
+@unittest.skipUnless(m.available(), SKIP)
+@unittest.skipUnless(NATIVE, "Rust unavailable")
+class KernelParity(unittest.TestCase):
+    """A short fight per converted weapon and armour: identical on the Python
+    reference and the Rust kernel. The wielder is the control hobgoblin with
+    the labelled fixture attack +5 and Strength Bonus 3."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.exe = kernel()
+        cls.evoker = characters.compile_files([CONTROLS / "evoker.json"])
+        cls.base = json.loads((CONTROLS / "hobgoblin-warrior.json").read_text(encoding="utf8"))
+
+    def fight(self, reports, plans, seed, rounds=3):
+        """Alternate turns for ``rounds`` rounds, each turn replayed on both
+        engines from the same dice; returns the logs of the turns played."""
+        state = r.start(
+            reports,
+            [dict(id="Evoker", team="a", position=[0, 0, 0], speed=30, living=True,
+                  dodge_override=dict(value=0, label="fixture: no Dodge")),
+             dict(id="Hob", team="b", position=[5, 0, 0], speed=30, standard=["Longsword"])],
+            seed, scoped=True,
+        )
+        state["order"] = [1, 0]
+        for u in state["units"]:
+            u["native"]["hp"] = 60
+        played = []
+        for turn in range(2 * rounds):
+            plan = plans[turn % 2]
+            _, live = r.step(copy.deepcopy(state), plan)
+            state["tape"], state["cursor"] = [list(f) for f in live["dice"]], 0
+            a, la = r.step(copy.deepcopy(state), plan)
+            with bridge.native(self.exe, "replay"):
+                b, lb = bridge.turn(copy.deepcopy(state), plan)
+            self.assertEqual(dumps(la), dumps(lb))
+            self.assertEqual(dumps(a), dumps(b))
+            played.append(la)
+            state = a
+            state.pop("tape", None)
+            state.pop("cursor", None)
+            if any(u["native"]["hp"] <= 0 for u in state["units"]):
+                break
+        return played
+
+    def test_converted_weapons_fight_identically(self):
+        tmp = ROOT / "tests" / "_recovered_wielder.json"
+        count = 0
+        try:
+            for row in converted("attack"):
+                label = "Recovered " + row["name"]
+                rule, _ = m.compile_row(row, **FIXTURE)
+                sheet = copy.deepcopy(self.base)
+                sheet["abilities"][label] = rule
+                tmp.write_text(json.dumps(sheet), encoding="utf8")
+                hob = characters.compile_files([tmp])
+                self.assertTrue(hob["ready"], hob["errors"])
+                for seed in range(2):
+                    with self.subTest(weapon=row["name"], book=row["book"], seed=seed):
+                        logs = self.fight([copy.deepcopy(self.evoker), hob],
+                                          [{"main": label}, {}], seed)
+                        self.assertTrue(any(e.get("ability") == label
+                                            for e in logs[0]["events"]), label)
+                count += 1
+        finally:
+            tmp.unlink(missing_ok=True)
+        self.assertEqual(count, 67)
+
+    def test_converted_armour_fights_identically(self):
+        """The evoker wears each armour (its DR) against the hobgoblin's
+        longsword."""
+        tmp = ROOT / "tests" / "_recovered_wearer.json"
+        evoker = json.loads((CONTROLS / "evoker.json").read_text(encoding="utf8"))
+        hob = characters.compile_files([CONTROLS / "hobgoblin-warrior.json"])
+        count = 0
+        try:
+            for row in converted("armour"):
+                sheet = copy.deepcopy(evoker)
+                sheet.update(m.compile_row(row)[0])
+                tmp.write_text(json.dumps(sheet), encoding="utf8")
+                wearer = characters.compile_files([tmp])
+                self.assertTrue(wearer["ready"], wearer["errors"])
+                self.assertEqual(wearer["card"]["dr"], sheet["dr"])
+                with self.subTest(armour=row["name"], book=row["book"]):
+                    self.fight([wearer, copy.deepcopy(hob)], [{"main": "Longsword"}, {}], 0)
+                count += 1
+        finally:
+            tmp.unlink(missing_ok=True)
+        self.assertEqual(count, 36)
+
+
+if __name__ == "__main__":
+    unittest.main()
