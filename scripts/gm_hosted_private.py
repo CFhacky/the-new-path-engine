@@ -49,7 +49,7 @@ def scoped_config(path):
     return policy["scopes"]
 
 
-def create_server(scopes, seed_secret, port=8789, *, sheet_reader=notion_call):
+def create_server(scopes, seed_secret, port=8789, *, sheet_reader=notion_call, scope_seed_secrets=None):
     server = FastMCP(
         "New Path Private GM",
         instructions="Use only in the private authorized GM campaign. Keep returned evidence "
@@ -86,7 +86,8 @@ def create_server(scopes, seed_secret, port=8789, *, sheet_reader=notion_call):
             arguments["modifiers"] = modifiers
         identity = json.dumps([scope, request_id, notion_id(sheet), operation, arguments],
                               sort_keys=True, ensure_ascii=False).encode()
-        seed = int.from_bytes(hmac.digest(seed_secret, identity, "sha256"))
+        key = (scope_seed_secrets or {}).get(scope, seed_secret)
+        seed = int.from_bytes(hmac.digest(key, identity, "sha256"))
 
         def read_sheet(request):
             if request != f"/pages/{notion_id(sheet)}":
