@@ -105,7 +105,7 @@ class KernelNarrow(unittest.TestCase):
                 state = cl.pit_state(options)
                 for u in state["units"]:
                     u["native"].update(no_head=True, no_neck=True, no_brain=True, is_mob=True, leader_down=True)
-                trace, _, _ = cl.record(copy.deepcopy(state), cl.pit_planner("measured", 8, {}), setup=options)
+                trace, _, _ = cl.record(copy.deepcopy(state), cl.pit_planner("measured", 8, {}), setup=options, step=cl.r.step)
                 self.replays(trace, state)
 
     def inspection(self, change):
@@ -115,7 +115,7 @@ class KernelNarrow(unittest.TestCase):
         state = cl.pit_state(options)
         change(state)
         planner = cl.pit_planner("measured", 40, {0: [{}], 2: [{}]})
-        trace, _, _ = cl.record(copy.deepcopy(state), planner, setup=options)
+        trace, _, _ = cl.record(copy.deepcopy(state), planner, setup=options, step=cl.r.step)
         self.replays(trace, state)
         return [e["event"] for a in trace["attempts"] for e in a["events"] if "event" in e]
 
@@ -144,7 +144,7 @@ class KernelNarrow(unittest.TestCase):
                 options = setup(5002)
                 state = cl.pit_state(options)
                 state["sheets"][0]["card"]["senses"] = spec
-                trace, _, _ = cl.record(copy.deepcopy(state), cl.pit_planner("measured", 6, {}), setup=options)
+                trace, _, _ = cl.record(copy.deepcopy(state), cl.pit_planner("measured", 6, {}), setup=options, step=cl.r.step)
                 self.replays(trace, state)
                 self.assertIn("activity", json.dumps(trace))
 

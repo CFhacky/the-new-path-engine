@@ -236,7 +236,9 @@ class KernelDefault(unittest.TestCase):
         self.assertKernel(seen)
         python, _, _ = cl.duel_sample(step=r.step)
         self.assertEqual(dumps(native), dumps(python))
-        self.assertEqual(dumps(python), dumps(committed))
+        # Provenance hashes the sheet file's bytes, which follow the
+        # checkout's line endings; the rest is platform-independent.
+        self.assertEqual(dumps(dict(python, provenance=None)), dumps(dict(committed, provenance=None)))
         with bridge.counting() as seen:
             entry, after = cl.attempt(copy.deepcopy(initial), {}, 0)
         self.assertKernel(seen)
@@ -251,8 +253,15 @@ class KernelDefault(unittest.TestCase):
                     written = (out / f"{stem}.trace.json").read_text(encoding="utf8")
                     expected = (TRACES / f"{stem}.trace.json").read_text(encoding="utf8")
                     if side == "python":
-                        # The rollback reproduces the committed traces exactly.
-                        self.assertEqual(written, expected, stem)
+                        # The rollback reproduces the committed traces exactly,
+                        # apart from the raw file hashes in provenance, which
+                        # follow the checkout's line endings (combat_log.PROVENANCE).
+                        a, b = json.loads(written), json.loads(expected)
+                        if a.get("provenance") == b.get("provenance"):
+                            self.assertEqual(written, expected, stem)
+                        else:
+                            self.assertEqual(json.dumps(dict(a, provenance=None), indent=2),
+                                             json.dumps(dict(b, provenance=None), indent=2), stem)
                     else:
                         # Equal as data; some trace mappings keep the
                         # kernel's key order (COMBAT_LOG.md: the committed

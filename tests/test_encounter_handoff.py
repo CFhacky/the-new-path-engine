@@ -260,7 +260,7 @@ class KernelTurn(unittest.TestCase):
                 for unit in opening["units"]:
                     self.assertEqual([unit["native"][k] for k in ("no_brain", "no_head", "no_neck")],
                                      [True, True, True])
-                after, _, initial = cl.record(opening, planner, setup=dict(handoff=stem))
+                after, _, initial = cl.record(opening, planner, setup=dict(handoff=stem), step=cl.r.step)
                 with bridge.native(exe, "replay"):
                     check = cl.replay(after, initial, bridge.turn)
                 self.assertFalse(check["diverged"], check)
