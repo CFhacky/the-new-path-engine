@@ -143,6 +143,11 @@ class Idioms(unittest.TestCase):
         self.assertEqual(receipt["kind"], "modifier")
         rule, receipt = p.compile_feat("Power Attack")
         self.assertEqual(rule["toggle"]["declare"], "power_attack")
+        # PRC Power Attack is a round-long mode capped at BAB (ft_poweratk.nss);
+        # the engine already caps it, and per_swing_power_cap would grant
+        # per-swing declarations the source does not have.
+        card = p.opt_in(dict(bab=4), "Power Attack")
+        self.assertEqual(card, dict(bab=4, audit_feats=["Power Attack"]))
         with self.assertRaises(p.Unsupported) as ctx:
             p.compile_feat("Legendary Wrestler", "epic_feat")
         self.assertEqual(ctx.exception.tag, "needs primitive: combat-maneuver check modifier")

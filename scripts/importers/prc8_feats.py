@@ -249,8 +249,7 @@ def _validate(rule):
 # per turn (plan "power_attack" / "expertise") and gated by a qualified SRD
 # feat check, so the idiom maps the PRC row to that declaration.
 TOGGLES = {
-    "FEAT_POWER_ATTACK": dict(audit="Power Attack", declare="power_attack",
-                              cap="per_swing_power_cap"),
+    "FEAT_POWER_ATTACK": dict(audit="Power Attack", declare="power_attack"),
     "FEAT_EXPERTISE": dict(audit="Combat Expertise", declare="expertise"),
 }
 
@@ -388,8 +387,10 @@ def opt_in(card, name, *, label=None, family="feat"):
 
     A modifier feat becomes an inline ``initial`` ability. A toggle feat adds
     the SRD feat to ``audit_feats`` (the engine certifies its prerequisites)
-    and, for Power Attack, sets the per-swing cap to the card's BAB, as
-    the PRC's own Power Attack is capped."""
+    and leaves the trade-off to the engine, which caps Power Attack at the
+    card's BAB as ft_poweratk.nss does. It does not set
+    ``per_swing_power_cap``: that field grants per-swing declarations, which
+    the PRC's round-long mode does not have."""
     import copy
 
     card = copy.deepcopy(card)
@@ -402,8 +403,6 @@ def opt_in(card, name, *, label=None, family="feat"):
     audit = card.setdefault("audit_feats", [])
     if spec["audit"] not in audit:
         audit.append(spec["audit"])
-    if spec.get("cap"):
-        card[spec["cap"]] = max(1, int(card.get("bab", 0)))
     return card
 
 
