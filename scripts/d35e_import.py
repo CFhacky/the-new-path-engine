@@ -23,6 +23,11 @@ from pathlib import Path
 import re
 import sys
 
+try:
+    from . import pcgen_lst
+except ImportError:
+    import pcgen_lst
+
 ROOT = Path(__file__).resolve().parents[1]
 VENDOR = ROOT / "vendor" / "d35e-community"
 SOURCE = "vendor/d35e-community/packs/"
@@ -615,6 +620,15 @@ def buff_effects(name, level, rounds, *, target, level_formula=None, row=None):
     return effects
 
 
+def pcgen_changes(kind, name):
+    """D35E-style changes from the vendored PCGen rsrd record of the same
+    name, None when PCGen has no typed bonus for it."""
+    try:
+        return (pcgen_lst.spell_changes if kind == "spells" else pcgen_lst.feat_changes)(name)
+    except pcgen_lst.Gap as exc:
+        raise Unsupported(exc.tag, exc.detail) from None
+
+
 def rule_key(name):
     return " ".join(name.casefold().split())
 
@@ -624,6 +638,10 @@ def classify_spell(entry):
     else None. Conversion itself still checks the remaining fields."""
     data = entry["data"]
     if data["damage"]["parts"] or BUFF_ACTION.search(_actions(data)):
+        return None
+    if pcgen_lst.by_key("spells").get(pcgen_lst.key(entry["name"])) and any(
+        k == "TEMPBONUS" for k, _ in pcgen_lst.by_key("spells")[pcgen_lst.key(entry["name"])]
+    ):
         return None
     return PROSE
 
@@ -674,6 +692,7 @@ def compile_spell(name, level, *, spell_level, concentration, cost, attack=None,
         raise Unsupported(tag)
     rule = casting_rule(data, cost)
     rounds = 0
+    pcgen = None
     actions = _actions(data)
     if data["damage"]["parts"]:
         effects, extra, scope = damage_effects(entry, level, dc)
@@ -704,8 +723,19 @@ def compile_spell(name, level, *, spell_level, concentration, cost, attack=None,
         if rounds < 1:
             raise Unsupported("instantaneous buff")
         level_formula = LEVEL_ACTION.search(actions)
-        effects = buff_effects(m[1], level, rounds, target="self",
-                               level_formula=level_formula[1] if level_formula else None)
+        linked = buffs().get(m[1]) if m else None
+        if linked is None or not linked["data"].get("changes"):
+            # D35E links no buff with changes: take PCGen's typed bonuses.
+            rows = pcgen_changes("spells", entry["name"])
+            if rows is not None:
+                linked = dict(name=entry["name"], data=dict(changes=rows))
+                pcgen = pcgen_lst.receipt("spells", entry["name"])
+        if linked is None and m is None:
+            raise Unsupported(PROSE)
+        effects = buff_effects(m[1] if m and not pcgen else entry["name"], level, rounds,
+                               target="self",
+                               level_formula=level_formula[1] if level_formula else None,
+                               row=linked)
         extra = {}
         scope = "caster only (touch buffs applied to the caster)"
     rule.update(extra)
@@ -721,6 +751,8 @@ def compile_spell(name, level, *, spell_level, concentration, cost, attack=None,
         concentration=concentration,
         scope=scope,
     )
+    if pcgen:
+        receipt.update(pcgen)
     return rule, receipt
 
 
@@ -842,11 +874,17 @@ def compile_modifier(pack_name, name, *, level=1):
     if type(level) is not int or level < 1:
         raise ValueError("invalid level")
     data = entry["data"]
+    row, pcgen = entry, None
     if not data.get("changes"):
-        raise Unsupported(PROSE)
-    if (data.get("changeFlags") or {}).get("firstChangeTargetSelectableOnDescription"):
+        # D35E has no changes: take PCGen's typed bonuses for a feat.
+        rows = pcgen_changes("feats", name) if pack_name == "feats" else None
+        if rows is None:
+            raise Unsupported(PROSE)
+        row = dict(name=entry["name"], data=dict(changes=rows))
+        pcgen = pcgen_lst.receipt("feats", name)
+    elif (data.get("changeFlags") or {}).get("firstChangeTargetSelectableOnDescription"):
         raise Unsupported("source: target chosen in description")
-    effects = buff_effects(entry["name"], level, None, target="self", row=entry)
+    effects = buff_effects(entry["name"], level, None, target="self", row=row)
     rule = dict(time="initial", effects=effects)
     receipt = dict(
         name=entry["name"],
@@ -857,6 +895,8 @@ def compile_modifier(pack_name, name, *, level=1):
         activation="active buff" if entry.get("type") == "buff" else "passive",
         scope="modifiers for the whole encounter",
     )
+    if pcgen:
+        receipt.update(pcgen)
     return rule, receipt
 
 

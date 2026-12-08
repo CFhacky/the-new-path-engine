@@ -312,8 +312,41 @@ class Modifiers(unittest.TestCase):
             d.compile_modifier("feats", "Improved Initiative")
         self.assertEqual(ctx.exception.tag, "initiative modifier")
         with self.assertRaises(d.Unsupported) as ctx:
-            d.compile_modifier("feats", "Power Attack")
+            d.compile_modifier("feats", "Cleave")
         self.assertEqual(ctx.exception.tag, d.PROSE)
+        with self.assertRaises(d.Unsupported) as ctx:
+            d.compile_modifier("feats", "Power Attack")
+        self.assertEqual((ctx.exception.tag, ctx.exception.detail),
+                         ("PCGen variable bonus", "PowerAttackMax"))
+
+    def test_pcgen_bonus_fills_a_buff_d35e_lacks(self):
+        """Foresight's D35E record links a common buff that does not exist;
+        PCGen's TEMPBONUS gives +2 insight to Reflex and AC."""
+        rule, receipt = d.compile_spell("Foresight", 17, spell_level=9, concentration=20,
+                                        cost={"slot9": 1})
+        self.assertEqual([(e["stat"], e["value"], e["turns"]) for e in rule["effects"]],
+                         [("ref", 2, 1700), ("ac", 2, 1700)])
+        self.assertEqual(receipt["pcgen"], "vendor/pcgen-rsrd (spells)@63468e8795d5")
+
+    def test_pcgen_lst_merges_mod_lines(self):
+        import pcgen_lst
+
+        merged = pcgen_lst.parse([
+            "SOURCELONG:x	SOURCESHORT:y",
+            "Bless	TYPE:Divine	DESC:short",
+            "Bless.MOD	TEMPBONUS:ANYPC|COMBAT|TOHIT|1|TYPE=Morale",
+            "Bless.COPY=Bless II	DESC:copy",
+            "Gone	TYPE:x",
+            "Gone.FORGET",
+        ])
+        self.assertEqual(merged["Bless"], [("TYPE", "Divine"), ("DESC", "short"),
+                                           ("TEMPBONUS", "ANYPC|COMBAT|TOHIT|1|TYPE=Morale")])
+        self.assertEqual(merged["Bless II"][-1], ("DESC", "copy"))
+        self.assertNotIn("Gone", merged)
+        self.assertEqual(pcgen_lst.spell_changes("Bless"), [["1", "attack", "attack", "morale"]])
+        with self.assertRaises(pcgen_lst.Gap) as ctx:
+            pcgen_lst.spell_changes("Bull's Strength")
+        self.assertEqual(ctx.exception.tag, "ability score modifier")
 
     def test_condition_names_bind_to_engine_state(self):
         scripts = "".join((ROOT / "scripts" / n).read_text(encoding="utf8")
