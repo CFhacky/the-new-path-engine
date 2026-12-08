@@ -18,6 +18,9 @@
 //! packets), leaving a creature staggered (one move or standard action) or
 //! unconscious (out of the fight); an active form may recover HP at round
 //! upkeep, raise the Parry rating or make the creature immune to criticals.
+//! A defender may carry the fused flags (All-Out, absent head, neck or
+//! brain, mob and leader-down) and a declared stance price, which its own
+//! turn start unwinds.
 //! Turns may move along a declared route, cast with Concentration,
 //! and declare or trigger Ready on the initiative timeline (`main.rs`
 //! scheduler). A creature with a named melee opportunity rule takes its
@@ -1833,17 +1836,20 @@ impl Turn {
         if !f("nonlethal").is_u64() {
             return unsupported("nonlethal damage");
         }
-        // Every read site mirrors these flags (the strike's composite
-        // critical immunity and All-Out gate, the location rerolls, the
-        // declared-stun immunity); is_mob and leader_down pass through
-        // unread. Python reads them by truthiness and the kernel as booleans,
-        // so anything but a boolean stays refused.
+        // fused_round.Defender flags. Every read site mirrors these (the
+        // strike's composite critical immunity and All-Out gate, the location
+        // rerolls, the declared-stun immunity). is_mob and leader_down only
+        // feed fused_round.check_morale, which the roster turn never calls:
+        // they are carried unchanged. Python reads them by truthiness and the
+        // kernel as booleans, so anything but a boolean stays refused.
         for k in ["all_out", "is_mob", "no_head", "no_neck", "no_brain", "critical_immune", "leader_down"] {
             if !f(k).is_boolean() {
                 return unsupported(format!("defender {k}"));
             }
         }
-        if !f("stance").is_null() || f("stance_defense_delta") != json!(0) {
+        // A fused stance price (Defender.declare_stance) is already folded
+        // into defense_value; begin_own_turn unwinds it.
+        if !(f("stance").is_null() || f("stance").is_string()) || !f("stance_defense_delta").is_i64() {
             return unsupported("stance");
         }
         for k in ["ac", "dr", "defense_value", "hp", "multi_threat_count", "own_turns_completed"] {
