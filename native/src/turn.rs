@@ -698,6 +698,9 @@ pub fn run(state: Value, sheets: Rc<Value>, plan: Map<String, Value>, capture: b
             reply.insert("log".into(), log);
             reply.insert("checkpoints".into(), Value::Array(std::mem::take(&mut t.checkpoints)));
             reply.insert("transitions".into(), Value::Object(std::mem::take(&mut t.ops)));
+            if let Some((actor, n, added)) = t.started.take() {
+                reply.insert("started".into(), json!({"actor": actor, "checkpoint": n, "added": added}));
+            }
             Value::Object(reply)
         }
         Err(Stop::Rejected(why)) => {
@@ -706,6 +709,9 @@ pub fn run(state: Value, sheets: Rc<Value>, plan: Map<String, Value>, capture: b
             reply.insert("rejected".into(), json!(why));
             reply.insert("checkpoints".into(), Value::Array(std::mem::take(&mut t.checkpoints)));
             reply.insert("transitions".into(), Value::Object(std::mem::take(&mut t.ops)));
+            if let Some((actor, n, added)) = t.started.take() {
+                reply.insert("started".into(), json!({"actor": actor, "checkpoint": n, "added": added}));
+            }
             Value::Object(reply)
         }
         Err(Stop::Unsupported(why)) => json!({ "unsupported": why }),
@@ -757,6 +763,10 @@ struct Turn {
     events: Vec<Value>,
     dice: Vec<Value>,
     checkpoints: Vec<Value>,
+    /// The actor whose ongoing spells start_effects popped, the checkpoints
+    /// recorded before it, and the unit keys it added; None when it never
+    /// ran (the reply's "started").
+    started: Option<(usize, usize, Vec<String>)>,
     /// Record checkpoints (event_trace capture); off when nobody reads them.
     capture: bool,
     depth: u32,
@@ -1010,7 +1020,8 @@ impl Turn {
             // roster.start: a sustained spell's rounds, range, caster level and effects.
             if !a.get("sustain").map_or(true, |v| {
                 table(v, &|x: &Value| {
-                    let whole = |k: &str, min: i64| x.get(k).is_some_and(|n| is_int(n) && n.as_i64().is_some_and(|n| n >= min));
+                    // sheets.integer's default bounds: min..=100000.
+                    let whole = |k: &str, min: i64| x.get(k).is_some_and(|n| is_int(n) && n.as_i64().is_some_and(|n| (min..=100000).contains(&n)));
                     x.is_object()
                         && whole("rounds", 1)
                         && whole("range", 0)
@@ -1349,6 +1360,7 @@ impl Turn {
             events: Vec::new(),
             dice: Vec::new(),
             checkpoints: Vec::new(),
+            started: None,
             capture: true,
             depth: 0,
             swift: false,
@@ -2538,6 +2550,8 @@ impl Turn {
         // roster.Turn.start_effects: each sustained spell resumes on its
         // target; one out of range or sight still spends its round. The
         // survivors are queued again one by one, after anything cast meanwhile.
+        self.started = Some((i, self.checkpoints.len(), Vec::new()));
+        let before: Vec<String> = self.s["units"][i].as_object().map_or_else(Vec::new, |u| u.keys().cloned().collect());
         let pending = self.s["units"][i].as_object_mut().and_then(|u| u.remove("ongoing"));
         for entry in pending.and_then(|p| p.as_array().cloned()).unwrap_or_default() {
             let j = entry["target"].as_u64().expect("checked ongoing target") as usize;
@@ -2564,6 +2578,13 @@ impl Turn {
                 let ongoing = unit.entry("ongoing").or_insert_with(|| json!([]));
                 ongoing.as_array_mut().expect("kernel ongoing list").push(json!({"name": name, "target": j, "left": left}));
             }
+        }
+        // Keys the round added (bind's dreams) sit before the requeued spells.
+        let added: Vec<String> = self.s["units"][i]
+            .as_object()
+            .map_or_else(Vec::new, |u| u.keys().filter(|k| *k != "ongoing" && !before.contains(k)).cloned().collect());
+        if let Some(started) = self.started.as_mut() {
+            started.2 = added;
         }
         self.target = None;
         // A held grapple pulses at the holder's turn start, or ends.

@@ -154,20 +154,27 @@ class _Every(list):
         return self.item
 
 
-def _unit_reference(u, acting):
+def _unit_reference(u, added):
     """A unit's key order after a turn. roster.Turn.start_effects pops the
-    acting unit's ongoing spells and adds the survivors back last."""
+    acting unit's ongoing spells and adds the survivors back last, after the
+    keys it ``added`` (bind's dreams); ``added`` is None for any other unit,
+    and for an actor that never reached it (absent)."""
     if not isinstance(u, dict):
         return u
     if isinstance(u.get("mods"), list):
         u = dict(u, mods=_Every(_MOD))
-    if acting:
+    if added is not None:
         u = {k: v for k, v in u.items() if k != "ongoing"}
+    # roster.Turn.bind creates dreams, then dream.
+    u = dict(u, dreams=u.get("dreams"), dream=u.get("dream"))
+    if added is not None:
+        u.update((k, None) for k in added if k not in u)
     return dict(u, ongoing=_Every(_ONGOING))
 
 
-def _reference(state, plan, actor=None):
-    """The input state, extended with templates for records a turn may add."""
+def _reference(state, plan, started=None):
+    """The input state, extended with templates for records a turn may add.
+    ``started`` is the kernel's record of the turn-start effects, or None."""
     ready = plan.get("ready") if isinstance(plan.get("ready"), dict) else _READY
     held = {x["id"]: ready for x in state.get("actors", []) if isinstance(x, dict) and "id" in x}
     held.update(state.get("held") or {})
@@ -179,7 +186,9 @@ def _reference(state, plan, actor=None):
     activity.update(state.get("activity") or {})
     units = state.get("units")
     if isinstance(units, list):
-        extra["units"] = [_unit_reference(u, k == actor) for k, u in enumerate(units)]
+        actor = (started or {}).get("actor")
+        extra["units"] = [_unit_reference(u, started.get("added", ()) if k == actor else None)
+                          for k, u in enumerate(units)]
     return dict(state, timeline=state.get("timeline") or _TIMELINE, held=held, activity=activity,
                 **extra)
 
@@ -281,11 +290,18 @@ def turn(state, plan=None, counts=None, *, shared_sheets=False, ordered=True):
             sink["initial"] = event_trace.frozen(state)
         if ordered:
             # event_trace.Events.record snapshots the units last.
-            reference = _reference(state, plan, (reply.get("log") or {}).get("actor"))
-            snapshot = {k: v for k, v in reference.items() if k != "units"}
-            snapshot["units"] = reference.get("units")
-            for point in reply["checkpoints"]:
-                point["state"] = _like(point["state"], snapshot)
+            # Checkpoints before start_effects keep the unit's ongoing key
+            # where it was; from it on, the acting unit's ongoing is last.
+            started = (reply.get("started") or {}).get("checkpoint")
+            snapshots = []
+            for begun in (None, reply.get("started")):
+                reference = _reference(state, plan, begun)
+                snapshot = {k: v for k, v in reference.items() if k != "units"}
+                snapshot["units"] = reference.get("units")
+                snapshots.append(snapshot)
+            for n, point in enumerate(reply["checkpoints"]):
+                after_start = started is not None and n >= started
+                point["state"] = _like(point["state"], snapshots[after_start])
                 point["payload"] = _events_like(point["payload"], plan)
         else:
             # combat_log.mod_text prints a modifier's keys in order, and
@@ -316,7 +332,7 @@ def turn(state, plan=None, counts=None, *, shared_sheets=False, ordered=True):
             if isinstance(event, dict):
                 _defense_like(event)
         return after, reply["log"]
-    reference = _reference(state, plan, (reply.get("log") or {}).get("actor"))
+    reference = _reference(state, plan, reply.get("started"))
     after = _like(reply["state"], reference)
     if texts is not None:
         static = {k: json.loads(texts[k]) for k in _STATIC if k in texts and not (keep and k == "sheets")}

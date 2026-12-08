@@ -16,7 +16,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / "scripts"), str(ROOT / "tests")]
-import kernel_bridge as bridge, roster as r  # noqa: E402
+import event_trace, kernel_bridge as bridge, roster as r  # noqa: E402
 from test_native_combat import NATIVE, kernel  # noqa: E402
 from test_native_turn import dumps, refusal  # noqa: E402
 from test_roster import setup  # noqa: E402
@@ -188,6 +188,55 @@ class KernelSustain(unittest.TestCase):
                         with self.assertRaises(bridge.Unsupported) as caught:
                             bridge.turn(s, {"main": "pulse"})
                         self.assertIn(reason, str(caught.exception))
+
+    def test_sustain_bounds_follow_sheets_integer(self):
+        # roster.start reads rounds, range and cl with sheets.integer (high
+        # bound 100000): above it the reference refuses the state, so the
+        # kernel must not run it.
+        for field, value in (("rounds", 200000), ("range", 150000), ("cl", 100001)):
+            s = sustained(**{field: value})
+            s["tape"], s["cursor"] = [], 0
+            with self.subTest(field=field):
+                with self.assertRaises(ValueError):
+                    r.step(copy.deepcopy(s), {"main": "pulse"})
+                with bridge.native(self.exe, "replay"):
+                    with self.assertRaises(bridge.Unsupported) as caught:
+                        bridge.turn(copy.deepcopy(s), {"main": "pulse"})
+                self.assertIn("sustain record", str(caught.exception))
+        # The bound itself is still in the slice.
+        self.replay(sustained(rounds=100000, range=100000, cl=100000), [{"main": "pulse"}, PASS, PASS, PASS])
+
+    def traced(self, s, plan):
+        """One turn traced on the reference and on the kernel (same dice)."""
+        with event_trace.capture() as python:
+            _, log = r.step(copy.deepcopy(s), plan)
+        taped = dict(copy.deepcopy(s), tape=[list(d) for d in log["dice"]], cursor=0)
+        with event_trace.capture() as reference:
+            after, rlog = r.step(copy.deepcopy(taped), plan)
+        with bridge.native(self.exe, "replay"), event_trace.capture() as native:
+            kafter, klog = bridge.turn(copy.deepcopy(taped), plan)
+        self.assertEqual(json.dumps(after), json.dumps(kafter))
+        self.assertEqual([c["kind"] for c in reference["checkpoints"]],
+                         [c["kind"] for c in native["checkpoints"]])
+        for ref, nat in zip(reference["checkpoints"], native["checkpoints"]):
+            self.assertEqual(json.dumps(ref["state"]), json.dumps(nat["state"]))
+        return after, rlog
+
+    def test_ongoing_key_order_kept_when_start_effects_do_not_run(self):
+        # An absent caster returns before roster.Turn.start_effects, so its
+        # ongoing key keeps its place; a present one keeps it until then.
+        s = sustained(rounds=3)
+        unit = s["units"][0]
+        s["units"][0] = dict(ongoing=[dict(name="pulse", target=2, left=2)], **unit)
+        self.assertNotEqual(list(s["units"][0])[-1], "ongoing")
+        absent = copy.deepcopy(s)
+        absent["actors"][0]["arrival"] = 5
+        after, log = self.traced(absent, {})
+        self.assertTrue(log.get("absent"))
+        self.assertEqual(list(after["units"][0])[0], "ongoing")
+        after, log = self.traced(s, PASS)
+        self.assertFalse(log.get("absent"))
+        self.assertEqual(list(after["units"][0])[-1], "ongoing")
 
     def test_carried_ongoing_resumes(self):
         s = sustained(rounds=3)
