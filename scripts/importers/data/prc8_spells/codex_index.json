@@ -4405,7 +4405,7 @@
    "status": "unmatched"
   },
   "spell|fog cloud": {
-   "gap": "needs primitive: EffectConcealment",
+   "gap": "needs primitive: area script effect on every creature inside",
    "kind": null,
    "row": 1998,
    "status": "unsupported"
@@ -7087,7 +7087,7 @@
    "status": "converted"
   },
   "spell|obscuring mist": {
-   "gap": "needs primitive: EffectConcealment",
+   "gap": "needs primitive: area script effect on every creature inside",
    "kind": null,
    "row": 3085,
    "status": "unsupported"
@@ -9829,7 +9829,7 @@
    "status": "unmatched"
   },
   "spell|stinking cloud": {
-   "gap": "needs primitive: EffectConcealment",
+   "gap": "needs primitive: EffectDazed",
    "kind": null,
    "row": 171,
    "status": "unsupported"

@@ -169,12 +169,13 @@ def persistent_area(rid, row, level, run, apps, *, attack, dc, key):
         name = named if isinstance(named, str) and named else area.get(column)
         scripts[column] = None if sources.blank(name) else name
     local_items = tuple(sorted(run.locals_set.items(), key=lambda kv: kv[0]))
-    found, needs = {}, set()
+    found, needs, everyone = {}, set(), False
     for column in ("ONENTER", "HEARTBEAT"):
         if scripts[column] is None:
             continue
-        on_enemy, _ = emit.classify(_run_area(scripts[column], level, rid, local_items).apps)
+        on_enemy, on_side = emit.classify(_run_area(scripts[column], level, rid, local_items).apps)
         if not on_enemy:
+            everyone |= bool(on_side)
             continue
         on_enemy = [_occupant(a, radius) for a in on_enemy]
         effects, _, _, used = emit.harmful(on_enemy, row, level, attack=attack, dc=dc, key=key)
@@ -183,6 +184,10 @@ def persistent_area(rid, row, level, run, apps, *, attack, dc, key):
             if set(e) & {"radius", "cone", "packets"}:
                 raise Unsupported("needs primitive: burst inside a persistent area")
         found[column] = effects
+    if not found and everyone:
+        # Fog Cloud and Obscuring Mist: concealment on every creature inside,
+        # allies included (the engine's cloud is a zone, not an effect).
+        raise Unsupported("needs primitive: area script effect on every creature inside")
     if not found:
         raise Unsupported("source: no combat effect in area scripts")
     if "HEARTBEAT" not in found:

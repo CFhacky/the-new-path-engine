@@ -66,19 +66,20 @@ descriptions or OCR text with no usable mechanics.
 <!-- generated: python scripts/importers/codex_dnd35_spell.py --markdown -->
 | Family | Rows | Converted | Gap |
 |---|---:|---:|---:|
-| spell | 1755 | 83 | 1672 |
+| spell | 1754 | 95 | 1659 |
 | epic_spell | 64 | 0 | 64 |
 
 | Effect kind | Effects |
 |---|---:|
 | buff | 84 |
+| summon | 13 |
 | ray | 7 |
 | energy single | 7 |
+| area | 6 |
 | energy burst | 6 |
 | energy cone | 5 |
 | heal | 5 |
 | debuff | 3 |
-| area | 2 |
 | dot | 1 |
 
 | Gap | Rows |

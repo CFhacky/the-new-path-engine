@@ -730,7 +730,8 @@
     "special quality: pounce",
     "special quality: rake",
     "special quality: spell-like abilities Darkvision 60 ft.",
-    "special quality: spell-like abilities"
+    "special quality: spell-like abilities",
+    "alignment: the block names no single alignment"
    ],
    "resistance": {
     "cold": "immune"
@@ -1081,7 +1082,8 @@
     "special quality: Powerful charge 2d8+8",
     "special quality: smite chaos Detect chaos",
     "special quality: darkvision 60 ft.",
-    "special quality: instant stability"
+    "special quality: instant stability",
+    "alignment: the block names no single alignment"
    ]
   },
   "actor": {
@@ -1746,7 +1748,8 @@
    ],
    "resistance": {
     "cold": "immune"
-   }
+   },
+   "alignment": "neutral_good"
   },
   "actor": {
    "speed": 40,
@@ -2091,7 +2094,8 @@
     "special quality: disease and poison",
     "special quality: invulnerability",
     "special quality: telepathy",
-    "DR 10/cold iron or evil"
+    "DR 10/cold iron or evil",
+    "alignment: the block names no single alignment"
    ]
   },
   "actor": {
@@ -2351,7 +2355,8 @@
     "special quality: outsider traits",
     "special quality: summon tanar'ri",
     "special quality: tanar'ri traits",
-    "DR 20/+2"
+    "DR 20/+2",
+    "alignment: the block names no single alignment"
    ]
   },
   "actor": {
@@ -3198,7 +3203,8 @@
     "special quality: Acidic cloud",
     "special quality: outsider traits",
     "special quality: tanar'ri traits",
-    "DR 5/+1"
+    "DR 5/+1",
+    "alignment: the block names no single alignment"
    ]
   },
   "actor": {
@@ -3291,7 +3297,8 @@
     "special quality: Kython weaponry",
     "special quality: poison",
     "special quality: poison spray Kython traits"
-   ]
+   ],
+   "alignment": "neutral_evil"
   },
   "actor": {
    "speed": 30,
@@ -3916,7 +3923,8 @@
     "special quality: and paralysis",
     "special quality: low-light vision",
     "special quality: vulnerability to fire",
-    "DR 15/magic"
+    "DR 15/magic",
+    "alignment: the block names no single alignment"
    ],
    "pools": {
     "breath": {
@@ -12861,7 +12869,8 @@
    "omitted": [
     "side-by-side block: column 2 of 2 (the row's heading)",
     "special quality: Low-light vision",
-    "special quality: size change"
+    "special quality: size change",
+    "alignment: the block names no single alignment"
    ]
   },
   "actor": {
@@ -25279,7 +25288,8 @@
     "special quality: deathly power +3",
     "special quality: hide in plain sight",
     "special quality: undead traits",
-    "no Con score (nonability)"
+    "no Con score (nonability)",
+    "alignment: the block names no single alignment"
    ]
   },
   "actor": {
@@ -28409,7 +28419,8 @@
     "special quality: darkvision 60 ft.",
     "special quality: rebuke undead",
     "special quality: telepathy 100 ft.",
-    "DR 5/adamantine"
+    "DR 5/adamantine",
+    "alignment: the block names no single alignment"
    ],
    "resistance": {
     "cold": 5
@@ -30312,7 +30323,8 @@
     "special quality: Darkvision 60 ft.",
     "special quality: displacement",
     "special quality: low-light vision",
-    "special quality: resistance to ranged attacks"
+    "special quality: resistance to ranged attacks",
+    "alignment: the block names no single alignment"
    ]
   },
   "actor": {
@@ -32609,7 +32621,8 @@
     "burrow speed 20 ft.",
     "special attack: Confusing gaze",
     "special quality: Darkvision 60 ft.",
-    "special quality: tremorsense 60 ft."
+    "special quality: tremorsense 60 ft.",
+    "alignment: the block names no single alignment"
    ]
   },
   "actor": {
@@ -33233,7 +33246,8 @@
     "OCR sign misread fixed: save Ref '413' read as +13",
     "no Str score (nonability)",
     "no Con score (nonability)"
-   ]
+   ],
+   "alignment": "chaotic_evil"
   },
   "actor": {
    "speed": 60
@@ -33422,7 +33436,8 @@
     "stat-block labels restored by position (the scan lost the label column); special attacks are read with the special qualities",
     "base attack +2 derived from 2 HD and the creature type (3.0 block prints none)",
     "special quality: Outsider traits",
-    "OCR sign misread fixed: save Fort '44' read as +4"
+    "OCR sign misread fixed: save Fort '44' read as +4",
+    "alignment: the block names no single alignment"
    ]
   },
   "actor": {
@@ -33480,7 +33495,8 @@
     "special quality: Spell-like abilities Construct traits",
     "special quality: ` linked mind",
     "special quality: spell vulnerability",
-    "no Con score (nonability)"
+    "no Con score (nonability)",
+    "alignment: the block names no single alignment"
    ],
    "resistance": {
     "electricity": "immune"
@@ -33594,7 +33610,8 @@
     "special attack: poison",
     "special quality: Darkvision 60 ft.",
     "special quality: neogi traits"
-   ]
+   ],
+   "alignment": "lawful_evil"
   },
   "actor": {
    "speed": 30
@@ -33764,7 +33781,8 @@
     "special quality: regeneration 10",
     "special quality: SR25",
     "OCR sign misread fixed: save Ref '413' read as +13",
-    "DR 20/+2"
+    "DR 20/+2",
+    "alignment: the block names no single alignment"
    ]
   },
   "actor": {
@@ -34190,7 +34208,8 @@
     "special quality: undead traits",
     "DR 15/+1",
     "no Con score (nonability)"
-   ]
+   ],
+   "alignment": "lawful_evil"
   },
   "actor": {
    "speed": 20
@@ -34655,7 +34674,8 @@
     "special quality: low-light vision",
     "OCR sign misread fixed: save Fort '42' read as +2",
     "DR 5/silver"
-   ]
+   ],
+   "alignment": "true_neutral"
   },
   "actor": {
    "speed": 10,
@@ -34853,7 +34873,8 @@
     "special quality: tail sweep 2d6+19 Blindsight 120 ft.",
     "special quality: immunities",
     "special quality: keen senses",
-    "DR 30/43"
+    "DR 30/43",
+    "alignment: the block names no single alignment"
    ]
   },
   "actor": {
@@ -35202,7 +35223,8 @@
     "climb speed 10 ft.",
     "alternative full attack: gore +26 melee",
     "special quality: Trample 4d6+22 Low-light vision",
-    "special quality: scent"
+    "special quality: scent",
+    "alignment: the block names no single alignment"
    ]
   },
   "actor": {
@@ -35293,7 +35315,8 @@
     "base attack +9 derived from 12 HD and the creature type (3.0 block prints none)",
     "alternative full attack: gore +14 melee",
     "special quality: Trample 2d8+10 Low-light vision",
-    "special quality: scent"
+    "special quality: scent",
+    "alignment: the block names no single alignment"
    ]
   },
   "actor": {
@@ -35411,7 +35434,8 @@
     "special quality: construct traits",
     "special quality: magic immunity",
     "DR 15/+3",
-    "no Con score (nonability)"
+    "no Con score (nonability)",
+    "alignment: the block names no single alignment"
    ]
   },
   "actor": {
@@ -35498,7 +35522,8 @@
     "special quality: prescience",
     "special quality: regeneration 10",
     "special quality: tremorsense",
-    "DR 20/+2"
+    "DR 20/+2",
+    "alignment: the block names no single alignment"
    ]
   },
   "actor": {
@@ -35587,7 +35612,8 @@
     "special quality: elemental traits",
     "special quality: fire subtype",
     "DR 15/+2"
-   ]
+   ],
+   "alignment": "chaotic_neutral"
   },
   "actor": {
    "speed": 60,
@@ -35754,14 +35780,15 @@
    ],
    "resistance": {
     "electricity": "immune"
-   }
+   },
+   "alignment": "lawful_evil"
   },
   "actor": {
    "speed": 30
   },
   "params": [],
   "repair": {
-   "sha256": "acb3a16f139cc12d20564ed7ff597cbca51bf31e318d6d7d5d2777cd2532f71e",
+   "sha256": "a12acc87c14959564135b4b779993cdf711c6ee9d4ce4d48ca8e408659c29e5c",
    "source": "_text/D&D 3.5e/Core/Monster Manual II.md line 7245"
   }
  },
@@ -35832,7 +35859,8 @@
     "base attack +1 derived from 1 HD and the creature type (3.0 block prints none)",
     "dart: range increment 20 ft. penalties are not modelled",
     "special attack: Shatter",
-    "special quality: outsider traits"
+    "special quality: outsider traits",
+    "alignment: the block names no single alignment"
    ],
    "resistance": {
     "acid": 5,
@@ -36303,7 +36331,8 @@
     "special attack: Emotion control",
     "special attack: frightful presence",
     "special quality: — Darkvision 60 ft",
-    "special quality: invisibility"
+    "special quality: invisibility",
+    "alignment: the block names no single alignment"
    ]
   },
   "actor": {
@@ -36544,7 +36573,8 @@
     "fly speed 60 ft.",
     "Bite: plus wounding",
     "special quality: Wounding Blindsight 120 ft.",
-    "special quality: immunities"
+    "special quality: immunities",
+    "alignment: the block names no single alignment"
    ]
   },
   "actor": {
@@ -36621,14 +36651,15 @@
     "special quality: Alternate form",
     "special quality: darkvision 60 ft.",
     "special quality: detect poison"
-   ]
+   ],
+   "alignment": "chaotic_evil"
   },
   "actor": {
    "speed": 30
   },
   "params": [],
   "repair": {
-   "sha256": "c789c6932b8391f190a13d4aa35b2a8d72733d7e7463360ffdf3dc880e26faf1",
+   "sha256": "d26a8370583f04f56ad0f2a0c417b1649c8e3b509dbe37c1d5f36676af13a917",
    "source": "_text/D&D 3.5e/Core/Monster Manual I (Premium Edition).md line 37374"
   }
  },
@@ -37172,7 +37203,8 @@
     "side-by-side block: column 2 of 2 (the row's heading)",
     "base attack +9 derived from 13 HD and the creature type (3.0 block prints none)",
     "climb speed 20 ft.",
-    "special attack: Rend 2d8+15"
+    "special attack: Rend 2d8+15",
+    "alignment: the block names no single alignment"
    ]
   },
   "actor": {
@@ -37261,7 +37293,8 @@
     "stat-block labels restored by position (the scan lost the label column); special attacks are read with the special qualities",
     "base attack +15 derived from 20 HD and the creature type (3.0 block prints none)",
     "special quality: Improved grab Low-light vision",
-    "special quality: scent"
+    "special quality: scent",
+    "alignment: the block names no single alignment"
    ]
   },
   "actor": {
@@ -37352,7 +37385,8 @@
     "special quality: Improved grab",
     "special quality: pounce",
     "special quality: rake 2d6+5 Low-light vision",
-    "special quality: scent"
+    "special quality: scent",
+    "alignment: the block names no single alignment"
    ]
   },
   "actor": {
@@ -37794,7 +37828,8 @@
     "special quality: Blindsight 100 ft.",
     "special quality: keen senses",
     "DR 10/+1"
-   ]
+   ],
+   "alignment": "neutral_evil"
   },
   "actor": {
    "speed": 40,
@@ -37853,7 +37888,8 @@
    },
    "omitted": [
     "side-by-side block: column 2 of 2 (the row's heading)",
-    "base attack +1 derived from 2 HD and the creature type (3.0 block prints none)"
+    "base attack +1 derived from 2 HD and the creature type (3.0 block prints none)",
+    "alignment: the block names no single alignment"
    ]
   },
   "actor": {
@@ -38320,7 +38356,8 @@
    ],
    "resistance": {
     "electricity": "immune"
-   }
+   },
+   "alignment": "lawful_evil"
   },
   "actor": {
    "speed": 40
@@ -38658,7 +38695,8 @@
     "special attack: sticky acid",
     "special quality: Immunities plant",
     "special quality: blindsight"
-   ]
+   ],
+   "alignment": "true_neutral"
   },
   "actor": {
    "speed": 20,
@@ -38759,7 +38797,8 @@
    ],
    "resistance": {
     "acid": "immune"
-   }
+   },
+   "alignment": "true_neutral"
   },
   "actor": {
    "speed": 10,
@@ -38826,7 +38865,8 @@
     "special quality: jump",
     "special quality: outsider traits",
     "DR 10/+1"
-   ]
+   ],
+   "alignment": "neutral_evil"
   },
   "actor": {
    "speed": 40
@@ -39287,7 +39327,8 @@
     "special quality: spell-like abilities Darkvision 60 ft.",
     "special quality: fire subtype",
     "special quality: rock catching",
-    "OCR sign misread fixed: save Fort '415' read as +15"
+    "OCR sign misread fixed: save Fort '415' read as +15",
+    "alignment: the block names no single alignment"
    ]
   },
   "actor": {
@@ -39521,7 +39562,8 @@
     "base attack +18 derived from 25 HD and the creature type (3.0 block prints none)",
     "special attack: Trample 3d8+19",
     "special quality: Low-light vision"
-   ]
+   ],
+   "alignment": "true_neutral"
   },
   "actor": {
    "speed": 20,
@@ -39529,7 +39571,7 @@
   },
   "params": [],
   "repair": {
-   "sha256": "e617a75468dd720fd1f4910eefbbb35d0fcd7eb14fadd08407b8f76a292277eb",
+   "sha256": "9c3171a978e75117c647b4a33e7da4fcc73eaaabcb7a59c00d963580ebe9c3d6",
    "source": "_text/D&D 3.5e/Core/Monster Manual II.md line 32042"
   }
  },
@@ -39664,7 +39706,8 @@
     "no land speed: moves at its first listed speed, 30 ft.",
     "Bite: plus energy drain",
     "special quality: Energy drain Darkvision 60 ft.",
-    "special quality: fast healing 5"
+    "special quality: fast healing 5",
+    "alignment: the block names no single alignment"
    ]
   },
   "actor": {
@@ -39877,7 +39920,8 @@
     "special quality: plant traits",
     "special quality: woodsense",
     "OCR sign misread fixed: AC component '41 size' read as +1 size",
-    "OCR sign misread fixed: save Fort '43' read as +3"
+    "OCR sign misread fixed: save Fort '43' read as +3",
+    "alignment: the block names no single alignment"
    ]
   },
   "actor": {
@@ -39972,7 +40016,8 @@
     "special quality: outsider traits",
     "special quality: muscular arm",
     "special quality: yugoloth traits",
-    "DR 15/+1"
+    "DR 15/+1",
+    "alignment: the block names no single alignment"
    ]
   },
   "actor": {
@@ -40865,7 +40910,8 @@
     "OCR sign misread fixed: initiative '42' read as +2",
     "OCR sign misread fixed: AC component '42 Dex' read as +2 Dex",
     "DR 5/silver"
-   ]
+   ],
+   "alignment": "true_neutral"
   },
   "actor": {
    "speed": 30
@@ -41210,7 +41256,8 @@
     "special quality: Augmented critical",
     "special quality: construct traits",
     "special quality: vulnerabilities",
-    "no Con score (nonability)"
+    "no Con score (nonability)",
+    "alignment: the block names no single alignment"
    ]
   },
   "actor": {
@@ -41218,7 +41265,7 @@
   },
   "params": [],
   "repair": {
-   "sha256": "557720d2fcfb4a97e13647d8b26aab7127ab8f0ba6189d661b632ec6991d9b5d",
+   "sha256": "c8e7fac622b1f259ae81c231032bebd668a7fc19b809456fa73c5863ed0b1f3a",
    "source": "_text/D&D 3.5e/Core/Monster Manual II.md line 23692"
   }
  },
@@ -42524,7 +42571,8 @@
     "special quality: poison Darkvision 120 ft.",
     "special quality: evasion",
     "special quality: spines",
-    "special quality: web movement"
+    "special quality: web movement",
+    "alignment: the block names no single alignment"
    ]
   },
   "actor": {
@@ -42850,7 +42898,8 @@
     "special quality: low-light vision",
     "special quality: water breathing",
     "special quality: water symbiosis",
-    "DR 5/cold iron"
+    "DR 5/cold iron",
+    "alignment: the block names no single alignment"
    ],
    "resistance": {
     "cold": 10,
@@ -43208,7 +43257,8 @@
     "special quality: low-light vision",
     "DR 15/adamantine and magic",
     "no Con score (nonability)",
-    "no Int score (nonability)"
+    "no Int score (nonability)",
+    "alignment: the block names no single alignment"
    ]
   },
   "actor": {
@@ -43782,7 +43832,8 @@
     "special quality: Sneak attack +1d6 Great ally",
     "special quality: low-light vision",
     "special quality: mimicry",
-    "special quality: trapfinding"
+    "special quality: trapfinding",
+    "alignment: the block names no single alignment"
    ]
   },
   "actor": {
@@ -44974,7 +45025,8 @@
     "climb speed 10 ft.",
     "alternative full attack: scythe +18/+13/+8 melee (2d4+7/x4) and gore +16 melee (1d8+2",
     "special quality: Spells",
-    "special quality: split and poison"
+    "special quality: split and poison",
+    "alignment: the block names no single alignment"
    ],
    "resistance": {
     "cold": 10,
@@ -45774,7 +45826,8 @@
     "special quality: transformation Camouflage",
     "special quality: low-light vision",
     "special quality: superior woodland stride",
-    "DR 5/silver"
+    "DR 5/silver",
+    "alignment: the block names no single alignment"
    ]
   },
   "actor": {
@@ -45951,7 +46004,8 @@
     "special quality: darkvision 60 ft.",
     "special quality: electrical and sonic healing",
     "special quality: elemental traits",
-    "DR 5/—"
+    "DR 5/—",
+    "alignment: the block names no single alignment"
    ]
   },
   "actor": {
@@ -46039,7 +46093,8 @@
     "special quality: darkvision 60 ft.",
     "special quality: electrical and sonic healing",
     "special quality: elemental traits",
-    "DR 5/-"
+    "DR 5/-",
+    "alignment: the block names no single alignment"
    ]
   },
   "actor": {
@@ -46304,7 +46359,8 @@
     "special quality: poison",
     "special quality: pounce",
     "special quality: shriek Darkvision 60 ft.",
-    "special quality: fast healing 10"
+    "special quality: fast healing 10",
+    "alignment: the block names no single alignment"
    ]
   },
   "actor": {

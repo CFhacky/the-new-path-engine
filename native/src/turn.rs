@@ -6915,12 +6915,12 @@ impl Turn {
         });
         let ids: Vec<Value> = targets.iter().map(|&j| self.s["actors"][j]["id"].clone()).collect();
         self.event(json!({"actor": i, "area": index, "targets": ids}));
-        self.area_apply(i, &zone, targets)
+        self.area_apply(i, index, &zone, targets)
     }
 
     /// roster.Turn.area_apply: each target, in turn, takes each of the
     /// area's effects from its owner `i` while it is present.
-    fn area_apply(&mut self, i: usize, zone: &Value, targets: Vec<usize>) -> R<()> {
+    fn area_apply(&mut self, i: usize, index: usize, zone: &Value, targets: Vec<usize>) -> R<()> {
         let effects = zone["effects"].as_array().cloned().unwrap_or_default();
         let old = self.pair;
         for j in targets {
@@ -6993,7 +6993,7 @@ impl Turn {
             acted = true;
             let id = self.s["actors"][i]["id"].clone();
             self.event(json!({"actor": owner, "area": index, "entered": id}));
-            self.area_apply(owner, &zone, vec![i])?;
+            self.area_apply(owner, index, &zone, vec![i])?;
         }
         Ok(acted)
     }

@@ -70,50 +70,51 @@ and a condition as an encounter-long modifier:
 | 9 | modifier on an enemy | 11 | Bane; Crushing Despair; Dimensional Anchor; Doom |
 | 10 | speed modifier | 10 | Expeditious Retreat; Longstrider; sp-Expeditious Retreat; sp-Frog Tongue Swallowing |
 | 11 | status: invisible | 10 | Improved Invisibility; Invisibility; sp-Dust of Disappearance; sp-Improved Invisibility |
-| 12 | concealment | 8 | Blur; Displacement; Entropic Shield; sp-Blur |
-| 13 | unmapped bonus callback | 8 | Greater Magic Fang; Magic Fang; Prayer; sp-Bestow Curse Rolls |
-| 14 | action limit | 7 | sp-Bestow Curse Actions; sp-Calm Animals; sp-Gust of Wind; sp-Heat Metal |
-| 15 | missing condition | 7 | Contagion; Elixir Of Hiding; Elixir Of Sneaking; Elixir Of Vision |
-| 16 | spell immunity | 7 | Magic Circle Against Chaos; Magic Circle Against Evil; Magic Circle Against Good; Magic Circle Against Law |
-| 17 | temporary hit points | 7 | Divine Power; False Life; Virtue; sp-Desecrate Hit Undead |
-| 18 | per-round effect | 6 | sp-Chill Metal; sp-Cloudkill-Damage; sp-Control Plants Entangle Pre; sp-Entangle Off |
-| 19 | status: charmed | 6 | Charm Monster; Charm Person; Charm Person Or Animal; Control Undead |
-| 20 | concentration duration | 5 | Animal Trance; Calm Emotions; sp-Animal Trance; sp-Calm Emotions |
-| 21 | damage type magic | 5 | Blight; Chaos Hammer; Holy Smite; Orders Wrath |
-| 22 | script loop | 5 | Fire Storm; Frozen Breath; Goodberry; Ice Breath Weapon |
-| 23 | touch attack with a saving throw | 5 | Inflict Critical Wounds; Inflict Light Wounds; Inflict Moderate Wounds; Inflict Serious Wounds |
-| 24 | area healing of allies | 4 | Healing Circle; Mass Cure Critical Wounds; Mass Cure Moderate Wounds; Mass Cure Serious Wounds |
-| 25 | damage on add | 4 | sp-Harm; sp-Ice Storm Hit; sp-Magic Missile; sp-Repel Vermin Hit |
-| 26 | held touch charge | 4 | Shocking Grasp; sp-Hold Touch Spell; sp-Magic Circle Inward; sp-Shocking Grasp |
-| 27 | applies outside combat only | 3 | Glibness; Wall Of Fire; sp-Glibness |
-| 28 | bonus of zero | 3 | Eyebite; sp-Endurance; sp-Owls Wisdom |
-| 29 | healing outside the spell damage system | 3 | Greater Vigor; Lesser Vigor; Vigor |
-| 30 | item condition | 3 | sp-Greater Magic Weapon; sp-Keen Edge; sp-Magic Weapon |
-| 31 | skipped for some ability queries | 3 | Eagles Splendor; Mass Eagles Splendor; sp-Eagles Splendor |
-| 32 | spell resistance modifier | 3 | Spell Resistance; sp-Protection From Magic; sp-Spell Resistance |
-| 33 | status: fleeing | 3 | sp-Emotion Fear; sp-Emotion Friendship; sp-Emotion Hate |
-| 34 | unmapped skill callback | 3 | Find Traps; sp-Control Plants Tracking; sp-Find Traps |
-| 35 | bonus spent on one attack | 2 | True Strike; sp-True Strike |
-| 36 | casting time 1 minute | 2 | Break Enchantment; Raise Dead |
-| 37 | casting time 10 minute | 2 | Clairaudience Clairvoyance; Heroes Feast |
-| 38 | dispatcher ReflexThrow | 2 | Fire Shield; sp-Fire Shield |
-| 39 | signal handler | 2 | Sanctuary; sp-Sanctuary |
-| 40 | size change | 2 | Righteous Might; sp-Righteous Might |
-| 41 | summon | 2 | Summon Monster IV; sp-Animate Dead |
-| 42 | area template ray | 1 | Lightning Bolt |
-| 43 | attack roll with an area | 1 | Polar Ray |
-| 44 | branch-dependent value | 1 | Sunburst |
-| 45 | buff duration not traced | 1 | Mass Heal |
-| 46 | casting time 3 round | 1 | Restoration |
-| 47 | condition argument missing | 1 | sp-Magic Vestment |
-| 48 | creature type condition | 1 | Bolt Of Glory |
-| 49 | dice count | 1 | Avasculate |
-| 50 | dice not traced | 1 | Searing Light |
-| 51 | multiple damage effects | 1 | Inflict Minor Wounds |
-| 52 | script-side roll | 1 | sp-Potion of charisma |
-| 53 | several effects under a creature type branch | 1 | Reduce Animal |
-| 54 | spell resistance on a melee touch attack | 1 | Magic Stone |
-| 55 | untyped damage | 1 | Horrid Wilting |
+| 12 | unmapped bonus callback | 8 | Greater Magic Fang; Magic Fang; Prayer; sp-Bestow Curse Rolls |
+| 13 | action limit | 7 | sp-Bestow Curse Actions; sp-Calm Animals; sp-Gust of Wind; sp-Heat Metal |
+| 14 | missing condition | 7 | Contagion; Elixir Of Hiding; Elixir Of Sneaking; Elixir Of Vision |
+| 15 | spell immunity | 7 | Magic Circle Against Chaos; Magic Circle Against Evil; Magic Circle Against Good; Magic Circle Against Law |
+| 16 | temporary hit points | 7 | Divine Power; False Life; Virtue; sp-Desecrate Hit Undead |
+| 17 | per-round effect | 6 | sp-Chill Metal; sp-Cloudkill-Damage; sp-Control Plants Entangle Pre; sp-Entangle Off |
+| 18 | status: charmed | 6 | Charm Monster; Charm Person; Charm Person Or Animal; Control Undead |
+| 19 | concentration duration | 5 | Animal Trance; Calm Emotions; sp-Animal Trance; sp-Calm Emotions |
+| 20 | damage type magic | 5 | Blight; Chaos Hammer; Holy Smite; Orders Wrath |
+| 21 | script loop | 5 | Fire Storm; Frozen Breath; Goodberry; Ice Breath Weapon |
+| 22 | touch attack with a saving throw | 5 | Inflict Critical Wounds; Inflict Light Wounds; Inflict Moderate Wounds; Inflict Serious Wounds |
+| 23 | area healing of allies | 4 | Healing Circle; Mass Cure Critical Wounds; Mass Cure Moderate Wounds; Mass Cure Serious Wounds |
+| 24 | damage on add | 4 | sp-Harm; sp-Ice Storm Hit; sp-Magic Missile; sp-Repel Vermin Hit |
+| 25 | held touch charge | 4 | Shocking Grasp; sp-Hold Touch Spell; sp-Magic Circle Inward; sp-Shocking Grasp |
+| 26 | applies outside combat only | 3 | Glibness; Wall Of Fire; sp-Glibness |
+| 27 | bonus of zero | 3 | Eyebite; sp-Endurance; sp-Owls Wisdom |
+| 28 | healing outside the spell damage system | 3 | Greater Vigor; Lesser Vigor; Vigor |
+| 29 | item condition | 3 | sp-Greater Magic Weapon; sp-Keen Edge; sp-Magic Weapon |
+| 30 | skipped for some ability queries | 3 | Eagles Splendor; Mass Eagles Splendor; sp-Eagles Splendor |
+| 31 | spell resistance modifier | 3 | Spell Resistance; sp-Protection From Magic; sp-Spell Resistance |
+| 32 | status: fleeing | 3 | sp-Emotion Fear; sp-Emotion Friendship; sp-Emotion Hate |
+| 33 | unmapped skill callback | 3 | Find Traps; sp-Control Plants Tracking; sp-Find Traps |
+| 34 | bonus spent on one attack | 2 | True Strike; sp-True Strike |
+| 35 | casting time 1 minute | 2 | Break Enchantment; Raise Dead |
+| 36 | casting time 10 minute | 2 | Clairaudience Clairvoyance; Heroes Feast |
+| 37 | dispatcher ReflexThrow | 2 | Fire Shield; sp-Fire Shield |
+| 38 | fog concealment as a condition (the engine's fog is a cloud zone) | 2 | sp-Fog Cloud Hit; sp-Obscuring Mist Hit |
+| 39 | miss chance against ranged attacks only | 2 | Entropic Shield; sp-Entropic Shield |
+| 40 | signal handler | 2 | Sanctuary; sp-Sanctuary |
+| 41 | size change | 2 | Righteous Might; sp-Righteous Might |
+| 42 | summon | 2 | Summon Monster IV; sp-Animate Dead |
+| 43 | area template ray | 1 | Lightning Bolt |
+| 44 | attack roll with an area | 1 | Polar Ray |
+| 45 | branch-dependent value | 1 | Sunburst |
+| 46 | buff duration not traced | 1 | Mass Heal |
+| 47 | casting time 3 round | 1 | Restoration |
+| 48 | condition argument missing | 1 | sp-Magic Vestment |
+| 49 | creature type condition | 1 | Bolt Of Glory |
+| 50 | dice count | 1 | Avasculate |
+| 51 | dice not traced | 1 | Searing Light |
+| 52 | multiple damage effects | 1 | Inflict Minor Wounds |
+| 53 | script-side roll | 1 | sp-Potion of charisma |
+| 54 | several effects under a creature type branch | 1 | Reduce Animal |
+| 55 | spell resistance on a melee touch attack | 1 | Magic Stone |
+| 56 | untyped damage | 1 | Horrid Wilting |
 
 Parts left out of partial conversions (each entry counted once per part, listed in its receipt's `omitted`):
 

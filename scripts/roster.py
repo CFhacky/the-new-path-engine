@@ -1896,11 +1896,12 @@ class Turn(a.Turn):
             return
         targets.sort(key=lambda j: math.dist(center, self.people[j]["position"]))
         self.events.append(dict(actor=i, area=index, targets=[self.ids[j] for j in targets]))
-        self.area_apply(i, zone, targets)
+        self.area_apply(i, index, targets)
 
-    def area_apply(self, i, zone, targets):
+    def area_apply(self, i, index, targets):
         """Each target, in turn, takes each of the area's effects from its
         owner ``i`` while it is present."""
+        zone = self.s["zones"][index]
         prior = getattr(self, "pair", None)
         try:
             for j in targets:
@@ -1944,7 +1945,7 @@ class Turn(a.Turn):
             entered.add((index, i))
             acted = True
             self.events.append(dict(actor=owner, area=index, entered=self.ids[i]))
-            self.area_apply(owner, zone, [i])
+            self.area_apply(owner, index, [i])
         return acted
 
     def move_area(self, i, index):

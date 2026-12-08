@@ -71,7 +71,7 @@ The tables between the markers come from `python scripts/importers/prc8_spells.p
 <!-- generated: python scripts/importers/prc8_spells.py --markdown -->
 | Family | Distinct Codex names | Matched to a PRC8 row | Converted | Gap named | No PRC8 row |
 |---|---:|---:|---:|---:|---:|
-| spell | 1868 | 514 | 54 | 460 | 1354 |
+| spell | 1868 | 514 | 55 | 459 | 1354 |
 | epic_spell | 70 | 24 | 6 | 18 | 46 |
 
 | Converted rule kind | Names |
@@ -102,8 +102,8 @@ The tables between the markers come from `python scripts/importers/prc8_spells.p
 | 11 | source: area of effect row not resolved | 8 | Symbol of Death; Symbol of Fear; Symbol of Insanity; Symbol of Pain |
 | 12 | source: effect in another script | 8 | Darkvision; Dimensional Lock; Distract; Glyph of Warding |
 | 13 | condition: comparison of a conditional value | 7 | Ball Lightning; Firebrand; Force Missiles; Hellball |
-| 14 | needs primitive: EffectConcealment | 7 | Blink; Blur; Entropic Shield; Fog Cloud |
-| 15 | needs primitive: EffectParalyze | 7 | Hold Animal; Hold Monster; Hold Monster, Mass; Planar Binding |
+| 14 | needs primitive: EffectParalyze | 7 | Hold Animal; Hold Monster; Hold Monster, Mass; Planar Binding |
+| 15 | source: casts another spell | 7 | Charm Animal; Ethereal Jaunt; Fire Shield; Languor |
 <!-- end generated -->
 
 Reading the gaps:
