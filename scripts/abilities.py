@@ -2665,7 +2665,9 @@ class Turn:
             check_mod = self.check_mod(j, "str")
             total = (f.roll_d20() + (self.c[j].get("attributes", {}).get("str", 10) - 10) // 2
                      + self.ability(j, "str") + check_mod)
-            dc = self.u[owner]["holding"]["escape"]
+            # The holder's DC moves with its Strength like D35E's CMD
+            # (module/actor/entity.js:3043, modDiffs.str).
+            dc = self.u[owner]["holding"]["escape"] + self.ability(owner, "str")
             event = dict(escape=total, dc=dc)
             self.events.append(dict(event, check_mod=check_mod) if check_mod else event)
             if total >= dc:
@@ -2692,10 +2694,12 @@ class Turn:
                 defense = (self.c[j]["grapple"] + self.ability(j, "str") if "grapple" in self.c[j]
                            else self.c[j]["bab"] + strength)
                 own["hold_until"] = own["turns"] + roll(e["recharge"]) + 1
-            # The trip attempt is the attacker's Strength check; a grapple
-            # check is not an ability check.
+            # The fused bonus moves with the attacker's Strength like D35E's
+            # CMB (module/actor/entity.js:3041-3042, modDiffs.str). The trip
+            # attempt is the attacker's Strength check; a grapple check is not
+            # an ability check.
             check_mod = self.check_mod(i, "str") if op == "trip" else 0
-            x = f.roll_d20() + e["bonus"] + check_mod
+            x = f.roll_d20() + e["bonus"] + self.ability(i, "str") + check_mod
             y = f.roll_d20() + defense
             event = dict(actor=i, contest=op, total=x, opposed=y)
             if check_mod:

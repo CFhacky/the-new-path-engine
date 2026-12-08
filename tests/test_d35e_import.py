@@ -24,6 +24,18 @@ def dumps(x):
     return json.dumps(x, sort_keys=True)
 
 
+def refusal(step, state, plan):
+    """The refusal reason and whether the state was left untouched."""
+    before, cursor = dumps(state), state.get("cursor")
+    try:
+        step(state, plan)
+    except ValueError as exc:
+        reason = str(exc)
+    else:
+        reason = None
+    return reason, dumps(state) == before and state.get("cursor") == cursor
+
+
 class Vendor(unittest.TestCase):
     def test_every_pack_matches_the_pinned_upstream(self):
         meta = d.upstream()
@@ -207,8 +219,14 @@ class KernelParity(unittest.TestCase):
                                              "params": item["params"]}
                 tmp.write_text(json.dumps(sheet), encoding="utf8")
                 if self.scores(item):
-                    with self.subTest(pack=pack_name, spell=item["name"]),                             self.assertRaisesRegex(ValueError, "missing base score"):
-                        r.step(duel(tmp, 0), {"main": label})
+                    with self.subTest(pack=pack_name, spell=item["name"]):
+                        state = duel(tmp, 0)
+                        state["tape"], state["cursor"] = [], 0
+                        ref = refusal(r.step, copy.deepcopy(state), {"main": label})
+                        with bridge.native(self.exe, "replay"):
+                            kern = refusal(bridge.turn, copy.deepcopy(state), {"main": label})
+                        self.assertEqual(ref, ("missing base score", True))
+                        self.assertEqual(kern, ref)
                     continue
                 for seed in range(3):
                     with self.subTest(pack=pack_name, spell=item["name"], seed=seed):
@@ -238,6 +256,8 @@ class KernelParity(unittest.TestCase):
                 for report in reports:
                     self.assertTrue(report["ready"], report["errors"])
                 if self.scores(item):
+                    # An initial rule applies at start, which only the reference
+                    # runs (the kernel takes started states): refused there.
                     with self.subTest(pack=pack_name, entry=item["name"]),                             self.assertRaisesRegex(ValueError, "missing base score"):
                         a.unit(reports[0])
                     continue

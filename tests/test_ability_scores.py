@@ -143,18 +143,83 @@ class KernelAbilityScores(unittest.TestCase):
         return self.parity(state, plans)
 
     def test_strength_raises_attack_and_damage(self):
+        card = owlbear()["card"]
+        bite, claw = (card["abilities"][k]["effects"][0] for k in ("Bite", "Claw"))
+        # Natural attacks roll damage at x1 primary, x0.5 secondary (D35E
+        # rollDamage, module/item/entity.js:2601-2607): Bite 1d8+5, Claw 1d6+2.
+        self.assertEqual((bite["bonus"], bite["ability_terms"]["halves"]), (5, 2))
+        self.assertEqual((claw["bonus"], claw["ability_terms"]["halves"]), (2, 1))
+        hits = {"Owlbear": [], "Owlbear B": []}
         for seed in SEEDS:
             with self.subTest(seed=seed):
                 played = self.play(seed, owlbear({"Bull": BULL}), owlbear(change=rename), "Bull")
                 after = played[0][0]
                 self.assertEqual(after["units"][0]["mods"][-1]["stat"], "str")
-                # Str 21 -> 25: +2 to hit on the Bite (+9) and Claw (+4).
-                own = {e["to_hit_mod"] for _, log in played[1:] for e in log["events"]
-                       if e.get("attacker") == "Owlbear"}
-                other = {e["to_hit_mod"] for _, log in played[1:] for e in log["events"]
-                         if e.get("attacker") == "Owlbear B"}
-                self.assertTrue(own and own <= {6, 11}, own)
-                self.assertTrue(other <= {4, 9}, other)
+                turn = r.Turn(copy.deepcopy(after))
+                # Str 21 -> 25 (modifier 5 -> 7): Bite +2 damage, Claw +1.
+                self.assertEqual(turn.ability_damage(0, bite), 2)
+                self.assertEqual(turn.ability_damage(0, claw), 1)
+                self.assertEqual(turn.ability_damage(1, bite), 0)
+                for _, log in played[1:]:
+                    for e in log["events"]:
+                        if e.get("attacker") in hits:
+                            hits[e["attacker"]].append(e)
+        # +2 to hit on the Bite (+9) and Claw (+4) of the buffed side only.
+        own = {e["to_hit_mod"] for e in hits["Owlbear"]}
+        other = {e["to_hit_mod"] for e in hits["Owlbear B"]}
+        self.assertTrue(own and own <= {6, 11}, own)
+        self.assertTrue(other and other <= {4, 9}, other)
+        for name, low, high in (("Owlbear", 8, 15), ("Owlbear B", 6, 13)):
+            raw = [e["raw_damage_before_dr"] for e in hits[name]
+                   if e["to_hit_mod"] in (9, 11) and "raw_damage_before_dr" in e
+                   and not e.get("confirmed_crit")]
+            self.assertTrue(raw and all(low <= x <= high for x in raw), (name, raw))
+
+    def contests(self, seed, strength, rules, plans):
+        """Both engines on one tape; Owlbear A first takes Bull's Strength
+        (``strength`` 4) or the same mod at 0."""
+        bull = copy.deepcopy(BULL)
+        bull["effects"][0]["value"] = strength
+        first = owlbear(dict(rules, Bull=bull))
+        second = owlbear({"Escape": {"time": "main", "held": True, "effects": [{"op": "release"}]}},
+                         change=rename)
+        state = taped(scene(seed, first, second), plans)
+        return self.parity(state, plans)
+
+    def test_strength_moves_trip_and_hold_attacker(self):
+        """D35E adds modDiffs.str to the attacker's CMB and to CMD
+        (module/actor/entity.js:3041-3043): the trip and hold total, and the
+        holder's escape DC, move with the attacker's Strength."""
+        trip = {"time": "main", "effects": [{"op": "trip", "target": "other", "bonus": 4,
+                                             "follow": {"op": "energy", "target": "other",
+                                                        "kind": "fire", "value": 1}}]}
+        hold = {"time": "main", "effects": [{"op": "hold", "target": "other", "bonus": 30,
+                                             "escape": 15, "recharge": "1d4",
+                                             "pulse": {"op": "energy", "target": "other",
+                                                       "kind": "fire", "value": 1}}]}
+        escapes = 0
+        for seed in SEEDS:
+            with self.subTest(seed=seed):
+                plans = [{"main": "Bull"}, {}, {"main": "Trip"}]
+                totals = []
+                for strength in (0, 4):
+                    played = self.contests(seed, strength, {"Trip": trip}, plans)
+                    totals.append([e["total"] for _, log in played for e in log["events"]
+                                   if e.get("contest") == "trip"])
+                self.assertEqual(len(totals[0]), 1)
+                self.assertEqual(totals[1][0] - totals[0][0], 2)
+                plans = [{"main": "Bull"}, {}, {"main": "Hold"}, {"main": "Escape"}]
+                held = []
+                for strength in (0, 4):
+                    played = self.contests(seed, strength, {"Hold": hold}, plans)
+                    events = [e for _, log in played for e in log["events"]]
+                    held.append(([e["total"] for e in events if e.get("contest") == "hold"],
+                                 [e["dc"] for e in events if "escape" in e and "dc" in e]))
+                self.assertEqual(held[1][0][0] - held[0][0][0], 2)
+                if held[0][1] and held[1][1]:
+                    self.assertEqual((held[0][1][0], held[1][1][0]), (15, 17))
+                    escapes += 1
+        self.assertGreater(escapes, 0)
 
     def test_constitution_penalty_drains_and_restores_hp(self):
         seen = 0
@@ -211,6 +276,42 @@ class KernelAbilityScores(unittest.TestCase):
             with self.subTest(seed=seed):
                 state = taped(scene(seed, owlbear({"Endure": ENDURE}), owlbear()), [{}] * 30)
                 self.parity(state, [{}] * 30)
+
+    def test_converted_d35e_score_entries_play_alike(self):
+        """Every D35E entry the converters now emit as an ability-score mod
+        runs on bestiary cards (which carry the base scores) the same in both
+        engines: a spell is cast at the other Owlbear, a modifier is held from
+        initiative and the first turns are played."""
+        played = 0
+        for pack_name, convert in sorted(d.CONVERTERS.items()):
+            if pack_name in ("bestiary", "conditions"):
+                continue
+            for item in convert():
+                if item["status"] != "converted" or not item.get("rule") or not any(
+                        e.get("op") == "mod" and e["stat"].removesuffix("_set") in a.ABILITIES
+                        for e in item["rule"]["effects"]):
+                    continue
+                label = "D35E " + item["name"]
+                pools = {k: {"max": 9, "reset": "day"} for k in item["rule"].get("cost", {})}
+
+                def add(card, item=item, pack_name=pack_name, label=label, pools=pools):
+                    card["abilities"][label] = {"d35e": item["name"], "pack": pack_name,
+                                                "params": item["params"]}
+                    card.setdefault("pools", {}).update(pools)
+
+                spell = item["kind"] == "spell"
+                plans = ([{"main": label}] if spell else []) + [{}] * 3
+                for seed in range(3):
+                    with self.subTest(pack=pack_name, entry=item["name"], seed=seed):
+                        state = taped(scene(seed, owlbear(change=add), owlbear(change=rename)), plans)
+                        out = self.parity(state, plans)
+                        groups = {m["group"] for u in out[0][0]["units"] for m in u["mods"]}
+                        if spell:
+                            self.assertTrue(any(e.get("ability") == label for e in out[0][1]["events"]))
+                        else:
+                            self.assertTrue(any(g.startswith("d35e.") for g in groups), groups)
+                played += 1
+        self.assertGreaterEqual(played, 40)
 
     def refused(self, state, plan, reason):
         state = taped(state, [])

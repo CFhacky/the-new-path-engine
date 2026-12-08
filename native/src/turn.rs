@@ -6370,18 +6370,21 @@ impl Turn {
                     .filter(|&o| o < self.ids.len()) else {
                     return unsupported("release without a hold");
                 };
-                let Some(dc) = self.s["units"][owner].get("holding").and_then(|h| h.get("escape")).cloned() else {
+                let Some(dc) = self.s["units"][owner].get("holding").and_then(|h| h.get("escape")).and_then(Value::as_i64) else {
                     return unsupported("release without a hold");
                 };
                 // A Strength check: check.str and check.* apply.
                 let check_mod = self.check_mod(j, "str");
                 let total = self.die(20)? + self.ability_mod(j, "str") + self.ability(j, "str")? + check_mod;
+                // The holder's DC moves with its Strength like D35E's CMD
+                // (module/actor/entity.js:3043, modDiffs.str).
+                let dc = dc + self.ability(owner, "str")?;
                 let mut event = json!({"escape": total, "dc": dc});
                 if check_mod != 0 {
                     event["check_mod"] = json!(check_mod);
                 }
                 self.event(event);
-                if dc.as_i64().is_some_and(|dc| total >= dc) {
+                if total >= dc {
                     self.release(owner);
                 }
                 return Ok(());
@@ -6421,10 +6424,12 @@ impl Turn {
                     defense
                 };
                 let bonus = e["bonus"].as_i64().ok_or_else(|| Stop::Unsupported(format!("{op} bonus")))?;
-                // The trip attempt is the attacker's Strength check; a
-                // grapple check is not an ability check.
+                // The fused bonus moves with the attacker's Strength like D35E's
+                // CMB (module/actor/entity.js:3041-3042, modDiffs.str). The trip
+                // attempt is the attacker's Strength check; a grapple check is
+                // not an ability check.
                 let check_mod = if op == "trip" { self.check_mod(i, "str") } else { 0 };
-                let x = self.die(20)? + bonus + check_mod;
+                let x = self.die(20)? + bonus + self.ability(i, "str")? + check_mod;
                 let y = self.die(20)? + defense;
                 let mut event = json!({"actor": i, "contest": op, "total": x, "opposed": y});
                 if check_mod != 0 {

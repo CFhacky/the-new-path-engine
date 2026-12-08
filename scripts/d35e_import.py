@@ -272,7 +272,9 @@ class Parser:
             count = value.scalar()
             if count != int(count) or sides != int(sides) or sides < 1:
                 raise FormulaError("invalid dice")
-            value = Pool(0, {int(sides): int(count)}) if count > 0 else Pool(0)
+            # A negative count ("-1d6" lexes as unary minus on the count) is a
+            # subtracted die, kept as such so it is never read as zero.
+            value = Pool(0, {int(sides): int(count)}) if count else Pool(0)
         return value
 
     def unary(self):
@@ -700,9 +702,10 @@ def buff_effects(name, level, rounds, *, target, level_formula=None, row=None):
             stats = [sub + "_set" if kind == "replace" else sub]
         else:
             stats = change_stats(category, sub)
-        value = evaluate(formula, env)
-        if not isinstance(value, int):
+        pool = Parser(str(formula), env).parse()
+        if pool.dice:  # "1d6" and "-1d6" alike: a rolled modifier, not a value
             raise Unsupported("dice modifier")
+        value = pool.engine()
         if category == "ability":
             value = ability_change(kind, value)
         pos, neg = consolidated.setdefault((category, sub, kind), [stats, 0, 0])[1:]
@@ -1337,7 +1340,12 @@ def attack_profile(creature, item, *, primary=None, offsets=None):
                       or (i["data"].get("changeFlags") or {}).get("multiAttack") for i in feats)
     if not primary:
         accuracy -= 2 if multiattack else 5
-    mult = float(ability.get("damageMult") or 1)
+    # rollDamage starts from 1 (module/item/entity.js:2601) and takes the
+    # item's damageMult only through the attack dialog's multiplier field
+    # (:1563-1566, :2604), which the dialog omits for natural attacks
+    # (templates/apps/attack-roll-dialog.html:299 {{#unless isNaturalAttack}}).
+    # The -1 natural attacks carry is read only by rollEffect (:2550).
+    mult = 1.0 if kind_of_attack == "natural" else float(ability.get("damageMult") or 1)
     if not primary and mult > 0:
         mult = 0.5
     naturals = sum(1 for i in creature["items"]
