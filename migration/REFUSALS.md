@@ -21,15 +21,17 @@ prints them with line numbers. Reference lines are in `scripts/` unless a path i
 ## Reached by the ratchet grid
 
 The refusal ratchet (`tests/test_native_ratchet.py`) records each scene live on
-`roster.step` and replays it on `kernel_bridge.turn`. These (scene family, reason)
-pairs are pinned in `migration/refusals_reached.json`; the pin may only shrink.
+`roster.step` and replays it on `kernel_bridge.turn`. Each scene's reason (or null for a
+clean replay) is pinned in `migration/refusals_reached.json`; the pin may only shrink,
+and a scene that refuses without its pinned reason fails, even when another scene of its
+family pins that reason. The table aggregates the pin by scene family.
 
 To shrink it after porting a refusal: run `python migration/refusals.py ratchet` (it
-prints the pairs that are gone), remove them from the pin (or rerun with `--write`), then
-run `python migration/refusals.py write`. When two branches each shrink the pin, the later
-merge keeps only the pairs both still reach.
+prints the scene refusals that are gone), set those scenes to null in the pin (or rerun
+with `--write`), then run `python migration/refusals.py write`. When two branches each
+shrink the pin, the later merge keeps only the refusals both still reach.
 
-Scene families: 29. Pinned pairs: 13.
+Scene families: 29. Scenes: 110, 19 refusing. Pinned (family, reason) pairs: 11.
 
 | Reason | Scene families | Class | Scope | Owner |
 | --- | --- | --- | --- | --- |
@@ -37,11 +39,9 @@ Scene families: 29. Pinned pairs: 13.
 | `actor key senses` | campaign:retsu-fresh, sensing:senses | actor-keys | M2 port (in flight) | perception/senses branch |
 | `cone effect` | spells:cone | cone | M2 port (in flight) | cone/narrow flags branch |
 | `declaration toward` | roster:toward | declarations | M2 port (in flight) | toward/shadow branch |
-| `state key caution` | pit:caution | state-keys | M2 port | unassigned (new with the Milestone 6 policy settings, #160) |
 | `state key hearing` | sensing:invisible | state-keys | M2 port (in flight) | perception/senses branch |
 | `state key preserve_concealment` | roster:scene | state-keys | M2 port (in flight) | zones/concealment branch |
 | `state key zones` | pit:dark-zone, roster:zones, spells:cone-walled, spells:silenced | state-keys | M2 port (in flight) | zones/concealment branch |
-| `tactical revision` | pit:skill | tactical-revision | M2 port | unassigned (new with the Milestone 6 skill tiers, #160) |
 
 ## Classes
 
@@ -58,12 +58,11 @@ A state key the kernel does not admit (turn.rs STATE_KEYS). The turn stops befor
 | `state key hearing` | M2 port (in flight) | perception/senses branch | roster.py:593, 1915 |
 | `state key heard` | M2 port (in flight) | perception/senses branch | roster.py:690, 720 (written), 2226 (read) |
 | `state key fixes` | M2 port (in flight) | perception/senses branch | roster.py:581 (read), 693, 757 (written) |
-| `state key caution` | M2 port | unassigned (new with the Milestone 6 policy settings, #160) | roster.py:2319-2320 and pit.settings write it; tactics.py:15 reads it |
 | `state key played` | owner ruling | WP7 (Retsu rehearsal scope) | examples/roster/rehearsal.py:32; not a roster.py key |
 
 | Function | Reason | Sites | Reached by the grid |
 | --- | --- | --- | --- |
-| `new` | `state key {k}` | 1 | `state key caution` (pit:caution); `state key hearing` (sensing:invisible); `state key preserve_concealment` (roster:scene); `state key zones` (pit:dark-zone, roster:zones, spells:cone-walled, spells:silenced) |
+| `new` | `state key {k}` | 1 | `state key hearing` (sensing:invisible); `state key preserve_concealment` (roster:scene); `state key zones` (pit:dark-zone, roster:zones, spells:cone-walled, spells:silenced) |
 
 ### actor-keys
 
@@ -251,14 +250,13 @@ roster.py:201-203, 325 (actor fields); scripts/field_spells.py.
 
 ### tactical-revision
 
-Scope: **M2 port**.
-Owner: unassigned (new with the Milestone 6 skill tiers, #160).
+Scope: **input guard**.
 
-The kernel admits tactics_revision 1 or 2 only. roster.py:2315-2317 and pit.settings (skill tiers) write a per-actor list; abilities.py:2028 reads it.
+The kernel admits tactics_revision 1 or 2, or a per-actor list of skill tiers (roster.py:2315-2317 and pit.settings write it; abilities.py:2028 reads it), since #162. Only a malformed revision value is refused; there is no reference behaviour to port.
 
 | Function | Reason | Sites | Reached by the grid |
 | --- | --- | --- | --- |
-| `new` | `tactical revision` | 1 | `tactical revision` (pit:skill) |
+| `new` | `tactical revision` | 1 | no |
 
 ### provoking-rows
 
@@ -386,6 +384,7 @@ The encounter state's shape: records, ids, teams, pools, summons, timelines and 
 | `new` | `escaped actors` | 1 | no |
 | `new` | `score` | 1 | no |
 | `new` | `adaptive actors` | 1 | no |
+| `new` | `caution` | 1 | no |
 | `new` | `trace_choices flag` | 1 | no |
 | `new` | `actor record` | 2 | no |
 | `new` | `actor speed` | 1 | no |
@@ -559,11 +558,11 @@ Records the turn reads while resolving (effects, profiles, holds, Ready triggers
 
 ## Totals
 
-Sites: 214.
+Sites: 215.
 
 - M2 port (in flight): 9
-- M2 port: 10
+- M2 port: 9
 - M2 explicit refusal: 13
 - owner ruling: 2
-- input guard: 171
+- input guard: 173
 - per value: 9

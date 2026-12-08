@@ -11,16 +11,18 @@ silent fallback. This script lists each site with:
   site must match one, so a new refusal forces an inventory entry);
 - whether the refusal ratchet's scene grid (tests/test_native_ratchet.py)
   reaches it, and from which scene families, from the ratchet pin
-  ``migration/refusals_reached.json``.
+  ``migration/refusals_reached.json`` (pinned per scene, aggregated here by
+  family).
 
 Commands:
   python migration/refusals.py write            regenerate migration/REFUSALS.md
   python migration/refusals.py check            exit 1 if REFUSALS.md is stale
   python migration/refusals.py sites            every site with its line and class
   python migration/refusals.py ratchet [--write [--allow-new]] [--exe PATH]
-      run the ratchet grid on the kernel and print the reached pairs; with
-      --write, rewrite the pin. The pin may only shrink: a pair that is not
-      pinned yet is refused unless --allow-new is given.
+      run the ratchet grid on the kernel and print the differences from the
+      pin, per scene; with --write, rewrite the pin. The pin may only shrink:
+      a scene refusal that is not pinned yet is refused unless --allow-new is
+      given.
 """
 
 import argparse
@@ -88,6 +90,17 @@ def pinned():
     return json.loads(PIN.read_text(encoding="utf8"))
 
 
+def by_family(pin):
+    """{family: [reasons]} of the pinned refusals, aggregated over each
+    family's scenes (families whose scenes all replay clean are left out)."""
+    out = {}
+    for family, named in sorted(pin["scenes"].items()):
+        reasons = sorted({r for r in named.values() if r is not None})
+        if reasons:
+            out[family] = reasons
+    return out
+
+
 def template_for(reason, templates):
     """The template that produced ``reason``: a literal one if it is equal,
     else the matching template with the most literal text (``{op} effect``
@@ -101,7 +114,7 @@ def template_for(reason, templates):
 def reached_by(template, templates, pin=None):
     """{reason: [families]} of the pinned reasons this template produced."""
     out = {}
-    for family, reasons in sorted((pin or pinned())["reached"].items()):
+    for family, reasons in by_family(pin or pinned()).items():
         for reason in reasons:
             if template_for(reason, templates) == template:
                 out.setdefault(reason, []).append(family)
@@ -153,7 +166,9 @@ def render():
                 problems.append(f"{cls['id']}: known reason {note['reason']!r} matches none of its sites")
             if note["scope"] not in table["scopes"]:
                 problems.append(f"{cls['id']}: unknown scope {note['scope']!r}")
-    reached = sorted({(f, reason) for f, reasons in pin["reached"].items() for reason in reasons})
+    reached = sorted({(f, reason) for f, reasons in by_family(pin).items() for reason in reasons})
+    scenes = sum(len(named) for named in pin["scenes"].values())
+    refusing = sum(1 for named in pin["scenes"].values() for r in named.values() if r is not None)
     by_reason = {}
     for family, reason in reached:
         by_reason.setdefault(reason, []).append(family)
@@ -195,15 +210,18 @@ def render():
         "## Reached by the ratchet grid",
         "",
         "The refusal ratchet (`tests/test_native_ratchet.py`) records each scene live on",
-        "`roster.step` and replays it on `kernel_bridge.turn`. These (scene family, reason)",
-        "pairs are pinned in `migration/refusals_reached.json`; the pin may only shrink.",
+        "`roster.step` and replays it on `kernel_bridge.turn`. Each scene's reason (or null for a",
+        "clean replay) is pinned in `migration/refusals_reached.json`; the pin may only shrink,",
+        "and a scene that refuses without its pinned reason fails, even when another scene of its",
+        "family pins that reason. The table aggregates the pin by scene family.",
         "",
         "To shrink it after porting a refusal: run `python migration/refusals.py ratchet` (it",
-        "prints the pairs that are gone), remove them from the pin (or rerun with `--write`), then",
-        "run `python migration/refusals.py write`. When two branches each shrink the pin, the later",
-        "merge keeps only the pairs both still reach.",
+        "prints the scene refusals that are gone), set those scenes to null in the pin (or rerun",
+        "with `--write`), then run `python migration/refusals.py write`. When two branches each",
+        "shrink the pin, the later merge keeps only the refusals both still reach.",
         "",
-        f"Scene families: {len(pin['families'])}. Pinned pairs: {len(reached)}.",
+        f"Scene families: {len(pin['scenes'])}. Scenes: {scenes}, {refusing} refusing. "
+        f"Pinned (family, reason) pairs: {len(reached)}.",
         "",
         "| Reason | Scene families | Class | Scope | Owner |",
         "| --- | --- | --- | --- | --- |",
@@ -247,22 +265,23 @@ def ratchet(exe, write=False, allow_new=False):
     if problems:
         print("\n".join(problems), file=sys.stderr)
         return 1
-    pin = pinned()
-    actual = grid.pairs(reached)
-    expected = grid.pairs(pin["reached"])
-    for family, reason in sorted(actual - expected):
-        print(f"new: {family}: {reason}")
-    for family, reason in sorted(expected - actual):
-        print(f"gone: {family}: {reason}")
-    families = sorted(reached)
-    if families != pin["families"]:
-        print(f"families: {pin['families']} -> {families}")
+    new, gone, changed = grid.compare(reached, pinned())
+    for family, name, reason in new:
+        print(f"new: {family}:{name}: {reason}")
+    for family, name, reason in gone:
+        print(f"gone: {family}:{name}: {reason}")
+    if changed:
+        before, after = set(grid.labels(pinned()["scenes"])), set(grid.labels(reached))
+        for family, name in sorted(after - before):
+            print(f"scene added: {family}:{name}")
+        for family, name in sorted(before - after):
+            print(f"scene removed: {family}:{name}")
     if not write:
         return 0
-    if actual - expected and not allow_new:
-        print("refusing to add pairs to the pin without --allow-new", file=sys.stderr)
+    if new and not allow_new:
+        print("refusing to add refusals to the pin without --allow-new", file=sys.stderr)
         return 1
-    new = dict(families=families, reached={k: v for k, v in sorted(reached.items()) if v})
+    new = dict(scenes=reached)
     PIN.write_text(json.dumps(new, indent=1) + "\n", encoding="utf8")
     return 0
 

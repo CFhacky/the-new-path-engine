@@ -46,12 +46,6 @@
      "reference": "roster.py:581 (read), 693, 757 (written)"
     },
     {
-     "reason": "state key caution",
-     "scope": "M2 port",
-     "owner": "unassigned (new with the Milestone 6 policy settings, #160)",
-     "reference": "roster.py:2319-2320 and pit.settings write it; tactics.py:15 reads it"
-    },
-    {
      "reason": "state key played",
      "scope": "owner ruling",
      "owner": "WP7 (Retsu rehearsal scope)",
@@ -304,9 +298,8 @@
   {
    "id": "tactical-revision",
    "match": "^tactical\\ revision$",
-   "scope": "M2 port",
-   "owner": "unassigned (new with the Milestone 6 skill tiers, #160)",
-   "reference": "The kernel admits tactics_revision 1 or 2 only. roster.py:2315-2317 and pit.settings (skill tiers) write a per-actor list; abilities.py:2028 reads it."
+   "scope": "input guard",
+   "reference": "The kernel admits tactics_revision 1 or 2, or a per-actor list of skill tiers (roster.py:2315-2317 and pit.settings write it; abilities.py:2028 reads it), since #162. Only a malformed revision value is refused; there is no reference behaviour to port."
   },
   {
    "id": "provoking-rows",
@@ -370,7 +363,7 @@
   },
   {
    "id": "state-shape",
-   "match": "^(?:activity\\ record|actor\\ Tumble\\ bonus|actor\\ arrival|actor\\ exit\\ point|actor\\ fly\\ speed|actor\\ id\\ or\\ team|actor\\ reach|actor\\ record|actor\\ regen_start|actor\\ regeneration|actor\\ speed|actors\\ on\\ one\\ team|adaptive\\ actors|decline_cleave\\ actors|disarm\\ profile|dropped\\ items|duplicate\\ actor\\ ids|escaped\\ actors|fall\\ policy|form\\ key\\ \\{key\\}|form\\ numbers|held\\ actions|inconsistent\\ Ready\\ state|invalid\\ HP\\ owner|invalid\\ pool\\ owner|pool\\ balances\\ other\\ than\\ the\\ card's\\ pools|pool\\ definitions\\ differ|position|requires_ground\\ names\\ an\\ unknown\\ rule|score|shared\\ HP\\ owner|shared\\ HP\\ totals\\ differ|shared\\ pool\\ balances\\ differ|shared\\ pool\\ record|spell\\ record|standard\\ actions|state\\ must\\ be\\ a\\ mapping|stun\\ duration|summoned\\ creature\\ with\\ arrival|summoned_by\\ names\\ no\\ actor|summoned_by\\ names\\ no\\ teammate|summons\\ record|timeline\\ record|timeline\\ without\\ held\\ actions|trace_choices\\ flag|turn\\ index|\\{key\\}\\ actors)$",
+   "match": "^(?:activity\\ record|actor\\ Tumble\\ bonus|actor\\ arrival|actor\\ exit\\ point|actor\\ fly\\ speed|actor\\ id\\ or\\ team|actor\\ reach|actor\\ record|actor\\ regen_start|actor\\ regeneration|actor\\ speed|actors\\ on\\ one\\ team|caution|adaptive\\ actors|decline_cleave\\ actors|disarm\\ profile|dropped\\ items|duplicate\\ actor\\ ids|escaped\\ actors|fall\\ policy|form\\ key\\ \\{key\\}|form\\ numbers|held\\ actions|inconsistent\\ Ready\\ state|invalid\\ HP\\ owner|invalid\\ pool\\ owner|pool\\ balances\\ other\\ than\\ the\\ card's\\ pools|pool\\ definitions\\ differ|position|requires_ground\\ names\\ an\\ unknown\\ rule|score|shared\\ HP\\ owner|shared\\ HP\\ totals\\ differ|shared\\ pool\\ balances\\ differ|shared\\ pool\\ record|spell\\ record|standard\\ actions|state\\ must\\ be\\ a\\ mapping|stun\\ duration|summoned\\ creature\\ with\\ arrival|summoned_by\\ names\\ no\\ actor|summoned_by\\ names\\ no\\ teammate|summons\\ record|timeline\\ record|timeline\\ without\\ held\\ actions|trace_choices\\ flag|turn\\ index|\\{key\\}\\ actors)$",
    "scope": "input guard",
    "reference": "The encounter state's shape: records, ids, teams, pools, summons, timelines and policy lists as roster.start and roster.step write them. A malformed or inconsistent state is refused before the turn runs; there is no reference behaviour to port."
   },

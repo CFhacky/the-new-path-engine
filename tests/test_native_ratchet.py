@@ -3,18 +3,21 @@
 Every scene below is recorded live on the Python reference (``roster.step``)
 and replayed on the kernel turn (``kernel_bridge.turn``). A replay either
 matches the recording attempt by attempt, or stops at a named step the kernel
-does not resolve yet (``kernel_bridge.Unsupported``). The test collects the
-(scene family, reason) pairs reached and compares them with the pin in
-``migration/refusals_reached.json``:
+does not resolve yet (``kernel_bridge.Unsupported``). The test collects, per
+scene, the reason it stops with (or null for a clean replay) and compares it
+with the pin in ``migration/refusals_reached.json``
+(``{"scenes": {family: {name: reason-or-null}}}``):
 
-- a pair that is not pinned (a new refusal reason, or a pinned reason reached
-  from a new scene family) fails the test;
-- a pinned pair that is no longer reached fails the test too, so that the pin
-  shrinks with the kernel: remove it from the pin in the same change.
+- a scene that refuses where the pin does not say so with that reason fails
+  the test: a new scene that refuses (even with a reason its family already
+  pins), a pinned-clean scene that starts refusing, or a changed reason;
+- a pinned refusal that is no longer reached fails the test too, so that the
+  pin shrinks with the kernel: set the scene to null in the same change;
+- a scene added to or removed from the grid fails until the pin lists it.
 
 The pin may only shrink. ``python migration/refusals.py ratchet`` runs the grid
-and prints the pairs; ``--write`` rewrites the pin, and refuses to add a pair
-unless ``--allow-new`` is given (which a reviewer must justify). After a pin
+and prints the differences; ``--write`` rewrites the pin, and refuses to add a
+refusal unless ``--allow-new`` is given (which a reviewer must justify). After a pin
 change, ``python migration/refusals.py write`` regenerates
 ``migration/REFUSALS.md``.
 
@@ -382,13 +385,14 @@ def replay(trace, initial):
 
 
 def run(exe, scenes=None, log=None):
-    """Run the grid on ``exe``. Returns (reached {family: {reason}}, problems)."""
-    reached = collections.defaultdict(set)
+    """Run the grid on ``exe``. Returns (reached {family: {name: reason or
+    None}}, problems)."""
+    reached = collections.defaultdict(dict)
     problems = []
     with bridge.native(exe, "replay"):
         for family, name, build, planner in scenes if scenes is not None else grid():
             started = time.time()
-            reached.setdefault(family, set())
+            reached.setdefault(family, {})
             label = f"{family}:{name}"
             try:
                 if planner is None and isinstance(build, Path):
@@ -404,27 +408,43 @@ def run(exe, scenes=None, log=None):
                 problems.append(f"{label}: the reference recording failed: {type(exc).__name__}: {exc}")
                 continue
             reason, diverged = replay(trace, initial)
-            if reason is not None:
-                reached[family].add(reason)
+            if name in reached[family]:
+                problems.append(f"{label}: two scenes share this label")
+            reached[family][name] = reason
             if diverged:
                 problems.append(f"{label}: kernel replay diverged: {json.dumps(diverged, default=str)[:400]}")
             if log:
                 log(f"{time.time() - started:6.2f}s {label} {reason or ''}")
-    return {k: sorted(v) for k, v in reached.items()}, problems
+    return {k: dict(sorted(v.items())) for k, v in sorted(reached.items())}, problems
 
 
 def pinned():
     return json.loads(PIN.read_text(encoding="utf8"))
 
 
-def pairs(reached):
-    return {(family, reason) for family, reasons in reached.items() for reason in reasons}
+def labels(scenes):
+    """{(family, name): reason or None} of a {family: {name: reason}} map."""
+    return {(family, name): reason for family, named in scenes.items() for name, reason in named.items()}
+
+
+def by_family(scenes):
+    """{family: [reasons]}: the distinct reasons each family's scenes reach."""
+    return {family: sorted({r for r in named.values() if r is not None}) for family, named in scenes.items()}
 
 
 def compare(reached, pin):
-    """Differences from the pin: (new pairs, gone pairs, families changed)."""
-    actual, expected = pairs(reached), pairs(pin["reached"])
-    return sorted(actual - expected), sorted(expected - actual), sorted(reached) != pin["families"]
+    """Differences from the pin, per scene: (new, gone, scenes changed).
+
+    ``new`` lists (family, name, reason) for every scene that refuses where
+    the pin does not record that reason for it: a scene the pin lacks, a
+    pinned-clean scene, or a changed reason. ``gone`` lists (family, name,
+    reason) for every pinned refusal the scene no longer reaches (it replays
+    clean, refuses otherwise, or left the grid). ``scenes changed`` is true
+    when the grid's scene labels differ from the pin's."""
+    actual, expected = labels(reached), labels(pin["scenes"])
+    new = sorted((f, n, r) for (f, n), r in actual.items() if r is not None and expected.get((f, n)) != r)
+    gone = sorted((f, n, r) for (f, n), r in expected.items() if r is not None and actual.get((f, n)) != r)
+    return new, gone, sorted(actual) != sorted(expected)
 
 
 @unittest.skipUnless(native_gate.NATIVE, "Rust unavailable")
@@ -436,13 +456,13 @@ class RefusalRatchet(unittest.TestCase):
     def test_reached_refusals_match_the_pin(self):
         reached, problems = run(self.exe)
         self.assertEqual(problems, [])
-        new, gone, families = compare(reached, pinned())
-        self.assertFalse(families, "the scene families changed: update the pin's family list with the grid")
-        self.assertEqual(new, [], "new refusals reached (a new reason, or a pinned reason from a new "
-                                  "scene family): port them, or justify and pin them")
-        self.assertEqual(gone, [], "pinned refusals no longer reached: remove them from "
+        new, gone, changed = compare(reached, pinned())
+        self.assertEqual(new, [], "new refusals reached (a new reason, or a pinned reason from a scene that "
+                                  "did not refuse with it): port them, or justify and pin them")
+        self.assertEqual(gone, [], "pinned refusals no longer reached: set those scenes to null in "
                                    "migration/refusals_reached.json (the ratchet only shrinks) and run "
                                    "python migration/refusals.py write")
+        self.assertFalse(changed, "the grid's scenes changed: list them in the pin (null for a clean replay)")
 
 
 class Inventory(unittest.TestCase):
@@ -456,28 +476,41 @@ class Inventory(unittest.TestCase):
 
     def test_pin_shape(self):
         pin = pinned()
-        self.assertEqual(sorted(pin), ["families", "reached"])
-        self.assertEqual(pin["families"], sorted(set(pin["families"])))
-        self.assertLessEqual(set(pin["reached"]), set(pin["families"]))
-        for family, reasons in pin["reached"].items():
-            self.assertEqual(reasons, sorted(set(reasons)), family)
-            self.assertTrue(reasons, family)
+        self.assertEqual(sorted(pin), ["scenes"])
+        self.assertEqual(list(pin["scenes"]), sorted(pin["scenes"]))
+        for family, named in pin["scenes"].items():
+            self.assertTrue(named, family)
+            self.assertEqual(list(named), sorted(named), family)
+            for name, reason in named.items():
+                self.assertTrue(reason is None or (isinstance(reason, str) and reason), (family, name))
 
-    def test_pin_names_the_grid_families(self):
-        families = sorted({family for family, _, _, _ in grid()})
-        self.assertEqual(families, pinned()["families"])
+    def test_pin_names_the_grid_scenes(self):
+        scenes = sorted((family, name) for family, name, _, _ in grid())
+        self.assertEqual(len(scenes), len(set(scenes)), "two grid scenes share a label")
+        self.assertEqual(scenes, sorted(labels(pinned()["scenes"])))
 
     def test_ratchet_only_shrinks(self):
-        pin = dict(families=["a", "b"], reached={"a": ["state key zones"]})
-        self.assertEqual(compare({"a": ["state key zones"], "b": []}, pin), ([], [], False))
-        # A new reason, or a pinned reason from a new family, is new.
-        self.assertEqual(compare({"a": ["state key zones", "cone effect"], "b": []}, pin)[0],
-                         [("a", "cone effect")])
-        self.assertEqual(compare({"a": ["state key zones"], "b": ["state key zones"]}, pin)[0],
-                         [("b", "state key zones")])
-        # A pinned pair no longer reached must leave the pin.
-        self.assertEqual(compare({"a": [], "b": []}, pin)[1], [("a", "state key zones")])
-        self.assertTrue(compare({"a": ["state key zones"]}, pin)[2])
+        Z, C = "state key zones", "cone effect"
+        pin = dict(scenes={"a": {"x": Z, "y": None}, "b": {"z": None}})
+        self.assertEqual(compare({"a": {"x": Z, "y": None}, "b": {"z": None}}, pin), ([], [], False))
+        # A new reason is new.
+        self.assertEqual(compare({"a": {"x": C, "y": None}, "b": {"z": None}}, pin)[0], [("a", "x", C)])
+        # A pinned reason from another family is new.
+        self.assertEqual(compare({"a": {"x": Z, "y": None}, "b": {"z": Z}}, pin)[0], [("b", "z", Z)])
+        # A pinned-clean scene in a pinned family that reaches the family's
+        # pinned reason is new.
+        self.assertEqual(compare({"a": {"x": Z, "y": Z}, "b": {"z": None}}, pin), ([("a", "y", Z)], [], False))
+        # A new scene in a pinned family that reaches the family's pinned
+        # reason is new, and the grid's scenes changed.
+        self.assertEqual(compare({"a": {"x": Z, "y": None, "w": Z}, "b": {"z": None}}, pin),
+                         ([("a", "w", Z)], [], True))
+        # A new clean scene changes the grid only.
+        self.assertEqual(compare({"a": {"x": Z, "y": None, "w": None}, "b": {"z": None}}, pin), ([], [], True))
+        # A pinned refusal no longer reached must leave the pin.
+        self.assertEqual(compare({"a": {"x": None, "y": None}, "b": {"z": None}}, pin), ([], [("a", "x", Z)], False))
+        # A scene that left the grid.
+        self.assertEqual(compare({"a": {"y": None}, "b": {"z": None}}, pin), ([], [("a", "x", Z)], True))
+        self.assertEqual(by_family(pin["scenes"]), {"a": [Z], "b": []})
 
     def test_refusals_md_is_current(self):
         text = (ROOT / "migration" / "REFUSALS.md").read_text(encoding="utf8")
@@ -492,6 +525,21 @@ class Inventory(unittest.TestCase):
             self.assertIsNotNone(self.refusals.classify(template, context, table), (line, template))
         # Every pinned reason has a documented scope (render raises otherwise).
         self.refusals.render()
+
+    def test_caution_and_skill_tiers_are_input_guards(self):
+        # Since #162 the kernel admits caution and per-actor tactics_revision
+        # lists: only a malformed value is refused, and neither is pinned.
+        table = self.refusals.annotations()
+        found = {template: self.refusals.classify(template, context, table)
+                 for _, _, template, context in self.refusals.sites()}
+        self.assertEqual((found["caution"]["id"], found["caution"]["scope"]), ("state-shape", "input guard"))
+        self.assertEqual(found["tactical revision"]["scope"], "input guard")
+        states = next(c for c in table["classes"] if c["id"] == "state-keys")
+        self.assertNotIn("state key caution", [k["reason"] for k in states["known"]])
+        pinned_reasons = {r for reasons in self.refusals.by_family(pinned()).values() for r in reasons}
+        self.assertFalse(pinned_reasons & {"state key caution", "tactical revision", "caution"})
+        self.assertIsNone(pinned()["scenes"]["pit:caution"]["measured"])
+        self.assertIsNone(pinned()["scenes"]["pit:skill"]["measured"])
 
     def test_a_new_refusal_needs_an_inventory_entry(self):
         text = 'fn fresh() {\n    return unsupported("brand new refusal");\n}\n'
