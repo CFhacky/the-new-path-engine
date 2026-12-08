@@ -60,7 +60,10 @@ fn unsupported<T>(why: impl Into<String>) -> R<T> {
     Err(Stop::Unsupported(why.into()))
 }
 
-const STATE_KEYS: [&str; 22] = [
+const STATE_KEYS: [&str; 25] = [
+    "reserve_save",
+    "delay_stun",
+    "decline_cleave",
     "fall_policy",
     "dropped",
     "stun_duration",
@@ -748,6 +751,10 @@ struct Turn {
     depth: u32,
     swift: bool,
     trace: bool,
+    /// abilities.Turn.profile locals the swing reads: a Parry seen in this
+    /// profile, and the offsets still to come after the current slot.
+    saw_parry: bool,
+    later_offsets: Vec<i64>,
     ops: Map<String, Value>,
     /// A Ready declared this turn (roster.Turn.declaration).
     declaration: Option<Value>,
@@ -805,6 +812,17 @@ impl Turn {
             if !matches!(d.as_str(), Some("current" | "next_target_end")) {
                 return unsupported("stun duration");
             }
+        }
+        // roster.start turns the reserve_save and delay_stun actor ids into
+        // roster indices; decline_cleave keeps the ids.
+        let actors = state.get("actors").and_then(Value::as_array).map_or(0, Vec::len) as u64;
+        for key in ["reserve_save", "delay_stun"] {
+            if !state.get(key).map_or(true, |l| l.as_array().is_some_and(|l| l.iter().all(|x| x.as_u64().is_some_and(|x| x < actors)))) {
+                return unsupported(format!("{key} actors"));
+            }
+        }
+        if !state.get("decline_cleave").map_or(true, |l| l.as_array().is_some_and(|l| l.iter().all(Value::is_string))) {
+            return unsupported("decline_cleave actors");
         }
         // Without a retained tape the reference rolls
         // random.Random(f"{seed}/ability/{index}"), as abilities.Turn does.
@@ -1277,6 +1295,8 @@ impl Turn {
             depth: 0,
             swift: false,
             trace,
+            saw_parry: false,
+            later_offsets: Vec::new(),
             ops: Map::new(),
             declaration: None,
             moved: false,
@@ -3894,6 +3914,29 @@ impl Turn {
     /// tactics.select: deterministic priorities from the actor's state and
     /// the legal actions. Returns the ranked names (negative scores dropped)
     /// and each name's reason.
+    /// tactics.select: a reserve_save actor on its last reaction keeps it
+    /// while a save reroll it may use is ready.
+    fn reserves_save(&mut self, i: usize) -> R<bool> {
+        let listed = self.s.get("reserve_save").and_then(Value::as_array).is_some_and(|l| l.contains(&json!(i)));
+        if !listed || self.s["units"][i]["reactions"] != json!(1) {
+            return Ok(false);
+        }
+        let policy = self.policy(i);
+        for n in self.policy_all(i) {
+            let r_sheets = Rc::clone(&self.sheets);
+            let r = &r_sheets[i]["rules"][n.as_str()];
+            if r["time"] == json!("save")
+                && policy.contains(&n)
+                && !r.get("free").is_some_and(truthy)
+                && r["effects"].as_array().is_some_and(|l| l.iter().any(|e| e["op"] == json!("reroll")))
+                && self.eligible(i, &n, false)?.is_none()
+            {
+                return Ok(true);
+            }
+        }
+        Ok(false)
+    }
+
     fn select(&mut self, i: usize, window: &str, legal: &[String]) -> R<(Vec<String>, Map<String, Value>)> {
         let hp = self.ni(i, "hp");
         let maximum = self.ni(i, "max_hp");
@@ -3911,9 +3954,6 @@ impl Turn {
         if u.get("assessed").is_some() {
             return unsupported("assessed resistances");
         }
-        if self.s.get("reserve_save").is_some() {
-            return unsupported("reserved save reactions");
-        }
         let mut reasons = Map::new();
         let mut scores = Vec::new();
         for name in legal {
@@ -3930,6 +3970,8 @@ impl Turn {
                 } else {
                     (-1, "inspect at distance and reserve the swift action up close")
                 }
+            } else if window == "before" && !flag("free") && self.reserves_save(i)? {
+                (-1, "reserve last reaction for a save reroll")
             } else if flag("deflect") {
                 (100, "free eligible deflection")
             } else if window == "swift" && flag("lock_prepared") {
@@ -4904,8 +4946,16 @@ impl Turn {
         }
         let mut applied = false;
         let original_form = self.s["units"][i]["form"].clone();
+        let saw_parry = std::mem::replace(&mut self.saw_parry, false);
+        let result = self.profile_slots(i, j, e, &offsets, opportunity, &mut applied, &original_form);
+        self.saw_parry = saw_parry;
+        result
+    }
+
+    #[allow(clippy::too_many_arguments)]
+    fn profile_slots(&mut self, i: usize, j: usize, e: &Value, offsets: &[i64], opportunity: bool, applied: &mut bool, original_form: &Value) -> R<()> {
         for (slot, delta) in offsets.iter().copied().enumerate() {
-            if original_form != self.s["units"][i]["form"] {
+            if *original_form != self.s["units"][i]["form"] {
                 break;
             }
             if self.form(i).get("unbalanced") == Some(&json!(true)) {
@@ -4914,7 +4964,8 @@ impl Turn {
             if self.done() || self.disabled(i) || !self.present(j) {
                 break;
             }
-            if !self.swing(i, j, e, slot, delta, opportunity, &mut applied)? {
+            self.later_offsets = offsets[slot + 1..].to_vec();
+            if !self.swing(i, j, e, slot, delta, opportunity, applied)? {
                 break;
             }
         }
@@ -4954,6 +5005,22 @@ impl Turn {
         }
         // A declared rider (Stunning Fist) paid before the swing.
         let mut declaration = e.get("declare").filter(|d| !d.is_null()).cloned();
+        // delay_stun: hold Stunning Fist for a later comparable attack while
+        // no Parry has been seen and the pools can still pay for it.
+        if let Some(d) = &declaration {
+            let later = std::mem::take(&mut self.later_offsets);
+            let delayed = d["name"] == json!("Stunning Fist")
+                && self.s.get("delay_stun").and_then(Value::as_array).is_some_and(|l| l.contains(&json!(i)))
+                && !self.saw_parry
+                && later.iter().any(|x| *x >= delta)
+                && d["cost"].as_object().is_some_and(|c| c.iter().all(|(k, n)| self.left(i, k) >= n.as_i64().unwrap_or(0)));
+            if delayed {
+                if self.trace {
+                    self.event(json!({"actor": i, "withheld": "Stunning Fist", "reason": "later comparable attack", "slot": slot}));
+                }
+                declaration = None;
+            }
+        }
         if declaration.is_some() && self.adaptive[i] {
             let name = declaration.as_ref().map(|d| d["name"].clone()).unwrap_or(Value::Null);
             let observed = self.s["units"][i].get("observed_immunity").and_then(Value::as_array)
@@ -5516,6 +5583,9 @@ impl Turn {
             );
         }
         if let (Some(m), true) = (method, x.get("defense_rolled") == Some(&json!(true))) {
+            if m == "Parry" {
+                self.saw_parry = true;
+            }
             if self.trace {
                 x.insert("defense_options".into(), Value::Object(options));
             }
@@ -5973,8 +6043,9 @@ impl Turn {
             };
             feats.insert(row["name"].as_str().unwrap_or("").to_lowercase(), sha.clone());
         }
+        let declined = self.s.get("decline_cleave").and_then(Value::as_array).is_some_and(|l| l.contains(&json!(self.ids[i])));
         let used = self.s["units"][i].get("cleave_used") == Some(&json!(true));
-        if !feats.contains_key("cleave") || (used && !feats.contains_key("great cleave")) {
+        if !feats.contains_key("cleave") || declined || (used && !feats.contains_key("great cleave")) {
             return Ok(false);
         }
         if ["once", "contact", "on_hit", "ray_cl", "scale", "check_bonus", "touch", "nightmare"]

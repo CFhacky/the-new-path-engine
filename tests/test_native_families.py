@@ -131,6 +131,63 @@ class KernelFamilies(unittest.TestCase):
                 r.step(copy.deepcopy(state), plan)
             self.same(state, [plan])
 
+    def policy_trace(self, seed, key, value, turns=200, **extra):
+        options = setup(seed, **extra)
+        state = cl.pit_state(options)
+        state[key] = value
+        trace, _, _ = cl.record(copy.deepcopy(state), cl.pit_planner("measured", turns, {}), setup=options)
+        self.replays(trace, state)
+        return json.dumps(trace)
+
+    def test_delay_stun(self):
+        # Arik holds Stunning Fist for a later comparable attack.
+        text = self.policy_trace(81000, "delay_stun", [0], revision=2)
+        self.assertIn("later comparable attack", text)
+        self.assertIn('"ability": "Stunning Fist"', text)
+
+    def test_reserve_save(self):
+        # Rilvyr keeps his last reaction for a save reroll.
+        seen = 0
+        for seed in (5208, 5220):
+            with self.subTest(seed=seed):
+                seen += "reserve last reaction for a save reroll" in self.policy_trace(seed, "reserve_save", [1])
+        self.assertGreater(seen, 0)
+
+    def test_decline_cleave(self):
+        import test_native_turn as scenes
+
+        plans = [[{"main": "Summon Monster I"}]] + [[{}]] * 30
+        cleaved = 0
+        for seed in range(16):
+            options = dict(cl.SUMMON, gap=5, hob_feats=["Cleave"], seed=seed)
+            for declined in (False, True):
+                state = scenes.build(options)
+                if declined:
+                    state["decline_cleave"] = ["Hob"]
+                trace, _, _ = cl.record(copy.deepcopy(state), scenes.planner(plans), setup=options)
+                text = json.dumps(trace)
+                with self.subTest(seed=seed, declined=declined):
+                    try:
+                        self.replays(trace, state)
+                    except bridge.Unsupported as exc:
+                        self.assertIn(str(exc), scenes.OPEN)
+                        continue
+                    if declined:
+                        self.assertNotIn('"cleave"', text)
+                    else:
+                        cleaved += '"cleave": "cleave"' in text
+        self.assertGreater(cleaved, 0)
+
+    def test_policy_shapes_refused(self):
+        for key, value, reason in [("delay_stun", ["Arik"], "delay_stun actors"),
+                                   ("reserve_save", [5], "reserve_save actors"),
+                                   ("decline_cleave", [0], "decline_cleave actors")]:
+            state = dict(cl.pit_state(setup(5000)), tape=[], cursor=0)
+            state[key] = value
+            with self.subTest(key=key), bridge.native(self.exe), self.assertRaises(bridge.Unsupported) as caught:
+                bridge.turn(state, {})
+            self.assertEqual(str(caught.exception), reason)
+
 
 if __name__ == "__main__":
     unittest.main()
