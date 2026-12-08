@@ -80,8 +80,7 @@ Modifier stats in abilities.MODS (abilities.py:283) outside the kernel's MOD_STA
 
 | Function | Reason | Sites | Reached by the grid |
 | --- | --- | --- | --- |
-| `check_unit` | `modifier stat {stat}` | 1 | no |
-| `base_effect` | `modifier stat {stat}` | 1 | no |
+| `mod_stat` | `modifier stat {stat}` | 1 | no |
 
 ### effect-ops
 
@@ -166,6 +165,16 @@ roster.py:1661 indexes self.people[self.other(i)]; with no opponent other() is N
 | Function | Reason | Sites | Reached by the grid |
 | --- | --- | --- | --- |
 | `field` | `targeted field without a target` | 1 | no |
+
+### modifier-bonus-type
+
+Scope: **input guard**.
+
+abilities.validate_effect requires a mod op's bonus type to be a string (abilities.BONUS) when the sheet compiles; a non-string bonus only reaches the turn from a hand-built state, where abilities.mod_total would raise AttributeError.
+
+| Function | Reason | Sites | Reached by the grid |
+| --- | --- | --- | --- |
+| `base_effect` | `modifier bonus type` | 1 | no |
 
 ### tactical-revision
 
@@ -378,6 +387,17 @@ Perception runs on the kernel against unseen creatures since the invisibility po
 | `senses_in_order` | `sense order` | 1 | no |
 | `sheet_skill` | `card skills` | 1 | no |
 
+### ability-scores
+
+Scope: **input guard**.
+
+abilities.unit/sync_con_hp write con_hp as an integer and abilities.validate_effect checks a profile's ability_terms when the sheet compiles (tests/test_ability_scores.py); the kernel refuses a state the reference never produces.
+
+| Function | Reason | Sites | Reached by the grid |
+| --- | --- | --- | --- |
+| `new` | `Constitution HP offset` | 1 | no |
+| `check_effects` | `ability terms on {name}` | 1 | no |
+
 ### state-shape
 
 Scope: **input guard**.
@@ -569,12 +589,37 @@ Records the turn reads while resolving (effects, profiles, holds, Ready triggers
 | `disarm_contest` | `disarm size` | 1 | no |
 | `sheet_tumble` | `Tumble total other than a whole number` | 1 | no |
 
+### creature-type-shapes
+
+Scope: **input guard**.
+
+Shapes abilities.py validation rejects before a fight: validate_creature_type (abilities.py:500, 'invalid creature type'), the match lists (abilities.py:522, 'invalid creature type match'), and validate_type_filters (abilities.py:627-651: filters on guard/summon/dismiss/disarm, by_type list, branch effect, branch kind and placement). A card without a type is a rule outcome, not this class: both engines reject 'creature type filter needs the target's creature type'.
+
+| Function | Reason | Sites | Reached by the grid |
+| --- | --- | --- | --- |
+| `check_effects` | `by_type on {name}` | 2 | no |
+| `creature_type_gate` | `card creature type` | 1 | no |
+| `creature_type_gate` | `creature type match {key}` | 1 | no |
+| `creature_type_gate` | `by_type branches` | 1 | no |
+| `creature_type_gate` | `by_type branch` | 2 | no |
+| `base_effect` | `creature type filter on {op}` | 1 | no |
+
+### by-type-cone
+
+Scope: **M2 explicit refusal**.
+
+abilities.py:637 rejects by_type on a cone ('by_type cannot ride a cone: one roll covers every target'): one Reflex roll covers every target, so a per-type replacement effect has no roll of its own. only and except on a cone are filtered per target and run.
+
+| Function | Reason | Sites | Reached by the grid |
+| --- | --- | --- | --- |
+| `cone` | `by_type on a cone` | 1 | no |
+
 ## Totals
 
-Sites: 249.
+Sites: 260.
 
 - M2 port: 1
-- M2 explicit refusal: 15
-- input guard: 220
-- per value: 6
+- M2 explicit refusal: 16
+- input guard: 231
+- per value: 5
 - reference failure: 7

@@ -75,16 +75,18 @@ Swift-action powers become `time: swift` rules with no attack of opportunity. St
 
 | | before | after |
 |---|---:|---:|
-| executable (`prc8_psionics_converted`) | 0 | 22 |
-| missing_full_text | 409 | 387 |
+| executable (`prc8_psionics_converted`) | 0 | 24 |
+| missing_full_text | 409 | 385 |
 
 Converted Codex rows:
 
 - Body Adjustment
 - Breath of the Black Dragon
+- Chameleon (skill modifier)
 - Concussion Blast
 - Crystal Shard
 - Dissolving Touch
+- Elf Sight (skill modifiers)
 - Empty Mind
 - Energy Ball
 - Energy Burst
@@ -104,12 +106,11 @@ Converted Codex rows:
 
 Two more scripts convert, but their Codex rows have OCR-damaged names ("Enerqy Wave") or a different name (Swarm of Crystals), so they do not bind. Names are matched exactly after case, punctuation, "armour"/"armor" and "X, Psionic"/"Psionic X" normalisation, and are never guessed.
 
-Of the 200 scripts, 23 convert. Top gap reasons over the 387 unconverted Codex rows:
+Of the 200 scripts, 25 convert. Top gap reasons over the 385 unconverted Codex rows (counted before skill modifiers, less the 14 rows that had them as their gap):
 
 | Gap | Rows |
 |---|---:|
 | source: no PRC8 power script (PRC8 does not implement the power, or the Codex name is OCR-damaged) | 222 |
-| needs primitive: skill modifier | 14 |
 | idiom: state kept in a local variable for other scripts (held-charge and monitor powers) | 11 |
 | idiom: branch on call GetCanTeleport (teleport powers) | 7 |
 | idiom: no effect applied to a creature (PP drain, object targeting) | 6 |
@@ -120,5 +121,7 @@ Of the 200 scripts, 23 convert. Top gap reasons over the 387 unconverted Codex r
 | idiom: branch on local variable on target | 4 |
 | idiom: branch on call PRCGetCreatureSize | 4 |
 | idiom: branch on call GetCurrentHitPoints | 4 |
+
+`EffectSkillIncrease`/`EffectSkillDecrease` now emit `skill.<name>` modifiers (`scripts/importers/_skill_ids.py`). Of the 14 rows they blocked, Chameleon and Elf Sight convert; the rest reach their next gap, such as the +1/−1 marker link (Bite of the Wolf, Escape Detection) refused as two modifiers to one statistic, and the NWN-only Lore and Persuade refused as `unknown skill`.
 
 The next most common engine primitives are conditions: stun, daze, paralysis, confusion, fear, charm and shaken. After them come temporary hit points, damage reduction, speed, concealment, the line area (Energy Bolt's `SHAPE_SPELLCYLINDER`), and targeted debuffs, because a `mod` on the opponent has no range field. Each one is a single tag in `convert_all()`.

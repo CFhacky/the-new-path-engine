@@ -72,28 +72,26 @@ The tables below come from `python -m scripts.importers.prc8_othersystems --mark
 <!-- generated: python -m scripts.importers.prc8_othersystems --markdown -->
 | Codex family | Rows | Executable before | Executable now | PRC8 entries | PRC8 entries converted |
 |---|---:|---:|---:|---:|---:|
-| mystery | 69 | 0 | 2 | 68 | 2 |
-| soulmeld | 89 | 0 | 5 | 93 | 5 |
-| utterance | 65 | 0 | 5 | 62 | 5 |
-| vestige | 32 | 0 | 0 | 40 | 0 |
-| (invocations, no Codex rows) | 0 | 0 | 0 | 109 | 0 |
+| mystery | 69 | 0 | 3 | 68 | 3 |
+| soulmeld | 89 | 0 | 24 | 93 | 25 |
+| utterance | 65 | 0 | 7 | 62 | 7 |
+| vestige | 32 | 0 | 3 | 40 | 3 |
+| (invocations, no Codex rows) | 0 | 0 | 0 | 109 | 2 |
 
 First gap of each Codex row that does not convert:
 
 | Gap | Rows |
 |---|---:|
-| skill modifier | 33 |
 | grants an activated ability (separate script) | 31 |
 | source: effect implemented in other scripts (state flag or feat) | 25 |
 | source: no PRC8 entry of this name | 20 |
 | persistent area effect | 14 |
 | source: script applies no combat effect | 12 |
-| energy resistance | 10 |
+| energy resistance | 11 |
 | grants a feat | 10 |
 | fast healing | 6 |
 | immunity | 5 |
 | senses | 5 |
-| ability score modifier | 4 |
 | modifier against one creature type | 4 |
 | unmodelled call DestroyObject | 4 |
 | unmodelled call RemoveItemProperty | 4 |
@@ -101,7 +99,10 @@ First gap of each Codex row that does not convert:
 | effect placed at a location | 3 |
 | item property AttackBonus | 3 |
 | item property NoDamage | 3 |
+| temporary hit points | 3 |
+| unknown skill AnimalEmpathy | 3 |
 | unmodelled call ExecuteScript | 3 |
+| bonus feat ability | 2 |
 | condition dominated | 2 |
 | damage amount | 2 |
 | haste | 2 |
@@ -109,40 +110,41 @@ First gap of each Codex row that does not convert:
 | item property OnHitCastSpell | 2 |
 | save modifier against one effect type | 2 |
 | source: no PRC8 script for this entry | 2 |
-| temporary hit points | 2 |
 | unresolved condition | 2 |
 | untyped damage on a touch attack | 2 |
-| other (21 reasons, one row each) | 21 |
+| other (26 reasons, one row each) | 26 |
 
 Rows whose only gap is this one (adding it would make them executable):
 
 | Sole gap | Rows |
 |---|---:|
-| skill modifier | 30 |
 | source: effect implemented in other scripts (state flag or feat) | 27 |
 | persistent area effect | 14 |
 | grants an activated ability (separate script) | 12 |
 | source: script applies no combat effect | 12 |
-| energy resistance | 7 |
+| energy resistance | 8 |
 | fast healing | 6 |
-| ability score modifier | 4 |
-| senses | 4 |
+| senses | 5 |
 | effect placed at a location | 3 |
 | immunity | 3 |
 | modifier against one creature type | 3 |
+| temporary hit points | 3 |
+| unknown skill AnimalEmpathy | 3 |
+| bonus feat ability | 2 |
 | condition dominated | 2 |
 | condition knocked prone | 2 |
+| grants a feat | 2 |
 | haste | 2 |
 | item property OnHitCastSpell | 2 |
 | save modifier against one effect type | 2 |
-| temporary hit points | 2 |
 | unmodelled call ExecuteScript | 2 |
+| unmodelled call RemoveItemProperty | 2 |
 | unresolved condition | 2 |
-| other (18 reasons, one row each) | 18 |
+| other (21 reasons, one row each) | 21 |
 <!-- end generated -->
 
 What this says for engine work:
-- **Skill modifier.** It is the sole gap for 30 Codex rows, mostly soulmelds and utterances. An engine `mod` stat for skills would make them executable with no change here.
+- **Skill modifier.** `EffectSkillIncrease`/`EffectSkillDecrease` now emit `skill.<name>` modifiers (`scripts/importers/_skill_ids.py` maps skills.2da rows and `SKILL_*` constants; `SKILL_ALL_SKILLS` is `skill.*`). 24 Codex rows that had it as their gap convert; the NWN-only skills (Animal Empathy, Persuade, Disable Trap, Lore) are refused as `unknown skill <label>`.
 - **Persistent area effects.** These are the next biggest gap (14 rows): mysteries such as Black Fire and Carpet of Shadow, and utterances such as Fog from the Void.
 - **Energy resistance and fast healing.** Each is a small primitive and the sole gap for 7 and 6 rows.
 
