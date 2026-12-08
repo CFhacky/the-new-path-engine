@@ -24,8 +24,8 @@ def scoped_config(path):
     if not isinstance(policy, dict) or set(policy) != {"scopes"} or not policy["scopes"]:
         raise ValueError("Configure the authorized campaign scopes before serving")
     for entry in policy["scopes"].values():
-        if not isinstance(entry, dict) or set(entry) - {"sheets", "nemesis", "continuity"}:
-            raise ValueError("Each scope may designate sheets, Nemesis NPCs and a continuity model")
+        if not isinstance(entry, dict) or set(entry) - {"sheets", "nemesis", "continuity", "rule_sources", "canon_npcs"}:
+            raise ValueError("Each scope may designate sheets, rule sources, NPCs and a continuity model")
         model = entry.get("continuity")
         if model:
             model_path = (path.parent / model["model_file"]).resolve()
@@ -35,6 +35,17 @@ def scoped_config(path):
         for reference in entry.get("sheets", {}).values():
             if not notion_id(reference):
                 raise ValueError("Every configured sheet must identify an exact Notion page")
+        for actor, record in entry.get("rule_sources", {}).items():
+            if (actor not in entry.get("sheets", {}) or not notion_id(record["url"])
+                    or not record.get("last_edited_time") or not record.get("label")
+                    or record.get("operation") not in {"check_35e", "check_gurps"}):
+                raise ValueError("Every rule source needs an actor, check, exact Notion page and revision")
+        for record in entry.get("canon_npcs", {}).values():
+            sources = record["sources"]
+            if (not record.get("display_name") or not record.get("checkpoint") or not record.get("state")
+                    or not sources or any(not notion_id(source["url"]) or not source.get("last_edited_time")
+                                          for source in sources)):
+                raise ValueError("Every canonical NPC needs a checkpoint, state and exact Notion revisions")
     return policy["scopes"]
 
 
@@ -47,12 +58,22 @@ def create_server(scopes, seed_secret, port=8789, *, sheet_reader=notion_call):
     )
     read_only = ToolAnnotations(readOnlyHint=True, destructiveHint=False, openWorldHint=False)
 
+    def require_current_source(record):
+        identifier = notion_id(record["url"])
+        if not identifier:
+            raise ValueError("Live source must be an exact Notion page")
+        page = sheet_reader(f"/pages/{identifier}")
+        if (page.get("archived") or page.get("in_trash") or notion_id(page["url"]) != identifier
+                or page["last_edited_time"] != record["last_edited_time"]):
+            raise ValueError("Configured source revision is no longer current")
+
     @server.tool(annotations=read_only)
     def preview_gm_rule(scope: str, request_id: str, operation: Literal["check_35e", "check_gurps"],
                         actor: str, label: str, value: int,
                         modifiers: dict[str, int] | None = None) -> dict:
         """Preview a sourced skill check. Reuse the same request ID and inputs on retry."""
-        sheet = scopes.get(scope, {}).get("sheets", {}).get(actor)
+        policy = scopes.get(scope, {})
+        sheet = policy.get("sheets", {}).get(actor)
         if not sheet:
             return {"status": "not_configured", "writes": 0}
         if not request_id.strip() or len(request_id) > 128 or len(label) > 256:
@@ -72,7 +93,23 @@ def create_server(scopes, seed_secret, port=8789, *, sheet_reader=notion_call):
                 raise ProviderError("Sheet outside this scope")
             return sheet_reader(request)
 
+        governing = policy.get("rule_sources", {}).get(actor)
+        if governing:
+            if (operation, label) != (governing["operation"], governing["label"]):
+                return {"status": "not_configured", "writes": 0}
+            if ("modifiers" in governing and (modifiers or {}) != governing["modifiers"]):
+                return {"status": "invalid_request", "writes": 0,
+                        "error": "Supply the sourced modifiers exactly as configured."}
+            try:
+                require_current_source(governing)
+                if governing.get("sheet_last_edited_time"):
+                    require_current_source({"url": sheet, "last_edited_time": governing["sheet_last_edited_time"]})
+            except (KeyError, ValueError, ProviderError):
+                return {"status": "source_unavailable", "writes": 0,
+                        "error": "The configured governing rule could not be verified at its selected revision."}
         result = resolve_rule(read_sheet, operation, arguments, {actor: sheet}, replay_seed=seed)
+        if governing and result["status"] == "replay":
+            result["governing_reference"] = governing
         if result["status"] == "source_unavailable":
             result = {"status": "source_unavailable", "error": "The configured sheet could not be read."}
         return {"mode": "preview", "request_id": request_id,
@@ -80,10 +117,22 @@ def create_server(scopes, seed_secret, port=8789, *, sheet_reader=notion_call):
 
     @server.tool(annotations=read_only)
     def read_gm_npc(scope: str, npc_id: str) -> dict:
-        """Read this NPC's own evidence and condition from the configured Nemesis save."""
-        source = scopes.get(scope, {}).get("nemesis", {})
+        """Read the configured NPC's Nemesis state or explicitly identified canonical checkpoint."""
+        policy = scopes.get(scope, {})
+        source = policy.get("nemesis", {})
         if npc_id not in source.get("npc_ids", ()):
-            return {"status": "not_configured", "writes": 0}
+            record = policy.get("canon_npcs", {}).get(npc_id)
+            if not record:
+                return {"status": "not_configured", "writes": 0}
+            try:
+                for reference in record["sources"]:
+                    require_current_source(reference)
+            except (KeyError, ValueError, ProviderError):
+                return {"status": "source_unavailable", "writes": 0}
+            return {"status": "canon_only", "nemesis_status": "not_configured", "writes": 0,
+                    "npc": {"npc_id": npc_id, "display_name": record["display_name"],
+                            "checkpoint": record["checkpoint"], "state": record["state"]},
+                    "sources": record["sources"]}
         result = inspect_nemesis_npc(source["campaign_id"], npc_id)
         if result.get("status") != "found":
             return {"status": result["status"], "writes": 0}
@@ -100,12 +149,21 @@ def create_server(scopes, seed_secret, port=8789, *, sheet_reader=notion_call):
         source = scopes.get(scope, {}).get("continuity")
         if not source or clock != source["clock"]:
             return {"status": "not_configured", "writes": 0}
+        checkpoint = source.get("checkpoint")
+        if checkpoint and [start, end] != checkpoint:
+            return {"status": "unverified", "writes": 0,
+                    "error": "The source authorizes only a check at this exact recorded checkpoint."}
         try:
             model = material(json.loads(source["model_file"].read_text(encoding="utf-8-sig")))
+            for record in model["sources"].values():
+                if "last_edited_time" in record:
+                    require_current_source(record)
             result = check_continuity(entity, place, start, end, clock, source["lane"],
                                       custodian=custodian, assignment=assignment, model=model)
-        except (OSError, KeyError, TypeError, ValueError):
+        except (OSError, KeyError, TypeError, ValueError, ProviderError):
             return {"status": "unverified", "error": "The request or continuity model could not be checked.", "writes": 0}
+        if checkpoint:
+            result["coverage"] = "One recorded checkpoint. The interval encodes a checkpoint index, not elapsed time."
         return result | {"writes": 0}
 
     return server

@@ -47,10 +47,13 @@ function rpcError(response, status, request, message) {
     error: { code: -32000, message } });
 }
 
-export function relay(clientDigests, workerDigest, oauth) {
+export function relay(clientDigests, workerDigest, oauth, liveClientDigest) {
   if (!clientDigests.length || clientDigests.includes(workerDigest)
       || [...clientDigests, workerDigest].some(value => !/^[0-9a-f]{64}$/.test(value ?? ''))) {
     throw new Error('Configure separate SHA-256 client and worker credentials.');
+  }
+  if (liveClientDigest && !clientDigests.includes(liveClientDigest)) {
+    throw new Error('The live campaign client must be a configured bearer client.');
   }
 
   const jobs = new Map();
@@ -109,9 +112,13 @@ export function relay(clientDigests, workerDigest, oauth) {
       if (payload?.jsonrpc !== '2.0' || !methods.has(payload.method)) {
         return rpcError(response, 400, payload, 'Unsupported MCP request.');
       }
-      if (payload.method === 'tools/call' &&
-          (!tools.has(payload.params?.name) || payload.params?.arguments?.scope !== 'hosted-acceptance')) {
-        return rpcError(response, 403, payload, 'This relay only serves the isolated acceptance fixture.');
+      if (payload.method === 'tools/call') {
+        const scope = payload.params?.arguments?.scope;
+        const allowed = scope === 'hosted-acceptance' || (scope === 'universe-2-readonly'
+          && liveClientDigest && authorized(request, [liveClientDigest]));
+        if (!tools.has(payload.params?.name) || !allowed) {
+          return rpcError(response, 403, payload, 'This client is not authorized for the requested read-only scope.');
+        }
       }
       if (jobs.size >= maxPending) return rpcError(response, 503, payload, 'Private GM relay is busy.');
       const id = randomUUID();
@@ -185,7 +192,8 @@ if (process.argv[2] === 'serve') {
   const oauth = process.env.GM_RELAY_OAUTH_ENTRY_DIGEST
     ? fixtureOAuth(`https://${process.env.RENDER_EXTERNAL_HOSTNAME}`, process.env.GM_RELAY_OAUTH_ENTRY_DIGEST)
     : undefined;
-  relay(process.env.GM_RELAY_CLIENT_DIGESTS?.split(',') ?? [], process.env.GM_RELAY_WORKER_DIGEST, oauth)
+  relay(process.env.GM_RELAY_CLIENT_DIGESTS?.split(',') ?? [], process.env.GM_RELAY_WORKER_DIGEST, oauth,
+    process.env.GM_RELAY_LIVE_CLIENT_DIGEST)
     .listen(Number(process.env.PORT || 10000), '0.0.0.0');
 } else if (process.argv[2] === 'worker') {
   await work();

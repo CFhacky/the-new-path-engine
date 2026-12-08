@@ -9,10 +9,35 @@ import tempfile
 from threading import Thread
 import unittest
 from unittest.mock import patch
+from uuid import UUID
 
 @unittest.skipUnless(all(find_spec(package) for package in ("mcp", "uvicorn", "httpx")),
                      "MCP transport dependencies required")
 class PrivateGM(unittest.TestCase):
+    def test_stale_live_continuity_source_fails_closed(self):
+        from scripts.gm_hosted_private import create_server
+
+        page_id = "f" * 32
+        url = f"https://app.notion.com/p/{page_id}"
+        record = {"url": url, "locator": "checkpoint", "last_edited_time": "revision-a"}
+        with tempfile.TemporaryDirectory() as folder:
+            model = Path(folder) / "model.json"
+            model.write_text(json.dumps({"scope": "Test", "sources": {"checkpoint": record}}), encoding="utf-8")
+            calls = []
+
+            def read_page(path):
+                calls.append(path)
+                return {"url": url, "last_edited_time": "revision-b"}
+
+            server = create_server({"live": {"continuity": {
+                "model_file": model, "clock": "hell", "lane": "Arik",
+            }}}, b"fixture-preview-key", sheet_reader=read_page)
+            tool = server._tool_manager.get_tool("preview_gm_continuity")
+            result = tool.fn(scope="live", entity="Arik", place="Skyreach", start=0, end=1, clock="hell")
+            self.assertEqual("unverified", result["status"])
+            self.assertEqual(0, result["writes"])
+            self.assertEqual([f"/pages/{UUID(page_id)}"], calls)
+
     def test_hosted_tool_boundary(self):
         asyncio.run(self.exercise())
 
