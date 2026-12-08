@@ -357,10 +357,23 @@ MODS = {
     "ref",
     "will",
     "skip",
+    "dazed",
     "phase",
     "extra",
     "dr",
 }
+# DAZED: {op: "mod", stat: "dazed", value: 1} is the SRD dazed condition: its
+# holder takes no actions (its own turn, abilities, reactions and attacks of
+# opportunity are refused, as under "skip") but keeps its defenses: no All-Out
+# (active defense still rolls), no lost Dexterity bonus and evasion still
+# applies. OpenTemple's sp-Daze (vendor/opentemple/Core/Systems/D20/Conditions/
+# SpellEffects.cs:1046-1063) empties the turn (CommonConditionCallbacks.cs:
+# 992-1000 turnBasedStatusInitNoActions), answers QUE_AOOPossible false and
+# QUE_CannotCast true, and has no GetAC handler and no QUE_Helpless, where
+# Stunned (StatusEffects.cs:559-573) adds Helpless and AcBonusCapper; D35E's
+# Dazed journal (vendor/d35e/packs/conditions.db:35) reads "can take no
+# actions, but has no penalty to AC". "skip" stays the helpless-style
+# suppression (no active defense, no evasion).
 # DR_MOD: {op: "mod", stat: "dr", value: N} adds N (an integer, 0 or more) to
 # the damage reduction a strike's damage and physical energy meet, for the
 # modifier's duration. Several active "dr" modifiers and the card's own DR
@@ -2493,6 +2506,11 @@ class Turn:
         return characteristic_bonus_delta(self.c[i], mods, "s") if e["sb_damage"] else 0
 
     def disabled(self, i):
+        """No actions: helpless, or dazed (DAZED above)."""
+        return self.helpless(i) or self.mod(i, "dazed") > 0
+
+    def helpless(self, i):
+        """Turn suppression that also takes the defenses (evasion)."""
         return (self.d[i].incapacitated or self.mod(i, "skip") > 0
                 or self.d[i].nonlethal_condition() == "unconscious")
 
@@ -2674,7 +2692,7 @@ class Turn:
         if (self.disabled(i) and not (w in ("save", "pre_save") and a.get("free"))) or self.done():
             if self.d[i].incapacitated:
                 return self.reject("critical turn suppression")
-            if self.mod(i, "skip"):
+            if self.mod(i, "skip") or self.mod(i, "dazed"):
                 return self.reject("turn suppressed by active effect")
             return self.reject("encounter ended")
         if any(e.get("from_pool") and not u["left"][e["from_pool"]] for e in a["effects"]):
@@ -3186,7 +3204,7 @@ class Turn:
             self.events.append(dict(actor=i, adapted=saved))
             return
         window = bool(op == "energy" and e.get("half") and e.get("save") == "ref"
-                      and not self.disabled(j))
+                      and not self.helpless(j))
         outcome = save_outcome(bool(saved), bool(e.get("half")), window,
                                window and self.mod(j, "evasion") > 0,
                                window and self.mod(j, "improved_evasion") > 0)
@@ -4301,7 +4319,7 @@ class Turn:
                 causes.extend(
                     m["group"]
                     for m in u["mods"]
-                    if m["stat"] in ("skip", "forgo_turn") and m["value"] > 0
+                    if m["stat"] in ("skip", "dazed", "forgo_turn") and m["value"] > 0
                 )
                 self.events.append(dict(actor=i, turn_suppression=sorted(set(causes))))
             self.pending_expertise = None

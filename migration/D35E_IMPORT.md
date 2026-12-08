@@ -58,7 +58,7 @@ D35E conditions are journal pages with no structured payload. Eight are bound by
 
 The other 30 go through severeon/arcanum-srd-3.5e (commit `5bdf50cf8ed979b607985bc208f0a424c88170d7`, 8 May 2026), which codes 36 of the 38 SRD conditions as operation lists such as `{op: Add, path: combat.ac, value: -2}`. `vendor/arcanum-srd/` holds the 38 condition files, the operation and constraint schemas and the README, unmodified with a SHA-256 each. It also holds `conditions.json`, the frontmatter without the machine-written `enrichment` block, derived by `scripts/arcanum_vendor.py`. Upstream has no licence file, and its README claims OGL; it is vendored on the owner's decision.
 
-A condition converts to encounter modifiers when every operation is an `Add` to AC, attack rolls, saves, skills or ability checks. Each value must also be confirmed by the SRD sentence in D35E's journal for that condition, because arcanum's lists contain errors. That check rejects four: Sickened is coded as −2 AC, but the SRD says −2 on attacks, weapon damage, saves, skills and ability checks; Deafened is coded as −4 Will, but the SRD says −4 initiative; Fascinated is coded as −4 on Strength- and Dexterity-based skills, but the SRD says −4 on skill checks made as reactions; Panicked is coded the same way, but the SRD says −2 on all skill checks. Dazzled, Energy Drained and Frightened convert. Shaken stays refused on arcanum's `abilities.*.score −2`, which the SRD does not state. Every other condition has at least one operation the engine lacks: ability scores, speed, losing the Dexterity bonus to AC, action restrictions, or a state flag. Each is tagged with its first such operation, and those tags count in the ranked table.
+A condition converts to encounter modifiers when every operation is an `Add` to AC, attack rolls, saves, skills or ability checks. Each value must also be confirmed by the SRD sentence in D35E's journal for that condition, because arcanum's lists contain errors. That check rejects four: Sickened is coded as −2 AC, but the SRD says −2 on attacks, weapon damage, saves, skills and ability checks; Deafened is coded as −4 Will, but the SRD says −4 initiative; Fascinated is coded as −4 on Strength- and Dexterity-based skills, but the SRD says −4 on skill checks made as reactions; Panicked is coded the same way, but the SRD says −2 on all skill checks. Dazed, Dazzled, Energy Drained and Frightened convert (Dazed as the engine's `dazed` modifier: arcanum's "no actions" plus the journal's "no penalty to AC"). Shaken stays refused on arcanum's `abilities.*.score −2`, which the SRD does not state. Every other condition has at least one operation the engine lacks: ability scores, speed, losing the Dexterity bonus to AC, action restrictions, or a state flag. Each is tagged with its first such operation, and those tags count in the ranked table.
 
 ## Skill and ability-check modifiers
 
@@ -207,7 +207,7 @@ A **source gap** is an entry whose effect exists only in the description. D35E c
 | classes | 33 | 0 | 31 | 2 |
 | commonauras | 11 | 4 | 5 | 2 |
 | commonbuffs | 263 | 70 | 161 | 32 |
-| conditions | 38 | 11 | 7 | 20 |
+| conditions | 38 | 12 | 7 | 19 |
 | damage-types | 22 | 0 | 22 | 0 |
 | documentation | 3 | 0 | 3 | 0 |
 | enhancements | 88 | 0 | 74 | 14 |
@@ -272,13 +272,13 @@ A **source gap** is an entry whose effect exists only in the description. D35E c
 | 29 | modifier attack.babattack | 4 | Divine Power; Divine Power; Transformation; Transformation |
 | 30 | swarm damage | 4 | Bat Swarm; Locust Swarm; Rat Swarm; Ruin Swarm |
 | 31 | untyped damage | 4 | Horrid Wilting; Horrid Wilting; Inflict Moderate Wounds, Mass; Inflict Serious Wounds, Mass |
-| 32 | action restriction | 3 | Dazed; Disabled; Petrified |
-| 33 | attack action msak | 3 | Greater Shadow; Produce Flame (Melee); Quivering Palm |
-| 34 | feat or ability choice | 3 | Epic Spellcasting; Improved Psicrystal; Psicrystal Affinity |
-| 35 | formula variable @classes.soulknife.level | 3 | Mind Blade (Bastard Sword, Melee); Mind Blade (Longsword, Melee); Mind Blade (Sword, Melee) |
-| 36 | loses Dexterity bonus to AC | 3 | Blinded; Blinded; Cowering |
-| 37 | modifier PCGen COMBAT.SECONDARYATTACKS | 3 | Greater Two-Weapon Fighting; Improved Two-Weapon Fighting; Perfect Two-Weapon Fighting |
-| 38 | modifier psionic. | 3 | Ring of Epic Psionics VI; Ring of Epic Psionics VII; Ring of Epic Psionics VIII |
+| 32 | attack action msak | 3 | Greater Shadow; Produce Flame (Melee); Quivering Palm |
+| 33 | feat or ability choice | 3 | Epic Spellcasting; Improved Psicrystal; Psicrystal Affinity |
+| 34 | formula variable @classes.soulknife.level | 3 | Mind Blade (Bastard Sword, Melee); Mind Blade (Longsword, Melee); Mind Blade (Sword, Melee) |
+| 35 | loses Dexterity bonus to AC | 3 | Blinded; Blinded; Cowering |
+| 36 | modifier PCGen COMBAT.SECONDARYATTACKS | 3 | Greater Two-Weapon Fighting; Improved Two-Weapon Fighting; Perfect Two-Weapon Fighting |
+| 37 | modifier psionic. | 3 | Ring of Epic Psionics VI; Ring of Epic Psionics VII; Ring of Epic Psionics VIII |
+| 38 | action restriction | 2 | Disabled; Petrified |
 | 39 | attack action heal | 2 | Lay on Hands; Wholeness of Body |
 | 40 | attack damage type negative | 2 | Corrupting Touch; Lich Touch Attack |
 | 41 | casting time 24 hour | 2 | Hallow; Hallow |
@@ -408,9 +408,9 @@ Converted commonbuffs: Aid, Alertness (Familiar), Alertness (Psicrystal), Animal
 
 Conditions bound to engine state: Entangled, Flat-Footed, Grappling, Invisible, Prone, Staggered, Stunned, Unconscious.
 
-Conditions converted to encounter modifiers: Dazzled, Energy Drained, Frightened.
+Conditions converted to encounter modifiers: Dazed, Dazzled, Energy Drained, Frightened.
 
-Conditions not executable, with the first arcanum operation the engine lacks: Ability Damaged (condition flag ability_damaged); Ability Drained (source: arcanum disagrees with SRD text); Blinded (loses Dexterity bonus to AC); Blown Away (source: arcanum condition without operations); Checked (condition flag combat.checked); Confused (source: arcanum condition without operations); Cowering (loses Dexterity bonus to AC); Dazed (action restriction); Dead (dead state); Deafened (source: arcanum disagrees with SRD text); Disabled (action restriction); Dying (set of combat.ac); Exhausted (speed modifier); Fascinated (source: arcanum disagrees with SRD text); Fatigued (speed modifier); Helpless (helpless state); Incorporeal (condition flag combat.immune_nonmagical_attack); Knocked Down (condition flag prone); Nauseated (condition flag combat.attack); Panicked (source: arcanum disagrees with SRD text); Paralyzed (helpless state); Petrified (action restriction); Pinned (condition flag combat.grappled); Shaken (ability score modifier); Sickened (source: arcanum disagrees with SRD text); Stable (condition flag combat.dying); Turned (condition flag state.turned).
+Conditions not executable, with the first arcanum operation the engine lacks: Ability Damaged (condition flag ability_damaged); Ability Drained (source: arcanum disagrees with SRD text); Blinded (loses Dexterity bonus to AC); Blown Away (source: arcanum condition without operations); Checked (condition flag combat.checked); Confused (source: arcanum condition without operations); Cowering (loses Dexterity bonus to AC); Dead (dead state); Deafened (source: arcanum disagrees with SRD text); Disabled (action restriction); Dying (set of combat.ac); Exhausted (speed modifier); Fascinated (source: arcanum disagrees with SRD text); Fatigued (speed modifier); Helpless (helpless state); Incorporeal (condition flag combat.immune_nonmagical_attack); Knocked Down (condition flag prone); Nauseated (condition flag combat.attack); Panicked (source: arcanum disagrees with SRD text); Paralyzed (helpless state); Petrified (action restriction); Pinned (condition flag combat.grappled); Shaken (ability score modifier); Sickened (source: arcanum disagrees with SRD text); Stable (condition flag combat.dying); Turned (condition flag state.turned).
 
 Converted damage-types: none.
 

@@ -6475,7 +6475,7 @@
  "spell|Spell Compendium|Bladeweave": {
   "sha256": "aee4216f64f49d3b47bbdd9b21313dbf28d261c4922b9445a995a49d2a2f6cf2",
   "spell_level": 2,
-  "gap": "needs primitive: daze on weapon hits"
+  "gap": "needs primitive: rider on the caster's weapon hits (once per round)"
  },
  "spell|Spell Compendium|Blast Of Force": {
   "sha256": "ea54d2a695e3e62f0daedfb8991db13422bf07492fb9b870d51796cf442c34f6",
@@ -7559,7 +7559,7 @@
  "spell|Spell Compendium|Doomtide": {
   "sha256": "215acb97856a351bb131316c9b5185c1ea9b08457ab9069db026751a71d60d63",
   "spell_level": 5,
-  "gap": "needs primitive: dazed condition"
+  "gap": "needs primitive: line of 10-ft. cubes area (movable, with concealment)"
  },
  "spell|Spell Compendium|Downdraft": {
   "sha256": "d2854904e668f6f1e9566dca95a3df925ddc93b1273d1363aa472882e9e67224",
@@ -8754,7 +8754,7 @@
  "spell|Spell Compendium|Illusory Feast": {
   "sha256": "b1d2f9fdf9f8d9a4a32ec7e947f50fa2580b9ff70dd35f5931bcc6d1680702c3",
   "spell_level": 5,
-  "gap": "needs primitive: dazed condition"
+  "gap": "needs primitive: condition ended by an attack on the creature"
  },
  "spell|Spell Compendium|Illusory Pit": {
   "sha256": "3e90302b04a7bbc4e76143deff8b610f7c230e00dd59f4b69e51d630fe3ca894",
@@ -9374,7 +9374,7 @@
  "spell|Spell Compendium|Maw Of Chaos": {
   "sha256": "f49314996b6e5628c65012e2915eb9167bf09683893d532a1e4d455cf85e815e",
   "spell_level": 9,
-  "gap": "needs primitive: dazed condition"
+  "gap": "needs primitive: Concentration check for actions inside an area"
  },
  "spell|Spell Compendium|Maw Of Stone": {
   "sha256": "6728d22f91003026f65f02d10b83375d6fc7574ec3a55c54b68e3905d6ab9df6",

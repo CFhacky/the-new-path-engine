@@ -1282,6 +1282,16 @@ def compile_condition(name):
             effects.append(dict(op="mod", stat=stat, value=value, group=f"{group}.{stat}",
                                 until="encounter"))
             continue
+        if (op["op"], op["path"], op.get("value")) == ("Set", "action_restriction", "none") and (
+            re.search(r"can take no actions", text) and re.search(r"no penalty to AC", text)
+        ):
+            # arcanum sets "no actions" for Dazed, Petrified, Cowering,
+            # Stunned and Unconscious alike; only the journal's "no penalty
+            # to AC" (D35E conditions.db Dazed) makes it the engine's dazed
+            # modifier (abilities.py DAZED: no actions, defenses kept).
+            effects.append(dict(op="mod", stat="dazed", value=1, group=f"{group}.dazed",
+                                until="encounter"))
+            continue
         mapped = arcanum_stats(op["path"]) if op["op"] == "Add" else None
         if mapped is None or type(op.get("value")) is not int:
             raise Unsupported(_arcanum_gap(op), f"{op['op']} {op['path']} {op.get('value')}")

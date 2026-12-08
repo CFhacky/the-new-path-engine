@@ -16,7 +16,7 @@
 //! and scene zones (terrain.py) decide route cost, Tumble surfaces, sight,
 //! concealment and blocked paths, with pinpoint fixes and occupied-space passage. Injury and
 //! expiry: active modifiers to accuracy, damage, AC, the defense rating and
-//! turn suppression (skip / forgo_turn) expire at the acting unit's turn start
+//! turn suppression (skip / dazed / forgo_turn) expire at the acting unit's turn start
 //! or end; cooldowns, prepared (spent) abilities and round/turn pools gate and
 //! pay for abilities; a profile may strike to subdue (nonlethal base and Fury
 //! packets), leaving a creature staggered (one move or standard action) or
@@ -322,7 +322,7 @@ const RULE_TIMES: &[&str] = &[
 /// reads; evasion only matters on area saves (refused) and trackless only
 /// to tracking; "dr" adds to the DR a strike or physical energy meets.
 const MOD_STATS: &[&str] = &[
-    "skip", "forgo_turn", "accuracy", "bonus", "ac", "defense", "fort", "ref", "will", "extra", "flight",
+    "skip", "dazed", "forgo_turn", "accuracy", "bonus", "ac", "defense", "fort", "ref", "will", "extra", "flight",
     "phase", "sovereignty", "dodge", "confirm", "silence_reactions", "evasion", "improved_evasion",
     "trackless", "invisible", "str", "dex", "con", "int", "wis", "cha", "str_set", "dex_set", "con_set",
     "int_set", "wis_set", "cha_set", "dr",
@@ -3254,8 +3254,14 @@ impl Turn {
     fn unconscious(&mut self, k: usize) -> bool {
         self.condition(k).as_deref() == Some("unconscious")
     }
-    /// abilities.Turn.disabled: a Critical, an active skip, or unconscious.
+    /// abilities.Turn.disabled: helpless, or dazed (abilities.py DAZED: no
+    /// actions, defenses kept).
     fn disabled(&mut self, k: usize) -> bool {
+        self.helpless(k) || self.mod_sum(k, "dazed") > 0
+    }
+    /// abilities.Turn.helpless: a Critical, an active skip, or unconscious;
+    /// the suppression that also closes the evasion window.
+    fn helpless(&mut self, k: usize) -> bool {
         self.nb(k, "incapacitated") || self.mod_sum(k, "skip") > 0 || self.unconscious(k)
     }
     /// abilities.Turn.expire: drop the acting unit's modifiers that end at
@@ -4157,7 +4163,7 @@ impl Turn {
             let mut causes: Vec<String> =
                 if self.nb(i, "incapacitated") { vec!["incapacitated".into()] } else { vec![] };
             for m in self.s["units"][i]["mods"].as_array().into_iter().flatten() {
-                if matches!(m["stat"].as_str(), Some("skip" | "forgo_turn")) && m["value"].as_i64().unwrap_or(0) > 0 {
+                if matches!(m["stat"].as_str(), Some("skip" | "dazed" | "forgo_turn")) && m["value"].as_i64().unwrap_or(0) > 0 {
                     causes.push(m["group"].as_str().unwrap_or("").to_string());
                 }
             }
@@ -5920,7 +5926,7 @@ impl Turn {
         if (self.disabled(k) && !excused) || self.done() {
             return no(if self.nb(k, "incapacitated") {
                 "critical turn suppression"
-            } else if self.mod_sum(k, "skip") != 0 {
+            } else if self.mod_sum(k, "skip") != 0 || self.mod_sum(k, "dazed") != 0 {
                 "turn suppressed by active effect"
             } else {
                 "encounter ended"
@@ -7119,7 +7125,7 @@ impl Turn {
             return Ok(());
         }
         let half = truthy(e.get("half").unwrap_or(&Value::Null));
-        let window = op == "energy" && half && e.get("save") == Some(&json!("ref")) && !self.disabled(j);
+        let window = op == "energy" && half && e.get("save") == Some(&json!("ref")) && !self.helpless(j);
         let outcome = self.op(
             "save_outcome",
             json!({"saved": saved, "half": half, "evasion_window": window,
@@ -7973,7 +7979,7 @@ impl Turn {
             };
             let mut evade = false;
             let mut halve = saved;
-            if success == "half" && save == "ref" && !self.disabled(k) {
+            if success == "half" && save == "ref" && !self.helpless(k) {
                 let improved = self.mod_sum(k, "improved_evasion") > 0;
                 evade = saved && (improved || self.mod_sum(k, "evasion") > 0);
                 halve = saved || improved;

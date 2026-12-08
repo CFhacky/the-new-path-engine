@@ -107,7 +107,7 @@ be identical on the Python reference and the Rust kernel. With
 | needs primitive: damage reduction modifier | 48 |
 | needs primitive: speed modifier | 45 |
 | needs primitive: summoned creature | 32 |
-| needs primitive: condition on the target | 27 |
+| needs primitive: condition on the target | 26 |
 | needs primitive: line area | 25 |
 | needs primitive: ability damage or drain | 24 |
 | source: full text unreadable (OCR) | 23 |

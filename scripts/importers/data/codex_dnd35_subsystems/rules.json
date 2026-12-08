@@ -467,10 +467,10 @@
      "on_hit": [
       {
        "dc": "{15+str}",
-       "group": "daze.skip",
+       "group": "daze.dazed",
        "op": "mod",
        "save": "fort",
-       "stat": "skip",
+       "stat": "dazed",
        "target": "other",
        "until": "end",
        "value": 1
@@ -2056,11 +2056,11 @@
     {
      "cl": "{level}",
      "dc": "{11+key}",
-     "group": "daze.skip",
+     "group": "daze.dazed",
      "op": "mod",
      "save": "will",
      "sr": true,
-     "stat": "skip",
+     "stat": "dazed",
      "target": "other",
      "until": "end",
      "value": 1
@@ -2858,11 +2858,11 @@
     {
      "cl": "{level}",
      "dc": "{12+key}",
-     "group": "daze.skip",
+     "group": "daze.dazed",
      "op": "mod",
      "save": "will",
      "sr": true,
-     "stat": "skip",
+     "stat": "dazed",
      "target": "other",
      "turns": 2,
      "until": "end",
@@ -3131,11 +3131,11 @@
     {
      "cl": "{level}",
      "dc": "{12+key}",
-     "group": "daze.skip",
+     "group": "daze.dazed",
      "op": "mod",
      "save": "will",
      "sr": true,
-     "stat": "skip",
+     "stat": "dazed",
      "target": "other",
      "until": "end",
      "value": 1
@@ -3534,11 +3534,11 @@
     {
      "cl": "{level}",
      "dc": "{12+key}",
-     "group": "daze.skip",
+     "group": "daze.dazed",
      "op": "mod",
      "save": "will",
      "sr": true,
-     "stat": "skip",
+     "stat": "dazed",
      "target": "other",
      "until": "end",
      "value": 1

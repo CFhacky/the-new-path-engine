@@ -146,6 +146,8 @@ SPECS = {
     MIC + "Magebane": dict(weapon=False, gap="needs primitive: modifier limited by target type"),
     MIC + "Psibane": dict(weapon=False, gap="needs primitive: modifier limited by target type"),
     MIC + "Sweeping": dict(weapon=False, gap="needs primitive: trip attempt on a hit"),
+    # The daze itself is abilities.py DAZED; the thrown pearl deals no damage.
+    MIC + "Pearl Of Brain Lock": dict(gap="needs primitive: ranged touch attack without damage"),
     MIC + "Withering": dict(weapon=False),
     MIC + "Gauntlet Of Gruumsh": dict(),
     MIC + "Talon Scepter": dict(),

@@ -1285,7 +1285,8 @@ class Interpreter:
             return [dict(self.mod(stat, v, target, seconds, mode), group="stun." + stat)
                     for stat, v in (("skip", 1), ("ac", -2))]
         if name == "EffectDazed":
-            return [dict(self.mod("skip", 1, target, seconds, mode), group="daze.skip")]
+            # nwscript EffectDazed: no actions, no AC change (abilities.py DAZED).
+            return [dict(self.mod("dazed", 1, target, seconds, mode), group="daze.dazed")]
         if name == "EffectHeal":
             if target != "self":
                 raise Unsupported("needs primitive: heal the opponent")

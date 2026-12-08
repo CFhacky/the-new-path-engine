@@ -118,8 +118,8 @@ class Conversion(unittest.TestCase):
         profile = rule["effects"][0]
         self.assertEqual((profile["dice"], profile["damage_kind"], profile["ranged"]),
                          ("15d6", "fire", True))
-        self.assertEqual(profile["on_hit"], [dict(op="mod", stat="skip", value=1, until="end",
-                                                  turns=1, group="templeplus.orb of fire.skip",
+        self.assertEqual(profile["on_hit"], [dict(op="mod", stat="dazed", value=1, until="end",
+                                                  turns=1, group="templeplus.orb of fire.dazed",
                                                   target="other", save="fort", dc=18)])
 
     def test_cast_contract_is_enforced(self):
@@ -141,7 +141,7 @@ class Conversion(unittest.TestCase):
     def test_conditions_convert_or_name_their_gap(self):
         results = conditions.convert_all()
         ok = {x["name"]: x["mods"] for x in results if x["status"] == "converted"}
-        self.assertEqual(ok["sp-Daze"], (("skip", 1),))
+        self.assertEqual(ok["sp-Daze"], (("dazed", 1),))
         self.assertEqual(ok["sp-Divine Protection"],
                          (("ac", 1), ("fort", 1), ("ref", 1), ("will", 1)))
         for x in results:
