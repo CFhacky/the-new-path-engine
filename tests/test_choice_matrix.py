@@ -26,8 +26,8 @@ COUNT, START = 24, 5000
 NOVICE = "sheet order (novice tier)"
 CAUTION = "press before seeing the opponent idle (lower caution)"
 UNINSPECTED = "inspection unavailable by policy or already complete"
-# Variants whose kernel parity waits on a turn.rs port (main session).
-AWAITING_PORT = {"hidden_opening"}
+# Variants whose kernel parity waits on a turn.rs port (none: ruling 8 is ported).
+AWAITING_PORT = set()
 
 
 def readied(school):
@@ -273,13 +273,6 @@ class KernelReplaysEveryVariant(unittest.TestCase):
 
     def test_each_variant_replays(self):
         self.replay([n for n in cm.VARIANTS if n not in AWAITING_PORT])
-
-    @unittest.expectedFailure
-    def test_hidden_opening_awaits_the_kernel_port(self):
-        # Ruling 8 is in the Python reference only: the kernel still reads
-        # Arik's contest entry to make the opening eligible. When the port
-        # lands this test passes unexpectedly: move the variant back.
-        self.replay(sorted(AWAITING_PORT))
 
 
 if __name__ == "__main__":
