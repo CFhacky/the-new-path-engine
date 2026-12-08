@@ -131,10 +131,16 @@ class KernelFamilies(unittest.TestCase):
                 r.step(copy.deepcopy(state), plan)
             self.same(state, [plan])
 
-    def policy_trace(self, seed, key, value, turns=200, **extra):
+    def policy_trace(self, seed, key, value, turns=200, falsy_free=False, **extra):
         options = setup(seed, **extra)
         state = cl.pit_state(options)
         state[key] = value
+        if falsy_free:
+            # A falsy free key, as Python reads it, is not free.
+            for sheet in state["sheets"]:
+                for rule in sheet["rules"].values():
+                    if rule["time"] == "before" and not rule.get("free"):
+                        rule["free"] = 0
         trace, _, _ = cl.record(copy.deepcopy(state), cl.pit_planner("measured", turns, {}), setup=options)
         self.replays(trace, state)
         return json.dumps(trace)
@@ -147,11 +153,13 @@ class KernelFamilies(unittest.TestCase):
 
     def test_reserve_save(self):
         # Rilvyr keeps his last reaction for a save reroll.
-        seen = 0
-        for seed in (5208, 5220):
-            with self.subTest(seed=seed):
-                seen += "reserve last reaction for a save reroll" in self.policy_trace(seed, "reserve_save", [1])
-        self.assertGreater(seen, 0)
+        for falsy_free in (False, True):
+            seen = 0
+            for seed in (5208, 5220):
+                with self.subTest(seed=seed, falsy_free=falsy_free):
+                    text = self.policy_trace(seed, "reserve_save", [1], falsy_free=falsy_free)
+                    seen += "reserve last reaction for a save reroll" in text
+            self.assertGreater(seen, 0)
 
     def test_decline_cleave(self):
         import test_native_turn as scenes

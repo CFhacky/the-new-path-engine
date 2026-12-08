@@ -3961,7 +3961,7 @@ impl Turn {
             let rule = &rule_sheets[i]["rules"][name];
             let effects = rule["effects"].as_array().cloned().unwrap_or_default();
             let has = |op: &str| effects.iter().any(|e| e["op"] == json!(op));
-            let flag = |k: &str| rule.get(k).is_some_and(|v| !matches!(v, Value::Null | Value::Bool(false)));
+            let flag = |k: &str| rule.get(k).is_some_and(truthy);
             let (score, why): (i64, &str) = if has("inspect_resistance") {
                 if !cautious {
                     (-1, "inspection unavailable by policy or already complete")
@@ -3979,7 +3979,7 @@ impl Turn {
                 for n in self.policy_all(i) {
                     let r_sheets = Rc::clone(&self.sheets);
                     let r = &r_sheets[i]["rules"][n.as_str()];
-                    if r.get("prepared") == Some(&json!(true))
+                    if r.get("prepared").is_some_and(truthy)
                         && r["time"] == json!("main")
                         && self.eligible(i, &n, false)?.is_none()
                     {
