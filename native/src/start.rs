@@ -561,8 +561,12 @@ const DEFENDER: [(&str, fn() -> J); 25] = [
 
 /// `abilities.unit(report)`.
 fn unit(report: &J) -> R<J> {
-    if !idx(report, "ready")?.truthy() {
-        let errors = idx(report, "errors")?;
+    // require(report["ready"], "unresolved sheet " + str(report["errors"])):
+    // the message is built before the check, so a ready sheet without
+    // "errors" still stops the reference (KeyError).
+    let ready = idx(report, "ready")?.truthy();
+    let errors = idx(report, "errors")?;
+    if !ready {
         return Err(Stop::Error(format!("unresolved sheet {}", py_str(errors)?)));
     }
     let c = idx(report, "card")?;
