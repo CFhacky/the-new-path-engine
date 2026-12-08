@@ -1,0 +1,270 @@
+{
+  "repository": "https://github.com/landryan/FVTT_D35E_Community_SRD",
+  "branch": "main",
+  "commit": "a8012b8fd4fb899114a1c4be57fcc764ce1c44fa",
+  "commit_date": "2026-03-22T15:09:37Z",
+  "fetched": "2026-12-08",
+  "license": "No licence file upstream; its README accepts only OGL 1.0a SRD content (see ../d35e/OGL.txt). Vendored by owner decision regardless of licence.",
+  "note": "Built by scripts/d35e_vendor.py from SRD/<pack>/*.json: embedded documents inlined (shared ids resolved), system renamed data, folder documents dropped. sha256 is of the uncompressed NeDB bytes.",
+  "packs": {
+    "armors-and-shields.db": {
+      "sha256": "701ddb2008dc155bdd6607576f9de825ff0e5aec55bfab430ef69bd8b1dd6fce",
+      "bytes": 77563,
+      "stored": "armors-and-shields.db",
+      "folders_dropped": 0,
+      "shared_embedded": 0
+    },
+    "bestiary.db": {
+      "sha256": "01c654c786425177bfc4e973784f1a96b09def89ec7503fd8ec6b32a250c989a",
+      "bytes": 62235361,
+      "stored": "bestiary.db.gz",
+      "folders_dropped": 15,
+      "shared_embedded": 0
+    },
+    "class-abilities.db": {
+      "sha256": "ef7dd4e89a24ef4ed92120678f0e58a4ee2e3d2751507c7bc0807456914a2cda",
+      "bytes": 654631,
+      "stored": "class-abilities.db",
+      "folders_dropped": 3,
+      "shared_embedded": 0
+    },
+    "classes.db": {
+      "sha256": "7ab7f8f31077d8305bfb0640a30d01a1691574a846d94fa8615232b46f0de16a",
+      "bytes": 639578,
+      "stored": "classes.db",
+      "folders_dropped": 0,
+      "shared_embedded": 0
+    },
+    "commonauras.db": {
+      "sha256": "859a374c85d64c032e17de66744ae4027aa630294c6bdc684c1a330c56d03b0d",
+      "bytes": 47106,
+      "stored": "commonauras.db",
+      "folders_dropped": 1,
+      "shared_embedded": 0
+    },
+    "commonbuffs.db": {
+      "sha256": "861acba0fde2bc6d3c1269972034a3dfcc7625ca4e39604b60ae58c26cecf445",
+      "bytes": 1053943,
+      "stored": "commonbuffs.db",
+      "folders_dropped": 9,
+      "shared_embedded": 0
+    },
+    "conditions.db": {
+      "sha256": "649538c7cc004b7e1e07a67cf01a89bf8f0de23c85a5b22c8e40cb7425effd5c",
+      "bytes": 22491,
+      "stored": "conditions.db",
+      "folders_dropped": 0,
+      "shared_embedded": 0
+    },
+    "damage-types.db": {
+      "sha256": "7b8dc1e90dfe30b654b9752ce46e4eee04d73c5b6843880d0835b43cb75df0d0",
+      "bytes": 16061,
+      "stored": "damage-types.db",
+      "folders_dropped": 0,
+      "shared_embedded": 0
+    },
+    "documentation.db": {
+      "sha256": "a6671133c41a338d61a684795499762437f759be1ff9fbe4255b6c1eecfa7dd0",
+      "bytes": 12265,
+      "stored": "documentation.db",
+      "folders_dropped": 0,
+      "shared_embedded": 0
+    },
+    "enhancements.db": {
+      "sha256": "1d7b42c7eb6c49ab1e2fa3f1c32f00112de5f4a0ab0d6157d7c46f828d0bdae6",
+      "bytes": 356555,
+      "stored": "enhancements.db",
+      "folders_dropped": 1,
+      "shared_embedded": 0
+    },
+    "feats.db": {
+      "sha256": "773a1ffffeb9bb6caa0df8a87ed91a8cea791e35db34f9a56478a661cb69699e",
+      "bytes": 1928320,
+      "stored": "feats.db",
+      "folders_dropped": 0,
+      "shared_embedded": 0
+    },
+    "item-roll-tables.db": {
+      "sha256": "1a344d5ffb0d0c177828eda18930438232e436fe63aa1c07fe5dafd03cec2d59",
+      "bytes": 5577,
+      "stored": "item-roll-tables.db",
+      "folders_dropped": 0,
+      "shared_embedded": 0
+    },
+    "itembuffs.db": {
+      "sha256": "59a337d4735a79cbff30cc2e5318c496b1c313a7ec8db8a3061c847a36cb1f47",
+      "bytes": 6706,
+      "stored": "itembuffs.db",
+      "folders_dropped": 0,
+      "shared_embedded": 0
+    },
+    "items.db": {
+      "sha256": "ddf92d09f84341037b144705426d6346c8d85604fb25869fdf444276f9725539",
+      "bytes": 337037,
+      "stored": "items.db",
+      "folders_dropped": 0,
+      "shared_embedded": 0
+    },
+    "magic-items.db": {
+      "sha256": "953bfce7d473282df795735e4b14f847fd4a5fb99bfc4e87e002df9374a9e0d0",
+      "bytes": 3387904,
+      "stored": "magic-items.db",
+      "folders_dropped": 0,
+      "shared_embedded": 0
+    },
+    "materials.db": {
+      "sha256": "1c4035c447eaf451b6f79b9c67e7bc69ca8f49ed2355eb9a386665628ae847f7",
+      "bytes": 36692,
+      "stored": "materials.db",
+      "folders_dropped": 0,
+      "shared_embedded": 0
+    },
+    "minion-classes.db": {
+      "sha256": "969e6becfb39fb297f7d13a37c342e516128bf9b801ce2828798bfd1d7b3f849",
+      "bytes": 34336,
+      "stored": "minion-classes.db",
+      "folders_dropped": 0,
+      "shared_embedded": 0
+    },
+    "minions.db": {
+      "sha256": "5f9aeb444dcca3aefd3f6e09bb2d0a506a101ea09b685c3d4295862738156238",
+      "bytes": 679061,
+      "stored": "minions.db",
+      "folders_dropped": 1,
+      "shared_embedded": 0
+    },
+    "natural-attacks.db": {
+      "sha256": "5c1006c542f2e4294cdc437f775099048f6b5ae48cfae0384e87da6d4e55131c",
+      "bytes": 41850,
+      "stored": "natural-attacks.db",
+      "folders_dropped": 0,
+      "shared_embedded": 0
+    },
+    "powers.db": {
+      "sha256": "65bccf0d3acc56e2c20f1693f5447c61aae8b77f080a87f3088aaeccaff112f0",
+      "bytes": 2389706,
+      "stored": "powers.db",
+      "folders_dropped": 0,
+      "shared_embedded": 0
+    },
+    "racial-abilities.db": {
+      "sha256": "f2c3e29845249bdf9f5ca43e2936199460b4450ae0ef78e4fd11bb59302a5e85",
+      "bytes": 187248,
+      "stored": "racial-abilities.db",
+      "folders_dropped": 0,
+      "shared_embedded": 0
+    },
+    "racial-hd.db": {
+      "sha256": "dd7012b0497ecc11199c5e54c5539a0035a02de6a3f296df5755a5476cc966f2",
+      "bytes": 83890,
+      "stored": "racial-hd.db",
+      "folders_dropped": 0,
+      "shared_embedded": 0
+    },
+    "racialfeatures.db": {
+      "sha256": "cb35b0bf90f9d8b761c9c91a7e642cdc9847eda85cd0caace1a7cb3a3b1b96d2",
+      "bytes": 138392,
+      "stored": "racialfeatures.db",
+      "folders_dropped": 0,
+      "shared_embedded": 0
+    },
+    "roll-tables.db": {
+      "sha256": "ab0cfe1eef824281260d80ca4f53e5738ecdd63478ab362e364034c379d23001",
+      "bytes": 189679,
+      "stored": "roll-tables.db",
+      "folders_dropped": 0,
+      "shared_embedded": 0
+    },
+    "sample-chars.db": {
+      "sha256": "b3b577eb09a8187707d9fe2a7f8d272c166d988d11abdf1923a7eab65a1bca84",
+      "bytes": 411331,
+      "stored": "sample-chars.db",
+      "folders_dropped": 0,
+      "shared_embedded": 0
+    },
+    "sample-macros.db": {
+      "sha256": "d4622d11a30bdcffdaf0f8b0800767734d084ace9a951f4f298c1568ae3227de",
+      "bytes": 40176,
+      "stored": "sample-macros.db",
+      "folders_dropped": 2,
+      "shared_embedded": 0
+    },
+    "scenes.db": {
+      "sha256": "e1cd87b0e76ce46f5047209d9a320d7752378f54bfe16ea07767a788373f1c9b",
+      "bytes": 78199,
+      "stored": "scenes.db",
+      "folders_dropped": 0,
+      "shared_embedded": 0
+    },
+    "spell-like-abilities.db": {
+      "sha256": "ea031a6bda6d3b7c640e2200f004cd3cb2f11a2e46fd5bb9517124e172dc020a",
+      "bytes": 369300,
+      "stored": "spell-like-abilities.db",
+      "folders_dropped": 0,
+      "shared_embedded": 0
+    },
+    "spell-school-domain.db": {
+      "sha256": "63d74781d55f2cf074ee51cb506726f84d455c16370fe56b37422cd22af18db9",
+      "bytes": 218268,
+      "stored": "spell-school-domain.db",
+      "folders_dropped": 0,
+      "shared_embedded": 0
+    },
+    "spellItems.db": {
+      "sha256": "f7ac346b49223cf8b32b928427d2d365ac6a533bfb7afc1e5cedc533d2e91c5f",
+      "bytes": 23932,
+      "stored": "spellItems.db",
+      "folders_dropped": 1,
+      "shared_embedded": 0
+    },
+    "spells.db": {
+      "sha256": "5724cba0cba3a1f2edd3331a57ed53aeea4dbe9ddb80d7a67707e458c15030cb",
+      "bytes": 4280563,
+      "stored": "spells.db",
+      "folders_dropped": 2,
+      "shared_embedded": 0
+    },
+    "srd-rules.db": {
+      "sha256": "69346a8cc27068a184fe61b298ab93abe2830a2f70961afe5082e76a9fe960fa",
+      "bytes": 33868,
+      "stored": "srd-rules.db",
+      "folders_dropped": 0,
+      "shared_embedded": 0
+    },
+    "summon.db": {
+      "sha256": "b7002d33af8473adb50271b4eda8c4bd9ccee2f2ccf300894d361893ce882ea0",
+      "bytes": 15348142,
+      "stored": "summon.db",
+      "folders_dropped": 0,
+      "shared_embedded": 330
+    },
+    "summoning-roll-tables.db": {
+      "sha256": "cead25ef8f5acd535c43dfbbfa01407b0e092ae2dbf011a402991051ea660af0",
+      "bytes": 198233,
+      "stored": "summoning-roll-tables.db",
+      "folders_dropped": 0,
+      "shared_embedded": 0
+    },
+    "templates.db": {
+      "sha256": "6f9b31e5fc8fff390203d91a12fc0e49cbb4146befc5a4b39784805962fc20df",
+      "bytes": 115808,
+      "stored": "templates.db",
+      "folders_dropped": 0,
+      "shared_embedded": 0
+    },
+    "traps.db": {
+      "sha256": "42b40dff881b226eadbd0211e9d045d47ce56783e4814cdbd1213bf4aa45b576",
+      "bytes": 14317,
+      "stored": "traps.db",
+      "folders_dropped": 0,
+      "shared_embedded": 0
+    },
+    "weapons-and-ammo.db": {
+      "sha256": "d59c6ce3f2c65af2d97549f138393c69c0da1bb6240c1f7bdb3b61f50b1f432b",
+      "bytes": 311601,
+      "stored": "weapons-and-ammo.db",
+      "folders_dropped": 0,
+      "shared_embedded": 0
+    }
+  }
+}

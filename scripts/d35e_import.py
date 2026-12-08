@@ -24,7 +24,8 @@ import re
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
-VENDOR = ROOT / "vendor" / "d35e"
+VENDOR = ROOT / "vendor" / "d35e-community"
+SOURCE = "vendor/d35e-community/packs/"
 PACKS = VENDOR / "packs"
 
 
@@ -83,11 +84,65 @@ FUNCTIONS = {
     "ceil": lambda x: -int(-x // 1),
     "round": lambda x: int(x + 0.5),
     "abs": abs,
+    "sizeRoll": None,
+    "sizeNaturalRoll": None,
 }
 
 
 class FormulaError(ValueError):
     pass
+
+
+# D35E module/config.js D35E.sizeDie and module/lib.js sizeDie/sizeNaturalDie
+# at the pinned commit, ported for size-scaled weapon and natural damage.
+SIZE_DIE = ["1", "1d2", "1d3", "1d4", "1d6", "1d8", "1d10", "2d6", "2d8", "3d6", "3d8", "4d6",
+            "4d8", "6d6", "6d8", "8d6", "8d8", "12d6", "12d8", "16d6", "16d8"]
+SIZE_ORDER = ["fine", "dim", "tiny", "sm", "med", "lg", "huge", "grg", "col"]
+NATURAL_DAMAGE = [
+    ["0", "1", "1", "1d3", "1d4", "1d6", "1d8", "2d6", "2d8"],
+    ["1", "1d2", "1d3", "1d4", "1d6", "1d8", "2d6", "2d8", "4d6"],
+    ["0", "1", "1d2", "1d3", "1d4", "1d6", "1d8", "2d6", "2d8"],
+    ["0", "1", "1d2", "1d4", "1d6", "1d8", "2d6", "2d8", "4d6"],
+]
+
+
+def _target_size(offset):
+    return max(0, min(len(SIZE_ORDER) - 1, SIZE_ORDER.index("med") + int(offset)))
+
+
+def size_die(count, sides, offset):
+    """lib.js sizeDie for a numeric @size (offset from Medium), crit 1."""
+    target = _target_size(offset)
+    chart = list(SIZE_DIE)
+    medium = f"{count}d{sides}"
+    if medium not in chart:
+        top = count * sides
+        chart = [medium if re.fullmatch(r"\d+d\d+", d) and
+                 int(d.split("d")[0]) * int(d.split("d")[1]) == top else d for d in chart]
+    if medium not in chart:
+        return medium
+    index = chart.index(medium)
+    d6 = chart.index("1d6")
+    d8 = chart.index("1d8") if "1d8" in chart else chart.index("2d4")
+    size = 4
+    while size > target:
+        index -= 1 if (size <= 4 or index <= d8) else 2
+        size -= 1
+    while size < target:
+        index += 1 if (size <= 3 or index <= d6) else 2
+        size += 1
+    return chart[max(0, min(len(chart) - 1, index))]
+
+
+def size_natural_die(block, offset):
+    return NATURAL_DAMAGE[int(block)][_target_size(offset) + 1]
+
+
+def _dice_pool(text):
+    if re.fullmatch(r"\d+", text):
+        return int(text)
+    n, s = text.split("d")
+    return ("dice", int(s), int(n))
 
 
 def tokens(text):
@@ -248,6 +303,15 @@ class Parser:
                     self.take(",")
                     args.append(self.expr().scalar())
                 self.take(")")
+                if fn in ("sizeRoll", "sizeNaturalRoll"):
+                    if args[-1] != 1:
+                        raise FormulaError("critical multiplier inside a size roll")
+                    die = (size_die(int(args[0]), int(args[1]), args[2]) if fn == "sizeRoll"
+                           else size_natural_die(args[0], args[1]))
+                    rolled = _dice_pool(die)
+                    if isinstance(rolled, int):
+                        return Pool(rolled)
+                    return Pool(0, {rolled[1]: rolled[2]})
                 return Pool(FUNCTIONS[fn](*args))
             key = name.lstrip("@")
             if key not in self.env:
@@ -291,6 +355,8 @@ def damage_kind(raw):
         return kind
     if kind in ("", "none"):
         raise Unsupported("untyped damage")
+    if kind.startswith("damage-"):
+        raise Unsupported("physical damage from a spell")
     if kind == "on successful save":
         raise Unsupported("source: damage part labelled with save text")
     raise Unsupported("damage type " + kind)
@@ -371,7 +437,7 @@ def casting_rule(data, cost):
     return rule
 
 
-BUFF_ACTION = re.compile(r'Create unique "([^"]+)" from D35E\.commonbuffs on (target|self)')
+BUFF_ACTION = re.compile(r'Create unique "([^"]+)" from "?D35E\.commonbuffs"? on (target|self)')
 LEVEL_ACTION = re.compile(r'Set buff "[^"]+" field data\.level to ([^;]+) on (?:target|self)')
 
 
@@ -566,17 +632,32 @@ def _actions(data):
     return ";".join(a.get("action", "") for a in data.get("specialActions") or [])
 
 
-@lru_cache(maxsize=1)
+@lru_cache(maxsize=None)
+def records(pack_name):
+    """A pack's records by name; the first of any duplicate name wins."""
+    out = {}
+    for row in pack(pack_name):
+        out.setdefault(rule_key(row["name"]), row)
+    return out
+
+
 def spells():
-    return {rule_key(row["name"]): row for row in pack("spells")}
+    return records("spells")
 
 
-def compile_spell(name, level, *, spell_level, concentration, cost, attack=None, dc=None):
+# Packs whose records are cast like spells.
+SPELL_PACKS = ("spells", "spell-like-abilities", "powers")
+
+
+def compile_spell(name, level, *, spell_level, concentration, cost, attack=None, dc=None,
+                  pack_name="spells"):
     """Same contract as scripts/combat_spells.compile_spell, from the vendored
     D35E record. Raises Unsupported with a primitive tag for gaps."""
-    entry = spells().get(rule_key(name))
+    entry = records(pack_name).get(rule_key(name))
     if entry is None:
-        raise KeyError("no D35E spell " + name)
+        raise KeyError(f"no D35E {pack_name} entry {name}")
+    if entry.get("type") != "spell":
+        raise KeyError(f"{name} is not a spell record")
     data = entry["data"]
     if type(level) is not int or level < 1:
         raise ValueError("invalid caster level")
@@ -633,7 +714,7 @@ def compile_spell(name, level, *, spell_level, concentration, cost, attack=None,
         name=entry["name"],
         level=level,
         rounds=rounds,
-        source="vendor/d35e/packs/spells.db@" + upstream()["commit"][:12],
+        source=SOURCE + f"{pack_name}.db@" + upstream()["commit"][:12],
         sha256=record_digest(entry),
         activation="spell",
         spell_level=spell_level,
@@ -664,23 +745,32 @@ def sample_params(entry, level=None):
     return params
 
 
-def convert_spells(level=None):
-    """Every spells.db entry: (name, rule, receipt) or (name, tag, detail)."""
+def convert_spells(level=None, pack_name="spells"):
+    """Every spell record of a pack: converted, or tagged with its gap."""
     if __package__:
         from .abilities import validate_effect
     else:
         from abilities import validate_effect
 
     out = []
-    for entry in pack("spells"):
+    seen = set()
+    for entry in pack(pack_name):
         name = entry["name"]
+        if rule_key(name) in seen:
+            out.append(dict(name=name, status="unsupported", tag="source: duplicate name",
+                            detail=""))
+            continue
+        seen.add(rule_key(name))
+        if entry.get("type") != "spell":
+            out.append(_route(pack_name, entry))
+            continue
         try:
             params = sample_params(entry, level)
-            rule, receipt = compile_spell(name, **params)
+            rule, receipt = compile_spell(name, pack_name=pack_name, **params)
             for e in rule["effects"]:
                 validate_effect(e, {"slot1"})
-            out.append(dict(name=name, status="converted", params=params, rule=rule,
-                            receipt=receipt))
+            out.append(dict(name=name, status="converted", kind="spell", params=params,
+                            rule=rule, receipt=receipt))
         except Unsupported as exc:
             out.append(dict(name=name, status="unsupported", tag=exc.tag, detail=exc.detail))
         except FormulaError as exc:
@@ -706,7 +796,15 @@ CODEX_MATCH = {
     "spell": ("spells", {"SRD 3.5"}),
     "feat": ("feats", {"SRD 3.5"}),
     "epic_feat": ("feats", {"Epic Level Handbook"}),
+    "creature": ("bestiary", {"MM1", "Epic_Level_Handbook"}),
+    "epic_monster": ("bestiary", {"Epic Level Handbook"}),
 }
+
+
+@lru_cache(maxsize=1)
+def converted_creatures():
+    return frozenset(rule_key(x["name"]) for pack_name in CREATURE_PACKS
+                     for x in convert_bestiary(pack_name) if x["status"] == "converted")
 
 
 def codex_converted(family, book, name):
@@ -714,7 +812,8 @@ def codex_converted(family, book, name):
     match = CODEX_MATCH.get(family)
     if not match or book not in match[1]:
         return False
-    converted = converted_spells() if match[0] == "spells" else converted_feats()
+    converted = {"spells": converted_spells, "feats": converted_feats,
+                 "bestiary": converted_creatures}[match[0]]()
     return rule_key(name) in converted
 
 
@@ -737,8 +836,7 @@ def compile_modifier(pack_name, name, *, level=1):
     """An ``initial`` rule holding a feat's or an active buff's ``changes`` as
     encounter-long modifiers. ``level`` is the buff's caster level, used by
     formulas that read ``@item.level``."""
-    table = {"feats": feats(), "commonbuffs": {rule_key(k): v for k, v in buffs().items()}}
-    entry = table[pack_name].get(rule_key(name))
+    entry = records(pack_name).get(rule_key(name))
     if entry is None:
         raise KeyError(f"no D35E {pack_name} entry {name}")
     if type(level) is not int or level < 1:
@@ -754,35 +852,49 @@ def compile_modifier(pack_name, name, *, level=1):
         name=entry["name"],
         level=level,
         rounds=0,
-        source=f"vendor/d35e/packs/{pack_name}.db@" + upstream()["commit"][:12],
+        source=SOURCE + f"{pack_name}.db@" + upstream()["commit"][:12],
         sha256=record_digest(entry),
-        activation="passive" if pack_name == "feats" else "active buff",
+        activation="active buff" if entry.get("type") == "buff" else "passive",
         scope="modifiers for the whole encounter",
     )
     return rule, receipt
 
 
-def _convert_modifiers(pack_name):
+def _validate(rule):
     if __package__:
         from .abilities import validate_effect
     else:
         from abilities import validate_effect
+    for e in rule["effects"]:
+        validate_effect(e, {"slot1"})
+
+
+def _modifier_result(pack_name, entry):
+    name = entry["name"]
+    raw = (entry.get("data") or {}).get("level")
+    level = int(raw) if str(raw or "").isdigit() and int(raw) > 0 else 1
+    rule, receipt = compile_modifier(pack_name, name, level=level)
+    _validate(rule)
+    return dict(name=name, status="converted", kind="modifier", params=dict(level=level),
+                rule=rule, receipt=receipt)
+
+
+def _convert_modifiers(pack_name):
     out = []
+    seen = set()
     for entry in pack(pack_name):
-        name = entry["name"]
-        level = 1
+        if rule_key(entry["name"]) in seen:
+            out.append(dict(name=entry["name"], status="unsupported", tag="source: duplicate name",
+                            detail="the first record of this name is the one compiled"))
+            continue
+        seen.add(rule_key(entry["name"]))
         try:
-            raw = entry["data"].get("level")
-            level = int(raw) if str(raw or "").isdigit() and int(raw) > 0 else 1
-            rule, receipt = compile_modifier(pack_name, name, level=level)
-            for e in rule["effects"]:
-                validate_effect(e, set())
-            out.append(dict(name=name, status="converted", params=dict(level=level), rule=rule,
-                            receipt=receipt))
+            out.append(_modifier_result(pack_name, entry))
         except Unsupported as exc:
-            out.append(dict(name=name, status="unsupported", tag=exc.tag, detail=exc.detail))
+            out.append(dict(name=entry["name"], status="unsupported", tag=exc.tag,
+                            detail=exc.detail))
         except FormulaError as exc:
-            out.append(dict(name=name, status="unsupported", tag="formula syntax",
+            out.append(dict(name=entry["name"], status="unsupported", tag="formula syntax",
                             detail=str(exc)))
     return out
 
@@ -826,12 +938,465 @@ def convert_conditions():
     return out
 
 
+# --------------------------------------------------------------------------
+# Bestiary: D35E stores each creature's computed totals (AC, saves, BAB,
+# initiative, HP) and its attacks as items. A creature converts to an engine
+# sheet card when at least one melee attack maps to a profile. Features the
+# engine has no field for are listed under "omitted" (the control-sheet
+# convention) and counted in the report.
+# --------------------------------------------------------------------------
+
+SIZE_ATTACK = {"fine": 8, "dim": 4, "tiny": 2, "sm": 1, "med": 0, "lg": -1, "huge": -2,
+               "grg": -4, "col": -8}
+ENERGY_IDS = {"energy-fire": "fire", "energy-cold": "cold", "energy-acid": "acid",
+              "energy-electric": "electricity", "energy-sonic": "sonic", "energy-force": "force"}
+PHYSICAL = re.compile(r"^(damage-|[PSB]$|[PSB] (and|or) [PSB]$)")
+
+
+# Packs of creature actors: the bestiary, and the summon pack (summoned and
+# templated creatures, many not in the bestiary).
+CREATURE_PACKS = ("bestiary", "summon")
+
+
+@lru_cache(maxsize=None)
+def creatures(pack_name="bestiary"):
+    return {rule_key(row["name"]): row for row in pack(pack_name)}
+
+
+def _mod(data, ability):
+    return int(data["abilities"][ability]["mod"]) if ability else 0
+
+
+def attack_profile(creature, item, *, primary=None, offsets=None):
+    """One melee attack item as a profile effect, following D35E's
+    rollAttack/rollDamage (module/item/entity.js) for an NPC: ability
+    modifier, size, attack bonus formula, general and melee bonuses, BAB,
+    enhancement, energy drain, non-proficiency, masterwork, the secondary
+    natural attack penalty, and the damage ability multiplier."""
+    data, x = creature["data"], item["data"]
+    attrs = data["attributes"]
+    parts0 = x["damage"]["parts"][:1]
+    if x.get("actionType") == "other" and parts0 and (parts0[0][1] or "") == "Swarm":
+        raise Unsupported("swarm damage")
+    if x.get("actionType") != "mwak":
+        raise Unsupported({"rwak": "ranged weapon attack", "save": "save-based special attack",
+                           "rsak": "ranged touch special attack"}.get(
+                               x.get("actionType"), "attack action " + str(x.get("actionType"))))
+    kind_of_attack = x.get("attackType")
+    if kind_of_attack not in ("natural", "weapon"):
+        raise Unsupported("attack type " + str(kind_of_attack))
+    parts = x["damage"]["parts"]
+    if not parts:
+        raise Unsupported("source: attack without damage")
+    ability = x["ability"]
+    if primary is None:
+        primary = x.get("primaryAttack") is not False
+    size = data["traits"].get("actualSize") or data["traits"]["size"]
+    env = environment(1, extra={"attributes.hd.total": attrs["hd"]["total"],
+                                "size": SIZE_ORDER.index(size) - 4})
+    enh = int(x.get("enh") or 0)
+    accuracy = (attrs["bab"]["total"] + _mod(data, ability.get("attack"))
+                + SIZE_ATTACK[size] + attrs["attack"]["general"]
+                + attrs["attack"]["melee"] + enh - abs(int(attrs.get("energyDrain") or 0)))
+    if x.get("attackBonus"):
+        accuracy += int(evaluate(x["attackBonus"], env))
+    if not x.get("proficient"):
+        accuracy -= 4
+    if x.get("masterwork") is True and enh < 1:
+        accuracy += 1
+    feats = [i for i in creature["items"] if i["type"] == "feat"]
+    multiattack = any(i["name"] == "Multiattack"
+                      or (i["data"].get("changeFlags") or {}).get("multiAttack") for i in feats)
+    if not primary:
+        accuracy -= 2 if multiattack else 5
+    mult = float(ability.get("damageMult") or 1)
+    if not primary and mult > 0:
+        mult = 0.5
+    naturals = sum(1 for i in creature["items"]
+                   if i["type"] == "attack" and i["data"].get("attackType") == "natural")
+    if kind_of_attack == "natural" and primary and naturals == 1:
+        mult = 1.5
+    strength = _mod(data, ability.get("damage")) if ability.get("damage") else 0
+    bonus = int(strength * mult // 1) if strength >= 0 else strength
+    bonus += enh + attrs["damage"]["general"] + attrs["damage"]["weapon"]
+    dice = evaluate(part_formula(parts[0]), env)
+    if not isinstance(dice, str):
+        raise Unsupported("flat attack damage")
+    m = DICE_TEXT.fullmatch(dice)
+    if m and m[2]:
+        bonus += int(m[2])
+        dice = m[1]
+    effect = dict(op="profile", accuracy=accuracy, dice=dice, bonus=bonus,
+                  critical=int(ability.get("critRange") or 20),
+                  multiplier=int(ability.get("critMult") or 2))
+    label = (parts[0][2] if len(parts[0]) > 2 and parts[0][2] else "") or (parts[0][1] or "")
+    if label in ENERGY_IDS:
+        effect["damage_kind"] = ENERGY_IDS[label]
+    elif not PHYSICAL.match(label or "damage-"):
+        raise Unsupported("attack damage type " + label)
+    riders = []
+    for extra in parts[1:]:
+        kind = ENERGY_IDS.get(extra[2] if len(extra) > 2 else None) or damage_kind(
+            extra[1] if len(extra) > 1 else "")
+        value = evaluate(part_formula(extra), env)
+        riders.append(dict(kind=kind, value=value))
+    if riders:
+        effect["riders"] = riders
+    if x.get("vsTouchAc"):
+        effect["touch"] = True
+    if kind_of_attack == "natural":
+        effect["power_category"] = "natural"
+    else:
+        effect["power_category"] = "two_hand" if mult >= 1.5 else "one_hand"
+    if offsets is not None:
+        effect["offsets"] = offsets
+    return effect
+
+
+def full_attack(creature, item):
+    """A D35E full-attack item as one full-round rule: each listed attack,
+    ``count`` times, each with the swings [0] + its attackParts bonuses."""
+    by_id = {i["_id"]: i for i in creature["items"] if i["type"] == "attack"}
+    size = creature["data"]["traits"].get("actualSize") or creature["data"]["traits"]["size"]
+    env = environment(1, extra={"size": SIZE_ORDER.index(size) - 4})
+    effects = []
+    for slot in (item["data"].get("attacks") or {}).values():
+        if not slot.get("id") or not slot.get("count"):
+            continue
+        attack = by_id.get(slot["id"])
+        if attack is None:
+            raise Unsupported("source: full attack names a missing attack")
+        swings = [0] + [int(evaluate(p[0], env)) for p in attack["data"].get("attackParts") or []]
+        if len(swings) * int(slot["count"]) > 64:
+            raise Unsupported("more than 64 swings with one profile")
+        effect = attack_profile(creature, attack, offsets=swings * int(slot["count"]))
+        effects.append(effect)
+    if not effects:
+        raise Unsupported("source: empty full attack")
+    return dict(time="main", full_round=True, effects=effects)
+
+
+DICE_TEXT = re.compile(r"(\d+d\d+)([+-]\d+)?")
+
+
+def creature_card(name, *, defense, pack_name="bestiary"):
+    """An engine sheet card for a D35E creature.
+
+    ``defense`` is the hybrid Parry the engine requires. D35E has none and no
+    general 3.5 conversion is approved (GM_RULINGS_REQUIRED.md), so the caller
+    supplies a sourced value or a labelled fixture. ``reviewed`` stays false:
+    the card's coverage needs a human review before campaign use."""
+    creature = creatures(pack_name).get(rule_key(name))
+    if creature is None:
+        raise KeyError("no D35E creature " + name)
+    if type(defense) is not int:
+        raise ValueError("explicit hybrid defense required")
+    data = creature["data"]
+    attrs = data["attributes"]
+    abilities, omitted, gaps, attack_gaps = {}, [], Counter(), Counter()
+    full_rules = {}
+    for item in creature["items"]:
+        if item["type"] == "attack":
+            try:
+                effect = attack_profile(creature, item)
+            except Unsupported as exc:
+                gaps[exc.tag] += 1
+                attack_gaps[exc.tag] += 1
+                omitted.append(f"{item['name']}: {exc}")
+                continue
+            except FormulaError as exc:
+                gaps["formula syntax"] += 1
+                attack_gaps["formula syntax"] += 1
+                omitted.append(f"{item['name']}: formula {exc}")
+                continue
+            label = item["name"]
+            while label in abilities:
+                label += " (again)"
+            abilities[label] = dict(time="main", effects=[effect])
+        elif item["type"] == "full-attack":
+            try:
+                rule = full_attack(creature, item)
+            except Unsupported as exc:
+                gaps["full attack: " + exc.tag] += 1
+                omitted.append(f"{item['name']}: {exc}")
+                continue
+            except FormulaError as exc:
+                gaps["formula syntax"] += 1
+                omitted.append(f"{item['name']}: formula {exc}")
+                continue
+            label = item["name"]
+            while label in abilities or label in full_rules:
+                label += " (again)"
+            full_rules[label] = rule
+        elif item["type"] == "spell":
+            gaps["spells and spell-like abilities"] += 1
+            omitted.append(item["name"] + ": spell or spell-like ability")
+        elif item["type"] == "weapon":
+            gaps["carried weapon item"] += 1
+            omitted.append(item["name"] + ": carried weapon item")
+    if abilities:
+        abilities.update(full_rules)
+    if not abilities:
+        if attack_gaps:
+            tag = sorted(attack_gaps.items(), key=lambda kv: (-kv[1], kv[0]))[0][0]
+        elif gaps["carried weapon item"]:
+            tag = "carried weapon item"
+        else:
+            tag = "source: no attack items"
+        raise Unsupported(tag, ", ".join(sorted(gaps)))
+    resistance, immunities = {}, []
+    for res in data.get("combinedResistances") or []:
+        kind = ENERGY_IDS.get(res.get("uid"))
+        if kind is None:
+            gaps["resistance " + str(res.get("uid"))] += 1
+            omitted.append("resistance " + str(res.get("uid")))
+        elif res.get("immunity"):
+            resistance[kind] = "immune"
+        elif res.get("vulnerable"):
+            gaps["energy vulnerability"] += 1
+            omitted.append(kind + " vulnerability")
+        elif res.get("value"):
+            resistance[kind] = int(res["value"])
+    reductions = [
+        f"DR {entry[0]}/{entry[1] or '-'}"
+        for item in creature["items"]
+        for entry in (item["data"].get("damageReduction") or [])
+        if str(entry[0]).strip() not in ("", "0")
+    ]
+    if reductions:
+        # 3.5 DR is bypassed by material or alignment; the engine's sheet "dr"
+        # is the hybrid armor DR and is not used for it.
+        gaps["damage reduction"] += 1
+        omitted.append(", ".join(sorted(set(reductions))))
+    traits = data["traits"]
+    for key, tag in (("regenTotal", "regeneration"), ("fastHealingTotal", "fast healing")):
+        if traits.get(key):
+            gaps[tag] += 1
+            omitted.append(tag)
+    speeds = attrs.get("speed", {})
+    for mode in ("fly", "swim", "burrow", "climb"):
+        if (speeds.get(mode) or {}).get("total"):
+            gaps["movement mode " + mode] += 1
+            omitted.append(mode + " speed")
+    saves = attrs["savingThrows"]
+    for field, value in (("touch AC", attrs["ac"]["touch"]["total"]),
+                         ("spell resistance", attrs["sr"].get("total") or 0),
+                         ("hit points", attrs["hp"]["max"] - 1)):
+        if int(value) < 0:
+            raise Unsupported("source: negative " + field)
+    card = {
+        "name": creature["name"],
+        "system": "35",
+        "status": "D35E bestiary conversion",
+        "source": SOURCE + pack_name + ".db@" + upstream()["commit"][:12]
+        + " sha256 " + record_digest(creature),
+        "scope": "D35E stored totals and melee attack items only; everything else is listed "
+        "under omitted.",
+        "reviewed": False,
+        "hp": int(attrs["hp"]["max"]),
+        "ac": int(attrs["ac"]["normal"]["total"]),
+        "touch": int(attrs["ac"]["touch"]["total"]),
+        "dr": 0,
+        "sr": int(attrs["sr"].get("total") or 0),
+        "defense": defense,
+        "initiative": int(attrs["init"]["total"]),
+        "bab": int(attrs["bab"]["total"]),
+        "saves": {k: int(saves[k]["total"]) for k in ("fort", "ref", "will")},
+        "abilities": abilities,
+        "omitted": omitted,
+    }
+    if resistance:
+        card["resistance"] = resistance
+    if immunities:
+        card["effect_immunities"] = sorted(set(immunities))
+    return card, gaps
+
+
+def creature_report(name, *, defense, reviewed=False, pack_name="bestiary"):
+    """Compile a bestiary creature the way characters.compile_files compiles
+    a sheet. defense (hybrid Parry) has no sourced 3.5 conversion, so the
+    caller names it; reviewed=True marks the card as accepted as converted
+    (its `omitted` list still says what it leaves out). Raises
+    Unsupported when the creature does not convert."""
+    import tempfile
+    import characters
+
+    card, _ = creature_card(name, defense=defense, pack_name=pack_name)
+    card["reviewed"] = reviewed
+    with tempfile.TemporaryDirectory() as folder:
+        path = Path(folder) / "d35e-creature.json"
+        path.write_text(json.dumps(card), encoding="utf8")
+        return characters.compile_files([path])
+
+
+def convert_bestiary(pack_name="bestiary"):
+    if __package__:
+        from .abilities import validate_effect
+    else:
+        from abilities import validate_effect
+    out = []
+    seen = set()
+    for creature in pack(pack_name):
+        name = creature["name"]
+        if rule_key(name) in seen:
+            out.append(dict(name=name, status="unsupported", tag="source: duplicate name",
+                            detail="the first record of this name is converted"))
+            continue
+        seen.add(rule_key(name))
+        try:
+            card, gaps = creature_card(name, defense=10, pack_name=pack_name)
+            for rule in card["abilities"].values():
+                for e in rule["effects"]:
+                    validate_effect(e, set())
+            out.append(dict(name=name, status="converted", params={}, rule=None,
+                            receipt=dict(name=name, sha256=record_digest(creature)),
+                            omitted=dict(gaps)))
+        except Unsupported as exc:
+            out.append(dict(name=name, status="unsupported", tag=exc.tag, detail=exc.detail))
+        except FormulaError as exc:
+            out.append(dict(name=name, status="unsupported", tag="formula syntax",
+                            detail=str(exc)))
+    return out
+
+
+# --------------------------------------------------------------------------
+# Attack and weapon records outside a creature: a profile for a wielder whose
+# attack total and damage bonus the sheet supplies, like the control sheets'
+# weapons. Damage dice are the record's Medium dice.
+# --------------------------------------------------------------------------
+
+WEAPON_CATEGORY = {"light": "light", "1h": "one_hand", "2h": "two_hand"}
+
+
+def compile_attack(pack_name, name, *, attack, damage_bonus):
+    entry = records(pack_name).get(rule_key(name))
+    if entry is None:
+        raise KeyError(f"no D35E {pack_name} entry {name}")
+    if type(attack) is not int or type(damage_bonus) is not int:
+        raise ValueError("explicit attack total and damage bonus required")
+    data = entry["data"]
+    env = environment(1, extra={"size": 0})
+    if entry["type"] == "weapon":
+        weapon = data.get("weaponData") or {}
+        if data.get("weaponSubtype") == "ranged" or weapon.get("range"):
+            raise Unsupported("ranged weapon attack")
+        if not weapon.get("damageRoll"):
+            raise Unsupported("source: weapon without damage")
+        dice = evaluate(weapon["damageRoll"], env)
+        category = WEAPON_CATEGORY.get(data.get("weaponSubtype"))
+        if category is None:
+            raise Unsupported("weapon subtype " + str(data.get("weaponSubtype")))
+        effect = dict(op="profile", accuracy=attack, dice=dice, bonus=damage_bonus,
+                      critical=int(weapon.get("critRange") or 20),
+                      multiplier=int(weapon.get("critMult") or 2), power_category=category)
+        if (data.get("enh") or 0) or (data.get("damage") or {}).get("parts"):
+            raise Unsupported("weapon enhancement or extra damage")
+    elif entry["type"] == "attack":
+        if data.get("actionType") != "mwak":
+            raise Unsupported({"rwak": "ranged weapon attack",
+                               "save": "save-based special attack"}.get(
+                                   data.get("actionType"),
+                                   "attack action " + str(data.get("actionType"))))
+        parts = data["damage"]["parts"]
+        if not parts:
+            raise Unsupported("source: attack without damage")
+        if len(parts) > 1:
+            raise Unsupported("multiple damage parts")
+        dice = evaluate(part_formula(parts[0]), env)
+        effect = dict(op="profile", accuracy=attack, dice=dice, bonus=damage_bonus,
+                      critical=int(data["ability"].get("critRange") or 20),
+                      multiplier=int(data["ability"].get("critMult") or 2),
+                      power_category="natural" if data.get("attackType") == "natural"
+                      else "one_hand")
+        label = part_kind(parts[0])
+        if label in ENERGY_IDS:
+            effect["damage_kind"] = ENERGY_IDS[label]
+        elif not PHYSICAL.match(label or "damage-"):
+            raise Unsupported("attack damage type " + label)
+    else:
+        raise KeyError(f"{name} is not an attack or weapon record")
+    if not isinstance(effect["dice"], str):
+        raise Unsupported("flat attack damage")
+    m = DICE_TEXT.fullmatch(effect["dice"])
+    if m and m[2]:
+        effect["dice"], effect["bonus"] = m[1], effect["bonus"] + int(m[2])
+    rule = dict(time="main", effects=[effect])
+    receipt = dict(name=entry["name"], level=1, rounds=0,
+                   source=SOURCE + f"{pack_name}.db@" + upstream()["commit"][:12],
+                   sha256=record_digest(entry), activation="attack",
+                   scope="sheet supplies the attack total and damage bonus")
+    return rule, receipt
+
+
+# Record types that hold no combat rule: tables, journals, loot, scenes.
+NOT_RULES = {"loot": "loot", "material": "material", "damage-type": "damage type definition",
+             "script": "macro", "trap": "trap", "consumable": "consumable",
+             "class": "class or race progression", "race": "class or race progression",
+             "npc": "creature"}
+
+
+def _route(pack_name, entry):
+    """One record of any pack, by its structured content."""
+    name = entry.get("name", "?")
+    kind = entry.get("type")
+    data = entry.get("data") or {}
+    try:
+        if kind is None or "content" in entry and not data:
+            raise Unsupported("source: not a rules record (journal, table or scene)")
+        if data.get("changes"):
+            return _modifier_result(pack_name, entry)
+        if kind in ("attack", "weapon"):
+            params = dict(attack=5, damage_bonus=2)
+            rule, receipt = compile_attack(pack_name, name, **params)
+            _validate(rule)
+            return dict(name=name, status="converted", kind="attack", params=params,
+                        rule=rule, receipt=receipt)
+        if kind == "equipment" and (data.get("armor") or {}).get("value"):
+            raise Unsupported("armor item (max Dex and check penalty)")
+        if kind in NOT_RULES:
+            raise Unsupported("source: not a combat rule (" + NOT_RULES[kind] + ")")
+        raise Unsupported(PROSE)
+    except Unsupported as exc:
+        return dict(name=name, status="unsupported", tag=exc.tag, detail=exc.detail)
+    except FormulaError as exc:
+        return dict(name=name, status="unsupported", tag="formula syntax", detail=str(exc))
+
+
+def convert_pack(pack_name):
+    if pack_name in SPELL_PACKS:
+        return convert_spells(pack_name=pack_name)
+    return [_route(pack_name, entry) for entry in pack(pack_name)]
+
+
+def compile_entry(pack_name, name, **params):
+    """A sheet's {"d35e": name, "pack": pack_name, "params": ...} request.
+    Returns the rule, its receipt and the casting record for spells."""
+    entry = records(pack_name).get(rule_key(name))
+    if entry is None:
+        raise KeyError(f"no D35E {pack_name} entry {name}")
+    if entry.get("type") == "spell":
+        rule, receipt = compile_spell(name, pack_name=pack_name, **params)
+        return rule, receipt, dict(level=receipt["spell_level"],
+                                   concentration=receipt["concentration"])
+    if (entry.get("data") or {}).get("changes"):
+        rule, receipt = compile_modifier(pack_name, name, **params)
+        return rule, receipt, None
+    if entry.get("type") in ("attack", "weapon"):
+        rule, receipt = compile_attack(pack_name, name, **params)
+        return rule, receipt, None
+    raise Unsupported(PROSE)
+
+
 CONVERTERS = {
     "spells": convert_spells,
     "feats": convert_feats,
     "commonbuffs": convert_buffs,
     "conditions": convert_conditions,
+    "bestiary": convert_bestiary,
+    "summon": lambda: convert_bestiary("summon"),
 }
+for _name in sorted(json.loads((VENDOR / "UPSTREAM.json").read_text(encoding="utf8"))["packs"]):
+    CONVERTERS.setdefault(_name[:-3], lambda _p=_name[:-3]: convert_pack(_p))
 
 
 def summary(results):
@@ -864,14 +1429,30 @@ def markdown(all_results):
     for k, (tag, n) in enumerate(ranked, 1):
         shown = "; ".join(sorted(examples[tag])[:4])
         lines.append(f"| {k} | {tag} | {n} | {shown} |")
+    omitted = Counter()
+    for results in all_results.values():
+        for r in results:
+            for tag in r.get("omitted", {}):
+                if "source:" not in tag:
+                    omitted[tag] += 1
+    if omitted:
+        lines += ["", "Features left out of converted creatures (each creature counted once per "
+                  "feature, listed in its card's `omitted`):", "",
+                  "| Rank | Missing primitive | Creatures |", "|---:|---|---:|"]
+        ranked = sorted(omitted.items(), key=lambda kv: (-kv[1], kv[0]))
+        for k, (tag, n) in enumerate(ranked, 1):
+            lines.append(f"| {k} | {tag} | {n} |")
     for pack_name, results in all_results.items():
         names = sorted(r["name"] for r in results if r["status"] == "converted")
+        if pack_name in CREATURE_PACKS:
+            lines += ["", f"Converted {pack_name}: {len(names)} creatures (see `--json`)."]
+            continue
         if pack_name == "conditions":
             missing = sorted(r["name"] for r in results if r["status"] != "converted")
             lines += ["", "Conditions bound to engine state: " + ", ".join(names) + ".",
                       "", "Conditions with no engine state: " + ", ".join(missing) + "."]
         else:
-            lines += ["", f"Converted {pack_name}: " + ", ".join(names) + "."]
+            lines += ["", f"Converted {pack_name}: " + (", ".join(names) or "none") + "."]
     return chr(10).join(lines)
 
 
