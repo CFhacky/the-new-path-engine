@@ -1,0 +1,172 @@
+{
+ "scenes": {
+  "campaign:exhibition": {
+   "control": null,
+   "hold": null,
+   "luck": null,
+   "monk": null
+  },
+  "campaign:historical": {
+   "volley": null,
+   "withdrawal": null
+  },
+  "campaign:retsu-fresh": {
+   "spiritual-sense": "actor key invisible"
+  },
+  "committed": {
+   "duel-0.trace.json": null,
+   "duel-move-2.trace.json": null,
+   "duel-wounds-0.trace.json": null,
+   "interrupt-7.trace.json": null,
+   "opportunity-7.trace.json": null,
+   "passing-0.trace.json": null,
+   "pit-5001.trace.json": null
+  },
+  "controls:fixtures": {
+   "caster:20": null,
+   "caster:5": null,
+   "duel": null,
+   "summon:30": null,
+   "summon:5": null
+  },
+  "controls:interruption": {
+   "None:True": null,
+   "auto:False": null,
+   "auto:True": null
+  },
+  "controls:samples": {
+   "duel:0": null,
+   "duel:1": null,
+   "move:0": null,
+   "move:1": null,
+   "opportunity:0": null,
+   "opportunity:1": null,
+   "wounds:0": null,
+   "wounds:1": null
+  },
+  "controls:scenes": {
+   "cleave:1": null,
+   "great-cleave:1": null,
+   "interrupt:1": null,
+   "into-melee:1": null,
+   "passing-wide:1": null,
+   "passing:1": null,
+   "path:1": null,
+   "power-attack-guard:1": null,
+   "power-attack:1": null,
+   "ray-long:1": null,
+   "ray:1": null,
+   "reach-cast:1": null,
+   "reach-withdraw:1": null,
+   "retreat:1": null,
+   "summon-adjacent:1": null,
+   "summon-fight:1": null,
+   "summon-twice:1": null,
+   "summon:1": null,
+   "through:1": null,
+   "tumble-bad:1": null,
+   "tumble-fast:1": null,
+   "tumble-past:1": null,
+   "tumble-unskilled:1": null,
+   "tumble:1": null
+  },
+  "dragon": {
+   "aloft": null,
+   "arrival": null,
+   "arrival-late": null,
+   "exit": null,
+   "regeneration": null,
+   "shared": null
+  },
+  "handoff": {
+   "interrupt-7": null,
+   "opportunity-7": null
+  },
+  "pit": {
+   "bound:default:5": null,
+   "control:mobile:30": null,
+   "escalate:default:5": null,
+   "lapse:mobile:30": null,
+   "layered:default:5": null,
+   "measured:mobile:30": null,
+   "open:mobile:30": null,
+   "quiet:default:5": null,
+   "recover:default:5": null,
+   "reveal:mobile:30": null,
+   "talons:mobile:30": null,
+   "unarmed:default:5": null
+  },
+  "pit:caution": {
+   "measured": null
+  },
+  "pit:dark-zone": {
+   "measured": null
+  },
+  "pit:delay-stun": {
+   "measured": null
+  },
+  "pit:familiar": {
+   "measured": null
+  },
+  "pit:omit-death-throes": {
+   "measured": null
+  },
+  "pit:reserve-save": {
+   "measured": null
+  },
+  "pit:skill": {
+   "measured": null
+  },
+  "pit:stun-duration": {
+   "measured": null
+  },
+  "pit:weapon-disarm": {
+   "measured": null
+  },
+  "roster:scene": {
+   "preserve_concealment": null,
+   "scene.json": null
+  },
+  "roster:toward": {
+   "toward-actor": null,
+   "toward-point": null
+  },
+  "roster:zones": {
+   "dark-zone-duel": null
+  },
+  "sensing:invisible": {
+   "hearing=False": "actor key invisible",
+   "hearing=True": "actor key invisible",
+   "unseen-adjacent": "actor key invisible"
+  },
+  "sensing:senses": {
+   "blindsense": "actor key invisible",
+   "blindsight": "actor key invisible",
+   "scent": "actor key invisible",
+   "tremorsense": "actor key invisible"
+  },
+  "spells": {
+   "Acid Splash": null,
+   "Cure Critical Wounds": null,
+   "Cure Light Wounds": null,
+   "Cure Minor Wounds": null,
+   "Cure Moderate Wounds": null,
+   "Cure Serious Wounds": null,
+   "Magic Missile": null,
+   "Polar Ray": null,
+   "Ray of Frost": null
+  },
+  "spells:cone": {
+   "Burning Hands": null,
+   "Cone of Cold": null
+  },
+  "spells:cone-walled": {
+   "Burning Hands": null,
+   "Cone of Cold": null
+  },
+  "spells:silenced": {
+   "Acid Splash": null,
+   "Cure Critical Wounds": null
+  }
+ }
+}

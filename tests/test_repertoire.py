@@ -10,18 +10,16 @@ encoded in ``qualification.warblade``.
 import copy
 import itertools
 import json
-import os
-import shutil
-import subprocess
 import sys
 import tempfile
 import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path[:0] = [str(ROOT / "scripts"), str(ROOT / "examples/characters")]
+sys.path[:0] = [str(ROOT / "scripts"), str(ROOT / "examples/characters"), str(ROOT / "tests")]
 import characters, sheets, qualification as q, roster as r, pit  # noqa: E402
 import fused_round, kernel_bridge as bridge  # noqa: E402
+import native_gate  # noqa: E402
 
 FOLDER = ROOT / "examples/characters"
 STANCES = ("Pearl of Black Doubt", "Punishing Stance")
@@ -256,13 +254,9 @@ class Repertoire(unittest.TestCase):
 
 
 class NativeRepertoire(unittest.TestCase):
-    @unittest.skipUnless(shutil.which("cargo"), "Rust unavailable")
+    @unittest.skipUnless(native_gate.NATIVE, "Rust unavailable")
     def test_native_validator_matches_reference(self):
-        root = ROOT / "native"
-        subprocess.run(["cargo", "build", "--locked"], cwd=root, check=True)
-        exe = root / "target/debug" / (
-            "new-path-kernel.exe" if os.name == "nt" else "new-path-kernel"
-        )
+        exe = native_gate.kernel()
         classes = read("rilvyr")["classes"]
         cases = [(classes, LEDGER, list(p), 4) for p in itertools.combinations(KNOWN, 4)]
         cases += [(classes, LEDGER, ["Sapphire Nightmare Blade"], 4),

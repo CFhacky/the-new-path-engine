@@ -1,19 +1,15 @@
-import copy, os, random, shutil, subprocess, unittest
+import copy, random, sys, unittest
 from pathlib import Path
 from scripts import initiative as py, kernel_bridge as bridge
 
-root = Path(__file__).resolve().parents[1] / "native"
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import native_gate  # noqa: E402
 
 
-@unittest.skipUnless(shutil.which("cargo"), "optional Rust toolchain absent")
+@unittest.skipUnless(native_gate.NATIVE, "optional Rust toolchain absent")
 class Scheduler(unittest.TestCase):
     def test_transitions(self):
-        subprocess.run(["cargo", "build", "--locked"], cwd=root, check=True)
-        exe = (
-            root
-            / "target/debug"
-            / ("new-path-kernel.exe" if os.name == "nt" else "new-path-kernel")
-        )
+        exe = native_gate.kernel()
         from itertools import product
         from scripts.fused_round import critical_consequence as critical
 

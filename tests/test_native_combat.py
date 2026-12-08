@@ -13,8 +13,6 @@ import contextlib
 import copy
 import json
 import os
-import shutil
-import subprocess
 import sys
 import unittest
 from pathlib import Path
@@ -23,8 +21,10 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / "scripts"), str(ROOT / "tests"), str(ROOT)]
 import abilities, combat_log as cl, fused_round as f, kernel_bridge as bridge, roster as r  # noqa: E402
 from test_control_fixtures import HOB  # noqa: E402
+import native_gate  # noqa: E402
 
-NATIVE = shutil.which("cargo")
+# Skip without cargo, unless NATIVE_REQUIRED=1 (native_gate).
+NATIVE = native_gate.NATIVE
 SUITES = [
     "test_control_fixtures.Ordinary",
     "test_control_fixtures.Caster",
@@ -49,9 +49,7 @@ SUITES = [
 
 
 def kernel():
-    root = ROOT / "native"
-    subprocess.run(["cargo", "build", "--locked"], cwd=root, check=True)
-    return root / "target/debug" / ("new-path-kernel.exe" if os.name == "nt" else "new-path-kernel")
+    return native_gate.kernel()
 
 
 @contextlib.contextmanager
