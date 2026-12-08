@@ -41,6 +41,7 @@ import d35e_import  # noqa: E402
 from importers import dnd5e, gcs_gurps  # noqa: E402
 from importers import codex_dnd35_subsystems  # noqa: E402
 from importers import codex_gurps3e  # noqa: E402
+from importers import codex_dnd35_creature  # noqa: E402
 from importers import codex_other_editions  # noqa: E402
 import kernel_bridge  # noqa: E402
 import pit  # noqa: E402
@@ -189,6 +190,11 @@ def sheet(name, pit_cards):
     if found:
         report, actor, notes = found
         D35E_NOTES["GURPS 3e " + report["card"]["name"]] = notes
+        return report, actor
+    found = codex_dnd35_creature.fight_sheet(name)
+    if found:
+        report, actor, notes = found
+        D35E_NOTES["Codex " + report["card"]["name"]] = notes
         return report, actor
     found = codex_other_editions.fighter(name)
     if found:
@@ -357,6 +363,8 @@ def main(argv=None):
         print(f"\nCodex 3.5 subsystems ({len(codex)}): " + ", ".join(codex))
         g3 = sorted(codex_gurps3e.creature_names())
         print(f"\nGURPS 3e creatures ({len(g3)}): " + ", ".join(g3))
+        cx = sorted(codex_dnd35_creature.creature_names())
+        print(f"\nCodex 3.5 creatures ({len(cx)}): " + ", ".join(cx))
         codex5e = sorted(codex_other_editions.fighter_names())
         print(f"\n5e Codex creatures ({len(codex5e)}): " + ", ".join(codex5e))
         return 0
