@@ -17,8 +17,8 @@ from test_native_combat import NATIVE, kernel  # noqa: E402
 
 
 def setup(seed, **extra):
-    return dict(fixture="pit", mode="measured", school="default", gap=5, seed=seed, adaptive=True,
-                trace=True, **extra)
+    return {**dict(fixture="pit", mode="measured", school="default", gap=5, seed=seed, adaptive=True,
+                   trace=True), **extra}
 
 
 @unittest.skipUnless(NATIVE, "native kernel not built")
@@ -195,6 +195,59 @@ class KernelFamilies(unittest.TestCase):
             with self.subTest(key=key), bridge.native(self.exe), self.assertRaises(bridge.Unsupported) as caught:
                 bridge.turn(state, {})
             self.assertEqual(str(caught.exception), reason)
+
+    def inspection(self, change=None):
+        # At 30 feet with an open first turn, revision-2 Arik spends the
+        # swift action on Insightful Manipulator before closing.
+        options = setup(5001, gap=30, revision=2)
+        state = cl.pit_state(options)
+        if change:
+            change(state)
+        planner = cl.pit_planner("measured", 40, {0: [{}], 2: [{}]})
+        trace, _, _ = cl.record(copy.deepcopy(state), planner, setup=options)
+        self.replays(trace, state)
+        return [e["event"] for a in trace["attempts"] for e in a["events"] if "event" in e]
+
+    def test_inspect_resistance(self):
+        events = self.inspection()
+        assessed = [e for e in events if "assessed" in e]
+        self.assertEqual(assessed, [{"actor": 0, "assessed": 1, "private_to": 0, "knowledge": {
+            "resistance": {}, "immunities": [], "sr": 31, "critical": False, "sovereignty": False}}])
+        self.assertIn("inspection unavailable by policy or already complete", json.dumps(events))
+
+    def test_assessed_withholds_stun(self):
+        def immune(state):
+            state["sheets"][1]["card"]["effect_immunities"] = ["stun"]
+
+        def critical(state):
+            state["sheets"][1]["card"].setdefault("forms", {})["stone"] = {"critical_immune": True}
+            state["units"][1]["form"] = "stone"
+
+        for change in (immune, critical):
+            with self.subTest(change=change.__name__):
+                events = self.inspection(change)
+                withheld = [e for e in events if e.get("reason") == "known immunity on this target"]
+                self.assertTrue(withheld)
+                # Withheld from knowledge alone, before any stun is tried.
+                self.assertFalse(any(e.get("ability") == "Stunning Fist" for e in events))
+
+    def test_observed_spell_resistance(self):
+        def blast(state):
+            state["sheets"][0]["rules"]["Eldritch Blast"]["adaptive_use"] = True
+
+        text = json.dumps(self.inspection(blast))
+        self.assertIn("observed spell resistance exceeds maximum check", text)
+
+    def test_assessed_shapes_refused(self):
+        good = {"resistance": {}, "immunities": [], "sr": 0, "critical": False, "sovereignty": False}
+        for assessed in [{"01": good}, {"x": good}, {"1": dict(good, sr="31")},
+                         {"1": dict(good, extra=1)}, {"1": dict(good, critical=1)}, []]:
+            state = dict(cl.pit_state(setup(5000)), tape=[], cursor=0)
+            state["units"][0]["assessed"] = assessed
+            with self.subTest(assessed=assessed), bridge.native(self.exe), \
+                    self.assertRaises(bridge.Unsupported) as caught:
+                bridge.turn(state, {})
+            self.assertEqual(str(caught.exception), "assessed resistances")
 
 
 if __name__ == "__main__":
