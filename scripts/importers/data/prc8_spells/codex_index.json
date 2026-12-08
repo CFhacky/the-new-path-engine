@@ -19,16 +19,16 @@
    "status": "unsupported"
   },
   "epic_spell|animus blast": {
-   "gap": "source: amount not resolved",
-   "kind": null,
+   "gap": null,
+   "kind": "energy burst save",
    "row": 4004,
-   "status": "unsupported"
+   "status": "converted"
   },
   "epic_spell|animus blizzard": {
-   "gap": "source: amount not resolved",
-   "kind": null,
+   "gap": null,
+   "kind": "energy burst save",
    "row": 4005,
-   "status": "unsupported"
+   "status": "converted"
   },
   "epic_spell|armor": {
    "gap": "source: no PRC8 spells.2da row of this name",
@@ -217,13 +217,13 @@
    "status": "unsupported"
   },
   "epic_spell|heal": {
-   "gap": "condition: disjunctive condition",
-   "kind": null,
+   "gap": null,
+   "kind": "heal",
    "row": 79,
-   "status": "unsupported"
+   "status": "converted"
   },
   "epic_spell|hellball": {
-   "gap": "condition: comparison merged nDamage1 > int",
+   "gap": "condition: comparison of a conditional value",
    "kind": null,
    "row": 4034,
    "status": "unsupported"
@@ -265,7 +265,7 @@
    "status": "unmatched"
   },
   "epic_spell|momento mori": {
-   "gap": "condition: object type",
+   "gap": "condition: target hit dice",
    "kind": null,
    "row": 4043,
    "status": "unsupported"
@@ -655,7 +655,7 @@
    "status": "unsupported"
   },
   "spell|animal trance": {
-   "gap": "source: target object not resolved",
+   "gap": "effects on several target groups",
    "kind": null,
    "row": 1574,
    "status": "unsupported"
@@ -871,7 +871,7 @@
    "status": "unmatched"
   },
   "spell|armor of darkness": {
-   "gap": "source: effect not resolved",
+   "gap": "condition: target creature type",
    "kind": null,
    "row": 2095,
    "status": "unsupported"
@@ -1105,7 +1105,7 @@
    "status": "unsupported"
   },
   "spell|ball lightning": {
-   "gap": "condition: comparison merged nEnemies == int",
+   "gap": "condition: comparison of a conditional value",
    "kind": null,
    "row": 516,
    "status": "unsupported"
@@ -1573,7 +1573,7 @@
    "status": "unmatched"
   },
   "spell|bolt of glory": {
-   "gap": "needs primitive: divine damage",
+   "gap": "condition: mixed condition",
    "kind": null,
    "row": 2623,
    "status": "unsupported"
@@ -1795,7 +1795,7 @@
    "status": "unmatched"
   },
   "spell|calm emotions": {
-   "gap": "buff on an ally at range",
+   "gap": "needs primitive: effect on a later round",
    "kind": null,
    "row": 1852,
    "status": "unsupported"
@@ -2011,7 +2011,7 @@
    "status": "unmatched"
   },
   "spell|circle of death": {
-   "gap": "source: target object not resolved",
+   "gap": "effects on several target groups",
    "kind": null,
    "row": 18,
    "status": "unsupported"
@@ -2047,7 +2047,7 @@
    "status": "unmatched"
   },
   "spell|clenched fist": {
-   "gap": "condition: target AC",
+   "gap": "needs primitive: effect on a later round",
    "kind": null,
    "row": 462,
    "status": "unsupported"
@@ -2071,7 +2071,7 @@
    "status": "unmatched"
   },
   "spell|cloak of chaos": {
-   "gap": "condition: object type",
+   "gap": "area buff of allies",
    "kind": null,
    "row": 22,
    "status": "unsupported"
@@ -2137,7 +2137,7 @@
    "status": "unsupported"
   },
   "spell|clutch of orcus": {
-   "gap": "source: no combat effect in script",
+   "gap": "needs primitive: effect on a later round",
    "kind": null,
    "row": 2532,
    "status": "unsupported"
@@ -2329,7 +2329,7 @@
    "status": "unmatched"
   },
   "spell|continual flame": {
-   "gap": "needs primitive: ItemPropertyLight",
+   "gap": "source: no combat effect in script",
    "kind": null,
    "row": 419,
    "status": "unsupported"
@@ -2401,7 +2401,7 @@
    "status": "unmatched"
   },
   "spell|countermoon": {
-   "gap": "condition: object type",
+   "gap": "condition: mixed condition",
    "kind": null,
    "row": 19401,
    "status": "unsupported"
@@ -2467,13 +2467,13 @@
    "status": "unmatched"
   },
   "spell|creeping cold": {
-   "gap": "source: amount not resolved",
+   "gap": "needs primitive: effect on a later round",
    "kind": null,
    "row": 17091,
    "status": "unsupported"
   },
   "spell|creeping cold, greater": {
-   "gap": "source: amount not resolved",
+   "gap": "needs primitive: effect on a later round",
    "kind": null,
    "row": 17092,
    "status": "unsupported"
@@ -2497,7 +2497,7 @@
    "status": "unmatched"
   },
   "spell|crumble": {
-   "gap": "condition: object type (one of several)",
+   "gap": "condition: target creature type",
    "kind": null,
    "row": 512,
    "status": "unsupported"
@@ -2509,7 +2509,7 @@
    "status": "unsupported"
   },
   "spell|crushing hand": {
-   "gap": "condition: target AC",
+   "gap": "needs primitive: effect on a later round",
    "kind": null,
    "row": 463,
    "status": "unsupported"
@@ -2857,7 +2857,7 @@
    "status": "unmatched"
   },
   "spell|deep slumber": {
-   "gap": "source: target object not resolved",
+   "gap": "effects on several target groups",
    "kind": null,
    "row": 1802,
    "status": "unsupported"
@@ -3349,7 +3349,7 @@
    "status": "unmatched"
   },
   "spell|divine power": {
-   "gap": "needs primitive: EffectTemporaryHitpoints",
+   "gap": "condition: comparison arithmetic int - an ability score > int",
    "kind": null,
    "row": 42,
    "status": "unsupported"
@@ -3805,7 +3805,7 @@
    "status": "unmatched"
   },
   "spell|enthrall": {
-   "gap": "needs primitive: EffectCharmed",
+   "gap": "needs primitive: effect on a later round",
    "kind": null,
    "row": 2063,
    "status": "unsupported"
@@ -4165,7 +4165,7 @@
    "status": "unmatched"
   },
   "spell|finger of death": {
-   "gap": "condition: object type",
+   "gap": "needs primitive: EffectDeath",
    "kind": null,
    "row": 56,
    "status": "unsupported"
@@ -4243,7 +4243,7 @@
    "status": "covered_elsewhere"
   },
   "spell|firebrand": {
-   "gap": "condition: comparison merged nEnemies == int",
+   "gap": "condition: comparison of a conditional value",
    "kind": null,
    "row": 440,
    "status": "unsupported"
@@ -4345,13 +4345,13 @@
    "status": "unmatched"
   },
   "spell|flensing": {
-   "gap": "needs primitive: ApplyAbilityDamage",
+   "gap": "needs primitive: effect on a later round",
    "kind": null,
    "row": 3169,
    "status": "unsupported"
   },
   "spell|flesh to stone": {
-   "gap": "condition: merged bImmune",
+   "gap": "condition: sr",
    "kind": null,
    "row": 485,
    "status": "unsupported"
@@ -4435,7 +4435,7 @@
    "status": "unmatched"
   },
   "spell|force missiles": {
-   "gap": "condition: comparison merged nTargets == int",
+   "gap": "condition: comparison of a conditional value",
    "kind": null,
    "row": 2480,
    "status": "unsupported"
@@ -4681,7 +4681,7 @@
    "status": "unmatched"
   },
   "spell|ghoul gauntlet": {
-   "gap": "effects on several target groups",
+   "gap": "needs primitive: effect on a later round",
    "kind": null,
    "row": 2862,
    "status": "unsupported"
@@ -4885,7 +4885,7 @@
    "status": "unmatched"
   },
   "spell|gust of wind": {
-   "gap": "condition: object type",
+   "gap": "needs primitive: EffectKnockdown",
    "kind": null,
    "row": 75,
    "status": "unsupported"
@@ -4957,7 +4957,7 @@
    "status": "unmatched"
   },
   "spell|harm": {
-   "gap": "condition: disjunctive condition",
+   "gap": "condition: unknown",
    "kind": null,
    "row": 77,
    "status": "unsupported"
@@ -5005,10 +5005,10 @@
    "status": "unmatched"
   },
   "spell|heal": {
-   "gap": "condition: disjunctive condition",
-   "kind": null,
+   "gap": null,
+   "kind": "heal",
    "row": 79,
-   "status": "unsupported"
+   "status": "covered_elsewhere"
   },
   "spell|heal animal companion": {
    "gap": "source: no combat effect in script",
@@ -5023,7 +5023,7 @@
    "status": "unmatched"
   },
   "spell|heal, mass": {
-   "gap": "condition: disjunctive condition",
+   "gap": "condition: unknown",
    "kind": null,
    "row": 114,
    "status": "unsupported"
@@ -5047,7 +5047,7 @@
    "status": "unmatched"
   },
   "spell|healing sting": {
-   "gap": "condition: object type",
+   "gap": "condition: mixed condition",
    "kind": null,
    "row": 514,
    "status": "unsupported"
@@ -5269,7 +5269,7 @@
    "status": "unmatched"
   },
   "spell|holy aura": {
-   "gap": "condition: object type",
+   "gap": "area buff of allies",
    "kind": null,
    "row": 84,
    "status": "unsupported"
@@ -5605,13 +5605,13 @@
    "status": "unmatched"
   },
   "spell|inferno": {
-   "gap": null,
-   "kind": "energy single save",
+   "gap": "needs primitive: effect on a later round",
+   "kind": null,
    "row": 446,
-   "status": "converted"
+   "status": "unsupported"
   },
   "spell|infestation of maggots": {
-   "gap": "condition: an ability score",
+   "gap": "needs primitive: effect on a later round",
    "kind": null,
    "row": 513,
    "status": "unsupported"
@@ -6061,7 +6061,7 @@
    "status": "unmatched"
   },
   "spell|light": {
-   "gap": "needs primitive: ItemPropertyLight",
+   "gap": "source: no combat effect in script",
    "kind": null,
    "row": 100,
    "status": "unsupported"
@@ -6163,7 +6163,7 @@
    "status": "unmatched"
   },
   "spell|lion\u2019s roar": {
-   "gap": "condition: merged nContinue",
+   "gap": "condition: conditional value",
    "kind": null,
    "row": 17500,
    "status": "unsupported"
@@ -6901,7 +6901,7 @@
    "status": "unmatched"
   },
   "spell|moonfire": {
-   "gap": "condition: comparison merged nDice > int",
+   "gap": "condition: comparison of a conditional value",
    "kind": null,
    "row": 19403,
    "status": "unsupported"
@@ -7591,7 +7591,7 @@
    "status": "unmatched"
   },
   "spell|power word blind": {
-   "gap": "condition: comparison merged nState > int",
+   "gap": "condition: comparison of a conditional value",
    "kind": null,
    "row": 1513,
    "status": "unsupported"
@@ -7657,7 +7657,7 @@
    "status": "unmatched"
   },
   "spell|power word stun": {
-   "gap": "condition: comparison merged nDuration > int",
+   "gap": "condition: current hit points",
    "kind": null,
    "row": 132,
    "status": "unsupported"
@@ -7939,13 +7939,13 @@
    "status": "unmatched"
   },
   "spell|rainbow blast": {
-   "gap": "condition: comparison merged nDamage > int",
+   "gap": "partial save",
    "kind": null,
    "row": 3668,
    "status": "unsupported"
   },
   "spell|rainbow pattern": {
-   "gap": "source: target object not resolved",
+   "gap": "needs primitive: effect on a later round",
    "kind": null,
    "row": 2078,
    "status": "unsupported"
@@ -8587,7 +8587,7 @@
    "status": "unmatched"
   },
   "spell|rusting grasp": {
-   "gap": "condition: merged bIsDeniedDex",
+   "gap": "condition: conditional value",
    "kind": null,
    "row": 2763,
    "status": "unsupported"
@@ -8641,7 +8641,7 @@
    "status": "unmatched"
   },
   "spell|sarcophagus of stone": {
-   "gap": "needs primitive: EffectCutsceneGhost",
+   "gap": "needs primitive: effect on a later round",
    "kind": null,
    "row": 3662,
    "status": "unsupported"
@@ -8671,7 +8671,7 @@
    "status": "unmatched"
   },
   "spell|scintillating pattern": {
-   "gap": "source: target object not resolved",
+   "gap": "effects on several target groups",
    "kind": null,
    "row": 3694,
    "status": "unsupported"
@@ -8749,7 +8749,7 @@
    "status": "unmatched"
   },
   "spell|searing light": {
-   "gap": "needs primitive: divine damage",
+   "gap": "condition: target creature type",
    "kind": null,
    "row": 156,
    "status": "unsupported"
@@ -9049,7 +9049,7 @@
    "status": "unmatched"
   },
   "spell|shield of law": {
-   "gap": "condition: object type",
+   "gap": "area buff of allies",
    "kind": null,
    "row": 162,
    "status": "unsupported"
@@ -9097,13 +9097,13 @@
    "status": "unsupported"
   },
   "spell|shout": {
-   "gap": "condition: comparison merged nDamage > int",
+   "gap": "needs primitive: EffectDeaf",
    "kind": null,
    "row": 1953,
    "status": "unsupported"
   },
   "spell|shout, greater": {
-   "gap": "condition: comparison merged nDamage > int",
+   "gap": "needs primitive: EffectDeaf",
    "kind": null,
    "row": 1954,
    "status": "unsupported"
@@ -9211,7 +9211,7 @@
    "status": "unmatched"
   },
   "spell|slashing darkness": {
-   "gap": "source: effect not resolved",
+   "gap": "condition: target creature type",
    "kind": null,
    "row": 3164,
    "status": "unsupported"
@@ -9223,7 +9223,7 @@
    "status": "unsupported"
   },
   "spell|sleep": {
-   "gap": "source: target object not resolved",
+   "gap": "effects on several target groups",
    "kind": null,
    "row": 165,
    "status": "unsupported"
@@ -9355,7 +9355,7 @@
    "status": "unmatched"
   },
   "spell|song of discord": {
-   "gap": "needs primitive: forced attack",
+   "gap": "needs primitive: effect on a later round",
    "kind": null,
    "row": 3436,
    "status": "unsupported"
@@ -9673,7 +9673,7 @@
    "status": "unmatched"
   },
   "spell|spirit worm": {
-   "gap": "needs primitive: EffectAbilityDecrease",
+   "gap": "needs primitive: effect on a later round",
    "kind": null,
    "row": 17248,
    "status": "unsupported"
@@ -9955,7 +9955,7 @@
    "status": "unmatched"
   },
   "spell|strength of stone": {
-   "gap": "condition: merged nContinue",
+   "gap": "condition: conditional value",
    "kind": null,
    "row": 17468,
    "status": "unsupported"
@@ -10213,13 +10213,13 @@
    "status": "unsupported"
   },
   "spell|summon undead ii": {
-   "gap": "source: target object not resolved",
+   "gap": "needs primitive: effect on a later round",
    "kind": null,
    "row": 3010,
    "status": "unsupported"
   },
   "spell|summon undead iii": {
-   "gap": "source: target object not resolved",
+   "gap": "needs primitive: effect on a later round",
    "kind": null,
    "row": 3011,
    "status": "unsupported"
@@ -10237,13 +10237,13 @@
    "status": "unmatched"
   },
   "spell|sunbeam": {
-   "gap": "condition: comparison merged nDamage > int",
+   "gap": "partial save",
    "kind": null,
    "row": 183,
    "status": "unsupported"
   },
   "spell|sunburst": {
-   "gap": "condition: disjunctive condition",
+   "gap": "condition: unknown",
    "kind": null,
    "row": 427,
    "status": "unsupported"
@@ -10819,7 +10819,7 @@
    "status": "unmatched"
   },
   "spell|undeath to death": {
-   "gap": "source: target object not resolved",
+   "gap": "effects on several target groups",
    "kind": null,
    "row": 528,
    "status": "unsupported"
@@ -10867,7 +10867,7 @@
    "status": "unmatched"
   },
   "spell|unholy aura": {
-   "gap": "condition: object type",
+   "gap": "area buff of allies",
    "kind": null,
    "row": 187,
    "status": "unsupported"
@@ -10945,7 +10945,7 @@
    "status": "unmatched"
   },
   "spell|vampiric touch": {
-   "gap": "condition: object type",
+   "gap": "condition: unknown",
    "kind": null,
    "row": 188,
    "status": "unsupported"
@@ -11053,7 +11053,7 @@
    "status": "unmatched"
   },
   "spell|viscid glob": {
-   "gap": "condition: comparison merged nSize <= Sym",
+   "gap": "condition: comparison of a conditional value",
    "kind": null,
    "row": 3185,
    "status": "unsupported"
@@ -11113,7 +11113,7 @@
    "status": "unmatched"
   },
   "spell|wail of the banshee": {
-   "gap": "source: target object not resolved",
+   "gap": "effects on several target groups",
    "kind": null,
    "row": 190,
    "status": "unsupported"
@@ -11359,7 +11359,7 @@
    "status": "unsupported"
   },
   "spell|whirling blade": {
-   "gap": "condition: comparison StringToInt == int",
+   "gap": "condition: unknown",
    "kind": null,
    "row": 3683,
    "status": "unsupported"

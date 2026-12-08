@@ -258,25 +258,45 @@ def _validate(rule):
         validate_effect(e, pools)
 
 
-def convert_name(name, family):
-    """Convert the spells.2da row a Codex name stands for at its sample cast.
-    The lowest-id candidate row with a vendored script is used."""
+SPELL_DIRS = ("spells", "newspellbook", "epicspellscripts")
+
+
+def candidates(name):
+    """spells.2da rows a Codex name may compile from: the best-ranked row,
+    then other same-named rows whose scripts sit in the spell folders
+    (another implementation of the same spell, e.g. a class or racial
+    version)."""
     hits = names.lookup(name)
     if not hits:
+        return ()
+    rest = tuple(h for h in hits[1:] if names.script_rows()[h][1].parent.name in SPELL_DIRS)
+    return (hits[0],) + rest
+
+
+def convert_name(name, family):
+    """Convert the spells.2da row a Codex name stands for at its sample cast.
+    Candidate rows are tried in rank order; the first gap is reported when
+    none converts."""
+    rows = candidates(name)
+    if not rows:
         return dict(name=name, family=family, status="unmatched",
                     tag="source: no PRC8 spells.2da row of this name", detail="")
-    rid = hits[0]
-    try:
-        rule, receipt, params = compile_sample(rid, family, name=name)
-        _validate(rule)
-    except Unsupported as exc:
-        return dict(name=name, family=family, status="unsupported", row=rid, tag=exc.tag,
-                    detail=exc.detail)
-    except (ValueError, KeyError, TypeError) as exc:
-        return dict(name=name, family=family, status="unsupported", row=rid,
-                    tag="engine validation", detail=str(exc))
-    return dict(name=name, family=family, status="converted", row=rid, params=params,
-                rule=rule, receipt=receipt, kind=_kind(rule))
+    first = None
+    for rid in rows:
+        try:
+            rule, receipt, params = compile_sample(rid, family, name=name)
+            _validate(rule)
+        except Unsupported as exc:
+            first = first or dict(name=name, family=family, status="unsupported", row=rid,
+                                  tag=exc.tag, detail=exc.detail)
+            continue
+        except (ValueError, KeyError, TypeError) as exc:
+            first = first or dict(name=name, family=family, status="unsupported", row=rid,
+                                  tag="engine validation", detail=str(exc))
+            continue
+        return dict(name=name, family=family, status="converted", row=rid, params=params,
+                    rule=rule, receipt=receipt, kind=_kind(rule))
+    return first
 
 
 def _kind(rule):
@@ -365,10 +385,12 @@ def codex_gap(edition, family, book, name):
 def compile_entry(name, family="spell", **params):
     """A sheet's {"prc8_spell": name, "params": {...}} request: (rule,
     receipt, casting record)."""
-    hits = names.lookup(name)
-    if not hits:
+    entry = index()["entries"].get(f"{family}|{rule_key(name)}")
+    rows = candidates(name)
+    if not rows:
         raise KeyError(f"no PRC8 spell {name}")
-    rule, receipt = compile_row(hits[0], name=name, **params)
+    rid = entry["row"] if entry and entry.get("row") in rows else rows[0]
+    rule, receipt = compile_row(rid, name=name, **params)
     return rule, receipt, dict(level=receipt["spell_level"],
                                concentration=receipt["concentration"])
 
@@ -386,6 +408,30 @@ def summary():
     return out, gaps
 
 
+def markdown(limit=15):
+    """The generated tables of migration/IMPORT_prc8_spells.md."""
+    results = list(convert_codex().values())
+    lines = ["| Family | Distinct Codex names | Matched to a PRC8 row | Converted | Gap named | No PRC8 row |",
+             "|---|---:|---:|---:|---:|---:|"]
+    for fam in FAMILIES:
+        rows = [r for r in results if r["family"] == fam]
+        c = Counter(r["status"] for r in rows)
+        lines.append(f"| {fam} | {len(rows)} | {len(rows) - c['unmatched']} | {c['converted']} "
+                     f"| {c['unsupported']} | {c['unmatched']} |")
+    kinds = Counter(r["kind"] for r in results if r["status"] == "converted")
+    lines += ["", "| Converted rule kind | Names |", "|---|---:|"]
+    lines += [f"| {k} | {n} |" for k, n in sorted(kinds.items(), key=lambda kv: (-kv[1], kv[0]))]
+    gaps = {}
+    for r in results:
+        if r["status"] == "unsupported":
+            gaps.setdefault(r["tag"], []).append(r["name"])
+    lines += ["", "| Rank | Gap | Names blocked | Examples |", "|---:|---|---:|---|"]
+    ranked = sorted(gaps.items(), key=lambda kv: (-len(kv[1]), kv[0]))
+    for i, (tag, items) in enumerate(ranked[:limit], 1):
+        lines.append(f"| {i} | {tag} | {len(items)} | {'; '.join(sorted(items)[:4])} |")
+    return "\n".join(lines)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--write", action="store_true")
@@ -395,6 +441,9 @@ def main():
         DATA.mkdir(parents=True, exist_ok=True)
         INDEX.write_text(json.dumps(build_index(), indent=1, sort_keys=True) + "\n",
                          encoding="utf8")
+    if args.markdown:
+        print(markdown())
+        return
     counts, gaps = summary()
     print(json.dumps(dict(counts=counts, gaps=gaps.most_common()), indent=1))
 

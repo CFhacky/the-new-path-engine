@@ -92,6 +92,56 @@ def dice_text(v):
     raise Unsupported("source: amount not resolved", type(v).__name__)
 
 
+# --- conditional amounts ----------------------------------------------------
+
+
+def _save_choice(v):
+    """(success arm, failure arm, save label) for a value that differs only
+    by the outcome of one saving throw, else None."""
+    if not isinstance(v, interp.Choice) or len(v.pred.lits) != 1:
+        return None
+    label, positive = v.pred.lits[0]
+    if label[0] != "save" or len(label) != 4:
+        return None
+    success, failure = (v.a, v.b) if positive else (v.b, v.a)
+    return success, failure, label
+
+
+def normalize(apps):
+    """Rewrite damage whose amount depends on a saving throw (the script's
+    "if (save) nDamage /= 2" or "if (save) nDamage = 0") as the engine's
+    half or negating save."""
+    out = []
+    for a in apps:
+        prims = []
+        extra = []
+        for p in a["prims"]:
+            amount = p.get("amount")
+            split = _save_choice(amount)
+            if p["k"] == "damage" and split:
+                success, failure, label = split
+                if isinstance(success, Scaled) and success.factor == 0.5 and                         success.base == failure:
+                    p = dict(p, amount=Saved(failure, label[1], label[2], "half"))
+                elif success == 0:
+                    p = dict(p, amount=failure)
+                    extra.append((label, False))
+                else:
+                    raise Unsupported("partial save")
+            elif isinstance(amount, interp.Choice):
+                raise Unsupported("condition: " + _choice_label(amount))
+            prims.append(p)
+        b = dict(a, prims=tuple(prims))
+        if extra:
+            b["assume"] = tuple(a["assume"]) + tuple(extra)
+        out.append(b)
+    return out
+
+
+def _choice_label(v):
+    heads = {str(l[0]) for l, _ in v.pred.lits}
+    return heads.pop() if len(heads) == 1 else "conditional amount"
+
+
 # --- assumption reading ----------------------------------------------------
 
 
@@ -244,6 +294,7 @@ def harmful(apps, row, level, *, attack, dc, key):
     objs = {target_of(a["obj"]) for a in apps}
     if any(a.get("later") for a in apps):
         raise Unsupported("needs primitive: effect on a later round")
+    apps = normalize(apps)
     if len(objs) > 1:
         raise Unsupported("effects on several target groups")
     where = objs.pop()
@@ -465,6 +516,7 @@ def helpful(apps, row, level, *, key):
     code = (row.get("Range") or "").upper()
     if any(a.get("later") for a in apps):
         raise Unsupported("needs primitive: effect on a later round")
+    apps = normalize(apps)
     for a in apps:
         lit = literals(a)
         if lit["other"]:

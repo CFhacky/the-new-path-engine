@@ -306,7 +306,7 @@ DAMAGE_BONUS_DICE = {"DAMAGE_BONUS_1d4": "1d4", "DAMAGE_BONUS_1d6": "1d6",
 # the emitter can read them (DAMAGE_TYPE_FORCE, SAVING_THROW_WILL ...).
 SYMBOLIC = ("DAMAGE_TYPE_", "SAVING_THROW_", "SPELL_TARGET_", "DAMAGE_BONUS_", "AC_",
             "RACIAL_TYPE_", "SHAPE_", "DURATION_TYPE_", "ATTACK_BONUS_", "DAMAGE_POWER_",
-            "ALIGNMENT_", "IMMUNITY_TYPE_", "ABILITY_", "SKILL_")
+            "ALIGNMENT_", "IMMUNITY_TYPE_", "ABILITY_", "SKILL_", "OBJECT_TYPE_")
 
 DIE_FUNCS = {f"d{s}": s for s in (2, 3, 4, 6, 8, 10, 12, 20, 100)}
 
@@ -396,7 +396,7 @@ TARGET_QUERIES = {
     "GetSubRace": "creature subtype", "Random": "a random number",
     "GetIsPlayableRacialType": "creature type", "PRCAmIAHumanoid": "creature type",
     "GetHasSpellImmunity": "spell immunity", "GetSkillRank": "a skill rank",
-    "GetObjectType": "object type", "GetBaseItemType": "item type",
+    "GetBaseItemType": "item type",
     "GetItemInSlot": "equipped items", "GetIsDay": "time of day", "GetIsNight": "time of day",
     "GetIsAreaAboveGround": "area", "GetIsAreaInterior": "area", "GetTag": "object tag",
     "GetResRef": "object resref", "GetAC": "target AC", "GetLevelByPosition": "class levels",
@@ -570,7 +570,12 @@ class Run:
         merged = {}
         for k in set().union(*results):
             vals = [r.get(k) for r in results]
-            merged[k] = vals[0] if all(_same(v, vals[0]) for v in vals) else U("merged " + k)
+            if all(_same(v, vals[0]) for v in vals):
+                merged[k] = vals[0]
+            elif len(stayed) == 2 and k in results[0] and k in results[1]:
+                merged[k] = choice(pred, vals[0], vals[1])
+            else:
+                merged[k] = U("merged " + k)
         frame.clear()
         frame.update(merged)
 
@@ -682,6 +687,13 @@ class Run:
             return v.pred
         if isinstance(v, (Saved, Scaled)):
             return Pred(const=True)
+        if isinstance(v, Choice):
+            ta, tb = self.truth(v.a), self.truth(v.b)
+            if ta.const is not None and ta.const == tb.const:
+                return ta
+            if ta.const is not None and tb.const is not None:
+                return v.pred if ta.const else v.pred.negate()
+            return Pred.lit(("unknown", "conditional value"), True)
         if isinstance(v, Obj):
             return Pred(const=v.kind != "none")
         if isinstance(v, Dice):
@@ -909,6 +921,12 @@ class Run:
         params, body = self.funcs[name]
         if name in self.stack:
             self.args(raw, frame)
+            if self.later:
+                # A helper that re-schedules itself a round later (damage
+                # over time): record that the spell acts on later rounds.
+                self.apps.append(dict(dtype=None, prims=(dict(k="other", name=name),),
+                                      obj=Obj("unknown"), duration=None, assume=self.assume,
+                                      later=True))
             return U("recursive call " + name)
         if self.depth >= self.MAX_DEPTH:
             raise Budget("call depth")
@@ -941,6 +959,23 @@ class Run:
 
     # -- side effects ------------------------------------------------------
     def apply(self, dtype, eff, obj, duration, extra=()):
+        for i, v in enumerate((dtype, eff, obj, duration)):
+            if isinstance(v, Choice):
+                # One application per arm, each under its branch's assumption.
+                for p, arm in ((v.pred, v.a), (v.pred.negate(), v.b)):
+                    args = [dtype, eff, obj, duration]
+                    args[i] = arm
+                    lits = p.assumptions()
+                    lits = lits if lits is not None else ((("disjunctive condition",), True),)
+                    outer = self.assume
+                    if any((l, not x) in outer for l, x in lits):
+                        continue
+                    self.assume = outer + tuple(x for x in lits if x not in outer)
+                    try:
+                        self.apply(*args, extra=extra)
+                    finally:
+                        self.assume = outer
+                return
         if not isinstance(eff, Eff):
             self.apps.append(dict(dtype=dtype, prims=(dict(k="unknown effect",
                                                            name=_why(eff)),),
@@ -953,6 +988,30 @@ class Run:
         assume = tuple(dict.fromkeys(self.assume + tuple(extra)))
         self.apps.append(dict(dtype=dtype, prims=prims, obj=obj, duration=duration,
                               assume=assume, later=self.later))
+
+
+class Choice:
+    """A value that differs between the two branches of an undecided
+    predicate: ``pred ? a : b``. Arithmetic distributes over the arms."""
+
+    __slots__ = ("pred", "a", "b")
+
+    def __init__(self, pred, a, b):
+        self.pred, self.a, self.b = pred, a, b
+
+    def __repr__(self):
+        return f"Choice({self.pred.lits}, {self.a}, {self.b})"
+
+    def __eq__(self, other):
+        return isinstance(other, Choice) and (self.pred.lits, self.pred.op, self.a, self.b) == (
+            other.pred.lits, other.pred.op, other.a, other.b)
+
+    def __hash__(self):
+        return hash(("Choice", self.pred.lits))
+
+
+def choice(pred, a, b):
+    return a if _same(a, b) else Choice(pred, a, b)
 
 
 class RacialOf:
@@ -1004,6 +1063,20 @@ def _choose(p, a, b):
 
 
 def _cmp(op, a, b):
+    if isinstance(a, Choice):
+        x, y = _cmp(op, a.a, b), _cmp(op, a.b, b)
+        if _same(x, y):
+            return x
+        if isinstance(x, int) and isinstance(y, int):
+            return _pred_value(a.pred if x else a.pred.negate())
+        return U("comparison of a conditional value")
+    if isinstance(b, Choice):
+        x, y = _cmp(op, a, b.a), _cmp(op, a, b.b)
+        if _same(x, y):
+            return x
+        if isinstance(x, int) and isinstance(y, int):
+            return _pred_value(b.pred if x else b.pred.negate())
+        return U("comparison of a conditional value")
     if isinstance(a, (int, float)) and isinstance(b, (int, float)):
         return int({"==": a == b, "!=": a != b, ">": a > b, "<": a < b,
                     ">=": a >= b, "<=": a <= b}[op])
@@ -1023,6 +1096,10 @@ def _cmp(op, a, b):
 
 
 def _arith(op, a, b):
+    if isinstance(a, Choice):
+        return choice(a.pred, _arith(op, a.a, b), _arith(op, a.b, b))
+    if isinstance(b, Choice):
+        return choice(b.pred, _arith(op, a, b.a), _arith(op, a, b.b))
     num = (int, float)
     if isinstance(a, bool):
         a = int(a)
@@ -1233,6 +1310,14 @@ def _first_aoe(run, a):
 @builtin("GetNextInPersistentObject")
 def _next_aoe(run, a):
     return Obj("none")
+
+
+@builtin("GetObjectType")
+def _object_type(run, a):
+    o = _arg(a, 0)
+    if isinstance(o, Obj) and o.kind in ("target", "area", "caster", "aoe"):
+        return Sym("OBJECT_TYPE_CREATURE")
+    return Atom(("object type",))
 
 
 @builtin("GetIsObjectValid")

@@ -109,6 +109,13 @@ class Extraction(unittest.TestCase):
         for name in ("Fireball", "Magic Missile", "Burning Hands", "Cure Light Wounds"):
             self.assertFalse(p.codex_converted("35", "spell", "SRD 3.5", name), name)
 
+    def test_import_report_matches_the_converter(self):
+        doc = (ROOT / "migration" / "IMPORT_prc8_spells.md").read_text(encoding="utf8")
+        start = doc.index("<!-- generated: python scripts/importers/prc8_spells.py --markdown -->")
+        end = doc.index("<!-- end generated -->")
+        block = doc[start:end].split("\n", 1)[1].strip()
+        self.assertEqual(block, p.markdown())
+
     def test_checked_in_index_matches_the_converter(self):
         self.assertEqual(json.loads(p.INDEX.read_text(encoding="utf8")), p.build_index())
 
