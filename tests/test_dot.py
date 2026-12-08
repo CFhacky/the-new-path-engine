@@ -182,6 +182,9 @@ class Converters(unittest.TestCase):
         rule, _ = c.compile_entry("Ray Of Flame", 7, **dict(cast, spell_level=1, cost={"slot1": 1}, dc=14))
         dot = rule["effects"][0]["on_hit"][0]
         self.assertEqual(dot["ends"], dict(save="ref", dc=15))
+        # SRD Catching on Fire: 1d6 when the target catches fire, then a save
+        # each later round before another 1d6.
+        self.assertEqual((dot["now"], dot["save"], dot["value"]), (True, "ref", "1d6"))
         self.assertNotIn("rounds", dot)
         rule, _ = c.compile_entry("Shroud Of Flame", 10, **dict(cast, spell_level=5, cost={"slot5": 1},
                                                                   attack=None))

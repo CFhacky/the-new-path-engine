@@ -718,7 +718,6 @@ fn activity_kind(record: Option<&Value>) -> Option<&'static str> {
     Some(if speed != 0.0 && feet <= speed / 2.0 + 1e-9 { "half" } else { "full" })
 }
 
-/// Python truthiness of a JSON value (None, False, 0, "", [] and {} are false).
 /// One abilities.Turn.afflict record.
 fn dot_record(r: &Value) -> bool {
     let Some(r) = r.as_object() else {
@@ -743,6 +742,7 @@ fn ending_save(v: &Value) -> bool {
     })
 }
 
+/// Python truthiness of a JSON value (None, False, 0, "", [] and {} are false).
 fn truthy(v: &Value) -> bool {
     match v {
         Value::Null => false,
@@ -7060,8 +7060,6 @@ impl Turn {
         0
     }
 
-    /// abilities.Turn.save: the pre-save window, a substitute, the d20 with
-    /// sovereignty's favour, then the save window's pass or reroll.
     /// abilities.Turn.afflict: damage over time on j. A successful save
     /// negates it or leaves saved_rounds; one record per group.
     fn afflict(&mut self, i: usize, j: usize, e: &Value, saved: bool) -> R<()> {
@@ -7174,6 +7172,8 @@ impl Turn {
         Ok(())
     }
 
+    /// abilities.Turn.save: the pre-save window, a substitute, the d20 with
+    /// sovereignty's favour, then the save window's pass or reroll.
     fn save(&mut self, j: usize, k: &str, dc: i64, contexts: &[Value]) -> R<bool> {
         let sheets = Rc::clone(&self.sheets);
         let card = &sheets[j]["card"];
