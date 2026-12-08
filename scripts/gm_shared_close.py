@@ -6,6 +6,66 @@ import zlib
 from .gm_close import milestone, reconcile_session_close, same_review
 
 
+class PortableReceiptError(ValueError):
+    def __init__(self, ordinal, field, reason):
+        self.ordinal, self.field = ordinal, field
+        super().__init__(f"U2J {ordinal:06} {field}: {reason}")
+
+
+def validate_portable(req, ordinal):
+    """Validate portable JSON before asking the close engine to interpret its claims."""
+    def require(condition, field, reason):
+        if not condition:
+            raise PortableReceiptError(ordinal, field, reason)
+
+    def objects(parent, key, prefix=""):
+        items = parent.get(key, [])
+        require(isinstance(items, list), prefix + key, "expected an array")
+        for i, obj in enumerate(items):
+            path = f"{prefix}{key}[{i}]"
+            require(isinstance(obj, dict), path, "expected an object")
+            yield obj, path
+
+    def text(obj, key, path):
+        require(isinstance(obj.get(key), str) and bool(obj[key].strip()),
+                path + key, "expected a nonempty string")
+
+    require(isinstance(req, dict), "$", "expected an object")
+    for key in ("session", "source", "heading", "master_markdown"):
+        text(req, key, "")
+    checked = set()
+    for claim, path in objects(req, "claims"):
+        for key in ("excerpt", "area", "status"):
+            text(claim, key, path + ".")
+        for key in ("roll_id", "effect_id", "kind"):
+            if key in claim:
+                text(claim, key, path + ".")
+        if "success" in claim:
+            require(type(claim["success"]) is bool, path + ".success", "expected a boolean")
+            text(claim, "roll_id", path + ".")
+            checked.add(claim["roll_id"])
+    for change, path in objects(req, "changes"):
+        receipt = change.get("receipt", change)
+        prefix = path + (".receipt." if "receipt" in change else ".")
+        require(isinstance(receipt, dict), path + ".receipt", "expected an object")
+        text(receipt, "status", prefix)
+        for write, wpath in objects(receipt, "writes", prefix):
+            text(write, "effect_id", wpath + ".")
+            text(write, "state", wpath + ".")
+        for effect, epath in objects(change, "effects", path + "."):
+            text(effect, "effect_id", epath + ".")
+    for roll, path in objects(req, "rolls"):
+        text(roll, "id", path + ".")
+        receipt = roll.get("receipt")
+        require(isinstance(receipt, dict), path + ".receipt", "expected an object")
+        text(receipt, "status", path + ".receipt.")
+        if roll["id"] in checked:
+            result = receipt.get("result")
+            require(isinstance(result, dict), path + ".receipt.result", "expected the resolved result here")
+            require(type(result.get("success")) is bool, path + ".receipt.result.success",
+                    "expected a boolean for the claimed outcome")
+
+
 def state(text):
     lines = [s.strip() for s in text.splitlines()]
     cursors = [s for s in lines if re.fullmatch(r"U2 CLOSE CURSOR [0-9]{6}", s)]
@@ -19,20 +79,30 @@ def state(text):
             n = int(m[1])
             if n in native:
                 raise ValueError("Duplicate native close number")
-            req = json.loads(m[2])
-            if req.get("played") is not True or req.get("reviewed") is not True or req.get("universe") != "Universe 2":
-                raise ValueError("Native close lacks played U2 review")
+            try:
+                req = json.loads(m[2])
+            except json.JSONDecodeError as exc:
+                raise PortableReceiptError(n, "$", f"invalid JSON at column {exc.colno}") from exc
+            validate_portable(req, n)
+            for flag in ("played", "reviewed"):
+                if req.get(flag) is not True:
+                    raise PortableReceiptError(n, flag, "expected true on a reviewed, played close")
+            if req.get("universe") != "Universe 2":
+                raise PortableReceiptError(n, "universe", "expected Universe 2")
             first = req.get("source_first_line",1)
             if type(first) is not int or not 1 <= first <= 1000000:
-                raise ValueError("Invalid original source line")
+                raise PortableReceiptError(n, "source_first_line", "expected an integer from 1 to 1000000")
             query = {k:req[k] for k in ("session","heading","source","master_markdown","claims","changes","rolls","played","reviewed","universe") if k in req}
             query["master_markdown"] = "\n"*(first-1)+query["master_markdown"]
             if re.search(r"\b(?:prep|preparation|unplayed|hypothetical|rehearsal)\b",query["heading"],re.I) or not any(
                     x.strip() for x in req["master_markdown"].splitlines()[1:]):
-                raise ValueError("Native register entry is empty or identifies unplayed material")
-            result = reconcile_session_close(**query,save=False)
+                raise PortableReceiptError(n, "master_markdown", "entry is empty or identifies unplayed material")
+            try:
+                result = reconcile_session_close(**query,save=False)
+            except ValueError as exc:
+                raise PortableReceiptError(n, "$", str(exc)) from exc
             if result["status"] != "preview" or not result["record"]["fingerprint"]:
-                raise ValueError("Native close needs source or receipt reconciliation")
+                raise PortableReceiptError(n, "$", "; ".join(result.get("findings") or [result["status"]]))
             version = req.get("clock_metadata_version", 0)
             if type(version) is not int or version not in {0, 1}:
                 raise ValueError("Unsupported native session clock metadata version")
@@ -71,7 +141,11 @@ def state(text):
 def plan(url, before, key, record):
     if before is None:
         return {"status":"read_shared_register","url":url,"session":key,"writes":0}
-    cursor, rows = state(before)
+    try:
+        cursor, rows = state(before)
+    except PortableReceiptError as exc:
+        return {"status":"needs_reconciliation","url":url,"session":key,"writes":0,
+                "receipt_ordinal":exc.ordinal,"field":exc.field,"error":str(exc)}
     for i,(other,prior) in enumerate(rows,1):
         if key==other and same_review(prior, record):
             ans = {"status":"already_closed","ordinal":i,"session":key,"url":url,"writes":0}
