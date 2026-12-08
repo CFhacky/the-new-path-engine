@@ -1096,21 +1096,13 @@ def validate(report):
                 continue
             require(c.get("system") in ("35", "hybrid"), "3.5 spell requires native target")
             require(not set(raw) - {"d35e", "pack", "params"}, "unexpected D35E override")
-            source_pack = raw.get("pack", "spells")
-            if source_pack != "spells":
-                require(source_pack in ("feats", "commonbuffs"), "unknown D35E pack")
-                rule, receipt = d35e_import.compile_modifier(
-                    source_pack, raw["d35e"], **raw.get("params", {})
-                )
-                c["abilities"][label] = rule
-                report.setdefault("spell_sources", []).append(receipt)
-                continue
-            rule, receipt = d35e_import.compile_spell(raw["d35e"], **raw.get("params", {}))
+            rule, receipt, casting = d35e_import.compile_entry(
+                raw.get("pack", "spells"), raw["d35e"], **raw.get("params", {})
+            )
             c["abilities"][label] = rule
             report.setdefault("spell_sources", []).append(receipt)
-            report.setdefault("castings", {})[label] = dict(
-                level=receipt["spell_level"], concentration=receipt["concentration"],
-            )
+            if casting:
+                report.setdefault("castings", {})[label] = casting
         requested = {
             label: rule["transcription"]
             for label, rule in c.get("abilities", {}).items()

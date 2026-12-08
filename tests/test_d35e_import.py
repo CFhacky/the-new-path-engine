@@ -142,80 +142,121 @@ class KernelParity(unittest.TestCase):
     def setUpClass(cls):
         cls.exe = kernel()
 
+    def converted(self, kind):
+        for pack_name, convert in sorted(d.CONVERTERS.items()):
+            if pack_name in ("bestiary", "conditions"):
+                continue
+            for item in convert():
+                if item["status"] == "converted" and item.get("kind") == kind:
+                    yield pack_name, item
+
+    def same_turn(self, state, plan):
+        _, live = r.step(copy.deepcopy(state), plan)
+        state["tape"], state["cursor"] = [list(f) for f in live["dice"]], 0
+        a, la = r.step(copy.deepcopy(state), plan)
+        with bridge.native(self.exe, "replay"):
+            b, lb = bridge.turn(copy.deepcopy(state), plan)
+        self.assertEqual(dumps(la), dumps(lb))
+        self.assertEqual(dumps(a), dumps(b))
+        return la
+
     def test_converted_spells_match_on_the_kernel(self):
+        """The evoker casts each converted spell-type record at the hobgoblin."""
         base = json.loads((CONTROLS / "evoker.json").read_text(encoding="utf8"))
         tmp = ROOT / "tests" / "_d35e_sheet.json"
+        count = 0
         try:
-            for item in d.convert_spells():
-                if item["status"] != "converted":
-                    continue
+            for pack_name, item in self.converted("spell"):
                 label = "D35E " + item["name"]
                 sheet = copy.deepcopy(base)
-                sheet["abilities"][label] = {"d35e": item["name"], "params": item["params"]}
+                sheet["abilities"][label] = {"d35e": item["name"], "pack": pack_name,
+                                             "params": item["params"]}
                 tmp.write_text(json.dumps(sheet), encoding="utf8")
-                plan = {"main": label}
                 for seed in range(3):
-                    with self.subTest(spell=item["name"], seed=seed):
-                        state = duel(tmp, seed)
-                        _, live = r.step(copy.deepcopy(state), plan)
-                        state["tape"], state["cursor"] = [list(f) for f in live["dice"]], 0
-                        a, la = r.step(copy.deepcopy(state), plan)
-                        self.assertTrue(
-                            any(e.get("ability") == label for e in la["events"]), la["events"]
-                        )
-                        with bridge.native(self.exe, "replay"):
-                            b, lb = bridge.turn(copy.deepcopy(state), plan)
-                        self.assertEqual(dumps(la), dumps(lb))
-                        self.assertEqual(dumps(a), dumps(b))
+                    with self.subTest(pack=pack_name, spell=item["name"], seed=seed):
+                        log = self.same_turn(duel(tmp, seed), {"main": label})
+                        self.assertTrue(any(e.get("ability") == label for e in log["events"]))
+                count += 1
         finally:
             tmp.unlink(missing_ok=True)
+        self.assertGreaterEqual(count, 20)
 
-    def test_feats_and_buffs_match_on_the_kernel(self):
-        """Each converted feat or active buff is held by both units: its
-        modifiers bear on the hobgoblin's attack and the evoker's defense."""
+    def test_modifiers_match_on_the_kernel(self):
+        """Each converted feat, buff, item or class feature is held by both
+        units: its modifiers bear on the hobgoblin's attack and the evoker's
+        defense."""
         sheets = [json.loads((CONTROLS / n).read_text(encoding="utf8"))
                   for n in ("evoker.json", "hobgoblin-warrior.json")]
         tmp = [ROOT / "tests" / f"_d35e_unit{k}.json" for k in range(2)]
+        count = 0
         try:
-            for pack_name, convert in (("feats", d.convert_feats),
-                                       ("commonbuffs", d.convert_buffs)):
-                for item in convert():
-                    if item["status"] != "converted":
-                        continue
-                    for sheet, path in zip(sheets, tmp):
-                        sheet = copy.deepcopy(sheet)
-                        sheet["abilities"]["D35E " + item["name"]] = {
-                            "d35e": item["name"], "pack": pack_name, "params": item["params"]}
-                        path.write_text(json.dumps(sheet), encoding="utf8")
-                    reports = [characters.compile_files([p]) for p in tmp]
-                    for report in reports:
-                        self.assertTrue(report["ready"], report["errors"])
-                    for seed in range(3):
-                        with self.subTest(pack=pack_name, entry=item["name"], seed=seed):
-                            state = r.start(
-                                copy.deepcopy(reports),
-                                [dict(id="Evoker", team="a", position=[0, 0, 0], speed=30,
-                                      living=True,
-                                      dodge_override=dict(value=0, label="fixture: no Dodge")),
-                                 dict(id="Hob", team="b", position=[5, 0, 0], speed=30,
-                                      standard=["Longsword"])],
-                                seed, scoped=True,
-                            )
-                            state["order"] = [1, 0]
-                            for u in state["units"]:
-                                u["native"]["hp"] = 60
-                                groups = {m["group"] for m in u["mods"]}
-                                self.assertTrue(any(g.startswith("d35e.") for g in groups))
-                            _, live = r.step(copy.deepcopy(state), {})
-                            state["tape"], state["cursor"] = [list(f) for f in live["dice"]], 0
-                            a, la = r.step(copy.deepcopy(state), {})
-                            with bridge.native(self.exe, "replay"):
-                                b, lb = bridge.turn(copy.deepcopy(state), {})
-                            self.assertEqual(dumps(la), dumps(lb))
-                            self.assertEqual(dumps(a), dumps(b))
+            for pack_name, item in self.converted("modifier"):
+                for sheet, path in zip(sheets, tmp):
+                    sheet = copy.deepcopy(sheet)
+                    sheet["abilities"]["D35E " + item["name"]] = {
+                        "d35e": item["name"], "pack": pack_name, "params": item["params"]}
+                    path.write_text(json.dumps(sheet), encoding="utf8")
+                reports = [characters.compile_files([p]) for p in tmp]
+                for report in reports:
+                    self.assertTrue(report["ready"], report["errors"])
+                for seed in range(3):
+                    with self.subTest(pack=pack_name, entry=item["name"], seed=seed):
+                        state = r.start(
+                            copy.deepcopy(reports),
+                            [dict(id="Evoker", team="a", position=[0, 0, 0], speed=30,
+                                  living=True,
+                                  dodge_override=dict(value=0, label="fixture: no Dodge")),
+                             dict(id="Hob", team="b", position=[5, 0, 0], speed=30,
+                                  standard=["Longsword"])],
+                            seed, scoped=True,
+                        )
+                        state["order"] = [1, 0]
+                        for u in state["units"]:
+                            u["native"]["hp"] = 60
+                            groups = {m["group"] for m in u["mods"]}
+                            self.assertTrue(any(g.startswith("d35e.") for g in groups))
+                        self.same_turn(state, {})
+                count += 1
         finally:
             for p in tmp:
                 p.unlink(missing_ok=True)
+        self.assertGreaterEqual(count, 50)
+
+    def test_attacks_and_weapons_match_on_the_kernel(self):
+        """The hobgoblin swings each converted weapon or natural attack, with
+        fixture attack +5 and damage +2, at the evoker."""
+        base = json.loads((CONTROLS / "hobgoblin-warrior.json").read_text(encoding="utf8"))
+        evoker = characters.compile_files([CONTROLS / "evoker.json"])
+        tmp = ROOT / "tests" / "_d35e_wielder.json"
+        count = 0
+        try:
+            for pack_name, item in self.converted("attack"):
+                label = "D35E " + item["name"]
+                sheet = copy.deepcopy(base)
+                sheet["abilities"][label] = {"d35e": item["name"], "pack": pack_name,
+                                             "params": item["params"]}
+                tmp.write_text(json.dumps(sheet), encoding="utf8")
+                report = characters.compile_files([tmp])
+                self.assertTrue(report["ready"], report["errors"])
+                for seed in range(3):
+                    with self.subTest(pack=pack_name, attack=item["name"], seed=seed):
+                        state = r.start(
+                            [copy.deepcopy(evoker), copy.deepcopy(report)],
+                            [dict(id="Evoker", team="a", position=[0, 0, 0], speed=30,
+                                  living=True),
+                             dict(id="Hob", team="b", position=[5, 0, 0], speed=30,
+                                  standard=["Longsword"])],
+                            seed, scoped=True,
+                        )
+                        state["order"] = [1, 0]
+                        for u in state["units"]:
+                            u["native"]["hp"] = 60
+                        log = self.same_turn(state, {"main": label})
+                        self.assertTrue(any(e.get("ability") == label for e in log["events"]))
+                count += 1
+        finally:
+            tmp.unlink(missing_ok=True)
+        self.assertGreaterEqual(count, 50)
 
 
 class Report(unittest.TestCase):

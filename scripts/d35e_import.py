@@ -354,6 +354,8 @@ def damage_kind(raw):
         return kind
     if kind in ("", "none"):
         raise Unsupported("untyped damage")
+    if kind.startswith("damage-"):
+        raise Unsupported("physical damage from a spell")
     if kind == "on successful save":
         raise Unsupported("source: damage part labelled with save text")
     raise Unsupported("damage type " + kind)
@@ -629,17 +631,32 @@ def _actions(data):
     return ";".join(a.get("action", "") for a in data.get("specialActions") or [])
 
 
-@lru_cache(maxsize=1)
+@lru_cache(maxsize=None)
+def records(pack_name):
+    """A pack's records by name; the first of any duplicate name wins."""
+    out = {}
+    for row in pack(pack_name):
+        out.setdefault(rule_key(row["name"]), row)
+    return out
+
+
 def spells():
-    return {rule_key(row["name"]): row for row in pack("spells")}
+    return records("spells")
 
 
-def compile_spell(name, level, *, spell_level, concentration, cost, attack=None, dc=None):
+# Packs whose records are cast like spells.
+SPELL_PACKS = ("spells", "spell-like-abilities", "powers")
+
+
+def compile_spell(name, level, *, spell_level, concentration, cost, attack=None, dc=None,
+                  pack_name="spells"):
     """Same contract as scripts/combat_spells.compile_spell, from the vendored
     D35E record. Raises Unsupported with a primitive tag for gaps."""
-    entry = spells().get(rule_key(name))
+    entry = records(pack_name).get(rule_key(name))
     if entry is None:
-        raise KeyError("no D35E spell " + name)
+        raise KeyError(f"no D35E {pack_name} entry {name}")
+    if entry.get("type") != "spell":
+        raise KeyError(f"{name} is not a spell record")
     data = entry["data"]
     if type(level) is not int or level < 1:
         raise ValueError("invalid caster level")
@@ -696,7 +713,7 @@ def compile_spell(name, level, *, spell_level, concentration, cost, attack=None,
         name=entry["name"],
         level=level,
         rounds=rounds,
-        source="vendor/d35e/packs/spells.db@" + upstream()["commit"][:12],
+        source=f"vendor/d35e/packs/{pack_name}.db@" + upstream()["commit"][:12],
         sha256=record_digest(entry),
         activation="spell",
         spell_level=spell_level,
@@ -727,23 +744,32 @@ def sample_params(entry, level=None):
     return params
 
 
-def convert_spells(level=None):
-    """Every spells.db entry: (name, rule, receipt) or (name, tag, detail)."""
+def convert_spells(level=None, pack_name="spells"):
+    """Every spell record of a pack: converted, or tagged with its gap."""
     if __package__:
         from .abilities import validate_effect
     else:
         from abilities import validate_effect
 
     out = []
-    for entry in pack("spells"):
+    seen = set()
+    for entry in pack(pack_name):
         name = entry["name"]
+        if rule_key(name) in seen:
+            out.append(dict(name=name, status="unsupported", tag="source: duplicate name",
+                            detail=""))
+            continue
+        seen.add(rule_key(name))
+        if entry.get("type") != "spell":
+            out.append(_route(pack_name, entry))
+            continue
         try:
             params = sample_params(entry, level)
-            rule, receipt = compile_spell(name, **params)
+            rule, receipt = compile_spell(name, pack_name=pack_name, **params)
             for e in rule["effects"]:
                 validate_effect(e, {"slot1"})
-            out.append(dict(name=name, status="converted", params=params, rule=rule,
-                            receipt=receipt))
+            out.append(dict(name=name, status="converted", kind="spell", params=params,
+                            rule=rule, receipt=receipt))
         except Unsupported as exc:
             out.append(dict(name=name, status="unsupported", tag=exc.tag, detail=exc.detail))
         except FormulaError as exc:
@@ -808,8 +834,7 @@ def compile_modifier(pack_name, name, *, level=1):
     """An ``initial`` rule holding a feat's or an active buff's ``changes`` as
     encounter-long modifiers. ``level`` is the buff's caster level, used by
     formulas that read ``@item.level``."""
-    table = {"feats": feats(), "commonbuffs": {rule_key(k): v for k, v in buffs().items()}}
-    entry = table[pack_name].get(rule_key(name))
+    entry = records(pack_name).get(rule_key(name))
     if entry is None:
         raise KeyError(f"no D35E {pack_name} entry {name}")
     if type(level) is not int or level < 1:
@@ -827,33 +852,41 @@ def compile_modifier(pack_name, name, *, level=1):
         rounds=0,
         source=f"vendor/d35e/packs/{pack_name}.db@" + upstream()["commit"][:12],
         sha256=record_digest(entry),
-        activation="passive" if pack_name == "feats" else "active buff",
+        activation="active buff" if entry.get("type") == "buff" else "passive",
         scope="modifiers for the whole encounter",
     )
     return rule, receipt
 
 
-def _convert_modifiers(pack_name):
+def _validate(rule):
     if __package__:
         from .abilities import validate_effect
     else:
         from abilities import validate_effect
+    for e in rule["effects"]:
+        validate_effect(e, {"slot1"})
+
+
+def _modifier_result(pack_name, entry):
+    name = entry["name"]
+    raw = (entry.get("data") or {}).get("level")
+    level = int(raw) if str(raw or "").isdigit() and int(raw) > 0 else 1
+    rule, receipt = compile_modifier(pack_name, name, level=level)
+    _validate(rule)
+    return dict(name=name, status="converted", kind="modifier", params=dict(level=level),
+                rule=rule, receipt=receipt)
+
+
+def _convert_modifiers(pack_name):
     out = []
     for entry in pack(pack_name):
-        name = entry["name"]
-        level = 1
         try:
-            raw = entry["data"].get("level")
-            level = int(raw) if str(raw or "").isdigit() and int(raw) > 0 else 1
-            rule, receipt = compile_modifier(pack_name, name, level=level)
-            for e in rule["effects"]:
-                validate_effect(e, set())
-            out.append(dict(name=name, status="converted", params=dict(level=level), rule=rule,
-                            receipt=receipt))
+            out.append(_modifier_result(pack_name, entry))
         except Unsupported as exc:
-            out.append(dict(name=name, status="unsupported", tag=exc.tag, detail=exc.detail))
+            out.append(dict(name=entry["name"], status="unsupported", tag=exc.tag,
+                            detail=exc.detail))
         except FormulaError as exc:
-            out.append(dict(name=name, status="unsupported", tag="formula syntax",
+            out.append(dict(name=entry["name"], status="unsupported", tag="formula syntax",
                             detail=str(exc)))
     return out
 
@@ -1190,6 +1223,134 @@ def convert_bestiary():
     return out
 
 
+# --------------------------------------------------------------------------
+# Attack and weapon records outside a creature: a profile for a wielder whose
+# attack total and damage bonus the sheet supplies, like the control sheets'
+# weapons. Damage dice are the record's Medium dice.
+# --------------------------------------------------------------------------
+
+WEAPON_CATEGORY = {"light": "light", "1h": "one_hand", "2h": "two_hand"}
+
+
+def compile_attack(pack_name, name, *, attack, damage_bonus):
+    entry = records(pack_name).get(rule_key(name))
+    if entry is None:
+        raise KeyError(f"no D35E {pack_name} entry {name}")
+    if type(attack) is not int or type(damage_bonus) is not int:
+        raise ValueError("explicit attack total and damage bonus required")
+    data = entry["data"]
+    env = environment(1, extra={"size": 0})
+    if entry["type"] == "weapon":
+        weapon = data.get("weaponData") or {}
+        if data.get("weaponSubtype") == "ranged" or weapon.get("range"):
+            raise Unsupported("ranged weapon attack")
+        if not weapon.get("damageRoll"):
+            raise Unsupported("source: weapon without damage")
+        dice = evaluate(weapon["damageRoll"], env)
+        category = WEAPON_CATEGORY.get(data.get("weaponSubtype"))
+        if category is None:
+            raise Unsupported("weapon subtype " + str(data.get("weaponSubtype")))
+        effect = dict(op="profile", accuracy=attack, dice=dice, bonus=damage_bonus,
+                      critical=int(weapon.get("critRange") or 20),
+                      multiplier=int(weapon.get("critMult") or 2), power_category=category)
+        if (data.get("enh") or 0) or (data.get("damage") or {}).get("parts"):
+            raise Unsupported("weapon enhancement or extra damage")
+    elif entry["type"] == "attack":
+        if data.get("actionType") != "mwak":
+            raise Unsupported({"rwak": "ranged weapon attack",
+                               "save": "save-based special attack"}.get(
+                                   data.get("actionType"),
+                                   "attack action " + str(data.get("actionType"))))
+        parts = data["damage"]["parts"]
+        if not parts:
+            raise Unsupported("source: attack without damage")
+        if len(parts) > 1:
+            raise Unsupported("multiple damage parts")
+        dice = evaluate(part_formula(parts[0]), env)
+        effect = dict(op="profile", accuracy=attack, dice=dice, bonus=damage_bonus,
+                      critical=int(data["ability"].get("critRange") or 20),
+                      multiplier=int(data["ability"].get("critMult") or 2),
+                      power_category="natural" if data.get("attackType") == "natural"
+                      else "one_hand")
+        label = part_kind(parts[0])
+        if label in ENERGY_IDS:
+            effect["damage_kind"] = ENERGY_IDS[label]
+        elif not PHYSICAL.match(label or "damage-"):
+            raise Unsupported("attack damage type " + label)
+    else:
+        raise KeyError(f"{name} is not an attack or weapon record")
+    if not isinstance(effect["dice"], str):
+        raise Unsupported("flat attack damage")
+    m = DICE_TEXT.fullmatch(effect["dice"])
+    if m and m[2]:
+        effect["dice"], effect["bonus"] = m[1], effect["bonus"] + int(m[2])
+    rule = dict(time="main", effects=[effect])
+    receipt = dict(name=entry["name"], level=1, rounds=0,
+                   source=f"vendor/d35e/packs/{pack_name}.db@" + upstream()["commit"][:12],
+                   sha256=record_digest(entry), activation="attack",
+                   scope="sheet supplies the attack total and damage bonus")
+    return rule, receipt
+
+
+# Record types that hold no combat rule: tables, journals, loot, scenes.
+NOT_RULES = {"loot": "loot", "material": "material", "damage-type": "damage type definition",
+             "script": "macro", "trap": "trap", "consumable": "consumable",
+             "class": "class or race progression", "race": "class or race progression",
+             "npc": "creature"}
+
+
+def _route(pack_name, entry):
+    """One record of any pack, by its structured content."""
+    name = entry.get("name", "?")
+    kind = entry.get("type")
+    data = entry.get("data") or {}
+    try:
+        if kind is None or "content" in entry and not data:
+            raise Unsupported("source: not a rules record (journal, table or scene)")
+        if data.get("changes"):
+            return _modifier_result(pack_name, entry)
+        if kind in ("attack", "weapon"):
+            params = dict(attack=5, damage_bonus=2)
+            rule, receipt = compile_attack(pack_name, name, **params)
+            _validate(rule)
+            return dict(name=name, status="converted", kind="attack", params=params,
+                        rule=rule, receipt=receipt)
+        if kind == "equipment" and (data.get("armor") or {}).get("value"):
+            raise Unsupported("armor item (max Dex and check penalty)")
+        if kind in NOT_RULES:
+            raise Unsupported("source: not a combat rule (" + NOT_RULES[kind] + ")")
+        raise Unsupported(PROSE)
+    except Unsupported as exc:
+        return dict(name=name, status="unsupported", tag=exc.tag, detail=exc.detail)
+    except FormulaError as exc:
+        return dict(name=name, status="unsupported", tag="formula syntax", detail=str(exc))
+
+
+def convert_pack(pack_name):
+    if pack_name in SPELL_PACKS:
+        return convert_spells(pack_name=pack_name)
+    return [_route(pack_name, entry) for entry in pack(pack_name)]
+
+
+def compile_entry(pack_name, name, **params):
+    """A sheet's {"d35e": name, "pack": pack_name, "params": ...} request.
+    Returns the rule, its receipt and the casting record for spells."""
+    entry = records(pack_name).get(rule_key(name))
+    if entry is None:
+        raise KeyError(f"no D35E {pack_name} entry {name}")
+    if entry.get("type") == "spell":
+        rule, receipt = compile_spell(name, pack_name=pack_name, **params)
+        return rule, receipt, dict(level=receipt["spell_level"],
+                                   concentration=receipt["concentration"])
+    if (entry.get("data") or {}).get("changes"):
+        rule, receipt = compile_modifier(pack_name, name, **params)
+        return rule, receipt, None
+    if entry.get("type") in ("attack", "weapon"):
+        rule, receipt = compile_attack(pack_name, name, **params)
+        return rule, receipt, None
+    raise Unsupported(PROSE)
+
+
 CONVERTERS = {
     "spells": convert_spells,
     "feats": convert_feats,
@@ -1197,6 +1358,8 @@ CONVERTERS = {
     "conditions": convert_conditions,
     "bestiary": convert_bestiary,
 }
+for _name in sorted(json.loads((VENDOR / "UPSTREAM.json").read_text(encoding="utf8"))["packs"]):
+    CONVERTERS.setdefault(_name[:-3], lambda _p=_name[:-3]: convert_pack(_p))
 
 
 def summary(results):

@@ -97,6 +97,18 @@ The converter takes the record as it stands. A creature used in a campaign scene
 
 **Codex binding.** A creature binds only to rows from the SRD's books: MM1, and the Epic Level Handbook rows under both its family spellings. Same-named creatures from other books are different statblocks. 289 MM1 and ELH creature rows and 33 epic monster rows become `d35e_converted`.
 
+## The other packs
+
+Every pack goes through the same routing, which looks at a record's structured content rather than its pack:
+
+- **Spell-type records** (spell-like abilities, psionic powers and class spells) use the spell converter. A sheet names the pack: `{"d35e": "...", "pack": "spell-like-abilities", "params": {...}}`.
+- **Any record with `changes`** uses the modifier converter. That covers magic items, enhancements, racial features, templates and class abilities. Many of these fail on ability-score, skill or speed modifiers.
+- **Weapon and attack records** outside a creature become a `profile` for a wielder. The sheet supplies the attack total and damage bonus: `"params": {"attack": 7, "damage_bonus": 4}`. This follows the control sheets' weapon convention, using the record's Medium dice, threat range, multiplier and handedness. Ranged weapons, enhanced weapons and weapons with extra damage are tagged.
+- **Armor** is tagged. The engine has no maximum Dexterity or armor check penalty, and a sheet's AC total already includes worn armor.
+- **Records that hold no combat rule** are counted as source gaps by kind: loot, materials, damage-type definitions, class progressions, roll tables, journals, macros and scenes.
+
+The kernel parity test runs every converted record from every pack. Spells are cast by the evoker. Modifiers are held by both units. Weapons and natural attacks are swung by the hobgoblin.
+
 ## Results
 
 The tables between the generated markers come from `python scripts/d35e_import.py --markdown`. A test fails when they drift from the converter.
@@ -106,40 +118,96 @@ A **source gap** is an entry whose effect exists only in the description. D35E c
 <!-- generated: python scripts/d35e_import.py --markdown -->
 | Pack | Entries | Converted | Source gap | Engine gap |
 |---|---:|---:|---:|---:|
+| armors-and-shields | 18 | 0 | 0 | 18 |
 | bestiary | 645 | 599 | 28 | 18 |
+| class-abilities | 129 | 0 | 97 | 32 |
+| classes | 33 | 0 | 31 | 2 |
+| commonauras | 1 | 0 | 1 | 0 |
 | commonbuffs | 37 | 17 | 0 | 20 |
 | conditions | 38 | 7 | 0 | 31 |
+| damage-types | 21 | 0 | 21 | 0 |
+| documentation | 3 | 0 | 3 | 0 |
+| enhancements | 89 | 0 | 74 | 15 |
 | feats | 388 | 9 | 358 | 21 |
+| item-roll-tables | 4 | 0 | 4 | 0 |
+| itembuffs | 1 | 0 | 0 | 1 |
+| items | 130 | 0 | 130 | 0 |
+| magic-items | 636 | 28 | 522 | 86 |
+| materials | 17 | 0 | 17 | 0 |
+| minion-classes | 4 | 0 | 0 | 4 |
+| minions | 12 | 0 | 12 | 0 |
+| natural-attacks | 14 | 11 | 0 | 3 |
+| powers | 441 | 1 | 439 | 1 |
+| racial-abilities | 41 | 1 | 29 | 11 |
+| racial-hd | 15 | 0 | 10 | 5 |
+| racialfeatures | 32 | 0 | 1 | 31 |
+| roll-tables | 47 | 0 | 47 | 0 |
+| sample-chars | 0 | 0 | 0 | 0 |
+| sample-macros | 2 | 0 | 2 | 0 |
+| scenes | 1 | 0 | 1 | 0 |
+| spell-like-abilities | 62 | 1 | 57 | 4 |
+| spell-school-domain | 43 | 0 | 41 | 2 |
 | spells | 673 | 18 | 605 | 50 |
+| srd-rules | 4 | 0 | 4 | 0 |
+| templates | 11 | 0 | 0 | 11 |
+| traps | 1 | 0 | 1 | 0 |
+| weapons-and-ammo | 85 | 49 | 5 | 31 |
 
 | Rank | Missing primitive | Entries blocked | Examples |
 |---:|---|---:|---|
-| 1 | ability score modifier | 20 | Augmented Summon; Bear's Endurance; Bear's Endurance; Bull's Strength |
-| 2 | skill modifier | 15 | Acrobatic; Agile; Alertness; Animal Affinity |
-| 3 | buff on an ally at range | 11 | Bane; Bear's Endurance, Mass; Bless; Bull's Strength, Mass |
-| 4 | attack damage type Touch | 10 | Caller in Darkness; Dread Wraith; Greater Shadow; Phane |
-| 5 | damage type negative energy | 8 | Harm; Inflict Critical Wounds; Inflict Critical Wounds, Mass; Inflict Light Wounds |
-| 6 | damage over a duration | 7 | Acid Arrow; Acid Fog; Call Lightning; Chaos Hammer |
-| 7 | swarm damage | 7 | Bat Swarm; Centipede Swarm; Hellwasp Swarm; Locust Swarm |
-| 8 | area healing of allies | 4 | Cure Critical Wounds, Mass; Cure Light Wounds, Mass; Cure Moderate Wounds, Mass; Cure Serious Wounds, Mass |
-| 9 | hit point modifier | 4 | Aid; Epic Toughness; Toughness; Virtue |
-| 10 | untyped damage | 4 | Disintegrate; Horrid Wilting; Inflict Moderate Wounds, Mass; Inflict Serious Wounds, Mass |
-| 11 | damage type negative levels | 2 | Energy Drain; Enervation |
-| 12 | initiative modifier | 2 | Improved Initiative; Superior Initiative |
-| 13 | speed modifier | 2 | Burst; Speed of Thought |
-| 14 | buff level formula | 1 | Aid |
-| 15 | damage type fire/divine | 1 | Flame Strike |
-| 16 | damage type positive energy | 1 | Disrupt Undead |
-| 17 | duration ending on first use | 1 | Guidance |
-| 18 | fast healing | 1 | Fast Healing |
-| 19 | flat attack damage | 1 | Gibbering Mouther |
-| 20 | formula syntax | 1 | Surging Euhporia |
-| 21 | grapple modifier | 1 | Improved Grapple |
-| 22 | multiple damage parts | 1 | Ice Storm |
-| 23 | power points | 1 | Wild Talent |
-| 24 | ranged healing of allies | 1 | Heal, Mass |
-| 25 | spell resistance modifier | 1 | Improved Spell Resistance |
-| 26 | turn undead | 1 | Extra Turning |
+| 1 | ability score modifier | 53 | Aasimar; Ability Bonus (Cha); Ability Bonus (Cha); Ability Bonus (Con) |
+| 2 | armor item (max Dex and check penalty) | 49 | Absorbing Shield; Adamantine Breastplate; Antimagic Armor; Armor of Arrow Attraction |
+| 3 | ranged weapon attack | 42 | Adamantine Dagger; Assassin's Dagger; Blowgun; Bolas |
+| 4 | skill modifier | 28 | Acrobatic; Agile; Alertness; Animal Affinity |
+| 5 | weapon enhancement or extra damage | 28 | Chaosbringer; Everwhirling Chain; Finaldeath; Flame Tongue |
+| 6 | speed modifier | 15 | Burst; Dwarf, Deep; Dwarf, Hill; Dwarf, Mountain |
+| 7 | buff on an ally at range | 12 | Bane; Bear's Endurance, Mass; Bless; Bless |
+| 8 | spell resistance modifier | 11 | Celestial Creature; Diamond Soul; Familiar Spell Resistance; Fiendish Creature |
+| 9 | attack damage type Touch | 10 | Caller in Darkness; Dread Wraith; Greater Shadow; Phane |
+| 10 | damage type negative energy | 8 | Harm; Inflict Critical Wounds; Inflict Critical Wounds, Mass; Inflict Light Wounds |
+| 11 | hit point or miscellaneous modifier | 8 | Backstabber; Elemental*; Fortification; Ghost |
+| 12 | save-based special attack | 8 | Breath Weapon (Cone); Breath Weapon (Ray); Corrupting Gaze; Dominate |
+| 13 | attack action special | 7 | Bardic Music; Burst; Defensive Stance; Mind Blade |
+| 14 | damage over a duration | 7 | Acid Arrow; Acid Fog; Call Lightning; Chaos Hammer |
+| 15 | swarm damage | 7 | Bat Swarm; Centipede Swarm; Hellwasp Swarm; Locust Swarm |
+| 16 | power points | 6 | Maenad; Phrenic; Ring of Epic Psionics IX; Ring of Epic Psionics V |
+| 17 | attack action other | 5 | Detect Evil; Detect Good; Psychic Strike; Remove Disease |
+| 18 | hit point modifier | 5 | Aid; Construct*; Epic Toughness; Toughness |
+| 19 | untyped damage | 5 | Disintegrate; Horrid Wilting; Horrid Wilting; Inflict Moderate Wounds, Mass |
+| 20 | area healing of allies | 4 | Cure Critical Wounds, Mass; Cure Light Wounds, Mass; Cure Moderate Wounds, Mass; Cure Serious Wounds, Mass |
+| 21 | formula syntax | 3 | Incorporeal Touch; Surging Euhporia; Unarmed Strike (Monk) |
+| 22 | formula variable @classes.soulknife.level | 3 | Mind Blade (Bastard Sword, Melee); Mind Blade (Longsword, Melee); Mind Blade (Sword, Melee) |
+| 23 | formula variable @enhancement | 3 | Armor Class (Deflection); Armor Class (Other); Natural Armor Bonus |
+| 24 | modifier psionic. | 3 | Ring of Epic Psionics VI; Ring of Epic Psionics VII; Ring of Epic Psionics VIII |
+| 25 | attack action heal | 2 | Lay on Hands; Wholeness of Body |
+| 26 | attack damage type negative | 2 | Corrupting Touch; Lich Touch Attack |
+| 27 | buff level formula | 2 | Aid; Aid |
+| 28 | damage type negative levels | 2 | Energy Drain; Enervation |
+| 29 | formula variable @abilities.cha.mod | 2 | Dark Blessing; Divine Grace |
+| 30 | initiative modifier | 2 | Improved Initiative; Superior Initiative |
+| 31 | modifier spells.spells.spellbooks.primary.spells.spell6.bonus | 2 | Ring of Epic Wizardry VI; Ring of Epic Wizardry VII |
+| 32 | attack action  | 1 | Thousand Faces |
+| 33 | attack action msak | 1 | Quivering Palm |
+| 34 | attack damage type Ability Damage | 1 | Draining Touch |
+| 35 | casting time 1  | 1 | Energy Ray |
+| 36 | damage type fire/divine | 1 | Flame Strike |
+| 37 | damage type positive energy | 1 | Disrupt Undead |
+| 38 | duration ending on first use | 1 | Guidance |
+| 39 | fast healing | 1 | Fast Healing |
+| 40 | flat attack damage | 1 | Gibbering Mouther |
+| 41 | formula variable @classes.dwarvenDefender.level | 1 | Dwarven Defender |
+| 42 | formula variable @classes.monk.level | 1 | Monk |
+| 43 | formula variable @item.levels | 1 | Animal Companion |
+| 44 | grapple modifier | 1 | Improved Grapple |
+| 45 | modifier prestigeCl.arcaneCl | 1 | Bonus Arcane Spellcaster Level |
+| 46 | modifier prestigeCl.divineCl | 1 | Bonus Divine Spellcaster Level |
+| 47 | modifier spells.spells.spellbooks.primary.spells.spell5.bonus | 1 | Ring of Epic Wizardry V |
+| 48 | modifier spells.spells.spellbooks.primary.spells.spell8.bonus | 1 | Ring of Epic Wizardry VIII |
+| 49 | modifier spells.spells.spellbooks.primary.spells.spell9.bonus | 1 | Ring of Epic Wizardry IX |
+| 50 | multiple damage parts | 1 | Ice Storm |
+| 51 | physical damage from a spell | 1 | Crystal Shard |
+| 52 | ranged healing of allies | 1 | Heal, Mass |
+| 53 | turn undead | 1 | Extra Turning |
 
 Features left out of converted creatures (each creature counted once per feature, listed in its card's `omitted`):
 
@@ -165,7 +233,15 @@ Features left out of converted creatures (each creature counted once per feature
 | 18 | full attack: attack type misc | 1 |
 | 19 | full attack: more than 64 swings with one profile | 1 |
 
+Converted armors-and-shields: .
+
 Converted bestiary: 599 creatures (see `--json`).
+
+Converted class-abilities: .
+
+Converted classes: .
+
+Converted commonauras: .
 
 Converted commonbuffs: Bane, Barkskin, Bless, Divine Favor, Guidance - Attack Bonus, Guidance - Save Bonus, Guidance - Skill Bonus, Haste, Inertial Armor, Inspire Courage, Inspire Greatness, Inspire Heroics, Mage Armor, Resistance, Shield, Shield of Faith, Slow.
 
@@ -173,9 +249,59 @@ Conditions bound to engine state: Flat-Footed, Grappling, Invisible, Prone, Stag
 
 Conditions with no engine state: Ability Damaged, Ability Drained, Blinded, Blown Away, Checked, Confused, Cowering, Dazed, Dazzled, Dead, Deafened, Disabled, Dying, Energy Drained, Entangled, Exhausted, Fascinated, Fatigued, Frightened, Helpless, Incorporeal, Knocked Down, Nauseated, Panicked, Paralyzed, Petrified, Pinned, Shaken, Sickened, Stable, Turned.
 
+Converted damage-types: .
+
+Converted documentation: .
+
+Converted enhancements: .
+
 Converted feats: Armor Skin, Epic Fortitude, Epic Prowess, Epic Reflexes, Epic Will, Great Fortitude, Improved Natural Armor, Iron Will, Lightning Reflexes.
 
+Converted item-roll-tables: .
+
+Converted itembuffs: .
+
+Converted items: .
+
+Converted magic-items: Adamantine Battleaxe, Bracers of Armor +1, Bracers of Armor +2, Bracers of Armor +3, Bracers of Armor +4, Bracers of Armor +5, Bracers of Armor +6, Bracers of Armor +7, Bracers of Armor +8, Bracers of Defenselessness, Bracers of Epic Armor +11, Bracers of Epic Armor +12, Bracers of Epic Armor +13, Bracers of Epic Armor +14, Bracers of Epic Armor +15, Cloak of Epic Resistance +10, Cloak of Epic Resistance +6, Cloak of Epic Resistance +7, Cloak of Epic Resistance +8, Cloak of Epic Resistance +9, Cloak of Resistance +1, Cloak of Resistance +2, Cloak of Resistance +3, Cloak of Resistance +4, Cloak of Resistance +5, Luck Blade, Masterwork Cold Iron Longsword, Quarterstaff of Alacrity.
+
+Converted materials: .
+
+Converted minion-classes: .
+
+Converted minions: .
+
+Converted natural-attacks: Bite, Claw, Gore, Hoof, Slam, Slap, Sting, Tail, Talon, Tentacle, Wing.
+
+Converted powers: Inertial Armor.
+
+Converted racial-abilities: Chitin (No Type).
+
+Converted racial-hd: .
+
+Converted racialfeatures: .
+
+Converted roll-tables: .
+
+Converted sample-chars: .
+
+Converted sample-macros: .
+
+Converted scenes: .
+
+Converted spell-like-abilities: Cure Serious Wounds.
+
+Converted spell-school-domain: .
+
 Converted spells: Acid Splash, Barkskin, Burning Hands, Cone of Cold, Cure Critical Wounds, Cure Light Wounds, Cure Minor Wounds, Cure Moderate Wounds, Cure Serious Wounds, Divine Favor, Fireball, Heal, Mage Armor, Ray of Frost, Resistance, Scorching Ray, Shield, Shield of Faith.
+
+Converted srd-rules: .
+
+Converted templates: .
+
+Converted traps: .
+
+Converted weapons-and-ammo: Armor Spikes, Bastard Sword, Battleaxe, Bayonet, Dire Flail, Dwarven Urgrosh, Dwarven Waraxe, Falchion, Flail, Gauntlet, Glaive, Gnome Hooked Hammer, Greataxe, Greatclub, Greatsword, Guisarme, Halberd, Handaxe, Heavy Flail, Heavy Mace, Heavy Pick, Kama, Kukri, Lance, Light Mace, Light Pick, Longspear, Longsword, Morningstar, Nunchaku, Orc Double Axe, Punching Dagger, Quarterstaff, Ranseur, Rapier, Sap, Scimitar, Scythe, Shield Spikes (Heavy), Shield Spikes (Light), Shortsword, Siangham, Sickle, Spiked Chain, Spiked Gauntlet, Two-Bladed Sword, Unarmed Strike, Warhammer, Whip.
 <!-- end generated -->
 
 ## Reading the spell numbers
