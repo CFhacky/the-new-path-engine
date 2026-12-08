@@ -161,7 +161,8 @@ def parse(text, name, dnd5e):
             continue
         profiles[label] = effect
     abilities = {k: dict(time="main", effects=[v]) for k, v in profiles.items()}
-    multi = re.search(r"Multiattack\. (.*?)(?:\.|\n[A-Z][a-z]+\. )", t, re.S)
+    # "Multattack" is a printed typo in one third-party book.
+    multi = re.search(r"Multi?attack\. (.*?)(?:\.|\n[A-Z][a-z]+\. )", t, re.S)
     if multi and profiles:
         rule = multiattack(flat(multi[1]).lower(), profiles)
         if rule:
@@ -176,7 +177,7 @@ def parse(text, name, dnd5e):
         raise Unsupported(tag)
     for m in re.finditer(r"(?m)^([A-Z][A-Za-z' ]{1,40}?)(?: \(([^)]{1,20})\))?\. (?!Melee|Ranged)",
                          t[t.find("Challenge"):]):
-        if m[1] in ("Multiattack", "Actions", "Reactions", "Legendary Actions"):
+        if m[1] in ("Multiattack", "Multattack", "Actions", "Reactions", "Legendary Actions"):
             continue
         gaps["special ability"] += 1
         omitted.append("special ability: " + m[1])

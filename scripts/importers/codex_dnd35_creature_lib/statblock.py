@@ -52,6 +52,8 @@ class Unsupported(ValueError):
         self.detail = detail
 
 
+# A DR value with its whole bypass: "5/cold iron", "10/magic and silver", "15/evil".
+DR_VALUE = r"(\d+/[^\s;,]+(?:\s+iron)?(?:\s+(?:and|or)\s+[^\s;,]+(?:\s+iron)?)?)"
 ENERGY = ("acid", "cold", "electricity", "fire", "sonic", "force")
 ENERGY_ALIASES = {"electrical": "electricity", "lightning": "electricity", "electric": "electricity"}
 ALIGNED = {"holy", "unholy", "axiomatic", "anarchic", "good", "evil", "lawful", "chaotic"}
@@ -572,7 +574,7 @@ def parse(text, name, dnd5e=None, ranges=None):
         resistance = {}
         resistances(sq, resistance, omitted, gaps)
         sr_m = re.search(r"(?:spell resistance|\bSR)\s+(\d+)", _flat(sq), re.I)
-        dr_m = re.findall(r"(?:damage reduction|\bDR)\s+(\d+/\S+)", _flat(sq), re.I)
+        dr_m = re.findall(r"(?:damage reduction|\bDR)\s+" + DR_VALUE, _flat(sq), re.I)
     else:
         f = fields(text, NEW_LABELS, False)
         hpf = _flat(f["hp"])
@@ -601,7 +603,7 @@ def parse(text, name, dnd5e=None, ranges=None):
         defence = " ".join([hpf, _flat(f.get("Immune", "")), _flat(f.get("Resist", ""))]
                            + (["SR " + _flat(f["SR"])] if f.get("SR") else []))
         sr_m = re.search(r"\bSR\s+(\d+)", defence)
-        dr_m = re.findall(r"\bDR\s+(\d+/[^;,\s]+)", defence)
+        dr_m = re.findall(r"\bDR\s+" + DR_VALUE, defence)
         ranged_text = _flat(f.get("Ranged") or "")
     ac_m = re.match(r"(\d+)\b.*?touch\s+(\d+).*?flat-?\s?footed\s+(\d+)", ac_text, re.I)
     if not ac_m:
@@ -712,7 +714,7 @@ def parse(text, name, dnd5e=None, ranges=None):
             continue  # on the card as sr / resistance, or listed as DR below
         gaps["special quality"] += 1
         omitted.append("special quality: " + item)
-    for d in sorted(set(dr_m)):
+    for d in sorted({x.rstrip(".,") for x in dr_m}):
         gaps["damage reduction"] += 1
         omitted.append("DR " + d)
     card = {

@@ -92,7 +92,7 @@
     "special quality: magic circle against evil",
     "special quality: teleport",
     "special quality: tongues",
-    "DR 15/evil,"
+    "DR 15/evil"
    ],
    "resistance": {
     "electricity": "immune"
@@ -239,7 +239,7 @@
     "special attack: whinny",
     "special quality: guardinal subtype",
     "special quality: lay",
-    "DR 10/evil"
+    "DR 10/evil or silver"
    ],
    "resistance": {
     "electricity": "immune"
@@ -346,7 +346,7 @@
     "special quality: magic circle against evil",
     "special quality: teleport",
     "special quality: tongues",
-    "DR 15/evil,"
+    "DR 15/evil"
    ],
    "resistance": {
     "electricity": "immune"
@@ -451,7 +451,7 @@
     "special quality: speak with animals",
     "special quality: tongues",
     "special quality: wild empathy",
-    "DR 15/evil"
+    "DR 15/evil and silver"
    ],
    "resistance": {
     "cold": 10,
@@ -553,7 +553,7 @@
     "special quality: speak with animals",
     "special quality: tongues",
     "special quality: uncanny dodge",
-    "DR 20/evil"
+    "DR 20/evil and silver"
    ],
    "resistance": {
     "cold": 10,
@@ -626,7 +626,7 @@
     "special quality: magic circle against evil",
     "special quality: teleport",
     "special quality: tongues",
-    "DR 15/evil,"
+    "DR 15/evil"
    ],
    "resistance": {
     "electricity": "immune"
@@ -727,7 +727,7 @@
     "special quality: stone to flesh",
     "special quality: teleport",
     "special quality: tongues",
-    "DR 10/evil,"
+    "DR 10/evil"
    ],
    "resistance": {
     "electricity": "immune"
@@ -826,7 +826,7 @@
     "special quality: teleport",
     "special quality: tongues",
     "special quality: wholeness of body",
-    "DR 20/evil,"
+    "DR 20/evil"
    ]
   },
   "actor": {
@@ -885,7 +885,7 @@
     "special attack: Animate objects",
     "special attack: holy smite",
     "special quality: deathless traits",
-    "DR 5/bludgeoning,",
+    "DR 5/bludgeoning",
     "no Con score (nonability)"
    ]
   },
@@ -970,7 +970,7 @@
     "special quality: speak with animals",
     "special quality: tongues",
     "special quality: true seeing Sathia",
-    "DR 20/evil"
+    "DR 20/evil and silver"
    ],
    "resistance": {
     "cold": 10,
@@ -1140,7 +1140,7 @@
     "special quality: eladrin subtype",
     "special quality: protective aura",
     "special quality: tongues",
-    "DR 10/cold"
+    "DR 10/cold iron or evil"
    ],
    "resistance": {
     "acid": 10,
@@ -1249,7 +1249,7 @@
     "special quality: trackless step",
     "special quality: wild shape",
     "special quality: woodland stride",
-    "DR 30/evil"
+    "DR 30/evil and silver"
    ],
    "resistance": {
     "cold": 10,
@@ -1349,7 +1349,7 @@
     "special quality: low-light vision",
     "special quality: speak with animals",
     "special quality: tongues",
-    "DR 10/evil"
+    "DR 10/evil and silver"
    ],
    "resistance": {
     "cold": 10,
@@ -1441,7 +1441,7 @@
     "special quality: low-light vision",
     "special quality: tongues",
     "special quality: uncanny dodge",
-    "DR 20/evil"
+    "DR 20/evil and cold iron"
    ],
    "resistance": {
     "cold": 10,
@@ -1533,7 +1533,7 @@
     "special quality: eladrin subtype",
     "special quality: protective aura",
     "special quality: tongues",
-    "DR 15/cold"
+    "DR 15/cold iron or unholy"
    ],
    "resistance": {
     "cold": 10
@@ -1629,7 +1629,7 @@
     "special quality: speak with animals",
     "special quality: tongues",
     "special quality: uncanny dodge",
-    "DR 10/evil"
+    "DR 10/evil or silver"
    ],
    "resistance": {
     "acid": 10,
@@ -1716,7 +1716,7 @@
     "special quality: low-light vision",
     "special quality: speak with animals",
     "special quality: tongues",
-    "DR 15/evil"
+    "DR 15/evil and silver"
    ],
    "resistance": {
     "cold": 10,
@@ -1809,7 +1809,7 @@
     "special quality: outsider traits",
     "special quality: regeneration 10",
     "special quality: summon baatezu",
-    "DR 20/+7,"
+    "DR 20/+7"
    ]
   },
   "actor": {
@@ -2111,7 +2111,7 @@
     "special quality: see invisibility",
     "special quality: summon tanar'ri",
     "special quality: tanar'ri traits",
-    "DR 20/+7,"
+    "DR 20/+7"
    ]
   },
   "actor": {
@@ -2196,7 +2196,7 @@
     "special quality: outsider traits",
     "special quality: regeneration 8",
     "special quality: summon baatezu",
-    "DR 20/+7,"
+    "DR 20/+7"
    ]
   },
   "actor": {
@@ -2289,7 +2289,7 @@
     "special attack: poison",
     "special attack: telepathic sensory conduit",
     "special quality: scent",
-    "DR 10/+1,"
+    "DR 10/+1"
    ]
   },
   "actor": {
@@ -2375,7 +2375,7 @@
     "special quality: see invisibility",
     "special quality: summon tanar'ri",
     "special quality: tanar'ri traits",
-    "DR 15/+6,"
+    "DR 15/+6"
    ]
   },
   "actor": {
@@ -2449,7 +2449,7 @@
     "special quality: summon oozes",
     "special quality: summon tanar'i",
     "special quality: tanar'ri traits 4",
-    "DR 30/+5,"
+    "DR 30/+5"
    ]
   },
   "actor": {
@@ -2534,7 +2534,7 @@
     "special quality: outsider traits",
     "special quality: regeneration 10",
     "special quality: summon baatezu",
-    "DR 20/+7,"
+    "DR 20/+7"
    ]
   },
   "actor": {
@@ -2617,7 +2617,7 @@
     "special quality: outsider traits",
     "special quality: regeneration 8",
     "special quality: summon baatezu",
-    "DR 15/+6,"
+    "DR 15/+6"
    ]
   },
   "actor": {
@@ -2713,7 +2713,7 @@
     "special quality: immunities",
     "special quality: outsider traits",
     "special quality: summon baatezu",
-    "DR 15/+6,"
+    "DR 15/+6"
    ]
   },
   "actor": {
@@ -3078,7 +3078,7 @@
     "special quality: keen senses",
     "special quality: low-light vision,spell resistance 30",
     "special quality: undead traits",
-    "DR 15/magic",
+    "DR 15/magic and 5/bludgeoning",
     "no Con score (nonability)"
    ],
    "pools": {
@@ -3411,7 +3411,7 @@
     "special quality: turn resistance +4",
     "special quality: undead traits",
     "special quality: vampiric weaknesses",
-    "DR 10/magic,",
+    "DR 10/magic",
     "no Con score (nonability)"
    ],
    "pools": {
@@ -3536,7 +3536,7 @@
     "special attack: Fear aura",
     "special quality: Construct traits",
     "special quality: immunity to magic",
-    "DR 5/magic",
+    "DR 5/magic and adamantine",
     "no Con score (nonability)",
     "no Int score (nonability)"
    ]
@@ -3729,7 +3729,7 @@
     "special attack: Petrifying breath",
     "special quality: Construct traits",
     "special quality: immunity to magic",
-    "DR 10/magic",
+    "DR 10/magic and adamantine",
     "no Con score (nonability)",
     "no Int score (nonability)"
    ]
@@ -4555,7 +4555,7 @@
     "special quality: Construct traits",
     "special quality: immunity to magic",
     "special quality: immunity to rust",
-    "DR 15/magic",
+    "DR 15/magic and adamantine",
     "no Con score (nonability)",
     "no Int score (nonability)"
    ],
@@ -5186,7 +5186,7 @@
     "special quality: Blindsense 60 ft.",
     "special quality: keen senses",
     "special quality: undead traits",
-    "DR 5/bludgeoning,",
+    "DR 5/bludgeoning",
     "no Con score (nonability)",
     "no Int score (nonability)"
    ],
@@ -5995,7 +5995,7 @@
     "special quality: keen senses",
     "special quality: slow",
     "special quality: undead traits",
-    "DR 5/slashing,",
+    "DR 5/slashing",
     "no Con score (nonability)",
     "no Int score (nonability)"
    ],
@@ -6128,7 +6128,7 @@
     "special attack: cavalry charge",
     "special attack: sparkbolt",
     "special quality: tanar'ri traits (see above)",
-    "DR 10/cold"
+    "DR 10/cold iron or good"
    ],
    "resistance": {
     "acid": 10,
@@ -6214,7 +6214,7 @@
     "special attack: Flyby Attack",
     "special attack: Power Attack",
     "special quality: tanar'ri traits (see page 28)",
-    "DR 10/cold"
+    "DR 10/cold iron or good"
    ],
    "resistance": {
     "acid": 10,
@@ -6301,7 +6301,7 @@
     "special attack: Whirlwind Attack",
     "special quality: amphibious",
     "special quality: tanar'ri traits (see page 28)",
-    "DR 20/cold"
+    "DR 20/cold iron and good"
    ],
    "resistance": {
     "acid": 10,
@@ -6391,7 +6391,7 @@
     "stings: plus implant egg",
     "special quality: obyrith traits (see page 27)",
     "special quality: quickness",
-    "DR 5/cold"
+    "DR 5/cold iron or lawful"
    ],
    "resistance": {
     "acid": 10,
@@ -6492,7 +6492,7 @@
     "special attack: stunning blow",
     "special quality: rock catching",
     "special quality: tanar'ri traits (see page 28)",
-    "DR 20/cold"
+    "DR 20/cold iron and good"
    ],
    "resistance": {
     "acid": 10,
@@ -6575,7 +6575,7 @@
    "omitted": [
     "special quality: acidic cloud",
     "special quality: tanar'ri traits (see page 28)",
-    "DR 5/cold"
+    "DR 5/cold iron or good"
    ],
    "resistance": {
     "acid": 10,
@@ -6661,7 +6661,7 @@
     "special quality: all-around vision",
     "special quality: evasion",
     "special quality: tanar'ri traits (see page 28)",
-    "DR 15/cold"
+    "DR 15/cold iron and good"
    ],
    "resistance": {
     "acid": 10,
@@ -6748,7 +6748,7 @@
     "special attack: Improved Trip",
     "special quality: flight",
     "special quality: obyrith traits (see page 27)",
-    "DR 15/cold"
+    "DR 15/cold iron and lawful"
    ],
    "resistance": {
     "acid": "immune",
@@ -6905,7 +6905,7 @@
     "special attack: Combat Reflexes",
     "special attack: constrict 2d6+18",
     "special attack: improved grab",
-    "DR 20/good"
+    "DR 20/good and silver"
    ],
    "resistance": {
     "acid": 10,
@@ -7316,7 +7316,7 @@
     "special attack: disease",
     "special attack: improved grab",
     "special attack: poison (injury, DC 31, 1d6 Con/death)",
-    "DR 20/good"
+    "DR 20/good and silver"
    ],
    "resistance": {
     "acid": 10,
@@ -7408,7 +7408,7 @@
     "special attack: Combat Reflexes",
     "special attack: Improved Disarm",
     "special attack: poison (injury, DC 32, see below)",
-    "DR 20/good"
+    "DR 20/good and silver"
    ],
    "resistance": {
     "acid": 10,
@@ -7522,7 +7522,7 @@
     "special attack: spell-like abilities",
     "special attack: summon baatezu",
     "special attack: Violate Spell-Like Ability",
-    "DR 20/good"
+    "DR 20/good and silver"
    ],
    "resistance": {
     "acid": 10,
@@ -7612,7 +7612,7 @@
     "special attack: Empower Spell-Like Ability (hellfire storm)",
     "special attack: Quicken Spell-Like Ability (hellfire)",
     "special attack: Violate Spell-Like Ability",
-    "DR 20/epic"
+    "DR 20/epic and good"
    ],
    "resistance": {
     "acid": 10,
@@ -7764,7 +7764,7 @@
     "special attack: Improved Trip",
     "special attack: Power Critical* (heavy mace)",
     "special attack: Quicken Spell-Like Ability (suggestion)",
-    "DR 20/good"
+    "DR 20/good and silver"
    ],
    "resistance": {
     "acid": 10,
@@ -7852,7 +7852,7 @@
     "special attack: Combat Reflexes",
     "special attack: Improved Disarm",
     "special attack: Quicken Spell-Like Ability (charm monster)",
-    "DR 20/good"
+    "DR 20/good and silver"
    ],
    "resistance": {
     "acid": 10,
@@ -7935,7 +7935,7 @@
     "special attack: summon baatezu",
     "special attack: Combat Expertise",
     "special attack: Mortalbane",
-    "DR 20/good"
+    "DR 20/good and silver"
    ],
    "resistance": {
     "acid": 10,
@@ -8026,7 +8026,7 @@
     "special attack: acrobatic attack",
     "special attack: elaborate parry",
     "special attack: precise strike +2d6",
-    "DR 20/good"
+    "DR 20/good and silver"
    ],
    "resistance": {
     "acid": 10,
@@ -8630,7 +8630,7 @@
     "special quality: hellfire infusion",
     "special quality: imbue item",
     "special quality: infernal aspect (spirit)",
-    "DR 2/cold"
+    "DR 2/cold iron"
    ],
    "resistance": {
     "fire": 10
@@ -8771,7 +8771,7 @@
     "special attack: hell stroke",
     "special attack: maggot burst",
     "special attack: hell stroke",
-    "DR 5/good"
+    "DR 5/good or silver"
    ],
    "resistance": {
     "acid": 10,
@@ -8857,7 +8857,7 @@
     "special attack: deform",
     "special attack: intoxicating perfume",
     "special attack: deform",
-    "DR 15/good"
+    "DR 15/good and silver"
    ],
    "resistance": {
     "acid": 10,
@@ -8941,7 +8941,7 @@
     "special attack: poison",
     "special attack: summon baatezu",
     "special attack: Combat Expertise",
-    "DR 5/good"
+    "DR 5/good and silver"
    ],
    "resistance": {
     "acid": 10,
@@ -9138,7 +9138,7 @@
     "special attack: improved grab",
     "special attack: toss",
     "special quality: Styxborn",
-    "DR 10/good"
+    "DR 10/good or silver"
    ],
    "resistance": {
     "acid": 10,
@@ -9531,7 +9531,7 @@
     "special quality: immunity to spells",
     "special quality: low-light vision",
     "special quality: varrangoin traits",
-    "DR 10/+1,"
+    "DR 10/+1"
    ]
   },
   "actor": {
@@ -9721,7 +9721,7 @@
     "special quality: rilmani traits",
     "special quality: summon armor",
     "special quality: summon weapon",
-    "DR 30/+3,"
+    "DR 30/+3"
    ]
   },
   "actor": {
@@ -10011,7 +10011,7 @@
     "special attack: trample",
     "special quality: animate statue",
     "special quality: construct traits",
-    "DR 30/+5,",
+    "DR 30/+5",
     "no Con score (nonability)"
    ],
    "resistance": {
@@ -10119,7 +10119,7 @@
     "special quality: gaseous form",
     "special quality: turn resistance +6",
     "special quality: undead traits",
-    "DR 20/+2,",
+    "DR 20/+2",
     "no Con score (nonability)"
    ],
    "resistance": {
@@ -10281,7 +10281,7 @@
     "special quality: regeneration 4",
     "special quality: see in darkness",
     "special quality: transfusion",
-    "DR 5/silver,"
+    "DR 5/silver"
    ]
   },
   "actor": {
@@ -10515,7 +10515,7 @@
     "special attack: Mind blast",
     "special quality: Construct traits",
     "special quality: inertial armor",
-    "DR 20/+2,",
+    "DR 20/+2",
     "no Con score (nonability)"
    ]
   },
@@ -10757,7 +10757,7 @@
     "special quality: detect magic",
     "special quality: knowledgeable",
     "special quality: low-light vision",
-    "DR 20/+3,"
+    "DR 20/+3"
    ],
    "resistance": {
     "acid": 20,
@@ -10944,7 +10944,7 @@
     "special quality: true seeing",
     "special quality: undead traits",
     "special quality: water vulnerability",
-    "DR 35/+4,",
+    "DR 35/+4",
     "no Con score (nonability)"
    ],
    "resistance": {
@@ -11150,7 +11150,7 @@
     "special quality: summon rilmani",
     "special quality: trap sense",
     "special quality: uncanny dodge",
-    "DR 20/+2,"
+    "DR 20/+2"
    ]
   },
   "actor": {
@@ -11376,7 +11376,7 @@
     "special quality: shadowstuff armor",
     "special quality: sunlight vulnerability",
     "special quality: tentacle regeneration",
-    "DR 5/+1,"
+    "DR 5/+1"
    ],
    "resistance": {
     "cold": 10
@@ -11655,7 +11655,7 @@
     "special quality: fast leg graft",
     "special quality: immunity to magic",
     "special quality: see invisibility",
-    "DR 30/+3,",
+    "DR 30/+3",
     "no Con score (nonability)"
    ],
    "resistance": {
@@ -11817,7 +11817,7 @@
     "special quality: Darkvision 60 ft.",
     "special quality: detect magic",
     "special quality: low-light vision",
-    "DR 10/+1,"
+    "DR 10/+1"
    ]
   },
   "actor": {
@@ -11880,7 +11880,7 @@
     "special quality: reflective spell resistance 22",
     "special quality: resistances",
     "special quality: spell-like abilities",
-    "DR 10/+1,"
+    "DR 10/+1"
    ]
   },
   "actor": {
@@ -11943,7 +11943,7 @@
     "special quality: polymorph",
     "special quality: regeneration 3",
     "special quality: see in darkness",
-    "DR 5/silver,"
+    "DR 5/silver"
    ],
    "resistance": {
     "fire": 20
@@ -12041,7 +12041,7 @@
     "special quality: outsider traits",
     "special quality: poison immunity",
     "special quality: scent",
-    "DR 10/+1,"
+    "DR 10/+1"
    ],
    "resistance": {
     "acid": "immune",
@@ -12187,7 +12187,7 @@
     "special attack: summon rilmani",
     "special quality: outsider traits",
     "special quality: rilmani traits",
-    "DR 10/+1,"
+    "DR 10/+1"
    ]
   },
   "actor": {
@@ -12406,7 +12406,7 @@
     "special quality: polymorph",
     "special quality: regeneration 2",
     "special quality: see in darkness",
-    "DR 5/silver,"
+    "DR 5/silver"
    ],
    "resistance": {
     "sonic": 20
@@ -12638,7 +12638,7 @@
     "special quality: Darkvision 60 ft.",
     "special quality: low-light vision",
     "special quality: outsider traits",
-    "DR 20/+2,"
+    "DR 20/+2"
    ]
   },
   "actor": {
@@ -12780,7 +12780,7 @@
     "special quality: low-light vision",
     "special quality: scent",
     "special quality: uncanny dodge",
-    "DR 15/+2,"
+    "DR 15/+2"
    ]
   },
   "actor": {
@@ -12930,7 +12930,7 @@
     "special quality: scent",
     "special quality: see in darkness",
     "special quality: telepathy 100 ft.",
-    "DR 10/+1,"
+    "DR 10/+1"
    ],
    "resistance": {
     "acid": 10,
@@ -13013,7 +13013,7 @@
     "special attack: spell-like abilities",
     "special quality: construct traits",
     "special quality: immunity to magic",
-    "DR 30/+3,",
+    "DR 30/+3",
     "no Con score (nonability)"
    ],
    "resistance": {
@@ -13100,7 +13100,7 @@
     "special attack: spells",
     "special quality: turn resistance +2",
     "special quality: undead traits",
-    "DR 15/silver,",
+    "DR 15/silver",
     "no Con score (nonability)"
    ]
   },
@@ -13211,7 +13211,7 @@
     "special quality: fast healing 8",
     "special quality: scent",
     "special quality: undead traits",
-    "DR 20/+2,",
+    "DR 20/+2",
     "no Con score (nonability)"
    ],
    "resistance": {
@@ -13367,7 +13367,7 @@
     "special quality: Construct traits",
     "special quality: stalk victim",
     "special quality: stealth",
-    "DR 10/+1,",
+    "DR 10/+1",
     "no Con score (nonability)",
     "no Int score (nonability)"
    ]
@@ -13463,7 +13463,7 @@
     "special attack: tendrils",
     "special attack: wounding",
     "special quality: plant traits",
-    "DR 20/+3,"
+    "DR 20/+3"
    ],
    "resistance": {
     "acid": 10,
@@ -13902,7 +13902,7 @@
     "special quality: poison immunity",
     "special quality: evasion",
     "special quality: uncanny dodge",
-    "DR 15/+2,"
+    "DR 15/+2"
    ],
    "resistance": {
     "acid": "immune",
@@ -13994,7 +13994,7 @@
     "special quality: outsider traits",
     "special quality: see invisibility",
     "special quality: tanar'ri traits",
-    "DR 30/+5,"
+    "DR 30/+5"
    ]
   },
   "actor": {
@@ -14310,7 +14310,7 @@
     "special quality: immunities",
     "special quality: low-light vision",
     "special quality: varrangoin traits",
-    "DR 10/silver,"
+    "DR 10/silver"
    ]
   },
   "actor": {
@@ -14407,7 +14407,7 @@
     "special quality: air mastery",
     "special quality: fire subtype",
     "special quality: regeneration 5",
-    "DR 25/+3,",
+    "DR 25/+3",
     "no Str score (nonability)"
    ]
   },
@@ -14568,7 +14568,7 @@
     "special quality: Darkvision 60 ft.",
     "special quality: low-light vision",
     "special quality: tremorsense 60 ft.",
-    "DR 20/+2,"
+    "DR 20/+2"
    ]
   },
   "actor": {
@@ -14663,7 +14663,7 @@
     "special quality: keen senses",
     "special quality: outsider traits",
     "special quality: scent",
-    "DR 20/+1,"
+    "DR 20/+1"
    ]
   },
   "actor": {
@@ -14896,7 +14896,7 @@
     "special quality: perfect climbing",
     "special quality: tremorsense 60 ft.",
     "special quality: xorn movement",
-    "DR 30/+4,"
+    "DR 30/+4"
    ]
   },
   "actor": {
@@ -14993,7 +14993,7 @@
     "special quality: outsider traits",
     "special quality: summon creatures",
     "special quality: tanar'ri traits",
-    "DR 10/+1,"
+    "DR 10/+1"
    ]
   },
   "actor": {
@@ -15295,7 +15295,7 @@
     "special quality: outsider traits",
     "special quality: protective aura",
     "special quality: uncanny dodge",
-    "DR 10/+1,"
+    "DR 10/+1"
    ]
   },
   "actor": {
@@ -15462,7 +15462,7 @@
     "special quality: outsider traits",
     "special quality: protective aura",
     "special quality: soothing presence of nature",
-    "DR 10/+1,"
+    "DR 10/+1"
    ],
    "resistance": {
     "fire": 20
@@ -15566,7 +15566,7 @@
     "special quality: outsider traits",
     "special quality: tanar'ri traits",
     "special quality: unholy ichor",
-    "DR 30/+3,"
+    "DR 30/+3"
    ]
   },
   "actor": {
@@ -15797,7 +15797,7 @@
     "special quality: darkvision 60 ft.",
     "special quality: poison immunity",
     "special quality: regeneration 4",
-    "DR 10/+2,"
+    "DR 10/+2"
    ],
    "resistance": {
     "acid": "immune"
@@ -15981,7 +15981,7 @@
     "special quality: scent",
     "special quality: see invisibility",
     "special quality: tongues",
-    "DR 20/+3,"
+    "DR 20/+3"
    ],
    "resistance": {
     "cold": 20
@@ -16070,7 +16070,7 @@
     "special quality: immunities",
     "special quality: inscrutable mind",
     "special quality: poison immunity",
-    "DR 20/+2,"
+    "DR 20/+2"
    ],
    "resistance": {
     "acid": "immune",
@@ -16159,7 +16159,7 @@
     "special quality: All-around vision",
     "special quality: outsider traits",
     "special quality: yugoloth traits",
-    "DR 10/+1,"
+    "DR 10/+1"
    ]
   },
   "actor": {
@@ -16235,7 +16235,7 @@
     "special attack: Spell-like abilities",
     "special quality: Construct traits",
     "special quality: fast healing 15",
-    "DR 40/+4,",
+    "DR 40/+4",
     "no Con score (nonability)"
    ]
   },
@@ -16443,7 +16443,7 @@
     "special quality: low-light vision",
     "special quality: uncanny dodge",
     "special quality: varrangoin traits",
-    "DR 10/+1,"
+    "DR 10/+1"
    ]
   },
   "actor": {
@@ -17053,7 +17053,7 @@
     "special quality: immunity to mind-affecting effects",
     "special quality: scent",
     "special quality: see invisibility",
-    "DR 20/+3,"
+    "DR 20/+3"
    ],
    "resistance": {
     "acid": "immune",
@@ -17544,7 +17544,7 @@
     "special attack: wounding",
     "special quality: outsider traits",
     "special quality: scent",
-    "DR 10/+1,"
+    "DR 10/+1"
    ]
   },
   "actor": {
@@ -17914,7 +17914,7 @@
     "special quality: darkvision 60 ft.",
     "special quality: immunities",
     "special quality: incorporeal subtype",
-    "DR 20/+2,",
+    "DR 20/+2",
     "no Str score (nonability)"
    ]
   },
@@ -18071,7 +18071,7 @@
     "special quality: resistances",
     "special quality: spell-like abilities",
     "special quality: split",
-    "DR 10/+2,"
+    "DR 10/+2"
    ]
   },
   "actor": {
@@ -18178,7 +18178,7 @@
     "special quality: immunity to air effects",
     "special quality: low-light vision",
     "special quality: scent",
-    "DR 15/+1,"
+    "DR 15/+1"
    ]
   },
   "actor": {
@@ -18468,7 +18468,7 @@
     "special quality: energy form",
     "special quality: immunity to blindness",
     "special quality: keen senses",
-    "DR 20/+2,"
+    "DR 20/+2"
    ]
   },
   "actor": {
@@ -18543,7 +18543,7 @@
     "special attack: Strength damage",
     "special quality: turn resistance +2",
     "special quality: undead traits",
-    "DR 10/+2,",
+    "DR 10/+2",
     "no Con score (nonability)"
    ]
   },
@@ -18972,7 +18972,7 @@
     "special attack: swallow whole",
     "special attack: tendrils",
     "special quality: undead traits",
-    "DR 25/+3,",
+    "DR 25/+3",
     "no Con score (nonability)"
    ],
    "resistance": {
@@ -19056,7 +19056,7 @@
     "special attack: spell-like abilities",
     "special quality: Construct traits",
     "special quality: fast healing 20",
-    "DR 50/+5,",
+    "DR 50/+5",
     "no Con score (nonability)"
    ]
   },
@@ -19855,7 +19855,7 @@
     "special quality: immunities",
     "special quality: knowledgeable",
     "special quality: outsider traits",
-    "DR 15/+3,"
+    "DR 15/+3"
    ],
    "resistance": {
     "cold": "immune"
@@ -20237,7 +20237,7 @@
     "special quality: darkvision 60 ft.",
     "special quality: undead traits",
     "special quality: unholy grace",
-    "DR 10/adamantine",
+    "DR 10/adamantine and magic",
     "no Con score (nonability)"
    ]
   },
@@ -20324,7 +20324,7 @@
     "alternative full attack: 3 claws +9 melee (1d8+8) and bite +8 melee (2d8+4)",
     "special quality: darkvision 60 ft.",
     "special quality: undead traits",
-    "DR 5/bludgeoning,",
+    "DR 5/bludgeoning",
     "no Con score (nonability)",
     "no Int score (nonability)"
    ],
@@ -20452,7 +20452,7 @@
     "special quality: Single actions only",
     "special quality: darkvision 60 ft.",
     "special quality: undead traits",
-    "DR 5/slashing,",
+    "DR 5/slashing",
     "no Con score (nonability)",
     "no Int score (nonability)"
    ]
@@ -20513,7 +20513,7 @@
     "special quality: Single actions only",
     "special quality: darkvision 60 ft.",
     "special quality: undead traits",
-    "DR 5/slashing,",
+    "DR 5/slashing",
     "no Con score (nonability)",
     "no Int score (nonability)"
    ]
@@ -20575,7 +20575,7 @@
     "special quality: Darkvision 60 ft.",
     "special quality: inescapable craving",
     "special quality: undead traits",
-    "DR 5/slash,",
+    "DR 5/slash",
     "no Con score (nonability)"
    ],
    "resistance": {
@@ -20711,7 +20711,7 @@
     "special quality: ooze traits",
     "special quality: self spawn",
     "special quality: undead traits",
-    "DR 10/—,",
+    "DR 10/—",
     "no Con score (nonability)",
     "no Int score (nonability)"
    ]
@@ -20778,7 +20778,7 @@
     "special quality: fast healing 10",
     "special quality: inescapable craving",
     "special quality: undead traits",
-    "DR 10/—,",
+    "DR 10/—",
     "no Con score (nonability)"
    ],
    "resistance": {
@@ -20858,7 +20858,7 @@
     "claws: plus bite +5 melee (2d6+4",
     "special quality: darkvision 60 ft.",
     "special quality: undead traits",
-    "DR 5/bludgeoning,",
+    "DR 5/bludgeoning",
     "no Con score (nonability)",
     "no Int score (nonability)"
    ],
@@ -21009,7 +21009,7 @@
     "special quality: Single actions only",
     "special quality: darkvision 60 ft.",
     "special quality: undead traits",
-    "DR 5/slashing,",
+    "DR 5/slashing",
     "no Con score (nonability)",
     "no Int score (nonability)"
    ]
@@ -21296,7 +21296,7 @@
    "omitted": [
     "special quality: darkvision 60 ft.",
     "special quality: undead traits",
-    "DR 5/bludgeoning,",
+    "DR 5/bludgeoning",
     "no Con score (nonability)",
     "no Int score (nonability)"
    ],
@@ -21450,7 +21450,7 @@
     "burrow speed 10 ft.",
     "special quality: darkvision 60 ft.",
     "special quality: undead traits",
-    "DR 5/bludgeoning,",
+    "DR 5/bludgeoning",
     "no Con score (nonability)",
     "no Int score (nonability)"
    ],
@@ -21530,7 +21530,7 @@
     "claws: plus bite +10 melee (2d8+5",
     "special quality: darkvision 60 ft.",
     "special quality: undead traits",
-    "DR 5/bludgeoning,",
+    "DR 5/bludgeoning",
     "no Con score (nonability)",
     "no Int score (nonability)"
    ],
@@ -21651,7 +21651,7 @@
     "climb speed 20 ft.",
     "special quality: darkvision 60 ft.",
     "special quality: undead traits",
-    "DR 5/bludgeoning,",
+    "DR 5/bludgeoning",
     "no Con score (nonability)",
     "no Int score (nonability)"
    ],
@@ -21713,7 +21713,7 @@
     "special quality: Single actions only",
     "special quality: darkvision 60 ft.",
     "special quality: undead traits",
-    "DR 5/slashing,",
+    "DR 5/slashing",
     "no Con score (nonability)",
     "no Int score (nonability)"
    ]
@@ -21805,7 +21805,7 @@
     "special quality: inescapable craving",
     "special quality: self spawn",
     "special quality: undead traits",
-    "DR 10/—,",
+    "DR 10/—",
     "no Str score (nonability)",
     "no Con score (nonability)"
    ]
@@ -21895,7 +21895,7 @@
     "alternative full attack: gore +13 melee (2d8+15)",
     "special quality: darkvision 60 ft.",
     "special quality: undead traits",
-    "DR 5/bludgeoning,",
+    "DR 5/bludgeoning",
     "no Con score (nonability)",
     "no Int score (nonability)"
    ],
@@ -21961,7 +21961,7 @@
     "special attack: exhume",
     "special quality: darkvision 60 ft.",
     "special quality: undead traits",
-    "DR 5/silver,",
+    "DR 5/silver",
     "no Con score (nonability)"
    ]
   },
@@ -22042,7 +22042,7 @@
     "special quality: Single actions only",
     "special quality: darkvision 60 ft.",
     "special quality: undead traits",
-    "DR 5/slashing,",
+    "DR 5/slashing",
     "no Con score (nonability)",
     "no Int score (nonability)"
    ]
@@ -22269,7 +22269,7 @@
    "omitted": [
     "special quality: darkvision 60 ft.",
     "special quality: undead traits",
-    "DR 5/bludgeoning,",
+    "DR 5/bludgeoning",
     "no Con score (nonability)",
     "no Int score (nonability)"
    ],
@@ -22330,7 +22330,7 @@
     "alternative full attack: 2 claws +3 melee (1d4+2)",
     "special quality: darkvision 60 ft.",
     "special quality: undead traits",
-    "DR 5/bludgeoning,",
+    "DR 5/bludgeoning",
     "no Con score (nonability)",
     "no Int score (nonability)"
    ],
@@ -22391,7 +22391,7 @@
     "special quality: Single actions only",
     "special quality: darkvision 60 ft.",
     "special quality: undead traits",
-    "DR 5/slashing,",
+    "DR 5/slashing",
     "no Con score (nonability)",
     "no Int score (nonability)"
    ]
@@ -22449,7 +22449,7 @@
     "special quality: Single actions only",
     "special quality: darkvision 60 ft.",
     "special quality: undead traits",
-    "DR 5/slashing,",
+    "DR 5/slashing",
     "no Con score (nonability)",
     "no Int score (nonability)"
    ]
@@ -22507,7 +22507,7 @@
     "special quality: Single actions only",
     "special quality: darkvision 60 ft.",
     "special quality: undead traits",
-    "DR 5/slashing,",
+    "DR 5/slashing",
     "no Con score (nonability)",
     "no Int score (nonability)"
    ]
@@ -22588,7 +22588,7 @@
     "special quality: darkvision 60 ft.",
     "special quality: immunity to magic",
     "special quality: low-light vision",
-    "DR 5/adamantine",
+    "DR 5/adamantine and bludgeoning",
     "no Con score (nonability)",
     "no Int score (nonability)"
    ]
@@ -22730,7 +22730,7 @@
     "alternative full attack: 2 claws +1 melee (1d3)",
     "special quality: darkvision 60 ft.",
     "special quality: undead traits",
-    "DR 5/bludgeoning,",
+    "DR 5/bludgeoning",
     "no Con score (nonability)",
     "no Int score (nonability)"
    ],
@@ -22821,7 +22821,7 @@
    "omitted": [
     "special quality: darkvision 60 ft.",
     "special quality: undead traits",
-    "DR 5/bludgeoning,",
+    "DR 5/bludgeoning",
     "no Con score (nonability)",
     "no Int score (nonability)"
    ],
@@ -23004,7 +23004,7 @@
     "special quality: Single actions only",
     "special quality: darkvision 60 ft.",
     "special quality: undead traits",
-    "DR 5/slashing,",
+    "DR 5/slashing",
     "no Con score (nonability)",
     "no Int score (nonability)"
    ]
@@ -23096,7 +23096,7 @@
     "special quality: darkvision 60 ft.",
     "special quality: mindless",
     "special quality: undead traits",
-    "DR 5/bludgeoning",
+    "DR 5/bludgeoning and magic",
     "no Con score (nonability)",
     "no Int score (nonability)"
    ]
@@ -23154,7 +23154,7 @@
     "alternative full attack: 2 claws +0 melee (1d3)",
     "special quality: darkvision 60 ft.",
     "special quality: undead traits",
-    "DR 5/bludgeoning,",
+    "DR 5/bludgeoning",
     "no Con score (nonability)",
     "no Int score (nonability)"
    ],
@@ -23216,7 +23216,7 @@
     "special quality: Single actions only",
     "special quality: darkvision 60 ft.",
     "special quality: undead traits",
-    "DR 5/slashing,",
+    "DR 5/slashing",
     "no Con score (nonability)",
     "no Int score (nonability)"
    ]
@@ -23303,7 +23303,7 @@
     "alternative full attack: 2 claws +6 melee (1d6+4) and gore +1 melee (1d8+2)",
     "special quality: darkvision 60 ft.",
     "special quality: undead traits",
-    "DR 5/bludgeoning,",
+    "DR 5/bludgeoning",
     "no Con score (nonability)",
     "no Int score (nonability)"
    ],
@@ -23392,7 +23392,7 @@
     "special quality: elemental traits",
     "special quality: fast healing 3",
     "special quality: undead traits",
-    "DR 5/—,",
+    "DR 5/—",
     "no Con score (nonability)"
    ]
   },
@@ -23456,7 +23456,7 @@
     "special quality: low-light vision",
     "special quality: undead traits",
     "special quality: vulnerability to fire",
-    "DR 5/—,",
+    "DR 5/—",
     "no Con score (nonability)"
    ]
   },
@@ -23598,7 +23598,7 @@
     "swim speed 20 ft.",
     "special quality: darkvision 60 ft.",
     "special quality: undead traits",
-    "DR 5/bludgeoning,",
+    "DR 5/bludgeoning",
     "no Con score (nonability)",
     "no Int score (nonability)"
    ],
@@ -23659,7 +23659,7 @@
     "alternative full attack: 2 claws +6 melee (1d6+5)",
     "special quality: darkvision 60 ft.",
     "special quality: undead traits",
-    "DR 5/bludgeoning,",
+    "DR 5/bludgeoning",
     "no Con score (nonability)",
     "no Int score (nonability)"
    ],
@@ -23804,7 +23804,7 @@
     "special quality: darkvision 60 ft.",
     "special quality: mindless",
     "special quality: undead traits",
-    "DR 5/magic,",
+    "DR 5/magic",
     "no Con score (nonability)",
     "no Int score (nonability)"
    ]
@@ -23885,7 +23885,7 @@
     "special quality: fast healing 10",
     "special quality: master of the scythe",
     "special quality: undead traits",
-    "DR 10/cold",
+    "DR 10/cold iron and lawful",
     "no Con score (nonability)"
    ]
   },
@@ -23985,7 +23985,7 @@
     "special quality: Bonus hit points",
     "special quality: darkvision 60 ft.",
     "special quality: undead traits",
-    "DR 10/adamantine,",
+    "DR 10/adamantine",
     "no Con score (nonability)",
     "no Int score (nonability)"
    ],
@@ -24077,7 +24077,7 @@
    "omitted": [
     "special quality: darkvision 60 ft.",
     "special quality: undead traits",
-    "DR 5/bludgeoning,",
+    "DR 5/bludgeoning",
     "no Con score (nonability)",
     "no Int score (nonability)"
    ],
@@ -24376,7 +24376,7 @@
     "special quality: Single actions only",
     "special quality: darkvision 60 ft.",
     "special quality: undead traits",
-    "DR 5/slashing,",
+    "DR 5/slashing",
     "no Con score (nonability)",
     "no Int score (nonability)"
    ]
@@ -24560,7 +24560,7 @@
     "special attack: quickness",
     "special quality: darkvision 60 ft.",
     "special quality: undead traits",
-    "DR 2/cold",
+    "DR 2/cold iron or magic",
     "no Con score (nonability)"
    ]
   },
@@ -24617,7 +24617,7 @@
    "omitted": [
     "special quality: darkvision 60 ft.",
     "special quality: undead traits",
-    "DR 5/bludgeoning,",
+    "DR 5/bludgeoning",
     "no Con score (nonability)",
     "no Int score (nonability)"
    ],
@@ -24707,7 +24707,7 @@
     "special quality: sneak attack +4d6",
     "special quality: undead traits",
     "special quality: +4 turn resistance",
-    "DR 10/magic,",
+    "DR 10/magic",
     "no Con score (nonability)"
    ]
   },
@@ -24830,7 +24830,7 @@
     "special quality: Single actions only",
     "special quality: darkvision 60 ft.",
     "special quality: undead traits",
-    "DR 5/slashing,",
+    "DR 5/slashing",
     "no Con score (nonability)",
     "no Int score (nonability)"
    ]
@@ -24891,7 +24891,7 @@
     "special quality: Single actions only",
     "special quality: darkvision 60 ft.",
     "special quality: undead traits",
-    "DR 5/slashing,",
+    "DR 5/slashing",
     "no Con score (nonability)",
     "no Int score (nonability)"
    ]
@@ -24976,7 +24976,7 @@
     "special quality: undead traits",
     "special quality: unholy grace",
     "special quality: +4 turn resistance",
-    "DR 5/magic",
+    "DR 5/magic and piercing",
     "no Con score (nonability)"
    ]
   },
@@ -25034,7 +25034,7 @@
     "special quality: Single actions only",
     "special quality: darkvision 60 ft.",
     "special quality: undead traits",
-    "DR 5/slashing,",
+    "DR 5/slashing",
     "no Con score (nonability)",
     "no Int score (nonability)"
    ]
@@ -25349,7 +25349,7 @@
     "special quality: save bonus",
     "special quality: shadow blend",
     "special quality: shadow shift",
-    "DR 5/magic,"
+    "DR 5/magic"
    ],
    "resistance": {
     "cold": 15
@@ -25444,7 +25444,7 @@
     "special quality: darkvision 120 ft.",
     "special quality: immunities",
     "special quality: telepathy 250 ft.",
-    "DR 10/magic,"
+    "DR 10/magic"
    ]
   },
   "actor": {
@@ -25721,7 +25721,7 @@
     "special quality: bud brain golem",
     "special quality: regeneration 10",
     "special quality: telepathic awareness",
-    "DR 15/adamantine,"
+    "DR 15/adamantine"
    ],
    "resistance": {
     "cold": 10,
@@ -25838,7 +25838,7 @@
     "special quality: immunity to magic",
     "special quality: low-light vision",
     "special quality: otherworldly geometry",
-    "DR 10/adamantine,",
+    "DR 10/adamantine",
     "no Con score (nonability)",
     "no Int score (nonability)"
    ]
@@ -25932,7 +25932,7 @@
     "special quality: darkvision 120 ft.",
     "special quality: immunities",
     "special quality: telepathy 250 ft.",
-    "DR 10/magic,"
+    "DR 10/magic"
    ]
   },
   "actor": {
@@ -26274,7 +26274,7 @@
     "special quality: darkvision 120 ft.",
     "special quality: immunities",
     "special quality: telepathy 250 ft.",
-    "DR 15/magic,"
+    "DR 15/magic"
    ]
   },
   "actor": {
@@ -26558,7 +26558,7 @@
     "special quality: lowlight vision",
     "special quality: scent",
     "special quality: in amorphous form",
-    "DR 5/magic,"
+    "DR 5/magic"
    ],
    "resistance": {
     "acid": 10,
@@ -27453,7 +27453,7 @@
     "special quality: lowlight vision",
     "special quality: vulnerability to fire",
     "special quality: watery concealment",
-    "DR 10/—,",
+    "DR 10/—",
     "no Con score (nonability)",
     "no Int score (nonability)"
    ],
@@ -27646,7 +27646,7 @@
     "special quality: telepathy 100 ft.",
     "special quality: turn resistance +4",
     "special quality: undead traits",
-    "DR 15/bludgeoning",
+    "DR 15/bludgeoning and magic",
     "no Con score (nonability)"
    ],
    "resistance": {
@@ -27789,7 +27789,7 @@
     "special attack: wear flesh",
     "special quality: darkvision 60 ft.",
     "special quality: telepathy 100 ft.",
-    "DR 5/adamantine,"
+    "DR 5/adamantine"
    ],
    "resistance": {
     "cold": 5
@@ -28286,7 +28286,7 @@
     "special quality: see in darkness",
     "special quality: spelllike abilities",
     "special quality: telepathy 100 ft.",
-    "DR 10/good,"
+    "DR 10/good"
    ],
    "resistance": {
     "acid": 10,
@@ -28372,7 +28372,7 @@
     "special quality: darkvision 60 ft.",
     "special quality: see in darkness",
     "special quality: telepathy 100 ft.",
-    "DR 5/silver"
+    "DR 5/silver or good"
    ],
    "resistance": {
     "acid": 10,
@@ -28631,7 +28631,7 @@
     "special quality: darkvision 60 ft.",
     "special quality: see in darkness",
     "special quality: telepathy 100 ft.",
-    "DR 10/good,"
+    "DR 10/good"
    ],
    "resistance": {
     "acid": 10,
@@ -28772,7 +28772,7 @@
     "special attack: unnerving gaze",
     "special quality: darkvision 60 ft.",
     "special quality: regeneration 2",
-    "DR 5/silver"
+    "DR 5/silver or good"
    ],
    "resistance": {
     "cold": "immune"
@@ -28872,7 +28872,7 @@
     "special quality: electricity 5",
     "special quality: and fire 5",
     "special quality: telepathy 100 ft.",
-    "DR 10/lawful,"
+    "DR 10/lawful"
    ],
    "resistance": {
     "acid": 5,
@@ -29257,7 +29257,7 @@
     "special quality: cold 5",
     "special quality: electricity 5",
     "special quality: and fire 5",
-    "DR 10/lawful,"
+    "DR 10/lawful"
    ],
    "resistance": {
     "acid": 5,
@@ -29539,7 +29539,7 @@
     "special quality: and electricity 10",
     "special quality: remove disease 2/week",
     "special quality: turn undead 7/day",
-    "DR 5/magic,"
+    "DR 5/magic"
    ],
    "resistance": {
     "acid": 10,
@@ -29656,7 +29656,7 @@
     "special quality: cold 10",
     "special quality: electricity 10",
     "special quality: and fire 10",
-    "DR 5/magic,"
+    "DR 5/magic"
    ],
    "resistance": {
     "acid": 10,
@@ -29828,7 +29828,7 @@
     "special quality: invisible in light",
     "special quality: scent",
     "special quality: telepathy 100 ft.",
-    "DR 5/good,"
+    "DR 5/good"
    ],
    "resistance": {
     "fire": 10
@@ -30014,7 +30014,7 @@
     "special quality: regeneration 5",
     "special quality: see in darkness",
     "special quality: telepathy 100 ft.",
-    "DR 10/good"
+    "DR 10/good and silver"
    ],
    "resistance": {
     "acid": 10,
@@ -30204,7 +30204,7 @@
     "special quality: regeneration 5",
     "special quality: see in darkness",
     "special quality: telepathy 100 ft.",
-    "DR 10/good,"
+    "DR 10/good"
    ],
    "resistance": {
     "acid": 10,
@@ -30369,7 +30369,7 @@
     "special quality: darkvision 60 ft.",
     "special quality: fast healing 5",
     "special quality: low-light vision",
-    "DR 10/chaotic,",
+    "DR 10/chaotic",
     "no Con score (nonability)"
    ]
   },
@@ -30540,7 +30540,7 @@
     "special quality: darkvision 60 ft.",
     "special quality: mindless",
     "special quality: see in darkness",
-    "DR 5/good",
+    "DR 5/good or silver",
     "no Int score (nonability)"
    ],
    "resistance": {
@@ -30746,7 +30746,7 @@
     "special quality: undead traits",
     "special quality: vampire weaknesses",
     "special quality: wholeness of body",
-    "DR 10/silver",
+    "DR 10/silver and magic",
     "no Con score (nonability)"
    ],
    "resistance": {
@@ -31530,7 +31530,7 @@
     "special quality: immunities",
     "special quality: light sensitivity",
     "special quality: outsider traits",
-    "DR 10/1,"
+    "DR 10/1"
    ],
    "resistance": {
     "acid": 20,
@@ -31698,7 +31698,7 @@
     "special quality: construct traits",
     "special quality: fast healing 10",
     "special quality: immunities",
-    "DR 20/42,",
+    "DR 20/42",
     "no Con score (nonability)",
     "no Int score (nonability)"
    ]
@@ -31966,7 +31966,7 @@
     "special quality: Augmented critical",
     "special quality: darkvision 60 ft.",
     "special quality: low-light vision",
-    "DR 15/+1,"
+    "DR 15/+1"
    ]
   },
   "actor": {
@@ -32124,7 +32124,7 @@
     "special quality: Air mastery",
     "special quality: elemental traits",
     "special quality: invisibility",
-    "DR 10/+1,"
+    "DR 10/+1"
    ]
   },
   "actor": {
@@ -32186,7 +32186,7 @@
     "special attack: shock- ing bite",
     "special quality: Construct traits",
     "special quality: electric healing",
-    "DR 10/41,",
+    "DR 10/41",
     "no Con score (nonability)",
     "no Int score (nonability)"
    ],
@@ -32445,7 +32445,7 @@
     "special quality: soul- binding",
     "special quality: undead traits",
     "special quality: zombie-spawn",
-    "DR 10/42,",
+    "DR 10/42",
     "no Con score (nonability)"
    ]
   },
@@ -32544,7 +32544,7 @@
     "special quality: Darkvision 60 ft.",
     "special quality: low-light vision",
     "special quality: shadow walk",
-    "DR 15/+1,"
+    "DR 15/+1"
    ]
   },
   "actor": {
@@ -32879,7 +32879,7 @@
     "special quality: fire subtype",
     "special quality: prescience",
     "special quality: regeneration 10",
-    "DR 20/+2,"
+    "DR 20/+2"
    ]
   },
   "actor": {
@@ -32958,7 +32958,7 @@
     "special attack: Trample 2d10+18",
     "special quality: fast healing 5",
     "special quality: scent",
-    "DR 5/-,"
+    "DR 5/-"
    ]
   },
   "actor": {
@@ -33410,8 +33410,8 @@
     "special quality: summon lanar'ri",
     "special quality: tanar'ti traits",
     "special quality: uncanny dodge",
-    "DR 20/42,",
-    "DR 30/43,"
+    "DR 20/42",
+    "DR 30/43"
    ]
   },
   "actor": {
@@ -33778,7 +33778,7 @@
     "special quality: natural cunning",
     "special quality: outsider traits",
     "special quality: scent",
-    "DR 10/+1,"
+    "DR 10/+1"
    ],
    "pools": {
     "breath": {
@@ -34033,7 +34033,7 @@
     "special quality: Darkvision 60 ft.",
     "special quality: low-light vision",
     "special quality: scent",
-    "DR 10/41,"
+    "DR 10/41"
    ]
   },
   "actor": {
@@ -34268,7 +34268,7 @@
     "special attack: spell- like abilities",
     "special quality: Darkvision 60 ft.",
     "special quality: telepathy",
-    "DR 10/1,"
+    "DR 10/1"
    ]
   },
   "actor": {
@@ -34353,7 +34353,7 @@
     "special quality: low-light vision",
     "special quality: water breathing",
     "special quality: water walk",
-    "DR 30/+3,"
+    "DR 30/+3"
    ]
   },
   "actor": {
@@ -34684,7 +34684,7 @@
     "special quality: Blindsight 60 ft.",
     "special quality: grotesque form",
     "special quality: ooze traits",
-    "DR 20/41,",
+    "DR 20/41",
     "no Int score (nonability)"
    ]
   },
@@ -34784,7 +34784,7 @@
     "special attack: Fungus",
     "special attack: spell-like abilities",
     "special quality: e profane alacrity",
-    "DR 20/42,"
+    "DR 20/42"
    ]
   },
   "actor": {
@@ -34868,7 +34868,7 @@
     "special quality: guard",
     "special quality: shield master",
     "special quality: teleport without error",
-    "DR 30/+3,",
+    "DR 30/+3",
     "no Con score (nonability)",
     "no Int score (nonability)"
    ]
@@ -34965,7 +34965,7 @@
     "special quality: Cold subtype",
     "special quality: darkvision 60 ft.",
     "special quality: low-light vision",
-    "DR 15/+1,"
+    "DR 15/+1"
    ]
   },
   "actor": {
@@ -35059,7 +35059,7 @@
     "special quality: Create spawn",
     "special quality: turn resistance +4",
     "special quality: undead traits",
-    "DR 5/+1,",
+    "DR 5/+1",
     "no Con score (nonability)"
    ]
   },
@@ -35598,7 +35598,7 @@
     "special quality: low-light vision",
     "special quality: portal",
     "special quality: tremorsense",
-    "DR 15/-,"
+    "DR 15/-"
    ],
    "resistance": {
     "acid": "immune"
@@ -36125,7 +36125,7 @@
     "special quality: dimensional anchor",
     "special quality: outsider traits",
     "special quality: plane shift",
-    "DR 20/42,"
+    "DR 20/42"
    ]
   },
   "actor": {
@@ -36574,7 +36574,7 @@
     "special attack: breath weapon",
     "special quality: Alchemical healing",
     "special quality: construct traits",
-    "DR 10/adamantine",
+    "DR 10/adamantine and 20/piercing",
     "no Con score (nonability)",
     "no Int score (nonability)"
    ]
@@ -37132,7 +37132,7 @@
     "special quality: plant traits",
     "special quality: tremorsense 90 ft.",
     "special quality: vulnerability to fire",
-    "DR 10/slashing,",
+    "DR 10/slashing",
     "no Int score (nonability)"
    ]
   },
@@ -37215,7 +37215,7 @@
     "special quality: darkvision 60 ft.",
     "special quality: immunity to magic",
     "special quality: low-light vision",
-    "DR 10/adamantine,",
+    "DR 10/adamantine",
     "no Con score (nonability)"
    ]
   },
@@ -37309,7 +37309,7 @@
     "special quality: frightful presence",
     "special quality: undead traits",
     "special quality: unholy toughness",
-    "DR 10/silver",
+    "DR 10/silver and magic",
     "no Con score (nonability)",
     "no Int score (nonability)"
    ]
@@ -37376,7 +37376,7 @@
     "special attack: engulf",
     "special quality: Blindsight 60 ft",
     "special quality: ooze traits",
-    "DR 10/magic,",
+    "DR 10/magic",
     "no Int score (nonability)"
    ]
   },
@@ -37477,7 +37477,7 @@
     "special quality: and fire 10",
     "special quality: strong willed",
     "special quality: telepathy 100 ft.",
-    "DR 10/cold"
+    "DR 10/cold iron and good"
    ],
    "resistance": {
     "acid": 10,
@@ -37903,7 +37903,7 @@
     "special quality: regeneration 8",
     "special quality: rock catching",
     "special quality: sprint",
-    "DR 10/adamantine"
+    "DR 10/adamantine and magic"
    ]
   },
   "actor": {
@@ -38172,7 +38172,7 @@
     "special attack: trample 6d8+21",
     "special quality: Construct traits",
     "special quality: low-light vision",
-    "DR 10/adamantine,",
+    "DR 10/adamantine",
     "no Con score (nonability)"
    ]
   },
@@ -38244,7 +38244,7 @@
     "special quality: poison",
     "special quality: and paralysis",
     "special quality: low-light vision",
-    "DR 15/magic,"
+    "DR 15/magic"
    ]
   },
   "actor": {
@@ -38659,7 +38659,7 @@
     "special attack: spell-like abilities",
     "special quality: immunity to paralysis",
     "special quality: outsider traits",
-    "DR 10/chaotic,"
+    "DR 10/chaotic"
    ]
   },
   "actor": {
@@ -38941,7 +38941,7 @@
     "special quality: plant traits",
     "special quality: tremorsense 90 ft.",
     "special quality: vulner ability to fire",
-    "DR 10/slashing,",
+    "DR 10/slashing",
     "no Int score (nonability)"
    ]
   },
@@ -39260,7 +39260,7 @@
     "special quality: plant traits",
     "special quality: unholy grace",
     "special quality: vulnerability to fire",
-    "DR 10/slashing,"
+    "DR 10/slashing"
    ]
   },
   "actor": {
@@ -39361,7 +39361,7 @@
     "special quality: darkvision 60 ft.",
     "special quality: elemental traits",
     "special quality: vulnerability to cold",
-    "DR 10/-,"
+    "DR 10/-"
    ],
    "resistance": {
     "electricity": "immune",
@@ -39518,7 +39518,7 @@
     "fly speed 60 ft.",
     "special attack: Sleep songs",
     "special quality: lowlight vision",
-    "DR 5/cold"
+    "DR 5/cold iron"
    ]
   },
   "actor": {
@@ -39848,7 +39848,7 @@
     "special quality: grafted armor",
     "special quality: low-light vision",
     "special quality: repel missiles",
-    "DR 10/cold"
+    "DR 10/cold iron"
    ]
   },
   "actor": {
@@ -39992,7 +39992,7 @@
     "special quality: heroes' feast",
     "special quality: outsider traits",
     "special quality: vulnerability to fire",
-    "DR 5/magic,"
+    "DR 5/magic"
    ],
    "resistance": {
     "cold": "immune"
@@ -40288,7 +40288,7 @@
     "special attack: engulf",
     "special attack: sleep",
     "special quality: ooze traits",
-    "DR 10/magic,",
+    "DR 10/magic",
     "no Int score (nonability)"
    ]
   },
@@ -40553,7 +40553,7 @@
     "special quality: and paralysis",
     "special quality: low-light vision",
     "special quality: scent",
-    "DR 10/magic,"
+    "DR 10/magic"
    ]
   },
   "actor": {
@@ -40801,7 +40801,7 @@
     "special attack: Sleep arrows",
     "special attack: sneak attack +2d6",
     "special quality: low-light vision",
-    "DR 5/cold"
+    "DR 5/cold iron"
    ]
   },
   "actor": {
@@ -41236,7 +41236,7 @@
     "special attack: Charisma drain",
     "special attack: gaze",
     "special quality: outsider traits",
-    "DR 5/chaotic,"
+    "DR 5/chaotic"
    ]
   },
   "actor": {
@@ -41327,7 +41327,7 @@
     "special quality: immunities",
     "special quality: mind flayer host",
     "special quality: scent",
-    "DR 5/magic,"
+    "DR 5/magic"
    ]
   },
   "actor": {
@@ -41499,7 +41499,7 @@
     "special quality: low-light vision",
     "special quality: spider climb",
     "special quality: vulnerability to fire",
-    "DR 10/adamantine,",
+    "DR 10/adamantine",
     "no Con score (nonability)",
     "no Int score (nonability)"
    ]
@@ -41659,7 +41659,7 @@
     "special quality: low-light vision",
     "special quality: plant traits",
     "special quality: vulnerability to fire",
-    "DR 5/slashing,"
+    "DR 5/slashing"
    ]
   },
   "actor": {
@@ -41736,7 +41736,7 @@
     "special quality: fire 10",
     "special quality: and electricity 10",
     "special quality: telepathy 100 ft.",
-    "DR 5/good,"
+    "DR 5/good"
    ],
    "resistance": {
     "cold": 10,
@@ -41841,7 +41841,7 @@
     "special quality: fire 10",
     "special quality: and electricity 10",
     "special quality: telepathy 100 ft.",
-    "DR 10/good,"
+    "DR 10/good"
    ],
    "resistance": {
     "cold": 10,
@@ -42074,7 +42074,7 @@
     "special quality: ghost step",
     "special quality: poison use",
     "special quality: trapfinding",
-    "DR 5/magic"
+    "DR 5/magic or good"
    ],
    "resistance": {
     "acid": "immune"
@@ -42241,7 +42241,7 @@
     "special attack: magic strike",
     "special attack: metal strike",
     "special quality: elemental traits",
-    "DR 10/adamantine"
+    "DR 10/adamantine and magic"
    ]
   },
   "actor": {
@@ -42334,7 +42334,7 @@
    "omitted": [
     "javelin: range increment 30 ft. penalties are not modelled",
     "special attack: Power Attack",
-    "DR 5/magic"
+    "DR 5/magic or good"
    ],
    "resistance": {
     "acid": "immune"
@@ -44775,7 +44775,7 @@
     "special attack: aligned strike (chaotic, evil)",
     "special attack: glory in slaughter",
     "special quality: deathdrink",
-    "DR 15/good"
+    "DR 15/good and lawful"
    ],
    "resistance": {
     "acid": 10,
@@ -45220,7 +45220,7 @@
     "spikes: ranged attack: weapon range not known",
     "special attack: verdant surge",
     "special quality: construct traits",
-    "DR 5/adamantine",
+    "DR 5/adamantine or bludgeoning",
     "no Con score (nonability)",
     "no Int score (nonability)"
    ]
@@ -45902,7 +45902,7 @@
     "special attack: fear bolstered",
     "special attack: stunning charge 5d6+12",
     "special quality: tanar'ri traits",
-    "DR 10/cold"
+    "DR 10/cold iron or good"
    ],
    "resistance": {
     "acid": "immune",
@@ -46635,7 +46635,7 @@
     "special attack: Cleave",
     "special attack: Power Attack",
     "special quality: moon rider",
-    "DR 5/magic"
+    "DR 5/magic and cold iron"
    ]
   },
   "actor": {
@@ -46844,7 +46844,7 @@
    },
    "omitted": [
     "special attack: aligned strike (chaotic, evil)",
-    "DR 5/cold"
+    "DR 5/cold iron or good"
    ]
   },
   "actor": {
@@ -47856,7 +47856,7 @@
     "heavy mace: plus unholy strike",
     "special attack: unholy strike",
     "special quality: familial charm",
-    "DR 5/good"
+    "DR 5/good or magic"
    ],
    "resistance": {
     "acid": 5,
@@ -48479,7 +48479,7 @@
    "omitted": [
     "special quality: oath bond",
     "special quality: unearthly grace",
-    "DR 10/cold"
+    "DR 10/cold iron"
    ]
   },
   "actor": {
@@ -49687,7 +49687,7 @@
     "special attack: spells",
     "special attack: strength from magic",
     "special quality: arcane talent",
-    "DR 5/slashing"
+    "DR 5/slashing or piercing"
    ]
   },
   "actor": {
@@ -49803,7 +49803,7 @@
     "special attack: locust dart",
     "special attack: spell-like abilities",
     "special attack: Stunning Fist 3/day (DC 19)",
-    "DR 10/cold"
+    "DR 10/cold iron"
    ]
   },
   "actor": {
@@ -50583,7 +50583,7 @@
     "special attack: sneak attack +4d6",
     "special attack: vigilant defender",
     "special quality: infamy",
-    "DR 10/magic",
+    "DR 10/magic and silver",
     "no Con score (nonability)"
    ],
    "resistance": {
@@ -51271,7 +51271,7 @@
     "special attack: Point Blank Shot",
     "special attack: Power Attack",
     "special attack: Precise Shot",
-    "DR 10/cold"
+    "DR 10/cold iron"
    ],
    "resistance": {
     "cold": 20,
@@ -51518,7 +51518,7 @@
     "special attack: mind freeze aura",
     "special attack: Improved Disarm",
     "special attack: Whirlwind Attack",
-    "DR 10/cold"
+    "DR 10/cold iron"
    ],
    "resistance": {
     "cold": "immune"
@@ -51586,7 +51586,7 @@
     "special attack: aligned strike (chaotic, evil)",
     "special attack: eyethief",
     "special attack: sneak attack +1d6",
-    "DR 5/cold"
+    "DR 5/cold iron or good"
    ],
    "resistance": {
     "acid": 10,
@@ -52186,7 +52186,7 @@
     "special attack: perfect symmetry",
     "special attack: speed from pain",
     "special attack: dagger dance",
-    "DR 10/slashing"
+    "DR 10/slashing and piercing"
    ]
   },
   "actor": {
@@ -52500,7 +52500,7 @@
     "special attack: moonhunter",
     "special attack: skirmish (+10d6)",
     "special quality: freedom of movement",
-    "DR 15/cold"
+    "DR 15/cold iron and magic"
    ],
    "resistance": {
     "cold": 10,
@@ -52931,7 +52931,7 @@
    },
    "omitted": [
     "special attack: lesser strength from pain",
-    "DR 5/slashing"
+    "DR 5/slashing or piercing"
    ]
   },
   "actor": {
@@ -53665,7 +53665,7 @@
     "special attack: Precise Shot",
     "special attack: moonhunter",
     "special attack: selected prey",
-    "DR 15/cold"
+    "DR 15/cold iron and epic"
    ],
    "resistance": {
     "cold": 20,
@@ -53755,7 +53755,7 @@
     "special attack: absorb properties",
     "special attack: magic strike",
     "special quality: living construct traits",
-    "DR 10/magic"
+    "DR 10/magic and silver"
    ],
    "resistance": {
     "fire": "immune"
@@ -54249,7 +54249,7 @@
     "special attack: magic strike",
     "special attack: sudden strike +6d6",
     "special quality: trapfinding",
-    "DR 10/magic",
+    "DR 10/magic and silver",
     "no Con score (nonability)"
    ],
    "resistance": {
@@ -54332,7 +54332,7 @@
     "special attack: infirmity of mind",
     "special attack: infirmity of body",
     "special attack: spell-like abilities",
-    "DR 15/cold"
+    "DR 15/cold iron and magic"
    ]
   },
   "actor": {
@@ -55179,7 +55179,7 @@
     "special attack: shadow gossamer",
     "special attack: sleeping curse",
     "special attack: wall of darkness",
-    "DR 5/cold"
+    "DR 5/cold iron"
    ]
   },
   "actor": {
@@ -55522,7 +55522,7 @@
     "special attack: Power Attack",
     "special attack: aligned strike (chaotic, evil)",
     "special attack: magic strike",
-    "DR 5/magic"
+    "DR 5/magic or good"
    ],
    "resistance": {
     "acid": 10,
@@ -56596,7 +56596,7 @@
     "special attack: strength from pain",
     "special attack: Combat Reflexes",
     "special attack: Power Attack",
-    "DR 10/slashing"
+    "DR 10/slashing or piercing"
    ]
   },
   "actor": {
@@ -63198,6 +63198,43 @@
        "power_category": "natural"
       }
      ]
+    },
+    "Multiattack": {
+     "time": "main",
+     "full_round": true,
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 11,
+       "dice": "2d6",
+       "bonus": 3,
+       "critical": 20,
+       "multiplier": 2,
+       "riders": [
+        {
+         "kind": "acid",
+         "value": "1d6"
+        },
+        {
+         "kind": "cold",
+         "value": "1d6"
+        },
+        {
+         "kind": "fire",
+         "value": "1d6"
+        },
+        {
+         "kind": "electricity",
+         "value": "1d6"
+        }
+       ],
+       "power_category": "natural",
+       "offsets": [
+        0,
+        0
+       ]
+      }
+     ]
     }
    },
    "omitted": [
@@ -63207,7 +63244,6 @@
     "Elemental Claw: save rider on the attack",
     "special ability: Elemental Aura",
     "special ability: Elemental Fuel",
-    "special ability: Multattack",
     "special ability: Elemental Burst",
     "special ability: Protectors of the Natural Realm",
     "special ability: Appeasement",
