@@ -10,7 +10,8 @@
 //!
 //! Supported slice: two actors on opposing teams whose sheets hold main-action
 //! abilities (melee and touch-ray profiles, energy spells, summons) with a
-//! hybrid Parry and daily spell pools, and no senses or terrain. Injury and
+//! hybrid Parry and daily spell pools, and no terrain or hidden creature
+//! (senses, hearing and note_scent run, but find no unseen enemy). Injury and
 //! expiry: active modifiers to accuracy, damage, AC, the defense rating and
 //! turn suppression (skip / forgo_turn) expire at the acting unit's turn start
 //! or end; cooldowns, prepared (spent) abilities and round/turn pools gate and
@@ -68,7 +69,9 @@ fn unsupported<T>(why: impl Into<String>) -> R<T> {
     Err(Stop::Unsupported(why.into()))
 }
 
-const STATE_KEYS: [&str; 25] = [
+const STATE_KEYS: [&str; 27] = [
+    "hearing",
+    "heard",
     "reserve_save",
     "delay_stun",
     "decline_cleave",
@@ -245,8 +248,8 @@ const PROVOKING: [&str; 6] = [
 const CASTING: &str = "cast a spell (1 action casting time)";
 /// skill_check.ACTIONS_TABLE["_source"].
 const ACTION_SOURCE: &str = "PH p.133-160";
-const ACTOR_KEYS: [&str; 34] =
-    ["regeneration", "regen_start", "shared_hp", "shared_pools", "arrival", "exit", "fly", "lethal_bindings", "disarm_profiles", "disarm_size", "counter_disarm", "languages", "living", "darkvision", "shadow_step", "dodge_target", "omitted_lethal_triggers", "fields",
+const ACTOR_KEYS: [&str; 38] =
+    ["audible", "known", "senses", "true_sight", "regeneration", "regen_start", "shared_hp", "shared_pools", "arrival", "exit", "fly", "lethal_bindings", "disarm_profiles", "disarm_size", "counter_disarm", "languages", "living", "darkvision", "shadow_step", "dodge_target", "omitted_lethal_triggers", "fields",
      "mobility", "ranges", "requires_ground", "tumble", "reach", "id", "team", "position", "speed", "spells", "standard", "opportunity", "flat_footed", "summoned_by", "sheet", "dodge_override"];
 /// Every declaration key the roster accepts (roster.py `run`).
 const DECLARATIONS: [&str; 23] = [
@@ -274,7 +277,8 @@ const DECLARATIONS: [&str; 23] = [
     "drop_item",
     "note_scent",
 ];
-const SUPPORTED_DECLARATIONS: [&str; 20] = [
+const SUPPORTED_DECLARATIONS: [&str; 21] = [
+    "note_scent",
     "stride", "exit", "main", "swift", "target", "power_attack", "expertise", "move", "path", "ready", "withdraw", "tumble",
     "tumble_order", "accelerated_tumble", "form", "drop_item", "retrieve", "purge_group", "dodge_target", "flanking",
 ];
@@ -391,6 +395,36 @@ fn truthy(v: &Value) -> bool {
 
 fn is_int(v: &Value) -> bool {
     v.is_i64() || v.is_u64()
+}
+
+/// sensing.validate_senses: published senses need a range (and only range,
+/// source and hearing); any other sense a range, a source and what it
+/// determines.
+fn valid_senses(senses: &Value) -> bool {
+    senses.as_object().is_some_and(|m| {
+        m.iter().all(|(name, spec)| {
+            let spec = match spec.as_object() {
+                Some(x) => x,
+                None => return false,
+            };
+            if !spec.get("range").and_then(Value::as_f64).is_some_and(|r| r >= 0.0) {
+                return false;
+            }
+            if matches!(name.as_str(), "blindsight" | "blindsense" | "tremorsense" | "scent") {
+                return spec.keys().all(|k| matches!(k.as_str(), "range" | "source" | "hearing"));
+            }
+            // str(spec.get("source", "")).strip(): only a missing or blank
+            // string source is empty.
+            let sourced = match spec.get("source") {
+                None => false,
+                Some(Value::String(x)) => !x.trim().is_empty(),
+                Some(_) => true,
+            };
+            sourced
+                && matches!(spec.get("determines").and_then(Value::as_str), Some("presence" | "direction" | "location" | "sight"))
+                && spec.keys().all(|k| matches!(k.as_str(), "range" | "source" | "determines" | "line_of_effect"))
+        })
+    })
 }
 
 /// `sheets.integer`: an exact int in range, else the reference message.
@@ -918,11 +952,20 @@ impl Turn {
         };
         let mut ids = Vec::new();
         let mut teams = Vec::new();
+        let names: Vec<&str> =
+            state["actors"].as_array().into_iter().flatten().filter_map(|a| a.get("id").and_then(Value::as_str)).collect();
         for a in state["actors"].as_array().into_iter().flatten() {
             let a = match a.as_object() {
                 Some(a) => a,
                 None => return unsupported("actor record"),
             };
+            // roster.start: known identities are actor ids; roster.Turn.aware
+            // appends to the list.
+            if !a.get("known").map_or(true, |k| {
+                k.as_array().is_some_and(|l| l.iter().all(|x| x.as_str().is_some_and(|x| names.contains(&x))))
+            }) {
+                return unsupported("actor known identities");
+            }
             if let Some(k) = a
                 .keys()
                 .find(|k| !ACTOR_KEYS.contains(&k.as_str()))
@@ -974,10 +1017,15 @@ impl Turn {
             let strings = |v: &Value| v.as_array().is_some_and(|l| l.iter().all(|x| x.as_str().is_some_and(|x| !x.is_empty())));
             let table = |v: &Value, ok: &dyn Fn(&Value) -> bool| v.as_object().is_some_and(|m| m.values().all(ok));
             let feet = |v: &Value| v.as_f64().is_some_and(|x| x >= 0.0);
+            // roster.start: a.integer(x, 0) for sight ranges and shadow step.
+            let range = |v: &Value| is_int(v) && v.as_i64().is_some_and(|x| (0..=100000).contains(&x));
             if !a.get("languages").map_or(true, strings)
                 || !a.get("living").map_or(true, Value::is_boolean)
-                || !a.get("darkvision").map_or(true, feet)
-                || !a.get("shadow_step").map_or(true, feet)
+                || !a.get("darkvision").map_or(true, range)
+                || !a.get("true_sight").map_or(true, range)
+                || !a.get("shadow_step").map_or(true, range)
+                || !a.get("audible").map_or(true, Value::is_boolean)
+                || !a.get("senses").map_or(true, valid_senses)
                 || !a.get("dodge_target").map_or(true, Value::is_string)
                 || !a.get("dodge_override").map_or(true, dodge_override)
                 || !a.get("ranges").map_or(true, |v| table(v, &feet))
@@ -1273,9 +1321,15 @@ impl Turn {
                 }
             }
         }
-        let sensing = sh.as_array().into_iter().flatten().any(|sh| {
-            sh["card"].get("senses").and_then(Value::as_object).is_some_and(|x| !x.is_empty())
-        });
+        // roster.Turn.sensing_active: hearing, or a sense on any card or
+        // actor (the sheets, actors and units counts agree).
+        let sensing = s.get("hearing").is_some_and(truthy)
+            || sh.as_array().into_iter().flatten().any(|sh| {
+                sh["card"].get("senses").and_then(Value::as_object).is_some_and(|x| !x.is_empty())
+            })
+            || s["actors"].as_array().into_iter().flatten().any(|a| {
+                a.get("senses").and_then(Value::as_object).is_some_and(|x| !x.is_empty())
+            });
         Ok(Turn {
             s,
             sheets,
@@ -1326,19 +1380,11 @@ impl Turn {
             return unsupported(format!("card key {k}"));
         }
         if let Some(senses) = card.get("senses") {
-            // Scent only: with every creature in plain sight it locates nothing
-            // new (roster.Turn.notice and sense_sees), but it turns on the
-            // activity record.
-            let ok = senses.as_object().is_some_and(|x| {
-                x.iter().all(|(k, v)| {
-                    k == "scent"
-                        && v.as_object().is_some_and(|v| {
-                            v.keys().all(|k| k == "range" || k == "source") && v.get("range").is_some_and(Value::is_number)
-                        })
-                })
-            });
-            if !ok {
-                return unsupported("senses other than scent");
+            // With every creature in plain sight a sense locates or reveals
+            // nothing new (roster.Turn.notice, listen, sense_locates and
+            // sense_sees), but it turns on the activity record.
+            if !valid_senses(senses) {
+                return unsupported("card senses");
             }
         }
         if !card.get("sr").map_or(true, |v| is_int(v) && v.as_i64().is_some_and(|v| v >= 0)) {
@@ -2052,8 +2098,9 @@ impl Turn {
             .filter(|&j| self.present(j) && self.team(j) != self.team(k))
             .collect()
     }
-    /// roster.Turn.sees: with no terrain, senses, planes or invisibility in
-    /// the slice, every present creature is seen.
+    /// roster.Turn.sees: with no terrain, planes, perceived lists, sight
+    /// limits or invisibility in the slice, every present creature is seen
+    /// (true_sight and blindsight only ever add sight).
     fn sees(&self, _a: usize, _b: usize) -> bool {
         true
     }
@@ -2308,6 +2355,21 @@ impl Turn {
             let hp = self.ni(i, "hp") + amount;
             self.set_nat(i, "hp", json!(hp));
             self.event(json!({"actor": i, "regeneration": amount}));
+        }
+        // roster.Turn.run: note_scent, then notice and listen. Every creature
+        // is in plain sight in this slice (invisibility, perceived, sight,
+        // planes, zones and fixes are refused), so notice and listen find no
+        // unseen enemy and add nothing.
+        let note_scent = plan.remove("note_scent").unwrap_or(json!(false));
+        if truthy(Some(&note_scent)) {
+            let scent = self.sheets[i]["card"].get("senses").is_some_and(|x| x.get("scent").is_some())
+                || self.s["actors"][i].get("senses").is_some_and(|x| x.get("scent").is_some());
+            if note_scent != json!(true) || !scent {
+                return reject("no scent to note");
+            }
+            if ["move", "path", "toward", "stride", "shadow", "retrieve"].iter().any(|k| plan.contains_key(*k)) {
+                return reject("noting a scent's direction is a move action");
+            }
         }
         // abilities.Turn.run
         if self.done() {
@@ -2631,7 +2693,7 @@ impl Turn {
             "combat": !fired.is_empty(),
             "speaking": speaking,
             "physical": !fired.is_empty() || feet != 0.0,
-            "silent": false,
+            "silent": self.s["actors"][i].get("audible") == Some(&json!(false)),
         });
         let id = self.ids[i].clone();
         if self.s.get("activity").is_none() {
