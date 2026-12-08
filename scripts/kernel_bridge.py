@@ -132,6 +132,8 @@ _SUMMON = dict.fromkeys(("by", "state", "rule", "from", "duration", "until"))
 _ACTIVITY = dict.fromkeys(("index", "feet", "speed", "combat", "speaking", "physical", "silent"))
 # abilities.Turn appends every modifier in one key order.
 _MOD = dict.fromkeys(("stat", "value", "group", "until", "expiry"))
+# combat_log prints a strike's defense options in the reference's order.
+_DEFENSE = dict.fromkeys(("dodge", "parry", "prior_parries", "dodge_basis"))
 
 
 class _Every(list):
@@ -170,14 +172,23 @@ def _reference(state, plan):
 
 
 def _events_like(value, plan):
-    """Order each declared Ready inside events as the declaration orders it."""
+    """Order each declared Ready inside events as the declaration orders it,
+    and each strike's defense options as the reference prints them."""
     ready = plan.get("ready") if isinstance(plan.get("ready"), dict) else _READY
     if isinstance(value, dict):
         if isinstance(value.get("events"), list):
             value["events"] = [_events_like(e, plan) for e in value["events"]]
         if isinstance(value.get("ready"), dict):
             value["ready"] = _like(value["ready"], ready)
+        _defense_like(value)
     return value
+
+
+def _defense_like(event):
+    """Put a fixture Dodge basis last in a strike's defense options."""
+    options = event.get("defense_options")
+    if isinstance(options, dict) and "dodge_basis" in options:
+        event["defense_options"] = _like(options, _DEFENSE)
 
 
 def turn(state, plan=None, counts=None, *, shared_sheets=False, ordered=True):
@@ -262,8 +273,12 @@ def turn(state, plan=None, counts=None, *, shared_sheets=False, ordered=True):
                 point["state"] = _like(point["state"], snapshot)
                 point["payload"] = _events_like(point["payload"], plan)
         else:
-            # combat_log.mod_text prints a modifier's keys in order.
+            # combat_log.mod_text prints a modifier's keys in order, and
+            # the defense options print as a mapping.
             for point in reply["checkpoints"]:
+                payload = point.get("payload")
+                if isinstance(payload, dict):
+                    _defense_like(payload)
                 for unit in point["state"].get("units") or ():
                     mods = unit.get("mods") if isinstance(unit, dict) else None
                     if isinstance(mods, list):
@@ -282,6 +297,9 @@ def turn(state, plan=None, counts=None, *, shared_sheets=False, ordered=True):
                     after[k] = state["sheets"]
                 elif k in texts:
                     after[k] = json.loads(texts[k])
+        for event in reply["log"].get("events") or ():
+            if isinstance(event, dict):
+                _defense_like(event)
         return after, reply["log"]
     reference = _reference(state, plan)
     after = _like(reply["state"], reference)
