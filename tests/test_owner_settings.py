@@ -224,6 +224,34 @@ class KernelMatchesNewSettings(unittest.TestCase):
         self.assertGreater(seen["press before seeing the opponent idle (lower caution)"], 0)
         self.assertGreater(seen["sheet order (novice tier)"], 0)
 
+    def test_hidden_opening_replays(self):
+        """Ruling 8: with no contest entry on the opponent the kernel, like the
+        reference, attempts the opening, spends the check without a roll and
+        lets the window choose again."""
+        exe = kernel()
+        cards = copy.deepcopy(pit.prepare("measured", "default"))
+        for c in cards:
+            c["card"].pop("contests", None)
+        absent = 0
+        for seed in range(5000, 5008):
+            start = pit.setup(cards, 5, seed, adaptive=[0, 1], revision=2, trace=True)
+            walk, plans, dice = copy.deepcopy(start), [], []
+            while not walk["winner"] and walk["index"] < 60:
+                plan = pit.choose(pit.r.Turn(copy.deepcopy(walk)), "measured", [])
+                walk, log = pit.r.step(walk, plan)
+                plans.append(plan)
+                dice += log["dice"]
+            taped = dict(copy.deepcopy(start), tape=[list(d) for d in dice], cursor=0)
+            python, native = copy.deepcopy(taped), copy.deepcopy(taped)
+            with self.subTest(seed=seed), bridge.native(exe, "replay"):
+                for plan in plans:
+                    python, a = pit.r.step(python, plan)
+                    native, b = bridge.turn(native, plan)
+                    self.assertEqual(ic.json.dumps(a, sort_keys=True), ic.json.dumps(b, sort_keys=True))
+                    self.assertEqual(ic.json.dumps(python, sort_keys=True), ic.json.dumps(native, sort_keys=True))
+                    absent += sum(1 for e in a["events"] if e.get("absent"))
+        self.assertGreater(absent, 0)
+
 
 if __name__ == "__main__":
     unittest.main()
