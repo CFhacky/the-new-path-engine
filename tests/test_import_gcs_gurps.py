@@ -89,6 +89,14 @@ class Conversion(unittest.TestCase):
         self.assertIn("GURPS wounding modifier for cut (the hybrid engine applies none)",
                       rec["omitted"])
 
+    def test_receipt_names_st_requirement_and_other_modes(self):
+        _, rec = g.compile_gear("Warhammer", st=10, attack=5)
+        self.assertIn("GURPS ST requirement 12‡ (skill penalty below it, hands, readiness)",
+                      rec["omitted"])
+        self.assertIn("parry 0U (unbalanced)", rec["omitted"])
+        _, rec = g.compile_trait("Blunt Claws")
+        self.assertIn("other attack modes (usage=): Kick", rec["omitted"])
+
     def test_defense_bonus(self):
         rules, rec = g.compile_trait("Combat Reflexes")
         self.assertEqual(rules["Combat Reflexes"],
@@ -281,8 +289,7 @@ class KernelParity(unittest.TestCase):
                         )
                         state["order"] = [0, 1]
                         state["units"][1]["native"]["hp"] = 200
-                        log = same_turn(self, kernel(), state, {"main": label}) if False else \
-                            same_turn(self, self.exe, state, {"main": label})
+                        log = same_turn(self, self.exe, state, {"main": label})
                         self.assertTrue(any(e.get("ability") == label for e in log["events"]))
                         turns += 1
         finally:

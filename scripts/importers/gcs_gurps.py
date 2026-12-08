@@ -294,7 +294,19 @@ def weapon_effect(weapon, *, st, attack, level=1, energy=None):
             omitted.append("GURPS Acc " + str(weapon["accuracy"]))
     elif weapon.get("reach") and weapon["reach"] not in ("C", "1", "C,1"):
         omitted.append("reach " + weapon["reach"])
+    strength = str(weapon.get("strength") or "").strip()
+    if strength and strength != "0":
+        omitted.append("GURPS ST requirement " + strength + " (skill penalty below it, hands, readiness)")
+    if "U" in str(weapon.get("parry") or ""):
+        omitted.append("parry " + str(weapon["parry"]) + " (unbalanced)")
     return effect, omitted
+
+
+def other_modes(row, chosen):
+    """A note naming the record's other weapon modes, which the rule leaves out."""
+    rest = [w.get("usage") or "unnamed" for w in row.get("weapons") or []
+            if w is not chosen and not w.get("hide")]
+    return ["other attack modes (usage=): " + ", ".join(rest)] if rest else []
 
 
 def choose_weapon(row, usage=None):
@@ -423,9 +435,10 @@ def compile_trait(name, *, level=None, st=10, attack=0, usage=None, book=None):
     if effects:
         rules[label] = dict(time="initial", effects=effects)
     if row.get("weapons"):
-        effect, notes = weapon_effect(choose_weapon(row, usage), st=st, attack=attack, level=level)
+        weapon = choose_weapon(row, usage)
+        effect, notes = weapon_effect(weapon, st=st, attack=attack, level=level)
         rules[label + (" (attack)" if effects else "")] = _attack_rule(effect)
-        omitted += notes
+        omitted += notes + other_modes(row, weapon)
     if not rules:
         no_rule(row, omitted)
     _validate(rules)
@@ -446,9 +459,10 @@ def compile_gear(name, *, st=10, attack=0, usage=None, book=None):
     if effects:
         rules[label] = dict(time="initial", effects=effects)
     if row.get("weapons"):
-        effect, notes = weapon_effect(choose_weapon(row, usage), st=st, attack=attack)
+        weapon = choose_weapon(row, usage)
+        effect, notes = weapon_effect(weapon, st=st, attack=attack)
         rules[label + (" (attack)" if effects else "")] = _attack_rule(effect)
-        omitted += notes
+        omitted += notes + other_modes(row, weapon)
     if not rules:
         no_rule(row, omitted)
     _validate(rules)
