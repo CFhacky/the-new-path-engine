@@ -1,0 +1,15 @@
+2DA V2.0
+
+     LABEL         ReqType  ReqParam1          ReqParam2 
+0    ScriptVar     VAR      PRC_AllowUrPriest  0         
+1    SFEvil        FEAT     3264               ****      
+2    IronWill      FEAT     22                 ****      
+3    Lore          SKILL    7                  8         
+4    Spellcraft    SKILL    16                 8         
+5    Bluff         SKILL    23                 6         
+6    Concentration SKILL    1                  5         
+7    Intimidate    SKILL    24                 5         
+8    ScriptVar     VAR      PRC_PrereqUrPriest 0         
+9    NoOrcus       CLASSNOT 163                ****      
+10   NoRKV         CLASSNOT PRC_PrereqUrPriest ****      
+11   NoBFZ         CLASSNOT 165                ****      

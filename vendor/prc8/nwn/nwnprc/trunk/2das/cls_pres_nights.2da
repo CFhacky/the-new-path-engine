@@ -1,0 +1,25 @@
+2DA V2.0
+
+           LABEL            ReqType ReqParam1       ReqParam2 
+0          Point_Blank_Shot FEAT    27              ****      
+1          Elf              RACE    1               ****      
+2          HalfElf          RACE    4               ****      
+3          DarksunElf       RACE    34              ****      
+4          DarksunHalfelf   RACE    35              ****      
+5          Kagonesti        RACE    44              ****      
+6          Sylvanesti       RACE    45              ****      
+7          FrstlrdElf       RACE    107             ****      
+8          Aquatic_Elf      RACE    161             ****      
+9          Avariel          RACE    162             ****      
+10         Drow_female      RACE    163             ****      
+11         Drow_male        RACE    164             ****      
+12         SnowElf          RACE    165             ****      
+13         Sun_Elf          RACE    166             ****      
+14         Wild_Elf         RACE    167             ****      
+15         Wood_Elf         RACE    168             ****      
+16         Half_Drow        RACE    183             ****      
+17         Feyri            RACE    201             ****      
+18         Grey_Elf         RACE    169             ****      
+19         MoveSilent       SKILL   8               7         
+20         ScriptVar        VAR     PRC_AllowNights 0         
+21         ScriptVar        VAR     PRC_ArcSpell1   0         

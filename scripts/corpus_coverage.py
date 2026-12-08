@@ -8,10 +8,10 @@ from pathlib import Path
 import sys
 
 if __package__:
-    from . import combat_spells, d35e_import, field_spells, rule_sources, transcribed
+    from . import combat_spells, d35e_import, field_spells, importers, rule_sources, transcribed
 else:
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-    from scripts import combat_spells, d35e_import, field_spells, rule_sources, transcribed
+    from scripts import combat_spells, d35e_import, field_spells, importers, rule_sources, transcribed
 
 
 def coverage(rows):
@@ -62,9 +62,17 @@ def coverage(rows):
         ):
             # Executable through the vendored D35E record (scripts/d35e_import.py).
             status = "d35e_converted"
+        gap = None
+        if status in ("needs_adapter", "missing_full_text"):
+            # Converters in scripts/importers/ (PRC8, TemplePlus, GCS, ...).
+            converted, gap = importers.status(edition, family, row.get("book"), name)
+            status = converted or status
         counts[edition, family][status] += 1
-        results.append(dict(edition=edition, family=family, name=name,
-                            book=row.get("book"), page=row.get("page"), status=status))
+        entry = dict(edition=edition, family=family, name=name,
+                     book=row.get("book"), page=row.get("page"), status=status)
+        if gap:
+            entry["gap"] = gap
+        results.append(entry)
     return [
         dict(edition=edition, family=family, **counts[edition, family])
         for edition, family in sorted(counts)
