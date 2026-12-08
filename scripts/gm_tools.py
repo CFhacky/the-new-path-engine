@@ -38,21 +38,22 @@ CHANGE_LOG = "83d9b4a3-9489-46e0-b7d5-d17ba224ef68"
 CHANGE_LOG_URL = "https://app.notion.com/p/a0608e73cc4c4a6484ee783a69d93ee2"
 SURFACE_SKILL = "surface-campaign-master-gm"
 
-SKILLS = {
-    SURFACE_SKILL: (VAULT, VAULT_REV, f"skills/{SURFACE_SKILL}"),
-    "campaign-session-protocol": (
-        VAULT, VAULT_REV, "skills/campaign-session-protocol",
-    ),
-    "campaign-dispatch": (
-        ATLAS, ATLAS_REV, "plugins/session-discipline/skills/campaign-dispatch",
-    ),
-}
-VAULT_SKILLS = (
-    "hybrid-35e-conversion", "dungeon-crawl-engine", "loot-engine", "world-lore-reference",
-    "empire-operations-engine", "menzoberranzan-master-gm", "hybrid-magic-research",
-    "organizational-operations", "system-translator",
-)
-SKILLS.update({name: (VAULT, VAULT_REV, f"skills/{name}") for name in VAULT_SKILLS})
+from . import gm_catalog
+
+# Private settings can be shared by installed clients launching this same checkout.
+# Explicit host settings (including an isolated test register) always win.
+def _desk_settings():
+    p = Path(os.getenv("GM_TOOLS_SETTINGS") or Path(__file__).with_name("gm_desk.private.json"))
+    if p.is_file() and (not __package__ or sys.argv[1:2] == ["serve"]):
+        allowed = {"GM_TOOLS_ADVENTURE_INDEX", "GM_TOOLS_ROUTE_PROFILE", "GM_TOOLS_SKILL_INDEX",
+                   "GM_TOOLS_SKILL_CACHE", "GM_TOOLS_SHARED_CLOSE_URL"}
+        for key, value in json.loads(p.read_text(encoding="utf-8-sig")).items():
+            if key in allowed and isinstance(value,str):
+                os.environ.setdefault(key,value)
+_desk_settings()
+
+SKILLS = gm_catalog.skills(os.getenv("GM_TOOLS_SKILL_INDEX") or
+                           Path(__file__).parent / "data/gm_skill_catalog.md")
 TASKS = {
     "session_open": ("campaign-dispatch", SURFACE_SKILL, "campaign-session-protocol"),
     "session_close": ("campaign-session-protocol",),
@@ -111,6 +112,14 @@ def request_json(url, headers, body=None, *, method=None):
 
 
 def github_file(repo, revision, path):
+    cache = os.getenv("GM_TOOLS_SKILL_CACHE")
+    if cache and re.fullmatch("[a-f0-9]{40}", revision):
+        try:
+            hit = gm_catalog.cached_skill(cache, f"https://github.com/{repo}/blob/{revision}/{path}")
+        except (OSError, ValueError) as exc:
+            raise ProviderError(f"Cannot verify skill cache: {exc}") from None
+        if hit is not None:
+            return hit
     headers = {"Accept": "application/vnd.github+json", "User-Agent": "new-path-gm-tools"}
     token = os.getenv("GM_TOOLS_GITHUB_TOKEN")
     if token:

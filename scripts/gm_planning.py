@@ -101,8 +101,40 @@ def native_plan(facts, scenes, completed):
 
 
 def check_adventure_branch(assumptions: dict | None = None, completed_scenes: list[str] | None = None,
-                           model: dict | None = None) -> dict:
-    """Evaluate authored scenes, prerequisites and alternatives for this hypothetical departure."""
+                           model: dict | None = None, lane: str | None = None, location: str | None = None,
+                           clock: dict | None = None, route_facts: dict | None = None,
+                           source_reads: dict | None = None, gate_reviews: dict | None = None,
+                           load_skills: bool = True) -> dict:
+    """Route a destination using lane, location and clock, or evaluate an explicit authored planning model."""
+    if any(x is not None for x in (lane, location, clock, route_facts, source_reads, gate_reviews)):
+        from .gm_catalog import route, norm
+        from .gm_tools import load_gm_skill, SURFACE_SKILL
+        if any(x is not None for x in (model, assumptions, completed_scenes)):
+            raise ValueError("Use route_facts for an indexed destination or supply a separate authored model")
+        ans = route(lane, location, clock, route_facts, source_reads, gate_reviews)
+        if "matches" in ans and load_skills:
+            selected = ans["next_skills"]
+            if not selected and not ans["matches"] and norm(lane) in {"arik","arik north","arik baen","shivan"}:
+                selected = ["world-texture-engine"]
+            ans["skills_opened"] = {}
+            for name in selected:
+                if name == SURFACE_SKILL:
+                    receipt = load_gm_skill(skill=name, arc="shivan-waterdeep" if norm(lane)=="shivan" else "arik-north")
+                elif name == "empire-operations-engine":
+                    from .gm_tools import TASK_REFERENCES
+                    receipt = load_gm_skill(skill=name, references={name:list(TASK_REFERENCES[("domain",name)])})
+                elif name == "world-texture-engine":
+                    receipt = load_gm_skill(skill=name, references={name:["references/social-texture.md","references/travel-communication.md"]})
+                else:
+                    receipt = load_gm_skill(skill=name)
+                ans["skills_opened"][name] = receipt
+        return ans
+    if model is None and assumptions is None and completed_scenes is None and not os.getenv("GM_TOOLS_PLANNING_MODEL"):
+        bin_path = os.getenv("GM_TOOLS_PLANNING_BIN")
+        if os.getenv("GM_TOOLS_PLANNING_BACKEND") == "rust" and bin_path and not Path(bin_path).is_file():
+            raise ValueError(f"Configured Rust planning executable is unavailable: {bin_path}")
+        return {"status":"destination_required","required":["lane","location","clock"],
+                "hint":"Use an explicit model for a scenario-only preview."}
     model = material(model)
     facts = evidence(model, assumptions)
     scenes = model["scenes"]

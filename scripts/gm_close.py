@@ -256,7 +256,8 @@ def save_close(key, record, effects):
 def reconcile_session_close(session: str, heading: str, source: str, claims: list[dict] | None = None,
                             changes: list[dict] | None = None, rolls: list[dict] | None = None,
                             master_markdown: str | None = None, played: bool = False, save: bool = False,
-                            universe: str = "Universe 2", reviewed: bool = False) -> dict:
+                            universe: str = "Universe 2", reviewed: bool = False,
+                            shared_register: str | None = None, register_url: str | None = None) -> dict:
     """Compare the master-log section, claims and receipts. Save a reviewed U2 close once."""
     if universe != "Universe 2":
         return {"status": "out_of_scope", "universe": universe}
@@ -295,4 +296,12 @@ def reconcile_session_close(session: str, heading: str, source: str, claims: lis
     if findings or not played or not reviewed or not any(line.strip() for line in lines[1:]):
         return {"status": "needs_review", "session": session, "findings": findings,
                 "requires": "Confirmed played session with reviewed prose and reconciled receipts"}
+    common = os.getenv("GM_TOOLS_SHARED_CLOSE_URL") or register_url
+    if common:
+        from .gm_shared_close import plan
+        if register_url and register_url != common:
+            raise ValueError("Reply came from a different close register")
+        return plan(common, shared_register, session, record)
+    if shared_register is not None:
+        raise ValueError("Identify the shared register before using it")
     return save_close(session, record, effects)
