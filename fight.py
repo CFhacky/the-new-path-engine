@@ -156,7 +156,7 @@ def sheet(name, pit_cards):
         D35E_NOTES["GURPS 4e " + report["card"]["name"]] = notes
         return report, actor
     raise SystemExit(f"unknown fighter {name!r}; try: {', '.join(names())} "
-                     "or any D35E creature (python fight.py --list)")
+                     "or any D35E or GURPS 4e Codex creature (python fight.py --list)")
 
 
 def teams(fighters):
@@ -294,6 +294,8 @@ def main(argv=None):
         print("Fighters: " + ", ".join(names()))
         d35e = sorted(d35e_names())
         print(f"\nD35E creatures ({len(d35e)}): " + ", ".join(d35e))
+        g4 = sorted(codex_gurps4.creature_names())
+        print(f"\nGURPS 4e Codex creatures ({len(g4)}): " + ", ".join(g4))
         return 0
     side_a, side_b = teams([x.lower() for x in args.fighters])
     title = " and ".join(side_a) + " vs " + " and ".join(side_b)

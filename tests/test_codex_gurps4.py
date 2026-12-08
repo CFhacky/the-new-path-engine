@@ -122,6 +122,20 @@ class Contract(unittest.TestCase):
         with self.assertRaises(ValueError):
             expand("{__import__('os')}", {})
 
+    def test_combination_costs_a_point_per_attack(self):
+        """Combinations pay one extra point per attack: default+1 is 4 points
+        for two attacks, 5 for three, and the text's examples buy +6 for 9
+        and 10 points."""
+        table = {v["name"]: v["rule"]["effects"][0]["skill"] for v in rules_table().values()
+                 if v["name"].startswith("Combination")}
+        self.assertEqual(len(table), 4, table)
+        two, three = table["Combination – 2 Attacks"], table["Combination – 3 Attacks"]
+        self.assertEqual(expand(two, dict(base=16, points=3)), 10)
+        self.assertEqual(expand(two, dict(base=16, points=4)), 11)
+        self.assertEqual(expand(two, dict(base=16, points=9)), 16)
+        self.assertEqual(expand(three, dict(base=26, points=5)), 15)
+        self.assertEqual(expand(three, dict(base=26, points=10)), 20)
+
     def test_statblock_parser(self):
         self.assertEqual(statblock.parse_damage("1d-2 cr (Reach C)")[:3], (1, -2, "cr"))
         self.assertEqual(statblock.parse_damage("4d+1 cutting or 2d+2 impaling.")[:3],
@@ -148,6 +162,12 @@ class Contract(unittest.TestCase):
         with contextlib.redirect_stdout(out):
             fight.main(["dog-g4", "vs", "giant-spider-g4", "--seed", "1"])
         self.assertIn("Winner:", out.getvalue())
+        listing = io.StringIO()
+        with contextlib.redirect_stdout(listing):
+            fight.main(["--list"])
+        self.assertIn(f"GURPS 4e Codex creatures ({len(c.creature_names())})",
+                      listing.getvalue())
+        self.assertIn("dog-g4", listing.getvalue())
 
 
 def same_turn(test, exe, state, plan):

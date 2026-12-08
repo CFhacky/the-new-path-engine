@@ -262,11 +262,15 @@ def _skill_check():
                                                       effects=[])])
 
 
-def technique(default, maximum, difficulty):
+def technique(default, maximum, difficulty, extra=0):
     """A technique check from its base skill level (``base``) and points, the
     gcs_gurps.compile_technique arithmetic: default modifier, +1 per point
-    (Average) or per point after the first (Hard), capped at the maximum."""
-    gain = "points" if difficulty == "a" else "max(0, points-1)"
+    (Average) or per point after the first (Hard), capped at the maximum.
+
+    ``extra`` is a surcharge paid before the first level: a Combination costs
+    one more point per attack (default+1 is 4 points for two attacks, 5 for
+    three; the text's worked examples buy +6 for 9 and 10 points)."""
+    gain = "points" if difficulty == "a" else f"max(0, points-{1 + extra})"
     level = f"min(base+({default})+{gain}, base+({maximum}))"
     return entry("gurps_technique",
                  dict(time=MAIN, manual=True,
@@ -290,9 +294,9 @@ OTHER.update({
                  "audience effects of the four Enthrallment skills"]),
     ("gurps_technique", "Arm or Wrist Lock"): technique("0", "4", "a"),
     ("gurps_technique", "Lower-Body Head Lock"): technique("-5", "0", "h"),
-    ("gurps_technique", "Combination – 2 Attacks"): technique("-6", "0", "h"),
-    ("gurps_technique", "Combination – 3 Attacks"): technique("-12", "0", "h"),
-    ("gurps_technique", "Combination, 2H – 2 Attacks"): technique("-4", "0", "h"),
-    ("gurps_technique", "Combination, 2H – 3 Attacks"): technique("-9", "0", "h"),
+    ("gurps_technique", "Combination – 2 Attacks"): technique("-6", "0", "h", extra=2),
+    ("gurps_technique", "Combination – 3 Attacks"): technique("-12", "0", "h", extra=3),
+    ("gurps_technique", "Combination, 2H – 2 Attacks"): technique("-4", "0", "h", extra=2),
+    ("gurps_technique", "Combination, 2H – 3 Attacks"): technique("-9", "0", "h", extra=3),
     ("gurps_technique", "Retain Weapon – Ranged"): technique("0", "5", "h"),
 })

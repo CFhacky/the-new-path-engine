@@ -48,7 +48,7 @@ Prose rows are hand translations (`codex_gurps4_lib/translations.py`) into `abil
 | pre-cast buffs (Flaming, Icy and Lightning Weapon or Missiles, Sharpen, Invisibility, Haste, Flight, Hawk Flight) | 11 | `initial` fixed self `mod` |
 | traits (Teeth, Vampiric Bite, Invisibility, Flight, Enhanced Defenses) | 5 | `profile` at the wielder's ST, or encounter `mod` |
 | gear (Shield Bash, Dueling Polearm) | 2 | `profile` |
-| techniques (Arm or Wrist Lock, Lower-Body Head Lock, the Combination and Retain Weapon rows) | 7 | `native_check` at default + points, capped |
+| techniques (Arm or Wrist Lock, Lower-Body Head Lock, the Combination and Retain Weapon rows) | 7 | `native_check` at default + points, capped (Combinations pay one extra point per attack before the first level) |
 | skill (Enthrallment) | 1 | `native_check` at Will |
 
 A row counts as converted only when its rule, compiled at its sample parameters, validates in `abilities.py`.

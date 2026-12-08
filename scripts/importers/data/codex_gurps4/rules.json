@@ -1088,7 +1088,7 @@
    "effects": [
     {
      "op": "native_check",
-     "skill": "{min(base+(-6)+max(0, points-1), base+(0))}",
+     "skill": "{min(base+(-6)+max(0, points-3), base+(0))}",
      "effects": []
     }
    ]
@@ -1122,7 +1122,7 @@
    "effects": [
     {
      "op": "native_check",
-     "skill": "{min(base+(-12)+max(0, points-1), base+(0))}",
+     "skill": "{min(base+(-12)+max(0, points-4), base+(0))}",
      "effects": []
     }
    ]
@@ -1156,7 +1156,7 @@
    "effects": [
     {
      "op": "native_check",
-     "skill": "{min(base+(-4)+max(0, points-1), base+(0))}",
+     "skill": "{min(base+(-4)+max(0, points-3), base+(0))}",
      "effects": []
     }
    ]
@@ -1190,7 +1190,7 @@
    "effects": [
     {
      "op": "native_check",
-     "skill": "{min(base+(-9)+max(0, points-1), base+(0))}",
+     "skill": "{min(base+(-9)+max(0, points-4), base+(0))}",
      "effects": []
     }
    ]
