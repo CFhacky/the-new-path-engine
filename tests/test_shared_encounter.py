@@ -95,7 +95,8 @@ class Shared(unittest.TestCase):
                dict(attacker=dict(name='a'),targets=['b'])]
         data=dict(seed=17,state=[dict(name='a',incapacitated=True,hp=100),
                                 dict(name='b',hp=100)],turns=turns)
-        run=encounter.resolve_encounter
+        # The Python roster rollback; test_encounter_kernel runs the same on the kernel.
+        run=lambda d: encounter.resolve_encounter(d, python=True)
         whole=run(data)
         first=run(dict(data,turns=turns[:1]))
         self.assertTrue(first['events'][0]['turn_skipped'])
@@ -116,18 +117,23 @@ class Shared(unittest.TestCase):
 
     def test_validation(self):
         with self.assertRaises(ValueError):
-            encounter.resolve_encounter(dict(state=[dict(name='a')]*2,turns=[]))
+            encounter.resolve_encounter(dict(state=[dict(name='a')]*2,turns=[]),python=True)
 
     def test_factory_and_shared_skill_stream(self):
+        # Hooks stay a fused_round primitive: the encounter runner runs on the
+        # roster turn, which cannot call Python callbacks, and refuses them.
         def choose(actor, target, strike):
             skill_check.check_35e("fixture", 10)
             return f.StrikeHooks()
-        data=dict(seed=19,state=[dict(name='a'),dict(name='b')],
-                  turns=[dict(attacker=dict(name='a'),targets=['b'])])
-        first=encounter.resolve_encounter(data,hooks=choose)
-        self.assertEqual(first,encounter.resolve_encounter(data,hooks=choose))
-        event=first['events'][0]
-        self.assertEqual(event['dice'][1],[20,event['strike_log'][0]['initial_d20']])
+        data=dict(seed=19,attacker=dict(name='a'),targets=[dict(name='b')])
+        first=f.resolve_round(data,hooks=choose)
+        self.assertEqual(first,f.resolve_round(data,hooks=choose))
+        self.assertIn('initial_d20',first['strike_log'][0])
+        encounter_data=dict(seed=19,state=[dict(name='a'),dict(name='b')],
+                            turns=[dict(attacker=dict(name='a'),targets=['b'])])
+        for python in (True, False):
+            with self.assertRaisesRegex(NotImplementedError,'hooks'):
+                encounter.resolve_encounter(encounter_data,hooks=choose,python=python)
 
     def test_critical_persists_in_json(self):
         data=dict(attacker=dict(name='a',attack_bonus=30),targets=[dict(name='b',hp=101)])

@@ -4,6 +4,8 @@ No decision here changes a sheet. Check current ratifications before escalating 
 
 The owner answered every open item on 7 December 2026 (sections below). Still with the owner: whether Assertion, storm Balor and storm Wave come from the body or the blade ([below](#storm-form-through-disarm-7-december-2026)).
 
+Opened 8 December 2026: what the roster turn should do with the fused_round declarations it refuses ([below](#legacy-combat-runners-on-the-roster-8-december-2026)).
+
 Still open, unchanged:
 
 * What precision does each sense permit? Separate awareness from exact targeting. The published SRD 3.5 hearing table and the blindsight, blindsense, tremorsense and scent rules now run ([independent sensing](CONTROL_FIXTURES.md#independent-sensing)).
@@ -31,6 +33,25 @@ Still with the owner:
 
 * **Mutual knockout.** When both sides go down in one turn, the duel resolver gave the fight to the second sheet; the roster records a draw. `characters.py run` now records the draw and flags it as above. Confirm the draw, or rule otherwise for both.
 * **Score goal.** Should the roster gain the duel's score goal (a side concedes once the other has scored the goal), or does `--goal` stay refused?
+
+### encounter.py and fused_round on the roster and kernel turn (8 December 2026)
+
+Owner ruling, 8 December 2026: the older combat runners are routed through the shared roster and the kernel turn, so no combat path stays on Python-only orchestration. `scripts/encounter.py` and the `scripts/fused_round.py` command line now run each declared turn as a two-actor roster scene (`roster.start`) on the kernel turn by default, with `--python` (`python=True`) as the explicit rollback to `roster.step`. On the dice the kernel turn consumed, `fused_round.resolve_round` reproduces every strike and record ([tests](../tests/test_encounter_kernel.py)). No rule value changed, no book text is involved, and no committed trace or fixture was regenerated.
+
+Seed compatibility: seeds recorded before this change do not reproduce under the roster runner. Each turn now seeds a roster scene from the first 48 bits of SHA-256 over `"{seed}/{index}"`; the earlier encounter.py drew from `random.Random("{seed}/{index}")` and `fused_round.py --seed N` from `seeded(N)`. `--python` is the roster rollback, not the earlier stream. Replaying or resuming an earlier archive needs the encounter.py and fused_round.py of the commit it was recorded at. The output carries no stream-version field, so a cross-version resume is not refused automatically; whether to add one is for the owner.
+
+Still open. Each is refused with a named `kernel_bridge.Unsupported` reason until the owner decides whether, and from what source, the roster turn gains it:
+
+* **Stance declaration.** The kernel carries and unwinds a fused stance (`stance`, `stance_defense_delta`) but nothing declares one. Only All-Out's +4 to-hit and loss of active defenses is in SKILL.md; the Aggressive and Defensive numbers in `fused_round.STANCES` are the script's own unsourced spread. A turn declaring any stance but Guarded is refused.
+* **Strike talents.** Strike Mighty Blow, Strike to Injure and Blood-Rite Fury have no roster profile field (the kernel hardcodes `strike_to_injure_bonus` 0).
+* **Targeted strikes** (vitals, neck, limb) and **`ignores_armor` weapons.** The roster profile has no hit-location declaration, and skips DR only for typed energy and rays.
+* **Several struck participants in one turn** (Whirlwind with a strike per target) and **mixed Deceptive Attack spends** within one routine. The roster turn strikes one opponent with one spend per profile.
+* **Block.** The roster selects only Dodge or Parry ([MECHANICS_INVENTORY](MECHANICS_INVENTORY.md)).
+* **Mob morale.** `fused_round.check_morale` (2d6 against 7, −2 with the leader down; the script's own ruling, not a sourced test) has no roster or kernel step. A turn whose listed targets include a mob with a due test is refused; a mob below every threshold runs.
+* **A participant already down, and strikes after it drops.** The roster ends the encounter when a side is down, so a turn by or against a participant at 0 HP or below (or unconscious) is refused, and an iterative routine stops once the struck participant drops. fused_round kept striking and rolled the crit table for each below-zero hit.
+* **A staggered actor.** The roster lets a staggered actor (nonlethal damage equal to current hit points; 3.5e PH p. 146) take one standard action, and the declaration compiles a full-attack routine, so the turn is refused. fused_round resolved the whole routine. Whether the roster turn should instead strike once as a standard action is for the owner. A staggered participant can still be struck.
+* **StrikeHooks.** Python callbacks cannot run in the kernel turn; `encounter.resolve_encounter` refuses them. They stay on the reference `fused_round.resolve_round`.
+* **Retsu rehearsal playback.** `examples/roster/rehearsal.py` subclasses `roster.Turn` and replaces each carrier ability's effect with a journal event bundle, which `scripts/replay_journal.py` resolves through `fused_round.resolve_round` with its `Rules` hooks; `scripts/combat_log.py` (`retsu`) records it. The playback is journal code and stays in Python. Routing it through the kernel needs a bundle op: a sheet effect naming a bundle in the static `bundles` state key (the kernel already treats it as static), whose kernel step replays each retained declaration (strike, dice, check, save, automatic) against the tape, with the `Rules` hooks (favored rolls, natural limits, 50% miss chances, precision and energy riders after DR, damage immunity) expressed as declaration data rather than Python. Whether to build it is for the owner.
 
 ## Ratified 7 December 2026
 
