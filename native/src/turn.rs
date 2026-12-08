@@ -52,6 +52,14 @@ pub enum Stop {
 
 type R<T> = Result<T, Stop>;
 
+/// roster.start's dodge_override: a labelled fixture value, never a conversion.
+fn dodge_override(v: &Value) -> bool {
+    v.as_object().is_some_and(|o| {
+        o.len() == 2
+            && o.get("value").is_some_and(|x| is_int(x) && x.as_i64().is_some_and(|x| x >= 0))
+            && o.get("label").and_then(Value::as_str).is_some_and(|l| !l.trim().is_empty())
+    })
+}
 fn reject<T>(why: impl Into<String>) -> R<T> {
     Err(Stop::Rejected(why.into()))
 }
@@ -142,6 +150,7 @@ const UNIT_KEYS: &[&str] = &[
     "dreams",
     "observed_immunity",
     "assessed",
+    "dodge_override",
 ];
 const NATIVE_KEYS: [&str; 25] = [
     "name",
@@ -236,9 +245,9 @@ const PROVOKING: [&str; 6] = [
 const CASTING: &str = "cast a spell (1 action casting time)";
 /// skill_check.ACTIONS_TABLE["_source"].
 const ACTION_SOURCE: &str = "PH p.133-160";
-const ACTOR_KEYS: [&str; 32] =
+const ACTOR_KEYS: [&str; 34] =
     ["regeneration", "regen_start", "shared_hp", "shared_pools", "arrival", "exit", "fly", "lethal_bindings", "disarm_profiles", "disarm_size", "counter_disarm", "languages", "living", "darkvision", "shadow_step", "dodge_target", "omitted_lethal_triggers", "fields",
-     "mobility", "ranges", "requires_ground", "tumble", "reach", "id", "team", "position", "speed", "spells", "standard", "opportunity", "flat_footed", "summoned_by"];
+     "mobility", "ranges", "requires_ground", "tumble", "reach", "id", "team", "position", "speed", "spells", "standard", "opportunity", "flat_footed", "summoned_by", "sheet", "dodge_override"];
 /// Every declaration key the roster accepts (roster.py `run`).
 const DECLARATIONS: [&str; 23] = [
     "toward",
@@ -265,9 +274,9 @@ const DECLARATIONS: [&str; 23] = [
     "drop_item",
     "note_scent",
 ];
-const SUPPORTED_DECLARATIONS: [&str; 18] = [
+const SUPPORTED_DECLARATIONS: [&str; 20] = [
     "stride", "exit", "main", "swift", "target", "power_attack", "expertise", "move", "path", "ready", "withdraw", "tumble",
-    "tumble_order", "accelerated_tumble", "form", "drop_item", "retrieve", "purge_group",
+    "tumble_order", "accelerated_tumble", "form", "drop_item", "retrieve", "purge_group", "dodge_target", "flanking",
 ];
 /// abilities.action_evidence("drop an item"): the pinned action-table row's receipt.
 const DROP_EVIDENCE: (&str, &str) = ("drop an item", "b3f0532d879c6ee8c17a65b489f6c8322597ae0660e3315731cadc0c85c79253");
@@ -775,6 +784,8 @@ struct Turn {
     pending_expertise: Option<(String, i64, Value)>,
     /// abilities.Turn.purge_selection: (actor, main action, condition group).
     purge_selection: Option<(usize, String, String)>,
+    /// roster.Turn.flanking_pair: an adjudicated flank for this turn only.
+    flanking_pair: Option<(usize, usize)>,
     /// abilities.Turn.adaptive: actors whose reactions tactics.select ranks.
     adaptive: Vec<bool>,
     /// tactics_revision 2 (tactics.select `cautious`).
@@ -968,6 +979,7 @@ impl Turn {
                 || !a.get("darkvision").map_or(true, feet)
                 || !a.get("shadow_step").map_or(true, feet)
                 || !a.get("dodge_target").map_or(true, Value::is_string)
+                || !a.get("dodge_override").map_or(true, dodge_override)
                 || !a.get("ranges").map_or(true, |v| table(v, &feet))
                 || !a.get("requires_ground").map_or(true, |v| table(v, &|t: &Value| t.is_string()))
                 || !a.get("omitted_lethal_triggers").map_or(true, |v| table(v, &|t: &Value| t.is_string()))
@@ -1279,6 +1291,7 @@ impl Turn {
             pending_recovery: false,
             pending_expertise: None,
             purge_selection: None,
+            flanking_pair: None,
             watch,
             sensing,
             partner: vec![None; n],
@@ -1694,6 +1707,9 @@ impl Turn {
         }
         if !u.get("dodge_target").map_or(true, |t| t.as_u64().is_some()) {
             return unsupported("dodge target");
+        }
+        if !u.get("dodge_override").map_or(true, dodge_override) {
+            return unsupported("dodge override");
         }
         if !u.get("fatigue").is_some_and(|f| f.as_u64().is_some()) {
             return unsupported("fatigue");
@@ -2852,6 +2868,33 @@ impl Turn {
     fn prepare_action(&mut self, plan: &mut Map<String, Value>) -> R<bool> {
         let i = self.i;
         let mut spent = false;
+        // roster.Turn.prepare_action: designated Dodge and adjudicated flank.
+        for key in ["dodge_target", "flanking"] {
+            let Some(v) = plan.get(key).cloned() else { continue };
+            let Some(j) = v.as_str().and_then(|v| self.ids.iter().position(|id| id == v)) else {
+                return reject("unknown designated opponent");
+            };
+            if !self.enemies(i).contains(&j) || !self.sees(i, j) {
+                return reject("unavailable designated opponent");
+            }
+            if key == "dodge_target" {
+                // abilities.Turn.feat_receipt: the passing row's hash, empty or not.
+                let row = self.sheets[i].get("feat_checks").and_then(Value::as_array).and_then(|rows| {
+                    rows.iter().find(|r| r["name"].as_str().is_some_and(|n| n.to_lowercase() == "dodge") && r["status"] == json!("pass"))
+                }).cloned();
+                let Some(row) = row else {
+                    return reject("requires qualified Dodge");
+                };
+                let Some(source) = row.get("sha256").filter(|v| v.is_string()).cloned() else {
+                    return unsupported("feat receipt without a hash");
+                };
+                self.s["units"][i]["dodge_target"] = json!(j);
+                self.event(json!({"actor": i, "dodge_target": self.ids[j], "source": source}));
+            } else {
+                self.flanking_pair = Some((i, j));
+                self.event(json!({"actor": i, "adjudicated_flank": self.ids[j]}));
+            }
+        }
         let unit = &self.s["units"][i];
         if (unit.get("held_by").is_some() || unit.get("holding").is_some())
             && ["path", "move", "shadow"].iter().any(|k| plan.contains_key(*k))
@@ -4784,10 +4827,10 @@ impl Turn {
 
     /// abilities.Turn.cunning (no flanking declarations are supported).
     fn cunning(&self, i: usize, j: usize, e: &Value) -> i64 {
-        if e.get("ranged") == Some(&json!(true)) || e.get("check_bonus").is_some() {
+        if e.get("ranged").is_some_and(truthy) || e.get("check_bonus").is_some() {
             return 0;
         }
-        if self.s["units"][j].get("flat_footed") == Some(&json!(true)) {
+        if self.s["units"][j].get("flat_footed").is_some_and(truthy) || self.flanking_pair == Some((i, j)) {
             return self.warblade_bonus(i, "Battle Cunning");
         }
         0
@@ -5360,9 +5403,13 @@ impl Turn {
                 _ => {
                     // The rating hook: Dodge against the best Parry.
                     let form = self.form(j);
-                    let dodge = form.get("dodge").filter(|v| !v.is_null()).or(card.get("dodge")).and_then(Value::as_i64);
-                    if self.s["units"][j].get("dodge_override").is_some() {
-                        return unsupported("Dodge override");
+                    let mut dodge = form.get("dodge").filter(|v| !v.is_null()).or(card.get("dodge")).and_then(Value::as_i64);
+                    let mut basis = None;
+                    if dodge.is_none() {
+                        if let Some(o) = self.s["units"][j].get("dodge_override") {
+                            dodge = o["value"].as_i64();
+                            basis = Some(format!("fixture override: {}", o["label"].as_str().unwrap_or("")));
+                        }
                     }
                     let mut primary = Some(form.get("defense").and_then(Value::as_i64).unwrap_or(self.ni(j, "defense_value")));
                     let unbalanced = form.get("unbalanced") == Some(&json!(true));
@@ -5405,6 +5452,9 @@ impl Turn {
                             options.insert("dodge".into(), json!(floor));
                             options.insert("parry".into(), out[1].clone());
                             options.insert("prior_parries".into(), json!(prior));
+                            if let Some(b) = &basis {
+                                options.insert("dodge_basis".into(), json!(b));
+                            }
                             out[2].as_i64().unwrap_or(0)
                         }
                     };
