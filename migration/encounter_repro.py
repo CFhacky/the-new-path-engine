@@ -27,6 +27,7 @@ Usage, from the repository root:
 
     python migration/encounter_repro.py retsu --count 24 --start 5000
     python migration/encounter_repro.py force_dragon --count 24 --start 5000
+    python migration/encounter_repro.py intervention --count 24 --start 5000
 
 Force dragon: Arik's compiled measured card against the published adult
 force dragon (``examples/characters/force-dragon.json``) from the archived
@@ -34,6 +35,11 @@ F002 entry, fresh resources, 140 feet apart. ``DRAGON_OMITTED`` lists what the
 fresh run lacks, beginning with every spell the archived dragon cast. The
 archived dragon dice live in the frozen vault run, so only outcomes are
 compared.
+
+Intervention: the same opening with Arauthator (``examples/characters/
+arauthator.json``, the archived test reconstruction) entering 360 feet off in
+the archived arrival round. Three fighters, each its own team; the driver
+(``route``) only closes each on its nearest visible enemy.
 """
 
 import argparse, collections, copy, json, math, os, sys
@@ -46,6 +52,7 @@ import owner_settings as osx  # noqa: E402
 
 RETSU_SHEET = ROOT / "examples/characters/retsu.json"
 DRAGON_SHEET = ROOT / "examples/characters/force-dragon.json"
+ARAUTHATOR_SHEET = ROOT / "examples/characters/arauthator.json"
 # The archived Retsu rehearsal (REPLAYS.md; examples/roster/rehearsal.py).
 ARCHIVED = dict(
     start_round=3,
@@ -78,38 +85,82 @@ DRAGON_OMITTED = [
     "flight, altitude, Hover and Flyby Attack; distance is along one line",
     "the archived adapter's defense bounds, reduced Dodge and deferred injury",
 ]
-# name: (Arik's pit mode, opponent sheet, opponent actor, archived HP entry or None).
+# The archived Intervention (REPLAYS.md): the F002 opening, with Arauthator
+# entering in round seven 360 ft off; he escaped at 313 HP, the force dragon
+# fell at -12 and Arik ended 196/196 in round thirteen.
+INTERVENTION_ARCHIVED = dict(
+    start_round=1, end_round=13, arrival=7, arik_hp=[196, 196], dragon_hp=[877, -12],
+    arauthator_hp=[313, 313], arauthator="escaped", dice=382,
+)
+INTERVENTION_OMITTED = DRAGON_OMITTED + [
+    "Arauthator's breath, crush, Snatch, spells, spell-like abilities, flight and burrow",
+    "the archived controllers' knowledge rules and Arauthator's withdrawal to the north exit",
+    "the archived arrival roll (2+1d6): the fresh run uses the archived round seven",
+]
+FORCE = dict(id="Force", team="Force", living=True, position=[DRAGON_GAP, 0, 0], speed=60, reach=15)
+# name: (Arik's pit mode, [(opponent sheet, opponent actor)], archived HP entry or None).
 ENCOUNTERS = {
-    "retsu": ("bound", RETSU_SHEET, dict(
+    "retsu": ("bound", [(RETSU_SHEET, dict(
         id="Retsu", team="Retsu", living=True, position=[GAP, 0, 0], speed=40,
         regeneration=20, regen_start=2,
-    ), ARCHIVED["retsu_hp"][0]),
-    "force_dragon": ("measured", DRAGON_SHEET, dict(
-        id="Force", team="Force", living=True, position=[DRAGON_GAP, 0, 0], speed=60, reach=15,
-    ), None),
+    ))], ARCHIVED["retsu_hp"][0]),
+    "force_dragon": ("measured", [(DRAGON_SHEET, FORCE)], None),
+    "intervention": ("measured", [(DRAGON_SHEET, FORCE), (ARAUTHATOR_SHEET, dict(
+        id="Arauthator", team="Arauthator", living=True, position=[0, 360, 0], speed=60, reach=10,
+        arrival=INTERVENTION_ARCHIVED["arrival"],
+    ))], None),
 }
 
 
 def cards(name="retsu"):
-    mode, sheet, _, _ = ENCOUNTERS[name]
-    return [pit.prepare(mode, "default")[0], characters.compile_files([sheet])]
+    mode, others, _ = ENCOUNTERS[name]
+    return [pit.prepare(mode, "default")[0]] + [characters.compile_files([x]) for x, _ in others]
 
 
 def people(reports, name="retsu"):
-    mode, _, opponent, _ = ENCOUNTERS[name]
-    gap = opponent["position"][0]
-    out = pit.actors([reports[0], pit.prepare(mode, "default")[1]], gap)
-    out[1] = dict(opponent)
-    return out
+    mode, others, _ = ENCOUNTERS[name]
+    out = pit.actors([reports[0], pit.prepare(mode, "default")[1]], others[0][1]["position"][0])
+    return out[:1] + [dict(x) for _, x in others]
+
+
+def route(t):
+    """Three or more fighters: close on the nearest visible enemy, nothing else.
+
+    Like the pit driver this supplies only a route; every action is the
+    fighter's own policy.
+    """
+    i = t.i
+    if not t.present(i):
+        return {}
+    me = t.people[i]["position"]
+    foes = [
+        j for j in range(len(t.people))
+        if j != i and t.alive(j) and t.present(j) and t.sees(i, j)
+        and t.people[j]["team"] != t.people[i]["team"]
+    ]
+    if not foes:
+        return {}
+    j = min(foes, key=lambda j: math.dist(me, t.people[j]["position"]))
+    reach, d = max(t.people[i].get("reach", 5), 5), math.dist(me, t.people[j]["position"])
+    if d <= reach:
+        return {}
+    step = min(d - reach, t.people[i].get("speed", 30))
+    return dict(move=[me[k] + (t.people[j]["position"][k] - me[k]) * step / d for k in range(3)])
+
+
+def plan(t, name, logs):
+    """The driver's route for the turn ``t`` is about to run."""
+    if len(t.people) > 2:
+        return route(t)
+    return pit.choose(t, ENCOUNTERS[name][0], logs)
 
 
 def setup(reports, seed, tape=None, name="retsu"):
     s = r.start(reports, people(reports, name), seed, True)
-    entry = ENCOUNTERS[name][3]
+    entry = ENCOUNTERS[name][2]
     if entry is not None:
         s["units"][1]["native"]["hp"] = entry
-    other = ENCOUNTERS[name][2]["id"]
-    pit.settings(s, None, None, None, None, {"Arik": "veteran", other: "veteran"})
+    pit.settings(s, None, None, None, None, {x["id"]: "veteran" for x in s["actors"]})
     if tape is not None:
         s.update(tape=[list(f) for f in tape], cursor=0)
     return s
@@ -118,13 +169,11 @@ def setup(reports, seed, tape=None, name="retsu"):
 def bout(reports, seed, tape=None, limit=120, name="retsu"):
     """One fresh run: final state, turn logs and, on a tape, where it stopped."""
     s = setup(reports, seed, tape, name)
-    mode = ENCOUNTERS[name][0]
     logs, stopped = [], None
     while not s["winner"] and s["index"] < limit:
         t = r.Turn(copy.deepcopy(s))
-        plan = pit.choose(t, mode, logs)
         try:
-            s, log = r.step(s, plan)
+            s, log = r.step(s, plan(t, name, logs))
         except ValueError as e:
             if tape is None or "retained di" not in str(e):
                 raise
@@ -193,6 +242,33 @@ def dragon_outcomes(count=24, start=5000):
     )
 
 
+def intervention_outcomes(count=24, start=5000):
+    reports = cards("intervention")
+    rows = {}
+    for seed in range(start, start + count):
+        state, logs, _ = bout(reports, seed, limit=240, name="intervention")
+        row = summary(state, logs, "intervention")
+        row["arauthator"] = (
+            "escaped" if "Arauthator" in state["escaped"]
+            else ("fell" if state["units"][2]["native"]["hp"] <= 0 else "standing")
+        )
+        rows[seed] = row
+    n = len(rows)
+    rate = lambda k: dict(count=k, interval=osx.wilson(k, n))
+    return dict(
+        archived=INTERVENTION_ARCHIVED,
+        omitted=INTERVENTION_OMITTED,
+        seeds=n,
+        winners=dict(collections.Counter(x["winner"] or "unresolved" for x in rows.values())),
+        dragon_falls=rate(sum(x["hp"][1] <= 0 for x in rows.values())),
+        arik_untouched=rate(sum(x["hp"][0] >= INTERVENTION_ARCHIVED["arik_hp"][1] for x in rows.values())),
+        arauthator=dict(collections.Counter(x["arauthator"] for x in rows.values())),
+        arauthator_escapes=rate(sum(x["arauthator"] == "escaped" for x in rows.values())),
+        rounds=dict(sorted(collections.Counter(x["rounds"] for x in rows.values()).items())),
+        per_seed=rows,
+    )
+
+
 def journal_tape(path):
     """The journal's retained faces in order, checked against the archive's pin."""
     import replay_journal as journal
@@ -222,7 +298,8 @@ if __name__ == "__main__":
     p.add_argument("--count", type=int, default=24)
     p.add_argument("--start", type=int, default=5000)
     a = p.parse_args()
-    out = (outcomes if a.encounter == "retsu" else dragon_outcomes)(a.count, a.start)
+    out = dict(retsu=outcomes, force_dragon=dragon_outcomes, intervention=intervention_outcomes)[
+        a.encounter](a.count, a.start)
     out.pop("per_seed")
     journal = os.environ.get("NEW_PATH_RETSU_JOURNAL")
     if journal and a.encounter == "retsu":

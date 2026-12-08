@@ -72,17 +72,45 @@ class FreshForceDragon(unittest.TestCase):
         self.assertEqual(len(rep["dragon_damage_taken"]), COUNT)
 
 
+class FreshIntervention(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.report = er.intervention_outcomes(COUNT, START)
+
+    def test_outcomes_against_the_archived_intervention(self):
+        rep = self.report
+        self.assertTrue(rep["omitted"])
+        self.assertEqual(sum(rep["winners"].values()), COUNT)
+        self.assertEqual(sum(rep["arauthator"].values()), COUNT)
+        for key in ("dragon_falls", "arik_untouched", "arauthator_escapes"):
+            low, high = rep[key]["interval"]
+            self.assertLessEqual(low, rep[key]["count"] / COUNT, key)
+            self.assertGreaterEqual(high, rep[key]["count"] / COUNT, key)
+
+    def test_the_driver_supplies_routes_only(self):
+        reports = er.cards("intervention")
+        s = er.setup(reports, START, name="intervention")
+        arrived = False
+        while not s["winner"] and s["index"] < 240:
+            t = er.r.Turn(copy.deepcopy(s))
+            p = er.plan(t, "intervention", [])
+            self.assertLessEqual(set(p), {"move"})
+            arrived |= t.i == 2 and t.present(2)
+            s, _ = er.r.step(s, p)
+        self.assertTrue(arrived)
+
+
 @unittest.skipUnless(NATIVE, "native kernel not built")
 class FreshRunsOnTheKernel(unittest.TestCase):
     def test_kernel_turn_plays_the_same_fresh_bouts(self):
         exe = kernel()
         for name in sorted(er.ENCOUNTERS):
-            reports, mode = er.cards(name), er.ENCOUNTERS[name][0]
+            reports = er.cards(name)
             for seed in (START, START + 1):
                 start = er.setup(reports, seed, name=name)
                 walk, plans, dice = copy.deepcopy(start), [], []
-                while not walk["winner"] and walk["index"] < 120:
-                    plan = er.pit.choose(er.r.Turn(copy.deepcopy(walk)), mode, [])
+                while not walk["winner"] and walk["index"] < 240:
+                    plan = er.plan(er.r.Turn(copy.deepcopy(walk)), name, [])
                     walk, log = er.r.step(walk, plan)
                     plans.append(plan)
                     dice += log["dice"]
