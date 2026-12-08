@@ -56,7 +56,7 @@ New actor option `opportunity: "auto"`. A creature with exactly one ordinary mel
 The [combat log sample](combat_log/interrupt-7.md) shows the readied interrupt, the failed check (11 against DC 18) and a rejected over-long move on seed 7.
 
 Found through the log, still open:
-- Being flat-footed before a creature's first turn is a scenario declaration (`flat_footed`), not automatic.
+- Being flat-footed before a creature's first turn can now be derived: `roster.start(..., opening="initiative")` makes every creature flat-footed until its first regular turn (PH p.137, pinned in `scripts/opening_pins.json`). Combat Reflexes and a recorded `dex_denial_loss` of 0 (Uncanny Dodge) keep their exceptions. `opening="declared"`, the default, keeps the per-actor `flat_footed` declaration, so committed fixtures are unchanged. [Tests](../tests/test_flat_footed_opening.py)
 - The control sheets declare a Parry (`defense`) but no `dodge`. The resolver used to default a missing Dodge to 0. It now keeps it unresolved; see below.
 
 ## Hybrid Dodge basis

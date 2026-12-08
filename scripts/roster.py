@@ -157,7 +157,12 @@ def familiarize(state, familiar):
             )
 
 
-def start(reports, actors, seed=0, scoped=False, zones=None):
+def start(reports, actors, seed=0, scoped=False, zones=None, opening="declared"):
+    """``opening="initiative"`` derives the opening flat-footed state (PH
+    p.137, ``opening_receipt``): every creature is flat-footed until its first
+    regular turn, which clears it. ``"declared"`` keeps the per-actor
+    ``flat_footed`` scene declaration."""
+    require(opening in ("declared", "initiative"), "opening is declared or initiative")
     zones = deepcopy(zones or [])
     terrain.validate(zones)
     actors = deepcopy(actors)
@@ -171,6 +176,9 @@ def start(reports, actors, seed=0, scoped=False, zones=None):
     require(len({x["team"] for x in actors}) > 1, "need opposing teams")
     units = [a.unit(r) for r in reports]
     for i, x in enumerate(actors):
+        if opening == "initiative":
+            require("flat_footed" not in x, "flat_footed is derived from initiative")
+            units[i]["flat_footed"] = True
         if x.get("flat_footed"):
             require(x["flat_footed"] is True, "flat_footed must be boolean")
             units[i]["flat_footed"] = True
