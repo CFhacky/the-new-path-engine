@@ -24,7 +24,8 @@ import re
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
-VENDOR = ROOT / "vendor" / "d35e"
+VENDOR = ROOT / "vendor" / "d35e-community"
+SOURCE = "vendor/d35e-community/packs/"
 PACKS = VENDOR / "packs"
 
 
@@ -436,7 +437,7 @@ def casting_rule(data, cost):
     return rule
 
 
-BUFF_ACTION = re.compile(r'Create unique "([^"]+)" from D35E\.commonbuffs on (target|self)')
+BUFF_ACTION = re.compile(r'Create unique "([^"]+)" from "?D35E\.commonbuffs"? on (target|self)')
 LEVEL_ACTION = re.compile(r'Set buff "[^"]+" field data\.level to ([^;]+) on (?:target|self)')
 
 
@@ -713,7 +714,7 @@ def compile_spell(name, level, *, spell_level, concentration, cost, attack=None,
         name=entry["name"],
         level=level,
         rounds=rounds,
-        source=f"vendor/d35e/packs/{pack_name}.db@" + upstream()["commit"][:12],
+        source=SOURCE + f"{pack_name}.db@" + upstream()["commit"][:12],
         sha256=record_digest(entry),
         activation="spell",
         spell_level=spell_level,
@@ -802,7 +803,8 @@ CODEX_MATCH = {
 
 @lru_cache(maxsize=1)
 def converted_creatures():
-    return frozenset(rule_key(x["name"]) for x in convert_bestiary() if x["status"] == "converted")
+    return frozenset(rule_key(x["name"]) for pack_name in CREATURE_PACKS
+                     for x in convert_bestiary(pack_name) if x["status"] == "converted")
 
 
 def codex_converted(family, book, name):
@@ -850,7 +852,7 @@ def compile_modifier(pack_name, name, *, level=1):
         name=entry["name"],
         level=level,
         rounds=0,
-        source=f"vendor/d35e/packs/{pack_name}.db@" + upstream()["commit"][:12],
+        source=SOURCE + f"{pack_name}.db@" + upstream()["commit"][:12],
         sha256=record_digest(entry),
         activation="active buff" if entry.get("type") == "buff" else "passive",
         scope="modifiers for the whole encounter",
@@ -879,7 +881,13 @@ def _modifier_result(pack_name, entry):
 
 def _convert_modifiers(pack_name):
     out = []
+    seen = set()
     for entry in pack(pack_name):
+        if rule_key(entry["name"]) in seen:
+            out.append(dict(name=entry["name"], status="unsupported", tag="source: duplicate name",
+                            detail="the first record of this name is the one compiled"))
+            continue
+        seen.add(rule_key(entry["name"]))
         try:
             out.append(_modifier_result(pack_name, entry))
         except Unsupported as exc:
@@ -945,9 +953,14 @@ ENERGY_IDS = {"energy-fire": "fire", "energy-cold": "cold", "energy-acid": "acid
 PHYSICAL = re.compile(r"^(damage-|[PSB]$|[PSB] (and|or) [PSB]$)")
 
 
-@lru_cache(maxsize=1)
-def creatures():
-    return {rule_key(row["name"]): row for row in pack("bestiary")}
+# Packs of creature actors: the bestiary, and the summon pack (summoned and
+# templated creatures, many not in the bestiary).
+CREATURE_PACKS = ("bestiary", "summon")
+
+
+@lru_cache(maxsize=None)
+def creatures(pack_name="bestiary"):
+    return {rule_key(row["name"]): row for row in pack(pack_name)}
 
 
 def _mod(data, ability):
@@ -1066,14 +1079,14 @@ def full_attack(creature, item):
 DICE_TEXT = re.compile(r"(\d+d\d+)([+-]\d+)?")
 
 
-def creature_card(name, *, defense):
+def creature_card(name, *, defense, pack_name="bestiary"):
     """An engine sheet card for a D35E creature.
 
     ``defense`` is the hybrid Parry the engine requires. D35E has none and no
     general 3.5 conversion is approved (GM_RULINGS_REQUIRED.md), so the caller
     supplies a sourced value or a labelled fixture. ``reviewed`` stays false:
     the card's coverage needs a human review before campaign use."""
-    creature = creatures().get(rule_key(name))
+    creature = creatures(pack_name).get(rule_key(name))
     if creature is None:
         raise KeyError("no D35E creature " + name)
     if type(defense) is not int:
@@ -1145,10 +1158,10 @@ def creature_card(name, *, defense):
         elif res.get("value"):
             resistance[kind] = int(res["value"])
     reductions = [
-        f"DR {value}/{kind or '-'}"
+        f"DR {entry[0]}/{entry[1] or '-'}"
         for item in creature["items"]
-        for value, kind in (item["data"].get("damageReduction") or [])
-        if str(value).strip() not in ("", "0")
+        for entry in (item["data"].get("damageReduction") or [])
+        if str(entry[0]).strip() not in ("", "0")
     ]
     if reductions:
         # 3.5 DR is bypassed by material or alignment; the engine's sheet "dr"
@@ -1175,7 +1188,7 @@ def creature_card(name, *, defense):
         "name": creature["name"],
         "system": "35",
         "status": "D35E bestiary conversion",
-        "source": "vendor/d35e/packs/bestiary.db@" + upstream()["commit"][:12]
+        "source": SOURCE + pack_name + ".db@" + upstream()["commit"][:12]
         + " sha256 " + record_digest(creature),
         "scope": "D35E stored totals and melee attack items only; everything else is listed "
         "under omitted.",
@@ -1199,7 +1212,7 @@ def creature_card(name, *, defense):
     return card, gaps
 
 
-def creature_report(name, *, defense, reviewed=False):
+def creature_report(name, *, defense, reviewed=False, pack_name="bestiary"):
     """Compile a bestiary creature the way characters.compile_files compiles
     a sheet. defense (hybrid Parry) has no sourced 3.5 conversion, so the
     caller names it; reviewed=True marks the card as accepted as converted
@@ -1208,7 +1221,7 @@ def creature_report(name, *, defense, reviewed=False):
     import tempfile
     import characters
 
-    card, _ = creature_card(name, defense=defense)
+    card, _ = creature_card(name, defense=defense, pack_name=pack_name)
     card["reviewed"] = reviewed
     with tempfile.TemporaryDirectory() as folder:
         path = Path(folder) / "d35e-creature.json"
@@ -1216,16 +1229,22 @@ def creature_report(name, *, defense, reviewed=False):
         return characters.compile_files([path])
 
 
-def convert_bestiary():
+def convert_bestiary(pack_name="bestiary"):
     if __package__:
         from .abilities import validate_effect
     else:
         from abilities import validate_effect
     out = []
-    for creature in pack("bestiary"):
+    seen = set()
+    for creature in pack(pack_name):
         name = creature["name"]
+        if rule_key(name) in seen:
+            out.append(dict(name=name, status="unsupported", tag="source: duplicate name",
+                            detail="the first record of this name is converted"))
+            continue
+        seen.add(rule_key(name))
         try:
-            card, gaps = creature_card(name, defense=10)
+            card, gaps = creature_card(name, defense=10, pack_name=pack_name)
             for rule in card["abilities"].values():
                 for e in rule["effects"]:
                     validate_effect(e, set())
@@ -1303,7 +1322,7 @@ def compile_attack(pack_name, name, *, attack, damage_bonus):
         effect["dice"], effect["bonus"] = m[1], effect["bonus"] + int(m[2])
     rule = dict(time="main", effects=[effect])
     receipt = dict(name=entry["name"], level=1, rounds=0,
-                   source=f"vendor/d35e/packs/{pack_name}.db@" + upstream()["commit"][:12],
+                   source=SOURCE + f"{pack_name}.db@" + upstream()["commit"][:12],
                    sha256=record_digest(entry), activation="attack",
                    scope="sheet supplies the attack total and damage bonus")
     return rule, receipt
@@ -1374,6 +1393,7 @@ CONVERTERS = {
     "commonbuffs": convert_buffs,
     "conditions": convert_conditions,
     "bestiary": convert_bestiary,
+    "summon": lambda: convert_bestiary("summon"),
 }
 for _name in sorted(json.loads((VENDOR / "UPSTREAM.json").read_text(encoding="utf8"))["packs"]):
     CONVERTERS.setdefault(_name[:-3], lambda _p=_name[:-3]: convert_pack(_p))
@@ -1424,8 +1444,8 @@ def markdown(all_results):
             lines.append(f"| {k} | {tag} | {n} |")
     for pack_name, results in all_results.items():
         names = sorted(r["name"] for r in results if r["status"] == "converted")
-        if pack_name == "bestiary":
-            lines += ["", f"Converted bestiary: {len(names)} creatures (see `--json`)."]
+        if pack_name in CREATURE_PACKS:
+            lines += ["", f"Converted {pack_name}: {len(names)} creatures (see `--json`)."]
             continue
         if pack_name == "conditions":
             missing = sorted(r["name"] for r in results if r["status"] != "converted")

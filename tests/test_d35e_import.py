@@ -26,15 +26,40 @@ def dumps(x):
 class Vendor(unittest.TestCase):
     def test_every_pack_matches_the_pinned_upstream(self):
         meta = d.upstream()
-        self.assertEqual(meta["commit"], "54b36da4d194ab732c8a03d6762a468c362f2b08")
-        self.assertTrue((d.VENDOR / "LICENSE.txt").is_file())
+        self.assertEqual(meta["commit"], "a8012b8fd4fb899114a1c4be57fcc764ce1c44fa")
+        self.assertTrue((d.VENDOR / "UPSTREAM-README.md").is_file())
+        self.assertTrue((d.ROOT / "vendor" / "d35e" / "OGL.txt").is_file())
         for name in meta["packs"]:
             rows = d.pack(name.removesuffix(".db"))
             self.assertIsInstance(rows, tuple, name)
-        self.assertEqual(len(d.pack("spells")), 673)
+        self.assertEqual(len(d.pack("spells")), 674)
         self.assertEqual(len(d.pack("bestiary")), 645)
         for path in d.PACKS.iterdir():
             self.assertLess(path.stat().st_size, 50 * 1024 * 1024, path.name)
+
+    def test_vendor_build_reassembles_foundry_documents(self):
+        """d35e_vendor turns one-file-per-document packs into NeDB lines:
+        embedded items inline (ids keyed under another actor resolved),
+        system renamed data, folders dropped."""
+        import tempfile
+        import d35e_vendor
+
+        docs = {
+            "A_1.json": {"_id": "a1", "_key": "!actors!a1", "name": "A", "items": ["i1"], "system": {"x": 1}},
+            "B_2.json": {"_id": "b2", "_key": "!actors!b2", "name": "B", "items": ["i1"], "system": {}},
+            "Bite_3.json": {"_id": "i1", "_key": "!actors.items!a1.i1", "name": "Bite", "system": {"y": 2}},
+            "F_4.json": {"_id": "f", "_key": "!folders!f", "name": "Folder"},
+        }
+        with tempfile.TemporaryDirectory() as folder:
+            for name, doc in docs.items():
+                (Path(folder) / name).write_text(json.dumps(doc), encoding="utf8")
+            data, folders, shared = d35e_vendor.assemble(Path(folder))
+        rows = [json.loads(line) for line in data.decode().splitlines()]
+        self.assertEqual((folders, shared), (1, 1))
+        self.assertEqual([r["name"] for r in rows], ["A", "B"])
+        bite = {"_id": "i1", "_key": "!actors.items!a1.i1", "name": "Bite", "data": {"y": 2}}
+        self.assertEqual(rows[0], {"_id": "a1", "_key": "!actors!a1", "name": "A", "items": [bite], "data": {"x": 1}})
+        self.assertEqual(rows[1]["items"], [bite])
 
 
 class Formulas(unittest.TestCase):
@@ -79,7 +104,7 @@ class Conversion(unittest.TestCase):
         )
         self.assertEqual(rule["time"], "main")
         self.assertTrue(rule["verbal"])
-        self.assertEqual(receipt["source"], "vendor/d35e/packs/spells.db@54b36da4d194")
+        self.assertEqual(receipt["source"], "vendor/d35e-community/packs/spells.db@a8012b8fd4fb")
 
     def test_agrees_with_the_existing_adapters(self):
         """Where an SRD adapter already exists the D35E conversion matches its
@@ -101,7 +126,7 @@ class Conversion(unittest.TestCase):
 
     def test_every_entry_converts_or_names_its_gap(self):
         results = d.convert_spells()
-        self.assertEqual(len(results), 673)
+        self.assertEqual(len(results), 674)
         converted = [x for x in results if x["status"] == "converted"]
         self.assertGreaterEqual(len(converted), 18)
         for x in results:
@@ -347,10 +372,11 @@ class BestiaryParity(unittest.TestCase):
         turns = 0
         try:
             with bridge.native(exe, "replay"):
-                for item in d.convert_bestiary():
+                for pack_name, item in [(p, i) for p in d.CREATURE_PACKS
+                                        for i in d.convert_bestiary(p)]:
                     if item["status"] != "converted":
                         continue
-                    card, _ = d.creature_card(item["name"], defense=10)
+                    card, _ = d.creature_card(item["name"], defense=10, pack_name=pack_name)
                     card["reviewed"] = True
                     tmp.write_text(json.dumps(card), encoding="utf8")
                     report = characters.compile_files([tmp])
