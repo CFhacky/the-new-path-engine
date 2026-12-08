@@ -12,7 +12,11 @@ them and kept out of the table.
   overlay computed from the fields: AC = 20 - descending AC and attack total =
   20 - THAC0 (the sheets.py ``ascending_ac`` / ``ascending_total``
   suggestions, which give exactly the 2e hit chance), the listed damage dice,
-  and labelled fixtures for hit points, saves and speed (FIXTURE_ADND2).
+  and labelled fixtures for hit points, saves and speed (FIXTURE_ADND2). A
+  stated value with a parenthesised qualifier ('13 (see below)') cards the
+  value; a row of size variants ('8, 12 or 16' HD, THAC0 per HD band) cards
+  the smallest variant; '+1 hp/HD' damage adds that variant's HD; the rest is
+  listed under omitted.
 * ``whfb_wargame`` and ``wh40k_wargame``: the unit profile becomes a fight
   card under FIXTURE_TABLETOP_LABEL (the rates of the codex-warhammer_other
   branch, so a profile gets one card whichever converter reads it). A profile
@@ -21,9 +25,14 @@ them and kept out of the table.
 * ``terms_and_affixes``: a D&D 3.5 weapon or armour special ability becomes a
   patch the engine already reads (a damage rider on a weapon profile, or a
   card ``resistance`` entry), with its number read from the recovered text;
-  every other ability and every GURPS 4e power modifier gets the primitive it
-  lacks.
-* ``prestige_class`` and ``teatd_realm``: no row compiles; each gets its gap.
+  Keen doubles the profile's threat range (its ``critical`` face). Every other
+  ability and every GURPS 4e power modifier gets the primitive it lacks.
+* ``prestige_class``: the class chassis in the shape of character_state.CLASSES
+  (hit die, base attack and save progressions, skill points, levels), read
+  from the OCR'd level table under the class's own heading and kept only when
+  at least three rows fit one PH progression per column (progression() gives
+  the values at a level). Class features and spellcasting are not carded.
+* ``teatd_realm``: no row compiles; each gets its gap.
 
 The Codex text is private. The committed table (data/codex_recovered_other/
 rules.json) holds engine values and sha256 receipts only. It is regenerated
@@ -156,22 +165,87 @@ def adnd2_hp(text):
     raise Unsupported("source: hit dice not a fixed value")
 
 
+QUALIFIED = re.compile(r"^(\d+(?:\s*\+\s*\d+)?)\s*\(([^)]*)\)$")
+BAND = re.compile(r"(\d+)\s*\((\d+)(?:-(\d+))?\s*HD\)")
+HD_LIST = re.compile(r"^(\d+)(?:\s*-\s*(\d+)|(?:\s*,\s*\d+)*\s+or\s+\d+)$")
+PER_HD = re.compile(r"\+\s*1\s*hp\s*/\s*HD", re.I)
+
+
+def adnd2_base(text, field):
+    """(value text, omitted note or None) for a THAC0 or hit dice entry that is
+    a fixed value followed by one parenthesised qualifier ('13 (see below)',
+    '3 (king 10)'): the stated value is carded, the qualifier is not."""
+    m = QUALIFIED.match((text or "").strip())
+    if not m:
+        return (text or "").strip(), None
+    return m[1], f"{field} qualifier in parentheses (described in the text) not carded"
+
+
+def adnd2_variants(f):
+    """{'thac0', 'hit_dice', 'hd', 'note'} for a row that lists size variants
+    ('8, 12 or 16' hit dice with '13 (8 HD), 9 (12 HD), 5 (16 HD)' THAC0): the
+    smallest listed variant is carded with the THAC0 of its band. None when the
+    row is not of that shape."""
+    hd_text = (f.get("hit_dice") or "").strip()
+    thac0_text = (f.get("thac0") or "").strip()
+    hd = HD_LIST.match(hd_text)
+    bands = BAND.findall(thac0_text)
+    if not hd or not bands or BAND.sub("", thac0_text).strip(" ,") != "":
+        return None
+    low = int(hd[1])
+    for value, lo, hi in bands:
+        if int(lo) <= low <= int(hi or lo):
+            return dict(thac0=value, hit_dice=str(low), hd=low,
+                        note=f"size variants above {low} HD ({hd_text} HD) not carded")
+    raise Unsupported("source: no THAC0 band for the smallest listed hit dice")
+
+
+def adnd2_read(f):
+    """(THAC0, hit dice text, leading hit dice number or None, omitted notes):
+    the values carded for a row, after size variants and qualifiers."""
+    variant = adnd2_variants(f)
+    if variant:
+        return variant["thac0"], variant["hit_dice"], variant["hd"], [variant["note"]]
+    thac0, note = adnd2_base(f.get("thac0"), "THAC0")
+    hd_text, hd_note = adnd2_base(f.get("hit_dice"), "hit dice")
+    if not thac0.isdigit():
+        raise Unsupported("source: THAC0 not a fixed value")
+    lead = re.match(r"\d+", hd_text)
+    return thac0, hd_text, int(lead[0]) if lead else None, [n for n in (note, hd_note) if n]
+
+
+def adnd2_intake(f):
+    """The fields the adnd2-monster layout reads, as carded."""
+    thac0, hd_text, _, _ = adnd2_read(f)
+    return dict(thac0=thac0, hit_dice=hd_text)
+
+
 def adnd2_overlay(f):
     """(overlay, omitted, actor) for an AD&D 2e monster's fields."""
     ac_text = (f.get("armor_class") or "").strip()
     m = re.match(r"^(-?\d+)(\s*\([^)]*\))?$", ac_text)
-    if not m:
+    loc = re.match(r"^(-?\d+),\s*([a-z]+)\s+(-?\d+)$", ac_text)
+    if not m and not loc:
         raise Unsupported("source: armor class not a fixed value")
-    descending = int(m[1])
+    descending = int((m or loc)[1])
     omitted = []
-    if m[2]:
+    if m and m[2]:
         omitted.append("parenthesised alternate armor class")
-    thac0 = (f.get("thac0") or "").strip()
-    if not thac0.isdigit():
-        raise Unsupported("source: THAC0 not a fixed value")
+    if loc:
+        omitted.append(f"armor class of one body part ({loc[2]}) not carded")
+    thac0, hd_text, hd, notes = adnd2_read(f)
+    omitted += notes
     total = 20 - int(thac0)
-    hp = adnd2_hp(f.get("hit_dice"))
-    attacks, notes = adnd2_attacks(f.get("no_of_attacks"), f.get("damage_attack"))
+    hp = adnd2_hp(hd_text)
+    count_text = (f.get("no_of_attacks") or "").strip()
+    if not re.search(r"\d", count_text):  # 'Special', 'Varies': no count stated
+        raise Unsupported("source: number of attacks not a fixed value")
+    damage_text = f.get("damage_attack") or ""
+    if PER_HD.search(damage_text):
+        if hd is None:
+            raise Unsupported("source: damage per hit die without a fixed hit dice")
+        damage_text = PER_HD.sub(f"+{hd}", damage_text)
+    attacks, notes = adnd2_attacks(count_text, damage_text)
     omitted += notes
     mv = re.match(r"^\D*?(\d+)", f.get("movement") or "")
     if not mv or int(mv[1]) < 1:
@@ -279,6 +353,9 @@ def tabletop_card(f, system):
         v = p.get(k)
         if v is None:
             raise Unsupported("source: profile without " + k)
+        if v == "-":
+            raise Unsupported("needs primitive: combined crew/chariot/mount profile ('-' for "
+                              + k + ": the value comes from another part of the model)")
         if not re.fullmatch(r"\d+", v):
             raise Unsupported("needs primitive: random or variable " + k)
         vals[k] = int(v)
@@ -362,7 +439,6 @@ DMG_GAPS = {
     "Shocking Burst": "needs primitive: damage dice only on a confirmed critical",
     "Thundering": "needs primitive: damage dice only on a confirmed critical",
     "Ghost Touch": "needs primitive: incorporeal miss chance",
-    "Keen": "needs primitive: threat range doubled relative to the base weapon",
     "Ki Focus": "needs primitive: monk ki attacks through a weapon",
     "Merciful": "needs primitive: lethal damage converted to nonlethal",
     "Mighty Cleaving": "needs primitive: extra Cleave attack",
@@ -409,6 +485,12 @@ def dmg_affix(name, full):
         if not m or not _energy(m[2], kind):
             raise Unsupported("source: extra damage dice unreadable in the recovered text")
         return {"riders": [{"kind": kind, "value": m[1]}]}, "weapon"
+    if name == "Keen":
+        # The weapon profile's threat range ('critical', the lowest threatening
+        # d20 face) widens to twice its width: 19-20 becomes 17-20.
+        if not re.search(r"doubles\s+the\s+threat\s*range", text):
+            raise Unsupported("source: threat range multiplier unreadable in the recovered text")
+        return {"threat_multiplier": 2}, "weapon"
     if name in RESISTS:
         kind = RESISTS[name]
         head = re.split(r"\bImproved\s*:", text, maxsplit=1)[0]
@@ -429,7 +511,11 @@ def gurps_modifier_gap(f):
 
 def apply_weapon(profile, patch):
     out = copy.deepcopy(profile)
-    out["riders"] = list(out.get("riders", [])) + copy.deepcopy(patch["riders"])
+    if "riders" in patch:
+        out["riders"] = list(out.get("riders", [])) + copy.deepcopy(patch["riders"])
+    if "threat_multiplier" in patch:
+        width = 21 - out.get("critical", 20)
+        out["critical"] = max(1, 21 - width * patch["threat_multiplier"])
     return out
 
 
@@ -449,6 +535,9 @@ REFERENCE_PROFILE = dict(op="profile", accuracy=2, dice="1d8", bonus=1, critical
 def validate_patch(kind, patch):
     validate_effect = _scripts("abilities").validate_effect
     if kind == "weapon":
+        known = set(patch) <= {"riders", "threat_multiplier"} and bool(patch)
+        if not known or patch.get("threat_multiplier", 2) != 2:
+            raise ValueError("invalid weapon patch")
         validate_effect(apply_weapon(REFERENCE_PROFILE, patch), set())
     else:
         for k, v in patch["resistance"].items():
@@ -457,23 +546,144 @@ def validate_patch(kind, patch):
 
 
 # --------------------------------------------------------------------------
+# Prestige class progressions
+# --------------------------------------------------------------------------
+
+# The class chassis in the shape of character_state.CLASSES: hit die, base
+# attack and save progressions ('good' / 'avg' / 'poor', computed by
+# character_state._bab_for and _save_for, the PH Table 3-1 formulas that DMG
+# prestige classes share), skill points per level, and the class's levels.
+# Class features and spellcasting advancement are not carded.
+ORDINALS = {"1st": 1, "2nd": 2, "3rd": 3, "4th": 4, "5th": 5, "6th": 6, "7th": 7, "8th": 8,
+            "9th": 9, "10th": 10,
+            # OCR misreadings of the level column seen in the scanned tables
+            "ist": 1, "lst": 1, "ond": 2, "and": 2, "ard": 3, "sth": 5, "gth": 9, "toth": 10,
+            "1oth": 10}
+TABLE_VALUE = re.compile(r"^[+#]?[0-9Oo\]Il|]{1,2}$")
+BAB_KINDS = ("good", "avg", "poor")
+SAVE_KINDS = ("good", "poor")
+HIT_DICE = (4, 6, 8, 10, 12)
+PRESTIGE_OMITTED = ["class features by level", "spellcasting or manifesting advancement",
+                    "entry requirements"]
+
+
+def table_value(token, ceiling):
+    """The integer an OCR'd table cell reads as, or None. A '+' misread as '#'
+    or as a leading '4' ('42' for '+2') is undone only when the plain reading
+    is above what any progression allows at that level."""
+    if not TABLE_VALUE.match(token):
+        return None
+    signed = token[:1] in "+#"
+    digits = token[1:] if signed else token
+    digits = digits.translate(str.maketrans("OoIl|]", "001111"))
+    if not digits.isdigit():
+        return None
+    value = int(digits)
+    if not signed and len(digits) == 2 and digits[0] == "4" and int(digits[1]) <= ceiling:
+        value = int(digits[1])
+    return value if value <= ceiling else None
+
+
+def class_bab(kind, level):
+    return _scripts("character_state")._bab_for(kind, level)
+
+
+def class_save(kind, level):
+    return _scripts("character_state")._save_for(kind, level)
+
+
+def owned_table_lines(name, full, names):
+    """[(level, tokens)] for lines that start with a level ordinal and sit under
+    this class's own upper-case heading (no other prestige class heading
+    between), within 60 lines of it."""
+    heads = sorted(names, key=len, reverse=True)
+    owner, distance, out = None, 99, []
+    for line in (full or "").splitlines():
+        found = next((n for n in heads if n.upper() in line and n.upper() != n), None)
+        if found or name.upper() in line:
+            owner, distance = (found if found else name), 0
+            continue
+        distance += 1
+        words = line.split()
+        level = ORDINALS.get(words[0].casefold()) if words else None
+        if level and owner == name and distance <= 60:
+            out.append((level, words[1:]))
+    return out
+
+
+def prestige_progression(name, f, full, names):
+    """The class chassis read from the recovered level table, or Unsupported."""
+    hd = re.fullmatch(r"d(\d+)", (f.get("hit_die") or "").strip())
+    if not hd or int(hd[1]) not in HIT_DICE:
+        raise Unsupported("source: hit die depends on the character's base class"
+                          if "/" in (f.get("hit_die") or "") else "source: no single hit die")
+    if name.upper() not in (full or ""):
+        raise Unsupported("source: recovered text has no heading for this class (text of "
+                          "another entry)")
+    lines = owned_table_lines(name, full, names)
+    rows = []
+    for level, words in lines:
+        values = [table_value(w, level + 2) for w in words[:4]]
+        if len(values) == 4 and None not in values:
+            rows.append((level, values))
+    if len({level for level, _ in rows}) < 3:
+        raise Unsupported("source: level table unreadable in the recovered text (fewer than "
+                          "three rows with base attack and three saves)")
+    kinds = []
+    for column, choices, rate in ((0, BAB_KINDS, class_bab), (1, SAVE_KINDS, class_save),
+                                  (2, SAVE_KINDS, class_save), (3, SAVE_KINDS, class_save)):
+        fits = [k for k in choices if all(rate(k, level) == v[column] for level, v in rows)]
+        if not fits:
+            raise Unsupported("needs primitive: nonstandard base attack or save progression "
+                              "(the read table rows fit no PH progression)")
+        if len(fits) > 1:
+            raise Unsupported("source: level table rows read do not settle the progression")
+        kinds.append(fits[0])
+    stated = [level for level, words in lines
+              if not words or words[0][:1] in "+#-~0123456789"]
+    levels = max(stated + [level for level, _ in rows])
+    skill = re.search(r"Skill Points at Each Level:\s*(\d+)\s*\+\s*Int", full or "")
+    omitted = list(PRESTIGE_OMITTED)
+    if not skill:
+        omitted.append("skill points per level (unreadable in the recovered text)")
+    return dict(hit_die=int(hd[1]), bab=kinds[0], fort=kinds[1], ref=kinds[2], will=kinds[3],
+                skill_points=int(skill[1]) if skill else None, levels=levels,
+                omitted=omitted)
+
+
+def validate_progression(rule):
+    if (rule.get("hit_die") not in HIT_DICE or rule.get("bab") not in BAB_KINDS
+            or any(rule.get(k) not in SAVE_KINDS for k in ("fort", "ref", "will"))
+            or type(rule.get("levels")) is not int or not 1 <= rule["levels"] <= 10
+            or not (rule.get("skill_points") is None or type(rule["skill_points"]) is int)):
+        raise ValueError("invalid class progression")
+    for level in range(1, rule["levels"] + 1):
+        class_bab(rule["bab"], level)
+        for k in ("fort", "ref", "will"):
+            class_save(rule[k], level)
+
+
+# --------------------------------------------------------------------------
 # Building the table from the private export
 # --------------------------------------------------------------------------
 
 
-def convert(row):
+def convert(row, prestige_names=()):
+    """The table entry for one recovered row. prestige_names holds every
+    prestige_class name in the export (context()), so a level table under
+    another class's heading is not read as this class's."""
     family, f, full = row["fam"], row.get("f") or {}, row.get("full")
     edition = _scripts("rule_sources").edition(row["sys"])
     entry = dict(edition=edition, sha256=sha(full), fields_sha256=fields_sha(f))
     try:
         if family == "ad2e_monster":
             overlay, actor = adnd2_overlay(f)
-            report = adnd2_compile(row["name"], f, overlay)
+            intake = adnd2_intake(f)
+            report = adnd2_compile(row["name"], intake, overlay)
             if not report["ready"] or report["errors"]:
                 raise Unsupported("card does not compile: "
                                   + "; ".join(map(str, report["errors"]))[:200])
-            entry.update(kind="creature", rule=overlay, actor=actor,
-                         intake={k: f.get(k) for k in INTAKE})
+            entry.update(kind="creature", rule=overlay, actor=actor, intake=intake)
         elif family in ("whfb_wargame", "wh40k_wargame"):
             card, actor = tabletop_card(f, SUFFIX[family])
             card["name"] = row["name"]
@@ -490,10 +700,9 @@ def convert(row):
             else:
                 raise Unsupported(gurps_modifier_gap(f))
         elif family == "prestige_class":
-            hd = (f.get("hit_die") or "").strip() or "unread"
-            raise Unsupported(f"needs primitive: prestige-class level progression (hit die {hd}; "
-                              "BAB, saves and class features by level; engine classes are "
-                              "base classes only)")
+            rule = prestige_progression(row["name"], f, full, set(prestige_names) | {row["name"]})
+            validate_progression(rule)
+            entry.update(kind="class_progression", rule=rule)
         elif family == "teatd_realm":
             arch = (f.get("archetype") or "").strip() or "unclassified"
             raise Unsupported(f"setting lore: novel realm ({arch}) with no game statistics")
@@ -508,6 +717,13 @@ def compile_card(card):
         p = Path(folder) / "recovered-card.json"
         p.write_text(json.dumps(card), encoding="utf8")
         return characters.compile_files([p])
+
+
+def context(path):
+    """Every prestige_class name in the export, texted rows included."""
+    rule_sources = _scripts("rule_sources")
+    return sorted({r["name"] for r in rule_sources.exported(path)
+                   if r.get("fam") == "prestige_class"})
 
 
 def recovered_rows(path):
@@ -532,7 +748,8 @@ def recovered_rows(path):
 
 def build(path):
     rows, shared = recovered_rows(path)
-    table = {key: convert(row) for key, row in rows}
+    names = context(path)
+    table = {key: convert(row, names) for key, row in rows}
     taken = set()
     for key, entry in table.items():
         if entry.get("kind") == "creature":
@@ -616,6 +833,9 @@ def valid(key):
                 for effect in rule["effects"]:
                     validate_effect(effect, set())
             return bool(e["rule"]["abilities"])
+        if e["kind"] == "class_progression":
+            validate_progression(e["rule"])
+            return True
         validate_patch(e["kind"], e["rule"])
         return True
     except (ValueError, KeyError, TypeError):
@@ -651,6 +871,21 @@ def affix(family, book, name):
     for key, e in entries(family, book, name):
         if valid(key) and e["kind"] in ("weapon", "armor"):
             return e["kind"], copy.deepcopy(e["rule"])
+    return None
+
+
+def progression(family, book, name, level):
+    """{'hit_die', 'skill_points', 'bab', 'fort', 'ref', 'will'} at a class
+    level for a converted prestige_class row (character_state's formulas), or
+    None. Levels past the class's last are refused."""
+    for key, e in entries(family, book, name):
+        if valid(key) and e["kind"] == "class_progression":
+            rule = e["rule"]
+            if not 1 <= level <= rule["levels"]:
+                raise ValueError(f"{name} has levels 1-{rule['levels']}")
+            return dict(hit_die=rule["hit_die"], skill_points=rule["skill_points"],
+                        bab=class_bab(rule["bab"], level),
+                        **{k: class_save(rule[k], level) for k in ("fort", "ref", "will")})
     return None
 
 
