@@ -196,7 +196,7 @@ class KernelPerception(unittest.TestCase):
             (actor(0, sight=60), "actor key sight"),
             (actor(0, plane=" "), "actor plane"),
             (dict(state, fixes=[]), "fixes"),
-            (dict(state, preserve_concealment=[]), "state key preserve_concealment"),
+            (dict(state, preserve_concealment="H1"), "preserve_concealment actors"),
             (actor(0, known=["Nobody"]), "actor known identities"),
             (actor(0, known="H1"), "actor known identities"),
             (actor(0, audible=1), "actor record"),
