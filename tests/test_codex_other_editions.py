@@ -130,6 +130,18 @@ class Contract(unittest.TestCase):
                 self.assertTrue(report["card"]["abilities"])
                 self.assertGreater(actor["speed"], 0)
 
+    def test_multiattack_is_the_first_choice(self):
+        """The automatic fighter takes the first usable main action, so a
+        creature with Multiattack makes all its attacks when it stands still."""
+        import fight
+        import combat_log
+
+        report, _ = c.creature_report(*c.fighter_names()["5e-brother-morax"])
+        self.assertEqual(next(iter(report["card"]["abilities"])), "Multiattack")
+        state, _ = fight.build(["5e-brother-morax"], ["hobgoblin"], 0)
+        trace, _, _ = combat_log.record(copy.deepcopy(state), fight.approach, step=r.step)
+        self.assertIn("Brother Morax uses Multiattack", fight.prose(trace))
+
     def test_fighter_names_do_not_shadow_other_fighters(self):
         import fight
 

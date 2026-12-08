@@ -82,6 +82,10 @@ def overlay(row, source):
         while label in abilities:
             label += " (again)"
         abilities[label] = rule
+    # The automatic fighter takes the first usable main action in card order,
+    # so the full-round Multiattack goes first: it is chosen when the creature
+    # stands still and skipped (movement restriction) when it has moved.
+    abilities = dict(sorted(abilities.items(), key=lambda kv: not kv[1].get("full_round")))
     if not abilities:
         tag = (sorted(attack_gaps.items(), key=lambda kv: (-kv[1], kv[0]))[0][0]
                if attack_gaps else "source: no attack or save-damage action in the stat block")

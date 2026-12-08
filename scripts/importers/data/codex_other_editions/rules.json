@@ -1182,7 +1182,9 @@
   "base": "Longsword",
   "omitted": [
    "critical hit frightens and restrains",
-   "any sword: compiled as a longsword"
+   "any sword: compiled as a longsword",
+   "once a day, ignore necrotic resistance and +1d6 against the frightened",
+   "once a week, paralyzing 60-foot shockwave"
   ]
  },
  "dnd5e_item|Diabolical Designs (5e, 3pp)|Blightfire Wand": {
@@ -2433,7 +2435,8 @@
   "base": "Longsword",
   "omitted": [
    "regain half the necrotic damage",
-   "any sword: compiled as a longsword"
+   "any sword: compiled as a longsword",
+   "once a day, doubled necrotic damage for a minute"
   ]
  },
  "dnd5e_item|Diabolical Designs (5e, 3pp)|Soulthief Dagger": {
@@ -2770,7 +2773,8 @@
   "base": "Longbow",
   "omitted": [
    "calm emotions and faerie fire",
-   "sanctuary after rests"
+   "sanctuary after rests",
+   "reaction: disadvantage on one attack, once per long rest"
   ]
  },
  "dnd5e_item|Mordenkainen's Tome of Marvelous Magic (5e, 3pp)|Armored Gi": {
