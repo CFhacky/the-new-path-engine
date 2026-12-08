@@ -15,13 +15,13 @@ import secrets
 if __package__:
     from . import event_trace
     from . import fused_round as f, skill_check, transcribed, qualification, tactics, field_spells, combat_spells
-    from . import d35e_import, opentemple_import
+    from . import d35e_import, opentemple_import, importers
     from .sheets import integer
 else:
     import event_trace
     import fused_round as f
     import skill_check, transcribed, qualification, tactics, field_spells, combat_spells
-    import d35e_import, opentemple_import
+    import d35e_import, opentemple_import, importers
     from sheets import integer
 
 TIMES = {
@@ -1692,6 +1692,25 @@ def validate(report):
                 rule, receipt, casting = d35e_import.compile_entry(
                     raw.get("pack", "spells"), raw["d35e"], **raw.get("params", {})
                 )
+            elif importers.sheet_key(raw):
+                # Converters in scripts/importers/ (PRC8, TemplePlus, 5e, GCS).
+                try:
+                    rules, receipt, casting = importers.compile_sheet_entry(
+                        label, raw, c.get("system")
+                    )
+                except (KeyError, ValueError) as exc:
+                    raise ValueError(f"{label}: {exc}") from None
+                # Keep sheet order: it is the automatic fighter's priority.
+                c["abilities"] = {
+                    k2: v2
+                    for k, v in c["abilities"].items()
+                    for k2, v2 in (rules.items() if k == label else [(k, v)])
+                }
+                report.setdefault("spell_sources", []).append(receipt)
+                if casting:
+                    for name in rules:
+                        report.setdefault("castings", {})[name] = casting
+                continue
             else:
                 continue
             c["abilities"][label] = rule

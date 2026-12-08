@@ -38,10 +38,13 @@ import characters  # noqa: E402
 import combat_log  # noqa: E402
 import conversion  # noqa: E402
 import d35e_import  # noqa: E402
+from importers import dnd5e, gcs_gurps  # noqa: E402
+from importers import codex_gurps4  # noqa: E402
 from importers import codex_warhammer_other  # noqa: E402
 from importers import recovered_gurps  # noqa: E402
 from importers import codex_dnd35_subsystems  # noqa: E402
 from importers import codex_gurps3e  # noqa: E402
+from importers import codex_wh40krp  # noqa: E402
 from importers import codex_dnd35_creature  # noqa: E402
 from importers import codex_other_editions  # noqa: E402
 from importers import codex_recovered_other  # noqa: E402
@@ -152,48 +155,82 @@ def sheet(name, pit_cards):
     if name in EDITIONS:
         source, overlay, layout = (EX / p for p in EDITIONS[name])
         return characters.compile_files([source], overlay, layout), {}
+    if name.endswith(".json"):
+        # Any sheet file. Its abilities may name any converter in
+        # scripts/importers/ ({"prc8_spell": ...}, {"psionic": ...}, ...).
+        path = Path(name)
+        if not path.is_file():
+            raise SystemExit(f"no sheet file {name}")
+        report = characters.compile_files([path])
+        if report.get("errors"):
+            raise SystemExit(f"{name}: " + "; ".join(map(str, report["errors"])))
+        return report, {}
     found = d35e_lookup(name)
     if found:
         report, actor, notes = d35e_sheet(*found)
         D35E_NOTES[report["card"]["name"]] = notes
         return report, actor
-    found = codex_warhammer_other.fight_sheet(name)
-    if found:
-        report, actor, notes = found
-        D35E_NOTES["Warhammer " + report["card"]["name"]] = notes
+    five = dnd5e_names().get(name)
+    if five:
+        try:
+            report = dnd5e.creature_report(five, reviewed=True)
+            actor = dnd5e.creature_overlay(five, reviewed=True)[3]
+        except dnd5e.Unsupported as exc:
+            raise SystemExit(f"5e {five} does not convert: {exc}") from None
+        if not report["ready"]:
+            raise SystemExit(f"5e {five}: {report['errors']}")
+        D35E_NOTES["5e " + five] = [f"left out: {x}" for x in report["card"].get("omitted", [])]
         return report, actor
-    found = recovered_gurps.fight_sheet(name)
-    if found:
+    # Every converted creature source, in lookup order. Add a converter by
+    # adding one row to CONVERTED_FIGHTERS below, not another if-block here.
+    for prefix, lookup, _title, _names in CONVERTED_FIGHTERS:
+        found = lookup(name)
+        if not found:
+            continue
+        if len(found) == 2:
+            return found
         report, actor, notes = found
-        D35E_NOTES["GURPS " + report["card"]["name"]] = notes
+        D35E_NOTES[prefix + report["card"]["name"]] = notes
         return report, actor
+    raise SystemExit(f"unknown fighter {name!r}; try: {', '.join(names())}, "
+                     "any creature from python fight.py --list, or a sheet .json file")
+
+
+# (note prefix, name -> (report, actor[, notes]) or None, --list title,
+# () -> fighter names). One row per converter: adding a source is one line.
+CONVERTED_FIGHTERS = [
+    ("GURPS ", gcs_gurps.fight_sheet, "GURPS creatures", gcs_gurps.creature_names),
+    ("GURPS 4e ", codex_gurps4.fight_sheet, "GURPS 4e Codex creatures", codex_gurps4.creature_names),
+    ("Warhammer ", codex_warhammer_other.fight_sheet, "Warhammer creatures and units",
+     codex_warhammer_other.creature_names),
+    ("GURPS ", recovered_gurps.fight_sheet, "Recovered-text GURPS creatures", recovered_gurps.creature_names),
     # Any converted Codex 3.5 power, maneuver, mystery, utterance, soulmeld or
     # vestige fights as codex-<name> on the hobgoblin warrior control.
-    found = codex_dnd35_subsystems.fight_sheet(name)
-    if found:
-        report, actor, notes = found
-        D35E_NOTES[report["card"]["name"]] = notes
-        return report, actor
-    found = codex_gurps3e.fight_sheet(name)
-    if found:
-        report, actor, notes = found
-        D35E_NOTES["GURPS 3e " + report["card"]["name"]] = notes
-        return report, actor
-    found = codex_dnd35_creature.fight_sheet(name)
-    if found:
-        report, actor, notes = found
-        D35E_NOTES["Codex " + report["card"]["name"]] = notes
-        return report, actor
-    found = codex_other_editions.fighter(name)
-    if found:
-        return found
-    found = codex_recovered_other.fight_sheet(name)
-    if found:
-        report, actor, notes = found
-        D35E_NOTES["Codex " + report["card"]["name"]] = notes
-        return report, actor
-    raise SystemExit(f"unknown fighter {name!r}; try: {', '.join(names())} "
-                     "or any D35E or Codex creature (python fight.py --list)")
+    ("", codex_dnd35_subsystems.fight_sheet, "Codex 3.5 subsystems", codex_dnd35_subsystems.fighter_index),
+    ("GURPS 3e ", codex_gurps3e.fight_sheet, "GURPS 3e creatures", codex_gurps3e.creature_names),
+    ("40K ", lambda name: codex_wh40krp.fight_sheet(name) if name.endswith("-40k") else None,
+     "40K Roleplay adversaries", codex_wh40krp.creature_names),
+    ("Codex ", codex_dnd35_creature.fight_sheet, "Codex 3.5 creatures", codex_dnd35_creature.creature_names),
+    ("", codex_other_editions.fighter, "5e Codex creatures", codex_other_editions.fighter_names),
+    ("Codex ", codex_recovered_other.fight_sheet, "Codex AD&D 2e monsters and Warhammer units",
+     codex_recovered_other.creature_names),
+]
+
+
+_DND5E = None
+
+
+def dnd5e_names():
+    """{fighter name: 5e SRD monster}: '5e-' plus its slug, for every monster
+    that converts. A name fight.py already knows keeps its meaning."""
+    global _DND5E
+    if _DND5E is None:
+        _DND5E = {}
+        for item in dnd5e.convert_monsters():
+            key = "5e-" + slug(item["name"])
+            if item["status"] == "converted" and key not in EDITIONS:
+                _DND5E[key] = item["name"]
+    return _DND5E
 
 
 def teams(fighters):
@@ -331,20 +368,14 @@ def main(argv=None):
         print("Fighters: " + ", ".join(names()))
         d35e = sorted(d35e_names())
         print(f"\nD35E creatures ({len(d35e)}): " + ", ".join(d35e))
-        warhammer = sorted(codex_warhammer_other.creature_names())
-        print(f"\nWarhammer creatures and units ({len(warhammer)}): " + ", ".join(warhammer))
-        codex = sorted(codex_dnd35_subsystems.fighter_index())
-        print(f"\nCodex 3.5 subsystems ({len(codex)}): " + ", ".join(codex))
-        g3 = sorted(codex_gurps3e.creature_names())
-        print(f"\nGURPS 3e creatures ({len(g3)}): " + ", ".join(g3))
-        cx = sorted(codex_dnd35_creature.creature_names())
-        print(f"\nCodex 3.5 creatures ({len(cx)}): " + ", ".join(cx))
-        codex5e = sorted(codex_other_editions.fighter_names())
-        print(f"\n5e Codex creatures ({len(codex5e)}): " + ", ".join(codex5e))
-        rec = sorted(codex_recovered_other.creature_names())
-        print(f"\nCodex AD&D 2e monsters and Warhammer units ({len(rec)}): " + ", ".join(rec))
+        five = sorted(dnd5e_names())
+        print(f"\n5e SRD monsters ({len(five)}): " + ", ".join(five))
+        for _prefix, _lookup, title, listing in CONVERTED_FIGHTERS:
+            found = sorted(listing())
+            print(f"\n{title} ({len(found)}): " + ", ".join(found))
+        print("\nOr give the path to any sheet .json file.")
         return 0
-    side_a, side_b = teams([x.lower() for x in args.fighters])
+    side_a, side_b = teams([x if x.endswith(".json") else x.lower() for x in args.fighters])
     title = " and ".join(side_a) + " vs " + " and ".join(side_b)
     if args.count == 1:
         trace, final, skipped, engine = run(side_a, side_b, args.seed, args.python)
