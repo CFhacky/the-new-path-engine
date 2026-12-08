@@ -10,7 +10,9 @@
 //!
 //! Supported slice: two actors on opposing teams whose sheets hold main-action
 //! abilities (melee and touch-ray profiles, energy spells, summons) with a
-//! hybrid Parry and daily spell pools; senses, hearing and note_scent run,
+//! hybrid Parry and daily spell pools; invisibility (the scene flag and the
+//! spell's modifiers), sight limits, perceived lists, every sense against an
+//! unseen creature, Listen checks and note_scent run,
 //! and scene zones (terrain.py) decide route cost, Tumble surfaces, sight,
 //! concealment and blocked paths, with pinpoint fixes and occupied-space passage. Injury and
 //! expiry: active modifiers to accuracy, damage, AC, the defense rating and
@@ -239,7 +241,7 @@ const RULE_TIMES: &[&str] = &[
 const MOD_STATS: &[&str] = &[
     "skip", "forgo_turn", "accuracy", "bonus", "ac", "defense", "fort", "ref", "will", "extra", "flight",
     "phase", "sovereignty", "dodge", "confirm", "silence_reactions", "evasion", "improved_evasion",
-    "trackless",
+    "trackless", "invisible",
 ];
 /// Keys of an active form the slice reads (abilities.Turn.form).
 const FORM_KEYS: &[&str] = &[
@@ -292,10 +294,21 @@ const PASSAGE: &str = "failed occupied Tumble";
 const TUMBLE_SOURCE: &str = "PH p.85";
 /// roster.SENSING_SOURCE.
 const SENSING_SOURCE: &str = "DMG 3.5 p.296 Invisibility; receipts in scripts/sensing_pins.json";
+/// sensing.SOURCE: the SRD sensing rules, cited by Listen checks and senses
+/// that name no source of their own.
+const SRD_SENSING_SOURCE: &str = "SRD 3.5 Special Abilities and Conditions; receipts in scripts/srd_sensing_pins.json";
+/// sensing.PUBLISHED: the senses the SRD defines.
+const PUBLISHED_SENSES: [&str; 4] = ["blindsight", "blindsense", "tremorsense", "scent"];
+/// sensing.OBSTACLES: Listen DC modifiers for obstacles crossed.
+const LISTEN_OBSTACLES: [(&str, i64); 2] = [("door", 5), ("stone wall", 15)];
+/// sensing.PINPOINT_MARGIN, sensing.SCENT_PINPOINT and sensing.DISTANCE_STEP.
+const PINPOINT_MARGIN: i64 = 20;
+const SCENT_PINPOINT: f64 = 5.0;
+const LISTEN_DISTANCE_STEP: f64 = 10.0;
 /// skill_check.ACTIONS_TABLE["_source"].
 const ACTION_SOURCE: &str = "PH p.133-160";
-const ACTOR_KEYS: [&str; 41] =
-    ["occupied_half", "audible", "known", "senses", "true_sight", "regeneration", "regen_start", "shared_hp", "shared_pools", "arrival", "exit", "fly", "lethal_bindings", "disarm_profiles", "disarm_size", "counter_disarm", "languages", "living", "darkvision", "shadow_step", "dodge_target", "omitted_lethal_triggers", "fields",
+const ACTOR_KEYS: [&str; 44] =
+    ["invisible", "perceived", "sight", "occupied_half", "audible", "known", "senses", "true_sight", "regeneration", "regen_start", "shared_hp", "shared_pools", "arrival", "exit", "fly", "lethal_bindings", "disarm_profiles", "disarm_size", "counter_disarm", "languages", "living", "darkvision", "shadow_step", "dodge_target", "omitted_lethal_triggers", "fields",
      "mobility", "ranges", "requires_ground", "tumble", "reach", "id", "team", "position", "speed", "spells", "standard", "opportunity", "flat_footed", "summoned_by", "sheet", "dodge_override", "sustain", "plane"];
 /// Every declaration key the roster accepts (roster.py `run`).
 const DECLARATIONS: [&str; 23] = [
@@ -425,6 +438,79 @@ fn py_str(v: &Value) -> String {
         Value::String(s) => s.clone(),
         _ => py_repr(v),
     }
+}
+
+/// Python's `round(x, 3)` for a float: the exact binary value rounded to
+/// three places, ties to even (Rust's fixed-precision formatting does the
+/// same), read back as the nearest float.
+fn py_round3(x: f64) -> f64 {
+    format!("{x:.3}").parse().unwrap_or(x)
+}
+
+/// Python's float floor division `a // b` (CPython float_floor_div).
+fn py_floordiv(a: f64, b: f64) -> f64 {
+    let m = a % b;
+    let mut div = (a - m) / b;
+    if m != 0.0 && ((b < 0.0) != (m < 0.0)) {
+        div -= 1.0;
+    }
+    if div != 0.0 {
+        let mut f = div.floor();
+        if div - f > 0.5 {
+            f += 1.0;
+        }
+        f
+    } else {
+        0.0f64.copysign(a / b)
+    }
+}
+
+/// Python's `str.strip()`: Unicode whitespace and U+001C..U+001F.
+fn py_strip(s: &str) -> &str {
+    s.trim_matches(|c: char| c.is_whitespace() || ('\u{1c}'..='\u{1f}').contains(&c))
+}
+
+/// Python's `str.casefold()` as far as it can meet an ASCII name: lower
+/// case, plus the full foldings that end in ASCII letters (sharp s, long s
+/// and the Latin ligatures).
+fn py_casefold(s: &str) -> String {
+    let mut out = String::with_capacity(s.len());
+    for c in s.chars() {
+        match c {
+            '\u{df}' | '\u{1e9e}' => out.push_str("ss"),
+            '\u{17f}' => out.push('s'),
+            '\u{fb00}' => out.push_str("ff"),
+            '\u{fb01}' => out.push_str("fi"),
+            '\u{fb02}' => out.push_str("fl"),
+            '\u{fb03}' => out.push_str("ffi"),
+            '\u{fb04}' => out.push_str("ffl"),
+            '\u{fb05}' | '\u{fb06}' => out.push_str("st"),
+            c => out.extend(c.to_lowercase()),
+        }
+    }
+    out
+}
+
+/// sensing.activity_kind: the Listen table row for a creature's last turn,
+/// or None when it made no sound.
+fn activity_kind(record: Option<&Value>) -> Option<&'static str> {
+    let record = record?;
+    let flag = |k: &str| record.get(k).is_some_and(truthy);
+    if flag("silent") {
+        return None;
+    }
+    if flag("combat") || flag("speaking") {
+        return Some("combat");
+    }
+    if flag("running") {
+        return Some("run");
+    }
+    let feet = record.get("feet").and_then(Value::as_f64).unwrap_or(0.0);
+    let speed = record.get("speed").and_then(Value::as_f64).unwrap_or(0.0);
+    if feet == 0.0 {
+        return None;
+    }
+    Some(if speed != 0.0 && feet <= speed / 2.0 + 1e-9 { "half" } else { "full" })
 }
 
 /// Python truthiness of a JSON value (None, False, 0, "", [] and {} are false).
@@ -743,23 +829,6 @@ fn zone_span(a: &Value, b: &Value, z: &Value) -> Option<(f64, f64)> {
     interval(pa, pb, low, high, z.get("radius").and_then(Value::as_f64), kinds(a), kinds(b))
 }
 
-/// A zone that can hide a creature from sight.
-fn hides(z: &Value) -> bool {
-    zone_has(z, &["solid", "opaque", "fog", "dark"])
-}
-
-/// roster.Turn.sensing_active: hearing, or a sense on any card or actor
-/// (the sheets, actors and units counts agree).
-fn sensing_active(s: &Value, sh: &Value) -> bool {
-    s.get("hearing").is_some_and(truthy)
-        || sh.as_array().into_iter().flatten().any(|sh| {
-            sh["card"].get("senses").and_then(Value::as_object).is_some_and(|x| !x.is_empty())
-        })
-        || s["actors"].as_array().into_iter().flatten().any(|a| {
-            a.get("senses").and_then(Value::as_object).is_some_and(|x| !x.is_empty())
-        })
-}
-
 fn zone_has(z: &Value, tags: &[&str]) -> bool {
     z["tags"].as_array().is_some_and(|t| t.iter().any(|t| t.as_str().is_some_and(|t| tags.contains(&t))))
 }
@@ -1002,6 +1071,8 @@ struct Turn {
     /// Each sheet's summoning rules in the sheet's rule order (key_order
     /// "summon_rules"), when the caller names it.
     summon_rules: Option<Vec<Vec<String>>>,
+    /// roster.Turn.senses per actor, in the reference's order.
+    senses: Vec<Vec<(String, Value)>>,
     /// A sense on some sheet (roster.Turn.sensing_active).
     sensing: bool,
     /// roster.Turn.bind's `dream` alias: whose record in `dreams` each
@@ -1230,8 +1301,17 @@ impl Turn {
             let feet = |v: &Value| v.as_f64().is_some_and(|x| x >= 0.0);
             // roster.start: a.integer(x, 0) for sight ranges and shadow step.
             let range = |v: &Value| is_int(v) && v.as_i64().is_some_and(|x| (0..=100000).contains(&x));
+            // roster.start: the creatures an actor can perceive name actors;
+            // sight is a range like darkvision. Any invisible flag is read for
+            // its truth (roster.Turn.sees).
+            if !a.get("perceived").map_or(true, |v| {
+                v.as_array().is_some_and(|l| l.iter().all(|x| x.as_str().is_some_and(|x| names.contains(&x))))
+            }) {
+                return unsupported("actor perceived identities");
+            }
             if !a.get("languages").map_or(true, strings)
                 || !a.get("living").map_or(true, Value::is_boolean)
+                || !a.get("sight").map_or(true, range)
                 || !a.get("darkvision").map_or(true, range)
                 || !a.get("true_sight").map_or(true, range)
                 || !a.get("shadow_step").map_or(true, range)
@@ -1423,8 +1503,24 @@ impl Turn {
             }
             _ => return unsupported("summons record"),
         }
-        if !state.get("activity").map_or(true, |a| a.as_object().is_some_and(|a| a.values().all(Value::is_object))) {
+        // roster.Turn.record_activity's records, as roster.Turn.recent and
+        // sensing.activity_kind read them.
+        let activity = |r: &Value| {
+            r.as_object().is_some_and(|r| {
+                r.iter().all(|(k, v)| match k.as_str() {
+                    "index" => is_int(v),
+                    "feet" | "speed" => v.is_number(),
+                    "combat" | "speaking" | "physical" | "silent" | "running" => v.is_boolean(),
+                    _ => false,
+                }) && (r.is_empty() || r.contains_key("index"))
+            })
+        };
+        if !state.get("activity").map_or(true, |a| a.as_object().is_some_and(|a| a.values().all(activity))) {
             return unsupported("activity record");
+        }
+        // roster.Turn.notice and listen keep a bearing per observer.
+        if !state.get("heard").map_or(true, |h| h.as_object().is_some_and(|h| h.values().all(Value::is_object))) {
+            return unsupported("heard record");
         }
         // The sheets alone decide check_sheet, so kept sheets that passed
         // once are not checked again.
@@ -1598,16 +1694,13 @@ impl Turn {
                 }
             }
         }
+        let mut key_order = key_order;
+        let sense_order = key_order.as_object_mut().and_then(|m| m.remove("senses"));
         let (summon_keys, summon_rules) = Turn::key_order(&s, sh, &ids, key_order)?;
+        let senses = Turn::senses_in_order(&s, sh, n, sense_order)?;
         // roster.Turn.sensing_active: hearing, or a sense on any card or
         // actor (the sheets, actors and units counts agree).
-        let sensing = sensing_active(&s, sh);
-        // roster.Turn.notice and sense_locates act on unseen enemies; with
-        // no zone that can hide a creature every sense leaves the turn alone.
-        let hiding = s.get("zones").and_then(Value::as_array).is_some_and(|z| z.iter().any(hides));
-        if sensing && hiding {
-            return unsupported("senses with sight-blocking zones");
-        }
+        let sensing = s.get("hearing").is_some_and(truthy) || senses.iter().any(|x| !x.is_empty());
         Ok(Turn {
             s,
             sheets,
@@ -1629,6 +1722,7 @@ impl Turn {
             watch,
             summon_keys,
             summon_rules,
+            senses,
             sensing,
             partner: vec![None; n],
             hp_owner,
@@ -1652,6 +1746,53 @@ impl Turn {
             declaration: None,
             moved: false,
         })
+    }
+
+    /// roster.Turn.senses for every actor: the card's senses, then the scene
+    /// actor's (an actor sense replaces the card's of that name, keeping its
+    /// place). roster.Turn.notice walks them in that order, which the
+    /// kernel's sorted maps lose: key_order "senses" names it per actor.
+    /// Without it, an actor with more than one sense is refused.
+    fn senses_in_order(s: &Value, sheets: &Value, n: usize, order: Option<Value>) -> R<Vec<Vec<(String, Value)>>> {
+        let order: Option<Vec<Vec<String>>> = match order {
+            None => None,
+            Some(v) => {
+                let lists: Option<Vec<Vec<String>>> = v.as_array().and_then(|l| {
+                    l.iter().map(|x| x.as_array().and_then(|x| x.iter().map(|k| k.as_str().map(String::from)).collect())).collect()
+                });
+                match lists {
+                    Some(l) if l.len() == n => Some(l),
+                    _ => return unsupported("key order"),
+                }
+            }
+        };
+        let mut out = Vec::with_capacity(n);
+        for k in 0..n {
+            let mut merged: Map<String, Value> =
+                sheets[k]["card"].get("senses").and_then(Value::as_object).cloned().unwrap_or_default();
+            for (name, spec) in s["actors"][k].get("senses").and_then(Value::as_object).into_iter().flatten() {
+                merged.insert(name.clone(), spec.clone());
+            }
+            let names: Vec<String> = match &order {
+                Some(o) => {
+                    let mut want: Vec<&String> = merged.keys().collect();
+                    let mut got: Vec<&String> = o[k].iter().collect();
+                    want.sort();
+                    got.sort();
+                    if want != got {
+                        return unsupported("key order");
+                    }
+                    o[k].clone()
+                }
+                None if merged.len() > 1 => return unsupported("sense order"),
+                None => merged.keys().cloned().collect(),
+            };
+            out.push(names.into_iter().map(|name| {
+                let spec = merged[&name].clone();
+                (name, spec)
+            }).collect());
+        }
+        Ok(out)
     }
 
     /// The turn request's "key_order": the reference's order of the
@@ -1734,9 +1875,8 @@ impl Turn {
             return unsupported(format!("card key {k}"));
         }
         if let Some(senses) = card.get("senses") {
-            // With every creature in plain sight a sense locates or reveals
-            // nothing new (roster.Turn.notice, listen, sense_locates and
-            // sense_sees), but it turns on the activity record.
+            // roster.Turn.notice, listen, sense_locates and sense_sees read
+            // them; any sense also turns on the activity record.
             if !valid_senses(senses) {
                 return unsupported("card senses");
             }
@@ -2055,12 +2195,10 @@ impl Turn {
             }
         }
         for m in mods {
-            let (stat, group) = (m["stat"].as_str().unwrap_or(""), m["group"].as_str().unwrap_or(""));
-            // Invisibility is read by name and not ported yet; outlining
-            // (faerie fire), the stunned defender, haste and the pearl are.
-            if group == "invisibility" {
-                return unsupported(format!("modifier group {group}"));
-            }
+            // Groups are read by name: ordinary invisibility (ended by an
+            // attack, kept by preserve_concealment), outlining (faerie fire),
+            // the stunned defender, haste and the pearl.
+            let stat = m["stat"].as_str().unwrap_or("");
             if !MOD_STATS.contains(&stat) {
                 return unsupported(format!("modifier stat {stat}"));
             }
@@ -2511,9 +2649,10 @@ impl Turn {
             .filter(|&j| self.present(j) && self.team(j) != self.team(k))
             .collect()
     }
-    /// roster.Turn.sees: another plane is never seen; with no perception
-    /// lists, seeing senses past a hiding zone (refused at load), sight limits
-    /// or invisibility in the slice, terrain.visible decides.
+    /// roster.Turn.sees: another plane is never seen, nor a creature off the
+    /// observer's perceived list; a seeing sense sees past everything else;
+    /// otherwise terrain.visible decides, with the creature invisible while
+    /// it is flagged or modified invisible and not outlined.
     fn sees(&self, a: usize, b: usize) -> bool {
         if a == b {
             return true;
@@ -2521,24 +2660,298 @@ impl Turn {
         if !self.same_plane(a, b) {
             return false;
         }
-        if self.s.get("zones").is_none() {
+        let x = &self.s["actors"][a];
+        let hidden = self.hidden(b);
+        if let Some(perceived) = x.get("perceived").and_then(Value::as_array) {
+            if !perceived.contains(&json!(self.ids[b])) {
+                return false;
+            }
+        }
+        if self.sense_sees(a, b) {
             return true;
         }
-        let (pa, pb) = (&self.s["actors"][a]["position"], &self.s["actors"][b]["position"]);
+        self.visible(a, b, hidden && !self.outlined(b))
+    }
+    /// The creature is flagged or modified invisible (roster.Turn.sees's
+    /// `hidden`: the actor's invisible flag, or abilities.Turn.mod).
+    fn hidden(&self, b: usize) -> bool {
+        self.s["actors"][b].get("invisible").is_some_and(truthy) || self.mod_sum(b, "invisible") != 0
+    }
+    /// terrain.visible: solid and opaque zones block; true sight sees
+    /// within its range; an invisible creature is otherwise unseen; fog
+    /// blocks, and darkness beyond darkvision unless both ends are lit; the
+    /// observer's sight range limits the rest.
+    fn visible(&self, a: usize, b: usize, invisible: bool) -> bool {
+        let x = &self.s["actors"][a];
+        let (pa, pb) = (&x["position"], &self.s["actors"][b]["position"]);
         if !self.clear(pa, pb, &["solid", "opaque"]) {
             return false;
         }
-        // terrain.visible: true sight pierces fog and darkness once the line is clear.
-        if dist(self.pos(a), self.pos(b)) <= self.s["actors"][a].get("true_sight").and_then(Value::as_f64).unwrap_or(-1.0) {
+        let distance = dist(self.pos(a), self.pos(b));
+        if distance <= x.get("true_sight").and_then(Value::as_f64).unwrap_or(-1.0) {
             return true;
         }
-        let darkvision = self.s["actors"][a].get("darkvision").and_then(Value::as_f64).unwrap_or(-1.0);
-        let lit = |p: &Value| self.tags(p).iter().any(|t| t == "light");
-        if dist(self.pos(a), self.pos(b)) > darkvision && !(lit(pa) && lit(pb)) {
+        if invisible {
+            return false;
+        }
+        let darkvision = x.get("darkvision").and_then(Value::as_f64).unwrap_or(-1.0);
+        let lit = |p: &Value| self.tagged(p, "light");
+        let clear = if distance > darkvision && !(lit(pa) && lit(pb)) {
             self.clear(pa, pb, &["fog", "dark"])
         } else {
             self.clear(pa, pb, &["fog"])
+        };
+        distance <= x.get("sight").and_then(Value::as_f64).unwrap_or(f64::INFINITY) && clear
+    }
+    /// roster.Turn.within_sense: the sense reaches the creature on its plane.
+    fn within_sense(&self, i: usize, j: usize, spec: &Value) -> bool {
+        truthy(spec) && self.same_plane(i, j) && self.dist(i, j) <= spec["range"].as_f64().unwrap_or(-1.0)
+    }
+    /// roster.Turn.line_of_effect: no solid zone between the two.
+    fn line_of_effect(&self, i: usize, j: usize) -> bool {
+        self.clear(&self.s["actors"][i]["position"], &self.s["actors"][j]["position"], &["solid"])
+    }
+    /// An unpublished sense determines one of `what` and, when it says it
+    /// needs line of effect, has it (roster.Turn.sense_locates, sense_sees
+    /// and notice).
+    fn custom_sense(&self, i: usize, j: usize, name: &str, spec: &Value, what: &[&str]) -> bool {
+        !PUBLISHED_SENSES.contains(&name)
+            && spec["determines"].as_str().is_some_and(|d| what.contains(&d))
+            && (!spec.get("line_of_effect").is_some_and(truthy) || self.line_of_effect(i, j))
+    }
+    /// roster.Turn.recent: j's activity record from the last round, if any.
+    fn recent(&self, j: usize) -> Option<Value> {
+        let record = self.s.get("activity").and_then(|a| a.get(&self.ids[j]))?;
+        let index = self.s["index"].as_i64().unwrap_or(0);
+        (truthy(record) && record["index"].as_i64().is_some_and(|x| x > index - self.n as i64)).then(|| record.clone())
+    }
+    /// roster.Turn.sense_locates: blindsense with line of effect, tremorsense
+    /// on the ground after physical activity, scent within 5 ft, or an
+    /// unpublished sense that determines location or sight.
+    fn sense_locates(&self, i: usize, j: usize) -> bool {
+        if !self.present(j) {
+            return false;
         }
+        for (name, spec) in &self.senses[i] {
+            if !self.within_sense(i, j, spec) {
+                continue;
+            }
+            if name == "blindsense" && self.line_of_effect(i, j) {
+                return true;
+            }
+            if name == "tremorsense" {
+                let grounded = self.pos(i)[2] == 0.0 && self.pos(j)[2] == 0.0;
+                if grounded && self.recent(j).is_some_and(|r| r.get("physical").is_some_and(truthy)) {
+                    return true;
+                }
+            }
+            if name == "scent" && self.dist(i, j) <= SCENT_PINPOINT {
+                return true;
+            }
+            if self.custom_sense(i, j, name, spec, &["location", "sight"]) {
+                return true;
+            }
+        }
+        false
+    }
+    /// roster.Turn.sense_sees: blindsight in range (no line-of-effect test,
+    /// as in Temple+), or an unpublished sense that determines sight.
+    fn sense_sees(&self, i: usize, j: usize) -> bool {
+        self.senses[i].iter().any(|(name, spec)| {
+            self.within_sense(i, j, spec) && (name == "blindsight" || self.custom_sense(i, j, name, spec, &["sight"]))
+        })
+    }
+    /// roster.Turn.aware: i knows j exists.
+    fn aware(&mut self, i: usize, j: usize) {
+        let id = json!(self.ids[j]);
+        let actor = self.s["actors"][i].as_object_mut().expect("actor");
+        let known = actor.entry("known").or_insert_with(|| json!([]));
+        if let Some(k) = known.as_array_mut() {
+            if !k.contains(&id) {
+                k.push(id);
+            }
+        }
+    }
+    /// The state's per-observer record of what it knows about j (heard
+    /// bearings, fixes), created as roster's setdefault chains create it.
+    fn record_for(&mut self, key: &str, i: usize, j: usize, value: Value) {
+        let (me, them) = (self.ids[i].clone(), self.ids[j].clone());
+        let all = self.s.as_object_mut().expect("state").entry(key).or_insert_with(|| json!({}));
+        let mine = all.as_object_mut().expect("checked record").entry(me).or_insert_with(|| json!({}));
+        mine[them.as_str()] = value;
+    }
+    /// sensing.bearing: the unit vector from i to j, each part rounded to
+    /// three places as Python's round does.
+    fn bearing(&self, i: usize, j: usize) -> Value {
+        let (a, b) = (self.pos(i), self.pos(j));
+        let v = [b[0] - a[0], b[1] - a[1], b[2] - a[2]];
+        let n = dist(a, b);
+        let n = if n == 0.0 { 1.0 } else { n };
+        json!(v.iter().map(|x| py_round3(x / n)).collect::<Vec<f64>>())
+    }
+    /// roster.Turn.notice: at the start of a turn, scent and unpublished
+    /// presence or direction senses make an unseen enemy known; a direction
+    /// sense (or a noted scent) records its bearing.
+    fn notice(&mut self, i: usize, note_scent: bool) {
+        for j in self.enemies(i) {
+            if self.sees(i, j) {
+                continue;
+            }
+            for (name, spec) in self.senses[i].clone() {
+                let presence = name == "scent" || self.custom_sense(i, j, &name, &spec, &["presence", "direction"]);
+                if !presence || !self.within_sense(i, j, &spec) {
+                    continue;
+                }
+                let known = self.s["actors"][i].get("known").and_then(Value::as_array).is_some_and(|k| k.contains(&json!(self.ids[j])));
+                if !known {
+                    let source = spec.get("source").cloned().unwrap_or_else(|| json!(SRD_SENSING_SOURCE));
+                    let id = self.ids[j].clone();
+                    self.event(json!({"actor": i, "sensed": id, "sense": name, "located": false, "source": source}));
+                }
+                self.aware(i, j);
+                let direction = if name == "scent" { note_scent } else { spec["determines"] == json!("direction") };
+                if direction {
+                    let bearing = self.bearing(i, j);
+                    let index = self.s["index"].clone();
+                    self.record_for("heard", i, j, json!({"index": index, "bearing": bearing, "sense": name}));
+                    let id = self.ids[j].clone();
+                    self.event(json!({"actor": i, "direction": id, "sense": name, "bearing": bearing}));
+                }
+            }
+        }
+    }
+    /// roster.Turn.sheet_skill: the card's total for a skill, its name
+    /// matched stripped and casefolded.
+    fn sheet_skill(&self, i: usize, skill: &str) -> R<Option<i64>> {
+        let skills = match self.sheets[i]["card"].get("skills") {
+            None => return Ok(None),
+            Some(Value::Object(m)) => m,
+            Some(_) => return unsupported("card skills"),
+        };
+        let want = py_casefold(skill);
+        let matches: Vec<&Value> = skills.iter().filter(|(k, _)| py_casefold(py_strip(k)) == want).map(|(_, v)| v).collect();
+        if matches.len() > 1 {
+            return reject(format!("ambiguous {skill} totals"));
+        }
+        match matches.first() {
+            None => Ok(None),
+            Some(v) => integer(v, -100000, 100000).map(Some),
+        }
+    }
+    /// roster.Turn.listen: a free Listen check each round against every
+    /// unseen, unlocated enemy on the observer's plane that made a sound
+    /// since the observer's last turn (SRD Invisibility; sensing.listen_dc).
+    fn listen(&mut self, i: usize) -> R<()> {
+        for j in self.enemies(i) {
+            if self.sees(i, j) || self.sense_locates(i, j) || !self.same_plane(i, j) {
+                continue;
+            }
+            let Some(kind) = activity_kind(self.recent(j).as_ref()) else {
+                continue;
+            };
+            let combat = kind == "combat";
+            let id = self.ids[j].clone();
+            let event = json!({"actor": i, "listen": id, "source": SRD_SENSING_SOURCE});
+            let bonus = self.sheet_skill(i, "Listen")?;
+            let ms_bonus = if combat { None } else { self.sheet_skill(j, "Move Silently")? };
+            let (Some(bonus), true) = (bonus, combat || ms_bonus.is_some()) else {
+                let missing = if bonus.is_none() { "Listen" } else { "Move Silently" };
+                let mut e = event;
+                e["result"] = json!("unresolved");
+                e["missing"] = json!(missing);
+                self.event(e);
+                continue;
+            };
+            let move_silently = match ms_bonus {
+                Some(b) if !combat => {
+                    let face = self.die(20)?;
+                    Some((face, b))
+                }
+                _ => None,
+            };
+            let (pa, pb) = (self.s["actors"][i]["position"].clone(), self.s["actors"][j]["position"].clone());
+            let mut obstacles: Vec<&str> = Vec::new();
+            for z in self.zones() {
+                if zone_span(&pa, &pb, z).is_none() {
+                    continue;
+                }
+                for t in z["tags"].as_array().into_iter().flatten().filter_map(Value::as_str) {
+                    if let Some((tag, _)) = LISTEN_OBSTACLES.iter().find(|(o, _)| *o == t) {
+                        obstacles.push(tag);
+                    }
+                }
+            }
+            // sensing.listen_dc.
+            let (row, base) = match kind {
+                "combat" => ("in combat or speaking", 0),
+                "half" => ("moving at half speed", move_silently.map_or(0, |(f, b)| f + b)),
+                "full" => ("moving at full speed", move_silently.map_or(0, |(f, b)| f + b) - 4),
+                _ => ("running or charging", move_silently.map_or(0, |(f, b)| f + b) - 20),
+            };
+            let distance_mod = py_floordiv(self.dist(i, j), LISTEN_DISTANCE_STEP) as i64;
+            let obstacle_mod: i64 =
+                obstacles.iter().map(|o| LISTEN_OBSTACLES.iter().find(|(t, _)| t == o).map_or(0, |(_, v)| *v)).sum();
+            let dc = base + distance_mod + obstacle_mod;
+            let face = self.die(20)?;
+            let total = face + bonus;
+            let result = if total >= dc + PINPOINT_MARGIN {
+                "pinpointed"
+            } else if total >= dc {
+                "detected"
+            } else {
+                "not heard"
+            };
+            let mut e = event;
+            for (k, v) in [
+                ("row", json!(row)),
+                ("base_dc", json!(base)),
+                ("distance_mod", json!(distance_mod)),
+                ("obstacle_mod", json!(obstacle_mod)),
+                ("dc", json!(dc)),
+                ("move_silently", move_silently.map_or(Value::Null, |(f, b)| json!({"face": f, "bonus": b, "total": f + b}))),
+                ("obstacles", json!(obstacles)),
+                ("roll", json!(face)),
+                ("bonus", json!(bonus)),
+                ("listen_total", json!(total)),
+                ("result", json!(result)),
+            ] {
+                e[k] = v;
+            }
+            self.event(e);
+            if result == "not heard" {
+                continue;
+            }
+            self.aware(i, j);
+            let bearing = self.bearing(i, j);
+            let index = self.s["index"].clone();
+            self.record_for("heard", i, j, json!({"index": index, "bearing": bearing, "sense": "hearing"}));
+            if result == "pinpointed" {
+                self.record_for("fixes", i, j, pb);
+            }
+        }
+        Ok(())
+    }
+    /// roster.Turn.end_ordinary_invisibility: an attack or a hostile action
+    /// ends ordinary (not greater) invisibility.
+    fn end_ordinary_invisibility(&mut self, i: usize, reason: &str) {
+        let mods = self.s["units"][i]["mods"].as_array().cloned().unwrap_or_default();
+        let kept: Vec<Value> =
+            mods.iter().filter(|m| !(m["stat"] == json!("invisible") && m["group"] == json!("invisibility"))).cloned().collect();
+        if kept.len() != mods.len() {
+            self.s["units"][i]["mods"] = Value::Array(kept);
+            self.event(json!({"actor": i, "expired": "invisibility", "reason": reason}));
+        }
+    }
+    /// roster.Turn.breaks_concealment: an attack, an effect on another
+    /// creature (other than reading its resistances) or an area effect.
+    fn breaks_concealment(&self, i: usize, name: &str) -> bool {
+        self.rule(i, name)["effects"].as_array().is_some_and(|l| {
+            l.iter().any(|e| {
+                e["op"] == json!("profile")
+                    || (e["target"] == json!("other") && e["op"] != json!("inspect_resistance"))
+                    || e.get("radius").is_some_and(truthy)
+            })
+        })
     }
     /// roster.Turn.zones: the zones active this round (terrain.active).
     fn zones(&self) -> Vec<&Value> {
@@ -2620,20 +3033,11 @@ impl Turn {
     fn outlined(&self, j: usize) -> bool {
         self.s["units"][j]["mods"].as_array().is_some_and(|m| m.iter().any(|m| m["group"] == "faerie fire"))
     }
-    /// roster.Turn.pinpointed: a locating sense (scent within 5 ft) or a fix
-    /// on the square the creature still occupies.
+    /// roster.Turn.pinpointed: a locating sense, or a fix on the square the
+    /// creature still occupies.
     fn pinpointed(&self, i: usize, j: usize) -> bool {
-        // roster.Turn.sense_locates: no sense reaches across planes
-        // (within_sense), and with any sense a hiding zone is refused at load,
-        // so only scent's pinpoint range can locate an unseen creature.
-        if i != j && self.present(j) && self.same_plane(i, j) {
-            let scent = self.sheets[i]["card"].get("senses").and_then(|s| s.get("scent"));
-            if let Some(range) = scent.filter(|s| s.as_object().is_some_and(|s| !s.is_empty())).map(|s| s["range"].as_f64().unwrap_or(0.0)) {
-                let d = self.dist(i, j);
-                if d <= range && d <= 5.0 {
-                    return true;
-                }
-            }
+        if i != j && self.sense_locates(i, j) {
+            return true;
         }
         self.s
             .get("fixes")
@@ -2932,10 +3336,7 @@ impl Turn {
             self.set_nat(i, "hp", json!(hp));
             self.event(json!({"actor": i, "regeneration": amount}));
         }
-        // roster.Turn.run: note_scent, then notice and listen. Every creature
-        // is in plain sight in this slice (invisibility, perceived, sight,
-        // planes, zones and fixes are refused), so notice and listen find no
-        // unseen enemy and add nothing.
+        // roster.Turn.run: note_scent, then notice and listen.
         let note_scent = plan.remove("note_scent").unwrap_or(json!(false));
         if truthy(Some(&note_scent)) {
             let scent = self.sheets[i]["card"].get("senses").is_some_and(|x| x.get("scent").is_some())
@@ -2945,6 +3346,12 @@ impl Turn {
             }
             if ["move", "path", "toward", "stride", "shadow", "retrieve"].iter().any(|k| plan.contains_key(*k)) {
                 return reject("noting a scent's direction is a move action");
+            }
+        }
+        if self.present(i) && self.sensing {
+            self.notice(i, truthy(Some(&note_scent)));
+            if crate::turn::truthy(self.s.get("hearing").unwrap_or(&Value::Null)) {
+                self.listen(i)?;
             }
         }
         // abilities.Turn.run
@@ -3138,9 +3545,11 @@ impl Turn {
             let name = entry["name"].as_str().expect("checked ongoing name").to_string();
             let spec = self.s["actors"][i]["sustain"][name.as_str()].clone();
             let range = spec["range"].as_f64().expect("checked sustain range");
-            // No supported state has zones (terrain.clear) and every present
-            // creature is seen (roster.Turn.sees).
-            if self.distance(i) <= range && (!crate::turn::truthy(spec.get("sight").unwrap_or(&Value::Null)) || self.sees(i, j)) {
+            let open = self.clear(&self.s["actors"][i]["position"], &self.s["actors"][j]["position"], &["solid", "barrier"]);
+            if self.distance(i) <= range
+                && open
+                && (!crate::turn::truthy(spec.get("sight").unwrap_or(&Value::Null)) || self.sees(i, j))
+            {
                 self.event(json!({"actor": i, "ongoing": name, "target": j}));
                 for e in spec["effects"].as_array().cloned().unwrap_or_default() {
                     if self.present(j) && !self.done() {
@@ -4532,14 +4941,14 @@ impl Turn {
             return no("requires sight of the target");
         }
         // roster.eligible: an invisible actor told to preserve its
-        // concealment withholds actions that would end it.
+        // concealment withholds actions that would end it, unless the action
+        // was chosen explicitly (`manual`: abilities.Turn.fire sets the
+        // window's manual flag while it checks a chosen window).
         let preserving = self.s.get("preserve_concealment").and_then(Value::as_array).is_some_and(|l| l.contains(&json!(self.ids[k])));
         if preserving
-            && !set(self.window.get("manual"))
+            && !manual
             && self.s["units"][k]["mods"].as_array().is_some_and(|m| m.iter().any(|m| m["stat"] == "invisible" && m["group"] == "invisibility"))
-            && self.rule(k, name)["effects"].as_array().is_some_and(|l| {
-                l.iter().any(|e| e["op"] == "profile" || (e["target"] == "other" && e["op"] != "inspect_resistance") || e.get("radius").is_some_and(truthy))
-            })
+            && self.breaks_concealment(k, name)
         {
             return no("preserving concealment");
         }
@@ -5206,6 +5615,11 @@ impl Turn {
         }
         let cost = rule.get("cost").cloned().unwrap_or(json!({}));
         self.event(json!({"actor": k, "ability": name, "time": window, "cost": cost}));
+        // roster.Turn.begin_effects: a hostile action ends ordinary
+        // invisibility before it resolves.
+        if self.breaks_concealment(k, &name) {
+            self.end_ordinary_invisibility(k, &name);
+        }
         // roster.Turn.begin_effects: a sustained spell rolls past spell
         // resistance, then keeps running for its remaining rounds. A failed
         // roll ends the ability with its costs paid.
@@ -5301,11 +5715,6 @@ impl Turn {
         // terrain.validate: the reference raises on a zone it cannot use.
         if !valid_zone(&zone) {
             return unsupported("field zone");
-        }
-        // A zone that hides creatures is read by senses this slice leaves
-        // to the reference (as at load).
-        if hides(&zone) && sensing_active(&self.s, &self.sheets) {
-            return unsupported("senses with sight-blocking zones");
         }
         let zones = self.s.as_object_mut().expect("validated state").entry("zones").or_insert_with(|| json!([]));
         zones.as_array_mut().expect("validated zones").push(zone.clone());
@@ -5620,9 +6029,7 @@ impl Turn {
                 let Some(group) = e.get("group").and_then(Value::as_str).filter(|g| !g.is_empty()) else {
                     return unsupported("modifier group");
                 };
-                if group == "invisibility" {
-                    return unsupported(format!("modifier group {group}"));
-                }
+                // Outlining (faerie fire) and invisibility are both ported.
                 let mods = self.s["units"][i]["mods"].as_array_mut().expect("validated unit");
                 mods.push(json!({"stat": "defense", "value": 0, "group": group, "until": "encounter", "expiry": 0}));
             }
@@ -6173,13 +6580,14 @@ impl Turn {
         Ok(())
     }
 
-    /// abilities.Turn.profile (with roster.Turn.profile's dream check; no
-    /// supported state is invisible), one swing per offset, each through
-    /// fused_round.resolve_strike and its hooks.
+    /// abilities.Turn.profile (after roster.Turn.profile ends ordinary
+    /// invisibility and checks the dream), one swing per offset, each
+    /// through fused_round.resolve_strike and its hooks.
     fn profile(&mut self, i: usize, e: &Value, opportunity: bool) -> R<()> {
         let Some(j) = self.other(i) else {
             return unsupported("profile without a target");
         };
+        self.end_ordinary_invisibility(i, "attack");
         if self.dream(i)["engaged"] != json!(true) && self.dream_rounds(i, j) >= 3 {
             self.set_dream(i, "active", json!(false));
         }

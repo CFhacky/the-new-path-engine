@@ -61,14 +61,18 @@ def kernel_at(path):
     return mock.patch.dict(os.environ, {bridge.KERNEL_ENV: str(path)})
 
 
-def zoned_manifest(folder, invisible=False):
+def zoned_manifest(folder, name="zoned", invisible=False, field=False):
     data = json.loads(SCENE.read_text(encoding="utf8"))
     for actor in data["actors"]:
         actor["sheet"] = str(SCENE.parent / actor["sheet"])
     data["zones"] = ZONES
     if invisible:
         data["actors"][0]["invisible"] = True
-    path = Path(folder) / ("unported.json" if invisible else "zoned.json")
+    if field:
+        # A field ability (roster.Turn.begin_effects' scene zone) is not
+        # ported: the kernel refuses it by name when it fires.
+        data["actors"][0]["fields"] = {"pulse": {"half": [5, 5, 5], "rounds": 1, "tags": ["light"]}}
+    path = Path(folder) / f"{name}.json"
     path.write_text(json.dumps(data), encoding="utf8")
     return path
 
@@ -204,10 +208,16 @@ class KernelDefault(unittest.TestCase):
                 kernel = r.run(zoned, 60, 0, True)
             self.assertKernel(seen)
             self.assertEqual(dumps(kernel), dumps(r.run(zoned, 60, 0, True, python=True)))
+            # An invisible actor replays on the kernel too.
+            hidden = zoned_manifest(folder, "invisible", invisible=True)
+            with bridge.counting() as seen:
+                kernel = r.run(hidden, 60, 0, True)
+            self.assertKernel(seen)
+            self.assertEqual(dumps(kernel), dumps(r.run(hidden, 60, 0, True, python=True)))
             # An unported state refuses loudly instead of falling back.
-            unported = zoned_manifest(folder, invisible=True)
+            unported = zoned_manifest(folder, "unported", field=True)
             r.run(unported, 60, 0, True, python=True)
-            with mock.patch.object(r, "step", side_effect=AssertionError("Python fallback")),                     self.assertRaisesRegex(bridge.Unsupported, "invisible"):
+            with mock.patch.object(r, "step", side_effect=AssertionError("Python fallback")),                     self.assertRaisesRegex(bridge.Unsupported, "field ability pulse"):
                 r.run(unported, 60, 0, True)
 
     def test_pit(self):

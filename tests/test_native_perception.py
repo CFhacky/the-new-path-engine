@@ -4,10 +4,11 @@ true_sight and scene senses.
 Each scene runs on ``roster.step`` and on the kernel turn with the
 reference's dice retained; logs and states must be identical, and every
 declaration the reference refuses is refused the same way and spends
-nothing. While invisibility, perceived, sight, planes, zones and fixes stay
-refused every creature is in plain sight, so roster.Turn.notice and listen
-find no unseen enemy; what remains observable is the declaration check, the
-activity record and the pass-through of the perception state.
+nothing. These scenes keep every creature in plain sight, so
+roster.Turn.notice and listen find no unseen enemy; what is observable is the
+declaration check, the activity record and the pass-through of the
+perception state. Unseen creatures (invisibility, sight limits, perceived
+lists, darkness and fog) are in tests/test_native_invisibility.py.
 """
 
 import copy
@@ -191,9 +192,9 @@ class KernelPerception(unittest.TestCase):
             s["sheets"][0]["card"]["senses"] = senses
             return s
         cases = [
-            (actor(1, invisible=True), "actor key invisible"),
-            (actor(0, perceived=[]), "actor key perceived"),
-            (actor(0, sight=60), "actor key sight"),
+            (actor(0, perceived=["Nobody"]), "actor perceived identities"),
+            (actor(0, sight=-60), "actor record"),
+            (dict(state, heard={"H1": 1}), "heard record"),
             (actor(0, plane=" "), "actor plane"),
             (dict(state, fixes=[]), "fixes"),
             (dict(state, preserve_concealment="H1"), "preserve_concealment actors"),
