@@ -2,7 +2,17 @@
 
 In the New Path GM Playtests projects, the game master can call the same `gm-scene` Rust binary from ChatGPT or Claude through the chat’s own sandbox. This route is for synthetic playtests. It has no connection to the live journal or session close. The `gm-scene` binary reads one JSON object per line from stdin and returns one JSON object per line.
 
-## Start a sandbox
+## Call the public test service
+
+Use this route only for invented, non-sensitive playtest facts. Anyone who knows the address can submit a calculation. Keep live campaign records, personal details, credentials and project instructions out of requests. The running application has no campaign journal or Notion integration. The original reference run is preserved in the [deployment check](https://github.com/CFhacky/the-new-path-engine/actions/runs/48053064329).
+
+- [Readiness](https://baen-gm-witness-playtest.onrender.com/health) returns `ready`.
+- Send a JSON POST with `Content-Type: application/json` to `https://baen-gm-witness-playtest.onrender.com/v1/witness`. Wrap the packet described below in `{"synthetic":true,"packet":{...}}` and use `fixture:` source labels. The public HTTP interface expects the wrapper. Local Rust expects the packet alone.
+- A configured streamable HTTP MCP client can call `inspect_synthetic_witness` at `https://baen-gm-witness-playtest.onrender.com/mcp`. A URL in project instructions does not install a connector. Record which route actually ran. The receipt covers the raw Rust stdout, including its newline. The complete HTTP response has a different hash.
+- Use a separate topic for each proposition. An obscured view and an attributed claim can both be true. A speaker may relay a claim without knowing how the source learned it. Use the episode that supports each clause when checking both the signed text and dialogue. Keep a player's leading question out of the facts.
+- After an idle period allow time for a cold start. If outbound access is restricted, respect that limit. A permitted sandbox can independently run the verified engine locally. If neither route is available, report manual adjudication and the observed obstacle. A plausible scene, a health check and a copied old receipt do not establish that the GM invoked the engine in this conversation.
+
+## Run the native fallback
 Reuse an existing verified binary if available in that sandbox. Otherwise fetch [the verified engine revision](https://github.com/CFhacky/the-new-path-engine/tree/f6a890de77dff3ad67594588416b292659fa84ab) using the sandbox’s usual GitHub access, verify the revision, and build it with `cargo build --release --locked --manifest-path native/Cargo.toml --bin gm-scene`. Rust 1.85 or later is required. Hosted sandboxes may have no Rust on PATH. Use the official Rust toolchain in the ephemeral sandbox if supported there. An additional [Linux x86_64 build from GitHub Actions](https://github.com/CFhacky/the-new-path-engine/actions/runs/48049429594) uses the same Rust code and includes SHA-256 and revision files. GitHub Actions downloads expire. Never treat a download link or a prior chat's tool run as proof that the current chat called the engine.
 
 ## When the NPC gives a statement
