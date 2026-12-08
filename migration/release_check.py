@@ -7,7 +7,7 @@ and reports, as JSON:
   turn on the kernel (``pit.fight(kernel=True)`` inside
   ``kernel_bridge.native``) on the same seeds, and
   committed control traces replayed per second with ``roster.step`` and with
-  the kernel turn (``kernel_bridge.turn``); the same accepted turns stepped
+  the kernel turn (``replay_step``: shared sheets, kernel key order); the same accepted turns stepped
   directly, in milliseconds per turn, with the kernel's own time measured
   separately by piping the recorded requests into it;
 - **differences:** endpoint digests of both pit runs and replay divergences
@@ -159,6 +159,13 @@ def python_heap(count):
 MIN_REPLAY_ROUNDS = 15
 
 
+def replay_step(state, plan):
+    """The kernel turn as a replay drives it: the sheets cross the pipe once,
+    and states and checkpoints keep the kernel's key order (``combat_log``
+    compares them as data)."""
+    return bridge.turn(state, plan, shared_sheets=True, ordered=False)
+
+
 def trace_performance(exe, repeats):
     """Committed control traces replayed with ``roster.step`` and the kernel turn.
 
@@ -197,7 +204,7 @@ def trace_performance(exe, repeats):
     for _ in range(max(repeats, MIN_REPLAY_ROUNDS)):
         times["python"].append(timed("python", cl.r.step))
         with bridge.native(exe, "replay"):
-            times["native"].append(timed("native", bridge.turn))
+            times["native"].append(timed("native", replay_step))
             memory = kernel_memory()
     ratios = sorted(p / n for p, n in zip(times["python"], times["native"]))
     out = {side: dict(traces_per_second=round(len(traces) / statistics.median(t), 2),
