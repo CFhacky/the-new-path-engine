@@ -491,6 +491,13 @@ CHANGE_STATS = {
     ("savingThrows", "will"): ["will"],
 }
 CHANGE_GAPS = {
+    ("misc", "init"): "initiative modifier",
+    ("misc", "mhp"): "hit point modifier",
+    ("misc", "spellResistance"): "spell resistance modifier",
+    ("misc", "fastHeal"): "fast healing",
+    ("misc", "cmb"): "grapple modifier",
+    ("misc", "turnUndead"): "turn undead",
+    ("psionic", "powerPoints"): "power points",
     "ability": "ability score modifier",
     "skills": "skill modifier",
     "skill": "skill modifier",
@@ -504,9 +511,10 @@ def buffs():
     return {row["name"]: row for row in pack("commonbuffs")}
 
 
-def buff_effects(name, level, rounds, *, target, level_formula=None):
-    """Mod effects for one commonbuffs record's ``changes``."""
-    row = buffs().get(name)
+def buff_effects(name, level, rounds, *, target, level_formula=None, row=None):
+    """Mod effects for one commonbuffs record's ``changes``. ``rounds`` None
+    lasts the encounter."""
+    row = row or buffs().get(name)
     if row is None:
         raise Unsupported("missing common buff", name)
     env = environment(level)
@@ -520,13 +528,19 @@ def buff_effects(name, level, rounds, *, target, level_formula=None):
         formula, category, sub = change[0], change[1], change[2]
         stats = CHANGE_STATS.get((category, sub))
         if stats is None:
-            raise Unsupported(CHANGE_GAPS.get(category, "modifier " + category + "." + sub))
+            raise Unsupported(
+                CHANGE_GAPS.get((category, sub))
+                or CHANGE_GAPS.get(category, "modifier " + category + "." + sub)
+            )
         value = evaluate(formula, env)
         if not isinstance(value, int):
             raise Unsupported("dice modifier")
         for stat in stats:
-            effect = dict(op="mod", stat=stat, value=value, group=f"{group}.{stat}", until="end",
-                          turns=rounds)
+            effect = dict(op="mod", stat=stat, value=value, group=f"{group}.{stat}")
+            if rounds is None:
+                effect["until"] = "encounter"
+            else:
+                effect.update(until="end", turns=rounds)
             if target == "other":
                 effect["target"] = "other"
             effects.append(effect)
@@ -681,12 +695,143 @@ def converted_spells():
     return frozenset(rule_key(x["name"]) for x in convert_spells() if x["status"] == "converted")
 
 
+@lru_cache(maxsize=1)
+def converted_feats():
+    return frozenset(rule_key(x["name"]) for x in convert_feats() if x["status"] == "converted")
+
+
+# Codex families and books a converted D35E entry stands for. D35E carries the
+# SRD, including the epic SRD.
+CODEX_MATCH = {
+    "spell": ("spells", {"SRD 3.5"}),
+    "feat": ("feats", {"SRD 3.5"}),
+    "epic_feat": ("feats", {"Epic Level Handbook"}),
+}
+
+
+def codex_converted(family, book, name):
+    """Whether a D&D 3.5 Codex row is executable through a converted D35E entry."""
+    match = CODEX_MATCH.get(family)
+    if not match or book not in match[1]:
+        return False
+    converted = converted_spells() if match[0] == "spells" else converted_feats()
+    return rule_key(name) in converted
+
+
 def spell_evidence(name):
     entry = spells()[rule_key(name)]
     return record_digest(entry)
 
 
-CONVERTERS = {"spells": convert_spells}
+# --------------------------------------------------------------------------
+# Feats and common buffs: passive or already-active modifiers
+# --------------------------------------------------------------------------
+
+
+@lru_cache(maxsize=1)
+def feats():
+    return {rule_key(row["name"]): row for row in pack("feats")}
+
+
+def compile_modifier(pack_name, name, *, level=1):
+    """An ``initial`` rule holding a feat's or an active buff's ``changes`` as
+    encounter-long modifiers. ``level`` is the buff's caster level, used by
+    formulas that read ``@item.level``."""
+    table = {"feats": feats(), "commonbuffs": {rule_key(k): v for k, v in buffs().items()}}
+    entry = table[pack_name].get(rule_key(name))
+    if entry is None:
+        raise KeyError(f"no D35E {pack_name} entry {name}")
+    if type(level) is not int or level < 1:
+        raise ValueError("invalid level")
+    data = entry["data"]
+    if not data.get("changes"):
+        raise Unsupported(PROSE)
+    if (data.get("changeFlags") or {}).get("firstChangeTargetSelectableOnDescription"):
+        raise Unsupported("source: target chosen in description")
+    effects = buff_effects(entry["name"], level, None, target="self", row=entry)
+    rule = dict(time="initial", effects=effects)
+    receipt = dict(
+        name=entry["name"],
+        level=level,
+        rounds=0,
+        source=f"vendor/d35e/packs/{pack_name}.db@" + upstream()["commit"][:12],
+        sha256=record_digest(entry),
+        activation="passive" if pack_name == "feats" else "active buff",
+        scope="modifiers for the whole encounter",
+    )
+    return rule, receipt
+
+
+def _convert_modifiers(pack_name):
+    if __package__:
+        from .abilities import validate_effect
+    else:
+        from abilities import validate_effect
+    out = []
+    for entry in pack(pack_name):
+        name = entry["name"]
+        level = 1
+        try:
+            raw = entry["data"].get("level")
+            level = int(raw) if str(raw or "").isdigit() and int(raw) > 0 else 1
+            rule, receipt = compile_modifier(pack_name, name, level=level)
+            for e in rule["effects"]:
+                validate_effect(e, set())
+            out.append(dict(name=name, status="converted", params=dict(level=level), rule=rule,
+                            receipt=receipt))
+        except Unsupported as exc:
+            out.append(dict(name=name, status="unsupported", tag=exc.tag, detail=exc.detail))
+        except FormulaError as exc:
+            out.append(dict(name=name, status="unsupported", tag="formula syntax",
+                            detail=str(exc)))
+    return out
+
+
+def convert_feats():
+    return _convert_modifiers("feats")
+
+
+def convert_buffs():
+    return _convert_modifiers("commonbuffs")
+
+
+# --------------------------------------------------------------------------
+# Conditions: journal entries with no structured payload. Bound by name to the
+# engine state that already represents them; the rest are reported.
+# --------------------------------------------------------------------------
+
+CONDITION_STATES = {
+    "Flat-Footed": "flat_footed",
+    "Prone": "prone",
+    "Staggered": "staggered",
+    "Stunned": "stun",
+    "Unconscious": "unconscious",
+    "Invisible": "invisible",
+    "Grappling": "hold",
+}
+
+
+def convert_conditions():
+    out = []
+    for entry in pack("conditions"):
+        name = entry["name"]
+        state = CONDITION_STATES.get(name)
+        if state:
+            out.append(dict(name=name, status="converted", params={}, rule=None,
+                            receipt=dict(name=name, engine_state=state,
+                                         sha256=record_digest(entry))))
+        else:
+            out.append(dict(name=name, status="unsupported", tag="condition " + name.casefold(),
+                            detail=""))
+    return out
+
+
+CONVERTERS = {
+    "spells": convert_spells,
+    "feats": convert_feats,
+    "commonbuffs": convert_buffs,
+    "conditions": convert_conditions,
+}
 
 
 def summary(results):
@@ -709,6 +854,8 @@ def markdown(all_results):
         gap = s["total"] - s["converted"] - source
         lines.append(f"| {pack_name} | {s['total']} | {s['converted']} | {source} | {gap} |")
         for r in results:
+            if pack_name == "conditions":
+                continue
             if r["status"] != "converted" and not r["tag"].startswith("source:"):
                 engine[r["tag"]] += 1
                 examples.setdefault(r["tag"], []).append(r["name"])
@@ -717,9 +864,14 @@ def markdown(all_results):
     for k, (tag, n) in enumerate(ranked, 1):
         shown = "; ".join(sorted(examples[tag])[:4])
         lines.append(f"| {k} | {tag} | {n} | {shown} |")
-    converted = sorted(r["name"] for rs in all_results.values() for r in rs
-                       if r["status"] == "converted")
-    lines += ["", "Converted and kernel-checked: " + ", ".join(converted) + "."]
+    for pack_name, results in all_results.items():
+        names = sorted(r["name"] for r in results if r["status"] == "converted")
+        if pack_name == "conditions":
+            missing = sorted(r["name"] for r in results if r["status"] != "converted")
+            lines += ["", "Conditions bound to engine state: " + ", ".join(names) + ".",
+                      "", "Conditions with no engine state: " + ", ".join(missing) + "."]
+        else:
+            lines += ["", f"Converted {pack_name}: " + ", ".join(names) + "."]
     return chr(10).join(lines)
 
 
