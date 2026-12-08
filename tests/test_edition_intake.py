@@ -113,6 +113,25 @@ class EditionIntake(unittest.TestCase):
                     native = bridge.turn(copy.deepcopy(s), {})
                 self.assertEqual(nt.dumps(native), nt.dumps(reference), (edition, seed))
 
+    @unittest.skipUnless(NATIVE, "Rust unavailable")
+    def test_kernel_takes_record_only_card_keys(self):
+        # conversion.RECORD_ONLY keeps these on the card (a PF2 export put its
+        # ability modifiers in edition_data); no turn reads them.
+        extra = {"edition_data": {"ability_modifiers": {"str": 3, "dex": 1}},
+                 "progression": "medium", "source_dc": 15}
+        self.assertLessEqual(set(extra), conversion.RECORD_ONLY)
+        exe = kernel()
+        for edition, rows in self.rows.items():
+            c = conversion.compile_row(edition, rows[0], copy.deepcopy(TEST_ONLY_FUSED))
+            c["card"].update(copy.deepcopy(extra))
+            for seed in range(2):
+                state, _, log = conversion.first_turn([c, HOB], ACTORS, seed, step=r.step)
+                s = nt.taped(state, log)
+                reference = r.step(copy.deepcopy(s), {})
+                with bridge.native(exe, "replay"):
+                    native = bridge.turn(copy.deepcopy(s), {})
+                self.assertEqual(nt.dumps(native), nt.dumps(reference), (edition, seed))
+
 
 class FourthEditionKobold(unittest.TestCase):
     """One 4e creature from the harvested index to a first kernel turn (line 98)."""

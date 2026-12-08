@@ -121,7 +121,9 @@ const CARD_KEYS: &[&str] = &[
     "mastery", "combat_reflexes", "native_attributes", "cp", "parry_skill", "native_hp", "native_skills",
     "senses",
     // Recorded by the sheet translators (5e, AD&D, 3.5 legacy); no turn reads them.
-    "class_level", "stat_mod", "hd", "thac0", "proficiency", "legacy_saves",
+    "class_level", "stat_mod", "hd", "thac0", "proficiency", "legacy_saves", "edition_data",
+    // conversion.RECORD_ONLY provenance; no turn reads them.
+    "progression", "source_dc",
     // Read only by abilities.validate, which has already compiled them into rules.
     "features", "parameters", "library", "unparsed", "warblade_preparation",
     "name", "system", "status", "scope", "source", "reviewed", "hp", "max_hp", "ac", "touch",
