@@ -1,0 +1,185 @@
+# Codex 3.5 subsystems: powers, maneuvers, mysteries, utterances, soulmelds, vestiges
+
+`scripts/importers/codex_dnd35_subsystems.py` turns Codex rows of the six 3.5
+subsystem families into engine rules. Each row was translated by hand from its
+Codex text into the rule vocabulary of `scripts/abilities.py`
+(`scripts/importers/codex_dnd35_subsystems_lib/`, one module per family). A row
+counts as converted only when its rule, compiled at fixture parameters onto the
+hobgoblin warrior control, passes `abilities.validate`. Every other row records
+the first engine primitive its text needs, as a gap; no new primitive was
+added.
+
+The Codex text is private and is not in the repository. The committed table
+(`scripts/importers/data/codex_dnd35_subsystems/`) holds only the engine rule,
+its parameter names, what the translation leaves out, and the sha256 of the
+row's full text. `--export PATH` refuses the table when any row's text has
+changed; `--build --export PATH` regenerates it.
+
+Rows the PRC8 converters already run (`prc8_tob`, `prc8_psionics`,
+`prc8_othersystems`, and the hand `transcribed` maneuver adapters) stay with
+them: `codex_converted` answers False for those rows.
+
+## Counts
+
+Rows of edition 3.5 in each family, rows converted before this converter (the
+PRC8 converters and the hand adapters), and after.
+
+| Family | Rows | Before | After |
+|---|---:|---:|---:|
+| power | 409 | 22 | 71 |
+| maneuver | 208 | 31 | 93 |
+| mystery | 69 | 2 | 8 |
+| utterance | 65 | 5 | 8 |
+| soulmeld | 89 | 5 | 13 |
+| vestige | 32 | 0 | 9 |
+
+## Parameters
+
+A rule is a template over the sheet's numbers: `level` (manifester, initiator,
+caster, truenamer, meldshaper or binder level), `key` (the casting ability
+modifier), `attack` / `ranged` (melee and ranged touch or weapon attack
+bonus), the weapon (`dice`, `bonus`, `critical`, `multiplier`), ability
+modifiers (`str`, `dex`, `con`), `essentia`, `truespeak`, `sense_motive`,
+`jump`. `compile_entry(family, name, **params)` returns `(rule, receipt,
+casting)`; a vestige returns one rule per granted ability it can run. A rule
+that provokes (powers, mysteries, utterances) needs `concentration`, and its
+casting record carries the row's level. `pool=` renames the cost pool (power
+points default to `pp`, mysteries to `mystery`).
+
+Conventions taken from the subsystem rules: a power's save DC is 10 + power
+level + key, and the electricity choice of an energy power adds +2 to DC and
+to the manifester level check; a mystery's DC is 10 + mystery level + key; an
+utterance spoken on yourself needs a Truespeak check against 15 + 2 x CR
+(CR taken as the truenamer level) and is not spoken again while it lasts; a
+vestige ability's DC is 10 + 1/2 binder level + key, and "cannot do so again
+for 5 rounds" is a 5-round cooldown; a soulmeld translates its shaped benefit
+and essentia scaling (chakra binds are listed as left out).
+
+## Fights
+
+Every converted row fights as `codex-<name>` on the hobgoblin warrior control
+at fixture parameters (`python fight.py --list` shows them):
+
+```
+python fight.py codex-mountain-hammer hobgoblin
+python fight.py codex-energy-bolt hobgoblin
+python fight.py codex-killing-shadows hobgoblin
+python fight.py codex-strike-of-might hobgoblin
+python fight.py codex-lightning-gauntlets hobgoblin
+python fight.py codex-amon hobgoblin
+python fight.py codex-focalor evoker
+```
+
+## Wiring into the sheet registry (#225)
+
+When #225 (`SHEET_KEYS` in `scripts/importers/__init__.py`) merges, add:
+
+```python
+def _codex(family):
+    def compile_(spec):
+        params = {k: v for k, v in spec.items() if k not in ("name", "family")}
+        return codex_dnd35_subsystems.compile_entry(family or spec["family"], spec["name"], **params)
+    return compile_
+
+"codex_power": (_codex("power"), set(), True),
+"codex_maneuver": (_codex("maneuver"), set(), True),
+"codex_subsystem": (_codex(None), {"family"}, True),
+```
+
+## Coverage
+
+<!-- generated: python scripts/importers/codex_dnd35_subsystems.py --markdown -->
+| Family | Converted | Gap recorded |
+|---|---:|---:|
+| power | 49 | 335 |
+| maneuver | 62 | 112 |
+| mystery | 6 | 61 |
+| utterance | 3 | 57 |
+| soulmeld | 8 | 76 |
+| vestige | 9 | 23 |
+
+| Gap | Rows |
+|---|---:|
+| needs primitive: utility effect with no combat mechanic in the engine | 76 |
+| needs primitive: movement or position in the turn (charge path, move, step, teleport) | 50 |
+| needs primitive: lasting natural attack or weapon enchantment | 43 |
+| needs primitive: divination or information | 41 |
+| needs primitive: senses, climbing or non-combat movement | 35 |
+| needs primitive: skill, utility or out-of-combat benefit | 28 |
+| needs primitive: ability damage or drain | 24 |
+| needs primitive: created or summoned creature | 23 |
+| needs primitive: power points, psionic focus or powers of the target | 22 |
+| needs primitive: trigger on an event the engine has no window for | 22 |
+| needs primitive: allies (the effect only helps or targets allies) | 21 |
+| needs primitive: charm, compulsion or mind control | 18 |
+| needs primitive: instant death, petrification or banishment | 18 |
+| needs primitive: bonus conditioned on the opponent (alignment, size, footing, creature type) | 14 |
+| source: the text defers to another spell's text | 13 |
+| needs primitive: energy resistance or immunity as an effect | 12 |
+| needs primitive: altering, copying or dispelling other spells | 11 |
+| needs primitive: bull rush, overrun, grapple or sunder | 11 |
+| needs primitive: temporary damage reduction | 11 |
+| needs primitive: negative levels | 10 |
+| needs primitive: damage that repeats each round | 9 |
+| needs primitive: boost that adds damage or effects to later attacks this turn | 8 |
+| needs primitive: reroll or fixed result for attacks and checks | 8 |
+| needs primitive: area of continuing damage (walls, zones) | 7 |
+| needs primitive: one saving throw gating several modifiers | 7 |
+| source: the row's text is incomplete for the mechanic | 7 |
+| needs primitive: incorporeal or total concealment | 6 |
+| needs primitive: object or item effects | 5 |
+| needs primitive: redirect an attack to another creature | 5 |
+| needs primitive: shared damage and healing link | 5 |
+| needs primitive: confusion | 4 |
+| needs primitive: fear (frightened, panicked, fleeing) | 4 |
+| needs primitive: nonlethal damage | 4 |
+| needs primitive: reach or size change | 4 |
+| needs primitive: save bonus against one kind of effect | 4 |
+| needs primitive: size change | 4 |
+| needs primitive: a check against the target's AC | 3 |
+| needs primitive: ability score change | 3 |
+| needs primitive: extra action or feat granted for a turn | 3 |
+| needs primitive: grant spell or power resistance | 3 |
+| needs primitive: initiative change | 3 |
+| needs primitive: knocked prone on a failed save | 3 |
+| needs primitive: losing one kind of action (standard, move, full attack, AoO) | 3 |
+| needs primitive: Hit Dice limit on the target | 2 |
+| needs primitive: critical-hit trigger or immunity | 2 |
+| needs primitive: dispel | 2 |
+| needs primitive: invisible to one creature after its save | 2 |
+| needs primitive: miss chance on the target's own attacks | 2 |
+| needs primitive: removing conditions or ongoing effects | 2 |
+| needs primitive: target cannot be attacked (sanctuary-style ward) | 2 |
+| needs primitive: temporary hit points | 2 |
+| needs primitive: terrain, cover or area control | 2 |
+| needs primitive: transfer damage to the target | 2 |
+| needs primitive: attack chain that stops at the first miss | 1 |
+| needs primitive: aura that penalizes nearby enemies | 1 |
+| needs primitive: cannot be killed by hit point loss | 1 |
+| needs primitive: counters without an immediate action | 1 |
+| needs primitive: cover or pushing buffer | 1 |
+| needs primitive: creature template | 1 |
+| needs primitive: damage conditioned on the target's remaining hit points | 1 |
+| needs primitive: disarm | 1 |
+| needs primitive: disarm as an on-hit rider | 1 |
+| needs primitive: energy resistance as an effect | 1 |
+| needs primitive: exploding damage dice | 1 |
+| needs primitive: extra turn | 1 |
+| needs primitive: fast healing as an effect | 1 |
+| needs primitive: flat-footed (lose Dex to AC) as an effect | 1 |
+| needs primitive: fortification (chance to negate critical hits) | 1 |
+| needs primitive: granted feats, skills or immunities | 1 |
+| needs primitive: halve damage from powers | 1 |
+| needs primitive: heal spell (full heal and conditions) | 1 |
+| needs primitive: hurled objects with weight-based damage | 1 |
+| needs primitive: immunities as an effect | 1 |
+| needs primitive: invulnerability | 1 |
+| needs primitive: minimise the next incoming effect | 1 |
+| needs primitive: nonlethal damage conversion | 1 |
+| needs primitive: one damage roll split across two energy types | 1 |
+| needs primitive: save DC equal to a check result | 1 |
+| needs primitive: spell resistance granted as an effect | 1 |
+| needs primitive: stance adding typed damage dice to attacks | 1 |
+| needs primitive: stance granting sneak attack dice | 1 |
+| needs primitive: suffocation | 1 |
+<!-- end generated -->
