@@ -1,0 +1,404 @@
+format = "gladius.module"
+
+# ==============================================================================
+# Tome of Battle — Chapter 2: Skills & Feats (pp. 27–36)
+# Note: Throw Anything sidebar (p.101) is a reprint of Complete Warrior p.105
+# and is canonically owned by complete_warrior to avoid cross-book duplicate IDs.
+# ==============================================================================
+
+[[skills]]
+id = "Martial Lore"
+name = "Martial Lore"
+key_stat = "INT"
+trained_only = true
+page = 28
+
+# ==============================================================================
+# General, Martial, Divine, Psionic & Item Creation Feats (29)
+# ==============================================================================
+
+[[feats]]
+id = "Adaptive Style"
+name = "Adaptive Style"
+feat_types = ["General"]
+summary = "Change your readied maneuvers at any time as a full-round action (instead of 5 minutes); Crusaders lose current granted maneuvers and draw a fresh granted set."
+page = 28
+requirements = [
+  { class_requirement = { specs = [{ kind = "class", value = { class_id = "Crusader", min_level = 1 } }, { kind = "class", value = { class_id = "Swordsage", min_level = 1 } }, { kind = "class", value = { class_id = "Warblade", min_level = 1 } }], min_count = 1 } },
+]
+
+[[feats]]
+id = "Avenging Strike"
+name = "Avenging Strike"
+feat_types = ["General"]
+requirements = [
+  { alignment = { allowed = ["LG", "NG", "CG"] } },
+]
+summary = "Swift action, Cha bonus/day (min 1): add Charisma bonus (if positive) to attack and damage rolls on your next melee attack against an evil-subtyped outsider."
+page = 28
+
+[[feats]]
+id = "Blade Meditation"
+name = "Blade Meditation"
+feat_types = ["General", "Fighter"]
+summary = "Req: 1 martial maneuver. Choose 1 discipline: gain +1 damage with that discipline's preferred weapons during strike maneuvers, +2 on its key skill, and +1 save DC on maneuvers from that discipline."
+page = 28
+requirements = [
+  { total_bab = { min = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Weapon Focus" }], excluded = [], min_count = 1 } },
+]
+effects = [
+  { phase = "feat", action = { action = "define_variable", name = "BladeMeditationDamageBonus", expression = "1" }, source = { source = "roe_w8", rule_id = "35e:roe_w8:feat:blade_meditation:blademeditationdamagebonus", reason = "Races of Eberron p. 107" } },
+]
+
+[[feats]]
+id = "Desert Fire"
+name = "Desert Fire"
+feat_types = ["General"]
+summary = "Req: 1 Desert Wind strike. Moving at least 10 ft. from your starting position before initiating a Desert Wind strike in the same round adds +1d6 damage to that strike."
+page = 29
+
+[[feats]]
+id = "Desert Wind Dodge"
+name = "Desert Wind Dodge"
+feat_types = ["General"]
+requirements = [
+  { stat = { stat = "DEX", min = 13 } },
+]
+summary = "Req: 1 Desert Wind maneuver. Moving >=10 ft. from starting position grants +1 dodge AC and +1 fire damage with scimitar, light mace, light pick, spear, or falchion until start of next turn. Counts as Dodge for prerequisites (may replace existing Dodge)."
+page = 29
+
+[[feats]]
+id = "Devoted Bulwark"
+name = "Devoted Bulwark"
+feat_types = ["General"]
+summary = "Req: 1 Devoted Spirit maneuver. When an enemy deals melee damage to you, gain a +1 morale bonus to AC until the end of your next turn."
+page = 29
+
+[[feats]]
+id = "Divine Spirit"
+name = "Divine Spirit"
+feat_types = ["Divine"]
+summary = "Req: Turn/Rebuke Undead and 1 Devoted Spirit stance. While in a Devoted Spirit stance, expend 1 Turn/Rebuke attempt as an immediate action to heal yourself 3 + Cha mod HP (min 1)."
+page = 29
+
+[[feats]]
+id = "Evasive Reflexes"
+name = "Evasive Reflexes"
+feat_types = ["General"]
+requirements = [
+  { stat = { stat = "DEX", min = 13 } },
+]
+summary = "Whenever an opponent provokes an attack of opportunity from you, you may immediately take a 5-ft. step instead of making the AoO. Counts as Combat Reflexes for prerequisites."
+page = 30
+
+[[feats]]
+id = "Extra Granted Maneuver"
+name = "Extra Granted Maneuver"
+feat_types = ["General"]
+summary = "Begin each encounter (and each automatic maneuver refresh cycle) with 1 additional readied Crusader maneuver granted."
+page = 30
+requirements = [
+  { class_requirement = { specs = [{ kind = "class", value = { class_id = "Crusader", min_level = 1 } }], min_count = 1 } },
+]
+
+[[feats]]
+id = "Extra Readied Maneuver"
+name = "Extra Readied Maneuver"
+feat_types = ["General"]
+requirements = [
+  { class_requirement = { specs = [{ kind = "class", value = { class_id = "Swordsage", min_level = 1 } }], min_count = 1 } },
+]
+summary = "Ready 1 additional maneuver from your Swordsage levels."
+page = 30
+
+[[feats]]
+id = "Falling Sun Attack"
+name = "Falling Sun Attack"
+feat_types = ["General"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Stunning Fist" }], excluded = [], min_count = 1 } },
+]
+summary = "Req: Stunning Fist and 1 Setting Sun strike. Declare any unarmed Setting Sun strike a stunning attack (expending 1 daily Stunning Fist use); +1 save DC on Stunning Fist and Setting Sun strikes."
+page = 31
+
+[[feats]]
+id = "Instant Clarity"
+name = "Instant Clarity"
+feat_types = ["Psionic"]
+requirements = [
+  { skill_ranks = { specs = [{ name = "Concentration", is_type = false, min_ranks = 7 }], min_count = 1 } },
+]
+summary = "Req: Concentration 7 ranks and 1 martial strike. 3/day swift action after successfully initiating a martial strike: become psionically focused. Counts as Psionic Meditation for prerequisites."
+page = 31
+
+[[feats]]
+id = "Ironheart Aura"
+name = "Ironheart Aura"
+feat_types = ["General"]
+summary = "Req: 1 Iron Heart stance. While you are in any Iron Heart stance, adjacent allies gain a +2 morale bonus on saving throws."
+page = 31
+
+[[feats]]
+id = "Martial Stance"
+name = "Martial Stance"
+feat_types = ["General", "Fighter"]
+repeatable = true
+summary = "Req: 1 martial maneuver. Learn 1 stance from any discipline in which you know >=1 maneuver and meet prerequisites (IL = martial adept levels + 1/2 other levels)."
+page = 31
+
+[[feats]]
+id = "Martial Study"
+name = "Martial Study"
+feat_types = ["General", "Fighter"]
+repeatable = true
+summary = "Choose a discipline: its key skill becomes a permanent class skill for all classes, and learn 1 maneuver for which you meet prerequisites (usable 1/encounter if non-adept, IL = 1/2 character level; max 3 times)."
+page = 31
+
+[[feats]]
+id = "Psychic Renewal"
+name = "Psychic Renewal"
+feat_types = ["Psionic"]
+summary = "Req: 1 martial maneuver. Swift action: expend psionic focus and spend power points equal to an expended maneuver's level to recover that maneuver."
+page = 32
+
+[[feats]]
+id = "Rapid Assault"
+name = "Rapid Assault"
+feat_types = ["General"]
+requirements = [
+  { total_bab = { min = 1 } },
+]
+summary = "In the first round of combat, your melee attacks deal +1d6 bonus damage."
+page = 32
+
+[[feats]]
+id = "Scribe Martial Script"
+name = "Scribe Martial Script"
+feat_types = ["ItemCreation"]
+requirements = [
+  { class_requirement = { specs = [
+    { kind = "class", value = { class_id = "Crusader", min_level = 1 } },
+    { kind = "class", value = { class_id = "Swordsage", min_level = 1 } },
+  ], min_count = 1 } },
+]
+summary = "Infuse any known maneuver into a single-use martial script (market price = IL x maneuver level x 50 gp; costs 1/2 gp in materials and 1/25 in XP; 1 day per 1,000 gp)."
+page = 32
+
+[[feats]]
+id = "Shadow Blade"
+name = "Shadow Blade"
+feat_types = ["General"]
+summary = "Req: 1 Shadow Hand stance. While in a Shadow Hand stance and attacking with dagger, sai, siangham, short sword, spiked chain, or unarmed strike, add Dex mod to melee damage. Counts as Weapon Finesse for prerequisites (applying to Shadow Hand weapons)."
+page = 32
+effects = [
+  { phase = "feat", action = { action = "define_variable", name = "ShadowbladeDexToDamageActive", expression = "1" }, source = { source = "tob_minmax", rule_id = "35e:tob_minmax:feat:shadowblade:shadowbladedextodamageactive", reason = "Tome of Battle p. 32" } },
+]
+
+[[feats]]
+id = "Shadow Trickster"
+name = "Shadow Trickster"
+feat_types = ["General"]
+requirements = [
+  { class_requirement = { specs = [{ kind = "spellcaster", value = { min_level = 1 } }], min_count = 1 } },
+]
+summary = "Req: Caster level 1st and 1 Shadow Hand strike. While in a Shadow Hand stance, gain +2 save DC on illusion spells you cast and +2 damage on sneak attack, sudden strike, or flanking attacks."
+page = 32
+
+[[feats]]
+id = "Snap Kick"
+name = "Snap Kick"
+feat_types = ["General"]
+summary = "Whenever making >=1 melee weapon attack (standard attack, full attack, or strike maneuver), make 1 extra unarmed strike at highest attack bonus (base unarmed + 1/2 Str bonus damage), taking -2 on all attack rolls this round."
+page = 32
+requirements = [
+  { stat = { stat = "DEX", min = 13 } },
+  { total_bab = { min = 6 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Improved Unarmed Strike" }], excluded = [], min_count = 1 } },
+]
+effects = [
+  { phase = "feat", action = { action = "define_variable", name = "SnapKickExtraUnarmedAttack", expression = "1" }, source = { source = "tob_w9", rule_id = "35e:tob_w9:feat:snap_kick:snapkickextraunarmedattack", reason = "Tome of Battle p. 32" } },
+]
+
+[[feats]]
+id = "Song of the White Raven"
+name = "Song of the White Raven"
+feat_types = ["General"]
+summary = "Req: Bardic Music (Inspire Courage) and 1 White Raven maneuver. Activate Inspire Courage as a swift action while in a White Raven stance; Crusader and Warblade levels stack with Bard levels for Inspire Courage bonus."
+page = 32
+effects = [
+  { phase = "feat", action = { action = "define_variable", name = "SongOfTheWhiteRavenCourageStacking", expression = "1" }, source = { source = "tob_minmax", rule_id = "35e:tob_minmax:feat:song_of_the_white_raven:songofthewhiteravencouragestacking", reason = "Tome of Battle p. 32" } },
+]
+
+[[feats]]
+id = "Stone Power"
+name = "Stone Power"
+feat_types = ["General"]
+summary = "Req: Str 13 and 1 Stone Dragon maneuver. On melee attack, full attack, or Stone Dragon strike, take up to -5 attack penalty (<= BAB) to gain 2x penalty in temporary HP (max 10) until start of next turn. Counts as Power Attack for prerequisites."
+page = 32
+requirements = [
+  { stat = { stat = "STR", min = 13 } },
+]
+effects = [
+  { phase = "feat", action = { action = "define_variable", name = "StonePowerMaxTempHP", expression = "10" }, source = { source = "tob_w12", rule_id = "35e:tob_w12:feat:stone_power:stonepowermaxtemphp", reason = "Tome of Battle p. 32" } },
+]
+
+[[feats]]
+id = "Sudden Recovery"
+name = "Sudden Recovery"
+feat_types = ["General"]
+summary = "Req: 1 martial maneuver. 1/day swift action: instantly recover 1 expended maneuver (immediately granted if Crusader)."
+page = 33
+
+[[feats]]
+id = "Superior Unarmed Strike"
+name = "Superior Unarmed Strike"
+feat_types = ["General"]
+summary = "Unarmed strike base damage scales by character level (Medium: 3rd 1d4, 4th–7th 1d6, 8th–11th 1d8, 12th–15th 1d10, 16th–20th 2d6); Monks instead deal unarmed damage as Monk level + 4."
+page = 33
+requirements = [
+  { total_bab = { min = 3 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Improved Unarmed Strike" }], excluded = [], min_count = 1 } },
+]
+effects = [
+  { phase = "feat", action = { action = "define_variable", name = "SuperiorUnarmedStrikeEffectiveMonkBonus", expression = "4" }, source = { source = "tob_w9", rule_id = "35e:tob_w9:feat:superior_unarmed_strike:superiorunarmedstrikeeffectivemonkbonus", reason = "Tome of Battle p. 33" } },
+]
+
+[[feats]]
+id = "Tiger Blooded"
+name = "Tiger Blooded"
+feat_types = ["General"]
+summary = "Req: Rage, Shifting, or Wild Shape, plus 1 Tiger Claw maneuver. While raging, shifting, or animal wild shaped, hitting a same-or-smaller foe with a Tiger Claw strike knocks it back 5 ft. (no AoO) unless it passes Fort DC 10 + 1/2 character level + Str mod."
+page = 33
+
+[[feats]]
+id = "Unnerving Calm"
+name = "Unnerving Calm"
+feat_types = ["General"]
+requirements = [
+  { skill_ranks = { specs = [{ name = "Concentration", is_type = false, min_ranks = 1 }], min_count = 1 } },
+]
+summary = "Req: Concentration 1 rank and 1 Diamond Mind strike. Use Concentration instead of Intimidate in a Duel of Wills (p.27) with a +4 bonus; gain +2 morale bonus on attack rolls for 1 round if foe ignores your challenge."
+page = 33
+
+[[feats]]
+id = "Vital Recovery"
+name = "Vital Recovery"
+feat_types = ["General"]
+summary = "Req: 2 martial maneuvers. 1/encounter when you recover >=1 expended maneuver, heal 3 + character level HP."
+page = 33
+
+[[feats]]
+id = "White Raven Defense"
+name = "White Raven Defense"
+feat_types = ["General"]
+summary = "Req: 1 White Raven stance. While in a White Raven stance, not flat-footed, and adjacent to >=1 ally, gain +1 AC; if wielding a White Raven preferred weapon, adjacent allies also gain +1 AC."
+page = 33
+
+# ==============================================================================
+# Discipline Tactical Feats (9) — All selectable as Fighter Bonus Feats (p. 34)
+# ==============================================================================
+
+[[feats]]
+id = "Clarion Commander"
+name = "Clarion Commander"
+feat_types = ["Tactical", "Fighter", "General"]
+summary = "Req: White Raven Defense, BAB +6, 2 White Raven maneuvers. Unlocks 3 tactics: Following Up (move-action DC 20 Diplomacy after melee hit; next-turn melee hit provokes AoO from 1 ally), Perpetual Flank (standard DC 20 Intimidate + next-turn melee hit treats foe as flanked for 1 min), and Pile On (Aid Another on attack grants free AoO when ally hits before your next turn)."
+page = 34
+requirements = [
+  { total_bab = { min = 6 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "White Raven Defense" }], excluded = [], min_count = 1 } },
+]
+
+[[feats]]
+id = "Distant Horizon"
+name = "Distant Horizon"
+feat_types = ["Tactical", "Fighter"]
+requirements = [
+  { stat = { stat = "INT", min = 13 } },
+  { total_bab = { min = 6 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Falling Sun Attack" }], excluded = [], min_count = 1 } },
+]
+summary = "Req: Int 13, Falling Sun Attack, BAB +6, 2 Setting Sun maneuvers. Unlocks 3 tactics: Continued Push (+4 on Str/Dex/grapple checks vs. foe next turn after pushing >=5 ft. via bull rush or Setting Sun strike), Turn the Tables (charge <=5 ft. or non-straight next turn after foe's failed charge), and Lasting Weak Spot (after 2 flanked hits, standard -2 attack next turn inflicts +1 damage per melee hit taken for 1 min)."
+page = 34
+
+[[feats]]
+id = "Faith Unswerving"
+name = "Faith Unswerving"
+feat_types = ["Tactical", "Fighter"]
+requirements = [
+  { total_bab = { min = 6 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Devoted Bulwark" }], excluded = [], min_count = 1 } },
+]
+summary = "Req: Devoted Bulwark, BAB +6, 2 Devoted Spirit maneuvers. Unlocks 3 tactics: Keep Up the Pressure (after charge hit, immediate move up to speed ending adjacent after foe moves), Take One for the Team (after melee hit, immediate 1d20 + your AC vs. foe's attack roll to redirect hit from adjacent ally to self), and One Last Strike (when reduced to <=0 HP, immediate 5-ft. move + melee attack at +5 hit / +character level damage before dropping)."
+page = 34
+
+[[feats]]
+id = "Gloom Razor"
+name = "Gloom Razor"
+feat_types = ["Tactical", "Fighter", "General"]
+summary = "Req: Hide 9 ranks, Shadow Blade, BAB +6, 2 Shadow Hand maneuvers. Unlocks 3 tactics: Lingering Gloom (after foe misses you from concealment, swift Hide vs. Spot grants invisibility vs. foe this turn), Moving Shadows (melee damage + >=10-ft. move treats foe as flat-footed vs. first melee attack next turn), and Shadow Slip (after flanking hit, DC 20 Tumble next turn moves free to any square adjacent to foe without AoOs)."
+page = 35
+requirements = [
+  { skill_ranks = { specs = [{ name = "Hide", is_type = false, min_ranks = 9 }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Shadowblade" }], excluded = [], min_count = 1 } },
+  { total_bab = { min = 6 } },
+]
+effects = [
+  { phase = "feat", action = { action = "define_variable", name = "GloomRazorTacticalOptions", expression = "3" }, source = { source = "tob_minmax", rule_id = "35e:tob_minmax:feat:gloom_razor:gloomrazortacticaloptions", reason = "Tome of Battle p. 35" } },
+]
+
+[[feats]]
+id = "Perfect Clarity of Mind and Body"
+name = "Perfect Clarity of Mind and Body"
+feat_types = ["Tactical", "Fighter"]
+requirements = [
+  { total_bab = { min = 6 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Unnerving Calm" }], excluded = [], min_count = 1 } },
+]
+summary = "Req: Unnerving Calm, BAB +6, 2 Diamond Mind maneuvers. Unlocks 3 tactics: Coiled Spring (total defense + <=5-ft. move grants +30 ft. land speed, +2 AC, and 1 attack after up to 2x speed move next turn), Expert Mind (+4 morale on disarm/feint/trip next turn after winning Duel of Wills), and Press the Advantage (free DC 20 Intimidate next turn after damaging/disarming/tripping inflicts -2 attack for 1 round)."
+page = 35
+
+[[feats]]
+id = "Reaping Talons"
+name = "Reaping Talons"
+feat_types = ["Tactical", "Fighter"]
+requirements = [
+  { total_bab = { min = 6 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Two-Weapon Fighting" }], excluded = [], min_count = 1 } },
+]
+summary = "Req: Two-Weapon Fighting, BAB +6, 2 Tiger Claw maneuvers. Unlocks 3 tactics: Focused Assault (fight defensively/total defense/Combat Expertise -3/+3 with 2 Tiger Claw weapons and <=5-ft. move; next turn full-round attack every attacker at highest BAB), Cornered Predator (2 light/1H Tiger Claw hits grant +2 attack next turn per threatening foe), and Talon Shield (2 light/1H Tiger Claw hits grant +2 shield AC vs. foe next turn when fighting defensively/total defense)."
+page = 35
+
+[[feats]]
+id = "Scorching Sirocco"
+name = "Scorching Sirocco"
+feat_types = ["Tactical", "Fighter"]
+requirements = [
+  { total_bab = { min = 6 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Desert Wind Dodge" }], excluded = [], min_count = 1 } },
+]
+summary = "Req: Desert Wind Dodge, BAB +6, 2 Desert Wind maneuvers. Unlocks 3 tactics: Fan the Flames (after dealing fire damage, move-action DC 20 Tumble while adjacent ignites foe), Mark of Fire (fire damage from Desert Wind strike + fire damage and DC 20 Spellcraft next turn grants allies +2 attack vs. foe for 1 round), and Dance of Flames (>=10-ft. move + initiate Desert Wind stance grants +2 Tumble next turn and deals 1d6 fire to foes whose AoO you Tumble past)."
+page = 35
+
+[[feats]]
+id = "Shards of Granite"
+name = "Shards of Granite"
+feat_types = ["Tactical", "Fighter"]
+requirements = [
+  { total_bab = { min = 6 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Stone Power" }], excluded = [], min_count = 1 } },
+]
+summary = "Req: Stone Power, BAB +6, 2 Stone Dragon maneuvers. Unlocks 3 tactics with Stone Dragon weapons (greatsword, greataxe, heavy mace, unarmed strike): Battering Smash (Stone Power -5 hit ignores hardness), Eviscerating Strike (2 hits on same foe ignore Stone Power penalty on crit confirmations next turn), and Unstoppable Onslaught (Stone Power -5 hit lets your melee attacks overcome foe's DR next turn)."
+page = 36
+
+[[feats]]
+id = "Stormguard Warrior"
+name = "Stormguard Warrior"
+feat_types = ["Tactical", "Fighter", "General"]
+summary = "Req: Iron Heart weapon proficiency, Ironheart Aura, BAB +6, 2 Iron Heart maneuvers. Unlocks 3 tactics: Channel the Storm (forgo AoOs vs. a foe for +4 attack and +4 damage per forgone AoO against that foe next turn), Combat Rhythm (replace melee attacks with zero-damage melee touch attacks for +5 melee damage per hit against that foe next turn), and Fight the Horde (damage >=2 foes to gain +2 attack vs. them next turn when fighting defensively or using Combat Expertise -4)."
+page = 36
+requirements = [
+  { total_bab = { min = 6 } },
+]
+

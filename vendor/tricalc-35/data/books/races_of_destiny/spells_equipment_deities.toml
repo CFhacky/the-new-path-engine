@@ -1,0 +1,410 @@
+format = "gladius.module"
+
+# ==============================================================================
+# Races of Destiny — Deities (Ch. 1 & 3), Domains, Spells & Focus Gear (Ch. 6)
+#   - 2 Cleric Domains (pp. 162–163): City, Destiny
+#   - 8 Deities: Urbanus (p. 18), Zarus (p. 19), and the 6-deity Illumian
+#     Pantheon (pp. 59–61): Tarmuid, Aulasha, Glautru, Soorinek, Syeret, Wathaku
+#     Note: St. Cuthbert (phb) and Phaulkon (complete_divine) are already
+#     canonically defined and omitted here to maintain zero duplicate IDs.
+#   - 24 Net-New Spells (pp. 164–169)
+#     Note: Bestow Curse (Greater), Delay Death, Omen of Peril, and Stalwart Pact
+#     are canonically defined in spell_compendium and extended here via
+#     [[spell_list_extensions]].
+#   - 7 Spell List Extensions (Destiny domain & Bard list links)
+#   - 1 Equipment Item: Special Insignia (Spell Focus) (p. 166)
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# Section 1: Cleric Domains (2, pp. 162–163)
+# ------------------------------------------------------------------------------
+
+[[domains]]
+id = "City"
+name = "City"
+granted_power = "Add Gather Information and Knowledge (local) to your list of Cleric class skills."
+spells = { "1" = "Rooftop Strider", "2" = "City Lights", "3" = "Winding Alleys", "4" = "Commune with City", "5" = "Skyline Runner", "6" = "City Stride", "7" = "Urban Shield", "8" = "City's Might", "9" = "Animate City" }
+page = 162
+
+[[domains]]
+id = "Destiny"
+name = "Destiny"
+granted_power = "Su: 1/day as an immediate action, grant a willing visible creature within 30 ft. (other than yourself) a reroll on one attack roll, saving throw, ability check, or skill check."
+spells = { "1" = "Omen of Peril", "2" = "Augury", "3" = "Delay Death", "4" = "Bestow Curse", "5" = "Stalwart Pact", "6" = "Warp Destiny", "7" = "Bestow Curse (Greater)", "8" = "Moment of Prescience", "9" = "Choose Destiny" }
+page = 163
+
+# ------------------------------------------------------------------------------
+# Section 2: Deities (8: 2 Human Deities + 6 Illumian Pantheon Deities)
+# ------------------------------------------------------------------------------
+
+[[deities]]
+id = "Urbanus"
+name = "Urbanus"
+alignment = "NG"
+domains = ["City", "Good", "Knowledge", "Protection"]
+favored_weapon = "Heavy Mace"
+pantheon = "Human"
+page = 18
+
+[[deities]]
+id = "Zarus"
+name = "Zarus"
+alignment = "LE"
+domains = ["Destiny", "Evil", "Law", "Strength", "War"]
+favored_weapon = "Greatsword"
+pantheon = "Human"
+page = 19
+
+[[deities]]
+id = "Tarmuid"
+name = "Tarmuid"
+alignment = "LN"
+domains = ["Law", "Magic", "Protection"]
+favored_weapon = "Quarterstaff"
+pantheon = "Illumian"
+page = 59
+
+[[deities]]
+id = "Aulasha"
+name = "Aulasha"
+alignment = "LG"
+domains = ["Good", "Knowledge", "Law"]
+favored_weapon = "Warhammer"
+pantheon = "Illumian"
+page = 59
+
+[[deities]]
+id = "Glautru"
+name = "Glautru"
+alignment = "TN"
+domains = ["Death", "Destiny", "Fire", "Healing"]
+favored_weapon = "Longsword"
+pantheon = "Illumian"
+page = 60
+
+[[deities]]
+id = "Soorinek"
+name = "Soorinek"
+alignment = "NE"
+domains = ["Evil", "Luck", "Trickery"]
+favored_weapon = "Scimitar"
+pantheon = "Illumian"
+page = 60
+
+[[deities]]
+id = "Syeret"
+name = "Syeret"
+alignment = "CG"
+domains = ["Chaos", "Sun", "Travel"]
+favored_weapon = "Heavy Mace"
+pantheon = "Illumian"
+page = 60
+
+[[deities]]
+id = "Wathaku"
+name = "Wathaku"
+alignment = "NE"
+domains = ["Destruction", "Evil", "Strength"]
+favored_weapon = "Morningstar"
+pantheon = "Illumian"
+page = 61
+
+# ------------------------------------------------------------------------------
+# Section 3: Net-New Spells (24, pp. 164–169)
+# ------------------------------------------------------------------------------
+
+[[spells]]
+id = "Animate City"
+name = "Animate City"
+school = "Transmutation"
+domains = ["City"]
+summary = "V, S, DF; 1 round; 60 ft.; 1 min/level (D); None, SR No. Requires city or metropolis; 60-ft.-radius emanation animates streets, debris, and buildings to attack and impede enemies (+10 melee, 2d6+7 bludgeoning, difficult terrain)."
+page = 164
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "full_round", range = "fixed", fixed_range_feet = 60, duration = "1 min./level (D)", instantaneous = false, discharged = false, hit_point_damage = true, variable_numeric_effect = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Charm Person (Mass)"
+name = "Charm Person (Mass)"
+school = "Enchantment"
+subschool = "Charm"
+descriptors = ["Mind-Affecting"]
+class_levels = { Bard = 4, Sorcerer = 5, Wizard = 5 }
+summary = "V, S; 1 std; Close; 1 hour/level; Will negates, SR Yes. Charms one or more humanoids (within 30 ft. of each other) whose combined Hit Dice do not exceed 2 x caster level, as charm person."
+page = 164
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "close", duration = "1 hour/level", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Choose Destiny"
+name = "Choose Destiny"
+school = "Divination"
+domains = ["Destiny"]
+summary = "V; 1 swift; Personal; 1 round/level; None, SR No. Roll twice and take the better result on every attack roll, saving throw, ability check, and skill check for the duration."
+page = 164
+profile = { verbal = true, somatic = false, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "swift", range = "personal", duration = "1 round/level", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, harmless_or_willing = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "City Lights"
+name = "City Lights"
+school = "Evocation"
+descriptors = ["Light"]
+class_levels = { Sorcerer = 2, Wizard = 2 }
+domains = ["City"]
+summary = "V, S, M; 1 std; 60 ft.; Instantaneous; Fortitude partial, SR Yes. Draws ambient artificial/urban illumination in a 60-ft. burst into a blinding flash (blinds foes 1d4 rounds on failed Fort save, dazzles 1 round on success)."
+page = 164
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "fixed", fixed_range_feet = 60, duration = "Instantaneous", instantaneous = true, discharged = false, hit_point_damage = false, variable_numeric_effect = true, defense = { save = "fortitude", on_save = "partial", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "City Stride"
+name = "City Stride"
+school = "Conjuration"
+subschool = "Teleportation"
+class_levels = { Bard = 6 }
+domains = ["City"]
+summary = "V, S, M; 1 round; Touch; Instantaneous; None and Will negates (object), SR No and Yes (object). Teleports you and up to 1 willing Medium creature/3 CL from one town or larger settlement to another settlement within 100 miles/CL."
+page = 164
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "full_round", range = "touch", duration = "Instantaneous", instantaneous = true, discharged = false, hit_point_damage = false, variable_numeric_effect = false, harmless_or_willing = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "City's Might"
+name = "City's Might"
+school = "Transmutation"
+domains = ["City"]
+summary = "V, S, M/DF; 1 std; Personal; 1 round/level; None, SR No. While within a town or larger settlement, gain +2 to +10 enhancement bonus to Str and Con and DR 2/magic to DR 10/evil or chaos scaling by community size (small town through metropolis)."
+page = 165
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "personal", duration = "1 round/level", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, harmless_or_willing = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Commune with City"
+name = "Commune with City"
+school = "Divination"
+domains = ["City"]
+summary = "V, S; 10 min; Personal; Instantaneous; None, SR No. Attune to a settlement to learn up to 3 facts about its populace, notable NPCs, organizations, structures, or recent civic events within settlement boundaries."
+page = 165
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "longer", range = "personal", duration = "Instantaneous", instantaneous = true, discharged = false, hit_point_damage = false, variable_numeric_effect = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Discern Bloodline"
+name = "Discern Bloodline"
+school = "Divination"
+class_levels = { Bard = 1, Sorcerer = 1, Wizard = 1 }
+summary = "V, S, M; 1 std; Close; Concentration, up to 1 round/level; Will negates, SR Yes. Reveals the exact race, subrace, subtypes, and inherited/acquired creature templates of one examined creature per round."
+page = 165
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "close", duration = "Concentration, up to 1 round/level", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Friendly Face"
+name = "Friendly Face"
+school = "Illusion"
+subschool = "Glamer"
+class_levels = { Bard = 1, Sorcerer = 1, Wizard = 1 }
+summary = "V, S; 1 std; Personal; 10 min/level (D); None, SR No. Softens your features to appear approachable and trustworthy, granting a +5 circumstance bonus on Diplomacy and Gather Information checks."
+page = 166
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "personal", duration = "10 min./level (D)", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, harmless_or_willing = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Insignia of Alarm"
+name = "Insignia of Alarm"
+school = "Abjuration"
+class_levels = { Bard = 2, Cleric = 2, Paladin = 2 }
+summary = "V, S, F (10 gp insignia); 1 std; Long; Instantaneous; None, SR Yes (harmless). Sends an immediate mental ping and directional awareness of your location to all creatures wearing a matching Special Insignia within Long range."
+page = 166
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "long", duration = "Instantaneous", instantaneous = true, discharged = false, hit_point_damage = false, variable_numeric_effect = false, harmless_or_willing = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Insignia of Blessing"
+name = "Insignia of Blessing"
+school = "Enchantment"
+subschool = "Compulsion"
+descriptors = ["Mind-Affecting"]
+class_levels = { Cleric = 3, Paladin = 3 }
+summary = "V, S, F (10 gp insignia); 1 std; Long; 1 min/level; None, SR Yes (harmless). All wearers of a matching Special Insignia within Long range gain a +1 morale bonus on attack rolls and saves against fear effects."
+page = 166
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "long", duration = "1 min./level", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, harmless_or_willing = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Insignia of Healing"
+name = "Insignia of Healing"
+school = "Conjuration"
+subschool = "Healing"
+class_levels = { Bard = 3, Cleric = 3 }
+summary = "V, S, F (10 gp insignia); 1 std; Long; Instantaneous; Will half (harmless), SR Yes (harmless). Channels positive energy to heal 1d8 + min(CL, 10) HP to all living wearers of a matching Special Insignia within Long range."
+page = 166
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "long", duration = "Instantaneous", instantaneous = true, discharged = false, hit_point_damage = false, variable_numeric_effect = true, harmless_or_willing = true, defense = { save = "will", on_save = "half", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Insignia of Warding"
+name = "Insignia of Warding"
+school = "Abjuration"
+class_levels = { Cleric = 3, Paladin = 3 }
+summary = "V, S, F (10 gp insignia); 1 std; Long; 1 min/level; Will negates (harmless), SR Yes (harmless). All wearers of a matching Special Insignia within Long range gain a +1 sacred (or profane) bonus to AC and Fortitude saves."
+page = 166
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "long", duration = "1 min./level", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, harmless_or_willing = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Locate City"
+name = "Locate City"
+school = "Divination"
+class_levels = { Bard = 1, Ranger = 1, Sorcerer = 1, Wizard = 1 }
+summary = "V; 1 round; 10 miles/level; Instantaneous; None, SR No. Senses the direction and approximate distance to the nearest community of at least a chosen minimum size category within 10 miles/CL."
+page = 166
+profile = { verbal = true, somatic = false, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "full_round", range = "unknown", duration = "Instantaneous", instantaneous = true, discharged = false, hit_point_damage = false, variable_numeric_effect = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Phantom Guardians"
+name = "Phantom Guardians"
+school = "Illusion"
+subschool = "Figment"
+class_levels = { Sorcerer = 3, Wizard = 3 }
+summary = "V, S, M; 1 std; Medium; 1 hour/level (D); Will disbelief (if interacted with), SR No. Creates 1 illusory Small or Medium guard figure per CL that patrols, stands watch, or follows simple programmed visual/audible routines."
+page = 167
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "medium", duration = "1 hour/level (D)", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Proud Arrogance"
+name = "Proud Arrogance"
+school = "Enchantment"
+subschool = "Charm"
+descriptors = ["Mind-Affecting"]
+class_levels = { Bard = 2, Sorcerer = 2, Wizard = 2 }
+summary = "V, S, M; 1 std; Medium; 1 min/level; Will negates (harmless), SR Yes (harmless). Up to 1 creature/CL of the same race as you (within 30 ft. of each other) gains a +4 bonus on saves against charm, compulsion, and fear effects."
+page = 167
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "medium", duration = "1 min./level", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, harmless_or_willing = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Rooftop Strider"
+name = "Rooftop Strider"
+school = "Transmutation"
+class_levels = { Assassin = 1 }
+domains = ["City"]
+summary = "V, S, M; 1 std; Personal; 1 min/level; None, SR No. Grants a +5 competence bonus on Balance and Jump checks."
+page = 167
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "personal", duration = "1 min./level", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, harmless_or_willing = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Scholar's Touch"
+name = "Scholar's Touch"
+school = "Divination"
+class_levels = { Bard = 1, Cleric = 1, Sorcerer = 1, Wizard = 1 }
+summary = "V, S, M, F; 1 std; Personal; Concentration, up to 1 round/level; None, SR No. Touch up to 1 nonmagical book or scroll per round in a language you can read to instantly absorb its contents as if you had read it once thoroughly."
+page = 167
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "personal", duration = "Concentration, up to 1 round/level", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Shadow Guardians"
+name = "Shadow Guardians"
+school = "Illusion"
+subschool = "Shadow"
+class_levels = { Sorcerer = 5, Wizard = 5 }
+summary = "V, S, M; 1 std; Medium; 1 hour/level (D); Will disbelief (if interacted with), SR No. As phantom guardians, except the 1/CL guards are woven from 20%-real shadowstuff (1st-level Warrior stats) and can fight intruders."
+page = 168
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "medium", duration = "1 hour/level (D)", instantaneous = false, discharged = false, hit_point_damage = true, variable_numeric_effect = true, defense = { save = "will", on_save = "partial", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Skyline Runner"
+name = "Skyline Runner"
+school = "Transmutation"
+domains = ["City"]
+summary = "V, S, DF; 1 std; Personal; 1 hour/level; None, SR No. Walk and run at full speed across any urban architectural surface — including vertical walls, windowpanes, banners, and clotheslines — as if it were solid level ground."
+page = 168
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "personal", duration = "1 hour/level", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, harmless_or_willing = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Unseen Servant (Mass)"
+name = "Unseen Servant (Mass)"
+school = "Conjuration"
+subschool = "Creation"
+class_levels = { Sorcerer = 4, Wizard = 4 }
+summary = "V, S, M; 1 std; Close; 1 hour/level; None, SR No. Creates 1 invisible, mindless, shapeless servant per caster level functioning as unseen servant."
+page = 168
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "close", duration = "1 hour/level", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Urban Shield"
+name = "Urban Shield"
+school = "Abjuration"
+domains = ["City"]
+summary = "V, S, M/DF; 1 immediate; Personal; 1 round/level; None, SR No. While in a settlement, urban stone and timber interpose to shield you, granting a +4 cover bonus to AC and +2 cover bonus on Reflex saves."
+page = 168
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "immediate", range = "personal", duration = "1 round/level", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, spellguard_defensive = true, harmless_or_willing = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Warp Destiny"
+name = "Warp Destiny"
+school = "Transmutation"
+domains = ["Destiny"]
+summary = "V, S; 1 immediate; Personal; Instantaneous; None, SR No. Cast immediately upon failing a saving throw to reroll that save with an insight bonus equal to min(caster level, 20)."
+page = 169
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "immediate", range = "personal", duration = "Instantaneous", instantaneous = true, discharged = false, hit_point_damage = false, variable_numeric_effect = false, spellguard_defensive = true, harmless_or_willing = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Winding Alleys"
+name = "Winding Alleys"
+school = "Illusion"
+subschool = "Phantasm"
+descriptors = ["Mind-Affecting"]
+class_levels = { Bard = 3 }
+domains = ["City"]
+summary = "V, S, DF; 1 std; Close; 1 round/level; Will negates, SR Yes. Requires small town or larger; traps target in a phantasmal maze of closing alley walls, stunning it until it passes a DC 15 Int check at end of turn or takes any damage."
+page = 169
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "close", duration = "1 round/level", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+# ------------------------------------------------------------------------------
+# Section 4: Spell List & Domain Extensions (7)
+# ------------------------------------------------------------------------------
+
+[[spell_list_extensions]]
+spell = "Omen of Peril"
+source_book = "spell_compendium"
+domains = ["Destiny"]
+page = 163
+
+[[spell_list_extensions]]
+spell = "Augury"
+source_book = "phb"
+domains = ["Destiny"]
+page = 163
+
+[[spell_list_extensions]]
+spell = "Delay Death"
+source_book = "spell_compendium"
+domains = ["Destiny"]
+page = 163
+
+[[spell_list_extensions]]
+spell = "Bestow Curse"
+source_book = "phb"
+domains = ["Destiny"]
+page = 163
+
+[[spell_list_extensions]]
+spell = "Stalwart Pact"
+source_book = "spell_compendium"
+domains = ["Destiny"]
+page = 163
+
+[[spell_list_extensions]]
+spell = "Bestow Curse (Greater)"
+source_book = "spell_compendium"
+class_levels = { Bard = 6 }
+domains = ["Destiny"]
+page = 164
+
+[[spell_list_extensions]]
+spell = "Moment of Prescience"
+source_book = "phb"
+domains = ["Destiny"]
+page = 163
+
+# ------------------------------------------------------------------------------
+# Section 5: Spell Focus Equipment (1, p. 166)
+# ------------------------------------------------------------------------------
+
+[[equipment]]
+id = "Special Insignia (Spell Focus)"
+name = "Special Insignia (Spell Focus)"
+cost_gp = 10.0
+weight_lb = 0.0
+type_tags = ["Goods", "SpellFocus"]
+slot = "none"
+summary = "Specially crafted matching badge, ring, or amulet (worth >= 10 gp each) worn by members of an organization to serve as the focus and target link for Insignia of Alarm, Blessing, Healing, and Warding."
+page = 166

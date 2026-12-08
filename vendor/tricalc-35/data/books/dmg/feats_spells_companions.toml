@@ -1,0 +1,1133 @@
+format = "gladius.module"
+
+# ---------------------------------------------------------------------------
+# DMG Feats (4 feats: pp. 145-147, 194, 200)
+# ---------------------------------------------------------------------------
+
+[[feats]]
+id = "Improved Familiar"
+name = "Improved Familiar"
+feat_types = ["General"]
+summary = "Acquire a more powerful familiar from the Improved Familiar list when your alignment is sufficiently close and your arcane spellcaster level (or Adept level 2+) meets the creature's minimum requirement (DMG p.200)."
+page = 200
+
+[[feats]]
+id = "Tattoo Focus"
+name = "Tattoo Focus"
+feat_types = ["Special"]
+summary = "Prerequisite: Specialized in a school of magic (native to Thay). Add +1 to the DC of saving throws against spells from your specialized school, +1 to caster level checks to overcome spell resistance with those spells, and gain the ability to participate in Red Wizard circle magic (DMG p.194)."
+page = 194
+
+[[feats]]
+id = "Exotic Weapon Proficiency (Firearms)"
+name = "Exotic Weapon Proficiency (Firearms)"
+feat_types = ["General", "Fighter"]
+summary = "Make attack rolls with Renaissance and Modern firearms normally without the -4 nonproficiency penalty (DMG pp.145–146)."
+page = 145
+requirements = [
+  { total_bab = { min = 1 } },
+]
+effects = [
+  { phase = "feat", action = { action = "grant_tag", tag = "WEAPONPROF|TYPE=Firearms" }, source = { source = "dmg", reason = "Exotic Weapon Proficiency (Firearms)" } },
+]
+
+[[feats]]
+id = "Exotic Weapon Proficiency (Futuristic)"
+name = "Exotic Weapon Proficiency (Futuristic)"
+feat_types = ["General", "Fighter"]
+summary = "Make attack rolls with Futuristic firearms and energy weapons normally without the -4 nonproficiency penalty (DMG p.147)."
+page = 147
+requirements = [
+  { total_bab = { min = 1 } },
+]
+effects = [
+  { phase = "feat", action = { action = "grant_tag", tag = "WEAPONPROF|TYPE=Futuristic" }, source = { source = "dmg", reason = "Exotic Weapon Proficiency (Futuristic)" } },
+]
+
+# ---------------------------------------------------------------------------
+# DMG Unique Spell (1 spell: Corrupt Weapon, p. 182)
+# ---------------------------------------------------------------------------
+
+[[spells]]
+id = "Corrupt Weapon"
+name = "Corrupt Weapon"
+school = "Transmutation"
+class_levels = { Blackguard = 1 }
+is_psionic = false
+summary = "Touched weapon becomes evil-aligned (bypassing DR/good) and is treated as +1 for overcoming DR of good creatures; all critical threats against good foes automatically confirm (unless the weapon already has a magical critical effect such as keen or vorpal). Cannot be cast on natural weapons; bows do not confer the effect to arrows."
+page = 182
+profile = { casting_time = "standard", verbal = true, somatic = true, material_or_focus = false, range = "touch", duration = "1 min./level", instantaneous = false, discharged = false, affects_objects = true, targets_creatures = false, harmless_or_willing = false, hit_point_damage = false, variable_numeric_effect = false, widenable = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+# ---------------------------------------------------------------------------
+# DMG Spell List Extensions (123 PHB spells: Adept 67, Assassin 31, Blackguard 25)
+# ---------------------------------------------------------------------------
+
+# --- Adept Spell List (67 spells, DMG p. 108) ---
+# 0th-level (10)
+[[spell_list_extensions]]
+spell = "Create Water"
+source_book = "phb"
+class_levels = { Adept = 0 }
+page = 108
+
+[[spell_list_extensions]]
+spell = "Cure Minor Wounds"
+source_book = "phb"
+class_levels = { Adept = 0 }
+page = 108
+
+[[spell_list_extensions]]
+spell = "Detect Magic"
+source_book = "phb"
+class_levels = { Adept = 0 }
+page = 108
+
+[[spell_list_extensions]]
+spell = "Ghost Sound"
+source_book = "phb"
+class_levels = { Adept = 0 }
+page = 108
+
+[[spell_list_extensions]]
+spell = "Guidance"
+source_book = "phb"
+class_levels = { Adept = 0 }
+page = 108
+
+[[spell_list_extensions]]
+spell = "Light"
+source_book = "phb"
+class_levels = { Adept = 0 }
+page = 108
+
+[[spell_list_extensions]]
+spell = "Mending"
+source_book = "phb"
+class_levels = { Adept = 0 }
+page = 108
+
+[[spell_list_extensions]]
+spell = "Purify Food and Drink"
+source_book = "phb"
+class_levels = { Adept = 0 }
+page = 108
+
+[[spell_list_extensions]]
+spell = "Read Magic"
+source_book = "phb"
+class_levels = { Adept = 0 }
+page = 108
+
+[[spell_list_extensions]]
+spell = "Touch of Fatigue"
+source_book = "phb"
+class_levels = { Adept = 0 }
+page = 108
+
+# 1st-level (17)
+[[spell_list_extensions]]
+spell = "Bless"
+source_book = "phb"
+class_levels = { Adept = 1 }
+page = 108
+
+[[spell_list_extensions]]
+spell = "Burning Hands"
+source_book = "phb"
+class_levels = { Adept = 1 }
+page = 108
+
+[[spell_list_extensions]]
+spell = "Cause Fear"
+source_book = "phb"
+class_levels = { Adept = 1 }
+page = 108
+
+[[spell_list_extensions]]
+spell = "Command"
+source_book = "phb"
+class_levels = { Adept = 1 }
+page = 108
+
+[[spell_list_extensions]]
+spell = "Comprehend Languages"
+source_book = "phb"
+class_levels = { Adept = 1 }
+page = 108
+
+[[spell_list_extensions]]
+spell = "Cure Light Wounds"
+source_book = "phb"
+class_levels = { Adept = 1 }
+page = 108
+
+[[spell_list_extensions]]
+spell = "Detect Chaos"
+source_book = "phb"
+class_levels = { Adept = 1 }
+page = 108
+
+[[spell_list_extensions]]
+spell = "Detect Evil"
+source_book = "phb"
+class_levels = { Adept = 1 }
+page = 108
+
+[[spell_list_extensions]]
+spell = "Detect Good"
+source_book = "phb"
+class_levels = { Adept = 1 }
+page = 108
+
+[[spell_list_extensions]]
+spell = "Detect Law"
+source_book = "phb"
+class_levels = { Adept = 1 }
+page = 108
+
+[[spell_list_extensions]]
+spell = "Endure Elements"
+source_book = "phb"
+class_levels = { Adept = 1 }
+page = 108
+
+[[spell_list_extensions]]
+spell = "Obscuring Mist"
+source_book = "phb"
+class_levels = { Adept = 1 }
+page = 108
+
+[[spell_list_extensions]]
+spell = "Protection from Chaos"
+source_book = "phb"
+class_levels = { Adept = 1 }
+page = 108
+
+[[spell_list_extensions]]
+spell = "Protection from Evil"
+source_book = "phb"
+class_levels = { Adept = 1 }
+page = 108
+
+[[spell_list_extensions]]
+spell = "Protection from Good"
+source_book = "phb"
+class_levels = { Adept = 1 }
+page = 108
+
+[[spell_list_extensions]]
+spell = "Protection from Law"
+source_book = "phb"
+class_levels = { Adept = 1 }
+page = 108
+
+[[spell_list_extensions]]
+spell = "Sleep"
+source_book = "phb"
+class_levels = { Adept = 1 }
+page = 108
+
+# 2nd-level (14, including Bear's Endurance omitted by dmg_spells.lst)
+[[spell_list_extensions]]
+spell = "Aid"
+source_book = "phb"
+class_levels = { Adept = 2 }
+page = 108
+
+[[spell_list_extensions]]
+spell = "Animal Trance"
+source_book = "phb"
+class_levels = { Adept = 2 }
+page = 108
+
+[[spell_list_extensions]]
+spell = "Bear's Endurance"
+source_book = "phb"
+class_levels = { Adept = 2 }
+page = 108
+
+[[spell_list_extensions]]
+spell = "Bull's Strength"
+source_book = "phb"
+class_levels = { Adept = 2 }
+page = 108
+
+[[spell_list_extensions]]
+spell = "Cat's Grace"
+source_book = "phb"
+class_levels = { Adept = 2 }
+page = 108
+
+[[spell_list_extensions]]
+spell = "Cure Moderate Wounds"
+source_book = "phb"
+class_levels = { Adept = 2 }
+page = 108
+
+[[spell_list_extensions]]
+spell = "Darkness"
+source_book = "phb"
+class_levels = { Adept = 2 }
+page = 108
+
+[[spell_list_extensions]]
+spell = "Delay Poison"
+source_book = "phb"
+class_levels = { Adept = 2 }
+page = 108
+
+[[spell_list_extensions]]
+spell = "Invisibility"
+source_book = "phb"
+class_levels = { Adept = 2 }
+page = 108
+
+[[spell_list_extensions]]
+spell = "Mirror Image"
+source_book = "phb"
+class_levels = { Adept = 2 }
+page = 108
+
+[[spell_list_extensions]]
+spell = "Resist Energy"
+source_book = "phb"
+class_levels = { Adept = 2 }
+page = 108
+
+[[spell_list_extensions]]
+spell = "Scorching Ray"
+source_book = "phb"
+class_levels = { Adept = 2 }
+page = 108
+
+[[spell_list_extensions]]
+spell = "See Invisibility"
+source_book = "phb"
+class_levels = { Adept = 2 }
+page = 108
+
+[[spell_list_extensions]]
+spell = "Web"
+source_book = "phb"
+class_levels = { Adept = 2 }
+page = 108
+
+# 3rd-level (12)
+[[spell_list_extensions]]
+spell = "Animate Dead"
+source_book = "phb"
+class_levels = { Adept = 3 }
+page = 108
+
+[[spell_list_extensions]]
+spell = "Bestow Curse"
+source_book = "phb"
+class_levels = { Adept = 3 }
+page = 108
+
+[[spell_list_extensions]]
+spell = "Contagion"
+source_book = "phb"
+class_levels = { Adept = 3 }
+page = 108
+
+[[spell_list_extensions]]
+spell = "Continual Flame"
+source_book = "phb"
+class_levels = { Adept = 3 }
+page = 108
+
+[[spell_list_extensions]]
+spell = "Cure Serious Wounds"
+source_book = "phb"
+class_levels = { Adept = 3 }
+page = 108
+
+[[spell_list_extensions]]
+spell = "Daylight"
+source_book = "phb"
+class_levels = { Adept = 3 }
+page = 108
+
+[[spell_list_extensions]]
+spell = "Deeper Darkness"
+source_book = "phb"
+class_levels = { Adept = 3 }
+page = 108
+
+[[spell_list_extensions]]
+spell = "Lightning Bolt"
+source_book = "phb"
+class_levels = { Adept = 3 }
+page = 108
+
+[[spell_list_extensions]]
+spell = "Neutralize Poison"
+source_book = "phb"
+class_levels = { Adept = 3 }
+page = 108
+
+[[spell_list_extensions]]
+spell = "Remove Curse"
+source_book = "phb"
+class_levels = { Adept = 3 }
+page = 108
+
+[[spell_list_extensions]]
+spell = "Remove Disease"
+source_book = "phb"
+class_levels = { Adept = 3 }
+page = 108
+
+[[spell_list_extensions]]
+spell = "Tongues"
+source_book = "phb"
+class_levels = { Adept = 3 }
+page = 108
+
+# 4th-level (6)
+[[spell_list_extensions]]
+spell = "Cure Critical Wounds"
+source_book = "phb"
+class_levels = { Adept = 4 }
+page = 108
+
+[[spell_list_extensions]]
+spell = "Minor Creation"
+source_book = "phb"
+class_levels = { Adept = 4 }
+page = 108
+
+[[spell_list_extensions]]
+spell = "Polymorph"
+source_book = "phb"
+class_levels = { Adept = 4 }
+page = 108
+
+[[spell_list_extensions]]
+spell = "Restoration"
+source_book = "phb"
+class_levels = { Adept = 4 }
+page = 108
+
+[[spell_list_extensions]]
+spell = "Stoneskin"
+source_book = "phb"
+class_levels = { Adept = 4 }
+page = 108
+
+[[spell_list_extensions]]
+spell = "Wall of Fire"
+source_book = "phb"
+class_levels = { Adept = 4 }
+page = 108
+
+# 5th-level (8)
+[[spell_list_extensions]]
+spell = "Baleful Polymorph"
+source_book = "phb"
+class_levels = { Adept = 5 }
+page = 108
+
+[[spell_list_extensions]]
+spell = "Break Enchantment"
+source_book = "phb"
+class_levels = { Adept = 5 }
+page = 108
+
+[[spell_list_extensions]]
+spell = "Commune"
+source_book = "phb"
+class_levels = { Adept = 5 }
+page = 108
+
+[[spell_list_extensions]]
+spell = "Heal"
+source_book = "phb"
+class_levels = { Adept = 5 }
+page = 108
+
+[[spell_list_extensions]]
+spell = "Major Creation"
+source_book = "phb"
+class_levels = { Adept = 5 }
+page = 108
+
+[[spell_list_extensions]]
+spell = "Raise Dead"
+source_book = "phb"
+class_levels = { Adept = 5 }
+page = 108
+
+[[spell_list_extensions]]
+spell = "True Seeing"
+source_book = "phb"
+class_levels = { Adept = 5 }
+page = 108
+
+[[spell_list_extensions]]
+spell = "Wall of Stone"
+source_book = "phb"
+class_levels = { Adept = 5 }
+page = 108
+
+# --- Assassin Spell List (31 spells, DMG p. 181) ---
+# 1st-level (8)
+[[spell_list_extensions]]
+spell = "Detect Poison"
+source_book = "phb"
+class_levels = { Assassin = 1 }
+page = 181
+
+[[spell_list_extensions]]
+spell = "Disguise Self"
+source_book = "phb"
+class_levels = { Assassin = 1 }
+page = 181
+
+[[spell_list_extensions]]
+spell = "Feather Fall"
+source_book = "phb"
+class_levels = { Assassin = 1 }
+page = 181
+
+[[spell_list_extensions]]
+spell = "Ghost Sound"
+source_book = "phb"
+class_levels = { Assassin = 1 }
+page = 181
+
+[[spell_list_extensions]]
+spell = "Jump"
+source_book = "phb"
+class_levels = { Assassin = 1 }
+page = 181
+
+[[spell_list_extensions]]
+spell = "Obscuring Mist"
+source_book = "phb"
+class_levels = { Assassin = 1 }
+page = 181
+
+[[spell_list_extensions]]
+spell = "Sleep"
+source_book = "phb"
+class_levels = { Assassin = 1 }
+page = 181
+
+[[spell_list_extensions]]
+spell = "True Strike"
+source_book = "phb"
+class_levels = { Assassin = 1 }
+page = 181
+
+# 2nd-level (9)
+[[spell_list_extensions]]
+spell = "Alter Self"
+source_book = "phb"
+class_levels = { Assassin = 2 }
+page = 181
+
+[[spell_list_extensions]]
+spell = "Cat's Grace"
+source_book = "phb"
+class_levels = { Assassin = 2 }
+page = 181
+
+[[spell_list_extensions]]
+spell = "Darkness"
+source_book = "phb"
+class_levels = { Assassin = 2 }
+page = 181
+
+[[spell_list_extensions]]
+spell = "Fox's Cunning"
+source_book = "phb"
+class_levels = { Assassin = 2 }
+page = 181
+
+[[spell_list_extensions]]
+spell = "Illusory Script"
+source_book = "phb"
+class_levels = { Assassin = 2 }
+page = 181
+
+[[spell_list_extensions]]
+spell = "Invisibility"
+source_book = "phb"
+class_levels = { Assassin = 2 }
+page = 181
+
+[[spell_list_extensions]]
+spell = "Pass without Trace"
+source_book = "phb"
+class_levels = { Assassin = 2 }
+page = 181
+
+[[spell_list_extensions]]
+spell = "Spider Climb"
+source_book = "phb"
+class_levels = { Assassin = 2 }
+page = 181
+
+[[spell_list_extensions]]
+spell = "Undetectable Alignment"
+source_book = "phb"
+class_levels = { Assassin = 2 }
+page = 181
+
+# 3rd-level (6)
+[[spell_list_extensions]]
+spell = "Deep Slumber"
+source_book = "phb"
+class_levels = { Assassin = 3 }
+page = 181
+
+[[spell_list_extensions]]
+spell = "Deeper Darkness"
+source_book = "phb"
+class_levels = { Assassin = 3 }
+page = 181
+
+[[spell_list_extensions]]
+spell = "False Life"
+source_book = "phb"
+class_levels = { Assassin = 3 }
+page = 181
+
+[[spell_list_extensions]]
+spell = "Magic Circle against Good"
+source_book = "phb"
+class_levels = { Assassin = 3 }
+page = 181
+
+[[spell_list_extensions]]
+spell = "Misdirection"
+source_book = "phb"
+class_levels = { Assassin = 3 }
+page = 181
+
+[[spell_list_extensions]]
+spell = "Nondetection"
+source_book = "phb"
+class_levels = { Assassin = 3 }
+page = 181
+
+# 4th-level (8)
+[[spell_list_extensions]]
+spell = "Clairaudience/Clairvoyance"
+source_book = "phb"
+class_levels = { Assassin = 4 }
+page = 181
+
+[[spell_list_extensions]]
+spell = "Dimension Door"
+source_book = "phb"
+class_levels = { Assassin = 4 }
+page = 181
+
+[[spell_list_extensions]]
+spell = "Freedom of Movement"
+source_book = "phb"
+class_levels = { Assassin = 4 }
+page = 181
+
+[[spell_list_extensions]]
+spell = "Glibness"
+source_book = "phb"
+class_levels = { Assassin = 4 }
+page = 181
+
+[[spell_list_extensions]]
+spell = "Greater Invisibility"
+source_book = "phb"
+class_levels = { Assassin = 4 }
+page = 181
+
+[[spell_list_extensions]]
+spell = "Locate Creature"
+source_book = "phb"
+class_levels = { Assassin = 4 }
+page = 181
+
+[[spell_list_extensions]]
+spell = "Modify Memory"
+source_book = "phb"
+class_levels = { Assassin = 4 }
+page = 181
+
+[[spell_list_extensions]]
+spell = "Poison"
+source_book = "phb"
+class_levels = { Assassin = 4 }
+page = 181
+
+# --- Blackguard Spell List (25 PHB spells, DMG p. 182; Corrupt Weapon is in [[spells]]) ---
+# 1st-level (6)
+[[spell_list_extensions]]
+spell = "Cause Fear"
+source_book = "phb"
+class_levels = { Blackguard = 1 }
+page = 182
+
+[[spell_list_extensions]]
+spell = "Cure Light Wounds"
+source_book = "phb"
+class_levels = { Blackguard = 1 }
+page = 182
+
+[[spell_list_extensions]]
+spell = "Doom"
+source_book = "phb"
+class_levels = { Blackguard = 1 }
+page = 182
+
+[[spell_list_extensions]]
+spell = "Inflict Light Wounds"
+source_book = "phb"
+class_levels = { Blackguard = 1 }
+page = 182
+
+[[spell_list_extensions]]
+spell = "Magic Weapon"
+source_book = "phb"
+class_levels = { Blackguard = 1 }
+page = 182
+
+[[spell_list_extensions]]
+spell = "Summon Monster I"
+source_book = "phb"
+class_levels = { Blackguard = 1 }
+page = 182
+
+# 2nd-level (8)
+[[spell_list_extensions]]
+spell = "Bull's Strength"
+source_book = "phb"
+class_levels = { Blackguard = 2 }
+page = 182
+
+[[spell_list_extensions]]
+spell = "Cure Moderate Wounds"
+source_book = "phb"
+class_levels = { Blackguard = 2 }
+page = 182
+
+[[spell_list_extensions]]
+spell = "Darkness"
+source_book = "phb"
+class_levels = { Blackguard = 2 }
+page = 182
+
+[[spell_list_extensions]]
+spell = "Death Knell"
+source_book = "phb"
+class_levels = { Blackguard = 2 }
+page = 182
+
+[[spell_list_extensions]]
+spell = "Eagle's Splendor"
+source_book = "phb"
+class_levels = { Blackguard = 2 }
+page = 182
+
+[[spell_list_extensions]]
+spell = "Inflict Moderate Wounds"
+source_book = "phb"
+class_levels = { Blackguard = 2 }
+page = 182
+
+[[spell_list_extensions]]
+spell = "Shatter"
+source_book = "phb"
+class_levels = { Blackguard = 2 }
+page = 182
+
+[[spell_list_extensions]]
+spell = "Summon Monster II"
+source_book = "phb"
+class_levels = { Blackguard = 2 }
+page = 182
+
+# 3rd-level (6)
+[[spell_list_extensions]]
+spell = "Contagion"
+source_book = "phb"
+class_levels = { Blackguard = 3 }
+page = 182
+
+[[spell_list_extensions]]
+spell = "Cure Serious Wounds"
+source_book = "phb"
+class_levels = { Blackguard = 3 }
+page = 182
+
+[[spell_list_extensions]]
+spell = "Deeper Darkness"
+source_book = "phb"
+class_levels = { Blackguard = 3 }
+page = 182
+
+[[spell_list_extensions]]
+spell = "Inflict Serious Wounds"
+source_book = "phb"
+class_levels = { Blackguard = 3 }
+page = 182
+
+[[spell_list_extensions]]
+spell = "Protection from Energy"
+source_book = "phb"
+class_levels = { Blackguard = 3 }
+page = 182
+
+[[spell_list_extensions]]
+spell = "Summon Monster III"
+source_book = "phb"
+class_levels = { Blackguard = 3 }
+page = 182
+
+# 4th-level (5)
+[[spell_list_extensions]]
+spell = "Cure Critical Wounds"
+source_book = "phb"
+class_levels = { Blackguard = 4 }
+page = 182
+
+[[spell_list_extensions]]
+spell = "Freedom of Movement"
+source_book = "phb"
+class_levels = { Blackguard = 4 }
+page = 182
+
+[[spell_list_extensions]]
+spell = "Inflict Critical Wounds"
+source_book = "phb"
+class_levels = { Blackguard = 4 }
+page = 182
+
+[[spell_list_extensions]]
+spell = "Poison"
+source_book = "phb"
+class_levels = { Blackguard = 4 }
+page = 182
+
+[[spell_list_extensions]]
+spell = "Summon Monster IV"
+source_book = "phb"
+class_levels = { Blackguard = 4 }
+page = 182
+
+# ---------------------------------------------------------------------------
+# DMG Companion Mods (Fiendish Servant, Undead Companion, Shadow Companion, Improved Familiar)
+# ---------------------------------------------------------------------------
+
+# --- Blackguard Fiendish Servant (DMG p. 183) ---
+[[companion_mods]]
+id = "FiendishServantLVL=5"
+companion_type = "Fiendish Servant"
+master_variable = "FiendishServantLVL"
+master_level = 5
+hit_dice_bonus = 2
+abilities = ["Fiendish Template", "Minimum Intelligence 6", "Empathic Link", "Improved Evasion", "Share Saving Throws", "Share Spells"]
+races = []
+bonuses = [
+  { target = "COMBAT.AC", formula = "1", bonus_type = "NaturalArmor.STACK" },
+  { target = "STAT.STR", formula = "1" },
+]
+page = 183
+
+[[companion_mods]]
+id = "FiendishServantLVL=13"
+companion_type = "Fiendish Servant"
+master_variable = "FiendishServantLVL"
+master_level = 13
+hit_dice_bonus = 2
+abilities = ["Minimum Intelligence 7", "Speak with Blackguard"]
+races = []
+bonuses = [
+  { target = "COMBAT.AC", formula = "2", bonus_type = "NaturalArmor.STACK" },
+  { target = "STAT.STR", formula = "1" },
+]
+page = 183
+
+[[companion_mods]]
+id = "FiendishServantLVL=16"
+companion_type = "Fiendish Servant"
+master_variable = "FiendishServantLVL"
+master_level = 16
+hit_dice_bonus = 2
+abilities = ["Minimum Intelligence 8", "Blood Bond"]
+races = []
+bonuses = [
+  { target = "COMBAT.AC", formula = "2", bonus_type = "NaturalArmor.STACK" },
+  { target = "STAT.STR", formula = "1" },
+]
+page = 183
+
+[[companion_mods]]
+id = "FiendishServantLVL=19"
+companion_type = "Fiendish Servant"
+master_variable = "FiendishServantLVL"
+master_level = 19
+hit_dice_bonus = 2
+spell_resistance = "MasterLevel+5"
+abilities = ["Minimum Intelligence 9", "Spell Resistance"]
+races = []
+bonuses = [
+  { target = "COMBAT.AC", formula = "2", bonus_type = "NaturalArmor.STACK" },
+  { target = "STAT.STR", formula = "1" },
+]
+page = 183
+
+[[companion_mods]]
+id = "FiendishServant_Races"
+companion_type = "Fiendish Servant"
+master_variable = "FiendishServantLVL"
+master_level = 5
+hit_dice_bonus = 0
+abilities = ["Fiendish Servant Base Creature Selection"]
+races = ["Fiendish Bat", "Fiendish Cat", "Fiendish Dire Rat", "Fiendish Horse", "Fiendish Pony", "Fiendish Raven", "Fiendish Toad"]
+page = 183
+
+# --- Blackguard Ex-Paladin 9+ Undead Companion (DMG p. 183) ---
+[[companion_mods]]
+id = "UndeadCompanionLVL=1"
+companion_type = "Undead Companion"
+master_variable = "UndeadCompanionLVL"
+master_level = 1
+hit_dice_bonus = 2
+abilities = ["Cannot be Turned or Rebuked", "Minimum Intelligence 6", "Empathic Link", "Improved Evasion", "Share Saving Throws", "Share Spells"]
+races = []
+bonuses = [
+  { target = "COMBAT.AC", formula = "1", bonus_type = "NaturalArmor.STACK" },
+  { target = "STAT.STR", formula = "1" },
+]
+page = 183
+
+[[companion_mods]]
+id = "UndeadCompanionLVL=13"
+companion_type = "Undead Companion"
+master_variable = "UndeadCompanionLVL"
+master_level = 13
+hit_dice_bonus = 2
+abilities = ["Minimum Intelligence 7", "Speak with Blackguard"]
+races = []
+bonuses = [
+  { target = "COMBAT.AC", formula = "2", bonus_type = "NaturalArmor.STACK" },
+  { target = "STAT.STR", formula = "1" },
+]
+page = 183
+
+[[companion_mods]]
+id = "UndeadCompanionLVL=16"
+companion_type = "Undead Companion"
+master_variable = "UndeadCompanionLVL"
+master_level = 16
+hit_dice_bonus = 2
+abilities = ["Minimum Intelligence 8", "Blood Bond"]
+races = []
+bonuses = [
+  { target = "COMBAT.AC", formula = "2", bonus_type = "NaturalArmor.STACK" },
+  { target = "STAT.STR", formula = "1" },
+]
+page = 183
+
+[[companion_mods]]
+id = "UndeadCompanionLVL=19"
+companion_type = "Undead Companion"
+master_variable = "UndeadCompanionLVL"
+master_level = 19
+hit_dice_bonus = 2
+spell_resistance = "MasterLevel+5"
+abilities = ["Minimum Intelligence 9", "Spell Resistance"]
+races = []
+bonuses = [
+  { target = "COMBAT.AC", formula = "2", bonus_type = "NaturalArmor.STACK" },
+  { target = "STAT.STR", formula = "1" },
+]
+page = 183
+
+[[companion_mods]]
+id = "UndeadCompanion_Races"
+companion_type = "Undead Companion"
+master_variable = "UndeadCompanionLVL"
+master_level = 1
+hit_dice_bonus = 0
+abilities = ["Undead Companion Base Creature Selection"]
+races = ["Medium Skeleton", "Medium Zombie"]
+page = 183
+
+# --- Shadowdancer Shadow Companion (DMG p. 195) ---
+# Note: Base MM Shadow has 3 HD; DMG p.195 states "Every third level gained by the
+# shadowdancer adds +2 HD" (+2 at 6th and +2 at 9th = 7 HD, while the p.195 example
+# mentions 6 HD at 9th). Summoned at 3rd with hit_dice_bonus = 0 and base abilities.
+[[companion_mods]]
+id = "ShadowCompanionLVL=3"
+companion_type = "Shadow Companion"
+master_variable = "ShadowCompanionLVL"
+master_level = 3
+hit_dice_bonus = 0
+abilities = ["Alignment Matches Master", "Cannot Create Spawn", "Cannot be Turned, Rebuked, or Commanded by Third Parties", "Communicate with Master"]
+races = []
+page = 195
+
+[[companion_mods]]
+id = "ShadowCompanionLVL=6"
+companion_type = "Shadow Companion"
+master_variable = "ShadowCompanionLVL"
+master_level = 6
+hit_dice_bonus = 2
+abilities = ["Shadow Companion +2 HD (6th-level progression)"]
+races = []
+page = 195
+
+[[companion_mods]]
+id = "ShadowCompanionLVL=9"
+companion_type = "Shadow Companion"
+master_variable = "ShadowCompanionLVL"
+master_level = 9
+hit_dice_bonus = 2
+abilities = ["Shadow Companion +2 HD (9th-level progression)"]
+races = []
+page = 195
+
+# --- Improved Familiar Options (DMG p. 200) ---
+[[companion_mods]]
+id = "ImprovedFamiliar_Celestial"
+companion_type = "Familiar"
+master_variable = "FamiliarLVL"
+master_level = 3
+hit_dice_bonus = 0
+abilities = ["Requires Improved Familiar feat", "Compatible Alignment (LG, NG, CG, LN, TN, CN)"]
+races = ["Celestial Bat", "Celestial Cat", "Celestial Hawk", "Celestial Lizard", "Celestial Owl", "Celestial Rat", "Celestial Raven", "Celestial Tiny Viper", "Celestial Toad", "Celestial Weasel"]
+page = 200
+
+[[companion_mods]]
+id = "ImprovedFamiliar_Fiendish"
+companion_type = "Familiar"
+master_variable = "FamiliarLVL"
+master_level = 3
+hit_dice_bonus = 0
+abilities = ["Requires Improved Familiar feat", "Compatible Alignment (LN, TN, CN, LE, NE, CE)"]
+races = ["Fiendish Bat", "Fiendish Cat", "Fiendish Hawk", "Fiendish Lizard", "Fiendish Owl", "Fiendish Rat", "Fiendish Raven", "Fiendish Tiny Viper", "Fiendish Toad", "Fiendish Weasel"]
+page = 200
+
+[[companion_mods]]
+id = "ImprovedFamiliar_ShockerLizard"
+companion_type = "Familiar"
+master_variable = "FamiliarLVL"
+master_level = 5
+hit_dice_bonus = 0
+abilities = ["Requires Improved Familiar feat", "Compatible Alignment (LN, NG, TN, NE, CN)"]
+races = ["Shocker Lizard"]
+page = 200
+
+[[companion_mods]]
+id = "ImprovedFamiliar_Stirge"
+companion_type = "Familiar"
+master_variable = "FamiliarLVL"
+master_level = 5
+hit_dice_bonus = 0
+abilities = ["Requires Improved Familiar feat", "Compatible Alignment (LN, NG, TN, NE, CN)"]
+races = ["Stirge"]
+page = 200
+
+[[companion_mods]]
+id = "ImprovedFamiliar_SmallAirElemental"
+companion_type = "Familiar"
+master_variable = "FamiliarLVL"
+master_level = 5
+hit_dice_bonus = 0
+abilities = ["Requires Improved Familiar feat", "Compatible Alignment (LN, NG, TN, NE, CN)"]
+races = ["Small Air Elemental"]
+page = 200
+
+[[companion_mods]]
+id = "ImprovedFamiliar_SmallEarthElemental"
+companion_type = "Familiar"
+master_variable = "FamiliarLVL"
+master_level = 5
+hit_dice_bonus = 0
+abilities = ["Requires Improved Familiar feat", "Compatible Alignment (LN, NG, TN, NE, CN)"]
+races = ["Small Earth Elemental"]
+page = 200
+
+[[companion_mods]]
+id = "ImprovedFamiliar_SmallFireElemental"
+companion_type = "Familiar"
+master_variable = "FamiliarLVL"
+master_level = 5
+hit_dice_bonus = 0
+abilities = ["Requires Improved Familiar feat", "Compatible Alignment (LN, NG, TN, NE, CN)"]
+races = ["Small Fire Elemental"]
+page = 200
+
+[[companion_mods]]
+id = "ImprovedFamiliar_SmallWaterElemental"
+companion_type = "Familiar"
+master_variable = "FamiliarLVL"
+master_level = 5
+hit_dice_bonus = 0
+abilities = ["Requires Improved Familiar feat", "Compatible Alignment (LN, NG, TN, NE, CN)"]
+races = ["Small Water Elemental"]
+page = 200
+
+[[companion_mods]]
+id = "ImprovedFamiliar_FormianWorker"
+companion_type = "Familiar"
+master_variable = "FamiliarLVL"
+master_level = 7
+hit_dice_bonus = 0
+abilities = ["Requires Improved Familiar feat", "Compatible Alignment (LG, LN, LE, TN)"]
+races = ["Formian Worker"]
+page = 200
+
+[[companion_mods]]
+id = "ImprovedFamiliar_Homunculus"
+companion_type = "Familiar"
+master_variable = "FamiliarLVL"
+master_level = 7
+hit_dice_bonus = 0
+abilities = ["Requires Improved Familiar feat", "Crafted Construct (Matches Creator Alignment)"]
+races = ["Homunculus"]
+page = 200
+
+[[companion_mods]]
+id = "ImprovedFamiliar_IceMephit"
+companion_type = "Familiar"
+master_variable = "FamiliarLVL"
+master_level = 7
+hit_dice_bonus = 0
+abilities = ["Requires Improved Familiar feat", "Compatible Alignment (LN, NG, TN, NE, CN)"]
+races = ["Ice Mephit"]
+page = 200
+
+[[companion_mods]]
+id = "ImprovedFamiliar_Imp"
+companion_type = "Familiar"
+master_variable = "FamiliarLVL"
+master_level = 7
+hit_dice_bonus = 0
+abilities = ["Requires Improved Familiar feat", "Compatible Alignment (LN, LE, TN, NE)"]
+races = ["Imp"]
+page = 200
+
+[[companion_mods]]
+id = "ImprovedFamiliar_Pseudodragon"
+companion_type = "Familiar"
+master_variable = "FamiliarLVL"
+master_level = 7
+hit_dice_bonus = 0
+abilities = ["Requires Improved Familiar feat", "Compatible Alignment (LG, NG, CG, TN)"]
+races = ["Pseudodragon"]
+page = 200
+
+[[companion_mods]]
+id = "ImprovedFamiliar_Quasit"
+companion_type = "Familiar"
+master_variable = "FamiliarLVL"
+master_level = 7
+hit_dice_bonus = 0
+abilities = ["Requires Improved Familiar feat", "Compatible Alignment (CN, TN, NE, CE)"]
+races = ["Quasit"]
+page = 200

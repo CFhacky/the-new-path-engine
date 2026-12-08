@@ -1,0 +1,114 @@
+format = "gladius.module"
+
+# ==============================================================================
+# D&D 3.5e OGL — Fantasy Firearms (Skortched Urf' Studios, 2007, by Eric Karnes)
+# Module 1: Ranger & Wizard Firearm Class Options (2 Variants),
+#           Firearm & Combat Style Feats (4 Feats), and Gunpowder Spells (3 Spells)
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# Section 1: Class Options & Alternative Class Features (2 Variants)
+# ------------------------------------------------------------------------------
+
+[[variants]]
+id = "fantasy_firearms:variant:musketeer_combat_style"
+name = "Musketeer Combat Style"
+target_class = "Ranger"
+kind = "acf"
+replaces = ["Combat Style (Archery or Two-Weapon)", "Improved Combat Style", "Combat Style Mastery"]
+grants = [
+  { level = 2, name = "Combat Style (Musketeer: Quick Load [Musket])", summary = "Ex: Treated as having Quick Load (Musket) while wearing light or no armor, even without normal prerequisites." },
+  { level = 6, name = "Improved Combat Style (Far Shot)", summary = "Ex: Treated as having Far Shot while wearing light or no armor, even without normal prerequisites." },
+  { level = 11, name = "Combat Style Mastery (Precise Shot)", summary = "Ex: Treated as having Precise Shot while wearing light or no armor, even without normal prerequisites." },
+]
+summary = "Unlocks the Musketeer combat style for Rangers in place of Archery or Two-Weapon Fighting, granting Quick Load (Musket) at 2nd level, Far Shot at 6th level, and Precise Shot at 11th level while wearing light or no armor."
+page = 4
+
+[[variants]]
+id = "fantasy_firearms:variant:wizard_pistol_proficiency"
+name = "Arcane Pistol Proficiency"
+target_class = "Wizard"
+kind = "acf"
+replaces = []
+grants = [
+  { level = 1, name = "Weapon Proficiency (Pistols)", summary = "Ex: Adds proficiency with all weapons in the Pistol firearm group alongside standard Wizard weapon proficiencies." },
+]
+summary = "Grants Wizards automatic weapon proficiency with pistols alongside their standard simple weapon proficiencies in black-powder fantasy campaigns."
+page = 4
+
+# ------------------------------------------------------------------------------
+# Section 2: Firearm & Combat Style Feats (4 Feats)
+# ------------------------------------------------------------------------------
+
+[[feats]]
+id = "Additional Combat Style"
+name = "Additional Combat Style"
+feat_types = ["General"]
+requirements = [
+  { class_requirement = { specs = [{ kind = "class", value = { class_id = "Ranger", min_level = 11 } }], min_count = 1 } },
+]
+summary = "Gain the full progression benefits of a second Ranger combat style (Archery, Musketeer, or Two-Weapon Fighting); all normal light/no-armor restrictions of the Ranger Combat Style class feature apply."
+page = 5
+
+[[feats]]
+id = "Epic Combat Style"
+name = "Epic Combat Style"
+feat_types = ["Epic"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Additional Combat Style" }], excluded = [], min_count = 1 } },
+  { class_requirement = { specs = [{ kind = "class", value = { class_id = "Ranger", min_level = 21 } }], min_count = 1 } },
+]
+summary = "Gain the full progression benefits of a third Ranger combat style (Archery, Musketeer, or Two-Weapon Fighting); all normal light/no-armor restrictions of the Ranger Combat Style class feature apply."
+page = 5
+
+[[feats]]
+id = "From The Hip"
+name = "From The Hip"
+feat_types = ["General", "Fighter"]
+requirements = [
+  { stat = { stat = "DEX", min = 15 } },
+  { total_bab = { min = 4 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Quick Draw" }], excluded = [], min_count = 1 } },
+]
+summary = "When caught unaware in a surprise round, roll initiative as normal and make a single attack with an unconcealed pistol at a -4 penalty on the attack roll (you may take no other actions during that surprise round)."
+page = 5
+
+[[feats]]
+id = "Quick Load"
+name = "Quick Load"
+feat_types = ["General", "Fighter"]
+repeatable = true
+choice = { category = "WEAPONPROF", types = ["Firearm"] }
+summary = "Choose one firearm type with which you are proficient (Pistol or Musket): reduce the time required to reload that firearm from a full-round action to a move action (reloading still provokes attacks of opportunity; repeatable for a new firearm type each time)."
+page = 5
+
+# ------------------------------------------------------------------------------
+# Section 3: Firearm Spells (3 Spells)
+# ------------------------------------------------------------------------------
+
+[[spells]]
+id = "Clear Jam"
+name = "Clear Jam"
+school = "Transmutation"
+class_levels = { Ranger = 1, Sorcerer = 1, Wizard = 1 }
+summary = "V, S; 1 swift action; Touch (1 jammed firearm); Instantaneous; Save None, SR No. Clears any barrel jams in the touched firearm and leaves it loaded and ready to fire immediately."
+page = 10
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "swift", range = "touch", duration = "Instantaneous", instantaneous = true, harmless_or_willing = true, targets_creatures = false, affects_objects = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Jam Barrel"
+name = "Jam Barrel"
+school = "Conjuration"
+class_levels = { Ranger = 1, Sorcerer = 1, Wizard = 1 }
+summary = "V, S; 1 standard action; Touch (1 firearm or 1 firearm carried by target); Instantaneous; Will negates (object), SR Yes (object). Melee touch attack fouls and jams the target firearm; clearing the jam requires a full-round action and destroys any loaded ammunition."
+page = 10
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "touch", duration = "Instantaneous", instantaneous = true, targets_creatures = false, affects_objects = true, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Readied Pistol"
+name = "Readied Pistol"
+school = "Conjuration"
+class_levels = { Ranger = 2, Sorcerer = 2, Wizard = 2 }
+summary = "V, S, M (one musket ball); 1 standard action; Touch (1 firearm); 1 hour/level; Save None, SR No. Immediately loads the touched firearm and allows it to be fired up to 5 times without reloading (including iterative attacks on a full attack; non-stacking, recasting resets remaining shots to 5)."
+page = 10
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "touch", duration = "1 hour/level", instantaneous = false, harmless_or_willing = true, targets_creatures = false, affects_objects = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }

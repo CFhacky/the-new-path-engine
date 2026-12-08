@@ -1,0 +1,779 @@
+format = "gladius.module"
+
+# ==============================================================================
+# D&D 3.5e Lords of Madness — Playable Aberrations, Monsters & Templates
+#
+# Cross-Book Canonical Deduplication Note:
+#   - Elan is canonically owned by expanded_psionics_handbook.
+#   - Aboleth, Beholder, Beholder (Gauth), Gibbering Mouther, Grimlock,
+#     Mind Flayer, Skum, and Umber Hulk are canonically owned by mm.
+#   - Pseudonatural template is canonically owned by complete_arcane.
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# Section 1: Playable Aberration Races (3, pp. 90, 106, 162)
+# ------------------------------------------------------------------------------
+
+[[races]]
+id = "Neogi"
+name = "Neogi"
+branch_axis = "base"
+size = "S"
+speed_feet = 30
+creature_type = "Aberration"
+ability_adjustments = { STR = -4, DEX = 6, CON = -2, INT = 4, WIS = 4, CHA = 6 }
+favored_class = "Wizard"
+vision = ["Darkvision (60 ft.)"]
+playability = "playable"
+racial_hd = 5
+racial_hit_die = 8
+level_adjustment = 3
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 3, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Lords of Madness p.90", reason = "Neogi natural armor" } } }, source = { source = "Lords of Madness p.90", reason = "Neogi natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Climb", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "Lords of Madness p.90", reason = "Neogi climb speed" } } }, source = { source = "Lords of Madness p.90", reason = "Neogi climb speed" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Enslave 3/day (Su)" }, source = { source = "Lords of Madness p.90", reason = "Neogi Enslave" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Poison Bite (Ex)" }, source = { source = "Lords of Madness p.90", reason = "Neogi Poison" } },
+]
+summary = "Small Aberration (Adult Neogi; CR 3; 5d8 RHD + LA +3; climb 20 ft.). Spider-bodied eel-necked slaver with +3 natural armor, Weapon Finesse (bonus), bite (1d4-2 + slowing poison, Fort DC 14 +3 racial, 1d3 Dex/1d3 Dex) and 2 claws (1d3-2), Enslave 3/day (30 ft., as Dominate Monster CL 16th, Will DC 10 + 1/2 HD + Cha), Telepathy (with umber hulk master/servitor), and +8 Climb (take 10). Favored Class: Wizard."
+page = 90
+
+[[races]]
+id = "Grell"
+name = "Grell"
+branch_axis = "base"
+size = "M"
+speed_feet = 5
+creature_type = "Aberration"
+ability_adjustments = { DEX = 4, CON = 4, WIS = 2, CHA = -2 }
+vision = ["Blindsight (60 ft.)"]
+playability = "playable"
+racial_hd = 5
+racial_hit_die = 8
+level_adjustment = 4
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Lords of Madness p.106", reason = "Grell natural armor" } } }, source = { source = "Lords of Madness p.106", reason = "Grell natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Hide,Move Silently", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "Lords of Madness p.106", reason = "Grell stealth" } } }, source = { source = "Lords of Madness p.106", reason = "Grell stealth" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Sightless & Immunity to Electricity/Paralysis (Ex)" }, source = { source = "Lords of Madness p.106", reason = "Grell immunities" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Expert Grappler & Paralytic Tentacles (Ex)" }, source = { source = "Lords of Madness p.106", reason = "Grell tentacles" } },
+]
+summary = "Medium Aberration (CR 3; 5d8 RHD + LA +4; fly 30 ft. [good]; 10-ft. tentacle reach). Levitating brain-shaped predator with Blindsight 60 ft., Sightless (immune to gaze/visual illusions/blinding), Immunity to Electricity and Paralysis, 10 tentacles (1d4 + paralysis 2d4 rd, Fort DC 10 + 1/2 HD + Con, +1 DC per extra tentacle hit) and bite (1d6), Improved Grab, Expert Grappler (grapple at -10 keeping remaining tentacles free without being considered grappled), and +2 Hide/Move Silently."
+page = 106
+
+[[races]]
+id = "Average Psurlon"
+name = "Average Psurlon"
+species_family = "Psurlon"
+branch_axis = "subrace"
+counts_as = ["Psurlon"]
+size = "M"
+speed_feet = 30
+creature_type = "Aberration"
+subtypes = ["Psionic"]
+ability_adjustments = { STR = 2, DEX = 4, CON = 2, INT = 8, WIS = 2, CHA = 6 }
+favored_class = "Wizard"
+vision = ["Blindsight (60 ft.)", "Darkvision (120 ft.)"]
+playability = "playable"
+racial_hd = 7
+racial_hit_die = 8
+level_adjustment = 4
+damage_reduction = ["10/magic"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Lords of Madness p.162", reason = "Average Psurlon natural armor" } } }, source = { source = "Lords of Madness p.162", reason = "Average Psurlon natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Telepathy 250 ft. (Su)" }, source = { source = "Lords of Madness p.162", reason = "Psurlon Telepathy" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Immunity to Sleep, Charm & Compulsion (Ex)" }, source = { source = "Lords of Madness p.162", reason = "Psurlon mental immunities" } },
+]
+summary = "Medium Aberration (Psionic) (CR 5; 7d8 RHD + LA +4). Alien worm-scholar with Blindsight 60 ft., Darkvision 120 ft., Telepathy 250 ft., DR 10/magic, SR/PR 14, immunity to sleep/charm/compulsion, 2 claws (1d4+1) + bite (1d6), and PLAs/SLAs (ML/CL 7th; XPH: at will Concussion Blast, Inertial Armor, Read Thoughts; 3/day Brain Lock, Cloud Mind, Energy Bolt; 1/day Psionic Dimension Door, Telekinetic Maneuver, Telekinetic Thrust). Favored Class: Wizard."
+page = 162
+
+# ------------------------------------------------------------------------------
+# Section 2: Aberration Variants & Chapter 2–8 Monsters (30, pp. 26–27, 37, 91,
+#            121, 135–172)
+# ------------------------------------------------------------------------------
+
+# --- Chapter 2: Aboleth Variants (4, pp. 26–27) ---
+
+[[races]]
+id = "Psionic Aboleth"
+name = "Psionic Aboleth"
+species_family = "Aboleth"
+branch_axis = "subrace"
+counts_as = ["Aboleth"]
+size = "H"
+speed_feet = 10
+creature_type = "Aberration"
+subtypes = ["Aquatic", "Psionic"]
+ability_adjustments = { STR = 16, DEX = 2, CON = 10, INT = 4, WIS = 6, CHA = 6 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 8
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 7, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Lords of Madness p.26", reason = "Psionic Aboleth natural armor" } } }, source = { source = "Lords of Madness p.26", reason = "Psionic Aboleth natural armor" } },
+]
+summary = "Huge Aberration (Aquatic, Psionic) (CR 7; swim 60 ft.; Space/Reach 15 ft./10 ft.). XPH psionic variant aboleth manifesting as an 8th-level Psion (Telepath) in place of illusion SLAs and using Psionic Dominate 3/day (ML 16th, augmented to affect any creature type for 8 days) in place of Enslave, retaining 4 Slime tentacles and Mucus Cloud."
+page = 26
+
+[[races]]
+id = "Amphibious Aboleth"
+name = "Amphibious Aboleth"
+species_family = "Aboleth"
+branch_axis = "subrace"
+counts_as = ["Aboleth"]
+size = "H"
+speed_feet = 20
+creature_type = "Aberration"
+subtypes = ["Aquatic"]
+ability_adjustments = { STR = 16, DEX = 2, CON = 10, INT = 4, WIS = 6, CHA = 6 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 8
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 7, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Lords of Madness p.27", reason = "Amphibious Aboleth natural armor" } } }, source = { source = "Lords of Madness p.27", reason = "Amphibious Aboleth natural armor" } },
+]
+summary = "Huge Aberration (Aquatic) (CR 7; land 20 ft., swim 40 ft.; Space/Reach 15 ft./10 ft.). Surface-raiding aboleth variant with true Amphibious respiration, faster land movement, 4 Slime tentacles, Mucus Cloud/Puddle, Enslave 3/day, and standard aboleth illusion SLAs."
+page = 27
+
+[[races]]
+id = "Stygian Aboleth"
+name = "Stygian Aboleth"
+species_family = "Aboleth"
+branch_axis = "subrace"
+counts_as = ["Aboleth"]
+size = "H"
+speed_feet = 10
+creature_type = "Aberration"
+subtypes = ["Aquatic", "Extraplanar"]
+ability_adjustments = { STR = 16, DEX = 2, CON = 10, INT = 4, WIS = 6, CHA = 6 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 8
+racial_hit_die = 8
+damage_reduction = ["10/magic"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 7, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Lords of Madness p.27", reason = "Stygian Aboleth natural armor" } } }, source = { source = "Lords of Madness p.27", reason = "Stygian Aboleth natural armor" } },
+]
+summary = "Huge Aberration (Aquatic, Extraplanar) (CR 9; swim 60 ft.; Space/Reach 15 ft./10 ft.). Fiendish River Styx aboleth with Cold and Fire Resistance 10, DR 10/magic, SR 13, Smite Good 1/day (+8 damage), memory-stealing Stygian Mucus, Slime, and Enslave 3/day."
+page = 27
+
+[[races]]
+id = "Uobilyth"
+name = "Uobilyth (Aerial Aboleth)"
+branch_axis = "base"
+size = "H"
+speed_feet = 10
+creature_type = "Aberration"
+subtypes = ["Air"]
+ability_adjustments = { STR = 16, DEX = 2, CON = 10, INT = 4, WIS = 6, CHA = 6 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 8
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 7, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Lords of Madness p.27", reason = "Uobilyth natural armor" } } }, source = { source = "Lords of Madness p.27", reason = "Uobilyth natural armor" } },
+]
+summary = "Huge Aberration (Air) (CR 7; fly 60 ft. [good]; Space/Reach 15 ft./10 ft.). Chaotic Evil sky-dwelling aboleth breathing air, replacing water Slime/Mucus Cloud with suffocating vaporous mucus (forcing victims to breathe water instead of air), Enslave 3/day, and illusion SLAs."
+page = 27
+
+# --- Chapter 3, 5, 7: Beholder, Neogi & Tsochar Monsters (4, pp. 37, 91, 121) ---
+
+[[races]]
+id = "Elder Orb"
+name = "Elder Orb"
+branch_axis = "base"
+size = "H"
+speed_feet = 5
+creature_type = "Aberration"
+ability_adjustments = { STR = 8, DEX = 2, CON = 16, INT = 12, WIS = 8, CHA = 10 }
+vision = ["All-around vision", "Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 20
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 15, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Lords of Madness p.37", reason = "Elder Orb natural armor" } } }, source = { source = "Lords of Madness p.37", reason = "Elder Orb natural armor" } },
+]
+summary = "Huge Aberration (CR 17; fly 20 ft. [good]; Space/Reach 15 ft./10 ft.). Immortal ancient beholder progenitor with +15 natural armor, 150-ft. Antimagic Cone, 10 heightened Eye Rays (DC 25), All-Around Vision, Flight, and frequently high-level Sorcerer or Beholder Mage casting."
+page = 37
+
+[[races]]
+id = "Neogi Spawn"
+name = "Neogi Spawn"
+branch_axis = "base"
+size = "T"
+speed_feet = 20
+creature_type = "Aberration"
+ability_adjustments = { STR = -8, DEX = 8, WIS = 2, CHA = -2 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 1
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Lords of Madness p.91", reason = "Neogi Spawn natural armor" } } }, source = { source = "Lords of Madness p.91", reason = "Neogi Spawn natural armor" } },
+]
+summary = "Tiny Aberration (CR 1/4; climb 20 ft.; Space/Reach 2.5 ft./0 ft.). Ravenous newly hatched neogi larva with +2 natural armor, Weapon Finesse, and venomous bite (1d2-4 + slowing poison, Fort DC 15 [includes +5 racial], 1d2 Dex/1d2 Dex)."
+page = 91
+
+[[races]]
+id = "Great Old Master"
+name = "Neogi, Great Old Master"
+branch_axis = "base"
+size = "H"
+speed_feet = 10
+creature_type = "Aberration"
+ability_adjustments = { DEX = -2, CON = 4, INT = -4 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 10
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 6, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Lords of Madness p.91", reason = "Great Old Master natural armor" } } }, source = { source = "Lords of Madness p.91", reason = "Great Old Master natural armor" } },
+]
+summary = "Huge Aberration (CR 5; Space/Reach 15 ft./10 ft.). Bloated terminal brood-stage neogi incubator with +6 natural armor, poisonous bite (2d6 + poison), and Spit Spawn (std action or 1/rd free action when damaged: ejects 2d4 Neogi Spawn up to 100 ft. away)."
+page = 91
+
+[[races]]
+id = "Tsochar"
+name = "Tsochar"
+branch_axis = "base"
+size = "S"
+speed_feet = 20
+creature_type = "Aberration"
+subtypes = ["Shapechanger"]
+ability_adjustments = { STR = 2, DEX = 8, CON = 6, INT = 2, WIS = 4 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 4
+racial_hit_die = 8
+damage_reduction = ["5/adamantine"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Lords of Madness p.121", reason = "Tsochar natural armor" } } }, source = { source = "Lords of Madness p.121", reason = "Tsochar natural armor" } },
+]
+summary = "Small Aberration (Shapechanger) (CR 4; climb 20 ft.; LA —). Coiled multi-stranded parasite with Cold Immunity, DR 5/adamantine, SR 14, 2 tentacle rakes (1d4+1) + Improved Grab + Constrict, and Wear Flesh (Su: bore into helpless/pinned Small–Large corporeal creature to inhabit as parasite or usurp nervous system as puppet)."
+page = 121
+
+# --- Chapter 8: Beholderkin (5, pp. 135–140) ---
+
+[[races]]
+id = "Hive Mother"
+name = "Hive Mother"
+branch_axis = "base"
+size = "H"
+speed_feet = 5
+creature_type = "Aberration"
+ability_adjustments = { STR = 4, CON = 10, INT = 8, WIS = 6, CHA = 8 }
+vision = ["All-around vision", "Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 20
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 15, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Lords of Madness p.135", reason = "Hive Mother natural armor" } } }, source = { source = "Lords of Madness p.135", reason = "Hive Mother natural armor" } },
+]
+summary = "Huge Aberration (CR 16; fly 20 ft. [good]; Space/Reach 15 ft./10 ft.). Ultimate beholderkin tyrant with hooded eye nodules, 240-ft. Antimagic Cone, 10 Eye Rays (including Dominate Monster, Energy Drain, Greater Dispel Magic, Disintegrate, Finger of Death, Flesh to Stone, Implosion), Command Beholder (dominates beholders/beholderkin), and Swallow Whole."
+page = 135
+
+[[races]]
+id = "Director"
+name = "Director"
+branch_axis = "base"
+size = "S"
+speed_feet = 5
+creature_type = "Aberration"
+ability_adjustments = { STR = 4, DEX = 4, CON = 6, INT = 2, WIS = 4, CHA = 4 }
+vision = ["All-around vision", "Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 8
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 6, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Lords of Madness p.137", reason = "Director natural armor" } } }, source = { source = "Lords of Madness p.137", reason = "Director natural armor" } },
+]
+summary = "Small Aberration (CR 8; fly 20 ft. [good]). Six-stalked beholderkin cavalry commander adding Cha deflection bonus to AC, firing 6 Eye Rays (Burning Hands, Enervation, Magic Missile, Minor Creation, Phantasmal Killer, Slow) plus central Illusion ray, and symbiotically bonding with vermin/crawler mounts."
+page = 137
+
+[[races]]
+id = "Eye of the Deep"
+name = "Eye of the Deep"
+branch_axis = "base"
+size = "L"
+speed_feet = 5
+creature_type = "Aberration"
+subtypes = ["Aquatic"]
+ability_adjustments = { STR = 8, CON = 6, INT = 2, WIS = 4, CHA = 4 }
+vision = ["All-around vision", "Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 12
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Lords of Madness p.138", reason = "Eye of the Deep natural armor" } } }, source = { source = "Lords of Madness p.138", reason = "Eye of the Deep natural armor" } },
+]
+summary = "Large Aberration (Aquatic) (CR 8; swim 30 ft., fly 20 ft. [good]; Space/Reach 10 ft./5 ft.). Lobster-clawed oceanic beholderkin with 2 pincer claws (2d4+4 + Improved Grab/Constrict), bite (1d6+2), central Baleful Flash cone (stuns 2d4 rounds, Fort negates), and 2 eyestalks (Hold Monster, Cone of Cold) plus Illusion Creation."
+page = 138
+
+[[races]]
+id = "Overseer"
+name = "Overseer"
+branch_axis = "base"
+size = "H"
+speed_feet = 5
+creature_type = "Aberration"
+ability_adjustments = { STR = 6, CON = 6, INT = 6, WIS = 6, CHA = 6 }
+vision = ["All-around vision", "Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 14
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 11, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Lords of Madness p.139", reason = "Overseer natural armor" } } }, source = { source = "Lords of Madness p.139", reason = "Overseer natural armor" } },
+]
+summary = "Huge Aberration (CR 15; fly 20 ft. [good]; Space/Reach 15 ft./10 ft.). Fleshy branching tree-shaped beholderkin overlord sporting 13 mouths and 14 eyes firing 13 distinct Eye Rays (Chain Lightning, Cone of Cold, Dominate Monster,Forcecage, Greater Dispel Magic, Horrid Wilting, Mass Suggestion, Polar Ray, Spell Turning, Stasis, Telekinesis, Temporal Stasis, Wail) plus Immunity to Electricity."
+page = 139
+
+[[races]]
+id = "Spectator"
+name = "Spectator"
+branch_axis = "base"
+size = "M"
+speed_feet = 5
+creature_type = "Aberration"
+subtypes = ["Extraplanar"]
+ability_adjustments = { DEX = 4, CON = 4, INT = 4, WIS = 4, CHA = 4 }
+vision = ["All-around vision", "Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 4
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Lords of Madness p.140", reason = "Spectator natural armor" } } }, source = { source = "Lords of Madness p.140", reason = "Spectator natural armor" } },
+]
+summary = "Medium Aberration (Extraplanar) (CR 4; fly 30 ft. [good]). Lawful Neutral Mechanus beholderkin guardian with Telepathy 100 ft., Planar Fast Healing 3 on Mechanus, central Spell Turning eye (reflects targeted spells), 4 Eye Rays (Cause Moderate Wounds, Fatigue, Hold Monster, Telepathy/Suggestion), and Create Food and Water SLA."
+page = 140
+
+# --- Chapter 8: General Bestiary Aberrations, Constructs & Plants (17, pp. 141–172) ---
+
+[[races]]
+id = "Cildabrin"
+name = "Cildabrin"
+branch_axis = "base"
+size = "L"
+speed_feet = 40
+creature_type = "Aberration"
+ability_adjustments = { STR = 10, DEX = 2, CON = 6, INT = -4, WIS = 2 }
+vision = ["Darkvision (60 ft.)", "Tremorsense (60 ft.)"]
+playability = "non_playable"
+racial_hd = 12
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 7, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Lords of Madness p.141", reason = "Cildabrin natural armor" } } }, source = { source = "Lords of Madness p.141", reason = "Cildabrin natural armor" } },
+]
+summary = "Large Aberration (CR 7; climb 20 ft.; Space/Reach 10 ft./10 ft.). Furred arachnid-scorpion Underdark ambush predator with +7 natural armor, Tremorsense 60 ft., 2 claws (1d8+5) + Pinning (impales and immobilizes foes), tail sting (2d4+2 + Strength-draining poison), and Web."
+page = 141
+
+[[races]]
+id = "Shadowcloak Elder"
+name = "Cloaker, Shadowcloak Elder"
+branch_axis = "base"
+size = "H"
+speed_feet = 15
+creature_type = "Aberration"
+subtypes = ["Extraplanar"]
+ability_adjustments = { STR = 12, DEX = 14, CON = 14, INT = 6, WIS = 6, CHA = 10 }
+vision = ["Darkvision (60 ft.)", "Low-light"]
+playability = "non_playable"
+racial_hd = 10
+racial_hit_die = 8
+damage_reduction = ["5/magic"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 9, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Lords of Madness p.142", reason = "Shadowcloak Elder natural armor" } } }, source = { source = "Lords of Madness p.142", reason = "Shadowcloak Elder natural armor" } },
+]
+summary = "Huge Aberration (Extraplanar) (CR 11 with 7th-level Sorcerer casting; fly 60 ft. [average]; Space/Reach 15 ft./10 ft.). Ancient Plane-of-Shadow cloaker ruler with Shadow Blend total concealment, Cold Resistance 15, Fast Healing 2, Evasion, Moan (unnerve/fear/nausea/stupor), Engulf, Shadow Shift, and Sorcerer spellcasting."
+page = 142
+
+[[races]]
+id = "Elder Brain"
+name = "Elder Brain"
+branch_axis = "base"
+size = "G"
+speed_feet = 0
+creature_type = "Aberration"
+subtypes = ["Psionic"]
+ability_adjustments = { STR = 20, CON = 20, INT = 20, WIS = 20, CHA = 20 }
+vision = ["Blindsight (500 ft.)"]
+playability = "non_playable"
+racial_hd = 20
+racial_hit_die = 8
+damage_reduction = ["10/slashing or piercing"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 20, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Lords of Madness p.144", reason = "Elder Brain natural armor" } } }, source = { source = "Lords of Madness p.144", reason = "Elder Brain natural armor" } },
+]
+summary = "Gargantuan Aberration (Psionic) (CR 20; swim 5 ft.; Space/Reach 20 ft./30 ft.). Brine-pooled gestalt intellect of an illithid city: +20 natural armor, Blindsight 500 ft., Telepathy 1,000 ft. + Telepathic Awareness, DR 10/slashing or piercing, SR/PR 32, Regeneration 10 (acid/fire), 4 brine tentacles (2d6+10 + Improved Grab/Extract), 60-ft. Mind Blast (DC 30), Bud Brain Golem, and 20th-level Psion (Telepath) manifesting (or 20th-level Sorcerer casting)."
+page = 144
+
+[[races]]
+id = "Gas Spore"
+name = "Gas Spore"
+branch_axis = "base"
+size = "L"
+speed_feet = 0
+creature_type = "Plant"
+ability_adjustments = { STR = -9, DEX = -6, CHA = -9 }
+vision = ["Blindsight (30 ft.)"]
+playability = "non_playable"
+racial_hd = 10
+racial_hit_die = 8
+summary = "Large Plant (CR 3; fly 20 ft. [good]; Space/Reach 10 ft./5 ft.). Mindless buoyant fungus with Beholder Camouflage (+20 Disguise to appear as a true beholder), Plant traits, Death Throes (ruptures on >=1 piercing/slashing hit or death for 6d6 explosion in 20-ft. radius, Ref DC 15 half), and Infestation Spores (touch/explosion infects victims, killing in 24 hr and sprouting 2d4 gas spores unless Remove Disease)."
+page = 148
+
+[[races]]
+id = "Hound of the Gloom"
+name = "Hound of the Gloom"
+branch_axis = "base"
+size = "L"
+speed_feet = 50
+creature_type = "Aberration"
+ability_adjustments = { STR = 12, DEX = 8, CON = 8, INT = -4, WIS = 4, CHA = 2 }
+vision = ["Darkvision (90 ft.)", "Scent"]
+playability = "non_playable"
+racial_hd = 9
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 6, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Lords of Madness p.153", reason = "Hound of the Gloom natural armor" } } }, source = { source = "Lords of Madness p.153", reason = "Hound of the Gloom natural armor" } },
+]
+summary = "Large Aberration (CR 6; Space/Reach 10 ft./5 ft.). Hulking eyeless subterranean mastiff with tentacled jaws: +6 natural armor, Darkvision 90 ft., Scent, Pounce, Improved Grab, bite (2d6+6) + 2 claws (1d8+3), and Brain Sap (drains 1d4 Intelligence on pinned/grappled prey)."
+page = 153
+
+[[races]]
+id = "Cessirid"
+name = "Cessirid"
+branch_axis = "base"
+size = "S"
+speed_feet = 40
+creature_type = "Aberration"
+subtypes = ["Extraplanar"]
+ability_adjustments = { STR = 2, DEX = 4, CON = 4, INT = -6, WIS = 4 }
+vision = ["Darkvision (60 ft.)", "Scent"]
+playability = "non_playable"
+racial_hd = 5
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Lords of Madness p.154", reason = "Cessirid natural armor" } } }, source = { source = "Lords of Madness p.154", reason = "Cessirid natural armor" } },
+]
+summary = "Small Aberration (Extraplanar) (CR 3; Illithidae). Spine-backed canine illithidae pack hound with hooked beak (1d6+1) and 4 ribbon-like stinging tentacles (1d3), Darkvision 60 ft., Scent, Blink at will, and Dimension Door 1/day."
+page = 154
+
+[[races]]
+id = "Embrac"
+name = "Embrac"
+branch_axis = "base"
+size = "L"
+speed_feet = 20
+creature_type = "Aberration"
+subtypes = ["Psionic"]
+ability_adjustments = { STR = 2, DEX = 2, CON = 4, INT = -8, WIS = 4, CHA = 4 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 7
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 5, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Lords of Madness p.154", reason = "Embrac natural armor" } } }, source = { source = "Lords of Madness p.154", reason = "Embrac natural armor" } },
+]
+summary = "Large Aberration (Psionic) (CR 5; climb 20 ft.; Space/Reach 10 ft./10 ft.; Illithidae). Eight-tentacled ambush predator used as an illithid guard beast: +5 natural armor, 8 tentacles (1d4+1 + Improved Grab) and beak bite (1d8+1 + acid), Mind Thrust/Concussion PLAs, and +4 Hide in rocky Underdark terrain."
+page = 154
+
+[[races]]
+id = "Kigrid"
+name = "Kigrid"
+branch_axis = "base"
+size = "M"
+speed_feet = 40
+creature_type = "Aberration"
+ability_adjustments = { STR = 8, DEX = 2, CON = 4, INT = -4, WIS = 2 }
+vision = ["Darkvision (60 ft.)", "Scent"]
+playability = "non_playable"
+racial_hd = 9
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Lords of Madness p.155", reason = "Kigrid natural armor" } } }, source = { source = "Lords of Madness p.155", reason = "Kigrid natural armor" } },
+]
+summary = "Medium Aberration (CR 6; Illithidae). Feline-bodied illithidae stalker with underslung red eyes, +4 natural armor, Scent, Pounce, 2 claws (1d6+4) + bite (1d8+2) + 4 jaw tentacles, and mind-numbing psychic shriek."
+page = 155
+
+[[races]]
+id = "Saltor"
+name = "Saltor"
+branch_axis = "base"
+size = "S"
+speed_feet = 30
+creature_type = "Aberration"
+ability_adjustments = { DEX = 6, WIS = 2 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 3
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Lords of Madness p.156", reason = "Saltor natural armor" } } }, source = { source = "Lords of Madness p.156", reason = "Saltor natural armor" } },
+]
+summary = "Small Aberration (CR 2; climb 30 ft.; Illithidae). Simian tentacle-bearded scavenger capable of Undercommon speech and weapon use, with +2 natural armor, +8 Climb (take 10), weapon/claw attacks + 4 stunning beard tentacles."
+page = 156
+
+[[races]]
+id = "Ulitharid"
+name = "Mind Flayer, Ulitharid"
+branch_axis = "base"
+size = "L"
+speed_feet = 30
+creature_type = "Aberration"
+subtypes = ["Psionic"]
+ability_adjustments = { STR = 6, DEX = 4, CON = 6, INT = 10, WIS = 6, CHA = 10 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 12
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 5, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Lords of Madness p.158", reason = "Ulitharid natural armor" } } }, source = { source = "Lords of Madness p.158", reason = "Ulitharid natural armor" } },
+]
+summary = "Large Aberration (Psionic) (CR 12; Space/Reach 10 ft./5 ft. [10 ft. with long tentacles]; LA —). Six-tentacled noble mind flayer with +5 natural armor, SR/PR 27, Telepathy 200 ft., 2 long reach tentacles (1d8+3) + 4 short tentacles (1d8+1), Improved Grab, Extract, 60-ft. Mind Blast (Will DC 21, stuns 3d4 rounds), and 13th-level Psion manifesting (or CL 12th SLAs including Dominate Monster & Mass Suggestion)."
+page = 158
+
+[[races]]
+id = "Vampiric Mind Flayer"
+name = "Mind Flayer, Vampiric"
+species_family = "Mind Flayer"
+branch_axis = "prebaked_template"
+counts_as = ["Mind Flayer"]
+size = "M"
+speed_feet = 30
+creature_type = "Undead"
+subtypes = ["Augmented Aberration"]
+ability_adjustments = { STR = 8, DEX = 8, INT = -6, WIS = 4, CHA = 6 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 8
+racial_hit_die = 12
+damage_reduction = ["10/silver and magic"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 9, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Lords of Madness p.160", reason = "Vampiric Mind Flayer natural armor" } } }, source = { source = "Lords of Madness p.160", reason = "Vampiric Mind Flayer natural armor" } },
+]
+summary = "Medium Undead (Augmented Aberration) (CR 9; LA —). Feral blood-and-brain-starved illithid vampire with d12 Undead HD, +9 natural armor, DR 10/silver and magic, Fast Healing 5, Cold/Electricity Resistance 10, SR 25, Turn Resistance +4, 4 tentacles + Improved Grab + Extract + Blood Drain (1d4 Con), Energy Drain (1 negative level on slam), and Mind Blast."
+page = 160
+
+[[races]]
+id = "Elder Psurlon"
+name = "Elder Psurlon"
+species_family = "Psurlon"
+branch_axis = "subrace"
+counts_as = ["Psurlon"]
+size = "M"
+speed_feet = 30
+creature_type = "Aberration"
+subtypes = ["Psionic"]
+ability_adjustments = { STR = 2, DEX = 6, CON = 2, INT = 10, WIS = 6, CHA = 10 }
+vision = ["Blindsight (60 ft.)", "Darkvision (120 ft.)"]
+playability = "non_playable"
+racial_hd = 12
+racial_hit_die = 8
+damage_reduction = ["10/magic"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 6, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Lords of Madness p.163", reason = "Elder Psurlon natural armor" } } }, source = { source = "Lords of Madness p.163", reason = "Elder Psurlon natural armor" } },
+]
+summary = "Medium Aberration (Psionic) (CR 9; LA —). Ancient psurlon mastermind with +6 natural armor, Blindsight 60 ft., Darkvision 120 ft., Telepathy 250 ft., DR 10/magic, SR/PR 19, immunity to sleep/charm/compulsion, and ML/CL 12th PLAs/SLAs (adding Chain Lightning, Dominate Person/Psionic Dominate, and Mass Suggestion)."
+page = 163
+
+[[races]]
+id = "Giant Psurlon"
+name = "Giant Psurlon"
+species_family = "Psurlon"
+branch_axis = "subrace"
+counts_as = ["Psurlon"]
+size = "L"
+speed_feet = 30
+creature_type = "Aberration"
+subtypes = ["Psionic"]
+ability_adjustments = { STR = 12, DEX = 2, CON = 6, WIS = 4, CHA = 4 }
+vision = ["Blindsight (60 ft.)", "Darkvision (120 ft.)"]
+playability = "non_playable"
+racial_hd = 11
+racial_hit_die = 8
+damage_reduction = ["10/magic"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 6, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Lords of Madness p.164", reason = "Giant Psurlon natural armor" } } }, source = { source = "Lords of Madness p.164", reason = "Giant Psurlon natural armor" } },
+]
+summary = "Large Aberration (Psionic) (CR 8; Space/Reach 10 ft./10 ft.; LA —). 15-ft. mutated psurlon enforcer brute with +6 natural armor, Blindsight 60 ft., Telepathy 250 ft., DR 10/magic, SR/PR 18, immunity to sleep/charm/compulsion, heavy 2 claws (1d6+6) + bite (1d8+3), and Average Psurlon PLAs/SLAs."
+page = 164
+
+[[races]]
+id = "Shaboath"
+name = "Shaboath"
+branch_axis = "base"
+size = "L"
+speed_feet = 20
+creature_type = "Construct"
+subtypes = ["Aquatic", "Cold"]
+ability_adjustments = { STR = 14, DEX = -2, CHA = -9 }
+vision = ["Darkvision (60 ft.)", "Low-light"]
+playability = "non_playable"
+racial_hd = 11
+racial_hit_die = 10
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 12, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Lords of Madness p.166", reason = "Shaboath natural armor" } } }, source = { source = "Lords of Madness p.166", reason = "Shaboath natural armor" } },
+]
+summary = "Large Construct (Aquatic, Cold) (CR 10; swim 30 ft.; Space/Reach 10 ft./10 ft.). Mindless slime-and-ice water golem sculpted by aboleth savants: +12 natural armor, Construct & Cold traits, Immunity to Magic (slowed by Electricity, healed by Cold), Watery Concealment (20% miss underwater), 2 slams (2d8+7 + Engulf/Drowning Vortex)."
+page = 166
+
+[[races]]
+id = "Silthilar"
+name = "Silthilar"
+branch_axis = "base"
+size = "F"
+speed_feet = 20
+creature_type = "Aberration"
+subtypes = ["Shapechanger", "Swarm"]
+ability_adjustments = { STR = -10, DEX = 10, CON = 6, INT = 10, WIS = 2, CHA = 6 }
+favored_class = "Wizard"
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 9
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "grant_special_ability", name = "Coalesced Form (Su)" }, source = { source = "Lords of Madness p.168", reason = "Silthilar Coalesced Form" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Warp Flesh & Infestation (Su)" }, source = { source = "Lords of Madness p.168", reason = "Silthilar Warp Flesh" } },
+]
+summary = "Fine Aberration (Shapechanger, Swarm) (CR 7; fly 40 ft. [good]; Space/Reach 10 ft./0 ft.; LA —). Immortal flesh-sculpting gestalt swarm: Swarm traits (weapon immunity, 2d6 swarm + Distraction DC 17), Infestation (1d4 Str/Dex/Con damage, Fort DC 17), Warp Flesh (Polymorph Any Object on shared-square living creature, Fort DC 19), and Coalesced Form (std shift to Medium +8 NA form retaining weapon/crit immunity unless failing DC 10 + damage Concentration check)."
+page = 168
+
+[[races]]
+id = "Urophion"
+name = "Urophion"
+branch_axis = "base"
+size = "L"
+speed_feet = 10
+creature_type = "Aberration"
+subtypes = ["Psionic"]
+ability_adjustments = { STR = 12, DEX = 2, CON = 6, INT = 8, WIS = 6, CHA = 4 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 12
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 14, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Lords of Madness p.170", reason = "Urophion natural armor" } } }, source = { source = "Lords of Madness p.170", reason = "Urophion natural armor" } },
+]
+summary = "Large Aberration (Psionic) (CR 9; Space/Reach 10 ft./10 ft. [50 ft. with strands]). Ceremorphosed roper-illithid sentinel: +14 natural armor, SR/PR 27, Electricity Immunity, Cold Resistance 10, Telepathy 100 ft., 6 50-ft. strands (Weakness 2d8 Str damage + Drag 10 ft./rd + Extract on helpless prey), 60-ft. Mind Blast (DC 18, stuns 3d4 rd), and +8 Hide in stone/ice."
+page = 170
+
+[[races]]
+id = "Zeugalak"
+name = "Zeugalak"
+branch_axis = "base"
+size = "L"
+speed_feet = 30
+creature_type = "Aberration"
+ability_adjustments = { STR = 16, DEX = 2, CON = 8, INT = -4, WIS = 4 }
+vision = ["Darkvision (60 ft.)", "Tremorsense (60 ft.)"]
+playability = "non_playable"
+racial_hd = 16
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 10, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Lords of Madness p.172", reason = "Zeugalak natural armor" } } }, source = { source = "Lords of Madness p.172", reason = "Zeugalak natural armor" } },
+]
+summary = "Large Aberration (CR 11; Space/Reach 10 ft./10 ft.). Six-legged Underdark predator with +10 natural armor, SR 21, Tremorsense 60 ft., 3 mouth tentacles (x3 Augmented Critical) + tail sting (acid/electricity), Electrical Affinity (heals 1 HP per 3 electricity damage prevented), Electrical Aura, and Electrical Teleportation (teleports adjacent to source of any electricity attack)."
+page = 172
+
+# ------------------------------------------------------------------------------
+# Section 3: Creature Templates (5, pp. 146, 151, 157, 167, 190)
+# ------------------------------------------------------------------------------
+
+[[templates]]
+id = "Half-Farspawn"
+name = "Half-Farspawn"
+kind = "inherited"
+playability = "playable"
+level_adjustment = 4
+cr_adjustment = 1
+ability_adjustments = { STR = 2, DEX = 2, CON = 6, WIS = 4, CHA = 2 }
+type_override = "Outsider"
+subtypes = ["Native"]
+vision = ["Blindsight (60 ft.)", "Darkvision (60 ft.)"]
+damage_reduction = [
+  { value = "5/magic", condition = { hit_dice = { max = 11 } } },
+  { value = "10/magic", condition = { hit_dice = { min = 12 } } },
+]
+spell_resistance = "min(10+TL,25)"
+type_tags = ["Template", "Inherited"]
+effects = [
+  { phase = "template", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 3, denominator = 1 }, bonus_type = "NaturalArmor", stack_key = "HalfFarspawnNA", source = { source = "Lords of Madness p.151", reason = "Half-Farspawn natural armor" } } }, source = { source = "Lords of Madness p.151", reason = "Half-Farspawn natural armor" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "True Strike 1/day (+20 insight & ignore concealment) (Su)" }, source = { source = "Lords of Madness p.152", reason = "Half-Farspawn True Strike" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Change Shape (Amorphous Form: +2 tentacles, unflankable, crit immunity, -1 foe morale) (Su)" }, source = { source = "Lords of Madness p.152", reason = "Half-Farspawn Change Shape" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Acid & Electricity Resistance 10, Immunity to Poison" }, source = { source = "Lords of Madness p.152", reason = "Half-Farspawn resistances" } },
+]
+summary = "Inherited Outsider (Native) template for any living corporeal creature (LA +4; CR +1 [1–4 HD], +2 [5–10 HD], +3 [11+ HD]). Grants +2 Str, +2 Dex, +6 Con, +4 Wis, +2 Cha, +3 natural armor, 2 tentacle attacks (1d4 Medium), Blindsight 60 ft., Acid/Electricity Resistance 10, Poison Immunity, DR 5–10/magic, SR 10+HD (max 25), True Strike 1/day, Change Shape (amorphous form with +2 extra tentacles, crit/flank immunity), and scaling SLAs (Int 3+: Blur, Touch of Idiocy, Stinking Cloud, Blink, Greater Invisibility, Telekinesis, Ethereal Jaunt, Scintillating Pattern, Summon Monster IX [pseudonatural], Implosion)."
+page = 151
+
+[[templates]]
+id = "Alhoon"
+name = "Alhoon (Illithid Lich)"
+kind = "acquired"
+playability = "playable"
+level_adjustment = 4
+cr_adjustment = 2
+ability_adjustments = { INT = 2, WIS = 2, CHA = 2 }
+hit_die_override = "d12"
+type_override = "Undead"
+subtypes = ["Augmented Aberration"]
+vision = ["Darkvision (60 ft.)"]
+damage_reduction = ["15/bludgeoning and magic"]
+type_tags = ["Template", "Acquired"]
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Mind Flayer" }, { kind = "name", value = "Ulitharid" }, { kind = "pattern", value = "Mind Flayer%" }], min_count = 1 } },
+]
+effects = [
+  { phase = "template", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 5, denominator = 1 }, bonus_type = "NaturalArmor", stack_key = "AlhoonNA", source = { source = "Lords of Madness p.157", reason = "Alhoon lich natural armor" } } }, source = { source = "Lords of Madness p.157", reason = "Alhoon lich natural armor" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Turn Resistance +4, Fear Aura, Paralyzing Touch & Phylactery" }, source = { source = "Lords of Madness p.157", reason = "Alhoon lich traits" } },
+]
+summary = "Acquired Undead (Augmented Aberration) lich template for arcane-casting Mind Flayers and Ulitharids (CL 11th+ with Craft Wondrous Item; LA +4, CR +2). Converts all racial/class HD to d12 (Con —), adds +2 Int/Wis/Cha, +5 natural armor, DR 15/bludgeoning and magic, Cold & Electricity Immunity, Turn Resistance +4, Fear Aura, Paralyzing Touch, and phylactery rejuvenation while retaining all illithid Mind Blast, Extract, Telepathy, and SLAs/manifesting."
+page = 157
+
+[[templates]]
+id = "Shadow Creature"
+name = "Shadow Creature"
+kind = "inherited"
+playability = "playable"
+level_adjustment = 2
+cr_adjustment = 1
+subtypes = ["Extraplanar"]
+vision = ["Darkvision (60 ft.)", "Low-light"]
+type_tags = ["Template", "Inherited"]
+effects = [
+  { phase = "template", action = { action = "modify", modifier = { target = "SKILL.Move Silently", operation = "add", value = { numerator = 6, denominator = 1 }, bonus_type = "Racial", source = { source = "Lords of Madness p.167", reason = "Shadow Creature stealth" } } }, source = { source = "Lords of Madness p.167", reason = "Shadow Creature stealth" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Shadow Blend (Su: total concealment outside daylight)" }, source = { source = "Lords of Madness p.167", reason = "Shadow Blend" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Cold Resistance 5 + HD (max 15) & 1.5x Movement Speeds" }, source = { source = "Lords of Madness p.167", reason = "Shadow Creature traits" } },
+]
+summary = "Inherited Plane-of-Shadow template for any corporeal creature (Animals/Vermin become Magical Beasts; LA +2, CR +1). Multiplies all movement speeds by 1.5x, grants Darkvision 60 ft., Low-light vision, Cold Resistance 5 + HD (max 15), +6 Move Silently, Shadow Blend (total concealment in non-daylight), plus 1 special ability per 4 HD (min 1): +2 luck on saves, Cause Fear 1/day, DR 5/magic, Evasion, Fast Healing 2, Mirror Image 1/day, or Plane Shift (Shadow) 1/day (12+ HD)."
+page = 167
+
+[[templates]]
+id = "Elder Eidolon"
+name = "Elder Eidolon"
+kind = "acquired"
+playability = "non_playable"
+cr_adjustment = 3
+hit_die_override = "d10"
+type_override = "Construct"
+vision = ["Darkvision (60 ft.)", "Low-light"]
+damage_reduction = ["15/adamantine"]
+type_tags = ["Template", "Acquired"]
+effects = [
+  { phase = "template", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Deflection", source = { source = "Lords of Madness p.146", reason = "Otherworldly Geometry" } } }, source = { source = "Lords of Madness p.146", reason = "Otherworldly Geometry" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Insanity Aura 30 ft. (Su), Otherworldly Geometry (+4 deflection AC), Fast Repair 5 & Magic Immunity" }, source = { source = "Lords of Madness p.146", reason = "Elder Eidolon traits" } },
+]
+summary = "Ancient Far-Realm stone-and-bronze Construct effigy modeled on a Huge or larger aberration, animal, dragon, giant, magical beast, or monstrous humanoid (CR +3; LA —). Gains d10 Construct HD + bonus HP, Con —, Int —, Wis 10, Cha 10, DR 15/adamantine, Acid/Fire Immunity, Magic Immunity, Fast Repair 5, Otherworldly Geometry (+4 deflection AC), and 30-ft. Insanity Aura (Confusion, Will DC 10 + 1/2 HD negates)."
+page = 146
+
+[[templates]]
+id = "Aberrant Familiar"
+name = "Aberrant Familiar"
+kind = "acquired"
+playability = "non_playable"
+type_override = "Aberration"
+vision = ["Darkvision (60 ft.)"]
+type_tags = ["Template", "Acquired", "Familiar"]
+effects = [
+  { phase = "template", action = { action = "grant_special_ability", name = "Aberrant Familiar Form Abilities (1 at Fleshwarper L1, L4, L7, L10: Amorphous Form, Scales, Size Increase, Tentacle, or Wings)" }, source = { source = "Lords of Madness p.190", reason = "Aberrant Familiar" } },
+]
+summary = "Acquired template bestowed on a Fleshwarper's familiar (LoM p. 190): changes creature type to Aberration (do not recalculate BAB/saves/skills), grants Darkvision 60 ft., and unlocks 1 chosen mutation at Fleshwarper levels 1, 4, 7, and 10 (Amorphous Form [crit/sneak immunity], Scales [+4 NA, +2 Fort], Size Increase [+1 size category], Tentacle [5-ft. reach natural attack], or Wings [Fly 40 ft. average])."
+page = 190

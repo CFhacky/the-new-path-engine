@@ -1,0 +1,509 @@
+format = "gladius.module"
+
+# ==============================================================================
+# Complete Champion — Chapter 5: Spells (52 spells, pp. 116–130)
+# Verified against D&D 3.5e RAW and Official 2007-09 Complete Champion Errata.
+# ==============================================================================
+
+[[spells]]
+id = "Aligned Aura"
+name = "Aligned Aura"
+school = "Abjuration"
+descriptors = ["See text"]
+class_levels = { Blackguard = 4, Cleric = 4, Paladin = 4 }
+summary = "V, S, DF; 1 std; 20-ft. emanation (or 60-ft. discharge burst); 1 round/level (D); Fortitude partial, SR Yes. Choose chaos (+1 hit / -1 saves), evil (+1 dmg / -1 AC), good (+1 saves / -1 hit), or law (+1 AC / -1 dmg) for same/opposed alignments; discharge for 1d4 dmg/remaining round (max 15d4, Fort half) to opposed and 1 HP healed/round (max 15) to matching."
+page = 116
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "fixed", fixed_range_feet = 20, duration = "1 round/level or until discharged", instantaneous = false, discharged = true, hit_point_damage = true, variable_numeric_effect = true, widenable = true, targets_creatures = true, affects_objects = false, defense = { save = "fortitude", on_save = "partial", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Benediction"
+name = "Benediction"
+school = "Abjuration"
+class_levels = { Cleric = 2, Paladin = 2 }
+summary = "V, S, DF; 1 full round; Touch (1 ally, not self); 10 min./level or until discharged; Will negates (harmless), SR Yes (harmless). Grants +2 luck bonus on all saves (stacks with other save bonuses); subject may end the spell to reroll 1 attack, save, skill, or ability check and keep the higher result."
+page = 116
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "full_round", range = "touch", duration = "10 minutes/level or until discharged", instantaneous = false, discharged = true, spellguard_defensive = true, hit_point_damage = false, variable_numeric_effect = false, harmless_or_willing = true, targets_creatures = true, affects_objects = false, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Bewildering Mischance"
+name = "Bewildering Mischance"
+school = "Enchantment"
+subschool = "Compulsion"
+descriptors = ["Mind-Affecting"]
+class_levels = { Adept = 5, Cleric = 5, Shugenja = 5 }
+summary = "V, S, DF; 1 std; Close (1 living creature); 1 round/level; Will negates, SR Yes. Subject rolls every attack roll, saving throw, and skill check twice and takes the lower result."
+page = 116
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "close", duration = "1 round/level", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, targets_creatures = true, affects_objects = false, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Bewildering Substitution"
+name = "Bewildering Substitution"
+school = "Illusion"
+subschool = "Phantasm"
+descriptors = ["Mind-Affecting"]
+class_levels = { Adept = 2, Cleric = 2, Shugenja = 2 }
+summary = "V, S, DF; 1 std; Close (1 living creature); 1 round/level; Will negates, SR Yes. Subject perceives its nearest ally and nearest enemy (both within Close range) as having swapped appearance, voice, and gear; ends if either leaves range."
+page = 116
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "close", duration = "1 round/level", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, targets_creatures = true, affects_objects = false, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Bewildering Visions"
+name = "Bewildering Visions"
+school = "Illusion"
+subschool = "Phantasm"
+descriptors = ["Mind-Affecting"]
+class_levels = { Adept = 2, Cleric = 2, Shugenja = 2 }
+summary = "V, S, DF; 1 std; Close (1 living creature); 1 round/level; Will negates (then Fortitude each round), SR Yes. Sickens subject for the duration and forces a Fortitude save each round to avoid becoming nauseated."
+page = 117
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "close", duration = "1 round/level", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, targets_creatures = true, affects_objects = false, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Bleed"
+name = "Bleed"
+school = "Necromancy"
+class_levels = { Blackguard = 4, Cleric = 5, Druid = 5 }
+summary = "V, S; 1 std; Touch (1 living creature with anatomy); 1 round/level (D); Fortitude negates, SR Yes. Each new piercing or slashing hit on subject also deals 1 Con damage (not multiplied on crit); a 2nd overlapping casting imposes -4 Fortitude vs disease, poison, sickened, and nauseated."
+page = 117
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "touch", duration = "1 round/level (D)", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, targets_creatures = true, affects_objects = false, defense = { save = "fortitude", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Body Ward"
+name = "Body Ward"
+school = "Abjuration"
+class_levels = { Cleric = 2, Druid = 2 }
+summary = "V, S, DF; 1 std; Touch (creature); 1 min./level or until expended; Will negates (harmless), SR Yes (harmless). Absorbs up to 5 points of ability damage to Str, Dex, or Con (chosen on casting); casting on 2 or 3 physical scores in consecutive rounds raises each buffer to 8 or 10 points."
+page = 117
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "touch", duration = "1 minute/level or until discharged", instantaneous = false, discharged = true, spellguard_defensive = true, hit_point_damage = false, variable_numeric_effect = false, harmless_or_willing = true, targets_creatures = true, affects_objects = false, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Bolster Aura"
+name = "Bolster Aura"
+school = "Abjuration"
+class_levels = { Cleric = 3, Paladin = 4 }
+summary = "V, S; 1 std; Touch (creature or object with alignment/magic aura); 10 min./level; Will negates (object), SR Yes (object). Target's aura registers as +1 HD stronger per 2 caster levels."
+page = 117
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "touch", duration = "10 minutes/level", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, targets_creatures = true, affects_objects = true, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Conduit of Life"
+name = "Conduit of Life"
+school = "Conjuration"
+subschool = "Healing"
+class_levels = { Cleric = 2, Paladin = 2 }
+summary = "V, S; 1 std; Personal; 10 min./level or until discharged. Next time you channel positive energy (e.g., Turn Undead or Lay on Hands), heal yourself for 2d10 + CL (max +10) HP; or if under ongoing healing or hit by a cure spell, discharge immediately to heal 3d8 + CL HP."
+page = 118
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "personal", duration = "10 minutes/level or until discharged", instantaneous = false, discharged = true, spellguard_defensive = true, hit_point_damage = false, variable_numeric_effect = true, harmless_or_willing = true, targets_creatures = true, affects_objects = false, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Confound"
+name = "Confound"
+school = "Enchantment"
+subschool = "Compulsion"
+descriptors = ["Mind-Affecting"]
+class_levels = { Cleric = 4 }
+summary = "V, S, DF; 1 std; Close (1 creature); 1 round/level; Will negates, SR Yes. Subject takes -2 to hit you, grants you +2 circumstance to hit it (-3/+3 if your deity offers Trickery), and cannot make AoOs against you; consecutive-round second casting extends benefits to all allies."
+page = 118
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "close", duration = "1 round/level", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, targets_creatures = true, affects_objects = false, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Dampen Magic"
+name = "Dampen Magic"
+school = "Abjuration"
+class_levels = { Cleric = 4 }
+summary = "V, S, DF; 1 std; Touch (creature); 1 round/level or until discharged (D); Will negates (harmless), SR Yes (harmless). Reduces magic weapon enhancement and incoming spell/SLA/Su CL and save DCs against subject by 1 (-2 at CL 13–18, -3 at CL 19+; move action toggles); with >=5 rds left, may convert into a 5-ft. antimagic field for floor(remaining rds / 5) rounds."
+page = 118
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "touch", duration = "1 round/level or until discharged (D)", instantaneous = false, discharged = true, spellguard_defensive = true, hit_point_damage = false, variable_numeric_effect = false, harmless_or_willing = true, targets_creatures = true, affects_objects = false, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Darts of Life"
+name = "Darts of Life"
+school = "Conjuration"
+subschool = "Healing"
+class_levels = { Cleric = 5 }
+summary = "V, S; 1 std; Close; 1 min./level; None (Will half vs undead), SR Yes. Creates 10 orbiting positive-energy orbs (1d8 cure each; damages undead); launch 1/round as a free action, up to 3 as a standard action, or all remaining as a full-round action."
+page = 118
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "close", duration = "1 minute/level", instantaneous = false, discharged = true, spellguard_defensive = true, hit_point_damage = false, variable_numeric_effect = true, harmless_or_willing = true, targets_creatures = true, affects_objects = false, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Deific Bastion"
+name = "Deific Bastion"
+school = "Transmutation"
+class_levels = { Blackguard = 3, Cleric = 3, Paladin = 3 }
+summary = "V, S, DF; 1 std; Touch (worn heavy armor or held shield); 1 round/level; Fortitude negates (harmless, object), SR Yes (harmless, object). Grants +1 AC enhancement (+2 CL 9, +3 CL 12, +4 CL 15, +5 CL 18+) plus a deity-specific armor/shield special ability."
+page = 119
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "touch", duration = "1 round/level", instantaneous = false, discharged = false, spellguard_defensive = true, hit_point_damage = false, variable_numeric_effect = false, harmless_or_willing = true, targets_creatures = false, affects_objects = true, defense = { save = "fortitude", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Divine Presence"
+name = "Divine Presence"
+school = "Transmutation"
+class_levels = { Blackguard = 2, Cleric = 2, Druid = 2, Paladin = 2 }
+summary = "V, S; 1 std; Personal; 10 min./level (D). Grants +5 sacred/profane bonus on Intimidate checks against nonworshipers (+10 if 1 alignment axis opposes yours; +15 if diametrically opposed)."
+page = 119
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "personal", duration = "10 minutes/level (D)", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, harmless_or_willing = true, targets_creatures = true, affects_objects = false, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Divine Retribution"
+name = "Divine Retribution"
+school = "Abjuration"
+class_levels = { Cleric = 5 }
+summary = "V, S, DF; 1 std; Personal; 10 min./level or until discharged; Will partial, SR Yes. First creature to attack you suffers 1d6/CL (max 15d6; half deity energy, half divine) plus 1d4 deity-keyed ability damage (Will halves HP damage and negates ability damage), discharging the spell."
+page = 119
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "personal", duration = "10 minutes/level or until discharged", instantaneous = false, discharged = true, hit_point_damage = true, variable_numeric_effect = true, targets_creatures = true, affects_objects = false, defense = { save = "will", on_save = "partial", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Door of Decay"
+name = "Door of Decay"
+school = "Conjuration"
+subschool = "Teleportation"
+class_levels = { Cleric = 5 }
+summary = "V, S; 1 std; Personal (via willing/controlled undead >= your size); Instantaneous. Step into 1 undead and emerge from another up to 100 miles/CL away (+4 CL for Wee Jas/Vecna/death-magic deities; self + gear only; Dread Necromancer Advanced Learning eligible)."
+page = 120
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "personal", duration = "Instantaneous", instantaneous = true, discharged = false, hit_point_damage = false, variable_numeric_effect = false, harmless_or_willing = true, targets_creatures = true, affects_objects = false, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Execration"
+name = "Execration"
+school = "Necromancy"
+class_levels = { Blackguard = 2, Cleric = 2 }
+summary = "V, S, DF; 1 full round; Touch (creature); 10 min./level or until discharged; Will negates, SR Yes. Imposes -2 penalty on all saves (stacks); as an immediate action with line of sight, discharge to force subject to reroll 1 attack, save, skill, or ability check and take the lower roll."
+page = 120
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "longer", range = "touch", duration = "10 minutes/level or until discharged", instantaneous = false, discharged = true, hit_point_damage = false, variable_numeric_effect = false, targets_creatures = true, affects_objects = false, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Footsteps of the Divine"
+name = "Footsteps of the Divine"
+school = "Transmutation"
+class_levels = { Cleric = 3 }
+summary = "V, S, DF; 1 std; Personal; 1 round/level (D) (halved if choosing a non-patron deity's mode). Gain a deity-associated movement mode/speed (e.g., Fharlanghn +50 ft. land, Bahamut fly 40 ft., Moradin burrow 20 ft.); may discharge for +10 ft. speed per remaining round for 1 round."
+page = 120
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "personal", duration = "1 round/level (D)", instantaneous = false, discharged = true, hit_point_damage = false, variable_numeric_effect = false, harmless_or_willing = true, targets_creatures = true, affects_objects = false, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Forest Child"
+name = "Forest Child"
+school = "Transmutation"
+class_levels = { Druid = 8 }
+summary = "V, S, M (10 gp hardwood statuette), DF; 1 std; Medium (wooden duplicate from larger tree); 1 round/level (D); None, SR No. Create a wooden double (character level HP) sharing senses, originating your touch+ spells, and swapping places with you as a std action (-5 rds duration); 2x duration & 4x range with forest eyes + forest voice."
+page = 121
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 10, xp_cost = 0, casting_time = "standard", range = "medium", duration = "1 round/level (D)", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, targets_creatures = false, affects_objects = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Forest Eyes"
+name = "Forest Eyes"
+school = "Divination"
+subschool = "Scrying"
+class_levels = { Druid = 3 }
+summary = "V, S, DF; 1 min.; Unlimited (2 living Medium+ plants of same kind, 1 touched); 1 min./level (D); None, SR No. Observe surroundings from the distant plant's position with normal vision (10 ft. in natural darkness; blocked by magical darkness)."
+page = 121
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "longer", range = "unknown", duration = "1 minute/level (D)", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, targets_creatures = false, affects_objects = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Forest Voice"
+name = "Forest Voice"
+school = "Transmutation"
+class_levels = { Druid = 3 }
+summary = "V, S, DF; 1 min.; Unlimited (2 living Medium+ plants of same kind, 1 touched); 1 min./level (D); None, SR No. Converse clearly through the distant plant with creatures within 10 ft. of it (does not transmit magical sonic effects)."
+page = 122
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "longer", range = "unknown", duration = "1 minute/level (D)", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, targets_creatures = false, affects_objects = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Healing Circle"
+name = "Healing Circle"
+school = "Conjuration"
+subschool = "Healing"
+class_levels = { Cleric = 5 }
+summary = "V, S; 1 std; Personal (30-ft. ally draw range); 1 min./level or until 5 charges used. Conscious allies within 30 ft. may spend 1 std action (max 1/round) to draw sequential charges: 1st cure critical wounds, 2nd cure serious wounds, 3rd cure moderate wounds, 4th cure light wounds, 5th 5 HP."
+page = 122
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "personal", duration = "1 minute/level or until discharged", instantaneous = false, discharged = true, spellguard_defensive = true, hit_point_damage = false, variable_numeric_effect = true, harmless_or_willing = true, targets_creatures = true, affects_objects = false, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Iconic Manifestation"
+name = "Iconic Manifestation"
+school = "Transmutation"
+descriptors = ["See text"]
+class_levels = { Druid = 4 }
+summary = "V, S, DF; 1 swift; Personal (requires non-neutral alignment & Wild Shape); 10 min./level dormant, then 1 min./level active (D). Spend 1 Wild Shape use while active to gain the celestial (good), fiendish (evil), axiomatic (lawful), or anarchic (chaotic) template (persists across Wild Shapes)."
+page = 122
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "swift", range = "personal", duration = "10 minutes/level, then 1 minute/level (D)", instantaneous = false, discharged = false, spellguard_defensive = true, hit_point_damage = false, variable_numeric_effect = false, harmless_or_willing = true, targets_creatures = true, affects_objects = false, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Impede"
+name = "Impede"
+school = "Enchantment"
+subschool = "Compulsion"
+descriptors = ["Mind-Affecting"]
+class_levels = { Cleric = 1 }
+summary = "V, S, DF; 1 std; Medium (1 humanoid); 1 round/level (D); Will negates (then secondary Will each round), SR Yes. Locks target in its square (-1 melee hit, -2 Reflex; -4 Dex if already movement-impaired); passing a later round's Will save lets target move at -10 ft. speed (min 5 ft.)."
+page = 122
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "medium", duration = "1 round/level (D)", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, targets_creatures = true, affects_objects = false, defense = { save = "will", on_save = "partial", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Interfaith Blessing"
+name = "Interfaith Blessing"
+school = "Enchantment"
+subschool = "Compulsion"
+descriptors = ["Mind-Affecting"]
+class_levels = { Adept = 2, Cleric = 2, Druid = 2, Shugenja = 2 }
+summary = "V, S, DF; 1 full round; 20-ft.-radius burst centered on you; 1 min./level; Will negates (harmless), SR Yes (harmless). Each creature gains a blessing tied to its own deity (+1 hit/saves, +1 hit/skills, +1 hit/AC, +2 dmg, +2 AC, +2 hit, +1 hit/dmg, or random d8)."
+page = 123
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "longer", range = "fixed", fixed_range_feet = 20, duration = "1 minute/level", instantaneous = false, discharged = false, spellguard_defensive = true, hit_point_damage = false, variable_numeric_effect = false, widenable = true, harmless_or_willing = true, targets_creatures = true, affects_objects = false, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Light of Courage"
+name = "Light of Courage"
+school = "Abjuration"
+descriptors = ["Light"]
+class_levels = { Cleric = 6 }
+summary = "V, S, DF; 1 swift; Touch (holy symbol); 1 round/level or until discharged; Will half, SR No. Your next turning attempt also deals 1d8 damage per 2 caster levels (max 10d8, Will half) to targeted undead even if the turning check fails."
+page = 123
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "swift", range = "touch", duration = "1 round/level or until discharged", instantaneous = false, discharged = true, hit_point_damage = true, variable_numeric_effect = true, targets_creatures = true, affects_objects = true, defense = { save = "will", on_save = "half", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Light of Faith"
+name = "Light of Faith"
+school = "Abjuration"
+descriptors = ["Light"]
+class_levels = { Cleric = 2 }
+summary = "V, S, DF; 1 swift; Touch (holy symbol); 1 round/level or until discharged; None, SR No. Grants +floor(divine CL / 2) (max +5) sacred/profane bonus on your next turning check."
+page = 123
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "swift", range = "touch", duration = "1 round/level or until discharged", instantaneous = false, discharged = true, hit_point_damage = false, variable_numeric_effect = false, harmless_or_willing = true, targets_creatures = false, affects_objects = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Light of Purity"
+name = "Light of Purity"
+school = "Abjuration"
+descriptors = ["Light"]
+class_levels = { Cleric = 4 }
+summary = "V, S, DF; 1 swift; Touch (holy symbol); 1 round/level or until discharged; None, SR No. Adds +1d6 per 4 divine caster levels (max +5d6) to turning damage on your next successful turning check."
+page = 123
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "swift", range = "touch", duration = "1 round/level or until discharged", instantaneous = false, discharged = true, hit_point_damage = false, variable_numeric_effect = true, harmless_or_willing = true, targets_creatures = false, affects_objects = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Light of Wisdom"
+name = "Light of Wisdom"
+school = "Abjuration"
+descriptors = ["Light"]
+class_levels = { Cleric = 3 }
+summary = "V, S, DF; 1 swift; Touch (holy symbol); 1 round/level or until discharged; None, SR No. Increases effective turning level by +floor(CL / 3) on your next turning check for max HD affected and outright destruction."
+page = 124
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "swift", range = "touch", duration = "1 round/level or until discharged", instantaneous = false, discharged = true, hit_point_damage = false, variable_numeric_effect = false, harmless_or_willing = true, targets_creatures = false, affects_objects = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Lore of the Gods"
+name = "Lore of the Gods"
+school = "Divination"
+class_levels = { Cleric = 2 }
+summary = "V, S; 1 std; Personal; 10 min./level; None, SR No. Gain +5 insight on Knowledge checks (+10 if your deity offers the Knowledge domain); may reduce remaining duration to 1 min./level to roll 1 untrained or previously failed Knowledge check."
+page = 124
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "personal", duration = "10 minutes/level", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, harmless_or_willing = true, targets_creatures = true, affects_objects = false, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Mark of Sin"
+name = "Mark of Sin"
+school = "Enchantment"
+class_levels = { Cleric = 5 }
+summary = "V, S, DF; 1 full round; Touch (creature); 1 round/level, then permanent on failed Will save; Will partial, SR Yes. Inflicts -4 penalty to a deity-keyed ability score, -10 circumstance on Diplomacy, and shifts strangers' starting attitude 1 step toward hostile (removable via remove curse/break enchantment)."
+page = 124
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "full_round", range = "touch", duration = "1 round/level or permanent", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, targets_creatures = true, affects_objects = false, defense = { save = "will", on_save = "partial", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Master Cavalier"
+name = "Master Cavalier"
+school = "Transmutation"
+class_levels = { Blackguard = 2, Cleric = 2, Paladin = 2 }
+summary = "V, S; 1 std; Personal; 10 min./level (D). Gain +10 bonus on Ride checks (+20 while riding your Special Mount / Fiendish Servant); synergy with phantom charge + war-mount grants mount liquid-walking and fly speed = land speed (average)."
+page = 124
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "personal", duration = "10 minutes/level (D)", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, harmless_or_willing = true, targets_creatures = true, affects_objects = false, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Metal Fang"
+name = "Metal Fang"
+school = "Transmutation"
+class_levels = { Druid = 2, Ranger = 2 }
+summary = "V, S; 1 std; Touch (living creature); 1 min./level; Will negates (harmless), SR Yes (harmless). One natural weapon counts as magic plus your choice of cold iron or alchemical silver for overcoming DR (2 castings grant both)."
+page = 124
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "touch", duration = "1 minute/level", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, harmless_or_willing = true, targets_creatures = true, affects_objects = false, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Moral Facade"
+name = "Moral Facade"
+school = "Abjuration"
+class_levels = { Bard = 3, Cleric = 4, Paladin = 4 }
+summary = "V, S; 1 std; Close (1 creature or object); 24 hours; Will negates (object), SR Yes (object). Masks subject's alignment so divination spells detect a chosen false alignment instead."
+page = 125
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "close", duration = "24 hours", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, targets_creatures = true, affects_objects = true, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Phantom Charge"
+name = "Phantom Charge"
+school = "Conjuration"
+subschool = "Teleportation"
+class_levels = { Blackguard = 4, Paladin = 4 }
+summary = "V, S; 1 swift; Personal and touch (you and your Special Mount or Fiendish Servant); Instantaneous. Teleport straight forward up to 5 ft. per 2 caster levels mid-movement (enabling charges across rough terrain; synergizes with master cavalier + war-mount)."
+page = 125
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "swift", range = "personal", duration = "Instantaneous", instantaneous = true, discharged = false, hit_point_damage = false, variable_numeric_effect = false, harmless_or_willing = true, targets_creatures = true, affects_objects = false, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Profane Item"
+name = "Profane Item"
+school = "Transmutation"
+descriptors = ["Evil"]
+class_levels = { Blackguard = 4, Cleric = 4 }
+summary = "V, S, DF; 1 full round; Touch (object); Permanent until discharged; Will negates (object), SR Yes (object). Discharges on contact with an animal, plant, or good outsider/shapechanger for 1d4/CL negative energy damage (max 10d4); animals/plants save vs fear or panic 1d4 min. (shaken on save), shapechangers reveal natural form 1d4 rds. Counters sacred item."
+page = 126
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "full_round", range = "touch", duration = "Permanent until discharged", instantaneous = false, discharged = true, hit_point_damage = true, variable_numeric_effect = true, targets_creatures = false, affects_objects = true, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Ravenous Darkness"
+name = "Ravenous Darkness"
+school = "Necromancy"
+descriptors = ["Darkness", "Evil"]
+class_levels = { Cleric = 7 }
+summary = "V, S, DF; 1 std; Touch (object, 60-ft. deeper darkness radius); 1 min./level (D); Fortitude negates each round (for damage), SR Yes (for damage). Living creatures in area take 1d6 negative energy damage/round (2d6 if under negative levels/necromantic ability damage); undead in area gain fast healing 1. Counters light spells <=7th."
+page = 126
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "touch", duration = "1 minute/level (D)", instantaneous = false, discharged = false, hit_point_damage = true, variable_numeric_effect = true, widenable = true, targets_creatures = true, affects_objects = true, defense = { save = "fortitude", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Rejuvenating Light"
+name = "Rejuvenating Light"
+school = "Conjuration"
+subschool = "Healing"
+descriptors = ["Good", "Light"]
+class_levels = { Cleric = 7 }
+summary = "V, S, DF; 1 std; Touch (object, 60-ft. daylight radius); 1 min./level (D); Fortitude negates each round (undead), SR Yes (undead). Living creatures in bright light gain fast healing 1; undead take 1d6 positive energy damage/round (2d6 if sunlight-vulnerable). Counters darkness spells <=7th."
+page = 126
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "touch", duration = "1 minute/level (D)", instantaneous = false, discharged = false, spellguard_defensive = true, hit_point_damage = true, variable_numeric_effect = true, widenable = true, targets_creatures = true, affects_objects = true, defense = { save = "fortitude", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Sacred Item"
+name = "Sacred Item"
+school = "Transmutation"
+descriptors = ["Good"]
+class_levels = { Cleric = 4, Paladin = 4 }
+summary = "V, S, DF; 1 full round; Touch (object); Permanent until discharged; Will negates (object), SR Yes (object). Discharges on contact with an undead or evil outsider/shapechanger (other than caster) for 1d4/CL positive energy damage (max 10d4); undead save vs fear or panic 1d4 min. (shaken on save), shapechangers reveal natural form 1d4 rds. Counters profane item."
+page = 126
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "full_round", range = "touch", duration = "Permanent until discharged", instantaneous = false, discharged = true, hit_point_damage = true, variable_numeric_effect = true, targets_creatures = false, affects_objects = true, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Seed of Life"
+name = "Seed of Life"
+school = "Conjuration"
+subschool = "Healing"
+class_levels = { Cleric = 4, Druid = 5, Paladin = 4 }
+summary = "V, S; 1 std; Touch (living creature); 10 + CL rounds (max 30 rounds) or until discharged; Will negates (harmless), SR Yes (harmless). Grants fast healing 2; subject may spend 1 standard action to end the spell and instantly heal floor(remaining rounds / 2)d4 HP."
+page = 127
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "touch", duration = "10 rounds + 1 round/level (max 30 rounds) or until discharged", instantaneous = false, discharged = true, spellguard_defensive = true, hit_point_damage = false, variable_numeric_effect = true, harmless_or_willing = true, targets_creatures = true, affects_objects = false, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Soul Ward"
+name = "Soul Ward"
+school = "Abjuration"
+class_levels = { Cleric = 2, Druid = 2 }
+summary = "V, S, DF; 1 std; Touch (creature); 1 min./level or until discharged; Will negates (harmless), SR Yes (harmless). Absorbs up to 5 points of ability damage to Int, Wis, or Cha (chosen on casting); casting on 2 or 3 mental scores in consecutive rounds raises each buffer to 8 or 10 points."
+page = 127
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "touch", duration = "1 minute/level or until discharged", instantaneous = false, discharged = true, spellguard_defensive = true, hit_point_damage = false, variable_numeric_effect = false, harmless_or_willing = true, targets_creatures = true, affects_objects = false, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Spiritual Advisor"
+name = "Spiritual Advisor"
+school = "Divination"
+class_levels = { Cleric = 4 }
+summary = "V, S; 1 std; Personal; 1 min./level; None, SR No. Floating spirit orb grants +4 insight bonus on all Knowledge checks and allows untrained Knowledge checks and retries of previously failed Knowledge checks."
+page = 127
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "personal", duration = "1 minute/level", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, harmless_or_willing = true, targets_creatures = true, affects_objects = false, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Spiritual Guardian"
+name = "Spiritual Guardian"
+school = "Evocation"
+descriptors = ["Force"]
+class_levels = { Cleric = 6 }
+summary = "V, S, DF; 1 std; 5 ft. (translucent force knight); 1 min./level (or 1 round/level if loosed); None, SR No. Grants +6 deflection AC and attacks adjacent foes on your std action at BAB + Wis mod for 1d8 + floor(CL / 3) (max +10) force damage; if loosed (60-ft. speed, full iterative attacks, move action retarget), AC bonus ends and remaining minutes become rounds."
+page = 127
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "fixed", fixed_range_feet = 5, duration = "1 minute/level or 1 round/level", instantaneous = false, discharged = false, spellguard_defensive = true, hit_point_damage = true, variable_numeric_effect = true, targets_creatures = false, affects_objects = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Subdue Aura"
+name = "Subdue Aura"
+school = "Abjuration"
+class_levels = { Cleric = 3, Paladin = 4 }
+summary = "V, S; 1 std; Touch (creature or object with alignment/magic aura); 10 min./level; Will negates (object), SR Yes (object). Target's aura registers as 1 HD weaker per 2 caster levels."
+page = 128
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "touch", duration = "10 minutes/level", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, targets_creatures = true, affects_objects = true, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Substitute Domain"
+name = "Substitute Domain"
+school = "Transmutation"
+class_levels = { Cleric = 2 }
+summary = "V, S, DF; 10 min.; Personal; 1 day/level (D). Temporarily swap 1 of your current domains (losing its granted power and domain spell access) for another domain offered by your deity."
+page = 128
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "longer", range = "personal", duration = "1 day/level (D)", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, harmless_or_willing = true, targets_creatures = true, affects_objects = false, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Summon Holy Symbol"
+name = "Summon Holy Symbol"
+school = "Conjuration"
+subschool = "Summoning"
+class_levels = { Cleric = 0, Paladin = 1 }
+summary = "V, S; 1 std; 0 ft.; 1 round/level (D); None, SR No. Conjures a nonmagical wooden holy symbol in your hand usable for turning undead and divine focus casting."
+page = 128
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "fixed", fixed_range_feet = 0, duration = "1 round/level (D)", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, targets_creatures = false, affects_objects = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Surge of Fortune"
+name = "Surge of Fortune"
+school = "Transmutation"
+class_levels = { Cleric = 5 }
+summary = "V, S, DF; 1 std; Personal; 1 round/level or until discharged. Grants +2 luck bonus on attack and damage rolls, saves, skill and ability checks, spell penetration, and AC; immediate action discharges the spell to treat your next attack, save, skill/ability check, or SR check within 1 round as a natural 20."
+page = 128
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "personal", duration = "1 round/level or until discharged", instantaneous = false, discharged = true, spellguard_defensive = true, hit_point_damage = false, variable_numeric_effect = false, harmless_or_willing = true, targets_creatures = true, affects_objects = false, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Touch of Restoration"
+name = "Touch of Restoration"
+school = "Conjuration"
+subschool = "Healing"
+class_levels = { Paladin = 2 }
+summary = "V, S; 1 std; Personal; 1 min. Allows Lay on Hands to cure up to 1 point of ability damage per caster level (reduces your effective Paladin level for standard Lay on Hands HP healing by 1 for the rest of the day per point cured)."
+page = 129
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "personal", duration = "1 minute", instantaneous = false, discharged = false, spellguard_defensive = true, hit_point_damage = false, variable_numeric_effect = false, harmless_or_willing = true, targets_creatures = true, affects_objects = false, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Turn Anathema"
+name = "Turn Anathema"
+school = "Enchantment"
+subschool = "Compulsion"
+descriptors = ["See text"]
+class_levels = { Blackguard = 2, Cleric = 2, Paladin = 2 }
+summary = "V, S, DF; 1 std; Personal; 10 min./level. Choose 1 non-neutral component of your alignment (spell gains that descriptor): expend daily turn/rebuke undead uses to turn (never rebuke or destroy) creatures possessing the opposed alignment subtype."
+page = 129
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "personal", duration = "10 minutes/level", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, harmless_or_willing = true, targets_creatures = true, affects_objects = false, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "War-Mount"
+name = "War-Mount"
+school = "Transmutation"
+class_levels = { Blackguard = 3, Paladin = 3 }
+summary = "V, S; 1 std; Touch (Special Mount or Fiendish Servant); 1 min./level (D); Will negates (harmless), SR Yes (harmless). Mount's natural weapons gain +2 enhancement on attack and damage rolls and count as magic plus good-aligned (Paladin) or evil-aligned (Blackguard) for DR (synergizes with master cavalier + phantom charge)."
+page = 129
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "touch", duration = "1 minute/level (D)", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, harmless_or_willing = true, targets_creatures = true, affects_objects = false, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Weight of Sin"
+name = "Weight of Sin"
+school = "Evocation"
+class_levels = { Cleric = 6 }
+summary = "V, S; 1 std; Medium (1 creature); Instantaneous + 1 round/level (or permanent); Fortitude half, then Will negates secondary, SR Yes. By alignment difference: identical = no effect; non-opposed = 1/CL dmg (max 15); 1 axis opposed = 1d4/CL (max 15d4) + minor rider; diametrically opposed = 1d6/CL (max 15d6) + moderate rider (consecutive-round 2nd cast escalates rider 1 step up to permanent major)."
+page = 129
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "medium", duration = "Instantaneous, then 1 round/level or permanent", instantaneous = false, discharged = false, hit_point_damage = true, variable_numeric_effect = true, targets_creatures = true, affects_objects = false, defense = { save = "fortitude", on_save = "partial", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Wooden Blight"
+name = "Wooden Blight"
+school = "Transmutation"
+class_levels = { Druid = 6 }
+summary = "V, S, M (living tree sliver); 1 std; Medium (1 living non-plant creature); 1 round/level (D); Fortitude half (and ends), SR Yes. Deals 1d4 Dex damage/round (Fort halves that round's Dex damage and ends spell; -5 ft. speed per Dex lost [min 5 ft.] if already Dex-damaged/penalized); at 0 Dex, petrifies target + gear into an inert wooden statue."
+page = 130
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "medium", duration = "1 round/level (D)", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = true, targets_creatures = true, affects_objects = false, defense = { save = "fortitude", on_save = "partial", harmless = false, spell_resistance = true } }

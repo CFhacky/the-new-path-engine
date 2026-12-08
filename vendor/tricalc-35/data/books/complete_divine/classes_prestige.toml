@@ -1,0 +1,1489 @@
+format = "gladius.module"
+
+# ==============================================================================
+# D&D 3.5e Complete Divine — Prestige Classes (Ch. 2, pp. 21–76 + Web Enhancement)
+# ==============================================================================
+
+[[classes]]
+id = "Black Flame Zealot"
+name = "Black Flame Zealot"
+zh_name = "黑焰狂热者"
+description = "10-level stealthy divine assassin prestige class advancing divine spellcasting at even levels alongside Death Attack, fear immunity, Poison Use, Sneak Attack (+3d6), Fateful Stride, and Sacred Flame kukri strikes."
+kind = "prestige"
+hit_die = 6
+max_level = 10
+attack = "three_quarter"
+fortitude = "poor"
+reflex = "good"
+will = "good"
+skill_points = 4
+class_skills = ["Balance", "Climb", "Concentration", "Craft (Alchemy)", "Craft (Armorsmithing)", "Craft (Weaponsmithing)", "Escape Artist", "Hide", "Jump", "Knowledge (Religion)", "Listen", "Move Silently", "Open Lock", "Profession", "Search", "Spellcraft", "Spot", "Swim", "Tumble"]
+page = 21
+requirements = [
+  { alignment = { allowed = ["LN", "LE", "TN", "NE", "CN", "CE"] } },
+  { skill_ranks = { specs = [{ name = "Hide", is_type = false, min_ranks = 8 }, { name = "Knowledge (Religion)", is_type = false, min_ranks = 8 }, { name = "Move Silently", is_type = false, min_ranks = 8 }], min_count = 3 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Exotic Weapon Proficiency (Kukri)" }, { kind = "name", value = "Exotic Weapon Proficiency" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Iron Will" }], excluded = [], min_count = 1 } },
+  { spell_type = { specs = [{ spell_type = "Divine", min_level = 2 }], count = 1 } },
+]
+effects = [
+  { phase = "class", action = { action = "declare_variable", name = "SneakAttackDice", initial = { numerator = 0, denominator = 1 } }, source = { source = "complete_divine", reason = "Black Flame Zealot Sneak Attack dice" } },
+  { phase = "class", action = { action = "modify_variable", names = ["SneakAttackDice"], expression = "floor(ClassLevel_black_20flame_20zealot/3)", source = { source = "complete_divine", reason = "Black Flame Zealot Sneak Attack (+1d6 at L3/L6/L9)" } }, source = { source = "complete_divine", reason = "Black Flame Zealot Sneak Attack" } },
+]
+advancement = [
+  { level = 2, scope = "divine" },
+  { level = 4, scope = "divine" },
+  { level = 6, scope = "divine" },
+  { level = 8, scope = "divine" },
+  { level = 10, scope = "divine" },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Gains no additional weapon, armor, or shield proficiencies." },
+  { level = 1, name = "Death Attack & Zealous Heart", summary = "Ex/Su: 3-round study melee sneak attack forces Fortitude save (DC 10 + class level + Int mod, stacks with Assassin) or death/paralysis (1d6 + level rounds); immune to all fear effects." },
+  { level = 2, name = "Poison Use & Spells per Day (+1 Divine)", summary = "Ex: Apply poison to weapons without risk of self-poisoning; advances existing divine spellcasting at every even level (2, 4, 6, 8, 10)." },
+  { level = 3, name = "Sneak Attack +1d6", summary = "Ex: +1d6 precision damage (+2d6 at L6, +3d6 at L9; stacks with other Sneak Attack sources)." },
+  { level = 5, name = "Fateful Stride 1/day", summary = "Sp: Use Dimension Door 1/day (CL = class level)." },
+  { level = 6, name = "Sacred Flame & Sneak Attack +2d6", summary = "Su: Free action at will bestows Flaming (+1d6 fire) on one held melee weapon; Sneak Attack rises to +2d6." },
+  { level = 8, name = "Flaming Burst Sacred Flame", summary = "Su: Sacred Flame upgrades held melee weapon to Flaming Burst (+1d6 fire, +1d10/+2d10/+3d10 on critical hit)." },
+  { level = 9, name = "Sneak Attack +3d6", summary = "Ex: Prestige Sneak Attack reaches +3d6." },
+  { level = 10, name = "Unholy Immolation", summary = "Su: Creature slain by Death Attack or Sneak Attack is utterly consumed by black flame unless raised via True Resurrection or Miracle." },
+]
+
+[[classes]]
+id = "Blighter"
+name = "Blighter"
+zh_name = "枯萎者"
+description = "10-level fallen ex-Druid prestige class wielding accelerated 9-level Wis prepared divine spellcasting powered by daily Deforestation, Blightfire blasts, Undead Wild Shape, Contagious Touch, and Plague."
+kind = "prestige"
+hit_die = 8
+max_level = 10
+attack = "three_quarter"
+fortitude = "good"
+reflex = "poor"
+will = "good"
+skill_points = 4
+class_skills = ["Concentration", "Craft (Alchemy)", "Craft (Armorsmithing)", "Craft (Weaponsmithing)", "Diplomacy", "Handle Animal", "Heal", "Knowledge (Nature)", "Listen", "Profession", "Spellcraft", "Spot", "Survival", "Swim"]
+page = 23
+requirements = [
+  { alignment = { allowed = ["LN", "LE", "TN", "NE", "CN", "CE"] } },
+  { total_bab = { min = 4 } },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Gains no additional weapon, armor, or shield proficiencies." },
+  { level = 1, name = "Deforestation & Blighter Spellcasting", summary = "Sp: Full-round action kills nonsentient plants within 20 ft./level (1/day) to unlock 24 hr of Blighter spell preparation; ex-Druid levels stack with Blighter level for caster level." },
+  { level = 2, name = "Blightfire & Sustenance", summary = "Su/Ex: Standard action 10-ft. radius burst deals 5d6 fire damage (Reflex DC 10 + class level + Wis mod halves) and ignites combustibles; needs no food or water." },
+  { level = 3, name = "Undead Wild Shape 1/day", summary = "Sp: Wild Shape into skeletal animal forms (Small/Medium at L3, Large at L4, Tiny at L5, Huge at L9; 2/day at L4, 3/day at L6, 4/day at L8, 5/day at L10)." },
+  { level = 4, name = "Speak with Dead Animal & Large Undead Wild Shape", summary = "Sp: Speak with Dead on animal corpses 1/day; Undead Wild Shape 2/day (includes Large)." },
+  { level = 5, name = "Contagious Touch 1/day & Tiny Undead Wild Shape", summary = "Su: Produce Contagious Touch 1/day (2/day at L7, 3/day at L9); Undead Wild Shape includes Tiny." },
+  { level = 6, name = "Animate Dead Animal & Undead Wild Shape 3/day", summary = "Sp: Cast Animate Dead on animal corpses 1/day." },
+  { level = 8, name = "Unbond & Undead Wild Shape 4/day", summary = "Sp: Standard action sever bond between master and animal companion/familiar/mount within 60 ft. for 1 min/level (Will DC 10 + class level + Wis mod negates) 1/day." },
+  { level = 9, name = "Huge Undead Wild Shape & Contagious Touch 3/day", summary = "Sp: Undead Wild Shape includes Huge skeletal animals; Contagious Touch 3/day." },
+  { level = 10, name = "Plague & Undead Wild Shape 5/day", summary = "Su: 1/day spread Contagion to all targets within 20-ft. radius (Fortitude negates); Undead Wild Shape 5/day." },
+]
+[classes.casting]
+ability = "WIS"
+mode = "prepared"
+power = "divine"
+slots = [
+  { level = 1, slots = [4, 2] },
+  { level = 2, slots = [5, 3, 0] },
+  { level = 3, slots = [5, 3, 1, 0] },
+  { level = 4, slots = [6, 3, 2, 1, 0] },
+  { level = 5, slots = [6, 3, 3, 2, 1, 0] },
+  { level = 6, slots = [6, 3, 3, 3, 2, 1, 0] },
+  { level = 7, slots = [6, 4, 3, 3, 3, 2, 1, 0] },
+  { level = 8, slots = [6, 4, 4, 3, 3, 3, 2, 1, 0] },
+  { level = 9, slots = [6, 5, 4, 4, 4, 4, 3, 2, 1, 0] },
+  { level = 10, slots = [6, 5, 5, 4, 4, 4, 4, 3, 2, 1] },
+]
+[classes.magic]
+prepared_entire_list = true
+
+[[classes]]
+id = "Church Inquisitor"
+name = "Church Inquisitor"
+zh_name = "教会审判官"
+description = "10-level Lawful Good/Lawful Neutral investigative prestige class advancing full divine spellcasting (10/10), granting the Inquisition domain, immunity to charms/compulsions/possession, illusion piercing, and Forced Shapechange."
+kind = "prestige"
+hit_die = 8
+max_level = 10
+attack = "three_quarter"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 4
+class_skills = ["Bluff", "Concentration", "Decipher Script", "Diplomacy", "Gather Information", "Intimidate", "Knowledge (Arcana)", "Knowledge (Local)", "Knowledge (Religion)", "Knowledge (The Planes)", "Search", "Sense Motive", "Spellcraft", "Spot"]
+page = 26
+requirements = [
+  { skill_ranks = { specs = [{ name = "Knowledge (Arcana)", min_ranks = 4 }, { name = "Knowledge (Religion)", min_ranks = 4 }, { name = "Spellcraft", min_ranks = 4 }], min_count = 3 } },
+  { alignment = { allowed = ["LG", "LN"] } },
+  { base_save = { save = "Will", min = 3 } },
+]
+advancement = [
+  { level = 1, scope = "divine" },
+  { level = 2, scope = "divine" },
+  { level = 3, scope = "divine" },
+  { level = 4, scope = "divine" },
+  { level = 5, scope = "divine" },
+  { level = 6, scope = "divine" },
+  { level = 7, scope = "divine" },
+  { level = 8, scope = "divine" },
+  { level = 9, scope = "divine" },
+  { level = 10, scope = "divine" },
+]
+features = [
+  { level = 1, name = "Detect Evil", summary = "A church inquisitor can use detect evil at will as a spell-like ability.", qualification = "not_assessed", execution = "not_implemented", note = "Level and RAW description recorded; no claim of a complete combat resolver." },
+  { level = 1, name = "Inquisition Domain", summary = "Upon adopting the church inquisitor class, a character gains access to the Inquisition domain, described in Chapter 7: Domains and Spells. The character gains the granted power associated with the domain (a +4 bonus on dispel checks) and can choose the spells in that domain as his daily domain spells.", qualification = "not_assessed", execution = "not_implemented", note = "Level and RAW description recorded; no claim of a complete combat resolver." },
+  { level = 1, name = "Spells per Day/Spells Known", summary = "A church inquisitor continues advancing in divine spellcasting ability as well as learning the skills of inquisition. Thus, when a new church inquisitor level is gained, the character gains new divine spells per day (and spells known, if applicable) as if he had also gained a level in whatever divine spellcasting class he belonged to before he added the prestige class. He does not, however, gain any other benefit a character of that class would have gained (improved chance of controlling or rebuking undead, more frequent remove disease, and so on). This means that he adds the level of church inquisitor to the level of another divine spellcasting class the character has, then determines spells per day accordingly. If a character had more than one divine spellcasting class before he became a church inquisitor, the player must decide which class to assign each level of church inquisitor for the purpose of determining divine spells per day and spells known.", qualification = "not_assessed", execution = "not_implemented", note = "Level and RAW description recorded; no claim of a complete combat resolver." },
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Church inquisitors gain no weapon or armor proficiencies.", qualification = "not_assessed", execution = "not_implemented", note = "Level and RAW description recorded; no claim of a complete combat resolver." },
+  { level = 2, name = "Immune to Charms", summary = "A church inquisitor of 2nd level or higher is immune to all enchantment (charm) spells and effects.", qualification = "not_assessed", execution = "not_implemented", note = "Level and RAW description recorded; no claim of a complete combat resolver." },
+  { level = 3, name = "Pierce Illusion", summary = "At 3rd level, the church inquisitor gains the supernatural ability to penetrate illusions and disguises at will. Whenever an inquisitor sees an illusion or disguise spell of any sort, he immediately makes a Will save to see through it. The inquisitor need not interact with or touch the illusion, visual contact is enough to give the Will save.", qualification = "not_assessed", execution = "not_implemented", note = "Level and RAW description recorded; no claim of a complete combat resolver." },
+  { level = 4, name = "Pierce Disguise", summary = "The inquisitor has a +4 competence bonus on Spot checks against the Disguise skill.", qualification = "not_assessed", execution = "not_implemented", note = "Level and RAW description recorded; no claim of a complete combat resolver." },
+  { level = 5, name = "Immune to Compulsions", summary = "A church inquisitor of 5th level or higher is immune to all compulsion spells and effects.", qualification = "not_assessed", execution = "not_implemented", note = "Level and RAW description recorded; no claim of a complete combat resolver." },
+  { level = 6, name = "Force Shapechange", summary = "A church inquisitor of 6th level or higher can force a creature into its natural form. The church inquisitor must make a successful melee touch attack against the creature. If the attack is successful, the church inquisitor makes a caster level check as if casting dispel magic against the shapechanging effect. The church inquisitor's +4 bonus on dispel checks (the Inquisition domain granted power) applies to this check. This ability undoes the effect of alter self, polymorph, shapechange, and alternate form abilities, whether exceptional, spell-like, or supernatural in nature. The affected creature cannot change its shape again for 1d6 rounds. The church inquisitor can use this ability at will.", qualification = "not_assessed", execution = "not_implemented", note = "Level and RAW description recorded; no claim of a complete combat resolver." },
+  { level = 8, name = "Immunity to Possession", summary = "A church inquisitor of 8th level or higher has immunity to magic jar, soul bind, trap the soul, a ghost's malevolence ability, and all other spells or effects that displace or replace a character's life force. The character can still travel to the planes via astral projection, if so desired.", qualification = "not_assessed", execution = "not_implemented", note = "Level and RAW description recorded; no claim of a complete combat resolver." },
+  { level = 9, name = "Discern Lies", summary = "A church inquisitor of 9th level or higher can use discern lies as a spelllike ability three times per day.", qualification = "not_assessed", execution = "not_implemented", note = "Level and RAW description recorded; no claim of a complete combat resolver." },
+  { level = 10, name = "Learn the Truth", summary = "By touching a creature that has lied to him, a church inquisitor of 10th level or higher can force the creature to tell the truth. The creature can make a Will save (DC 10 + the church inquisitor's level + the church inquisitor's Cha modifier) to resist this mindaffecting compulsion effect. If the saving throw fails, the creature must speak the true version of the lie it uttered. The church inquisitor can use this ability 3 times/day.", qualification = "not_assessed", execution = "not_implemented", note = "Level and RAW description recorded; no claim of a complete combat resolver." },
+]
+[classes.magic]
+entry_spells_any = [
+  "Zone of Truth",
+]
+entry_states = [
+  "Lawful good church membership; corruption uncovered; LG or LN; base Will +3; divine Zone of Truth",
+]
+
+[[classes]]
+id = "Consecrated Harrier"
+name = "Consecrated Harrier"
+zh_name = "祝圣猎手"
+description = "10-level Lawful church tracker and bounty hunter with full BAB, 4-level Wis prepared divine spellcasting, Blessing of Scripture (+2/+4/+6 vs. assigned quarry), Dispel Magic, Crushing Despair, and planar Faultless Hunt."
+kind = "prestige"
+hit_die = 10
+max_level = 10
+attack = "full"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 4
+class_skills = ["Bluff", "Climb", "Diplomacy", "Disguise", "Gather Information", "Intimidate", "Knowledge (Local)", "Profession", "Ride", "Search", "Sense Motive", "Spot", "Survival", "Swim", "Use Rope"]
+page = 28
+requirements = [
+  { alignment = { allowed = ["LG", "LN", "LE"] } },
+  { total_bab = { min = 5 } },
+  { skill_ranks = { specs = [{ name = "Disguise", is_type = false, min_ranks = 5 }, { name = "Gather Information", is_type = false, min_ranks = 5 }], min_count = 2 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Track" }], excluded = [], min_count = 1 } },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Gains no additional weapon, armor, or shield proficiencies (Paladins may freely multiclass with Consecrated Harrier)." },
+  { level = 1, name = "Blessing of Scripture +2 & Detect Chaos", summary = "Ex/Sp: +2 sacred bonus on Bluff, Listen, Sense Motive, Spot, Survival, and weapon damage rolls against church-assigned target (+4 at L5, +6 at L10); Detect Chaos at will." },
+  { level = 2, name = "Sanctified Sight & Divine Spellcasting", summary = "Ex: +4 bonus on saving throws against illusions; prepares 1st–4th level Consecrated Harrier divine spells (Wis-based)." },
+  { level = 3, name = "Dispel Magic", summary = "Sp: Use Dispel Magic (1 + Wis mod)/day (min 1/day), adding Blessing of Scripture bonus to dispel checks against assigned target." },
+  { level = 4, name = "Crushing Despair", summary = "Sp: Use Crushing Despair (1 + Wis mod)/day (min 1/day; CL = class level)." },
+  { level = 5, name = "Blessing of Scripture +4", summary = "Sacred bonus against assigned target rises to +4." },
+  { level = 6, name = "False Vision", summary = "Sp: Center False Vision on self 1/day for 1 hr/level." },
+  { level = 8, name = "Implacable Hunt", summary = "Su: Once wounded by the harrier, assigned target's direction and distance on the same plane are continuously known (Will DC 10 + class level + Wis mod negates)." },
+  { level = 10, name = "Faultless Hunt & Blessing of Scripture +6", summary = "Su: Track wounded quarry across planes (know exact plane); Blessing of Scripture bonus reaches +6." },
+]
+[classes.casting]
+ability = "WIS"
+mode = "prepared"
+power = "divine"
+slots = [
+  { level = 1, slots = [0, 0] },
+  { level = 2, slots = [0, 1] },
+  { level = 3, slots = [0, 1, 0] },
+  { level = 4, slots = [0, 1, 1] },
+  { level = 5, slots = [0, 1, 1, 0] },
+  { level = 6, slots = [0, 2, 1, 1] },
+  { level = 7, slots = [0, 2, 1, 1, 0] },
+  { level = 8, slots = [0, 2, 1, 1, 1] },
+  { level = 9, slots = [0, 2, 2, 1, 1] },
+  { level = 10, slots = [0, 2, 2, 2, 1] },
+]
+[classes.magic]
+prepared_entire_list = true
+first_spell_level = 1
+
+[[classes]]
+id = "Contemplative"
+name = "Contemplative"
+zh_name = "冥思者"
+description = "10-level mystic prestige class advancing full divine spellcasting (10/10), granting two Bonus Domains (1st and 6th), disease/poison immunity, Slippery Mind, Divine Wholeness healing, SR 15 + level, Timeless Body, and Native Outsider Mystic Union."
+kind = "prestige"
+hit_die = 6
+max_level = 10
+attack = "half"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = ["Concentration", "Craft (Alchemy)", "Craft (Armorsmithing)", "Craft (Weaponsmithing)", "Diplomacy", "Heal", "Intimidate", "Knowledge (Arcana)", "Knowledge (Religion)", "Knowledge (The Planes)", "Profession", "Sense Motive", "Spellcraft", "TYPE.Craft", "TYPE.Profession"]
+page = 30
+requirements = [
+  { skill_ranks = { specs = [{ name = "Knowledge (Religion)", is_type = false, min_ranks = 13 }], min_count = 1 } },
+  { spell_type = { specs = [{ spell_type = "Divine", min_level = 1 }], count = 1 } },
+]
+effects = [
+  { phase = "class", action = { action = "define_variable", name = "ContemplativeWholenessHP", expression = "if(ClassLevel_contemplative>=3,4*ClassLevel_contemplative,0)" }, source = { source = "cd_prestige", rule_id = "35e:cd_prestige:contemplative:contemplativewholenesshp", reason = "Divine Wholeness daily healing HP" } },
+  { phase = "class", action = { action = "define_variable", name = "ContemplativeSpellResistance", expression = "if(ClassLevel_contemplative>=7,15+ClassLevel_contemplative,0)" }, source = { source = "cd_prestige", rule_id = "35e:cd_prestige:contemplative:contemplativespellresistance", reason = "Divine Soul spell resistance" } },
+]
+advancement = [
+  { level = 1, scope = "divine" },
+  { level = 2, scope = "divine" },
+  { level = 3, scope = "divine" },
+  { level = 4, scope = "divine" },
+  { level = 5, scope = "divine" },
+  { level = 6, scope = "divine" },
+  { level = 7, scope = "divine" },
+  { level = 8, scope = "divine" },
+  { level = 9, scope = "divine" },
+  { level = 10, scope = "divine" },
+]
+features = [
+  { level = 1, name = "Bonus Domain (1st), Divine Health, +1 Divine Spellcaster Level", summary = "Gains one bonus clerical domain associated with deity or alignment; immunity to all diseases.", qualification = "implemented", execution = "implemented", note = "Standard prestige class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 2, name = "Slippery Mind, +1 Divine Spellcaster Level", summary = "Reroll a failed Will save against an enchantment effect 1 round later.", qualification = "implemented", execution = "implemented", note = "Standard prestige class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 3, name = "Divine Wholeness, +1 Divine Spellcaster Level", summary = "Cure own wounds up to 4 x Contemplative level HP per day.", qualification = "implemented", execution = "implemented", note = "Standard prestige class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 4, name = "+1 Divine Spellcaster Level", summary = "Continues divine spellcasting progression.", qualification = "implemented", execution = "implemented", note = "Standard prestige class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 5, name = "Divine Body, +1 Divine Spellcaster Level", summary = "Immunity to all poisons of any kind.", qualification = "implemented", execution = "implemented", note = "Standard prestige class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 6, name = "Bonus Domain (2nd), +1 Divine Spellcaster Level", summary = "Gains a second bonus clerical domain.", qualification = "implemented", execution = "implemented", note = "Standard prestige class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 7, name = "Divine Soul, +1 Divine Spellcaster Level", summary = "Gains Spell Resistance equal to 15 + Contemplative level.", qualification = "implemented", execution = "implemented", note = "Standard prestige class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 8, name = "+1 Divine Spellcaster Level", summary = "Continues divine spellcasting progression.", qualification = "implemented", execution = "implemented", note = "Standard prestige class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 9, name = "Eternal Body, +1 Divine Spellcaster Level", summary = "Timeless Body (no aging penalties and cannot be magically aged).", qualification = "implemented", execution = "implemented", note = "Standard prestige class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 10, name = "Mystic Union, +1 Divine Spellcaster Level", summary = "Becomes a native outsider with Damage Reduction 10/magic.", qualification = "implemented", execution = "implemented", note = "Standard prestige class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+]
+[classes.magic]
+feature_values = [
+  { at_level = 1, name = "Bonus Domain", values = { bonus_domains = "if(CLASSLEVEL>=6,2,1)" } },
+  { at_level = 3, name = "Divine Wholeness", values = { healing_pool_hp = "4*CLASSLEVEL" }, classification = { kind = "supernatural", source = "Complete Divine p.32" } },
+  { at_level = 7, name = "Divine Soul", values = { spell_resistance = "15+CLASSLEVEL" }, classification = { kind = "supernatural", source = "Complete Divine p.32" } },
+  { at_level = 10, name = "Mystic Union", values = { dr_magic = "10" }, classification = { kind = "supernatural", source = "Complete Divine p.32" } },
+]
+
+[[classes]]
+id = "Divine Crusader"
+name = "Divine Crusader"
+zh_name = "神圣十字军"
+description = "10-level zealous champion gaining accelerated 1st–9th Cha-based prepared divine spellcasting restricted to a single chosen deity domain, plus Weapon Specialization, electricity/acid resistances, darkvision, and Native Outsider apotheosis."
+kind = "prestige"
+hit_die = 8
+max_level = 10
+attack = "three_quarter"
+fortitude = "good"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = ["Climb", "Concentration", "Craft (Alchemy)", "Craft (Armorsmithing)", "Craft (Weaponsmithing)", "Diplomacy", "Intimidate", "Jump", "Knowledge (Religion)", "Ride", "Swim"]
+page = 33
+requirements = [
+  { total_bab = { min = 7 } },
+  { skill_ranks = { specs = [{ name = "Knowledge (Religion)", is_type = false, min_ranks = 2 }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Weapon Focus" }], excluded = [], min_count = 1 } },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Gains no additional weapon, armor, or shield proficiencies." },
+  { level = 1, name = "Aura, Chosen Domain & Domain Spellcasting", summary = "Alignment aura matches exact deity alignment; choose one deity domain (gaining its granted power) and prepare/cast 1st–9th level spells exclusively from that domain's spell list using Charisma (10 + spell level, Cha save DCs and bonus slots)." },
+  { level = 3, name = "Electricity Resistance 5", summary = "Ex: Gain electricity resistance 5 (rises to 10 at L9)." },
+  { level = 5, name = "Weapon Specialization", summary = "Bonus Weapon Specialization feat in patron deity's favored weapon (+2 damage)." },
+  { level = 6, name = "Acid Resistance 5", summary = "Ex: Gain acid resistance 5 (rises to 10 at L9)." },
+  { level = 7, name = "Darkvision", summary = "Ex: Gain darkvision 60 ft. (or +30 ft. to existing darkvision)." },
+  { level = 9, name = "Electricity & Acid Resistance 10", summary = "Ex: Electricity and acid resistances both increase to 10." },
+  { level = 10, name = "Perfect Self", summary = "Type becomes Outsider (native) with DR 10/magic." },
+]
+[classes.casting]
+ability = "CHA"
+mode = "prepared"
+power = "divine"
+slots = [
+  { level = 1, slots = [0, 0] },
+  { level = 2, slots = [0, 1, 0] },
+  { level = 3, slots = [0, 2, 1, 0] },
+  { level = 4, slots = [0, 2, 2, 1, 0] },
+  { level = 5, slots = [0, 3, 2, 2, 1, 0] },
+  { level = 6, slots = [0, 3, 3, 2, 2, 1, 0] },
+  { level = 7, slots = [0, 3, 3, 3, 2, 2, 1, 0] },
+  { level = 8, slots = [0, 3, 3, 3, 3, 2, 2, 1, 0] },
+  { level = 9, slots = [0, 3, 3, 3, 3, 3, 2, 2, 1, 0] },
+  { level = 10, slots = [0, 3, 3, 3, 3, 3, 3, 2, 2, 1] },
+]
+[classes.magic]
+first_spell_level = 1
+
+[[classes]]
+id = "Divine Oracle"
+name = "Divine Oracle"
+zh_name = "神谕先知"
+description = "10-level prophetic prestige class advancing full arcane or divine spellcasting (10/10) while granting the Oracle domain, Prescient Sense (evasion in any armor), Trap Sense, Uncanny Dodge, Improved Uncanny Dodge, and immunity to surprise."
+kind = "prestige"
+hit_die = 6
+max_level = 10
+attack = "half"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = ["Concentration", "Craft (Alchemy)", "Craft (Armorsmithing)", "Craft (Weaponsmithing)", "Heal", "Intimidate", "Knowledge (Arcana)", "Knowledge (Architecture and Engineering)", "Knowledge (Dungeoneering)", "Knowledge (Geography)", "Knowledge (History)", "Knowledge (Local)", "Knowledge (Nature)", "Knowledge (Nobility and Royalty)", "Knowledge (Religion)", "Knowledge (The Planes)", "Profession", "Sense Motive", "Spellcraft", "TYPE.Craft", "TYPE.Knowledge", "TYPE.Profession"]
+page = 34
+requirements = [
+  { skill_ranks = { specs = [{ name = "Knowledge (Religion)", is_type = false, min_ranks = 8 }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Skill Focus" }], excluded = [], min_count = 1 } },
+]
+effects = [
+  { phase = "class", action = { action = "define_variable", name = "DivineOracleTrapSense", expression = "floor(ClassLevel_divine_20oracle/3)" }, source = { source = "cd_minmax", rule_id = "35e:cd_minmax:divine_20oracle:divineoracletrapsense", reason = "Divine Oracle Trap Sense bonus (+1/+2/+3)" } },
+  { phase = "class", action = { action = "define_variable", name = "PrescientSenseHeavyEvasion", expression = "if(ClassLevel_divine_20oracle>=2,1,0)" }, source = { source = "cd_minmax", rule_id = "35e:cd_minmax:divine_20oracle:prescientsenseheavyevasion", reason = "Divine Oracle Prescient Sense (Evasion in any armor)" } },
+]
+advancement = [
+  { level = 1, scope = "any" },
+  { level = 2, scope = "any" },
+  { level = 3, scope = "any" },
+  { level = 4, scope = "any" },
+  { level = 5, scope = "any" },
+  { level = 6, scope = "any" },
+  { level = 7, scope = "any" },
+  { level = 8, scope = "any" },
+  { level = 9, scope = "any" },
+  { level = 10, scope = "any" },
+]
+features = [
+  { level = 1, name = "Oracle Domain, Scry Bonus (+1 DC), +1 Spellcaster Level", summary = "Gains the Oracle bonus domain (+2 CL on Divination spells) and +1 save DC on scrying spells.", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 2, name = "Prescient Sense (Evasion in Any Armor), +1 Spellcaster Level", summary = "Take no damage on successful Reflex saves for half damage, even while wearing medium or heavy armor.", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 3, name = "Trap Sense +1, +1 Spellcaster Level", summary = "+1 bonus on Reflex saves and AC against traps.", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 4, name = "Divination Enhancement, +1 Spellcaster Level", summary = "Roll twice on Augury and Divination percentage checks.", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 5, name = "Uncanny Dodge, +1 Spellcaster Level", summary = "Retain DEX bonus to AC when flat-footed.", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 6, name = "Trap Sense +2, +1 Spellcaster Level", summary = "Trap Sense bonus increases to +2.", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 7, name = "Improved Uncanny Dodge, +1 Spellcaster Level", summary = "Cannot be flanked.", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 8, name = "+1 Spellcaster Level", summary = "Continues full spellcasting progression.", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 9, name = "Trap Sense +3, +1 Spellcaster Level", summary = "Trap Sense bonus increases to +3.", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 10, name = "Immune to Surprise, +1 Spellcaster Level", summary = "Never surprised; can always act in the surprise round.", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+]
+[classes.magic]
+feature_values = [
+  { at_level = 1, name = "Scry Bonus", values = { dc_bonus = "1" }, classification = { kind = "supernatural", source = "Complete Divine p.36" } },
+  { at_level = 2, name = "Prescient Sense", values = { evasion_any_armor = "1" }, classification = { kind = "extraordinary", source = "Complete Divine p.36" } },
+  { at_level = 3, name = "Trap Sense", values = { bonus = "floor(CLASSLEVEL/3)" }, classification = { kind = "extraordinary", source = "Complete Divine p.36" } },
+]
+
+[[classes]]
+id = "Entropomancer"
+name = "Entropomancer"
+zh_name = "熵法师"
+description = "10-level nongood entropic divine caster advancing divine spellcasting at even levels while conjuring a mobile negative-energy Shard of Entropy, protective Entropic Field, and mastery over Spheres of Annihilation."
+kind = "prestige"
+hit_die = 8
+max_level = 10
+attack = "three_quarter"
+fortitude = "good"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = ["Concentration", "Craft (Alchemy)", "Craft (Armorsmithing)", "Craft (Weaponsmithing)", "Heal", "Intimidate", "Knowledge (Arcana)", "Knowledge (Local)", "Knowledge (Religion)", "Profession", "Spellcraft"]
+page = 36
+requirements = [
+  { alignment = { allowed = ["LN", "LE", "TN", "NE", "CN", "CE"] } },
+  { skill_ranks = { specs = [{ name = "Concentration", is_type = false, min_ranks = 5 }, { name = "Knowledge (Arcana)", is_type = false, min_ranks = 5 }], min_count = 2 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Great Fortitude" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Magical Aptitude" }], excluded = [], min_count = 1 } },
+  { spell_type = { specs = [{ spell_type = "Divine", min_level = 3 }], count = 1 } },
+]
+advancement = [
+  { level = 2, scope = "divine" },
+  { level = 4, scope = "divine" },
+  { level = 6, scope = "divine" },
+  { level = 8, scope = "divine" },
+  { level = 10, scope = "divine" },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Gains no additional weapon, armor, or shield proficiencies." },
+  { level = 1, name = "Shard of Entropy", summary = "Su: 2/day conjure a black shard for up to 1 round/level (move action directs 30 ft., ranged touch deals 2d6 damage at L1, rising +1d6 every odd level to 6d6 at L9)." },
+  { level = 2, name = "Spells per Day (+1 Divine)", summary = "Advances existing divine spellcasting at every even level (2, 4, 6, 8, 10)." },
+  { level = 3, name = "Entropic Field (Deflection) & Shard 3d6", summary = "Su: Standard action 1/day (2/day at L6, 3/day at L9) creates 5-ft. entropic aura for 1 round/level imposing 20% ranged miss chance (40% at L5), blocking magical healing at L5, and exploding for 1d6/level in 10 ft. at L7 (Fortitude DC 10 + level + Wis mod halves)." },
+  { level = 5, name = "Improved Entropic Field & Shard 4d6", summary = "Su: Entropic Field ranged miss chance rises to 40% and suppresses magical healing in area." },
+  { level = 7, name = "Detonating Entropic Field & Shard 5d6", summary = "Su: Dismiss Entropic Field to deal 1d6 damage/level within 10 ft." },
+  { level = 9, name = "Entropic Field 3/day & Shard 6d6", summary = "Su: Entropic Field usable 3/day; Shard of Entropy deals 6d6." },
+  { level = 10, name = "Control Sphere", summary = "Su: Control a Sphere of Annihilation via opposed check (1d20 + class level + Cha mod) as if wielding a Talisman of the Sphere." },
+]
+
+[[classes]]
+id = "Evangelist"
+name = "Evangelist"
+zh_name = "传道者"
+description = "5-level charismatic proselytizer prestige class swaying battlefields with Great Orator sermons (Inspire Dread, Inspire Hope, Inflame the Righteous, Convert the Unfaithful), Fast Talk, and social Skill Mastery."
+kind = "prestige"
+hit_die = 6
+max_level = 5
+attack = "three_quarter"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 6
+class_skills = ["Bluff", "Craft (Alchemy)", "Craft (Armorsmithing)", "Craft (Weaponsmithing)", "Diplomacy", "Disguise", "Escape Artist", "Gather Information", "Intimidate", "Knowledge (Arcana)", "Knowledge (Architecture and Engineering)", "Knowledge (Dungeoneering)", "Knowledge (Geography)", "Knowledge (History)", "Knowledge (Local)", "Knowledge (Nature)", "Knowledge (Nobility and Royalty)", "Knowledge (Religion)", "Knowledge (The Planes)", "Listen", "Perform (Oratory)", "Perform (String Instruments)", "Profession", "Sense Motive", "Sleight of Hand", "Speak Language"]
+page = 39
+requirements = [
+  { skill_ranks = { specs = [{ name = "Bluff", is_type = false, min_ranks = 8 }, { name = "Gather Information", is_type = false, min_ranks = 5 }, { name = "Knowledge (Religion)", is_type = false, min_ranks = 5 }, { name = "Perform (Oratory)", is_type = false, min_ranks = 8 }], min_count = 4 } },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Gains no additional weapon, armor, or shield proficiencies." },
+  { level = 1, name = "Great Orator: Inspire Dread & Inspire Hope", summary = "Su: Oratory usable floor((Evangelist + Bard level + 3)/2)/day: Inspire Dread imposes -4 Will saves within 30 ft.; Inspire Hope grants allies +2 sacred/profane save bonus and +1 caster level on aligned spells." },
+  { level = 2, name = "Fast Talk", summary = "Ex: Make rushed full-round Diplomacy check at -5 penalty instead of normal -10." },
+  { level = 3, name = "Great Orator: Inflame the Righteous", summary = "Su: Allies within 30 ft. gain Fire Shield (aligned flame, CL = character level) while you maintain oratory." },
+  { level = 4, name = "Skill Mastery", summary = "Ex: Take 10 under stress on (3 + Int mod) chosen social/knowledge skills." },
+  { level = 5, name = "Great Orator: Convert the Unfaithful", summary = "Su: Full-round sermon targeting one creature within 30 ft. shifts alignment to match Evangelist's (Will DC 10 + Evangelist level + Cha mod negates; temporary until confirmed or Atonement)." },
+]
+
+[[classes]]
+id = "Geomancer"
+name = "Geomancer"
+zh_name = "地脉术士"
+description = "10-level arcane/divine hybrid prestige class advancing full spellcasting (10/10) while blending arcane and divine casting rules via Spell Versatility, Terrain Ley Lines (+1 to +3 CL), and 10 evolutionary Drift stages."
+kind = "prestige"
+hit_die = 6
+max_level = 10
+attack = "three_quarter"
+fortitude = "good"
+reflex = "poor"
+will = "good"
+skill_points = 4
+class_skills = ["Climb", "Concentration", "Craft (Alchemy)", "Craft (Armorsmithing)", "Craft (Weaponsmithing)", "Diplomacy", "Handle Animal", "Heal", "Knowledge (Arcana)", "Knowledge (Geography)", "Knowledge (Nature)", "Spellcraft", "Survival", "Swim", "TYPE.Craft"]
+page = 41
+requirements = [
+  { skill_ranks = { specs = [{ name = "Knowledge (Arcana)", is_type = false, min_ranks = 6 }, { name = "Knowledge (Nature)", is_type = false, min_ranks = 6 }], min_count = 2 } },
+  { spell_type = { specs = [{ spell_type = "Arcane", min_level = 2 }], count = 1 } },
+  { spell_type = { specs = [{ spell_type = "Divine", min_level = 2 }], count = 1 } },
+]
+effects = [
+  { phase = "class", action = { action = "define_variable", name = "GeomancerSpellVersatilityLevel", expression = "ClassLevel_geomancer-1" }, source = { source = "geomancer_w6", rule_id = "35e:geomancer_w6:class:geomancer:geomancerspellversatilitylevel", reason = "Geomancer p. 41: GeomancerSpellVersatilityLevel" } },
+  { phase = "class", action = { action = "define_variable", name = "GeomancerDriftStage", expression = "floor((ClassLevel_geomancer+1)/2)" }, source = { source = "geomancer_w6", rule_id = "35e:geomancer_w6:class:geomancer:geomancerdriftstage", reason = "Geomancer p. 41: GeomancerDriftStage" } },
+  { phase = "class", action = { action = "define_variable", name = "GeomancerLeyLinesBonus", expression = "if(ClassLevel_geomancer>=10,3,if(ClassLevel_geomancer>=6,2,if(ClassLevel_geomancer>=2,1,0)))" }, source = { source = "geomancer_w6", rule_id = "35e:geomancer_w6:class:geomancer:geomancerleylinesbonus", reason = "Geomancer p. 41: GeomancerLeyLinesBonus" } },
+]
+advancement = [
+  { level = 1, scope = "any" },
+  { level = 2, scope = "any" },
+  { level = 3, scope = "any" },
+  { level = 4, scope = "any" },
+  { level = 5, scope = "any" },
+  { level = 6, scope = "any" },
+  { level = 7, scope = "any" },
+  { level = 8, scope = "any" },
+  { level = 9, scope = "any" },
+  { level = 10, scope = "any" },
+]
+features = [
+  { level = 1, name = "Spell versatility; drift / +1 any", summary = "Complete Divine p. 41, class level 1: Spell versatility; drift; GeomancerSpellVersatilityLevel = 1-1; GeomancerDriftStage = floor((1+1)/2); GeomancerLeyLinesBonus = if(1>=10,3,if(1>=6,2,if(1>=2,1,0))) ; advances the selected any track(s).", qualification = "partial", execution = "partial", note = "Boundary: Spell versatility applies only to eligible spells and selected casting tracks; drift choices and ley-line terrain require table context." },
+  { level = 2, name = "Ley lines +1 / +1 any", summary = "Complete Divine p. 41, class level 2: Ley lines +1; GeomancerSpellVersatilityLevel = 2-1; GeomancerDriftStage = floor((2+1)/2); GeomancerLeyLinesBonus = if(2>=10,3,if(2>=6,2,if(2>=2,1,0))) ; advances the selected any track(s).", qualification = "partial", execution = "partial", note = "Boundary: Spell versatility applies only to eligible spells and selected casting tracks; drift choices and ley-line terrain require table context." },
+  { level = 3, name = "Continuing Geomancer features / +1 any", summary = "Complete Divine p. 41, class level 3: Continuing Geomancer features; GeomancerSpellVersatilityLevel = 3-1; GeomancerDriftStage = floor((3+1)/2); GeomancerLeyLinesBonus = if(3>=10,3,if(3>=6,2,if(3>=2,1,0))) ; advances the selected any track(s).", qualification = "partial", execution = "partial", note = "Boundary: Spell versatility applies only to eligible spells and selected casting tracks; drift choices and ley-line terrain require table context." },
+  { level = 4, name = "Continuing Geomancer features / +1 any", summary = "Complete Divine p. 41, class level 4: Continuing Geomancer features; GeomancerSpellVersatilityLevel = 4-1; GeomancerDriftStage = floor((4+1)/2); GeomancerLeyLinesBonus = if(4>=10,3,if(4>=6,2,if(4>=2,1,0))) ; advances the selected any track(s).", qualification = "partial", execution = "partial", note = "Boundary: Spell versatility applies only to eligible spells and selected casting tracks; drift choices and ley-line terrain require table context." },
+  { level = 5, name = "Continuing Geomancer features / +1 any", summary = "Complete Divine p. 41, class level 5: Continuing Geomancer features; GeomancerSpellVersatilityLevel = 5-1; GeomancerDriftStage = floor((5+1)/2); GeomancerLeyLinesBonus = if(5>=10,3,if(5>=6,2,if(5>=2,1,0))) ; advances the selected any track(s).", qualification = "partial", execution = "partial", note = "Boundary: Spell versatility applies only to eligible spells and selected casting tracks; drift choices and ley-line terrain require table context." },
+  { level = 6, name = "Ley lines +2 / +1 any", summary = "Complete Divine p. 41, class level 6: Ley lines +2; GeomancerSpellVersatilityLevel = 6-1; GeomancerDriftStage = floor((6+1)/2); GeomancerLeyLinesBonus = if(6>=10,3,if(6>=6,2,if(6>=2,1,0))) ; advances the selected any track(s).", qualification = "partial", execution = "partial", note = "Boundary: Spell versatility applies only to eligible spells and selected casting tracks; drift choices and ley-line terrain require table context." },
+  { level = 7, name = "Continuing Geomancer features / +1 any", summary = "Complete Divine p. 41, class level 7: Continuing Geomancer features; GeomancerSpellVersatilityLevel = 7-1; GeomancerDriftStage = floor((7+1)/2); GeomancerLeyLinesBonus = if(7>=10,3,if(7>=6,2,if(7>=2,1,0))) ; advances the selected any track(s).", qualification = "partial", execution = "partial", note = "Boundary: Spell versatility applies only to eligible spells and selected casting tracks; drift choices and ley-line terrain require table context." },
+  { level = 8, name = "Continuing Geomancer features / +1 any", summary = "Complete Divine p. 41, class level 8: Continuing Geomancer features; GeomancerSpellVersatilityLevel = 8-1; GeomancerDriftStage = floor((8+1)/2); GeomancerLeyLinesBonus = if(8>=10,3,if(8>=6,2,if(8>=2,1,0))) ; advances the selected any track(s).", qualification = "partial", execution = "partial", note = "Boundary: Spell versatility applies only to eligible spells and selected casting tracks; drift choices and ley-line terrain require table context." },
+  { level = 9, name = "Continuing Geomancer features / +1 any", summary = "Complete Divine p. 41, class level 9: Continuing Geomancer features; GeomancerSpellVersatilityLevel = 9-1; GeomancerDriftStage = floor((9+1)/2); GeomancerLeyLinesBonus = if(9>=10,3,if(9>=6,2,if(9>=2,1,0))) ; advances the selected any track(s).", qualification = "partial", execution = "partial", note = "Boundary: Spell versatility applies only to eligible spells and selected casting tracks; drift choices and ley-line terrain require table context." },
+  { level = 10, name = "Ley lines +3 / +1 any", summary = "Complete Divine p. 41, class level 10: Ley lines +3; GeomancerSpellVersatilityLevel = 10-1; GeomancerDriftStage = floor((10+1)/2); GeomancerLeyLinesBonus = if(10>=10,3,if(10>=6,2,if(10>=2,1,0))) ; advances the selected any track(s).", qualification = "partial", execution = "partial", note = "Boundary: Spell versatility applies only to eligible spells and selected casting tracks; drift choices and ley-line terrain require table context." },
+]
+[classes.magic]
+feature_values = [
+  { at_level = 1, name = "GeomancerSpellVersatilityLevel", values = { value = "CLASSLEVEL-1" } },
+  { at_level = 1, name = "GeomancerDriftStage", values = { value = "floor((CLASSLEVEL+1)/2)" } },
+  { at_level = 1, name = "GeomancerLeyLinesBonus", values = { value = "if(CLASSLEVEL>=10,3,if(CLASSLEVEL>=6,2,if(CLASSLEVEL>=2,1,0)))" } },
+]
+
+[[classes]]
+id = "Holy Liberator"
+name = "Holy Liberator"
+zh_name = "神圣解放者"
+description = "10-level Chaotic Good freedom champion with full BAB, 4-level Wis prepared divine spellcasting, Smite Evil, Aura of Resolve (charm/compulsion immunity), Divine Grace, Break Enchantment, and a Celestial Companion."
+kind = "prestige"
+hit_die = 10
+max_level = 10
+attack = "full"
+fortitude = "good"
+reflex = "poor"
+will = "poor"
+skill_points = 2
+class_skills = ["Concentration", "Craft (Alchemy)", "Craft (Armorsmithing)", "Craft (Weaponsmithing)", "Diplomacy", "Handle Animal", "Heal", "Intimidate", "Knowledge (Religion)", "Profession", "Ride", "Sense Motive"]
+page = 45
+requirements = [
+  { alignment = { allowed = ["CG"] } },
+  { total_bab = { min = 5 } },
+  { skill_ranks = { specs = [{ name = "Diplomacy", is_type = false, min_ranks = 5 }, { name = "Sense Motive", is_type = false, min_ranks = 5 }], min_count = 2 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Iron Will" }], excluded = [], min_count = 1 } },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Proficient with all simple and martial weapons, all armor types, and shields (except tower shields)." },
+  { level = 1, name = "Aura of Good, Detect Evil & Smite Evil 1/day", summary = "Detect Evil at will; Smite Evil adds +Cha mod to attack and +Holy Liberator level to damage (2/day at L5, 3/day at L10)." },
+  { level = 2, name = "Remove Fatigue & Divine Spellcasting", summary = "Su: Touch removes fatigue (or reduces exhaustion to fatigue) at will; prepares 1st–4th level Holy Liberator divine spells." },
+  { level = 3, name = "Aura of Resolve", summary = "Su: Immune to charm and compulsion effects; allies within 10 ft. gain +4 morale bonus on saves vs. charms and compulsions." },
+  { level = 4, name = "Divine Grace & Break Enchantment 1/week", summary = "Su/Sp: Add positive Cha bonus to all saving throws; use Break Enchantment 1/week (+1/week at L8)." },
+  { level = 5, name = "Smite Evil 2/day", summary = "Smite Evil usable twice per day." },
+  { level = 6, name = "Celestial Companion", summary = "Call a celestial animal companion bonded as a Paladin's special mount." },
+  { level = 8, name = "Break Enchantment 2/week", summary = "Break Enchantment usable twice per week." },
+  { level = 10, name = "Smite Evil 3/day", summary = "Smite Evil usable three times per day." },
+]
+[classes.casting]
+ability = "WIS"
+mode = "prepared"
+power = "divine"
+slots = [
+  { level = 1, slots = [0, 0] },
+  { level = 2, slots = [0, 1] },
+  { level = 3, slots = [0, 1, 0] },
+  { level = 4, slots = [0, 1, 1] },
+  { level = 5, slots = [0, 1, 1, 0] },
+  { level = 6, slots = [0, 2, 1, 1] },
+  { level = 7, slots = [0, 2, 1, 1, 0] },
+  { level = 8, slots = [0, 2, 1, 1, 1] },
+  { level = 9, slots = [0, 2, 2, 1, 1] },
+  { level = 10, slots = [0, 2, 2, 2, 1] },
+]
+[classes.magic]
+prepared_entire_list = true
+first_spell_level = 1
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple", "Martial"], weapons = [], armor = ["light", "medium", "heavy"], shields = ["buckler", "light", "heavy"] },
+]
+
+[[classes]]
+id = "Hospitaler"
+name = "Hospitaler"
+zh_name = "医院骑士"
+description = "10-level nonchaotic mounted knight-healer with full BAB, 7/10 divine spellcasting advancement, Lay on Hands, weekly Remove Disease, and three Fighter bonus feats."
+kind = "prestige"
+hit_die = 8
+max_level = 10
+attack = "full"
+fortitude = "good"
+reflex = "poor"
+will = "poor"
+skill_points = 2
+class_skills = ["Concentration", "Craft (Alchemy)", "Craft (Armorsmithing)", "Craft (Weaponsmithing)", "Diplomacy", "Handle Animal", "Heal", "Knowledge (Religion)", "Profession", "Ride", "TYPE.Craft", "TYPE.Profession"]
+page = 48
+requirements = [
+  { total_bab = { min = 5 } },
+  { skill_ranks = { specs = [{ name = "Handle Animal", is_type = false, min_ranks = 5 }, { name = "Ride", is_type = false, min_ranks = 5 }], min_count = 2 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Mounted Combat" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Ride-By Attack" }], excluded = [], min_count = 1 } },
+  { spellcasting_level = { level = 1, scope = "divine" } },
+]
+effects = [
+  { phase = "class", action = { action = "define_variable", name = "HospitalerBonusFeats", expression = "floor((ClassLevel_hospitaler+2)/4)" }, source = { source = "cd_w11", rule_id = "35e:cd_w11:class:hospitaler:hospitalerbonusfeats", reason = "Complete Divine p. 48" } },
+  { phase = "class", action = { action = "define_variable", name = "HospitalerLayOnHandsStackLevel", expression = "ClassLevel_hospitaler" }, source = { source = "cd_w11", rule_id = "35e:cd_w11:class:hospitaler:hospitalerlayonhandsstacklevel", reason = "Complete Divine p. 48" } },
+  { phase = "class", action = { action = "define_variable", name = "HospitalerRemoveDiseaseWeeklyUses", expression = "floor(ClassLevel_hospitaler/3)" }, source = { source = "cd_w11", rule_id = "35e:cd_w11:class:hospitaler:hospitalerremovediseaseweeklyuses", reason = "Complete Divine p. 48" } },
+]
+feat_pools = [
+  { id = "hospitaler_bonus_feat", name = "Hospitaler Bonus Feat", levels = [2, 6, 10], allowed_types = ["Fighter"], allowed_feats = [] },
+]
+advancement = [
+  { level = 1, scope = "divine" },
+  { level = 2, scope = "divine" },
+  { level = 4, scope = "divine" },
+  { level = 5, scope = "divine" },
+  { level = 7, scope = "divine" },
+  { level = 8, scope = "divine" },
+  { level = 10, scope = "divine" },
+]
+features = [
+  { level = 1, name = "Hospitaler 1: Hospitaler Bonus Feats, Hospitaler Lay On Hands Stack Level, Hospitaler Remove Disease Weekly Uses / +1 divine", summary = "Complete Divine p. 48, level 1: HospitalerBonusFeats = floor((1+2)/4); HospitalerLayOnHandsStackLevel = 1; HospitalerRemoveDiseaseWeeklyUses = floor(1/3).", qualification = "partial", execution = "partial", note = "Boundary: Healing targets, lay-on-hands stacking, weekly disease removal, mount identity and religious order membership require explicit character and encounter evidence." },
+  { level = 2, name = "Hospitaler 2: Hospitaler Bonus Feats, Hospitaler Lay On Hands Stack Level, Hospitaler Remove Disease Weekly Uses / +1 divine", summary = "Complete Divine p. 48, level 2: HospitalerBonusFeats = floor((2+2)/4); HospitalerLayOnHandsStackLevel = 2; HospitalerRemoveDiseaseWeeklyUses = floor(2/3).", qualification = "partial", execution = "partial", note = "Boundary: Healing targets, lay-on-hands stacking, weekly disease removal, mount identity and religious order membership require explicit character and encounter evidence." },
+  { level = 3, name = "Hospitaler 3: Hospitaler Bonus Feats, Hospitaler Lay On Hands Stack Level, Hospitaler Remove Disease Weekly Uses", summary = "Complete Divine p. 48, level 3: HospitalerBonusFeats = floor((3+2)/4); HospitalerLayOnHandsStackLevel = 3; HospitalerRemoveDiseaseWeeklyUses = floor(3/3).", qualification = "partial", execution = "partial", note = "Boundary: Healing targets, lay-on-hands stacking, weekly disease removal, mount identity and religious order membership require explicit character and encounter evidence." },
+  { level = 4, name = "Hospitaler 4: Hospitaler Bonus Feats, Hospitaler Lay On Hands Stack Level, Hospitaler Remove Disease Weekly Uses / +1 divine", summary = "Complete Divine p. 48, level 4: HospitalerBonusFeats = floor((4+2)/4); HospitalerLayOnHandsStackLevel = 4; HospitalerRemoveDiseaseWeeklyUses = floor(4/3).", qualification = "partial", execution = "partial", note = "Boundary: Healing targets, lay-on-hands stacking, weekly disease removal, mount identity and religious order membership require explicit character and encounter evidence." },
+  { level = 5, name = "Hospitaler 5: Hospitaler Bonus Feats, Hospitaler Lay On Hands Stack Level, Hospitaler Remove Disease Weekly Uses / +1 divine", summary = "Complete Divine p. 48, level 5: HospitalerBonusFeats = floor((5+2)/4); HospitalerLayOnHandsStackLevel = 5; HospitalerRemoveDiseaseWeeklyUses = floor(5/3).", qualification = "partial", execution = "partial", note = "Boundary: Healing targets, lay-on-hands stacking, weekly disease removal, mount identity and religious order membership require explicit character and encounter evidence." },
+  { level = 6, name = "Hospitaler 6: Hospitaler Bonus Feats, Hospitaler Lay On Hands Stack Level, Hospitaler Remove Disease Weekly Uses", summary = "Complete Divine p. 48, level 6: HospitalerBonusFeats = floor((6+2)/4); HospitalerLayOnHandsStackLevel = 6; HospitalerRemoveDiseaseWeeklyUses = floor(6/3).", qualification = "partial", execution = "partial", note = "Boundary: Healing targets, lay-on-hands stacking, weekly disease removal, mount identity and religious order membership require explicit character and encounter evidence." },
+  { level = 7, name = "Hospitaler 7: Hospitaler Bonus Feats, Hospitaler Lay On Hands Stack Level, Hospitaler Remove Disease Weekly Uses / +1 divine", summary = "Complete Divine p. 48, level 7: HospitalerBonusFeats = floor((7+2)/4); HospitalerLayOnHandsStackLevel = 7; HospitalerRemoveDiseaseWeeklyUses = floor(7/3).", qualification = "partial", execution = "partial", note = "Boundary: Healing targets, lay-on-hands stacking, weekly disease removal, mount identity and religious order membership require explicit character and encounter evidence." },
+  { level = 8, name = "Hospitaler 8: Hospitaler Bonus Feats, Hospitaler Lay On Hands Stack Level, Hospitaler Remove Disease Weekly Uses / +1 divine", summary = "Complete Divine p. 48, level 8: HospitalerBonusFeats = floor((8+2)/4); HospitalerLayOnHandsStackLevel = 8; HospitalerRemoveDiseaseWeeklyUses = floor(8/3).", qualification = "partial", execution = "partial", note = "Boundary: Healing targets, lay-on-hands stacking, weekly disease removal, mount identity and religious order membership require explicit character and encounter evidence." },
+  { level = 9, name = "Hospitaler 9: Hospitaler Bonus Feats, Hospitaler Lay On Hands Stack Level, Hospitaler Remove Disease Weekly Uses", summary = "Complete Divine p. 48, level 9: HospitalerBonusFeats = floor((9+2)/4); HospitalerLayOnHandsStackLevel = 9; HospitalerRemoveDiseaseWeeklyUses = floor(9/3).", qualification = "partial", execution = "partial", note = "Boundary: Healing targets, lay-on-hands stacking, weekly disease removal, mount identity and religious order membership require explicit character and encounter evidence." },
+  { level = 10, name = "Hospitaler 10: Hospitaler Bonus Feats, Hospitaler Lay On Hands Stack Level, Hospitaler Remove Disease Weekly Uses / +1 divine", summary = "Complete Divine p. 48, level 10: HospitalerBonusFeats = floor((10+2)/4); HospitalerLayOnHandsStackLevel = 10; HospitalerRemoveDiseaseWeeklyUses = floor(10/3).", qualification = "partial", execution = "partial", note = "Boundary: Healing targets, lay-on-hands stacking, weekly disease removal, mount identity and religious order membership require explicit character and encounter evidence." },
+]
+[classes.magic]
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple", "Martial"], weapons = [], armor = ["light", "medium", "heavy"], shields = ["buckler", "light", "heavy"] },
+]
+feature_values = [
+  { at_level = 1, name = "HospitalerBonusFeats", values = { value = "floor((CLASSLEVEL+2)/4)" } },
+  { at_level = 1, name = "HospitalerLayOnHandsStackLevel", values = { value = "CLASSLEVEL" } },
+  { at_level = 1, name = "HospitalerRemoveDiseaseWeeklyUses", values = { value = "floor(CLASSLEVEL/3)" } },
+]
+
+[[classes]]
+id = "Pious Templar"
+name = "Pious Templar"
+zh_name = "虔信圣殿武士"
+description = "10-level temple guardian with full BAB, d10 HD, Mettle (Fortitude/Will evasion), 4-level Wis prepared divine spellcasting from the Paladin/Blackguard list, Smite, Weapon Specialization, DR 1–3/—, and Fighter bonus feats."
+kind = "prestige"
+hit_die = 10
+max_level = 10
+attack = "full"
+fortitude = "good"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = ["Climb", "Concentration", "Craft (Alchemy)", "Craft (Armorsmithing)", "Craft (Weaponsmithing)", "Heal", "Jump", "Knowledge (Religion)", "Profession", "Swim", "TYPE.Craft", "TYPE.Profession"]
+page = 50
+requirements = [
+  { total_bab = { min = 5 } },
+  { skill_ranks = { specs = [{ name = "Knowledge (Religion)", is_type = false, min_ranks = 4 }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Iron Will" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Weapon Focus" }], excluded = [], min_count = 1 } },
+]
+effects = [
+  { phase = "class", action = { action = "define_variable", name = "PiousTemplarMettleActive", expression = "if(ClassLevel_pious_20templar>=1,1,0)" }, source = { source = "cd_w9", rule_id = "35e:cd_w9:class:pious_templar:pioustemplarmettleactive", reason = "Complete Divine p. 50" } },
+  { phase = "class", action = { action = "define_variable", name = "PiousTemplarSmiteUses", expression = "floor((ClassLevel_pious_20templar+2)/4)" }, source = { source = "cd_w9", rule_id = "35e:cd_w9:class:pious_templar:pioustemplarsmiteuses", reason = "Complete Divine p. 50" } },
+  { phase = "class", action = { action = "define_variable", name = "PiousTemplarDR", expression = "if(ClassLevel_pious_20templar>=9,3,if(ClassLevel_pious_20templar>=6,2,if(ClassLevel_pious_20templar>=3,1,0)))" }, source = { source = "cd_w9", rule_id = "35e:cd_w9:class:pious_templar:pioustemplardr", reason = "Complete Divine p. 50" } },
+  { phase = "class", action = { action = "define_variable", name = "PiousTemplarBonusFeats", expression = "if(ClassLevel_pious_20templar>=8,2,if(ClassLevel_pious_20templar>=4,1,0))" }, source = { source = "cd_w9", rule_id = "35e:cd_w9:class:pious_templar:pioustemplarbonusfeats", reason = "Complete Divine p. 50" } },
+]
+feat_pools = [
+  { id = "pious_templar_bonus_feat", name = "Pious Templar Bonus Feat", levels = [4, 8], allowed_types = ["Fighter"], allowed_feats = [] },
+]
+features = [
+  { level = 1, name = "Pious Templar 1: Pious Templar Mettle Active, Pious Templar Smite Uses, Pious Templar DR, Pious Templar Bonus Feats", summary = "Complete Divine p. 50, level 1: PiousTemplarMettleActive = if(1>=1,1,0); PiousTemplarSmiteUses = floor((1+2)/4); PiousTemplarDR = if(1>=9,3,if(1>=6,2,if(1>=3,1,0))); PiousTemplarBonusFeats = if(1>=8,2,if(1>=4,1,0)).", qualification = "partial", execution = "partial", note = "Boundary: This requested feature profile does not add the printed independent spell table; deity, favored weapon, bonus feat selections, mettle, smites and DR require explicit choices and encounter context." },
+  { level = 2, name = "Pious Templar 2: Pious Templar Mettle Active, Pious Templar Smite Uses, Pious Templar DR, Pious Templar Bonus Feats", summary = "Complete Divine p. 50, level 2: PiousTemplarMettleActive = if(2>=1,1,0); PiousTemplarSmiteUses = floor((2+2)/4); PiousTemplarDR = if(2>=9,3,if(2>=6,2,if(2>=3,1,0))); PiousTemplarBonusFeats = if(2>=8,2,if(2>=4,1,0)).", qualification = "partial", execution = "partial", note = "Boundary: This requested feature profile does not add the printed independent spell table; deity, favored weapon, bonus feat selections, mettle, smites and DR require explicit choices and encounter context." },
+  { level = 3, name = "Pious Templar 3: Pious Templar Mettle Active, Pious Templar Smite Uses, Pious Templar DR, Pious Templar Bonus Feats", summary = "Complete Divine p. 50, level 3: PiousTemplarMettleActive = if(3>=1,1,0); PiousTemplarSmiteUses = floor((3+2)/4); PiousTemplarDR = if(3>=9,3,if(3>=6,2,if(3>=3,1,0))); PiousTemplarBonusFeats = if(3>=8,2,if(3>=4,1,0)).", qualification = "partial", execution = "partial", note = "Boundary: This requested feature profile does not add the printed independent spell table; deity, favored weapon, bonus feat selections, mettle, smites and DR require explicit choices and encounter context." },
+  { level = 4, name = "Pious Templar 4: Pious Templar Mettle Active, Pious Templar Smite Uses, Pious Templar DR, Pious Templar Bonus Feats", summary = "Complete Divine p. 50, level 4: PiousTemplarMettleActive = if(4>=1,1,0); PiousTemplarSmiteUses = floor((4+2)/4); PiousTemplarDR = if(4>=9,3,if(4>=6,2,if(4>=3,1,0))); PiousTemplarBonusFeats = if(4>=8,2,if(4>=4,1,0)).", qualification = "partial", execution = "partial", note = "Boundary: This requested feature profile does not add the printed independent spell table; deity, favored weapon, bonus feat selections, mettle, smites and DR require explicit choices and encounter context." },
+  { level = 5, name = "Pious Templar 5: Pious Templar Mettle Active, Pious Templar Smite Uses, Pious Templar DR, Pious Templar Bonus Feats", summary = "Complete Divine p. 50, level 5: PiousTemplarMettleActive = if(5>=1,1,0); PiousTemplarSmiteUses = floor((5+2)/4); PiousTemplarDR = if(5>=9,3,if(5>=6,2,if(5>=3,1,0))); PiousTemplarBonusFeats = if(5>=8,2,if(5>=4,1,0)).", qualification = "partial", execution = "partial", note = "Boundary: This requested feature profile does not add the printed independent spell table; deity, favored weapon, bonus feat selections, mettle, smites and DR require explicit choices and encounter context." },
+  { level = 6, name = "Pious Templar 6: Pious Templar Mettle Active, Pious Templar Smite Uses, Pious Templar DR, Pious Templar Bonus Feats", summary = "Complete Divine p. 50, level 6: PiousTemplarMettleActive = if(6>=1,1,0); PiousTemplarSmiteUses = floor((6+2)/4); PiousTemplarDR = if(6>=9,3,if(6>=6,2,if(6>=3,1,0))); PiousTemplarBonusFeats = if(6>=8,2,if(6>=4,1,0)).", qualification = "partial", execution = "partial", note = "Boundary: This requested feature profile does not add the printed independent spell table; deity, favored weapon, bonus feat selections, mettle, smites and DR require explicit choices and encounter context." },
+  { level = 7, name = "Pious Templar 7: Pious Templar Mettle Active, Pious Templar Smite Uses, Pious Templar DR, Pious Templar Bonus Feats", summary = "Complete Divine p. 50, level 7: PiousTemplarMettleActive = if(7>=1,1,0); PiousTemplarSmiteUses = floor((7+2)/4); PiousTemplarDR = if(7>=9,3,if(7>=6,2,if(7>=3,1,0))); PiousTemplarBonusFeats = if(7>=8,2,if(7>=4,1,0)).", qualification = "partial", execution = "partial", note = "Boundary: This requested feature profile does not add the printed independent spell table; deity, favored weapon, bonus feat selections, mettle, smites and DR require explicit choices and encounter context." },
+  { level = 8, name = "Pious Templar 8: Pious Templar Mettle Active, Pious Templar Smite Uses, Pious Templar DR, Pious Templar Bonus Feats", summary = "Complete Divine p. 50, level 8: PiousTemplarMettleActive = if(8>=1,1,0); PiousTemplarSmiteUses = floor((8+2)/4); PiousTemplarDR = if(8>=9,3,if(8>=6,2,if(8>=3,1,0))); PiousTemplarBonusFeats = if(8>=8,2,if(8>=4,1,0)).", qualification = "partial", execution = "partial", note = "Boundary: This requested feature profile does not add the printed independent spell table; deity, favored weapon, bonus feat selections, mettle, smites and DR require explicit choices and encounter context." },
+  { level = 9, name = "Pious Templar 9: Pious Templar Mettle Active, Pious Templar Smite Uses, Pious Templar DR, Pious Templar Bonus Feats", summary = "Complete Divine p. 50, level 9: PiousTemplarMettleActive = if(9>=1,1,0); PiousTemplarSmiteUses = floor((9+2)/4); PiousTemplarDR = if(9>=9,3,if(9>=6,2,if(9>=3,1,0))); PiousTemplarBonusFeats = if(9>=8,2,if(9>=4,1,0)).", qualification = "partial", execution = "partial", note = "Boundary: This requested feature profile does not add the printed independent spell table; deity, favored weapon, bonus feat selections, mettle, smites and DR require explicit choices and encounter context." },
+  { level = 10, name = "Pious Templar 10: Pious Templar Mettle Active, Pious Templar Smite Uses, Pious Templar DR, Pious Templar Bonus Feats", summary = "Complete Divine p. 50, level 10: PiousTemplarMettleActive = if(10>=1,1,0); PiousTemplarSmiteUses = floor((10+2)/4); PiousTemplarDR = if(10>=9,3,if(10>=6,2,if(10>=3,1,0))); PiousTemplarBonusFeats = if(10>=8,2,if(10>=4,1,0)).", qualification = "partial", execution = "partial", note = "Boundary: This requested feature profile does not add the printed independent spell table; deity, favored weapon, bonus feat selections, mettle, smites and DR require explicit choices and encounter context." },
+]
+[classes.casting]
+ability = "WIS"
+mode = "prepared"
+power = "divine"
+slots = [
+  { level = 1, slots = [0, 0] },
+  { level = 2, slots = [0, 1] },
+  { level = 3, slots = [0, 1] },
+  { level = 4, slots = [0, 1, 1] },
+  { level = 5, slots = [0, 1, 1, 0] },
+  { level = 6, slots = [0, 1, 1, 1] },
+  { level = 7, slots = [0, 2, 1, 1, 0] },
+  { level = 8, slots = [0, 2, 1, 1, 1] },
+  { level = 9, slots = [0, 2, 2, 1, 1] },
+  { level = 10, slots = [0, 2, 2, 2, 1] },
+]
+[classes.magic]
+prepared_entire_list = true
+first_spell_level = 1
+list_access = [
+  { at_level = 1, list = "Paladin", divine_unless_on = [], target_class = "Pious Templar", power = "divine" },
+]
+feature_values = [
+  { at_level = 1, name = "PiousTemplarMettleActive", values = { value = "if(CLASSLEVEL>=1,1,0)" } },
+  { at_level = 1, name = "PiousTemplarSmiteUses", values = { value = "floor((CLASSLEVEL+2)/4)" } },
+  { at_level = 1, name = "PiousTemplarDR", values = { value = "if(CLASSLEVEL>=9,3,if(CLASSLEVEL>=6,2,if(CLASSLEVEL>=3,1,0)))" } },
+  { at_level = 1, name = "PiousTemplarBonusFeats", values = { value = "if(CLASSLEVEL>=8,2,if(CLASSLEVEL>=4,1,0))" } },
+]
+
+[[classes]]
+id = "Radiant Servant of Pelor"
+name = "Radiant Servant of Pelor"
+zh_name = "培罗光辉侍者"
+description = "10-level sun-blessed healer and undead scourge advancing full divine spellcasting (10/10) with Extra Greater Turning (3 + Cha/day), Empower/Maximize/Supreme Healing on Healing domain spells, Aura of Warding, Bonus Domain, and Positive Energy Burst."
+kind = "prestige"
+hit_die = 6
+max_level = 10
+attack = "three_quarter"
+fortitude = "good"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = ["Concentration", "Craft (Alchemy)", "Craft (Armorsmithing)", "Craft (Weaponsmithing)", "Diplomacy", "Heal", "Knowledge (Arcana)", "Knowledge (Religion)", "Profession", "Sense Motive", "Spellcraft", "TYPE.Craft", "TYPE.Profession"]
+page = 52
+requirements = [
+  { alignment = { allowed = ["NG", "LG", "CG"] } },
+  { skill_ranks = { specs = [{ name = "Heal", is_type = false, min_ranks = 5 }], min_count = 1 } },
+  { skill_ranks = { specs = [{ name = "Knowledge (Religion)", is_type = false, min_ranks = 9 }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Extra Turning" }], excluded = [], min_count = 1 } },
+  { spell_type = { specs = [{ spell_type = "Divine", min_level = 1 }], count = 1 } },
+]
+effects = [
+  { phase = "class", action = { action = "modify_formula", target = "SAVE.Will", expression = "if(ClassLevel_radiant_20servant_20of_20pelor>=3,2,0)", bonus_type = "Morale", source = { source = "complete_divine", reason = "Aura of Warding +2 morale bonus on Will saves" } }, source = { source = "complete_divine", reason = "Aura of Warding +2 morale bonus on Will saves" } },
+  { phase = "class", action = { action = "define_variable", name = "ExtraGreaterTurningUses", expression = "3+max(CHA,0)" }, source = { source = "cd_prestige", rule_id = "35e:cd_prestige:radiant_servant_of_pelor:extragreaterturninguses", reason = "Extra Greater Turning daily uses" } },
+  { phase = "class", action = { action = "modify_formula", target = "SAVE.Will", expression = "if(ClassLevel_radiant_20servant_20of_20pelor>=3,2,0)", bonus_type = "Morale", source = { source = "cd_prestige", rule_id = "35e:cd_prestige:radiant_servant_of_pelor:save.will", reason = "Aura of Warding +2 morale bonus on Will saves" } }, source = { source = "cd_prestige", rule_id = "35e:cd_prestige:radiant_servant_of_pelor:save.will", reason = "Aura of Warding +2 morale bonus on Will saves" } },
+]
+advancement = [
+  { level = 1, scope = "divine" },
+  { level = 2, scope = "divine" },
+  { level = 3, scope = "divine" },
+  { level = 4, scope = "divine" },
+  { level = 5, scope = "divine" },
+  { level = 6, scope = "divine" },
+  { level = 7, scope = "divine" },
+  { level = 8, scope = "divine" },
+  { level = 9, scope = "divine" },
+  { level = 10, scope = "divine" },
+]
+features = [
+  { level = 1, name = "Extra Greater Turning, Radiance, Turn Undead, +1 Divine Spellcaster Level", summary = "Use Sun domain Greater Turning 3 + CHA mod times/day; light spells have doubled radius and +1 effective level; stacks for Turn Undead.", qualification = "implemented", execution = "implemented", note = "Standard prestige class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 2, name = "Empower Healing, Divine Health, +1 Divine Spellcaster Level", summary = "Healing domain spells are automatically Empowered without increasing slot level; immunity to all diseases.", qualification = "implemented", execution = "implemented", note = "Standard prestige class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 3, name = "Aura of Warding, +1 Divine Spellcaster Level", summary = "Self and allies within 10 ft gain a +2 morale bonus on Will saving throws.", qualification = "implemented", execution = "implemented", note = "Standard prestige class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 4, name = "+1 Divine Spellcaster Level", summary = "Continues divine spellcasting and turning progression.", qualification = "implemented", execution = "implemented", note = "Standard prestige class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 5, name = "Bonus Domain, +1 Divine Spellcaster Level", summary = "Gains a third clerical domain from Pelor's domains (or Glory/Purification).", qualification = "implemented", execution = "implemented", note = "Standard prestige class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 6, name = "Maximize Healing, +1 Divine Spellcaster Level", summary = "Healing domain spells are automatically Maximized without increasing slot level.", qualification = "implemented", execution = "implemented", note = "Standard prestige class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 7, name = "+1 Divine Spellcaster Level", summary = "Continues divine spellcasting and turning progression.", qualification = "implemented", execution = "implemented", note = "Standard prestige class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 8, name = "Positive Energy Burst, +1 Divine Spellcaster Level", summary = "Spend 2 turn attempts to deal 1d6 positive energy damage per class level to all undead within 100 ft (Reflex DC 10 + CL + CHA halves).", qualification = "implemented", execution = "implemented", note = "Standard prestige class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 9, name = "+1 Divine Spellcaster Level", summary = "Continues divine spellcasting and turning progression.", qualification = "implemented", execution = "implemented", note = "Standard prestige class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 10, name = "Supreme Healing, +1 Divine Spellcaster Level", summary = "Healing domain spells are simultaneously Empowered and Maximized at no extra slot cost.", qualification = "implemented", execution = "implemented", note = "Standard prestige class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+]
+[classes.magic]
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple", "Martial"], weapons = [], armor = ["light", "medium", "heavy"], shields = ["buckler", "light", "heavy"] },
+]
+feature_values = [
+  { at_level = 1, name = "Extra Greater Turning", values = {  }, daily_uses = "3+max(CHA,0)" },
+  { at_level = 3, name = "Aura of Warding", values = { will_morale_bonus = "2", radius_feet = "10" } },
+  { at_level = 8, name = "Positive Energy Burst", values = { damage_dice_d6 = "CLASSLEVEL", turn_attempts_cost = "2" } },
+]
+
+[[classes]]
+id = "Rainbow Servant"
+name = "Rainbow Servant"
+zh_name = "虹彩仆役"
+description = "10-level couatl-initiated arcane prestige class advancing full arcane spellcasting (10/10 per RAW text-over-table rule) while unlocking Good/Air/Law domains, feathered flight wings, and full Cleric spell list access at 10th level."
+kind = "prestige"
+hit_die = 4
+max_level = 10
+attack = "half"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = ["Concentration", "Craft (Alchemy)", "Craft (Armorsmithing)", "Craft (Weaponsmithing)", "Diplomacy", "Knowledge (Arcana)", "Knowledge (The Planes)", "Profession", "Sense Motive", "Spellcraft", "TYPE.Craft", "TYPE.Profession"]
+page = 54
+requirements = [
+  { skill_ranks = { specs = [{ name = "Knowledge (Arcana)", min_ranks = 4 }], min_count = 1 } },
+  { spell_type = { specs = [{ spell_type = "Arcane", min_level = 3 }], count = 1 } },
+  { alignment = { allowed = ["LG", "NG", "LN", "TN"] } },
+]
+advancement = [
+  { level = 1, scope = "arcane" },
+  { level = 2, scope = "arcane" },
+  { level = 3, scope = "arcane" },
+  { level = 4, scope = "arcane" },
+  { level = 5, scope = "arcane" },
+  { level = 6, scope = "arcane" },
+  { level = 7, scope = "arcane" },
+  { level = 8, scope = "arcane" },
+  { level = 9, scope = "arcane" },
+  { level = 10, scope = "arcane" },
+]
+features = [
+  { level = 1, name = "Detect Evil", summary = "At-will spell-like ability." },
+  { level = 1, name = "Good Domain", summary = "Granted power and domain spell access; Good spells gain +1 CL." },
+  { level = 4, name = "Air Domain", summary = "Domain spell access and a separate pool for earth turning / air rebuking." },
+  { level = 4, name = "Grow Wings", summary = "60-foot good flight; one minute per actual class level daily; no restrictive clothing, armor or grapple." },
+  { level = 7, name = "Detect Chaos", summary = "At-will spell-like ability." },
+  { level = 7, name = "Law Domain", summary = "Granted power and domain spell access; Lawful spells gain +1 CL." },
+  { level = 10, name = "Cleric Spell Access", summary = "Cleric list access without extra slots; divine unless also on Wizard/Sorcerer/Bard list." },
+  { level = 10, name = "Detect Thoughts", summary = "At-will spell-like ability; CHA-based save DC." },
+]
+[classes.magic]
+entry_states = [
+  "visited_couatl_temple",
+]
+wings = { at_level = 4, speed_feet = 60, minutes_per_level = 1, maneuverability = "Good" }
+detections = [
+  { at_level = 1, spell = "Detect Evil", spell_level = 1 },
+  { at_level = 7, spell = "Detect Chaos", spell_level = 1 },
+  { at_level = 10, spell = "Detect Thoughts", spell_level = 2 },
+]
+descriptor_bonuses = [
+  { at_level = 1, descriptor = "Good", caster_level = 1 },
+  { at_level = 7, descriptor = "Lawful", caster_level = 1 },
+]
+domains = [
+  { level = 1, domain = "Good", spells = { "Protection from Evil" = 1, Aid = 2, "Magic Circle against Evil" = 3, "Holy Smite" = 4, "Dispel Evil" = 5, "Blade Barrier" = 6, "Holy Word" = 7, "Holy Aura" = 8, "Summon Monster IX" = 9 } },
+  { level = 4, domain = "Air", spells = { "Obscuring Mist" = 1, "Wind Wall" = 2, "Gaseous Form" = 3, "Air Walk" = 4, "Control Winds" = 5, "Chain Lightning" = 6, "Control Weather" = 7, Whirlwind = 8, "Elemental Swarm" = 9 } },
+  { level = 7, domain = "Law", spells = { "Protection from Chaos" = 1, "Calm Emotions" = 2, "Magic Circle against Chaos" = 3, "Order's Wrath" = 4, "Dispel Chaos" = 5, "Hold Monster" = 6, Dictum = 7, "Shield of Law" = 8, "Summon Monster IX" = 9 } },
+]
+list_access = [
+  { at_level = 10, list = "Cleric", divine_unless_on = ["Wizard", "Sorcerer", "Bard"] },
+]
+
+[[classes]]
+id = "Sacred Exorcist"
+name = "Sacred Exorcist"
+zh_name = "神圣驱魔师"
+description = "10-level Good-aligned planar banisher advancing full arcane or divine spellcasting (10/10) while granting Turn Undead at 1st level, Exorcism, Chosen Foe bonuses vs. undead or evil outsiders, Consecrated Presence, Dispel Evil, and Holy Aura."
+kind = "prestige"
+hit_die = 8
+max_level = 10
+attack = "three_quarter"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = ["Concentration", "Craft (Alchemy)", "Craft (Armorsmithing)", "Craft (Weaponsmithing)", "Heal", "Intimidate", "Knowledge (Arcana)", "Knowledge (Religion)", "Knowledge (The Planes)", "Profession", "Spellcraft", "TYPE.Craft", "TYPE.Profession"]
+page = 56
+requirements = [
+  { alignment = { allowed = ["LG", "NG", "CG"] } },
+  { skill_ranks = { specs = [{ name = "Knowledge (The Planes)", min_ranks = 10 }, { name = "Knowledge (Religion)", min_ranks = 7 }], min_count = 2 } },
+]
+effects = [
+  { phase = "class", action = { action = "grant_special_ability", name = "Turn undead" }, source = { source = "Complete Divine p.56", reason = "Sacred Exorcist Turn Undead" } },
+]
+advancement = [
+  { level = 1, scope = "any" },
+  { level = 2, scope = "any" },
+  { level = 3, scope = "any" },
+  { level = 4, scope = "any" },
+  { level = 5, scope = "any" },
+  { level = 6, scope = "any" },
+  { level = 7, scope = "any" },
+  { level = 8, scope = "any" },
+  { level = 9, scope = "any" },
+  { level = 10, scope = "any" },
+]
+features = [
+  { level = 1, name = "Exorcism", summary = "Full-round class-level + CHA check against 10 + possessor HD + CHA." },
+  { level = 1, name = "Turn Undead", summary = "Stack actual turning class levels; 3 + CHA uses daily." },
+  { level = 2, name = "Detect Evil", summary = "At-will spell-like ability." },
+  { level = 2, name = "Resist Possession", summary = "Sacred +4 saves against possession, +2 dispels against possession; sacred +2 saves against evil outsider/undead charm or compulsion." },
+  { level = 3, name = "Chosen Foe +1", summary = "Choose undead or evil outsiders; competence on five social/perception skills and bonus on SR checks." },
+  { level = 4, name = "Dispel Evil 1/week", summary = "Spell-like ability." },
+  { level = 5, name = "Consecrated Presence", summary = "Moving 20-foot consecrate aura; interacts with desecrate." },
+  { level = 6, name = "Chosen Foe +2", summary = "Increase the selected foe bonuses to +2." },
+  { level = 7, name = "Dispel Evil 2/week", summary = "Second weekly use." },
+  { level = 8, name = "Holy Aura 1/day", summary = "Spell-like ability." },
+  { level = 9, name = "Chosen Foe +3", summary = "Increase the selected foe bonuses to +3." },
+  { level = 10, name = "Dispel Evil 3/week", summary = "Third weekly use." },
+]
+[classes.magic]
+turning_from_level = 1
+exorcism_from_level = 1
+sacred_features = true
+entry_states = [
+  "sacred_exorcist_ordination",
+]
+entry_spells_any = [
+  "Dismissal",
+  "Dispel Evil",
+]
+detections = [
+  { at_level = 2, spell = "Detect Evil", spell_level = 1 },
+]
+sacred_spells = [
+  { spell = "Dispel Evil", spell_level = 5, period = "week", tiers = [{ level = 4, uses = 1 }, { level = 7, uses = 2 }, { level = 10, uses = 3 }] },
+  { spell = "Holy Aura", spell_level = 8, period = "day", tiers = [{ level = 8, uses = 1 }] },
+]
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple"], weapons = [], armor = [], shields = [] },
+]
+
+[[classes]]
+id = "Sacred Fist"
+name = "Sacred Fist"
+zh_name = "圣拳武僧"
+description = "10-level divine/monastic martial artist with full BAB, three good saves, 8/10 divine spellcasting advancement, stacking Monk unarmed damage/AC/speed, Sacred Flames, Blindsense, and Inner Armor."
+kind = "prestige"
+hit_die = 8
+max_level = 10
+attack = "full"
+fortitude = "good"
+reflex = "good"
+will = "good"
+skill_points = 4
+class_skills = ["Balance", "Concentration", "Escape Artist", "Heal", "Jump", "Knowledge (Religion)", "Listen", "Profession", "Sense Motive", "Spellcraft", "Spot", "Swim", "Tumble", "TYPE.Profession"]
+page = 59
+requirements = [
+  { total_bab = { min = 4 } },
+  { skill_ranks = { specs = [{ name = "Knowledge (Religion)", is_type = false, min_ranks = 8 }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Combat Casting" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Improved Unarmed Strike" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Stunning Fist" }], excluded = [], min_count = 1 } },
+  { spellcasting_level = { level = 1, scope = "divine" } },
+]
+effects = [
+  { phase = "class", action = { action = "define_variable", name = "SacredFistMonkProgressionLevel", expression = "ClassLevel_sacred_20fist" }, source = { source = "cd_w11", rule_id = "35e:cd_w11:class:sacred_fist:sacredfistmonkprogressionlevel", reason = "Complete Divine p. 59" } },
+  { phase = "class", action = { action = "define_variable", name = "SacredFistSacredFlameUses", expression = "if(ClassLevel_sacred_20fist>=8,2,if(ClassLevel_sacred_20fist>=4,1,0))" }, source = { source = "cd_w11", rule_id = "35e:cd_w11:class:sacred_fist:sacredfistsacredflameuses", reason = "Complete Divine p. 59" } },
+  { phase = "class", action = { action = "define_variable", name = "SacredFistInnerArmorBonus", expression = "if(ClassLevel_sacred_20fist>=10,4,0)" }, source = { source = "cd_w11", rule_id = "35e:cd_w11:class:sacred_fist:sacredfistinnerarmorbonus", reason = "Complete Divine p. 59" } },
+  { phase = "class", action = { action = "define_variable", name = "SacredFistNoLightOrMediumArmorCode", expression = "1" }, source = { source = "cd_w11", rule_id = "35e:cd_w11:class:sacred_fist:sacredfistnolightormediumarmorcode", reason = "Complete Divine p. 59" } },
+]
+advancement = [
+  { level = 1, scope = "divine" },
+  { level = 2, scope = "divine" },
+  { level = 3, scope = "divine" },
+  { level = 5, scope = "divine" },
+  { level = 6, scope = "divine" },
+  { level = 7, scope = "divine" },
+  { level = 9, scope = "divine" },
+  { level = 10, scope = "divine" },
+]
+features = [
+  { level = 1, name = "Sacred Fist 1: Sacred Fist Monk Progression Level, Sacred Fist Sacred Flame Uses, Sacred Fist Inner Armor Bonus, Sacred Fist No Light Or Medium Armor Code / +1 divine", summary = "Complete Divine p. 59, level 1: SacredFistMonkProgressionLevel = 1; SacredFistSacredFlameUses = if(1>=8,2,if(1>=4,1,0)); SacredFistInnerArmorBonus = if(1>=10,4,0); SacredFistNoLightOrMediumArmorCode = 1.", qualification = "partial", execution = "partial", note = "Boundary: Monk stacking, sacred flame activation, inner armor and the armor code require equipment and encounter evidence; progression counters do not by themselves execute those actions." },
+  { level = 2, name = "Sacred Fist 2: Sacred Fist Monk Progression Level, Sacred Fist Sacred Flame Uses, Sacred Fist Inner Armor Bonus, Sacred Fist No Light Or Medium Armor Code / +1 divine", summary = "Complete Divine p. 59, level 2: SacredFistMonkProgressionLevel = 2; SacredFistSacredFlameUses = if(2>=8,2,if(2>=4,1,0)); SacredFistInnerArmorBonus = if(2>=10,4,0); SacredFistNoLightOrMediumArmorCode = 1.", qualification = "partial", execution = "partial", note = "Boundary: Monk stacking, sacred flame activation, inner armor and the armor code require equipment and encounter evidence; progression counters do not by themselves execute those actions." },
+  { level = 3, name = "Sacred Fist 3: Sacred Fist Monk Progression Level, Sacred Fist Sacred Flame Uses, Sacred Fist Inner Armor Bonus, Sacred Fist No Light Or Medium Armor Code / +1 divine", summary = "Complete Divine p. 59, level 3: SacredFistMonkProgressionLevel = 3; SacredFistSacredFlameUses = if(3>=8,2,if(3>=4,1,0)); SacredFistInnerArmorBonus = if(3>=10,4,0); SacredFistNoLightOrMediumArmorCode = 1.", qualification = "partial", execution = "partial", note = "Boundary: Monk stacking, sacred flame activation, inner armor and the armor code require equipment and encounter evidence; progression counters do not by themselves execute those actions." },
+  { level = 4, name = "Sacred Fist 4: Sacred Fist Monk Progression Level, Sacred Fist Sacred Flame Uses, Sacred Fist Inner Armor Bonus, Sacred Fist No Light Or Medium Armor Code", summary = "Complete Divine p. 59, level 4: SacredFistMonkProgressionLevel = 4; SacredFistSacredFlameUses = if(4>=8,2,if(4>=4,1,0)); SacredFistInnerArmorBonus = if(4>=10,4,0); SacredFistNoLightOrMediumArmorCode = 1.", qualification = "partial", execution = "partial", note = "Boundary: Monk stacking, sacred flame activation, inner armor and the armor code require equipment and encounter evidence; progression counters do not by themselves execute those actions." },
+  { level = 5, name = "Sacred Fist 5: Sacred Fist Monk Progression Level, Sacred Fist Sacred Flame Uses, Sacred Fist Inner Armor Bonus, Sacred Fist No Light Or Medium Armor Code / +1 divine", summary = "Complete Divine p. 59, level 5: SacredFistMonkProgressionLevel = 5; SacredFistSacredFlameUses = if(5>=8,2,if(5>=4,1,0)); SacredFistInnerArmorBonus = if(5>=10,4,0); SacredFistNoLightOrMediumArmorCode = 1.", qualification = "partial", execution = "partial", note = "Boundary: Monk stacking, sacred flame activation, inner armor and the armor code require equipment and encounter evidence; progression counters do not by themselves execute those actions." },
+  { level = 6, name = "Sacred Fist 6: Sacred Fist Monk Progression Level, Sacred Fist Sacred Flame Uses, Sacred Fist Inner Armor Bonus, Sacred Fist No Light Or Medium Armor Code / +1 divine", summary = "Complete Divine p. 59, level 6: SacredFistMonkProgressionLevel = 6; SacredFistSacredFlameUses = if(6>=8,2,if(6>=4,1,0)); SacredFistInnerArmorBonus = if(6>=10,4,0); SacredFistNoLightOrMediumArmorCode = 1.", qualification = "partial", execution = "partial", note = "Boundary: Monk stacking, sacred flame activation, inner armor and the armor code require equipment and encounter evidence; progression counters do not by themselves execute those actions." },
+  { level = 7, name = "Sacred Fist 7: Sacred Fist Monk Progression Level, Sacred Fist Sacred Flame Uses, Sacred Fist Inner Armor Bonus, Sacred Fist No Light Or Medium Armor Code / +1 divine", summary = "Complete Divine p. 59, level 7: SacredFistMonkProgressionLevel = 7; SacredFistSacredFlameUses = if(7>=8,2,if(7>=4,1,0)); SacredFistInnerArmorBonus = if(7>=10,4,0); SacredFistNoLightOrMediumArmorCode = 1.", qualification = "partial", execution = "partial", note = "Boundary: Monk stacking, sacred flame activation, inner armor and the armor code require equipment and encounter evidence; progression counters do not by themselves execute those actions." },
+  { level = 8, name = "Sacred Fist 8: Sacred Fist Monk Progression Level, Sacred Fist Sacred Flame Uses, Sacred Fist Inner Armor Bonus, Sacred Fist No Light Or Medium Armor Code", summary = "Complete Divine p. 59, level 8: SacredFistMonkProgressionLevel = 8; SacredFistSacredFlameUses = if(8>=8,2,if(8>=4,1,0)); SacredFistInnerArmorBonus = if(8>=10,4,0); SacredFistNoLightOrMediumArmorCode = 1.", qualification = "partial", execution = "partial", note = "Boundary: Monk stacking, sacred flame activation, inner armor and the armor code require equipment and encounter evidence; progression counters do not by themselves execute those actions." },
+  { level = 9, name = "Sacred Fist 9: Sacred Fist Monk Progression Level, Sacred Fist Sacred Flame Uses, Sacred Fist Inner Armor Bonus, Sacred Fist No Light Or Medium Armor Code / +1 divine", summary = "Complete Divine p. 59, level 9: SacredFistMonkProgressionLevel = 9; SacredFistSacredFlameUses = if(9>=8,2,if(9>=4,1,0)); SacredFistInnerArmorBonus = if(9>=10,4,0); SacredFistNoLightOrMediumArmorCode = 1.", qualification = "partial", execution = "partial", note = "Boundary: Monk stacking, sacred flame activation, inner armor and the armor code require equipment and encounter evidence; progression counters do not by themselves execute those actions." },
+  { level = 10, name = "Sacred Fist 10: Sacred Fist Monk Progression Level, Sacred Fist Sacred Flame Uses, Sacred Fist Inner Armor Bonus, Sacred Fist No Light Or Medium Armor Code / +1 divine", summary = "Complete Divine p. 59, level 10: SacredFistMonkProgressionLevel = 10; SacredFistSacredFlameUses = if(10>=8,2,if(10>=4,1,0)); SacredFistInnerArmorBonus = if(10>=10,4,0); SacredFistNoLightOrMediumArmorCode = 1.", qualification = "partial", execution = "partial", note = "Boundary: Monk stacking, sacred flame activation, inner armor and the armor code require equipment and encounter evidence; progression counters do not by themselves execute those actions." },
+]
+[classes.magic]
+feature_values = [
+  { at_level = 1, name = "SacredFistMonkProgressionLevel", values = { value = "CLASSLEVEL" } },
+  { at_level = 1, name = "SacredFistSacredFlameUses", values = { value = "if(CLASSLEVEL>=8,2,if(CLASSLEVEL>=4,1,0))" } },
+  { at_level = 1, name = "SacredFistInnerArmorBonus", values = { value = "if(CLASSLEVEL>=10,4,0)" } },
+  { at_level = 1, name = "SacredFistNoLightOrMediumArmorCode", values = { value = "1" } },
+]
+
+[[classes]]
+id = "Seeker of the Misty Isle"
+name = "Seeker of the Misty Isle"
+zh_name = "迷雾岛追寻者"
+description = "10-level elven/half-elven explorer prestige class advancing 8/10 divine spellcasting while granting the Travel and Magic domains, Swiftfooted, Corellon's Perception, Surefooted, Find the Path, Arcane Sight, and Discern Location."
+kind = "prestige"
+hit_die = 8
+max_level = 10
+attack = "three_quarter"
+fortitude = "good"
+reflex = "good"
+will = "poor"
+skill_points = 6
+class_skills = ["Balance", "Climb", "Concentration", "Craft (Alchemy)", "Craft (Armorsmithing)", "Craft (Weaponsmithing)", "Diplomacy", "Hide", "Jump", "Knowledge (Geography)", "Knowledge (Religion)", "Listen", "Move Silently", "Profession", "Ride", "Search", "Spot", "Survival", "Swim", "Use Rope"]
+page = 61
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Elf" }, { kind = "name", value = "Half-Elf" }, { kind = "subtype", value = "Elf" }], min_count = 1 } },
+  { skill_ranks = { specs = [{ name = "Knowledge (Religion)", is_type = false, min_ranks = 4 }, { name = "Survival", is_type = false, min_ranks = 8 }], min_count = 2 } },
+  { spell_type = { specs = [{ spell_type = "Divine", min_level = 2 }], count = 1 } },
+]
+advancement = [
+  { level = 1, scope = "divine" },
+  { level = 2, scope = "divine" },
+  { level = 3, scope = "divine" },
+  { level = 4, scope = "divine" },
+  { level = 6, scope = "divine" },
+  { level = 7, scope = "divine" },
+  { level = 8, scope = "divine" },
+  { level = 9, scope = "divine" },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Proficient with all simple and martial weapons, light and medium armor." },
+  { level = 1, name = "Extra Domain (Travel) & Spells per Day (+1 Divine)", summary = "Gain Travel domain (granted power + domain spells); advances existing divine spellcasting at levels 1–4 and 6–9." },
+  { level = 4, name = "Swiftfooted", summary = "Ex: Suffer no movement reduction in medium armor or medium load." },
+  { level = 5, name = "Corellon's Perception & Surefooted", summary = "Ex: +5 racial bonus on Listen, Search, and Spot (+10 ft. secret door detection); ignore overland/tactical movement penalties for natural undergrowth, scree, or ice." },
+  { level = 6, name = "Find the Path 1/day", summary = "Sp: Cast personal Find the Path 1/day (CL = class level)." },
+  { level = 7, name = "Extra Domain (Magic)", summary = "Gain Magic domain (granted power + domain spells)." },
+  { level = 9, name = "Arcane Sight 3/day", summary = "Sp: Cast Arcane Sight 3/day." },
+  { level = 10, name = "Discern Location 1/week", summary = "Sp: Cast Discern Location 1/week (CL = class level)." },
+]
+[classes.magic]
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple", "Martial"], weapons = [], armor = ["light", "medium"], shields = [] },
+]
+
+[[classes]]
+id = "Shining Blade of Heironeous"
+name = "Shining Blade of Heironeous"
+zh_name = "海若尼斯耀刃骑士"
+description = "10-level Lawful Good knightly prestige class with full BAB, half divine spellcasting advancement, and progressive Shock, Holy, and Brilliant Energy sword empowerment."
+kind = "prestige"
+hit_die = 8
+max_level = 10
+attack = "full"
+fortitude = "good"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = ["Concentration", "Craft (Alchemy)", "Craft (Armorsmithing)", "Craft (Weaponsmithing)", "Diplomacy", "Heal", "Knowledge (Arcana)", "Knowledge (Religion)", "Profession", "Ride", "Spellcraft", "TYPE.Craft", "TYPE.Profession"]
+page = 63
+requirements = [
+  { total_bab = { min = 7 } },
+  { skill_ranks = { specs = [{ name = "Knowledge (Religion)", is_type = false, min_ranks = 7 }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Weapon Focus" }], excluded = [], min_count = 1 } },
+  { spellcasting_level = { level = 1, scope = "divine" } },
+]
+effects = [
+  { phase = "class", action = { action = "define_variable", name = "ShiningBladeShockBladeDailyUses", expression = "floor((ClassLevel_shining_20blade_20of_20heironeous+1)/2)" }, source = { source = "cd_w13", rule_id = "35e:cd_w13:class:shining_blade_of_heironeous:shiningbladeshockbladedailyuses", reason = "Complete Divine p. 63" } },
+  { phase = "class", action = { action = "define_variable", name = "ShiningBladeHolyBladeActive", expression = "if(ClassLevel_shining_20blade_20of_20heironeous>=5,1,0)" }, source = { source = "cd_w13", rule_id = "35e:cd_w13:class:shining_blade_of_heironeous:shiningbladeholybladeactive", reason = "Complete Divine p. 63" } },
+  { phase = "class", action = { action = "define_variable", name = "ShiningBladeBrilliantBladeActive", expression = "if(ClassLevel_shining_20blade_20of_20heironeous>=9,1,0)" }, source = { source = "cd_w13", rule_id = "35e:cd_w13:class:shining_blade_of_heironeous:shiningbladebrilliantbladeactive", reason = "Complete Divine p. 63" } },
+]
+advancement = [
+  { level = 2, scope = "divine" },
+  { level = 4, scope = "divine" },
+  { level = 6, scope = "divine" },
+  { level = 8, scope = "divine" },
+  { level = 10, scope = "divine" },
+]
+features = [
+  { level = 1, name = "Shining Blade of Heironeous 1: Shining Blade Shock Blade Daily Uses, Shining Blade Holy Blade Active, Shining Blade Brilliant Blade Active", summary = "Complete Divine p. 63, level 1: ShiningBladeShockBladeDailyUses = floor((1+1)/2); ShiningBladeHolyBladeActive = if(1>=5,1,0); ShiningBladeBrilliantBladeActive = if(1>=9,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Heironeous ordination, selected weapon, daily blade activation and holy or brilliant-energy target interactions require explicit religious, equipment and encounter evidence." },
+  { level = 2, name = "Shining Blade of Heironeous 2: Shining Blade Shock Blade Daily Uses, Shining Blade Holy Blade Active, Shining Blade Brilliant Blade Active / +1 divine", summary = "Complete Divine p. 63, level 2: ShiningBladeShockBladeDailyUses = floor((2+1)/2); ShiningBladeHolyBladeActive = if(2>=5,1,0); ShiningBladeBrilliantBladeActive = if(2>=9,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Heironeous ordination, selected weapon, daily blade activation and holy or brilliant-energy target interactions require explicit religious, equipment and encounter evidence." },
+  { level = 3, name = "Shining Blade of Heironeous 3: Shining Blade Shock Blade Daily Uses, Shining Blade Holy Blade Active, Shining Blade Brilliant Blade Active", summary = "Complete Divine p. 63, level 3: ShiningBladeShockBladeDailyUses = floor((3+1)/2); ShiningBladeHolyBladeActive = if(3>=5,1,0); ShiningBladeBrilliantBladeActive = if(3>=9,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Heironeous ordination, selected weapon, daily blade activation and holy or brilliant-energy target interactions require explicit religious, equipment and encounter evidence." },
+  { level = 4, name = "Shining Blade of Heironeous 4: Shining Blade Shock Blade Daily Uses, Shining Blade Holy Blade Active, Shining Blade Brilliant Blade Active / +1 divine", summary = "Complete Divine p. 63, level 4: ShiningBladeShockBladeDailyUses = floor((4+1)/2); ShiningBladeHolyBladeActive = if(4>=5,1,0); ShiningBladeBrilliantBladeActive = if(4>=9,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Heironeous ordination, selected weapon, daily blade activation and holy or brilliant-energy target interactions require explicit religious, equipment and encounter evidence." },
+  { level = 5, name = "Shining Blade of Heironeous 5: Shining Blade Shock Blade Daily Uses, Shining Blade Holy Blade Active, Shining Blade Brilliant Blade Active", summary = "Complete Divine p. 63, level 5: ShiningBladeShockBladeDailyUses = floor((5+1)/2); ShiningBladeHolyBladeActive = if(5>=5,1,0); ShiningBladeBrilliantBladeActive = if(5>=9,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Heironeous ordination, selected weapon, daily blade activation and holy or brilliant-energy target interactions require explicit religious, equipment and encounter evidence." },
+  { level = 6, name = "Shining Blade of Heironeous 6: Shining Blade Shock Blade Daily Uses, Shining Blade Holy Blade Active, Shining Blade Brilliant Blade Active / +1 divine", summary = "Complete Divine p. 63, level 6: ShiningBladeShockBladeDailyUses = floor((6+1)/2); ShiningBladeHolyBladeActive = if(6>=5,1,0); ShiningBladeBrilliantBladeActive = if(6>=9,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Heironeous ordination, selected weapon, daily blade activation and holy or brilliant-energy target interactions require explicit religious, equipment and encounter evidence." },
+  { level = 7, name = "Shining Blade of Heironeous 7: Shining Blade Shock Blade Daily Uses, Shining Blade Holy Blade Active, Shining Blade Brilliant Blade Active", summary = "Complete Divine p. 63, level 7: ShiningBladeShockBladeDailyUses = floor((7+1)/2); ShiningBladeHolyBladeActive = if(7>=5,1,0); ShiningBladeBrilliantBladeActive = if(7>=9,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Heironeous ordination, selected weapon, daily blade activation and holy or brilliant-energy target interactions require explicit religious, equipment and encounter evidence." },
+  { level = 8, name = "Shining Blade of Heironeous 8: Shining Blade Shock Blade Daily Uses, Shining Blade Holy Blade Active, Shining Blade Brilliant Blade Active / +1 divine", summary = "Complete Divine p. 63, level 8: ShiningBladeShockBladeDailyUses = floor((8+1)/2); ShiningBladeHolyBladeActive = if(8>=5,1,0); ShiningBladeBrilliantBladeActive = if(8>=9,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Heironeous ordination, selected weapon, daily blade activation and holy or brilliant-energy target interactions require explicit religious, equipment and encounter evidence." },
+  { level = 9, name = "Shining Blade of Heironeous 9: Shining Blade Shock Blade Daily Uses, Shining Blade Holy Blade Active, Shining Blade Brilliant Blade Active", summary = "Complete Divine p. 63, level 9: ShiningBladeShockBladeDailyUses = floor((9+1)/2); ShiningBladeHolyBladeActive = if(9>=5,1,0); ShiningBladeBrilliantBladeActive = if(9>=9,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Heironeous ordination, selected weapon, daily blade activation and holy or brilliant-energy target interactions require explicit religious, equipment and encounter evidence." },
+  { level = 10, name = "Shining Blade of Heironeous 10: Shining Blade Shock Blade Daily Uses, Shining Blade Holy Blade Active, Shining Blade Brilliant Blade Active / +1 divine", summary = "Complete Divine p. 63, level 10: ShiningBladeShockBladeDailyUses = floor((10+1)/2); ShiningBladeHolyBladeActive = if(10>=5,1,0); ShiningBladeBrilliantBladeActive = if(10>=9,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Heironeous ordination, selected weapon, daily blade activation and holy or brilliant-energy target interactions require explicit religious, equipment and encounter evidence." },
+]
+[classes.magic]
+feature_values = [
+  { at_level = 1, name = "ShiningBladeShockBladeDailyUses", values = { value = "floor((CLASSLEVEL+1)/2)" } },
+  { at_level = 1, name = "ShiningBladeHolyBladeActive", values = { value = "if(CLASSLEVEL>=5,1,0)" } },
+  { at_level = 1, name = "ShiningBladeBrilliantBladeActive", values = { value = "if(CLASSLEVEL>=9,1,0)" } },
+]
+
+[[classes]]
+id = "Stormlord"
+name = "Stormlord"
+zh_name = "风暴领主"
+description = "10-level tempest-hurling divine caster advancing full divine spellcasting (10/10) while imbuing javelins and spears with +1 to +3 enhancement, Shock, Thundering, and Shocking Burst, plus wind-immune flight and Storm of Elemental Fury."
+kind = "prestige"
+hit_die = 8
+max_level = 10
+attack = "three_quarter"
+fortitude = "good"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = ["Concentration", "Disguise", "Gather Information", "Intimidate", "Knowledge (Nature)", "Knowledge (Religion)", "Survival", "Swim"]
+page = 65
+requirements = [
+  { base_save = { save = "Fortitude", min = 4 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Endurance" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Great Fortitude" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Weapon Focus" }], excluded = [], min_count = 1 } },
+  { spellcasting_level = { level = 3, scope = "divine" } },
+]
+effects = [
+  { phase = "class", action = { action = "define_variable", name = "StormlordEnhancedJavelinsBonus", expression = "if(ClassLevel_stormlord>=9,3,if(ClassLevel_stormlord>=5,2,if(ClassLevel_stormlord>=1,1,0)))" }, source = { source = "cd_w10", rule_id = "35e:cd_w10:class:stormlord:stormlordenhancedjavelinsbonus", reason = "Complete Divine p. 65" } },
+  { phase = "class", action = { action = "define_variable", name = "StormlordElectricityResistance", expression = "if(ClassLevel_stormlord>=9,30,if(ClassLevel_stormlord>=7,20,if(ClassLevel_stormlord>=2,10,0)))" }, source = { source = "cd_w10", rule_id = "35e:cd_w10:class:stormlord:stormlordelectricityresistance", reason = "Complete Divine p. 65" } },
+  { phase = "class", action = { action = "define_variable", name = "StormlordShockingBurstJavelinActive", expression = "if(ClassLevel_stormlord>=6,1,0)" }, source = { source = "cd_w10", rule_id = "35e:cd_w10:class:stormlord:stormlordshockingburstjavelinactive", reason = "Complete Divine p. 65" } },
+  { phase = "class", action = { action = "define_variable", name = "StormlordStormOfElementalFuryActive", expression = "if(ClassLevel_stormlord>=10,1,0)" }, source = { source = "cd_w10", rule_id = "35e:cd_w10:class:stormlord:stormlordstormofelementalfuryactive", reason = "Complete Divine p. 65" } },
+]
+advancement = [
+  { level = 1, scope = "divine" },
+  { level = 2, scope = "divine" },
+  { level = 3, scope = "divine" },
+  { level = 4, scope = "divine" },
+  { level = 5, scope = "divine" },
+  { level = 6, scope = "divine" },
+  { level = 7, scope = "divine" },
+  { level = 8, scope = "divine" },
+  { level = 9, scope = "divine" },
+  { level = 10, scope = "divine" },
+]
+features = [
+  { level = 1, name = "Stormlord 1: Stormlord Enhanced Javelins Bonus, Stormlord Electricity Resistance, Stormlord Shocking Burst Javelin Active, Stormlord Storm Of Elemental Fury Active / +1 divine", summary = "Complete Divine p. 65, level 1: StormlordEnhancedJavelinsBonus = if(1>=9,3,if(1>=5,2,if(1>=1,1,0))); StormlordElectricityResistance = if(1>=9,30,if(1>=7,20,if(1>=2,10,0))); StormlordShockingBurstJavelinActive = if(1>=6,1,0); StormlordStormOfElementalFuryActive = if(1>=10,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Chosen javelins, electricity resistance applicability, shocking bursts, elemental-fury actions and divine ordination require explicit weapon, target and campaign context." },
+  { level = 2, name = "Stormlord 2: Stormlord Enhanced Javelins Bonus, Stormlord Electricity Resistance, Stormlord Shocking Burst Javelin Active, Stormlord Storm Of Elemental Fury Active / +1 divine", summary = "Complete Divine p. 65, level 2: StormlordEnhancedJavelinsBonus = if(2>=9,3,if(2>=5,2,if(2>=1,1,0))); StormlordElectricityResistance = if(2>=9,30,if(2>=7,20,if(2>=2,10,0))); StormlordShockingBurstJavelinActive = if(2>=6,1,0); StormlordStormOfElementalFuryActive = if(2>=10,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Chosen javelins, electricity resistance applicability, shocking bursts, elemental-fury actions and divine ordination require explicit weapon, target and campaign context." },
+  { level = 3, name = "Stormlord 3: Stormlord Enhanced Javelins Bonus, Stormlord Electricity Resistance, Stormlord Shocking Burst Javelin Active, Stormlord Storm Of Elemental Fury Active / +1 divine", summary = "Complete Divine p. 65, level 3: StormlordEnhancedJavelinsBonus = if(3>=9,3,if(3>=5,2,if(3>=1,1,0))); StormlordElectricityResistance = if(3>=9,30,if(3>=7,20,if(3>=2,10,0))); StormlordShockingBurstJavelinActive = if(3>=6,1,0); StormlordStormOfElementalFuryActive = if(3>=10,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Chosen javelins, electricity resistance applicability, shocking bursts, elemental-fury actions and divine ordination require explicit weapon, target and campaign context." },
+  { level = 4, name = "Stormlord 4: Stormlord Enhanced Javelins Bonus, Stormlord Electricity Resistance, Stormlord Shocking Burst Javelin Active, Stormlord Storm Of Elemental Fury Active / +1 divine", summary = "Complete Divine p. 65, level 4: StormlordEnhancedJavelinsBonus = if(4>=9,3,if(4>=5,2,if(4>=1,1,0))); StormlordElectricityResistance = if(4>=9,30,if(4>=7,20,if(4>=2,10,0))); StormlordShockingBurstJavelinActive = if(4>=6,1,0); StormlordStormOfElementalFuryActive = if(4>=10,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Chosen javelins, electricity resistance applicability, shocking bursts, elemental-fury actions and divine ordination require explicit weapon, target and campaign context." },
+  { level = 5, name = "Stormlord 5: Stormlord Enhanced Javelins Bonus, Stormlord Electricity Resistance, Stormlord Shocking Burst Javelin Active, Stormlord Storm Of Elemental Fury Active / +1 divine", summary = "Complete Divine p. 65, level 5: StormlordEnhancedJavelinsBonus = if(5>=9,3,if(5>=5,2,if(5>=1,1,0))); StormlordElectricityResistance = if(5>=9,30,if(5>=7,20,if(5>=2,10,0))); StormlordShockingBurstJavelinActive = if(5>=6,1,0); StormlordStormOfElementalFuryActive = if(5>=10,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Chosen javelins, electricity resistance applicability, shocking bursts, elemental-fury actions and divine ordination require explicit weapon, target and campaign context." },
+  { level = 6, name = "Stormlord 6: Stormlord Enhanced Javelins Bonus, Stormlord Electricity Resistance, Stormlord Shocking Burst Javelin Active, Stormlord Storm Of Elemental Fury Active / +1 divine", summary = "Complete Divine p. 65, level 6: StormlordEnhancedJavelinsBonus = if(6>=9,3,if(6>=5,2,if(6>=1,1,0))); StormlordElectricityResistance = if(6>=9,30,if(6>=7,20,if(6>=2,10,0))); StormlordShockingBurstJavelinActive = if(6>=6,1,0); StormlordStormOfElementalFuryActive = if(6>=10,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Chosen javelins, electricity resistance applicability, shocking bursts, elemental-fury actions and divine ordination require explicit weapon, target and campaign context." },
+  { level = 7, name = "Stormlord 7: Stormlord Enhanced Javelins Bonus, Stormlord Electricity Resistance, Stormlord Shocking Burst Javelin Active, Stormlord Storm Of Elemental Fury Active / +1 divine", summary = "Complete Divine p. 65, level 7: StormlordEnhancedJavelinsBonus = if(7>=9,3,if(7>=5,2,if(7>=1,1,0))); StormlordElectricityResistance = if(7>=9,30,if(7>=7,20,if(7>=2,10,0))); StormlordShockingBurstJavelinActive = if(7>=6,1,0); StormlordStormOfElementalFuryActive = if(7>=10,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Chosen javelins, electricity resistance applicability, shocking bursts, elemental-fury actions and divine ordination require explicit weapon, target and campaign context." },
+  { level = 8, name = "Stormlord 8: Stormlord Enhanced Javelins Bonus, Stormlord Electricity Resistance, Stormlord Shocking Burst Javelin Active, Stormlord Storm Of Elemental Fury Active / +1 divine", summary = "Complete Divine p. 65, level 8: StormlordEnhancedJavelinsBonus = if(8>=9,3,if(8>=5,2,if(8>=1,1,0))); StormlordElectricityResistance = if(8>=9,30,if(8>=7,20,if(8>=2,10,0))); StormlordShockingBurstJavelinActive = if(8>=6,1,0); StormlordStormOfElementalFuryActive = if(8>=10,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Chosen javelins, electricity resistance applicability, shocking bursts, elemental-fury actions and divine ordination require explicit weapon, target and campaign context." },
+  { level = 9, name = "Stormlord 9: Stormlord Enhanced Javelins Bonus, Stormlord Electricity Resistance, Stormlord Shocking Burst Javelin Active, Stormlord Storm Of Elemental Fury Active / +1 divine", summary = "Complete Divine p. 65, level 9: StormlordEnhancedJavelinsBonus = if(9>=9,3,if(9>=5,2,if(9>=1,1,0))); StormlordElectricityResistance = if(9>=9,30,if(9>=7,20,if(9>=2,10,0))); StormlordShockingBurstJavelinActive = if(9>=6,1,0); StormlordStormOfElementalFuryActive = if(9>=10,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Chosen javelins, electricity resistance applicability, shocking bursts, elemental-fury actions and divine ordination require explicit weapon, target and campaign context." },
+  { level = 10, name = "Stormlord 10: Stormlord Enhanced Javelins Bonus, Stormlord Electricity Resistance, Stormlord Shocking Burst Javelin Active, Stormlord Storm Of Elemental Fury Active / +1 divine", summary = "Complete Divine p. 65, level 10: StormlordEnhancedJavelinsBonus = if(10>=9,3,if(10>=5,2,if(10>=1,1,0))); StormlordElectricityResistance = if(10>=9,30,if(10>=7,20,if(10>=2,10,0))); StormlordShockingBurstJavelinActive = if(10>=6,1,0); StormlordStormOfElementalFuryActive = if(10>=10,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Chosen javelins, electricity resistance applicability, shocking bursts, elemental-fury actions and divine ordination require explicit weapon, target and campaign context." },
+]
+[classes.magic]
+feature_values = [
+  { at_level = 1, name = "StormlordEnhancedJavelinsBonus", values = { value = "if(CLASSLEVEL>=9,3,if(CLASSLEVEL>=5,2,if(CLASSLEVEL>=1,1,0)))" } },
+  { at_level = 1, name = "StormlordElectricityResistance", values = { value = "if(CLASSLEVEL>=9,30,if(CLASSLEVEL>=7,20,if(CLASSLEVEL>=2,10,0)))" } },
+  { at_level = 1, name = "StormlordShockingBurstJavelinActive", values = { value = "if(CLASSLEVEL>=6,1,0)" } },
+  { at_level = 1, name = "StormlordStormOfElementalFuryActive", values = { value = "if(CLASSLEVEL>=10,1,0)" } },
+]
+
+[[classes]]
+id = "Temple Raider of Olidammara"
+name = "Temple Raider of Olidammara"
+zh_name = "奥利达马拉神殿劫掠者"
+description = "10-level Chaotic dungeoneer prestige class with 4-level Wis prepared divine spellcasting, Trapfinding, Trap Sense, Sneak Attack (+3d6), Uncanny Dodge, Improved Uncanny Dodge, Skill Mastery, and the Luck domain."
+kind = "prestige"
+hit_die = 6
+max_level = 10
+attack = "three_quarter"
+fortitude = "poor"
+reflex = "good"
+will = "good"
+skill_points = 4
+class_skills = ["Appraise", "Climb", "Craft (Alchemy)", "Craft (Armorsmithing)", "Craft (Weaponsmithing)", "Decipher Script", "Disable Device", "Hide", "Jump", "Knowledge (Religion)", "Listen", "Move Silently", "Open Lock", "Profession", "Search", "Spot", "Tumble", "Use Magic Device", "Use Rope"]
+page = 67
+requirements = [
+  { alignment = { allowed = ["CG", "CN", "CE"] } },
+  { total_bab = { min = 5 } },
+  { skill_ranks = { specs = [{ name = "Disable Device", is_type = false, min_ranks = 4 }, { name = "Knowledge (Religion)", is_type = false, min_ranks = 1 }, { name = "Open Lock", is_type = false, min_ranks = 4 }, { name = "Search", is_type = false, min_ranks = 8 }], min_count = 4 } },
+]
+effects = [
+  { phase = "class", action = { action = "declare_variable", name = "SneakAttackDice", initial = { numerator = 0, denominator = 1 } }, source = { source = "complete_divine", reason = "Temple Raider Sneak Attack dice" } },
+  { phase = "class", action = { action = "modify_variable", names = ["SneakAttackDice"], expression = "if(ClassLevel_temple_20raider_20of_20olidammara>=8,3,if(ClassLevel_temple_20raider_20of_20olidammara>=5,2,if(ClassLevel_temple_20raider_20of_20olidammara>=2,1,0)))", source = { source = "complete_divine", reason = "Temple Raider Sneak Attack (+1d6 at L2/L5/L8)" } }, source = { source = "complete_divine", reason = "Temple Raider Sneak Attack" } },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Proficient with all simple weapons, rapier, light armor, and medium armor." },
+  { level = 1, name = "Trapfinding, Trap Sense +1 & Divine Spellcasting", summary = "Ex: Locate DC 20+ traps and disarm magic traps; +1 Reflex and dodge AC vs. traps (+2 at L4, +3 at L7, +4 at L10); prepares 1st–4th level Temple Raider divine spells." },
+  { level = 2, name = "Sneak Attack +1d6", summary = "Ex: +1d6 precision damage (+2d6 at L5, +3d6 at L8; stacks with Rogue)." },
+  { level = 3, name = "Uncanny Dodge", summary = "Ex: Retain Dexterity bonus to AC when flat-footed." },
+  { level = 4, name = "Save Bonus +1 & Trap Sense +2", summary = "Ex: +1 luck bonus on all saving throws (+2 at L7); Trap Sense +2." },
+  { level = 5, name = "Sneak Attack +2d6", summary = "Ex: Prestige Sneak Attack increases to +2d6." },
+  { level = 6, name = "Improved Uncanny Dodge", summary = "Ex: Cannot be flanked except by a Rogue 4+ levels higher." },
+  { level = 7, name = "Save Bonus +2 & Trap Sense +3", summary = "Ex: Luck bonus on saves rises to +2; Trap Sense +3." },
+  { level = 8, name = "Sneak Attack +3d6", summary = "Ex: Prestige Sneak Attack reaches +3d6." },
+  { level = 9, name = "Skill Mastery", summary = "Ex: Take 10 under stress with (3 + Int mod) chosen skills." },
+  { level = 10, name = "Luck Domain & Trap Sense +4", summary = "Gain Luck domain granted power (1/day reroll) and Luck spells added to list; Trap Sense +4." },
+]
+[classes.casting]
+ability = "WIS"
+mode = "prepared"
+power = "divine"
+slots = [
+  { level = 1, slots = [0, 0] },
+  { level = 2, slots = [0, 1] },
+  { level = 3, slots = [0, 1] },
+  { level = 4, slots = [0, 1, 1] },
+  { level = 5, slots = [0, 1, 1, 0] },
+  { level = 6, slots = [0, 1, 1, 1] },
+  { level = 7, slots = [0, 2, 1, 1, 0] },
+  { level = 8, slots = [0, 2, 1, 1, 1] },
+  { level = 9, slots = [0, 2, 2, 1, 1] },
+  { level = 10, slots = [0, 2, 2, 2, 1] },
+]
+[classes.magic]
+prepared_entire_list = true
+first_spell_level = 1
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple"], weapons = ["Rapier"], armor = ["light", "medium"], shields = [] },
+]
+
+[[classes]]
+id = "Ur-Priest"
+name = "Ur-Priest"
+zh_name = "窃神祭司"
+description = "10-level evil deity-defying prestige class siphoning accelerated 0th–9th level Wis prepared divine spellcasting from the Cleric list, plus Rebuke Undead, Divine Spell Resistance (15/20), Siphon Spell Power, and Steal Spell-Like Ability."
+kind = "prestige"
+hit_die = 8
+max_level = 10
+attack = "three_quarter"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = ["Bluff", "Concentration", "Craft (Alchemy)", "Craft (Armorsmithing)", "Craft (Weaponsmithing)", "Disguise", "Knowledge (Arcana)", "Knowledge (History)", "Knowledge (Religion)", "Knowledge (The Planes)", "Profession", "Spellcraft", "TYPE.Craft", "TYPE.Profession"]
+page = 70
+requirements = [
+  { alignment = { allowed = ["LE", "NE", "CE"] } },
+  { base_save = { save = "Fortitude", min = 3 } },
+  { base_save = { save = "Will", min = 3 } },
+  { skill_ranks = { specs = [{ name = "Bluff", is_type = false, min_ranks = 6 }], min_count = 1 } },
+  { skill_ranks = { specs = [{ name = "Knowledge (Arcana)", is_type = false, min_ranks = 5 }], min_count = 1 } },
+  { skill_ranks = { specs = [{ name = "Knowledge (Religion)", is_type = false, min_ranks = 8 }], min_count = 1 } },
+  { skill_ranks = { specs = [{ name = "Knowledge (The Planes)", is_type = false, min_ranks = 5 }], min_count = 1 } },
+  { skill_ranks = { specs = [{ name = "Spellcraft", is_type = false, min_ranks = 8 }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Iron Will" }], excluded = [], min_count = 1 } },
+]
+effects = [
+  { phase = "class", action = { action = "define_variable", name = "UrPriestDivineSR", expression = "if(ClassLevel_ur_2dpriest>=8,20,if(ClassLevel_ur_2dpriest>=4,15,0))" }, source = { source = "cd_minmax", rule_id = "35e:cd_minmax:ur-priest:urpriestdivinesr", reason = "Ur-Priest Divine Spell Resistance" } },
+]
+features = [
+  { level = 1, name = "Spells (1st)", summary = "Steals divine spell energy directly from the gods; WIS-based prepared divine spellcasting from the Cleric spell list.", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 2, name = "Rebuke Undead, Spells (2nd)", summary = "Rebukes or commands undead as an evil cleric of level equal to Ur-Priest level - 1.", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 3, name = "Spells (3rd)", summary = "Gains 3rd-level divine spell slots.", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 4, name = "Divine Spell Resistance 15, Spells (4th)", summary = "Gains Spell Resistance 15 against all divine spells and spell-like abilities of outsiders.", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 5, name = "Spells (5th)", summary = "Gains 5th-level divine spell slots.", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 6, name = "Siphon Spell Power, Spells (6th)", summary = "1/day combine lower-level spell slots to cast a higher-level spell; gains 6th-level slots.", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 7, name = "Spells (7th)", summary = "Gains 7th-level divine spell slots.", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 8, name = "Divine Spell Resistance 20, Spells (8th)", summary = "Divine Spell Resistance increases to 20; gains 8th-level slots.", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 9, name = "Spells (9th)", summary = "Gains 9th-level divine spell slots (with bonus WIS slots; 1 base slot at L10).", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 10, name = "Steal Spell-Like Ability, Spells (9th)", summary = "1/day steal a spell-like ability from a creature within 50 ft and use it up to 3 times in 24 hours.", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+]
+[classes.casting]
+ability = "WIS"
+mode = "prepared"
+power = "divine"
+slots = [
+  { level = 1, slots = [2, 1] },
+  { level = 2, slots = [3, 2, 1] },
+  { level = 3, slots = [3, 2, 2, 1] },
+  { level = 4, slots = [3, 3, 2, 2, 1] },
+  { level = 5, slots = [4, 3, 3, 2, 2, 1] },
+  { level = 6, slots = [4, 3, 3, 3, 2, 2, 1] },
+  { level = 7, slots = [4, 4, 3, 3, 3, 2, 2, 1] },
+  { level = 8, slots = [4, 4, 4, 3, 3, 3, 2, 2, 1] },
+  { level = 9, slots = [5, 4, 4, 4, 3, 3, 3, 2, 2, 0] },
+  { level = 10, slots = [5, 5, 4, 4, 4, 3, 3, 3, 2, 1] },
+]
+[classes.magic]
+prepared_entire_list = true
+save_dc_ability = "WIS"
+list_access = [
+  { at_level = 1, target_class = "Ur-Priest", list = "Cleric", divine_unless_on = [] },
+]
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple"], weapons = [], armor = [], shields = [] },
+]
+feature_values = [
+  { at_level = 2, name = "Rebuke Undead", values = { effective_cleric_level = "CLASSLEVEL-1" }, daily_uses = "3+max(CHA,0)" },
+  { at_level = 4, name = "Divine Spell Resistance", values = { sr_vs_divine = "if(CLASSLEVEL>=8,20,15)" } },
+]
+
+[[classes]]
+id = "Void Disciple"
+name = "Void Disciple"
+zh_name = "虚空门徒"
+description = "13-level cosmic seer prestige class advancing 8/13 arcane or divine spellcasting while wielding Sense Void remote perception, Moment of Clarity feat/skill bestowal, Altering the Course (+20 roll), Void Release, Void Suppression, and Void Strike."
+kind = "prestige"
+hit_die = 6
+max_level = 13
+attack = "half"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = ["Concentration", "Craft (Alchemy)", "Craft (Armorsmithing)", "Craft (Weaponsmithing)", "Diplomacy", "Heal", "Knowledge (Arcana)", "Knowledge (Architecture and Engineering)", "Knowledge (Dungeoneering)", "Knowledge (Geography)", "Knowledge (History)", "Knowledge (Local)", "Knowledge (Nature)", "Knowledge (Nobility and Royalty)", "Knowledge (Religion)", "Knowledge (The Planes)", "Profession", "Spellcraft"]
+page = 71
+requirements = [
+  { alignment = { allowed = ["NG", "LN", "TN", "CN", "NE"] } },
+  { skill_ranks = { specs = [{ name = "Spellcraft", is_type = false, min_ranks = 10 }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Heighten Spell" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Spell Penetration" }], excluded = [], min_count = 1 } },
+]
+advancement = [
+  { level = 2, scope = "any" },
+  { level = 4, scope = "any" },
+  { level = 5, scope = "any" },
+  { level = 6, scope = "any" },
+  { level = 8, scope = "any" },
+  { level = 10, scope = "any" },
+  { level = 11, scope = "any" },
+  { level = 12, scope = "any" },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Gains no additional weapon, armor, or shield proficiencies." },
+  { level = 1, name = "Sense Void 2/day", summary = "Su: Remote sensory projection out to 1,000 ft. (DC 25 Spellcraft; scales to 10 miles at L3, 100 miles at L6, 1,000 miles at L9, planar at L13; +1/day at L3, L6, L9, L12)." },
+  { level = 2, name = "Spells per Day (+1 Existing Class)", summary = "Advances existing spellcasting at levels 2, 4, 5, 6, 8, 10, 11, and 12." },
+  { level = 4, name = "Moment of Clarity 1/day", summary = "Su: Touch grants an ally any one feat or 8 temporary ranks in one skill for 1 round/level (2/day at L8)." },
+  { level = 7, name = "Altering the Course 1/day", summary = "Su: Immediate/free +20 insight bonus on one attack roll, saving throw, skill check, or ability check." },
+  { level = 8, name = "Moment of Clarity 2/day", summary = "Moment of Clarity usable twice per day." },
+  { level = 10, name = "Void Release 3/day", summary = "Su: Touch lets ally substitute highest ability modifier for another ability score for 1 round/level." },
+  { level = 12, name = "Void Suppression 1/day", summary = "Su: Melee touch forces foe to use lowest ability modifier for all abilities for 1 round/level (Will DC 10 + class level + Cha mod negates)." },
+  { level = 13, name = "Void Strike 1/day", summary = "Su: Melee touch bestows 1d4 negative levels (Fortitude DC 23 removes after 24 hr) and grants caster +5 temp HP per level bestowed." },
+]
+
+[[classes]]
+id = "Warpriest"
+name = "Warpriest"
+zh_name = "战祭司"
+description = "10-level frontline battlefield commander with full BAB, d10 HD, half divine spellcasting advancement, Glory/Domination bonus domain, Rally, Inflame, Mass Cure Light Wounds, Fear Aura, Heroes' Feast, Haste, Mass Heal, and Implacable Foe."
+kind = "prestige"
+hit_die = 10
+max_level = 10
+attack = "full"
+fortitude = "good"
+reflex = "poor"
+will = "poor"
+skill_points = 2
+class_skills = ["Concentration", "Craft (Alchemy)", "Craft (Armorsmithing)", "Craft (Weaponsmithing)", "Diplomacy", "Handle Animal", "Knowledge (History)", "Ride", "Sense Motive", "Spellcraft", "Swim"]
+page = 74
+requirements = [
+  { total_bab = { min = 5 } },
+  { skill_ranks = { specs = [{ name = "Diplomacy", is_type = false, min_ranks = 8 }, { name = "Sense Motive", is_type = false, min_ranks = 5 }], min_count = 2 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Combat Casting" }], excluded = [], min_count = 1 } },
+  { spell_type = { specs = [{ spell_type = "Divine", min_level = 1 }], count = 1 } },
+]
+advancement = [
+  { level = 2, scope = "divine" },
+  { level = 4, scope = "divine" },
+  { level = 6, scope = "divine" },
+  { level = 8, scope = "divine" },
+  { level = 10, scope = "divine" },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Proficient with all simple and martial weapons, all armor types, and all shields (including tower shields)." },
+  { level = 1, name = "Bonus Domain, Rally & Turn/Rebuke Undead", summary = "Gain Glory domain (if turning) or Domination domain (if rebuking); standard action grants allies in 60 ft. a fresh save vs. fear at +1 morale/level; levels stack for Turn/Rebuke Undead." },
+  { level = 2, name = "Inflame +2 & Spells per Day (+1 Divine)", summary = "Ex: Full-round speech grants allies +2 morale save bonus vs. charm/fear (+4 at L4, +6 at L6, +8 at L8) for 5 min + 1 min/level; advances divine casting at even levels (2, 4, 6, 8, 10)." },
+  { level = 3, name = "Mass Cure Light Wounds 1/day", summary = "Sp: Cast Mass Cure Light Wounds 1/day (CL = total divine + Warpriest levels)." },
+  { level = 5, name = "Fear Aura 1/day", summary = "Su: 20-ft.-radius fear aura for 1 round/level (Will DC 10 + class level + Cha mod negates)." },
+  { level = 6, name = "Heroes' Feast 1/day", summary = "Sp: Cast Heroes' Feast 1/day." },
+  { level = 7, name = "Haste 3/day", summary = "Sp: Cast Haste 3/day." },
+  { level = 9, name = "Mass Heal 1/day", summary = "Sp: Cast Mass Heal 1/day." },
+  { level = 10, name = "Implacable Foe", summary = "Su: Spend 1 turn/rebuke attempt as standard action so allies within 100 ft. continue fighting down to -20 HP for 1 round/level." },
+]
+[classes.magic]
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple", "Martial"], weapons = [], armor = ["light", "medium", "heavy"], shields = ["buckler", "light", "heavy", "tower"] },
+]
+
+# ==============================================================================
+# Complete Divine Web Enhancement ("More Divinity") Prestige Classes (4)
+# ==============================================================================
+
+[[classes]]
+id = "Dweomerkeeper"
+name = "Dweomerkeeper"
+zh_name = "魔网守护者"
+description = "10-level arcane/divine weave-master prestige class (Complete Divine Web Enhancement) advancing full spellcasting (10/10) with spontaneous Mantle of Spells (5 spells), at-will Arcane Sight, Supernatural Spell (4/day componentless/SR-ignoring casting), and Cloak of Mysteries (-1 metamagic cost)."
+kind = "prestige"
+hit_die = 6
+max_level = 10
+attack = "half"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = ["Concentration", "Craft (Alchemy)", "Craft (Armorsmithing)", "Craft (Weaponsmithing)", "Diplomacy", "Heal", "Knowledge (Arcana)", "Knowledge (Architecture and Engineering)", "Knowledge (Dungeoneering)", "Knowledge (Geography)", "Knowledge (History)", "Knowledge (Local)", "Knowledge (Nature)", "Knowledge (Nobility and Royalty)", "Knowledge (Religion)", "Knowledge (The Planes)", "Profession", "Spellcraft", "TYPE.Craft", "TYPE.Knowledge", "TYPE.Profession"]
+page = 1
+requirements = [
+  { skill_ranks = { specs = [{ name = "Knowledge (Arcana)", is_type = false, min_ranks = 8 }, { name = "Spellcraft", is_type = false, min_ranks = 8 }], min_count = 2 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "type", value = "ItemCreation" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "type", value = "Metamagic" }], excluded = [], min_count = 1 } },
+  { spell_type = { specs = [{ spell_type = "Arcane", min_level = 1 }], count = 1 } },
+  { spell_type = { specs = [{ spell_type = "Divine", min_level = 1 }], count = 1 } },
+]
+effects = [
+  { phase = "class", action = { action = "define_variable", name = "SupernaturalSpellDailyUses", expression = "if(ClassLevel_dweomerkeeper>=4,1+floor((ClassLevel_dweomerkeeper-4)/2),0)" }, source = { source = "dweomerkeeper_w5", rule_id = "35e:dweomerkeeper_w5:dweomerkeeper:supernaturalspelldailyuses", reason = "Dweomerkeeper: SupernaturalSpellDailyUses (Dweomerkeeper)" } },
+  { phase = "class", action = { action = "define_variable", name = "CloakOfMysteriesMetamagicReduction", expression = "if(ClassLevel_dweomerkeeper>=10,1,0)" }, source = { source = "dweomerkeeper_w5", rule_id = "35e:dweomerkeeper_w5:dweomerkeeper:cloakofmysteriesmetamagicreduction", reason = "Dweomerkeeper: CloakOfMysteriesMetamagicReduction (Dweomerkeeper)" } },
+  { phase = "class", action = { action = "define_variable", name = "DweomerkeeperMantleOfSpellsCount", expression = "floor((ClassLevel_dweomerkeeper+1)/2)" }, source = { source = "cd_we_minmax", rule_id = "35e:cd_we_minmax:class:dweomerkeeper:dweomerkeepermantleofspellscount", reason = "Complete Divine Web Enhancement Dweomerkeeper: DweomerkeeperMantleOfSpellsCount" } },
+  { phase = "class", action = { action = "define_variable", name = "DweomerkeeperSupernaturalSpellUses", expression = "if(ClassLevel_dweomerkeeper>=10,4,if(ClassLevel_dweomerkeeper>=8,3,if(ClassLevel_dweomerkeeper>=6,2,if(ClassLevel_dweomerkeeper>=4,1,0))))" }, source = { source = "cd_we_minmax", rule_id = "35e:cd_we_minmax:class:dweomerkeeper:dweomerkeepersupernaturalspelluses", reason = "Complete Divine Web Enhancement Dweomerkeeper: DweomerkeeperSupernaturalSpellUses" } },
+  { phase = "class", action = { action = "define_variable", name = "DweomerkeeperCloakOfMysteriesReduction", expression = "if(ClassLevel_dweomerkeeper>=10,1,0)" }, source = { source = "cd_we_minmax", rule_id = "35e:cd_we_minmax:class:dweomerkeeper:dweomerkeepercloakofmysteriesreduction", reason = "Complete Divine Web Enhancement Dweomerkeeper: DweomerkeeperCloakOfMysteriesReduction" } },
+]
+advancement = [
+  { level = 1, scope = "any" },
+  { level = 2, scope = "any" },
+  { level = 3, scope = "any" },
+  { level = 4, scope = "any" },
+  { level = 5, scope = "any" },
+  { level = 6, scope = "any" },
+  { level = 7, scope = "any" },
+  { level = 8, scope = "any" },
+  { level = 9, scope = "any" },
+  { level = 10, scope = "any" },
+]
+features = [
+  { level = 1, name = "Mantle of spells / +1 selected any", summary = "Complete Divine Web Enhancement Dweomerkeeper, level 1: DweomerkeeperMantleOfSpellsCount = floor((1+1)/2); DweomerkeeperSupernaturalSpellUses = if(1>=10,4,if(1>=8,3,if(1>=6,2,if(1>=4,1,0)))); DweomerkeeperCloakOfMysteriesReduction = if(1>=10,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Magic-domain access, mantle selections and supernatural component and SR exceptions require explicit spell-level adjudication." },
+  { level = 2, name = "Dweomerkeeper feature progression / +1 selected any", summary = "Complete Divine Web Enhancement Dweomerkeeper, level 2: DweomerkeeperMantleOfSpellsCount = floor((2+1)/2); DweomerkeeperSupernaturalSpellUses = if(2>=10,4,if(2>=8,3,if(2>=6,2,if(2>=4,1,0)))); DweomerkeeperCloakOfMysteriesReduction = if(2>=10,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Magic-domain access, mantle selections and supernatural component and SR exceptions require explicit spell-level adjudication." },
+  { level = 3, name = "Mantle of spells / +1 selected any", summary = "Complete Divine Web Enhancement Dweomerkeeper, level 3: DweomerkeeperMantleOfSpellsCount = floor((3+1)/2); DweomerkeeperSupernaturalSpellUses = if(3>=10,4,if(3>=8,3,if(3>=6,2,if(3>=4,1,0)))); DweomerkeeperCloakOfMysteriesReduction = if(3>=10,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Magic-domain access, mantle selections and supernatural component and SR exceptions require explicit spell-level adjudication." },
+  { level = 4, name = "Supernatural spell / +1 selected any", summary = "Complete Divine Web Enhancement Dweomerkeeper, level 4: DweomerkeeperMantleOfSpellsCount = floor((4+1)/2); DweomerkeeperSupernaturalSpellUses = if(4>=10,4,if(4>=8,3,if(4>=6,2,if(4>=4,1,0)))); DweomerkeeperCloakOfMysteriesReduction = if(4>=10,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Magic-domain access, mantle selections and supernatural component and SR exceptions require explicit spell-level adjudication." },
+  { level = 5, name = "Mantle of spells / +1 selected any", summary = "Complete Divine Web Enhancement Dweomerkeeper, level 5: DweomerkeeperMantleOfSpellsCount = floor((5+1)/2); DweomerkeeperSupernaturalSpellUses = if(5>=10,4,if(5>=8,3,if(5>=6,2,if(5>=4,1,0)))); DweomerkeeperCloakOfMysteriesReduction = if(5>=10,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Magic-domain access, mantle selections and supernatural component and SR exceptions require explicit spell-level adjudication." },
+  { level = 6, name = "Supernatural spell 2/day / +1 selected any", summary = "Complete Divine Web Enhancement Dweomerkeeper, level 6: DweomerkeeperMantleOfSpellsCount = floor((6+1)/2); DweomerkeeperSupernaturalSpellUses = if(6>=10,4,if(6>=8,3,if(6>=6,2,if(6>=4,1,0)))); DweomerkeeperCloakOfMysteriesReduction = if(6>=10,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Magic-domain access, mantle selections and supernatural component and SR exceptions require explicit spell-level adjudication." },
+  { level = 7, name = "Mantle of spells / +1 selected any", summary = "Complete Divine Web Enhancement Dweomerkeeper, level 7: DweomerkeeperMantleOfSpellsCount = floor((7+1)/2); DweomerkeeperSupernaturalSpellUses = if(7>=10,4,if(7>=8,3,if(7>=6,2,if(7>=4,1,0)))); DweomerkeeperCloakOfMysteriesReduction = if(7>=10,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Magic-domain access, mantle selections and supernatural component and SR exceptions require explicit spell-level adjudication." },
+  { level = 8, name = "Supernatural spell 3/day / +1 selected any", summary = "Complete Divine Web Enhancement Dweomerkeeper, level 8: DweomerkeeperMantleOfSpellsCount = floor((8+1)/2); DweomerkeeperSupernaturalSpellUses = if(8>=10,4,if(8>=8,3,if(8>=6,2,if(8>=4,1,0)))); DweomerkeeperCloakOfMysteriesReduction = if(8>=10,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Magic-domain access, mantle selections and supernatural component and SR exceptions require explicit spell-level adjudication." },
+  { level = 9, name = "Mantle of spells / +1 selected any", summary = "Complete Divine Web Enhancement Dweomerkeeper, level 9: DweomerkeeperMantleOfSpellsCount = floor((9+1)/2); DweomerkeeperSupernaturalSpellUses = if(9>=10,4,if(9>=8,3,if(9>=6,2,if(9>=4,1,0)))); DweomerkeeperCloakOfMysteriesReduction = if(9>=10,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Magic-domain access, mantle selections and supernatural component and SR exceptions require explicit spell-level adjudication." },
+  { level = 10, name = "Cloak of mysteries; supernatural spell 4/day / +1 selected any", summary = "Complete Divine Web Enhancement Dweomerkeeper, level 10: DweomerkeeperMantleOfSpellsCount = floor((10+1)/2); DweomerkeeperSupernaturalSpellUses = if(10>=10,4,if(10>=8,3,if(10>=6,2,if(10>=4,1,0)))); DweomerkeeperCloakOfMysteriesReduction = if(10>=10,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Magic-domain access, mantle selections and supernatural component and SR exceptions require explicit spell-level adjudication." },
+]
+[classes.magic]
+feature_values = [
+  { at_level = 1, name = "DweomerkeeperMantleOfSpellsCount", values = { value = "floor((CLASSLEVEL+1)/2)" } },
+  { at_level = 1, name = "DweomerkeeperSupernaturalSpellUses", values = { value = "if(CLASSLEVEL>=10,4,if(CLASSLEVEL>=8,3,if(CLASSLEVEL>=6,2,if(CLASSLEVEL>=4,1,0))))" } },
+  { at_level = 1, name = "DweomerkeeperCloakOfMysteriesReduction", values = { value = "if(CLASSLEVEL>=10,1,0)" } },
+]
+
+[[classes]]
+id = "Master of Shrouds"
+name = "Master of Shrouds"
+zh_name = "裹尸布大师"
+description = "10-level incorporeal-undead summoner prestige class (Complete Divine Web Enhancement) advancing half divine spellcasting while summoning shadows, allips, wraiths, spectres, and greater shadows and stacking Rebuke Undead."
+kind = "prestige"
+hit_die = 8
+max_level = 10
+attack = "three_quarter"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = ["Concentration", "Craft (Alchemy)", "Craft (Armorsmithing)", "Craft (Weaponsmithing)", "Diplomacy", "Intimidate", "Knowledge (Arcana)", "Knowledge (Religion)", "Profession", "Spellcraft"]
+page = 3
+requirements = [
+  { base_save = { save = "Will", min = 5 } },
+  { spell_type = { specs = [{ spell_type = "Divine", min_level = 1 }], count = 1 } },
+]
+advancement = [
+  { level = 2, scope = "divine" },
+  { level = 4, scope = "divine" },
+  { level = 6, scope = "divine" },
+  { level = 8, scope = "divine" },
+  { level = 10, scope = "divine" },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Proficient with all simple weapons, all armor types, and shields." },
+  { level = 1, name = "Summon Undead I (Shadow/Allip) & Extra Turning", summary = "Sp: Summon 1 shadow or allip (+4 rebuke check/damage vs. summoned undead); gain Extra Turning bonus feat and stack class levels for Rebuke Undead." },
+  { level = 2, name = "Spells per Day (+1 Divine)", summary = "Advances existing divine spellcasting at even levels (2, 4, 6, 8, 10)." },
+  { level = 3, name = "Summon Undead II (2 Shadows/Allips)", summary = "Sp: Summon 2 shadows or 2 allips." },
+  { level = 5, name = "Summon Undead III (2 Wraiths)", summary = "Sp: Summon up to 2 wraiths." },
+  { level = 7, name = "Summon Undead IV (2 Spectres)", summary = "Sp: Summon up to 2 spectres." },
+  { level = 9, name = "Summon Undead V (2 Greater Shadows)", summary = "Sp: Summon up to 2 greater shadows." },
+]
+[classes.magic]
+bonus_feats = [{ level = 1, feat = "Extra Turning" }]
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple"], weapons = [], armor = ["light", "medium", "heavy"], shields = ["buckler", "light", "heavy"] },
+]
+
+[[classes]]
+id = "Moon Guardian"
+name = "Moon Guardian"
+zh_name = "月卫"
+description = "5-level Good-aligned afflicted-lycanthrope divine prestige class (Complete Divine Web Enhancement) granting bonus Natural Spell, alignment-safe Voluntary Change, move-action Rapid Change, free-action Instantaneous Change, and 2/5 divine casting."
+kind = "prestige"
+hit_die = 8
+max_level = 5
+attack = "full"
+fortitude = "good"
+reflex = "good"
+will = "poor"
+skill_points = 2
+class_skills = ["Concentration", "Craft (Alchemy)", "Craft (Armorsmithing)", "Craft (Weaponsmithing)", "Knowledge (Religion)", "Spellcraft"]
+page = 5
+requirements = [
+  { alignment = { allowed = ["LG", "NG", "CG"] } },
+  { spell_type = { specs = [{ spell_type = "Divine", min_level = 3 }], count = 1 } },
+]
+advancement = [
+  { level = 2, scope = "divine" },
+  { level = 4, scope = "divine" },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Gains no additional weapon, armor, or shield proficiencies." },
+  { level = 1, name = "Natural Spell & Voluntary Change", summary = "Gain Natural Spell as a bonus feat; Ex: voluntarily shift into animal/hybrid form without alignment change, and retry failed Control Shape checks to resume humanoid form every round." },
+  { level = 2, name = "Spells per Day (+1 Divine)", summary = "Advances existing divine spellcasting at levels 2 and 4." },
+  { level = 3, name = "Rapid Change", summary = "Ex: Make Control Shape checks as a move action (1/round)." },
+  { level = 5, name = "Instantaneous Change", summary = "Ex: Make Control Shape checks as an immediate/free action (1/round, even off-turn)." },
+]
+
+[[classes]]
+id = "Nightcloak"
+name = "Nightcloak"
+zh_name = "夜氅祭司"
+description = "10-level Neutral Evil shadow-cultist prestige class (Complete Divine Web Enhancement) advancing full spellcasting (10/10) with +2 CL on Darkness spells, magical-darkness sight, Shadow Talk, Modify Memory, +Int to saves, shadow summoning, and Dominate Monster."
+kind = "prestige"
+hit_die = 8
+max_level = 10
+attack = "three_quarter"
+fortitude = "good"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = ["Bluff", "Concentration", "Craft (Alchemy)", "Craft (Armorsmithing)", "Craft (Weaponsmithing)", "Diplomacy", "Heal", "Hide", "Knowledge (Arcana)", "Knowledge (History)", "Knowledge (Religion)", "Knowledge (The Planes)", "Move Silently", "Perform (Oratory)", "Perform (String Instruments)", "Profession", "Spellcraft"]
+page = 8
+requirements = [
+  { alignment = { allowed = ["NE"] } },
+  { total_bab = { min = 3 } },
+  { skill_ranks = { specs = [{ name = "Bluff", is_type = false, min_ranks = 2 }, { name = "Hide", is_type = false, min_ranks = 4 }, { name = "Move Silently", is_type = false, min_ranks = 2 }], min_count = 3 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Iron Will" }], excluded = [], min_count = 1 } },
+  { spell_type = { specs = [{ spell_type = "Divine", min_level = 3 }], count = 1 } },
+]
+advancement = [
+  { level = 1, scope = "any" },
+  { level = 2, scope = "any" },
+  { level = 3, scope = "any" },
+  { level = 4, scope = "any" },
+  { level = 5, scope = "any" },
+  { level = 6, scope = "any" },
+  { level = 7, scope = "any" },
+  { level = 8, scope = "any" },
+  { level = 9, scope = "any" },
+  { level = 10, scope = "any" },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Gains no additional weapon, armor, or shield proficiencies." },
+  { level = 1, name = "Might of Darkness & Spells per Day (+1 Existing Class)", summary = "Ex: Cast spells with the Darkness descriptor at +2 caster level; advances existing spellcasting at every level (1–10)." },
+  { level = 2, name = "Eyes of Night", summary = "Ex: Gain darkvision 60 ft., see 10 ft. through magical darkness, and immunity to magical blindness." },
+  { level = 4, name = "Shadow Talk", summary = "Su: Free action whisper short mental messages to fellow worshipers within 500 ft." },
+  { level = 5, name = "True Lies 1/day", summary = "Sp: Cast Modify Memory 1/day (CL = character level, DC 10 + 1/2 character level + Cha mod)." },
+  { level = 7, name = "Grace of the Dark", summary = "Ex: Add positive Intelligence bonus to all saving throws." },
+  { level = 8, name = "Minions of Night 1/week", summary = "Sp: Standard action summon 1 shadow per Nightcloak level for 1 round/level." },
+  { level = 10, name = "Voice of Ineffable Evil 1/day", summary = "Sp: Command a target as Dominate Monster (24-hr duration, verbal component, CL = character level) 1/day." },
+]
+[classes.magic]
+descriptor_bonuses = [
+  { at_level = 1, descriptor = "Darkness", caster_level = 2 },
+]

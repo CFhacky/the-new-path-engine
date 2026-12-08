@@ -1,0 +1,891 @@
+format = "gladius.module"
+
+# ==============================================================================
+# D&D 3.5e Player's Guide to Faerun — Feats
+#   - Section 1: Shadow Weave, General, Item Creation & Metamagic Feats (12)
+#   - Section 2: 3.5e Faerun Regional Feats (46, pp. 33–46)
+#   - Section 3: Faerun Initiate Feats (11, pp. 80–82)
+#   - Section 4: Chapter 5 Epic Feats of Faerun (11, pp. 135–137)
+#   - Section 5: Chapter 7 Exalted & Vile Feats of Faerun (6, pp. 176–177)
+#
+# Cross-Book Canonical Deduplication & Disambiguation Notes:
+#   - Arcane Preparation, Delay Spell, Persistent Spell, and Twin Spell are
+#     canonically defined in complete_arcane and omitted here.
+#   - Craft Harper Item, Create Portal, and Spellfire Wielder are canonically
+#     authored in frcs and omitted here.
+#   - PGtF Regional/FR feats that share a base name with distinct feats in
+#     ghostwalk, oriental_adventures, complete_arcane, complete_warrior,
+#     expanded_psionics_handbook, epic_level_handbook, miniatures, dmg, or
+#     races_of_eberron are disambiguated as `<Name> (Faerun)` or
+#     `Tenacious Magic (Shadow Weave)` / `Axiomatic Strike (Epic)`.
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# Section 1: Shadow Weave, General, Item Creation & Metamagic Feats (12)
+# ------------------------------------------------------------------------------
+
+[[feats]]
+id = "Shadow Weave Magic"
+name = "Shadow Weave Magic"
+feat_types = ["General"]
+summary = "Req: Wis 15 or patron deity Shar. Permanently attune to Shar's Shadow Weave instead of Mystra's Weave: +1 save DC and +1 CL checks vs. SR on Enchantment, Illusion, and Necromancy spells; -1 CL on Evocation and Transmutation spells (except [Darkness] spells); cannot cast [Light] spells or activate spell-completion/spell-trigger [Light] items; safely activate and craft Shadow Weave items."
+page = 43
+requirements = [
+  { stat = { stat = "WIS", min = 13 } },
+]
+
+[[feats]]
+id = "Insidious Magic"
+name = "Insidious Magic"
+feat_types = ["Metamagic", "Wizard", "General"]
+summary = "Req: Shadow Weave Magic. Any Weave user employing a divination spell, SLA, or item (such as detect magic or see invisibility) to detect or reveal your non-Evocation, non-Transmutation spells must pass a caster level check (DC 11 + your CL)."
+page = 40
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Shadow Weave Magic" }], excluded = [], min_count = 1 } },
+]
+
+[[feats]]
+id = "Pernicious Magic"
+name = "Pernicious Magic"
+feat_types = ["Metamagic", "Wizard", "General"]
+summary = "Req: Shadow Weave Magic. Gain +4 bonus on caster level checks to overcome the spell resistance of any Weave user (stacks with Spell Penetration; excludes Evocation and Transmutation spells)."
+page = 42
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Shadow Weave Magic" }], excluded = [], min_count = 1 } },
+]
+
+[[feats]]
+id = "Tenacious Magic (Shadow Weave)"
+name = "Tenacious Magic (Shadow Weave)"
+feat_types = ["Metamagic", "Wizard"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Shadow Weave Magic" }], excluded = [], min_count = 1 } },
+]
+summary = "Req: Shadow Weave Magic. Your Shadow Weave spells (except Evocation and Transmutation) resist Weave-based dispelling at DC (15 + your caster level) instead of DC (11 + your caster level)."
+page = 45
+
+[[feats]]
+id = "Innate Spell (Faerun)"
+name = "Innate Spell (Faerun)"
+feat_types = ["Metamagic", "Wizard"]
+repeatable = true
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [
+    { kind = "name", value = "Quicken Spell" },
+    { kind = "name", value = "Silent Spell" },
+    { kind = "name", value = "Still Spell" },
+  ], excluded = [], min_count = 3 } },
+]
+summary = "Req: Quicken Spell, Silent Spell, Still Spell. Permanently dedicate one spell slot of the chosen spell's actual level to use that known spell 3/day as a spell-like ability (requires 50x-value focus for costly materials and normal XP costs)."
+page = 39
+
+[[feats]]
+id = "Inscribe Rune"
+name = "Inscribe Rune"
+feat_types = ["ItemCreation", "Wizard"]
+requirements = [
+  { stat = { stat = "INT", min = 13 } },
+  { class_requirement = { specs = [{ kind = "spellcaster", value = { min_level = 5 } }], min_count = 1 } },
+  { spell_type = { specs = [{ spell_type = "Divine", min_level = 1 }], count = 1 } },
+]
+summary = "Req: Int 13, divine caster level 5th, appropriate Craft skill. Inscribe prepared divine spells onto objects as touch-triggered single-use runes (base price = spell level x CL x 50 gp; 0-level counts as 1/2)."
+page = 40
+
+[[feats]]
+id = "Magical Artisan (Faerun)"
+name = "Magical Artisan (Faerun)"
+feat_types = ["General"]
+repeatable = true
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "type", value = "ItemCreation" }], excluded = [], min_count = 1 } },
+]
+summary = "Req: Any Item Creation feat. Choose one Item Creation feat you possess; pay only 75% of the normal base gp and XP cost when crafting magic items with that feat."
+page = 41
+
+[[feats]]
+id = "Portal Master"
+name = "Portal Master"
+feat_types = ["ItemCreation", "Wizard"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Craft Wondrous Item" }, { kind = "name", value = "Create Portal" }], excluded = [], min_count = 2 } },
+]
+summary = "Req: Craft Wondrous Item, Create Portal. Craft portals at 50% of normal cost (does not stack with Magical Artisan) and spend a standard action making a Spellcraft check to stabilize malfunctioning portals for 1 minute."
+page = 42
+
+[[feats]]
+id = "Reactive Counterspell"
+name = "Reactive Counterspell"
+feat_types = ["General"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Improved Counterspell" }, { kind = "name", value = "Improved Initiative" }], excluded = [], min_count = 2 } },
+]
+summary = "Req: Improved Counterspell, Improved Initiative. 1/round while not flat-footed, counterspell an opponent's spell without having readied an action, expending your next turn's action."
+page = 42
+
+[[feats]]
+id = "Signature Spell"
+name = "Signature Spell"
+feat_types = ["General"]
+repeatable = true
+summary = "Req: Spell Mastery. Choose one spell mastered via Spell Mastery; spontaneously convert any prepared arcane spell of equal or higher level into that signature spell."
+page = 43
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Spell Mastery" }], excluded = [], min_count = 1 } },
+]
+
+[[feats]]
+id = "Spell Thematics"
+name = "Spell Thematics"
+feat_types = ["General"]
+requirements = [
+  { spell_type = { specs = [{ spell_type = "Arcane", min_level = 1 }], count = 1 } },
+]
+summary = "Req: Arcane caster level 1st. Spellcraft checks to identify your visually themed spells take +4 DC, and you designate 1 known spell per spell level as a thematic spell cast at +1 caster level."
+page = 44
+
+[[feats]]
+id = "Spellcasting Prodigy (Faerun)"
+name = "Spellcasting Prodigy (Faerun)"
+feat_types = ["General"]
+summary = "1st level only (3.5e Faerun update). Treat your primary spellcasting ability score (Int, Wis, or Cha) as 2 points higher solely for determining bonus spells per day."
+page = 44
+
+# ------------------------------------------------------------------------------
+# Section 2: 3.5e Faerun Regional Feats (45, pp. 33–46)
+# ------------------------------------------------------------------------------
+
+[[feats]]
+id = "Arcane Schooling"
+name = "Arcane Schooling"
+feat_types = ["Regional"]
+summary = "Regional (1st level only). Choose Bard, Sorcerer, or Wizard: activate spell trigger items as if having 1 level in that class, and treat that class as an additional favored class."
+page = 33
+
+[[feats]]
+id = "Artist (Faerun)"
+name = "Artist (Faerun)"
+feat_types = ["Regional"]
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "SKILL.TYPE=Perform", operation = "add", value = { numerator = 2, denominator = 1 }, source = { source = "PGtF p.33", reason = "Artist regional feat" } } }, source = { source = "PGtF p.33", reason = "Artist (Faerun)" } },
+]
+summary = "Regional (1st level only). Gain +2 bonus on all Perform checks and on 1 chosen artistic Craft skill (calligraphy, painting, sculpting, or weaving), plus +3 daily uses of Bardic Music if possessed."
+page = 33
+
+[[feats]]
+id = "Axethrower"
+name = "Axethrower"
+feat_types = ["Regional"]
+summary = "Regional (1st level only). Use Strength modifier instead of Dexterity modifier on ranged attack rolls made with thrown weapons (axes, spears, javelins, etc.)."
+page = 33
+
+[[feats]]
+id = "Blooded"
+name = "Blooded"
+feat_types = ["Regional"]
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "COMBAT.INITIATIVE", operation = "add", value = { numerator = 2, denominator = 1 }, source = { source = "PGtF p.35", reason = "Blooded regional feat" } } }, source = { source = "PGtF p.35", reason = "Blooded" } },
+  { phase = "feat", action = { action = "modify", modifier = { target = "SKILL.Spot", operation = "add", value = { numerator = 2, denominator = 1 }, source = { source = "PGtF p.35", reason = "Blooded regional feat" } } }, source = { source = "PGtF p.35", reason = "Blooded" } },
+]
+summary = "Regional (1st level only). Gain +2 bonus on Initiative checks, +2 bonus on Spot checks, and immunity to the shaken condition."
+page = 35
+
+[[feats]]
+id = "Bloodline of Fire"
+name = "Bloodline of Fire"
+feat_types = ["Regional"]
+summary = "Regional (Calimshan, 1st level only). Gain +4 bonus on saving throws against fire effects and cast all [Fire] descriptor spells at +2 caster level."
+page = 35
+
+[[feats]]
+id = "Bullheaded"
+name = "Bullheaded"
+feat_types = ["Regional"]
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "SAVE.Will", operation = "add", value = { numerator = 2, denominator = 1 }, source = { source = "PGtF p.37", reason = "Bullheaded regional feat" } } }, source = { source = "PGtF p.37", reason = "Bullheaded" } },
+]
+summary = "Regional (1st level only). Gain +2 bonus on all Will saving throws and immunity to the shaken condition."
+page = 37
+
+[[feats]]
+id = "Cosmopolitan"
+name = "Cosmopolitan"
+feat_types = ["Regional"]
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "SKILL.Bluff,Gather Information,Sense Motive", operation = "add", value = { numerator = 2, denominator = 1 }, source = { source = "PGtF p.37", reason = "Cosmopolitan regional feat" } } }, source = { source = "PGtF p.37", reason = "Cosmopolitan" } },
+]
+summary = "Regional (1st level only). Gain +2 bonus on Bluff, Gather Information, and Sense Motive checks."
+page = 37
+
+[[feats]]
+id = "Dauntless"
+name = "Dauntless"
+feat_types = ["Regional"]
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "HP.CURRENTMAX", operation = "add", value = { numerator = 5, denominator = 1 }, source = { source = "PGtF p.37", reason = "Dauntless regional feat" } } }, source = { source = "PGtF p.37", reason = "Dauntless" } },
+]
+summary = "Regional (1st level only). Gain +5 hit points (stacks with Toughness)."
+page = 37
+
+[[feats]]
+id = "Daylight Adaptation (Faerun)"
+name = "Daylight Adaptation (Faerun)"
+feat_types = ["Regional"]
+summary = "Regional (Underdark races, 1st level only). You are neither dazzled nor blinded by bright light or natural sunlight (universal spells such as sunbeam or sunburst still affect you normally)."
+page = 37
+
+[[feats]]
+id = "Discipline (Faerun)"
+name = "Discipline (Faerun)"
+feat_types = ["Regional"]
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "SAVE.Will", operation = "add", value = { numerator = 2, denominator = 1 }, source = { source = "PGtF p.38", reason = "Discipline regional feat" } } }, source = { source = "PGtF p.38", reason = "Discipline (Faerun)" } },
+  { phase = "feat", action = { action = "modify", modifier = { target = "SKILL.Concentration", operation = "add", value = { numerator = 2, denominator = 1 }, source = { source = "PGtF p.38", reason = "Discipline regional feat" } } }, source = { source = "PGtF p.38", reason = "Discipline (Faerun)" } },
+]
+summary = "Regional (1st level only). Gain +2 bonus on Will saving throws and +2 bonus on Concentration checks."
+page = 38
+
+[[feats]]
+id = "Dreadful Wrath"
+name = "Dreadful Wrath"
+feat_types = ["Regional"]
+summary = "Regional (1st level only). Whenever you charge, full-attack, or cast an offensive spell, gain Frightful Presence (20-ft. radius; enemies pass Will DC 10 + 1/2 character lvl + Cha mod or shaken 1 min; 24-hr immunity on save or exposure, Ex)."
+page = 38
+
+[[feats]]
+id = "Education (Faerun)"
+name = "Education (Faerun)"
+feat_types = ["Regional"]
+summary = "Regional (1st level only). All Knowledge skills are permanent class skills for all your current and future classes, and you gain +2 bonus on two chosen Knowledge skills."
+page = 38
+
+[[feats]]
+id = "Ethran"
+name = "Ethran"
+feat_types = ["Regional", "General"]
+summary = "Regional (Rashemen female human, 1st level only). Gain +2 bonus on Handle Animal and Survival checks, +2 on Charisma-based checks with Rashemis, and eligibility to participate in Rashemi circle magic."
+page = 38
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "SKILL.Handle Animal,Survival", operation = "add", value = { numerator = 2, denominator = 1 }, source = { source = "PGtF p.38", reason = "Ethran regional feat" } } }, source = { source = "PGtF p.38", reason = "Ethran" } },
+]
+
+[[feats]]
+id = "Fearless"
+name = "Fearless"
+feat_types = ["Regional"]
+summary = "Regional (1st level only). Gain complete immunity to all magical and nonmagical fear effects."
+page = 38
+
+[[feats]]
+id = "Fleet of Foot (Faerun)"
+name = "Fleet of Foot (Faerun)"
+feat_types = ["Regional"]
+summary = "Regional (1st level only). Base land speed increases by +10 ft. when wearing light or no armor and not carrying a heavy load (stacks with class speed bonuses)."
+page = 38
+
+[[feats]]
+id = "Foe Hunter (Faerun)"
+name = "Foe Hunter (Faerun)"
+feat_types = ["Regional"]
+summary = "Regional (1st level only). Gain a regional Favored Enemy (+2 Bluff, Listen, Sense Motive, Spot, Survival, and weapon damage, stacking with Ranger Favored Enemy of the same type)."
+page = 38
+
+[[feats]]
+id = "Forester"
+name = "Forester"
+feat_types = ["Regional"]
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "SKILL.Hide,Listen,Move Silently,Spot", operation = "add", value = { numerator = 1, denominator = 1 }, source = { source = "PGtF p.39", reason = "Forester regional feat" } } }, source = { source = "PGtF p.39", reason = "Forester" } },
+]
+summary = "Regional (1st level only). Gain +1 bonus on Hide, Listen, Move Silently, and Spot checks, increasing to +3 while in forest terrain."
+page = 39
+
+[[feats]]
+id = "Forgeheart"
+name = "Forgeheart"
+feat_types = ["Regional"]
+summary = "Regional (Smoking Mountains/Sword Coast dwarf, 1st level only). Gain fire resistance 5."
+page = 39
+
+[[feats]]
+id = "Furious Charge"
+name = "Furious Charge"
+feat_types = ["Regional"]
+summary = "Regional (1st level only). Gain a +4 attack bonus at the end of a charge instead of the normal +2."
+page = 39
+
+[[feats]]
+id = "Horse Nomad"
+name = "Horse Nomad"
+feat_types = ["Regional"]
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "SKILL.Ride", operation = "add", value = { numerator = 3, denominator = 1 }, source = { source = "PGtF p.39", reason = "Horse Nomad regional feat" } } }, source = { source = "PGtF p.39", reason = "Horse Nomad" } },
+]
+summary = "Regional (Hordelands/Ride/Shaar human, 1st level only). Gain weapon proficiency with composite shortbow, lance, and scimitar, plus +3 bonus on all Ride checks."
+page = 39
+
+[[feats]]
+id = "Knifefighter"
+name = "Knifefighter"
+feat_types = ["Regional"]
+summary = "Regional (1st level only). Attack in a grapple with a light weapon at no -4 penalty, draw a light weapon in a grapple as a move action without a grapple check, and make a full attack with a drawn light weapon in a grapple if BAB >= +6."
+page = 40
+
+[[feats]]
+id = "Luck of Heroes (Faerun)"
+name = "Luck of Heroes (Faerun)"
+feat_types = ["Regional"]
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "SAVE.ALL", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Luck", source = { source = "PGtF p.40", reason = "Luck of Heroes regional feat" } } }, source = { source = "PGtF p.40", reason = "Luck of Heroes (Faerun)" } },
+  { phase = "feat", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Luck", source = { source = "PGtF p.40", reason = "Luck of Heroes regional feat" } } }, source = { source = "PGtF p.40", reason = "Luck of Heroes (Faerun)" } },
+]
+summary = "Regional (1st level only). Gain a +1 luck bonus on all saving throws and a +1 luck bonus to Armor Class."
+page = 40
+
+[[feats]]
+id = "Magic in the Blood (Faerun)"
+name = "Magic in the Blood (Faerun)"
+feat_types = ["Regional"]
+summary = "Regional (1st level only). Any racial spell-like ability normally usable 1/day becomes usable 3/day."
+page = 40
+
+[[feats]]
+id = "Magical Training"
+name = "Magical Training"
+feat_types = ["Regional", "General"]
+summary = "Regional (Evereska/Evermeet elf or Halruaa/Nimbral human, 1st level only, Int 10 or Cha 10). Cast three 0-level arcane spells/day as either a Sorcerer (2 cantrips known) or Wizard (spellbook with 3 cantrips) at arcane CL (min 1st); adds +3 cantrip slots if already a Sorcerer/Wizard."
+page = 41
+
+[[feats]]
+id = "Mercantile Background"
+name = "Mercantile Background"
+feat_types = ["Regional"]
+summary = "Regional (1st level only). Receive +300 bonus starting gp at 1st level, sell gear at 75% list price (instead of 50%), and 1/month purchase a single item at 75% of offered price."
+page = 41
+
+[[feats]]
+id = "Militia (Faerun)"
+name = "Militia (Faerun)"
+feat_types = ["Regional"]
+summary = "Regional (1st level only). Gain proficiency with all martial weapons."
+page = 41
+
+[[feats]]
+id = "Mind Over Body (Faerun)"
+name = "Mind Over Body (Faerun)"
+feat_types = ["Regional"]
+summary = "Regional (1st level only). Apply Int or Cha modifier instead of Con modifier to 1st-level bonus HP, gain +1 HP per Metamagic feat learned, and gain +1 insight bonus to AC if able to cast arcane spells."
+page = 41
+
+[[feats]]
+id = "Otherworldly"
+name = "Otherworldly"
+feat_types = ["Regional"]
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "SKILL.Diplomacy", operation = "add", value = { numerator = 2, denominator = 1 }, source = { source = "PGtF p.41", reason = "Otherworldly regional feat" } } }, source = { source = "PGtF p.41", reason = "Otherworldly" } },
+]
+summary = "Regional (Deep Imaskari, Evermeet/Sildeyuir elf, or Ashane spirit folk, 1st level only). Creature type becomes Outsider (Native) with Darkvision 60 ft. and +2 bonus on Diplomacy checks."
+page = 41
+
+[[feats]]
+id = "Resist Poison (Faerun)"
+name = "Resist Poison (Faerun)"
+feat_types = ["Regional"]
+summary = "Regional (1st level only). Gain +4 bonus on Fortitude saving throws against poison."
+page = 43
+
+[[feats]]
+id = "Saddleback (Faerun)"
+name = "Saddleback (Faerun)"
+feat_types = ["Regional"]
+summary = "Regional (1st level only). Always able to take 10 on Ride checks even when rushed/threatened, and 1/round substitute a Ride check for a failed Reflex save by you or your mount (or both against the same area effect)."
+page = 43
+
+[[feats]]
+id = "Silver Palm"
+name = "Silver Palm"
+feat_types = ["Regional"]
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "SKILL.Appraise,Bluff,Sense Motive", operation = "add", value = { numerator = 2, denominator = 1 }, source = { source = "PGtF p.43", reason = "Silver Palm regional feat" } } }, source = { source = "PGtF p.43", reason = "Silver Palm" } },
+]
+summary = "Regional (1st level only). Gain +2 bonus on Appraise, Bluff, and Sense Motive checks."
+page = 43
+
+[[feats]]
+id = "Smooth Talk (Faerun)"
+name = "Smooth Talk (Faerun)"
+feat_types = ["Regional"]
+summary = "Regional (1st level only). Take only a -5 penalty (instead of -10) when making a rushed full-round Diplomacy check."
+page = 43
+
+[[feats]]
+id = "Snake Blood"
+name = "Snake Blood"
+feat_types = ["Regional"]
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "SAVE.Reflex", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "PGtF p.43", reason = "Snake Blood regional feat" } } }, source = { source = "PGtF p.43", reason = "Snake Blood" } },
+]
+summary = "Regional (1st level only). Gain +2 bonus on Reflex saving throws and +2 bonus on Fortitude saves against poison."
+page = 43
+
+[[feats]]
+id = "Spellwise"
+name = "Spellwise"
+feat_types = ["Regional"]
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "SKILL.Knowledge (Arcana),Spellcraft", operation = "add", value = { numerator = 2, denominator = 1 }, source = { source = "PGtF p.44", reason = "Spellwise regional feat" } } }, source = { source = "PGtF p.44", reason = "Spellwise" } },
+]
+summary = "Regional (1st level only). Gain +2 bonus on Knowledge (Arcana) and Spellcraft checks, plus +2 bonus on saving throws against illusion spells and effects."
+page = 44
+
+[[feats]]
+id = "Stormheart"
+name = "Stormheart"
+feat_types = ["Regional"]
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "SKILL.Balance,Profession (Sailor)", operation = "add", value = { numerator = 2, denominator = 1 }, source = { source = "PGtF p.44", reason = "Stormheart regional feat" } } }, source = { source = "PGtF p.44", reason = "Stormheart" } },
+]
+summary = "Regional (1st level only). Gain +2 bonus on Balance and Profession (Sailor) checks, ignore hampered movement on pitching/slippery ship decks, and gain +1 dodge bonus to AC aboard boats or ships."
+page = 44
+
+[[feats]]
+id = "Street Smart"
+name = "Street Smart"
+feat_types = ["Regional"]
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "SKILL.Gather Information,Intimidate,Sense Motive", operation = "add", value = { numerator = 2, denominator = 1 }, source = { source = "PGtF p.44", reason = "Street Smart regional feat" } } }, source = { source = "PGtF p.44", reason = "Street Smart" } },
+]
+summary = "Regional (1st level only). Gain +2 bonus on Gather Information, Intimidate, and Sense Motive checks."
+page = 44
+
+[[feats]]
+id = "Strong Soul (Faerun)"
+name = "Strong Soul (Faerun)"
+feat_types = ["Regional"]
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "SAVE.Fortitude,Will", operation = "add", value = { numerator = 1, denominator = 1 }, source = { source = "PGtF p.44", reason = "Strong Soul regional feat" } } }, source = { source = "PGtF p.44", reason = "Strong Soul (Faerun)" } },
+]
+summary = "Regional (1st level only). Gain +1 bonus on all Fortitude and Will saves, increasing to +3 against death effects, energy drain, and ability drain."
+page = 44
+
+[[feats]]
+id = "Surefooted"
+name = "Surefooted"
+feat_types = ["Regional"]
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "SKILL.Climb,Jump", operation = "add", value = { numerator = 2, denominator = 1 }, source = { source = "PGtF p.45", reason = "Surefooted regional feat" } } }, source = { source = "PGtF p.45", reason = "Surefooted" } },
+]
+summary = "Regional (1st level only). Gain +2 bonus on Climb and Jump checks and ignore hampered movement penalties on ice and steep slopes (treating combined steep + icy terrain as x2 instead of x4)."
+page = 45
+
+[[feats]]
+id = "Survivor (Faerun)"
+name = "Survivor (Faerun)"
+feat_types = ["Regional"]
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "SAVE.Fortitude", operation = "add", value = { numerator = 2, denominator = 1 }, source = { source = "PGtF p.45", reason = "Survivor regional feat" } } }, source = { source = "PGtF p.45", reason = "Survivor (Faerun)" } },
+  { phase = "feat", action = { action = "modify", modifier = { target = "SKILL.Survival", operation = "add", value = { numerator = 2, denominator = 1 }, source = { source = "PGtF p.45", reason = "Survivor regional feat" } } }, source = { source = "PGtF p.45", reason = "Survivor (Faerun)" } },
+]
+summary = "Regional (1st level only). Gain +2 bonus on Fortitude saving throws and +2 bonus on Survival checks."
+page = 45
+
+[[feats]]
+id = "Swift and Silent"
+name = "Swift and Silent"
+feat_types = ["Regional"]
+summary = "Regional (1st level only). Move up to full normal speed while using Hide or Move Silently without taking the -5 penalty."
+page = 45
+
+[[feats]]
+id = "Tattoo Focus (Faerun)"
+name = "Tattoo Focus (Faerun)"
+feat_types = ["Regional"]
+summary = "Regional (Thay specialist Wizard, 1st level only). Gain +1 save DC and +1 caster level check vs. SR on all spells from your specialized Wizard school, and qualify to participate in Red Wizard circle magic."
+page = 45
+
+[[feats]]
+id = "Thug"
+name = "Thug"
+feat_types = ["Regional"]
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "COMBAT.INITIATIVE", operation = "add", value = { numerator = 2, denominator = 1 }, source = { source = "PGtF p.45", reason = "Thug regional feat" } } }, source = { source = "PGtF p.45", reason = "Thug" } },
+  { phase = "feat", action = { action = "modify", modifier = { target = "SKILL.Appraise,Intimidate", operation = "add", value = { numerator = 2, denominator = 1 }, source = { source = "PGtF p.45", reason = "Thug regional feat" } } }, source = { source = "PGtF p.45", reason = "Thug" } },
+]
+summary = "Regional (1st level only). Gain +2 bonus on Initiative checks and +2 bonus on Appraise and Intimidate checks."
+page = 45
+
+[[feats]]
+id = "Thunder Twin"
+name = "Thunder Twin"
+feat_types = ["Regional"]
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "SKILL.Diplomacy,Intimidate", operation = "add", value = { numerator = 2, denominator = 1 }, source = { source = "PGtF p.46", reason = "Thunder Twin regional feat" } } }, source = { source = "PGtF p.46", reason = "Thunder Twin" } },
+]
+summary = "Regional (Dwarf, 1st level only). Gain +2 bonus on Diplomacy and Intimidate checks, and 1/hour pass a DC 12 Wisdom check to sense the direction of your living twin on the same plane."
+page = 46
+
+[[feats]]
+id = "Tireless"
+name = "Tireless"
+feat_types = ["Regional"]
+summary = "Regional (1st level only). Reduce fatigue and exhaustion effects by one step: ignore effects that cause fatigue (including post-rage fatigue), and become fatigued instead of exhausted."
+page = 46
+
+[[feats]]
+id = "Treetopper"
+name = "Treetopper"
+feat_types = ["Regional"]
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "SKILL.Balance,Climb", operation = "add", value = { numerator = 2, denominator = 1 }, source = { source = "PGtF p.46", reason = "Treetopper regional feat" } } }, source = { source = "PGtF p.46", reason = "Treetopper" } },
+]
+summary = "Regional (1st level only). Gain +2 bonus on Balance and Climb checks, retain Dexterity bonus to AC while climbing, and deny attackers the +2 attack bonus against climbing targets."
+page = 46
+
+[[feats]]
+id = "Twin Sword Style (Faerun)"
+name = "Twin Sword Style (Faerun)"
+feat_types = ["Regional"]
+summary = "Regional (1st level only, proficient with martial weapons). While dual-wielding any combination of dagger, longsword, rapier, scimitar, or short sword, designate 1 melee foe to gain a +2 shield bonus to AC against that foe (stacks with buckler/animated shield)."
+page = 46
+
+# ------------------------------------------------------------------------------
+# Section 3: Faerun Initiate Feats (11, pp. 80–82)
+# ------------------------------------------------------------------------------
+
+[[feats]]
+id = "Initiate of Bane"
+name = "Initiate of Bane"
+feat_types = ["Initiate"]
+requirements = [
+  { class_requirement = { specs = [{ kind = "class", value = { class_id = "Cleric", min_level = 5 } }], min_count = 1 } },
+]
+summary = "Req: Cleric 5th, patron Bane. Gain Frightful Presence on attack/charge (30 ft., Will DC 10 + 1/2 Cleric lvl + Cha mod or shaken 1d4 rounds) and add Bane Initiate spells to Cleric list (3rd mystic lash, 5th battletide, 6th stone walk, 7th undeath after death)."
+page = 80
+
+[[feats]]
+id = "Initiate of Cyric"
+name = "Initiate of Cyric"
+feat_types = ["Initiate"]
+requirements = [
+  { class_requirement = { specs = [{ kind = "class", value = { class_id = "Cleric", min_level = 3 } }], min_count = 1 } },
+]
+summary = "Req: Cleric 3rd, patron Cyric. Gain immunity to normal and magical fear, and add Cyric Initiate spells to Cleric list (2nd black talon, 4th dread blast, skull of secrets, 5th skull eyes, 7th triple mask)."
+page = 80
+
+[[feats]]
+id = "Initiate of Gond"
+name = "Initiate of Gond"
+feat_types = ["Initiate"]
+requirements = [
+  { class_requirement = { specs = [{ kind = "class", value = { class_id = "Cleric", min_level = 1 } }], min_count = 1 } },
+]
+summary = "Req: Cleric 1st, patron Gond. Add Disable Device and Open Lock as Cleric class skills, and add Gond Initiate spells to Cleric list (1st wieldskill, 3rd understand device, 6th fantastic machine)."
+page = 80
+
+[[feats]]
+id = "Initiate of Helm"
+name = "Initiate of Helm"
+feat_types = ["Initiate"]
+requirements = [
+  { class_requirement = { specs = [
+    { kind = "class", value = { class_id = "Cleric", min_level = 5 } },
+    { kind = "class", value = { class_id = "Paladin", min_level = 5 } },
+  ], min_count = 1 } },
+]
+summary = "Req: Cleric 5th or Paladin 5th, patron Helm. Make attacks of opportunity while flat-footed, and add Helm Initiate spells to Cleric/Paladin list (2nd warning, 3rd forceward, mace of Odo)."
+page = 80
+
+[[feats]]
+id = "Initiate of Ilmater"
+name = "Initiate of Ilmater"
+feat_types = ["Initiate"]
+requirements = [
+  { class_requirement = { specs = [
+    { kind = "class", value = { class_id = "Cleric", min_level = 7 } },
+    { kind = "class", value = { class_id = "Paladin", min_level = 7 } },
+  ], min_count = 1 } },
+]
+summary = "Req: Cleric 7th or Paladin 7th, patron Ilmater. Excess cure healing grants up to (3 x target HD) temporary HP for 1 hr/CL (+2 sacred Fort and bull rush/trip defense while temp HP persist); add 4th-level favor of Ilmater, glory of the martyr, and pact of martyrdom to Cleric/Paladin list."
+page = 80
+
+[[feats]]
+id = "Initiate of Lathander"
+name = "Initiate of Lathander"
+feat_types = ["Initiate"]
+requirements = [
+  { class_requirement = { specs = [{ kind = "class", value = { class_id = "Cleric", min_level = 1 } }], min_count = 1 } },
+]
+summary = "Req: Cleric 1st, patron Lathander. Spontaneously convert prepared spells into [Light] spells or spells with 'light' in their name; add Lathander Initiate spells to Cleric list (1st rosemantle, 3rd sunrise, 5th shield of Lathander, 7th greater shield of Lathander, 9th undeath's eternal foe)."
+page = 80
+
+[[feats]]
+id = "Initiate of Malar"
+name = "Initiate of Malar"
+feat_types = ["Initiate"]
+requirements = [
+  { class_requirement = { specs = [
+    { kind = "class", value = { class_id = "Cleric", min_level = 3 } },
+    { kind = "class", value = { class_id = "Druid", min_level = 3 } },
+  ], min_count = 1 } },
+]
+summary = "Req: Cleric 3rd or Druid 3rd, patron Malar. Natural and fiendish animals you summon gain +4 enhancement to Str and Con (as Augment Summoning); add Malar Initiate spells to Cleric/Druid list (2nd spectral stag, 3rd possess animal, 4th strength of the beast)."
+page = 81
+
+[[feats]]
+id = "Initiate of Mystra"
+name = "Initiate of Mystra"
+feat_types = ["Initiate"]
+requirements = [
+  { class_requirement = { specs = [{ kind = "class", value = { class_id = "Cleric", min_level = 3 } }], min_count = 1 } },
+]
+summary = "Req: Cleric 3rd, patron Mystra. Attempt CL checks to cast spells inside dead magic zones (DC 20 + spell level) and antimagic fields (DC 11 + AMF CL); add Mystra Initiate spells to Cleric list (2nd spell shield, 3rd anyspell, 5th spell phylactery, 6th greater anyspell, spellmantle, 7th holy star)."
+page = 81
+
+[[feats]]
+id = "Initiate of Nature"
+name = "Initiate of Nature"
+feat_types = ["Initiate"]
+requirements = [
+  { class_requirement = { specs = [
+    { kind = "class", value = { class_id = "Cleric", min_level = 5 } },
+    { kind = "class", value = { class_id = "Druid", min_level = 5 } },
+  ], min_count = 1 } },
+]
+summary = "Req: Cleric 5th or Druid 5th, patron Eldath, Mielikki, or Silvanus. Rebuke or command animals and plant creatures (3 + Cha mod)/day; add Nature Initiate spells to Cleric/Druid list (3rd mold touch, 4th briartangle, thorn spray, 5th fireward, tree healing)."
+page = 81
+
+[[feats]]
+id = "Initiate of Selune"
+name = "Initiate of Selune"
+feat_types = ["Initiate"]
+requirements = [
+  { class_requirement = { specs = [
+    { kind = "class", value = { class_id = "Cleric", min_level = 3 } },
+    { kind = "class", value = { class_id = "Druid", min_level = 3 } },
+    { kind = "class", value = { class_id = "Hathran", min_level = 3 } },
+    { kind = "class", value = { class_id = "Ranger", min_level = 3 } },
+  ], min_count = 1 } },
+]
+summary = "Req: Cleric 3rd, Druid 3rd, Hathran 3rd, or Ranger 3rd, patron Selune. Cast augury and divination at +5 CL, and add Selune Initiate spells to class list (1st handfire, 3rd moon blade, 4th strength of the beast, wall of moonlight, 5th moon path, moonweb)."
+page = 81
+
+[[feats]]
+id = "Initiate of Tyr"
+name = "Initiate of Tyr"
+feat_types = ["Initiate"]
+requirements = [
+  { class_requirement = { specs = [{ kind = "class", value = { class_id = "Cleric", min_level = 7 } }], min_count = 1 } },
+]
+summary = "Req: Cleric 7th, patron Tyr, War domain. Gain +1 bonus on all longsword damage rolls, and add 4th-level sword and hammer and 6th-level greater sword and hammer to Cleric list."
+page = 82
+
+# ------------------------------------------------------------------------------
+# Section 4: Chapter 5 Epic Feats of Faerun (11, pp. 135–137)
+# ------------------------------------------------------------------------------
+
+[[feats]]
+id = "Axiomatic Strike (Epic)"
+name = "Axiomatic Strike (Epic)"
+feat_types = ["Epic"]
+requirements = [
+  { alignment = { allowed = ["LG", "LN", "LE"] } },
+]
+summary = "Req: Epic, any Lawful alignment, Smite Anarchy class feature (or Ki Strike [lawful]). Any non-alignment-enhanced weapon you wield is treated as axiomatic (lawful-aligned and +2d6 damage vs. chaotic creatures)."
+page = 135
+
+[[feats]]
+id = "Chosen Weapon Specialization"
+name = "Chosen Weapon Specialization"
+feat_types = ["Epic"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Epic Prowess" }, { kind = "name", value = "Weapon Focus" }], excluded = [], min_count = 2 } },
+]
+summary = "Req: Epic, Epic Prowess, War domain, Weapon Focus (deity's favored weapon). Gain +2 bonus on all damage rolls with your patron deity's favored weapon (as Weapon Specialization)."
+page = 135
+
+[[feats]]
+id = "Divine Spell Penetration"
+name = "Divine Spell Penetration"
+feat_types = ["Epic"]
+repeatable = true
+requirements = [
+  { stat = { stat = "WIS", min = 21 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Spell Penetration" }, { kind = "name", value = "Greater Spell Penetration" }], excluded = [], min_count = 2 } },
+]
+summary = "Req: Epic, Wis 21, Greater Spell Penetration, Spell Penetration, non-True Neutral alignment matching patron. Choose one alignment component you share with your deity (Good, Evil, Lawful, or Chaotic); gain +4 bonus on CL checks vs. SR with divine spells of that descriptor."
+page = 135
+
+[[feats]]
+id = "Enhance Effect"
+name = "Enhance Effect"
+feat_types = ["Epic"]
+requirements = [
+  { skill_ranks = { specs = [
+    { name = "Knowledge (Arcana)", is_type = false, min_ranks = 30 },
+    { name = "Spellcraft", is_type = false, min_ranks = 30 },
+  ], min_count = 2 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Skill Focus" }], excluded = [], min_count = 1 } },
+]
+summary = "Req: Epic, Knowledge (Arcana) 30, Spellcraft 30, Skill Focus (Spellcraft), Metamagic Effect class feature. Spend 1 Metamagic Effect use (pool rises to 5 + Int mod/day) as a full-round action (Spellcraft DC 30 + 3 x spell level) to reshape variables and substitute your CL on an existing persistent spell."
+page = 135
+
+[[feats]]
+id = "Epic Counterspell (Faerun)"
+name = "Epic Counterspell (Faerun)"
+feat_types = ["Epic"]
+requirements = [
+  { skill_ranks = { specs = [{ name = "Spellcraft", is_type = false, min_ranks = 30 }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [
+    { kind = "name", value = "Combat Reflexes" },
+    { kind = "name", value = "Improved Counterspell" },
+    { kind = "name", value = "Improved Initiative" },
+    { kind = "name", value = "Quicken Spell" },
+    { kind = "name", value = "Reactive Counterspell" },
+  ], excluded = [], min_count = 5 } },
+]
+summary = "Req: Epic, Spellcraft 30, Combat Reflexes, Improved Counterspell, Improved Initiative, Quicken Spell, Reactive Counterspell. Counterspell any number of opponent spells per round without readying an action, without losing your next turn, and even while flat-footed."
+page = 135
+
+[[feats]]
+id = "Epic Devotion"
+name = "Epic Devotion"
+feat_types = ["Epic"]
+repeatable = true
+requirements = [
+  { stat = { stat = "WIS", min = 21 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Iron Will" }], excluded = [], min_count = 1 } },
+]
+summary = "Req: Epic, Wis 21, Iron Will, patron rejecting chosen alignment component. Choose one alignment descriptor you lack (Chaotic, Evil, Good, or Lawful); gain +4 divine bonus on saving throws against spells with that descriptor."
+page = 135
+
+[[feats]]
+id = "Epic Spellfire Wielder"
+name = "Epic Spellfire Wielder"
+feat_types = ["Epic"]
+repeatable = true
+requirements = [
+  { skill_ranks = { specs = [{ name = "Concentration", is_type = false, min_ranks = 20 }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Endurance" }, { kind = "name", value = "Spellfire Wielder" }], excluded = [], min_count = 2 } },
+]
+summary = "Req: Epic, Concentration 20, Endurance, Spellfire Wielder. Treat your Constitution score as 4 points higher for determining your maximum stored spellfire energy levels (stacks +4 per selection)."
+page = 136
+
+[[feats]]
+id = "Improved Cooperative Metamagic"
+name = "Improved Cooperative Metamagic"
+feat_types = ["Epic"]
+requirements = [
+  { skill_ranks = { specs = [
+    { name = "Knowledge (Arcana)", is_type = false, min_ranks = 27 },
+    { name = "Spellcraft", is_type = false, min_ranks = 27 },
+  ], min_count = 2 } },
+]
+summary = "Req: Epic, Knowledge (Arcana) 27, Spellcraft 27, Cooperative Metamagic class feature. Apply Silent Spell, Still Spell, or Quicken Spell via Cooperative Metamagic, and raise daily Cooperative Metamagic uses to (5 + Int mod)/day."
+page = 136
+
+[[feats]]
+id = "Improved Snatch Spell"
+name = "Improved Snatch Spell"
+feat_types = ["Epic"]
+requirements = [
+  { skill_ranks = { specs = [
+    { name = "Knowledge (Arcana)", is_type = false, min_ranks = 24 },
+    { name = "Spellcraft", is_type = false, min_ranks = 24 },
+  ], min_count = 2 } },
+]
+summary = "Req: Epic, Knowledge (Arcana) 24, Spellcraft 24, Seize Concentration and Snatch Spell class features. When seizing/snatching an ongoing spell, substitute your own caster level and alter its shapeable/targetable parameters as if you had cast it."
+page = 136
+
+[[feats]]
+id = "Improved Spellpool Access"
+name = "Improved Spellpool Access"
+feat_types = ["Epic"]
+repeatable = true
+requirements = [
+  { skill_ranks = { specs = [{ name = "Spellcraft", is_type = false, min_ranks = 24 }], min_count = 1 } },
+]
+summary = "Req: Epic, Spellcraft 24, Spellpool III access. Call up to 7th-level spells from a spellpool (or +1 maximum spell level per additional selection up to 9th)."
+page = 136
+
+[[feats]]
+id = "Inscribe Epic Runes"
+name = "Inscribe Epic Runes"
+feat_types = ["Epic", "ItemCreation"]
+requirements = [
+  { stat = { stat = "INT", min = 19 } },
+  { skill_ranks = { specs = [{ name = "Craft", is_type = true, min_ranks = 24 }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Inscribe Rune" }], excluded = [], min_count = 1 } },
+]
+summary = "Req: Epic, Int 19, Craft (runecasting) 24, Inscribe Rune. Inscribe runes holding metamagic-modified spells of effective level > 9th or caster level > 20th (cannot hold Epic Spells)."
+page = 136
+
+# ------------------------------------------------------------------------------
+# Section 5: Chapter 7 Exalted & Vile Feats of Faerun (6, pp. 176–177)
+# ------------------------------------------------------------------------------
+
+[[feats]]
+id = "Blessed of the Seven Sisters"
+name = "Blessed of the Seven Sisters"
+feat_types = ["Exalted"]
+requirements = [
+  { alignment = { allowed = ["LG", "NG", "CG"] } },
+  { spell_type = { specs = [{ spell_type = "Arcane", min_level = 6 }], count = 1 } },
+]
+summary = "Req: Good alignment, able to cast 6th-level arcane spells. Add sanctified/good spells to 1 arcane class list (1st ray of hope, vision of heaven; 2nd ease pain; 3rd blessed sight; 4th sword of conscience; 5th crown of flame, sacred guardian; 6th crown of brilliance; 7th righteous smite) and immediately swap 1 spontaneous spell known if applicable."
+page = 176
+
+[[feats]]
+id = "Gift of Discernment"
+name = "Gift of Discernment"
+feat_types = ["Exalted"]
+requirements = [
+  { alignment = { allowed = ["LG", "NG", "CG"] } },
+]
+summary = "Req: Good alignment. Free-action contemplation reveals whether a contemplated act will harm your alignment or standing with your patron deity (as phylactery of faithfulness)."
+page = 176
+
+[[feats]]
+id = "Lliira's Blessing"
+name = "Lliira's Blessing"
+feat_types = ["Exalted"]
+requirements = [
+  { alignment = { allowed = ["LG", "NG", "CG"] } },
+  { skill_ranks = { specs = [{ name = "Escape Artist", is_type = false, min_ranks = 1 }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Nimbus of Light" }], excluded = [], min_count = 1 } },
+]
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "SKILL.Escape Artist", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Sacred", source = { source = "PGtF p.176", reason = "Lliira's Blessing" } } }, source = { source = "PGtF p.176", reason = "Lliira's Blessing" } },
+]
+summary = "Req: Good alignment, Escape Artist 1 rank, Nimbus of Light. Gain +2 sacred bonus on Escape Artist checks and +2 sacred bonus on saves vs. paralysis, hold, or entanglement (plus a second save 1 round later on a failed save)."
+page = 176
+
+[[feats]]
+id = "Favored of the Zulkirs"
+name = "Favored of the Zulkirs"
+feat_types = ["Vile"]
+requirements = [
+  { alignment = { allowed = ["LE", "NE", "CE"] } },
+  { class_requirement = { specs = [{ kind = "class", value = { class_id = "Red Wizard", min_level = 5 } }], min_count = 1 } },
+]
+summary = "Req: Evil alignment, Red Wizard 5th, Corrupt Spell. Reduce the ability damage you take when casting a corrupted spell by 1 point."
+page = 176
+
+[[feats]]
+id = "Spider Bite"
+name = "Spider Bite"
+feat_types = ["Vile"]
+requirements = [
+  { alignment = { allowed = ["LE", "NE", "CE"] } },
+]
+summary = "Req: Evil alignment, patron Lolth, Verminfriend. Saliva and bite/grapple deliver spider venom (Fort DC 10 + 1/2 character lvl + Con mod [-2 if ingested]; initial and secondary 1d4 Str damage)."
+page = 176
+
+[[feats]]
+id = "Touch of Hate"
+name = "Touch of Hate"
+feat_types = ["Vile"]
+requirements = [
+  { alignment = { allowed = ["LE", "NE", "CE"] } },
+  { spell_type = { specs = [{ spell_type = "Divine", min_level = 5 }], count = 1 } },
+]
+summary = "Req: Evil alignment, patron Bane, Violate Spell, 5th-level divine spells. 1/tenday touch transforms an Animal with HD <= your Cleric level into a loyal Beast of Bane dealing vile damage with Smite Good (Will DC 10 + 1/2 Cleric lvl + Wis mod negates)."
+page = 177

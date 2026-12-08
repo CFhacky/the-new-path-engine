@@ -1,0 +1,250 @@
+format = "gladius.module"
+
+# Pathfinder 1e Core Rulebook Chapter 2: Core Races (7)
+
+[[races]]
+id = "Human"
+name = "Human"
+branch_axis = "base"
+counts_as = ["Human"]
+size = "M"
+speed_feet = 30
+creature_type = "Humanoid"
+subtypes = ["Human"]
+ability_rules = { ANY = { flexible_bonus = { count = 1, bonus = 2 } } }
+favored_class = "Any"
+extra_skill_points_per_level = 1
+bonus_first_level_feat = true
+playable = true
+playability = "playable"
+level_adjustment = 0
+summary = "Medium Humanoid (Human); +2 to one ability score of choice; base speed 30 ft.; Bonus Feat at 1st level; Skilled (+1 skill rank per level); Languages: Common."
+page = 27
+racial_traits = [
+  { slot = "traits.bonus_feat", name = "Bonus Feat", summary = "Humans select one extra feat at 1st level." },
+  { slot = "traits.skilled", name = "Skilled", summary = "Humans gain an additional skill rank at first level and one additional rank whenever they gain a level." },
+]
+alternate_racial_traits = [
+  { id = "focused_study", name = "Focused Study", replaces = ["traits.bonus_feat"], summary = "At 1st, 8th, and 16th level, gain Skill Focus in a skill of choice as a bonus feat." },
+  { id = "heart_of_the_fields", name = "Heart of the Fields", replaces = ["traits.skilled"], summary = "+1/2 character level on one Craft or Profession skill; ignore fatigue or exhaustion 1/day." },
+  { id = "silver_tongued", name = "Silver Tongued", replaces = ["traits.skilled"], summary = "+2 racial bonus on Diplomacy and Bluff checks; shift creature attitude up to three steps." },
+  { id = "dual_talent", name = "Dual Talent", replaces = ["traits.bonus_feat", "traits.skilled"], summary = "Gain +2 to two different ability scores at character creation instead of +2 to one score." },
+]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "ABILITYPOOL.FEAT", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Untyped", source = { source = "PF1 CRB", reason = "Human Bonus Feat" } } }, source = { source = "PF1 CRB", reason = "Human Bonus Feat" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Human Bonus Ability (+2 to One Ability Score)" }, source = { source = "PF1 CRB", reason = "Human racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Skilled (+1 skill rank per level)" }, source = { source = "PF1 CRB", reason = "Human racial trait" } },
+]
+
+[[races]]
+id = "Dwarf"
+name = "Dwarf"
+branch_axis = "base"
+counts_as = ["Dwarf"]
+size = "M"
+speed_feet = 20
+creature_type = "Humanoid"
+subtypes = ["Dwarf"]
+ability_adjustments = { CON = 2, WIS = 2, CHA = -2 }
+vision = ["Darkvision (60 ft.)"]
+playable = true
+playability = "playable"
+level_adjustment = 0
+summary = "Medium Humanoid (Dwarf); +2 Con, +2 Wis, -2 Cha; Slow and Steady (20 ft., never modified by armor or encumbrance); Darkvision 60 ft.; Defensive Training (+4 dodge AC vs. giants); Greed (+2 Appraise on nonmagical metals/gemstones); Hatred (+1 attack vs. orcs and goblinoids); Hardy (+2 saves vs. poison, spells, SLAs); Stability (+4 CMD vs. bull rush and trip); Stonecunning (+2 Perception on unusual stonework)."
+page = 21
+racial_traits = [
+  { slot = "traits.slow_and_steady", name = "Slow and Steady", summary = "Base speed 20 ft., never modified by armor or encumbrance." },
+  { slot = "traits.defensive_training", name = "Defensive Training", summary = "+4 dodge bonus to AC against monsters of the giant subtype." },
+  { slot = "traits.greed", name = "Greed", summary = "+2 racial bonus on Appraise checks to determine the price of nonmagical goods with precious metals or gemstones." },
+  { slot = "traits.hatred", name = "Hatred", summary = "+1 racial bonus on attack rolls against humanoid creatures of the orc and goblinoid subtypes." },
+  { slot = "traits.hardy", name = "Hardy", summary = "+2 racial bonus on saving throws against poison, spells, and spell-like abilities." },
+  { slot = "traits.stability", name = "Stability", summary = "+4 racial bonus to CMD when resisting a bull rush or trip attempt while standing on the ground." },
+  { slot = "traits.stonecunning", name = "Stonecunning", summary = "+2 racial bonus on Perception checks to notice unusual stonework." },
+  { slot = "traits.weapon_familiarity", name = "Weapon Familiarity", summary = "Proficient with battleaxes, heavy picks, and warhammers; dwarven weapons are martial." },
+]
+alternate_racial_traits = [
+  { id = "lorekeeper", name = "Lorekeeper", replaces = ["traits.greed"], summary = "+2 racial bonus on Knowledge (History) checks relating to dwarves or their enemies, usable untrained." },
+  { id = "craftsman", name = "Craftsman", replaces = ["traits.greed"], summary = "+2 racial bonus on all Craft or Profession checks related to metal or stone." },
+  { id = "rock_stepper", name = "Rock Stepper", replaces = ["traits.stonecunning"], summary = "Ignore difficult terrain created by rubble, broken ground, or steep stairs when taking 5-foot steps or charging." },
+  { id = "deep_warrior", name = "Deep Warrior", replaces = ["traits.defensive_training"], summary = "+2 dodge bonus to AC against aberrations and +2 racial bonus on CMB checks to grapple aberrations." },
+  { id = "ancient_enmity", name = "Ancient Enmity", replaces = ["traits.hatred"], summary = "+1 racial bonus on attack rolls against humanoid creatures of the elf subtype." },
+  { id = "magic_resistant", name = "Magic Resistant", replaces = ["traits.hardy"], summary = "Gain Spell Resistance equal to 5 + character level." },
+]
+effects = [
+  { phase = "race", action = { action = "grant_special_ability", name = "Slow and Steady" }, source = { source = "PF1 CRB", reason = "Dwarf racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Hardy (+2 saves vs. poison, spells, SLAs)" }, source = { source = "PF1 CRB", reason = "Dwarf racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Stability (+4 CMD vs. bull rush and trip)" }, source = { source = "PF1 CRB", reason = "Dwarf racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Stonecunning (+2 Perception on stonework)" }, source = { source = "PF1 CRB", reason = "Dwarf racial trait" } },
+]
+
+[[races]]
+id = "Elf"
+name = "Elf"
+branch_axis = "base"
+counts_as = ["Elf"]
+size = "M"
+speed_feet = 30
+creature_type = "Humanoid"
+subtypes = ["Elf"]
+ability_adjustments = { DEX = 2, INT = 2, CON = -2 }
+vision = ["Low-Light"]
+playable = true
+playability = "playable"
+level_adjustment = 0
+summary = "Medium Humanoid (Elf); +2 Dex, +2 Int, -2 Con; 30 ft.; Low-Light Vision; Elven Immunities (immune to magic sleep, +2 saves vs. enchantment); Elven Magic (+2 caster level checks vs. SR, +2 Spellcraft to identify magic items); Keen Senses (+2 racial Perception); Weapon Familiarity (longbows, longswords, rapiers, shortbows)."
+page = 22
+racial_traits = [
+  { slot = "traits.elven_immunities", name = "Elven Immunities", summary = "Immune to magic sleep effects and +2 racial saving throw bonus against enchantment spells and effects." },
+  { slot = "traits.elven_magic", name = "Elven Magic", summary = "+2 racial bonus on caster level checks made to overcome spell resistance and +2 on Spellcraft to identify magic items." },
+  { slot = "traits.keen_senses", name = "Keen Senses", summary = "+2 racial bonus on Perception skill checks." },
+  { slot = "traits.weapon_familiarity", name = "Weapon Familiarity", summary = "Proficient with longbows, longswords, rapiers, and shortbows; elven weapons are martial." },
+]
+alternate_racial_traits = [
+  { id = "arcane_focus", name = "Arcane Focus", replaces = ["traits.weapon_familiarity"], summary = "+2 racial bonus on concentration checks made to cast arcane spells defensively." },
+  { id = "fleet_footed", name = "Fleet-Footed", replaces = ["traits.keen_senses", "traits.weapon_familiarity"], summary = "Gain Run as a bonus feat and a +2 racial bonus on initiative checks." },
+  { id = "envoy", name = "Envoy", replaces = ["traits.elven_magic"], summary = "With Int 11+, cast comprehend languages, detect magic, detect poison, and read magic 1/day." },
+  { id = "eternal_grudge", name = "Eternal Grudge", replaces = ["traits.elven_magic"], summary = "+1 racial bonus on attack rolls against humanoids of the dwarf and orc subtypes." },
+]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Perception", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "PF1 CRB", reason = "Elf Keen Senses" } } }, source = { source = "PF1 CRB", reason = "Elf Keen Senses" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Elven Immunities" }, source = { source = "PF1 CRB", reason = "Elf racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Elven Magic" }, source = { source = "PF1 CRB", reason = "Elf racial trait" } },
+]
+
+[[races]]
+id = "Gnome"
+name = "Gnome"
+branch_axis = "base"
+counts_as = ["Gnome"]
+size = "S"
+speed_feet = 20
+creature_type = "Humanoid"
+subtypes = ["Gnome"]
+ability_adjustments = { CON = 2, CHA = 2, STR = -2 }
+vision = ["Low-Light"]
+playable = true
+playability = "playable"
+level_adjustment = 0
+summary = "Small Humanoid (Gnome); +2 Con, +2 Cha, -2 Str; 20 ft.; Low-Light Vision; Defensive Training (+4 dodge AC vs. giants); Gnome Magic (+1 DC on illusion spells; dancing lights, ghost sound, prestidigitation, speak with animals 1/day); Hatred (+1 attack vs. reptilian/goblinoid); Illusion Resistance (+2 saves vs. illusions); Keen Senses (+2 Perception); Obsessive (+2 on one Craft or Profession)."
+page = 23
+racial_traits = [
+  { slot = "traits.defensive_training", name = "Defensive Training", summary = "+4 dodge bonus to AC against monsters of the giant subtype." },
+  { slot = "traits.gnome_magic", name = "Gnome Magic", summary = "+1 to DC of illusion spells cast; 1/day dancing lights, ghost sound, prestidigitation, and speak with animals." },
+  { slot = "traits.hatred", name = "Hatred", summary = "+1 racial bonus on attack rolls against humanoid creatures of the reptilian and goblinoid subtypes." },
+  { slot = "traits.illusion_resistance", name = "Illusion Resistance", summary = "+2 racial saving throw bonus against illusion spells and effects." },
+  { slot = "traits.keen_senses", name = "Keen Senses", summary = "+2 racial bonus on Perception checks." },
+  { slot = "traits.obsessive", name = "Obsessive", summary = "+2 racial bonus on a Craft or Profession skill of choice." },
+  { slot = "traits.weapon_familiarity", name = "Weapon Familiarity", summary = "Treat any weapon with the word 'gnome' in its name as a martial weapon." },
+]
+alternate_racial_traits = [
+  { id = "academician", name = "Academician", replaces = ["traits.obsessive"], summary = "+2 racial bonus on any single Knowledge skill." },
+  { id = "pyromaniac", name = "Pyromaniac", replaces = ["traits.gnome_magic", "traits.illusion_resistance"], summary = "+1 caster level for fire spells; 1/day dancing lights, flare, prestidigitation, produce flame." },
+  { id = "eternal_hope", name = "Eternal Hope", replaces = ["traits.defensive_training", "traits.hatred"], summary = "+2 racial bonus on saves against fear and despair; 1/day reroll a natural 1 on a d20." },
+]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Perception", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "PF1 CRB", reason = "Gnome Keen Senses" } } }, source = { source = "PF1 CRB", reason = "Gnome Keen Senses" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Stealth", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Size", source = { source = "PF1 CRB", reason = "Small size Stealth bonus" } } }, source = { source = "PF1 CRB", reason = "Small size Stealth bonus" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "DC.SCHOOL.Illusion", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Racial", source = { source = "PF1 CRB", reason = "Gnome Magic" } } }, source = { source = "PF1 CRB", reason = "Gnome Magic" } },
+]
+
+[[races]]
+id = "Half-Elf"
+name = "Half-Elf"
+branch_axis = "base"
+counts_as = ["Elf", "Human"]
+size = "M"
+speed_feet = 30
+creature_type = "Humanoid"
+subtypes = ["Elf", "Human"]
+ability_rules = { ANY = { flexible_bonus = { count = 1, bonus = 2 } } }
+vision = ["Low-Light"]
+playable = true
+playability = "playable"
+level_adjustment = 0
+summary = "Medium Humanoid (Elf, Human); +2 to one ability score of choice; 30 ft.; Low-Light Vision; Adaptability (Skill Focus bonus feat at 1st level); Elf Blood; Elven Immunities (immune to sleep, +2 vs. enchantment); Keen Senses (+2 Perception); Multitalented (two favored classes)."
+page = 24
+racial_traits = [
+  { slot = "traits.adaptability", name = "Adaptability", summary = "Receive Skill Focus as a bonus feat at 1st level." },
+  { slot = "traits.elf_blood", name = "Elf Blood", summary = "Half-elves count as both elves and humans for any effect related to race." },
+  { slot = "traits.elven_immunities", name = "Elven Immunities", summary = "Immune to magic sleep effects and +2 racial saving throw bonus against enchantment spells and effects." },
+  { slot = "traits.keen_senses", name = "Keen Senses", summary = "+2 racial bonus on Perception checks." },
+  { slot = "traits.multitalented", name = "Multitalented", summary = "Choose two favored classes at first level." },
+]
+alternate_racial_traits = [
+  { id = "ancestral_arms", name = "Ancestral Arms", replaces = ["traits.adaptability"], summary = "Receive Exotic Weapon Proficiency or Martial Weapon Proficiency with one weapon as a bonus feat at 1st level." },
+  { id = "dual_minded", name = "Dual Minded", replaces = ["traits.adaptability"], summary = "Gain a +2 racial bonus on all Will saving throws." },
+  { id = "arcane_training", name = "Arcane Training", replaces = ["traits.multitalented"], summary = "Count as 1 level higher in one chosen arcane spellcasting class for spell-trigger and spell-completion items." },
+]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Perception", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "PF1 CRB", reason = "Half-Elf Keen Senses" } } }, source = { source = "PF1 CRB", reason = "Half-Elf Keen Senses" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Adaptability (Skill Focus)" }, source = { source = "PF1 CRB", reason = "Half-Elf racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Multitalented (Two Favored Classes)" }, source = { source = "PF1 CRB", reason = "Half-Elf racial trait" } },
+]
+
+[[races]]
+id = "Half-Orc"
+name = "Half-Orc"
+branch_axis = "base"
+counts_as = ["Human", "Orc"]
+size = "M"
+speed_feet = 30
+creature_type = "Humanoid"
+subtypes = ["Human", "Orc"]
+ability_rules = { ANY = { flexible_bonus = { count = 1, bonus = 2 } } }
+vision = ["Darkvision (60 ft.)"]
+playable = true
+playability = "playable"
+level_adjustment = 0
+summary = "Medium Humanoid (Human, Orc); +2 to one ability score of choice; 30 ft.; Darkvision 60 ft.; Intimidating (+2 racial Intimidate); Orc Blood; Orc Ferocity (1/day fight 1 round below 0 HP); Weapon Familiarity (greataxes, falchions, orc weapons)."
+page = 25
+racial_traits = [
+  { slot = "traits.intimidating", name = "Intimidating", summary = "+2 racial bonus on Intimidate skill checks." },
+  { slot = "traits.orc_blood", name = "Orc Blood", summary = "Half-orcs count as both humans and orcs for any effect related to race." },
+  { slot = "traits.orc_ferocity", name = "Orc Ferocity", summary = "Once per day when brought below 0 hit points, fight on for 1 more round as if disabled." },
+  { slot = "traits.weapon_familiarity", name = "Weapon Familiarity", summary = "Proficient with greataxes and falchions; orc weapons are martial." },
+]
+alternate_racial_traits = [
+  { id = "sacred_tattoo", name = "Sacred Tattoo", replaces = ["traits.orc_ferocity"], summary = "Gain a +1 luck bonus on all saving throws." },
+  { id = "shamans_apprentice", name = "Shaman's Apprentice", replaces = ["traits.intimidating"], summary = "Gain Endurance as a bonus feat." },
+  { id = "toothy", name = "Toothy", replaces = ["traits.orc_ferocity"], summary = "Gain a primary natural bite attack dealing 1d4 points of damage." },
+  { id = "city_raised", name = "City-Raised", replaces = ["traits.weapon_familiarity"], summary = "Proficient with whips and longswords; +2 racial bonus on Knowledge (Local) checks." },
+]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Intimidate", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "PF1 CRB", reason = "Half-Orc Intimidating" } } }, source = { source = "PF1 CRB", reason = "Half-Orc Intimidating" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Orc Ferocity" }, source = { source = "PF1 CRB", reason = "Half-Orc racial trait" } },
+]
+
+[[races]]
+id = "Halfling"
+name = "Halfling"
+branch_axis = "base"
+counts_as = ["Halfling"]
+size = "S"
+speed_feet = 20
+creature_type = "Humanoid"
+subtypes = ["Halfling"]
+ability_adjustments = { DEX = 2, CHA = 2, STR = -2 }
+playable = true
+playability = "playable"
+level_adjustment = 0
+summary = "Small Humanoid (Halfling); +2 Dex, +2 Cha, -2 Str; 20 ft.; Fearless (+2 racial saves vs. fear); Halfling Luck (+1 racial bonus on all saving throws); Keen Senses (+2 Perception); Sure-Footed (+2 Acrobatics and Climb); Weapon Familiarity (slings)."
+page = 26
+racial_traits = [
+  { slot = "traits.fearless", name = "Fearless", summary = "+2 racial bonus on all saving throws against fear." },
+  { slot = "traits.halfling_luck", name = "Halfling Luck", summary = "+1 racial bonus on all saving throws." },
+  { slot = "traits.keen_senses", name = "Keen Senses", summary = "+2 racial bonus on Perception checks." },
+  { slot = "traits.sure_footed", name = "Sure-Footed", summary = "+2 racial bonus on Acrobatics and Climb checks." },
+  { slot = "traits.weapon_familiarity", name = "Weapon Familiarity", summary = "Proficient with slings; halfling weapons are martial." },
+]
+alternate_racial_traits = [
+  { id = "fleet_of_foot", name = "Fleet of Foot", replaces = ["traits.sure_footed"], summary = "Base land speed becomes 30 feet." },
+  { id = "warslinger", name = "Warslinger", replaces = ["traits.sure_footed"], summary = "Reload a sling as a free action." },
+  { id = "adaptable_luck", name = "Adaptable Luck", replaces = ["traits.halfling_luck"], summary = "Three times per day gain a +2 luck bonus on an ability check, attack roll, saving throw, or skill check." },
+]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "SAVE.Fortitude,Reflex,Will", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Racial", source = { source = "PF1 CRB", reason = "Halfling Luck" } } }, source = { source = "PF1 CRB", reason = "Halfling Luck" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Perception", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "PF1 CRB", reason = "Halfling Keen Senses" } } }, source = { source = "PF1 CRB", reason = "Halfling Keen Senses" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Acrobatics", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "PF1 CRB", reason = "Halfling Sure-Footed" } } }, source = { source = "PF1 CRB", reason = "Halfling Sure-Footed" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Climb", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "PF1 CRB", reason = "Halfling Sure-Footed" } } }, source = { source = "PF1 CRB", reason = "Halfling Sure-Footed" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Stealth", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Size", source = { source = "PF1 CRB", reason = "Small size Stealth bonus" } } }, source = { source = "PF1 CRB", reason = "Small size Stealth bonus" } },
+]

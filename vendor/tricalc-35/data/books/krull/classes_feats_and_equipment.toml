@@ -1,0 +1,120 @@
+format = "gladius.module"
+
+# ==============================================================================
+# D&D 3.5e Conversion — Krull Campaign Setting (by Michael Tresca)
+# Module 2: Eiring Guard Prestige Class (1), Deflect Attack Feat (1),
+#           and Iconic Krull Weapons & Artifacts (3)
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# Section 1: Prestige Class — Eiring Guard (10 Levels, p. 7)
+# ------------------------------------------------------------------------------
+
+[[classes]]
+id = "Eiring Guard"
+name = "Eiring Guard"
+zh_name = "艾林王庭近卫"
+description = "10-level full-BAB d8 royal bodyguard prestige class of King Eirig's court (all three good saves), combining unshakable loyalty, scaling Incredible Intuition (+5 to +20 perception/trapfinding), Uncanny Dodge, supernatural invisibility sight, Zone of Truth, and weapon-sundering Deflect Attack."
+kind = "prestige"
+hit_die = 8
+max_level = 10
+attack = "full"
+fortitude = "good"
+reflex = "good"
+will = "good"
+skill_points = 2
+class_skills = [
+  "Concentration",
+  "Diplomacy",
+  "Intimidate",
+  "Listen",
+  "Search",
+  "Sense Motive",
+  "Spot",
+  "Use Rope",
+]
+page = 7
+requirements = [
+  { alignment = { allowed = ["LG", "LN", "LE"] } },
+  { total_bab = { min = 6 } },
+  { skill_ranks = { specs = [{ name = "Listen", is_type = false, min_ranks = 6 }, { name = "Spot", is_type = false, min_ranks = 6 }], min_count = 2 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Improved Initiative" }, { kind = "name", value = "Toughness" }, { kind = "name", value = "Weapon Focus" }], excluded = [], min_count = 3 } },
+]
+features = [
+  { level = 1, name = "Incredible Intuition (+5) & Trapfinding", summary = "Ex: Add +5 bonus on Listen, Search, Sense Motive, and Spot checks (+10 at 4th, +15 at 7th, +20 at 10th), and locate traps with DC > 20 like a Rogue (without magical trap disarming)." },
+  { level = 1, name = "Unwavering Loyalty", summary = "Ex: Cannot be persuaded magically or mundanely to betray his sworn employer, even while under charm or compulsion effects." },
+  { level = 2, name = "Detect Invisible (1/day) & Uncanny Dodge", summary = "Su/Ex: Silently activate see invisibility 1/day (2/day at 5th, 3/day at 8th); gain Uncanny Dodge (stacks with Rogue and other Uncanny Dodge classes)." },
+  { level = 3, name = "Find Secret Doors", summary = "Ex: Automatically receive a Search check when passing within 5 ft. of a secret or concealed door, as an elf." },
+  { level = 4, name = "Incredible Intuition (+10)", summary = "Ex: Intuition bonus on Listen, Search, Sense Motive, and Spot increases to +10." },
+  { level = 5, name = "Detect Invisible (2/day)", summary = "Su: Daily uses of Detect Invisible increase to 2/day." },
+  { level = 6, name = "Zone of Truth (1/day)", summary = "Sp: Use zone of truth 1/day at caster level equal to Eiring Guard class level." },
+  { level = 7, name = "Incredible Intuition (+15)", summary = "Ex: Intuition bonus on Listen, Search, Sense Motive, and Spot increases to +15." },
+  { level = 8, name = "Detect Invisible (3/day)", summary = "Su: Daily uses of Detect Invisible increase to 3/day." },
+  { level = 9, name = "Deflect Attack", summary = "Ex: Gain virtual Deflect Attack and Combat Reflexes while armed; if already possessing both feats, double the number of attacks deflected per round." },
+  { level = 10, name = "Incredible Intuition (+20)", summary = "Ex: Intuition bonus on Listen, Search, Sense Motive, and Spot reaches +20." },
+]
+[classes.magic]
+entry_states = ["Requires Weapon Focus in two different weapons"]
+
+# ------------------------------------------------------------------------------
+# Section 2: Feat — Deflect Attack (1 Feat, p. 8)
+# ------------------------------------------------------------------------------
+
+[[feats]]
+id = "Deflect Attack"
+name = "Deflect Attack"
+feat_types = ["General"]
+requirements = [
+  { stat = { stat = "STR", min = 13 } },
+  { stat = { stat = "INT", min = 13 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Combat Expertise" }, { kind = "name", value = "Improved Sunder" }, { kind = "name", value = "Power Attack" }], excluded = [], min_count = 3 } },
+]
+summary = "While Fighting Defensively, any opponent attacking you provokes an immediate Attack of Opportunity just before resolving their strike (taken at your -4 fighting-defensively penalty), usable solely to Sunder their attacking weapon (or strike their unarmed/natural weapon); subtract any damage you deal from the damage their attack would deal to you."
+page = 8
+
+# ------------------------------------------------------------------------------
+# Section 3: Iconic Krull Artifacts & Weapons (3 Items, p. 9)
+# ------------------------------------------------------------------------------
+
+[[equipment]]
+id = "The Glaive"
+name = "The Glaive"
+cost_gp = 0.0
+weight_lb = 5.0
+type_tags = ["Weapon", "Exotic", "Melee", "Ranged", "Thrown", "Slashing", "Magic", "Artifact"]
+damage = "5d6"
+crit_mult = "x2"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "WEAPON|The Glaive"
+material = "Steel"
+summary = "Major Artifact five-bladed star-wheel (+5 exotic thrown/melee weapon, 5d6 slashing, 20/x2, 10-ft. range increment): Returning (returns before wielder's next turn); Dancing (concentrate to direct 2 midair attacks/round); Dispelling (when winning initiative, standard-action counterspell physical-presence spells via dispel magic at wielder's level); Sharpness (severs a random extremity on extreme attack rolls)."
+page = 9
+
+[[equipment]]
+id = "Sands of Life"
+name = "Sands of Life"
+cost_gp = 306000.0
+weight_lb = 3.0
+type_tags = ["Magic", "Wondrous", "Artifact"]
+slot = "none"
+summary = "Glowing temporal sand from Emerald Seer/Widow of the Web's hourglass: while continuously flowing inside an hourglass, projects an invisible 10-ft.-radius barrier barring temporal denizens of the Demiplane of Time (collapses if forced against them); if removed from the hourglass, flows out of the holder's hands along with their life (irreversible 1 hp/minute drain until death)."
+page = 9
+
+[[equipment]]
+id = "Slayer Spear"
+name = "Slayer Spear"
+cost_gp = 3052.0
+weight_lb = 5.0
+type_tags = ["Weapon", "Simple", "Melee", "Ranged", "Piercing", "Magic", "Specific", "Charged"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+base_item = "Shortspear"
+proficiency = "WEAPON|Shortspear"
+material = "Steel"
+summary = "+1 shortspear (1d6+1 piercing, 20/x2) containing 80 charges that also fires energy bolts as magic missiles (ranged attack roll required, dealing 1d4+1 force damage per charge expended, up to 2 charges/missiles per round)."
+page = 9

@@ -1,0 +1,14 @@
+format = "gladius.book"
+id = "underdark"
+title = "Underdark"
+zh_title = "幽暗地域"
+publisher = "Wizards of the Coast"
+edition = "3.5e"
+tier = "wotc_setting"
+setting = "Forgotten Realms"
+stage = "rewritten"
+bahamut_pcc = "data/35e/wizards_of_the_coast/campaign_settings/forgotten_realms/underdark/_underdark.pcc"
+includes = [
+  "races_and_classes.toml",
+  "feats_spells_items_monsters.toml",
+]

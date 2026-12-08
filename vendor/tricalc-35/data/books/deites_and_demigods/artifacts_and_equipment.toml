@@ -1,0 +1,468 @@
+format = "gladius.module"
+
+# ==============================================================================
+# D&D 3.0e (3.5e-Adapted) Deities and Demigods — Divine Major Artifacts of the
+# Olympian, Pharaonic, and Asgardian Pantheons (33)
+# (pp. 101–198, + July 2003 D&D v.3.5 Accessory Update)
+#
+# Cross-Book Canonical Deduplication Notes:
+#   - `Khopesh` (D&Dg p. 158) is omitted here because it is already canonically
+#     authored in `sandstorm/spells_and_equipment.toml`.
+#   - `Tiger Claws` (D&Dg p. 158) is omitted here because it is already
+#     canonically authored in `arms_and_equipment/weapons_armor_and_modifiers.toml`.
+#   - All 33 Major Artifacts of the Olympian (15), Pharaonic (5), and Asgardian
+#     (13) pantheons are authored below with zero cross-book ID collisions.
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# Section 1: Olympian Pantheon Major Artifacts (15, Ch. 4, pp. 101–132)
+# ------------------------------------------------------------------------------
+
+[[equipment]]
+id = "Aegis"
+name = "Aegis"
+cost_gp = 0.0
+weight_lb = 15.0
+armor_bonus = 7
+armor_check_penalty = 0
+arcane_failure_percent = 0
+type_tags = ["Magic", "Artifact", "Major", "Shield", "Heavy", "Specific"]
+slot = "shield"
+proficiency = "SHIELD|Heavy"
+summary = "Major Artifact of Zeus and Athena: +5 heavy fortification reflecting heavy steel shield bearing the Gorgon's visage; foes viewing it within 60 ft. suffer panic (Will DC 30) or Flesh to Stone gaze 3/day (Fort DC 28)."
+page = 107
+
+[[equipment]]
+id = "Master Thunderbolt"
+name = "Master Thunderbolt"
+cost_gp = 0.0
+weight_lb = 3.0
+type_tags = ["Magic", "Artifact", "Major", "Weapon", "Melee", "Ranged", "Thrown", "Simple", "Piercing", "Specific"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "WEAPON|Shortspear"
+summary = "Major Artifact of Zeus: +5 keen shock shocking burst thundering returning shortspear/javelin (300-ft. increment); hurled strikes unleash a 20d6 Chain Lightning and deafening thunderclap (Fort DC 30 stuns 1d4 rounds)."
+page = 132
+
+[[equipment]]
+id = "Girdle of Aphrodite"
+name = "Girdle of Aphrodite"
+cost_gp = 0.0
+weight_lb = 1.0
+type_tags = ["Magic", "Artifact", "Major", "Wondrous", "Belt"]
+slot = "waist"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "STAT.CHA", operation = "add", value = { numerator = 8, denominator = 1 }, source = { source = "Deities and Demigods p.101", reason = "Girdle of Aphrodite" }, bonus_type = "Enhancement" } }, source = { source = "Deities and Demigods p.101", reason = "Girdle of Aphrodite" } },
+]
+summary = "Major Artifact of Aphrodite: Embroidered golden sash granting +8 enhancement to Charisma, continuous Sanctuary (Will DC 30), and Mass Charm Monster / Sympathy at will (CL 25th)."
+page = 101
+
+[[equipment]]
+id = "Bow of Apollo"
+name = "Bow of Apollo"
+cost_gp = 0.0
+weight_lb = 3.0
+type_tags = ["Magic", "Artifact", "Major", "Weapon", "Ranged", "Martial", "Piercing", "Specific"]
+damage = "1d8"
+crit_mult = "x3"
+crit_range = 1
+wield = "TwoHanded"
+slot = "weapon"
+proficiency = "WEAPON|Longbow"
+summary = "Major Artifact of Apollo: +5 distance flaming burst holy seeking composite longbow adjusting automatically to any Strength bonus; arrows shed Daylight and can inflict Contagion (DC 27) or Searing Light (10d8) on hit."
+page = 103
+
+[[equipment]]
+id = "Apollo's Lyre"
+name = "Apollo's Lyre"
+cost_gp = 0.0
+weight_lb = 3.0
+type_tags = ["Magic", "Artifact", "Major", "Wondrous", "Instrument"]
+slot = "none"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Perform", operation = "add", value = { numerator = 10, denominator = 1 }, source = { source = "Deities and Demigods p.103", reason = "Apollo's Lyre" }, bonus_type = "Competence" } }, source = { source = "Deities and Demigods p.103", reason = "Apollo's Lyre" } },
+]
+summary = "Major Artifact of Apollo: Tortoiseshell-and-gold lyre granting +10 competence on Perform checks and invoking Calm Emotions, Cure Critical Wounds, Mass Suggestion, and Otto's Irresistible Dance at will (CL 20th)."
+page = 103
+
+[[equipment]]
+id = "Bow of Artemis"
+name = "Bow of Artemis"
+cost_gp = 0.0
+weight_lb = 3.0
+type_tags = ["Magic", "Artifact", "Major", "Weapon", "Ranged", "Martial", "Piercing", "Specific"]
+damage = "1d8"
+crit_mult = "x3"
+crit_range = 1
+wield = "TwoHanded"
+slot = "weapon"
+proficiency = "WEAPON|Longbow"
+summary = "Major Artifact of Artemis: +5 distance merciful seeking silver composite longbow creating endless silver arrows that ignore woodland cover/concealment and slay beasts or oathbreakers on critical hits (Fort DC 27)."
+page = 106
+
+[[equipment]]
+id = "Helm of Darkness"
+name = "Helm of Darkness"
+cost_gp = 0.0
+weight_lb = 3.0
+type_tags = ["Magic", "Artifact", "Major", "Wondrous", "Headgear"]
+slot = "head"
+summary = "Major Artifact of Hades: Cyclops-forged helm rendering the wearer utterly invisible and silent (undetectable even by True Seeing, Blindsight, or mortal divinations) and granting Ethereal Jaunt and Shadow Walk at will."
+page = 113
+
+[[equipment]]
+id = "Thyrsus of Dionysus"
+name = "Thyrsus of Dionysus"
+cost_gp = 0.0
+weight_lb = 4.0
+type_tags = ["Magic", "Artifact", "Major", "Weapon", "Melee", "Simple", "Double", "Bludgeoning", "Specific", "Staff"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 1
+wield = "TwoHanded"
+slot = "weapon"
+proficiency = "WEAPON|Quarterstaff"
+summary = "Major Artifact of Dionysus: +5 anarchic quarterstaff tipped with an ivy-wrapped pine cone; strikes induce Confusion or Insanity (Will DC 26), and invokes Entangle, Plant Growth, and Heroes' Feast (wine) at will."
+page = 111
+
+[[equipment]]
+id = "Forge Hammer of Hephaestus"
+name = "Forge Hammer of Hephaestus"
+cost_gp = 0.0
+weight_lb = 10.0
+type_tags = ["Magic", "Artifact", "Major", "Weapon", "Melee", "Martial", "Bludgeoning", "Specific"]
+damage = "1d8"
+crit_mult = "x3"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "WEAPON|Warhammer"
+material = "Adamantine"
+summary = "Major Artifact of Hephaestus: +5 adamantine flaming burst thundering warhammer granting +10 competence on Craft (Armorsmithing/Blacksmithing/Weaponsmithing), Fabricate at will, and double sunder damage."
+page = 117
+
+[[equipment]]
+id = "Lion Skin of Hercules"
+name = "Lion Skin of Hercules"
+cost_gp = 0.0
+weight_lb = 15.0
+armor_bonus = 8
+armor_check_penalty = 0
+arcane_failure_percent = 5
+type_tags = ["Magic", "Artifact", "Major", "Armor", "Light", "Specific"]
+slot = "body"
+proficiency = "ARMOR|Light"
+summary = "Major Artifact of Hercules: Impervious pelt of the Nemean Lion worn as light armor (+8 armor AC, no max Dex cap), granting DR 20/epic against piercing and slashing weapons and immunity to critical hits."
+page = 121
+
+[[equipment]]
+id = "Club of Hercules"
+name = "Club of Hercules"
+cost_gp = 0.0
+weight_lb = 12.0
+type_tags = ["Magic", "Artifact", "Major", "Weapon", "Melee", "Martial", "Bludgeoning", "Specific"]
+damage = "1d10"
+crit_mult = "x2"
+crit_range = 1
+wield = "TwoHanded"
+slot = "weapon"
+proficiency = "WEAPON|Greatclub"
+material = "Wood"
+summary = "Major Artifact of Hercules: +5 chaotic mighty cleaving greatclub hewn of wild olive wood; deals double base dice (2d10 Medium) on charges and forces struck Large+ monsters to save (Fort DC 25) or be knocked prone."
+page = 121
+
+[[equipment]]
+id = "Caduceus of Hermes"
+name = "Caduceus of Hermes"
+cost_gp = 0.0
+weight_lb = 4.0
+type_tags = ["Magic", "Artifact", "Major", "Weapon", "Melee", "Simple", "Bludgeoning", "Specific", "Staff"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 1
+wield = "TwoHanded"
+slot = "weapon"
+proficiency = "WEAPON|Quarterstaff"
+summary = "Major Artifact of Hermes: +5 defending merciful winged serpent-staff putting any touched mortal into magical slumber (Will DC 28) or waking the sleeping/comatose instantly, plus Tongues and Greater Teleport at will."
+page = 123
+
+[[equipment]]
+id = "Winged Sandals of Hermes"
+name = "Winged Sandals of Hermes"
+cost_gp = 0.0
+weight_lb = 1.0
+type_tags = ["Magic", "Artifact", "Major", "Wondrous", "Boot"]
+slot = "feet"
+summary = "Major Artifact of Hermes (Talaria): Golden winged sandals granting a 180-ft. fly speed (perfect maneuverability), continuous Freedom of Movement and Haste, and Astral Projection / Plane Shift at will."
+page = 123
+
+[[equipment]]
+id = "Pipes of Pan"
+name = "Pipes of Pan"
+cost_gp = 0.0
+weight_lb = 2.0
+type_tags = ["Magic", "Artifact", "Major", "Wondrous", "Instrument"]
+slot = "none"
+summary = "Major Artifact of Pan (Syrinx): Reed pan pipes affecting all creatures within 120 ft. (Will DC 27): play Fear (panicked 2d6 rounds), Charm Monster, Sleep (no HD cap), or Otto's Irresistible Dance at will."
+page = 127
+
+[[equipment]]
+id = "Trident of Poseidon"
+name = "Trident of Poseidon"
+cost_gp = 0.0
+weight_lb = 6.0
+type_tags = ["Magic", "Artifact", "Major", "Weapon", "Melee", "Ranged", "Thrown", "Martial", "Piercing", "Specific"]
+damage = "1d8"
+crit_mult = "x2"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "WEAPON|Trident"
+summary = "Major Artifact of Poseidon: +5 anarchic returning thundering trident functioning unimpeded underwater, granting Water Breathing and Swim 90 ft., and invoking Control Water, Control Weather, and Earthquake 3/day."
+page = 129
+
+# ------------------------------------------------------------------------------
+# Section 3: Pharaonic Pantheon Major Artifacts (5, Ch. 5, pp. 150–162)
+# ------------------------------------------------------------------------------
+
+[[equipment]]
+id = "Solar Khopesh of Re-Horakhty"
+name = "Solar Khopesh of Re-Horakhty"
+cost_gp = 0.0
+weight_lb = 12.0
+type_tags = ["Magic", "Artifact", "Major", "Weapon", "Melee", "Exotic", "Slashing", "Specific"]
+damage = "1d8"
+crit_mult = "x2"
+crit_range = 2
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "WEAPON|Khopesh"
+summary = "Major Artifact of Re-Horakhty: +5 axiomatic flaming burst holy keen khopesh shedding true sunlight (60-ft. radius, destroying sunlight-vulnerable undead) and casting Sunbeam and Sunburst 3/day (CL 25th)."
+page = 159
+
+[[equipment]]
+id = "Staff of Isis"
+name = "Staff of Isis"
+cost_gp = 0.0
+weight_lb = 4.0
+type_tags = ["Magic", "Artifact", "Major", "Weapon", "Melee", "Simple", "Bludgeoning", "Specific", "Staff"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 1
+wield = "TwoHanded"
+slot = "weapon"
+proficiency = "WEAPON|Quarterstaff"
+summary = "Major Artifact of Isis: +5 defending quarterstaff granting +4 caster level on all arcane and divine spells, Spell Turning at will, and Greater Dispel Magic, Heal, and True Resurrection 1/day."
+page = 151
+
+[[equipment]]
+id = "Crook and Flail of Osiris"
+name = "Crook and Flail of Osiris"
+cost_gp = 0.0
+weight_lb = 10.0
+type_tags = ["Magic", "Artifact", "Major", "Weapon", "Melee", "Martial", "Bludgeoning", "Specific"]
+damage = "1d8"
+crit_mult = "x2"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "WEAPON|Flail"
+summary = "Major Artifact regalia of Osiris: Paired +5 axiomatic disruption holy flail (Fort DC 30 destroys undead on hit) and +5 defending merciful shepherd's crook granting Command Undead/Hallow/Plant Growth at will."
+page = 155
+
+[[equipment]]
+id = "Spear of Set"
+name = "Spear of Set"
+cost_gp = 0.0
+weight_lb = 6.0
+type_tags = ["Magic", "Artifact", "Major", "Weapon", "Melee", "Ranged", "Thrown", "Simple", "Piercing", "Specific"]
+damage = "1d8"
+crit_mult = "x3"
+crit_range = 1
+wield = "TwoHanded"
+slot = "weapon"
+proficiency = "WEAPON|Spear"
+summary = "Major Artifact of Set: +5 anarchic unholy wounding spear dripping divine cobra venom on every hit (Fort DC 28, primary/secondary 2d6 Con drain, bypasses mortal poison immunity) and casting Darkness/Sandstorm at will."
+page = 161
+
+[[equipment]]
+id = "Book of Thoth"
+name = "Book of Thoth"
+cost_gp = 0.0
+weight_lb = 5.0
+type_tags = ["Magic", "Artifact", "Major", "Wondrous", "Book"]
+slot = "none"
+summary = "Major Artifact of Thoth: Imperishable papyrus codex containing every arcane and divine spell in existence, granting +10 insight on all Knowledge/Spellcraft checks and Foresight, Legend Lore, and Speak with Creatures at will."
+page = 162
+
+# ------------------------------------------------------------------------------
+# Section 4: Asgardian Pantheon Major Artifacts (13, Ch. 6, pp. 174–198)
+# ------------------------------------------------------------------------------
+
+[[equipment]]
+id = "Gungnir"
+name = "Gungnir"
+cost_gp = 0.0
+weight_lb = 3.0
+type_tags = ["Magic", "Artifact", "Major", "Weapon", "Melee", "Ranged", "Thrown", "Simple", "Piercing", "Specific"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "WEAPON|Shortspear"
+summary = "Major Artifact of Odin: +5 keen returning distance shortspear runescribed by the dwarves so it never misses on a natural 2+ when hurled, ignores cover/concealment, and grants allies within 60 ft. +4 morale on attacks and saves."
+page = 189
+
+[[equipment]]
+id = "Draupnir"
+name = "Draupnir"
+cost_gp = 0.0
+weight_lb = 0.0
+type_tags = ["Magic", "Artifact", "Major", "Ring"]
+slot = "special"
+summary = "Major Artifact of Odin: Dwarven gold arm-ring granting Mind Blank and Freedom of Movement continuously; every ninth night, eight nonmagical solid gold rings worth 5,000 gp each drip from Draupnir."
+page = 189
+
+[[equipment]]
+id = "Mjolnir"
+name = "Mjolnir"
+cost_gp = 0.0
+weight_lb = 12.0
+type_tags = ["Magic", "Artifact", "Major", "Weapon", "Melee", "Ranged", "Thrown", "Martial", "Bludgeoning", "Specific"]
+damage = "1d8"
+crit_mult = "x3"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "WEAPON|Warhammer"
+summary = "Major Artifact of Thor: +5 anarchic giant-bane returning shock shocking burst thundering warhammer (100-ft. throw); when wielded with Megingjarder and Jarnngreipr, slays any giant hit (Fort DC 30) and calls Call Lightning Storm at will."
+page = 196
+
+[[equipment]]
+id = "Megingjarder"
+name = "Megingjarder"
+cost_gp = 0.0
+weight_lb = 2.0
+type_tags = ["Magic", "Artifact", "Major", "Wondrous", "Belt"]
+slot = "waist"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "STAT.STR", operation = "add", value = { numerator = 10, denominator = 1 }, source = { source = "Deities and Demigods p.196", reason = "Megingjarder" }, bonus_type = "Enhancement" } }, source = { source = "Deities and Demigods p.196", reason = "Megingjarder" } },
+]
+summary = "Major Artifact of Thor: Girdle of Might granting +10 enhancement bonus to Strength (doubling carrying capacity and unlocking Mjolnir's full giant-slaying power when worn with Jarnngreipr)."
+page = 196
+
+[[equipment]]
+id = "Jarnngreipr"
+name = "Jarnngreipr"
+cost_gp = 0.0
+weight_lb = 4.0
+type_tags = ["Magic", "Artifact", "Major", "Wondrous", "Glove"]
+slot = "hands"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "STAT.STR", operation = "add", value = { numerator = 4, denominator = 1 }, source = { source = "Deities and Demigods p.196", reason = "Jarnngreipr" }, bonus_type = "Sacred" } }, source = { source = "Deities and Demigods p.196", reason = "Jarnngreipr" } },
+]
+summary = "Major Artifact of Thor: Iron gauntlets granting a +4 sacred bonus to Strength (stacking with Megingjarder), immunity to disarm attempts, and safe handling of Mjolnir's white-hot shaft."
+page = 196
+
+[[equipment]]
+id = "Skidbladnir"
+name = "Skidbladnir"
+cost_gp = 0.0
+weight_lb = 1.0
+type_tags = ["Magic", "Artifact", "Major", "Wondrous"]
+slot = "none"
+summary = "Major Artifact of Frey: Dwarven-built longship folding neatly like cloth to fit in a belt pouch (1 lb.); unfolds into a 100-ft. vessel sailing sea or sky at 120 ft. with perpetual favorable wind and Plane Shift 1/day."
+page = 175
+
+[[equipment]]
+id = "Sumarbrander"
+name = "Sumarbrander"
+cost_gp = 0.0
+weight_lb = 8.0
+type_tags = ["Magic", "Artifact", "Major", "Weapon", "Melee", "Martial", "Slashing", "Specific"]
+damage = "2d6"
+crit_mult = "x2"
+crit_range = 2
+wield = "TwoHanded"
+slot = "weapon"
+proficiency = "WEAPON|Greatsword"
+summary = "Major Artifact of Frey: Intelligent (NG, Ego 30) +5 dancing holy keen greatsword that fights autonomously indefinitely using its owner's full base attack bonus and Strength without needing to be re-grasped every 4 rounds."
+page = 175
+
+[[equipment]]
+id = "Brisingamen"
+name = "Brisingamen"
+cost_gp = 0.0
+weight_lb = 1.0
+type_tags = ["Magic", "Artifact", "Major", "Wondrous", "Amulet"]
+slot = "neck"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "STAT.CHA", operation = "add", value = { numerator = 8, denominator = 1 }, source = { source = "Deities and Demigods p.177", reason = "Brisingamen" }, bonus_type = "Enhancement" } }, source = { source = "Deities and Demigods p.177", reason = "Brisingamen" } },
+  { phase = "equipment", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 5, denominator = 1 }, source = { source = "Deities and Demigods p.177", reason = "Brisingamen" }, bonus_type = "Deflection" } }, source = { source = "Deities and Demigods p.177", reason = "Brisingamen" } },
+]
+summary = "Major Artifact of Freya: Dwarven amber-and-gold necklace granting +8 enhancement to Charisma, +5 deflection AC, and dazzling radiance (Sympathy and Sunburst 3/day)."
+page = 177
+
+[[equipment]]
+id = "Falcon Cloak of Freya"
+name = "Falcon Cloak of Freya"
+cost_gp = 0.0
+weight_lb = 1.0
+type_tags = ["Magic", "Artifact", "Major", "Wondrous", "Cape"]
+slot = "none"
+summary = "Major Artifact of Freya: Falcon-feathered cloak transforming any wearer on command into a Tiny celestial falcon with a 180-ft. fly speed (good maneuverability) and Wind Walk at will."
+page = 177
+
+[[equipment]]
+id = "Gjallarhorn"
+name = "Gjallarhorn"
+cost_gp = 0.0
+weight_lb = 4.0
+type_tags = ["Magic", "Artifact", "Major", "Wondrous", "Instrument"]
+slot = "none"
+summary = "Major Artifact of Heimdall: Watchman's horn audible across all Nine Worlds; sounding it dispels all sleep/charm/illusion effects on allies in 1 mile and deals 15d6 sonic + stuns enemies in a 200-ft. cone (Fort DC 30)."
+page = 181
+
+[[equipment]]
+id = "Hofund"
+name = "Hofund"
+cost_gp = 0.0
+weight_lb = 4.0
+type_tags = ["Magic", "Artifact", "Major", "Weapon", "Melee", "Martial", "Slashing", "Specific"]
+damage = "1d8"
+crit_mult = "x2"
+crit_range = 2
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "WEAPON|Longsword"
+summary = "Major Artifact of Heimdall: +5 axiomatic defending holy keen longsword granting True Seeing (120 ft.), uncanny alertness (+10 Listen/Spot, cannot be surprised), and Dimensional Anchor on every hit."
+page = 181
+
+[[equipment]]
+id = "Gleipnir"
+name = "Gleipnir"
+cost_gp = 0.0
+weight_lb = 0.5
+type_tags = ["Magic", "Artifact", "Major", "Wondrous"]
+slot = "none"
+summary = "Major Artifact of Asgard: Silken dwarven fetter forged from six impossible things (cat's footfall, woman's beard, mountain's roots, bear's sinews, fish's breath, bird's spittle); unbreakable (Str/Escape Artist DC 100, Dimensional Anchor) until Ragnarok."
+page = 198
+
+[[equipment]]
+id = "Sword of Surtur"
+name = "Sword of Surtur"
+cost_gp = 0.0
+weight_lb = 16.0
+type_tags = ["Magic", "Artifact", "Major", "Weapon", "Melee", "Martial", "Slashing", "Specific"]
+damage = "2d6"
+crit_mult = "x2"
+crit_range = 2
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "WEAPON|Longsword"
+summary = "Major Artifact of Surtur (Twilight): Huge +5 axiomatic flaming burst unholy vorpal longsword brighter than the sun, dealing +4d6 divine fire ignoring fire resistance and unleashing Fire Storm / Meteor Swarm 3/day."
+page = 194

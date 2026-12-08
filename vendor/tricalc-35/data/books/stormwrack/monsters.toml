@@ -1,0 +1,1066 @@
+format = "gladius.module"
+
+# ==============================================================================
+# D&D 3.5e Stormwrack — Ch. 3 & Ch. 7: Templates, Monsters, Marine Dinosaurs,
+# Swarms, Marine Animals & Vermin, and Aquatic Companions (pp. 49–51, 135–170)
+#
+# Cross-Book Canonical Deduplication Note:
+#   - Playable races Aventi, Darfellan, and Hadozee are defined in
+#     races_and_classes.toml.
+#   - Aquatic Elf and Sea Cat are omitted (canonically defined in mm).
+#   - All monsters with RAW "Level Adjustment: —" strictly use
+#     playability = "non_playable"; Hippocampus (LA +2 [cohort]) uses
+#     playability = "cohort_only" with level_adjustment = 2.
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# Section 1: Templates (1, p. 135)
+# ------------------------------------------------------------------------------
+
+[[templates]]
+id = "Amphibious Creature"
+name = "Amphibious Creature"
+kind = "inherited"
+playability = "playable"
+level_adjustment = 0
+cr_adjustment = 0
+ability_adjustments = { DEX = -2 }
+subtypes = ["Aquatic"]
+type_tags = ["Template", "Inherited"]
+effects = [
+  { phase = "template", action = { action = "modify", modifier = { target = "SKILL.Swim", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "stormwrack", reason = "Amphibious Creature swim speed racial bonus" } } }, source = { source = "stormwrack", reason = "Amphibious Creature swim speed racial bonus" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Amphibious (Ex: breathe both air and water equally)" }, source = { source = "stormwrack", reason = "Amphibious Creature special quality" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Swim Speed (1/2 base land speed, rounded down to nearest 5 ft.)" }, source = { source = "stormwrack", reason = "Amphibious Creature movement" } },
+]
+summary = "Inherited template for any corporeal Humanoid or Monstrous Humanoid lacking the Aquatic subtype: gains Aquatic subtype, Amphibious (Ex: breathes air and water), Swim speed equal to 1/2 base land speed (+8 racial Swim, always take 10, run straight), and -2 Dexterity. CR +0; Level Adjustment +0."
+page = 135
+
+# ------------------------------------------------------------------------------
+# Section 2: Stormwrack Monsters, Dinosaurs, Dire Animals & Swarms (29, pp. 136–164)
+# ------------------------------------------------------------------------------
+
+[[races]]
+id = "Anguillian"
+name = "Anguillian"
+size = "M"
+speed_feet = 10
+creature_type = "Aberration"
+subtypes = ["Aquatic"]
+ability_adjustments = { STR = 2, DEX = 4, CON = 2, WIS = 2, CHA = -2 }
+vision = ["Darkvision (60 ft.)", "Lightsense (60 ft.)"]
+playability = "non_playable"
+racial_hd = 2
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 3, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "stormwrack", reason = "Anguillian natural armor" } } }, source = { source = "stormwrack", reason = "Anguillian natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "MOVEADD.Swim", operation = "add", value = { numerator = 40, denominator = 1 }, bonus_type = "Untyped", source = { source = "stormwrack", reason = "Anguillian swim speed" } } }, source = { source = "stormwrack", reason = "Anguillian swim speed" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Swim", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "stormwrack", reason = "Swim speed racial bonus" } } }, source = { source = "stormwrack", reason = "Swim speed racial bonus" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Attach & Blood Drain (1d4 Con)" }, source = { source = "stormwrack", reason = "Anguillian special attack" } },
+]
+summary = "Medium Aberration (Aquatic); 2d8 RHD, CR 2, LA —; land 10 ft., swim 40 ft.; jawless lamprey bite 1d6 + 2 pincers 1d4, Improved Grab, Attach, Blood Drain (1d4 Con/rd), Amphibious (1 hr/Con), Lightsense 60 ft."
+page = 136
+
+[[races]]
+id = "Blackskate"
+name = "Blackskate"
+size = "L"
+speed_feet = 0
+creature_type = "Undead"
+subtypes = ["Aquatic"]
+ability_adjustments = { STR = 8, DEX = 4, INT = -4, WIS = 2, CHA = 4 }
+vision = ["Darkvision (60 ft.)", "Blindsight (60 ft.)"]
+playability = "non_playable"
+racial_hd = 4
+racial_hit_die = 12
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 5, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "stormwrack", reason = "Blackskate natural armor" } } }, source = { source = "stormwrack", reason = "Blackskate natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "MOVEADD.Swim", operation = "add", value = { numerator = 50, denominator = 1 }, bonus_type = "Untyped", source = { source = "stormwrack", reason = "Blackskate swim speed" } } }, source = { source = "stormwrack", reason = "Blackskate swim speed" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Swim,Hide", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "stormwrack", reason = "Blackskate racial skills" } } }, source = { source = "stormwrack", reason = "Blackskate racial skills" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Bone Barb Poison & Smothering Pin" }, source = { source = "stormwrack", reason = "Blackskate special attacks" } },
+]
+summary = "Large Undead (Aquatic) shadow-ray; 4d12 RHD (Con —), CR 4, LA —; swim 50 ft.; tail sting 1d8+6 + negative-energy barb + Improved Grab/Smother, Blindsight 60 ft., Turn Resistance +2, Undead traits."
+page = 139
+
+[[races]]
+id = "Caller from the Deeps"
+name = "Caller from the Deeps"
+size = "H"
+speed_feet = 20
+creature_type = "Elemental"
+subtypes = ["Extraplanar", "Water"]
+ability_adjustments = { STR = 14, DEX = 2, CON = 14, INT = -2, WIS = 2, CHA = 4 }
+vision = ["Darkvision (60 ft.)", "Blindsight (60 ft.)"]
+playability = "non_playable"
+racial_hd = 16
+racial_hit_die = 8
+damage_reduction = ["10/-"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 9, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "stormwrack", reason = "Caller from the Deeps natural armor" } } }, source = { source = "stormwrack", reason = "Caller from the Deeps natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "MOVEADD.Swim", operation = "add", value = { numerator = 60, denominator = 1 }, bonus_type = "Untyped", source = { source = "stormwrack", reason = "Caller swim speed" } } }, source = { source = "stormwrack", reason = "Caller swim speed" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Swim", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "stormwrack", reason = "Swim speed racial bonus" } } }, source = { source = "stormwrack", reason = "Swim speed racial bonus" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Lure of the Deeps (Su) & Chill Touch (2d6 cold)" }, source = { source = "stormwrack", reason = "Caller special attacks" } },
+]
+summary = "Huge Elemental (Extraplanar, Water) of abyssal trench-water; 16d8 RHD, CR 9, LA —; land 20 ft., swim 60 ft.; 4 tentacles 2d6+7 + 2d6 cold, Lure of the Deeps (120-ft. fascination/drowning compulsion), DR 10/-, Cold Immunity, Elemental traits."
+page = 140
+
+[[races]]
+id = "Monstrous Crab (Small)"
+name = "Monstrous Crab, Small"
+size = "S"
+speed_feet = 30
+creature_type = "Vermin"
+subtypes = ["Aquatic"]
+ability_adjustments = { STR = 2, DEX = 2, CON = 2, CHA = -8 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 3
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "stormwrack", reason = "Small Monstrous Crab natural armor" } } }, source = { source = "stormwrack", reason = "Small Monstrous Crab natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "MOVEADD.Swim", operation = "add", value = { numerator = 20, denominator = 1 }, bonus_type = "Untyped", source = { source = "stormwrack", reason = "Swim speed" } } }, source = { source = "stormwrack", reason = "Swim speed" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Swim", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "stormwrack", reason = "Swim speed racial bonus" } } }, source = { source = "stormwrack", reason = "Swim speed racial bonus" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Improved Grab, Constrict (1d3+1) & Amphibious" }, source = { source = "stormwrack", reason = "Monstrous Crab traits" } },
+]
+summary = "Small Vermin (Aquatic, Mindless); 3d8 RHD, CR 1/2, LA —; land 30 ft., swim 20 ft.; 2 claws 1d3+1, Improved Grab, Constrict 1d3+1, Amphibious, Vermin traits."
+page = 141
+
+[[races]]
+id = "Monstrous Crab (Medium)"
+name = "Monstrous Crab, Medium"
+size = "M"
+speed_feet = 30
+creature_type = "Vermin"
+subtypes = ["Aquatic"]
+ability_adjustments = { STR = 4, DEX = 2, CON = 4, CHA = -8 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 3
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 5, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "stormwrack", reason = "Medium Monstrous Crab natural armor" } } }, source = { source = "stormwrack", reason = "Medium Monstrous Crab natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "MOVEADD.Swim", operation = "add", value = { numerator = 20, denominator = 1 }, bonus_type = "Untyped", source = { source = "stormwrack", reason = "Swim speed" } } }, source = { source = "stormwrack", reason = "Swim speed" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Swim", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "stormwrack", reason = "Swim speed racial bonus" } } }, source = { source = "stormwrack", reason = "Swim speed racial bonus" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Improved Grab, Constrict (1d4+2) & Amphibious" }, source = { source = "stormwrack", reason = "Monstrous Crab traits" } },
+]
+summary = "Medium Vermin (Aquatic, Mindless); 3d8 RHD, CR 2, LA —; land 30 ft., swim 20 ft.; 2 claws 1d4+2, Improved Grab, Constrict 1d4+2, Powerful Claws, Amphibious, Vermin traits."
+page = 141
+
+[[races]]
+id = "Monstrous Crab (Large)"
+name = "Monstrous Crab, Large"
+size = "L"
+speed_feet = 40
+creature_type = "Vermin"
+subtypes = ["Aquatic"]
+ability_adjustments = { STR = 10, DEX = 2, CON = 4, CHA = -8 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 6
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 7, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "stormwrack", reason = "Large Monstrous Crab natural armor" } } }, source = { source = "stormwrack", reason = "Large Monstrous Crab natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "MOVEADD.Swim", operation = "add", value = { numerator = 30, denominator = 1 }, bonus_type = "Untyped", source = { source = "stormwrack", reason = "Swim speed" } } }, source = { source = "stormwrack", reason = "Swim speed" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Swim", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "stormwrack", reason = "Swim speed racial bonus" } } }, source = { source = "stormwrack", reason = "Swim speed racial bonus" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Improved Grab, Constrict (1d8+5), Powerful Claws & Amphibious" }, source = { source = "stormwrack", reason = "Monstrous Crab traits" } },
+]
+summary = "Large Vermin (Aquatic, Mindless); 6d8 RHD, CR 3, LA —; land 40 ft., swim 30 ft.; 2 claws 1d8+5, Improved Grab, Constrict 1d8+5, Powerful Claws, Amphibious, Vermin traits."
+page = 141
+
+[[races]]
+id = "Monstrous Crab (Huge)"
+name = "Monstrous Crab, Huge"
+size = "H"
+speed_feet = 40
+creature_type = "Vermin"
+subtypes = ["Aquatic"]
+ability_adjustments = { STR = 16, CON = 6, CHA = -8 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 12
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 10, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "stormwrack", reason = "Huge Monstrous Crab natural armor" } } }, source = { source = "stormwrack", reason = "Huge Monstrous Crab natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "MOVEADD.Swim", operation = "add", value = { numerator = 30, denominator = 1 }, bonus_type = "Untyped", source = { source = "stormwrack", reason = "Swim speed" } } }, source = { source = "stormwrack", reason = "Swim speed" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Swim", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "stormwrack", reason = "Swim speed racial bonus" } } }, source = { source = "stormwrack", reason = "Swim speed racial bonus" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Improved Grab, Constrict (2d6+8), Powerful Claws & Amphibious" }, source = { source = "stormwrack", reason = "Monstrous Crab traits" } },
+]
+summary = "Huge Vermin (Aquatic, Mindless); 12d8 RHD, CR 7, LA —; land 40 ft., swim 30 ft.; 2 claws 2d6+8, Improved Grab, Constrict 2d6+8, Powerful Claws, Amphibious, Vermin traits."
+page = 142
+
+[[races]]
+id = "Monstrous Crab (Gargantuan)"
+name = "Monstrous Crab, Gargantuan"
+size = "G"
+speed_feet = 40
+creature_type = "Vermin"
+subtypes = ["Aquatic"]
+ability_adjustments = { STR = 24, DEX = -2, CON = 6, CHA = -8 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 24
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 13, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "stormwrack", reason = "Gargantuan Monstrous Crab natural armor" } } }, source = { source = "stormwrack", reason = "Gargantuan Monstrous Crab natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "MOVEADD.Swim", operation = "add", value = { numerator = 30, denominator = 1 }, bonus_type = "Untyped", source = { source = "stormwrack", reason = "Swim speed" } } }, source = { source = "stormwrack", reason = "Swim speed" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Swim", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "stormwrack", reason = "Swim speed racial bonus" } } }, source = { source = "stormwrack", reason = "Swim speed racial bonus" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Improved Grab, Constrict (3d6+12), Powerful Claws & Amphibious" }, source = { source = "stormwrack", reason = "Monstrous Crab traits" } },
+]
+summary = "Gargantuan Vermin (Aquatic, Mindless); 24d8 RHD, CR 10, LA —; land 40 ft., swim 30 ft.; 2 claws 3d6+12, Improved Grab, Constrict 3d6+12, Powerful Claws, Amphibious, Vermin traits."
+page = 142
+
+[[races]]
+id = "Monstrous Crab (Colossal)"
+name = "Monstrous Crab, Colossal"
+size = "C"
+speed_feet = 40
+creature_type = "Vermin"
+subtypes = ["Aquatic"]
+ability_adjustments = { STR = 32, DEX = -4, CON = 8, CHA = -8 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 48
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 17, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "stormwrack", reason = "Colossal Monstrous Crab natural armor" } } }, source = { source = "stormwrack", reason = "Colossal Monstrous Crab natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "MOVEADD.Swim", operation = "add", value = { numerator = 30, denominator = 1 }, bonus_type = "Untyped", source = { source = "stormwrack", reason = "Swim speed" } } }, source = { source = "stormwrack", reason = "Swim speed" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Swim", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "stormwrack", reason = "Swim speed racial bonus" } } }, source = { source = "stormwrack", reason = "Swim speed racial bonus" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Improved Grab, Constrict (4d6+16), Powerful Claws & Amphibious" }, source = { source = "stormwrack", reason = "Monstrous Crab traits" } },
+]
+summary = "Colossal Vermin (Aquatic, Mindless); 48d8 RHD, CR 13, LA —; land 40 ft., swim 30 ft.; 2 claws 4d6+16, Improved Grab, Constrict 4d6+16, Powerful Claws, Amphibious, Vermin traits."
+page = 142
+
+[[races]]
+id = "Dinosaur (Archelon)"
+name = "Archelon"
+size = "H"
+speed_feet = 15
+creature_type = "Animal"
+ability_adjustments = { STR = 16, DEX = -2, CON = 10, INT = -8, WIS = 2, CHA = -4 }
+vision = ["Low-Light", "Scent"]
+playability = "non_playable"
+racial_hd = 12
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 12, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "stormwrack", reason = "Archelon natural armor" } } }, source = { source = "stormwrack", reason = "Archelon natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "MOVEADD.Swim", operation = "add", value = { numerator = 40, denominator = 1 }, bonus_type = "Untyped", source = { source = "stormwrack", reason = "Archelon swim speed" } } }, source = { source = "stormwrack", reason = "Archelon swim speed" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Swim", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "stormwrack", reason = "Swim speed racial bonus" } } }, source = { source = "stormwrack", reason = "Swim speed racial bonus" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Capsize & Hold Breath (10x Con)" }, source = { source = "stormwrack", reason = "Archelon traits" } },
+]
+summary = "Huge prehistoric sea turtle Animal; 12d8 RHD, CR 8, LA —; land 15 ft., swim 40 ft.; bite 3d6+12, Capsize, Hold Breath (10 x Con rounds)."
+page = 144
+
+[[races]]
+id = "Dinosaur (Ichthyosaur)"
+name = "Ichthyosaur"
+size = "L"
+speed_feet = 0
+creature_type = "Animal"
+subtypes = ["Aquatic"]
+ability_adjustments = { STR = 10, DEX = 6, CON = 6, INT = -8, WIS = 2, CHA = -4 }
+vision = ["Low-Light", "Blindsense (30 ft.)"]
+playability = "non_playable"
+racial_hd = 6
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 5, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "stormwrack", reason = "Ichthyosaur natural armor" } } }, source = { source = "stormwrack", reason = "Ichthyosaur natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "MOVEADD.Swim", operation = "add", value = { numerator = 60, denominator = 1 }, bonus_type = "Untyped", source = { source = "stormwrack", reason = "Ichthyosaur swim speed" } } }, source = { source = "stormwrack", reason = "Ichthyosaur swim speed" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Swim", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "stormwrack", reason = "Swim speed racial bonus" } } }, source = { source = "stormwrack", reason = "Swim speed racial bonus" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Fast Darting & Hold Breath (6x Con)" }, source = { source = "stormwrack", reason = "Ichthyosaur traits" } },
+]
+summary = "Large marine reptile Animal (Aquatic, air-breathing); 6d8 RHD, CR 5, LA —; swim 60 ft.; bite 2d6+7, Blindsense 30 ft., Hold Breath (6 x Con rounds)."
+page = 145
+
+[[races]]
+id = "Dinosaur (Mosasaur)"
+name = "Mosasaur"
+size = "H"
+speed_feet = 10
+creature_type = "Animal"
+subtypes = ["Aquatic"]
+ability_adjustments = { STR = 20, DEX = 2, CON = 12, INT = -8, WIS = 2, CHA = -2 }
+vision = ["Low-Light", "Scent"]
+playability = "non_playable"
+racial_hd = 15
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "stormwrack", reason = "Mosasaur natural armor" } } }, source = { source = "stormwrack", reason = "Mosasaur natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "MOVEADD.Swim", operation = "add", value = { numerator = 50, denominator = 1 }, bonus_type = "Untyped", source = { source = "stormwrack", reason = "Mosasaur swim speed" } } }, source = { source = "stormwrack", reason = "Mosasaur swim speed" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Swim", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "stormwrack", reason = "Swim speed racial bonus" } } }, source = { source = "stormwrack", reason = "Swim speed racial bonus" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Improved Grab, Swallow Whole & Hold Breath (8x Con)" }, source = { source = "stormwrack", reason = "Mosasaur traits" } },
+]
+summary = "Huge apex marine reptile Animal (Aquatic, air-breathing); 15d8 RHD, CR 10, LA —; land 10 ft., swim 50 ft.; bite 2d8+10 + tail slap 1d8+5, Improved Grab, Swallow Whole, Hold Breath (8 x Con)."
+page = 146
+
+[[races]]
+id = "Dinosaur (Plesiosaur)"
+name = "Plesiosaur"
+size = "G"
+speed_feet = 10
+creature_type = "Animal"
+subtypes = ["Aquatic"]
+ability_adjustments = { STR = 24, CON = 14, INT = -8, WIS = 2, CHA = -2 }
+vision = ["Low-Light", "Scent"]
+playability = "non_playable"
+racial_hd = 10
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 6, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "stormwrack", reason = "Plesiosaur natural armor" } } }, source = { source = "stormwrack", reason = "Plesiosaur natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "MOVEADD.Swim", operation = "add", value = { numerator = 50, denominator = 1 }, bonus_type = "Untyped", source = { source = "stormwrack", reason = "Plesiosaur swim speed" } } }, source = { source = "stormwrack", reason = "Plesiosaur swim speed" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Swim", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "stormwrack", reason = "Swim speed racial bonus" } } }, source = { source = "stormwrack", reason = "Swim speed racial bonus" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "20-ft. Neck Reach, Improved Grab & Hold Breath (8x Con)" }, source = { source = "stormwrack", reason = "Plesiosaur traits" } },
+]
+summary = "Gargantuan long-necked marine dinosaur Animal (Aquatic, air-breathing); 10d8 RHD, CR 10, LA —; land 10 ft., swim 50 ft.; 20-ft.-reach bite 3d6+18, Improved Grab, Hold Breath (8 x Con)."
+page = 146
+
+[[races]]
+id = "Dire Barracuda"
+name = "Dire Barracuda"
+size = "H"
+speed_feet = 0
+creature_type = "Animal"
+subtypes = ["Aquatic"]
+ability_adjustments = { STR = 14, DEX = 6, CON = 6, INT = -9, WIS = 2, CHA = -4 }
+vision = ["Low-Light", "Keen Scent (180 ft.)"]
+playability = "non_playable"
+racial_hd = 8
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 6, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "stormwrack", reason = "Dire Barracuda natural armor" } } }, source = { source = "stormwrack", reason = "Dire Barracuda natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "MOVEADD.Swim", operation = "add", value = { numerator = 80, denominator = 1 }, bonus_type = "Untyped", source = { source = "stormwrack", reason = "Dire Barracuda swim speed" } } }, source = { source = "stormwrack", reason = "Dire Barracuda swim speed" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Swim", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "stormwrack", reason = "Swim speed racial bonus" } } }, source = { source = "stormwrack", reason = "Swim speed racial bonus" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Sprint (x8 swim speed on charge 1/hour)" }, source = { source = "stormwrack", reason = "Dire Barracuda sprint" } },
+]
+summary = "Huge Animal (Aquatic); 8d8 RHD, CR 4, LA —; swim 80 ft.; bite 2d6+10, Sprint (charge up to 8x swim speed 1/hr), Keen Scent 180 ft."
+page = 147
+
+[[races]]
+id = "Dire Eel"
+name = "Dire Eel"
+size = "L"
+speed_feet = 5
+creature_type = "Animal"
+subtypes = ["Aquatic"]
+ability_adjustments = { STR = 12, DEX = 4, CON = 6, INT = -9, WIS = 2, CHA = -4 }
+vision = ["Low-Light"]
+playability = "non_playable"
+racial_hd = 6
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 5, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "stormwrack", reason = "Dire Eel natural armor" } } }, source = { source = "stormwrack", reason = "Dire Eel natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "MOVEADD.Swim", operation = "add", value = { numerator = 40, denominator = 1 }, bonus_type = "Untyped", source = { source = "stormwrack", reason = "Dire Eel swim speed" } } }, source = { source = "stormwrack", reason = "Dire Eel swim speed" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Swim,Escape Artist", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "stormwrack", reason = "Dire Eel racial skills" } } }, source = { source = "stormwrack", reason = "Dire Eel racial skills" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Attach & Gnaw" }, source = { source = "stormwrack", reason = "Dire Eel special attack" } },
+]
+summary = "Large Animal (Aquatic); 6d8 RHD, CR 3, LA —; land 5 ft., swim 40 ft.; bite 1d8+9 + Improved Grab/Attach, +8 Escape Artist and Hide in reefs/kelp."
+page = 148
+
+[[races]]
+id = "Golem (Coral)"
+name = "Coral Golem"
+size = "H"
+speed_feet = 20
+creature_type = "Construct"
+subtypes = ["Aquatic"]
+ability_adjustments = { STR = 18, DEX = -2, CHA = -9 }
+vision = ["Darkvision (60 ft.)", "Low-Light"]
+playability = "non_playable"
+racial_hd = 14
+racial_hit_die = 10
+damage_reduction = ["10/adamantine and bludgeoning"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 14, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "stormwrack", reason = "Coral Golem natural armor" } } }, source = { source = "stormwrack", reason = "Coral Golem natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "MOVEADD.Swim", operation = "add", value = { numerator = 30, denominator = 1 }, bonus_type = "Untyped", source = { source = "stormwrack", reason = "Coral Golem swim speed" } } }, source = { source = "stormwrack", reason = "Coral Golem swim speed" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Swim", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "stormwrack", reason = "Swim speed racial bonus" } } }, source = { source = "stormwrack", reason = "Swim speed racial bonus" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Immunity to Magic, Wounding Coral Scratch & Aquatic Regeneration (Fast Healing 5 in seawater)" }, source = { source = "stormwrack", reason = "Coral Golem traits" } },
+]
+summary = "Huge Construct (Aquatic, Mindless); 14d10+40 RHD, CR 9, LA —; land 20 ft., swim 30 ft.; 2 slams 2d10+9 + Coral Scratch bleed/disease, DR 10/adamantine and bludgeoning, Immunity to Magic (Transmute Rock to Mud slows, Shatter deals 3d6), Fast Healing 5 in seawater."
+page = 150
+
+[[races]]
+id = "Hammerclaw"
+name = "Hammerclaw"
+size = "L"
+speed_feet = 30
+creature_type = "Magical Beast"
+subtypes = ["Aquatic"]
+ability_adjustments = { STR = 14, CON = 6, INT = -8, WIS = 2, CHA = -4 }
+vision = ["Darkvision (60 ft.)", "Low-Light"]
+playability = "non_playable"
+racial_hd = 8
+racial_hit_die = 10
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 9, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "stormwrack", reason = "Hammerclaw natural armor" } } }, source = { source = "stormwrack", reason = "Hammerclaw natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "MOVEADD.Swim", operation = "add", value = { numerator = 30, denominator = 1 }, bonus_type = "Untyped", source = { source = "stormwrack", reason = "Hammerclaw swim speed" } } }, source = { source = "stormwrack", reason = "Hammerclaw swim speed" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Swim", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "stormwrack", reason = "Swim speed racial bonus" } } }, source = { source = "stormwrack", reason = "Swim speed racial bonus" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Sonic Pulse (Ex: 60-ft. cone 4d6 sonic + stun, Fort DC 17)" }, source = { source = "stormwrack", reason = "Hammerclaw sonic pulse" } },
+]
+summary = "Large Magical Beast (Aquatic) pistol-claw lobster; 8d10 RHD, CR 6, LA —; land 30 ft., swim 30 ft.; 2 claws 2d6+7, Improved Grab, Constrict, Sonic Pulse (60-ft. cone underwater deals 4d6 sonic + 1-rd stun, Fort DC 17), Sonic Immunity."
+page = 152
+
+[[races]]
+id = "Hippocampus"
+name = "Hippocampus"
+size = "L"
+speed_feet = 0
+creature_type = "Magical Beast"
+subtypes = ["Aquatic"]
+ability_adjustments = { STR = 8, DEX = 4, CON = 6, INT = -4, WIS = 2 }
+vision = ["Darkvision (60 ft.)", "Low-Light", "Scent"]
+playability = "cohort_only"
+level_adjustment = 2
+racial_hd = 4
+racial_hit_die = 10
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "stormwrack", reason = "Hippocampus natural armor" } } }, source = { source = "stormwrack", reason = "Hippocampus natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "MOVEADD.Swim", operation = "add", value = { numerator = 60, denominator = 1 }, bonus_type = "Untyped", source = { source = "stormwrack", reason = "Hippocampus swim speed" } } }, source = { source = "stormwrack", reason = "Hippocampus swim speed" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Swim", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "stormwrack", reason = "Swim speed racial bonus" } } }, source = { source = "stormwrack", reason = "Swim speed racial bonus" } },
+]
+summary = "Large Magical Beast (Aquatic) sea-steed; 4d10 RHD, CR 2, LA +2 (cohort; eligible aquatic Paladin Special Mount at 5th level); swim 60 ft.; 2 hooves 1d4+4 + bite 1d4+2, Darkvision 60 ft., Low-Light Vision, Scent."
+page = 153
+
+[[races]]
+id = "Giant Leech"
+name = "Giant Leech"
+size = "S"
+speed_feet = 10
+creature_type = "Vermin"
+subtypes = ["Aquatic"]
+ability_adjustments = { DEX = -2, CON = 2, CHA = -8 }
+vision = ["Blindsight (30 ft.)"]
+playability = "non_playable"
+racial_hd = 1
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "MOVEADD.Swim", operation = "add", value = { numerator = 20, denominator = 1 }, bonus_type = "Untyped", source = { source = "stormwrack", reason = "Giant Leech swim speed" } } }, source = { source = "stormwrack", reason = "Giant Leech swim speed" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Swim,Hide", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "stormwrack", reason = "Giant Leech racial skills" } } }, source = { source = "stormwrack", reason = "Giant Leech racial skills" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Anesthetize (Spot DC 18 to notice bite) & Blood Drain (1 Con/rd)" }, source = { source = "stormwrack", reason = "Giant Leech special attack" } },
+]
+summary = "Small Vermin (Aquatic, Mindless); 1d8 RHD, CR 1/3, LA —; land 10 ft., swim 20 ft.; Attach, Anesthetize (Spot DC 18 to notice attachment), Blood Drain (1 Con/round), Salt Vulnerability."
+page = 154
+
+[[races]]
+id = "Nereid"
+name = "Nereid"
+size = "M"
+speed_feet = 30
+creature_type = "Fey"
+subtypes = ["Aquatic", "Extraplanar"]
+ability_adjustments = { DEX = 8, CON = 4, INT = 2, WIS = 4, CHA = 8 }
+favored_class = "Sorcerer"
+vision = ["Low-Light"]
+playable = true
+playability = "playable"
+level_adjustment = 3
+racial_hd = 3
+racial_hit_die = 6
+damage_reduction = ["5/cold iron"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "MOVEADD.Swim", operation = "add", value = { numerator = 40, denominator = 1 }, bonus_type = "Untyped", source = { source = "stormwrack", reason = "Nereid swim speed" } } }, source = { source = "stormwrack", reason = "Nereid swim speed" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Swim", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "stormwrack", reason = "Swim speed racial bonus" } } }, source = { source = "stormwrack", reason = "Swim speed racial bonus" } },
+  { phase = "race", action = { action = "modify_formula", target = "COMBAT.AC", expression = "max(CHA,0)", bonus_type = "Deflection", source = { source = "stormwrack", reason = "Nereid Unearthly Grace AC" } }, source = { source = "stormwrack", reason = "Nereid Unearthly Grace AC" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Drowning Kiss (Su), Poison Spray, Shawl & Transparency" }, source = { source = "stormwrack", reason = "Nereid traits" } },
+]
+summary = "Medium Fey (Aquatic, Extraplanar); 3d6 RHD, CR 4, LA +3; +8 Dex, +4 Con, +2 Int, +4 Wis, +8 Cha; land 30 ft., swim 40 ft.; Amphibious, Unearthly Deflection (+Cha to AC), Drowning Kiss, Poison Spray, Life-Bound Shawl, DR 5/cold iron, SR 16; Favored Class: Sorcerer."
+page = 155
+
+[[races]]
+id = "Ramfish"
+name = "Ramfish"
+size = "L"
+speed_feet = 0
+creature_type = "Magical Beast"
+subtypes = ["Aquatic"]
+ability_adjustments = { STR = 10, DEX = 4, CON = 6, INT = -8, WIS = 2, CHA = -2 }
+vision = ["Darkvision (60 ft.)", "Low-Light"]
+playability = "non_playable"
+racial_hd = 5
+racial_hit_die = 10
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 6, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "stormwrack", reason = "Ramfish natural armor" } } }, source = { source = "stormwrack", reason = "Ramfish natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "MOVEADD.Swim", operation = "add", value = { numerator = 60, denominator = 1 }, bonus_type = "Untyped", source = { source = "stormwrack", reason = "Ramfish swim speed" } } }, source = { source = "stormwrack", reason = "Ramfish swim speed" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Swim", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "stormwrack", reason = "Swim speed racial bonus" } } }, source = { source = "stormwrack", reason = "Swim speed racial bonus" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Powerful Charge (4d6+10, double hull damage)" }, source = { source = "stormwrack", reason = "Ramfish special attack" } },
+]
+summary = "Large Magical Beast (Aquatic) armored battering fish; 5d10 RHD, CR 4, LA —; swim 60 ft.; butt 2d6+7, Powerful Charge (4d6+10, bypasses 5 pts of wood hardness when ramming ship hulls)."
+page = 156
+
+[[races]]
+id = "Scyllan"
+name = "Scyllan"
+size = "H"
+speed_feet = 10
+creature_type = "Outsider"
+subtypes = ["Aquatic", "Chaotic", "Evil", "Native"]
+ability_adjustments = { STR = 20, DEX = 4, CON = 16, INT = 6, WIS = 6, CHA = 8 }
+vision = ["Darkvision (60 ft.)", "All-Around Vision"]
+playability = "non_playable"
+racial_hd = 16
+racial_hit_die = 8
+damage_reduction = ["15/good"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 15, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "stormwrack", reason = "Scyllan natural armor" } } }, source = { source = "stormwrack", reason = "Scyllan natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "MOVEADD.Swim", operation = "add", value = { numerator = 40, denominator = 1 }, bonus_type = "Untyped", source = { source = "stormwrack", reason = "Scyllan swim speed" } } }, source = { source = "stormwrack", reason = "Scyllan swim speed" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Swim", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "stormwrack", reason = "Swim speed racial bonus" } } }, source = { source = "stormwrack", reason = "Swim speed racial bonus" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "4 Tentacles + 6Wolf-Neck Bites, Improved Grab, Frightful Presence & SLAs" }, source = { source = "stormwrack", reason = "Scyllan traits" } },
+]
+summary = "Huge CE Outsider (Aquatic, Native) strait-terror; 16d8 RHD, CR 15, LA —; land 10 ft., swim 40 ft.; 4 tentacles + multiple snapping heads, All-Around Vision, Frightful Presence, DR 15/good, SR 25, Cold/Acid Resistance 10, Control Weather/Maelstrom SLAs."
+page = 157
+
+[[races]]
+id = "Seawolf"
+name = "Seawolf"
+size = "M"
+speed_feet = 10
+creature_type = "Magical Beast"
+subtypes = ["Shapechanger"]
+ability_adjustments = { STR = 6, DEX = 4, CON = 6, WIS = 2 }
+favored_class = "Barbarian"
+vision = ["Darkvision (60 ft.)", "Low-Light", "Scent"]
+playable = true
+playability = "playable"
+level_adjustment = 2
+racial_hd = 4
+racial_hit_die = 10
+damage_reduction = ["5/silver"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 3, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "stormwrack", reason = "Seawolf natural armor" } } }, source = { source = "stormwrack", reason = "Seawolf natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "MOVEADD.Swim", operation = "add", value = { numerator = 40, denominator = 1 }, bonus_type = "Untyped", source = { source = "stormwrack", reason = "Seawolf swim speed" } } }, source = { source = "stormwrack", reason = "Seawolf swim speed" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Swim", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "stormwrack", reason = "Swim speed racial bonus" } } }, source = { source = "stormwrack", reason = "Swim speed racial bonus" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Alternate Form (Human, Hybrid, Seal-Wolf), Curse of the Seawolf & Hold Breath (6x Con)" }, source = { source = "stormwrack", reason = "Seawolf traits" } },
+]
+summary = "Medium Magical Beast (Shapechanger); 4d10 RHD, CR 3, LA +2; +6 Str, +4 Dex, +6 Con, +2 Wis; land 10 ft. (30 ft. human/hybrid), swim 40 ft.; bite 1d6+4 + Trip + Curse of the Seawolf (Fort DC 15), Alternate Form (human, hybrid, seawolf), DR 5/silver, Hold Breath (6 x Con); Favored Class: Barbarian."
+page = 158
+
+[[races]]
+id = "Sisiutl"
+name = "Sisiutl"
+size = "H"
+speed_feet = 20
+creature_type = "Magical Beast"
+subtypes = ["Aquatic"]
+ability_adjustments = { STR = 16, DEX = 4, CON = 10, INT = 4, WIS = 6, CHA = 8 }
+vision = ["Darkvision (60 ft.)", "Low-Light"]
+playability = "non_playable"
+racial_hd = 10
+racial_hit_die = 10
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 11, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "stormwrack", reason = "Sisiutl natural armor" } } }, source = { source = "stormwrack", reason = "Sisiutl natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "MOVEADD.Swim", operation = "add", value = { numerator = 50, denominator = 1 }, bonus_type = "Untyped", source = { source = "stormwrack", reason = "Sisiutl swim speed" } } }, source = { source = "stormwrack", reason = "Sisiutl swim speed" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Swim", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "stormwrack", reason = "Swim speed racial bonus" } } }, source = { source = "stormwrack", reason = "Swim speed racial bonus" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Petrifying Gaze (Su, 30 ft., Fort DC 19), Two-Headed & Change Shape" }, source = { source = "stormwrack", reason = "Sisiutl traits" } },
+]
+summary = "Huge two-headed sea serpent Magical Beast (Aquatic); 10d10 RHD, CR 8, LA —; land 20 ft., swim 50 ft.; 2 bites 2d6+8, Constrict 2d8+12, Petrifying Gaze (30 ft., Fort DC 19), Change Shape (humanoid or salmon), Amphibious."
+page = 160
+
+[[races]]
+id = "Swarm (Jellyfish)"
+name = "Jellyfish Swarm"
+size = "D"
+speed_feet = 0
+creature_type = "Vermin"
+subtypes = ["Aquatic", "Swarm"]
+ability_adjustments = { STR = -9, DEX = 2, CON = 4, CHA = -8 }
+vision = ["Blindsight (30 ft.)"]
+playability = "non_playable"
+racial_hd = 8
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "MOVEADD.Swim", operation = "add", value = { numerator = 20, denominator = 1 }, bonus_type = "Untyped", source = { source = "stormwrack", reason = "Jellyfish Swarm swim speed" } } }, source = { source = "stormwrack", reason = "Jellyfish Swarm swim speed" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Swim", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "stormwrack", reason = "Swim speed racial bonus" } } }, source = { source = "stormwrack", reason = "Swim speed racial bonus" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Swarm (2d6) + Paralytic Poison (1d6 Dex / paralysis, Fort DC 16) + Distraction" }, source = { source = "stormwrack", reason = "Jellyfish Swarm traits" } },
+]
+summary = "Diminutive Vermin (Aquatic, Swarm, Mindless); 8d8 RHD, CR 5, LA —; swim 20 ft.; swarm 2d6 + poison (Fort DC 16, 1d6 Dex / 2d6 Dex), Distraction (Fort DC 16), immune to weapon damage, Transparency (+8 Hide in water)."
+page = 161
+
+[[races]]
+id = "Swarm (Leech)"
+name = "Leech Swarm"
+size = "F"
+speed_feet = 5
+creature_type = "Vermin"
+subtypes = ["Aquatic", "Swarm"]
+ability_adjustments = { STR = -9, CON = 2, CHA = -8 }
+vision = ["Blindsight (30 ft.)"]
+playability = "non_playable"
+racial_hd = 6
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "MOVEADD.Swim", operation = "add", value = { numerator = 20, denominator = 1 }, bonus_type = "Untyped", source = { source = "stormwrack", reason = "Leech Swarm swim speed" } } }, source = { source = "stormwrack", reason = "Leech Swarm swim speed" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Swim", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "stormwrack", reason = "Swim speed racial bonus" } } }, source = { source = "stormwrack", reason = "Swim speed racial bonus" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Swarm + Blood Drain (1d3 Dex & 1d3 Con) + Anesthetize + Distraction" }, source = { source = "stormwrack", reason = "Leech Swarm traits" } },
+]
+summary = "Fine Vermin (Aquatic, Swarm, Mindless); 6d8 RHD, CR 3, LA —; land 5 ft., swim 20 ft.; Blood Drain (1d3 Con/rd), Anesthetize, Distraction (Fort DC 14), immune to weapon damage."
+page = 162
+
+[[races]]
+id = "Swarm (Piranha)"
+name = "Piranha Swarm"
+size = "T"
+speed_feet = 0
+creature_type = "Animal"
+subtypes = ["Aquatic", "Swarm"]
+ability_adjustments = { STR = -6, DEX = 6, INT = -9, WIS = 2, CHA = -8 }
+vision = ["Low-Light", "Keen Scent (180 ft.)"]
+playability = "non_playable"
+racial_hd = 5
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "MOVEADD.Swim", operation = "add", value = { numerator = 40, denominator = 1 }, bonus_type = "Untyped", source = { source = "stormwrack", reason = "Piranha Swarm swim speed" } } }, source = { source = "stormwrack", reason = "Piranha Swarm swim speed" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Swim", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "stormwrack", reason = "Swim speed racial bonus" } } }, source = { source = "stormwrack", reason = "Swim speed racial bonus" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Swarm (2d6; 4d6 Blood Frenzy) + Wounding + Distraction" }, source = { source = "stormwrack", reason = "Piranha Swarm traits" } },
+]
+summary = "Tiny Animal (Aquatic, Swarm); 5d8 RHD, CR 4, LA —; swim 40 ft.; swarm 2d6 (4d6 against bleeding prey via Blood Frenzy) + 1 bleed/rd, Distraction (Fort DC 12), half slashing/piercing damage."
+page = 162
+
+[[races]]
+id = "Uchuulon"
+name = "Uchuulon"
+size = "L"
+speed_feet = 30
+creature_type = "Aberration"
+subtypes = ["Aquatic"]
+ability_adjustments = { STR = 10, DEX = 4, CON = 6, INT = -2, WIS = 4, CHA = -2 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 8
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 6, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "stormwrack", reason = "Uchuulon natural armor" } } }, source = { source = "stormwrack", reason = "Uchuulon natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "MOVEADD.Swim", operation = "add", value = { numerator = 20, denominator = 1 }, bonus_type = "Untyped", source = { source = "stormwrack", reason = "Uchuulon swim speed" } } }, source = { source = "stormwrack", reason = "Uchuulon swim speed" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Swim", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "stormwrack", reason = "Swim speed racial bonus" } } }, source = { source = "stormwrack", reason = "Swim speed racial bonus" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Mucus Cloud (Aboleth Slime), Paralyzing Tentacles, Improved Grab & Constrict" }, source = { source = "stormwrack", reason = "Uchuulon traits" } },
+]
+summary = "Large Aberration (Aquatic) slime-chuul; 8d8 RHD, CR 6, LA —; land 30 ft., swim 20 ft.; 2 claws 2d6+5, Improved Grab, Constrict, Paralyzing Tentacles (Fort DC 17), Aboleth Mucus Cloud (Fort DC 17), Amphibious, Telepathy (illithids)."
+page = 163
+
+[[races]]
+id = "Yugoloth (Echinoloth)"
+name = "Yugoloth, Echinoloth"
+size = "M"
+speed_feet = 20
+creature_type = "Outsider"
+subtypes = ["Aquatic", "Evil", "Extraplanar", "Yugoloth"]
+ability_adjustments = { STR = 10, DEX = 4, CON = 8, INT = 2, WIS = 4, CHA = 2 }
+vision = ["Darkvision (60 ft.)", "All-Around Vision"]
+playable = true
+playability = "playable"
+level_adjustment = 6
+racial_hd = 8
+racial_hit_die = 8
+damage_reduction = ["10/good"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 9, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "stormwrack", reason = "Echinoloth natural armor" } } }, source = { source = "stormwrack", reason = "Echinoloth natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "MOVEADD.Swim", operation = "add", value = { numerator = 40, denominator = 1 }, bonus_type = "Untyped", source = { source = "stormwrack", reason = "Echinoloth swim speed" } } }, source = { source = "stormwrack", reason = "Echinoloth swim speed" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Swim", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "stormwrack", reason = "Swim speed racial bonus" } } }, source = { source = "stormwrack", reason = "Swim speed racial bonus" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "4 Hooked Tentacles + Rend, Nauseating Aura, Yugoloth Immunities & SLAs" }, source = { source = "stormwrack", reason = "Echinoloth traits" } },
+]
+summary = "Medium NE Outsider (Aquatic, Evil, Extraplanar, Yugoloth); 8d8 RHD, CR 8, LA +6; +10 Str, +4 Dex, +8 Con, +2 Int, +4 Wis, +2 Cha; land 20 ft., swim 40 ft.; 4 tentacles + bite + Rend, Nauseating Aura (Fort DC 18), All-Around Vision, Amphibious, DR 10/good, SR 20, immunity to acid and poison, cold/electricity/fire resist 10."
+page = 164
+
+# ------------------------------------------------------------------------------
+# Section 3: Marine Animals & Vermin Appendix (18, pp. 165–170)
+# ------------------------------------------------------------------------------
+
+[[races]]
+id = "Albatross"
+name = "Albatross"
+size = "T"
+speed_feet = 10
+creature_type = "Animal"
+ability_adjustments = { STR = -6, DEX = 4, INT = -8, WIS = 4, CHA = -4 }
+vision = ["Low-Light"]
+playability = "non_playable"
+racial_hd = 1
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "MOVEADD.Fly", operation = "add", value = { numerator = 50, denominator = 1 }, bonus_type = "Untyped", source = { source = "stormwrack", reason = "Albatross fly speed" } } }, source = { source = "stormwrack", reason = "Albatross fly speed" } },
+]
+summary = "Tiny pelagic seabird Animal; 1/2 d8 RHD, CR 1/6, LA —; land 10 ft., fly 50 ft. (average); bite 1d3-3; eligible Arcane Familiar (+1 Spot)."
+page = 165
+
+[[races]]
+id = "Barracuda"
+name = "Barracuda"
+size = "M"
+speed_feet = 0
+creature_type = "Animal"
+subtypes = ["Aquatic"]
+ability_adjustments = { STR = 4, DEX = 6, CON = 2, INT = -9, WIS = 2, CHA = -8 }
+vision = ["Low-Light", "Keen Scent (180 ft.)"]
+playability = "non_playable"
+racial_hd = 2
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "stormwrack", reason = "Barracuda natural armor" } } }, source = { source = "stormwrack", reason = "Barracuda natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "MOVEADD.Swim", operation = "add", value = { numerator = 60, denominator = 1 }, bonus_type = "Untyped", source = { source = "stormwrack", reason = "Barracuda swim speed" } } }, source = { source = "stormwrack", reason = "Barracuda swim speed" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Swim", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "stormwrack", reason = "Swim speed racial bonus" } } }, source = { source = "stormwrack", reason = "Swim speed racial bonus" } },
+]
+summary = "Medium Animal (Aquatic); 2d8 RHD, CR 1, LA —; swim 60 ft.; bite 1d6+3, Sprint (x8 charge 1/hr), Keen Scent 180 ft.; eligible 1st-level Druid aquatic companion."
+page = 166
+
+[[races]]
+id = "Eel"
+name = "Eel"
+size = "S"
+speed_feet = 5
+creature_type = "Animal"
+subtypes = ["Aquatic"]
+ability_adjustments = { DEX = 4, CON = 2, INT = -9, WIS = 2, CHA = -8 }
+vision = ["Low-Light"]
+playability = "non_playable"
+racial_hd = 1
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "stormwrack", reason = "Eel natural armor" } } }, source = { source = "stormwrack", reason = "Eel natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "MOVEADD.Swim", operation = "add", value = { numerator = 30, denominator = 1 }, bonus_type = "Untyped", source = { source = "stormwrack", reason = "Eel swim speed" } } }, source = { source = "stormwrack", reason = "Eel swim speed" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Swim,Escape Artist", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "stormwrack", reason = "Eel racial skills" } } }, source = { source = "stormwrack", reason = "Eel racial skills" } },
+]
+summary = "Small Animal (Aquatic); 1d8 RHD, CR 1/2, LA —; land 5 ft., swim 30 ft.; bite 1d4 + Attach; eligible Arcane Familiar (+3 Escape Artist) and 1st-level Druid aquatic companion."
+page = 166
+
+[[races]]
+id = "Otter"
+name = "Otter"
+size = "T"
+speed_feet = 20
+creature_type = "Animal"
+ability_adjustments = { STR = -4, DEX = 6, INT = -8, WIS = 2, CHA = -4 }
+vision = ["Low-Light"]
+playability = "non_playable"
+racial_hd = 1
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "MOVEADD.Swim", operation = "add", value = { numerator = 30, denominator = 1 }, bonus_type = "Untyped", source = { source = "stormwrack", reason = "Otter swim speed" } } }, source = { source = "stormwrack", reason = "Otter swim speed" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Swim", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "stormwrack", reason = "Swim speed racial bonus" } } }, source = { source = "stormwrack", reason = "Swim speed racial bonus" } },
+]
+summary = "Tiny Animal; 1/2 d8 RHD, CR 1/4, LA —; land 20 ft., swim 30 ft.; bite 1d3-2, Hold Breath (4 x Con)."
+page = 167
+
+[[races]]
+id = "Sea Lion"
+name = "Sea Lion"
+size = "L"
+speed_feet = 15
+creature_type = "Animal"
+ability_adjustments = { STR = 8, DEX = 2, CON = 6, INT = -8, WIS = 2, CHA = -4 }
+vision = ["Low-Light", "Scent"]
+playability = "non_playable"
+racial_hd = 6
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "stormwrack", reason = "Sea Lion natural armor" } } }, source = { source = "stormwrack", reason = "Sea Lion natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "MOVEADD.Swim", operation = "add", value = { numerator = 40, denominator = 1 }, bonus_type = "Untyped", source = { source = "stormwrack", reason = "Sea Lion swim speed" } } }, source = { source = "stormwrack", reason = "Sea Lion swim speed" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Swim", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "stormwrack", reason = "Swim speed racial bonus" } } }, source = { source = "stormwrack", reason = "Swim speed racial bonus" } },
+]
+summary = "Large pinniped Animal; 6d8 RHD, CR 3, LA —; land 15 ft., swim 40 ft.; bite 1d8+6, Hold Breath (6 x Con); eligible Druid aquatic companion."
+page = 167
+
+[[races]]
+id = "Seal"
+name = "Seal"
+size = "M"
+speed_feet = 10
+creature_type = "Animal"
+ability_adjustments = { STR = 2, DEX = 4, CON = 4, INT = -8, WIS = 2, CHA = -4 }
+vision = ["Low-Light"]
+playability = "non_playable"
+racial_hd = 2
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "stormwrack", reason = "Seal natural armor" } } }, source = { source = "stormwrack", reason = "Seal natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "MOVEADD.Swim", operation = "add", value = { numerator = 40, denominator = 1 }, bonus_type = "Untyped", source = { source = "stormwrack", reason = "Seal swim speed" } } }, source = { source = "stormwrack", reason = "Seal swim speed" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Swim", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "stormwrack", reason = "Swim speed racial bonus" } } }, source = { source = "stormwrack", reason = "Swim speed racial bonus" } },
+]
+summary = "Medium pinniped Animal; 2d8 RHD, CR 1/2, LA —; land 10 ft., swim 40 ft.; bite 1d4+1, Hold Breath (8 x Con); eligible 1st-level Druid aquatic companion."
+page = 167
+
+[[races]]
+id = "Snapping Turtle"
+name = "Snapping Turtle"
+size = "L"
+speed_feet = 10
+creature_type = "Animal"
+ability_adjustments = { STR = 8, DEX = -2, CON = 6, INT = -9, WIS = 2, CHA = -6 }
+vision = ["Low-Light", "Scent"]
+playability = "non_playable"
+racial_hd = 6
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "stormwrack", reason = "Snapping Turtle natural armor" } } }, source = { source = "stormwrack", reason = "Snapping Turtle natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "MOVEADD.Swim", operation = "add", value = { numerator = 20, denominator = 1 }, bonus_type = "Untyped", source = { source = "stormwrack", reason = "Snapping Turtle swim speed" } } }, source = { source = "stormwrack", reason = "Snapping Turtle swim speed" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Swim", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "stormwrack", reason = "Swim speed racial bonus" } } }, source = { source = "stormwrack", reason = "Swim speed racial bonus" } },
+]
+summary = "Large giant snapping turtle Animal; 6d8 RHD, CR 3, LA —; land 10 ft., swim 20 ft.; bite 1d8+6 + Improved Grab, Shell Retreat (+4 natural armor), Hold Breath (10 x Con)."
+page = 168
+
+[[races]]
+id = "Stingray"
+name = "Stingray"
+size = "S"
+speed_feet = 0
+creature_type = "Animal"
+subtypes = ["Aquatic"]
+ability_adjustments = { DEX = 4, CON = 2, INT = -9, WIS = 2, CHA = -8 }
+vision = ["Low-Light", "Blindsense (30 ft.)"]
+playability = "non_playable"
+racial_hd = 1
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "stormwrack", reason = "Stingray natural armor" } } }, source = { source = "stormwrack", reason = "Stingray natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "MOVEADD.Swim", operation = "add", value = { numerator = 40, denominator = 1 }, bonus_type = "Untyped", source = { source = "stormwrack", reason = "Stingray swim speed" } } }, source = { source = "stormwrack", reason = "Stingray swim speed" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Swim,Hide", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "stormwrack", reason = "Stingray racial skills" } } }, source = { source = "stormwrack", reason = "Stingray racial skills" } },
+]
+summary = "Small Animal (Aquatic); 1d8 RHD, CR 1/2, LA —; swim 40 ft.; tail sting 1d3 + poison (Fort DC 11, 1d3 Dex & nauseated 1d4 rds); eligible 1st-level Druid aquatic companion."
+page = 168
+
+[[races]]
+id = "Monstrous Diving Spider (Tiny)"
+name = "Monstrous Diving Spider, Tiny"
+size = "T"
+speed_feet = 20
+creature_type = "Vermin"
+subtypes = ["Aquatic"]
+ability_adjustments = { STR = -8, DEX = 6, CHA = -8 }
+vision = ["Darkvision (60 ft.)", "Tremorsense (60 ft.)"]
+playability = "non_playable"
+racial_hd = 1
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "MOVEADD.Swim", operation = "add", value = { numerator = 20, denominator = 1 }, bonus_type = "Untyped", source = { source = "stormwrack", reason = "Diving Spider swim speed" } } }, source = { source = "stormwrack", reason = "Diving Spider swim speed" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Swim", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "stormwrack", reason = "Swim speed racial bonus" } } }, source = { source = "stormwrack", reason = "Swim speed racial bonus" } },
+]
+summary = "Tiny Vermin (Aquatic, Mindless); 1/2 d8 RHD, CR 1/4, LA —; land 20 ft., climb 10 ft., swim 20 ft.; bite 1d3-4 + poison (1d2 Str), air-bell web, Amphibious."
+page = 169
+
+[[races]]
+id = "Monstrous Diving Spider (Small)"
+name = "Monstrous Diving Spider, Small"
+size = "S"
+speed_feet = 30
+creature_type = "Vermin"
+subtypes = ["Aquatic"]
+ability_adjustments = { STR = -4, DEX = 6, CHA = -8 }
+vision = ["Darkvision (60 ft.)", "Tremorsense (60 ft.)"]
+playability = "non_playable"
+racial_hd = 1
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "MOVEADD.Swim", operation = "add", value = { numerator = 20, denominator = 1 }, bonus_type = "Untyped", source = { source = "stormwrack", reason = "Diving Spider swim speed" } } }, source = { source = "stormwrack", reason = "Diving Spider swim speed" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Swim", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "stormwrack", reason = "Swim speed racial bonus" } } }, source = { source = "stormwrack", reason = "Swim speed racial bonus" } },
+]
+summary = "Small Vermin (Aquatic, Mindless); 1d8 RHD, CR 1/2, LA —; land 30 ft., climb 20 ft., swim 20 ft.; bite 1d4-2 + poison (1d3 Str), underwater web, Amphibious."
+page = 169
+
+[[races]]
+id = "Monstrous Diving Spider (Medium)"
+name = "Monstrous Diving Spider, Medium"
+size = "M"
+speed_feet = 30
+creature_type = "Vermin"
+subtypes = ["Aquatic"]
+ability_adjustments = { DEX = 6, CON = 2, CHA = -8 }
+vision = ["Darkvision (60 ft.)", "Tremorsense (60 ft.)"]
+playability = "non_playable"
+racial_hd = 2
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "stormwrack", reason = "Diving Spider natural armor" } } }, source = { source = "stormwrack", reason = "Diving Spider natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "MOVEADD.Swim", operation = "add", value = { numerator = 20, denominator = 1 }, bonus_type = "Untyped", source = { source = "stormwrack", reason = "Diving Spider swim speed" } } }, source = { source = "stormwrack", reason = "Diving Spider swim speed" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Swim", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "stormwrack", reason = "Swim speed racial bonus" } } }, source = { source = "stormwrack", reason = "Swim speed racial bonus" } },
+]
+summary = "Medium Vermin (Aquatic, Mindless); 2d8 RHD, CR 1, LA —; land 30 ft., climb 20 ft., swim 20 ft.; bite 1d6 + poison (1d4 Str), underwater web, Amphibious."
+page = 169
+
+[[races]]
+id = "Monstrous Diving Spider (Large)"
+name = "Monstrous Diving Spider, Large"
+size = "L"
+speed_feet = 30
+creature_type = "Vermin"
+subtypes = ["Aquatic"]
+ability_adjustments = { STR = 4, DEX = 6, CON = 2, CHA = -8 }
+vision = ["Darkvision (60 ft.)", "Tremorsense (60 ft.)"]
+playability = "non_playable"
+racial_hd = 4
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "stormwrack", reason = "Diving Spider natural armor" } } }, source = { source = "stormwrack", reason = "Diving Spider natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "MOVEADD.Swim", operation = "add", value = { numerator = 30, denominator = 1 }, bonus_type = "Untyped", source = { source = "stormwrack", reason = "Diving Spider swim speed" } } }, source = { source = "stormwrack", reason = "Diving Spider swim speed" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Swim", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "stormwrack", reason = "Swim speed racial bonus" } } }, source = { source = "stormwrack", reason = "Swim speed racial bonus" } },
+]
+summary = "Large Vermin (Aquatic, Mindless); 4d8 RHD, CR 2, LA —; land 30 ft., climb 20 ft., swim 30 ft.; bite 1d8+3 + poison (1d6 Str), underwater web, Amphibious."
+page = 169
+
+[[races]]
+id = "Monstrous Diving Spider (Huge)"
+name = "Monstrous Diving Spider, Huge"
+size = "H"
+speed_feet = 30
+creature_type = "Vermin"
+subtypes = ["Aquatic"]
+ability_adjustments = { STR = 8, DEX = 6, CON = 4, CHA = -8 }
+vision = ["Darkvision (60 ft.)", "Tremorsense (60 ft.)"]
+playability = "non_playable"
+racial_hd = 8
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 5, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "stormwrack", reason = "Diving Spider natural armor" } } }, source = { source = "stormwrack", reason = "Diving Spider natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "MOVEADD.Swim", operation = "add", value = { numerator = 30, denominator = 1 }, bonus_type = "Untyped", source = { source = "stormwrack", reason = "Diving Spider swim speed" } } }, source = { source = "stormwrack", reason = "Diving Spider swim speed" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Swim", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "stormwrack", reason = "Swim speed racial bonus" } } }, source = { source = "stormwrack", reason = "Swim speed racial bonus" } },
+]
+summary = "Huge Vermin (Aquatic, Mindless); 8d8 RHD, CR 5, LA —; land 30 ft., climb 20 ft., swim 30 ft.; bite 2d6+6 + poison (1d8 Str), underwater web, Amphibious."
+page = 169
+
+[[races]]
+id = "Sea Snake (Tiny)"
+name = "Sea Snake, Tiny"
+size = "T"
+speed_feet = 10
+creature_type = "Animal"
+subtypes = ["Aquatic"]
+ability_adjustments = { STR = -6, DEX = 6, INT = -9, WIS = 2, CHA = -8 }
+vision = ["Low-Light", "Scent"]
+playability = "non_playable"
+racial_hd = 1
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "stormwrack", reason = "Sea Snake natural armor" } } }, source = { source = "stormwrack", reason = "Sea Snake natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "MOVEADD.Swim", operation = "add", value = { numerator = 30, denominator = 1 }, bonus_type = "Untyped", source = { source = "stormwrack", reason = "Sea Snake swim speed" } } }, source = { source = "stormwrack", reason = "Sea Snake swim speed" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Swim", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "stormwrack", reason = "Swim speed racial bonus" } } }, source = { source = "stormwrack", reason = "Swim speed racial bonus" } },
+]
+summary = "Tiny venomous sea viper Animal (Aquatic); 1/2 d8 RHD, CR 1/3, LA —; land 10 ft., swim 30 ft.; bite 1 + poison (1d8 Con, Fort DC 11), Hold Breath (6 x Con); eligible Arcane Familiar (+3 Bluff)."
+page = 170
+
+[[races]]
+id = "Sea Snake (Small)"
+name = "Sea Snake, Small"
+size = "S"
+speed_feet = 10
+creature_type = "Animal"
+subtypes = ["Aquatic"]
+ability_adjustments = { STR = -4, DEX = 6, INT = -9, WIS = 2, CHA = -8 }
+vision = ["Low-Light", "Scent"]
+playability = "non_playable"
+racial_hd = 1
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 3, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "stormwrack", reason = "Sea Snake natural armor" } } }, source = { source = "stormwrack", reason = "Sea Snake natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "MOVEADD.Swim", operation = "add", value = { numerator = 30, denominator = 1 }, bonus_type = "Untyped", source = { source = "stormwrack", reason = "Sea Snake swim speed" } } }, source = { source = "stormwrack", reason = "Sea Snake swim speed" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Swim", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "stormwrack", reason = "Swim speed racial bonus" } } }, source = { source = "stormwrack", reason = "Swim speed racial bonus" } },
+]
+summary = "Small venomous sea viper Animal (Aquatic); 1d8 RHD, CR 1/2, LA —; land 10 ft., swim 30 ft.; bite 1d2-2 + poison (1d8 Con, Fort DC 11), Hold Breath (6 x Con); eligible 1st-level Druid aquatic companion."
+page = 170
+
+[[races]]
+id = "Sea Snake (Medium)"
+name = "Sea Snake, Medium"
+size = "M"
+speed_feet = 15
+creature_type = "Animal"
+subtypes = ["Aquatic"]
+ability_adjustments = { STR = -2, DEX = 6, INT = -9, WIS = 2, CHA = -8 }
+vision = ["Low-Light", "Scent"]
+playability = "non_playable"
+racial_hd = 2
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 3, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "stormwrack", reason = "Sea Snake natural armor" } } }, source = { source = "stormwrack", reason = "Sea Snake natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "MOVEADD.Swim", operation = "add", value = { numerator = 30, denominator = 1 }, bonus_type = "Untyped", source = { source = "stormwrack", reason = "Sea Snake swim speed" } } }, source = { source = "stormwrack", reason = "Sea Snake swim speed" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Swim", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "stormwrack", reason = "Swim speed racial bonus" } } }, source = { source = "stormwrack", reason = "Swim speed racial bonus" } },
+]
+summary = "Medium venomous sea viper Animal (Aquatic); 2d8 RHD, CR 1, LA —; land 15 ft., swim 30 ft.; bite 1d4-1 + poison (1d8 Con, Fort DC 12), Hold Breath (6 x Con); eligible 1st-level Druid aquatic companion."
+page = 170
+
+[[races]]
+id = "Sea Snake (Large)"
+name = "Sea Snake, Large"
+size = "L"
+speed_feet = 15
+creature_type = "Animal"
+subtypes = ["Aquatic"]
+ability_adjustments = { DEX = 6, CON = 2, INT = -9, WIS = 2, CHA = -8 }
+vision = ["Low-Light", "Scent"]
+playability = "non_playable"
+racial_hd = 3
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 3, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "stormwrack", reason = "Sea Snake natural armor" } } }, source = { source = "stormwrack", reason = "Sea Snake natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "MOVEADD.Swim", operation = "add", value = { numerator = 30, denominator = 1 }, bonus_type = "Untyped", source = { source = "stormwrack", reason = "Sea Snake swim speed" } } }, source = { source = "stormwrack", reason = "Sea Snake swim speed" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Swim", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "stormwrack", reason = "Swim speed racial bonus" } } }, source = { source = "stormwrack", reason = "Swim speed racial bonus" } },
+]
+summary = "Large venomous sea viper Animal (Aquatic); 3d8 RHD, CR 2, LA —; land 15 ft., swim 30 ft.; bite 1d4 + poison (1d8 Con, Fort DC 12), Hold Breath (6 x Con); eligible 4th-level Druid aquatic companion."
+page = 170
+
+[[races]]
+id = "Sea Snake (Huge)"
+name = "Sea Snake, Huge"
+size = "H"
+speed_feet = 15
+creature_type = "Animal"
+subtypes = ["Aquatic"]
+ability_adjustments = { STR = 6, DEX = 4, CON = 4, INT = -9, WIS = 2, CHA = -8 }
+vision = ["Low-Light", "Scent"]
+playability = "non_playable"
+racial_hd = 6
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 5, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "stormwrack", reason = "Sea Snake natural armor" } } }, source = { source = "stormwrack", reason = "Sea Snake natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "MOVEADD.Swim", operation = "add", value = { numerator = 30, denominator = 1 }, bonus_type = "Untyped", source = { source = "stormwrack", reason = "Sea Snake swim speed" } } }, source = { source = "stormwrack", reason = "Sea Snake swim speed" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Swim", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "stormwrack", reason = "Swim speed racial bonus" } } }, source = { source = "stormwrack", reason = "Swim speed racial bonus" } },
+]
+summary = "Huge venomous sea viper Animal (Aquatic); 6d8 RHD, CR 3, LA —; land 15 ft., swim 30 ft.; bite 1d6+4 + poison (1d8 Con, Fort DC 15), Hold Breath (6 x Con)."
+page = 170
+
+# ------------------------------------------------------------------------------
+# Section 4: Aquatic Familiars & Paladin Special Mount (5, pp. 50–51)
+# ------------------------------------------------------------------------------
+
+[[companion_mods]]
+id = "Familiar_Albatross"
+companion_type = "Familiar"
+master_variable = "FamiliarLVL"
+master_level = 1
+races = ["Albatross"]
+abilities = ["Master: +1 Spot"]
+page = 50
+
+[[companion_mods]]
+id = "Familiar_Eel"
+companion_type = "Familiar"
+master_variable = "FamiliarLVL"
+master_level = 1
+races = ["Eel"]
+abilities = ["Master: +3 Escape Artist"]
+page = 50
+
+[[companion_mods]]
+id = "Familiar_Octopus"
+companion_type = "Familiar"
+master_variable = "FamiliarLVL"
+master_level = 1
+races = ["Octopus"]
+abilities = ["Master: +3 Grapple"]
+page = 50
+
+[[companion_mods]]
+id = "Familiar_Sea_Snake"
+companion_type = "Familiar"
+master_variable = "FamiliarLVL"
+master_level = 1
+races = ["Sea Snake (Tiny)"]
+abilities = ["Master: +3 Bluff"]
+page = 50
+
+[[companion_mods]]
+id = "HippocampusMountLVL=5"
+companion_type = "Special Mount"
+master_variable = "PaladinMountLVL"
+master_level = 5
+hit_dice_bonus = 2
+abilities = ["Empathic Link", "Improved Evasion", "Share Spells", "Share Saving Throws"]
+races = ["Hippocampus"]
+bonuses = [
+  { target = "COMBAT.AC", formula = "4", bonus_type = "NaturalArmor.STACK" },
+  { target = "STAT.STR", formula = "1" },
+]
+page = 51

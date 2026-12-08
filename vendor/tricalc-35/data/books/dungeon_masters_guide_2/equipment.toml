@@ -1,0 +1,667 @@
+format = "gladius.module"
+
+# ==============================================================================
+# Dungeon Master's Guide II — Chapter 7: Magic Items & Craftsmanship Templates
+#   - Section 1: Non-MIC Specific Weapons, Rings, Rods & Wondrous Items (11, pp. 262–272)
+#   - Section 2: Racial & Planar Craftsmanship Templates (21 across 7 templates, pp. 274–280)
+#   - Section 3: Non-MIC Magic Armor & Shield Special Abilities (5, pp. 251–252)
+#   - Section 4: Non-MIC Magic Weapon Special Abilities (21, pp. 254–261)
+#
+#   Omitted Cross-Book Reprints (canonically defined in magic_item_compendium):
+#     * Armor/Shield Properties: Acid/Cold/Electricity/Fire/Sonic Defense (p. 11),
+#       Energy Immunity (p. 11)
+#     * Weapon Properties: Acid Burst (p. 28), Brutal Surge (p. 30), Corrosive (p. 31),
+#       Illusion Bane (p. 36), Illusion Theft (p. 36), Incorporeal Binding (p. 37)
+#     * Rings, Rods & Wondrous Items: Casting Glove (p. 84), Conduit Rod (p. 155),
+#       Domain Draught (p. 158), Magic Siphon (p. 164), Mantle of Second Chances (p. 115),
+#       Ring of Greater Counterspells (p. 124), Robe of the Inferno (p. 129),
+#       Rod of Grievous Wounds (p. 174), Rod of Sure Striking (p. 175),
+#       Rogue's Vest (p. 130), Scarab of Stabilization (p. 132), Soul Anchor (p. 186)
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# Section 1: Non-MIC Specific Weapons, Rings, Rods & Wondrous Items (11)
+# ------------------------------------------------------------------------------
+
+[[equipment]]
+id = "Dagger of Lifekeeping"
+name = "Dagger of Lifekeeping"
+cost_gp = 38702.0
+weight_lb = 1.0
+type_tags = ["Weapon", "Melee", "Ranged", "Thrown", "Simple", "Light", "Piercing", "Slashing", "Magic", "Specific", "Dagger"]
+damage = "1d4"
+crit_mult = "x2"
+crit_range = 2
+wield = "Light"
+slot = "weapon"
+proficiency = "Dagger"
+base_item = "Dagger"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SAVE.Fortitude,Reflex,Will", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Resistance", source = { source = "DMG2 p.262", reason = "Dagger of Lifekeeping" } } }, source = { source = "DMG2 p.262", reason = "Dagger of Lifekeeping" } },
+]
+summary = "Aura: Moderate conjuration (CL 10th). +1 defending dagger that grants its wielder a continuous +2 resistance bonus on all saving throws while held, and 1/day (standard, command) heals the wielder for 1d10+10 hit points."
+page = 262
+
+[[equipment]]
+id = "Ghost Gauntlet"
+name = "Ghost Gauntlet"
+cost_gp = 68782.0
+weight_lb = 1.0
+type_tags = ["Weapon", "Melee", "Simple", "Unarmed", "Bludgeoning", "Magic", "Specific", "Gauntlet", "Hands"]
+damage = "1d3"
+crit_mult = "x2"
+crit_range = 1
+wield = "Light"
+slot = "hands"
+proficiency = "Gauntlet"
+base_item = "Gauntlet"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Disable Device", operation = "add", value = { numerator = 5, denominator = 1 }, bonus_type = "Competence", source = { source = "DMG2 p.262", reason = "Ghost Gauntlet" } } }, source = { source = "DMG2 p.262", reason = "Ghost Gauntlet" } },
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Open Lock", operation = "add", value = { numerator = 5, denominator = 1 }, bonus_type = "Competence", source = { source = "DMG2 p.262", reason = "Ghost Gauntlet" } } }, source = { source = "DMG2 p.262", reason = "Ghost Gauntlet" } },
+]
+summary = "Aura: Strong conjuration (CL 13th). +1 ghost touch gauntlet that imparts the ghost touch property to any melee weapon gripped in that hand, grants a +5 competence bonus on Disable Device and Open Lock checks via selectively incorporeal fingertips, and 1/day transports a touched object (up to 50 lb./CL) to the Ethereal Plane as teleport object (Will DC 20 negates)."
+page = 262
+
+[[equipment]]
+id = "Ring of Mental Fortitude"
+name = "Ring of Mental Fortitude"
+cost_gp = 110000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Magic", "Ring"]
+effects = [
+  { phase = "equipment", action = { action = "grant_special_ability", name = "Immunity to Mind-Affecting Spells and Abilities" }, source = { source = "DMG2 p.263", reason = "Ring of Mental Fortitude" } },
+]
+summary = "Aura: Strong abjuration (CL 15th). Continuous: renders the wearer completely immune to all mind-affecting spells and abilities."
+page = 263
+
+[[equipment]]
+id = "Rod of Avoidance"
+name = "Rod of Avoidance"
+cost_gp = 10000.0
+weight_lb = 5.0
+slot = "none"
+type_tags = ["Magic", "Rod"]
+summary = "Aura: Moderate abjuration (CL 11th). 3/day (standard, command): grants the wielder a +20 deflection bonus to Armor Class lasting 1 round (until the start of the wielder's next turn)."
+page = 264
+
+[[equipment]]
+id = "Bracelets of Spell Sharing"
+name = "Bracelets of Spell Sharing"
+cost_gp = 60000.0
+weight_lb = 1.0
+slot = "wrist"
+type_tags = ["Magic", "Wondrous", "Wrists", "Bracer"]
+summary = "Aura: Moderate transmutation (CL 11th). Paired pearl-inlaid silver bracelets (price for the pair). While two creatures each wear one bracelet within 60 ft. of each other, any personal-range ('Target: You') spell cast by one wearer automatically affects both wearers at half normal duration (max 1 shared spell active at a time)."
+page = 266
+
+[[equipment]]
+id = "Daazzix's Vest"
+name = "Daazzix's Vest"
+cost_gp = 25000.0
+weight_lb = 1.0
+slot = "special"
+type_tags = ["Magic", "Wondrous", "Torso"]
+summary = "Aura: Moderate abjuration (CL 9th). Torso slot; continuously increases the wearer's existing Spell Resistance by +5 (confers no benefit if the wearer does not already possess innate, class, or spell-granted SR)."
+page = 267
+
+[[equipment]]
+id = "Elixir of Reckoning"
+name = "Elixir of Reckoning"
+cost_gp = 825.0
+weight_lb = 0.0
+slot = "none"
+type_tags = ["Magic", "Wondrous", "Elixir", "Potion", "Consumable"]
+summary = "Aura: Faint evocation (CL 5th). Consumable crimson elixir active for 1 hour after drinking: if the imbiber dies (drops to -10 hp or lower) within that hour, their body violently explodes in a 20-ft.-radius burst dealing 5d6 fire/force damage (Reflex DC 14 half)."
+page = 268
+
+[[equipment]]
+id = "Quill of Rapid Scrivening"
+name = "Quill of Rapid Scrivening"
+cost_gp = 27000.0
+weight_lb = 0.0
+slot = "none"
+type_tags = ["Magic", "Wondrous", "Tools", "Slotless"]
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Forgery", operation = "add", value = { numerator = 10, denominator = 1 }, bonus_type = "Competence", source = { source = "DMG2 p.270", reason = "Quill of Rapid Scrivening" } } }, source = { source = "DMG2 p.270", reason = "Quill of Rapid Scrivening" } },
+]
+summary = "Aura: Moderate transmutation (CL 10th). Held writing tool granting a +10 competence bonus on Forgery checks to prepare forged documents, and allowing a spellcaster to transcribe an already-understood spell into a spellbook in 10 minutes (normal scribing material costs apply)."
+page = 270
+
+[[equipment]]
+id = "Scarf of Spellcatching"
+name = "Scarf of Spellcatching"
+cost_gp = 18000.0
+weight_lb = 0.0
+slot = "neck"
+type_tags = ["Magic", "Wondrous", "Neck"]
+summary = "Aura: Moderate abjuration (CL 11th). Throat/neck slot; grants a continuous +2 luck bonus on saving throws against spells and spell-like abilities, and 1/day (immediate) absorbs a single targeted spell of 4th level or lower directed at the wearer, allowing the wearer to cast that absorbed spell back within 1 hour using its original CL and save DC."
+page = 272
+
+[[equipment]]
+id = "Slippers of Battledancing"
+name = "Slippers of Battledancing"
+cost_gp = 33750.0
+weight_lb = 0.5
+slot = "feet"
+type_tags = ["Magic", "Wondrous", "Feet", "Boot"]
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Tumble", operation = "add", value = { numerator = 5, denominator = 1 }, bonus_type = "Competence", source = { source = "DMG2 p.272", reason = "Slippers of Battledancing" } } }, source = { source = "DMG2 p.272", reason = "Slippers of Battledancing" } },
+]
+summary = "Aura: Moderate transmutation (CL 7th). Feet slot; grants +10-ft. enhancement bonus to base land speed and +5 competence bonus on Tumble checks. With >= 5 ranks in Perform (dance), also grants +2 insight bonus on initiative checks and lets you use your Charisma modifier instead of Strength or Dexterity on attack and damage rolls with light or one-handed weapons whenever you move at least 10 ft. as part of a move action."
+page = 272
+
+[[equipment]]
+id = "Vest of Legends"
+name = "Vest of Legends"
+cost_gp = 16000.0
+weight_lb = 1.0
+slot = "special"
+type_tags = ["Magic", "Wondrous", "Torso"]
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Diplomacy", operation = "add", value = { numerator = 5, denominator = 1 }, bonus_type = "Competence", source = { source = "DMG2 p.272", reason = "Vest of Legends" } } }, source = { source = "DMG2 p.272", reason = "Vest of Legends" } },
+  { phase = "equipment", action = { action = "declare_variable", name = "BardicMusicLevel", initial = { numerator = 0, denominator = 1 } }, source = { source = "DMG2 p.272", reason = "Vest of Legends" } },
+  { phase = "equipment", action = { action = "modify_variable", names = ["BardicMusicLevel"], expression = "5", source = { source = "DMG2 p.272", reason = "Vest of Legends (+5 effective Bard level for fascinate & inspire)" } }, source = { source = "DMG2 p.272", reason = "Vest of Legends" } },
+]
+summary = "Aura: Moderate enchantment (CL 10th). Torso slot; grants +5 competence bonus on Diplomacy and Perform checks, and treats effective Bard level as 5 higher for determining the numerical effects of fascinate, inspire courage, inspire greatness, and inspire heroics (does not unlock abilities not yet gained)."
+page = 272
+
+# ------------------------------------------------------------------------------
+# Section 2: Racial & Planar Craftsmanship Templates (21, Ch. 7, pp. 274–280)
+#   Applied during item creation on top of masterwork item cost (10% template
+#   cost discount if imbued with an affinity magic property).
+# ------------------------------------------------------------------------------
+
+[[equipment_modifiers]]
+id = "Feycraft ~ Armor"
+name = "Feycraft (Armor)"
+cost_gp = 500.0
+arcane_failure_delta = -5
+type_tags = ["Craftsmanship", "Armor"]
+item_types = ["Armor", "Masterwork"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Armor"] }], min_count = 1 } }]
+summary = "Fey-forged light or medium armor (+500 gp; requires masterwork). Reduces weight by 10% and arcane spell failure by 5% (min 0%), lowers hardness by 1 and hit points by 5, and grants +1 untyped bonus on Bluff checks when deceiving with words (Affinity: glamamered, shadow, slick)."
+page = 274
+
+[[equipment_modifiers]]
+id = "Feycraft ~ Shield"
+name = "Feycraft (Shield)"
+cost_gp = 500.0
+arcane_failure_delta = -5
+type_tags = ["Craftsmanship", "Shield"]
+item_types = ["Shield", "Wooden", "Masterwork"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Shield"] }], min_count = 1 } }]
+summary = "Fey-crafted wooden shield (+500 gp; requires masterwork). Reduces weight by 10% and arcane spell failure by 5% (min 0%), lowers hardness by 1 and hit points by 5, and grants +1 untyped bonus on Bluff checks when deceiving with words."
+page = 274
+
+[[equipment_modifiers]]
+id = "Feycraft ~ Weapon"
+name = "Feycraft (Weapon)"
+cost_gp = 1500.0
+type_tags = ["Craftsmanship", "Weapon"]
+item_types = ["Weapon", "Masterwork"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Weapon"] }], min_count = 1 } }]
+summary = "Fey-forged light or one-handed cold iron/wooden weapon (+1,500 gp; requires masterwork). Weight -10%, hardness -1, hp -5, base damage die reduced by 1 size step; light melee weapons apply Dex instead of Str to attack rolls without needing Weapon Finesse, and one-handed melee weapons count as light for Weapon Finesse."
+page = 275
+
+[[equipment_modifiers]]
+id = "Fireshaped ~ Armor"
+name = "Fireshaped (Armor)"
+cost_gp = 300.0
+type_tags = ["Craftsmanship", "Armor"]
+item_types = ["Armor", "Metal", "Masterwork"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Armor"] }], min_count = 1 } }]
+summary = "Elemental Plane of Fire smithing on metal armor (+300 gp; requires masterwork). Grants +2 bonus on saving throws against fire and heat effects (and increases existing fire resistance by +1; Affinity: fire resistance)."
+page = 275
+
+[[equipment_modifiers]]
+id = "Fireshaped ~ Shield"
+name = "Fireshaped (Shield)"
+cost_gp = 300.0
+type_tags = ["Craftsmanship", "Shield"]
+item_types = ["Shield", "Metal", "Masterwork"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Shield"] }], min_count = 1 } }]
+summary = "Elemental Plane of Fire smithing on a metal shield (+300 gp; requires masterwork). Grants +2 bonus on saving throws against fire and heat effects."
+page = 275
+
+[[equipment_modifiers]]
+id = "Fireshaped ~ Weapon"
+name = "Fireshaped (Weapon)"
+cost_gp = 800.0
+type_tags = ["Craftsmanship", "Weapon"]
+item_types = ["Weapon", "Metal", "Masterwork"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Weapon"] }], min_count = 1 } }]
+summary = "Elemental Plane of Fire smithing on a metal weapon (+800 gp; requires masterwork). Deals +1 point of damage against creatures with the Cold subtype (Affinity: flaming, flaming burst)."
+page = 275
+
+[[equipment_modifiers]]
+id = "Githcraft ~ Armor"
+name = "Githcraft (Armor)"
+cost_gp = 600.0
+arcane_failure_delta = -5
+type_tags = ["Craftsmanship", "Armor"]
+item_types = ["Armor", "Masterwork"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Armor"] }], min_count = 1 } }]
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Concentration", operation = "add", value = { numerator = 1, denominator = 1 }, source = { source = "DMG2 p.276", reason = "Githcraft armor" } } }, source = { source = "DMG2 p.276", reason = "Githcraft armor" } },
+]
+summary = "Githyanki/githzerai astral craftsmanship (+600 gp; requires masterwork). Reduces arcane spell failure chance by 5% (min 0%) and grants +1 untyped bonus on Concentration checks."
+page = 276
+
+[[equipment_modifiers]]
+id = "Githcraft ~ Shield"
+name = "Githcraft (Shield)"
+cost_gp = 600.0
+arcane_failure_delta = -5
+type_tags = ["Craftsmanship", "Shield"]
+item_types = ["Shield", "Masterwork"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Shield"] }], min_count = 1 } }]
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Concentration", operation = "add", value = { numerator = 1, denominator = 1 }, source = { source = "DMG2 p.276", reason = "Githcraft shield" } } }, source = { source = "DMG2 p.276", reason = "Githcraft shield" } },
+]
+summary = "Githyanki/githzerai astral craftsmanship (+600 gp; requires masterwork). Reduces arcane spell failure chance by 5% (min 0%) and grants +1 untyped bonus on Concentration checks."
+page = 276
+
+[[equipment_modifiers]]
+id = "Githcraft ~ Weapon"
+name = "Githcraft (Weapon)"
+cost_gp = 900.0
+type_tags = ["Craftsmanship", "Weapon"]
+item_types = ["Weapon", "Masterwork"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Weapon"] }], min_count = 1 } }]
+summary = "Githyanki/githzerai astral craftsmanship on a piercing or slashing weapon (+900 gp; requires masterwork). Deals +1 point of damage against psionic creatures."
+page = 276
+
+[[equipment_modifiers]]
+id = "Gloryborn ~ Armor"
+name = "Gloryborn (Armor)"
+cost_gp = 150.0
+type_tags = ["Craftsmanship", "Armor"]
+item_types = ["Armor", "Masterwork"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Armor"] }], min_count = 1 } }]
+summary = "Ysgardian heroic battlesmithing (+150 gp; requires masterwork). Grants +1 bonus to AC during any round in which the wearer charges (offsets half of the -2 charge AC penalty), but flamboyant crests impose -2 on Swim checks."
+page = 277
+
+[[equipment_modifiers]]
+id = "Gloryborn ~ Shield"
+name = "Gloryborn (Shield)"
+cost_gp = 150.0
+type_tags = ["Craftsmanship", "Shield"]
+item_types = ["Shield", "Masterwork"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Shield"] }], min_count = 1 } }]
+summary = "Ysgardian heroic battlesmithing (+150 gp; requires masterwork). Grants +1 bonus to AC during any round in which the bearer charges."
+page = 277
+
+[[equipment_modifiers]]
+id = "Gloryborn ~ Weapon"
+name = "Gloryborn (Weapon)"
+cost_gp = 600.0
+type_tags = ["Craftsmanship", "Weapon"]
+item_types = ["Weapon", "Melee", "Masterwork"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Weapon"] }], min_count = 1 } }]
+summary = "Ysgardian heroic battlesmithing on a melee weapon (+600 gp; requires masterwork). Deals +1 point of damage on a charge attack, but imposes an extra -1 penalty on attack rolls when fighting defensively."
+page = 277
+
+[[equipment_modifiers]]
+id = "Hellforged ~ Armor"
+name = "Hellforged (Armor)"
+cost_gp = 1000.0
+max_dex_bonus_delta = -1
+armor_check_penalty_delta = 1
+arcane_failure_delta = 5
+type_tags = ["Craftsmanship", "Armor"]
+item_types = ["Armor", "Masterwork"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Armor"] }], min_count = 1 } }]
+summary = "Baatorian infernal forging (+1,000 gp; requires masterwork). Hardness +1, hp +5; improves armor check penalty by 1 (min 0), reduces Max Dex bonus by 1 (min +0), increases arcane spell failure by 5%, and grants +1 AC while adjacent to an ally. Good-aligned wearers take -1 on attack rolls."
+page = 277
+
+[[equipment_modifiers]]
+id = "Hellforged ~ Shield"
+name = "Hellforged (Shield)"
+cost_gp = 1000.0
+max_dex_bonus_delta = -1
+armor_check_penalty_delta = 1
+arcane_failure_delta = 5
+type_tags = ["Craftsmanship", "Shield"]
+item_types = ["Shield", "Masterwork"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Shield"] }], min_count = 1 } }]
+summary = "Baatorian infernal forging (+1,000 gp; requires masterwork). Hardness +1, hp +5; improves armor check penalty by 1 (min 0), reduces Max Dex bonus by 1, and increases arcane spell failure by 5%. Good-aligned bearers take -1 on attack rolls."
+page = 277
+
+[[equipment_modifiers]]
+id = "Hellforged ~ Weapon"
+name = "Hellforged (Weapon)"
+cost_gp = 1500.0
+type_tags = ["Craftsmanship", "Weapon"]
+item_types = ["Weapon", "Masterwork"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Weapon"] }], min_count = 1 } }]
+summary = "Baatorian infernal forging (+1,500 gp; requires masterwork). Hardness +1, hp +5; deals +1 point of damage when striking a flanked opponent. Good-aligned wielders take -1 on attack rolls (Affinity: flaming, unholy)."
+page = 278
+
+[[equipment_modifiers]]
+id = "Pitspawned ~ Armor"
+name = "Pitspawned (Armor)"
+cost_gp = 600.0
+type_tags = ["Craftsmanship", "Armor"]
+item_types = ["Armor", "Masterwork"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Armor"] }], min_count = 1 } }]
+summary = "Abyssal jagged forging (+600 gp; requires masterwork). Deals 1 point of piercing damage (bypassing DR) to any creature striking the wearer with a natural weapon or unarmed strike; lawful-aligned wearers take -2 on Charisma-based checks with lawful creatures."
+page = 278
+
+[[equipment_modifiers]]
+id = "Pitspawned ~ Shield"
+name = "Pitspawned (Shield)"
+cost_gp = 600.0
+type_tags = ["Craftsmanship", "Shield"]
+item_types = ["Shield", "Masterwork"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Shield"] }], min_count = 1 } }]
+summary = "Abyssal jagged forging (+600 gp; requires masterwork). Deals +1 point of piercing damage (bypassing DR) on shield bashes and against natural/unarmed grapplers; lawful-aligned bearers take -2 on Charisma-based checks with lawful creatures."
+page = 278
+
+[[equipment_modifiers]]
+id = "Pitspawned ~ Weapon"
+name = "Pitspawned (Weapon)"
+cost_gp = 1000.0
+type_tags = ["Craftsmanship", "Weapon"]
+item_types = ["Weapon", "Masterwork"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Weapon"] }], min_count = 1 } }]
+summary = "Abyssal malice-forged weapon (+1,000 gp; requires masterwork). Grants a +2 bonus on attack rolls made to confirm critical hits; lawful-aligned wielders take -2 on Charisma-based checks with lawful creatures (Affinity: anarchic, unholy, vicious, wounding)."
+page = 278
+
+[[equipment_modifiers]]
+id = "Soulforged ~ Armor"
+name = "Soulforged (Armor)"
+cost_gp = 400.0
+type_tags = ["Craftsmanship", "Armor"]
+item_types = ["Armor", "Masterwork"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Armor"] }], min_count = 1 } }]
+summary = "Celestia-forged armor (+400 gp; requires masterwork). Hardness +1, hp +5; grants +2 bonus on checks to resist bull rush and trip attempts, and acid resistance +1 if already possessed. Evil-aligned wearers take -1 penalty on saving throws."
+page = 279
+
+[[equipment_modifiers]]
+id = "Soulforged ~ Shield"
+name = "Soulforged (Shield)"
+cost_gp = 400.0
+type_tags = ["Craftsmanship", "Shield"]
+item_types = ["Shield", "Masterwork"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Shield"] }], min_count = 1 } }]
+summary = "Celestia-forged shield (+400 gp; requires masterwork). Hardness +1, hp +5; grants +2 bonus on checks to resist bull rush, disarm, and sunder attempts. Evil-aligned bearers take -1 penalty on saving throws."
+page = 279
+
+[[equipment_modifiers]]
+id = "Soulforged ~ Weapon"
+name = "Soulforged (Weapon)"
+cost_gp = 800.0
+type_tags = ["Craftsmanship", "Weapon"]
+item_types = ["Weapon", "Masterwork"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Weapon"] }], min_count = 1 } }]
+summary = "Celestia-forged weapon (+800 gp; requires masterwork). Hardness +1, hp +5; deals +2 points of damage on readied attacks against charging opponents. Evil-aligned wielders take -1 penalty on saving throws (Affinity: holy, lawful)."
+page = 279
+
+# ------------------------------------------------------------------------------
+# Section 3: Non-MIC Magic Armor & Shield Special Abilities (5, Ch. 7, pp. 251–252)
+# ------------------------------------------------------------------------------
+
+[[equipment_modifiers]]
+id = "Armor ~ Fortifying Defense"
+name = "Fortifying Defense"
+plus = 3
+type_tags = ["Magic", "Armor", "Synergy"]
+item_types = ["Enhancement", "Armor"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Armor"] }], min_count = 1 } }]
+summary = "Synergy (requires Light, Moderate, or Heavy Fortification; +3 incremental bonus). Triggered automatically whenever the armor's fortification negates a critical hit or sneak attack: the attacker loses the ability to score critical hits or deal precision/sneak attack damage for 1d4 rounds (CL 15th)."
+page = 251
+
+[[equipment_modifiers]]
+id = "Armor ~ Slippery Mind"
+name = "Slippery Mind"
+cost_gp = 45000.0
+type_tags = ["Magic", "Armor"]
+item_types = ["Enhancement", "Armor"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Armor"] }], min_count = 1 } }]
+summary = "Continuous (+45,000 gp; CL 15th): grants the wearer the slippery mind ability (as Rogue class feature: if you fail a saving throw against an enchantment spell or effect, attempt a second save 1 round later at the same DC)."
+page = 252
+
+[[equipment_modifiers]]
+id = "Armor ~ Slippery Aura"
+name = "Slippery Aura"
+cost_gp = 45000.0
+type_tags = ["Magic", "Armor", "Synergy"]
+item_types = ["Enhancement", "Armor"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Armor"] }], min_count = 1 } }]
+summary = "Synergy (requires Slippery Mind armor property; +45,000 gp incremental; CL 17th). Continuous: extends the armor's slippery mind enchantment-reroll benefit to all allies within 15 ft. of the wearer."
+page = 252
+
+[[equipment_modifiers]]
+id = "Armor ~ Spell Trapping"
+name = "Spell Trapping"
+plus = 5
+type_tags = ["Magic", "Armor", "Synergy"]
+item_types = ["Enhancement", "Armor"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Armor"] }], min_count = 1 } }]
+summary = "Synergy (requires Spell Resistance armor property; +5 incremental bonus; CL 17th). Increases the armor's Spell Resistance by +2, and 1/day (immediate) when SR negates a targeted spell of 5th level or lower, traps that spell so the wearer can cast it back within 1 hour as a standard action."
+page = 252
+
+[[equipment_modifiers]]
+id = "Shield ~ Spell Trapping"
+name = "Spell Trapping"
+plus = 5
+type_tags = ["Magic", "Shield", "Synergy"]
+item_types = ["Enhancement", "Shield"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Shield"] }], min_count = 1 } }]
+summary = "Synergy (requires Spell Resistance shield property; +5 incremental bonus; CL 17th). Increases the shield's Spell Resistance by +2, and 1/day (immediate) when SR negates a targeted spell of 5th level or lower, traps that spell so the bearer can cast it back within 1 hour as a standard action."
+page = 252
+
+# ------------------------------------------------------------------------------
+# Section 4: Non-MIC Magic Weapon Special Abilities (21, Ch. 7, pp. 254–261)
+# ------------------------------------------------------------------------------
+
+[[equipment_modifiers]]
+id = "Weapon ~ Sudden Stunning"
+name = "Sudden Stunning"
+cost_gp = 2000.0
+type_tags = ["Magic", "Weapon"]
+item_types = ["Enhancement", "Weapon", "Melee"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Weapon"] }], min_count = 1 } }]
+summary = "Cha bonus/day (min 1 if Cha >= 12; swift, command immediately after hitting with a melee attack; +2,000 gp; CL 9th): struck foe must succeed on a Reflex save (DC 10 + 1/2 wielder's character level + Cha modifier) or be stunned for 1d4+1 rounds."
+page = 261
+
+[[equipment_modifiers]]
+id = "Weapon ~ Caustic Surge"
+name = "Caustic Surge"
+cost_gp = 2000.0
+type_tags = ["Magic", "Weapon"]
+item_types = ["Enhancement", "Weapon", "Melee"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Weapon"] }], min_count = 1 } }]
+summary = "Cha bonus/day (min 1; swift, command on melee hit; +2,000 gp; CL 12th): deals an extra 2d6 points of acid damage on the triggering hit."
+page = 255
+
+[[equipment_modifiers]]
+id = "Weapon ~ Flaming Surge"
+name = "Flaming Surge"
+cost_gp = 2000.0
+type_tags = ["Magic", "Weapon"]
+item_types = ["Enhancement", "Weapon", "Melee"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Weapon"] }], min_count = 1 } }]
+summary = "Cha bonus/day (min 1; swift, command on melee hit; +2,000 gp; CL 12th): deals an extra 2d6 points of fire damage on the triggering hit."
+page = 257
+
+[[equipment_modifiers]]
+id = "Weapon ~ Icy Surge"
+name = "Icy Surge"
+cost_gp = 2000.0
+type_tags = ["Magic", "Weapon"]
+item_types = ["Enhancement", "Weapon", "Melee"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Weapon"] }], min_count = 1 } }]
+summary = "Cha bonus/day (min 1; swift, command on melee hit; +2,000 gp; CL 12th): deals an extra 2d6 points of cold damage on the triggering hit."
+page = 258
+
+[[equipment_modifiers]]
+id = "Weapon ~ Lightning Surge"
+name = "Lightning Surge"
+cost_gp = 2000.0
+type_tags = ["Magic", "Weapon"]
+item_types = ["Enhancement", "Weapon", "Melee"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Weapon"] }], min_count = 1 } }]
+summary = "Cha bonus/day (min 1; swift, command on melee hit; +2,000 gp; CL 12th): deals an extra 2d6 points of electricity damage on the triggering hit."
+page = 260
+
+[[equipment_modifiers]]
+id = "Weapon ~ Air Elemental Power (Large)"
+name = "Air Elemental Power (Large)"
+plus = 1
+type_tags = ["Magic", "Weapon", "Synergy"]
+item_types = ["Enhancement", "Weapon"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Weapon"] }], min_count = 1 } }]
+summary = "Synergy (requires Shock or Shocking Burst; +1 incremental bonus; CL 11th). 1/day (standard, command): summons a Large air elemental as summon monster VI for 11 rounds."
+page = 254
+
+[[equipment_modifiers]]
+id = "Weapon ~ Air Elemental Power (Huge)"
+name = "Air Elemental Power (Huge)"
+plus = 2
+type_tags = ["Magic", "Weapon", "Synergy"]
+item_types = ["Enhancement", "Weapon"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Weapon"] }], min_count = 1 } }]
+summary = "Synergy (requires Shock or Shocking Burst; +2 incremental bonus; CL 13th). 1/day (standard, command): summons a Huge air elemental as summon monster VII for 13 rounds."
+page = 254
+
+[[equipment_modifiers]]
+id = "Weapon ~ Air Elemental Power (Greater)"
+name = "Air Elemental Power (Greater)"
+plus = 3
+type_tags = ["Magic", "Weapon", "Synergy"]
+item_types = ["Enhancement", "Weapon"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Weapon"] }], min_count = 1 } }]
+summary = "Synergy (requires Shock or Shocking Burst; +3 incremental bonus; CL 15th). 1/day (standard, command): summons a Greater air elemental as summon monster VIII for 15 rounds."
+page = 254
+
+[[equipment_modifiers]]
+id = "Weapon ~ Air Elemental Power (Elder)"
+name = "Air Elemental Power (Elder)"
+plus = 4
+type_tags = ["Magic", "Weapon", "Synergy"]
+item_types = ["Enhancement", "Weapon"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Weapon"] }], min_count = 1 } }]
+summary = "Synergy (requires Shock or Shocking Burst; +4 incremental bonus; CL 17th). 1/day (standard, command): summons an Elder air elemental as summon monster IX for 17 rounds."
+page = 254
+
+[[equipment_modifiers]]
+id = "Weapon ~ Earth Elemental Power (Large)"
+name = "Earth Elemental Power (Large)"
+plus = 1
+type_tags = ["Magic", "Weapon", "Synergy"]
+item_types = ["Enhancement", "Weapon"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Weapon"] }], min_count = 1 } }]
+summary = "Synergy (requires Corrosive or Acid Burst; +1 incremental bonus; CL 11th). 1/day (standard, command): summons a Large earth elemental as summon monster VI for 11 rounds."
+page = 256
+
+[[equipment_modifiers]]
+id = "Weapon ~ Earth Elemental Power (Huge)"
+name = "Earth Elemental Power (Huge)"
+plus = 2
+type_tags = ["Magic", "Weapon", "Synergy"]
+item_types = ["Enhancement", "Weapon"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Weapon"] }], min_count = 1 } }]
+summary = "Synergy (requires Corrosive or Acid Burst; +2 incremental bonus; CL 13th). 1/day (standard, command): summons a Huge earth elemental as summon monster VII for 13 rounds."
+page = 256
+
+[[equipment_modifiers]]
+id = "Weapon ~ Earth Elemental Power (Greater)"
+name = "Earth Elemental Power (Greater)"
+plus = 3
+type_tags = ["Magic", "Weapon", "Synergy"]
+item_types = ["Enhancement", "Weapon"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Weapon"] }], min_count = 1 } }]
+summary = "Synergy (requires Corrosive or Acid Burst; +3 incremental bonus; CL 15th). 1/day (standard, command): summons a Greater earth elemental as summon monster VIII for 15 rounds."
+page = 256
+
+[[equipment_modifiers]]
+id = "Weapon ~ Earth Elemental Power (Elder)"
+name = "Earth Elemental Power (Elder)"
+plus = 4
+type_tags = ["Magic", "Weapon", "Synergy"]
+item_types = ["Enhancement", "Weapon"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Weapon"] }], min_count = 1 } }]
+summary = "Synergy (requires Corrosive or Acid Burst; +4 incremental bonus; CL 17th). 1/day (standard, command): summons an Elder earth elemental as summon monster IX for 17 rounds."
+page = 256
+
+[[equipment_modifiers]]
+id = "Weapon ~ Fire Elemental Power (Large)"
+name = "Fire Elemental Power (Large)"
+plus = 1
+type_tags = ["Magic", "Weapon", "Synergy"]
+item_types = ["Enhancement", "Weapon"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Weapon"] }], min_count = 1 } }]
+summary = "Synergy (requires Flaming or Flaming Burst; +1 incremental bonus; CL 11th). 1/day (standard, command): summons a Large fire elemental as summon monster VI for 11 rounds."
+page = 257
+
+[[equipment_modifiers]]
+id = "Weapon ~ Fire Elemental Power (Huge)"
+name = "Fire Elemental Power (Huge)"
+plus = 2
+type_tags = ["Magic", "Weapon", "Synergy"]
+item_types = ["Enhancement", "Weapon"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Weapon"] }], min_count = 1 } }]
+summary = "Synergy (requires Flaming or Flaming Burst; +2 incremental bonus; CL 13th). 1/day (standard, command): summons a Huge fire elemental as summon monster VII for 13 rounds."
+page = 257
+
+[[equipment_modifiers]]
+id = "Weapon ~ Fire Elemental Power (Greater)"
+name = "Fire Elemental Power (Greater)"
+plus = 3
+type_tags = ["Magic", "Weapon", "Synergy"]
+item_types = ["Enhancement", "Weapon"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Weapon"] }], min_count = 1 } }]
+summary = "Synergy (requires Flaming or Flaming Burst; +3 incremental bonus; CL 15th). 1/day (standard, command): summons a Greater fire elemental as summon monster VIII for 15 rounds."
+page = 257
+
+[[equipment_modifiers]]
+id = "Weapon ~ Fire Elemental Power (Elder)"
+name = "Fire Elemental Power (Elder)"
+plus = 4
+type_tags = ["Magic", "Weapon", "Synergy"]
+item_types = ["Enhancement", "Weapon"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Weapon"] }], min_count = 1 } }]
+summary = "Synergy (requires Flaming or Flaming Burst; +4 incremental bonus; CL 17th). 1/day (standard, command): summons an Elder fire elemental as summon monster IX for 17 rounds."
+page = 257
+
+[[equipment_modifiers]]
+id = "Weapon ~ Water Elemental Power (Large)"
+name = "Water Elemental Power (Large)"
+plus = 1
+type_tags = ["Magic", "Weapon", "Synergy"]
+item_types = ["Enhancement", "Weapon"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Weapon"] }], min_count = 1 } }]
+summary = "Synergy (requires Frost or Icy Burst; +1 incremental bonus; CL 11th). 1/day (standard, command): summons a Large water elemental as summon monster VI for 11 rounds."
+page = 261
+
+[[equipment_modifiers]]
+id = "Weapon ~ Water Elemental Power (Huge)"
+name = "Water Elemental Power (Huge)"
+plus = 2
+type_tags = ["Magic", "Weapon", "Synergy"]
+item_types = ["Enhancement", "Weapon"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Weapon"] }], min_count = 1 } }]
+summary = "Synergy (requires Frost or Icy Burst; +2 incremental bonus; CL 13th). 1/day (standard, command): summons a Huge water elemental as summon monster VII for 13 rounds."
+page = 261
+
+[[equipment_modifiers]]
+id = "Weapon ~ Water Elemental Power (Greater)"
+name = "Water Elemental Power (Greater)"
+plus = 3
+type_tags = ["Magic", "Weapon", "Synergy"]
+item_types = ["Enhancement", "Weapon"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Weapon"] }], min_count = 1 } }]
+summary = "Synergy (requires Frost or Icy Burst; +3 incremental bonus; CL 15th). 1/day (standard, command): summons a Greater water elemental as summon monster VIII for 15 rounds."
+page = 261
+
+[[equipment_modifiers]]
+id = "Weapon ~ Water Elemental Power (Elder)"
+name = "Water Elemental Power (Elder)"
+plus = 4
+type_tags = ["Magic", "Weapon", "Synergy"]
+item_types = ["Enhancement", "Weapon"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Weapon"] }], min_count = 1 } }]
+summary = "Synergy (requires Frost or Icy Burst; +4 incremental bonus; CL 17th). 1/day (standard, command): summons an Elder water elemental as summon monster IX for 17 rounds."
+page = 261

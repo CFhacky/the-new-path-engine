@@ -1,0 +1,496 @@
+format = "gladius.module"
+
+# ==============================================================================
+# D&D 3.5e OGL — Big Eyes, Small Mouth d20 Revised (Guardians of Order, 2004)
+# Module 2: Chapter 5 Base Classes A–M (8 Classes, pp. 16–23)
+#
+# Semantic RAW & Disambiguation Notes:
+#   - Every class progression reflects BESM d20 Revised Tables 5-4 through 5-11,
+#     repairing incomplete PCGen .lst placeholders where BAB/Saves were omitted
+#     on Magical Girl, Martial Artist, and Mecha Pilot.
+#   - Giant Robot enforces Construct creature-type eligibility per Chapter 5 RAW.
+# ==============================================================================
+
+[[classes]]
+id = "Adventurer"
+name = "Adventurer"
+zh_name = "冒险家"
+description = "Open-ended generalist anime protagonist chassis (d4, 1/2 BAB, all Poor saves, 4 skill points, all Non-Combat skills as class skills) granting +5 free-form Bonus Character Points at every class level (100 CP over 20 levels) to build any custom anime hero."
+kind = "base"
+hit_die = 4
+max_level = 20
+attack = "half"
+fortitude = "poor"
+reflex = "poor"
+will = "poor"
+skill_points = 4
+class_skills = [
+  "Balance",
+  "Bluff",
+  "Climb",
+  "Computer Use",
+  "Concentration",
+  "Controlled Breathing",
+  "TYPE.Craft",
+  "Decipher Script",
+  "Demolitions",
+  "Diplomacy",
+  "Disable Device",
+  "Disguise",
+  "Drive",
+  "Escape Artist",
+  "Forgery",
+  "Gamble",
+  "Gather Information",
+  "Handle Animal",
+  "Hide",
+  "Intimidate",
+  "Investigate (BESM d20)",
+  "Jump",
+  "TYPE.Knowledge",
+  "Listen",
+  "Medical",
+  "Move Silently",
+  "Navigate",
+  "Open Lock",
+  "TYPE.Perform",
+  "Pick Pocket (BESM d20)",
+  "Pilot",
+  "Poisons",
+  "Power Usage",
+  "Powerlifting",
+  "TYPE.Profession",
+  "Read Lips (BESM d20)",
+  "Repair",
+  "Research (BESM d20)",
+  "Ride",
+  "Search",
+  "Seduction",
+  "Sense Motive",
+  "Sleight of Hand",
+  "Speak Language",
+  "Sports",
+  "Spot",
+  "Survival",
+  "Swim",
+  "Tumble",
+  "Use Rope",
+  "Wilderness Lore (BESM d20)",
+  "Wilderness Tracking",
+  "TYPE.Non-Combat",
+]
+page = 16
+features = [
+  { level = 1, anchor = "adventurer_cp", name = "Bonus Character Points (+5 CP/level)", summary = "Gain +5 Bonus Character Points at 1st level and at every Adventurer level thereafter (total +100 Character Points at 20th level) to invest freely in BESM Character Attributes, Ability Scores, Skills, or Feats." },
+  { level = 2, name = "Bonus Character Points (+10 total)", summary = "Gain +5 Bonus Character Points." },
+  { level = 3, name = "Bonus Character Points (+15 total)", summary = "Gain +5 Bonus Character Points." },
+  { level = 4, name = "Bonus Character Points (+20 total)", summary = "Gain +5 Bonus Character Points." },
+  { level = 5, name = "Bonus Character Points (+25 total)", summary = "Gain +5 Bonus Character Points." },
+  { level = 6, name = "Bonus Character Points (+30 total)", summary = "Gain +5 Bonus Character Points." },
+  { level = 7, name = "Bonus Character Points (+35 total)", summary = "Gain +5 Bonus Character Points." },
+  { level = 8, name = "Bonus Character Points (+40 total)", summary = "Gain +5 Bonus Character Points." },
+  { level = 9, name = "Bonus Character Points (+45 total)", summary = "Gain +5 Bonus Character Points." },
+  { level = 10, name = "Bonus Character Points (+50 total)", summary = "Gain +5 Bonus Character Points." },
+  { level = 11, name = "Bonus Character Points (+55 total)", summary = "Gain +5 Bonus Character Points." },
+  { level = 12, name = "Bonus Character Points (+60 total)", summary = "Gain +5 Bonus Character Points." },
+  { level = 13, name = "Bonus Character Points (+65 total)", summary = "Gain +5 Bonus Character Points." },
+  { level = 14, name = "Bonus Character Points (+70 total)", summary = "Gain +5 Bonus Character Points." },
+  { level = 15, name = "Bonus Character Points (+75 total)", summary = "Gain +5 Bonus Character Points." },
+  { level = 16, name = "Bonus Character Points (+80 total)", summary = "Gain +5 Bonus Character Points." },
+  { level = 17, name = "Bonus Character Points (+85 total)", summary = "Gain +5 Bonus Character Points." },
+  { level = 18, name = "Bonus Character Points (+90 total)", summary = "Gain +5 Bonus Character Points." },
+  { level = 19, name = "Bonus Character Points (+95 total)", summary = "Gain +5 Bonus Character Points." },
+  { level = 20, name = "Bonus Character Points (+100 total)", summary = "Gain +5 Bonus Character Points." },
+]
+
+[[classes]]
+id = "Dynamic Sorcerer"
+name = "Dynamic Sorcerer"
+zh_name = "灵动术师"
+description = "Free-form anime spellcaster (d4, 1/2 BAB, Good Will, 4 skill points) who channels Energy Points through chosen thematic spheres of Dynamic Sorcery (scaling from Rank 1 at 1st level to Rank 10 at 19th level) fueled by Intelligence, Wisdom, or Charisma."
+kind = "base"
+hit_die = 4
+max_level = 20
+attack = "half"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 4
+class_skills = [
+  "Concentration",
+  "Diplomacy",
+  "Knowledge (Arcane)",
+  "Knowledge (Foreign Culture)",
+  "Knowledge (Occult)",
+  "Knowledge (Religion)",
+  "Knowledge (Streetwise) (BESM d20)",
+  "TYPE.Profession",
+  "Research (BESM d20)",
+  "Sleight of Hand",
+  "Speak Language",
+  "Special Ranged Attack",
+  "Spot",
+]
+page = 17
+features = [
+  { level = 1, anchor = "dynamic_sorcery", name = "Dynamic Sorcery (Rank 1) & Sorcery Stat", summary = "Select Intelligence, Wisdom, or Charisma as your Dynamic Sorcery governing ability; gain Dynamic Sorcery +1 (advancing by +1 rank every odd level to Rank 10 at 19th level) to Improvise magical effects within chosen spheres using Energy Points." },
+  { level = 2, name = "Bonus Character Points (+2 CP)", summary = "Gain Bonus Character Points to expand Energy reserves, Attributes, or magical spheres." },
+  { level = 3, name = "Dynamic Sorcery (Rank 2)", summary = "Dynamic Sorcery increases by +1 rank (Rank 2 total)." },
+  { level = 5, name = "Dynamic Sorcery (Rank 3)", summary = "Dynamic Sorcery increases by +1 rank (Rank 3 total)." },
+  { level = 7, name = "Dynamic Sorcery (Rank 4)", summary = "Dynamic Sorcery increases by +1 rank (Rank 4 total)." },
+  { level = 9, name = "Dynamic Sorcery (Rank 5)", summary = "Dynamic Sorcery increases by +1 rank (Rank 5 total)." },
+  { level = 11, name = "Dynamic Sorcery (Rank 6)", summary = "Dynamic Sorcery increases by +1 rank (Rank 6 total)." },
+  { level = 12, anchor = "energy_bonus", name = "Energy Bonus (+1)", summary = "Gain Energy Bonus +1 (+10 Energy Points for fueling Dynamic Sorcery and Energy-powered Attributes)." },
+  { level = 13, name = "Dynamic Sorcery (Rank 7)", summary = "Dynamic Sorcery increases by +1 rank (Rank 7 total)." },
+  { level = 15, name = "Dynamic Sorcery (Rank 8)", summary = "Dynamic Sorcery increases by +1 rank (Rank 8 total)." },
+  { level = 16, name = "Energy Bonus (+2)", summary = "Energy Bonus increases by +1 rank (Rank 2 total, +20 Energy Points)." },
+  { level = 17, name = "Dynamic Sorcery (Rank 9)", summary = "Dynamic Sorcery increases by +1 rank (Rank 9 total)." },
+  { level = 19, name = "Dynamic Sorcery (Rank 10)", summary = "Dynamic Sorcery increases by +1 rank (Rank 10 total)." },
+]
+
+[[classes]]
+id = "Giant Robot"
+name = "Giant Robot"
+zh_name = "巨型机器人"
+description = "Sentient autonomous Construct war-machine or transforming mecha hero (d10, 3/4 BAB, Good Fortitude, 4 skill points; requires Construct type) scaling built-in Features, heavy Armour DR, Flight, Massive Damage, Size Change, and Bonus Character Points."
+kind = "base"
+hit_die = 10
+max_level = 20
+attack = "three_quarter"
+fortitude = "good"
+reflex = "poor"
+will = "poor"
+skill_points = 4
+requirements = [
+  { race_type = { type_tag = "Construct" } },
+]
+class_skills = [
+  "Computer Use",
+  "Drive",
+  "Heavy Weapons",
+  "Knowledge (Electronics)",
+  "Knowledge (Mechanics)",
+  "Knowledge (Military Sciences)",
+  "Knowledge (Police Sciences)",
+  "Melee Attack",
+  "Powerlifting",
+  "Repair",
+  "Speak Language",
+  "Special Ranged Attack",
+  "Unarmed Defence",
+]
+page = 18
+features = [
+  { level = 1, anchor = "robot_features", name = "Features +1", summary = "Gain Features +1 (integrated sensors, radio transceivers, onboard Floodlights, or built-in mechanical subsystems)." },
+  { level = 2, anchor = "robot_armour", name = "Armour +1", summary = "Gain Armour +1 (innate structural Damage Reduction)." },
+  { level = 3, name = "Bonus Character Points (+2 CP)", summary = "Gain +2 Bonus Character Points." },
+  { level = 4, anchor = "robot_flight", name = "Flight +1", summary = "Gain Flight +1 (integrated thrusters, jets, or antigravity propulsion)." },
+  { level = 5, name = "Bonus Character Points (+3 CP)", summary = "Gain +3 Bonus Character Points." },
+  { level = 6, anchor = "robot_massive_damage", name = "Massive Damage +1", summary = "Gain Massive Damage +1 on built-in weaponry or physical strikes." },
+  { level = 7, name = "Armour +1 & Features +1", summary = "Armour and Features each increase by +1 rank (Rank 2 each)." },
+  { level = 8, name = "Bonus Character Points (+2 CP)", summary = "Gain +2 Bonus Character Points." },
+  { level = 9, name = "Flight +1", summary = "Flight increases by +1 rank (Rank 2 total)." },
+  { level = 10, anchor = "robot_size_change", name = "Size Change +1", summary = "Gain Size Change +1 (mass-shifting or giant-scale chassis expansion)." },
+  { level = 11, name = "Features +1 & Flight +1", summary = "Features and Flight each increase by +1 rank (Rank 3 each)." },
+  { level = 12, name = "Armour +1", summary = "Armour increases by +1 rank (Rank 3 total)." },
+  { level = 13, name = "Bonus Character Points (+2 CP)", summary = "Gain +2 Bonus Character Points." },
+  { level = 14, name = "Massive Damage +1", summary = "Massive Damage increases by +1 rank (Rank 2 total)." },
+  { level = 15, name = "Bonus Character Points (+3 CP)", summary = "Gain +3 Bonus Character Points." },
+  { level = 16, name = "Features +1", summary = "Features increases by +1 rank (Rank 4 total)." },
+  { level = 17, name = "Armour +1", summary = "Armour increases by +1 rank (Rank 4 total)." },
+  { level = 18, name = "Bonus Character Points (+2 CP) & Flight +1", summary = "Gain +2 Bonus Character Points; Flight increases by +1 rank (Rank 4 total)." },
+  { level = 20, name = "Bonus Character Points (+4 CP)", summary = "Gain +4 Bonus Character Points." },
+]
+
+[[classes]]
+id = "Gun Bunny"
+name = "Gun Bunny"
+zh_name = "枪械狂花"
+description = "Trigger-happy anime gunfighter and mercenary sharpshooter (d8, Full BAB, Good Reflex, 4 skill points) stacking firearm Massive Damage, Blind-Shoot, Portable Armoury, Weapons Encyclopaedia, Steady Hand, Accuracy, and Defence Combat Mastery."
+kind = "base"
+hit_die = 8
+max_level = 20
+attack = "full"
+fortitude = "poor"
+reflex = "good"
+will = "poor"
+skill_points = 4
+class_skills = [
+  "Archery",
+  "Balance",
+  "Bluff",
+  "Climb",
+  "Demolitions",
+  "Gamble",
+  "Gather Information",
+  "Gun Combat",
+  "Intimidate",
+  "Investigate (BESM d20)",
+  "Jump",
+  "Knowledge (Police Sciences)",
+  "Listen",
+  "Powerlifting",
+  "Ranged Defence",
+  "Read Lips (BESM d20)",
+  "Seduction",
+  "Sense Motive",
+  "Speak Language",
+  "Sports",
+  "Spot",
+]
+page = 19
+features = [
+  { level = 1, name = "Improved Initiative Feat", summary = "Gain Improved Initiative as a bonus feat." },
+  { level = 2, name = "Divine Relationship +1", summary = "Gain Divine Relationship +1 (uncanny gunfighter's luck and providence)." },
+  { level = 3, name = "Massive Damage +1", summary = "Gain Massive Damage +1 with firearms." },
+  { level = 4, name = "Blind-Shoot Feat", summary = "Gain Blind-Shoot as a bonus feat." },
+  { level = 5, name = "Portable Armoury Feat", summary = "Gain Portable Armoury as a bonus feat (conceal and quick-draw an improbable arsenal of firearms)." },
+  { level = 6, name = "Weapons Encyclopaedia Feat", summary = "Gain Weapons Encyclopaedia as a bonus feat." },
+  { level = 7, name = "Divine Relationship +1", summary = "Divine Relationship increases by +1 rank (Rank 2 total)." },
+  { level = 8, name = "Judge Opponent Feat & Massive Damage +1", summary = "Gain Judge Opponent as a bonus feat; Massive Damage increases by +1 rank (Rank 2 total)." },
+  { level = 9, name = "Bonus Character Points (+2 CP)", summary = "Gain +2 Bonus Character Points." },
+  { level = 10, name = "Defence Combat Mastery +1", summary = "Gain Defence Combat Mastery +1." },
+  { level = 11, name = "Bonus Character Points (+2 CP)", summary = "Gain +2 Bonus Character Points." },
+  { level = 12, name = "Steady Hand Feat", summary = "Gain Steady Hand as a bonus feat." },
+  { level = 13, name = "Divine Relationship +1 & Massive Damage +1", summary = "Divine Relationship and Massive Damage each increase by +1 rank (Rank 3 each)." },
+  { level = 14, name = "Defence Combat Mastery +1", summary = "Defence Combat Mastery increases by +1 rank (Rank 2 total)." },
+  { level = 15, name = "Bonus Character Points (+2 CP) & Accuracy Feat", summary = "Gain +2 Bonus Character Points and Accuracy (BESM d20) as a bonus feat." },
+  { level = 16, name = "Two-Weapon Fighting Feat", summary = "Gain Two-Weapon Fighting as a bonus feat (akimbo gunplay)." },
+  { level = 17, name = "Divine Relationship +1", summary = "Divine Relationship increases by +1 rank (Rank 4 total)." },
+  { level = 18, name = "Massive Damage +1", summary = "Massive Damage increases by +1 rank (Rank 4 total)." },
+  { level = 19, name = "Defence Combat Mastery +1", summary = "Defence Combat Mastery increases by +1 rank (Rank 3 total)." },
+  { level = 20, name = "Bonus Character Points (+2 CP) & Improved Initiative Feat", summary = "Gain +2 Bonus Character Points and a second stack of Improved Initiative." },
+]
+
+[[classes]]
+id = "Hot Rod"
+name = "Hot Rod"
+zh_name = "飙车手"
+description = "Daredevil street racer, getaway driver, and ace pilot (d8, 3/4 BAB, Good Reflex, 4 skill points) bonding with a signature custom vehicle via Personal Gear (Car), Car-Related Items of Power, Mechanical Genius, Flunkies, and Steady Hand."
+kind = "base"
+hit_die = 8
+max_level = 20
+attack = "three_quarter"
+fortitude = "poor"
+reflex = "good"
+will = "poor"
+skill_points = 4
+class_skills = [
+  "Bluff",
+  "Disable Device",
+  "Drive",
+  "Gamble",
+  "Gun Combat",
+  "Investigate (BESM d20)",
+  "Knowledge (Area)",
+  "Knowledge (Mechanics)",
+  "Knowledge (Police Sciences)",
+  "Melee Attack",
+  "Navigate",
+  "Pilot",
+  "Read Lips (BESM d20)",
+  "Repair",
+  "Ride",
+  "Seduction",
+  "Sense Motive",
+  "Speak Language",
+  "Spot",
+  "Unarmed Attack",
+  "Unarmed Defence",
+]
+page = 20
+features = [
+  { level = 1, name = "Personal Gear (Car) +1", summary = "Gain Personal Gear (Car) +1 representing a customized signature car, motorcycle, or pursuit vehicle." },
+  { level = 2, name = "Mechanical Genius +1", summary = "Gain Mechanical Genius +1 for tuning, modifying, and repairing vehicles." },
+  { level = 3, name = "Flunkies +1 & Item of Power (Car-Related) +1", summary = "Gain Flunkies +1 (pit crew) and Item of Power (Car-Related) +1." },
+  { level = 4, name = "Organisational Ties +1 & Personal Gear (Car) +1", summary = "Gain Organisational Ties +1 (racing circuit or syndicate); Personal Gear (Car) increases to Rank 2." },
+  { level = 5, name = "Bonus Character Points (+5 CP) & Divine Relationship +1", summary = "Gain +5 Bonus Character Points and Divine Relationship +1." },
+  { level = 6, name = "Steady Hand Feat", summary = "Gain Steady Hand as a bonus feat." },
+  { level = 7, name = "Personal Gear (Car) +1", summary = "Personal Gear (Car) increases by +1 rank (Rank 3 total)." },
+  { level = 8, name = "Aura of Command +1 & Wealth +1", summary = "Gain Aura of Command +1 and Wealth +1." },
+  { level = 9, name = "Item of Power (Car-Related) +1", summary = "Item of Power (Car-Related) increases by +1 rank (Rank 2 total)." },
+  { level = 10, name = "Bonus Character Points (+5 CP) & Personal Gear (Car) +1", summary = "Gain +5 Bonus Character Points; Personal Gear (Car) increases to Rank 4." },
+  { level = 11, name = "Flunkies +1 & Organisational Ties +1", summary = "Flunkies and Organisational Ties each increase by +1 rank (Rank 2 each)." },
+  { level = 12, name = "Mechanical Genius +1", summary = "Mechanical Genius increases by +1 rank (Rank 2 total)." },
+  { level = 13, name = "Personal Gear (Car) +1", summary = "Personal Gear (Car) increases by +1 rank (Rank 5 total)." },
+  { level = 14, name = "Improved Initiative Feat & Item of Power (Car-Related) +1", summary = "Gain Improved Initiative as a bonus feat; Item of Power (Car-Related) increases to Rank 3." },
+  { level = 15, name = "Bonus Character Points (+3 CP) & Divine Relationship +1", summary = "Gain +3 Bonus Character Points; Divine Relationship increases to Rank 2." },
+  { level = 16, name = "Aura of Command +1 & Personal Gear (Car) +1", summary = "Aura of Command increases to Rank 2; Personal Gear (Car) increases to Rank 6." },
+  { level = 17, name = "Defence Combat Mastery +1 & Wealth +1", summary = "Gain Defence Combat Mastery +1; Wealth increases to Rank 2." },
+  { level = 18, name = "Flunkies +1 & Organisational Ties +1", summary = "Flunkies and Organisational Ties each increase by +1 rank (Rank 3 each)." },
+  { level = 19, name = "Defence Combat Mastery +1", summary = "Defence Combat Mastery increases by +1 rank (Rank 2 total)." },
+  { level = 20, name = "Bonus Character Points (+5 CP) & Divine Relationship +1", summary = "Gain +5 Bonus Character Points; Divine Relationship increases to Rank 3." },
+]
+
+[[classes]]
+id = "Magical Girl"
+name = "Magical Girl"
+zh_name = "魔法少女"
+description = "Transforming mahou shoujo champion of love and justice (d8, 3/4 BAB, Good Reflex, 2 skill points; Table 5-9) guided by a mystical mascot Servant (+4 at 1st level) and wielding signature Special Attacks, Items of Power, Flight, Jumping, and Rejuvenation."
+kind = "base"
+hit_die = 8
+max_level = 20
+attack = "three_quarter"
+fortitude = "poor"
+reflex = "good"
+will = "poor"
+skill_points = 2
+class_skills = [
+  "Archery",
+  "Balance",
+  "Jump",
+  "Knowledge (Arcane)",
+  "Knowledge (Cultural Arts)",
+  "Knowledge (Occult)",
+  "TYPE.Perform",
+  "Power Usage",
+  "TYPE.Profession",
+  "Ranged Defence",
+  "Speak Language",
+  "Special Ranged Attack",
+  "Sports",
+  "Spot",
+  "Swim",
+  "Thrown Weapons",
+  "Tumble",
+]
+page = 21
+features = [
+  { level = 1, anchor = "magical_servant", name = "Servant +4", summary = "Begin play accompanied by a loyal talking mascot, guardian fairy, or mystical mentor built with Servant Rank 4." },
+  { level = 2, name = "Special Attack +1", summary = "Gain Special Attack +1 (signature magical beam, ribbon, or purifying finisher)." },
+  { level = 3, name = "Item of Power +1", summary = "Gain Item of Power +1 (transformation brooch, wand, rod, or crystal)." },
+  { level = 4, name = "Jumping +1 & Rejuvenation +1", summary = "Gain Jumping +1 and Rejuvenation +1." },
+  { level = 5, name = "Bonus Character Points (+2 CP) & Flight +1", summary = "Gain +2 Bonus Character Points and Flight +1." },
+  { level = 6, name = "Item of Power +1", summary = "Item of Power increases by +1 rank (Rank 2 total)." },
+  { level = 7, name = "Special Attack +1", summary = "Special Attack increases by +1 rank (Rank 2 total)." },
+  { level = 8, name = "Bonus Character Points (+1 CP) & Rejuvenation +1", summary = "Gain +1 Bonus Character Point; Rejuvenation increases to Rank 2." },
+  { level = 9, name = "Item of Power +1", summary = "Item of Power increases by +1 rank (Rank 3 total)." },
+  { level = 10, name = "Bonus Character Points (+2 CP)", summary = "Gain +2 Bonus Character Points." },
+  { level = 11, name = "Flight +1", summary = "Flight increases by +1 rank (Rank 2 total)." },
+  { level = 12, name = "Special Attack +1", summary = "Special Attack increases by +1 rank (Rank 3 total)." },
+  { level = 13, name = "Item of Power +1", summary = "Item of Power increases by +1 rank (Rank 4 total)." },
+  { level = 14, name = "Bonus Character Points (+1 CP) & Rejuvenation +1", summary = "Gain +1 Bonus Character Point; Rejuvenation increases to Rank 3." },
+  { level = 15, name = "Bonus Character Points (+3 CP) & Item of Power +1", summary = "Gain +3 Bonus Character Points; Item of Power increases to Rank 5." },
+  { level = 16, name = "Flight +1", summary = "Flight increases by +1 rank (Rank 3 total)." },
+  { level = 17, name = "Special Attack +1", summary = "Special Attack increases by +1 rank (Rank 4 total)." },
+  { level = 18, name = "Item of Power +1", summary = "Item of Power increases by +1 rank (Rank 6 total)." },
+  { level = 19, name = "Special Attack +1", summary = "Special Attack increases by +1 rank (Rank 5 total)." },
+  { level = 20, name = "Bonus Character Points (+3 CP) & Rejuvenation +1", summary = "Gain +3 Bonus Character Points; Rejuvenation increases to Rank 4." },
+]
+
+[[classes]]
+id = "Martial Artist"
+name = "Martial Artist"
+zh_name = "格斗家"
+description = "Superhuman anime hand-to-hand fighter and ki-blast master (d10, Full BAB, Good Reflex and Will, 2 skill points; Table 5-10) combining bonus Unarmed Attack/Defence ranks, Unarmed Massive Damage, Speed, chi Special Attacks, Judge Opponent, and Blind-Fight."
+kind = "base"
+hit_die = 10
+max_level = 20
+attack = "full"
+fortitude = "poor"
+reflex = "good"
+will = "good"
+skill_points = 2
+class_skills = [
+  "Balance",
+  "Climb",
+  "Controlled Breathing",
+  "TYPE.Craft",
+  "Escape Artist",
+  "Jump",
+  "Knowledge (Cultural Arts)",
+  "Knowledge (Occult)",
+  "Listen",
+  "Medical",
+  "Melee Attack",
+  "Melee Defence",
+  "Move Silently",
+  "TYPE.Perform",
+  "Pick Pocket (BESM d20)",
+  "Search",
+  "Sense Motive",
+  "Speak Language",
+  "Special Ranged Attack",
+  "Spot",
+  "Tumble",
+  "Unarmed Attack",
+  "Unarmed Defence",
+]
+page = 22
+features = [
+  { level = 1, anchor = "unarmed_mastery", name = "Unarmed Attack Skill +2 & Unarmed Defence Skill +2", summary = "Gain +2 bonus ranks each in the Unarmed Attack and Unarmed Defence combat skills." },
+  { level = 2, name = "Massive Damage (Unarmed Strikes) +1", summary = "Gain Massive Damage (Unarmed Strikes) +1." },
+  { level = 3, name = "Improved Initiative Feat", summary = "Gain Improved Initiative as a bonus feat." },
+  { level = 4, name = "Judge Opponent Feat", summary = "Gain Judge Opponent as a bonus feat." },
+  { level = 5, name = "Speed +1", summary = "Gain Speed +1." },
+  { level = 6, name = "Special Attack +1", summary = "Gain Special Attack +1 (chi wave, ki blast, or secret martial technique)." },
+  { level = 7, name = "Massive Damage (Unarmed Strikes) +1", summary = "Massive Damage (Unarmed Strikes) increases by +1 rank (Rank 2 total)." },
+  { level = 8, name = "Defence Combat Mastery +1", summary = "Gain Defence Combat Mastery +1." },
+  { level = 9, name = "Special Attack +1", summary = "Special Attack increases by +1 rank (Rank 2 total)." },
+  { level = 10, name = "Improved Initiative Feat", summary = "Gain an additional stack of Improved Initiative." },
+  { level = 11, name = "Bonus Character Points (+2 CP)", summary = "Gain +2 Bonus Character Points." },
+  { level = 12, name = "Speed +1", summary = "Speed increases by +1 rank (Rank 2 total)." },
+  { level = 13, name = "Massive Damage (Unarmed Strikes) +1", summary = "Massive Damage (Unarmed Strikes) increases by +1 rank (Rank 3 total)." },
+  { level = 14, name = "Special Attack +1", summary = "Special Attack increases by +1 rank (Rank 3 total)." },
+  { level = 15, name = "Blind-Fight Feat", summary = "Gain Blind-Fight as a bonus feat." },
+  { level = 16, name = "Bonus Character Points (+2 CP)", summary = "Gain +2 Bonus Character Points." },
+  { level = 17, name = "Special Attack +1", summary = "Special Attack increases by +1 rank (Rank 4 total)." },
+  { level = 18, name = "Bonus Character Points (+2 CP)", summary = "Gain +2 Bonus Character Points." },
+  { level = 19, name = "Massive Damage (Unarmed Strikes) +1", summary = "Massive Damage (Unarmed Strikes) increases by +1 rank (Rank 4 total)." },
+  { level = 20, name = "Bonus Character Points (+1 CP) & Defence Combat Mastery +1", summary = "Gain +1 Bonus Character Point; Defence Combat Mastery increases to Rank 2." },
+]
+
+[[classes]]
+id = "Mecha Pilot"
+name = "Mecha Pilot"
+zh_name = "机甲驾驶员"
+description = "Elite mobile-armor ace and military squadron commander (d8, 3/4 BAB, Good Reflex, 4 skill points; Table 5-11) advancing Own a Big Mecha from Rank 1 to Rank 6 alongside Aura of Command, Organisational Ties, and Personal Gear."
+kind = "base"
+hit_die = 8
+max_level = 20
+attack = "three_quarter"
+fortitude = "poor"
+reflex = "good"
+will = "poor"
+skill_points = 4
+class_skills = [
+  "Computer Use",
+  "Demolitions",
+  "Drive",
+  "Heavy Weapons",
+  "Knowledge (Electronics)",
+  "Knowledge (Law) (BESM d20)",
+  "Knowledge (Mechanics)",
+  "Knowledge (Military Sciences)",
+  "Knowledge (Police Sciences)",
+  "Navigate",
+  "Pilot",
+  "Ranged Defence",
+  "Repair",
+  "Speak Language",
+  "Special Ranged Attack",
+  "Spot",
+]
+page = 23
+features = [
+  { level = 1, anchor = "own_big_mecha", name = "Own a Big Mecha +1", summary = "Begin play with Own a Big Mecha Rank 1 (granting Mecha Points to construct and pilot a personal combat mecha)." },
+  { level = 2, name = "Personal Gear +1", summary = "Gain Personal Gear +1 (flight suit, sidearm, and pilot comms)." },
+  { level = 3, name = "Aura of Command +1", summary = "Gain Aura of Command +1." },
+  { level = 4, name = "Own a Big Mecha +1", summary = "Own a Big Mecha increases by +1 rank (Rank 2 total)." },
+  { level = 5, name = "Organisational Ties +1", summary = "Gain Organisational Ties +1 (military defense force or mecha project)." },
+  { level = 6, name = "Aura of Command +1", summary = "Aura of Command increases by +1 rank (Rank 2 total)." },
+  { level = 7, name = "Bonus Character Points (+2 CP)", summary = "Gain +2 Bonus Character Points." },
+  { level = 8, name = "Own a Big Mecha +1", summary = "Own a Big Mecha increases by +1 rank (Rank 3 total)." },
+  { level = 9, name = "Aura of Command +1", summary = "Aura of Command increases by +1 rank (Rank 3 total)." },
+  { level = 10, name = "Organisational Ties +1", summary = "Organisational Ties increases by +1 rank (Rank 2 total)." },
+  { level = 11, name = "Bonus Character Points (+2 CP)", summary = "Gain +2 Bonus Character Points." },
+  { level = 12, name = "Own a Big Mecha +1", summary = "Own a Big Mecha increases by +1 rank (Rank 4 total)." },
+  { level = 13, name = "Bonus Character Points (+2 CP)", summary = "Gain +2 Bonus Character Points." },
+  { level = 14, name = "Bonus Character Points (+2 CP)", summary = "Gain +2 Bonus Character Points." },
+  { level = 15, name = "Aura of Command +1 & Organisational Ties +1", summary = "Aura of Command increases to Rank 4; Organisational Ties increases to Rank 3." },
+  { level = 16, name = "Own a Big Mecha +1", summary = "Own a Big Mecha increases by +1 rank (Rank 5 total)." },
+  { level = 17, name = "Bonus Character Points (+2 CP)", summary = "Gain +2 Bonus Character Points." },
+  { level = 18, name = "Organisational Ties +1", summary = "Organisational Ties increases by +1 rank (Rank 4 total)." },
+  { level = 19, name = "Aura of Command +1", summary = "Aura of Command increases by +1 rank (Rank 5 total)." },
+  { level = 20, name = "Bonus Character Points (+2 CP) & Own a Big Mecha +1", summary = "Gain +2 Bonus Character Points; Own a Big Mecha increases to Rank 6." },
+]

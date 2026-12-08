@@ -1,0 +1,745 @@
+format = "gladius.module"
+
+# World of Warcraft (Revised) — Core & SC Spell List Extensions A–H
+
+[[spell_list_extensions]]
+spell = "Acid Fog"
+source_book = "phb"
+class_levels = { "Warlock (Warcraft)" = 6 }
+page = 275
+
+[[spell_list_extensions]]
+spell = "Acid Splash"
+source_book = "phb"
+class_levels = { "Warlock (Warcraft)" = 0 }
+page = 275
+
+[[spell_list_extensions]]
+spell = "Alarm"
+source_book = "phb"
+class_levels = { "Arcanist (Warcraft)" = 1, "Elven Ranger" = 1, "Hunter (Warcraft)" = 1 }
+page = 275
+
+[[spell_list_extensions]]
+spell = "Alter Self"
+source_book = "phb"
+class_levels = { "Assassin (Warcraft)" = 2 }
+page = 275
+
+[[spell_list_extensions]]
+spell = "Animal Growth"
+source_book = "phb"
+class_levels = { "Druid (Warcraft)" = 5, "Elven Ranger" = 4 }
+domains = ["Animal (Warcraft)"]
+page = 276
+
+[[spell_list_extensions]]
+spell = "Animal Shapes"
+source_book = "phb"
+class_levels = { "Druid (Warcraft)" = 8 }
+domains = ["Animal (Warcraft)"]
+page = 276
+
+[[spell_list_extensions]]
+spell = "Animate Dead"
+source_book = "phb"
+class_levels = { "Necromancer (Warcraft)" = 4 }
+page = 276
+
+[[spell_list_extensions]]
+spell = "Animate Plants"
+source_book = "phb"
+class_levels = { "Druid (Warcraft)" = 7 }
+domains = ["Wild (Warcraft)"]
+page = 277
+
+[[spell_list_extensions]]
+spell = "Antilife Shell"
+source_book = "phb"
+domains = ["Animal (Warcraft)", "Protection (Warcraft)"]
+page = 277
+
+[[spell_list_extensions]]
+spell = "Antimagic Field"
+source_book = "phb"
+class_levels = { "Arcanist (Warcraft)" = 6, "Priest (Warcraft)" = 8 }
+domains = ["Protection (Warcraft)"]
+page = 277
+
+[[spell_list_extensions]]
+spell = "Antipathy"
+source_book = "phb"
+class_levels = { "Priest (Warcraft)" = 9 }
+domains = ["Protection (Warcraft)"]
+page = 278
+
+[[spell_list_extensions]]
+spell = "Arcane Mark"
+source_book = "phb"
+class_levels = { "Arcanist (Warcraft)" = 0 }
+page = 278
+
+[[spell_list_extensions]]
+spell = "Atonement"
+source_book = "phb"
+class_levels = { "Healer (Warcraft)" = 5 }
+page = 279
+
+[[spell_list_extensions]]
+spell = "Augury"
+source_book = "phb"
+class_levels = { "Shaman (Warcraft)" = 2 }
+page = 279
+
+[[spell_list_extensions]]
+spell = "Baleful Polymorph"
+source_book = "phb"
+class_levels = { "Arcanist (Warcraft)" = 5 }
+page = 280
+
+[[spell_list_extensions]]
+spell = "Bane"
+source_book = "phb"
+class_levels = { "Healer (Warcraft)" = 1 }
+page = 280
+
+[[spell_list_extensions]]
+spell = "Banishment"
+source_book = "phb"
+class_levels = { "Arcanist (Warcraft)" = 7, "Healer (Warcraft)" = 6 }
+page = 281
+
+[[spell_list_extensions]]
+spell = "Bear's Endurance"
+source_book = "phb"
+class_levels = { "Elven Ranger" = 2, "Healer (Warcraft)" = 2, "Hunter (Warcraft)" = 2, "Paladin (Warcraft)" = 2 }
+page = 281
+
+[[spell_list_extensions]]
+spell = "Bestow Curse"
+source_book = "phb"
+class_levels = { "Healer (Warcraft)" = 3 }
+page = 281
+
+[[spell_list_extensions]]
+spell = "Blade Barrier"
+source_book = "phb"
+class_levels = { "Priest (Warcraft)" = 6, "Warlock (Warcraft)" = 6 }
+domains = ["War (Warcraft)"]
+page = 281
+
+[[spell_list_extensions]]
+spell = "Blasphemy"
+source_book = "phb"
+class_levels = { "Priest (Warcraft)" = 7 }
+domains = ["Death (Warcraft)"]
+page = 282
+
+[[spell_list_extensions]]
+spell = "Bless"
+source_book = "phb"
+class_levels = { "Healer (Warcraft)" = 1, "Paladin (Warcraft)" = 1 }
+domains = ["Spirits"]
+page = 282
+
+[[spell_list_extensions]]
+spell = "Blindness/Deafness"
+source_book = "phb"
+class_levels = { "Healer (Warcraft)" = 2, "Necromancer (Warcraft)" = 2 }
+page = 282
+
+[[spell_list_extensions]]
+spell = "Break Enchantment"
+source_book = "phb"
+class_levels = { "Arcanist (Warcraft)" = 5, "Paladin (Warcraft)" = 4 }
+page = 283
+
+[[spell_list_extensions]]
+spell = "Bull's Strength"
+source_book = "phb"
+class_levels = { "Healer (Warcraft)" = 2, "Paladin (Warcraft)" = 2 }
+page = 283
+
+[[spell_list_extensions]]
+spell = "Burning Hands"
+source_book = "phb"
+class_levels = { "Mage (Warcraft)" = 1, "Shaman (Warcraft)" = 1 }
+domains = ["Destruction (Warcraft)"]
+page = 284
+
+[[spell_list_extensions]]
+spell = "Cat's Grace"
+source_book = "phb"
+class_levels = { "Elven Ranger" = 2, "Hunter (Warcraft)" = 2 }
+page = 285
+
+[[spell_list_extensions]]
+spell = "Cause Fear"
+source_book = "phb"
+class_levels = { "Necromancer (Warcraft)" = 1, "Warlock (Warcraft)" = 1 }
+page = 285
+
+[[spell_list_extensions]]
+spell = "Chain Lightning"
+source_book = "phb"
+class_levels = { "Mage (Warcraft)" = 6, "Shaman (Warcraft)" = 6 }
+domains = ["Elements"]
+page = 285
+
+[[spell_list_extensions]]
+spell = "Charm Animal"
+source_book = "phb"
+class_levels = { "Druid (Warcraft)" = 1, "Hunter (Warcraft)" = 1 }
+domains = ["Animal (Warcraft)"]
+page = 285
+
+[[spell_list_extensions]]
+spell = "Charm Monster"
+source_book = "phb"
+class_levels = { "Arcanist (Warcraft)" = 4 }
+page = 285
+
+[[spell_list_extensions]]
+spell = "Charm Person"
+source_book = "phb"
+class_levels = { "Arcanist (Warcraft)" = 1 }
+page = 285
+
+[[spell_list_extensions]]
+spell = "Circle of Death"
+source_book = "phb"
+domains = ["Death (Warcraft)"]
+page = 286
+
+[[spell_list_extensions]]
+spell = "Clairaudience/Clairvoyance"
+source_book = "phb"
+class_levels = { "Arcanist (Warcraft)" = 3, "Assassin (Warcraft)" = 4 }
+page = 286
+
+[[spell_list_extensions]]
+spell = "Commune with Nature"
+source_book = "phb"
+class_levels = { "Druid (Warcraft)" = 5, "Elven Ranger" = 4, "Hunter (Warcraft)" = 4, "Shaman (Warcraft)" = 5 }
+page = 286
+
+[[spell_list_extensions]]
+spell = "Comprehend Languages"
+source_book = "phb"
+class_levels = { "Arcanist (Warcraft)" = 1, "Healer (Warcraft)" = 1 }
+page = 286
+
+[[spell_list_extensions]]
+spell = "Cone of Cold"
+source_book = "phb"
+class_levels = { "Mage (Warcraft)" = 5 }
+page = 287
+
+[[spell_list_extensions]]
+spell = "Confusion"
+source_book = "phb"
+class_levels = { "Arcanist (Warcraft)" = 4 }
+page = 287
+
+[[spell_list_extensions]]
+spell = "Contagion"
+source_book = "phb"
+class_levels = { "Healer (Warcraft)" = 3 }
+domains = ["Destruction (Warcraft)"]
+page = 287
+
+[[spell_list_extensions]]
+spell = "Contingency"
+source_book = "phb"
+class_levels = { "Arcanist (Warcraft)" = 6 }
+page = 287
+
+[[spell_list_extensions]]
+spell = "Control Plants"
+source_book = "phb"
+class_levels = { "Druid (Warcraft)" = 8 }
+domains = ["Wild (Warcraft)"]
+page = 288
+
+[[spell_list_extensions]]
+spell = "Control Undead"
+source_book = "phb"
+class_levels = { "Necromancer (Warcraft)" = 7 }
+page = 288
+
+[[spell_list_extensions]]
+spell = "Control Water"
+source_book = "phb"
+class_levels = { "Druid (Warcraft)" = 4, "Hunter (Warcraft)" = 4 }
+domains = ["Elements"]
+page = 288
+
+[[spell_list_extensions]]
+spell = "Control Weather"
+source_book = "phb"
+class_levels = { "Druid (Warcraft)" = 7 }
+domains = ["Elements"]
+page = 288
+
+[[spell_list_extensions]]
+spell = "Create Greater Undead"
+source_book = "phb"
+class_levels = { "Necromancer (Warcraft)" = 8 }
+page = 289
+
+[[spell_list_extensions]]
+spell = "Create Undead"
+source_book = "phb"
+class_levels = { "Necromancer (Warcraft)" = 6 }
+page = 289
+
+[[spell_list_extensions]]
+spell = "Cure Critical Wounds"
+source_book = "phb"
+class_levels = { "Healer (Warcraft)" = 4, "Paladin (Warcraft)" = 4 }
+domains = ["Healing (Warcraft)"]
+page = 289
+
+[[spell_list_extensions]]
+spell = "Cure Light Wounds"
+source_book = "phb"
+class_levels = { "Elven Ranger" = 2, "Healer (Warcraft)" = 1, "Hunter (Warcraft)" = 2, "Paladin (Warcraft)" = 1 }
+domains = ["Healing (Warcraft)"]
+page = 290
+
+[[spell_list_extensions]]
+spell = "Cure Minor Wounds"
+source_book = "phb"
+class_levels = { "Healer (Warcraft)" = 0 }
+page = 290
+
+[[spell_list_extensions]]
+spell = "Cure Moderate Wounds"
+source_book = "phb"
+class_levels = { "Elven Ranger" = 3, "Healer (Warcraft)" = 2, "Hunter (Warcraft)" = 3, "Paladin (Warcraft)" = 2 }
+domains = ["Healing (Warcraft)"]
+page = 290
+
+[[spell_list_extensions]]
+spell = "Cure Serious Wounds"
+source_book = "phb"
+class_levels = { "Elven Ranger" = 4, "Healer (Warcraft)" = 3, "Hunter (Warcraft)" = 4, "Paladin (Warcraft)" = 3 }
+domains = ["Healing (Warcraft)"]
+page = 290
+
+[[spell_list_extensions]]
+spell = "Darkness"
+source_book = "phb"
+class_levels = { "Assassin (Warcraft)" = 2 }
+page = 290
+
+[[spell_list_extensions]]
+spell = "Deeper Darkness"
+source_book = "phb"
+class_levels = { "Assassin (Warcraft)" = 3 }
+page = 291
+
+[[spell_list_extensions]]
+spell = "Delay Poison"
+source_book = "phb"
+class_levels = { "Healer (Warcraft)" = 2, "Paladin (Warcraft)" = 2 }
+page = 291
+
+[[spell_list_extensions]]
+spell = "Demand"
+source_book = "phb"
+class_levels = { "Arcanist (Warcraft)" = 8 }
+page = 292
+
+[[spell_list_extensions]]
+spell = "Detect Chaos"
+source_book = "phb"
+class_levels = { "Elven Ranger" = 2, "Healer (Warcraft)" = 1 }
+page = 293
+
+[[spell_list_extensions]]
+spell = "Detect Evil"
+source_book = "phb"
+class_levels = { "Elven Ranger" = 2, "Healer (Warcraft)" = 1 }
+page = 293
+
+[[spell_list_extensions]]
+spell = "Detect Good"
+source_book = "phb"
+class_levels = { "Elven Ranger" = 2, "Healer (Warcraft)" = 1 }
+page = 293
+
+[[spell_list_extensions]]
+spell = "Detect Law"
+source_book = "phb"
+class_levels = { "Elven Ranger" = 2, "Healer (Warcraft)" = 1 }
+page = 293
+
+[[spell_list_extensions]]
+spell = "Detect Magic"
+source_book = "phb"
+class_levels = { "Arcanist (Warcraft)" = 0, "Healer (Warcraft)" = 0 }
+page = 294
+
+[[spell_list_extensions]]
+spell = "Detect Poison"
+source_book = "phb"
+class_levels = { "Assassin (Warcraft)" = 1, "Elven Ranger" = 1, "Healer (Warcraft)" = 0, "Hunter (Warcraft)" = 1, "Paladin (Warcraft)" = 1 }
+page = 294
+
+[[spell_list_extensions]]
+spell = "Detect Scrying"
+source_book = "phb"
+class_levels = { "Arcanist (Warcraft)" = 4 }
+page = 294
+
+[[spell_list_extensions]]
+spell = "Detect Snares and Pits"
+source_book = "phb"
+class_levels = { "Elven Ranger" = 1, "Hunter (Warcraft)" = 1 }
+page = 295
+
+[[spell_list_extensions]]
+spell = "Detect Thoughts"
+source_book = "phb"
+class_levels = { "Arcanist (Warcraft)" = 2 }
+page = 295
+
+[[spell_list_extensions]]
+spell = "Detect Undead"
+source_book = "phb"
+class_levels = { "Healer (Warcraft)" = 1, "Paladin (Warcraft)" = 1 }
+page = 295
+
+[[spell_list_extensions]]
+spell = "Dimension Door"
+source_book = "phb"
+class_levels = { "Arcanist (Warcraft)" = 4, "Assassin (Warcraft)" = 4 }
+page = 296
+
+[[spell_list_extensions]]
+spell = "Dimensional Anchor"
+source_book = "phb"
+class_levels = { "Arcanist (Warcraft)" = 4 }
+page = 296
+
+[[spell_list_extensions]]
+spell = "Discern Lies"
+source_book = "phb"
+class_levels = { "Paladin (Warcraft)" = 3 }
+page = 296
+
+[[spell_list_extensions]]
+spell = "Discern Location"
+source_book = "phb"
+class_levels = { "Arcanist (Warcraft)" = 8, "Healer (Warcraft)" = 8 }
+page = 296
+
+[[spell_list_extensions]]
+spell = "Disguise Self"
+source_book = "phb"
+class_levels = { "Arcanist (Warcraft)" = 1, "Assassin (Warcraft)" = 1 }
+page = 297
+
+[[spell_list_extensions]]
+spell = "Dismissal"
+source_book = "phb"
+class_levels = { "Arcanist (Warcraft)" = 5 }
+page = 297
+
+[[spell_list_extensions]]
+spell = "Dispel Magic"
+source_book = "phb"
+class_levels = { "Arcanist (Warcraft)" = 3, "Healer (Warcraft)" = 3, "Paladin (Warcraft)" = 3 }
+page = 297
+
+[[spell_list_extensions]]
+spell = "Disrupt Undead"
+source_book = "phb"
+class_levels = { "Necromancer (Warcraft)" = 0 }
+page = 298
+
+[[spell_list_extensions]]
+spell = "Divination"
+source_book = "phb"
+class_levels = { "Healer (Warcraft)" = 4 }
+domains = ["Spirits"]
+page = 298
+
+[[spell_list_extensions]]
+spell = "Dominate Animal"
+source_book = "phb"
+domains = ["Animal (Warcraft)"]
+page = 298
+
+[[spell_list_extensions]]
+spell = "Dominate Monster"
+source_book = "phb"
+class_levels = { "Arcanist (Warcraft)" = 9 }
+page = 298
+
+[[spell_list_extensions]]
+spell = "Dominate Person"
+source_book = "phb"
+class_levels = { "Arcanist (Warcraft)" = 5 }
+page = 298
+
+[[spell_list_extensions]]
+spell = "Doom"
+source_book = "phb"
+class_levels = { "Healer (Warcraft)" = 1 }
+domains = ["Death (Warcraft)"]
+page = 299
+
+[[spell_list_extensions]]
+spell = "Eagle's Splendor"
+source_book = "phb"
+class_levels = { "Healer (Warcraft)" = 2, "Paladin (Warcraft)" = 2 }
+page = 300
+
+[[spell_list_extensions]]
+spell = "Earthquake"
+source_book = "phb"
+class_levels = { "Shaman (Warcraft)" = 7 }
+domains = ["Spirits"]
+page = 301
+
+[[spell_list_extensions]]
+spell = "Elemental Swarm"
+source_book = "phb"
+class_levels = { "Druid (Warcraft)" = 9, "Shaman (Warcraft)" = 9 }
+domains = ["Elements"]
+page = 301
+
+[[spell_list_extensions]]
+spell = "Endure Elements"
+source_book = "phb"
+class_levels = { "Healer (Warcraft)" = 1, "Hunter (Warcraft)" = 1, "Paladin (Warcraft)" = 1 }
+page = 301
+
+[[spell_list_extensions]]
+spell = "Energy Drain"
+source_book = "phb"
+class_levels = { "Healer (Warcraft)" = 9 }
+domains = ["Death (Warcraft)"]
+page = 301
+
+[[spell_list_extensions]]
+spell = "Enervation"
+source_book = "phb"
+class_levels = { "Necromancer (Warcraft)" = 4 }
+page = 302
+
+[[spell_list_extensions]]
+spell = "Eyebite"
+source_book = "phb"
+class_levels = { "Necromancer (Warcraft)" = 6 }
+page = 302
+
+[[spell_list_extensions]]
+spell = "Find the Path"
+source_book = "phb"
+class_levels = { "Druid (Warcraft)" = 6, "Shaman (Warcraft)" = 6 }
+page = 303
+
+[[spell_list_extensions]]
+spell = "Finger of Death"
+source_book = "phb"
+class_levels = { "Necromancer (Warcraft)" = 7 }
+domains = ["Destruction (Warcraft)"]
+page = 303
+
+[[spell_list_extensions]]
+spell = "Fire Shield"
+source_book = "phb"
+class_levels = { "Shaman (Warcraft)" = 5 }
+domains = ["Elements"]
+page = 303
+
+[[spell_list_extensions]]
+spell = "Fire Storm"
+source_book = "phb"
+class_levels = { "Shaman (Warcraft)" = 8 }
+page = 303
+
+[[spell_list_extensions]]
+spell = "Flaming Sphere"
+source_book = "phb"
+class_levels = { "Shaman (Warcraft)" = 2 }
+domains = ["Destruction (Warcraft)"]
+page = 303
+
+[[spell_list_extensions]]
+spell = "Flare"
+source_book = "phb"
+class_levels = { "Shaman (Warcraft)" = 0 }
+page = 304
+
+[[spell_list_extensions]]
+spell = "Fly"
+source_book = "phb"
+class_levels = { "Mage (Warcraft)" = 3 }
+page = 304
+
+[[spell_list_extensions]]
+spell = "Fog Cloud"
+source_book = "phb"
+class_levels = { "Healer (Warcraft)" = 2 }
+domains = ["Elements"]
+page = 304
+
+[[spell_list_extensions]]
+spell = "Foresight"
+source_book = "phb"
+class_levels = { "Shaman (Warcraft)" = 9 }
+domains = ["Spirits"]
+page = 305
+
+[[spell_list_extensions]]
+spell = "Freedom of Movement"
+source_book = "phb"
+class_levels = { "Assassin (Warcraft)" = 4, "Elven Ranger" = 4, "Hunter (Warcraft)" = 4, "Paladin (Warcraft)" = 4, "Shaman (Warcraft)" = 4 }
+page = 305
+
+[[spell_list_extensions]]
+spell = "Gaseous Form"
+source_book = "phb"
+class_levels = { "Arcanist (Warcraft)" = 3 }
+page = 306
+
+[[spell_list_extensions]]
+spell = "Gate"
+source_book = "phb"
+class_levels = { "Warlock (Warcraft)" = 9 }
+page = 306
+
+[[spell_list_extensions]]
+spell = "Geas/Quest"
+source_book = "phb"
+class_levels = { "Arcanist (Warcraft)" = 6, "Healer (Warcraft)" = 6 }
+page = 307
+
+[[spell_list_extensions]]
+spell = "Ghost Sound"
+source_book = "phb"
+class_levels = { "Arcanist (Warcraft)" = 0, "Assassin (Warcraft)" = 1 }
+page = 307
+
+[[spell_list_extensions]]
+spell = "Greater Dispel Magic"
+source_book = "phb"
+class_levels = { "Arcanist (Warcraft)" = 6, "Healer (Warcraft)" = 5 }
+page = 298
+
+[[spell_list_extensions]]
+spell = "Greater Heroism"
+source_book = "phb"
+class_levels = { "Priest (Warcraft)" = 5, "Warlock (Warcraft)" = 5 }
+domains = ["War (Warcraft)"]
+page = 309
+
+[[spell_list_extensions]]
+spell = "Greater Invisibility"
+source_book = "phb"
+class_levels = { "Arcanist (Warcraft)" = 4, "Assassin (Warcraft)" = 4 }
+page = 314
+
+[[spell_list_extensions]]
+spell = "Greater Magic Fang"
+source_book = "phb"
+class_levels = { "Druid (Warcraft)" = 3 }
+page = 318
+
+[[spell_list_extensions]]
+spell = "Greater Magic Weapon"
+source_book = "phb"
+class_levels = { "Paladin (Warcraft)" = 3, "Priest (Warcraft)" = 4, "Warlock (Warcraft)" = 4 }
+domains = ["War (Warcraft)"]
+page = 318
+
+[[spell_list_extensions]]
+spell = "Greater Planar Binding"
+source_book = "phb"
+class_levels = { "Warlock (Warcraft)" = 8 }
+page = 325
+
+[[spell_list_extensions]]
+spell = "Greater Restoration"
+source_book = "phb"
+class_levels = { "Healer (Warcraft)" = 7 }
+page = 332
+
+[[spell_list_extensions]]
+spell = "Greater Scrying"
+source_book = "phb"
+class_levels = { "Arcanist (Warcraft)" = 7, "Healer (Warcraft)" = 7 }
+page = 334
+
+[[spell_list_extensions]]
+spell = "Greater Spell Immunity"
+source_book = "phb"
+class_levels = { "Healer (Warcraft)" = 8 }
+page = 339
+
+[[spell_list_extensions]]
+spell = "Guidance"
+source_book = "phb"
+class_levels = { "Priest (Warcraft)" = 0 }
+page = 308
+
+[[spell_list_extensions]]
+spell = "Harm"
+source_book = "phb"
+class_levels = { "Priest (Warcraft)" = 6 }
+domains = ["Destruction (Warcraft)"]
+page = 308
+
+[[spell_list_extensions]]
+spell = "Heal"
+source_book = "phb"
+class_levels = { "Priest (Warcraft)" = 6 }
+domains = ["Healing (Warcraft)"]
+page = 308
+
+[[spell_list_extensions]]
+spell = "Heroism"
+source_book = "phb"
+class_levels = { "Priest (Warcraft)" = 2 }
+page = 309
+
+[[spell_list_extensions]]
+spell = "Hold Animal"
+source_book = "phb"
+class_levels = { "Druid (Warcraft)" = 2, "Elven Ranger" = 2 }
+domains = ["Animal (Warcraft)"]
+page = 309
+
+[[spell_list_extensions]]
+spell = "Hold Monster"
+source_book = "phb"
+class_levels = { "Arcanist (Warcraft)" = 5 }
+page = 309
+
+[[spell_list_extensions]]
+spell = "Hold Person"
+source_book = "phb"
+class_levels = { "Arcanist (Warcraft)" = 3, "Priest (Warcraft)" = 2 }
+page = 309
+
+[[spell_list_extensions]]
+spell = "Holy Aura"
+source_book = "phb"
+class_levels = { "Priest (Warcraft)" = 8 }
+page = 310
+
+[[spell_list_extensions]]
+spell = "Holy Sword"
+source_book = "phb"
+class_levels = { "Paladin (Warcraft)" = 4 }
+page = 310
+
+[[spell_list_extensions]]
+spell = "Holy Word"
+source_book = "phb"
+class_levels = { "Priest (Warcraft)" = 7 }
+page = 310

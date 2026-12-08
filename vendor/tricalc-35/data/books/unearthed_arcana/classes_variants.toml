@@ -1,0 +1,38 @@
+format = "gladius.module"
+
+[[classes]]
+id = "Sneak Attack Fighter"
+name = "Sneak Attack Fighter"
+zh_name = "偷袭战士"
+description = "Unearthed Arcana Fighter class variant trading all 11 Fighter bonus feats for Rogue Sneak Attack progression (+1d6 at 1st level and +1d6 every odd level through +10d6 at 19th)."
+kind = "base"
+hit_die = 10
+max_level = 20
+attack = "full"
+fortitude = "good"
+reflex = "poor"
+will = "poor"
+skill_points = 2
+class_skills = ["Climb", "TYPE.Craft", "Handle Animal", "Intimidate", "Jump", "Ride", "Swim"]
+page = 58
+pending = ["Level tables and investment eligibility are complete. Target-dependent class effects outside the bounded incarnum replay are descriptive, not automatic encounter effects."]
+features = [
+  { level = 1, name = "Sneak Attack", summary = "+1d6; replaces all fighter bonus feats, not general character feats." },
+  { level = 3, name = "Sneak Attack", summary = "+2d6; replaces all fighter bonus feats, not general character feats." },
+  { level = 5, name = "Sneak Attack", summary = "+3d6; replaces all fighter bonus feats, not general character feats." },
+  { level = 7, name = "Sneak Attack", summary = "+4d6; replaces all fighter bonus feats, not general character feats." },
+  { level = 9, name = "Sneak Attack", summary = "+5d6; replaces all fighter bonus feats, not general character feats." },
+  { level = 11, name = "Sneak Attack", summary = "+6d6; replaces all fighter bonus feats, not general character feats." },
+  { level = 13, name = "Sneak Attack", summary = "+7d6; replaces all fighter bonus feats, not general character feats." },
+  { level = 15, name = "Sneak Attack", summary = "+8d6; replaces all fighter bonus feats, not general character feats." },
+  { level = 17, name = "Sneak Attack", summary = "+9d6; replaces all fighter bonus feats, not general character feats." },
+  { level = 19, name = "Sneak Attack", summary = "+10d6; replaces all fighter bonus feats, not general character feats." },
+]
+[classes.magic]
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple", "Martial"], armor = ["light", "medium", "heavy"], shields = ["light", "heavy", "tower"] },
+]
+feature_values = [
+  { at_level = 1, name = "Sneak Attack", values = { dice = "floor((CLASSLEVEL+1)/2)" } },
+]
+

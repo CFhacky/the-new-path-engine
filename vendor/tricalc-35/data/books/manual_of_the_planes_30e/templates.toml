@@ -1,0 +1,287 @@
+format = "gladius.module"
+
+# ==============================================================================
+# Wizards of the Coast — Manual of the Planes (3.0e, Sept 2001)
+# Chapter 9 & Appendix: Planar Creature Templates (14, pp. 188–200, 212)
+#
+# Preserves authentic 3.0e RAW rules:
+#   - 3.0e Damage Reduction (`5/+1`, `5/+2`, `10/+3`)
+#   - 3.0e Spell Resistance (`min(25, HD*2)`)
+#   - 3.0e Animal/Beast/Vermin -> Magical Beast type conversion
+#   - Disambiguates `Shadow Creature (3.0e)` from `lords_of_madness` and
+#     `Pseudonatural (3.0e)` from `complete_arcane`
+# ==============================================================================
+
+[[templates]]
+id = "Anarchic Creature"
+name = "Anarchic Creature"
+kind = "inherited"
+playability = "playable"
+level_adjustment = 5
+stat_minimums = { INT = 3 }
+vision = ["Darkvision (60 ft.)"]
+damage_reduction = [
+  { value = "5/+1", condition = { hit_dice = { min = 12 } } },
+]
+type_tags = ["Template", "Inherited", "Chaotic"]
+effects = [
+  { phase = "template", action = { action = "grant_special_ability", name = "Smite Law 1/day (Su: +HD Damage, Max +20)" }, source = { source = "Manual of the Planes p.197", reason = "Anarchic special attack" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Acid, Cold, Electricity, Fire, and Sonic Resistance 5" }, source = { source = "Manual of the Planes p.197", reason = "Anarchic energy resistances" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Immunity to Polymorphing and Petrification" }, source = { source = "Manual of the Planes p.197", reason = "Anarchic form stability" } },
+  { phase = "template", condition = { hit_dice = { min = 4, max = 7 } }, action = { action = "grant_special_ability", name = "Fast Healing 1 (Ex)" }, source = { source = "Manual of the Planes p.197", reason = "Anarchic fast healing (4-7 HD)" } },
+  { phase = "template", condition = { hit_dice = { min = 8, max = 11 } }, action = { action = "grant_special_ability", name = "Fast Healing 2 (Ex)" }, source = { source = "Manual of the Planes p.197", reason = "Anarchic fast healing (8-11 HD)" } },
+  { phase = "template", condition = { hit_dice = { min = 12 } }, action = { action = "grant_special_ability", name = "Fast Healing 3 (Ex)" }, source = { source = "Manual of the Planes p.197", reason = "Anarchic fast healing (12+ HD)" } },
+]
+summary = "3.0e Inherited Chaotic Planar Template (MoP p. 197) for corporeal chaotic/neutral creatures (Animals, Beasts, and Vermin become Magical Beasts). Darkvision 60 ft.; acid, cold, electricity, fire, and sonic resistance 5; immunity to polymorphing and petrification; Smite Law 1/day (+HD damage, max +20); Fast Healing 1 (4-7 HD), 2 (8-11 HD), or 3 (12+ HD); DR 5/+1 at 12+ HD; minimum Int 3. CR +0 (1-2 HD), +1 (3-7 HD), +2 (8+ HD); LA +5."
+page = 197
+
+[[templates]]
+id = "Axiomatic Creature"
+name = "Axiomatic Creature"
+kind = "inherited"
+playability = "playable"
+level_adjustment = 4
+stat_minimums = { INT = 3 }
+vision = ["Darkvision (60 ft.)"]
+spell_resistance = "min(25,HD*2)"
+type_tags = ["Template", "Inherited", "Lawful"]
+effects = [
+  { phase = "template", action = { action = "grant_special_ability", name = "Smite Chaos 1/day (Su: +HD Damage, Max +20)" }, source = { source = "Manual of the Planes p.197", reason = "Axiomatic special attack" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Linked Minds (Ex: 300-ft. Telepathy & Shared Flat-Footed/Flanking Immunity)" }, source = { source = "Manual of the Planes p.197", reason = "Axiomatic hive coordination" } },
+  { phase = "template", condition = { hit_dice = { max = 3 } }, action = { action = "grant_special_ability", name = "Cold, Electricity, Fire, and Sonic Resistance 5" }, source = { source = "Manual of the Planes p.197", reason = "3.0e Axiomatic resistance (1-3 HD)" } },
+  { phase = "template", condition = { hit_dice = { min = 4, max = 7 } }, action = { action = "grant_special_ability", name = "Cold, Electricity, Fire, and Sonic Resistance 10" }, source = { source = "Manual of the Planes p.197", reason = "3.0e Axiomatic resistance (4-7 HD)" } },
+  { phase = "template", condition = { hit_dice = { min = 8, max = 11 } }, action = { action = "grant_special_ability", name = "Cold, Electricity, Fire, and Sonic Resistance 15" }, source = { source = "Manual of the Planes p.197", reason = "3.0e Axiomatic resistance (8-11 HD)" } },
+  { phase = "template", condition = { hit_dice = { min = 12 } }, action = { action = "grant_special_ability", name = "Cold, Electricity, Fire, and Sonic Resistance 20" }, source = { source = "Manual of the Planes p.197", reason = "3.0e Axiomatic resistance (12+ HD)" } },
+]
+summary = "3.0e Inherited Lawful Planar Template (MoP p. 197) for corporeal lawful/neutral creatures (Animals, Beasts, and Vermin become Magical Beasts). Darkvision 60 ft.; cold, electricity, fire, and sonic resistance 5 (1-3 HD), 10 (4-7 HD), 15 (8-11 HD), or 20 (12+ HD); SR = 2 x HD (max 25); Smite Chaos 1/day (+HD damage, max +20); Linked Minds (300-ft. telepathy with same-kind axiomatic creatures; none flat-footed unless all are, none flanked unless all are); minimum Int 3. CR +0 (1-3 HD), +1 (4-7 HD), +2 (8+ HD); LA +4."
+page = 197
+
+[[templates]]
+id = "Elemental Creature (Air)"
+name = "Elemental Creature (Air)"
+kind = "inherited"
+playability = "non_playable"
+ability_adjustments = { DEX = 6 }
+hit_die_override = "d8"
+type_override = "Elemental"
+subtypes = ["Air"]
+vision = ["Darkvision (60 ft.)"]
+type_tags = ["Template", "Inherited", "Elemental"]
+effects = [
+  { phase = "template", action = { action = "grant_special_ability", name = "Fly 100 ft. (Perfect), Air Mastery (Ex) & Elemental Traits" }, source = { source = "Manual of the Planes p.192", reason = "Air Element Creature traits" } },
+]
+summary = "3.0e Air Element Creature Template (MoP p. 192; CR +0 [1-3 HD], +1 [4-7 HD], +2 [8+ HD], LA —). Corporeal creature becomes Elemental (Air) with d8 racial HD, Dex +6, Fly 100 ft. (perfect), Darkvision 60 ft., Air Mastery (-1 attack/damage penalty on airborne foes), and full Elemental immunities (poison, sleep, paralysis, stunning, critical hits, and flanking)."
+page = 192
+
+[[templates]]
+id = "Elemental Creature (Earth)"
+name = "Elemental Creature (Earth)"
+kind = "inherited"
+playability = "non_playable"
+ability_adjustments = { STR = 4, DEX = -2 }
+hit_die_override = "d8"
+type_override = "Elemental"
+subtypes = ["Earth"]
+vision = ["Darkvision (60 ft.)", "Tremorsense (60 ft.)"]
+type_tags = ["Template", "Inherited", "Elemental"]
+effects = [
+  { phase = "template", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 3, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Manual of the Planes p.193", reason = "Earth Element natural armor" } } }, source = { source = "Manual of the Planes p.193", reason = "Earth Element natural armor" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Burrow 20 ft., Earth Glide (Ex), Earth Mastery (Ex) & Elemental Traits" }, source = { source = "Manual of the Planes p.193", reason = "Earth Element Creature traits" } },
+]
+summary = "3.0e Earth Element Creature Template (MoP p. 193; CR +0 [1-3 HD], +1 [4-7 HD], +2 [8+ HD], LA —). Corporeal creature becomes Elemental (Earth) with d8 racial HD, Str +4, Dex -2, +3 natural armor, Burrow 20 ft. with Earth Glide, Darkvision 60 ft., Tremorsense 60 ft., Earth Mastery (+1 attack/damage when both touch ground; -4 airborne/waterborne), and Elemental immunities."
+page = 193
+
+[[templates]]
+id = "Elemental Creature (Fire)"
+name = "Elemental Creature (Fire)"
+kind = "inherited"
+playability = "non_playable"
+ability_adjustments = { DEX = 4 }
+hit_die_override = "d8"
+type_override = "Elemental"
+subtypes = ["Fire"]
+vision = ["Darkvision (60 ft.)"]
+type_tags = ["Template", "Inherited", "Elemental"]
+effects = [
+  { phase = "template", action = { action = "grant_special_ability", name = "Burn (Ex: +1d4 to +2d8 Fire + Catch Fire), Fire Subtype & Elemental Traits" }, source = { source = "Manual of the Planes p.194", reason = "Fire Element Creature traits" } },
+]
+summary = "3.0e Fire Element Creature Template (MoP p. 194; CR +0 [1-3 HD], +1 [4-7 HD], +2 [8+ HD], LA —). Corporeal creature becomes Elemental (Fire) with d8 racial HD, Dex +4, Darkvision 60 ft., Burn (+1d4 to +2d8 fire damage by size on natural attacks plus Reflex save or ignite 1d4 rounds), Fire Immunity, Cold double damage, and Elemental immunities."
+page = 194
+
+[[templates]]
+id = "Elemental Creature (Water)"
+name = "Elemental Creature (Water)"
+kind = "inherited"
+playability = "non_playable"
+ability_adjustments = { CON = 4 }
+hit_die_override = "d8"
+type_override = "Elemental"
+subtypes = ["Water"]
+vision = ["Darkvision (60 ft.)"]
+type_tags = ["Template", "Inherited", "Elemental"]
+effects = [
+  { phase = "template", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Manual of the Planes p.195", reason = "Water Element natural armor" } } }, source = { source = "Manual of the Planes p.195", reason = "Water Element natural armor" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Swim 90 ft., Water Mastery (Ex), Drench (Ex) & Elemental Traits" }, source = { source = "Manual of the Planes p.195", reason = "Water Element Creature traits" } },
+]
+summary = "3.0e Water Element Creature Template (MoP p. 195; CR +0 [1-3 HD], +1 [4-7 HD], +2 [8+ HD], LA —). Corporeal creature becomes Elemental (Water) with d8 racial HD, Con +4, +2 natural armor, Swim 90 ft., Darkvision 60 ft., Water Mastery (+1 attack/damage in water; -4 on land), Drench (snuffs torches/magical fires), and Elemental immunities."
+page = 195
+
+[[templates]]
+id = "Elemental Creature (Wood)"
+name = "Elemental Creature (Wood)"
+kind = "inherited"
+playability = "non_playable"
+ability_adjustments = { STR = 2, DEX = -2, CON = 2 }
+hit_die_override = "d8"
+type_override = "Elemental"
+vision = ["Darkvision (60 ft.)"]
+type_tags = ["Template", "Inherited", "Elemental"]
+effects = [
+  { phase = "template", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Manual of the Planes p.196", reason = "Wood Element natural armor" } } }, source = { source = "Manual of the Planes p.196", reason = "Wood Element natural armor" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Wood Glide (Ex), Spore/Splinter Slam, Fire Vulnerability & Elemental Traits" }, source = { source = "Manual of the Planes p.196", reason = "Wood Element Creature traits" } },
+]
+summary = "3.0e Wood Element Creature Template (MoP pp. 196, 207; CR +0 [1-3 HD], +1 [4-7 HD], +2 [8+ HD], LA —). Corporeal creature native to the variant Elemental Plane of Wood becomes Elemental with d8 racial HD, Str +2, Dex -2, Con +2, +2 natural armor, Darkvision 60 ft., Wood Glide (pass through living/dead wood as Earth Glide), vulnerability to fire, and Elemental immunities."
+page = 196
+
+[[templates]]
+id = "Half-Elemental (Air)"
+name = "Half-Elemental (Air)"
+kind = "inherited"
+playability = "playable"
+level_adjustment = 3
+cr_adjustment = 2
+ability_adjustments = { DEX = 2, CON = 2, INT = 2, WIS = 2, CHA = 2 }
+stat_minimums = { INT = 4 }
+type_override = "Outsider"
+subtypes = ["Air"]
+vision = ["Darkvision (60 ft.)"]
+type_tags = ["Template", "Inherited", "Outsider"]
+effects = [
+  { phase = "template", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Manual of the Planes p.188", reason = "Half-Air Elemental natural armor" } } }, source = { source = "Manual of the Planes p.188", reason = "Half-Air Elemental natural armor" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Immunity to Disease and Air/Electricity-Aligned Planar Hazards" }, source = { source = "Manual of the Planes p.188", reason = "Half-Air Elemental immunities" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Spell-Like Abilities (Half-Air Elemental, Int/Wis 8+: Obscuring Mist to Elemental Swarm)" }, source = { source = "Manual of the Planes p.189", reason = "Half-Air Elemental HD-scaled SLAs" } },
+]
+summary = "3.0e Inherited Outsider (Air) Template (MoP p. 188; corporeal creature with Int 4+). Dex +2, Con +2, Int +2, Wis +2, Cha +2; +1 natural armor; Darkvision 60 ft.; immunity to disease and electricity/air hazards; HD-scaled SLAs (1/day: Obscuring Mist [1+], Wind Wall [3+], Gaseous Form [5+], Air Walk [7+], Control Winds [9+], Chain Lightning [11+], Control Weather [13+], Whirlwind [15+], Elemental Swarm [17+]). CR +2; LA +3."
+page = 188
+
+[[templates]]
+id = "Half-Elemental (Earth)"
+name = "Half-Elemental (Earth)"
+kind = "inherited"
+playability = "playable"
+level_adjustment = 3
+cr_adjustment = 2
+ability_adjustments = { STR = 4, DEX = -2, CON = 4 }
+stat_minimums = { INT = 4 }
+type_override = "Outsider"
+subtypes = ["Earth"]
+vision = ["Darkvision (60 ft.)"]
+type_tags = ["Template", "Inherited", "Outsider"]
+effects = [
+  { phase = "template", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 3, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Manual of the Planes p.188", reason = "Half-Earth Elemental natural armor" } } }, source = { source = "Manual of the Planes p.188", reason = "Half-Earth Elemental natural armor" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Immunity to Disease and Acid/Petrification Hazards" }, source = { source = "Manual of the Planes p.188", reason = "Half-Earth Elemental immunities" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Spell-Like Abilities (Half-Earth Elemental, Int/Wis 8+: Magic Stone to Elemental Swarm)" }, source = { source = "Manual of the Planes p.189", reason = "Half-Earth Elemental HD-scaled SLAs" } },
+]
+summary = "3.0e Inherited Outsider (Earth) Template (MoP p. 188; corporeal creature with Int 4+). Str +4, Dex -2, Con +4; +3 natural armor; Darkvision 60 ft.; immunity to disease and acid/earth hazards; HD-scaled SLAs (1/day: Magic Stone [1+], Soften Earth and Stone [3+], Stone Shape [5+], Spike Stones [7+], Wall of Stone [9+], Stoneskin [11+], Earthquake [13+], Iron Body [15+], Elemental Swarm [17+]). CR +2; LA +3."
+page = 188
+
+[[templates]]
+id = "Half-Elemental (Fire)"
+name = "Half-Elemental (Fire)"
+kind = "inherited"
+playability = "playable"
+level_adjustment = 3
+cr_adjustment = 2
+ability_adjustments = { DEX = 4, INT = 2, CHA = 2 }
+stat_minimums = { INT = 4 }
+type_override = "Outsider"
+subtypes = ["Fire"]
+vision = ["Darkvision (60 ft.)"]
+type_tags = ["Template", "Inherited", "Outsider"]
+effects = [
+  { phase = "template", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Manual of the Planes p.188", reason = "Half-Fire Elemental natural armor" } } }, source = { source = "Manual of the Planes p.188", reason = "Half-Fire Elemental natural armor" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Fire Subtype (Fire Immunity, Cold Double Damage) & Disease Immunity" }, source = { source = "Manual of the Planes p.188", reason = "Half-Fire Elemental immunities" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Spell-Like Abilities (Half-Fire Elemental, Int/Wis 8+: Burning Hands to Elemental Swarm)" }, source = { source = "Manual of the Planes p.189", reason = "Half-Fire Elemental HD-scaled SLAs" } },
+]
+summary = "3.0e Inherited Outsider (Fire) Template (MoP p. 188; corporeal creature with Int 4+). Dex +4, Int +2, Cha +2; +1 natural armor; Darkvision 60 ft.; Fire Subtype (immunity to fire, double damage from cold) and disease immunity; HD-scaled SLAs (1/day: Burning Hands [1+], Produce Flame [3+], Flaming Sphere [5+], Wall of Fire [7+], Fire Shield [9+], Fire Seeds [11+], Fire Storm [13+], Incendiary Cloud [15+], Elemental Swarm [17+]). CR +2; LA +3."
+page = 188
+
+[[templates]]
+id = "Half-Elemental (Water)"
+name = "Half-Elemental (Water)"
+kind = "inherited"
+playability = "playable"
+level_adjustment = 3
+cr_adjustment = 2
+ability_adjustments = { STR = 2, CON = 2, INT = 2, WIS = 2, CHA = 2 }
+stat_minimums = { INT = 4 }
+type_override = "Outsider"
+subtypes = ["Water"]
+vision = ["Darkvision (60 ft.)"]
+type_tags = ["Template", "Inherited", "Outsider"]
+effects = [
+  { phase = "template", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Manual of the Planes p.188", reason = "Half-Water Elemental natural armor" } } }, source = { source = "Manual of the Planes p.188", reason = "Half-Water Elemental natural armor" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Water Breathing (Ex), Cold Immunity & Disease Immunity" }, source = { source = "Manual of the Planes p.188", reason = "Half-Water Elemental immunities" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Spell-Like Abilities (Half-Water Elemental, Int/Wis 8+: Obscuring Mist to Elemental Swarm)" }, source = { source = "Manual of the Planes p.189", reason = "Half-Water Elemental HD-scaled SLAs" } },
+]
+summary = "3.0e Inherited Outsider (Water) Template (MoP p. 188; corporeal creature with Int 4+). Str +2, Con +2, Int +2, Wis +2, Cha +2; +1 natural armor; Darkvision 60 ft.; Water Breathing, immunity to disease and cold; HD-scaled SLAs (1/day: Obscuring Mist [1+], Fog Cloud [3+], Water Breathing [5+], Control Water [7+], Ice Storm [9+], Cone of Cold [11+], Acid Fog [13+], Horrid Wilting [15+], Elemental Swarm [17+]). CR +2; LA +3."
+page = 188
+
+[[templates]]
+id = "Petitioner (3.0e)"
+name = "Petitioner (3.0e)"
+kind = "acquired"
+playability = "non_playable"
+hit_die_override = "d8"
+type_override = "Outsider"
+vision = ["Darkvision (60 ft.)"]
+type_tags = ["Template", "Acquired", "Outsider"]
+effects = [
+  { phase = "template", action = { action = "grant_special_ability", name = "Mental Immunity (Ex: Immune to All Mind-Affecting Effects)" }, source = { source = "Manual of the Planes p.198", reason = "Petitioner mind immunity" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Planar Commitment (Ex: Bound to Home Outer Plane) & Plane-Specific Immunities/Qualities" }, source = { source = "Manual of the Planes p.199", reason = "Petitioner Outer Plane traits" } },
+]
+summary = "3.0e Acquired Outer-Planar Soul Template (MoP p. 198; CR = 1, LA —). Mortal soul reborn on its alignment/deity's Outer Plane becomes a 2d8 Outsider stripped of former class levels, immune to all mind-influencing effects, permanently bound to its home plane (cannot leave even via Gate/Plane Shift; merges with the plane if slain there), and endowed with two plane-specific immunities plus a planar special quality (e.g., Celestia Electricity/Petrification immunity + Heavenly Glow; Baator Fire/Poison immunity + Larva form)."
+page = 198
+
+[[templates]]
+id = "Pseudonatural (3.0e)"
+name = "Pseudonatural (3.0e)"
+kind = "inherited"
+playability = "non_playable"
+stat_minimums = { INT = 3 }
+type_override = "Outsider"
+vision = ["Darkvision (60 ft.)"]
+damage_reduction = [
+  { value = "5/+1", condition = { hit_dice = { min = 4, max = 7 } } },
+  { value = "5/+2", condition = { hit_dice = { min = 8, max = 11 } } },
+  { value = "10/+3", condition = { hit_dice = { min = 12 } } },
+]
+spell_resistance = "min(25,HD*2)"
+type_tags = ["Template", "Inherited", "Outsider"]
+effects = [
+  { phase = "template", action = { action = "grant_special_ability", name = "True Strike 1/day (Su: +20 Insight Bonus on One Attack Roll)" }, source = { source = "Manual of the Planes p.212", reason = "Pseudonatural special attack" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Alternate Form (Su: Grotesque Tentacled Mass; -1 Morale Penalty on Foes' Attacks)" }, source = { source = "Manual of the Planes p.212", reason = "Far Realm horror form" } },
+  { phase = "template", condition = { hit_dice = { max = 3 } }, action = { action = "grant_special_ability", name = "Acid and Electricity Resistance 5" }, source = { source = "Manual of the Planes p.212", reason = "3.0e Pseudonatural resistance (1-3 HD)" } },
+  { phase = "template", condition = { hit_dice = { min = 4, max = 7 } }, action = { action = "grant_special_ability", name = "Acid and Electricity Resistance 10" }, source = { source = "Manual of the Planes p.212", reason = "3.0e Pseudonatural resistance (4-7 HD)" } },
+  { phase = "template", condition = { hit_dice = { min = 8, max = 11 } }, action = { action = "grant_special_ability", name = "Acid and Electricity Resistance 15" }, source = { source = "Manual of the Planes p.212", reason = "3.0e Pseudonatural resistance (8-11 HD)" } },
+  { phase = "template", condition = { hit_dice = { min = 12 } }, action = { action = "grant_special_ability", name = "Acid and Electricity Resistance 20" }, source = { source = "Manual of the Planes p.212", reason = "3.0e Pseudonatural resistance (12+ HD)" } },
+]
+summary = "3.0e Far Realm Outsider Template (MoP Appendix p. 212; CR +0 [1-3 HD], +1 [4-11 HD], +2 [12+ HD], LA —; distinct from Complete Arcane 3.5e Pseudonatural). Corporeal creature becomes Outsider (Int min 3) with True Strike 1/day (Su), Acid/Electricity Resistance 5/10/15/20 by HD, 3.0e DR 5/+1 (4-7 HD), 5/+2 (8-11 HD), or 10/+3 (12+ HD) (vs. DR 5/magic and 10/magic in 3.5e), SR = 2 x HD (max 25, vs. HD + 10 in 3.5e), and grotesque tentacled Alternate Form."
+page = 212
+
+[[templates]]
+id = "Shadow Creature (3.0e)"
+name = "Shadow Creature (3.0e)"
+kind = "inherited"
+playability = "playable"
+level_adjustment = 2
+cr_adjustment = 1
+vision = ["Darkvision (60 ft.)", "Low-Light"]
+type_tags = ["Template", "Inherited", "Shadow"]
+effects = [
+  { phase = "template", action = { action = "modify", modifier = { target = "SKILL.Move Silently", operation = "add", value = { numerator = 6, denominator = 1 }, bonus_type = "Racial", source = { source = "Manual of the Planes p.191", reason = "Shadow Creature stealth" } } }, source = { source = "Manual of the Planes p.191", reason = "Shadow Creature stealth" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Speed x1.5, Cold Resistance (5 + HD, Max 20) & Shadow Blend (Su: 9/10ths Concealment)" }, source = { source = "Manual of the Planes p.190", reason = "3.0e Shadow Creature core traits" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Shadow Special Abilities (1 per 4 HD: +2 Luck Saves, Cause Fear, DR 5/+1, Evasion, Fast Healing 2, Mirror Image, or Plane Shift)" }, source = { source = "Manual of the Planes p.191", reason = "3.0e Shadow Creature HD table" } },
+]
+summary = "3.0e Inherited Plane of Shadow Template (MoP p. 190; distinct from 3.5e Lords of Madness Shadow Creature). Animals, Beasts, and Vermin become Magical Beasts; all movement speeds x1.5; Darkvision 60 ft. and Low-Light Vision; Cold Resistance 5 + 1/HD (max 20); +6 racial Move Silently; Shadow Blend (9/10ths concealment [40% miss chance] in non-daylight); plus 1 special ability per 4 HD (including 3.0e DR 5/+1, Evasion, Fast Healing 2, Mirror Image 1/day, or Plane Shift 1/day). CR +1; LA +2."
+page = 190

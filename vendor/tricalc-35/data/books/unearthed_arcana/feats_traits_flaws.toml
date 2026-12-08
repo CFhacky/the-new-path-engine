@@ -1,0 +1,1733 @@
+format = "gladius.module"
+
+# ==============================================================================
+# Unearthed Arcana — Skills, Feats, Spelltouched Feats, Weapon Groups,
+# Character Traits, Character Flaws, and Bloodline Progression Templates
+#   - Chapter 6 Skill Addition: Knowledge (Forbidden Lore) (p. 194)
+#   - Chapter 2, 5 & 6 General Feats (4): Urban Tracking, Item Familiar, Low Profile, Renown
+#   - Chapter 3 Spelltouched Feats (17, pp. 92–94)
+#   - Chapter 3 Weapon Group Feats (17, pp. 94–97)
+#   - Chapter 3 Character Traits (35, pp. 86–91)
+#   - Chapter 3 Character Flaws (13, pp. 91–92)
+#   - Chapter 1 Bloodline Progression Templates (82 across Minor/Intermediate/Major, pp. 19–31)
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# Skill Addition (Chapter 6, p. 194)
+# ------------------------------------------------------------------------------
+
+[[skills]]
+id = "Knowledge (Forbidden Lore)"
+name = "Knowledge (Forbidden Lore)"
+key_stat = "INT"
+trained_only = true
+type_tags = ["Knowledge"]
+page = 194
+
+# ------------------------------------------------------------------------------
+# General & Campaign Variant Feats (4)
+# ------------------------------------------------------------------------------
+
+[[feats]]
+id = "Urban Tracking"
+name = "Urban Tracking"
+feat_types = ["General", "Fighter"]
+summary = "Make a Gather Information check every hour (DC 5/10/15/20 by community size, modified by target notoriety) to track down the whereabouts of missing persons or wanted individuals in settlements."
+page = 56
+effects = [
+  { phase = "feat", action = { action = "define_variable", name = "UrbanTrackingGatherInfoActive", expression = "1" }, source = { source = "ecs_w13", rule_id = "35e:ecs_w13:feat:urban_tracking:urbantrackinggatherinfoactive", reason = "Eberron Campaign Setting p. 61" } },
+]
+
+[[feats]]
+id = "Item Familiar"
+name = "Item Familiar"
+feat_types = ["General"]
+requirements = [
+  { character_class_level = { min = 3 } },
+]
+summary = "Bond a permanent magic item worth 2,000+ gp: invest life energy (+10% XP, risk 200 XP/level if lost), skill ranks (+1 competence per 3 ranks invested), and spell slots; awakens sapience/senses at 7th and special abilities at 10th, 14th, and 18th."
+page = 170
+
+[[feats]]
+id = "Low Profile"
+name = "Low Profile"
+feat_types = ["General"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [], excluded = ["Renown"], min_count = 0 } },
+]
+summary = "Reduce Reputation bonus by 3 points (cannot be combined with Renown)."
+page = 182
+
+[[feats]]
+id = "Renown"
+name = "Renown"
+feat_types = ["General"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [], excluded = ["Low Profile"], min_count = 0 } },
+]
+summary = "Increase Reputation bonus by 3 points (cannot be combined with Low Profile)."
+page = 182
+
+# ------------------------------------------------------------------------------
+# Spelltouched Feats (17, Chapter 3, pp. 92–94)
+# ------------------------------------------------------------------------------
+
+[[feats]]
+id = "Accurate Jaunt"
+name = "Accurate Jaunt"
+feat_types = ["Spelltouched"]
+summary = "Requires prior exposure to teleport, greater teleport, plane shift, or shadow walk: roll destination/arrival accuracy twice and take the preferred result."
+page = 92
+
+[[feats]]
+id = "Bladeproof Skin"
+name = "Bladeproof Skin"
+feat_types = ["Spelltouched"]
+summary = "Requires prior exposure to stoneskin or iron body: gain DR 3/bludgeoning, but skin imposes a -2 armor check penalty (stacking with armor/shield penalties)."
+page = 92
+
+[[feats]]
+id = "Breadth of Knowledge"
+name = "Breadth of Knowledge"
+feat_types = ["Spelltouched"]
+summary = "Requires prior exposure to legend lore or vision: treat all Knowledge checks as trained even with 0 ranks, and gain +1 on any Knowledge skill in which you have at least 1 rank."
+page = 92
+
+[[feats]]
+id = "Conductivity"
+name = "Conductivity"
+feat_types = ["Spelltouched"]
+summary = "Requires prior exposure to call lightning, lightning bolt, or chain lightning: whenever dealt electricity damage, arc a bolt at 1 target within 30 ft. for half the electricity damage taken (Reflex DC 16 + Cha mod halves)."
+page = 92
+
+[[feats]]
+id = "Controlled Immolation"
+name = "Controlled Immolation"
+feat_types = ["Spelltouched"]
+summary = "Requires prior exposure to fireball or delayed blast fireball: take no damage from catching on fire; flames burn for 1d4 rounds and deal 1d6 fire damage to creatures striking you with body or handheld weapons."
+page = 92
+
+[[feats]]
+id = "Eyes to the Sky"
+name = "Eyes to the Sky"
+feat_types = ["Spelltouched"]
+summary = "Requires prior exposure to scrying or greater scrying: automatically spot any magical scrying sensor within 40 feet."
+page = 93
+
+[[feats]]
+id = "False Pretenses"
+name = "False Pretenses"
+feat_types = ["Spelltouched"]
+summary = "Requires prior exposure to a charm or dominate spell: when passing a save vs. charm/compulsion, the caster believes you failed and continues sending any telepathic commands without compelling obedience."
+page = 93
+
+[[feats]]
+id = "Ineluctable Echo"
+name = "Ineluctable Echo"
+feat_types = ["Spelltouched"]
+summary = "Requires prior exposure to wail of the banshee or any power word spell: when targeted by a power word or inside wail of the banshee, the caster is also subjected to their own spell (does not protect you)."
+page = 93
+
+[[feats]]
+id = "Life Leech"
+name = "Life Leech"
+feat_types = ["Spelltouched"]
+summary = "Requires prior exposure to Death domain touch or death knell: unsuppressable 30-ft. aura drains 1 HP at start of your turn from every dying/stable creature (-1 to -9 HP), granting you equal temporary HP for 10 minutes."
+page = 93
+
+[[feats]]
+id = "Live My Nightmare"
+name = "Live My Nightmare"
+feat_types = ["Spelltouched"]
+summary = "Requires prior exposure to phantasmal killer: whenever targeted by a divination spell/effect, retaliate with a phantasmal killer vision against the caster (Will DC 14 + Cha disbelief, then Fort DC 14 + Cha or die)."
+page = 94
+
+[[feats]]
+id = "Momentary Alteration"
+name = "Momentary Alteration"
+feat_types = ["Spelltouched"]
+repeatable = true
+summary = "Requires prior exposure to alter self: 1/day assume 1 chosen previously experienced alter self form for 1 minute (Sp); repeatable for +1 minute duration or an additional form."
+page = 94
+
+[[feats]]
+id = "Naturalized Denizen"
+name = "Naturalized Denizen"
+feat_types = ["Spelltouched"]
+summary = "Requires prior exposure to dimensional anchor: lose the Extraplanar subtype and never count as extraplanar, granting immunity to banishment and dismissal."
+page = 94
+
+[[feats]]
+id = "Omniscient Whispers"
+name = "Omniscient Whispers"
+feat_types = ["Spelltouched"]
+summary = "Requires prior exposure to commune or contact other plane: 1/week receive the answer to 1 question as commune, becoming exhausted afterward."
+page = 94
+
+[[feats]]
+id = "Photosynthetic Skin"
+name = "Photosynthetic Skin"
+feat_types = ["Spelltouched"]
+summary = "Requires prior exposure to barkskin: gain +2 enhancement bonus to natural armor whenever outdoors during daylight."
+page = 94
+
+[[feats]]
+id = "Polar Chill"
+name = "Polar Chill"
+feat_types = ["Spelltouched"]
+summary = "Requires prior exposure to cone of cold or ice storm: 1/day while grounded (<=100 F) coat a 20-ft.-radius spread in ice for 1 minute (2x movement cost, +5 Balance/Tumble DC, DC 10 Balance to run/charge)."
+page = 94
+
+[[feats]]
+id = "Residual Rebound"
+name = "Residual Rebound"
+feat_types = ["Spelltouched"]
+summary = "Requires prior exposure to spell resistance or spell turning: rolling a natural 20 on a saving throw against a targeted spell (including touch spells) rebounds it onto the caster as spell turning."
+page = 94
+
+[[feats]]
+id = "Stench of the Dead"
+name = "Stench of the Dead"
+feat_types = ["Spelltouched"]
+summary = "Requires prior exposure to ghoul touch or vampiric touch: unsuppressable carrion aura forces adjacent creatures to pass Fortitude save (DC 12 + Cha mod) or be sickened while adjacent and for 1d4 rounds after."
+page = 94
+
+# ------------------------------------------------------------------------------
+# Weapon Group Proficiency Feats (17, Chapter 3, pp. 94–97)
+# ------------------------------------------------------------------------------
+
+[[feats]]
+id = "Weapon Group (Axes)"
+name = "Weapon Group (Axes)"
+feat_types = ["WeaponGroup"]
+effects = [
+  { phase = "feat", action = { action = "grant_tag", tag = "WEAPONPROF|Handaxe|Battleaxe|Greataxe" }, source = { source = "Unearthed Arcana, p.95", reason = "Weapon Group (Axes)" } },
+]
+summary = "Proficiency with handaxe, battleaxe, greataxe, and dwarven waraxe (two-handed use)."
+page = 95
+
+[[feats]]
+id = "Weapon Group (Basic Weapons)"
+name = "Weapon Group (Basic Weapons)"
+feat_types = ["WeaponGroup"]
+effects = [
+  { phase = "feat", action = { action = "grant_tag", tag = "WEAPONPROF|Club|Dagger|Quarterstaff" }, source = { source = "Unearthed Arcana, p.95", reason = "Weapon Group (Basic Weapons)" } },
+]
+summary = "Proficiency with club, dagger, and quarterstaff."
+page = 95
+
+[[feats]]
+id = "Weapon Group (Bows)"
+name = "Weapon Group (Bows)"
+feat_types = ["WeaponGroup"]
+effects = [
+  { phase = "feat", action = { action = "grant_tag", tag = "WEAPONPROF|Shortbow|Longbow|Composite Shortbow|Composite Longbow" }, source = { source = "Unearthed Arcana, p.95", reason = "Weapon Group (Bows)" } },
+]
+summary = "Proficiency with shortbow, longbow, composite shortbow, and composite longbow."
+page = 95
+
+[[feats]]
+id = "Weapon Group (Claw Weapons)"
+name = "Weapon Group (Claw Weapons)"
+feat_types = ["WeaponGroup"]
+effects = [
+  { phase = "feat", action = { action = "grant_tag", tag = "WEAPONPROF|Punching Dagger|Spiked Gauntlet" }, source = { source = "Unearthed Arcana, p.95", reason = "Weapon Group (Claw Weapons)" } },
+]
+summary = "Proficiency with punching dagger and spiked gauntlet."
+page = 95
+
+[[feats]]
+id = "Weapon Group (Crossbows)"
+name = "Weapon Group (Crossbows)"
+feat_types = ["WeaponGroup"]
+effects = [
+  { phase = "feat", action = { action = "grant_tag", tag = "WEAPONPROF|Heavy Crossbow|Light Crossbow|Repeating Heavy Crossbow|Repeating Light Crossbow" }, source = { source = "Unearthed Arcana, p.95", reason = "Weapon Group (Crossbows)" } },
+]
+summary = "Proficiency with heavy crossbow, light crossbow, repeating heavy crossbow, and repeating light crossbow."
+page = 95
+
+[[feats]]
+id = "Weapon Group (Druid Weapons)"
+name = "Weapon Group (Druid Weapons)"
+feat_types = ["WeaponGroup"]
+effects = [
+  { phase = "feat", action = { action = "grant_tag", tag = "WEAPONPROF|Club|Dagger|Dart|Quarterstaff|Scimitar|Sickle|Shortspear|Sling|Spear" }, source = { source = "Unearthed Arcana, p.95", reason = "Weapon Group (Druid Weapons)" } },
+]
+summary = "Proficiency with club, dagger, dart, quarterstaff, scimitar, sickle, shortspear, sling, and spear."
+page = 95
+
+[[feats]]
+id = "Weapon Group (Exotic Double Weapons)"
+name = "Weapon Group (Exotic Double Weapons)"
+feat_types = ["WeaponGroup"]
+requirements = [
+  { total_bab = { min = 1 } },
+]
+summary = "Gain proficiency with exotic double weapons belonging to all mastered Weapon Groups (orc double axe, dwarven urgrosh, dire flail, two-bladed sword, gnome hooked hammer)."
+page = 95
+
+[[feats]]
+id = "Weapon Group (Exotic Weapons)"
+name = "Weapon Group (Exotic Weapons)"
+feat_types = ["WeaponGroup"]
+requirements = [
+  { total_bab = { min = 1 } },
+]
+summary = "Gain proficiency with single exotic weapons belonging to all mastered Weapon Groups (one-handed dwarven waraxe/bastard sword, hand crossbow, spiked chain, whip, kukri, bolas, shuriken)."
+page = 96
+
+[[feats]]
+id = "Weapon Group (Flails and Chains)"
+name = "Weapon Group (Flails and Chains)"
+feat_types = ["WeaponGroup"]
+effects = [
+  { phase = "feat", action = { action = "grant_tag", tag = "WEAPONPROF|Flail|Heavy Flail" }, source = { source = "Unearthed Arcana, p.96", reason = "Weapon Group (Flails and Chains)" } },
+]
+summary = "Proficiency with light flail and heavy flail."
+page = 96
+
+[[feats]]
+id = "Weapon Group (Heavy Blades)"
+name = "Weapon Group (Heavy Blades)"
+feat_types = ["WeaponGroup"]
+effects = [
+  { phase = "feat", action = { action = "grant_tag", tag = "WEAPONPROF|Longsword|Greatsword|Falchion|Scimitar" }, source = { source = "Unearthed Arcana, p.96", reason = "Weapon Group (Heavy Blades)" } },
+]
+summary = "Proficiency with longsword, greatsword, falchion, scimitar, and bastard sword (two-handed use)."
+page = 96
+
+[[feats]]
+id = "Weapon Group (Light Blades)"
+name = "Weapon Group (Light Blades)"
+feat_types = ["WeaponGroup"]
+effects = [
+  { phase = "feat", action = { action = "grant_tag", tag = "WEAPONPROF|Dagger|Punching Dagger|Rapier|Short Sword" }, source = { source = "Unearthed Arcana, p.96", reason = "Weapon Group (Light Blades)" } },
+]
+summary = "Proficiency with dagger, punching dagger, rapier, and short sword."
+page = 96
+
+[[feats]]
+id = "Weapon Group (Maces and Clubs)"
+name = "Weapon Group (Maces and Clubs)"
+feat_types = ["WeaponGroup"]
+effects = [
+  { phase = "feat", action = { action = "grant_tag", tag = "WEAPONPROF|Club|Light Mace|Heavy Mace|Greatclub|Quarterstaff|Sap" }, source = { source = "Unearthed Arcana, p.96", reason = "Weapon Group (Maces and Clubs)" } },
+]
+summary = "Proficiency with club, light mace, heavy mace, greatclub, quarterstaff, sap, and warmace (two-handed use)."
+page = 96
+
+[[feats]]
+id = "Weapon Group (Monk Weapons)"
+name = "Weapon Group (Monk Weapons)"
+feat_types = ["WeaponGroup"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Improved Unarmed Strike" }], excluded = [], min_count = 1 } },
+]
+effects = [
+  { phase = "feat", action = { action = "grant_tag", tag = "WEAPONPROF|Kama|Nunchaku|Quarterstaff|Sai|Shuriken|Siangham" }, source = { source = "Unearthed Arcana, p.97", reason = "Weapon Group (Monk Weapons)" } },
+]
+summary = "Proficiency with kama, nunchaku, quarterstaff, sai, shuriken, and siangham."
+page = 97
+
+[[feats]]
+id = "Weapon Group (Picks and Hammers)"
+name = "Weapon Group (Picks and Hammers)"
+feat_types = ["WeaponGroup"]
+effects = [
+  { phase = "feat", action = { action = "grant_tag", tag = "WEAPONPROF|Light Pick|Heavy Pick|Light Hammer|Warhammer|Scythe" }, source = { source = "Unearthed Arcana, p.97", reason = "Weapon Group (Picks and Hammers)" } },
+]
+summary = "Proficiency with light pick, heavy pick, light hammer, warhammer, scythe, and maul (two-handed use)."
+page = 97
+
+[[feats]]
+id = "Weapon Group (Polearms)"
+name = "Weapon Group (Polearms)"
+feat_types = ["WeaponGroup"]
+effects = [
+  { phase = "feat", action = { action = "grant_tag", tag = "WEAPONPROF|Glaive|Guisarme|Halberd|Ranseur" }, source = { source = "Unearthed Arcana, p.97", reason = "Weapon Group (Polearms)" } },
+]
+summary = "Proficiency with glaive, guisarme, halberd, and ranseur."
+page = 97
+
+[[feats]]
+id = "Weapon Group (Slings and Thrown Weapons)"
+name = "Weapon Group (Slings and Thrown Weapons)"
+feat_types = ["WeaponGroup"]
+effects = [
+  { phase = "feat", action = { action = "grant_tag", tag = "WEAPONPROF|Dart|Sling" }, source = { source = "Unearthed Arcana, p.97", reason = "Weapon Group (Slings and Thrown Weapons)" } },
+]
+summary = "Proficiency with dart and sling."
+page = 97
+
+[[feats]]
+id = "Weapon Group (Spears and Lances)"
+name = "Weapon Group (Spears and Lances)"
+feat_types = ["WeaponGroup"]
+effects = [
+  { phase = "feat", action = { action = "grant_tag", tag = "WEAPONPROF|Javelin|Lance|Longspear|Shortspear|Trident" }, source = { source = "Unearthed Arcana, p.97", reason = "Weapon Group (Spears and Lances)" } },
+]
+summary = "Proficiency with javelin, lance, longspear, shortspear, and trident."
+page = 97
+
+# ------------------------------------------------------------------------------
+# Character Traits (35, Chapter 3, pp. 86–91)
+# ------------------------------------------------------------------------------
+
+[[feats]]
+id = "Abrasive"
+name = "Abrasive"
+feat_types = ["Trait"]
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "SKILL.Intimidate", operation = "add", value = { numerator = 1, denominator = 1 }, source = { source = "Unearthed Arcana, p.87", reason = "Abrasive trait" } } }, source = { source = "Unearthed Arcana, p.87", reason = "Abrasive trait" } },
+  { phase = "feat", action = { action = "modify", modifier = { target = "SKILL.Diplomacy", operation = "add", value = { numerator = -1, denominator = 1 }, source = { source = "Unearthed Arcana, p.87", reason = "Abrasive drawback" } } }, source = { source = "Unearthed Arcana, p.87", reason = "Abrasive drawback" } },
+  { phase = "feat", action = { action = "modify", modifier = { target = "SKILL.Bluff", operation = "add", value = { numerator = -1, denominator = 1 }, source = { source = "Unearthed Arcana, p.87", reason = "Abrasive drawback" } } }, source = { source = "Unearthed Arcana, p.87", reason = "Abrasive drawback" } },
+]
+summary = "Benefit: +1 on Intimidate checks. Drawback: -1 on Bluff and Diplomacy checks."
+page = 87
+
+[[feats]]
+id = "Absent-Minded"
+name = "Absent-Minded"
+feat_types = ["Trait"]
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "SKILL.Listen", operation = "add", value = { numerator = -1, denominator = 1 }, source = { source = "Unearthed Arcana, p.87", reason = "Absent-Minded drawback" } } }, source = { source = "Unearthed Arcana, p.87", reason = "Absent-Minded drawback" } },
+  { phase = "feat", action = { action = "modify", modifier = { target = "SKILL.Spot", operation = "add", value = { numerator = -1, denominator = 1 }, source = { source = "Unearthed Arcana, p.87", reason = "Absent-Minded drawback" } } }, source = { source = "Unearthed Arcana, p.87", reason = "Absent-Minded drawback" } },
+]
+summary = "Benefit: +1 on trained Knowledge checks. Drawback: -1 on Listen and Spot checks."
+page = 87
+
+[[feats]]
+id = "Aggressive"
+name = "Aggressive"
+feat_types = ["Trait"]
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "INITIATIVE", operation = "add", value = { numerator = 2, denominator = 1 }, source = { source = "Unearthed Arcana, p.87", reason = "Aggressive trait" } } }, source = { source = "Unearthed Arcana, p.87", reason = "Aggressive trait" } },
+  { phase = "feat", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = -1, denominator = 1 }, source = { source = "Unearthed Arcana, p.87", reason = "Aggressive drawback" } } }, source = { source = "Unearthed Arcana, p.87", reason = "Aggressive drawback" } },
+]
+summary = "Benefit: +2 on initiative checks. Drawback: -1 penalty to Armor Class."
+page = 87
+
+[[feats]]
+id = "Brawler"
+name = "Brawler"
+feat_types = ["Trait"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [], excluded = ["Improved Unarmed Strike"], min_count = 0 } },
+]
+summary = "Benefit: +1 on unarmed attack rolls (not natural weapons) and grapple checks. Drawback: -1 on all other weapon attack rolls (lost if Improved Unarmed Strike is gained)."
+page = 87
+
+[[feats]]
+id = "Cautious"
+name = "Cautious"
+feat_types = ["Trait"]
+summary = "Benefit: +1 extra dodge bonus to AC when fighting defensively or taking total defense. Drawback: -1 on saving throws against fear effects (ineligible if immune to fear)."
+page = 87
+
+[[feats]]
+id = "Detached"
+name = "Detached"
+feat_types = ["Trait"]
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "SAVE.Will", operation = "add", value = { numerator = 1, denominator = 1 }, source = { source = "Unearthed Arcana, p.87", reason = "Detached trait" } } }, source = { source = "Unearthed Arcana, p.87", reason = "Detached trait" } },
+  { phase = "feat", action = { action = "modify", modifier = { target = "SAVE.Reflex", operation = "add", value = { numerator = -1, denominator = 1 }, source = { source = "Unearthed Arcana, p.87", reason = "Detached drawback" } } }, source = { source = "Unearthed Arcana, p.87", reason = "Detached drawback" } },
+]
+summary = "Benefit: +1 on Will saves. Drawback: -1 on Reflex saves."
+page = 87
+
+[[feats]]
+id = "Dishonest"
+name = "Dishonest"
+feat_types = ["Trait"]
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "SKILL.Bluff", operation = "add", value = { numerator = 1, denominator = 1 }, source = { source = "Unearthed Arcana, p.87", reason = "Dishonest trait" } } }, source = { source = "Unearthed Arcana, p.87", reason = "Dishonest trait" } },
+  { phase = "feat", action = { action = "modify", modifier = { target = "SKILL.Diplomacy", operation = "add", value = { numerator = -2, denominator = 1 }, source = { source = "Unearthed Arcana, p.87", reason = "Dishonest drawback" } } }, source = { source = "Unearthed Arcana, p.87", reason = "Dishonest drawback" } },
+]
+summary = "Benefit: +1 on Bluff checks. Drawback: -2 on Diplomacy checks."
+page = 87
+
+[[feats]]
+id = "Distinctive"
+name = "Distinctive"
+feat_types = ["Trait"]
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "SKILL.Disguise", operation = "add", value = { numerator = -1, denominator = 1 }, source = { source = "Unearthed Arcana, p.87", reason = "Distinctive drawback" } } }, source = { source = "Unearthed Arcana, p.87", reason = "Distinctive drawback" } },
+]
+summary = "Benefit: +1 on Reputation checks. Drawback: -1 on Disguise checks."
+page = 87
+
+[[feats]]
+id = "Easygoing"
+name = "Easygoing"
+feat_types = ["Trait"]
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "SKILL.Gather Information", operation = "add", value = { numerator = 1, denominator = 1 }, source = { source = "Unearthed Arcana, p.87", reason = "Easygoing trait" } } }, source = { source = "Unearthed Arcana, p.87", reason = "Easygoing trait" } },
+  { phase = "feat", action = { action = "modify", modifier = { target = "SKILL.Intimidate", operation = "add", value = { numerator = -1, denominator = 1 }, source = { source = "Unearthed Arcana, p.87", reason = "Easygoing drawback" } } }, source = { source = "Unearthed Arcana, p.87", reason = "Easygoing drawback" } },
+  { phase = "feat", action = { action = "modify", modifier = { target = "SKILL.Sense Motive", operation = "add", value = { numerator = -1, denominator = 1 }, source = { source = "Unearthed Arcana, p.87", reason = "Easygoing drawback" } } }, source = { source = "Unearthed Arcana, p.87", reason = "Easygoing drawback" } },
+]
+summary = "Benefit: +1 on Gather Information checks. Drawback: -1 on Intimidate and Sense Motive checks."
+page = 87
+
+[[feats]]
+id = "Farsighted"
+name = "Farsighted"
+feat_types = ["Trait"]
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "SKILL.Spot", operation = "add", value = { numerator = 1, denominator = 1 }, source = { source = "Unearthed Arcana, p.87", reason = "Farsighted trait" } } }, source = { source = "Unearthed Arcana, p.87", reason = "Farsighted trait" } },
+  { phase = "feat", action = { action = "modify", modifier = { target = "SKILL.Search", operation = "add", value = { numerator = -2, denominator = 1 }, source = { source = "Unearthed Arcana, p.87", reason = "Farsighted drawback" } } }, source = { source = "Unearthed Arcana, p.87", reason = "Farsighted drawback" } },
+]
+summary = "Benefit: +1 on Spot checks. Drawback: -2 on Search checks."
+page = 87
+
+[[feats]]
+id = "Focused"
+name = "Focused"
+feat_types = ["Trait"]
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "SKILL.Concentration", operation = "add", value = { numerator = 1, denominator = 1 }, source = { source = "Unearthed Arcana, p.88", reason = "Focused trait" } } }, source = { source = "Unearthed Arcana, p.88", reason = "Focused trait" } },
+  { phase = "feat", action = { action = "modify", modifier = { target = "SKILL.Listen", operation = "add", value = { numerator = -1, denominator = 1 }, source = { source = "Unearthed Arcana, p.88", reason = "Focused drawback" } } }, source = { source = "Unearthed Arcana, p.88", reason = "Focused drawback" } },
+  { phase = "feat", action = { action = "modify", modifier = { target = "SKILL.Spot", operation = "add", value = { numerator = -1, denominator = 1 }, source = { source = "Unearthed Arcana, p.88", reason = "Focused drawback" } } }, source = { source = "Unearthed Arcana, p.88", reason = "Focused drawback" } },
+]
+summary = "Benefit: +1 on Concentration checks. Drawback: -1 on Listen and Spot checks."
+page = 88
+
+[[feats]]
+id = "Hard of Hearing"
+name = "Hard of Hearing"
+feat_types = ["Trait"]
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "SKILL.Spot", operation = "add", value = { numerator = 1, denominator = 1 }, source = { source = "Unearthed Arcana, p.88", reason = "Hard of Hearing trait" } } }, source = { source = "Unearthed Arcana, p.88", reason = "Hard of Hearing trait" } },
+  { phase = "feat", action = { action = "modify", modifier = { target = "SKILL.Listen", operation = "add", value = { numerator = -2, denominator = 1 }, source = { source = "Unearthed Arcana, p.88", reason = "Hard of Hearing drawback" } } }, source = { source = "Unearthed Arcana, p.88", reason = "Hard of Hearing drawback" } },
+]
+summary = "Benefit: +1 on Spot checks. Drawback: -2 on Listen checks."
+page = 88
+
+[[feats]]
+id = "Hardy"
+name = "Hardy"
+feat_types = ["Trait"]
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "SAVE.Fortitude", operation = "add", value = { numerator = 1, denominator = 1 }, source = { source = "Unearthed Arcana, p.88", reason = "Hardy trait" } } }, source = { source = "Unearthed Arcana, p.88", reason = "Hardy trait" } },
+  { phase = "feat", action = { action = "modify", modifier = { target = "SAVE.Reflex", operation = "add", value = { numerator = -1, denominator = 1 }, source = { source = "Unearthed Arcana, p.88", reason = "Hardy drawback" } } }, source = { source = "Unearthed Arcana, p.88", reason = "Hardy drawback" } },
+]
+summary = "Benefit: +1 on Fortitude saves. Drawback: -1 on Reflex saves."
+page = 88
+
+[[feats]]
+id = "Honest"
+name = "Honest"
+feat_types = ["Trait"]
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "SKILL.Diplomacy", operation = "add", value = { numerator = 1, denominator = 1 }, source = { source = "Unearthed Arcana, p.88", reason = "Honest trait" } } }, source = { source = "Unearthed Arcana, p.88", reason = "Honest trait" } },
+  { phase = "feat", action = { action = "modify", modifier = { target = "SKILL.Bluff", operation = "add", value = { numerator = -1, denominator = 1 }, source = { source = "Unearthed Arcana, p.88", reason = "Honest drawback" } } }, source = { source = "Unearthed Arcana, p.88", reason = "Honest drawback" } },
+  { phase = "feat", action = { action = "modify", modifier = { target = "SKILL.Sense Motive", operation = "add", value = { numerator = -1, denominator = 1 }, source = { source = "Unearthed Arcana, p.88", reason = "Honest drawback" } } }, source = { source = "Unearthed Arcana, p.88", reason = "Honest drawback" } },
+]
+summary = "Benefit: +1 on Diplomacy checks. Drawback: -1 on Bluff and Sense Motive checks."
+page = 88
+
+[[feats]]
+id = "Illiterate"
+name = "Illiterate"
+feat_types = ["Trait"]
+summary = "Benefit: +1 on any 1 chosen skill except Decipher Script or Forgery. Drawback: Illiterate until spending 2 skill points (taking non-Barbarian class levels does not remove it; ineligible if already illiterate)."
+page = 88
+
+[[feats]]
+id = "Inattentive (Trait)"
+name = "Inattentive (Trait)"
+feat_types = ["Trait"]
+repeatable = true
+summary = "Benefit: +1 on simple skill checks with 1 chosen Complex Skill Checks skill. Drawback: -4 on complex skill checks with that skill."
+page = 88
+
+[[feats]]
+id = "Musclebound"
+name = "Musclebound"
+feat_types = ["Trait"]
+summary = "Benefit: +1 on Strength-based skill and ability checks. Drawback: -2 on Dexterity-based skill and ability checks."
+page = 89
+
+[[feats]]
+id = "Nearsighted"
+name = "Nearsighted"
+feat_types = ["Trait"]
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "SKILL.Search", operation = "add", value = { numerator = 1, denominator = 1 }, source = { source = "Unearthed Arcana, p.89", reason = "Nearsighted trait" } } }, source = { source = "Unearthed Arcana, p.89", reason = "Nearsighted trait" } },
+  { phase = "feat", action = { action = "modify", modifier = { target = "SKILL.Spot", operation = "add", value = { numerator = -1, denominator = 1 }, source = { source = "Unearthed Arcana, p.89", reason = "Nearsighted drawback" } } }, source = { source = "Unearthed Arcana, p.89", reason = "Nearsighted drawback" } },
+]
+summary = "Benefit: +1 on Search checks. Drawback: -1 on Spot checks."
+page = 89
+
+[[feats]]
+id = "Nightsighted"
+name = "Nightsighted"
+feat_types = ["Trait"]
+summary = "Requires racial darkvision: +10 ft. to darkvision range, but take -1 on Spot checks in areas of bright light."
+page = 89
+
+[[feats]]
+id = "Passionate"
+name = "Passionate"
+feat_types = ["Trait"]
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "SAVE.Fortitude", operation = "add", value = { numerator = 1, denominator = 1 }, source = { source = "Unearthed Arcana, p.89", reason = "Passionate trait" } } }, source = { source = "Unearthed Arcana, p.89", reason = "Passionate trait" } },
+  { phase = "feat", action = { action = "modify", modifier = { target = "SAVE.Will", operation = "add", value = { numerator = -1, denominator = 1 }, source = { source = "Unearthed Arcana, p.89", reason = "Passionate drawback" } } }, source = { source = "Unearthed Arcana, p.89", reason = "Passionate drawback" } },
+]
+summary = "Benefit: +1 on Fortitude saves. Drawback: -1 on Will saves."
+page = 89
+
+[[feats]]
+id = "Plucky"
+name = "Plucky"
+feat_types = ["Trait"]
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "SAVE.Will", operation = "add", value = { numerator = 1, denominator = 1 }, source = { source = "Unearthed Arcana, p.89", reason = "Plucky trait" } } }, source = { source = "Unearthed Arcana, p.89", reason = "Plucky trait" } },
+  { phase = "feat", action = { action = "modify", modifier = { target = "SAVE.Fortitude", operation = "add", value = { numerator = -1, denominator = 1 }, source = { source = "Unearthed Arcana, p.89", reason = "Plucky drawback" } } }, source = { source = "Unearthed Arcana, p.89", reason = "Plucky drawback" } },
+]
+summary = "Benefit: +1 on Will saves. Drawback: -1 on Fortitude saves."
+page = 89
+
+[[feats]]
+id = "Polite"
+name = "Polite"
+feat_types = ["Trait"]
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "SKILL.Diplomacy", operation = "add", value = { numerator = 1, denominator = 1 }, source = { source = "Unearthed Arcana, p.89", reason = "Polite trait" } } }, source = { source = "Unearthed Arcana, p.89", reason = "Polite trait" } },
+  { phase = "feat", action = { action = "modify", modifier = { target = "SKILL.Intimidate", operation = "add", value = { numerator = -2, denominator = 1 }, source = { source = "Unearthed Arcana, p.89", reason = "Polite drawback" } } }, source = { source = "Unearthed Arcana, p.89", reason = "Polite drawback" } },
+]
+summary = "Benefit: +1 on Diplomacy checks. Drawback: -2 on Intimidate checks."
+page = 89
+
+[[feats]]
+id = "Quick"
+name = "Quick"
+feat_types = ["Trait"]
+requirements = [
+  { stat = { stat = "CON", min = 4 } },
+]
+summary = "Benefit: +10 ft. to base land speed. Drawback: -1 hit point gained at every character level (minimum 0 HP gained)."
+page = 89
+
+[[feats]]
+id = "Reckless"
+name = "Reckless"
+feat_types = ["Trait"]
+summary = "Benefit: +1 on melee weapon damage rolls. Drawback: -1 on melee attack rolls."
+page = 89
+
+[[feats]]
+id = "Relentless"
+name = "Relentless"
+feat_types = ["Trait"]
+summary = "Benefit: +2 on Constitution checks and saves to continue tiring activities (as Endurance). Drawback: any effect that would cause fatigue instead causes exhaustion."
+page = 89
+
+[[feats]]
+id = "Saddleborn"
+name = "Saddleborn"
+feat_types = ["Trait"]
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "SKILL.Ride", operation = "add", value = { numerator = 1, denominator = 1 }, source = { source = "Unearthed Arcana, p.90", reason = "Saddleborn trait" } } }, source = { source = "Unearthed Arcana, p.90", reason = "Saddleborn trait" } },
+  { phase = "feat", action = { action = "modify", modifier = { target = "SKILL.Handle Animal", operation = "add", value = { numerator = -1, denominator = 1 }, source = { source = "Unearthed Arcana, p.90", reason = "Saddleborn drawback" } } }, source = { source = "Unearthed Arcana, p.90", reason = "Saddleborn drawback" } },
+]
+summary = "Benefit: +1 on Ride checks. Drawback: -1 on Handle Animal checks."
+page = 90
+
+[[feats]]
+id = "Skinny"
+name = "Skinny"
+feat_types = ["Trait"]
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "SKILL.Escape Artist", operation = "add", value = { numerator = 1, denominator = 1 }, source = { source = "Unearthed Arcana, p.90", reason = "Skinny trait" } } }, source = { source = "Unearthed Arcana, p.90", reason = "Skinny trait" } },
+]
+summary = "Benefit: +1 on Escape Artist checks. Drawback: -2 on Strength checks to avoid being bull rushed or overrun."
+page = 90
+
+[[feats]]
+id = "Slippery"
+name = "Slippery"
+feat_types = ["Trait"]
+summary = "Benefit: +1 on Escape Artist and grapple checks made to escape or avoid a grapple. Drawback: -1 on all other grapple checks."
+page = 90
+
+[[feats]]
+id = "Slow (Trait)"
+name = "Slow (Trait)"
+feat_types = ["Trait"]
+requirements = [
+  { movement_at_least = { mode = "Walk", feet = 20 } },
+]
+summary = "Benefit: +1 hit point gained at each character level. Drawback: base land speed is halved (rounded down to nearest 5-ft. interval)."
+page = 90
+
+[[feats]]
+id = "Specialized"
+name = "Specialized"
+feat_types = ["Trait"]
+repeatable = true
+summary = "Benefit: +1 on 1 chosen Craft, Knowledge, or Profession specialty skill. Drawback: -2 on all other skills of that same Craft, Knowledge, or Profession category."
+page = 90
+
+[[feats]]
+id = "Spellgifted"
+name = "Spellgifted"
+feat_types = ["Trait"]
+summary = "Benefit: +1 caster level with spells of 1 chosen school of magic. Drawback: -1 caster level with spells of all other schools."
+page = 90
+
+[[feats]]
+id = "Stout"
+name = "Stout"
+feat_types = ["Trait"]
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "SKILL.Escape Artist", operation = "add", value = { numerator = -1, denominator = 1 }, source = { source = "Unearthed Arcana, p.90", reason = "Stout drawback" } } }, source = { source = "Unearthed Arcana, p.90", reason = "Stout drawback" } },
+]
+summary = "Benefit: +2 on Strength checks to avoid being bull rushed or overrun. Drawback: -1 on Escape Artist checks."
+page = 90
+
+[[feats]]
+id = "Suspicious"
+name = "Suspicious"
+feat_types = ["Trait"]
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "SKILL.Sense Motive", operation = "add", value = { numerator = 1, denominator = 1 }, source = { source = "Unearthed Arcana, p.90", reason = "Suspicious trait" } } }, source = { source = "Unearthed Arcana, p.90", reason = "Suspicious trait" } },
+  { phase = "feat", action = { action = "modify", modifier = { target = "SKILL.Diplomacy", operation = "add", value = { numerator = -1, denominator = 1 }, source = { source = "Unearthed Arcana, p.90", reason = "Suspicious drawback" } } }, source = { source = "Unearthed Arcana, p.90", reason = "Suspicious drawback" } },
+  { phase = "feat", action = { action = "modify", modifier = { target = "SKILL.Intimidate", operation = "add", value = { numerator = -1, denominator = 1 }, source = { source = "Unearthed Arcana, p.90", reason = "Suspicious drawback" } } }, source = { source = "Unearthed Arcana, p.90", reason = "Suspicious drawback" } },
+]
+summary = "Benefit: +1 on Sense Motive checks. Drawback: -1 on Diplomacy and Intimidate checks."
+page = 90
+
+[[feats]]
+id = "Torpid"
+name = "Torpid"
+feat_types = ["Trait"]
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "INITIATIVE", operation = "add", value = { numerator = -2, denominator = 1 }, source = { source = "Unearthed Arcana, p.90", reason = "Torpid drawback" } } }, source = { source = "Unearthed Arcana, p.90", reason = "Torpid drawback" } },
+]
+summary = "Benefit: +1 on saving throws against enchantment (compulsion) effects. Drawback: -2 on initiative checks."
+page = 90
+
+[[feats]]
+id = "Uncivilized"
+name = "Uncivilized"
+feat_types = ["Trait"]
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "SKILL.Handle Animal", operation = "add", value = { numerator = 1, denominator = 1 }, source = { source = "Unearthed Arcana, p.90", reason = "Uncivilized trait" } } }, source = { source = "Unearthed Arcana, p.90", reason = "Uncivilized trait" } },
+  { phase = "feat", action = { action = "modify", modifier = { target = "SKILL.Bluff", operation = "add", value = { numerator = -1, denominator = 1 }, source = { source = "Unearthed Arcana, p.90", reason = "Uncivilized drawback" } } }, source = { source = "Unearthed Arcana, p.90", reason = "Uncivilized drawback" } },
+  { phase = "feat", action = { action = "modify", modifier = { target = "SKILL.Diplomacy", operation = "add", value = { numerator = -1, denominator = 1 }, source = { source = "Unearthed Arcana, p.90", reason = "Uncivilized drawback" } } }, source = { source = "Unearthed Arcana, p.90", reason = "Uncivilized drawback" } },
+  { phase = "feat", action = { action = "modify", modifier = { target = "SKILL.Gather Information", operation = "add", value = { numerator = -1, denominator = 1 }, source = { source = "Unearthed Arcana, p.90", reason = "Uncivilized drawback" } } }, source = { source = "Unearthed Arcana, p.90", reason = "Uncivilized drawback" } },
+]
+summary = "Benefit: +1 on Handle Animal and Wild Empathy checks. Drawback: -1 on Bluff, Diplomacy, and Gather Information checks."
+page = 90
+
+# ------------------------------------------------------------------------------
+# Character Flaws (13, Chapter 3, pp. 91–92)
+# Each flaw (up to 2 at 1st level) grants +1 bonus feat in exchange for its penalty.
+# ------------------------------------------------------------------------------
+
+[[feats]]
+id = "Feeble"
+name = "Feeble"
+feat_types = ["Flaw"]
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "ABILITYPOOL.FEAT", operation = "add", value = { numerator = 1, denominator = 1 }, source = { source = "Unearthed Arcana, p.91", reason = "Feeble flaw bonus feat" } } }, source = { source = "Unearthed Arcana, p.91", reason = "Feeble flaw bonus feat" } },
+]
+summary = "Flaw (+1 bonus feat): -2 penalty on all Strength-, Dexterity-, and Constitution-based ability checks and skill checks."
+page = 91
+
+[[feats]]
+id = "Frail"
+name = "Frail"
+feat_types = ["Flaw"]
+requirements = [
+  { stat = { stat = "CON", min = 4 } },
+]
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "ABILITYPOOL.FEAT", operation = "add", value = { numerator = 1, denominator = 1 }, source = { source = "Unearthed Arcana, p.91", reason = "Frail flaw bonus feat" } } }, source = { source = "Unearthed Arcana, p.91", reason = "Frail flaw bonus feat" } },
+]
+summary = "Flaw (+1 bonus feat): subtract 1 from hit points gained at each character level (can reduce HP gained to 0, not below)."
+page = 91
+
+[[feats]]
+id = "Inattentive"
+name = "Inattentive"
+feat_types = ["Flaw"]
+summary = "Flaw (+1 bonus feat): -4 penalty on Listen and Spot checks."
+page = 91
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "ABILITYPOOL.FEAT", operation = "add", value = { numerator = 1, denominator = 1 }, source = { source = "Unearthed Arcana, p.91", reason = "Inattentive flaw bonus feat" } } }, source = { source = "Unearthed Arcana, p.91", reason = "Inattentive flaw bonus feat" } },
+  { phase = "feat", action = { action = "modify", modifier = { target = "SKILL.Listen", operation = "add", value = { numerator = -4, denominator = 1 }, source = { source = "Unearthed Arcana, p.91", reason = "Inattentive flaw" } } }, source = { source = "Unearthed Arcana, p.91", reason = "Inattentive flaw" } },
+  { phase = "feat", action = { action = "modify", modifier = { target = "SKILL.Spot", operation = "add", value = { numerator = -4, denominator = 1 }, source = { source = "Unearthed Arcana, p.91", reason = "Inattentive flaw" } } }, source = { source = "Unearthed Arcana, p.91", reason = "Inattentive flaw" } },
+]
+
+[[feats]]
+id = "Meager Fortitude"
+name = "Meager Fortitude"
+feat_types = ["Flaw"]
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "ABILITYPOOL.FEAT", operation = "add", value = { numerator = 1, denominator = 1 }, source = { source = "Unearthed Arcana, p.91", reason = "Meager Fortitude flaw bonus feat" } } }, source = { source = "Unearthed Arcana, p.91", reason = "Meager Fortitude flaw bonus feat" } },
+  { phase = "feat", action = { action = "modify", modifier = { target = "SAVE.Fortitude", operation = "add", value = { numerator = -3, denominator = 1 }, source = { source = "Unearthed Arcana, p.91", reason = "Meager Fortitude flaw" } } }, source = { source = "Unearthed Arcana, p.91", reason = "Meager Fortitude flaw" } },
+]
+summary = "Flaw (+1 bonus feat): -3 penalty on Fortitude saves."
+page = 91
+
+[[feats]]
+id = "Murky-Eyed"
+name = "Murky-Eyed"
+feat_types = ["Flaw"]
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "ABILITYPOOL.FEAT", operation = "add", value = { numerator = 1, denominator = 1 }, source = { source = "Unearthed Arcana, p.91", reason = "Murky-Eyed flaw bonus feat" } } }, source = { source = "Unearthed Arcana, p.91", reason = "Murky-Eyed flaw bonus feat" } },
+]
+summary = "Flaw (+1 bonus feat): whenever attacking a target with concealment, roll miss chance twice and miss if either roll fails."
+page = 91
+
+[[feats]]
+id = "Noncombatant"
+name = "Noncombatant"
+feat_types = ["Flaw"]
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "ABILITYPOOL.FEAT", operation = "add", value = { numerator = 1, denominator = 1 }, source = { source = "Unearthed Arcana, p.91", reason = "Noncombatant flaw bonus feat" } } }, source = { source = "Unearthed Arcana, p.91", reason = "Noncombatant flaw bonus feat" } },
+]
+summary = "Flaw (+1 bonus feat): -2 penalty on all melee attack rolls."
+page = 91
+
+[[feats]]
+id = "Pathetic"
+name = "Pathetic"
+feat_types = ["Flaw"]
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "ABILITYPOOL.FEAT", operation = "add", value = { numerator = 1, denominator = 1 }, source = { source = "Unearthed Arcana, p.91", reason = "Pathetic flaw bonus feat" } } }, source = { source = "Unearthed Arcana, p.91", reason = "Pathetic flaw bonus feat" } },
+]
+summary = "Flaw (+1 bonus feat; requires total ability modifiers < +8): permanently reduce 1 chosen ability score by 2."
+page = 91
+
+[[feats]]
+id = "Poor Reflexes"
+name = "Poor Reflexes"
+feat_types = ["Flaw"]
+summary = "Flaw (+1 bonus feat): -3 penalty on Reflex saves."
+page = 91
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "ABILITYPOOL.FEAT", operation = "add", value = { numerator = 1, denominator = 1 }, source = { source = "Unearthed Arcana, p.91", reason = "Poor Reflexes flaw bonus feat" } } }, source = { source = "Unearthed Arcana, p.91", reason = "Poor Reflexes flaw bonus feat" } },
+  { phase = "feat", action = { action = "modify", modifier = { target = "SAVE.Reflex", operation = "add", value = { numerator = -3, denominator = 1 }, source = { source = "Unearthed Arcana, p.91", reason = "Poor Reflexes flaw" } } }, source = { source = "Unearthed Arcana, p.91", reason = "Poor Reflexes flaw" } },
+]
+
+[[feats]]
+id = "Shaky"
+name = "Shaky"
+feat_types = ["Flaw"]
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "ABILITYPOOL.FEAT", operation = "add", value = { numerator = 1, denominator = 1 }, source = { source = "Unearthed Arcana, p.91", reason = "Shaky flaw bonus feat" } } }, source = { source = "Unearthed Arcana, p.91", reason = "Shaky flaw bonus feat" } },
+]
+summary = "Flaw (+1 bonus feat): -2 penalty on all ranged attack rolls."
+page = 91
+
+[[feats]]
+id = "Slow"
+name = "Slow"
+feat_types = ["Flaw"]
+requirements = [
+  { movement_at_least = { mode = "Walk", feet = 20 } },
+]
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "ABILITYPOOL.FEAT", operation = "add", value = { numerator = 1, denominator = 1 }, source = { source = "Unearthed Arcana, p.91", reason = "Slow flaw bonus feat" } } }, source = { source = "Unearthed Arcana, p.91", reason = "Slow flaw bonus feat" } },
+]
+summary = "Flaw (+1 bonus feat): base land speed is halved (rounded down to nearest 5-ft. interval)."
+page = 91
+
+[[feats]]
+id = "Unreactive"
+name = "Unreactive"
+feat_types = ["Flaw"]
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "ABILITYPOOL.FEAT", operation = "add", value = { numerator = 1, denominator = 1 }, source = { source = "Unearthed Arcana, p.91", reason = "Unreactive flaw bonus feat" } } }, source = { source = "Unearthed Arcana, p.91", reason = "Unreactive flaw bonus feat" } },
+  { phase = "feat", action = { action = "modify", modifier = { target = "INITIATIVE", operation = "add", value = { numerator = -6, denominator = 1 }, source = { source = "Unearthed Arcana, p.91", reason = "Unreactive flaw" } } }, source = { source = "Unearthed Arcana, p.91", reason = "Unreactive flaw" } },
+]
+summary = "Flaw (+1 bonus feat): -6 penalty on initiative checks."
+page = 91
+
+[[feats]]
+id = "Vulnerable"
+name = "Vulnerable"
+feat_types = ["Flaw"]
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "ABILITYPOOL.FEAT", operation = "add", value = { numerator = 1, denominator = 1 }, source = { source = "Unearthed Arcana, p.91", reason = "Vulnerable flaw bonus feat" } } }, source = { source = "Unearthed Arcana, p.91", reason = "Vulnerable flaw bonus feat" } },
+  { phase = "feat", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = -1, denominator = 1 }, source = { source = "Unearthed Arcana, p.91", reason = "Vulnerable flaw" } } }, source = { source = "Unearthed Arcana, p.91", reason = "Vulnerable flaw" } },
+]
+summary = "Flaw (+1 bonus feat): -1 penalty to Armor Class."
+page = 91
+
+[[feats]]
+id = "Weak Will"
+name = "Weak Will"
+feat_types = ["Flaw"]
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "ABILITYPOOL.FEAT", operation = "add", value = { numerator = 1, denominator = 1 }, source = { source = "Unearthed Arcana, p.92", reason = "Weak Will flaw bonus feat" } } }, source = { source = "Unearthed Arcana, p.92", reason = "Weak Will flaw bonus feat" } },
+  { phase = "feat", action = { action = "modify", modifier = { target = "SAVE.Will", operation = "add", value = { numerator = -3, denominator = 1 }, source = { source = "Unearthed Arcana, p.92", reason = "Weak Will flaw" } } }, source = { source = "Unearthed Arcana, p.92", reason = "Weak Will flaw" } },
+]
+summary = "Flaw (+1 bonus feat): -3 penalty on Will saves."
+page = 92
+
+# ------------------------------------------------------------------------------
+# Bloodline Progression Templates (82 across Minor/Intermediate/Major, pp. 19–31)
+# Cleanly modeled as inherited playable templates (Minor = 1 bloodline level
+# before L12; Intermediate = 2 bloodline levels before L6/L12; Major = 3
+# bloodline levels before L3/L6/L12; bloodline levels stack for caster level
+# and max skill ranks without adding Hit Dice or skill points).
+# ------------------------------------------------------------------------------
+
+# --- Minor Bloodlines (39, LA +1 equivalent: 1 bloodline level before L12) ---
+
+[[templates]]
+id = "Bloodline (Celestial, Minor)"
+name = "Bloodline (Celestial, Minor)"
+kind = "inherited"
+playability = "playable"
+level_adjustment = 1
+type_tags = ["Bloodline", "Minor"]
+summary = "Minor Celestial Bloodline (1 bloodline level before L12): L4 +2 Sense Motive; L8 Alertness; L12 Wis +1; L16 protection from evil 1/day (Sp); L20 Celestial Affinity +2."
+page = 20
+
+[[templates]]
+id = "Bloodline (Demon, Minor)"
+name = "Bloodline (Demon, Minor)"
+kind = "inherited"
+playability = "playable"
+level_adjustment = 1
+type_tags = ["Bloodline", "Minor"]
+summary = "Minor Demon Bloodline (1 bloodline level before L12): L4 +2 Move Silently; L8 Power Attack; L12 Str +1; L16 resistance to electricity 5 (Ex); L20 Demon Affinity +2."
+page = 20
+
+[[templates]]
+id = "Bloodline (Devil, Minor)"
+name = "Bloodline (Devil, Minor)"
+kind = "inherited"
+playability = "playable"
+level_adjustment = 1
+type_tags = ["Bloodline", "Minor"]
+summary = "Minor Devil Bloodline (1 bloodline level before L12): L4 +2 Bluff; L8 Dodge; L12 Cha +1; L16 darkness 1/day (Sp); L20 Devil Affinity +2."
+page = 21
+
+[[templates]]
+id = "Bloodline (Doppelganger, Minor)"
+name = "Bloodline (Doppelganger, Minor)"
+kind = "inherited"
+playability = "playable"
+level_adjustment = 1
+type_tags = ["Bloodline", "Minor"]
+summary = "Minor Doppelganger Bloodline (1 bloodline level before L12): L4 +2 Disguise; L8 alter self 1/day (Sp); L12 Cha +1; L16 detect thoughts 1/day (Sp); L20 Doppelganger Affinity +2."
+page = 21
+
+[[templates]]
+id = "Bloodline (Black Dragon, Minor)"
+name = "Bloodline (Black Dragon, Minor)"
+kind = "inherited"
+playability = "playable"
+level_adjustment = 1
+type_tags = ["Bloodline", "Minor"]
+summary = "Minor Black Dragon Bloodline (1 bloodline level before L12): L4 +2 Swim; L8 Alertness; L12 Str +1; L16 resistance to acid 5 (Ex); L20 Black Dragon Affinity +2."
+page = 21
+
+[[templates]]
+id = "Bloodline (Blue Dragon, Minor)"
+name = "Bloodline (Blue Dragon, Minor)"
+kind = "inherited"
+playability = "playable"
+level_adjustment = 1
+type_tags = ["Bloodline", "Minor"]
+summary = "Minor Blue Dragon Bloodline (1 bloodline level before L12): L4 +2 Bluff; L8 Alertness; L12 Str +1; L16 resistance to electricity 5 (Ex); L20 Blue Dragon Affinity +2."
+page = 21
+
+[[templates]]
+id = "Bloodline (Brass Dragon, Minor)"
+name = "Bloodline (Brass Dragon, Minor)"
+kind = "inherited"
+playability = "playable"
+level_adjustment = 1
+type_tags = ["Bloodline", "Minor"]
+summary = "Minor Brass Dragon Bloodline (1 bloodline level before L12): L4 +2 Gather Information; L8 Alertness; L12 Str +1; L16 resistance to fire 5 (Ex); L20 Brass Dragon Affinity +2."
+page = 22
+
+[[templates]]
+id = "Bloodline (Bronze Dragon, Minor)"
+name = "Bloodline (Bronze Dragon, Minor)"
+kind = "inherited"
+playability = "playable"
+level_adjustment = 1
+type_tags = ["Bloodline", "Minor"]
+summary = "Minor Bronze Dragon Bloodline (1 bloodline level before L12): L4 +2 Swim; L8 Alertness; L12 Str +1; L16 resistance to electricity 5 (Ex); L20 Bronze Dragon Affinity +2."
+page = 22
+
+[[templates]]
+id = "Bloodline (Copper Dragon, Minor)"
+name = "Bloodline (Copper Dragon, Minor)"
+kind = "inherited"
+playability = "playable"
+level_adjustment = 1
+type_tags = ["Bloodline", "Minor"]
+summary = "Minor Copper Dragon Bloodline (1 bloodline level before L12): L4 +2 Perform; L8 Alertness; L12 Str +1; L16 resistance to acid 5 (Ex); L20 Copper Dragon Affinity +2."
+page = 22
+
+[[templates]]
+id = "Bloodline (Gold Dragon, Minor)"
+name = "Bloodline (Gold Dragon, Minor)"
+kind = "inherited"
+playability = "playable"
+level_adjustment = 1
+type_tags = ["Bloodline", "Minor"]
+summary = "Minor Gold Dragon Bloodline (1 bloodline level before L12): L4 +2 Sense Motive; L8 Alertness; L12 Str +1; L16 resistance to fire 5 (Ex); L20 Gold Dragon Affinity +2."
+page = 22
+
+[[templates]]
+id = "Bloodline (Green Dragon, Minor)"
+name = "Bloodline (Green Dragon, Minor)"
+kind = "inherited"
+playability = "playable"
+level_adjustment = 1
+type_tags = ["Bloodline", "Minor"]
+summary = "Minor Green Dragon Bloodline (1 bloodline level before L12): L4 +2 Move Silently; L8 Alertness; L12 Str +1; L16 resistance to acid 5 (Ex); L20 Green Dragon Affinity +2."
+page = 22
+
+[[templates]]
+id = "Bloodline (Red Dragon, Minor)"
+name = "Bloodline (Red Dragon, Minor)"
+kind = "inherited"
+playability = "playable"
+level_adjustment = 1
+type_tags = ["Bloodline", "Minor"]
+summary = "Minor Red Dragon Bloodline (1 bloodline level before L12): L4 +2 Bluff; L8 Alertness; L12 Str +1; L16 resistance to fire 5 (Ex); L20 Red Dragon Affinity +2."
+page = 23
+
+[[templates]]
+id = "Bloodline (Silver Dragon, Minor)"
+name = "Bloodline (Silver Dragon, Minor)"
+kind = "inherited"
+playability = "playable"
+level_adjustment = 1
+type_tags = ["Bloodline", "Minor"]
+summary = "Minor Silver Dragon Bloodline (1 bloodline level before L12): L4 +2 Sense Motive; L8 Alertness; L12 Str +1; L16 resistance to cold 5 (Ex); L20 Silver Dragon Affinity +2."
+page = 23
+
+[[templates]]
+id = "Bloodline (White Dragon, Minor)"
+name = "Bloodline (White Dragon, Minor)"
+kind = "inherited"
+playability = "playable"
+level_adjustment = 1
+type_tags = ["Bloodline", "Minor"]
+summary = "Minor White Dragon Bloodline (1 bloodline level before L12): L4 +2 Hide; L8 Alertness; L12 Str +1; L16 resistance to cold 5 (Ex); L20 White Dragon Affinity +2."
+page = 23
+
+[[templates]]
+id = "Bloodline (Air Elemental, Minor)"
+name = "Bloodline (Air Elemental, Minor)"
+kind = "inherited"
+playability = "playable"
+level_adjustment = 1
+type_tags = ["Bloodline", "Minor"]
+summary = "Minor Air Elemental Bloodline (1 bloodline level before L12): L4 +2 Balance; L8 Improved Initiative; L12 Dex +1; L16 gust of wind 1/day (Sp); L20 Air Elemental Affinity +2."
+page = 24
+
+[[templates]]
+id = "Bloodline (Earth Elemental, Minor)"
+name = "Bloodline (Earth Elemental, Minor)"
+kind = "inherited"
+playability = "playable"
+level_adjustment = 1
+type_tags = ["Bloodline", "Minor"]
+summary = "Minor Earth Elemental Bloodline (1 bloodline level before L12): L4 +2 Climb; L8 Power Attack; L12 Str +1; L16 meld into stone 1/day (Sp); L20 Earth Elemental Affinity +2."
+page = 24
+
+[[templates]]
+id = "Bloodline (Fire Elemental, Minor)"
+name = "Bloodline (Fire Elemental, Minor)"
+kind = "inherited"
+playability = "playable"
+level_adjustment = 1
+type_tags = ["Bloodline", "Minor"]
+summary = "Minor Fire Elemental Bloodline (1 bloodline level before L12): L4 +2 Tumble; L8 Dodge; L12 Dex +1; L16 pyrotechnics 1/day (Sp); L20 Fire Elemental Affinity +2."
+page = 24
+
+[[templates]]
+id = "Bloodline (Water Elemental, Minor)"
+name = "Bloodline (Water Elemental, Minor)"
+kind = "inherited"
+playability = "playable"
+level_adjustment = 1
+type_tags = ["Bloodline", "Minor"]
+summary = "Minor Water Elemental Bloodline (1 bloodline level before L12): L4 +2 Swim; L8 Power Attack; L12 Str +1; L16 fog cloud 1/day (Sp); L20 Water Elemental Affinity +2."
+page = 25
+
+[[templates]]
+id = "Bloodline (Fey, Minor)"
+name = "Bloodline (Fey, Minor)"
+kind = "inherited"
+playability = "playable"
+level_adjustment = 1
+type_tags = ["Bloodline", "Minor"]
+summary = "Minor Fey Bloodline (1 bloodline level before L12): L4 +2 Hide; L8 Iron Will; L12 Cha +1; L16 charm person 1/day (Sp); L20 Fey Affinity +2."
+page = 25
+
+[[templates]]
+id = "Bloodline (Djinni, Minor)"
+name = "Bloodline (Djinni, Minor)"
+kind = "inherited"
+playability = "playable"
+level_adjustment = 1
+type_tags = ["Bloodline", "Minor"]
+summary = "Minor Djinni Bloodline (1 bloodline level before L12): L4 +2 Concentration; L8 Improved Initiative; L12 Dex +1; L16 resistance to acid 5 (Ex); L20 Djinni Affinity +2."
+page = 25
+
+[[templates]]
+id = "Bloodline (Efreeti, Minor)"
+name = "Bloodline (Efreeti, Minor)"
+kind = "inherited"
+playability = "playable"
+level_adjustment = 1
+type_tags = ["Bloodline", "Minor"]
+summary = "Minor Efreeti Bloodline (1 bloodline level before L12): L4 +2 Bluff; L8 Improved Initiative; L12 Str +1; L16 resistance to fire 5 (Ex); L20 Efreeti Affinity +2."
+page = 26
+
+[[templates]]
+id = "Bloodline (Janni, Minor)"
+name = "Bloodline (Janni, Minor)"
+kind = "inherited"
+playability = "playable"
+level_adjustment = 1
+type_tags = ["Bloodline", "Minor"]
+summary = "Minor Janni Bloodline (1 bloodline level before L12): L4 +2 Appraise; L8 Improved Initiative; L12 Wis +1; L16 invisibility 1/day (Sp); L20 Janni Affinity +2."
+page = 26
+
+[[templates]]
+id = "Bloodline (Cloud Giant, Minor)"
+name = "Bloodline (Cloud Giant, Minor)"
+kind = "inherited"
+playability = "playable"
+level_adjustment = 1
+type_tags = ["Bloodline", "Minor"]
+summary = "Minor Cloud Giant Bloodline (1 bloodline level before L12): L4 +2 Climb; L8 Power Attack; L12 Str +1; L16 +1 natural armor (Ex); L20 Cloud Giant Affinity +2."
+page = 26
+
+[[templates]]
+id = "Bloodline (Fire Giant, Minor)"
+name = "Bloodline (Fire Giant, Minor)"
+kind = "inherited"
+playability = "playable"
+level_adjustment = 1
+type_tags = ["Bloodline", "Minor"]
+summary = "Minor Fire Giant Bloodline (1 bloodline level before L12): L4 +2 Climb; L8 Power Attack; L12 Str +1; L16 +1 natural armor (Ex); L20 Fire Giant Affinity +2."
+page = 27
+
+[[templates]]
+id = "Bloodline (Frost Giant, Minor)"
+name = "Bloodline (Frost Giant, Minor)"
+kind = "inherited"
+playability = "playable"
+level_adjustment = 1
+type_tags = ["Bloodline", "Minor"]
+summary = "Minor Frost Giant Bloodline (1 bloodline level before L12): L4 +2 Climb; L8 Power Attack; L12 Str +1; L16 +1 natural armor (Ex); L20 Frost Giant Affinity +2."
+page = 27
+
+[[templates]]
+id = "Bloodline (Hill Giant, Minor)"
+name = "Bloodline (Hill Giant, Minor)"
+kind = "inherited"
+playability = "playable"
+level_adjustment = 1
+type_tags = ["Bloodline", "Minor"]
+summary = "Minor Hill Giant Bloodline (1 bloodline level before L12): L4 +2 Climb; L8 Power Attack; L12 Str +1; L16 +1 natural armor (Ex); L20 Hill Giant Affinity +2."
+page = 27
+
+[[templates]]
+id = "Bloodline (Stone Giant, Minor)"
+name = "Bloodline (Stone Giant, Minor)"
+kind = "inherited"
+playability = "playable"
+level_adjustment = 1
+type_tags = ["Bloodline", "Minor"]
+summary = "Minor Stone Giant Bloodline (1 bloodline level before L12): L4 +2 Climb; L8 Point Blank Shot; L12 Str +1; L16 +1 natural armor (Ex); L20 Stone Giant Affinity +2."
+page = 27
+
+[[templates]]
+id = "Bloodline (Storm Giant, Minor)"
+name = "Bloodline (Storm Giant, Minor)"
+kind = "inherited"
+playability = "playable"
+level_adjustment = 1
+type_tags = ["Bloodline", "Minor"]
+summary = "Minor Storm Giant Bloodline (1 bloodline level before L12): L4 +2 Climb; L8 Power Attack; L12 Str +1; L16 +1 natural armor (Ex); L20 Storm Giant Affinity +2."
+page = 27
+
+[[templates]]
+id = "Bloodline (Githyanki, Minor)"
+name = "Bloodline (Githyanki, Minor)"
+kind = "inherited"
+playability = "playable"
+level_adjustment = 1
+type_tags = ["Bloodline", "Minor"]
+summary = "Minor Githyanki Bloodline (1 bloodline level before L12): L4 +2 Search; L8 Iron Will; L12 Con +1; L16 SR 2 + HD (Ex); L20 Githyanki Affinity +2."
+page = 28
+
+[[templates]]
+id = "Bloodline (Githzerai, Minor)"
+name = "Bloodline (Githzerai, Minor)"
+kind = "inherited"
+playability = "playable"
+level_adjustment = 1
+type_tags = ["Bloodline", "Minor"]
+summary = "Minor Githzerai Bloodline (1 bloodline level before L12): L4 +2 Concentration; L8 Iron Will; L12 Dex +1; L16 SR 2 + HD (Ex); L20 Githzerai Affinity +2."
+page = 28
+
+[[templates]]
+id = "Bloodline (Hag, Minor)"
+name = "Bloodline (Hag, Minor)"
+kind = "inherited"
+playability = "playable"
+level_adjustment = 1
+type_tags = ["Bloodline", "Minor"]
+summary = "Minor Hag Bloodline (1 bloodline level before L12): L4 +2 Hide; L8 Alertness; L12 Str +1; L16 +1 natural armor (Ex); L20 Hag Affinity +2."
+page = 28
+
+[[templates]]
+id = "Bloodline (Lycanthrope, Minor)"
+name = "Bloodline (Lycanthrope, Minor)"
+kind = "inherited"
+playability = "playable"
+level_adjustment = 1
+type_tags = ["Bloodline", "Minor"]
+summary = "Minor Lycanthrope Bloodline (1 bloodline level before L12): L4 +2 Search; L8 Power Attack or Dodge; L12 Con +1; L16 Scent (Ex); L20 Lycanthrope Affinity +2."
+page = 28
+
+[[templates]]
+id = "Bloodline (Minotaur, Minor)"
+name = "Bloodline (Minotaur, Minor)"
+kind = "inherited"
+playability = "playable"
+level_adjustment = 1
+type_tags = ["Bloodline", "Minor"]
+summary = "Minor Minotaur Bloodline (1 bloodline level before L12): L4 +2 Search; L8 Alertness; L12 Str +1; L16 +1 natural armor (Ex); L20 Minotaur Affinity +2."
+page = 29
+
+[[templates]]
+id = "Bloodline (Ogre, Minor)"
+name = "Bloodline (Ogre, Minor)"
+kind = "inherited"
+playability = "playable"
+level_adjustment = 1
+type_tags = ["Bloodline", "Minor"]
+summary = "Minor Ogre Bloodline (1 bloodline level before L12): L4 +2 Climb; L8 Power Attack; L12 Str +1; L16 +1 natural armor (Ex); L20 Ogre Affinity +2."
+page = 29
+
+[[templates]]
+id = "Bloodline (Slaad, Minor)"
+name = "Bloodline (Slaad, Minor)"
+kind = "inherited"
+playability = "playable"
+level_adjustment = 1
+type_tags = ["Bloodline", "Minor"]
+summary = "Minor Slaad Bloodline (1 bloodline level before L12): L4 +2 Jump; L8 Power Attack; L12 Str +1; L16 shatter 1/day (Sp); L20 Slaad Affinity +2."
+page = 29
+
+[[templates]]
+id = "Bloodline (Titan, Minor)"
+name = "Bloodline (Titan, Minor)"
+kind = "inherited"
+playability = "playable"
+level_adjustment = 1
+type_tags = ["Bloodline", "Minor"]
+summary = "Minor Titan Bloodline (1 bloodline level before L12): L4 +2 Jump; L8 Power Attack; L12 Str +1; L16 levitate 1/day (Sp); L20 Titan Affinity +2."
+page = 30
+
+[[templates]]
+id = "Bloodline (Troll, Minor)"
+name = "Bloodline (Troll, Minor)"
+kind = "inherited"
+playability = "playable"
+level_adjustment = 1
+type_tags = ["Bloodline", "Minor"]
+summary = "Minor Troll Bloodline (1 bloodline level before L12): L4 +2 Spot; L8 Great Fortitude; L12 Con +1; L16 double natural healing rate (Ex); L20 Troll Affinity +2."
+page = 30
+
+[[templates]]
+id = "Bloodline (Vampire, Minor)"
+name = "Bloodline (Vampire, Minor)"
+kind = "inherited"
+playability = "playable"
+level_adjustment = 1
+type_tags = ["Bloodline", "Minor"]
+summary = "Minor Vampire Bloodline (1 bloodline level before L12): L4 +2 Climb; L8 Stealthy; L12 Str +1; L16 resistance to cold 5 (Ex); L20 Vampire Affinity +2."
+page = 30
+
+[[templates]]
+id = "Bloodline (Yuan-ti, Minor)"
+name = "Bloodline (Yuan-ti, Minor)"
+kind = "inherited"
+playability = "playable"
+level_adjustment = 1
+type_tags = ["Bloodline", "Minor"]
+summary = "Minor Yuan-ti Bloodline (1 bloodline level before L12): L4 +2 Hide; L8 Alertness; L12 Cha +1; L16 detect poison 1/day (Sp); L20 Yuan-ti Affinity +2."
+page = 31
+
+# --- Intermediate Bloodlines (31, LA +2 equivalent: 2 bloodline levels before L6/L12) ---
+
+[[templates]]
+id = "Bloodline (Celestial, Intermediate)"
+name = "Bloodline (Celestial, Intermediate)"
+kind = "inherited"
+playability = "playable"
+level_adjustment = 2
+type_tags = ["Bloodline", "Intermediate"]
+summary = "Intermediate Celestial Bloodline (2 bloodline levels before L6/L12): L2 +2 Sense Motive; L4 Alertness; L6 Wis +1; L8 protection from evil 1/day; L10 Celestial Affinity +2; L12 Smite Evil 1/day; L14 +2 Concentration; L16 resistance to electricity 5; L18 Cha +1; L20 +2 saves vs. poison."
+page = 20
+
+[[templates]]
+id = "Bloodline (Demon, Intermediate)"
+name = "Bloodline (Demon, Intermediate)"
+kind = "inherited"
+playability = "playable"
+level_adjustment = 2
+type_tags = ["Bloodline", "Intermediate"]
+summary = "Intermediate Demon Bloodline (2 bloodline levels before L6/L12): L2 +2 Move Silently; L4 Power Attack; L6 Str +1; L8 resistance to electricity 5; L10 Demon Affinity +2; L12 Smite Good 1/day; L14 +2 Hide; L16 resistance to acid 5; L18 Con +1; L20 +2 saves vs. poison."
+page = 20
+
+[[templates]]
+id = "Bloodline (Devil, Intermediate)"
+name = "Bloodline (Devil, Intermediate)"
+kind = "inherited"
+playability = "playable"
+level_adjustment = 2
+type_tags = ["Bloodline", "Intermediate"]
+summary = "Intermediate Devil Bloodline (2 bloodline levels before L6/L12): L2 +2 Bluff; L4 Dodge; L6 Cha +1; L8 darkness 1/day; L10 Devil Affinity +2; L12 Smite Good 1/day; L14 +2 Diplomacy; L16 resistance to fire 5; L18 Con +1; L20 +2 saves vs. poison."
+page = 21
+
+[[templates]]
+id = "Bloodline (Black Dragon, Intermediate)"
+name = "Bloodline (Black Dragon, Intermediate)"
+kind = "inherited"
+playability = "playable"
+level_adjustment = 2
+type_tags = ["Bloodline", "Intermediate"]
+summary = "Intermediate Black Dragon Bloodline (2 bloodline levels before L6/L12): L2 +2 Swim; L4 Alertness; L6 Str +1; L8 resistance to acid 5; L10 Black Dragon Affinity +2; L12 +1 natural armor; L14 +2 Hide; L16 resistance to acid 10; L18 Con +1; L20 Water Breathing (Ex)."
+page = 21
+
+[[templates]]
+id = "Bloodline (Blue Dragon, Intermediate)"
+name = "Bloodline (Blue Dragon, Intermediate)"
+kind = "inherited"
+playability = "playable"
+level_adjustment = 2
+type_tags = ["Bloodline", "Intermediate"]
+summary = "Intermediate Blue Dragon Bloodline (2 bloodline levels before L6/L12): L2 +2 Bluff; L4 Alertness; L6 Str +1; L8 resistance to electricity 5; L10 Blue Dragon Affinity +2; L12 +1 natural armor; L14 +2 Sense Motive; L16 resistance to electricity 10; L18 Con +1; L20 create/destroy water 1/day (Sp)."
+page = 21
+
+[[templates]]
+id = "Bloodline (Brass Dragon, Intermediate)"
+name = "Bloodline (Brass Dragon, Intermediate)"
+kind = "inherited"
+playability = "playable"
+level_adjustment = 2
+type_tags = ["Bloodline", "Intermediate"]
+summary = "Intermediate Brass Dragon Bloodline (2 bloodline levels before L6/L12): L2 +2 Gather Information; L4 Alertness; L6 Str +1; L8 resistance to fire 5; L10 Brass Dragon Affinity +2; L12 +1 natural armor; L14 +2 Bluff; L16 resistance to fire 10; L18 Con +1; L20 speak with animals 1/day (Sp)."
+page = 22
+
+[[templates]]
+id = "Bloodline (Bronze Dragon, Intermediate)"
+name = "Bloodline (Bronze Dragon, Intermediate)"
+kind = "inherited"
+playability = "playable"
+level_adjustment = 2
+type_tags = ["Bloodline", "Intermediate"]
+summary = "Intermediate Bronze Dragon Bloodline (2 bloodline levels before L6/L12): L2 +2 Swim; L4 Alertness; L6 Str +1; L8 resistance to electricity 5; L10 Bronze Dragon Affinity +2; L12 +1 natural armor; L14 +2 Bluff; L16 resistance to electricity 10; L18 Con +1; L20 Water Breathing (Ex)."
+page = 22
+
+[[templates]]
+id = "Bloodline (Copper Dragon, Intermediate)"
+name = "Bloodline (Copper Dragon, Intermediate)"
+kind = "inherited"
+playability = "playable"
+level_adjustment = 2
+type_tags = ["Bloodline", "Intermediate"]
+summary = "Intermediate Copper Dragon Bloodline (2 bloodline levels before L6/L12): L2 +2 Perform; L4 Alertness; L6 Str +1; L8 resistance to acid 5; L10 Copper Dragon Affinity +2; L12 +1 natural armor; L14 +2 Bluff; L16 resistance to acid 10; L18 Con +1; L20 spider climb 1/day (Sp)."
+page = 22
+
+[[templates]]
+id = "Bloodline (Gold Dragon, Intermediate)"
+name = "Bloodline (Gold Dragon, Intermediate)"
+kind = "inherited"
+playability = "playable"
+level_adjustment = 2
+type_tags = ["Bloodline", "Intermediate"]
+summary = "Intermediate Gold Dragon Bloodline (2 bloodline levels before L6/L12): L2 +2 Sense Motive; L4 Alertness; L6 Str +1; L8 resistance to fire 5; L10 Gold Dragon Affinity +2; L12 +1 natural armor; L14 +2 Heal; L16 resistance to fire 10; L18 Con +1; L20 Water Breathing (Ex)."
+page = 22
+
+[[templates]]
+id = "Bloodline (Green Dragon, Intermediate)"
+name = "Bloodline (Green Dragon, Intermediate)"
+kind = "inherited"
+playability = "playable"
+level_adjustment = 2
+type_tags = ["Bloodline", "Intermediate"]
+summary = "Intermediate Green Dragon Bloodline (2 bloodline levels before L6/L12): L2 +2 Move Silently; L4 Alertness; L6 Str +1; L8 resistance to acid 5; L10 Green Dragon Affinity +2; L12 +1 natural armor; L14 +2 Bluff; L16 resistance to acid 10; L18 Con +1; L20 Water Breathing (Ex)."
+page = 22
+
+[[templates]]
+id = "Bloodline (Red Dragon, Intermediate)"
+name = "Bloodline (Red Dragon, Intermediate)"
+kind = "inherited"
+playability = "playable"
+level_adjustment = 2
+type_tags = ["Bloodline", "Intermediate"]
+summary = "Intermediate Red Dragon Bloodline (2 bloodline levels before L6/L12): L2 +2 Bluff; L4 Alertness; L6 Str +1; L8 resistance to fire 5; L10 Red Dragon Affinity +2; L12 +1 natural armor; L14 +2 Intimidate; L16 resistance to fire 10; L18 Con +1; L20 locate object 1/day (Sp)."
+page = 23
+
+[[templates]]
+id = "Bloodline (Silver Dragon, Intermediate)"
+name = "Bloodline (Silver Dragon, Intermediate)"
+kind = "inherited"
+playability = "playable"
+level_adjustment = 2
+type_tags = ["Bloodline", "Intermediate"]
+summary = "Intermediate Silver Dragon Bloodline (2 bloodline levels before L6/L12): L2 +2 Sense Motive; L4 Alertness; L6 Str +1; L8 resistance to cold 5; L10 Silver Dragon Affinity +2; L12 +1 natural armor; L14 +2 Perform; L16 resistance to cold 10; L18 Con +1; L20 alter self 1/day (Sp)."
+page = 23
+
+[[templates]]
+id = "Bloodline (White Dragon, Intermediate)"
+name = "Bloodline (White Dragon, Intermediate)"
+kind = "inherited"
+playability = "playable"
+level_adjustment = 2
+type_tags = ["Bloodline", "Intermediate"]
+summary = "Intermediate White Dragon Bloodline (2 bloodline levels before L6/L12): L2 +2 Hide; L4 Alertness; L6 Str +1; L8 resistance to cold 5; L10 White Dragon Affinity +2; L12 +1 natural armor; L14 +2 Swim; L16 resistance to cold 10; L18 Con +1; L20 Icewalking (spider climb on icy surfaces) 1/day."
+page = 23
+
+[[templates]]
+id = "Bloodline (Air Elemental, Intermediate)"
+name = "Bloodline (Air Elemental, Intermediate)"
+kind = "inherited"
+playability = "playable"
+level_adjustment = 2
+type_tags = ["Bloodline", "Intermediate"]
+summary = "Intermediate Air Elemental Bloodline (2 bloodline levels before L6/L12): L2 +2 Balance; L4 Improved Initiative; L6 Dex +1; L8 gust of wind 1/day; L10 Air Elemental Affinity +2; L12 Weapon Finesse; L14 +2 Spot; L16 Air Mastery; L18 Con +1; L20 Flyby Attack."
+page = 24
+
+[[templates]]
+id = "Bloodline (Earth Elemental, Intermediate)"
+name = "Bloodline (Earth Elemental, Intermediate)"
+kind = "inherited"
+playability = "playable"
+level_adjustment = 2
+type_tags = ["Bloodline", "Intermediate"]
+summary = "Intermediate Earth Elemental Bloodline (2 bloodline levels before L6/L12): L2 +2 Climb; L4 Power Attack; L6 Str +1; L8 meld into stone 1/day; L10 Earth Elemental Affinity +2; L12 +1 natural armor; L14 +2 Listen; L16 Earth Mastery; L18 Con +1; L20 Improved Sunder."
+page = 24
+
+[[templates]]
+id = "Bloodline (Fire Elemental, Intermediate)"
+name = "Bloodline (Fire Elemental, Intermediate)"
+kind = "inherited"
+playability = "playable"
+level_adjustment = 2
+type_tags = ["Bloodline", "Intermediate"]
+summary = "Intermediate Fire Elemental Bloodline (2 bloodline levels before L6/L12): L2 +2 Tumble; L4 Dodge; L6 Dex +1; L8 pyrotechnics 1/day; L10 Fire Elemental Affinity +2; L12 Mobility; L14 +2 Listen; L16 resistance to fire 10; L18 Con +1; L20 Spring Attack."
+page = 24
+
+[[templates]]
+id = "Bloodline (Water Elemental, Intermediate)"
+name = "Bloodline (Water Elemental, Intermediate)"
+kind = "inherited"
+playability = "playable"
+level_adjustment = 2
+type_tags = ["Bloodline", "Intermediate"]
+summary = "Intermediate Water Elemental Bloodline (2 bloodline levels before L6/L12): L2 +2 Swim; L4 Power Attack; L6 Str +1; L8 fog cloud 1/day; L10 Water Elemental Affinity +2; L12 +1 natural armor; L14 +2 Spot; L16 Swim 30 ft.; L18 Con +1; L20 Improved Bull Rush."
+page = 25
+
+[[templates]]
+id = "Bloodline (Fey, Intermediate)"
+name = "Bloodline (Fey, Intermediate)"
+kind = "inherited"
+playability = "playable"
+level_adjustment = 2
+type_tags = ["Bloodline", "Intermediate"]
+summary = "Intermediate Fey Bloodline (2 bloodline levels before L6/L12): L2 +2 Hide; L4 Iron Will; L6 Cha +1; L8 charm person 1/day; L10 Fey Affinity +2; L12 Low-Light Vision; L14 +2 Move Silently; L16 Alertness; L18 Dex +1; L20 speak with animals 1/day."
+page = 25
+
+[[templates]]
+id = "Bloodline (Djinni, Intermediate)"
+name = "Bloodline (Djinni, Intermediate)"
+kind = "inherited"
+playability = "playable"
+level_adjustment = 2
+type_tags = ["Bloodline", "Intermediate"]
+summary = "Intermediate Djinni Bloodline (2 bloodline levels before L6/L12): L2 +2 Concentration; L4 Improved Initiative; L6 Dex +1; L8 resistance to acid 5; L10 Djinni Affinity +2; L12 +1 natural armor; L14 +2 Knowledge (The Planes); L16 Dodge; L18 Wis +1; L20 invisibility 1/day."
+page = 25
+
+[[templates]]
+id = "Bloodline (Efreeti, Intermediate)"
+name = "Bloodline (Efreeti, Intermediate)"
+kind = "inherited"
+playability = "playable"
+level_adjustment = 2
+type_tags = ["Bloodline", "Intermediate"]
+summary = "Intermediate Efreeti Bloodline (2 bloodline levels before L6/L12): L2 +2 Bluff; L4 Improved Initiative; L6 Str +1; L8 resistance to fire 5; L10 Efreeti Affinity +2; L12 +1 natural armor; L14 +2 Knowledge (The Planes); L16 Dodge; L18 Cha +1; L20 produce flame 1/day."
+page = 26
+
+[[templates]]
+id = "Bloodline (Cloud Giant, Intermediate)"
+name = "Bloodline (Cloud Giant, Intermediate)"
+kind = "inherited"
+playability = "playable"
+level_adjustment = 2
+type_tags = ["Bloodline", "Intermediate"]
+summary = "Intermediate Cloud Giant Bloodline (2 bloodline levels before L6/L12): L2 +2 Climb; L4 Power Attack; L6 Str +1; L8 +1 natural armor; L10 Cloud Giant Affinity +2; L12 obscuring mist 1/day; L14 +2 Jump; L16 Improved Bull Rush; L18 Con +1; L20 Scent."
+page = 26
+
+[[templates]]
+id = "Bloodline (Fire Giant, Intermediate)"
+name = "Bloodline (Fire Giant, Intermediate)"
+kind = "inherited"
+playability = "playable"
+level_adjustment = 2
+type_tags = ["Bloodline", "Intermediate"]
+summary = "Intermediate Fire Giant Bloodline (2 bloodline levels before L6/L12): L2 +2 Climb; L4 Power Attack; L6 Str +1; L8 +1 natural armor; L10 Fire Giant Affinity +2; L12 resistance to fire 5; L14 +2 Jump; L16 Cleave; L18 Con +1; L20 resistance to fire 10."
+page = 27
+
+[[templates]]
+id = "Bloodline (Frost Giant, Intermediate)"
+name = "Bloodline (Frost Giant, Intermediate)"
+kind = "inherited"
+playability = "playable"
+level_adjustment = 2
+type_tags = ["Bloodline", "Intermediate"]
+summary = "Intermediate Frost Giant Bloodline (2 bloodline levels before L6/L12): L2 +2 Climb; L4 Power Attack; L6 Str +1; L8 +1 natural armor; L10 Frost Giant Affinity +2; L12 resistance to cold 5; L14 +2 Jump; L16 Improved Sunder; L18 Con +1; L20 resistance to cold 10."
+page = 27
+
+[[templates]]
+id = "Bloodline (Stone Giant, Intermediate)"
+name = "Bloodline (Stone Giant, Intermediate)"
+kind = "inherited"
+playability = "playable"
+level_adjustment = 2
+type_tags = ["Bloodline", "Intermediate"]
+summary = "Intermediate Stone Giant Bloodline (2 bloodline levels before L6/L12): L2 +2 Climb; L4 Point Blank Shot; L6 Str +1; L8 +1 natural armor; L10 Stone Giant Affinity +2; L12 stone shape 1/week; L14 +2 Jump; L16 Combat Reflexes; L18 Con +1; L20 +2 natural armor."
+page = 27
+
+[[templates]]
+id = "Bloodline (Storm Giant, Intermediate)"
+name = "Bloodline (Storm Giant, Intermediate)"
+kind = "inherited"
+playability = "playable"
+level_adjustment = 2
+type_tags = ["Bloodline", "Intermediate"]
+summary = "Intermediate Storm Giant Bloodline (2 bloodline levels before L6/L12): L2 +2 Climb; L4 Power Attack; L6 Str +1; L8 +1 natural armor; L10 Storm Giant Affinity +2; L12 resistance to electricity 5; L14 +2 Jump; L16 Cleave; L18 Con +1; L20 Water Breathing."
+page = 27
+
+[[templates]]
+id = "Bloodline (Ogre Mage, Intermediate)"
+name = "Bloodline (Ogre Mage, Intermediate)"
+kind = "inherited"
+playability = "playable"
+level_adjustment = 2
+type_tags = ["Bloodline", "Intermediate"]
+summary = "Intermediate Ogre / Ogre Mage Bloodline (2 bloodline levels before L6/L12): L2 +2 Climb; L4 Power Attack; L6 Str +1; L8 +1 natural armor; L10 Ogre Affinity +2; L12 darkness 1/day; L14 +2 Concentration; L16 invisibility 1/day; L18 Cha +1; L20 fly 1/day."
+page = 29
+
+[[templates]]
+id = "Bloodline (Slaad, Intermediate)"
+name = "Bloodline (Slaad, Intermediate)"
+kind = "inherited"
+playability = "playable"
+level_adjustment = 2
+type_tags = ["Bloodline", "Intermediate"]
+summary = "Intermediate Slaad Bloodline (2 bloodline levels before L6/L12): L2 +2 Jump; L4 Power Attack; L6 Str +1; L8 shatter 1/day; L10 Slaad Affinity +2; L12 +1 natural armor; L14 +2 Climb; L16 Cleave; L18 Con +1; L20 resistance to chosen energy 5."
+page = 29
+
+[[templates]]
+id = "Bloodline (Titan, Intermediate)"
+name = "Bloodline (Titan, Intermediate)"
+kind = "inherited"
+playability = "playable"
+level_adjustment = 2
+type_tags = ["Bloodline", "Intermediate"]
+summary = "Intermediate Titan Bloodline (2 bloodline levels before L6/L12): L2 +2 Jump; L4 Power Attack; L6 Str +1; L8 levitate 1/day; L10 Titan Affinity +2; L12 +1 natural armor; L14 +2 Concentration; L16 Improved Sunder; L18 Con +1; L20 SR 2 + HD."
+page = 30
+
+[[templates]]
+id = "Bloodline (Troll, Intermediate)"
+name = "Bloodline (Troll, Intermediate)"
+kind = "inherited"
+playability = "playable"
+level_adjustment = 2
+type_tags = ["Bloodline", "Intermediate"]
+summary = "Intermediate Troll Bloodline (2 bloodline levels before L6/L12): L2 +2 Spot; L4 Great Fortitude; L6 Con +1; L8 double natural healing rate; L10 Troll Affinity +2; L12 +1 natural armor; L14 +2 Listen; L16 Power Attack; L18 Str +1; L20 Scent."
+page = 30
+
+[[templates]]
+id = "Bloodline (Vampire, Intermediate)"
+name = "Bloodline (Vampire, Intermediate)"
+kind = "inherited"
+playability = "playable"
+level_adjustment = 2
+type_tags = ["Bloodline", "Intermediate"]
+summary = "Intermediate Vampire Bloodline (2 bloodline levels before L6/L12): L2 +2 Climb; L4 Stealthy; L6 Str +1; L8 resistance to cold 5; L10 Vampire Affinity +2; L12 +1 natural armor; L14 +2 Search; L16 resistance to electricity 5; L18 Cha +1; L20 Lightning Reflexes."
+page = 30
+
+[[templates]]
+id = "Bloodline (Yuan-ti, Intermediate)"
+name = "Bloodline (Yuan-ti, Intermediate)"
+kind = "inherited"
+playability = "playable"
+level_adjustment = 2
+type_tags = ["Bloodline", "Intermediate"]
+summary = "Intermediate Yuan-ti Bloodline (2 bloodline levels before L6/L12): L2 +2 Hide; L4 Alertness; L6 Cha +1; L8 detect poison 1/day; L10 Yuan-ti Affinity +2; L12 Blind-Fight; L14 +2 Disguise; L16 Chameleon Power (+10 Hide) 1/day; L18 Int +1; L20 +1 natural armor."
+page = 31
+
+# --- Major Bloodlines (12, LA +3 equivalent: 3 bloodline levels before L3/L6/L12) ---
+
+[[templates]]
+id = "Bloodline (Celestial, Major)"
+name = "Bloodline (Celestial, Major)"
+kind = "inherited"
+playability = "playable"
+level_adjustment = 3
+damage_reduction = [
+  { value = "5/evil", condition = { character_level = { min = 20 } } },
+]
+type_tags = ["Bloodline", "Major"]
+summary = "Major Celestial Bloodline (3 bloodline levels before L3/L6/L12): L1 +2 Sense Motive; L2 Alertness; L3 Wis +1; L4 protection from evil 1/day; L5 Celestial Affinity +2; L6 Smite Evil 1/day; L7 +2 Concentration; L8 resistance to electricity 5; L9 Cha +1; L10 +2 vs. poison; L11 Affinity +4; L12 resistance to cold 5; L13 +2 Listen; L14 Improved Initiative; L15 Con +1; L16 resistance to acid 5; L17 Affinity +6; L18 +1 natural armor; L19 +2 Spot; L20 DR 5/evil."
+page = 20
+
+[[templates]]
+id = "Bloodline (Demon, Major)"
+name = "Bloodline (Demon, Major)"
+kind = "inherited"
+playability = "playable"
+level_adjustment = 3
+damage_reduction = [
+  { value = "5/good", condition = { character_level = { min = 20 } } },
+]
+type_tags = ["Bloodline", "Major"]
+summary = "Major Demon Bloodline (3 bloodline levels before L3/L6/L12): L1 +2 Move Silently; L2 Power Attack; L3 Str +1; L4 resistance to electricity 5; L5 Demon Affinity +2; L6 Smite Good 1/day; L7 +2 Hide; L8 resistance to acid 5; L9 Con +1; L10 +2 vs. poison; L11 Affinity +4; L12 resistance to fire 5; L13 +2 Intimidate; L14 Cleave; L15 Cha +1; L16 resistance to cold 5; L17 Affinity +6; L18 +1 natural armor; L19 +2 Spot; L20 DR 5/good."
+page = 20
+
+[[templates]]
+id = "Bloodline (Devil, Major)"
+name = "Bloodline (Devil, Major)"
+kind = "inherited"
+playability = "playable"
+level_adjustment = 3
+damage_reduction = [
+  { value = "5/good", condition = { character_level = { min = 20 } } },
+]
+type_tags = ["Bloodline", "Major"]
+summary = "Major Devil Bloodline (3 bloodline levels before L3/L6/L12): L1 +2 Bluff; L2 Dodge; L3 Cha +1; L4 darkness 1/day; L5 Devil Affinity +2; L6 Smite Good 1/day; L7 +2 Diplomacy; L8 resistance to fire 5; L9 Con +1; L10 +2 vs. poison; L11 Affinity +4; L12 resistance to acid 5; L13 +2 Search; L14 Alertness; L15 Int +1; L16 resistance to cold 5; L17 Affinity +6; L18 +1 natural armor; L19 +2 Listen; L20 DR 5/good."
+page = 21
+
+[[templates]]
+id = "Bloodline (Gold Dragon, Major)"
+name = "Bloodline (Gold Dragon, Major)"
+kind = "inherited"
+playability = "playable"
+level_adjustment = 3
+type_tags = ["Bloodline", "Major"]
+summary = "Major Gold Dragon Bloodline (3 bloodline levels before L3/L6/L12): L1 +2 Sense Motive; L2 Alertness; L3 Str +1; L4 resistance to fire 5; L5 Gold Dragon Affinity +2; L6 +1 natural armor; L7 +2 Heal; L8 resistance to fire 10; L9 Con +1; L10 Water Breathing; L11 Affinity +4; L12 +2 natural armor; L13 +2 Swim; L14 Power Attack; L15 Int +1; L16 Breath Weapon (30-ft. fire cone, 6d8, 1/day); L17 Affinity +6; L18 +3 natural armor; L19 +2 Jump; L20 Immunity to Fire."
+page = 22
+
+[[templates]]
+id = "Bloodline (Red Dragon, Major)"
+name = "Bloodline (Red Dragon, Major)"
+kind = "inherited"
+playability = "playable"
+level_adjustment = 3
+type_tags = ["Bloodline", "Major"]
+summary = "Major Red Dragon Bloodline (3 bloodline levels before L3/L6/L12): L1 +2 Bluff; L2 Alertness; L3 Str +1; L4 resistance to fire 5; L5 Red Dragon Affinity +2; L6 +1 natural armor; L7 +2 Intimidate; L8 resistance to fire 10; L9 Con +1; L10 locate object 1/day; L11 Affinity +4; L12 +2 natural armor; L13 +2 Appraise; L14 Power Attack; L15 Cha +1; L16 Breath Weapon (30-ft. fire cone, 6d8, 1/day); L17 Affinity +6; L18 +3 natural armor; L19 +2 Jump; L20 Immunity to Fire."
+page = 23
+
+[[templates]]
+id = "Bloodline (Silver Dragon, Major)"
+name = "Bloodline (Silver Dragon, Major)"
+kind = "inherited"
+playability = "playable"
+level_adjustment = 3
+type_tags = ["Bloodline", "Major"]
+summary = "Major Silver Dragon Bloodline (3 bloodline levels before L3/L6/L12): L1 +2 Sense Motive; L2 Alertness; L3 Str +1; L4 resistance to cold 5; L5 Silver Dragon Affinity +2; L6 +1 natural armor; L7 +2 Perform; L8 resistance to cold 10; L9 Con +1; L10 alter self 1/day; L11 Affinity +4; L12 +2 natural armor; L13 +2 Bluff; L14 Power Attack; L15 Cha +1; L16 Breath Weapon (30-ft. cold cone, 6d8, 1/day); L17 Affinity +6; L18 +3 natural armor; L19 +2 Jump; L20 Immunity to Cold."
+page = 23
+
+[[templates]]
+id = "Bloodline (Fey, Major)"
+name = "Bloodline (Fey, Major)"
+kind = "inherited"
+playability = "playable"
+level_adjustment = 3
+damage_reduction = [
+  { value = "1/cold iron", condition = { character_level = { min = 14, max = 19 } } },
+  { value = "5/cold iron", condition = { character_level = { min = 20 } } },
+]
+type_tags = ["Bloodline", "Major"]
+summary = "Major Fey Bloodline (3 bloodline levels before L3/L6/L12): L1 +2 Hide; L2 Iron Will; L3 Cha +1; L4 charm person 1/day; L5 Fey Affinity +2; L6 Low-Light Vision; L7 +2 Move Silently; L8 Alertness; L9 Dex +1; L10 speak with animals 1/day; L11 Affinity +4; L12 invisibility 1/day; L13 +2 Perform; L14 DR 1/cold iron; L15 Wis +1; L16 deep slumber 1/day; L17 Affinity +6; L18 speak with plants 1/day; L19 +2 Bluff; L20 DR 5/cold iron."
+page = 25
+
+[[templates]]
+id = "Bloodline (Djinni, Major)"
+name = "Bloodline (Djinni, Major)"
+kind = "inherited"
+playability = "playable"
+level_adjustment = 3
+type_tags = ["Bloodline", "Major"]
+summary = "Major Djinni Bloodline (3 bloodline levels before L3/L6/L12): L1 +2 Concentration; L2 Improved Initiative; L3 Dex +1; L4 resistance to acid 5; L5 Djinni Affinity +2; L6 +1 natural armor; L7 +2 Knowledge (The Planes); L8 Dodge; L9 Wis +1; L10 invisibility 1/day; L11 Affinity +4; L12 resistance to acid 10; L13 +2 Appraise; L14 create food and water 1/day; L15 Str +1; L16 gaseous form 1/week; L17 Affinity +6; L18 +2 natural armor; L19 +2 Sense Motive; L20 Immunity to Acid."
+page = 25
+
+[[templates]]
+id = "Bloodline (Efreeti, Major)"
+name = "Bloodline (Efreeti, Major)"
+kind = "inherited"
+playability = "playable"
+level_adjustment = 3
+type_tags = ["Bloodline", "Major"]
+summary = "Major Efreeti Bloodline (3 bloodline levels before L3/L6/L12): L1 +2 Bluff; L2 Improved Initiative; L3 Str +1; L4 resistance to fire 5; L5 Efreeti Affinity +2; L6 +1 natural armor; L7 +2 Knowledge (The Planes); L8 Dodge; L9 Cha +1; L10 produce flame 1/day; L11 Affinity +4; L12 resistance to fire 10; L13 +2 Concentration; L14 scorching ray 1/day; L15 Dex +1; L16 wall of fire 1/week; L17 Affinity +6; L18 +2 natural armor; L19 +2 Intimidate; L20 Immunity to Fire."
+page = 26
+
+[[templates]]
+id = "Bloodline (Storm Giant, Major)"
+name = "Bloodline (Storm Giant, Major)"
+kind = "inherited"
+playability = "playable"
+level_adjustment = 3
+type_tags = ["Bloodline", "Major"]
+summary = "Major Storm Giant Bloodline (3 bloodline levels before L3/L6/L12): L1 +2 Climb; L2 Power Attack; L3 Str +1; L4 +1 natural armor; L5 Storm Giant Affinity +2; L6 resistance to electricity 5; L7 +2 Jump; L8 Cleave; L9 Con +1; L10 Water Breathing; L11 Affinity +4; L12 resistance to electricity 10; L13 +2 Swim; L14 call lightning 1/day; L15 Wis +1; L16 freedom of movement 1/day; L17 Affinity +6; L18 +2 natural armor; L19 +2 Concentration; L20 Immunity to Electricity."
+page = 27
+
+[[templates]]
+id = "Bloodline (Titan, Major)"
+name = "Bloodline (Titan, Major)"
+kind = "inherited"
+playability = "playable"
+level_adjustment = 3
+damage_reduction = [
+  { value = "5/lawful", condition = { character_level = { min = 20 } } },
+]
+type_tags = ["Bloodline", "Major"]
+summary = "Major Titan Bloodline (3 bloodline levels before L3/L6/L12): L1 +2 Jump; L2 Power Attack; L3 Str +1; L4 levitate 1/day; L5 Titan Affinity +2; L6 +1 natural armor; L7 +2 Concentration; L8 Improved Sunder; L9 Con +1; L10 SR 2 + HD; L11 Affinity +4; L12 Use Oversized Weapon; L13 +2 Knowledge (any 1); L14 daylight or deeper darkness 1/day; L15 Int +1; L16 remove curse or bestow curse 1/day; L17 Affinity +6; L18 +2 natural armor; L19 +2 Sense Motive; L20 DR 5/lawful."
+page = 30
+
+[[templates]]
+id = "Bloodline (Vampire, Major)"
+name = "Bloodline (Vampire, Major)"
+kind = "inherited"
+playability = "playable"
+level_adjustment = 3
+damage_reduction = [
+  { value = "5/silver", condition = { character_level = { min = 20 } } },
+]
+type_tags = ["Bloodline", "Major"]
+summary = "Major Vampire Bloodline (3 bloodline levels before L3/L6/L12): L1 +2 Climb; L2 Stealthy; L3 Str +1; L4 resistance to cold 5; L5 Vampire Affinity +2; L6 +1 natural armor; L7 +2 Search; L8 resistance to electricity 5; L9 Cha +1; L10 Lightning Reflexes; L11 Affinity +4; L12 Alertness; L13 +2 Sense Motive; L14 Improved Initiative; L15 Dex +1; L16 suggestion 1/day; L17 Affinity +6; L18 +2 natural armor; L19 +2 Bluff; L20 DR 5/silver."
+page = 30
+
+[[feats]]
+id = "Skill Knowledge"
+name = "Skill Knowledge"
+feat_types = ["General"]
+summary = "Choose two skills that are class skills for at least one of your classes (or one cross-class skill); they become permanent class skills for all your classes."
+page = 81
+effects = [
+  { phase = "feat", action = { action = "define_variable", name = "SkillKnowledgeExtraClassSkills", expression = "2" }, source = { source = "ua_w12", rule_id = "35e:ua_w12:feat:skill_knowledge:skillknowledgeextraclassskills", reason = "Unearthed Arcana p. 81" } },
+]
+

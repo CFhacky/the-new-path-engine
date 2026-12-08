@@ -1,0 +1,1225 @@
+format = "gladius.module"
+
+# ==============================================================================
+# D&D 3.5e Dragon Compendium, Volume 1 (October 2005) + Official Errata (2006-02)
+# Chapter 1: Playable Races (5), Chapter 2: Base Classes (7), and
+# Chapter 3: Prestige Classes (9)
+#
+# Cross-Book Canonical Disambiguation & Deduplication Notes:
+#   - Mountebank (Dragon Compendium) (pp. 42–45, 20-level infernal-patron base
+#     class) is disambiguated from complete_scoundrel's 10-level Mountebank PrC.
+#   - Force Missile Mage (pp. 78–80) is canonically owned by
+#     city_of_splendors_waterdeep and omitted here to prevent cross-book ID
+#     collision.
+#   - Official Feb 2006 Errata applied throughout: Tibbit gains the Shapechanger
+#     subtype; Battle Dancer L2 table corrected to Dance of Reckless Bravery and
+#     Dance of Death's Embrace duration fixed; Death Master starting spellbook
+#     and action types specified; Urban Druid divine focus, Urban Companion, and
+#     Animated Object Urban Shape Con/HP rules integrated; Aerial Avenger cumulative
+#     fly speed bonuses clarified.
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# Section 1: Chapter 1 Playable Races (5 Races, pp. 7–25)
+# ------------------------------------------------------------------------------
+
+[[races]]
+id = "Diabolus"
+name = "Diabolus"
+branch_axis = "base"
+size = "M"
+speed_feet = 30
+creature_type = "Outsider"
+subtypes = ["Chaotic", "Extraplanar"]
+favored_class = "Bard"
+vision = ["Darkvision (60 ft.)"]
+playable = true
+playability = "playable"
+level_adjustment = 0
+effects = [
+  { phase = "race", action = { action = "grant_special_ability", name = "Tail Sting & Diabolus Venom (Ex: natural tail sting 1d4 piercing [secondary at -5 with manufactured weapons]; 1/day delivers injury venom, Fort DC 10 + 1/2 character level + Con mod, initial & secondary sickened 1d4 rounds)" }, source = { source = "dragon_compendium_1", reason = "Diabolus tail sting and venom" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Diabolus Proficiencies (proficient with all simple weapons, the trident, and light armor)" }, source = { source = "dragon_compendium_1", reason = "Diabolus racial proficiencies" } },
+  { phase = "race", action = { action = "grant_tag", tag = "LANG|Common|Diabolan" }, source = { source = "dragon_compendium_1", reason = "Diabolus automatic languages" } },
+]
+summary = "Medium Outsider (Chaotic, Extraplanar; Demiplane of Nightmares); +0 all abilities; speed 30 ft.; Darkvision 60 ft.; natural tail sting (1d4 piercing) with 1/day Diabolus Venom (Fort DC 10 + 1/2 level + Con mod or sickened 1d4 rounds initial/secondary); proficient with simple weapons, trident, and light armor; Automatic Languages: Common, Diabolan; Favored Class: Bard; LA +0."
+page = 7
+
+[[races]]
+id = "Diopsid"
+name = "Diopsid"
+branch_axis = "base"
+size = "M"
+speed_feet = 30
+creature_type = "Monstrous Humanoid"
+ability_adjustments = { DEX = -2, CON = 2, INT = -2 }
+favored_class = "Barbarian"
+vision = ["Darkvision (60 ft.)"]
+playable = true
+playability = "playable"
+level_adjustment = 1
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "dragon_compendium_1", reason = "Diopsid chitinous carapace" } } }, source = { source = "dragon_compendium_1", reason = "Diopsid chitinous carapace" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Four Arms / Extra Limbs (Ex: ignore Dexterity prerequisites for Two-Weapon Fighting feats; auxiliary arms can assist primary arms to wield two-handed weapons or hold shields/items while wielding a two-handed weapon, or dual-wield Large/two-handed weapons at -4 penalty)" }, source = { source = "dragon_compendium_1", reason = "Diopsid four-armed physiology" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Stabilizing Legs & Heavy Lifter (Ex: +4 racial bonus vs. bull rush and trip while standing; ignore speed reduction from heavy loads), Bioluminescence (5-ft. shadowy light), Vestigial Wing Glide (negate falling damage, glide 5 ft. per 10 ft. fallen) & Sleep Immunity (Ex)" }, source = { source = "dragon_compendium_1", reason = "Diopsid insectoid traits" } },
+  { phase = "race", action = { action = "grant_tag", tag = "LANG|Common|Diopsid" }, source = { source = "dragon_compendium_1", reason = "Diopsid automatic languages" } },
+]
+summary = "Medium Monstrous Humanoid (four-armed Underdark beetle-folk); +2 Con, -2 Dex, -2 Int; speed 30 ft.; Darkvision 60 ft.; +4 natural armor (requires custom insectoid armor at 2x cost); Four Arms (ignore Dex prerequisites for Two-Weapon Fighting feats; wield two-handed weapons with off-hand shield or dual two-handed weapons); +4 vs. bull rush/trip, unencumbered speed under heavy load, Glide (no fall damage), Bioluminescence, Sleep Immunity; Automatic Languages: Common, Diopsid; Favored Class: Barbarian; LA +1."
+page = 11
+
+[[races]]
+id = "Dvati"
+name = "Dvati"
+branch_axis = "base"
+size = "M"
+speed_feet = 30
+creature_type = "Humanoid"
+subtypes = ["Dvati"]
+favored_class = "Bard"
+playable = true
+playability = "playable"
+level_adjustment = 1
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Listen,Spot", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "dragon_compendium_1", reason = "Dvati dual-body awareness when twins are within sight" } } }, source = { source = "dragon_compendium_1", reason = "Dvati dual awareness" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Twins Sharing One Soul (Ex/Su: two identical Medium bodies controlled by one player; class/racial Hit Dice + single Con modifier split evenly between both twins; casting a spell requires both twins to spend move/standard actions simultaneously; mind-affecting effects use one shared Will save)" }, source = { source = "dragon_compendium_1", reason = "Dvati twin soul mechanics" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Echo Attack (+2 bonus on flanking melee attacks when both twins flank the same foe; resonant harmonic chant imposes -2 Will vs. mind-affecting), Pair Link (continuous telepathy on same plane) & Spell Conductor (shift personal/touch spells between adjacent twins as swift action)" }, source = { source = "dragon_compendium_1", reason = "Dvati twin synergy" } },
+  { phase = "race", action = { action = "grant_tag", tag = "LANG|Common|Dvati" }, source = { source = "dragon_compendium_1", reason = "Dvati automatic languages" } },
+]
+summary = "Medium Humanoid (Dvati; two identical twin bodies sharing one soul); +0 all abilities; speed 30 ft.; Twins (HP split evenly between bodies; independent physical actions except shared spellcasting); Pair Link (same-plane telepathy); Spell Conductor (transfer personal buffs between adjacent twins); Echo Attack (+2 flanking bonus together); +2 Listen/Spot when in sight of twin; Automatic Languages: Common, Dvati; Favored Class: Bard; LA +1."
+page = 14
+
+[[races]]
+id = "Lupin"
+name = "Lupin"
+branch_axis = "base"
+size = "M"
+speed_feet = 30
+creature_type = "Monstrous Humanoid"
+favored_class = "Ranger"
+vision = ["Darkvision (60 ft.)"]
+playable = true
+playability = "playable"
+level_adjustment = 0
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Listen,Ride,Spot", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "dragon_compendium_1", reason = "Lupin keen canine senses and horsemanship/wolf-riding" } } }, source = { source = "dragon_compendium_1", reason = "Lupin racial skill bonuses" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Acute Olfaction (Ex: +2 racial Survival when tracking by scent, pinpoint invisible creatures within 5 ft., +2 saves vs. odor/gas effects, -2 penalty vs. overpowering stench), Detect Lycanthropes (Spot vs. Disguise within 10 ft.; +1 racial attack vs. werewolves) & Ride Wolf (no penalty riding canine mounts)" }, source = { source = "dragon_compendium_1", reason = "Lupin canine traits" } },
+  { phase = "race", action = { action = "grant_tag", tag = "LANG|Common|Lupin" }, source = { source = "dragon_compendium_1", reason = "Lupin automatic languages" } },
+]
+summary = "Medium Monstrous Humanoid (canine folk); +0 all abilities; speed 30 ft.; Darkvision 60 ft.; +2 racial Listen, Ride, and Spot; Acute Olfaction (+2 Survival tracking, pinpoint invisible foes within 5 ft.); Detect Lycanthropes within 10 ft. and +1 racial attack vs. werewolves; Ride Wolf without exotic-mount penalty; Automatic Languages: Common, Lupin; Favored Class: Ranger; LA +0."
+page = 18
+
+[[races]]
+id = "Tibbit"
+name = "Tibbit"
+branch_axis = "base"
+size = "S"
+speed_feet = 20
+creature_type = "Monstrous Humanoid"
+subtypes = ["Shapechanger", "Tibbit"]
+ability_adjustments = { STR = -2, DEX = 2 }
+favored_class = "Rogue"
+vision = ["Darkvision (60 ft.)"]
+playable = true
+playability = "playable"
+level_adjustment = 0
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Escape Artist,Jump,Spot", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "dragon_compendium_1", reason = "Tibbit feline agility and keen eyes" } } }, source = { source = "dragon_compendium_1", reason = "Tibbit racial skill bonuses" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Feline Transformation (Su: standard action at will [full-round to revert] transforms into a Tiny house cat: -8 Str [min 3], +2 Dex, speed 30 ft., +2 size AC/attack, +8 Hide, 2 claws 1d2 & bite 1d3, Scent, Low-light vision; gear melds; speaks Feline only in cat form)" }, source = { source = "dragon_compendium_1", reason = "Tibbit Feline Transformation" } },
+  { phase = "race", action = { action = "grant_tag", tag = "LANG|Common|Feline" }, source = { source = "dragon_compendium_1", reason = "Tibbit automatic languages" } },
+]
+summary = "Small Monstrous Humanoid (Shapechanger, Tibbit; per Errata p. 25); -2 Str, +2 Dex; speed 20 ft.; Darkvision 60 ft.; +2 racial Escape Artist, Jump, and Spot; Feline Transformation (Su, at will standard action into Tiny house cat: -8 Str [min 3], +2 Dex, speed 30 ft., 2 claws 1d2/bite 1d3, Scent, +8 Hide); Automatic Languages: Common, Feline; Favored Class: Rogue; LA +0."
+page = 21
+
+# ------------------------------------------------------------------------------
+# Section 2: Chapter 2 Base Classes (7 Base Classes, pp. 26–66)
+# ------------------------------------------------------------------------------
+
+[[classes]]
+id = "Battle Dancer"
+name = "Battle Dancer"
+zh_name = "战舞者"
+description = "Chaotic full-BAB d8 unarmored martial artist channeling Charisma into AC, scaling monk unarmed strike damage (1d6 to 2d10), fast movement (+10 to +30 ft.), Evasion/Improved Evasion, and seven supernatural war-dances."
+kind = "base"
+hit_die = 8
+max_level = 20
+attack = "full"
+fortitude = "poor"
+reflex = "good"
+will = "poor"
+skill_points = 4
+class_skills = [
+  "Balance",
+  "Bluff",
+  "Climb",
+  "Escape Artist",
+  "Hide",
+  "Jump",
+  "Listen",
+  "Move Silently",
+  "Open Lock",
+  "TYPE.Perform",
+  "Sleight of Hand",
+  "Swim",
+  "Tumble",
+]
+requirements = [
+  { alignment = { allowed = ["CG", "CN", "CE"] } },
+]
+page = 26
+features = [
+  { level = 1, anchor = "proficiencies", name = "Weapon and Armor Proficiency", summary = "Proficient with all simple weapons; not proficient with any armor or shields." },
+  { level = 1, anchor = "unarmed_strike", name = "Improved Unarmed Strike (1d6)", summary = "Gain Improved Unarmed Strike as a bonus feat; Medium unarmed damage scales as Monk: 1d6 (L1–3), 1d8 (L4–7), 1d10 (L8–11), 2d6 (L12–15), 2d8 (L16–19), 2d10 (L20)." },
+  { level = 1, anchor = "ac_bonus", name = "AC Bonus (Cha + Scaling)", summary = "Ex: When unarmored and unencumbered, add Charisma bonus (if positive) to AC (including touch AC; lost when immobilized/helpless), plus +1 untyped AC at L4, +2 at L8, +3 at L12, +4 at L16, +5 at L20." },
+  { level = 2, anchor = "dance_reckless_bravery", name = "Dance of Reckless Bravery", summary = "Ex (Errata p. 29): Requires Perform (dance) 5 ranks; inspire allies within 30 ft. with +4 morale bonus on saves vs. fear for 5 + Cha mod rounds." },
+  { level = 3, anchor = "speed_bonus", name = "Speed Bonus +10 ft.", summary = "Ex: Gain +10 ft. enhancement bonus to unarmored land speed (+20 ft. at L9, +30 ft. at L15)." },
+  { level = 4, name = "Unarmed Damage 1d8 & AC Bonus +1", summary = "Unarmed strike deals 1d8 damage; scaling AC bonus rises to +1." },
+  { level = 5, anchor = "dance_vexing_snake", name = "Dance of the Vexing Snake", summary = "Ex: Requires Perform (dance) 8 ranks; use Tumble at full speed without -10 penalty and gain +2 dodge bonus vs. AoOs provoked by movement." },
+  { level = 6, anchor = "acrobatic_charge", name = "Acrobatic Charge", summary = "Ex: Charge across difficult terrain or through allies' squares by passing Jump/Tumble checks." },
+  { level = 7, anchor = "ki_strike_magic", name = "Ki Strike (Magic)", summary = "Su: Unarmed strikes count as magic weapons for overcoming damage reduction (Chaotic at L13, Adamantine at L16)." },
+  { level = 8, anchor = "dance_floating_step", name = "Dance of the Floating Step, Unarmed 1d10 & AC +2", summary = "Su: Requires Perform (dance) 11 ranks; skim across liquid surfaces at full speed (as Water Walk) while moving; unarmed damage 1d10; AC bonus +2." },
+  { level = 9, name = "Speed Bonus +20 ft.", summary = "Unarmored land speed enhancement rises to +20 ft." },
+  { level = 10, anchor = "roll_with_it", name = "Roll With It (Evasion)", summary = "Ex: Gain Evasion when unarmored (take no damage on successful Reflex saves against half-damage effects)." },
+  { level = 11, anchor = "dance_springing_tiger", name = "Dance of the Springing Tiger", summary = "Ex: Requires Perform (dance) 14 ranks; on a successful 10-ft.+ Jump/charge, make a Pounce full unarmed attack (usable 1/encounter or per Cha mod/day)." },
+  { level = 12, name = "Unarmed Damage 2d6 & AC Bonus +3", summary = "Unarmed strike deals 2d6 damage; scaling AC bonus rises to +3." },
+  { level = 13, name = "Ki Strike (Chaotic)", summary = "Su: Unarmed strikes count as chaotic-aligned for overcoming damage reduction." },
+  { level = 14, anchor = "dance_crushing_python", name = "Dance of the Crushing Python", summary = "Ex: Requires Perform (dance) 17 ranks; foes struck in unarmed combat take -2 penalty on attacks/checks and halve movement for 1 round." },
+  { level = 15, name = "Speed Bonus +30 ft.", summary = "Unarmored land speed enhancement reaches +30 ft." },
+  { level = 16, name = "Ki Strike (Adamantine), Unarmed 2d8 & AC +4", summary = "Su: Unarmed strikes bypass DR/adamantine and hardness < 20; unarmed damage 2d8; AC bonus +4." },
+  { level = 17, anchor = "dance_soaring_eagle", name = "Dance of the Soaring Eagle", summary = "Su: Requires Perform (dance) 20 ranks; gain fly speed equal to land speed (good maneuverability) for Cha mod rounds at a time." },
+  { level = 19, anchor = "improved_roll_with_it", name = "Improved Roll With It (Improved Evasion)", summary = "Ex: Take no damage on passed Reflex saves and only half damage on failed Reflex saves." },
+  { level = 20, anchor = "dance_deaths_embrace", name = "Dance of Death's Embrace, Unarmed 2d10 & AC +5", summary = "Su (Errata p. 29): Requires Perform (dance) 23 ranks; after slaying a foe in melee, gain critical-threat confirmation and +2 morale attack/saves until the end of your next turn; unarmed 2d10; AC +5." },
+]
+[classes.magic]
+bonus_feats = [
+  { level = 1, feat = "Improved Unarmed Strike" },
+]
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple"], weapons = [], armor = [], shields = [] },
+]
+
+[[classes]]
+id = "Death Master"
+name = "Death Master"
+zh_name = "死亡宗师"
+description = "Evil Orcus-sworn 9-level Int-based prepared arcane necromancer (d8, 3/4 BAB, Good Will, full armor proficiency with normal ASF) commanding an Undead Minion from 1st level, Rebuke Undead, early Desecrate/Animate Dead access, and free Lich apotheosis at 20th level."
+kind = "base"
+hit_die = 8
+max_level = 20
+attack = "three_quarter"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = [
+  "Bluff",
+  "Concentration",
+  "TYPE.Craft",
+  "Decipher Script",
+  "Heal",
+  "Hide",
+  "Intimidate",
+  "Knowledge (Arcana)",
+  "Knowledge (History)",
+  "Knowledge (The Planes)",
+  "Knowledge (Religion)",
+  "Move Silently",
+  "Spellcraft",
+]
+requirements = [
+  { alignment = { allowed = ["LE", "NE", "CE"] } },
+]
+page = 30
+features = [
+  { level = 1, anchor = "proficiencies", name = "Weapon and Armor Proficiency & Orcus Covenant", summary = "Must revere Orcus and learn Abyssal; proficient with all simple weapons, one martial weapon of choice, all armor (light, medium, heavy), and shields (except tower shields; normal arcane spell failure applies)." },
+  { level = 1, anchor = "spellbook_casting", name = "Prepared Arcane Spellcasting (Spellbook)", summary = "Int-based prepared 0–9 arcane spells from the Death Master list (Errata p. 31: starts with spellbook containing all 0-level Death Master spells + 3 + Int mod 1st-level spells, adding 2 free spells per class level)." },
+  { level = 1, anchor = "undead_minion", name = "Undead Minion", summary = "Ex: Animate and bond a loyal skeletal or zombie Undead Minion scaling with Death Master level in bonus HD, natural armor, Str/Dex, Turn Resistance, Unholy Toughness, and grave link." },
+  { level = 1, anchor = "rebuke_undead", name = "Rebuke Undead", summary = "Su: Rebuke or command undead 3 + Cha mod times/day as an evil Cleric of equal level." },
+  { level = 5, anchor = "sustenance", name = "Sustenance", summary = "Ex: No longer need to eat or drink, and require only 4 hours of sleep per night." },
+  { level = 10, anchor = "master_of_the_dead", name = "Master of the Dead", summary = "Su: Gain +4 competence bonus on Diplomacy, Intimidate, and Bluff checks with intelligent undead, and immunity to energy drain and ability drain/damage dealt by undead." },
+  { level = 15, anchor = "globe_of_unlife", name = "Undying Resilience", summary = "Ex: Gain 50% fortification against critical hits and sneak attacks, plus +4 resistance bonus vs. death effects and negative energy." },
+  { level = 20, anchor = "lich_transformation", name = "Lich Transformation", summary = "Ex: Undergo Orcus's dark apotheosis to permanently acquire the Lich template (regardless of humanoid/non-humanoid base type) and craft your phylactery at zero XP or gp cost without increasing Level Adjustment." },
+]
+[classes.casting]
+ability = "INT"
+mode = "prepared"
+power = "arcane"
+slots = [
+  { level = 1, slots = [3, 1] },
+  { level = 2, slots = [4, 2] },
+  { level = 3, slots = [4, 2, 1] },
+  { level = 4, slots = [4, 3, 2] },
+  { level = 5, slots = [4, 3, 2, 1] },
+  { level = 6, slots = [4, 3, 3, 2] },
+  { level = 7, slots = [4, 4, 3, 2, 1] },
+  { level = 8, slots = [4, 4, 3, 3, 2] },
+  { level = 9, slots = [4, 4, 4, 3, 2, 1] },
+  { level = 10, slots = [4, 4, 4, 3, 3, 2] },
+  { level = 11, slots = [4, 4, 4, 4, 3, 2, 1] },
+  { level = 12, slots = [4, 4, 4, 4, 3, 3, 2] },
+  { level = 13, slots = [4, 4, 4, 4, 4, 3, 2, 1] },
+  { level = 14, slots = [4, 4, 4, 4, 4, 3, 3, 2] },
+  { level = 15, slots = [4, 4, 4, 4, 4, 4, 3, 2, 1] },
+  { level = 16, slots = [4, 4, 4, 4, 4, 4, 3, 3, 2] },
+  { level = 17, slots = [4, 4, 4, 4, 4, 4, 4, 3, 2, 1] },
+  { level = 18, slots = [4, 4, 4, 4, 4, 4, 4, 3, 3, 2] },
+  { level = 19, slots = [4, 4, 4, 4, 4, 4, 4, 4, 3, 3] },
+  { level = 20, slots = [4, 4, 4, 4, 4, 4, 4, 4, 4, 4] },
+]
+[classes.magic]
+save_dc_ability = "INT"
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple"], weapons = [], armor = ["light", "medium", "heavy"], shields = ["buckler", "light", "heavy"] },
+]
+
+[[classes]]
+id = "Jester"
+name = "Jester"
+zh_name = "弄臣"
+description = "Non-lawful spontaneous 6-level Cha-based arcane trickster and satirical performer (d6, 3/4 BAB, Good Reflex and Will, 6 skill points) disrupting enemies with Fascinate, Taunt, Buffoonery,Inspire Slowness, ViciousLash, Deadly Joke,Cha-to-AC Audacious Defense, and five acrobatic bonus feats."
+kind = "base"
+hit_die = 6
+max_level = 20
+attack = "three_quarter"
+fortitude = "poor"
+reflex = "good"
+will = "good"
+skill_points = 6
+class_skills = [
+  "Appraise",
+  "Balance",
+  "Bluff",
+  "Climb",
+  "Concentration",
+  "TYPE.Craft",
+  "Decipher Script",
+  "Diplomacy",
+  "Disguise",
+  "Escape Artist",
+  "Gather Information",
+  "Hide",
+  "Intimidate",
+  "Jump",
+  "Knowledge (Local)",
+  "Knowledge (Nobility and Royalty)",
+  "Listen",
+  "Move Silently",
+  "Open Lock",
+  "TYPE.Perform",
+  "TYPE.Profession",
+  "Sense Motive",
+  "Sleight of Hand",
+  "Speak Language",
+  "Spellcraft",
+  "Spot",
+  "Tumble",
+  "Use Magic Device",
+]
+requirements = [
+  { alignment = { allowed = ["NG", "CG", "TN", "CN", "NE", "CE"] } },
+]
+feat_pools = [
+  { id = "jester_bonus", name = "Jester Bonus Feat", levels = [2, 7, 10, 13, 19], allowed_types = ["General"], allowed_feats = ["Combat Expertise", "Combat Reflexes", "Deflect Arrows", "Dodge", "Improved Disarm", "Improved Feint", "Improved Initiative", "Improved Trip", "Mobility", "Point Blank Shot", "Precise Shot", "Quick Draw", "Snatch Arrows", "Spring Attack", "Weapon Finesse"] },
+]
+page = 36
+features = [
+  { level = 1, anchor = "proficiencies", name = "Weapon and Armor Proficiency & Armored Jester", summary = "Proficient with all simple weapons plus club, hand crossbow, javelin,kukri, rapier, sap, short sword, shortbow, and whip, and with light armor and bucklers; cast Jester spells in light armor without arcane spell failure." },
+  { level = 1, anchor = "jesters_performance", name = "Jester's Performance (Fascinate & Taunt)", summary = "Su: 1/day per Jester level use Perform (comedy/act) to Fascinate foes within 90 ft. or Taunt foes within 30 ft. (Will DC 10 + 1/2 Jester level + Cha mod or suffer -2 morale penalty on attack rolls and saves [-3 at L8, -4 at L14, -5 at L20] and forced to target Jester)." },
+  { level = 1, anchor = "audacious_defense", name = "Jesters' Audacity (+Cha Dodge AC)", summary = "Ex: When wearing light or no armor, designate one foe per round to gain a dodge bonus to AC equal to +1 (+2 at L5, +3 at L11, +4 at L17, capped at Cha bonus)." },
+  { level = 2, name = "Bonus Feat (1st)", summary = "Select 1st bonus feat from the Jester acrobatic/fencing list." },
+  { level = 3, anchor = "buffoonery", name = "Jester's Performance (Buffoonery)", summary = "Su: Requires Perform (comedy) 6 ranks; slapstick routine dazes 1 fascinated creature (plus 1 per 3 levels above 3rd) for 1 round (Will negates)." },
+  { level = 6, anchor = "inspire_slowness", name = "Jester's Performance (Inspire Slowness)", summary = "Su: Requires Perform (comedy) 9 ranks; mocking routine slows an enemy within 30 ft. (as Slow spell, Will DC 10 + 1/2 level + Cha mod negates)." },
+  { level = 7, name = "Bonus Feat (2nd)", summary = "Select 2nd Jester bonus feat." },
+  { level = 9, anchor = "quips_and_slings", name = "Sharp Wit & Distracting Kip", summary = "Ex: Stand from prone as a free action without provoking AoOs; feint in combat as a move action using Perform (comedy) in place of Bluff." },
+  { level = 10, name = "Bonus Feat (3rd)", summary = "Select 3rd Jester bonus feat." },
+  { level = 12, anchor = "cause_confusion", name = "Jester's Performance (Befuddle)", summary = "Su: Requires Perform (comedy) 15 ranks; sow mass Confusion (Will DC 10 + 1/2 level + Cha mod) among enemies within 30 ft." },
+  { level = 13, name = "Bonus Feat (4th)", summary = "Select 4th Jester bonus feat." },
+  { level = 15, anchor = "scathing_satire", name = "Jester's Performance (Crushing Ridicule)", summary = "Su: Requires Perform (comedy) 18 ranks; shatter enemy spell concentration and strip morale bonuses in 30-ft. radius." },
+  { level = 18, anchor = "deadly_joke", name = "Jester's Performance (Deadly Joke)", summary = "Su: Requires Perform (comedy) 21 ranks; expend 3 daily performance uses to drive a foe into fatal convulsive laughter (Will DC 10 + 1/2 level + Cha mod or helpless laughing, then Fort save or die; 5d6 nonlethal on passed Fort)." },
+  { level = 19, name = "Bonus Feat (5th)", summary = "Select 5th Jester bonus feat." },
+]
+[classes.casting]
+ability = "CHA"
+mode = "spontaneous"
+power = "arcane"
+slots = [
+  { level = 1, slots = [2] },
+  { level = 2, slots = [3, 0] },
+  { level = 3, slots = [3, 1] },
+  { level = 4, slots = [3, 2, 0] },
+  { level = 5, slots = [3, 3, 1] },
+  { level = 6, slots = [3, 3, 2] },
+  { level = 7, slots = [3, 3, 2, 0] },
+  { level = 8, slots = [3, 3, 3, 1] },
+  { level = 9, slots = [3, 3, 3, 2] },
+  { level = 10, slots = [3, 3, 3, 2, 0] },
+  { level = 11, slots = [3, 3, 3, 3, 1] },
+  { level = 12, slots = [3, 3, 3, 3, 2] },
+  { level = 13, slots = [3, 3, 3, 3, 2, 0] },
+  { level = 14, slots = [4, 3, 3, 3, 3, 1] },
+  { level = 15, slots = [4, 4, 3, 3, 3, 2] },
+  { level = 16, slots = [4, 4, 4, 3, 3, 2, 0] },
+  { level = 17, slots = [4, 4, 4, 4, 3, 3, 1] },
+  { level = 18, slots = [4, 4, 4, 4, 4, 3, 2] },
+  { level = 19, slots = [4, 4, 4, 4, 4, 4, 3] },
+  { level = 20, slots = [4, 4, 4, 4, 4, 4, 4] },
+]
+known = [
+  { level = 1, slots = [4] },
+  { level = 2, slots = [5, 2] },
+  { level = 3, slots = [6, 3] },
+  { level = 4, slots = [6, 3, 2] },
+  { level = 5, slots = [6, 4, 3] },
+  { level = 6, slots = [6, 4, 3] },
+  { level = 7, slots = [6, 4, 4, 2] },
+  { level = 8, slots = [6, 4, 4, 3] },
+  { level = 9, slots = [6, 4, 4, 3] },
+  { level = 10, slots = [6, 4, 4, 4, 2] },
+  { level = 11, slots = [6, 4, 4, 4, 3] },
+  { level = 12, slots = [6, 4, 4, 4, 3] },
+  { level = 13, slots = [6, 4, 4, 4, 4, 2] },
+  { level = 14, slots = [6, 4, 4, 4, 4, 3] },
+  { level = 15, slots = [6, 4, 4, 4, 4, 3] },
+  { level = 16, slots = [6, 5, 4, 4, 4, 4, 2] },
+  { level = 17, slots = [6, 5, 5, 4, 4, 4, 3] },
+  { level = 18, slots = [6, 5, 5, 5, 4, 4, 3] },
+  { level = 19, slots = [6, 5, 5, 5, 5, 4, 4] },
+  { level = 20, slots = [6, 5, 5, 5, 5, 5, 4] },
+]
+[classes.magic]
+save_dc_ability = "CHA"
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple"], weapons = ["Hand Crossbow", "Kukri", "Rapier", "Sap", "Shortbow", "Sword (Short)", "Whip"], armor = ["light"], shields = ["buckler"] },
+]
+
+[[classes]]
+id = "Mountebank (Dragon Compendium)"
+name = "Mountebank (Dragon Compendium)"
+zh_name = "契魔骗徒"
+description = "Non-good infernal-pact con artist and dimensional skirmisher (d6, 3/4 BAB, Good Reflex, 6 skill points) wielding Beguiling Stare, Deceptive Attack (+1d6 to +5d6), and an Infernal Patron pool powering Alter Self, Displacement, Dimension Door, and Plane Shift before Half-Fiend apotheosis."
+kind = "base"
+hit_die = 6
+max_level = 20
+attack = "three_quarter"
+fortitude = "poor"
+reflex = "good"
+will = "poor"
+skill_points = 6
+class_skills = [
+  "Appraise",
+  "Balance",
+  "Bluff",
+  "Concentration",
+  "TYPE.Craft",
+  "Decipher Script",
+  "Diplomacy",
+  "Disable Device",
+  "Disguise",
+  "Escape Artist",
+  "Forgery",
+  "Gather Information",
+  "Hide",
+  "Intimidate",
+  "Knowledge (Arcana)",
+  "Knowledge (Local)",
+  "Knowledge (The Planes)",
+  "Listen",
+  "Move Silently",
+  "Open Lock",
+  "TYPE.Perform",
+  "TYPE.Profession",
+  "Search",
+  "Sense Motive",
+  "Sleight of Hand",
+  "Speak Language",
+  "Spellcraft",
+  "Spot",
+  "Tumble",
+  "Use Magic Device",
+]
+requirements = [
+  { alignment = { allowed = ["LN", "TN", "CN", "LE", "NE", "CE"] } },
+]
+feat_pools = [
+  { id = "mountebank_bonus", name = "Mountebank Bonus Feat", levels = [5, 10, 15], allowed_types = ["General"], allowed_feats = ["Alertness", "Combat Expertise", "Deceitful", "Deft Hands", "Dodge", "Improved Feint", "Improved Initiative", "Iron Will", "Lightning Reflexes", "Negotiator", "Nimble Fingers", "Persuasive", "Quick Draw", "Skill Focus", "Stealthy", "Weapon Finesse"] },
+]
+page = 42
+features = [
+  { level = 1, anchor = "proficiencies", name = "Weapon and Armor Proficiency & Infernal Pact", summary = "Sworn to an archdevil or demon prince; proficient with all simple weapons plus hand crossbow, rapier, sap, shortbow, and short sword, and with light armor (no shields)." },
+  { level = 1, anchor = "beguiling_stare", name = "Beguiling Stare", summary = "Su: Standard action (move action at L7, swift action at L13) targets a living creature within 30 ft.; failed Will save (DC 10 + 1/2 Mountebank level + Cha mod) leaves target beguiled (loses Dex bonus to AC and suffers -2 Spot/Listen/Sense Motive) until end of your next turn." },
+  { level = 2, anchor = "deceptive_attack", name = "Deceptive Attack +1d6", summary = "Ex: Deal +1d6 bonus precision damage (+2d6 at L6, +3d6 at L10, +4d6 at L14, +5d6 at L18) against targets under your Beguiling Stare or denied Dexterity bonus to AC." },
+  { level = 3, anchor = "infernal_patron", name = "Infernal Patron & Mass Beguile", summary = "Su/Sp: Gain an Infernal Patron pool of (1/2 Mountebank level + Cha mod, min 1) daily charges; spend 1 charge for Mass Beguile (Beguiling Stare against up to Cha mod targets within 30 ft.)." },
+  { level = 4, anchor = "infernal_guise", name = "Infernal Guise (Alter Self)", summary = "Sp: Spend 1 Infernal Patron charge to use Alter Self (CL = Mountebank level)." },
+  { level = 5, name = "Bonus Feat (1st)", summary = "Select 1st Mountebank bonus feat." },
+  { level = 6, anchor = "slippery_mind", name = "Slippery Mind & Deceptive Attack +2d6", summary = "Ex: Reroll a failed Will save against an enchantment 1 round later; Deceptive Attack rises to +2d6." },
+  { level = 7, name = "Swift Beguiling Stare (Move Action)", summary = "Use Beguiling Stare as a move action." },
+  { level = 8, anchor = "infernal_defense", name = "Infernal Defense (Displacement)", summary = "Sp: Spend 1 Infernal Patron charge as an immediate/standard action to gain Displacement (50% miss chance) for Cha mod rounds." },
+  { level = 10, anchor = "infernal_jaunt", name = "Infernal Jaunt, Bonus Feat & Deceptive Attack +3d6", summary = "Sp: Spend 1 Infernal Patron charge as a move action to teleport as Dimension Door (leaves sulfur smoke); gain 2nd bonus feat; Deceptive Attack +3d6." },
+  { level = 12, anchor = "infernal_curse", name = "Damning Strike", summary = "Su: Spend 1 Infernal Patron charge on a Deceptive Attack to inflict Bestow Curse (Will DC 10 + 1/2 level + Cha mod)." },
+  { level = 13, name = "Instant Beguiling Stare (Swift Action)", summary = "Use Beguiling Stare as a swift action." },
+  { level = 14, anchor = "infernal_aspect", name = "Infernal Aspect & Deceptive Attack +4d6", summary = "Su: Gain Fire and Cold Resistance 10 and DR 5/good or silver; Deceptive Attack rises to +4d6." },
+  { level = 15, name = "Bonus Feat (3rd)", summary = "Select 3rd Mountebank bonus feat." },
+  { level = 16, anchor = "infernal_ferry", name = "Infernal Ferry (Teleport / Plane Shift)", summary = "Sp: Spend 2 Infernal Patron charges to cast Greater Teleport or Plane Shift (between Material Plane and patron's Lower Plane)." },
+  { level = 18, name = "Deceptive Attack +5d6", summary = "Deceptive Attack bonus damage reaches +5d6." },
+  { level = 20, anchor = "souls_price", name = "Soul's Price (Half-Fiend Apotheosis)", summary = "Ex: Acquire the Half-Fiend template (+4 Str, +4 Dex, +2 Con, +4 Int, +2 Cha, wings, smite good, SLAs, SR, immunities) as your infernal patron claims eternal dominion over your soul." },
+]
+[classes.magic]
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple"], weapons = ["Hand Crossbow", "Rapier", "Sap", "Shortbow", "Sword (Short)"], armor = ["light"], shields = [] },
+]
+
+[[classes]]
+id = "Savant"
+name = "Savant"
+zh_name = "博学者"
+description = "Versatile d8 polymath adventurer (3/4 BAB, Good Will, 6 skill points, ALL skills as class skills) mastering Trapfinding, Academic Lore, team-wide Skill/Attack/Spell Assistance, Talent Lore bonus feats, Sneak Attack (+1d6 to +4d6), and dual 4-level Arcane (L5+) & Divine (L10+) spellcasting."
+kind = "base"
+hit_die = 8
+max_level = 20
+attack = "three_quarter"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 6
+class_skills = [
+  "Appraise",
+  "Autohypnosis",
+  "Balance",
+  "Bluff",
+  "Climb",
+  "Concentration",
+  "TYPE.Craft",
+  "Decipher Script",
+  "Diplomacy",
+  "Disable Device",
+  "Disguise",
+  "Escape Artist",
+  "Forgery",
+  "Gather Information",
+  "Handle Animal",
+  "Heal",
+  "Hide",
+  "Intimidate",
+  "Jump",
+  "TYPE.Knowledge",
+  "Listen",
+  "Move Silently",
+  "Open Lock",
+  "TYPE.Perform",
+  "TYPE.Profession",
+  "Ride",
+  "Search",
+  "Sense Motive",
+  "Sleight of Hand",
+  "Speak Language",
+  "Spellcraft",
+  "Spot",
+  "Survival",
+  "Swim",
+  "Tumble",
+  "Use Magic Device",
+  "Use Psionic Device",
+  "Use Rope",
+]
+feat_pools = [
+  { id = "savant_talent_lore", name = "Savant Talent Lore Feat", levels = [2, 6, 12, 18], allowed_types = ["General", "Fighter", "Metamagic", "ItemCreation"], allowed_feats = [] },
+]
+page = 45
+features = [
+  { level = 1, anchor = "proficiencies", name = "Weapon and Armor Proficiency & Universal Scholar", summary = "All skills are class skills for a Savant; proficient with all simple and martial weapons, light and medium armor, and light shields (no ASF on Savant arcane spells in light armor)." },
+  { level = 1, anchor = "academic_lore", name = "Academic Lore & Trapfinding", summary = "Ex: Make Academic Lore checks (1d20 + Savant level + Int mod) as Bardic Knowledge; locate and disarm DC 21+ and magical traps as a Rogue." },
+  { level = 1, anchor = "skill_assistance", name = "Skill Assistance (5 ft.)", summary = "Ex: Lend half your ranks in a skill (or +4 Aid Another bonus) to allies within 5 ft. (+5 ft. radius at L4, L8, L11, L14, L17, reaching 35 ft.)." },
+  { level = 2, name = "Talent Lore (1st Bonus Feat)", summary = "Select any 1 General, Fighter, Item Creation, or Metamagic feat for which you meet prerequisites (additional Talent Lore feats at L6, L12, and L18)." },
+  { level = 3, anchor = "sneak_attack", name = "Sneak Attack +1d6", summary = "Ex: Deal +1d6 sneak attack damage against flanked or flat-footed foes (+2d6 at L9, +3d6 at L15, +4d6 at L20)." },
+  { level = 5, anchor = "arcane_lore", name = "Arcane Lore (1st–4th Level Arcane Spells)", summary = "Prepare and cast 1st–4th level Int-based arcane spells from a spellbook (drawn from the Savant arcane list; castable in light armor without arcane spell failure)." },
+  { level = 6, name = "Talent Lore (2nd Bonus Feat)", summary = "Gain 2nd Talent Lore bonus feat." },
+  { level = 7, anchor = "combat_assistance", name = "Combat Assistance", summary = "Ex: Aid Another in combat grants allies within Skill Assistance range +4 attack or +4 AC (instead of +2) and can target up to Int mod allies as a standard action." },
+  { level = 9, name = "Sneak Attack +2d6", summary = "Sneak Attack damage rises to +2d6." },
+  { level = 10, anchor = "divine_lore", name = "Divine Lore (1st–4th Level Divine Spells)", summary = "Prepare and cast 1st–4th level Wis-based divine spells (1 slot per unlocked level + Wis bonus slots: 1st at L10, 2nd at L12, 3rd at L14, 4th at L16) alongside Arcane Lore." },
+  { level = 12, name = "Talent Lore (3rd Bonus Feat)", summary = "Gain 3rd Talent Lore bonus feat." },
+  { level = 13, anchor = "effortless_learning", name = "Effortless Learning & Spell Assistance", summary = "Ex: Share known/prepared touch buffs with allies in Assistance range and gain +2 insight on Use Magic Device and Spellcraft." },
+  { level = 15, name = "Sneak Attack +3d6", summary = "Sneak Attack damage rises to +3d6." },
+  { level = 18, name = "Talent Lore (4th Bonus Feat)", summary = "Gain 4th Talent Lore bonus feat." },
+  { level = 20, name = "Sneak Attack +4d6 & Grand Savant", summary = "Sneak Attack reaches +4d6; master of all four Savant disciplines." },
+]
+[classes.casting]
+ability = "INT"
+mode = "prepared"
+power = "arcane"
+slots = [
+  { level = 5, slots = [0, 1] },
+  { level = 6, slots = [0, 1] },
+  { level = 7, slots = [0, 2, 0] },
+  { level = 8, slots = [0, 2, 1] },
+  { level = 9, slots = [0, 2, 1] },
+  { level = 10, slots = [0, 2, 2, 0] },
+  { level = 11, slots = [0, 3, 2, 1] },
+  { level = 12, slots = [0, 3, 2, 1] },
+  { level = 13, slots = [0, 3, 2, 2, 0] },
+  { level = 14, slots = [0, 3, 3, 2, 1] },
+  { level = 15, slots = [0, 3, 3, 2, 1] },
+  { level = 16, slots = [0, 4, 3, 2, 2] },
+  { level = 17, slots = [0, 4, 3, 3, 2] },
+  { level = 18, slots = [0, 4, 3, 3, 2] },
+  { level = 19, slots = [0, 4, 4, 3, 3] },
+  { level = 20, slots = [0, 4, 4, 4, 3] },
+]
+[classes.magic]
+save_dc_ability = "INT"
+list_access = [
+  { at_level = 5, list = "Wizard", max_spell_level = 4, divine_unless_on = [], target_class = "Savant", power = "arcane" },
+  { at_level = 10, list = "Cleric", max_spell_level = 4, divine_unless_on = ["Wizard", "Sorcerer"], target_class = "Savant", power = "divine" },
+]
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple", "Martial"], weapons = [], armor = ["light", "medium"], shields = ["buckler", "light"] },
+]
+
+[[classes]]
+id = "Sha'ir"
+name = "Sha'ir"
+zh_name = "沙伊尔唤灵师"
+description = "Cha-based 9-level genie-pact spellcaster (d4, 1/2 BAB, Good Will) whose Tiny elemental Gen familiar fetches any Sorcerer/Wizard arcane spell (known in rounds, unknown in minutes) or divine spell from 9 elemental/cosmic Domains via Diplomacy checks."
+kind = "base"
+hit_die = 4
+max_level = 20
+attack = "half"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = [
+  "Bluff",
+  "Concentration",
+  "TYPE.Craft",
+  "Decipher Script",
+  "Diplomacy",
+  "Knowledge (Arcana)",
+  "Knowledge (The Planes)",
+  "TYPE.Profession",
+  "Sense Motive",
+  "Spellcraft",
+]
+page = 51
+features = [
+  { level = 1, anchor = "proficiencies", name = "Weapon and Armor Proficiency", summary = "Proficient with club, dagger, heavy crossbow, light crossbow, quarterstaff, and scimitar; not proficient with any armor or shields." },
+  { level = 1, anchor = "summon_gen", name = "Summon Gen Familiar & Genie-Fetched Spellcasting", summary = "Su: Bond an Air, Earth, Fire, or Water Gen familiar that fetches Sorcerer/Wizard arcane spells (1d4 + spell level rounds if known, 1d6 + spell level minutes if unknown) or divine spells from the Air, Chaos, Earth, Fire, Knowledge, Law, Luck, Sun, and Water domains (1d6 + spell level hours) via Diplomacy check (DC 20 + 2 x spell level + modifiers, +2/Sha'ir level); retrieved spells remain ready for 1 hour/Sha'ir level; Cha governs bonus slots, max spell level, and save DCs." },
+  { level = 3, anchor = "recognize_genie_works", name = "Recognize Genie Works", summary = "Su: Detect and identify magic or craftsmanship wrought by genies within 30 ft. via Spellcraft/Knowledge (The Planes) (+2 competence bonus on Diplomacy with genies)." },
+  { level = 5, anchor = "elemental_protection", name = "Elemental Protection", summary = "Su: Gain Energy Resistance 5 to your Gen's associated element (electricity, acid, fire, or cold) and survive naturally on the four Inner Elemental Planes (breathable atmosphere, immunity to planar fire/pressure traits)." },
+  { level = 7, anchor = "call_janni", name = "Call Janni", summary = "Sp: 1/week call a Janni (as Lesser Planar Ally, no XP cost; Diplomacy bargaining applies)." },
+  { level = 9, anchor = "elemental_travel", name = "Elemental Travel", summary = "Sp: 1/day Plane Shift yourself and up to 1 willing creature/level between the Material Plane and any Elemental Plane." },
+  { level = 11, anchor = "craft_genie_prison", name = "Craft Genie Prison", summary = "Craft magic lamps, bottles, or rings capable of binding or housing genies (treat as having Craft Wondrous Item for genie vessels)." },
+  { level = 13, anchor = "call_genie", name = "Call Genie", summary = "Sp: 1/month call a Dao, Djinni, Efreeti, Marid, or Noble Genie (as Planar Ally / Greater Planar Ally at L17, negotiated via Diplomacy)." },
+]
+[classes.casting]
+ability = "CHA"
+mode = "prepared"
+power = "arcane"
+slots = [
+  { level = 1, slots = [4, 2] },
+  { level = 2, slots = [5, 3] },
+  { level = 3, slots = [5, 3, 2] },
+  { level = 4, slots = [5, 4, 3] },
+  { level = 5, slots = [5, 4, 3, 2] },
+  { level = 6, slots = [5, 4, 4, 3] },
+  { level = 7, slots = [5, 5, 4, 3, 2] },
+  { level = 8, slots = [5, 5, 4, 4, 3] },
+  { level = 9, slots = [5, 5, 5, 4, 3, 2] },
+  { level = 10, slots = [5, 5, 5, 4, 4, 3] },
+  { level = 11, slots = [5, 5, 5, 5, 4, 3, 2] },
+  { level = 12, slots = [5, 5, 5, 5, 4, 4, 3] },
+  { level = 13, slots = [5, 5, 5, 5, 5, 4, 3, 2] },
+  { level = 14, slots = [5, 5, 5, 5, 5, 4, 4, 3] },
+  { level = 15, slots = [5, 5, 5, 5, 5, 5, 4, 3, 2] },
+  { level = 16, slots = [5, 5, 5, 5, 5, 5, 4, 4, 3] },
+  { level = 17, slots = [5, 5, 5, 5, 5, 5, 5, 4, 3, 2] },
+  { level = 18, slots = [5, 5, 5, 5, 5, 5, 5, 4, 4, 3] },
+  { level = 19, slots = [5, 5, 5, 5, 5, 5, 5, 5, 4, 4] },
+  { level = 20, slots = [5, 5, 5, 5, 5, 5, 5, 5, 5, 5] },
+]
+[classes.magic]
+save_dc_ability = "CHA"
+list_access = [
+  { at_level = 1, list = "Wizard", divine_unless_on = [], target_class = "Sha'ir", power = "arcane" },
+]
+proficiencies = [
+  { level = 1, weapon_groups = [], weapons = ["Club", "Crossbow (Heavy)", "Crossbow (Light)", "Dagger", "Quarterstaff", "Scimitar"], armor = [], shields = [] },
+]
+
+[[classes]]
+id = "Urban Druid"
+name = "Urban Druid"
+zh_name = "都市德鲁伊"
+description = "Cha-based 9-level prepared divine steward of living cities (d8, 3/4 BAB, Good Fortitude and Will, 4 skill points) spontaneously casting Repair Damage spells, bonding an Urban Companion (including Animated Objects), fighting in alleys, and assuming Humanoid, Vermin, and Huge Animated Object Urban Shapes."
+kind = "base"
+hit_die = 8
+max_level = 20
+attack = "three_quarter"
+fortitude = "good"
+reflex = "poor"
+will = "good"
+skill_points = 4
+class_skills = [
+  "Bluff",
+  "Concentration",
+  "TYPE.Craft",
+  "Diplomacy",
+  "Disguise",
+  "Gather Information",
+  "Heal",
+  "Intimidate",
+  "Knowledge (Architecture and Engineering)",
+  "Knowledge (History)",
+  "Knowledge (Local)",
+  "TYPE.Perform",
+  "TYPE.Profession",
+  "Sense Motive",
+  "Speak Language",
+  "Spellcraft",
+  "Survival",
+]
+page = 57
+features = [
+  { level = 1, anchor = "proficiencies", name = "Weapon and Armor Proficiency & Spontaneous Repair", summary = "Proficient with club, crossbow (hand, light, heavy), dagger, quarterstaff, rapier, sap, shortbow, and short sword, plus padded, leather, and studded leather armor and bucklers/light shields; prepares Cha-based divine spells (Errata p. 61: forged urban item as divine focus) and spontaneously converts any prepared spell into a Repair Damage spell of equal or lower level." },
+  { level = 1, anchor = "city_sense", name = "City Sense, Favored City & Urban Companion", summary = "Ex: +2 competence bonus on Gather Information and Knowledge (Local); choose 1 Favored City (+2 Bluff, Diplomacy, Gather Information, Intimidate, and Initiative inside it; +1 Favored City every 3 levels, rising to +4/+6 bonuses); bond an Urban Companion (Small Animated Object, dog, hawk, monstrous centipede/spider, rat, or snake)." },
+  { level = 2, anchor = "crowdwalk", name = "Crowdwalk", summary = "Ex: Move through city crowds at normal speed without penalty or hindrance." },
+  { level = 3, anchor = "alley_fighting", name = "Alley Fighting", summary = "Ex: In streets, corridors, or spaces <= 10 ft. wide, gain +1 competence bonus on melee attack rolls and +2 dodge bonus to AC when adjacent to a wall or structure." },
+  { level = 4, anchor = "disease_immunity", name = "Disease Immunity", summary = "Ex: Immune to all diseases, including supernatural and magical diseases (such as mummy rot and lycanthropy)." },
+  { level = 5, anchor = "urban_shape", name = "Urban Shape (1/day)", summary = "Su (Errata p. 61): Transform 1/day (2/day L6, 3/day L7, 4/day L10, 5/day L14, 6/day L18) for 1 hr/level into a Small/Medium Humanoid (as Alter Self), Small/Medium urban Animal, or Small/Medium Animated Object (retaining Con score + Construct bonus HP by size; Large at L8, Tiny at L11, Vermin/Swarm at L12, Huge Animated Object at L16, Gargantuan at L20)." },
+  { level = 8, name = "Urban Shape (Large)", summary = "Urban Shape includes Large urban animals and Large Animated Objects." },
+  { level = 9, anchor = "information_network", name = "Information Network & Immunity to Poison", summary = "Ex: Gather Information checks take 1d4x10 minutes instead of 1d4+1 hours; immune to all organic, mineral, and alchemical poisons." },
+  { level = 11, name = "Urban Shape (Tiny)", summary = "Urban Shape includes Tiny urban animals and Tiny Animated Objects." },
+  { level = 12, name = "Urban Shape (Vermin)", summary = "Urban Shape includes Tiny to Large Vermin forms." },
+  { level = 13, anchor = "a_thousand_faces", name = "A Thousand Faces", summary = "Su: Alter physical appearance at will as Disguise Self / Alter Self facial features." },
+  { level = 15, anchor = "timeless_body", name = "Timeless Body", summary = "Ex: No longer take ability score penalties for aging." },
+  { level = 16, name = "Urban Shape (Huge Animated Object)", summary = "Urban Shape includes Huge Animated Objects (40 bonus Construct HP, hardness up to material)." },
+  { level = 20, name = "Urban Shape (Gargantuan Animated Object)", summary = "Urban Shape includes Gargantuan Animated Objects (60 bonus Construct HP) up to 6/day." },
+]
+[classes.casting]
+ability = "CHA"
+mode = "prepared"
+power = "divine"
+slots = [
+  { level = 1, slots = [3, 1] },
+  { level = 2, slots = [4, 2] },
+  { level = 3, slots = [4, 2, 1] },
+  { level = 4, slots = [5, 3, 2] },
+  { level = 5, slots = [5, 3, 2, 1] },
+  { level = 6, slots = [5, 3, 3, 2] },
+  { level = 7, slots = [6, 4, 3, 2, 1] },
+  { level = 8, slots = [6, 4, 3, 3, 2] },
+  { level = 9, slots = [6, 4, 4, 3, 2, 1] },
+  { level = 10, slots = [6, 4, 4, 3, 3, 2] },
+  { level = 11, slots = [6, 5, 4, 4, 3, 2, 1] },
+  { level = 12, slots = [6, 5, 4, 4, 3, 3, 2] },
+  { level = 13, slots = [6, 5, 5, 4, 4, 3, 2, 1] },
+  { level = 14, slots = [6, 5, 5, 4, 4, 3, 3, 2] },
+  { level = 15, slots = [6, 5, 5, 5, 4, 4, 3, 2, 1] },
+  { level = 16, slots = [6, 5, 5, 5, 4, 4, 3, 3, 2] },
+  { level = 17, slots = [6, 5, 5, 5, 5, 4, 4, 3, 2, 1] },
+  { level = 18, slots = [6, 5, 5, 5, 5, 4, 4, 3, 3, 2] },
+  { level = 19, slots = [6, 5, 5, 5, 5, 5, 4, 4, 3, 3] },
+  { level = 20, slots = [6, 5, 5, 5, 5, 5, 4, 4, 4, 4] },
+]
+[classes.magic]
+save_dc_ability = "CHA"
+proficiencies = [
+  { level = 1, weapon_groups = [], weapons = ["Club", "Crossbow (Heavy)", "Crossbow (Light)", "Dagger", "Hand Crossbow", "Quarterstaff", "Rapier", "Sap", "Shortbow", "Sword (Short)"], armor = ["light"], shields = ["buckler", "light"] },
+]
+
+# ------------------------------------------------------------------------------
+# Section 3: Chapter 3 Prestige Classes (9 Prestige Classes, pp. 67–87)
+#   Note: Force Missile Mage (pp. 78–80) is canonically owned by
+#   city_of_splendors_waterdeep and omitted here.
+# ------------------------------------------------------------------------------
+
+[[classes]]
+id = "Aerial Avenger"
+name = "Aerial Avenger"
+zh_name = "苍穹复仇者"
+description = "10-level full-BAB d8 aerial skirmisher mastering Flyby Attack, airborne Momentum (+1 to +3 damage), Power Dive (+1d6/+2d6), cumulative +10/+20 ft. fly Speed, +50% airborne ranged Range Increase, multi-target Swoop, and improved flight maneuverability."
+kind = "prestige"
+hit_die = 8
+max_level = 10
+attack = "full"
+fortitude = "poor"
+reflex = "good"
+will = "poor"
+skill_points = 4
+class_skills = [
+  "Balance",
+  "Climb",
+  "TYPE.Craft",
+  "Escape Artist",
+  "Intimidate",
+  "Jump",
+  "Listen",
+  "Spot",
+  "Survival",
+  "Tumble",
+]
+requirements = [
+  { base_save = { save = "Reflex", min = 3 } },
+  { skill_ranks = { specs = [{ name = "Tumble", is_type = false, min_ranks = 5 }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Dodge" }, { kind = "name", value = "Mobility" }], excluded = [], min_count = 2 } },
+]
+page = 67
+features = [
+  { level = 1, name = "Weapon Proficiency & Flyby Attack", summary = "Proficient with all simple and martial weapons (no armor or shields); gain Flyby Attack as a bonus feat." },
+  { level = 2, name = "Momentum +1 & Power Dive +1d6", summary = "Ex: Gain +1 competence bonus on airborne weapon damage (+2 at L5, +3 at L8) and deal +1d6 bonus damage on a diving aerial charge (+2d6 at L7)." },
+  { level = 3, name = "Speed +10 ft.", summary = "Ex (Errata p. 67): Increase fly speed by +10 ft. (rises cumulatively to +20 ft. at L8)." },
+  { level = 4, name = "Death From Above +1 & Range Increase (+50%)", summary = "Ex: +1 competence bonus on attacks from higher elevation while airborne (+2 at L9); ranged weapons and ranged-attack spells fired while airborne increase range increments/ranges by 50%." },
+  { level = 5, name = "Momentum +2", summary = "Airborne Momentum competence damage bonus rises to +2." },
+  { level = 6, name = "Swoop", summary = "Ex: Full-round straight-line flight up to fly speed makes one melee attack against each foe passed along path (-2 cumulative attack penalty per target after the first)." },
+  { level = 7, name = "Erratic Flyer & Power Dive +2d6", summary = "Ex: +4 dodge bonus to AC against ranged attacks while flying; Power Dive rises to +2d6." },
+  { level = 8, name = "Momentum +3 & Speed +20 ft.", summary = "Momentum reaches +3; cumulative fly speed bonus reaches +20 ft." },
+  { level = 9, name = "Agile Flyer & Death From Above +2", summary = "Ex: Flight maneuverability improves by 1 category (max perfect); Death From Above rises to +2." },
+  { level = 10, name = "Deadly Swoop", summary = "Ex: Swoop attacks suffer no cumulative multi-target penalty and automatically threaten critical hits on natural rolls 2 points wider." },
+]
+[classes.magic]
+bonus_feats = [
+  { level = 1, feat = "Flyby Attack" },
+]
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple", "Martial"], weapons = [], armor = [], shields = [] },
+]
+entry_states = ["Innate fly speed or ability to cast Fly at least 2/day"]
+
+[[classes]]
+id = "Arcanopath Monk"
+name = "Arcanopath Monk"
+zh_name = "破魔武僧"
+description = "10-level Lawful d8 anti-arcane martial artist of Limbo's Monastery of Finithamon stacking Monk unarmed/AC/flurry/speed progression while crippling spellcasters via Clap of Deafness, Chop of Silence, Deflect/Reflect Spell, Spell Resistance, Slap of Forgetfulness, and Slap of Dispersion."
+kind = "prestige"
+hit_die = 8
+max_level = 10
+attack = "three_quarter"
+fortitude = "good"
+reflex = "good"
+will = "good"
+skill_points = 4
+class_skills = [
+  "Balance",
+  "Climb",
+  "Concentration",
+  "TYPE.Craft",
+  "Diplomacy",
+  "Escape Artist",
+  "Hide",
+  "Jump",
+  "Knowledge (Arcana)",
+  "Knowledge (Religion)",
+  "Listen",
+  "Move Silently",
+  "TYPE.Perform",
+  "TYPE.Profession",
+  "Sense Motive",
+  "Spellcraft",
+  "Spot",
+  "Swim",
+  "Tumble",
+]
+requirements = [
+  { alignment = { allowed = ["LG", "LN", "LE"] } },
+  { total_bab = { min = 4 } },
+  { skill_ranks = { specs = [{ name = "Knowledge (Arcana)", is_type = false, min_ranks = 8 }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Deflect Arrows" }, { kind = "name", value = "Dodge" }, { kind = "name", value = "Improved Unarmed Strike" }, { kind = "name", value = "Mobility" }], excluded = [], min_count = 4 } },
+]
+page = 69
+features = [
+  { level = 1, name = "Student of Perfection & Clap of Deafness", summary = "Stack Arcanopath Monk levels with Monk levels for unarmed damage, AC bonus, Flurry of Blows, and unarmored speed; Su: 1/round (up to 1/level/day) unarmed strike forces Fort DC 10 + class level + Wis mod or deafens target 1 round (20% verbal ASF)." },
+  { level = 2, name = "Chop of Silence", summary = "Su: 1/round (up to 1/level/day) unarmed strike forces Fort DC 10 + class level + Wis mod or mutes target 1 round (cannot speak or cast verbal spells)." },
+  { level = 3, name = "See Magic", summary = "Su: Continuous Detect Magic vision at will." },
+  { level = 4, name = "Deflect Spell", summary = "Su: With a free hand, pass Reflex save (DC 20 + spell level/enhancements) once per round to deflect incoming ray or ranged touch/missile spells." },
+  { level = 5, name = "Ki Strike (Magic)", summary = "Su: Unarmed strikes count as magic weapons for overcoming damage reduction (Lawful at L8)." },
+  { level = 6, name = "Spell Resistance", summary = "Ex: Gain SR equal to 15 + Arcanopath Monk level (or stack +1/level onto existing Monk Diamond Soul SR)." },
+  { level = 7, name = "Slap of Forgetfulness", summary = "Su: 1/day per 2 class levels, unarmed strike forces Fort DC 10 + class level + Wis mod or strips 1d4 prepared arcane spells / unused arcane spell slots." },
+  { level = 8, name = "Ki Strike (Lawful)", summary = "Su: Unarmed strikes count as lawful-aligned for overcoming damage reduction." },
+  { level = 9, name = "Reflect Spell", summary = "Su: Spells deflected via Deflect Spell by 5+ over the Reflex DC rebound directly back onto the original caster." },
+  { level = 10, name = "Slap of Dispersion", summary = "Su: 1/day unarmed strike triggers a targeted Greater Dispel Magic (CL = character level) stripping active spells on the struck creature." },
+]
+[classes.magic]
+entry_states = ["Slain an arcane spellcaster and accepted into the Monastery of Finithamon in Limbo"]
+
+[[classes]]
+id = "Blessed of Gruumsh"
+name = "Blessed of Gruumsh"
+zh_name = "格乌什受祝者"
+description = "10-level full-BAB d10 one-eyed orc war-champion blessed by Gruumsh with scaling Divine Blessing luck AC (+1 to +4), Fist of Gruumsh (+1d6 to +3d6), Blindsight (5 to 10 ft.), Keen Eye of Gruumsh, Gruumsh's Fury, double-attack Thunderous Roar, and True Orc."
+kind = "prestige"
+hit_die = 10
+max_level = 10
+attack = "full"
+fortitude = "good"
+reflex = "poor"
+will = "poor"
+skill_points = 2
+class_skills = [
+  "Climb",
+  "TYPE.Craft",
+  "Intimidate",
+  "Jump",
+  "Knowledge (Religion)",
+  "Ride",
+  "Spot",
+  "Survival",
+  "Swim",
+]
+requirements = [
+  { alignment = { allowed = ["LN", "TN", "CN", "LE", "NE", "CE"] } },
+  { total_bab = { min = 6 } },
+  { race_matches = { specs = [{ kind = "subtype", value = "Orc" }, { kind = "name", value = "Orc" }, { kind = "name", value = "Half-Orc" }], min_count = 1 } },
+  { skill_ranks = { specs = [{ name = "Knowledge (Religion)", is_type = false, min_ranks = 3 }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Cleave" }, { kind = "name", value = "Exotic Weapon Proficiency" }, { kind = "name", value = "Power Attack" }], excluded = [], min_count = 3 } },
+]
+page = 71
+features = [
+  { level = 1, name = "Divine Blessing +1", summary = "Ex: Gain +1 luck bonus to AC (+2 at L4, +3 at L7, +4 at L10); proficient with all simple/martial weapons, all armor, and shields (except tower shields)." },
+  { level = 2, name = "Fist of Gruumsh +1d6", summary = "Su: 1/day declare before rolling to add +1d6 divine damage to a melee attack (+2d6 at L6, +3d6 at L9)." },
+  { level = 3, name = "Blindsight 5 ft.", summary = "Ex: Missing eye grants supernatural awareness, conferring Blindsight 5 ft. (10 ft. at L7)." },
+  { level = 4, name = "Divine Blessing +2", summary = "Divine Blessing luck bonus to AC rises to +2." },
+  { level = 5, name = "Keen Eye of Gruumsh", summary = "Su: 1/day add a luck bonus equal to Blessed of Gruumsh level to a single attack roll." },
+  { level = 6, name = "Fist of Gruumsh +2d6 & Gruumsh's Fury", summary = "Fist of Gruumsh rises to +2d6; gain Rage 1/day (or +1/day existing Rage)." },
+  { level = 7, name = "Blindsight 10 ft. & Divine Blessing +3", summary = "Blindsight expands to 10 ft.; Divine Blessing rises to +3." },
+  { level = 8, name = "Thunderous Roar of Gruumsh", summary = "Ex: 1/day unleash a war-bellow during a full attack to double the number of melee attacks made that round (at corresponding iterative bonuses)." },
+  { level = 9, name = "Fist of Gruumsh +3d6", summary = "Fist of Gruumsh reaches +3d6." },
+  { level = 10, name = "True Orc & Divine Blessing +4", summary = "Sp: 1/week speak the primal Tongue of Gruumsh, granting all orc/half-orc allies within 100 ft. +4 morale bonus on attacks, saves, and skill checks for 10 minutes; Divine Blessing +4." },
+]
+[classes.magic]
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple", "Martial"], weapons = [], armor = ["light", "medium", "heavy"], shields = ["buckler", "light", "heavy"] },
+]
+entry_states = ["Exotic Weapon Proficiency (Orc Double Axe) and ritual sacrifice of one eye to Gruumsh"]
+
+[[classes]]
+id = "Cerebrex"
+name = "Cerebrex"
+zh_name = "脑枢奥师"
+description = "10-level half-progression (5/10 even levels) d4 cerebral arcane savant rewiring neural pathways for Enigma's Bane, Scent, Aggression Mastery, Blindsense 30 ft., Telepathic Immunity, Blindsight 60 ft., prepared-spell-ripping Twist the Neural Skein, and Int-to-AC Neural Glimpse."
+kind = "prestige"
+hit_die = 4
+max_level = 10
+attack = "half"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = [
+  "Autohypnosis",
+  "Concentration",
+  "TYPE.Craft",
+  "Decipher Script",
+  "Heal",
+  "TYPE.Knowledge",
+  "Listen",
+  "TYPE.Profession",
+  "Search",
+  "Sense Motive",
+  "Spellcraft",
+  "Spot",
+]
+requirements = [
+  { skill_ranks = { specs = [{ name = "Concentration", is_type = false, min_ranks = 8 }, { name = "Craft (Alchemy)", is_type = false, min_ranks = 4 }, { name = "Knowledge (Arcana)", is_type = false, min_ranks = 8 }, { name = "Spellcraft", is_type = false, min_ranks = 8 }], min_count = 4 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Iron Will" }], excluded = [], min_count = 1 } },
+  { spell_type = { specs = [{ spell_type = "Arcane", min_level = 2 }], count = 1 } },
+]
+advancement = [
+  { level = 2, scope = "arcane" },
+  { level = 4, scope = "arcane" },
+  { level = 6, scope = "arcane" },
+  { level = 8, scope = "arcane" },
+  { level = 10, scope = "arcane" },
+]
+page = 73
+features = [
+  { level = 1, name = "Enigma's Bane", summary = "Ex: Add Cerebrex level as a circumstance bonus on Intelligence checks and Int-based skill checks to solve puzzles, codes, mazes, or riddles." },
+  { level = 2, name = "Scent & Spells per Day (+1 Arcane)", summary = "Su: Gain Scent; +1 level of existing arcane spellcasting class at L2, L4, L6, L8, and L10." },
+  { level = 3, name = "Aggression Mastery", summary = "Su: 1/day standard action triggers Barbarian Rage (+4 Str, +4 Con, +2 Will, -2 AC) in yourself or a touched creature (Will negates if unwilling)." },
+  { level = 4, name = "Symphony of Nerves", summary = "Su: Gain +2 competence bonus on Initiative and all Dexterity-based skill checks." },
+  { level = 5, name = "Blindsense 30 ft. & Telepathic Immunity", summary = "Su: Gain Blindsense 30 ft. and toggleable immunity to telepathy, Detect Thoughts, and mental probing." },
+  { level = 6, name = "Eidetic Memory", summary = "Su: Perfect total recall of any page, map, or scene observed, granting +4 insight on Knowledge and Forgery/Search checks." },
+  { level = 7, name = "Clairaudience/Clairvoyance", summary = "Sp: Concentrate 1 minute to use Clairaudience/Clairvoyance at will (CL = character level)." },
+  { level = 8, name = "Blindsight 60 ft.", summary = "Ex: Upgrade Blindsense to full Blindsight out to 60 ft." },
+  { level = 9, name = "Twist the Neural Skein", summary = "Su: 2/day melee touch attack + opposed Will save rips highest-level prepared spells out of an enemy prepared caster's mind as if expended." },
+  { level = 10, name = "Neural Glimpse & Inscrutable Mind", summary = "Su: Add Int modifier as insight bonus to AC (and to Bluff/Diplomacy/Intimidate/Sense Motive out of combat) for class-level rounds/day; +4 bonus on saves vs. mind-affecting, fear, and sleep." },
+]
+
+[[classes]]
+id = "Fleet Runner of Ehlonna"
+name = "Fleet Runner of Ehlonna"
+zh_name = "艾罗娜疾行者"
+description = "10-level NG divine outrider of Ehlonna (d8, 3/4 BAB, Good Reflex and Will, 5/10 divine casting at even levels) gaining +10/+20 ft. Fast Movement, +8 Greater Mobility, bonus Ehlonna Domain, Evasion/Improved Evasion, Lion's Pounce full-attack charge, Run on Water, and 10x Cheetah's Sprint."
+kind = "prestige"
+hit_die = 8
+max_level = 10
+attack = "three_quarter"
+fortitude = "poor"
+reflex = "good"
+will = "good"
+skill_points = 4
+class_skills = [
+  "Balance",
+  "Climb",
+  "Concentration",
+  "TYPE.Craft",
+  "Handle Animal",
+  "Heal",
+  "Hide",
+  "Jump",
+  "Knowledge (Nature)",
+  "Knowledge (Religion)",
+  "Listen",
+  "Move Silently",
+  "TYPE.Profession",
+  "Ride",
+  "Spot",
+  "Survival",
+  "Swim",
+  "Tumble",
+]
+requirements = [
+  { alignment = { allowed = ["NG"] } },
+  { base_save = { save = "Will", min = 3 } },
+  { skill_ranks = { specs = [{ name = "Knowledge (Religion)", is_type = false, min_ranks = 8 }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Dodge" }, { kind = "name", value = "Mobility" }, { kind = "name", value = "Run" }], excluded = [], min_count = 3 } },
+  { spell_type = { specs = [{ spell_type = "Divine", min_level = 1 }], count = 1 } },
+]
+advancement = [
+  { level = 2, scope = "divine" },
+  { level = 4, scope = "divine" },
+  { level = 6, scope = "divine" },
+  { level = 8, scope = "divine" },
+  { level = 10, scope = "divine" },
+]
+page = 75
+features = [
+  { level = 1, name = "Fast Movement +10 ft., Greater Mobility & Additional Domain", summary = "Ex: +10 ft. land speed in light/medium/no armor (+20 ft. at L6; stacks with Barbarian/Monk); +8 dodge bonus to AC vs. movement AoOs (replaces Mobility's +4); select 1 bonus domain from Ehlonna's portfolio (Animal, Celerity, Good, Plant, Sun); proficient with simple/martial weapons, all armor, and non-tower shields." },
+  { level = 2, name = "Evasion & Spells per Day (+1 Divine)", summary = "Ex: Gain Evasion in light/no armor; +1 level of existing divine spellcasting class at L2, L4, L6, L8, and L10." },
+  { level = 3, name = "Woodland Stride", summary = "Ex: Move through natural undergrowth at full speed without damage or impairment." },
+  { level = 4, name = "No Trace", summary = "Ex: Leave no trail in natural surroundings and cannot be tracked unless choosing to (as Trackless Step)." },
+  { level = 5, name = "Lion's Pounce", summary = "Ex: Make a full attack at the end of a charge." },
+  { level = 6, name = "Fast Movement +20 ft. & Swiftness of the Tigress", summary = "Fast Movement rises to +20 ft.; +4 competence bonus on Initiative and Reflex saves." },
+  { level = 7, name = "Run on Water", summary = "Su: Move across liquid surfaces at full speed provided you begin and end movement on solid ground (or maintain Run speed)." },
+  { level = 8, name = "Grace of the Cougar", summary = "Ex: Always treated as having a running start on Jump checks (+4 competence Jump/Balance)." },
+  { level = 9, name = "Improved Evasion", summary = "Ex: Take no damage on passed Reflex saves and half damage on failed Reflex saves." },
+  { level = 10, name = "Cheetah's Sprint", summary = "Ex: 1/hour charge or run at 10x normal speed for 1 round." },
+]
+[classes.magic]
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple", "Martial"], weapons = [], armor = ["light", "medium", "heavy"], shields = ["buckler", "light", "heavy"] },
+]
+entry_states = ["Patron deity Ehlonna"]
+
+[[classes]]
+id = "Flux Adept"
+name = "Flux Adept"
+zh_name = "流变行者"
+description = "10-level physiological-mastery spellcaster (d6, 1/2 BAB, Good Fortitude and Will, 5/10 casting at odd levels) sculpting internal humors for Grace Through Will, Pheromonic Control, Thermoregulation, Iron Stomach, acidic Bitter Tides, Boiling Blood, and true Regeneration."
+kind = "prestige"
+hit_die = 6
+max_level = 10
+attack = "half"
+fortitude = "good"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = [
+  "Autohypnosis",
+  "Balance",
+  "Concentration",
+  "TYPE.Craft",
+  "Escape Artist",
+  "Heal",
+  "Knowledge (Arcana)",
+  "Knowledge (Nature)",
+  "Listen",
+  "TYPE.Profession",
+  "Spellcraft",
+  "Spot",
+  "Survival",
+  "Tumble",
+]
+requirements = [
+  { skill_ranks = { specs = [{ name = "Heal", is_type = false, min_ranks = 5 }, { name = "Knowledge (Arcana)", is_type = false, min_ranks = 8 }], min_count = 2 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Endurance" }, { kind = "name", value = "Great Fortitude" }], excluded = [], min_count = 2 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "type", value = "Metamagic" }], excluded = [], min_count = 1 } },
+  { spellcasting_level = { level = 3, scope = "any" } },
+]
+advancement = [
+  { level = 1, scope = "any" },
+  { level = 3, scope = "any" },
+  { level = 5, scope = "any" },
+  { level = 7, scope = "any" },
+  { level = 9, scope = "any" },
+]
+page = 76
+features = [
+  { level = 1, name = "Grace Through Will & Spells per Day (+1 Existing)", summary = "Ex: Add 1/2 Flux Adept level (min +1) to Balance, Climb, Escape Artist, and Tumble checks; +1 level of existing spellcasting class at L1, L3, L5, L7, and L9." },
+  { level = 2, name = "Pheromonic Control & Thermoregulation", summary = "Ex/Su: Cast Eagle's Splendor (self) 3/day and gain +2 bonus on Cha checks vs. scent creatures; Endure Elements continuously + +2 saves vs. fire and cold (Fire/Cold Resistance 10 at L6)." },
+  { level = 3, name = "Iron Stomach", summary = "Ex: +4 bonus on Fortitude saves vs. ingested poisons, nausea, and disease (immunity to poison at L7)." },
+  { level = 4, name = "Bitter Tides", summary = "Su: 3/day spit a 30-ft. line or ranged touch of caustic bile dealing 4d6 acid damage (Reflex DC 10 + class level + Con mod halves)." },
+  { level = 5, name = "Sense Flux", summary = "Su: Detect physiological states, health, poison, disease, and shapeshifters within 30 ft." },
+  { level = 6, name = "Polyglot & Improved Thermoregulation", summary = "Su: Retune vocal cords for Tongues at will; gain Fire and Cold Resistance 10." },
+  { level = 7, name = "Venom Immunity", summary = "Ex: Complete immunity to all poisons." },
+  { level = 8, name = "Boiling Blood", summary = "Su: Piercing/slashing melee attackers take 2d6 fire/acid splash damage per hit." },
+  { level = 9, name = "Indomitable Form", summary = "Ex: Immunity to stunning, paralysis, petrification, and unwilling polymorph." },
+  { level = 10, name = "Regeneration 2", summary = "Ex: Gain Regeneration 2 (overcome only by fire and negative energy) and regrow severed limbs." },
+]
+
+[[classes]]
+id = "Monk of the Enabled Hand"
+name = "Monk of the Enabled Hand"
+zh_name = "启手武僧"
+description = "5-level Lawful d8 disarm-and-counterstrike monastic prestige class stacking full Monk unarmed/AC/flurry/speed progression while mastering Shim Soo touch strikes, Ki Strike (Lawful), Kol Soo immediate counterattacks, Kong Soo oversized disarming, and Lung Soo knockback strikes."
+kind = "prestige"
+hit_die = 8
+max_level = 5
+attack = "three_quarter"
+fortitude = "good"
+reflex = "good"
+will = "good"
+skill_points = 4
+class_skills = [
+  "Balance",
+  "Climb",
+  "Concentration",
+  "TYPE.Craft",
+  "Diplomacy",
+  "Escape Artist",
+  "Hide",
+  "Jump",
+  "Knowledge (Religion)",
+  "Listen",
+  "Move Silently",
+  "TYPE.Perform",
+  "TYPE.Profession",
+  "Sense Motive",
+  "Spot",
+  "Swim",
+  "Tumble",
+]
+requirements = [
+  { alignment = { allowed = ["LG", "LN", "LE"] } },
+  { total_bab = { min = 4 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Combat Expertise" }, { kind = "name", value = "Deflect Arrows" }, { kind = "name", value = "Improved Disarm" }, { kind = "name", value = "Improved Unarmed Strike" }], excluded = [], min_count = 4 } },
+]
+page = 80
+features = [
+  { level = 1, name = "Monk Abilities & Shim Soo ('Mind Over Hand')", summary = "Stack class levels with Monk for unarmed damage, AC bonus, Flurry of Blows, and unarmored speed; Su: 1/round (up to 1 + class level/day) resolve an unarmed melee attack as a melee touch attack ignoring armor/shield/natural armor." },
+  { level = 2, name = "Ki Strike (Lawful)", summary = "Su: Unarmed strikes count as magic and lawful-aligned weapons to overcome damage reduction." },
+  { level = 3, name = "Kol Soo ('Reverse Hand')", summary = "Su: Make an immediate unarmed AoO at -5 attack against any adjacent foe that attacks you in melee (counts against AoOs/round)." },
+  { level = 4, name = "Kong Soo ('Empty Hand')", summary = "Su: Gain +4 competence bonus on unarmed disarm checks and treat your unarmed hands as one size category larger (Large for Medium monks) during disarm contests." },
+  { level = 5, name = "Lung Soo ('Dragon's Tail Slap')", summary = "Su: Declare before unarmed strike to trigger a free non-moving bull rush on hit (+4 bonus and +1 size category), dealing +1 extra bludgeoning damage per foot the target is hurled backward." },
+]
+[classes.magic]
+entry_states = ["Accepted into a chapter house of the Order of the Enabled Hand"]
+
+[[classes]]
+id = "Osteomancer"
+name = "Osteomancer"
+zh_name = "驭骨法师"
+description = "10-level d8 bone-shaping spellcaster (3/4 BAB, Good Fortitude and Will, 5/10 spellcasting at even levels) liquefying their own skeleton via Boneless, sprouting silver/iron/aligned/adamantine Bone Spurs, puppeteering foes' skeletons via Seize/Wield the Core, and rupturing bones via Osteophage."
+kind = "prestige"
+hit_die = 8
+max_level = 10
+attack = "three_quarter"
+fortitude = "good"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = [
+  "Bluff",
+  "Concentration",
+  "TYPE.Craft",
+  "Disguise",
+  "Escape Artist",
+  "Heal",
+  "Intimidate",
+  "Knowledge (Arcana)",
+  "Knowledge (Nature)",
+  "TYPE.Profession",
+  "Spellcraft",
+]
+requirements = [
+  { total_bab = { min = 4 } },
+  { skill_ranks = { specs = [{ name = "Heal", is_type = false, min_ranks = 4 }, { name = "Knowledge (Arcana)", is_type = false, min_ranks = 4 }, { name = "Knowledge (Nature)", is_type = false, min_ranks = 4 }], min_count = 3 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Toughness" }], excluded = [], min_count = 1 } },
+  { spellcasting_level = { level = 1, scope = "any" } },
+]
+advancement = [
+  { level = 2, scope = "any" },
+  { level = 4, scope = "any" },
+  { level = 6, scope = "any" },
+  { level = 8, scope = "any" },
+  { level = 10, scope = "any" },
+]
+page = 82
+features = [
+  { level = 1, name = "Boneless, Immunity to Disease & Skeletal Shift", summary = "Su/Ex: Dissolve/restore own skeleton at will to squeeze through 6-inch openings (+8 Escape Artist); immune to all mundane and magical diseases; shift facial/body bone structure (+4 Disguise, +2 natural armor, or +2 Intimidate)." },
+  { level = 2, name = "Bone Spurs & Spells per Day (+1 Existing)", summary = "Ex: Extrude natural piercing/slashing bone spurs at will (1d6 Medium, 19–20/x2; counts as magic weapon at L3); +1 level of existing spellcasting class at L2, L4, L6, L8, and L10." },
+  { level = 3, name = "Silver Bones", summary = "Su: Bone Spurs bypass DR/silver and magic without -1 damage penalty; gain +1 natural armor." },
+  { level = 4, name = "Unnerve", summary = "Ex: Extruding or cracking bones grants +4 circumstance bonus on Intimidate and demoralizes foes as a move action." },
+  { level = 5, name = "Iron Bones", summary = "Su: Bone Spurs bypass DR/cold iron; gain DR 3/bludgeoning." },
+  { level = 6, name = "Seize the Core", summary = "Su: 1/day (2/day at L9) paralyze a vertebrate creature within 30 ft. as Hold Monster (Fort DC 10 + class level + Cha/casting mod)." },
+  { level = 7, name = "Aligned Bones", summary = "Su: Bone Spurs gain one alignment component of your alignment (chaos, evil, good, or law) to bypass DR." },
+  { level = 8, name = "Wield the Core", summary = "Su: 1/day puppeteer a vertebrate target's skeleton within 30 ft. to force physical movement/attacks (Fort DC 10 + class level + Cha mod)." },
+  { level = 9, name = "Adamantine Bones", summary = "Su: Bone Spurs bypass DR/adamantine and hardness < 20; DR rises to 5/bludgeoning." },
+  { level = 10, name = "Osteophage", summary = "Su: 1/day explode or liquefy a living vertebrate's skeleton within 30 ft. (Fort DC 10 + class level + Cha mod or die; 10d6 damage on passed save)." },
+]
+[classes.magic]
+entry_states = ["Ability to cast at least three Transmutation spells (including at least one 1st-level or higher)"]
+
+[[classes]]
+id = "Shaper of Form"
+name = "Shaper of Form"
+zh_name = "塑形宗师"
+description = "10-level d6 transmutation artisan and metamorph (1/2 BAB, Good Will, 6/10 spellcasting at L1, 3, 5, 7, 9, 10) transmuting matter via Like Begets Like, Fortify Item, Polymorph, As Above So Below, self-reincarnating Renaissance into a chosen new race, and Polymorph Any Object."
+kind = "prestige"
+hit_die = 6
+max_level = 10
+attack = "half"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 4
+class_skills = [
+  "Appraise",
+  "Bluff",
+  "Concentration",
+  "TYPE.Craft",
+  "Disguise",
+  "Escape Artist",
+  "Forgery",
+  "Heal",
+  "Knowledge (Arcana)",
+  "Knowledge (Nature)",
+  "Knowledge (The Planes)",
+  "TYPE.Profession",
+  "Spellcraft",
+]
+requirements = [
+  { skill_ranks = { specs = [{ name = "Craft (Alchemy)", is_type = false, min_ranks = 5 }, { name = "Knowledge (Arcana)", is_type = false, min_ranks = 5 }], min_count = 2 } },
+  { skill_ranks = { specs = [{ name = "TYPE.Craft", is_type = true, min_ranks = 8 }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Great Fortitude" }, { kind = "name", value = "Spell Focus" }], excluded = [], min_count = 2 } },
+  { spellcasting_level = { level = 1, scope = "any" } },
+]
+advancement = [
+  { level = 1, scope = "any" },
+  { level = 3, scope = "any" },
+  { level = 5, scope = "any" },
+  { level = 7, scope = "any" },
+  { level = 9, scope = "any" },
+  { level = 10, scope = "any" },
+]
+page = 85
+features = [
+  { level = 1, name = "Like Begets Like & Spells per Day (+1 Existing)", summary = "Su: Reshape a nonmagical object (<= 1 cu. ft./level) into another object of identical material and mass; +1 level of existing spellcasting class at L1, L3, L5, L7, L9, and L10." },
+  { level = 2, name = "Modify Self & +1 Transmutation CL", summary = "Su: Alter Self at will (10 min/level); +1 caster level on all Transmutation spells." },
+  { level = 3, name = "Fortify Item", summary = "Su: Permanently harden an item's material (+2 hardness and +5 HP/inch per 3 class levels)." },
+  { level = 4, name = "Polymorph 1/day", summary = "Sp: Cast Polymorph 1/day (2/day at L8; CL = character level)." },
+  { level = 5, name = "Resist Shaping", summary = "Ex: +4 insight bonus on saves vs. unwilling polymorph, petrification, and transmutation." },
+  { level = 6, name = "Greater Like Begets Like", summary = "Su: Transmute an object's material into any other nonprecious/precious mundane material (as Major Creation / Fabricate, permanent for mundane materials)." },
+  { level = 7, name = "As Above, So Below", summary = "Su: Apply Enlarge Spell or Extend Spell to 3 Transmutation spells/day without increasing spell slot or casting time." },
+  { level = 8, name = "Polymorph 2/day", summary = "Polymorph SLA usable 2/day." },
+  { level = 9, name = "Renaissance (Chosen Rebirth)", summary = "Su: Undergo a 24-hour cocoon metamorphosis to permanently rebuild your true race into any LA +0 Humanoid race of choice (updating racial traits and physical ability adjustments)." },
+  { level = 10, name = "Polymorph Any Object 1/day", summary = "Sp: Cast Polymorph Any Object 1/day (CL = character level)." },
+]
+[classes.magic]
+entry_states = ["Spell Focus (Transmutation), ability to cast six Transmutation spells, and contacted by the Spirits of Form"]

@@ -1,0 +1,200 @@
+format = "gladius.module"
+
+# ==============================================================================
+# D&D 3.5e Homebrew — Rich Burlew (Giant in the Playground Gaming Articles)
+# Monsters & Playable Races (7), Acquired Templates (1) & Exotic Weapons (1)
+#
+# Semantic RAW & Schema Integrity Notes:
+#   - Fenixborn carries explicit RAW `Level Adjustment: +4` + 11d8 Outsider HD
+#     (`playability = "playable"`, `level_adjustment = 4`).
+#   - All 6 non-playable monsters (including Tunnel Guardian and Tunnel Master,
+#     whose .lst text used `-1` for `Level Adjustment: —`) strictly use
+#     `playability = "non_playable"` with no `level_adjustment` field.
+#   - TomlRace carries no `spell_resistance` field; innate SR (Fenixborn SR 19,
+#     Tunnel Master SR 28) is modeled via racial special-ability effects.
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# Section 1: Playable Celestial Race & Monsters (7)
+# ------------------------------------------------------------------------------
+
+[[races]]
+id = "Fenixborn"
+name = "Fenixborn"
+branch_axis = "base"
+size = "M"
+speed_feet = 30
+creature_type = "Outsider"
+subtypes = ["Good", "Native"]
+ability_adjustments = { STR = 6, DEX = 6, CON = 8, WIS = -2, CHA = 6 }
+vision = ["Darkvision (60 ft.)"]
+playable = true
+playability = "playable"
+level_adjustment = 4
+racial_hd = 11
+racial_hit_die = 8
+damage_reduction = ["10/cold iron"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 7, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "rich_burlew_homebrew", reason = "Fenixborn natural armor" } } }, source = { source = "rich_burlew_homebrew", reason = "Fenixborn natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Listen,Search,Spot", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "rich_burlew_homebrew", reason = "Fenixborn piercing gaze" } } }, source = { source = "rich_burlew_homebrew", reason = "Fenixborn skill bonuses" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Phoenix Bloodline Defenses (Fly 90 ft. [good]; Immunity to fire; Resistance to cold 10 and sonic 10; Spell Resistance 19; Bonus Feats: Endurance, Improved Initiative)" }, source = { source = "rich_burlew_homebrew", reason = "Fenixborn defenses and flight" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Burning Hands & Scorching Gaze (Su: +1d6 fire damage on all melee attacks; scorching ray from eyes at will, CL 6th) & Spell-Like Abilities (CL 6th — At will: flame arrow, light, see invisibility; 3/day: cure serious wounds, haste [self], protection from evil)" }, source = { source = "rich_burlew_homebrew", reason = "Fenixborn innate fire magic" } },
+  { phase = "race", action = { action = "grant_tag", tag = "LANG|Celestial|Common|Ignan" }, source = { source = "rich_burlew_homebrew", reason = "Fenixborn automatic languages" } },
+]
+summary = "Medium Outsider (Good, Native; 11d8 HD, CR 8, LA +4). Phoenix-blooded celestial crusader with red-and-orange wings (fly 90 ft. good), +7 natural armor, DR 10/cold iron, SR 19, fire immunity, cold/sonic resistance 10, +1d6 melee fire, at-will scorching ray gaze, SLAs (CL 6th), and +8 Listen/Search/Spot."
+
+[[races]]
+id = "Charred Horror"
+name = "Charred Horror"
+branch_axis = "base"
+size = "H"
+speed_feet = 30
+creature_type = "Undead"
+ability_adjustments = { STR = 20, DEX = -2, INT = -4, WIS = 2, CHA = 6 }
+vision = ["Darkvision (60 ft.)", "Low-light"]
+playability = "non_playable"
+racial_hd = 12
+racial_hit_die = 12
+damage_reduction = ["10/magic and slashing"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 17, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "rich_burlew_homebrew", reason = "Charred Horror burned trunk" } } }, source = { source = "rich_burlew_homebrew", reason = "Charred Horror natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Burning Dead Treant (Immunity to fire and polymorph; Heat [2 slams +2d6 fire, attackers with unarmed/natural weapons take 2d6 fire]; Cinder Cloud [physical hit releases 10-ft. cloud, Fort DC 19 or sickened 1d6 rounds]; Dispel Animation [auto-dispels liveoak/animate trees within 100 ft.]; Double Damage vs. Objects; Trample 2d6+15 + 2d6 fire [Ref DC 26 half]; +15 Hide in burned forests)" }, source = { source = "rich_burlew_homebrew", reason = "Charred Horror traits" } },
+  { phase = "race", action = { action = "grant_tag", tag = "LANG|Common|Sylvan" }, source = { source = "rich_burlew_homebrew", reason = "Charred Horror languages" } },
+]
+summary = "Huge Undead (12d12 HD, CR 9; space/reach 15 ft./15 ft.). Smoldering undead treant retaining plant polymorph immunity alongside undead traits, DR 10/magic and slashing, fire immunity, Heat (+2d6 fire), Cinder Cloud (Fort DC 19 sickened), Dispel Animation (100 ft.), object-shattering slams, and fiery trample."
+
+[[races]]
+id = "Gingerbread Golem"
+name = "Gingerbread Golem"
+branch_axis = "base"
+size = "D"
+speed_feet = 50
+creature_type = "Construct"
+ability_adjustments = { STR = -6, DEX = 12, INT = -2, WIS = 2 }
+vision = ["Darkvision (60 ft.)", "Low-light"]
+playability = "non_playable"
+racial_hd = 2
+racial_hit_die = 10
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "rich_burlew_homebrew", reason = "Gingerbread Golem crust" } } }, source = { source = "rich_burlew_homebrew", reason = "Gingerbread Golem natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Escape Artist,Tumble", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "rich_burlew_homebrew", reason = "Gingerbread Golem agility" } } }, source = { source = "rich_burlew_homebrew", reason = "Gingerbread Golem skill bonuses" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Cookie Messenger Traits (Direction Sense [continuous know direction + unerring path to places creator knows]; Magic Immunity [fire burns body once for -5 ft. speed, DR 1/—, and +3 natural armor; purify food and drink delays staleness 1 day and restores 2 Dex]; Uncanny Dodge; Staleness [after 2 weeks, daily Fort DC 10 or -2 Dex/day])" }, source = { source = "rich_burlew_homebrew", reason = "Gingerbread Golem traits" } },
+]
+summary = "Diminutive Construct (2d10 HD, CR 2; speed 50 ft.). Intelligent frosted-cookie courier construct with Magic Immunity, Direction Sense, Uncanny Dodge, +4 Escape Artist and Tumble, and two-week Staleness timer (craftable at CL 5th for 130 gp + 8 XP)."
+
+[[races]]
+id = "Piranha Swarm"
+name = "Piranha Swarm"
+branch_axis = "base"
+size = "T"
+speed_feet = 0
+creature_type = "Animal"
+subtypes = ["Aquatic", "Swarm"]
+ability_adjustments = { STR = -8, DEX = 4, CON = 2, INT = -8, WIS = -2, CHA = -8 }
+vision = ["Low-light", "Tremorsense (60 ft.)"]
+playability = "non_playable"
+racial_hd = 5
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 3, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "rich_burlew_homebrew", reason = "Piranha Swarm scales" } } }, source = { source = "rich_burlew_homebrew", reason = "Piranha Swarm natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Swim", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "rich_burlew_homebrew", reason = "Aquatic swim speed" } } }, source = { source = "rich_burlew_homebrew", reason = "Piranha Swarm swim bonus" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Voracious School (Swim 40 ft.; Superior Swarm 2d6; Distraction Fort DC 13; Feeding Frenzy [injured creature within 60-ft. tremorsense triggers +1d6 swarm damage and mind-affecting immunity, risking 1d6 self-cannibalism on failed Will DC 10 after slashing/piercing damage])" }, source = { source = "rich_burlew_homebrew", reason = "Piranha Swarm traits" } },
+]
+summary = "Tiny Animal (Aquatic, Swarm; 5d8+8 HD, CR 3; swim 40 ft.). Razor-toothed fish school dealing 2d6 Superior Swarm damage (+1d6 in Feeding Frenzy when blood is sensed within 60-ft. tremorsense) and Distraction (Fort DC 13)."
+
+[[races]]
+id = "Temple Gargoyle"
+name = "Temple Gargoyle"
+branch_axis = "base"
+size = "S"
+speed_feet = 30
+creature_type = "Construct"
+ability_adjustments = { STR = 4, DEX = 6, INT = 2, WIS = 6 }
+vision = ["Darkvision (60 ft.)", "Low-light"]
+playability = "non_playable"
+racial_hd = 6
+racial_hit_die = 10
+damage_reduction = ["5/magic"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 6, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "rich_burlew_homebrew", reason = "Temple Gargoyle carved stone" } } }, source = { source = "rich_burlew_homebrew", reason = "Temple Gargoyle natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Hide,Listen,Spot", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "rich_burlew_homebrew", reason = "Temple Gargoyle watchful sentry" } } }, source = { source = "rich_burlew_homebrew", reason = "Temple Gargoyle skill bonuses" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Sanctuary Guardian (Fly 40 ft. [good]; continuous Magic Circle against Evil [CL 11th, free-action reactivate]; Smite Evil 1/day [+6 damage]; Water Spout 30-ft. line at will [3d6 nonlethal, Ref DC 13 half] or Holy Water Spout 3/day [6d6 lethal vs. undead/evil outsiders, Ref DC 16 half]; +10 Hide among stone statuary)" }, source = { source = "rich_burlew_homebrew", reason = "Temple Gargoyle traits" } },
+  { phase = "race", action = { action = "grant_tag", tag = "LANG|Celestial|Common" }, source = { source = "rich_burlew_homebrew", reason = "Temple Gargoyle languages" } },
+]
+summary = "Small Construct (6d10+10 HD, CR 4; fly 40 ft. good). Intelligent Upper-Planes-spirited stone church defender with DR 5/magic, continuous magic circle against evil, Smite Evil 1/day, and at-will Water / 3/day Holy Water Spout."
+
+[[races]]
+id = "Tunnel Guardian"
+name = "Tunnel Guardian"
+branch_axis = "base"
+size = "M"
+speed_feet = 20
+creature_type = "Magical Beast"
+ability_adjustments = { STR = 4, DEX = 6, CON = 6, INT = -6, WIS = 2, CHA = 4 }
+vision = ["Darkvision (60 ft.)", "Low-light", "True Seeing"]
+playability = "non_playable"
+racial_hd = 8
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 6, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "rich_burlew_homebrew", reason = "Tunnel Guardian scales" } } }, source = { source = "rich_burlew_homebrew", reason = "Tunnel Guardian natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Climb,Search,Spot,Swim", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "rich_burlew_homebrew", reason = "Tunnel Guardian climbing, swimming, and chameleon eyes" } } }, source = { source = "rich_burlew_homebrew", reason = "Tunnel Guardian skill bonuses" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Underdark Sentry (Climb 20 ft., Swim 20 ft.; Independent Eyes [cannot be flanked]; Repulsion Field up to 110-ft. radius [Will DC 18, CL 11th]; Tail Spikes [4-spike volley 220 ft., 2/day]; continuous True Seeing; +15 Hide underground)" }, source = { source = "rich_burlew_homebrew", reason = "Tunnel Guardian traits" } },
+]
+summary = "Medium Magical Beast (8d8+24 HD, CR 6; climb 20 ft., swim 20 ft.). Three-horned Underdark sentry chameleon with Independent Eyes (unflankable), adjustable 110-ft. Repulsion Field (Will DC 18), continuous True Seeing, and 220-ft. tail-spike volleys."
+
+[[races]]
+id = "Tunnel Master"
+name = "Tunnel Master"
+species_family = "Tunnel Guardian"
+branch_axis = "prebaked_template"
+counts_as = ["Tunnel Guardian"]
+size = "L"
+speed_feet = 20
+creature_type = "Outsider"
+subtypes = ["Augmented Magical Beast", "Evil"]
+ability_adjustments = { STR = 16, DEX = 8, CON = 12, INT = -2, WIS = 2, CHA = 6 }
+vision = ["Darkvision (60 ft.)", "True Seeing"]
+playability = "non_playable"
+racial_hd = 18
+racial_hit_die = 8
+damage_reduction = ["10/magic"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 9, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "rich_burlew_homebrew", reason = "Tunnel Master fiendish scales" } } }, source = { source = "rich_burlew_homebrew", reason = "Tunnel Master natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Climb,Search,Spot,Swim", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "rich_burlew_homebrew", reason = "Tunnel Master senses and movement" } } }, source = { source = "rich_burlew_homebrew", reason = "Tunnel Master skill bonuses" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Demon-Blooded Tunnel Tyrant (Climb 20 ft., Fly 20 ft. [average], Swim 20 ft.; Spell Resistance 28; Poison immunity; Acid/Cold/Electricity/Fire Resistance 10; Independent Eyes; Repulsion Field DC 24; Smite Good 1/day [+18 damage]; 4-Spike Volley [4/day]; continuous True Seeing; CL 18th SLAs including quickened unholy aura, blasphemy, horrid wilting, and summon monster IX)" }, source = { source = "rich_burlew_homebrew", reason = "Tunnel Master traits" } },
+]
+summary = "Large Outsider (Augmented Magical Beast, Evil; 18d8+108 HD, CR 13; space/reach 10 ft./10 ft.). Demon-blooded subterranean guardian with DR 10/magic, SR 28, Repulsion DC 24, True Seeing, Smite Good, and CL 18th abyssal spell-like abilities."
+
+# ------------------------------------------------------------------------------
+# Section 2: Acquired Polymorph Overhaul Template (1)
+# ------------------------------------------------------------------------------
+
+[[templates]]
+id = "Polymorphed"
+name = "Polymorphed"
+kind = "acquired"
+playability = "non_playable"
+type_tags = ["Template", "Acquired", "Polymorph"]
+effects = [
+  { phase = "template", action = { action = "grant_special_ability", name = "Polymorphed Form Rules (Assume target shape's size, natural reach, nonmagical movement speeds, natural armor [replacing base natural armor, capped at effect CL], natural weapons, and nonmagical sensory/movement qualities while keeping base HP/BAB/saves/type unless modified by spell; replaces any prior Polymorphed template and suppresses size-changing magic)" }, source = { source = "rich_burlew_homebrew", reason = "Rich Burlew Polymorphed template" } },
+]
+summary = "Acquired template applied by Rich Burlew's Polymorphing spells (animorph, anthromorph, dracomorph, infinimorph, etc.) and reworked Druid Wild Shape: standardizes size, reach, nonmagical movement, CL-capped natural armor replacement, and natural attacks without full stat-block replacement."
+
+# ------------------------------------------------------------------------------
+# Section 3: Exotic Weapon (1)
+# ------------------------------------------------------------------------------
+
+[[equipment]]
+id = "Halfling Throwing Stone"
+name = "Halfling Throwing Stone"
+cost_gp = 0.1
+weight_lb = 0.2
+type_tags = ["Weapon", "Exotic", "Ranged", "Thrown", "Bludgeoning", "Stone", "Halfling"]
+damage = "1d3"
+crit_mult = "x2"
+crit_range = 1
+wield = "Light"
+slot = "weapon"
+proficiency = "WEAPON|Halfling Throwing Stone"
+material = "Stone"
+summary = "Smooth tournament skipping stone (15-ft. range increment): suffers no attack penalty when launched from a sling (unlike ordinary stones), counts as a sling for Rock-Skipping Champion Weapon Focus, and is treated as a simple weapon by Halflings with Weapon Familiarity."

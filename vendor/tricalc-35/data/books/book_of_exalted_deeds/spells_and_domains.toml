@@ -1,0 +1,2744 @@
+format = "gladius.module"
+
+# ==============================================================================
+# D&D 3.5e Book of Exalted Deeds — Ch. 2 & Ch. 6: Cleric Domains, Exalted
+# Deities & Celestial Paragons, Sanctified Spells & Exalted Spells (pp. 13–26, 84–112)
+#
+# Cross-Book Canonical Deduplication Note:
+#   - Domains omitted (canonically in complete_divine / spell_compendium):
+#     Community, Glory, Wrath.
+#   - Deity omitted (canonically in complete_divine): Bahamut.
+#   - Spells omitted from [[spells]] (canonically in spell_compendium):
+#     Bolt of Glory, Crown of Glory, Divine Sacrifice, Healing Touch,
+#     Moment of Clarity, Sacred Haven, Second Wind, Winged Mount.
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# Section 1: BoED-Exclusive Cleric Domains (6, pp. 86–87)
+# ------------------------------------------------------------------------------
+
+[[domains]]
+id = "Celestial"
+name = "Celestial"
+granted_power = "Su: Smite Evil 1/day (+4 melee attack roll, +Cleric level damage; must declare beforehand)."
+spells = { "1" = "Vision of Heaven", "2" = "Consecrate", "3" = "Blessed Sight", "4" = "Lesser Planar Ally", "5" = "Heavenly Lightning", "6" = "Call Faithful Servants", "7" = "Heavenly Lightning Storm", "8" = "Holy Aura", "9" = "Gate" }
+page = 86
+
+[[domains]]
+id = "Endurance"
+name = "Endurance"
+granted_power = "Su: Free action 1/day Feat of Endurance grants +floor(Cleric level / 2) enhancement bonus to Constitution for 1 minute."
+spells = { "1" = "Endure Elements", "2" = "Bear's Endurance", "3" = "Refreshment", "4" = "Sustain", "5" = "Stoneskin", "6" = "Mass Bear's Endurance", "7" = "Globe of Invulnerability", "8" = "Spell Turning", "9" = "Iron Body" }
+page = 86
+
+[[domains]]
+id = "Fey"
+name = "Fey"
+granted_power = "Ex: +4 bonus on saving throws against spell-like abilities of fey."
+spells = { "1" = "Faerie Fire", "2" = "Charm Person", "3" = "Inspired Aim", "4" = "Blinding Beauty", "5" = "Tree Stride", "6" = "Heroes' Feast", "7" = "Liveoak", "8" = "Unearthly Beauty", "9" = "Summon Nature's Ally IX" }
+page = 86
+
+[[domains]]
+id = "Herald"
+name = "Herald"
+granted_power = "Intimidate is a Cleric class skill; gain +4 sacred bonus on Diplomacy and Intimidate checks."
+spells = { "1" = "Comprehend Languages", "2" = "Enthrall", "3" = "Tongues", "4" = "Sending", "5" = "Greater Command", "6" = "Dream", "7" = "Aspect of the Deity", "8" = "Crown of Glory", "9" = "Aspect of the Deity (Greater)" }
+page = 87
+
+[[domains]]
+id = "Joy"
+name = "Joy"
+granted_power = "Ex: +4 sacred bonus on Diplomacy checks."
+spells = { "1" = "Vision of Heaven", "2" = "Elation", "3" = "Distilled Joy", "4" = "Good Hope", "5" = "Chaav's Laugh", "6" = "Greater Heroism", "7" = "Starmantle", "8" = "Sympathy", "9" = "Otto's Irresistible Dance" }
+page = 87
+
+[[domains]]
+id = "Pleasure"
+name = "Pleasure"
+granted_power = "Ex: Complete immunity to Charisma damage and Charisma drain."
+spells = { "1" = "Remove Fear", "2" = "Lastai's Caress", "3" = "Heart's Ease", "4" = "Remove Fatigue", "5" = "Mass Eagle's Splendor", "6" = "Celestial Blood", "7" = "Empyreal Ecstasy", "8" = "Spread of Contentment", "9" = "Sublime Revelry" }
+page = 87
+
+# ------------------------------------------------------------------------------
+# Section 2: Exalted Deities & Celestial Paragon Patrons (22, pp. 13–26)
+# ------------------------------------------------------------------------------
+
+[[deities]]
+id = "Ayailla"
+name = "Ayailla"
+alignment = "NG"
+domains = ["Glory", "Good", "Sun"]
+favored_weapon = "Spear"
+pantheon = "Exalted"
+page = 24
+
+[[deities]]
+id = "Chaav"
+name = "Chaav"
+alignment = "CG"
+domains = ["Chaos", "Good", "Joy", "Trickery"]
+favored_weapon = "Quarterstaff"
+pantheon = "Exalted"
+page = 24
+
+[[deities]]
+id = "Estanna"
+name = "Estanna"
+alignment = "NG"
+domains = ["Community", "Good", "Protection"]
+favored_weapon = "Dagger"
+pantheon = "Exalted"
+page = 25
+
+[[deities]]
+id = "Lastai"
+name = "Lastai"
+alignment = "CG"
+domains = ["Chaos", "Good", "Pleasure"]
+favored_weapon = "Grasping Pole"
+pantheon = "Exalted"
+page = 25
+
+[[deities]]
+id = "Phieran"
+name = "Phieran"
+alignment = "LG"
+domains = ["Endurance", "Good", "Law", "Protection"]
+favored_weapon = "Unarmed Strike"
+pantheon = "Exalted"
+page = 26
+
+[[deities]]
+id = "Valarian"
+name = "Valarian"
+alignment = "NG"
+domains = ["Animal", "Fey", "Good"]
+favored_weapon = "Spear"
+pantheon = "Exalted"
+page = 26
+
+[[deities]]
+id = "Barachiel"
+name = "Barachiel"
+alignment = "LG"
+domains = ["Good", "Herald", "Law", "Protection"]
+favored_weapon = "Longsword"
+pantheon = "Celestial Hebdomad"
+page = 13
+
+[[deities]]
+id = "Domiel"
+name = "Domiel"
+alignment = "LG"
+domains = ["Celestial", "Good", "Law", "War"]
+favored_weapon = "Greatsword"
+pantheon = "Celestial Hebdomad"
+page = 14
+
+[[deities]]
+id = "Erathaol"
+name = "Erathaol"
+alignment = "LG"
+domains = ["Good", "Knowledge", "Law"]
+favored_weapon = "Quarterstaff"
+pantheon = "Celestial Hebdomad"
+page = 15
+
+[[deities]]
+id = "Pistis Sophia"
+name = "Pistis Sophia"
+alignment = "LG"
+domains = ["Celestial", "Good", "Law", "Strength"]
+favored_weapon = "Unarmed Strike"
+pantheon = "Celestial Hebdomad"
+page = 15
+
+[[deities]]
+id = "Raziel"
+name = "Raziel"
+alignment = "LG"
+domains = ["Good", "Law", "Sun", "War"]
+favored_weapon = "Greatsword"
+pantheon = "Celestial Hebdomad"
+page = 16
+
+[[deities]]
+id = "Sealtiel"
+name = "Sealtiel"
+alignment = "LG"
+domains = ["Good", "Law", "Protection"]
+favored_weapon = "Warhammer"
+pantheon = "Celestial Hebdomad"
+page = 16
+
+[[deities]]
+id = "Zaphkiel"
+name = "Zaphkiel"
+alignment = "LG"
+domains = ["Good", "Law", "Protection", "Sun"]
+favored_weapon = "Unarmed Strike"
+pantheon = "Celestial Hebdomad"
+page = 17
+
+[[deities]]
+id = "Talisid"
+name = "Talisid"
+alignment = "NG"
+domains = ["Animal", "Good", "Plant", "Sun"]
+favored_weapon = "Unarmed Strike"
+pantheon = "Five Companions"
+page = 18
+
+[[deities]]
+id = "Bharrai"
+name = "Bharrai"
+alignment = "NG"
+domains = ["Good", "Knowledge", "Magic", "Plant"]
+favored_weapon = "Unarmed Strike"
+pantheon = "Five Companions"
+page = 18
+
+[[deities]]
+id = "Kharash"
+name = "Kharash"
+alignment = "NG"
+domains = ["Animal", "Good", "Travel", "Wrath"]
+favored_weapon = "Dagger"
+pantheon = "Five Companions"
+page = 19
+
+[[deities]]
+id = "Manath"
+name = "Manath"
+alignment = "NG"
+domains = ["Good", "Knowledge", "Strength"]
+favored_weapon = "Quarterstaff"
+pantheon = "Five Companions"
+page = 19
+
+[[deities]]
+id = "Sathia"
+name = "Sathia"
+alignment = "NG"
+domains = ["Air", "Animal", "Good"]
+favored_weapon = "Unarmed Strike"
+pantheon = "Five Companions"
+page = 20
+
+[[deities]]
+id = "Vhara"
+name = "Vhara"
+alignment = "NG"
+domains = ["Good", "Healing", "Plant"]
+favored_weapon = "Lance"
+pantheon = "Five Companions"
+page = 21
+
+[[deities]]
+id = "Morwel"
+name = "Morwel"
+alignment = "CG"
+domains = ["Chaos", "Fey", "Good", "Magic"]
+favored_weapon = "Rapier"
+pantheon = "Court of Stars"
+page = 21
+
+[[deities]]
+id = "Faerinaal"
+name = "Faerinaal"
+alignment = "CG"
+domains = ["Chaos", "Good", "Liberation", "War"]
+favored_weapon = "Longsword"
+pantheon = "Court of Stars"
+page = 22
+
+[[deities]]
+id = "Gwynharwyf"
+name = "Gwynharwyf"
+alignment = "CG"
+domains = ["Chaos", "Good", "Strength", "War"]
+favored_weapon = "Scimitar"
+pantheon = "Court of Stars"
+page = 23
+
+# ------------------------------------------------------------------------------
+# Section 3: Sanctified Spells (30) & BoED-Exclusive Vancian Spells (83) — 113 Total (pp. 89–112)
+# ------------------------------------------------------------------------------
+
+[[spells]]
+id = "Affliction"
+name = "Affliction"
+school = "Necromancy"
+descriptors = ["Good"]
+class_levels = { Cleric = 3, Druid = 3, Sorcerer = 4, Wizard = 4 }
+domains = ["Wrath"]
+summary = "V, S; 1 std; Touch; Instantaneous; Fortitude negates, SR Yes. Inflicts chosen immediate affliction on touched evil creature (+Cha/+1/+2 ravage scaling): Depraved Decadence (1d4 Str), Eternal Torpor (1d6 Dex), Raging Desire (1d3 Con), Consuming Passion (1d4 Int), Haunting Conscience (1d4 Wis), or Pride in Vain (1d6 Cha)."
+page = 89
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "touch", duration = "Instantaneous", instantaneous = true, discharged = false, hit_point_damage = false, variable_numeric_effect = true, defense = { save = "fortitude", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Amber Sarcophagus"
+name = "Amber Sarcophagus"
+school = "Evocation"
+class_levels = { Sorcerer = 7, Wizard = 7 }
+summary = "V, S, M (500 gp amber sphere); 1 std; Close; 1 day/level; None, SR Yes. Ranged touch traps one creature in stasis inside a translucent amber shell (hardness 5, 10 hp/CL max 200 hp; impervious to attacks until shattered or expired)."
+page = 90
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 500, xp_cost = 0, casting_time = "standard", range = "close", duration = "1 day/level", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Armageddon"
+name = "Armageddon"
+school = "Conjuration"
+subschool = "Summoning"
+descriptors = ["Good", "Sanctified"]
+class_levels = { "Apostle of Peace" = 9, Cleric = 9, Druid = 9, "Exalted Arcanist" = 9, Sanctified = 9, "Troubadour of Stars" = 9, Wizard = 9 }
+summary = "V, S, Sacrifice (1 character level); 1 std; Medium; 1 min./level (D); None, SR No. Opens celestial portal summoning 2d4 avorals immediately, 1 ghaele eladrin 2 rounds later, and 1 astral deva 2 rounds after that to fight evil foes."
+page = 90
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "medium", duration = "1 minute/level (D)", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Aspect of the Deity"
+name = "Aspect of the Deity"
+school = "Transmutation"
+descriptors = ["Good"]
+class_levels = { "Apostle of Peace" = 6, "Exalted Arcanist" = 6 }
+domains = ["Herald"]
+summary = "V, S, DF; 1 std; Personal; 1 round/level; None, SR No. Assume metallic celestial aspect: Smite Evil 1/day (+Cha attack, +level damage), darkvision 60 ft., acid/cold/electricity resistance 20, DR 10/magic, and SR 25."
+page = 90
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "personal", duration = "1 round/level", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, harmless_or_willing = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Aspect of the Deity (Greater)"
+name = "Aspect of the Deity (Greater)"
+school = "Transmutation"
+descriptors = ["Good"]
+class_levels = { "Apostle of Peace" = 9, "Exalted Arcanist" = 9 }
+domains = ["Herald"]
+summary = "V, S, DF; 1 std; Personal; 1 round/level; None, SR No. Become Half-Celestial Outsider (raisable normally): feathered wings (fly 2x speed, good), +1 natural armor, low-light vision, immunity to acid/cold/electricity/disease, +4 saves vs. poison, and enhancement +4 Str, +2 Dex, +4 Con, +2 Int, +4 Wis, +4 Cha."
+page = 90
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "personal", duration = "1 round/level", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, harmless_or_willing = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Aspect of the Deity (Lesser)"
+name = "Aspect of the Deity (Lesser)"
+school = "Transmutation"
+descriptors = ["Good"]
+class_levels = { "Apostle of Peace" = 4, "Exalted Arcanist" = 4, Paladin = 4 }
+summary = "V, S, DF; 1 std; Personal; 1 round/level; None, SR No. Grants +4 enhancement bonus to Charisma and resistance 10 to acid, cold, and electricity."
+page = 90
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "personal", duration = "1 round/level", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, harmless_or_willing = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Axiomatic Creature"
+name = "Axiomatic Creature"
+school = "Transmutation"
+descriptors = ["Lawful"]
+class_levels = { Cleric = 8, Sorcerer = 8, Wizard = 8 }
+summary = "V, S, M (10,000 gp diamond wand), XP (1,000 XP), Archon; 1 round; Touch; Permanent; Fortitude negates (harmless), SR Yes (harmless). Permanently transforms a lawful/neutral corporeal Material creature into an Axiomatic creature (Smite Chaos 1/day, Linked Minds 300 ft., darkvision 60 ft., SR 2x HD max 25, cold/electricity/fire/sonic resist 5-20)."
+page = 90
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 10000, xp_cost = 1000, casting_time = "full_round", range = "touch", duration = "Permanent", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, harmless_or_willing = true, defense = { save = "fortitude", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Ayailla's Radiant Burst"
+name = "Ayailla's Radiant Burst"
+school = "Evocation"
+descriptors = ["Good", "Sanctified"]
+class_levels = { "Apostle of Peace" = 2, "Beloved of Valarian" = 2, "Champion of Gwynharwyf" = 2, Cleric = 2, Druid = 2, "Exalted Arcanist" = 2, Paladin = 2, Ranger = 2, Sanctified = 2, "Slayer of Domiel" = 2, "Stalker of Kharash" = 2, "Troubadour of Stars" = 2, "Vassal of Bahamut" = 2, Wizard = 2 }
+summary = "V, S, Sacrifice (1d2 Str dmg); 1 std; 60 ft. cone; Instantaneous; Fortitude negates (blindness) and Reflex half (damage), SR Yes. 60-ft. cone of heavenly shards blinds evil creatures for 1 round (Fort negates) and deals 1d6 divine damage/2 CL (max 5d6, Reflex half) to evil creatures."
+page = 90
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "fixed", fixed_range_feet = 60, duration = "Instantaneous", instantaneous = true, discharged = false, hit_point_damage = true, variable_numeric_effect = true, defense = { save = "reflex", on_save = "half", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Bastion of Good"
+name = "Bastion of Good"
+school = "Abjuration"
+descriptors = ["Good"]
+class_levels = { "Apostle of Peace" = 7, Cleric = 7 }
+summary = "V, S, Abstinence (24-hr fast); 1 std; 20 ft.; 1 round/level; None, SR No. 20-ft. emanation functions as Lesser Globe of Invulnerability (blocks <=3rd-level spells) plus double-strength Magic Circle against Evil (+4 deflection AC and +4 resistance saves vs. evil)."
+page = 92
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "fixed", fixed_range_feet = 20, duration = "1 round/level", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, harmless_or_willing = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Blessed Sight"
+name = "Blessed Sight"
+school = "Divination"
+class_levels = { "Apostle of Peace" = 3, "Champion of Gwynharwyf" = 3, Cleric = 3, Paladin = 3, "Slayer of Domiel" = 3 }
+domains = ["Celestial"]
+summary = "V, S; 1 std; Personal; 1 min./level (D); None, SR No. Glowing white eyes instantly perceive exact location and strength of all evil auras within 120 ft. without concentration."
+page = 92
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "personal", duration = "1 minute/level (D)", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, harmless_or_willing = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Blinding Beauty"
+name = "Blinding Beauty"
+school = "Transmutation"
+descriptors = ["Good"]
+class_levels = { Bard = 4, "Beloved of Valarian" = 4, Druid = 4, Ranger = 4 }
+domains = ["Fey"]
+summary = "V, S, Abstinence (1-wk celibacy); 1 std; Personal; 1 round/level; Fortitude negates, SR No. Nymph-like beauty permanently blinds humanoids within 60 ft. who look directly at you (Fort negates; suppress/resume as free action)."
+page = 92
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "personal", duration = "1 round/level", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, defense = { save = "fortitude", on_save = "negates", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Blinding Glory"
+name = "Blinding Glory"
+school = "Conjuration"
+subschool = "Creation"
+descriptors = ["Good", "Light"]
+class_levels = { Sorcerer = 9, Wizard = 9 }
+domains = ["Glory"]
+summary = "V, S, M/DF; 1 hour; Close (100-ft./level spread); 1 hour/level; None, SR No. Uncounterable celestial daylight illuminates 100-ft./CL radius and blinds all evil-aligned creatures inside the area."
+page = 92
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "longer", range = "close", duration = "1 hour/level", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Blood of the Martyr"
+name = "Blood of the Martyr"
+school = "Necromancy"
+subschool = "Healing"
+descriptors = ["Good"]
+class_levels = { "Apostle of Peace" = 4, "Champion of Gwynharwyf" = 4, Cleric = 4, Paladin = 4 }
+summary = "V, S; 1 std; Medium; Instantaneous; None, SR Yes. Transfer 20 or more of your own actual hit points directly to heal a willing (or unconscious) creature within range."
+page = 92
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "medium", duration = "Instantaneous", instantaneous = true, discharged = false, hit_point_damage = false, variable_numeric_effect = false, harmless_or_willing = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Brilliant Emanation"
+name = "Brilliant Emanation"
+school = "Evocation"
+descriptors = ["Good", "Light", "Sanctified"]
+class_levels = { "Apostle of Peace" = 3, "Beloved of Valarian" = 3, "Champion of Gwynharwyf" = 3, Cleric = 3, Druid = 3, "Exalted Arcanist" = 3, Paladin = 3, Ranger = 3, Sanctified = 3, "Slayer of Domiel" = 3, "Stalker of Kharash" = 3, "Troubadour of Stars" = 3, "Vassal of Bahamut" = 3, Wizard = 3 }
+summary = "Sacrifice (1d3 Str dmg); 1 std; 100 ft. + 10 ft./level; 1d4 rounds; Fortitude partial, SR Yes. Reflective gear radiates divine light blinding evil creatures in area (Fort save negates blindness but leaves evil foes distracted at -1 attack)."
+page = 92
+profile = { verbal = false, somatic = false, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "medium", duration = "1d4 rounds", instantaneous = false, discharged = true, hit_point_damage = false, variable_numeric_effect = true, defense = { save = "fortitude", on_save = "partial", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Call Faithful Servants"
+name = "Call Faithful Servants"
+school = "Conjuration"
+subschool = "Calling"
+descriptors = ["Good"]
+class_levels = { Cleric = 6, Sorcerer = 5, Wizard = 5 }
+domains = ["Celestial"]
+summary = "V, S, Abstinence (3 days no Conjuration), Celestial; 1 min.; Close; Instantaneous; None, SR No. Calls 1d4 lantern archons (LG), coure eladrins (CG), or musteval guardinals (NG) for up to 1 year (max 2 HD/CL controlled across castings)."
+page = 93
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "longer", range = "close", duration = "Instantaneous", instantaneous = true, discharged = false, hit_point_damage = false, variable_numeric_effect = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Call Mount"
+name = "Call Mount"
+school = "Conjuration"
+subschool = "Calling"
+descriptors = ["Good"]
+class_levels = { Paladin = 2 }
+summary = "V; 1 round; 10 ft.; 1 hour/level (D); None, SR No. Calls your Paladin Special Mount for 1 hour/level regardless of whether your daily Special Mount ability was already used."
+page = 93
+profile = { verbal = true, somatic = false, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "full_round", range = "fixed", fixed_range_feet = 10, duration = "1 hour/level (D)", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, harmless_or_willing = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Celestial Aspect"
+name = "Celestial Aspect"
+school = "Transmutation"
+descriptors = ["Good", "Sanctified"]
+class_levels = { "Apostle of Peace" = 3, "Beloved of Valarian" = 3, "Champion of Gwynharwyf" = 3, Cleric = 3, Druid = 3, "Exalted Arcanist" = 3, Paladin = 3, Ranger = 3, Sanctified = 3, "Slayer of Domiel" = 3, "Stalker of Kharash" = 3, "Troubadour of Stars" = 3, "Vassal of Bahamut" = 3, Wizard = 3 }
+summary = "V, Sacrifice (1d3 Str dmg); 1 std; Touch; 1 min./level; Fortitude negates (harmless), SR Yes (harmless). Subject assumes one celestial trait (switchable 1/round free action): Sword Archon Armblade (+1 flaming or +1 holy sword), Firre Eyes (60-ft. 2d6 fire gaze), Cervidal Horns (1d8 charge gore dismissing summoned/called foes), or Astral Deva Wings (fly 100 ft. good)."
+page = 93
+profile = { verbal = true, somatic = false, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "touch", duration = "1 minute/level", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = true, harmless_or_willing = true, defense = { save = "fortitude", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Celestial Blood"
+name = "Celestial Blood"
+school = "Abjuration"
+descriptors = ["Good"]
+class_levels = { "Apostle of Peace" = 6, Cleric = 6 }
+domains = ["Pleasure"]
+summary = "V, S, M (holy water); 1 round; Touch; 1 min./level; None, SR Yes (harmless). Touched nonevil creature gains acid/cold/electricity resistance 10, +4 saves vs. poison, and DR 10/evil."
+page = 94
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 25, xp_cost = 0, casting_time = "full_round", range = "touch", duration = "1 minute/level", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, harmless_or_willing = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Celestial Brilliance"
+name = "Celestial Brilliance"
+school = "Evocation"
+descriptors = ["Good", "Light"]
+class_levels = { Cleric = 4, Sorcerer = 4, Wizard = 4 }
+domains = ["Glory"]
+summary = "V, S; 1 std; Touch; 1 day/level (D); None, SR No. Touched object sheds 60-ft. super-sunlight (120-ft. dim): doubles light-sensitivity penalties, deals 1d6 dmg/round to undead and 2d6 dmg/round to evil outsiders and sunlight-vulnerable undead."
+page = 94
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "touch", duration = "1 day/level (D)", instantaneous = false, discharged = false, hit_point_damage = true, variable_numeric_effect = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Chaav's Laugh"
+name = "Chaav's Laugh"
+school = "Enchantment"
+subschool = "Compulsion"
+descriptors = ["Good", "Mind-Affecting"]
+class_levels = { Cleric = 5 }
+domains = ["Joy"]
+summary = "V; 1 std; 40 ft.; 1 min./level; Will negates (evil), SR Yes. Boisterous laugh in 40-ft. spread grants good creatures +2 morale on attacks and fear saves plus (1d8 + CL, max +20) temp HP, and inflicts -2 morale on attacks and fear saves on evil creatures (Will negates)."
+page = 94
+profile = { verbal = true, somatic = false, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "fixed", fixed_range_feet = 40, duration = "1 minute/level", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = true, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Channel Celestial"
+name = "Channel Celestial"
+school = "Transmutation"
+descriptors = ["Good", "Sanctified"]
+class_levels = { "Apostle of Peace" = 7, Cleric = 7, Druid = 7, "Exalted Arcanist" = 7, Sanctified = 7, "Troubadour of Stars" = 7, Wizard = 7 }
+summary = "V, DF, Abstinence (24-hr sobriety, unbuffed, undamaged), Sacrifice (1d3 Str and 1d3 Dex dmg); 1 std; Touch; 10 min./level (D); None, SR No. Invites a willing present celestial of up to 12 HD to merge with your body via Celestial Channeling (Ch. 2)."
+page = 94
+profile = { verbal = true, somatic = false, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "touch", duration = "10 minutes/level (D)", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, harmless_or_willing = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Channel Greater Celestial"
+name = "Channel Greater Celestial"
+school = "Transmutation"
+descriptors = ["Good", "Sanctified"]
+class_levels = { "Apostle of Peace" = 9, Cleric = 9, Druid = 9, "Exalted Arcanist" = 9, Sanctified = 9, "Troubadour of Stars" = 9, Wizard = 9 }
+summary = "V, DF, Abstinence (1-wk sobriety, unbuffed, undamaged), Sacrifice (1d6 Str and 1d6 Dex dmg); 1 std; Touch; 10 min./level (D); None, SR No. Functions as Channel Celestial, except the willing celestial may have up to 24 HD."
+page = 94
+profile = { verbal = true, somatic = false, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "touch", duration = "10 minutes/level (D)", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, harmless_or_willing = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Constricting Chains"
+name = "Constricting Chains"
+school = "Evocation"
+descriptors = ["Good", "Sanctified"]
+class_levels = { "Apostle of Peace" = 7, Cleric = 7, Druid = 7, "Exalted Arcanist" = 7, Sanctified = 7, "Troubadour of Stars" = 7, Wizard = 7 }
+summary = "V, S, F (10 gp silver chain), Sacrifice (1d2 Str drain); 1 std; Medium; 1 round/level; None, SR No. Anchored light-chains entangle and immobilize target, dealing 3d6 nonlethal damage/round (AC 20, 5 hp/CL max 100, DR 10/magic; Str DC 32 break or 1-min Escape Artist DC 40)."
+page = 94
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "medium", duration = "1 round/level", instantaneous = false, discharged = false, hit_point_damage = true, variable_numeric_effect = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Convert Wand"
+name = "Convert Wand"
+school = "Transmutation"
+class_levels = { Cleric = 5 }
+summary = "V, S; 1 std; Touch; 1 min./level; None, SR No. Temporarily converts any magic wand into a Cure wand of matching spell level (1st Cure Light, 2nd Cure Moderate, 3rd Cure Serious, 4th Cure Critical) using its existing charges."
+page = 95
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "touch", duration = "1 minute/level", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, harmless_or_willing = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Crown of Brilliance"
+name = "Crown of Brilliance"
+school = "Evocation"
+descriptors = ["Good", "Light"]
+class_levels = { Cleric = 6 }
+summary = "V, S, M (100 gp opal), Archon; 1 round; 20 ft.; 1 round/level; Fortitude partial, SR Yes. Golden halo blinds melee foes for 1d4 rounds (Fort save leaves dazzled), forces light-sensitive foes to flee (Will negates), and deals 1d6 dmg/round to undead within 20 ft."
+page = 95
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 100, xp_cost = 0, casting_time = "full_round", range = "fixed", fixed_range_feet = 20, duration = "1 round/level", instantaneous = false, discharged = false, hit_point_damage = true, variable_numeric_effect = true, defense = { save = "fortitude", on_save = "partial", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Crown of Flame"
+name = "Crown of Flame"
+school = "Evocation"
+descriptors = ["Good"]
+class_levels = { Cleric = 5, "Exalted Arcanist" = 5 }
+domains = ["Glory"]
+summary = "V, Archon; 1 std; 10 ft.; 1 min./level; None, SR Yes. Radiant 10-ft. aura deals 2d6 damage/round to all evil outsiders, evil undead, and evil fey within 10 ft."
+page = 95
+profile = { verbal = true, somatic = false, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "fixed", fixed_range_feet = 10, duration = "1 minute/level", instantaneous = false, discharged = false, hit_point_damage = true, variable_numeric_effect = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Cry of Ysgard"
+name = "Cry of Ysgard"
+school = "Conjuration"
+subschool = "Calling"
+descriptors = ["Good", "Sanctified"]
+class_levels = { "Apostle of Peace" = 7, Cleric = 7, Druid = 7, "Exalted Arcanist" = 7, Sanctified = 7, "Troubadour of Stars" = 7, Wizard = 7 }
+summary = "V, Sacrifice (1d3 Str drain); 1 round; Close; Instantaneous; None, SR No. Calls 2d4 bariaur defenders of Ysgard for up to 1 year (max 4 bariaur rangers controlled across castings)."
+page = 95
+profile = { verbal = true, somatic = false, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "full_round", range = "close", duration = "Instantaneous", instantaneous = true, discharged = false, hit_point_damage = false, variable_numeric_effect = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Curtain of Light"
+name = "Curtain of Light"
+school = "Evocation"
+descriptors = ["Good", "Light", "Sanctified"]
+class_levels = { "Apostle of Peace" = 5, Cleric = 5, Druid = 5, "Exalted Arcanist" = 5, Sanctified = 5, "Troubadour of Stars" = 5, Wizard = 5 }
+summary = "V, S, Sacrifice (1d4 Str dmg); 1 std; Medium; 1 round/level (D); None, SR No. Vertical light wall (one 5-ft. sq./CL) flashes on one chosen side for 2d4 dmg to evil within 10 ft. (1d4 within 20 ft.) and 2d6 + CL (max +20) to evil passing through (double damage vs. undead)."
+page = 96
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "medium", duration = "1 round/level (D)", instantaneous = false, discharged = false, hit_point_damage = true, variable_numeric_effect = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Dancing Web"
+name = "Dancing Web"
+school = "Evocation"
+descriptors = ["Good"]
+class_levels = { Cleric = 5, Druid = 5, Sorcerer = 4, Wizard = 4 }
+summary = "V, S, M/DF; 1 std; Medium (20-ft. burst); Instantaneous; Reflex half (see text), SR Yes. Deals 1d6/CL nonlethal damage (max 10d6) in a 20-ft. burst and entangles evil creatures that fail their Reflex save for 1d6 rounds."
+page = 96
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "medium", duration = "Instantaneous", instantaneous = true, discharged = false, hit_point_damage = true, variable_numeric_effect = true, defense = { save = "reflex", on_save = "half", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Diamond Spray"
+name = "Diamond Spray"
+school = "Evocation"
+descriptors = ["Good", "Sanctified"]
+class_levels = { "Apostle of Peace" = 4, "Beloved of Valarian" = 4, "Champion of Gwynharwyf" = 4, Cleric = 4, Druid = 4, "Exalted Arcanist" = 4, Paladin = 4, Ranger = 4, Sanctified = 4, "Slayer of Domiel" = 4, "Stalker of Kharash" = 4, "Troubadour of Stars" = 4, "Vassal of Bahamut" = 4, Wizard = 4 }
+summary = "V, S, M (100 gp diamond dust); 1 std; 60 ft. cone; Instantaneous; Reflex half, SR Yes. 60-ft. cone dazzles evil creatures for 2d6 rounds (no save) and deals 1d6 damage/CL (max 10d6, Reflex half) to evil creatures."
+page = 96
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 100, xp_cost = 0, casting_time = "standard", range = "fixed", fixed_range_feet = 60, duration = "Instantaneous", instantaneous = true, discharged = false, hit_point_damage = true, variable_numeric_effect = true, defense = { save = "reflex", on_save = "half", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Distilled Joy"
+name = "Distilled Joy"
+school = "Transmutation"
+descriptors = ["Good"]
+class_levels = { Sorcerer = 3, Wizard = 3 }
+domains = ["Joy"]
+summary = "V, S, F (vial); 1 day; Touch; Permanent; Fortitude negates (harmless), SR Yes (harmless). Draws one dose of ambrosia from a blissful living creature (worth 2 XP for good item crafting, +1 CL component, or soothing 1 HP drink)."
+page = 96
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "longer", range = "touch", duration = "Permanent", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, harmless_or_willing = true, defense = { save = "fortitude", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Divine Inspiration"
+name = "Divine Inspiration"
+school = "Divination"
+descriptors = ["Good", "Sanctified"]
+class_levels = { "Apostle of Peace" = 1, "Beloved of Valarian" = 1, "Champion of Gwynharwyf" = 1, Cleric = 1, Druid = 1, "Exalted Arcanist" = 1, Paladin = 1, Ranger = 1, Sanctified = 1, "Slayer of Domiel" = 1, "Stalker of Kharash" = 1, "Troubadour of Stars" = 1, "Vassal of Bahamut" = 1, Wizard = 1 }
+summary = "Sacrifice (1d2 Str dmg); 1 std; Touch; 1d4 rounds; None, SR Yes (harmless). Grants touched creature a +3 sacred bonus on all attack rolls against evil creatures for 1d4 rounds."
+page = 96
+profile = { verbal = false, somatic = false, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "touch", duration = "1d4 rounds", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = true, harmless_or_willing = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Dolorous Motes"
+name = "Dolorous Motes"
+school = "Enchantment"
+subschool = "Compulsion"
+descriptors = ["Mind-Affecting"]
+class_levels = { Bard = 4, Sorcerer = 3, Wizard = 3 }
+summary = "V, S, Sacrifice (1d3 Wis dmg); 1 std; Long (one 10-ft. cube/level); 1 round/level (D); Will negates, SR Yes. Flickering clouds force creatures inside or entering each round to pass a Will save or be dazed for 1 round."
+page = 97
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "long", duration = "1 round/level (D)", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Dragon Cloud"
+name = "Dragon Cloud"
+school = "Conjuration"
+subschool = "Calling"
+descriptors = ["Air", "Good", "Sanctified"]
+class_levels = { "Apostle of Peace" = 8, Cleric = 8, Druid = 8, "Exalted Arcanist" = 8, Sanctified = 8, "Troubadour of Stars" = 8, Wizard = 8 }
+summary = "V, S, Sacrifice (1d3 Con dmg); 1 round; Special (outdoors); 1 min. + 1 min./level; None, SR No. Binds a good air spirit into a Huge 21-HD Dragon Cloud (fly 150 ft., DR 10/magic, 10d6 lightning line breath Ref DC 24 every 1d4 rds)."
+page = 97
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "full_round", range = "unknown", duration = "1 min. + 1 minute/level", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Ease Pain"
+name = "Ease Pain"
+school = "Conjuration"
+subschool = "Healing"
+class_levels = { "Apostle of Peace" = 2, "Beloved of Valarian" = 2, Cleric = 2 }
+summary = "S, DF; 1 std; Touch; Instantaneous; Will negates (harmless), SR Yes (harmless). Immediately removes lingering pain effects and penalties (such as Symbol of Pain)."
+page = 97
+profile = { verbal = false, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "touch", duration = "Instantaneous", instantaneous = true, discharged = false, hit_point_damage = false, variable_numeric_effect = false, harmless_or_willing = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Eladrin Form"
+name = "Eladrin Form"
+school = "Transmutation"
+descriptors = ["Good"]
+class_levels = { Sorcerer = 7, Wizard = 7 }
+summary = "V; 1 std; Personal; 1 round/level (D); None, SR No. Become a 5-ft. incorporeal globe of eldritch light with Fly 150 ft. (perfect), incorporeal traits, and SLA/psionic access (cannot cast spells or make physical attacks)."
+page = 97
+profile = { verbal = true, somatic = false, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "personal", duration = "1 round/level (D)", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, harmless_or_willing = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Elation"
+name = "Elation"
+school = "Enchantment"
+descriptors = ["Mind-Affecting"]
+class_levels = { Bard = 2, Cleric = 2, "Emissary of Barachiel" = 2, Sorcerer = 3, Wizard = 3 }
+domains = ["Joy"]
+summary = "V, S; 1 std; 80 ft.; 1 round/level; Will negates (harmless), SR Yes (harmless). Allies in an 80-ft. spread gain +2 morale bonus to Strength and Dexterity and +5 ft. speed."
+page = 98
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "fixed", fixed_range_feet = 80, duration = "1 round/level", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, harmless_or_willing = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Emerald Burst"
+name = "Emerald Burst"
+school = "Evocation"
+descriptors = ["Good"]
+class_levels = { Sorcerer = 5, Wizard = 5 }
+summary = "V, S, M (1,000 gp emerald); 1 std; Close (20-ft. burst); Instantaneous; Fortitude negates, SR Yes. Exploding emerald stuns evil creatures for 1d4 rounds, dazes neutral creatures for 1 round, and leaves good creatures unharmed."
+page = 98
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 1000, xp_cost = 0, casting_time = "standard", range = "close", duration = "Instantaneous", instantaneous = true, discharged = false, hit_point_damage = false, variable_numeric_effect = true, defense = { save = "fortitude", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Empyreal Ecstasy"
+name = "Empyreal Ecstasy"
+school = "Abjuration"
+descriptors = ["Good", "Mind-Affecting"]
+class_levels = { Bard = 6 }
+domains = ["Pleasure"]
+summary = "V, S, DF; 1 round; 30 ft.; 1 min./level (D); Will negates, SR Yes. Subjects up to 1 creature/CL enter rapturous bliss: removes pain penalties, grants mind-affecting immunity, halves melee/ranged damage taken, imposes -4 on Listen/Search/Sense Motive/Spot, and requires Concentration DC 15 to cast spells."
+page = 98
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "full_round", range = "fixed", fixed_range_feet = 30, duration = "1 minute/level (D)", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "End to Strife"
+name = "End to Strife"
+school = "Enchantment"
+subschool = "Compulsion"
+descriptors = ["Mind-Affecting"]
+class_levels = { "Apostle of Peace" = 9, Cleric = 9 }
+summary = "V, S, DF; 1 std; 80 ft.; 1 round/level; None, SR Yes. Intelligent creatures within 80 ft. sense lethal/nonlethal retribution: any creature inside the emanation takes 20d6 damage (caster chooses lethal or nonlethal at casting) after every attack it makes."
+page = 98
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "fixed", fixed_range_feet = 80, duration = "1 round/level", instantaneous = false, discharged = false, hit_point_damage = true, variable_numeric_effect = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Energetic Healing"
+name = "Energetic Healing"
+school = "Conjuration"
+subschool = "Healing"
+class_levels = { "Apostle of Peace" = 5, Cleric = 5, Druid = 5 }
+summary = "V, S, DF; 1 std; Touch; 10 min./level or until discharged; None, SR Yes (harmless). Subject becomes immune to one chosen energy type and heals 10% of magical damage from that energy up to 2 HP/CL (max 30 HP)."
+page = 98
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "touch", duration = "10 minutes/level or until discharged", instantaneous = false, discharged = true, hit_point_damage = false, variable_numeric_effect = false, harmless_or_willing = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Energize Potion"
+name = "Energize Potion"
+school = "Transmutation"
+class_levels = { Cleric = 3, Druid = 3, Sorcerer = 2, Wizard = 2 }
+domains = ["Wrath"]
+summary = "V, S, M (magic potion); 1 std; Close (10-ft. burst); Instantaneous; Reflex half, SR Yes. Hurls a potion to detonate in a 10-ft. burst of chosen energy (acid, cold, electricity, fire, or sonic) dealing 1d6 damage per spell level of the potion (max 3d6)."
+page = 98
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "close", duration = "Instantaneous", instantaneous = true, discharged = false, hit_point_damage = true, variable_numeric_effect = true, defense = { save = "reflex", on_save = "half", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Estanna's Stew"
+name = "Estanna's Stew"
+school = "Conjuration"
+subschool = "Healing"
+descriptors = ["Good"]
+class_levels = { Cleric = 2, Druid = 2, Paladin = 2 }
+summary = "V, S, F (50 gp engraved stewpot); 1 round; 0 ft.; Instantaneous (1 hr); Will half (harmless/undead), SR Yes. Conjures 1 serving/2 CL (max 5); each serving heals 1d6+1 HP (std action) or splashes an undead within 10 ft. for 1d6+1/serving."
+page = 99
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "full_round", range = "fixed", fixed_range_feet = 0, duration = "Instantaneous", instantaneous = true, discharged = false, hit_point_damage = true, variable_numeric_effect = true, harmless_or_willing = true, defense = { save = "will", on_save = "half", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Exalted Fury"
+name = "Exalted Fury"
+school = "Evocation"
+descriptors = ["Good", "Sanctified"]
+class_levels = { "Apostle of Peace" = 9, Cleric = 9, Druid = 9, "Exalted Arcanist" = 9, Sanctified = 9, "Troubadour of Stars" = 9, Wizard = 9 }
+summary = "V, Sacrifice (caster dies; raisable normally); 1 std; 40 ft.; Instantaneous; None, SR Yes. Utter a syllable of the Words of Creation to deal (your current HP + 50) holy damage to all evil creatures within a 40-ft. burst."
+page = 99
+profile = { verbal = true, somatic = false, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "fixed", fixed_range_feet = 40, duration = "Instantaneous", instantaneous = true, discharged = false, hit_point_damage = true, variable_numeric_effect = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Exalted Raiment"
+name = "Exalted Raiment"
+school = "Abjuration"
+descriptors = ["Good", "Sanctified"]
+class_levels = { "Apostle of Peace" = 6, Cleric = 6, Druid = 6, "Exalted Arcanist" = 6, Sanctified = 6, "Troubadour of Stars" = 6, Wizard = 6 }
+summary = "V, DF, Sacrifice (1d4 Str dmg); 1 std; Touch; 1 min./level; Will negates (harmless, object), SR Yes (harmless, object). Touched outfit grants good wearer +1 sacred AC/5 CL (max +4), DR 10/evil, SR (5 + CL, max 25), and -1 ability damage from Sanctified spell sacrifices (min 1)."
+page = 99
+profile = { verbal = true, somatic = false, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "touch", duration = "1 minute/level", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, harmless_or_willing = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Eyes of the Avoral"
+name = "Eyes of the Avoral"
+school = "Transmutation"
+class_levels = { "Apostle of Peace" = 1, "Beloved of Valarian" = 1, Cleric = 1, Druid = 1, Ranger = 1, Sorcerer = 1, Wizard = 1 }
+summary = "S; 1 std; Touch; 10 min./level; Will negates (harmless), SR Yes (harmless). Subject gains +8 racial bonus on Spot checks."
+page = 99
+profile = { verbal = false, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "touch", duration = "10 minutes/level", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, harmless_or_willing = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Faerinaal's Hymn"
+name = "Faerinaal's Hymn"
+school = "Enchantment"
+subschool = "Compulsion"
+descriptors = ["Good", "Mind-Affecting"]
+class_levels = { Bard = 2 }
+summary = "V; 1 std; Close; Concentration; Will negates, SR Yes. Up to 1 evil creature/CL that hears the hymn cannot make attacks of opportunity while you concentrate."
+page = 99
+profile = { verbal = true, somatic = false, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "close", duration = "Concentration", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Glorious Raiment"
+name = "Glorious Raiment"
+school = "Abjuration"
+descriptors = ["Good"]
+class_levels = { "Apostle of Peace" = 2 }
+domains = ["Glory"]
+summary = "V, S, DF; 1 std; Touch; 1 min./level; Will negates (harmless, object), SR Yes (harmless, object). Touched garment grants good wearer +1 sacred AC/5 CL (max +4) and DR 5/evil."
+page = 99
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "touch", duration = "1 minute/level", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, harmless_or_willing = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Glory of the Martyr"
+name = "Glory of the Martyr"
+school = "Abjuration"
+descriptors = ["Good"]
+class_levels = { "Champion of Gwynharwyf" = 4, Paladin = 4 }
+summary = "V, S, F (50 gp platinum rings), DF; 1 std; Close; 1 hour/level (D); Will negates (harmless), SR Yes (harmless). Functions as Mass Shield Other for up to 1 creature/CL (+1 deflection AC, +1 resistance saves, split HP damage with you; heals each subject 1d8 HP if you die)."
+page = 99
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "close", duration = "1 hour/level (D)", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = true, harmless_or_willing = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Greater Status"
+name = "Greater Status"
+school = "Divination"
+class_levels = { "Apostle of Peace" = 4, Cleric = 4 }
+domains = ["Community"]
+summary = "V, S, DF; 1 std; Touch; 1 hour/level; Will negates (harmless), SR Yes (harmless). Monitors 1 creature/3 CL as Status and lets you cast harmless 0th–2nd touch spells onto linked subjects through the bond."
+page = 100
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "touch", duration = "1 hour/level", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, harmless_or_willing = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Hammer of Righteousness"
+name = "Hammer of Righteousness"
+school = "Evocation"
+descriptors = ["Force", "Good", "Sanctified"]
+class_levels = { "Apostle of Peace" = 3, "Beloved of Valarian" = 3, "Champion of Gwynharwyf" = 3, Cleric = 3, Druid = 3, "Exalted Arcanist" = 3, Paladin = 3, Ranger = 3, Sanctified = 3, "Slayer of Domiel" = 3, "Stalker of Kharash" = 3, "Troubadour of Stars" = 3, "Vassal of Bahamut" = 3, Wizard = 3 }
+summary = "V, S, Sacrifice (1d3 Str dmg); 1 std; Medium; Instantaneous; Fortitude half, SR Yes. Unerring warhammer of force strikes one visible target for 1d6/CL force damage (1d8/CL vs. evil; lethal, nonlethal, or split 50/50; Fort half)."
+page = 100
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "medium", duration = "Instantaneous", instantaneous = true, discharged = false, hit_point_damage = true, variable_numeric_effect = true, defense = { save = "fortitude", on_save = "half", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Heart's Ease"
+name = "Heart's Ease"
+school = "Enchantment"
+subschool = "Compulsion"
+descriptors = ["Mind-Affecting"]
+class_levels = { "Beloved of Valarian" = 3, Cleric = 3 }
+domains = ["Pleasure"]
+summary = "V, S, DF; 1 std; Close; Permanent; Will negates (harmless), SR Yes (harmless). Cures fear, despair, torture trauma, confusion, and insanity, and restores 2d4 Wisdom damage on up to 1 creature/CL."
+page = 100
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "close", duration = "Permanent", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = true, harmless_or_willing = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Heaven's Trumpet"
+name = "Heaven's Trumpet"
+school = "Evocation"
+descriptors = ["Good", "Sonic"]
+class_levels = { Bard = 6, Cleric = 7, "Emissary of Barachiel" = 4 }
+summary = "S, F (masterwork trumpet), Archon; 1 std; 120 ft.; Instantaneous; Fortitude negates, SR Yes. Clarion trumpet blast paralyzes all foes within 120 ft. for 1d4 rounds (Fort negates)."
+page = 101
+profile = { verbal = false, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "fixed", fixed_range_feet = 120, duration = "Instantaneous", instantaneous = true, discharged = false, hit_point_damage = false, variable_numeric_effect = true, defense = { save = "fortitude", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Heavenly Lightning"
+name = "Heavenly Lightning"
+school = "Evocation"
+descriptors = ["Good"]
+class_levels = { "Exalted Arcanist" = 5 }
+domains = ["Celestial"]
+summary = "V, S; 1 std; Close; Instantaneous; None, SR Yes. Arcing celestial bolt strikes up to 1 target/2 CL for 3d6 celestial electricity damage (ignores electricity resistance and immunity)."
+page = 100
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "close", duration = "Instantaneous", instantaneous = true, discharged = false, hit_point_damage = true, variable_numeric_effect = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Heavenly Lightning Storm"
+name = "Heavenly Lightning Storm"
+school = "Evocation"
+descriptors = ["Good"]
+class_levels = { "Exalted Arcanist" = 7 }
+domains = ["Celestial"]
+summary = "V, S; 1 std; Medium; Instantaneous; None, SR Yes. Arcing celestial lightning strikes up to 1 target/CL for 5d6 celestial electricity damage (ignores electricity resistance and immunity)."
+page = 100
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "medium", duration = "Instantaneous", instantaneous = true, discharged = false, hit_point_damage = true, variable_numeric_effect = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Inquisition"
+name = "Inquisition"
+school = "Enchantment"
+subschool = "Compulsion"
+descriptors = ["Good", "Mind-Affecting", "Sanctified"]
+class_levels = { "Apostle of Peace" = 5, Cleric = 5, Druid = 5, "Exalted Arcanist" = 5, Sanctified = 5, "Troubadour of Stars" = 5, Wizard = 5 }
+summary = "Sacrifice (1d4 Con dmg); 1 std; Close; Special; Will negates, SR Yes. Compels one target (Int 6+) to answer 1 question/3 CL completely truthfully without evasion or lies."
+page = 101
+profile = { verbal = false, somatic = false, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "close", duration = "See text", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Inspired Aim"
+name = "Inspired Aim"
+school = "Enchantment"
+subschool = "Compulsion"
+descriptors = ["Language-Dependent", "Mind-Affecting"]
+class_levels = { Bard = 4, Cleric = 3, Ranger = 3 }
+domains = ["Fey"]
+summary = "V; 1 std; 40 ft.; Concentration; Will negates (harmless), SR Yes (harmless). Allies within 40 ft. gain +2 insight bonus on ranged attack rolls."
+page = 101
+profile = { verbal = true, somatic = false, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "fixed", fixed_range_feet = 40, duration = "Concentration", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, harmless_or_willing = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Lantern Light"
+name = "Lantern Light"
+school = "Evocation"
+descriptors = ["Good", "Light"]
+class_levels = { Cleric = 1, Paladin = 1, Sorcerer = 1, "Vassal of Bahamut" = 1, Wizard = 1 }
+summary = "S, Abstinence (24-hr celibacy); 1 std; Close; 1 round/level; None, SR Yes. Fire up to 1 ranged touch light ray/2 CL (max 1/round), each dealing 1d6 holy light damage."
+page = 101
+profile = { verbal = false, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "close", duration = "1 round/level", instantaneous = false, discharged = false, hit_point_damage = true, variable_numeric_effect = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Last Judgment"
+name = "Last Judgment"
+school = "Necromancy"
+descriptors = ["Death", "Good"]
+class_levels = { Cleric = 8, Sorcerer = 8, Wizard = 8 }
+domains = ["Wrath"]
+summary = "V, Celestial; 1 round; Close; Instantaneous; Will partial, SR Yes. Judges up to 1 evil humanoid, monstrous humanoid, or giant/2 CL: failed Will save slays and transports body to Lower Planes; passed save deals 3d6 temp Wisdom damage."
+page = 102
+profile = { verbal = true, somatic = false, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "full_round", range = "close", duration = "Instantaneous", instantaneous = true, discharged = false, hit_point_damage = false, variable_numeric_effect = true, defense = { save = "will", on_save = "partial", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Lastai's Caress"
+name = "Lastai's Caress"
+school = "Enchantment"
+subschool = "Compulsion"
+descriptors = ["Good", "Mind-Affecting"]
+class_levels = { Cleric = 2 }
+domains = ["Pleasure"]
+summary = "V, S, M (peach seed); 1 std; Touch; 1 round/level; None, SR Yes. Melee touch overwhelms a known evil creature each round with random remorse (1 cowering, 2 frightened, 3 nauseated, 4 shaken; or caster chooses shaken continuously)."
+page = 102
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "touch", duration = "1 round/level", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Leonal's Roar"
+name = "Leonal's Roar"
+school = "Evocation"
+descriptors = ["Good", "Sonic"]
+class_levels = { Druid = 8 }
+summary = "V; 1 std; 40 ft.; Instantaneous; Fortitude partial, SR Yes. Duplicates Holy Word on nongood creatures in a 40-ft. spread and deals +2d6 sonic damage (Fort negates sonic damage)."
+page = 102
+profile = { verbal = true, somatic = false, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "fixed", fixed_range_feet = 40, duration = "Instantaneous", instantaneous = true, discharged = false, hit_point_damage = true, variable_numeric_effect = true, defense = { save = "fortitude", on_save = "partial", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Luminous Armor"
+name = "Luminous Armor"
+school = "Abjuration"
+descriptors = ["Good", "Light", "Sanctified"]
+class_levels = { "Apostle of Peace" = 2, "Beloved of Valarian" = 2, "Champion of Gwynharwyf" = 2, Cleric = 2, Druid = 2, "Exalted Arcanist" = 2, Paladin = 2, Ranger = 2, Sanctified = 2, "Slayer of Domiel" = 2, "Stalker of Kharash" = 2, "Troubadour of Stars" = 2, "Vassal of Bahamut" = 2, Wizard = 2 }
+summary = "Sacrifice (1d2 Str dmg); 1 std; Touch; 1 hour/level (D); None, SR Yes (harmless). Weightless radiant armor grants good subject +5 armor AC (no max Dex, 0 ACP, 0% ASF), sheds Daylight, and imposes -4 penalty on foes' melee attacks against the wearer."
+page = 102
+profile = { verbal = false, somatic = false, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "touch", duration = "1 hour/level (D)", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, harmless_or_willing = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Luminous Armor (Greater)"
+name = "Luminous Armor (Greater)"
+school = "Abjuration"
+descriptors = ["Good", "Light", "Sanctified"]
+class_levels = { "Apostle of Peace" = 4, "Beloved of Valarian" = 4, "Champion of Gwynharwyf" = 4, Cleric = 4, Druid = 4, "Exalted Arcanist" = 4, Paladin = 4, Ranger = 4, Sanctified = 4, "Slayer of Domiel" = 4, "Stalker of Kharash" = 4, "Troubadour of Stars" = 4, "Vassal of Bahamut" = 4, Wizard = 4 }
+summary = "Sacrifice (1d3 Str dmg); 1 std; Touch; 1 hour/level (D); None, SR Yes (harmless). Functions as Luminous Armor (+0 ACP, 0% ASF, Daylight, -4 on foes' melee attacks), except it grants a +8 armor bonus to AC."
+page = 102
+profile = { verbal = false, somatic = false, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "touch", duration = "1 hour/level (D)", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, harmless_or_willing = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Mind Bond"
+name = "Mind Bond"
+school = "Divination"
+class_levels = { Paladin = 3 }
+summary = "V, S, DF; 1 std; Close; 1 round/level (D); None, SR No. You and your Special Mount gain +4 flanking bonus (instead of +2) when flanking together, and your mount gains +1 competence attack/3 Paladin levels (max +5)."
+page = 102
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "close", duration = "1 round/level (D)", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, harmless_or_willing = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Path of the Exalted"
+name = "Path of the Exalted"
+school = "Divination"
+descriptors = ["Good", "Sanctified"]
+class_levels = { "Apostle of Peace" = 3, "Beloved of Valarian" = 3, "Champion of Gwynharwyf" = 3, Cleric = 3, Druid = 3, "Exalted Arcanist" = 3, Paladin = 3, Ranger = 3, Sanctified = 3, "Slayer of Domiel" = 3, "Stalker of Kharash" = 3, "Troubadour of Stars" = 3, "Vassal of Bahamut" = 3, Wizard = 3 }
+summary = "V, Abstinence (24 hr no Divination); 1 std; Personal; 1 decision; None, SR No. Consult your deity or celestial agent to analyze known facts and receive strategic/moral counsel on a complex choice."
+page = 103
+profile = { verbal = true, somatic = false, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "personal", duration = "1 decision", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, harmless_or_willing = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Perfect Summons"
+name = "Perfect Summons"
+school = "Transmutation"
+descriptors = ["Good"]
+class_levels = { Sorcerer = 4, Wizard = 4 }
+summary = "V, S; 1 std; Medium (40-ft. spread); 1 hour/level; None, SR No. Within a 40-ft. spread, all summoning spells automatically conjure good/celestial equivalents (uncontrolled if caster attempted neutral/evil summoning)."
+page = 103
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "medium", duration = "1 hour/level", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Phieran's Resolve"
+name = "Phieran's Resolve"
+school = "Abjuration"
+descriptors = ["Good", "Sanctified"]
+class_levels = { "Apostle of Peace" = 3, "Beloved of Valarian" = 3, "Champion of Gwynharwyf" = 3, Cleric = 3, Druid = 3, "Exalted Arcanist" = 3, Paladin = 3, Ranger = 3, Sanctified = 3, "Slayer of Domiel" = 3, "Stalker of Kharash" = 3, "Troubadour of Stars" = 3, "Vassal of Bahamut" = 3, Wizard = 3 }
+summary = "V, S, DF, Sacrifice (1d3 Str dmg); 1 std; 20 ft.; 1 min./level; Will negates (harmless), SR Yes (harmless). Up to 1 good creature/CL in a 20-ft. burst gains +4 sacred bonus on saving throws against [Evil] spells."
+page = 103
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "fixed", fixed_range_feet = 20, duration = "1 minute/level", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, harmless_or_willing = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Phoenix Fire"
+name = "Phoenix Fire"
+school = "Necromancy"
+descriptors = ["Fire", "Good", "Sanctified"]
+class_levels = { "Apostle of Peace" = 7, Cleric = 7, Druid = 7, "Exalted Arcanist" = 7, Sanctified = 7, "Troubadour of Stars" = 7, Wizard = 7 }
+summary = "V, S, F (40 gp phoenix feather), Sacrifice (death + level loss); 1 std; 15 ft.; Instantaneous; Reflex half, SR Yes. Self-immolate in a 15-ft. spread dealing 2d6/CL (max 40d6; half fire, half divine) to evil creatures (half to neutral, 0 to good); you resurrect 10 min. later."
+page = 103
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "fixed", fixed_range_feet = 15, duration = "Instantaneous", instantaneous = true, discharged = false, hit_point_damage = true, variable_numeric_effect = true, defense = { save = "reflex", on_save = "half", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Quickshift"
+name = "Quickshift"
+school = "Transmutation"
+descriptors = ["Good"]
+class_levels = { Cleric = 6, Sorcerer = 6, Wizard = 6 }
+summary = "V, S, Celestial; 1 round; Personal; 1 round/level; None, SR No. Quickens your innate Teleport or Greater Teleport spell-like ability for the duration."
+page = 104
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "full_round", range = "personal", duration = "1 round/level", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, harmless_or_willing = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Radiant Fog"
+name = "Radiant Fog"
+school = "Conjuration"
+subschool = "Creation"
+descriptors = ["Good", "Light"]
+class_levels = { Sorcerer = 4, Wizard = 4 }
+summary = "V, S, Abstinence (24 hr no Darkness/Necromancy); 1 std; Medium (20-ft. spread); 1 min./level; Fortitude partial, SR Yes (see text). Functions as Solid Fog plus dazzles creatures inside for 1 min. (Fort negates; blinds light-sensitive creatures)."
+page = 104
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "medium", duration = "1 minute/level", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, defense = { save = "fortitude", on_save = "partial", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Radiant Shield"
+name = "Radiant Shield"
+school = "Evocation"
+descriptors = ["Electricity", "Good"]
+class_levels = { Sorcerer = 4, Wizard = 4 }
+domains = ["Wrath"]
+summary = "V, S, Abstinence (24 hr no Darkness/Necromancy); 1 std; Personal; 1 round/level (D); None, SR Yes. Melee attackers take 1d6 + CL electricity damage; you take half electricity damage (0 on passed Reflex half save) and shed Light."
+page = 104
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "personal", duration = "1 round/level (D)", instantaneous = false, discharged = false, hit_point_damage = true, variable_numeric_effect = true, harmless_or_willing = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Rain of Black Tulips"
+name = "Rain of Black Tulips"
+school = "Evocation"
+descriptors = ["Good"]
+class_levels = { Druid = 9 }
+summary = "V, S, M (black tulip); 1 std; Long (80-ft. cylinder); 1 round/level (D); Fortitude partial, SR Yes. Falling black tulips deal 5d6 divine damage/round (no save) and nauseate evil creatures in area (Fort negates nausea)."
+page = 104
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "long", duration = "1 round/level (D)", instantaneous = false, discharged = false, hit_point_damage = true, variable_numeric_effect = true, defense = { save = "fortitude", on_save = "partial", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Rain of Embers"
+name = "Rain of Embers"
+school = "Evocation"
+descriptors = ["Fire", "Good", "Sanctified"]
+class_levels = { "Apostle of Peace" = 7, Cleric = 7, Druid = 7, "Exalted Arcanist" = 7, Sanctified = 7, "Troubadour of Stars" = 7, Wizard = 7 }
+summary = "V, S, Sacrifice (1d2 Str drain); 1 std; Medium (40-ft. cylinder); 1 round/level (D); Reflex half, SR Yes. Starlike embers deal 10d6 damage/round (half fire, half divine) to evil creatures (shields angled overhead grant +2/+4/+7 Reflex cover bonus)."
+page = 104
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "medium", duration = "1 round/level (D)", instantaneous = false, discharged = false, hit_point_damage = true, variable_numeric_effect = true, defense = { save = "reflex", on_save = "half", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Rain of Roses"
+name = "Rain of Roses"
+school = "Evocation"
+descriptors = ["Good"]
+class_levels = { Druid = 7 }
+summary = "V, S, M (red rose); 1 std; Long (80-ft. cylinder); 1 round/level (D); Fortitude partial, SR Yes. Falling roses deal 1d4 temp Wisdom damage/round (no save) and sicken evil creatures in area (Fort negates sickening)."
+page = 105
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "long", duration = "1 round/level (D)", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = true, defense = { save = "fortitude", on_save = "partial", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Ray of Hope"
+name = "Ray of Hope"
+school = "Enchantment"
+subschool = "Compulsion"
+descriptors = ["Good", "Mind-Affecting"]
+class_levels = { "Apostle of Peace" = 1, Bard = 1, Cleric = 1, "Emissary of Barachiel" = 1 }
+summary = "V, S; 1 std; Close; 1 round/level; Will negates (harmless), SR Yes (harmless). Subject gains +2 morale bonus on saving throws, attack rolls, ability checks, and skill checks."
+page = 105
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "close", duration = "1 round/level", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, harmless_or_willing = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Refreshment"
+name = "Refreshment"
+school = "Conjuration"
+subschool = "Healing"
+descriptors = ["Good"]
+class_levels = { "Apostle of Peace" = 3, Bard = 3, Cleric = 3, "Vassal of Bahamut" = 3 }
+domains = ["Endurance"]
+summary = "V, S; 1 std; 20 ft.; Instantaneous; Will negates (harmless), SR Yes (harmless). Removes all nonlethal damage (including environmental, starvation, thirst, and combat nonlethal) from targets in a 20-ft. burst."
+page = 105
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "fixed", fixed_range_feet = 20, duration = "Instantaneous", instantaneous = true, discharged = false, hit_point_damage = false, variable_numeric_effect = false, harmless_or_willing = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Remove Addiction"
+name = "Remove Addiction"
+school = "Conjuration"
+subschool = "Healing"
+class_levels = { "Beloved of Valarian" = 2, Cleric = 2, Druid = 2 }
+summary = "V, S; 1 std; Touch; Instantaneous; Fortitude negates (harmless), SR Yes (harmless). Instantly cures all drug addictions afflicting the touched creature."
+page = 105
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "touch", duration = "Instantaneous", instantaneous = true, discharged = false, hit_point_damage = false, variable_numeric_effect = false, harmless_or_willing = true, defense = { save = "fortitude", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Remove Fatigue"
+name = "Remove Fatigue"
+school = "Transmutation"
+class_levels = { "Apostle of Peace" = 4, Cleric = 4 }
+domains = ["Pleasure"]
+summary = "S; 10 min.; Touch; Instantaneous; Fortitude negates (harmless), SR Yes (harmless). Up to 1 creature/2 CL gains the benefit of 8 hours of restful sleep (curing fatigue or reducing exhaustion to 1-hr fatigue)."
+page = 105
+profile = { verbal = false, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "longer", range = "touch", duration = "Instantaneous", instantaneous = true, discharged = false, hit_point_damage = false, variable_numeric_effect = false, harmless_or_willing = true, defense = { save = "fortitude", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Remove Nausea"
+name = "Remove Nausea"
+school = "Conjuration"
+subschool = "Healing"
+class_levels = { "Apostle of Peace" = 3, Cleric = 3 }
+summary = "V, DF; 1 std; Touch; Instantaneous; Will negates (harmless), SR Yes (harmless). Immediately removes the nauseated and sickened conditions from the touched creature."
+page = 105
+profile = { verbal = true, somatic = false, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "touch", duration = "Instantaneous", instantaneous = true, discharged = false, hit_point_damage = false, variable_numeric_effect = false, harmless_or_willing = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Restore Soul's Treasure"
+name = "Restore Soul's Treasure"
+school = "Transmutation"
+descriptors = ["Good", "Sanctified"]
+class_levels = { "Apostle of Peace" = 8, Cleric = 8, Druid = 8, "Exalted Arcanist" = 8, Sanctified = 8, "Troubadour of Stars" = 8, Wizard = 8 }
+summary = "Sacrifice (1d4 Con drain); 1 round; Close; Instantaneous; None, SR No. Restores a valuable item disintegrated within the past 4 hours by Soul's Treasure Lost."
+page = 105
+profile = { verbal = false, somatic = false, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "full_round", range = "close", duration = "Instantaneous", instantaneous = true, discharged = false, hit_point_damage = false, variable_numeric_effect = false, harmless_or_willing = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Righteous Glare"
+name = "Righteous Glare"
+school = "Necromancy"
+descriptors = ["Death", "Good"]
+class_levels = { Cleric = 7, Sorcerer = 7, Wizard = 7 }
+summary = "V, S; 1 std; Personal; 1 round/level; Will partial, SR Yes. Gain a 60-ft. ghaele gaze: evil creatures <=5 HD die on failed Will save (and suffer Fear for 2d10 rounds even on passed save); neutral creatures and evil 6+ HD suffer Fear on failed Will save."
+page = 105
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "personal", duration = "1 round/level", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = true, defense = { save = "will", on_save = "partial", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Righteous Smite"
+name = "Righteous Smite"
+school = "Evocation"
+descriptors = ["Good"]
+class_levels = { Cleric = 7, "Exalted Arcanist" = 7 }
+domains = ["Wrath"]
+summary = "V, S; 1 std; Medium (20-ft. spread); Instantaneous; Will partial, SR Yes. Deals 1d6/CL (max 20d6; 1d8/CL max 20d8 vs. evil outsiders) and blinds evil creatures for 1d4 rounds (Will half, negates blind); neutral creatures take half (quarter on save), good unharmed."
+page = 106
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "medium", duration = "Instantaneous", instantaneous = true, discharged = false, hit_point_damage = true, variable_numeric_effect = true, defense = { save = "will", on_save = "partial", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Sacred Guardian"
+name = "Sacred Guardian"
+school = "Divination"
+descriptors = ["Good"]
+class_levels = { "Apostle of Peace" = 5, Cleric = 5 }
+summary = "V, S, Celestial; 1 std; Touch; 1 day/level; None, SR Yes (harmless). Continuously track exact cross-planar location and status of a willing creature or object, enabling unfamiliar teleportation and no-save Scrying."
+page = 106
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "touch", duration = "1 day/level", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, harmless_or_willing = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Sanctify the Wicked"
+name = "Sanctify the Wicked"
+school = "Necromancy"
+descriptors = ["Good", "Sanctified"]
+class_levels = { "Apostle of Peace" = 9, Cleric = 9, Druid = 9, "Exalted Arcanist" = 9, Sanctified = 9, "Troubadour of Stars" = 9, Wizard = 9 }
+summary = "V, S, F (10,000 gp flawless diamond), Sacrifice (1 character level); 1 std; Close; Special (1 year); Will negates, SR Yes. Traps an evil creature's soul in the diamond; after 1 year of penitence, shattering the gem reforms the creature with your good alignment and the Sanctified Creature template."
+page = 106
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "close", duration = "See text", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Secure Corpse"
+name = "Secure Corpse"
+school = "Necromancy"
+class_levels = { Cleric = 6 }
+summary = "V, S, DF; 1 std; Close; 1 day/level (D); None, SR No. Draws one corpse into your holy symbol in Gentle Repose stasis until dismissed or expired."
+page = 106
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "close", duration = "1 day/level (D)", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, harmless_or_willing = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Shield of the Archons"
+name = "Shield of the Archons"
+school = "Abjuration"
+descriptors = ["Good"]
+class_levels = { "Apostle of Peace" = 7, Cleric = 7 }
+summary = "V, Archon; 1 std; Personal; 1 round/level; None, SR No. Dissipates the first harmful targeted spell/SLA/Su attack against you each round (5%/spell level chance to shatter afterward) and grants +4 bonus on saves vs. area effects."
+page = 107
+profile = { verbal = true, somatic = false, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "personal", duration = "1 round/level", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, harmless_or_willing = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Sicken Evil"
+name = "Sicken Evil"
+school = "Necromancy"
+descriptors = ["Good", "Sanctified"]
+class_levels = { "Apostle of Peace" = 5, Cleric = 5, Druid = 5, "Exalted Arcanist" = 5, Sanctified = 5, "Troubadour of Stars" = 5, Wizard = 5 }
+summary = "V, S, Sacrifice (1d4 Str dmg); 1 std; Personal (20-ft. emanation); 1 min./level (D); None, SR Yes. Automatically sickens all evil creatures within 20 ft. (no save)."
+page = 107
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "personal", duration = "1 minute/level (D)", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Silvered Claws"
+name = "Silvered Claws"
+school = "Transmutation"
+class_levels = { Druid = 1, Ranger = 1 }
+summary = "V, S, DF; 1 std; Touch; 1 min./level; Will negates (harmless), SR Yes (harmless). All of the touched creature's natural attacks count as silvered for overcoming DR."
+page = 107
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "touch", duration = "1 minute/level", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, harmless_or_willing = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Silvered Weapon"
+name = "Silvered Weapon"
+school = "Transmutation"
+class_levels = { Paladin = 1, Ranger = 2 }
+summary = "V, S; 1 std; Touch; 1 round/level; Fortitude negates (harmless, object), SR Yes (harmless, object). One held weapon or projectile counts as silvered for overcoming DR (suppresses other special materials while active)."
+page = 107
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "touch", duration = "1 round/level", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, harmless_or_willing = true, defense = { save = "fortitude", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Smite Heretic"
+name = "Smite Heretic"
+school = "Conjuration"
+class_levels = { Paladin = 3 }
+summary = "V, S, DF; 1 std; Personal; 10 min./level; None, SR No. Your Smite Evil attacks against evil divine spellcasters gain +2 sacred attack and deal +2 damage/Paladin level (instead of +1)."
+page = 107
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "personal", duration = "10 minutes/level", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, harmless_or_willing = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Spear of Valarian"
+name = "Spear of Valarian"
+school = "Transmutation"
+class_levels = { "Beloved of Valarian" = 4, Druid = 5, Ranger = 4 }
+summary = "V, S; 1 std; Touch; 1 round/level (D); Fortitude negates (harmless, object), SR Yes (harmless, object). Transforms a held nonmagical weapon into a +1 silvered magical-beast-bane spear (+3 and +2d6 vs. magical beasts)."
+page = 107
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "touch", duration = "1 round/level (D)", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, harmless_or_willing = true, defense = { save = "fortitude", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Spread of Contentment"
+name = "Spread of Contentment"
+school = "Enchantment"
+subschool = "Compulsion"
+descriptors = ["Mind-Affecting"]
+class_levels = { Cleric = 8 }
+domains = ["Pleasure"]
+summary = "V, S, M (lammasu feather); 1 hour; Long (10-ft./level spread); 1 hour/level (D); None, SR Yes. Shifts non-summoned creatures' attitudes favorably (hostile/unfriendly to indifferent, indifferent to friendly, friendly to helpful) and calms magical rage."
+page = 107
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "longer", range = "long", duration = "1 hour/level (D)", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Starmantle"
+name = "Starmantle"
+school = "Abjuration"
+descriptors = ["Good"]
+class_levels = { Sorcerer = 6, Wizard = 6 }
+domains = ["Joy"]
+summary = "V, S, M (20 gp pixie wing dust); 1 std; Touch; 1 min./level (D); None, SR Yes (harmless). Starry cloak renders wearer immune to nonmagical weapons (destroying them on contact) and grants Reflex DC 15 for half damage against magic weapon hits."
+page = 108
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 20, xp_cost = 0, casting_time = "standard", range = "touch", duration = "1 minute/level (D)", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, harmless_or_willing = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Stars of Arvandor"
+name = "Stars of Arvandor"
+school = "Evocation"
+descriptors = ["Force", "Good"]
+class_levels = { Cleric = 4, Druid = 4, Ranger = 4, Sorcerer = 3, Wizard = 3 }
+summary = "V, S; 1 std; Close; 1 min./level (D); None, SR Yes. Creates 1 orbiting force star/CL (max 10); fire 1/round (free action) or up to 3/round (std action) as ranged touch attacks dealing 1d8 force damage (lethal to evil, half nonlethal to nonevil)."
+page = 108
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "close", duration = "1 minute/level (D)", instantaneous = false, discharged = false, hit_point_damage = true, variable_numeric_effect = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Storm of Shards"
+name = "Storm of Shards"
+school = "Evocation"
+descriptors = ["Good", "Sanctified"]
+class_levels = { "Apostle of Peace" = 6, Cleric = 6, Druid = 6, "Exalted Arcanist" = 6, Sanctified = 6, "Troubadour of Stars" = 6, Wizard = 6 }
+summary = "V, S, Sacrifice (1d3 Str drain); 1 std; 0 ft. (80-ft. spread); Instantaneous; Fortitude negates (blindness) and Reflex half (damage), SR Yes. Heavenly shards permanently blind evil creatures (Fort negates) and deal 1d6 divine damage/CL (max 20d6, Reflex half) to evil creatures."
+page = 108
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "fixed", fixed_range_feet = 0, duration = "Instantaneous", instantaneous = true, discharged = false, hit_point_damage = true, variable_numeric_effect = true, defense = { save = "reflex", on_save = "half", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Sublime Revelry"
+name = "Sublime Revelry"
+school = "Abjuration"
+descriptors = ["Good"]
+class_levels = { Cleric = 9 }
+domains = ["Pleasure"]
+summary = "V, S, DF; 1 round; Close; 1 min./level (D); None, SR No. Up to 1 creature/CL (within 30 ft. of each other) is freed from pain penalties, becomes immune to mind-affecting effects, and takes half damage from all melee and ranged attacks."
+page = 108
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "full_round", range = "close", duration = "1 minute/level (D)", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, harmless_or_willing = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Sunmantle"
+name = "Sunmantle"
+school = "Abjuration"
+descriptors = ["Good", "Light", "Sanctified"]
+class_levels = { "Apostle of Peace" = 4, "Beloved of Valarian" = 4, "Champion of Gwynharwyf" = 4, Cleric = 4, Druid = 4, "Exalted Arcanist" = 4, Paladin = 4, Ranger = 4, Sanctified = 4, "Slayer of Domiel" = 4, "Stalker of Kharash" = 4, "Troubadour of Stars" = 4, "Vassal of Bahamut" = 4, Wizard = 4 }
+summary = "S, Sacrifice (1d4 Str dmg); 1 std; Touch; 1 round/level; None, SR Yes (harmless). Cloaks subject in Daylight, grants DR 5/-, and lashes any melee attacker dealing HP damage for 5 unerring light damage."
+page = 108
+profile = { verbal = false, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "touch", duration = "1 round/level", instantaneous = false, discharged = false, hit_point_damage = true, variable_numeric_effect = false, harmless_or_willing = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Sustain"
+name = "Sustain"
+school = "Transmutation"
+class_levels = { "Apostle of Peace" = 4, Cleric = 4 }
+domains = ["Endurance"]
+summary = "V, S, M (bread and wine); 1 round; Touch; 6 hours/level; None, SR Yes (harmless). Relieves hunger and thirst and sustains up to 1 living creature/2 CL without food or water for 6 hours/level."
+page = 108
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "full_round", range = "touch", duration = "6 hours/level", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, harmless_or_willing = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Sword of Conscience"
+name = "Sword of Conscience"
+school = "Enchantment"
+subschool = "Compulsion"
+descriptors = ["Good", "Mind-Affecting"]
+class_levels = { "Champion of Gwynharwyf" = 4, Cleric = 4, "Exalted Arcanist" = 4, Paladin = 4, "Slayer of Domiel" = 4 }
+summary = "V, DF; 1 std; Close; Instantaneous; Will negates, SR Yes. Inflicts 1d6 to 2d8 Wisdom and Charisma damage on one evil creature scaled by the strength of its evil aura."
+page = 108
+profile = { verbal = true, somatic = false, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "close", duration = "Instantaneous", instantaneous = true, discharged = false, hit_point_damage = false, variable_numeric_effect = true, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Telepathy Block"
+name = "Telepathy Block"
+school = "Abjuration"
+class_levels = { Bard = 5, Cleric = 5, Sorcerer = 5, Wizard = 5 }
+summary = "V, S; 1 std; Close (80-ft. emanation); 1 round/level (D); None, SR No. Blocks all telepathic communication within an 80-ft. emanation centered on a creature, object, or point."
+page = 108
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "close", duration = "1 round/level (D)", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Telepathy Tap"
+name = "Telepathy Tap"
+school = "Divination"
+descriptors = ["Good", "Sanctified"]
+class_levels = { "Apostle of Peace" = 3, "Beloved of Valarian" = 3, "Champion of Gwynharwyf" = 3, Cleric = 3, Druid = 3, "Exalted Arcanist" = 3, Paladin = 3, Ranger = 3, Sanctified = 3, "Slayer of Domiel" = 3, "Stalker of Kharash" = 3, "Troubadour of Stars" = 3, "Vassal of Bahamut" = 3, Wizard = 3 }
+summary = "Sacrifice (1d3 Str dmg); 1 std; Personal (10-ft./level emanation); 1 round/level (D); None, SR No. Overhear telepathic conversations of up to (1 + Int mod) chosen creatures within 10 ft./CL (blocked by Mind Blank)."
+page = 110
+profile = { verbal = false, somatic = false, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "personal", duration = "1 round/level (D)", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, harmless_or_willing = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Tomb of Light"
+name = "Tomb of Light"
+school = "Transmutation"
+descriptors = ["Good"]
+class_levels = { Cleric = 7, Sorcerer = 7, Wizard = 7 }
+summary = "V, S, M (50 gp pure crystal); 1 round; Touch; Concentration; Fortitude partial, SR Yes. Immobilizes an evil extraplanar creature (Fort negates) and inflicts 1d6 permanent Con drain/round on failed repeat Fort saves while you take 1d6 nonlethal/round."
+page = 110
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 50, xp_cost = 0, casting_time = "full_round", range = "touch", duration = "Concentration", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = true, defense = { save = "fortitude", on_save = "partial", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Touch of Adamantine"
+name = "Touch of Adamantine"
+school = "Transmutation"
+class_levels = { Cleric = 6, Druid = 6, Sorcerer = 5, Wizard = 5 }
+summary = "V, S; 1 std; Touch; 1 min./level; Will negates (harmless, object), SR Yes (harmless, object). Touched weapon (or Monk unarmed strike) gains adamantine properties (+1 enhancement attack, +1/3 HP, ignores hardness <20 and DR/adamantine)."
+page = 110
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "touch", duration = "1 minute/level", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, harmless_or_willing = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Twilight Luck"
+name = "Twilight Luck"
+school = "Abjuration"
+descriptors = ["Good", "Sanctified"]
+class_levels = { "Apostle of Peace" = 1, "Beloved of Valarian" = 1, "Champion of Gwynharwyf" = 1, Cleric = 1, Druid = 1, "Exalted Arcanist" = 1, Paladin = 1, Ranger = 1, Sanctified = 1, "Slayer of Domiel" = 1, "Stalker of Kharash" = 1, "Troubadour of Stars" = 1, "Vassal of Bahamut" = 1, Wizard = 1 }
+summary = "V, Abstinence (3 days no alcohol); 1 std; Touch; 1 min./level; None, SR Yes (harmless). Touched nonevil creature gains +1 luck bonus on all saving throws."
+page = 110
+profile = { verbal = true, somatic = false, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "touch", duration = "1 minute/level", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, harmless_or_willing = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Unearthly Beauty"
+name = "Unearthly Beauty"
+school = "Transmutation"
+descriptors = ["Good"]
+class_levels = { Druid = 8 }
+domains = ["Fey"]
+summary = "V, S, Abstinence (1-mo celibacy); 1 std; Personal; 1 round/level; Will negates (see text), SR No. Functions as Blinding Beauty (60-ft. permanent blindness, Fort negates), plus free action forces creatures within 30 ft. looking at you to pass a Will save or die."
+page = 110
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "personal", duration = "1 round/level", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Valiant Steed"
+name = "Valiant Steed"
+school = "Conjuration"
+subschool = "Calling"
+descriptors = ["Good", "Sanctified"]
+class_levels = { "Apostle of Peace" = 6, Cleric = 6, Druid = 6, "Exalted Arcanist" = 6, Sanctified = 6, "Troubadour of Stars" = 6, Wizard = 6 }
+summary = "V, S, Sacrifice (1d3 Str drain); 1 hour; Close; Instantaneous; None, SR No. Calls 1 pegasus or unicorn to serve as a loyal steed for up to 1 year (max 1 active at a time)."
+page = 110
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "longer", range = "close", duration = "Instantaneous", instantaneous = true, discharged = false, hit_point_damage = false, variable_numeric_effect = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Vanishing Weapon"
+name = "Vanishing Weapon"
+school = "Abjuration"
+class_levels = { Sorcerer = 5, Wizard = 5 }
+summary = "V, S; 1 std; Touch; 1 min./level; None, SR No. Touched weapon (or its ammunition) dispels summoned or shadow-conjured creatures on contact via dispel check (1d20 + CL vs. DC 11 + summoner CL)."
+page = 111
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "touch", duration = "1 minute/level", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, harmless_or_willing = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Vengeance Halo"
+name = "Vengeance Halo"
+school = "Abjuration"
+descriptors = ["Good"]
+class_levels = { Cleric = 6 }
+domains = ["Wrath"]
+summary = "V, S, DF, Abstinence (1 wk no alcohol); 1 std; Close; 1 min./level; Reflex half, SR No. Places a golden halo over a good creature; if slain while warded, the halo blasts the killer for 1d6 divine damage/CL (max 20d6, Reflex half)."
+page = 111
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "close", duration = "1 minute/level", instantaneous = false, discharged = true, hit_point_damage = true, variable_numeric_effect = true, harmless_or_willing = true, defense = { save = "reflex", on_save = "half", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Vision of Heaven"
+name = "Vision of Heaven"
+school = "Enchantment"
+descriptors = ["Mind-Affecting"]
+class_levels = { "Apostle of Peace" = 1, Cleric = 1, "Exalted Arcanist" = 1, "Slayer of Domiel" = 1 }
+domains = ["Celestial", "Joy"]
+summary = "V; 1 std; Close; 1 round; Will negates, SR Yes. Dazes one evil creature for 1 round and imposes a -1 penalty on Will saves against redemption for 24 hours."
+page = 111
+profile = { verbal = true, somatic = false, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "close", duration = "1 round", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Wages of Sin"
+name = "Wages of Sin"
+school = "Enchantment"
+subschool = "Compulsion"
+descriptors = ["Good", "Mind-Affecting"]
+class_levels = { Sorcerer = 6, Wizard = 6 }
+summary = "V, Abstinence (1 wk no intoxicants/stimulants); 1 std; Medium; 1 round/level; Will negates, SR Yes. Up to 1 evil creature/CL becomes paranoid and attacks the nearest evil creature using its most effective attacks."
+page = 111
+profile = { verbal = true, somatic = false, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "medium", duration = "1 round/level", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Warcry"
+name = "Warcry"
+school = "Enchantment"
+subschool = "Compulsion"
+descriptors = ["Mind-Affecting"]
+class_levels = { Bard = 3, "Champion of Gwynharwyf" = 2, Sorcerer = 3, Wizard = 3 }
+summary = "V; 1 std; 30 ft. cone; Instantaneous; Fortitude negates, SR Yes. Battle cry forces creatures in a 30-ft. cone to cower in fear for 1d4 rounds on a failed Fortitude save."
+page = 111
+profile = { verbal = true, somatic = false, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "fixed", fixed_range_feet = 30, duration = "Instantaneous", instantaneous = true, discharged = false, hit_point_damage = false, variable_numeric_effect = true, defense = { save = "fortitude", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Warding Gems"
+name = "Warding Gems"
+school = "Conjuration"
+subschool = "Healing"
+class_levels = { Cleric = 5 }
+summary = "V, S, M (500 gp gem/stone); 1 std; Close; 1 hour/level; None, SR No. Imbues 1 gem/3 CL (max 5 orbiting subject, AC 24, hardness 10, 10 hp); subject can discharge any gem as a free action to heal 10 HP."
+page = 111
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 500, xp_cost = 0, casting_time = "standard", range = "close", duration = "1 hour/level", instantaneous = false, discharged = true, hit_point_damage = false, variable_numeric_effect = false, harmless_or_willing = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Yoke of Mercy"
+name = "Yoke of Mercy"
+school = "Enchantment"
+subschool = "Compulsion"
+descriptors = ["Good", "Mind-Affecting"]
+class_levels = { "Apostle of Peace" = 2, Sorcerer = 2, Wizard = 2 }
+summary = "V, Abstinence (8 hr no damage dealt to living creatures); 1 std; Close; 1 round/level; Will negates, SR No. Compels one creature (HD <= CL + 4) to deal only nonlethal weapon damage, avoid damaging spells/SLAs, and refrain from coup de grace."
+page = 112
+profile = { verbal = true, somatic = false, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "close", duration = "1 round/level", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = false } }
+
+# ------------------------------------------------------------------------------
+# Section 4: Class & Domain Spell List Extensions (214 PHB/SC Spells)
+# ------------------------------------------------------------------------------
+
+[[spell_list_extensions]]
+spell = "Aid"
+source_book = "phb"
+class_levels = { "Apostle of Peace" = 2 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Air Walk"
+source_book = "phb"
+class_levels = { "Apostle of Peace" = 4 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Align Weapon"
+source_book = "phb"
+class_levels = { "Vassal of Bahamut" = 2 }
+page = 89
+
+[[spell_list_extensions]]
+spell = "Alter Self"
+source_book = "phb"
+class_levels = { "Slayer of Domiel" = 2, "Vassal of Bahamut" = 2 }
+page = 89
+
+[[spell_list_extensions]]
+spell = "Animal Messenger"
+source_book = "phb"
+class_levels = { "Emissary of Barachiel" = 2 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Antilife Shell"
+source_book = "phb"
+class_levels = { "Apostle of Peace" = 6 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Antimagic Field"
+source_book = "phb"
+class_levels = { "Apostle of Peace" = 8 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Arcane Eye"
+source_book = "phb"
+class_levels = { "Slayer of Domiel" = 4 }
+page = 89
+
+[[spell_list_extensions]]
+spell = "Astral Projection"
+source_book = "phb"
+class_levels = { "Apostle of Peace" = 9 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Atonement"
+source_book = "phb"
+class_levels = { "Apostle of Peace" = 5, "Emissary of Barachiel" = 4 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Augury"
+source_book = "phb"
+class_levels = { "Apostle of Peace" = 2 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Banishment"
+source_book = "phb"
+class_levels = { "Apostle of Peace" = 6 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Barkskin"
+source_book = "phb"
+class_levels = { "Beloved of Valarian" = 2 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Bear's Endurance"
+source_book = "phb"
+class_levels = { "Apostle of Peace" = 2, "Vassal of Bahamut" = 2 }
+domains = ["Endurance"]
+page = 86
+
+[[spell_list_extensions]]
+spell = "Bless"
+source_book = "phb"
+class_levels = { "Apostle of Peace" = 1, "Champion of Gwynharwyf" = 1, "Exalted Arcanist" = 1, "Vassal of Bahamut" = 1 }
+page = 89
+
+[[spell_list_extensions]]
+spell = "Bless Water"
+source_book = "phb"
+class_levels = { "Apostle of Peace" = 1 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Bless Weapon"
+source_book = "phb"
+class_levels = { "Champion of Gwynharwyf" = 1, "Vassal of Bahamut" = 1 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Blindness/Deafness"
+source_book = "phb"
+class_levels = { "Emissary of Barachiel" = 2, "Slayer of Domiel" = 2 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Blur"
+source_book = "phb"
+class_levels = { "Emissary of Barachiel" = 2 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Bolt of Glory"
+source_book = "spell_compendium"
+class_levels = { "Exalted Arcanist" = 6 }
+page = 89
+
+[[spell_list_extensions]]
+spell = "Break Enchantment"
+source_book = "phb"
+class_levels = { "Apostle of Peace" = 5, "Champion of Gwynharwyf" = 4, "Emissary of Barachiel" = 4 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Bull's Strength"
+source_book = "phb"
+class_levels = { "Champion of Gwynharwyf" = 2, "Vassal of Bahamut" = 2 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Calm Animals"
+source_book = "phb"
+class_levels = { "Beloved of Valarian" = 1 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Calm Emotions"
+source_book = "phb"
+class_levels = { "Apostle of Peace" = 2, "Emissary of Barachiel" = 2 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Cat's Grace"
+source_book = "phb"
+class_levels = { "Emissary of Barachiel" = 2, "Slayer of Domiel" = 2 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Charm Animal"
+source_book = "phb"
+class_levels = { "Beloved of Valarian" = 1 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Charm Monster"
+source_book = "phb"
+class_levels = { "Emissary of Barachiel" = 3 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Charm Person"
+source_book = "phb"
+class_levels = { "Emissary of Barachiel" = 1 }
+domains = ["Fey"]
+page = 86
+
+[[spell_list_extensions]]
+spell = "Clairaudience/Clairvoyance"
+source_book = "phb"
+class_levels = { "Emissary of Barachiel" = 3, "Slayer of Domiel" = 3 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Command"
+source_book = "phb"
+class_levels = { "Apostle of Peace" = 1 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Commune"
+source_book = "phb"
+class_levels = { "Apostle of Peace" = 5 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Commune with Nature"
+source_book = "phb"
+class_levels = { "Beloved of Valarian" = 4 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Comprehend Languages"
+source_book = "phb"
+class_levels = { "Apostle of Peace" = 1, "Emissary of Barachiel" = 1 }
+domains = ["Herald"]
+page = 87
+
+[[spell_list_extensions]]
+spell = "Consecrate"
+source_book = "phb"
+class_levels = { "Apostle of Peace" = 2, "Exalted Arcanist" = 2 }
+domains = ["Celestial"]
+page = 86
+
+[[spell_list_extensions]]
+spell = "Control Water"
+source_book = "phb"
+class_levels = { "Apostle of Peace" = 4 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Control Weather"
+source_book = "phb"
+class_levels = { "Apostle of Peace" = 7 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Create Food and Water"
+source_book = "phb"
+class_levels = { "Apostle of Peace" = 3 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Create Water"
+source_book = "phb"
+class_levels = { "Apostle of Peace" = 0 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Crown of Glory"
+source_book = "spell_compendium"
+domains = ["Herald"]
+page = 87
+
+[[spell_list_extensions]]
+spell = "Cure Critical Wounds"
+source_book = "phb"
+class_levels = { "Apostle of Peace" = 4, "Beloved of Valarian" = 4, "Emissary of Barachiel" = 4 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Cure Light Wounds"
+source_book = "phb"
+class_levels = { "Apostle of Peace" = 1, "Beloved of Valarian" = 1, "Champion of Gwynharwyf" = 1, "Emissary of Barachiel" = 1 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Cure Minor Wounds"
+source_book = "phb"
+class_levels = { "Apostle of Peace" = 0 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Cure Moderate Wounds"
+source_book = "phb"
+class_levels = { "Apostle of Peace" = 2, "Beloved of Valarian" = 2, "Champion of Gwynharwyf" = 3, "Emissary of Barachiel" = 2 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Cure Serious Wounds"
+source_book = "phb"
+class_levels = { "Apostle of Peace" = 3, "Beloved of Valarian" = 3, "Champion of Gwynharwyf" = 4, "Emissary of Barachiel" = 3 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Darkness"
+source_book = "phb"
+class_levels = { "Slayer of Domiel" = 2 }
+page = 89
+
+[[spell_list_extensions]]
+spell = "Darkvision"
+source_book = "phb"
+class_levels = { "Beloved of Valarian" = 3, "Slayer of Domiel" = 2 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Daylight"
+source_book = "phb"
+class_levels = { "Champion of Gwynharwyf" = 3, "Emissary of Barachiel" = 3, "Slayer of Domiel" = 3 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Death Ward"
+source_book = "phb"
+class_levels = { "Apostle of Peace" = 4, "Champion of Gwynharwyf" = 4, "Slayer of Domiel" = 4 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Deep Slumber"
+source_book = "phb"
+class_levels = { "Emissary of Barachiel" = 3, "Slayer of Domiel" = 3 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Deeper Darkness"
+source_book = "phb"
+class_levels = { "Slayer of Domiel" = 3 }
+page = 89
+
+[[spell_list_extensions]]
+spell = "Delay Poison"
+source_book = "phb"
+class_levels = { "Apostle of Peace" = 2, "Beloved of Valarian" = 1, "Champion of Gwynharwyf" = 2 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Detect Evil"
+source_book = "phb"
+class_levels = { "Apostle of Peace" = 1 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Detect Magic"
+source_book = "phb"
+class_levels = { "Apostle of Peace" = 0 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Detect Poison"
+source_book = "phb"
+class_levels = { "Apostle of Peace" = 0, "Beloved of Valarian" = 1, "Champion of Gwynharwyf" = 1, "Slayer of Domiel" = 1 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Detect Snares and Pits"
+source_book = "phb"
+class_levels = { "Beloved of Valarian" = 1 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Detect Thoughts"
+source_book = "phb"
+class_levels = { "Emissary of Barachiel" = 2 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Detect Undead"
+source_book = "phb"
+class_levels = { "Apostle of Peace" = 1, "Champion of Gwynharwyf" = 1, "Slayer of Domiel" = 1 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Dimension Door"
+source_book = "phb"
+class_levels = { "Slayer of Domiel" = 4 }
+page = 89
+
+[[spell_list_extensions]]
+spell = "Dimensional Anchor"
+source_book = "phb"
+class_levels = { "Slayer of Domiel" = 4 }
+page = 89
+
+[[spell_list_extensions]]
+spell = "Discern Lies"
+source_book = "phb"
+class_levels = { "Apostle of Peace" = 4, "Beloved of Valarian" = 3, "Champion of Gwynharwyf" = 3, "Slayer of Domiel" = 3, "Vassal of Bahamut" = 3 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Discern Location"
+source_book = "phb"
+class_levels = { "Apostle of Peace" = 8 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Disguise Self"
+source_book = "phb"
+class_levels = { "Slayer of Domiel" = 1 }
+page = 89
+
+[[spell_list_extensions]]
+spell = "Dismissal"
+source_book = "phb"
+class_levels = { "Apostle of Peace" = 4 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Dispel Evil"
+source_book = "phb"
+class_levels = { "Apostle of Peace" = 5, "Beloved of Valarian" = 4, "Champion of Gwynharwyf" = 4, "Slayer of Domiel" = 4, "Vassal of Bahamut" = 4 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Dispel Magic"
+source_book = "phb"
+class_levels = { "Apostle of Peace" = 3, "Champion of Gwynharwyf" = 3, "Emissary of Barachiel" = 3, "Slayer of Domiel" = 3 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Divination"
+source_book = "phb"
+class_levels = { "Apostle of Peace" = 4, "Slayer of Domiel" = 4, "Vassal of Bahamut" = 4 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Divine Favor"
+source_book = "phb"
+class_levels = { "Champion of Gwynharwyf" = 1, "Slayer of Domiel" = 1, "Vassal of Bahamut" = 1 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Divine Power"
+source_book = "phb"
+class_levels = { "Vassal of Bahamut" = 4 }
+page = 89
+
+[[spell_list_extensions]]
+spell = "Divine Sacrifice"
+source_book = "spell_compendium"
+class_levels = { "Champion of Gwynharwyf" = 1 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Dream"
+source_book = "phb"
+class_levels = { "Emissary of Barachiel" = 4 }
+domains = ["Herald"]
+page = 87
+
+[[spell_list_extensions]]
+spell = "Eagle's Splendor"
+source_book = "phb"
+class_levels = { "Apostle of Peace" = 2, "Beloved of Valarian" = 2, "Champion of Gwynharwyf" = 2, "Emissary of Barachiel" = 2 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Endure Elements"
+source_book = "phb"
+class_levels = { "Apostle of Peace" = 1, "Champion of Gwynharwyf" = 1, "Vassal of Bahamut" = 1 }
+domains = ["Endurance"]
+page = 86
+
+[[spell_list_extensions]]
+spell = "Entangle"
+source_book = "phb"
+class_levels = { "Beloved of Valarian" = 1 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Enthrall"
+source_book = "phb"
+class_levels = { "Apostle of Peace" = 2, "Emissary of Barachiel" = 2 }
+domains = ["Herald"]
+page = 87
+
+[[spell_list_extensions]]
+spell = "Entropic Shield"
+source_book = "phb"
+class_levels = { "Apostle of Peace" = 1, "Slayer of Domiel" = 1 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Ethereal Jaunt"
+source_book = "phb"
+class_levels = { "Apostle of Peace" = 7 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Etherealness"
+source_book = "phb"
+class_levels = { "Apostle of Peace" = 9 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Faerie Fire"
+source_book = "phb"
+domains = ["Fey"]
+page = 86
+
+[[spell_list_extensions]]
+spell = "Feather Fall"
+source_book = "phb"
+class_levels = { "Slayer of Domiel" = 1 }
+page = 89
+
+[[spell_list_extensions]]
+spell = "Forbiddance"
+source_book = "phb"
+class_levels = { "Apostle of Peace" = 6 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Fox's Cunning"
+source_book = "phb"
+class_levels = { "Emissary of Barachiel" = 2, "Slayer of Domiel" = 2 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Freedom of Movement"
+source_book = "phb"
+class_levels = { "Apostle of Peace" = 4, "Beloved of Valarian" = 4, "Champion of Gwynharwyf" = 4, "Slayer of Domiel" = 4 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Gate"
+source_book = "phb"
+class_levels = { "Apostle of Peace" = 9 }
+domains = ["Celestial"]
+page = 86
+
+[[spell_list_extensions]]
+spell = "Geas/Quest"
+source_book = "phb"
+class_levels = { "Apostle of Peace" = 6 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Ghost Sound"
+source_book = "phb"
+class_levels = { "Slayer of Domiel" = 1 }
+page = 89
+
+[[spell_list_extensions]]
+spell = "Glitterdust"
+source_book = "phb"
+class_levels = { "Emissary of Barachiel" = 2, "Slayer of Domiel" = 2 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Globe of Invulnerability"
+source_book = "phb"
+domains = ["Endurance"]
+page = 86
+
+[[spell_list_extensions]]
+spell = "Good Hope"
+source_book = "phb"
+class_levels = { "Apostle of Peace" = 4, "Emissary of Barachiel" = 3 }
+domains = ["Joy"]
+page = 87
+
+[[spell_list_extensions]]
+spell = "Greater Command"
+source_book = "phb"
+class_levels = { "Apostle of Peace" = 5 }
+domains = ["Herald"]
+page = 87
+
+[[spell_list_extensions]]
+spell = "Greater Dispel Magic"
+source_book = "phb"
+class_levels = { "Apostle of Peace" = 6 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Greater Heroism"
+source_book = "phb"
+domains = ["Joy"]
+page = 87
+
+[[spell_list_extensions]]
+spell = "Greater Invisibility"
+source_book = "phb"
+class_levels = { "Slayer of Domiel" = 4 }
+page = 89
+
+[[spell_list_extensions]]
+spell = "Greater Planar Ally"
+source_book = "phb"
+class_levels = { "Apostle of Peace" = 8, "Exalted Arcanist" = 8 }
+page = 89
+
+[[spell_list_extensions]]
+spell = "Greater Restoration"
+source_book = "phb"
+class_levels = { "Apostle of Peace" = 7 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Greater Scrying"
+source_book = "phb"
+class_levels = { "Apostle of Peace" = 7 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Guidance"
+source_book = "phb"
+class_levels = { "Apostle of Peace" = 0 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Hallow"
+source_book = "phb"
+class_levels = { "Apostle of Peace" = 5, "Exalted Arcanist" = 5 }
+page = 89
+
+[[spell_list_extensions]]
+spell = "Haste"
+source_book = "phb"
+class_levels = { "Emissary of Barachiel" = 3 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Heal"
+source_book = "phb"
+class_levels = { "Apostle of Peace" = 6 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Helping Hand"
+source_book = "phb"
+class_levels = { "Apostle of Peace" = 3, "Exalted Arcanist" = 3 }
+page = 89
+
+[[spell_list_extensions]]
+spell = "Heroes' Feast"
+source_book = "phb"
+class_levels = { "Apostle of Peace" = 6 }
+domains = ["Fey"]
+page = 86
+
+[[spell_list_extensions]]
+spell = "Hide from Undead"
+source_book = "phb"
+class_levels = { "Apostle of Peace" = 1 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Hold Animal"
+source_book = "phb"
+class_levels = { "Beloved of Valarian" = 2 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Hold Monster"
+source_book = "phb"
+class_levels = { "Emissary of Barachiel" = 4 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Hold Person"
+source_book = "phb"
+class_levels = { "Emissary of Barachiel" = 2 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Holy Aura"
+source_book = "phb"
+class_levels = { "Apostle of Peace" = 8, "Exalted Arcanist" = 8 }
+domains = ["Celestial"]
+page = 86
+
+[[spell_list_extensions]]
+spell = "Holy Smite"
+source_book = "phb"
+class_levels = { "Exalted Arcanist" = 4, "Slayer of Domiel" = 4 }
+page = 89
+
+[[spell_list_extensions]]
+spell = "Holy Sword"
+source_book = "phb"
+class_levels = { "Champion of Gwynharwyf" = 4, "Slayer of Domiel" = 4, "Vassal of Bahamut" = 4 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Holy Word"
+source_book = "phb"
+class_levels = { "Exalted Arcanist" = 7 }
+page = 89
+
+[[spell_list_extensions]]
+spell = "Hypnotic Pattern"
+source_book = "phb"
+class_levels = { "Emissary of Barachiel" = 2 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Hypnotism"
+source_book = "phb"
+class_levels = { "Emissary of Barachiel" = 1 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Imbue with Spell Ability"
+source_book = "phb"
+class_levels = { "Apostle of Peace" = 4 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Invisibility"
+source_book = "phb"
+class_levels = { "Slayer of Domiel" = 2 }
+page = 89
+
+[[spell_list_extensions]]
+spell = "Invisibility Purge"
+source_book = "phb"
+class_levels = { "Apostle of Peace" = 3 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Invisibility Sphere"
+source_book = "phb"
+class_levels = { "Slayer of Domiel" = 3 }
+page = 89
+
+[[spell_list_extensions]]
+spell = "Iron Body"
+source_book = "phb"
+domains = ["Endurance"]
+page = 86
+
+[[spell_list_extensions]]
+spell = "Jump"
+source_book = "phb"
+class_levels = { "Slayer of Domiel" = 1 }
+page = 89
+
+[[spell_list_extensions]]
+spell = "Lesser Geas"
+source_book = "phb"
+class_levels = { "Emissary of Barachiel" = 3 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Lesser Planar Ally"
+source_book = "phb"
+class_levels = { "Apostle of Peace" = 4, "Exalted Arcanist" = 4 }
+domains = ["Celestial"]
+page = 86
+
+[[spell_list_extensions]]
+spell = "Lesser Restoration"
+source_book = "phb"
+class_levels = { "Apostle of Peace" = 2, "Beloved of Valarian" = 2, "Champion of Gwynharwyf" = 1 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Light"
+source_book = "phb"
+class_levels = { "Apostle of Peace" = 0 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Liveoak"
+source_book = "phb"
+domains = ["Fey"]
+page = 86
+
+[[spell_list_extensions]]
+spell = "Locate Creature"
+source_book = "phb"
+class_levels = { "Slayer of Domiel" = 4 }
+page = 89
+
+[[spell_list_extensions]]
+spell = "Locate Object"
+source_book = "phb"
+class_levels = { "Slayer of Domiel" = 3 }
+page = 89
+
+[[spell_list_extensions]]
+spell = "Longstrider"
+source_book = "phb"
+class_levels = { "Beloved of Valarian" = 1 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Magic Circle against Evil"
+source_book = "phb"
+class_levels = { "Apostle of Peace" = 3, "Champion of Gwynharwyf" = 3, "Slayer of Domiel" = 3, "Vassal of Bahamut" = 3 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Magic Mouth"
+source_book = "phb"
+class_levels = { "Emissary of Barachiel" = 1 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Magic Vestment"
+source_book = "phb"
+class_levels = { "Apostle of Peace" = 3 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Magic Weapon"
+source_book = "phb"
+class_levels = { "Champion of Gwynharwyf" = 1 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Make Whole"
+source_book = "phb"
+class_levels = { "Apostle of Peace" = 2 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Mark of Justice"
+source_book = "phb"
+class_levels = { "Apostle of Peace" = 5, "Exalted Arcanist" = 5 }
+page = 89
+
+[[spell_list_extensions]]
+spell = "Mass Bear's Endurance"
+source_book = "phb"
+class_levels = { "Apostle of Peace" = 6 }
+domains = ["Endurance"]
+page = 86
+
+[[spell_list_extensions]]
+spell = "Mass Cure Critical Wounds"
+source_book = "phb"
+class_levels = { "Apostle of Peace" = 8 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Mass Cure Light Wounds"
+source_book = "phb"
+class_levels = { "Apostle of Peace" = 5 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Mass Cure Moderate Wounds"
+source_book = "phb"
+class_levels = { "Apostle of Peace" = 6 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Mass Cure Serious Wounds"
+source_book = "phb"
+class_levels = { "Apostle of Peace" = 7 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Mass Eagle's Splendor"
+source_book = "phb"
+class_levels = { "Apostle of Peace" = 6 }
+domains = ["Pleasure"]
+page = 87
+
+[[spell_list_extensions]]
+spell = "Mass Heal"
+source_book = "phb"
+class_levels = { "Apostle of Peace" = 9 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Mass Owl's Wisdom"
+source_book = "phb"
+class_levels = { "Apostle of Peace" = 6 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Meld into Stone"
+source_book = "phb"
+class_levels = { "Apostle of Peace" = 3 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Mending"
+source_book = "phb"
+class_levels = { "Apostle of Peace" = 0 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Message"
+source_book = "phb"
+class_levels = { "Emissary of Barachiel" = 1 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Miracle"
+source_book = "phb"
+class_levels = { "Apostle of Peace" = 9 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Misdirection"
+source_book = "phb"
+class_levels = { "Slayer of Domiel" = 3 }
+page = 89
+
+[[spell_list_extensions]]
+spell = "Modify Memory"
+source_book = "phb"
+class_levels = { "Slayer of Domiel" = 4 }
+page = 89
+
+[[spell_list_extensions]]
+spell = "Neutralize Poison"
+source_book = "phb"
+class_levels = { "Apostle of Peace" = 4, "Beloved of Valarian" = 3, "Champion of Gwynharwyf" = 4, "Slayer of Domiel" = 4 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Nondetection"
+source_book = "phb"
+class_levels = { "Beloved of Valarian" = 4, "Slayer of Domiel" = 3 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Obscuring Mist"
+source_book = "phb"
+class_levels = { "Apostle of Peace" = 1, "Slayer of Domiel" = 1 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Otto's Irresistible Dance"
+source_book = "phb"
+domains = ["Joy"]
+page = 87
+
+[[spell_list_extensions]]
+spell = "Owl's Wisdom"
+source_book = "phb"
+class_levels = { "Apostle of Peace" = 2, "Beloved of Valarian" = 2, "Champion of Gwynharwyf" = 2, "Slayer of Domiel" = 2 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Pass without Trace"
+source_book = "phb"
+class_levels = { "Beloved of Valarian" = 1, "Slayer of Domiel" = 1 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Planar Ally"
+source_book = "phb"
+class_levels = { "Apostle of Peace" = 6, "Exalted Arcanist" = 6 }
+page = 89
+
+[[spell_list_extensions]]
+spell = "Plane Shift"
+source_book = "phb"
+class_levels = { "Apostle of Peace" = 5 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Prayer"
+source_book = "phb"
+class_levels = { "Apostle of Peace" = 3, "Champion of Gwynharwyf" = 3 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Protection from Chaos"
+source_book = "phb"
+class_levels = { "Emissary of Barachiel" = 1 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Protection from Energy"
+source_book = "phb"
+class_levels = { "Apostle of Peace" = 3, "Vassal of Bahamut" = 3 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Protection from Evil"
+source_book = "phb"
+class_levels = { "Apostle of Peace" = 1, "Champion of Gwynharwyf" = 1, "Emissary of Barachiel" = 1, "Slayer of Domiel" = 1, "Vassal of Bahamut" = 1 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Purify Food and Drink"
+source_book = "phb"
+class_levels = { "Apostle of Peace" = 0 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Raise Dead"
+source_book = "phb"
+class_levels = { "Apostle of Peace" = 5 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Read Magic"
+source_book = "phb"
+class_levels = { "Apostle of Peace" = 0, "Champion of Gwynharwyf" = 1 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Refuge"
+source_book = "phb"
+class_levels = { "Apostle of Peace" = 7 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Regenerate"
+source_book = "phb"
+class_levels = { "Apostle of Peace" = 7 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Remove Blindness/Deafness"
+source_book = "phb"
+class_levels = { "Apostle of Peace" = 3, "Champion of Gwynharwyf" = 3 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Remove Curse"
+source_book = "phb"
+class_levels = { "Apostle of Peace" = 3, "Champion of Gwynharwyf" = 3, "Emissary of Barachiel" = 3 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Remove Disease"
+source_book = "phb"
+class_levels = { "Apostle of Peace" = 3, "Beloved of Valarian" = 3 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Remove Fear"
+source_book = "phb"
+class_levels = { "Apostle of Peace" = 1, "Champion of Gwynharwyf" = 1 }
+domains = ["Pleasure"]
+page = 87
+
+[[spell_list_extensions]]
+spell = "Remove Paralysis"
+source_book = "phb"
+class_levels = { "Apostle of Peace" = 2, "Champion of Gwynharwyf" = 2 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Repel Vermin"
+source_book = "phb"
+class_levels = { "Apostle of Peace" = 4 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Repulsion"
+source_book = "phb"
+class_levels = { "Apostle of Peace" = 7 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Resist Energy"
+source_book = "phb"
+class_levels = { "Apostle of Peace" = 2, "Champion of Gwynharwyf" = 2, "Vassal of Bahamut" = 2 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Resistance"
+source_book = "phb"
+class_levels = { "Apostle of Peace" = 0, "Champion of Gwynharwyf" = 1 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Restoration"
+source_book = "phb"
+class_levels = { "Apostle of Peace" = 4, "Beloved of Valarian" = 4, "Champion of Gwynharwyf" = 4 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Resurrection"
+source_book = "phb"
+class_levels = { "Apostle of Peace" = 7 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Sanctuary"
+source_book = "phb"
+class_levels = { "Apostle of Peace" = 1, "Emissary of Barachiel" = 1 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Scrying"
+source_book = "phb"
+class_levels = { "Apostle of Peace" = 5, "Emissary of Barachiel" = 3 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Searing Light"
+source_book = "phb"
+class_levels = { "Exalted Arcanist" = 3, "Slayer of Domiel" = 3, "Vassal of Bahamut" = 3 }
+page = 89
+
+[[spell_list_extensions]]
+spell = "See Invisibility"
+source_book = "phb"
+class_levels = { "Emissary of Barachiel" = 3, "Slayer of Domiel" = 3 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Sending"
+source_book = "phb"
+class_levels = { "Apostle of Peace" = 4, "Emissary of Barachiel" = 4 }
+domains = ["Herald"]
+page = 87
+
+[[spell_list_extensions]]
+spell = "Shield Other"
+source_book = "phb"
+class_levels = { "Apostle of Peace" = 2, "Beloved of Valarian" = 2, "Champion of Gwynharwyf" = 2, "Vassal of Bahamut" = 2 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Shield of Faith"
+source_book = "phb"
+class_levels = { "Apostle of Peace" = 1, "Vassal of Bahamut" = 1 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Silence"
+source_book = "phb"
+class_levels = { "Apostle of Peace" = 2, "Emissary of Barachiel" = 2, "Slayer of Domiel" = 2 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Sleep"
+source_book = "phb"
+class_levels = { "Emissary of Barachiel" = 1, "Slayer of Domiel" = 1 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Speak with Animals"
+source_book = "phb"
+class_levels = { "Beloved of Valarian" = 1 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Spell Immunity"
+source_book = "phb"
+class_levels = { "Apostle of Peace" = 4 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Spell Resistance"
+source_book = "phb"
+class_levels = { "Apostle of Peace" = 5 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Spell Turning"
+source_book = "phb"
+domains = ["Endurance"]
+page = 86
+
+[[spell_list_extensions]]
+spell = "Spider Climb"
+source_book = "phb"
+class_levels = { "Slayer of Domiel" = 2 }
+page = 89
+
+[[spell_list_extensions]]
+spell = "Status"
+source_book = "phb"
+class_levels = { "Apostle of Peace" = 2 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Stoneskin"
+source_book = "phb"
+domains = ["Endurance"]
+page = 86
+
+[[spell_list_extensions]]
+spell = "Suggestion"
+source_book = "phb"
+class_levels = { "Emissary of Barachiel" = 2 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Summon Nature's Ally I"
+source_book = "phb"
+class_levels = { "Beloved of Valarian" = 1 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Summon Nature's Ally II"
+source_book = "phb"
+class_levels = { "Beloved of Valarian" = 2 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Summon Nature's Ally III"
+source_book = "phb"
+class_levels = { "Beloved of Valarian" = 3 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Summon Nature's Ally IV"
+source_book = "phb"
+class_levels = { "Beloved of Valarian" = 4 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Summon Nature's Ally IX"
+source_book = "phb"
+domains = ["Fey"]
+page = 86
+
+[[spell_list_extensions]]
+spell = "Symbol of Persuasion"
+source_book = "phb"
+class_levels = { "Apostle of Peace" = 6 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Symbol of Sleep"
+source_book = "phb"
+class_levels = { "Apostle of Peace" = 5 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Sympathy"
+source_book = "phb"
+domains = ["Joy"]
+page = 87
+
+[[spell_list_extensions]]
+spell = "Tongues"
+source_book = "phb"
+class_levels = { "Apostle of Peace" = 4, "Emissary of Barachiel" = 2, "Slayer of Domiel" = 3, "Vassal of Bahamut" = 4 }
+domains = ["Herald"]
+page = 87
+
+[[spell_list_extensions]]
+spell = "Tree Stride"
+source_book = "phb"
+domains = ["Fey"]
+page = 86
+
+[[spell_list_extensions]]
+spell = "True Resurrection"
+source_book = "phb"
+class_levels = { "Apostle of Peace" = 9 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "True Seeing"
+source_book = "phb"
+class_levels = { "Apostle of Peace" = 5 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "True Strike"
+source_book = "phb"
+class_levels = { "Slayer of Domiel" = 1 }
+page = 89
+
+[[spell_list_extensions]]
+spell = "Undetectable Alignment"
+source_book = "phb"
+class_levels = { "Slayer of Domiel" = 2, "Vassal of Bahamut" = 2 }
+page = 89
+
+[[spell_list_extensions]]
+spell = "Ventriloquism"
+source_book = "phb"
+class_levels = { "Emissary of Barachiel" = 1 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Virtue"
+source_book = "phb"
+class_levels = { "Apostle of Peace" = 0, "Champion of Gwynharwyf" = 1 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Wall of Stone"
+source_book = "phb"
+class_levels = { "Apostle of Peace" = 5 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Water Breathing"
+source_book = "phb"
+class_levels = { "Apostle of Peace" = 3 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Water Walk"
+source_book = "phb"
+class_levels = { "Apostle of Peace" = 3, "Beloved of Valarian" = 3 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Whispering Wind"
+source_book = "phb"
+class_levels = { "Emissary of Barachiel" = 2 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Wind Walk"
+source_book = "phb"
+class_levels = { "Apostle of Peace" = 6 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Wind Wall"
+source_book = "phb"
+class_levels = { "Apostle of Peace" = 3 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Word of Recall"
+source_book = "phb"
+class_levels = { "Apostle of Peace" = 6 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Zone of Truth"
+source_book = "phb"
+class_levels = { "Apostle of Peace" = 2, "Beloved of Valarian" = 2, "Exalted Arcanist" = 2, "Slayer of Domiel" = 2 }
+page = 89

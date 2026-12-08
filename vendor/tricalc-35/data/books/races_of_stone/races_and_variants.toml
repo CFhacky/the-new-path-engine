@@ -1,0 +1,327 @@
+format = "gladius.module"
+
+# ==============================================================================
+# D&D 3.5e Races of Stone — Ch. 3, Ch. 4 & Ch. 6: Playable Races & Racial
+# Substitution Levels (pp. 55–56, 86–96, 146–152)
+#
+# Contents:
+#   - 6 Playable Races: Goliath, Chaos Gnome, Dream Dwarf, Feral Gargun,
+#     Stonechild, Whisper Gnome
+#   - 9 Racial Substitution Level Progressions: Dwarf Cleric, Dwarf Fighter,
+#     Dwarf Sorcerer, Gnome Bard, Gnome Illusionist, Gnome Ranger,
+#     Goliath Barbarian, Goliath Druid, Goliath Rogue
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# Section 1: Playable Races (6) — Ch. 3 & Ch. 4, pp. 55–56, 86–96
+# ------------------------------------------------------------------------------
+
+[[races]]
+id = "Goliath"
+name = "Goliath"
+branch_axis = "base"
+size = "M"
+speed_feet = 30
+creature_type = "Monstrous Humanoid"
+subtypes = ["Goliath"]
+ability_adjustments = { STR = 4, DEX = -2, CON = 2 }
+favored_class = "Barbarian"
+vision = ["Darkvision (60 ft.)"]
+playable = true
+playability = "playable"
+level_adjustment = 1
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Sense Motive", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "races_of_stone", reason = "Goliath body-language reading" } } }, source = { source = "races_of_stone", reason = "Goliath Sense Motive bonus" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Powerful Build (Ex)" }, source = { source = "races_of_stone", reason = "Goliath racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Mountain Movement (Ex)" }, source = { source = "races_of_stone", reason = "Goliath racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Acclimated (Ex)" }, source = { source = "races_of_stone", reason = "Goliath racial trait" } },
+  { phase = "race", action = { action = "grant_tag", tag = "LANG|Common|Gol-Kaa" }, source = { source = "races_of_stone", reason = "Automatic languages" } },
+]
+summary = "Medium Monstrous Humanoid (Goliath); +4 Str, -2 Dex, +2 Con; speed 30 ft.; Darkvision 60 ft.; Powerful Build (count as Large when advantageous for grapple/bull rush/trip checks, size-based special attacks, carrying capacity, and wielding Large weapons without penalty; space/reach remain 5 ft./5 ft.); Mountain Movement (standing long/high jumps count as running jumps; accelerated half-speed climbing incurs no -5 Climb penalty); Acclimated (permanently immune to high-altitude penalties); +2 racial Sense Motive; proficient with simple weapons; Automatic Languages: Common, Gol-Kaa (Bonus: Dwarven, Giant, Gnoll, Terran); Favored Class: Barbarian; LA +1."
+page = 56
+
+[[races]]
+id = "Chaos Gnome"
+name = "Chaos Gnome"
+species_family = "Gnome"
+branch_axis = "subrace"
+counts_as = ["Gnome"]
+size = "S"
+speed_feet = 20
+creature_type = "Humanoid"
+subtypes = ["Gnome"]
+ability_adjustments = { STR = -2, DEX = 2, CON = 2, CHA = 2 }
+favored_class = "Sorcerer"
+vision = ["Low-Light"]
+playable = true
+playability = "playable"
+level_adjustment = 1
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Listen,Craft (Alchemy)", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "races_of_stone", reason = "Chaos Gnome racial skill bonus" } } }, source = { source = "races_of_stone", reason = "Chaos Gnome racial skills" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Spell Power (+1 CL on [Chaos] spells)" }, source = { source = "races_of_stone", reason = "Chaos Gnome racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Luck of Chaos (Ex, 1/day reroll)" }, source = { source = "races_of_stone", reason = "Chaos Gnome racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Immunity to Confusion Effects" }, source = { source = "races_of_stone", reason = "Chaos Gnome racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Weapon Familiarity (Gnome Hooked Hammer) & +4 Dodge AC vs. Giants" }, source = { source = "races_of_stone", reason = "Chaos Gnome racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Chaos Gnome Spell-Like Abilities (1/day entropic shield; if Cha 10+: 1/day daze, flare, prestidigitation; CL 1st)" }, source = { source = "races_of_stone", reason = "Chaos Gnome SLAs" } },
+  { phase = "race", action = { action = "grant_tag", tag = "LANG|Common|Gnome" }, source = { source = "races_of_stone", reason = "Automatic languages" } },
+]
+summary = "Small Humanoid (Gnome); -2 Str, +2 Dex, +2 Con, +2 Cha; speed 20 ft.; Low-light vision; +1 caster level on [Chaos] spells; Luck of Chaos (Ex: 1/day reroll one d20 roll before outcome is declared; must keep reroll); immune to confusion effects; +4 dodge AC vs. giants; +2 racial Listen and Craft (Alchemy); Weapon Familiarity (gnome hooked hammer); SLAs (CL 1st, DC 10 + Cha mod + spell level): 1/day entropic shield, plus 1/day daze, flare, and prestidigitation if Cha >= 10; Automatic Languages: Common, Gnome; Favored Class: Sorcerer; LA +1."
+page = 86
+
+[[races]]
+id = "Dream Dwarf"
+name = "Dream Dwarf"
+species_family = "Dwarf"
+branch_axis = "subrace"
+counts_as = ["Dwarf"]
+size = "M"
+speed_feet = 20
+creature_type = "Humanoid"
+subtypes = ["Dwarf"]
+ability_adjustments = { DEX = -2, CON = 2 }
+favored_class = "Druid"
+vision = ["Darkvision (90 ft.)"]
+playable = true
+playability = "playable"
+level_adjustment = 0
+effects = [
+  { phase = "race", action = { action = "grant_special_ability", name = "Dream Sight (Su, see ethereal creatures)" }, source = { source = "races_of_stone", reason = "Dream Dwarf racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Spell Power (+1 CL on Divination and [Earth] spells while touching ground)" }, source = { source = "races_of_stone", reason = "Dream Dwarf racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Earth Diplomacy (+2 racial Diplomacy with [Earth] creatures)" }, source = { source = "races_of_stone", reason = "Dream Dwarf racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Stonecunning, Stability (+4 vs. bull rush/trip), Unencumbered 20-ft. Speed & Weapon Familiarity (Dwarven Waraxe/Urgrosh)" }, source = { source = "races_of_stone", reason = "Dream Dwarf racial trait" } },
+  { phase = "race", action = { action = "grant_tag", tag = "LANG|Common|Dwarven" }, source = { source = "races_of_stone", reason = "Automatic languages" } },
+]
+summary = "Medium Humanoid (Dwarf); -2 Dex, +2 Con; speed 20 ft. (never reduced by armor or load); Darkvision 90 ft.; Dream Sight (Su: see ethereal creatures as translucent shapes); +1 caster level on Divination and [Earth] spells while touching the ground; +2 racial Diplomacy with [Earth] subtype creatures; Stonecunning (+2 Search stonework, auto-Search 10 ft.); Stability (+4 vs. bull rush/trip); Weapon Familiarity (dwarven waraxe, dwarven urgrosh); loses standard dwarf save, attack, dodge, and craft bonuses; Automatic Languages: Common, Dwarven (Bonus: Draconic, Elven, Gnome, Terran, Undercommon); Favored Class: Druid; LA +0."
+page = 88
+
+[[races]]
+id = "Feral Gargun"
+name = "Feral Gargun"
+species_family = "Goliath"
+branch_axis = "subrace"
+counts_as = ["Goliath"]
+size = "M"
+speed_feet = 30
+creature_type = "Monstrous Humanoid"
+subtypes = ["Goliath"]
+ability_adjustments = { STR = 4, DEX = 2, CON = 4, INT = -2, CHA = -2 }
+favored_class = "Barbarian"
+vision = ["Darkvision (60 ft.)"]
+playable = true
+playability = "playable"
+racial_hd = 2
+racial_hit_die = 8
+level_adjustment = 2
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "races_of_stone", reason = "Feral Gargun natural armor" } } }, source = { source = "races_of_stone", reason = "Feral Gargun natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Claws (2 primary natural attacks, 1d6 + Str)" }, source = { source = "races_of_stone", reason = "Feral Gargun natural weapons" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Powerful Build (Ex)" }, source = { source = "races_of_stone", reason = "Feral Gargun racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Mountain Movement & Acclimated (Ex)" }, source = { source = "races_of_stone", reason = "Feral Gargun racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Resistance to Cold 5 (Ex)" }, source = { source = "races_of_stone", reason = "Feral Gargun racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Goliath Blood (Ex, counts as Goliath for all racial effects/items)" }, source = { source = "races_of_stone", reason = "Feral Gargun racial trait" } },
+  { phase = "race", action = { action = "grant_tag", tag = "LANG|Gol-Kaa" }, source = { source = "races_of_stone", reason = "Automatic languages" } },
+]
+summary = "Medium Monstrous Humanoid; 2d8 racial HD (BAB +2, Fort +0, Ref +3, Will +3; racial class skills: Climb, Hide, Jump, Listen, Search, Spot, Survival) + LA +2 (ECL 4); +4 Str, +2 Dex, +4 Con, -2 Int, -2 Cha; speed 30 ft.; Darkvision 60 ft.; +2 natural armor; 2 claws (1d6); Powerful Build; Mountain Movement (standing jumps as running, accelerated climb without -5); Acclimated; Cold Resistance 5; Goliath Blood (counts as goliath for race-dependent effects, prerequisites, and items); proficient with simple weapons; Automatic Language: Gol-Kaa (Bonus: Common, Dwarven, Giant, Terran); Favored Class: Barbarian."
+page = 90
+
+[[races]]
+id = "Stonechild"
+name = "Stonechild"
+branch_axis = "base"
+size = "M"
+speed_feet = 30
+creature_type = "Outsider"
+subtypes = ["Earth", "Extraplanar"]
+ability_adjustments = { STR = 8, CON = 8, INT = 2, CHA = -2 }
+favored_class = "Fighter"
+vision = ["Darkvision (60 ft.)"]
+playable = true
+playability = "playable"
+racial_hd = 2
+racial_hit_die = 8
+level_adjustment = 4
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "races_of_stone", reason = "Stonechild natural armor" } } }, source = { source = "races_of_stone", reason = "Stonechild natural armor" } },
+  { phase = "race", action = { action = "grant", entity = { ruleset = "dnd35", source = "phb", entity_type = "feat", key = "blind-fight" }, ignore_prerequisites = true }, source = { source = "races_of_stone", reason = "Stonechild bonus feat" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Immunity to Acid and Poison (Ex)" }, source = { source = "races_of_stone", reason = "Stonechild racial immunity" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Magic Stone (Sp, 3/day, CL 3rd)" }, source = { source = "races_of_stone", reason = "Stonechild SLA" } },
+  { phase = "race", action = { action = "grant_tag", tag = "LANG|Common|Terran" }, source = { source = "races_of_stone", reason = "Automatic languages" } },
+]
+summary = "Medium Outsider (Earth, Extraplanar); 2d8 racial HD (BAB +2, Fort +3, Ref +3, Will +3; 8 + Int racial skills: Appraise, Climb, Craft [Stoneworking], Intimidate, Knowledge [History, The Planes], Listen, Search, Spot, Survival) + LA +4 (ECL 6); +8 Str, +8 Con, +2 Int, -2 Cha; speed 30 ft.; Darkvision 60 ft.; +4 natural armor; immune to acid and poison; Blind-Fight bonus feat; Magic Stone (Sp) 3/day (CL 3rd); proficient with simple and martial weapons, light and medium armor, and shields (except tower shields); Automatic Languages: Common, Terran (Bonus: Celestial, Dwarven, Ignan); Favored Class: Fighter."
+page = 92
+
+[[races]]
+id = "Whisper Gnome"
+name = "Whisper Gnome"
+species_family = "Gnome"
+branch_axis = "subrace"
+counts_as = ["Gnome"]
+size = "S"
+speed_feet = 30
+creature_type = "Humanoid"
+subtypes = ["Gnome"]
+ability_adjustments = { STR = -2, DEX = 2, CON = 2, CHA = -2 }
+favored_class = "Rogue"
+vision = ["Darkvision (60 ft.)", "Low-Light"]
+playable = true
+playability = "playable"
+level_adjustment = 0
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Hide,Move Silently", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "races_of_stone", reason = "Whisper Gnome stealth" } } }, source = { source = "races_of_stone", reason = "Whisper Gnome stealth" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Listen,Spot", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "races_of_stone", reason = "Whisper Gnome keen senses" } } }, source = { source = "races_of_stone", reason = "Whisper Gnome keen senses" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "+1 Racial Attack vs. Kobolds/Goblinoids & +4 Dodge AC vs. Giants" }, source = { source = "races_of_stone", reason = "Whisper Gnome racial combat traits" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Weapon Familiarity (Gnome Hooked Hammer)" }, source = { source = "races_of_stone", reason = "Whisper Gnome weapon familiarity" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Whisper Gnome Spell-Like Abilities (1/day silence [centered on self]; if Cha 10+: 1/day ghost sound, mage hand, message; CL 1st)" }, source = { source = "races_of_stone", reason = "Whisper Gnome SLAs" } },
+  { phase = "race", action = { action = "grant_tag", tag = "LANG|Common|Gnome" }, source = { source = "races_of_stone", reason = "Automatic languages" } },
+]
+summary = "Small Humanoid (Gnome); -2 Str, +2 Dex, +2 Con, -2 Cha; speed 30 ft.; Darkvision 60 ft. and Low-light vision; +4 racial Hide and Move Silently (stacking with +4 Small size Hide); +2 racial Listen and Spot; +4 dodge AC vs. giants; +1 racial attack rolls vs. kobolds and goblinoids; Weapon Familiarity (gnome hooked hammer); SLAs (CL 1st, DC 10 + Cha mod + spell level): 1/day silence (centered on self, regardless of Cha), plus 1/day ghost sound, mage hand, and message if Cha >= 10; Automatic Languages: Common, Gnome (Bonus: Draconic, Dwarven, Elven, Giant, Goblin, Orc, Terran, Undercommon); Favored Class: Rogue; LA +0."
+page = 94
+
+# ------------------------------------------------------------------------------
+# Section 2: Racial Substitution Levels (9) — Ch. 6, pp. 146–152
+# ------------------------------------------------------------------------------
+
+[[variants]]
+id = "ros:sub:dwarf_cleric"
+name = "Dwarf Cleric"
+target_class = "Cleric"
+kind = "substitution"
+replaces = ["Turn or Rebuke Undead", "2nd-level Cleric spell slot (at 4th)", "4th-level Cleric spell slot (at 8th)"]
+add_class_skills = ["Knowledge (Dungeoneering)"]
+override_hit_die = 10
+spellcaster_advance = true
+grants = [
+  { level = 1, name = "Smite Giants", summary = "Su: 1 + Con mod/day (min 1/day), add Con bonus (if positive) to melee attack roll and +1 damage/Cleric level against a giant (replaces Turn/Rebuke Undead)." },
+  { level = 4, name = "Hammer Specialist", summary = "Ex (Requires Moradin or deity with favored weapon warhammer): Gain Martial Weapon Proficiency (warhammer) and +2 melee damage with warhammers; permanently prepare 1 fewer 2nd-level Cleric spell/day." },
+  { level = 8, name = "Earthen Spell Power", summary = "Ex: While touching the ground, gain +1 effective caster level on [Earth] spells and Earth domain spells; permanently prepare 1 fewer 4th-level Cleric spell/day." },
+]
+summary = "Req: Dwarf. Uses d10 HD and adds Knowledge (Dungeoneering) on substitution levels (1st, 4th, 8th), trading Turn/Rebuke Undead and one 2nd/4th-level daily spell slot for Smite Giants, warhammer proficiency/+2 damage, and +1 Earth caster level."
+page = 146
+
+[[variants]]
+id = "ros:sub:dwarf_fighter"
+name = "Dwarf Fighter"
+target_class = "Fighter"
+kind = "substitution"
+replaces = ["Bonus Feat (1st)", "Bonus Feat (2nd)", "Bonus Feat (8th)"]
+add_class_skills = ["Knowledge (Dungeoneering)"]
+override_hit_die = 12
+grants = [
+  { level = 1, name = "Axe Focus", summary = "Ex: Gain +1 bonus on attack rolls with all axes (battleaxe, dwarven buckler-axe, dwarven urgrosh, dwarven waraxe, greataxe, handaxe, orc double axe, throwing axe; counts as Weapon Focus with those weapons for prerequisites)." },
+  { level = 2, name = "Racial Foes", summary = "Ex: Gain +2 bonus on weapon damage rolls against orcs, goblinoids, and giants." },
+  { level = 8, name = "Heavy Armor Expertise", summary = "Ex: Increase armor bonus to AC by +1 whenever wearing heavy armor." },
+]
+summary = "Req: Dwarf. Uses d12 HD and adds Knowledge (Dungeoneering) on substitution levels (1st, 2nd, 8th), trading 1st/2nd/8th Fighter bonus feats for Axe Focus (+1 hit with all axes), +2 damage vs. orcs/goblinoids/giants, and +1 AC in heavy armor."
+page = 146
+
+[[variants]]
+id = "ros:sub:dwarf_sorcerer"
+name = "Dwarf Sorcerer"
+target_class = "Sorcerer"
+kind = "substitution"
+replaces = ["Summon Familiar", "2nd-level Sorcerer spell known (at 5th)", "4th-level Sorcerer spell known (at 9th)"]
+add_class_skills = ["Knowledge (Dungeoneering)"]
+override_hit_die = 6
+spellcaster_advance = true
+grants = [
+  { level = 1, name = "Arcane Earthbond", summary = "Su (100 gp 24-hr ritual; replaces Summon Familiar): Gain Alertness and DR 1/adamantine whenever in contact with the ground." },
+  { level = 5, name = "Earth Meditation", summary = "Ex: While both you and targets are touching the ground, your spell save DCs increase by +1 and spell ranges increase by +50% (learn 1 fewer 2nd-level Sorcerer spell known)." },
+  { level = 9, name = "Power of Stone", summary = "Su: Add floor(Con bonus / 2) to your Charisma score solely to determine bonus Sorcerer spells per day while touching the ground when regaining slots (learn 1 fewer 4th-level Sorcerer spell known)." },
+]
+summary = "Req: Dwarf. Uses d6 HD and adds Knowledge (Dungeoneering) on substitution levels (1st, 5th, 9th), trading Familiar and one 2nd/4th-level spell known for Alertness + DR 1/adamantine on ground, +1 DC/+50% range vs. grounded foes, and half Con bonus to Cha for bonus spell slots."
+page = 147
+
+[[variants]]
+id = "ros:sub:gnome_bard"
+name = "Gnome Bard"
+target_class = "Bard"
+kind = "substitution"
+replaces = ["Countersong & 0-level Cantrip List (modified)", "Inspire Competence", "Suggestion", "4th-level Bard spell known (at 11th)"]
+spellcaster_advance = true
+grants = [
+  { level = 1, name = "Gnome Cantrips & Counter Fear", summary = "Learn arcane mark,normal gnome SLAs (dancing lights, ghost sound, prestidigitation) as bonus 0-level spells if applicable; Counter Fear (Su, Perform 3+ ranks) substitutes a Perform check for allies' Will saves vs. fear within 30 ft. and suppresses active fear while maintained (replaces Countersong)." },
+  { level = 3, name = "Inspire Defiance", summary = "Su (Perform 6+ ranks; replaces Inspire Competence): Allies within 30 ft. who hear you gain +2 morale bonus (+3 at 11th, +4 at 19th) on saving throws against mind-affecting effects while maintained." },
+  { level = 6, name = "Phantasmal Song", summary = "Sp (Perform 9+ ranks; replaces Suggestion): Enemies within 30 ft. with HD < Bard level must pass Will save (DC 10 + 1/2 Bard level + Cha mod) or become frightened for 1d4 rounds (shaken 1 round if HD >= Bard level on failed save)." },
+  { level = 11, name = "Secrets of Bardic Trickery", summary = "Add silent image, ventriloquism, mirror image, and phantasmal killer (as a 4th-level Bard spell) to your spells known in exchange for 1 normal 4th-level spell known." },
+]
+summary = "Req: Gnome. Substitution levels at 1st, 3rd, 6th, and 11th replace Countersong, Inspire Competence, Suggestion, and one 4th-level spell known with Counter Fear, Inspire Defiance (+2 to +4 vs. mind-affecting), Phantasmal Song AoE fear, and bonus illusion spells known (including phantasmal killer)."
+page = 147
+
+[[variants]]
+id = "ros:sub:gnome_illusionist"
+name = "Gnome Illusionist"
+target_class = "Wizard"
+kind = "substitution"
+replaces = ["Illusionist Caster Level in 1 Chosen School (-1 CL)", "Bonus Feat (5th)", "Bonus Feat (10th) & 2 Free Spellbook Spells (10th)"]
+spellcaster_advance = true
+grants = [
+  { level = 1, name = "Gnome Illusion Spells", summary = "Ex (Illusionist specialist only): Use Wizard level as CL for racial SLAs, and prepare/cast silent image & ventriloquism (0th), Leomund's trap & minor image (1st), illusory script & major image (2nd), illusory wall (3rd), persistent image (4th), and programmed image (5th) one spell level early; choose Conjuration, Evocation, or Transmutation (cannot be prohibited) to suffer -1 CL." },
+  { level = 5, name = "Extended Illusions", summary = "Su (Replaces 5th-level Wizard bonus feat): Non-instantaneous Illusion spells you cast have double normal duration (Concentration spells become Concentration + 1d4 rounds, or +2 rounds if already Concentration + rounds)." },
+  { level = 10, name = "Insidious Illusions", summary = "Su (Replaces 10th-level Wizard bonus feat and 2 free spells): Creatures attempting to divine, see through, or pierce your illusions via divination (including true seeing) must succeed on a caster level check (DC 11 + your Illusionist CL)." },
+]
+summary = "Req: Gnome Illusionist (Wizard specialized in Illusion). Substitution levels at 1st, 5th, and 10th grant early-access figment/glamer spell levels (at -1 CL in Conjuration/Evocation/Transmutation), automatic double-duration illusions, and CL-check protection against divinations/true seeing."
+page = 148
+
+[[variants]]
+id = "ros:sub:gnome_ranger"
+name = "Gnome Ranger"
+target_class = "Ranger"
+kind = "substitution"
+replaces = ["Favored Enemy (1st, modified)", "Animal Companion (modified)", "Ranger Spell List (modified at 8th)"]
+override_hit_die = 6
+spellcaster_advance = true
+grants = [
+  { level = 1, name = "Gnome Favored Enemy", summary = "Ex: Selecting Humanoid (goblinoid), Humanoid (reptilian), or Giant as a favored enemy grants +3 on weapon damage rolls (instead of +2) and +2 on Hide, Listen, Move Silently, Spot, and Survival checks (instead of Bluff/Sense Motive); subsequent boosts against those three types add +3 damage." },
+  { level = 4, name = "Burrowing Friend", summary = "Ex: Choose a burrowing mammal animal companion (badger, dire badger at 4th, wolverine at 4th) using effective Druid level = 1/2 Ranger level + 2, and converse with it freely at will as speak with animals (forfeits Share Spells)." },
+  { level = 8, name = "Gnome Ranger Spells", summary = "Customize Ranger spell list by adding silent image (1st), blur, glitterdust & invisibility (2nd), Leomund's tiny hut & major image (3rd), and hallucinatory terrain & improved invisibility/greater invisibility (4th) while removing entangle, snare, spike growth, tree shape, plant growth, tree stride, and command plants." },
+]
+summary = "Req: Gnome. Uses d6 HD on substitution levels (1st, 4th, 8th), enhancing anti-goblinoid/reptilian/giant favored enemy damage (+3) and stealth, boosting burrowing animal companions (effective Druid level = 1/2 Ranger + 2), and swapping plant spells for illusions/stealth spells."
+page = 149
+
+[[variants]]
+id = "ros:sub:goliath_barbarian"
+name = "Goliath Barbarian"
+target_class = "Barbarian"
+kind = "substitution"
+replaces = ["Rage (1st, modified)", "Improved Uncanny Dodge", "Damage Reduction"]
+add_class_skills = ["Knowledge (Nature)"]
+grants = [
+  { level = 1, name = "Mountain Rage", summary = "Ex: While raging, physically grow to Large size (10-ft. space/reach, -1 size attack/AC, -2 Dex, Large weapon/unarmed dice, gear resizes) and gain +6 Str (instead of +4 Str), +4 Con, +2 morale Will, and -2 rage AC (total -3 AC; upgrades to +8 Str at Greater Rage and +10 Str at Mighty Rage)." },
+  { level = 5, name = "Fortification (25%)", summary = "Ex (Replaces Improved Uncanny Dodge): Thickened hide grants light fortification (25% chance to negate extra damage from critical hits and sneak attacks)." },
+  { level = 7, name = "Skin of Stone", summary = "Ex (Replaces Barbarian DR): While standing on earth or stone, gain DR 2/adamantine (increasing by +1 at 10th, 13th, 16th, and 19th to DR 6/adamantine, or DR 1/— to 5/— off earth/stone; delays standard DR or converts to adamantine)." },
+]
+summary = "Req: Goliath. Adds Knowledge (Nature) on substitution levels (1st, 5th, 7th), replacing standard Rage, Improved Uncanny Dodge, and DR with Large-size Mountain Rage (+6 Str), 25% light fortification, and Skin of Stone (adamantine DR)."
+page = 150
+
+[[variants]]
+id = "ros:sub:goliath_druid"
+name = "Goliath Druid"
+target_class = "Druid"
+kind = "substitution"
+replaces = ["Summon Nature's Ally Air/Fire/Water Access", "Animal Companion 6th-level Adjustment (modified)", "Wild Shape (Plant)"]
+add_class_skills = ["Climb", "Jump"]
+override_hit_die = 10
+spellcaster_advance = true
+grants = [
+  { level = 1, name = "Elemental Bond", summary = "Ex: Cast summon nature's ally as 1 spell level higher when summoning [Earth] subtype creatures (e.g., SNA I summons a Small earth elemental), but permanently lose the ability to summon [Air], [Fire], or [Water] creatures." },
+  { level = 6, name = "Earth Companion", summary = "Ex: Infuse animal companion with elemental earth, granting it the [Earth] subtype, +2 Str, -2 Dex, +3 natural armor, burrow 10 ft. (or +10 ft.), and Earth Mastery (+1 attack/damage when both companion and foe touch the ground) in place of 6th-level companion bonuses." },
+  { level = 12, name = "Earth Wild Shape", summary = "Su (Replaces Plant Wild Shape): Expend regular Wild Shape uses to assume Small, Medium, or Large earth elemental form (gaining all extraordinary and supernatural earth elemental qualities)." },
+]
+summary = "Req: Goliath. Uses d10 HD and adds Climb and Jump on substitution levels (1st, 6th, 12th), empowering [Earth] summons (+1 spell tier), granting an earth-infused burrowing animal companion, and unlocking Small–Large earth elemental forms at 12th level."
+page = 151
+
+[[variants]]
+id = "ros:sub:goliath_rogue"
+name = "Goliath Rogue"
+target_class = "Rogue"
+kind = "substitution"
+replaces = ["Evasion", "Trap Sense +1 (and progression)", "Improved Uncanny Dodge"]
+add_class_skills = ["Survival"]
+override_hit_die = 8
+grants = [
+  { level = 2, name = "Mettle of Mountains", summary = "Ex (Replaces Evasion): Gain +4 competence/racial bonus on Fortitude saves against altitude/weather and Mettle on Fortitude saves (on a successful Fortitude save against an effect with a partial/half outcome, suffer no effect whatsoever)." },
+  { level = 3, name = "Wild Sense", summary = "Ex (Replaces Trap Sense progression): Gain +2 competence bonus on Knowledge (Nature) and Survival checks (+1 every 3 Rogue levels thereafter: +3 at 6th, +4 at 9th, +5 at 12th, +6 at 15th, +7 at 18th)." },
+  { level = 8, name = "Fortification (25%)", summary = "Ex (Replaces Improved Uncanny Dodge): Gain light fortification (25% chance to negate critical hit and sneak attack bonus damage)." },
+]
+summary = "Req: Goliath. Uses d8 HD and adds Survival on substitution levels (2nd, 3rd, 8th), trading Evasion, Trap Sense, and Improved Uncanny Dodge for Fortitude Mettle, scaling Knowledge (Nature)/Survival bonuses, and 25% light fortification."
+page = 152

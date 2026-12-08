@@ -1,0 +1,679 @@
+format = "gladius.module"
+
+# ==============================================================================
+# D&D 3.5e OGL — Big Eyes, Small Mouth d20 Revised (Guardians of Order, 2004)
+# Module 7: Chapter 11 Improvised Heavy Weapons (Table 11-1, p. 99),
+#           Archaic/Modern/Heavy Weapons (Table 11-2, pp. 99–101), and
+#           Body Armour & Shields (Table 11-4, p. 106)
+#
+# Semantic RAW & Disambiguation Notes:
+#   - BESM d20 equipment is acquired primarily through Personal Gear / Item of
+#     Power Character Points rather than gp economy; Armour provides Damage
+#     Reduction (Armour Value) and physical-skill check penalties per Table 11-4.
+#   - Homonym IDs/names (`Broadsword`, `Short Sword`, `Spear`, `Katana`,
+#     `Nunchaku`, `Whip`, `Hunting Rifle`, `Shotgun`, `Buckler`) carry
+#     ` (BESM d20)` for zero-collision loading in `bahamut_inclusive.toml`.
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# Section 1: Table 11-1 Improvised Superstrength Weapons (8 Items, p. 99)
+# ------------------------------------------------------------------------------
+
+[[equipment]]
+id = "Stop Sign"
+name = "Stop Sign"
+weight_lb = 25.0
+type_tags = ["Weapon", "Melee", "Improvised", "Bludgeoning", "Slashing"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 1
+wield = "TwoHanded"
+slot = "weapon"
+summary = "BESM Improvised Heavy Weapon (Table 11-1; Minimum Strength 18): Uprooted street sign swung as an anime club/axe dealing 1d6 + Str bludgeoning/slashing damage."
+page = 99
+
+[[equipment]]
+id = "Manhole Cover"
+name = "Manhole Cover"
+weight_lb = 120.0
+type_tags = ["Weapon", "Thrown", "Melee", "Improvised", "Bludgeoning"]
+damage = "2d10"
+crit_mult = "x2"
+crit_range = 1
+wield = "TwoHanded"
+slot = "weapon"
+summary = "BESM Improvised Heavy Weapon (Table 11-1; Minimum Strength 28, Superstrength): Cast-iron street cover hurled like a discus or swung in melee for 2d10 damage (Disabilities: Low Penetration)."
+page = 99
+
+[[equipment]]
+id = "Park Bench"
+name = "Park Bench"
+weight_lb = 200.0
+type_tags = ["Weapon", "Melee", "Thrown", "Improvised", "Bludgeoning"]
+damage = "1d8"
+crit_mult = "x2"
+crit_range = 1
+wield = "TwoHanded"
+slot = "weapon"
+summary = "BESM Improvised Heavy Weapon (Table 11-1; Minimum Strength 32, Superstrength): Wood-and-iron bench swung or thrown for 1d8 + Str bludgeoning damage (Disabilities: Low Penetration)."
+page = 99
+
+[[equipment]]
+id = "Dumpster"
+name = "Dumpster"
+weight_lb = 1000.0
+type_tags = ["Weapon", "Thrown", "Melee", "Improvised", "Bludgeoning"]
+damage = "2d8"
+crit_mult = "x2"
+crit_range = 1
+wield = "TwoHanded"
+slot = "weapon"
+summary = "BESM Improvised Heavy Weapon (Table 11-1; Minimum Strength 40, Superstrength): Steel industrial dumpster hurled or smashed for 2d8 + Str bludgeoning damage (Disabilities: Inaccurate, Low Penetration)."
+page = 99
+
+[[equipment]]
+id = "Telephone Pole"
+name = "Telephone Pole"
+weight_lb = 1200.0
+type_tags = ["Weapon", "Melee", "Improvised", "Bludgeoning"]
+damage = "2d8"
+crit_mult = "x2"
+crit_range = 1
+wield = "TwoHanded"
+slot = "weapon"
+summary = "BESM Improvised Heavy Weapon (Table 11-1; Minimum Strength 40, Superstrength): Uprooted utility pole sweeping wide arcs for 2d8 + Str damage (Abilities: Spreading; Disabilities: Inaccurate, -1 Defence)."
+page = 99
+
+[[equipment]]
+id = "Car (Improvised Weapon)"
+name = "Car (Improvised Weapon)"
+weight_lb = 3000.0
+type_tags = ["Weapon", "Thrown", "Melee", "Improvised", "Bludgeoning"]
+damage = "2d10"
+crit_mult = "x2"
+crit_range = 1
+wield = "TwoHanded"
+slot = "weapon"
+summary = "BESM Improvised Heavy Weapon (Table 11-1; Minimum Strength 42, Superstrength): Passenger automobile hoisted and hurled at foes for 2d10 + Str area bludgeoning damage (Abilities: Area Effect; Disabilities: Inaccurate, Low Penetration)."
+page = 99
+
+[[equipment]]
+id = "Steel Girder"
+name = "Steel Girder"
+weight_lb = 4500.0
+type_tags = ["Weapon", "Melee", "Improvised", "Bludgeoning"]
+damage = "2d10"
+crit_mult = "x2"
+crit_range = 1
+wield = "TwoHanded"
+slot = "weapon"
+summary = "BESM Improvised Heavy Weapon (Table 11-1; Minimum Strength 48, Superstrength): Structural I-beam swung two-handed for 2d10 + Str damage (Abilities: Spreading; Disabilities: Inaccurate, -1 Defence)."
+page = 99
+
+[[equipment]]
+id = "Bus (Improvised Weapon)"
+name = "Bus (Improvised Weapon)"
+weight_lb = 20000.0
+type_tags = ["Weapon", "Thrown", "Melee", "Improvised", "Bludgeoning"]
+damage = "3d10"
+crit_mult = "x2"
+crit_range = 1
+wield = "TwoHanded"
+slot = "weapon"
+summary = "BESM Improvised Heavy Weapon (Table 11-1; Minimum Strength 56, Superstrength): City transit bus swung or hurled as a colossal projectile dealing 3d10 + Str area damage (Abilities: Area Effect; Disabilities: Inaccurate, Low Penetration)."
+page = 99
+
+# ------------------------------------------------------------------------------
+# Section 2: Table 11-2 Melee, Thrown & Bow Weapons (14 Items, pp. 99–100)
+# ------------------------------------------------------------------------------
+
+[[equipment]]
+id = "Axe"
+name = "Axe"
+weight_lb = 6.0
+type_tags = ["Weapon", "Melee", "Slashing"]
+damage = "1d8"
+crit_mult = "x3"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+summary = "BESM Bladed Melee Weapon (Table 11-2; Skill: Melee Attack [Axe]): 1d8 + Str slashing damage (Abilities: Muscle-Powered; Disabilities: Inaccurate, Melee)."
+page = 99
+
+[[equipment]]
+id = "Broadsword (BESM d20)"
+name = "Broadsword (BESM d20)"
+weight_lb = 5.0
+type_tags = ["Weapon", "Melee", "Slashing"]
+damage = "1d10"
+crit_mult = "x2"
+crit_range = 2
+wield = "TwoHanded"
+slot = "weapon"
+summary = "BESM Bladed Melee Weapon (Table 11-2; Skill: Melee Attack [Sword]): Heavy double-edged sword dealing 1d10 + Str slashing damage (Abilities: Muscle-Powered; Disabilities: Melee)."
+page = 99
+
+[[equipment]]
+id = "Knife or Dagger"
+name = "Knife or Dagger"
+weight_lb = 1.0
+type_tags = ["Weapon", "Melee", "Piercing", "Slashing", "Light"]
+damage = "1d4"
+crit_mult = "x2"
+crit_range = 2
+wield = "Light"
+slot = "weapon"
+summary = "BESM Bladed Melee Weapon (Table 11-2; Skill: Melee Attack [Knife]): 1d4 + Str piercing/slashing damage (Abilities: Concealable, Muscle-Powered; Disabilities: Melee)."
+page = 99
+
+[[equipment]]
+id = "Long Sword"
+name = "Long Sword"
+weight_lb = 4.0
+type_tags = ["Weapon", "Melee", "Slashing"]
+damage = "1d8"
+crit_mult = "x2"
+crit_range = 2
+wield = "OneHanded"
+slot = "weapon"
+summary = "BESM Bladed Melee Weapon (Table 11-2; Skill: Melee Attack [Sword]): Classic knightly blade dealing 1d8 + Str slashing damage (1.5x Str when wielded two-handed; Muscle-Powered)."
+page = 99
+
+[[equipment]]
+id = "Short Sword (BESM d20)"
+name = "Short Sword (BESM d20)"
+weight_lb = 2.0
+type_tags = ["Weapon", "Melee", "Piercing", "Slashing", "Light"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 2
+wield = "Light"
+slot = "weapon"
+summary = "BESM Bladed Melee Weapon (Table 11-2; Skill: Melee Attack [Sword]): Wakizashi, ninja-to, or gladius dealing 1d6 + Str piercing/slashing damage (Muscle-Powered)."
+page = 99
+
+[[equipment]]
+id = "Spear (BESM d20)"
+name = "Spear (BESM d20)"
+weight_lb = 6.0
+type_tags = ["Weapon", "Melee", "Piercing"]
+damage = "1d8"
+crit_mult = "x3"
+crit_range = 1
+wield = "TwoHanded"
+slot = "weapon"
+summary = "BESM Polearm Melee Weapon (Table 11-2; Skill: Melee Attack [Polearms]): Yari or naginata polearm dealing 1d8 + Str piercing/slashing damage with reach (Muscle-Powered)."
+page = 99
+
+[[equipment]]
+id = "Katana (BESM d20)"
+name = "Katana (BESM d20)"
+weight_lb = 4.0
+type_tags = ["Weapon", "Melee", "Slashing", "Sword"]
+damage = "1d10"
+crit_mult = "x2"
+crit_range = 2
+wield = "OneHanded"
+slot = "weapon"
+summary = "BESM Samurai Blade (Chapter 11; Skill: Melee Attack [Sword]): Curved masterwork single-edged katana dealing 1d10 + Str slashing damage (wielded two-handed by default or one-handed by trained swordmasters)."
+page = 99
+
+[[equipment]]
+id = "Bo Staff"
+name = "Bo Staff"
+weight_lb = 4.0
+type_tags = ["Weapon", "Melee", "Bludgeoning"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 1
+wield = "TwoHanded"
+slot = "weapon"
+summary = "BESM Blunt Melee Weapon (Table 11-2 'Bo, Staff or Pipe'; Skill: Melee Attack [Polearms/Baton]): Hardwood bo staff or steel pipe dealing 1d6 + Str bludgeoning damage (+1 parry bonus)."
+page = 99
+
+[[equipment]]
+id = "Baseball Bat"
+name = "Baseball Bat"
+weight_lb = 3.0
+type_tags = ["Weapon", "Melee", "Bludgeoning"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+summary = "BESM Blunt Melee Weapon (Table 11-2 'Club, Baseball Bat'; Skill: Melee Attack [Baton/Club]): Aluminum/ash bat, bokken, or police baton dealing 1d6 + Str bludgeoning damage."
+page = 99
+
+[[equipment]]
+id = "Nunchaku (BESM d20)"
+name = "Nunchaku (BESM d20)"
+weight_lb = 2.0
+type_tags = ["Weapon", "Melee", "Bludgeoning", "Light"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 1
+wield = "Light"
+slot = "weapon"
+summary = "BESM Blunt Melee Weapon (Table 11-2 'Nunchuku or Chain'; Skill: Melee Attack [Whips/Chains]): Martial flail or fighting chain dealing 1d6 + Str bludgeoning damage (Concealable, +2 disarm)."
+page = 99
+
+[[equipment]]
+id = "Whip (BESM d20)"
+name = "Whip (BESM d20)"
+weight_lb = 2.0
+type_tags = ["Weapon", "Melee", "Slashing"]
+damage = "1d4"
+crit_mult = "x2"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+summary = "BESM Flexible Melee Weapon (Table 11-2 'Whip, Rope, or Belt'; Skill: Melee Attack [Whips/Chains]): 15-ft. reach flexible lash dealing 1d4 + Str damage and enabling trip/disarm/entangle maneuvers."
+page = 99
+
+[[equipment]]
+id = "Thrown Knife"
+name = "Thrown Knife"
+weight_lb = 1.0
+type_tags = ["Weapon", "Ranged", "Thrown", "Piercing"]
+damage = "1d4"
+crit_mult = "x2"
+crit_range = 2
+wield = "Light"
+slot = "weapon"
+summary = "BESM Thrown Weapon (Table 11-2; Skill: Thrown Weapons [Blades]): Balanced throwing knife, kunai, or shuriken dealing 1d4 + Str piercing damage (Concealable)."
+page = 100
+
+[[equipment]]
+id = "Crossbow"
+name = "Crossbow"
+weight_lb = 8.0
+type_tags = ["Weapon", "Ranged", "Projectile", "Piercing"]
+damage = "1d10"
+crit_mult = "x2"
+crit_range = 2
+wield = "TwoHanded"
+slot = "weapon"
+summary = "BESM Bow Weapon (Table 11-2; Skill: Archery [Crossbow]): Mechanical crossbow firing heavy bolts for 1d10 piercing damage."
+page = 100
+
+[[equipment]]
+id = "Long Bow"
+name = "Long Bow"
+weight_lb = 3.0
+type_tags = ["Weapon", "Ranged", "Projectile", "Piercing"]
+damage = "1d8"
+crit_mult = "x3"
+crit_range = 1
+wield = "TwoHanded"
+slot = "weapon"
+summary = "BESM Bow Weapon (Table 11-2; Skill: Archery [Bow]): Daikyu or compound longbow dealing 1d8 piercing damage at long range."
+page = 100
+
+# ------------------------------------------------------------------------------
+# Section 3: Table 11-2 Handguns, Rifles, Assault & Heavy Weapons (18 Items, pp. 100–101)
+# ------------------------------------------------------------------------------
+
+[[equipment]]
+id = "Light Pistol"
+name = "Light Pistol"
+weight_lb = 2.0
+type_tags = ["Weapon", "Ranged", "Firearm", "Piercing", "Pistol"]
+damage = "1d6+1"
+crit_mult = "x2"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+summary = "BESM Handgun (Table 11-2; Skill: Gun Combat [Pistol]): Holdout or 9mm compact semi-automatic pistol dealing 1d6+1 ballistic damage (Concealable)."
+page = 100
+
+[[equipment]]
+id = "Heavy Pistol"
+name = "Heavy Pistol"
+weight_lb = 3.5
+type_tags = ["Weapon", "Ranged", "Firearm", "Piercing", "Pistol"]
+damage = "1d8+1"
+crit_mult = "x2"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+summary = "BESM Handgun (Table 11-2; Skill: Gun Combat [Pistol]): Large-caliber .45 or 10mm combat autoloader dealing 1d8+1 ballistic damage."
+page = 100
+
+[[equipment]]
+id = "Machine Pistol"
+name = "Machine Pistol"
+weight_lb = 4.0
+type_tags = ["Weapon", "Ranged", "Firearm", "Piercing", "Pistol"]
+damage = "1d8"
+crit_mult = "x2"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+summary = "BESM Handgun (Table 11-2; Skill: Gun Combat [Auto-fire/Pistol]): Compact burst/automatic submachine pistol dealing 1d8 ballistic damage (Abilities: Auto-Fire, Spreading)."
+page = 100
+
+[[equipment]]
+id = "Magnum Revolver"
+name = "Magnum Revolver"
+weight_lb = 4.5
+type_tags = ["Weapon", "Ranged", "Firearm", "Piercing", "Pistol"]
+damage = "1d8+2"
+crit_mult = "x3"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+summary = "BESM Handgun (Table 11-2; Skill: Gun Combat [Pistol]): Heavy .44/.50 Magnum revolver or oversized anime hand-cannon dealing 1d8+2 ballistic damage (Limited Shots: 6)."
+page = 100
+
+[[equipment]]
+id = "Taser"
+name = "Taser"
+weight_lb = 1.5
+type_tags = ["Weapon", "Ranged", "Electricity", "Nonlethal"]
+damage = "1d8+1"
+crit_mult = "x2"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+summary = "BESM Non-Lethal Sidearm (Table 11-2; Skill: Gun Combat [Pistol]): Electro-shock dart pistol dealing 1d8+1 nonlethal stun damage (Fortitude save or stunned; Concealable, Short Range)."
+page = 100
+
+[[equipment]]
+id = "Pepper Spray"
+name = "Pepper Spray"
+weight_lb = 0.5
+type_tags = ["Weapon", "Ranged", "Chemical", "Nonlethal"]
+damage = "1d8+1"
+crit_mult = "x2"
+crit_range = 1
+wield = "Light"
+slot = "weapon"
+summary = "BESM Non-Lethal Sidearm (Table 11-2): Pressurized chemical aerosol canister inflicting 1d8+1 incapacitating irritation/blindness at close range (Fortitude save resists; Concealable)."
+page = 100
+
+[[equipment]]
+id = "Light Rifle"
+name = "Light Rifle"
+weight_lb = 6.0
+type_tags = ["Weapon", "Ranged", "Firearm", "Piercing", "Rifle"]
+damage = "1d6+1"
+crit_mult = "x2"
+crit_range = 1
+wield = "TwoHanded"
+slot = "weapon"
+summary = "BESM Rifle (Table 11-2; Skill: Gun Combat [Rifle]): Small-caliber sporting carbine dealing 1d6+1 ballistic damage with Accurate long-range sights."
+page = 100
+
+[[equipment]]
+id = "Hunting Rifle (BESM d20)"
+name = "Hunting Rifle (BESM d20)"
+weight_lb = 8.0
+type_tags = ["Weapon", "Ranged", "Firearm", "Piercing", "Rifle"]
+damage = "1d8+2"
+crit_mult = "x3"
+crit_range = 1
+wield = "TwoHanded"
+slot = "weapon"
+summary = "BESM Rifle (Table 11-2; Skill: Gun Combat [Rifle]): High-powered bolt-action rifle dealing 1d8+2 ballistic damage (Abilities: Accurate, Long Range)."
+page = 100
+
+[[equipment]]
+id = "Assault Rifle"
+name = "Assault Rifle"
+weight_lb = 8.5
+type_tags = ["Weapon", "Ranged", "Firearm", "Piercing", "Rifle"]
+damage = "1d8+2"
+crit_mult = "x2"
+crit_range = 1
+wield = "TwoHanded"
+slot = "weapon"
+summary = "BESM Rifle (Table 11-2; Skill: Gun Combat [Rifle/Auto-fire]): Military 5.56mm select-fire carbine/rifle dealing 1d8+2 ballistic damage (Abilities: Auto-Fire, Spreading)."
+page = 100
+
+[[equipment]]
+id = "Heavy Assault Rifle"
+name = "Heavy Assault Rifle"
+weight_lb = 10.5
+type_tags = ["Weapon", "Ranged", "Firearm", "Piercing", "Rifle"]
+damage = "2d6+2"
+crit_mult = "x2"
+crit_range = 1
+wield = "TwoHanded"
+slot = "weapon"
+summary = "BESM Rifle (Table 11-2; Skill: Gun Combat [Rifle/Auto-fire]): 7.62mm battle rifle dealing 2d6+2 ballistic damage (Abilities: Auto-Fire, Spreading)."
+page = 100
+
+[[equipment]]
+id = "Sniper Rifle"
+name = "Sniper Rifle"
+weight_lb = 12.0
+type_tags = ["Weapon", "Ranged", "Firearm", "Piercing", "Rifle"]
+damage = "2d8+1"
+crit_mult = "x3"
+crit_range = 2
+wield = "TwoHanded"
+slot = "weapon"
+summary = "BESM Rifle (Table 11-2; Skill: Gun Combat [Rifle]): Precision scoped anti-materiel/marksman rifle dealing 2d8+1 ballistic damage (Abilities: Accurate, Long Range, Penetrating)."
+page = 100
+
+[[equipment]]
+id = "Shotgun (BESM d20)"
+name = "Shotgun (BESM d20)"
+weight_lb = 8.0
+type_tags = ["Weapon", "Ranged", "Firearm", "Bludgeoning", "Piercing"]
+damage = "2d6+2"
+crit_mult = "x2"
+crit_range = 1
+wield = "TwoHanded"
+slot = "weapon"
+summary = "BESM Shotgun (Table 11-2; Skill: Gun Combat [Rifle]): 12-gauge pump or semi-automatic combat shotgun dealing 2d6+2 close-range buckshot/slug damage."
+page = 100
+
+[[equipment]]
+id = "Light Mini-Gun"
+name = "Light Mini-Gun"
+weight_lb = 35.0
+type_tags = ["Weapon", "Ranged", "Firearm", "HeavyWeapon", "Piercing"]
+damage = "1d8+1"
+crit_mult = "x2"
+crit_range = 1
+wield = "TwoHanded"
+slot = "weapon"
+summary = "BESM Assault Weapon (Table 11-2; Skill: Gun Combat [Auto-fire]): Man-portable rotary cannon dealing 1d8+1 damage (Abilities: Accurate, Auto-Fire, Spreading, Static; Limited Shots: 6)."
+page = 101
+
+[[equipment]]
+id = "Heavy Mini-Gun"
+name = "Heavy Mini-Gun"
+weight_lb = 65.0
+type_tags = ["Weapon", "Ranged", "Firearm", "HeavyWeapon", "Piercing"]
+damage = "2d8+2"
+crit_mult = "x2"
+crit_range = 1
+wield = "TwoHanded"
+slot = "weapon"
+summary = "BESM Assault Weapon (Table 11-2; Skill: Heavy Weapons [Gunnery]): Heavy gatling cannon dealing 2d8+2 damage (Abilities: Auto-Fire, Spreading, Static; Limited Shots: 6)."
+page = 101
+
+[[equipment]]
+id = "Machine Gun"
+name = "Machine Gun"
+weight_lb = 28.0
+type_tags = ["Weapon", "Ranged", "Firearm", "HeavyWeapon", "Piercing"]
+damage = "2d8+1"
+crit_mult = "x2"
+crit_range = 1
+wield = "TwoHanded"
+slot = "weapon"
+summary = "BESM Assault Weapon (Table 11-2; Skill: Heavy Weapons [Gunnery]): Belt-fed heavy machine gun dealing 2d8+1 damage (Abilities: Auto-Fire, Spreading, Static)."
+page = 101
+
+[[equipment]]
+id = "Concussion Grenade"
+name = "Concussion Grenade"
+weight_lb = 1.0
+type_tags = ["Weapon", "Ranged", "Thrown", "Explosive", "Consumable"]
+damage = "2d10+1"
+crit_mult = "x2"
+crit_range = 1
+wield = "Light"
+slot = "weapon"
+summary = "BESM Thrown Explosive (Table 11-2; Skill: Thrown Weapons [Grenades]): Hand grenade dealing 2d10+1 blast damage in an explosion radius (Reflex save for half)."
+page = 100
+
+[[equipment]]
+id = "66 mm LAW"
+name = "66 mm LAW"
+weight_lb = 5.5
+type_tags = ["Weapon", "Ranged", "HeavyWeapon", "Explosive"]
+damage = "3d6+6"
+crit_mult = "x2"
+crit_range = 1
+wield = "TwoHanded"
+slot = "weapon"
+summary = "BESM Heavy Weapon (Table 11-2; Skill: Heavy Weapons [Launchers]): Disposable shoulder-fired Light Anti-Tank Weapon rocket dealing 3d6+6 armor-piercing explosive damage (Single Shot, Area Effect, Penetrating)."
+page = 101
+
+[[equipment]]
+id = "Stinger Missile"
+name = "Stinger Missile"
+weight_lb = 34.0
+type_tags = ["Weapon", "Ranged", "HeavyWeapon", "Explosive"]
+damage = "4d6+8"
+crit_mult = "x2"
+crit_range = 1
+wield = "TwoHanded"
+slot = "weapon"
+summary = "BESM Heavy Weapon (Table 11-2; Skill: Heavy Weapons [Launchers]): Homing surface-to-air missile launcher dealing 4d6+8 blast damage against aircraft and flying mecha (Homing, Long Range)."
+page = 101
+
+[[equipment]]
+id = "120 mm HEAT"
+name = "120 mm HEAT"
+weight_lb = 50.0
+type_tags = ["Weapon", "Ranged", "HeavyWeapon", "Explosive"]
+damage = "5d6+10"
+crit_mult = "x2"
+crit_range = 1
+wield = "TwoHanded"
+slot = "weapon"
+summary = "BESM Heavy Ordnance (Table 11-2; Skill: Heavy Weapons [Tank Guns]): Main-battle-tank or mecha-cannon High-Explosive Anti-Tank shell dealing 5d6+10 armor-piercing blast damage."
+page = 101
+
+[[equipment]]
+id = "120 mm Sabot"
+name = "120 mm Sabot"
+weight_lb = 45.0
+type_tags = ["Weapon", "Ranged", "HeavyWeapon", "Piercing"]
+damage = "6d6+12"
+crit_mult = "x2"
+crit_range = 1
+wield = "TwoHanded"
+slot = "weapon"
+summary = "BESM Heavy Ordnance (Table 11-2; Skill: Heavy Weapons [Tank Guns]): Depleted-uranium kinetic-energy tank/mecha round dealing 6d6+12 Penetrating damage."
+page = 101
+
+[[equipment]]
+id = "Tomahawk Missile"
+name = "Tomahawk Missile"
+weight_lb = 2900.0
+type_tags = ["Weapon", "Ranged", "HeavyWeapon", "Explosive"]
+damage = "7d6+14"
+crit_mult = "x2"
+crit_range = 1
+wield = "TwoHanded"
+slot = "weapon"
+summary = "BESM Strategic Ordnance (Table 11-2; Skill: Heavy Weapons [Launchers]): Ship- or super-robot-launched cruise missile dealing 7d6+14 massive area blast damage."
+page = 101
+
+# ------------------------------------------------------------------------------
+# Section 4: Table 11-4 Body Armour & Protective Devices (8 Items, p. 106)
+# ------------------------------------------------------------------------------
+
+[[equipment]]
+id = "Light Mail"
+name = "Light Mail"
+weight_lb = 20.0
+armor_bonus = 4
+armor_check_penalty = -2
+type_tags = ["Armor", "Light", "Ancient"]
+slot = "body"
+summary = "BESM Ancient Armour (Table 11-4): Chain shirt or light lamellar armour granting Armour Value 4 (Damage Reduction 4/- under BESM armour rules) with -2 penalty on physical skill checks."
+page = 106
+
+[[equipment]]
+id = "Partial Metal Armour"
+name = "Partial Metal Armour"
+weight_lb = 35.0
+armor_bonus = 5
+armor_check_penalty = -4
+type_tags = ["Armor", "Medium", "Metal", "Ancient"]
+slot = "body"
+summary = "BESM Ancient Armour (Table 11-4): Samurai o-yoroi or breastplate harness granting Armour Value 5 (DR 5/- under BESM armour rules) with -4 penalty on physical skill checks."
+page = 106
+
+[[equipment]]
+id = "Full Metal Armour"
+name = "Full Metal Armour"
+weight_lb = 50.0
+armor_bonus = 8
+armor_check_penalty = -6
+type_tags = ["Armor", "Heavy", "Metal", "Ancient"]
+slot = "body"
+summary = "BESM Ancient Armour (Table 11-4): Articulated knightly full plate granting Armour Value 6 to 8 (DR 8/- under BESM armour rules) with -6 penalty on physical skill checks."
+page = 106
+
+[[equipment]]
+id = "Leather Jacket"
+name = "Leather Jacket"
+weight_lb = 4.0
+armor_bonus = 1
+armor_check_penalty = 0
+type_tags = ["Armor", "Light", "Modern"]
+slot = "body"
+summary = "BESM Modern Armour (Table 11-4): Heavy biker jacket or armored riding suit granting Armour Value 1 (DR 1/- under BESM armour rules) with 0 skill check penalty."
+page = 106
+
+[[equipment]]
+id = "Soft Body Armour"
+name = "Soft Body Armour"
+weight_lb = 8.0
+armor_bonus = 4
+armor_check_penalty = -2
+type_tags = ["Armor", "Light", "Modern"]
+slot = "body"
+summary = "BESM Modern Armour (Table 11-4): Concealable Kevlar ballistic vest granting Armour Value 4 (DR 4/- under BESM armour rules) with -2 penalty on physical skill checks."
+page = 106
+
+[[equipment]]
+id = "Tactical Armour"
+name = "Tactical Armour"
+weight_lb = 25.0
+armor_bonus = 8
+armor_check_penalty = -4
+type_tags = ["Armor", "Medium", "Modern"]
+slot = "body"
+summary = "BESM Modern Armour (Table 11-4): Full SWAT/military ceramic-plate tactical rig granting Armour Value 8 (DR 8/- under BESM armour rules) with -4 penalty on physical skill checks."
+page = 106
+
+[[equipment]]
+id = "Buckler (BESM d20)"
+name = "Buckler (BESM d20)"
+weight_lb = 5.0
+armor_bonus = 4
+armor_check_penalty = 0
+type_tags = ["Shield", "Light"]
+slot = "shield"
+summary = "BESM Shield (Table 11-4): Forearm buckler or bracer shield providing Armour Value 4 when actively blocking attacks while leaving the hand free (0 check penalty)."
+page = 106
+
+[[equipment]]
+id = "Standard Shield"
+name = "Standard Shield"
+weight_lb = 12.0
+armor_bonus = 6
+armor_check_penalty = -2
+type_tags = ["Shield", "Heavy"]
+slot = "shield"
+summary = "BESM Shield (Table 11-4): Riot shield, ballistic shield, or heavy battle shield providing Armour Value 6 when blocking incoming attacks (requires one hand to wield)."
+page = 106

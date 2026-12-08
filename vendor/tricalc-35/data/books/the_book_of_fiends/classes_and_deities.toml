@@ -1,0 +1,400 @@
+format = "gladius.module"
+
+# ==============================================================================
+# The Book of Fiends (3.5e) — Thaumaturge Base Class & 31 Demon Prince Patrons
+# ==============================================================================
+
+[[classes]]
+id = "Thaumaturge"
+name = "Thaumaturge"
+zh_name = "邪魔秘术师"
+description = "20-level soulbound demonic pact divine spellcaster preparing Charisma-based Cleric spells and two Demonic Patron domains while calling Abyssal familiars and enduring progressive demonic corruption."
+kind = "base"
+hit_die = 6
+max_level = 20
+attack = "half"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 4
+class_skills = [
+  "Bluff",
+  "Concentration",
+  "TYPE.Craft",
+  "Diplomacy",
+  "Intimidate",
+  "Knowledge (Arcana)",
+  "Knowledge (The Planes)",
+  "TYPE.Profession",
+  "Speak Language",
+  "Spellcraft",
+  "Use Magic Device",
+]
+requirements = [
+  { alignment = { allowed = ["CN", "NE", "CE"] } },
+]
+page = 9
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Proficient with all simple weapons plus the rapier (not proficient with armor or shields). A Thaumaturge whose patron's favored weapon is martial and who selects the War domain gains Martial Weapon Proficiency and Weapon Focus with that weapon." },
+  { level = 1, name = "Demonic Patron, Domains, and Domain Spells", summary = "Choose one of the 31 Demon Princes (Table 2-2) as your patron and two of that patron's domains (Chaos or Evil domain requires matching alignment); prepare Cha-based divine spells from the Cleric spell list plus 1 domain spell per spell level 1st–9th." },
+  { level = 1, name = "Chaotic, Evil, Good, and Lawful Spells", summary = "Cannot cast spells with an alignment descriptor opposed to your own alignment or your chaotic evil patron (never Good or Lawful spells)." },
+  { level = 1, name = "Bonus Language (Abyssal)", summary = "May select Abyssal, the language of demons, as a bonus language in addition to racial bonus languages." },
+  { level = 1, name = "Soulbound", summary = "Upon death your soul is claimed forever by your patron's Abyssal layer (only resurrection or true resurrection can restore you to life), and you always detect as evil unless masked by magic." },
+  { level = 1, name = "Summon Familiar", summary = "May call a familiar in the same manner as a Sorcerer or Wizard." },
+  { level = 4, name = "Lesser Corruption", summary = "Demonic energies warp your mortal frame with a minor Abyssal mutation." },
+  { level = 9, name = "Moderate Corruption", summary = "Deepening Abyssal patronage inflicts a moderate demonic mutation." },
+  { level = 14, name = "Greater Corruption", summary = "Channeling high-circle fiendish power inflicts a major Abyssal mutation." },
+  { level = 20, name = "Abyssal Apotheosis", summary = "Transcend mortal flesh as a favored servant of the Abyss (Outsider [Native], darkvision 60 ft.)." },
+]
+[classes.casting]
+ability = "CHA"
+mode = "prepared"
+power = "divine"
+slots = [
+  { level = 1, slots = [3, 1] },
+  { level = 2, slots = [4, 2] },
+  { level = 3, slots = [4, 2, 1] },
+  { level = 4, slots = [5, 3, 2] },
+  { level = 5, slots = [5, 3, 2, 1] },
+  { level = 6, slots = [5, 3, 3, 2] },
+  { level = 7, slots = [6, 4, 3, 2, 1] },
+  { level = 8, slots = [6, 4, 3, 3, 2] },
+  { level = 9, slots = [6, 4, 4, 3, 2, 1] },
+  { level = 10, slots = [6, 4, 4, 3, 3, 2] },
+  { level = 11, slots = [6, 5, 4, 4, 3, 2, 1] },
+  { level = 12, slots = [6, 5, 4, 4, 3, 3, 2] },
+  { level = 13, slots = [6, 5, 5, 4, 4, 3, 2, 1] },
+  { level = 14, slots = [6, 5, 5, 4, 4, 3, 3, 2] },
+  { level = 15, slots = [6, 5, 5, 5, 4, 4, 3, 2, 1] },
+  { level = 16, slots = [6, 5, 5, 5, 4, 4, 3, 3, 2] },
+  { level = 17, slots = [6, 5, 5, 5, 5, 4, 4, 3, 2, 1] },
+  { level = 18, slots = [6, 5, 5, 5, 5, 4, 4, 3, 3, 2] },
+  { level = 19, slots = [6, 5, 5, 5, 5, 5, 4, 4, 3, 3] },
+  { level = 20, slots = [6, 5, 5, 5, 5, 5, 4, 4, 4, 4] },
+]
+[classes.magic]
+prepared_entire_list = true
+list_access = [
+  { at_level = 1, list = "Cleric", power = "divine", divine_unless_on = [] },
+]
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple"], weapons = ["Rapier"], armor = [], shields = [] },
+]
+choices = [
+  { key = "demonic_patron", label = "Demonic Patron", at_level = 1, options = [
+    { value = "Abaddon", alignments = ["CN", "NE", "CE"], class_skills = [] },
+    { value = "Abraxas", alignments = ["CN", "NE", "CE"], class_skills = [] },
+    { value = "Anarazel", alignments = ["CN", "NE", "CE"], class_skills = [] },
+    { value = "Arachnadia", alignments = ["CN", "NE", "CE"], class_skills = [] },
+    { value = "Astaroth", alignments = ["CN", "NE", "CE"], class_skills = [] },
+    { value = "Azazel", alignments = ["CN", "NE", "CE"], class_skills = [] },
+    { value = "Azidahaka", alignments = ["CN", "NE", "CE"], class_skills = [] },
+    { value = "Baphomet", alignments = ["CN", "NE", "CE"], class_skills = [] },
+    { value = "Behemoth", alignments = ["CN", "NE", "CE"], class_skills = [] },
+    { value = "Decarabia", alignments = ["CN", "NE", "CE"], class_skills = [] },
+    { value = "Demogorgon", alignments = ["CN", "NE", "CE"], class_skills = [] },
+    { value = "Eligor", alignments = ["CN", "NE", "CE"], class_skills = [] },
+    { value = "Flauros", alignments = ["CN", "NE", "CE"], class_skills = [] },
+    { value = "Gamigin", alignments = ["CN", "NE", "CE"], class_skills = [] },
+    { value = "Haagenti", alignments = ["CN", "NE", "CE"], class_skills = [] },
+    { value = "Ipos", alignments = ["CN", "NE", "CE"], class_skills = [] },
+    { value = "Kostchtchie", alignments = ["CN", "NE", "CE"], class_skills = [] },
+    { value = "Lord of Many Forms", alignments = ["CN", "NE", "CE"], class_skills = [] },
+    { value = "Marbas", alignments = ["CN", "NE", "CE"], class_skills = [] },
+    { value = "Nocticula", alignments = ["CN", "NE", "CE"], class_skills = [] },
+    { value = "Orcus", alignments = ["CN", "NE", "CE"], class_skills = [] },
+    { value = "Pazuzu", alignments = ["CN", "NE", "CE"], class_skills = [] },
+    { value = "Raum", alignments = ["CN", "NE", "CE"], class_skills = [] },
+    { value = "Sabnach", alignments = ["CN", "NE", "CE"], class_skills = [] },
+    { value = "Seere", alignments = ["CN", "NE", "CE"], class_skills = [] },
+    { value = "Shax", alignments = ["CN", "NE", "CE"], class_skills = [] },
+    { value = "Socothbenoth", alignments = ["CN", "NE", "CE"], class_skills = [] },
+    { value = "Vaz'zht", alignments = ["CN", "NE", "CE"], class_skills = [] },
+    { value = "Vepar", alignments = ["CN", "NE", "CE"], class_skills = [] },
+    { value = "Yughooragh", alignments = ["CN", "NE", "CE"], class_skills = [] },
+    { value = "Zhar'Ub-Luur", alignments = ["CN", "NE", "CE"], class_skills = [] },
+  ] },
+]
+
+# ==============================================================================
+# Chapter 3: Those Who Rule — 31 Demon Prince Patrons
+# ==============================================================================
+
+[[deities]]
+id = "Abaddon"
+name = "Abaddon"
+alignment = "CE"
+domains = ["Catastrophe", "Chaos", "Death", "Evil"]
+favored_weapon = "Longsword"
+pantheon = "Demon Prince"
+page = 29
+
+[[deities]]
+id = "Abraxas"
+name = "Abraxas"
+alignment = "CE"
+domains = ["Chaos", "Evil", "Knowledge", "Magic", "Protection"]
+favored_weapon = "Whip"
+pantheon = "Demon Prince"
+page = 31
+
+[[deities]]
+id = "Anarazel"
+name = "Anarazel"
+alignment = "CE"
+domains = ["Chaos", "Earth", "Evil", "Fear (Armies of the Abyss)"]
+favored_weapon = "Short Sword"
+pantheon = "Demon Prince"
+page = 32
+
+[[deities]]
+id = "Arachnadia"
+name = "Arachnadia"
+alignment = "CE"
+domains = ["Chaos", "Destruction", "Evil", "Trickery"]
+favored_weapon = "Dagger"
+pantheon = "Demon Prince"
+page = 11
+
+[[deities]]
+id = "Astaroth (The Book of Fiends)"
+name = "Astaroth (The Book of Fiends)"
+alignment = "CE"
+domains = ["Chaos", "Evil", "Knowledge", "Prophecy (Armies of the Abyss)"]
+favored_weapon = "Dagger"
+pantheon = "Demon Prince"
+page = 34
+
+[[deities]]
+id = "Azazel"
+name = "Azazel"
+alignment = "CE"
+domains = ["Animal", "Chaos", "Disease", "Evil"]
+favored_weapon = "Halberd"
+pantheon = "Demon Prince"
+page = 36
+
+[[deities]]
+id = "Azidahaka"
+name = "Azidahaka"
+alignment = "CE"
+domains = ["Chaos", "Evil", "Fear (Armies of the Abyss)", "Pain (Armies of the Abyss)"]
+favored_weapon = "Falchion"
+pantheon = "Demon Prince"
+page = 37
+
+[[deities]]
+id = "Baphomet (The Book of Fiends)"
+name = "Baphomet (The Book of Fiends)"
+alignment = "CE"
+domains = ["Chaos", "Evil", "Protection", "Strength"]
+favored_weapon = "Halberd"
+pantheon = "Demon Prince"
+page = 11
+
+[[deities]]
+id = "Behemoth"
+name = "Behemoth"
+alignment = "CE"
+domains = ["Animal", "Chaos", "Evil", "Strength"]
+favored_weapon = "Longspear"
+pantheon = "Demon Prince"
+page = 39
+
+[[deities]]
+id = "Decarabia"
+name = "Decarabia"
+alignment = "CE"
+domains = ["Air", "Chaos", "Evil", "Subterfuge"]
+favored_weapon = "Spiked Chain"
+pantheon = "Demon Prince"
+page = 40
+
+[[deities]]
+id = "Demogorgon (The Book of Fiends)"
+name = "Demogorgon (The Book of Fiends)"
+alignment = "CE"
+domains = ["Chaos", "Evil", "Fear (Armies of the Abyss)", "Pain (Armies of the Abyss)"]
+favored_weapon = "Whip"
+pantheon = "Demon Prince"
+page = 11
+
+[[deities]]
+id = "Eligor (The Book of Fiends)"
+name = "Eligor (The Book of Fiends)"
+alignment = "CE"
+domains = ["Chaos", "Evil", "Knowledge", "War"]
+favored_weapon = "Two-Bladed Sword"
+pantheon = "Demon Prince"
+page = 42
+
+[[deities]]
+id = "Flauros"
+name = "Flauros"
+alignment = "CE"
+domains = ["Chaos", "Evil", "Fire", "Sun"]
+favored_weapon = "Kukri"
+pantheon = "Demon Prince"
+page = 44
+
+[[deities]]
+id = "Gamigin"
+name = "Gamigin"
+alignment = "CE"
+domains = ["Chaos", "Death", "Evil", "Knowledge"]
+favored_weapon = "Scythe"
+pantheon = "Demon Prince"
+page = 45
+
+[[deities]]
+id = "Haagenti (The Book of Fiends)"
+name = "Haagenti (The Book of Fiends)"
+alignment = "CE"
+domains = ["Change", "Chaos", "Earth", "Evil"]
+favored_weapon = "Dagger"
+pantheon = "Demon Prince"
+page = 47
+
+[[deities]]
+id = "Ipos (The Book of Fiends)"
+name = "Ipos (The Book of Fiends)"
+alignment = "CE"
+domains = ["Chaos", "Eloquence", "Evil", "Trickery"]
+favored_weapon = "Rapier"
+pantheon = "Demon Prince"
+page = 49
+
+[[deities]]
+id = "Kostchtchie (The Book of Fiends)"
+name = "Kostchtchie (The Book of Fiends)"
+alignment = "CE"
+domains = ["Chaos", "Crippling", "Evil", "Strength"]
+favored_weapon = "Warhammer"
+pantheon = "Demon Prince"
+page = 11
+
+[[deities]]
+id = "Lord of Many Forms"
+name = "Lord of Many Forms"
+alignment = "CE"
+domains = ["Change", "Chaos", "Evil", "Pain (Armies of the Abyss)"]
+favored_weapon = "Dagger"
+pantheon = "Demon Prince"
+page = 11
+
+[[deities]]
+id = "Marbas"
+name = "Marbas"
+alignment = "CE"
+domains = ["Change", "Chaos", "Disease", "Evil"]
+favored_weapon = "Quarterstaff"
+pantheon = "Demon Prince"
+page = 50
+
+[[deities]]
+id = "Nocticula"
+name = "Nocticula"
+alignment = "CE"
+domains = ["Chaos", "Evil", "Healing", "Luck", "Plant"]
+favored_weapon = "Sickle"
+pantheon = "Demon Prince"
+page = 52
+
+[[deities]]
+id = "Orcus (The Book of Fiends)"
+name = "Orcus (The Book of Fiends)"
+alignment = "CE"
+domains = ["Chaos", "Death", "Destruction", "Evil"]
+favored_weapon = "Light Mace"
+pantheon = "Demon Prince"
+page = 11
+
+[[deities]]
+id = "Pazuzu"
+name = "Pazuzu"
+alignment = "CE"
+domains = ["Air", "Animal", "Chaos", "Evil"]
+favored_weapon = "Longsword"
+pantheon = "Demon Prince"
+page = 11
+
+[[deities]]
+id = "Raum"
+name = "Raum"
+alignment = "CE"
+domains = ["Catastrophe", "Chaos", "Evil", "Prophecy (Armies of the Abyss)"]
+favored_weapon = "Quarterstaff"
+pantheon = "Demon Prince"
+page = 54
+
+[[deities]]
+id = "Sabnach"
+name = "Sabnach"
+alignment = "CE"
+domains = ["Chaos", "Disease", "Evil", "Protection"]
+favored_weapon = "Heavy Pick"
+pantheon = "Demon Prince"
+page = 56
+
+[[deities]]
+id = "Seere"
+name = "Seere"
+alignment = "CE"
+domains = ["Chaos", "Evil", "Knowledge", "Travel"]
+favored_weapon = "Quarterstaff"
+pantheon = "Demon Prince"
+page = 57
+
+[[deities]]
+id = "Shax (The Book of Fiends)"
+name = "Shax (The Book of Fiends)"
+alignment = "CE"
+domains = ["Chaos", "Crippling", "Evil", "Subterfuge"]
+favored_weapon = "Dagger"
+pantheon = "Demon Prince"
+page = 59
+
+[[deities]]
+id = "Socothbenoth"
+name = "Socothbenoth"
+alignment = "CE"
+domains = ["Chaos", "Evil", "Pleasure (Armies of the Abyss)", "Trickery"]
+favored_weapon = "Whip"
+pantheon = "Demon Prince"
+page = 61
+
+[[deities]]
+id = "Vaz'zht"
+name = "Vaz'zht"
+alignment = "CE"
+domains = ["Chaos", "Eloquence", "Evil", "Subterfuge"]
+favored_weapon = "Bastard Sword"
+pantheon = "Demon Prince"
+page = 11
+
+[[deities]]
+id = "Vepar"
+name = "Vepar"
+alignment = "CE"
+domains = ["Chaos", "Evil", "Travel", "Water"]
+favored_weapon = "Trident"
+pantheon = "Demon Prince"
+page = 62
+
+[[deities]]
+id = "Yughooragh"
+name = "Yughooragh"
+alignment = "CE"
+domains = ["Animal", "Chaos", "Death", "Evil"]
+favored_weapon = "Flail"
+pantheon = "Demon Prince"
+page = 11
+
+[[deities]]
+id = "Zhar'Ub-Luur"
+name = "Zhar'Ub-Luur"
+alignment = "CE"
+domains = ["Chaos", "Eloquence", "Evil", "Trickery"]
+favored_weapon = "Quarterstaff"
+pantheon = "Demon Prince"
+page = 11

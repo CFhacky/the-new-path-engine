@@ -1,0 +1,350 @@
+format = "gladius.module"
+
+# ==============================================================================
+# D&D 3.5e Frostburn — Feats (Ch. 3, pp. 45–51)
+#
+# Cross-Book Canonical Deduplication Note:
+#   The following feats printed in Frostburn are omitted here because they are
+#   already canonically defined in Core/Compendium/Supplement rulebooks:
+#   - Exotic Weapon Proficiency (phb)
+#   - Extra Wild Shape, Fast Wild Shape (complete_divine)
+#   - Flash Frost Spell (players_handbook_2, p. 91)
+#   - Freezing the Lifeblood (complete_warrior)
+#   - Goad, Improved Flight, Improved Swimming, Scent (complete_adventurer)
+#   - Improved Natural Attack, Snatch (mm)
+#   - Lord of the Uttercold (complete_arcane)
+#   - Planar Touchstone (magic_of_incarnum)
+#   - Storm Magic (stormwrack)
+#   - Touchstone (sandstorm)
+# ==============================================================================
+
+[[feats]]
+id = "Altitude Adaptation"
+name = "Altitude Adaptation"
+feat_types = ["General"]
+effects = [
+  { phase = "feat", action = { action = "define_variable", name = "AltitudeAdaptationSaveBonus", expression = "4" }, source = { source = "Frostburn p.45", reason = "Altitude Adaptation" } },
+]
+summary = "Gain a +4 bonus on all Fortitude saves to resist altitude sickness and fatigue from high altitudes, plus a +2 competence bonus on Survival checks made at altitudes of 5,000 ft. or higher."
+page = 45
+
+[[feats]]
+id = "Arctic Priest"
+name = "Arctic Priest"
+feat_types = ["General"]
+requirements = [
+  { skill_ranks = { specs = [{ name = "Knowledge (Religion)", min_ranks = 4 }, { name = "Survival", min_ranks = 4 }], min_count = 2 } },
+  { spell_type = { specs = [{ spell_type = "Divine", min_level = 1 }], count = 1 } },
+]
+summary = "Gain +2 bonus on Survival checks in cold environments, wear heavy furs/parkas over armor without penalty, and gain +2 bonus on caster level checks to overcome spell resistance of creatures with the Fire subtype."
+page = 46
+
+[[feats]]
+id = "Beckon the Frozen"
+name = "Beckon the Frozen"
+feat_types = ["General"]
+summary = "Creatures you summon with any Summon Monster or Summon Nature's Ally spell gain the Cold subtype (cold immunity, fire vulnerability) and deal an extra +1d6 cold damage with their natural weapons."
+page = 47
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Augment Summoning" }], excluded = [], min_count = 1 } },
+]
+
+[[feats]]
+id = "Blindsight (5-Ft. Radius)"
+name = "Blindsight (5-Ft. Radius)"
+feat_types = ["General", "Fighter"]
+requirements = [
+  { total_bab = { min = 4 } },
+  { stat = { stat = "WIS", min = 19 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Blind-Fight" }], excluded = [], min_count = 1 } },
+]
+effects = [
+  { phase = "feat", action = { action = "grant_special_ability", name = "Blindsight 5 ft. (Ex)" }, source = { source = "Frostburn p.47", reason = "Blindsight (5-Ft. Radius)" } },
+]
+summary = "Extraordinary hearing and vibration sense grant Blindsight out to 5 ft., negating concealment, invisibility, darkness, and whiteout penalties against adjacent creatures (unavailable while deafened)."
+page = 47
+
+[[feats]]
+id = "Cold Endurance"
+name = "Cold Endurance"
+feat_types = ["General"]
+requirements = [
+  { base_save = { save = "Fortitude", min = 2 } },
+]
+effects = [
+  { phase = "feat", action = { action = "grant_special_ability", name = "Cold Endurance" }, source = { source = "Frostburn p.47", reason = "Cold Endurance" } },
+]
+summary = "Exist comfortably in temperatures between 0°F and 90°F without making Fortitude saves against cold dangers, and gain a +2 bonus on saving throws against all cold spells and effects."
+page = 47
+
+[[feats]]
+id = "Cold Focus"
+name = "Cold Focus"
+feat_types = ["General"]
+summary = "Add +1 to the Difficulty Class for all saving throws against spells you cast with the [Cold] descriptor."
+page = 47
+effects = [
+  { phase = "feat", action = { action = "define_variable", name = "ColdFocusDCBonus", expression = "1" }, source = { source = "fb_w8", rule_id = "35e:fb_w8:feat:cold_focus:coldfocusdcbonus", reason = "Frostburn p. 47" } },
+]
+
+[[feats]]
+id = "Cold Spell Specialization"
+name = "Cold Spell Specialization"
+feat_types = ["General"]
+requirements = [
+  { stat = { stat = "CON", min = 13 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Cold Focus" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Snowcasting" }], excluded = [], min_count = 1 } },
+  { class_requirement = { specs = [{ kind = "spellcaster", value = { kind = "Any", min_level = 4 } }], min_count = 1 } },
+]
+summary = "Damaging [Cold] spells you cast gain +1 bonus damage per die (+2 bonus damage per die when cast in cold environments at or below 40°F, up to caster level maximum dice)."
+page = 47
+
+[[feats]]
+id = "Controlled Respiration"
+name = "Controlled Respiration"
+feat_types = ["General"]
+requirements = [
+  { stat = { stat = "CON", min = 13 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Altitude Adaptation" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Endurance" }], excluded = [], min_count = 1 } },
+]
+summary = "Hold your breath for 4 rounds per point of Constitution (double normal duration), and gain a +4 bonus on saving throws against inhaled poisons, gases, Thin Air, and suffocation."
+page = 47
+
+[[feats]]
+id = "Frostfell Prodigy"
+name = "Frostfell Prodigy"
+feat_types = ["General"]
+requirements = [
+  { any = [
+    { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Cold Endurance" }], excluded = [], min_count = 1 } },
+    { special_ability = { prefixes = ["Cold Endurance", "Climate-Tolerant", "Cold-Tolerant"], min_count = 1 } },
+    { race_matches = { specs = [{ kind = "subtype", value = "Cold" }], min_count = 1 } },
+  ] },
+]
+summary = "While in a cold environment (at or below 40°F), treat your primary spellcasting ability score as 2 points higher strictly for determining bonus daily spell slots."
+page = 48
+
+[[feats]]
+id = "Frozen Berserker"
+name = "Frozen Berserker"
+feat_types = ["General"]
+summary = "While raging, you gain the Cold subtype: complete immunity to cold damage, accompanied by vulnerability to fire (+50% damage from fire effects)."
+page = 48
+requirements = [
+  { any = [{ special_ability = { prefixes = ["Rage", "Whirling Frenzy", "Frenzy", "Ferocity"], min_count = 1 } }, { class_requirement = { specs = [{ kind = "class", value = { class_id = "Barbarian", min_level = 1 } }], min_count = 1 } }] },
+]
+effects = [
+  { phase = "feat", action = { action = "define_variable", name = "FrozenBerserkerColdSubtypeActive", expression = "1" }, source = { source = "fb_w10", rule_id = "35e:fb_w10:feat:frozen_berserker:frozenberserkercoldsubtypeactive", reason = "Frostburn p. 48" } },
+]
+
+[[feats]]
+id = "Frozen Magic"
+name = "Frozen Magic"
+feat_types = ["General"]
+summary = "In cold areas (at or below 40°F), you cast [Cold] descriptor spells at +1 caster level; in extreme cold (below -20°F), you cast [Cold] descriptor spells at +2 caster level."
+page = 48
+requirements = [
+  { stat = { stat = "CON", min = 13 } },
+]
+effects = [
+  { phase = "feat", action = { action = "define_variable", name = "FrozenMagicColdCLBonus", expression = "2" }, source = { source = "fb_w8", rule_id = "35e:fb_w8:feat:frozen_magic:frozenmagiccoldclbonus", reason = "Frostburn p. 48" } },
+]
+
+[[feats]]
+id = "Frozen Wild Shape"
+name = "Frozen Wild Shape"
+feat_types = ["Wild"]
+requirements = [
+  { skill_ranks = { specs = [{ name = "Knowledge (Nature)", min_ranks = 15 }], min_count = 1 } },
+  { any = [
+    { special_ability = { prefixes = ["Wild Shape"], min_count = 1 } },
+    { class_requirement = { specs = [{ kind = "class", value = { class_id = "Druid", min_level = 12 } }], min_count = 1 } },
+  ] },
+]
+summary = "Use Wild Shape to assume the form of Magical Beasts with the Cold subtype (cryohydra, frost worm, ice toad, urskan, winter wolf) within your normal Wild Shape size and Hit Dice limits, gaining their extraordinary abilities and the Cold subtype."
+page = 48
+
+[[feats]]
+id = "Greater Cold Focus"
+name = "Greater Cold Focus"
+feat_types = ["General"]
+summary = "Add an additional +1 to the Difficulty Class for all saving throws against spells you cast with the [Cold] descriptor (+2 total stacking with Cold Focus)."
+page = 48
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Cold Focus" }], excluded = [], min_count = 1 } },
+]
+effects = [
+  { phase = "feat", action = { action = "define_variable", name = "GreaterColdFocusDCBonus", expression = "1" }, source = { source = "fb_w8", rule_id = "35e:fb_w8:feat:greater_cold_focus:greatercoldfocusdcbonus", reason = "Frostburn p. 48" } },
+]
+
+[[feats]]
+id = "Ice Harmonics"
+name = "Ice Harmonics"
+feat_types = ["General", "BardicMusic"]
+requirements = [
+  { skill_ranks = { specs = [{ name = "Perform", is_type = true, min_ranks = 6 }], min_count = 1 } },
+  { any = [
+    { special_ability = { prefixes = ["Bardic Music"], min_count = 1 } },
+    { class_requirement = { specs = [{ kind = "class", value = { class_id = "Bard", min_level = 1 } }], min_count = 1 } },
+  ] },
+]
+summary = "Expend 1 daily Bardic Music use as a full-round action (concentrating up to 1 round/level) to vibrate ice within 30 ft., dealing 3d6 sonic damage per round (ignoring hardness) to unattended ice objects, ice walls, and ice/crystalline creatures (Fortitude DC = Perform check halves)."
+page = 48
+
+[[feats]]
+id = "Icy Calling"
+name = "Icy Calling"
+feat_types = ["General"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Cold Focus" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Augment Summoning" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Spell Focus (Conjuration)" }, { kind = "name", value = "Spell Focus" }], excluded = [], min_count = 1 } },
+]
+summary = "Ice beasts you conjure with any Conjure Ice Beast spell gain a +4 enhancement bonus to Strength, +2 natural armor, and +2 hit points per Hit Die."
+page = 48
+
+[[feats]]
+id = "Improved Cold Endurance"
+name = "Improved Cold Endurance"
+feat_types = ["General"]
+requirements = [
+  { base_save = { save = "Fortitude", min = 4 } },
+  { any = [
+    { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Cold Endurance" }], excluded = [], min_count = 1 } },
+    { special_ability = { prefixes = ["Cold Endurance", "Climate-Tolerant", "Cold-Tolerant"], min_count = 1 } },
+  ] },
+]
+effects = [
+  { phase = "feat", action = { action = "grant_special_ability", name = "Resistance to Cold 5 (Ex)" }, source = { source = "Frostburn p.49", reason = "Improved Cold Endurance" } },
+]
+summary = "Exist comfortably down to -50°F (extreme cold) without Fortitude saves, and gain Resistance to Cold 5 (or +5 cold resistance if you already possess extraordinary cold resistance)."
+page = 49
+
+[[feats]]
+id = "Improved Frosty Touch"
+name = "Improved Frosty Touch"
+feat_types = ["General"]
+requirements = [
+  { any = [
+    { race_matches = { specs = [{ kind = "name", value = "Uldra" }], min_count = 1 } },
+    { special_ability = { prefixes = ["Frosty Touch"], min_count = 1 } },
+  ] },
+]
+summary = "Your Uldra Frosty Touch supernatural ability deals 1d6 cold damage (instead of 1 point) on unarmed strikes and melee weapon attacks."
+page = 49
+
+[[feats]]
+id = "Mountaineer"
+name = "Mountaineer"
+feat_types = ["General"]
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "SKILL.Balance", operation = "add", value = { numerator = 2, denominator = 1 }, source = { source = "Frostburn p.49", reason = "Mountaineer" } } }, source = { source = "Frostburn p.49", reason = "Mountaineer" } },
+  { phase = "feat", action = { action = "modify", modifier = { target = "SKILL.Climb", operation = "add", value = { numerator = 2, denominator = 1 }, source = { source = "Frostburn p.49", reason = "Mountaineer" } } }, source = { source = "Frostburn p.49", reason = "Mountaineer" } },
+]
+summary = "Gain a +2 bonus on Balance and Climb checks, and retain your Dexterity bonus to AC while climbing."
+page = 49
+
+[[feats]]
+id = "Piercing Cold"
+name = "Piercing Cold"
+feat_types = ["Metamagic", "General"]
+summary = "Cold-descriptor spells only (+1 spell slot level): ignores all resistance to cold, and deals half damage to creatures normally immune to cold (creatures with the [Cold] subtype remain completely immune)."
+page = 49
+metamagic_cost = { slot_increase = 1, casting_only = false }
+requirements = [
+  { any = [{ ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Cold Focus" }, { kind = "name", value = "Snowcasting" }], excluded = [], min_count = 1 } }] },
+]
+effects = [
+  { phase = "feat", action = { action = "define_variable", name = "PiercingColdIgnoreColdResistance", expression = "1" }, source = { source = "fb_w8", rule_id = "35e:fb_w8:feat:piercing_cold:piercingcoldignorecoldresistance", reason = "Frostburn p. 49" } },
+]
+
+[[feats]]
+id = "Primeval Wild Shape"
+name = "Primeval Wild Shape"
+feat_types = ["Wild"]
+requirements = [
+  { skill_ranks = { specs = [{ name = "Knowledge (Nature)", min_ranks = 8 }], min_count = 1 } },
+  { any = [
+    { special_ability = { prefixes = ["Wild Shape"], min_count = 1 } },
+    { class_requirement = { specs = [{ kind = "class", value = { class_id = "Druid", min_level = 5 } }], min_count = 1 } },
+  ] },
+]
+summary = "Use Wild Shape to assume prehistoric Frostfell animal forms (glyptodon, megaloceros, smilodon, woolly mammoth, zeuglodon) within your normal size and HD limits, gaining +2 natural armor and Cold Endurance while in that form."
+page = 49
+
+[[feats]]
+id = "Primitive Caster"
+name = "Primitive Caster"
+feat_types = ["General"]
+requirements = [
+  { class_requirement = { specs = [{ kind = "spellcaster", value = { kind = "Any", min_level = 1 } }], min_count = 1 } },
+]
+summary = "When casting a spell that lacks a verbal, somatic, or material component, voluntarily add any missing component(s) (chanting, ritual gestures, or primitive fetish) to gain +1 caster level per added component (max +3 CL)."
+page = 49
+
+[[feats]]
+id = "Snowcasting"
+name = "Snowcasting"
+feat_types = ["General"]
+summary = "Add a handful of snow or ice (move action to gather unless already held; Eschew Materials does not apply) as an extra material component when casting any spell: the spell gains the [Cold] descriptor, or if it already has the [Cold] descriptor, its effective spell level for save DCs and level-dependent checks increases by +1."
+page = 50
+requirements = [
+  { stat = { stat = "CON", min = 13 } },
+]
+effects = [
+  { phase = "feat", action = { action = "define_variable", name = "SnowcastingColdDescriptorAdded", expression = "1" }, source = { source = "fb_w8", rule_id = "35e:fb_w8:feat:snowcasting:snowcastingcolddescriptoradded", reason = "Frostburn p. 50" } },
+]
+
+[[feats]]
+id = "Snowflake Wardance"
+name = "Snowflake Wardance"
+feat_types = ["General", "BardicMusic"]
+summary = "Free action expends 1 daily Bardic Music use (light/no armor, no shield, light load only) for Perform (Dance) ranks rounds: add your Charisma modifier to melee attack rolls (stacking with Str or Dex) with any slashing melee weapon wielded in one hand; become fatigued for 10 minutes when the dance ends."
+page = 50
+requirements = [
+  { skill_ranks = { specs = [{ name = "Perform (Dance)", is_type = false, min_ranks = 6 }], min_count = 1 } },
+]
+
+[[feats]]
+id = "Snowrunner"
+name = "Snowrunner"
+feat_types = ["General"]
+requirements = [
+  { stat = { stat = "DEX", min = 13 } },
+  { skill_ranks = { specs = [{ name = "Survival", min_ranks = 4 }], min_count = 1 } },
+]
+effects = [
+  { phase = "feat", action = { action = "grant_special_ability", name = "Snowrunner (Ex)" }, source = { source = "Frostburn p.50", reason = "Snowrunner" } },
+]
+summary = "Move at full normal speed across snow and ice without movement penalties, and gain a +4 bonus on Balance checks made on ice."
+page = 50
+
+[[feats]]
+id = "Sugliin Mastery"
+name = "Sugliin Mastery"
+feat_types = ["General", "Fighter"]
+requirements = [
+  { weapon_prof = { names = ["Sugliin"] } },
+  { total_bab = { min = 4 } },
+]
+summary = "Attack with a sugliin as a standard action (and make full iterative attacks as a full-round action), removing the normal requirement to spend a full-round action for a single sugliin strike."
+page = 50
+
+[[feats]]
+id = "Winter's Mount"
+name = "Winter's Mount"
+feat_types = ["General"]
+requirements = [
+  { any = [
+    { special_ability = { prefixes = ["Special Mount"], min_count = 1 } },
+    { class_requirement = { specs = [{ kind = "class", value = { class_id = "Paladin", min_level = 5 } }], min_count = 1 } },
+  ] },
+  { any = [
+    { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Cold Endurance" }], excluded = [], min_count = 1 } },
+    { special_ability = { prefixes = ["Cold Endurance", "Climate-Tolerant", "Cold-Tolerant"], min_count = 1 } },
+  ] },
+]
+summary = "Your Paladin Special Mount gains Cold Endurance, Resistance to Cold 10, and Snowrunner movement across ice and snow (or you may call an arctic mount such as a megaloceros or polar bear at appropriate paladin levels)."
+page = 51

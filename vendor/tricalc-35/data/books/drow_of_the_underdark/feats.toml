@@ -1,0 +1,656 @@
+format = "gladius.module"
+
+# ==============================================================================
+# Drow of the Underdark — Chapter 2 Feats (57, pp. 47–57) & Vril Sidebar Feat (1, p. 123)
+#   - 33 General & Fighter Bonus Feats (pp. 47–53)
+#   - 3 Metamagic Feats (pp. 47–52)
+#   - 4 Ambush Feats (p. 54)
+#   - 4 Divine Feats (p. 54)
+#   - 4 Vile Feats (pp. 55–56)
+#   - 9 Weapon Style Feats (pp. 56–57)
+#   - 1 Vril Racial Feat: Dazing Shriek (p. 123)
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# Section 1: General & Fighter Bonus Feats (33) — DotU pp. 47–53
+# ------------------------------------------------------------------------------
+
+[[feats]]
+id = "At Home in the Deep"
+name = "At Home in the Deep"
+feat_types = ["General"]
+requirements = [
+  { vision = { specs = [{ kind = "Darkvision", distance = { min = 1 } }], min_count = 1 } },
+]
+summary = "Requires darkness as an SLA and darkvision. See through the shadowy illumination created by a darkness spell as if the spell were not present (does not pierce other [Darkness] spells)."
+page = 47
+
+[[feats]]
+id = "Blend into Shadows"
+name = "Blend into Shadows"
+feat_types = ["General"]
+summary = "Requires darkness as an SLA (+1 daily use of darkness SLA). While within 10 ft. of magical darkness, spend 1 daily darkness SLA use as a swift action to make a Hide check even while observed and without cover or concealment."
+page = 47
+
+[[feats]]
+id = "Cautious Attack"
+name = "Cautious Attack"
+feat_types = ["General"]
+requirements = [
+  { stat = { stat = "WIS", min = 13 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Dodge" }], excluded = [], min_count = 1 } },
+]
+summary = "Whenever you ready a standard action to attack, gain a +1 dodge bonus to AC until you take the readied action or the start of your next turn."
+page = 47
+
+[[feats]]
+id = "Chosen Foe"
+name = "Chosen Foe"
+feat_types = ["General", "Fighter"]
+summary = "1/turn as a free action, designate 1 opponent until the start of your next turn: gain +1 insight on attack rolls and AC against that opponent, while taking -2 on attack rolls and AC against all other creatures."
+page = 47
+
+[[feats]]
+id = "Clever Opportunist"
+name = "Clever Opportunist"
+feat_types = ["General", "Fighter"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Combat Reflexes" }], excluded = [], min_count = 1 } },
+]
+summary = "When you hit a creature of your size or smaller with an attack of opportunity, spend an immediate action to swap spaces with it (both creatures must be able to legally enter and occupy the destination space)."
+page = 47
+
+[[feats]]
+id = "Constant Guardian"
+name = "Constant Guardian"
+feat_types = ["General", "Fighter"]
+summary = "1/turn as a free action, take a -2 penalty on attack rolls to grant 1 ally within 10 ft. a +2 dodge bonus to AC until the start of your next turn or until >10 ft. apart."
+page = 47
+
+[[feats]]
+id = "Dazzling Fire"
+name = "Dazzling Fire"
+feat_types = ["General"]
+summary = "Requires faerie fire as an SLA (+1 daily use of faerie fire SLA). Targets of your faerie fire SLA are also dazzled for its duration."
+page = 48
+
+[[feats]]
+id = "Deceptive Illumination"
+name = "Deceptive Illumination"
+feat_types = ["General"]
+summary = "Requires dancing lights as an SLA (+1 daily use of dancing lights SLA). Spend 1 daily dancing lights SLA use to cast silent image instead (CL = class level; lasts 3 rounds after ceasing concentration)."
+page = 50
+
+[[feats]]
+id = "Dutiful Guardian"
+name = "Dutiful Guardian"
+feat_types = ["General"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Constant Guardian" }], excluded = [], min_count = 1 } },
+]
+summary = "Whenever the ally benefiting from your Constant Guardian feat is attacked, spend an immediate action to swap places with that ally (both must legally enter and occupy the new spaces)."
+page = 50
+
+[[feats]]
+id = "Fade into Darkness"
+name = "Fade into Darkness"
+feat_types = ["General"]
+summary = "Requires darkness as an SLA (+1 daily use of darkness SLA). Spend 1 daily darkness SLA use as a standard action to gain a +5 competence bonus on Hide checks for 10 min/CL (inactive in bright illumination)."
+page = 50
+
+[[feats]]
+id = "Fascinating Illumination"
+name = "Fascinating Illumination"
+feat_types = ["General"]
+summary = "Requires dancing lights as an SLA (+1 daily use of dancing lights SLA). Spend 1 daily dancing lights SLA use to cast hypnotic pattern instead (CL = class level)."
+page = 50
+
+[[feats]]
+id = "Gift of the Spider Queen"
+name = "Gift of the Spider Queen"
+feat_types = ["General"]
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Drow" }, { kind = "pattern", value = "%Drow%" }], min_count = 1 } },
+]
+summary = "Immediate action (CL = class level) combines daily racial SLA uses: Curtain of Darkness (dancing lights + darkness: extinguish nonmagical lights <= lantern within 100 ft.); Mirror Image (dancing lights + faerie fire: 1d4 images); See Invisibility (darkness + faerie fire: 1 rd/CL); Blinding Vanish (all 3: 20-ft. burst blind 1 rd [Fort DC 14 + Cha mod dazzles 1 rd] + invisibility 1 rd/CL)."
+page = 50
+
+[[feats]]
+id = "Hand Crossbow Focus"
+name = "Hand Crossbow Focus"
+feat_types = ["General", "Fighter"]
+requirements = [
+  { total_bab = { min = 1 } },
+  { weapon_prof = { names = ["Hand Crossbow", "Crossbow (Hand)"] } },
+]
+summary = "Reload a hand crossbow as a free action and gain +1 on attack rolls with a hand crossbow (does not stack with Weapon Focus, but counts as Weapon Focus [hand crossbow] for prerequisites)."
+page = 50
+
+[[feats]]
+id = "Imperious Command"
+name = "Imperious Command"
+feat_types = ["General"]
+summary = "Whenever you demoralize a foe in combat via Intimidate, the foe cowers in fear for 1 round and is shaken on the following round."
+page = 50
+requirements = [
+  { stat = { stat = "CHA", min = 15 } },
+  { skill_ranks = { specs = [{ name = "Intimidate", is_type = false, min_ranks = 8 }], min_count = 1 } },
+]
+effects = [
+  { phase = "feat", action = { action = "define_variable", name = "ImperiousCommandCowerActive", expression = "1" }, source = { source = "dotu_w9", rule_id = "35e:dotu_w9:feat:imperious_command:imperiouscommandcoweractive", reason = "Drow of the Underdark p. 50" } },
+]
+
+[[feats]]
+id = "Instinctive Darkness"
+name = "Instinctive Darkness"
+feat_types = ["General"]
+summary = "Requires darkness as an SLA (+1 daily use of darkness SLA). Activate your darkness SLA as an immediate action without provoking attacks of opportunity."
+page = 50
+
+[[feats]]
+id = "Intensify Darkness"
+name = "Intensify Darkness"
+feat_types = ["General"]
+summary = "Requires darkness as an SLA (+1 daily use of darkness SLA). Spend a full-round action when activating your darkness SLA to produce deeper darkness instead."
+page = 50
+
+[[feats]]
+id = "Knight of Lolth"
+name = "Knight of Lolth"
+feat_types = ["General"]
+requirements = [
+  { skill_ranks = { specs = [{ name = "Ride", is_type = false, min_ranks = 1 }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Mounted Combat" }, { kind = "name", value = "Vermin Trainer" }], excluded = [], min_count = 2 } },
+]
+summary = "Remain mounted on a monstrous vermin across walls and ceilings without Ride checks (Ride DC 10 instead of 5 if damaged on wall/ceiling); spend 1 standard action during your vermin mount's charge to grant it +1/2 your BAB on attack and damage."
+page = 51
+
+[[feats]]
+id = "Master of Poisons"
+name = "Master of Poisons"
+feat_types = ["General"]
+effects = [
+  { phase = "feat", action = { action = "grant_special_ability", name = "Poison Use" }, source = { source = "Drow of the Underdark p.51", reason = "Master of Poisons feat" } },
+]
+summary = "Apply poison or oil to a weapon as a swift action without provoking attacks of opportunity, and never risk accidentally poisoning yourself when applying poison."
+page = 51
+
+[[feats]]
+id = "Master of Shadow"
+name = "Master of Shadow"
+feat_types = ["General"]
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Drow" }, { kind = "pattern", value = "%Drow%" }], min_count = 1 } },
+]
+summary = "Gain +1 extra daily use of each drow racial SLA (dancing lights, darkness, and faerie fire) and +2 bonus to caster level with those SLAs."
+page = 51
+
+[[feats]]
+id = "Paralyzing Fists"
+name = "Paralyzing Fists"
+feat_types = ["General", "Fighter"]
+requirements = [
+  { stat = { stat = "WIS", min = 15 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Improved Unarmed Strike" }, { kind = "name", value = "Stunning Fist" }], excluded = [], min_count = 2 } },
+]
+summary = "When >= 2 of your Stunning Fist attacks stun the same foe in 1 round, force a Fortitude save (DC 10 + 1/2 character level + Wis mod + 1 per successful stun hit) or paralyze the target for 1d2 rounds instead (creatures immune to crits or stunning are immune)."
+page = 51
+
+[[feats]]
+id = "Poison Spell"
+name = "Poison Spell"
+feat_types = ["General"]
+summary = "Add 1 dose of contact or injury poison as an expended material component to a melee touch spell you cast (normal self-poisoning risk unless you have Poison Use); spell target is exposed to the poison (injury poison requires the touch spell to deal damage)."
+page = 51
+
+[[feats]]
+id = "Psychic Refusal"
+name = "Psychic Refusal"
+feat_types = ["General"]
+requirements = [
+  { spell_resistance = { min = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Iron Will" }], excluded = [], min_count = 1 } },
+]
+summary = "Gain a +4 bonus to your spell resistance against mind-affecting spells and abilities."
+page = 51
+
+[[feats]]
+id = "Radiant Flicker"
+name = "Radiant Flicker"
+feat_types = ["General"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Dazzling Fire" }], excluded = [], min_count = 1 } },
+]
+summary = "Requires faerie fire as an SLA (+1 daily use of faerie fire SLA). Spend 1 daily faerie fire SLA use as a standard action to grant the target concealment (20% miss chance) against all melee attacks for 1 round/CL."
+page = 51
+
+[[feats]]
+id = "Reactive Resistance"
+name = "Reactive Resistance"
+feat_types = ["General"]
+requirements = [
+  { spell_resistance = { min = 1 } },
+]
+summary = "Lower your spell resistance as an immediate action (automatically returns to normal at the start of your next turn)."
+page = 52
+
+[[feats]]
+id = "Sadistic Reward"
+name = "Sadistic Reward"
+feat_types = ["General"]
+requirements = [
+  { alignment = { allowed = ["LE", "NE", "CE"] } },
+]
+summary = "Whenever you deal damage to a living creature, gain a +1 morale bonus on saving throws for 1 round."
+page = 52
+
+[[feats]]
+id = "Shadowborn Warrior"
+name = "Shadowborn Warrior"
+feat_types = ["General", "Fighter"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Blind-Fight" }, { kind = "name", value = "Dodge" }], excluded = [], min_count = 2 } },
+]
+summary = "Gain +2 insight on Initiative checks when starting combat in darkness or shadowy illumination, and +1 dodge bonus to AC whenever you have concealment from darkness or shadow."
+page = 52
+
+[[feats]]
+id = "Spider Companion"
+name = "Spider Companion"
+feat_types = ["General"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Vermin Trainer" }], excluded = [], min_count = 1 } },
+  { special_ability = { prefixes = ["Animal Companion"], min_count = 1 } },
+]
+summary = "Bond a Monstrous Spider as your Animal Companion with full companion progression: Tiny, Small, or Medium (1st level, no adjustment), Large (4th level, effective Druid level -3), or Huge (10th level, effective Druid level -9)."
+page = 52
+
+[[feats]]
+id = "Spiderfriend Magic"
+name = "Spiderfriend Magic"
+feat_types = ["General"]
+summary = "Your spells automatically have no effect on vermin allies while affecting vermin enemies normally (suppressible for 1 round as a swift action)."
+page = 52
+
+[[feats]]
+id = "Staggering Critical"
+name = "Staggering Critical"
+feat_types = ["General", "Fighter"]
+requirements = [
+  { total_bab = { min = 12 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Improved Critical" }], excluded = [], min_count = 1 } },
+]
+summary = "Whenever you confirm a critical hit using a weapon for which you have Improved Critical, the target is also slowed for 1 round."
+page = 52
+
+[[feats]]
+id = "Surprising Riposte"
+name = "Surprising Riposte"
+feat_types = ["General", "Fighter"]
+requirements = [
+  { stat = { stat = "INT", min = 13 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Combat Expertise" }, { kind = "name", value = "Improved Feint" }], excluded = [], min_count = 2 } },
+]
+summary = "If you deal damage to a foe in the same round you feinted against it, that foe becomes flat-footed against all attacks for 1 round or until its next turn (foes with Uncanny Dodge are immune)."
+page = 52
+
+[[feats]]
+id = "Vermin Trainer"
+name = "Vermin Trainer"
+feat_types = ["General"]
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Drow" }, { kind = "pattern", value = "%Drow%" }], min_count = 1 } },
+  { skill_ranks = { specs = [
+    { name = "Handle Animal", is_type = false, min_ranks = 4 },
+    { name = "Knowledge (Religion)", is_type = false, min_ranks = 4 },
+  ], min_count = 2 } },
+]
+summary = "Use Handle Animal to handle and train mindless vermin as if they were animals with Intelligence 1 (DC modified by vermin size, p. 46)."
+page = 53
+
+[[feats]]
+id = "Verminfriend"
+name = "Verminfriend"
+feat_types = ["General"]
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Drow" }, { kind = "pattern", value = "%Drow%" }], min_count = 1 } },
+]
+summary = "When a vermin is about to attack you, spend an immediate action to roll a Charisma check (DC 15 + 1/4 vermin's HD); on success, that vermin cannot attack you for 24 hours (attacking an affected vermin forfeits this feat for 24 hours)."
+page = 53
+
+[[feats]]
+id = "Versatile Combatant"
+name = "Versatile Combatant"
+feat_types = ["General", "Fighter"]
+requirements = [
+  { stat = { stat = "DEX", min = 15 } },
+  { weapon_prof = { names = ["Rapier"] } },
+  { weapon_prof = { names = ["Hand Crossbow", "Crossbow (Hand)"] } },
+]
+summary = "While wielding a rapier in your primary hand and a hand crossbow in your off hand, count as having Two-Weapon Fighting for attack penalties, and firing a hand crossbow does not provoke AoOs from adjacent foes."
+page = 53
+
+# ------------------------------------------------------------------------------
+# Section 2: Metamagic Feats (3) — DotU pp. 47, 49, 52
+# ------------------------------------------------------------------------------
+
+[[feats]]
+id = "Coercive Spell"
+name = "Coercive Spell"
+feat_types = ["Metamagic"]
+metamagic_cost = { slot_increase = 1, casting_only = false }
+summary = "+1 spell slot level: Any living creature dealt damage by the altered spell takes a non-stacking -2 penalty on Will saves for 3 rounds."
+page = 47
+
+[[feats]]
+id = "Deafening Spell"
+name = "Deafening Spell"
+feat_types = ["Metamagic"]
+metamagic_cost = { slot_increase = 1, casting_only = false }
+summary = "+1 spell slot level: Any living creature dealt damage by the altered spell is also deafened for 1 round (non-stacking)."
+page = 49
+
+[[feats]]
+id = "Umbral Spell"
+name = "Umbral Spell"
+feat_types = ["Metamagic"]
+metamagic_cost = { slot_increase = 1, casting_only = false }
+summary = "+1 spell slot level: Add the [Darkness] descriptor to a burst-, emanation-, line-, or spread-shaped spell, automatically dispelling overlapping [Light] spells of the spell's base level or lower."
+page = 52
+
+# ------------------------------------------------------------------------------
+# Section 3: Ambush Feats (4) — DotU p. 54
+# ------------------------------------------------------------------------------
+
+[[feats]]
+id = "Gloom Strike"
+name = "Gloom Strike"
+feat_types = ["Ambush"]
+requirements = [
+  { special_ability = { prefixes = ["Sneak Attack"], min_count = 1 } },
+]
+summary = "Requires Sneak Attack +3d6 and darkness SLA. Sacrifice 2d6 sneak attack dice: target is shrouded in magical darkness for 3 rounds (-4 Spot and treats all creatures as having concealment; pierces darkvision, suppressed by [Light] spells)."
+page = 54
+
+[[feats]]
+id = "Sickening Strike"
+name = "Sickening Strike"
+feat_types = ["Ambush"]
+requirements = [
+  { special_ability = { prefixes = ["Sneak Attack"], min_count = 1 } },
+]
+summary = "Requires Sneak Attack +2d6. Sacrifice 1d6 sneak attack damage: living sneak attack target is sickened for 1 round."
+page = 54
+
+[[feats]]
+id = "Terrifying Strike"
+name = "Terrifying Strike"
+feat_types = ["Ambush"]
+requirements = [
+  { skill_ranks = { specs = [{ name = "Intimidate", is_type = false, min_ranks = 4 }], min_count = 1 } },
+  { special_ability = { prefixes = ["Sneak Attack"], min_count = 1 } },
+]
+summary = "Requires Sneak Attack +2d6. Sacrifice 1d6 sneak attack damage: sneak attack target is shaken for 1 round (mind-affecting fear; does not stack with itself or other fear effects)."
+page = 54
+
+[[feats]]
+id = "Venomous Strike"
+name = "Venomous Strike"
+feat_types = ["Ambush"]
+requirements = [
+  { special_ability = { prefixes = ["Poison Use"], min_count = 1 } },
+  { special_ability = { prefixes = ["Sneak Attack"], min_count = 1 } },
+]
+summary = "Requires Poison Use and Sneak Attack +2d6. Sacrifice 1d6 sneak attack damage when striking with a poisoned weapon to increase that poison's save DC by +2."
+page = 54
+
+# ------------------------------------------------------------------------------
+# Section 4: Divine Feats (4) — DotU p. 54
+# ------------------------------------------------------------------------------
+
+[[feats]]
+id = "Divine Intercession"
+name = "Divine Intercession"
+feat_types = ["Divine"]
+requirements = [
+  { special_ability = { prefixes = ["Turn Undead", "Rebuke Undead", "Turn or Rebuke Undead", "Rebuke Vermin"], min_count = 1 } },
+  { domain = { names = ["Travel", "Trickery"] } },
+]
+summary = "Spend 3 turn or rebuke undead attempts to teleport yourself (no other creatures) up to 30 ft. within line of sight as dimension door."
+page = 54
+
+[[feats]]
+id = "Lolth's Boon"
+name = "Lolth's Boon"
+feat_types = ["Divine"]
+requirements = [
+  { special_ability = { prefixes = ["Rebuke Undead", "Turn or Rebuke Undead", "Rebuke Vermin"], min_count = 1 } },
+  { any = [
+    { race_matches = { specs = [{ kind = "name", value = "Drow" }, { kind = "pattern", value = "%Drow%" }], min_count = 1 } },
+    { deity = { names = ["Lolth"], min_count = 1 } },
+  ] },
+]
+summary = "Spend 2 rebuke undead attempts as a standard action: 60-ft.-radius burst grants every vermin in the area temporary HP equal to its HD and +2 profane bonus on melee damage rolls for 5 rounds."
+page = 54
+
+[[feats]]
+id = "Lolth's Caress"
+name = "Lolth's Caress"
+feat_types = ["Divine"]
+requirements = [
+  { special_ability = { prefixes = ["Rebuke Undead", "Turn or Rebuke Undead", "Rebuke Vermin"], min_count = 1 } },
+  { any = [
+    { race_matches = { specs = [{ kind = "name", value = "Drow" }, { kind = "pattern", value = "%Drow%" }], min_count = 1 } },
+    { deity = { names = ["Lolth"], min_count = 1 } },
+  ] },
+]
+summary = "Spend 1 rebuke undead attempt as a standard action: all poisoned creatures within 20 ft. that have not yet rolled against their poison's secondary damage must immediately roll that secondary save (replacing the 1-minute save)."
+page = 54
+
+[[feats]]
+id = "Profane Agony"
+name = "Profane Agony"
+feat_types = ["Divine"]
+requirements = [
+  { special_ability = { prefixes = ["Rebuke Undead", "Turn or Rebuke Undead", "Rebuke Vermin"], min_count = 1 } },
+  { domain = { names = ["Death", "Destruction"] } },
+]
+summary = "Spend 1 rebuke undead attempt as a full-round action targeting 1 living creature within 30 ft.: deals 3d6 nonlethal damage (Fort DC 10 + 1/2 character level + Cha mod negates damage) and sickens the target for 1 round (even on a passed save)."
+page = 54
+
+# ------------------------------------------------------------------------------
+# Section 5: Vile Feats (4) — DotU pp. 55–56
+# ------------------------------------------------------------------------------
+
+[[feats]]
+id = "Unspeakable Vow"
+name = "Unspeakable Vow"
+feat_types = ["Vile"]
+requirements = [
+  { alignment = { allowed = ["LE", "NE", "CE"] } },
+]
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "SKILL.Intimidate", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Profane", source = { source = "Drow of the Underdark p.55", reason = "Unspeakable Vow profane bonus" } } }, source = { source = "Drow of the Underdark p.55", reason = "Unspeakable Vow" } },
+]
+summary = "Dedicate yourself to an evil deity or cause to gain a +2 profane bonus on Intimidate checks and unlock Unspeakable Vow feats."
+page = 55
+
+[[feats]]
+id = "Vow of Decadence"
+name = "Vow of Decadence"
+feat_types = ["Vile"]
+requirements = [
+  { alignment = { allowed = ["LE", "NE", "CE"] } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Unspeakable Vow" }], excluded = [], min_count = 1 } },
+]
+summary = "Never overdose on drugs, take minimum variable ability damage/penalty duration from drugs, and gain +4 competence on saves vs. ingested poisons (must consume an intoxicant/stimulant/hallucinogen >= 1/day or lose feat)."
+page = 55
+
+[[feats]]
+id = "Vow of the Spider Queen"
+name = "Vow of the Spider Queen"
+feat_types = ["Vile"]
+requirements = [
+  { alignment = { allowed = ["LE", "NE", "CE"] } },
+  { character_level = { min = 6 } },
+  { special_ability = { prefixes = ["Rebuke Undead", "Turn or Rebuke Undead", "Rebuke Vermin"], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Unspeakable Vow" }, { kind = "name", value = "Verminfriend" }], excluded = [], min_count = 2 } },
+]
+summary = "Requires CL 6th. Gain poison immunity, +5 insight and 30-ft. range on Verminfriend, spend rebuke undead to rebuke/command vermin, and spit venom 3 + Con bonus/day (10-ft. ranged touch: 1d6 acid + 1 pt splash + Fort DC 10 + 1/2 lvl + Con mod 1d4 Str/1d4 Str). Must never harm vermin and perform weekly 8-hr ritual (1d8 Wis dmg); breaking vow transforms <=11 HD into a chwidencha or 12+ HD into a drider."
+page = 55
+
+[[feats]]
+id = "Vow of Vengeance"
+name = "Vow of Vengeance"
+feat_types = ["Vile"]
+requirements = [
+  { alignment = { allowed = ["LE", "NE", "CE"] } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Unspeakable Vow" }], excluded = [], min_count = 1 } },
+]
+summary = "Choose 1 Ranger Favored Enemy creature type/subtype: gain +2 profane bonus on damage rolls and +4 profane bonus to confirm critical hits against them (must slay >= 1/month and never retreat from chosen foes or lose feat)."
+page = 56
+
+# ------------------------------------------------------------------------------
+# Section 6: Weapon Style Feats (9) — DotU pp. 56–57
+# ------------------------------------------------------------------------------
+
+[[feats]]
+id = "Aleval School"
+name = "Aleval School"
+feat_types = ["Style"]
+requirements = [
+  { total_bab = { min = 4 } },
+  { skill_ranks = { specs = [{ name = "Spellcraft", is_type = false, min_ranks = 2 }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Weapon Finesse" }], excluded = [], min_count = 1 } },
+  { special_ability = { prefixes = ["Sneak Attack", "Sudden Strike"], min_count = 1 } },
+]
+summary = "Requires Sneak Attack +2d6 or Sudden Strike +2d6. 1/round when dealing sneak attack or sudden strike damage, sacrifice 1d6 bonus damage to impose a -2 penalty on one chosen saving throw (Fort, Ref, or Will) of the target for 1 round."
+page = 56
+
+[[feats]]
+id = "Despana School"
+name = "Despana School"
+feat_types = ["Style"]
+requirements = [
+  { total_bab = { min = 5 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Power Attack" }, { kind = "name", value = "Weapon Focus" }], excluded = [], min_count = 2 } },
+]
+summary = "Requires Weapon Focus (light mace, heavy mace, or warmace) and ability to cast any summon monster spell. Threatening a foe alongside a monster you summoned counts as flanking; 1/round declare before attacking a flanked foe with a mace/warmace to grant your summoned creatures +2 morale on attack and damage vs. that foe for 1 round on a hit."
+page = 56
+
+[[feats]]
+id = "Eilservs School"
+name = "Eilservs School"
+feat_types = ["Style"]
+requirements = [
+  { total_bab = { min = 6 } },
+  { skill_ranks = { specs = [{ name = "Spellcraft", is_type = false, min_ranks = 2 }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Two-Weapon Fighting" }, { kind = "name", value = "Weapon Focus" }], excluded = [], min_count = 2 } },
+]
+summary = "Requires Weapon Focus (quarterstaff). Gain +1 melee damage per 10 charges remaining (rounded up) when striking with a charged magic staff; hitting a foe with both ends of a magic staff in 1 round lets you activate 1 spell from that staff targeting/centered on you or that foe as a swift action."
+page = 56
+
+[[feats]]
+id = "Inlindl School"
+name = "Inlindl School"
+feat_types = ["Style"]
+requirements = [
+  { stat = { stat = "INT", min = 13 } },
+  { ability_requirement = { category = "FEAT", wanted = [
+    { kind = "name", value = "Combat Expertise" },
+    { kind = "name", value = "Shield Proficiency" },
+    { kind = "name", value = "Weapon Finesse" },
+  ], excluded = [], min_count = 3 } },
+]
+summary = "At the start of your turn, sacrifice your shield bonus to AC until the start of your next turn to gain a melee attack bonus equal to half that shield bonus with light or Weapon Finesse-eligible weapons."
+page = 56
+
+[[feats]]
+id = "Shi'Quos School"
+name = "Shi'Quos School"
+feat_types = ["Style"]
+requirements = [
+  { total_bab = { min = 6 } },
+  { stat = { stat = "DEX", min = 13 } },
+  { ability_requirement = { category = "FEAT", wanted = [
+    { kind = "name", value = "Dodge" },
+    { kind = "name", value = "Mobility" },
+    { kind = "name", value = "Spring Attack" },
+  ], excluded = [], min_count = 3 } },
+]
+summary = "Dealing damage with a charge or Spring Attack against an opponent at a lower elevation knocks the target prone unless it passes a Reflex save (DC 10 + 1/2 character level + Dex mod)."
+page = 56
+
+[[feats]]
+id = "Steal and Strike"
+name = "Steal and Strike"
+feat_types = ["Style"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [
+    { kind = "name", value = "Combat Expertise" },
+    { kind = "name", value = "Improved Disarm" },
+    { kind = "name", value = "Two-Weapon Fighting" },
+    { kind = "name", value = "Weapon Focus" },
+  ], excluded = [], min_count = 4 } },
+]
+summary = "Requires Weapon Focus (kukri) and Weapon Focus (rapier). 1/round when you disarm an opponent with your rapier, make an immediate free melee attack against that foe with your kukri at your highest base attack bonus."
+page = 56
+
+[[feats]]
+id = "Tormtor School"
+name = "Tormtor School"
+feat_types = ["Style"]
+requirements = [
+  { total_bab = { min = 6 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Point Blank Shot" }, { kind = "name", value = "Weapon Focus" }], excluded = [], min_count = 2 } },
+]
+summary = "Requires Weapon Focus (javelin). Take 0 penalty when using a javelin in melee, gain +1 damage with javelins, and after dealing melee damage with a javelin you may throw it at another target within 30 ft. as a swift action at highest ranged BAB."
+page = 57
+
+[[feats]]
+id = "Vae School"
+name = "Vae School"
+feat_types = ["Style"]
+requirements = [
+  { total_bab = { min = 7 } },
+  { stat = { stat = "INT", min = 13 } },
+  { ability_requirement = { category = "FEAT", wanted = [
+    { kind = "name", value = "Combat Expertise" },
+    { kind = "name", value = "Improved Trip" },
+    { kind = "name", value = "Weapon Focus" },
+  ], excluded = [], min_count = 3 } },
+]
+summary = "Requires Weapon Focus (spiked chain or whip). 1/round declare before attacking a flat-footed or flanked foe with your focused whip or spiked chain: on damage, initiate a free trip attempt without risking a counter-trip on failure."
+page = 57
+
+[[feats]]
+id = "Xaniqos School"
+name = "Xaniqos School"
+feat_types = ["Style"]
+requirements = [
+  { total_bab = { min = 6 } },
+  { stat = { stat = "DEX", min = 13 } },
+  { ability_requirement = { category = "FEAT", wanted = [
+    { kind = "name", value = "Dodge" },
+    { kind = "name", value = "Mobility" },
+    { kind = "name", value = "Point Blank Shot" },
+    { kind = "name", value = "Shot on the Run" },
+  ], excluded = [], min_count = 4 } },
+]
+summary = "While unmounted, moving >= 10 ft. toward a target since the start of your turn adds +1d6 damage to your crossbow attacks against that target this round; reloading crossbows never provokes attacks of opportunity."
+page = 57
+
+# ------------------------------------------------------------------------------
+# Section 7: Vril Racial Sidebar Feat (1) — DotU p. 123
+# ------------------------------------------------------------------------------
+
+[[feats]]
+id = "Dazing Shriek"
+name = "Dazing Shriek"
+feat_types = ["General"]
+requirements = [
+  { total_bab = { min = 3 } },
+  { race_matches = { specs = [{ kind = "name", value = "Vril" }], min_count = 1 } },
+]
+summary = "Creatures dealt sonic damage by your Vril Shriek racial ability must succeed on a Fortitude save (DC 10 + 1/2 character level + Con mod) or be dazed for 1 round."
+page = 123

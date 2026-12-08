@@ -1,0 +1,336 @@
+format = "gladius.module"
+
+# ==============================================================================
+# D&D 3.5e Dragon Magazine #313 (November 2003 — "Races of Power")
+# Creature & Character Templates (17 Templates):
+#   - Section 1: "Born of Death" Half-Undead Templates (4 Playable, pp. 62–66)
+#   - Section 2: "Dragon Psychoses" True Dragon Templates (5 Non-Playable, pp. 75–82)
+#   - Section 3: "Elder Serpents of Set" Template (1 Playable, p. 85)
+#   - Section 4: "Strange Bedfellows" Half-Monster Templates (7 Playable, pp. 92–97)
+#
+# Cross-Book Canonical Disambiguation Notes:
+#   - Fetch (Half-Undead), Gheden (Half-Undead), Ghul (Half-Undead), and Katane
+#     (Half-Undead) fold all shared Half-Undead traits directly into each playable
+#     template and avoid colliding with dragonlance's standalone Fetch undead.
+#   - Half-Janni (Dragon 313) is disambiguated from sandstorm's Outsider (Native)
+#     Half-Janni template.
+#   - Half-Ogre (Template) is disambiguated from races_of_destiny's standalone
+#     LA +2 Half-Ogre race.
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# Section 1: "Born of Death" Half-Undead Templates (4 Playable, pp. 62–66)
+# ------------------------------------------------------------------------------
+
+[[templates]]
+id = "Fetch (Half-Undead)"
+name = "Fetch (Half-Undead)"
+kind = "inherited"
+playable = true
+playability = "playable"
+level_adjustment = 5
+cr_adjustment = 1
+ability_adjustments = { STR = -2, DEX = 2, CON = -2, CHA = 2 }
+vision = ["Darkvision (60 ft.)"]
+type_tags = ["Template", "Inherited", "HalfUndead"]
+effects = [
+  { phase = "template", action = { action = "modify", modifier = { target = "MOVEADD.Fly", operation = "add", value = { numerator = 30, denominator = 1 }, bonus_type = "Untyped", source = { source = "dm313", reason = "Fetch spectral levitation" } } }, source = { source = "dm313", reason = "Fetch flight" } },
+  { phase = "template", action = { action = "modify", modifier = { target = "SKILL.Move Silently", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "dm313", reason = "Fetch ghostly tread" } } }, source = { source = "dm313", reason = "Fetch skill bonus" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Ghost Form (Su: 1/day full-round action projects an incorporeal spirit body), Detect Incorporeal Undead (Sp: at will), Fetch Immunities (immune to ability damage, ability drain, and ghost special attacks) & Unnatural Aura (15 ft. panics animals)" }, source = { source = "dm313", reason = "Fetch progenitor traits" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Half-Undead Traits: 50% Fortification, Immunity to Energy Drain, Necrotic Life (1/2 dmg on failed save / 0 dmg on passed save vs. negative energy), +2 racial saves vs. fear/poison/disease/paralysis/Necromancy, +2 Turn/Rebuke ghosts, Slow Aging (1/4 rate), Detect as Undead (1/2 HD), Call of Undeath (3%/HD rise as ghost on death), Holy Water Vulnerability (1d4/flask) & Turning Vulnerability (-4 penalties or stunned 2d4 rds)" }, source = { source = "dm313", reason = "Shared Half-Undead traits" } },
+]
+summary = "Inherited Half-Ghost template for living humanoids: -2 Str, +2 Dex, -2 Con, +2 Cha; Fly 30 ft.; Darkvision 60 ft.; +4 Move Silently; Ghost Form 1/day, Detect Incorporeal Undead at will, immunity to ability damage/drain/energy drain/ghost attacks, 50% Fortification, Necrotic Life, +2 saves vs. fear/poison/disease/paralysis/Necromancy, and Half-Undead vulnerabilities. CR +1; LA +5."
+page = 62
+
+[[templates]]
+id = "Gheden (Half-Undead)"
+name = "Gheden (Half-Undead)"
+kind = "inherited"
+playable = true
+playability = "playable"
+level_adjustment = 1
+cr_adjustment = 1
+ability_adjustments = { STR = 4, DEX = -2, INT = -2, CHA = -4 }
+vision = ["Darkvision (60 ft.)"]
+type_tags = ["Template", "Inherited", "HalfUndead"]
+effects = [
+  { phase = "template", action = { action = "modify", modifier = { target = "SKILL.Intimidate", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "dm313", reason = "Gheden cadaverous mien" } } }, source = { source = "dm313", reason = "Gheden skill bonus" } },
+  { phase = "template", action = { action = "grant", entity = { ruleset = "dnd35", source = "phb", entity_type = "feat", key = "endurance" }, ignore_prerequisites = true }, source = { source = "dm313", reason = "Gheden bonus feat" } },
+  { phase = "template", action = { action = "grant", entity = { ruleset = "dnd35", source = "phb", entity_type = "feat", key = "diehard" }, ignore_prerequisites = true }, source = { source = "dm313", reason = "Gheden bonus feat" } },
+  { phase = "template", action = { action = "grant", entity = { ruleset = "dnd35", source = "phb", entity_type = "feat", key = "toughness" }, ignore_prerequisites = true }, source = { source = "dm313", reason = "Gheden bonus feat" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Dead Nerves (Ex: immune to nonlethal damage, stunning, and death from massive damage; +4 Concentration vs. damage; -8 on fine-motor/touch checks like Open Lock and Sleight of Hand), Detect Mindless Undead (Sp: at will) & Immunity to Fear and Confusion" }, source = { source = "dm313", reason = "Gheden progenitor traits" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Half-Undead Traits: 50% Fortification, Immunity to Energy Drain, Necrotic Life (1/2/0 negative energy dmg), +2 racial saves vs. poison/disease/paralysis/Necromancy, +2 Turn/Rebuke zombies, Slow Aging, Call of Undeath (3%/HD), Holy Water Vulnerability (1d4) & Turning Vulnerability" }, source = { source = "dm313", reason = "Shared Half-Undead traits" } },
+]
+summary = "Inherited Half-Zombie template for living humanoids: +4 Str, -2 Dex, -2 Int, -4 Cha; Darkvision 60 ft.; bonus Endurance, Diehard, and Toughness feats; +4 Intimidate; Dead Nerves (immune to nonlethal damage, stunning, and massive damage; +4 Concentration vs. damage; -8 fine-motor touch skills); Fear/Confusion/Energy Drain immunity, 50% Fortification, and Necrotic Life. CR +1; LA +1."
+page = 63
+
+[[templates]]
+id = "Ghul (Half-Undead)"
+name = "Ghul (Half-Undead)"
+kind = "inherited"
+playable = true
+playability = "playable"
+level_adjustment = 3
+cr_adjustment = 1
+ability_adjustments = { STR = 2, DEX = 4, WIS = 4, CHA = 2 }
+vision = ["Darkvision (60 ft.)"]
+type_tags = ["Template", "Inherited", "HalfUndead"]
+effects = [
+  { phase = "template", action = { action = "modify", modifier = { target = "SKILL.Climb,Hide,Jump,Move Silently", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "dm313", reason = "Ghul carrion-stalker agility" } } }, source = { source = "dm313", reason = "Ghul skill bonuses" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Bite (1d6) & Paralysis (Su: 1/day per HD on bite or unarmed strike, Fort DC 10 + 1/2 HD + Cha mod or paralyzed 1d4+1 minutes; elves immune), Ghul Immunities (disease, ingested poisons [+4 vs. other poisons], stench/Stinking Cloud, and ghoul/ghast paralysis) & Gruesome Hunger (carrion craving every 6 days, Will DC 15)" }, source = { source = "dm313", reason = "Ghul progenitor traits" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Half-Undead Traits: 50% Fortification, Immunity to Energy Drain, Necrotic Life (1/2/0 negative energy dmg), +2 racial saves vs. fear/paralysis/Necromancy, +2 Turn/Rebuke ghouls, Slow Aging, Call of Undeath (3%/HD), Holy Water Vulnerability (1d4) & Turning Vulnerability" }, source = { source = "dm313", reason = "Shared Half-Undead traits" } },
+]
+summary = "Inherited Half-Ghoul template for living humanoids: +2 Str, +4 Dex, +4 Wis, +2 Cha; Darkvision 60 ft.; +2 Climb, Hide, Jump, and Move Silently; 1d6 bite with Paralysis 1/day/HD (1d4+1 min, Fort DC 10 + 1/2 HD + Cha mod; elves immune); immune to disease, ingested poison, stench, ghoul paralysis, and energy drain; 50% Fortification, Necrotic Life, and Gruesome Hunger. CR +1; LA +3."
+page = 64
+
+[[templates]]
+id = "Katane (Half-Undead)"
+name = "Katane (Half-Undead)"
+kind = "inherited"
+playable = true
+playability = "playable"
+level_adjustment = 4
+cr_adjustment = 1
+ability_adjustments = { STR = 2, DEX = 2, CHA = 2 }
+vision = ["Darkvision (60 ft.)"]
+damage_reduction = ["5/silver"]
+type_tags = ["Template", "Inherited", "HalfUndead"]
+effects = [
+  { phase = "template", action = { action = "modify", modifier = { target = "SKILL.Bluff,Hide,Listen,Move Silently,Spot", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "dm313", reason = "Katane vampiric predation" } } }, source = { source = "dm313", reason = "Katane skill bonuses" } },
+  { phase = "template", action = { action = "grant", entity = { ruleset = "dnd35", source = "phb", entity_type = "feat", key = "improved initiative" }, ignore_prerequisites = true }, source = { source = "dm313", reason = "Katane bonus feat" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Blood Drain (Ex: 1d4 Con drain + 5 temp HP on grapple pin), Charm Person Gaze (Sp: Cha mod/day, Will DC 10 + HD + Cha mod), Spider Climb (Sp: at will), Cold & Electricity Resistance 5, Sense Vampires (200 ft.), Immunity to Vampire Domination, Light Sensitivity (dazzled in sunlight) & Blood Hunger (every 3 days, Will DC 15)" }, source = { source = "dm313", reason = "Katane progenitor traits" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Half-Undead Traits: 50% Fortification, Immunity to Energy Drain, Necrotic Life (1/2/0 negative energy dmg), +2 racial saves vs. fear/poison/disease/paralysis/Necromancy, +2 Turn/Rebuke vampires, Slow Aging, Call of Undeath (3%/HD), Holy Water Vulnerability (1d4) & Turning Vulnerability" }, source = { source = "dm313", reason = "Shared Half-Undead traits" } },
+]
+summary = "Inherited Half-Vampire (dhampir) template for living humanoids: +2 Str, +2 Dex, +2 Cha; Darkvision 60 ft.; DR 5/silver; Cold/Electricity Resistance 5; bonus Improved Initiative; +4 Bluff, Hide, Listen, Move Silently, and Spot; Blood Drain (1d4 Con on pin), Charm Person gaze, Spider Climb at will, 50% Fortification, Energy Drain immunity, Light Sensitivity, and Blood Hunger. CR +1; LA +4."
+page = 65
+
+# ------------------------------------------------------------------------------
+# Section 2: "Dragon Psychoses" True Dragon Templates (5 Non-Playable, pp. 75–82)
+# ------------------------------------------------------------------------------
+
+[[templates]]
+id = "Nameless Dragon"
+name = "Nameless Dragon"
+kind = "acquired"
+playability = "non_playable"
+cr_adjustment = 1
+type_tags = ["Template", "Acquired", "Dragon", "Psychosis"]
+effects = [
+  { phase = "template", action = { action = "modify", modifier = { target = "SKILL.Hide,Move Silently", operation = "add", value = { numerator = 10, denominator = 1 }, bonus_type = "Untyped", source = { source = "dm313", reason = "Nameless Dragon paranoid stealth" } } }, source = { source = "dm313", reason = "Nameless Dragon stealth" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Forsaken Name (loses all spellcasting and spell-like abilities; gains continuous Nondetection [CL = HD], complete Immunity to Mind-Affecting Effects, +5 bonus to Spell Resistance [or SR = 15 + CR], and -10 penalty on Intelligence-based skill checks)" }, source = { source = "dm313", reason = "Nameless Dragon psychosis" } },
+]
+summary = "Acquired True Dragon psychosis template of extreme nominative paranoia: loses all spells and SLAs in exchange for continuous Nondetection, complete Immunity to Mind-Affecting effects, +5 Spell Resistance, +10 Hide and Move Silently, and -10 on Intelligence-based skills. CR +1 if noncaster (or -1 per 5 caster levels lost); LA —."
+page = 75
+
+[[templates]]
+id = "Ravening Dragon"
+name = "Ravening Dragon"
+kind = "acquired"
+playability = "non_playable"
+cr_adjustment = 1
+ability_adjustments = { STR = 4, WIS = -4 }
+type_tags = ["Template", "Acquired", "Dragon", "Psychosis"]
+effects = [
+  { phase = "template", action = { action = "grant_special_ability", name = "Hypermetabolic Breath & Energy Leak (Su: breath weapon recharges in 1d3 rounds instead of 1d4 and deals +2 damage per die; leaks elemental aura dealing 1d6 energy to adjacent foes) & Maddening Starvation (must devour 1/2 body weight daily or suffer cumulative Con drain)" }, source = { source = "dm313", reason = "Ravening Dragon psychosis" } },
+]
+summary = "Acquired True Dragon psychosis template of insatiable metabolic hunger: +4 Str, -4 Wis; breath weapon recharges in 1d3 rounds and deals +2 damage per die alongside an adjacent elemental leak aura, but the dragon must consume half its body weight daily or suffer progressive Constitution drain. CR +1 (-1 per 4 Con lost); LA —."
+page = 77
+
+[[templates]]
+id = "Riddled Dragon"
+name = "Riddled Dragon"
+kind = "acquired"
+playability = "non_playable"
+cr_adjustment = 0
+ability_adjustments = { INT = 6, WIS = -4 }
+subtypes = ["Lawful"]
+type_tags = ["Template", "Acquired", "Dragon", "Psychosis"]
+effects = [
+  { phase = "template", action = { action = "grant_special_ability", name = "Analytical Obsession (gains Lawful subtype; Sorcerer spellcasting/DCs use Intelligence instead of Charisma at -1 spell slot per spell level; +4 racial bonus on saves vs. mind-affecting effects; compelled to solve posed riddles/puzzles; takes -4 penalty/extended trapping against Maze effects)" }, source = { source = "dm313", reason = "Riddled Dragon psychosis" } },
+]
+summary = "Acquired True Dragon psychosis template of compulsive puzzle-obsession: gains Lawful subtype, +6 Int, -4 Wis; switches innate Sorcerer spellcasting to Intelligence-based (-1 slot/level), gains +4 saves vs. mind-affecting effects, suffers compulsion to engage riddles, and is acutely vulnerable to Maze spells. CR +0; LA —."
+page = 78
+
+[[templates]]
+id = "Spellhoarding Dragon"
+name = "Spellhoarding Dragon"
+kind = "acquired"
+playability = "non_playable"
+cr_adjustment = 0
+ability_adjustments = { INT = 2, WIS = -4 }
+type_tags = ["Template", "Acquired", "Dragon", "Psychosis"]
+effects = [
+  { phase = "template", action = { action = "grant_special_ability", name = "Wizardly Hoard & Scale-Scribing (Ex/Su: converts innate Sorcerer casting into prepared Intelligence-based Wizard spellcasting at equal caster level + Scribe Scroll & Eschew Materials; inscribes spellbook formulas onto its own scales; Spellcatching absorbs countered spells onto scales; Burn Spell sacrifices scale-spells to pay gp material or XP costs)" }, source = { source = "dm313", reason = "Spellhoarding Dragon psychosis" } },
+]
+summary = "Acquired True Dragon psychosis template of arcane-formula obsession: +2 Int, -4 Wis; converts innate Sorcerer casting into prepared Intelligence-based Wizard spellcasting, scribes spells onto its own scales instead of a spellbook, captures counterspelled magic via Spellcatching, and burns inscribed scale-spells to cover material/XP component costs. CR +0; LA —."
+page = 79
+
+[[templates]]
+id = "Wandering Dragon"
+name = "Wandering Dragon"
+kind = "acquired"
+playability = "non_playable"
+cr_adjustment = 0
+ability_adjustments = { DEX = 6, CON = -4 }
+type_tags = ["Template", "Acquired", "Dragon", "Psychosis"]
+effects = [
+  { phase = "template", action = { action = "grant_special_ability", name = "Waking Dream Haze (Su: perpetual shifting illusion-mist grants continuous 20% concealment miss chance and distorts surroundings; suffers -2 penalty on Strength- and Constitution-based checks and loses 1 spell slot per spell level from unfocused reverie)" }, source = { source = "dm313", reason = "Wandering Dragon psychosis" } },
+]
+summary = "Acquired True Dragon psychosis template of somnambulist waking-dreams: +6 Dex, -4 Con; surrounded by a shifting oneiric mirage granting continuous 20% concealment miss chance, while imposing -2 on Str/Con skill and ability checks and -1 daily spell slot per spell level. CR +0; LA —."
+page = 81
+
+# ------------------------------------------------------------------------------
+# Section 3: "Faiths of Faerûn: Elder Serpents of Set" Template (1 Playable, p. 85)
+# ------------------------------------------------------------------------------
+
+[[templates]]
+id = "Elder Serpent"
+name = "Elder Serpent"
+kind = "acquired"
+playable = true
+playability = "playable"
+level_adjustment = 3
+cr_adjustment = 2
+ability_adjustments = { INT = 12, WIS = 2, CHA = 4 }
+hit_die_override = "d10"
+type_override = "Magical Beast"
+vision = ["Darkvision (60 ft.)", "Low-Light"]
+type_tags = ["Template", "Acquired", "MagicalBeast", "Set"]
+effects = [
+  { phase = "template", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "dm313", reason = "Elder Serpent blessed scales" } } }, source = { source = "dm313", reason = "Elder Serpent natural armor" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Awakened Servant of Set (+2d6+6 Int [avg +13], +2d10 Magical Beast RHD, full Fighter BAB; speaks Common, Draconic, and Abyssal), Command Serpents (Su: rebuke/command snakes of fewer HD as evil Cleric) & Acid/Cold/Fire Resistance 5" }, source = { source = "dm313", reason = "Elder Serpent traits" } },
+]
+summary = "Acquired Set-blessed template transforming any snake into an awakened Magical Beast (Augmented Animal): d10 HD (+2 RHD), +2 natural armor, +2d6+6 Int, +2 Wis, +4 Cha, Darkvision 60 ft., Acid/Cold/Fire Resistance 5, speech (Common, Draconic, Abyssal), and Command Serpents. CR +2; LA +3."
+page = 85
+
+# ------------------------------------------------------------------------------
+# Section 4: "Strange Bedfellows" Half-Monster Templates (7 Playable, pp. 92–97)
+# ------------------------------------------------------------------------------
+
+[[templates]]
+id = "Half-Doppelganger"
+name = "Half-Doppelganger"
+kind = "inherited"
+playable = true
+playability = "playable"
+level_adjustment = 1
+cr_adjustment = 1
+ability_adjustments = { WIS = 2 }
+type_tags = ["Template", "Inherited", "Shapechanger"]
+effects = [
+  { phase = "template", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "dm313", reason = "Half-Doppelganger malleable flesh" } } }, source = { source = "dm313", reason = "Half-Doppelganger natural armor" } },
+  { phase = "template", action = { action = "modify", modifier = { target = "SKILL.Bluff,Disguise", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "dm313", reason = "Half-Doppelganger mimicry" } } }, source = { source = "dm313", reason = "Half-Doppelganger skill bonuses" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Alternate Forms (Su: assume up to 3 specific Small or Medium humanoid identities indefinitely, as Alter Self CL 9th; +10 Disguise), Empathy (Su: read surface emotions within 60 ft. at will) & Immunity to Sleep and Charm" }, source = { source = "dm313", reason = "Half-Doppelganger traits" } },
+]
+summary = "Inherited template for Tiny–Large humanoids: +2 Wis, +2 natural armor, +2 racial Bluff and Disguise, Immunity to sleep and charm, Empathy at will, and 3 permanent humanoid Alternate Forms (unlimited duration, as Alter Self CL 9th). CR +1; LA +1."
+page = 92
+
+[[templates]]
+id = "Half-Janni (Dragon 313)"
+name = "Half-Janni (Dragon 313)"
+kind = "inherited"
+playable = true
+playability = "playable"
+level_adjustment = 3
+cr_adjustment = 1
+ability_adjustments = { STR = 2, DEX = 2, INT = 2, WIS = 2 }
+type_tags = ["Template", "Inherited", "Genie"]
+effects = [
+  { phase = "template", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "dm313", reason = "Half-Janni elemental vigor" } } }, source = { source = "dm313", reason = "Half-Janni natural armor" } },
+  { phase = "template", action = { action = "grant", entity = { ruleset = "dnd35", source = "phb", entity_type = "feat", key = "improved initiative" }, ignore_prerequisites = true }, source = { source = "dm313", reason = "Half-Janni bonus feat" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Fire Resistance 5, Enlarge Person (Sp: 1/day), Invisibility (Sp: 1/day), Speak with Animals (Sp: 1/day) & Planar Jaunt (Su: 1/day shift to Elemental/Astral Plane as Janni)" }, source = { source = "dm313", reason = "Half-Janni traits" } },
+]
+summary = "Inherited Strange Bedfellows template for humanoids (retaining base Humanoid type): +2 Str, +2 Dex, +2 Int, +2 Wis, +1 natural armor, bonus Improved Initiative feat, Fire Resistance 5, Enlarge Person 1/day, Invisibility 1/day, Speak with Animals 1/day, and Planar Jaunt 1/day. CR +1; LA +3."
+page = 93
+
+[[templates]]
+id = "Half-Minotaur"
+name = "Half-Minotaur"
+kind = "inherited"
+playable = true
+playability = "playable"
+level_adjustment = 1
+cr_adjustment = 1
+ability_adjustments = { STR = 4, CON = 2, INT = -2, WIS = 2 }
+vision = ["Darkvision (60 ft.)", "Scent"]
+type_tags = ["Template", "Inherited", "Minotaur"]
+effects = [
+  { phase = "template", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "dm313", reason = "Half-Minotaur hide" } } }, source = { source = "dm313", reason = "Half-Minotaur natural armor" } },
+  { phase = "template", action = { action = "modify", modifier = { target = "SKILL.Listen,Search,Spot", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "dm313", reason = "Half-Minotaur labyrinth senses" } } }, source = { source = "dm313", reason = "Half-Minotaur skill bonuses" } },
+  { phase = "template", action = { action = "grant", entity = { ruleset = "dnd35", source = "phb", entity_type = "feat", key = "track" }, ignore_prerequisites = true }, source = { source = "dm313", reason = "Half-Minotaur bonus feat" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Size Increase (Small or Medium base creatures increase 1 size category with +10 ft. land speed and standard MM size modifiers), Gore Attack (1d6 Medium / 1d8 Large) & Minotaur Cunning (Ex: innate north-sense, +4 Int checks to escape Maze)" }, source = { source = "dm313", reason = "Half-Minotaur traits" } },
+]
+summary = "Inherited template for Small–Huge giants, humanoids, or monstrous humanoids: Small/Medium base creatures increase one size category (+10 ft. speed and standard size modifiers); +4 Str, +2 Con, -2 Int, +2 Wis, +2 natural armor, Darkvision 60 ft., Scent, Gore natural attack, bonus Track feat, +2 Listen/Search/Spot, and Minotaur Cunning (+4 vs. Maze, always knows north). CR +1; LA +1."
+page = 94
+
+[[templates]]
+id = "Half-Nymph"
+name = "Half-Nymph"
+kind = "inherited"
+playable = true
+playability = "playable"
+level_adjustment = 2
+cr_adjustment = 1
+ability_adjustments = { DEX = 2, INT = 2, WIS = 2, CHA = 4 }
+vision = ["Low-Light"]
+type_tags = ["Template", "Inherited", "Fey"]
+effects = [
+  { phase = "template", action = { action = "modify", modifier = { target = "SKILL.Handle Animal,Move Silently,Sense Motive", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "dm313", reason = "Half-Nymph sylvan grace" } } }, source = { source = "dm313", reason = "Half-Nymph skill bonuses" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Awesome Beauty (Su: humanoids and giants within 30 ft. looking directly at the half-nymph must pass Will DC 10 + 1/2 HD + Cha mod or be shaken for 1 minute) & Fey Blood (counts as Fey for magic items and race-targeted effects)" }, source = { source = "dm313", reason = "Half-Nymph traits" } },
+]
+summary = "Inherited template for humanoids: +2 Dex, +2 Int, +2 Wis, +4 Cha; Low-Light Vision; +2 racial Handle Animal, Move Silently, and Sense Motive; Fey Blood; and 30-ft. Awesome Beauty gaze (Will DC 10 + 1/2 HD + Cha mod or shaken 1 min). CR +1; LA +2."
+page = 95
+
+[[templates]]
+id = "Half-Ogre (Template)"
+name = "Half-Ogre (Template)"
+kind = "inherited"
+playable = true
+playability = "playable"
+level_adjustment = 1
+cr_adjustment = 1
+ability_adjustments = { STR = 4, INT = -2, CHA = -2 }
+vision = ["Darkvision (60 ft.)"]
+type_tags = ["Template", "Inherited", "Giant"]
+effects = [
+  { phase = "template", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "dm313", reason = "Half-Ogre thick hide" } } }, source = { source = "dm313", reason = "Half-Ogre natural armor" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Size Increase (Small or Medium base creatures increase 1 size category with +10 ft. land speed and standard MM size modifiers) & Giant Blood (counts as Giant for race-related effects)" }, source = { source = "dm313", reason = "Half-Ogre traits" } },
+]
+summary = "Inherited Strange Bedfellows template for Small–Huge giants, humanoids, or monstrous humanoids: Small/Medium base creatures increase one size category (+10 ft. speed and standard size modifiers); +4 Str, -2 Int, -2 Cha, +2 natural armor, Darkvision 60 ft., and Giant Blood. CR +1; LA +1 (or +0 if base creature was already Large+)."
+page = 95
+
+[[templates]]
+id = "Half-Rakshasa"
+name = "Half-Rakshasa"
+kind = "inherited"
+playable = true
+playability = "playable"
+level_adjustment = 3
+cr_adjustment = 1
+ability_adjustments = { DEX = 2, CON = 2, CHA = 2 }
+damage_reduction = ["5/good or piercing"]
+type_tags = ["Template", "Inherited", "Fiend"]
+effects = [
+  { phase = "template", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "dm313", reason = "Half-Rakshasa tiger-fiend hide" } } }, source = { source = "dm313", reason = "Half-Rakshasa natural armor" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Fast Stride (+10 ft. base land speed), 2 Claws (1d4 Medium), Disguise Self (Sp: 3/day, CL = HD) & Empathy (Su: sense surface emotions within 60 ft. at will)" }, source = { source = "dm313", reason = "Half-Rakshasa traits" } },
+]
+summary = "Inherited template for Small–Large humanoids: +2 Dex, +2 Con, +2 Cha, +4 natural armor, +10 ft. land speed, DR 5/good or piercing, 2 claw natural attacks (1d4 Medium), Disguise Self 3/day, and Empathy at will. CR +1; LA +3."
+page = 96
+
+[[templates]]
+id = "Half-Satyr"
+name = "Half-Satyr"
+kind = "inherited"
+playable = true
+playability = "playable"
+level_adjustment = 1
+cr_adjustment = 1
+vision = ["Low-Light"]
+type_tags = ["Template", "Inherited", "Fey"]
+effects = [
+  { phase = "template", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "dm313", reason = "Half-Satyr goat-legged hide" } } }, source = { source = "dm313", reason = "Half-Satyr natural armor" } },
+  { phase = "template", action = { action = "modify", modifier = { target = "SKILL.Hide,Listen,Move Silently,Spot", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "dm313", reason = "Half-Satyr woodland stealth and senses" } } }, source = { source = "dm313", reason = "Half-Satyr skill bonuses" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Headbutt Natural Gore Attack (1d6 Medium), +2 racial bonus on Perform checks & Fey Blood (counts as Fey for enchantment spells and magic item use)" }, source = { source = "dm313", reason = "Half-Satyr traits" } },
+]
+summary = "Inherited template for Small–Large giants, humanoids, or monstrous humanoids: +2 natural armor, Low-Light Vision, natural headbutt gore attack (1d6 Medium), +2 racial Hide, Listen, Move Silently, Perform, and Spot, and Fey Blood. CR +1; LA +1."
+page = 96

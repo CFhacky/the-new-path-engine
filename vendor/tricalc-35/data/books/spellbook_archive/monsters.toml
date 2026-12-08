@@ -1,0 +1,129 @@
+format = "gladius.module"
+
+# ==============================================================================
+# D&D 3.5e Wizards of the Coast Web Enhancement — Spellbook Archive Monsters
+#
+# Coverage Notes:
+#   - Section 1: Four Tiny Elementals (Air, Earth, Fire, Water, p. 7) introduced
+#     in `Elemental Familiar` (sb20011109a; core Monster Manual elementals start
+#     at Small size, and PCGen's `sa_races.lst` omitted p. 7).
+#   - Section 2: Blood Elemental (pp. 17–18) introduced in `Summon Blood
+#     Elemental` (sb20030208a).
+#   - All five creatures have RAW `Level Adjustment: —` and strictly set
+#     `playability = "non_playable"`.
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# Section 1: Tiny Elementals (`Elemental Familiar`, p. 7)
+# ------------------------------------------------------------------------------
+
+[[races]]
+id = "Elemental (Air Tiny)"
+name = "Air Elemental, Tiny"
+size = "T"
+speed_feet = 0
+creature_type = "Elemental"
+subtypes = ["Air", "Extraplanar"]
+ability_adjustments = { STR = -2, DEX = 4, INT = -6 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 1
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Spellbook Archive, p.7", reason = "Natural armor" } } }, source = { source = "Spellbook Archive, p.7", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant", entity = { ruleset = "dnd35", source = "phb", entity_type = "feat", key = "improved_initiative" }, ignore_prerequisites = true }, source = { source = "Spellbook Archive, p.7", reason = "Bonus feat" } },
+  { phase = "race", action = { action = "grant", entity = { ruleset = "dnd35", source = "phb", entity_type = "feat", key = "weapon_finesse" }, ignore_prerequisites = true }, source = { source = "Spellbook Archive, p.7", reason = "Bonus feat" } },
+  { phase = "race", action = { action = "grant_tag", tag = "LANG|Auran" }, source = { source = "Spellbook Archive, p.7", reason = "Automatic languages" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Fly 100 ft. (Perfect), Air Mastery (Ex), Whirlwind (Su: Ref DC 9, 1d3 damage) & Elemental Traits" }, source = { source = "Spellbook Archive, p.7", reason = "Tiny Air Elemental traits" } },
+]
+summary = "CR 1/2 · 1d8 HD (4 hp) · Tiny Elemental (Air, Extraplanar) · Fly 100 ft. (perfect) · AC 16 (+2 size, +2 Dex, +2 natural) · Slam +4 melee (1d3-1) · SA: Air Mastery (+1 attack/damage vs. airborne foes), Whirlwind (Su, 1/10 min, 5–10 ft. high, 1d3 damage, Ref DC 9) · SQ: Darkvision 60 ft., elemental traits · Str 8, Dex 15, Con 10, Int 4, Wis 11, Cha 11 · Feats: Improved Initiative (B), Weapon Finesse (B); LA —."
+page = 7
+
+[[races]]
+id = "Elemental (Earth Tiny)"
+name = "Earth Elemental, Tiny"
+size = "T"
+speed_feet = 20
+creature_type = "Elemental"
+subtypes = ["Earth", "Extraplanar"]
+ability_adjustments = { STR = 4, DEX = -2, CON = 2, INT = -6 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 1
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 5, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Spellbook Archive, p.7", reason = "Natural armor" } } }, source = { source = "Spellbook Archive, p.7", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_tag", tag = "LANG|Terran" }, source = { source = "Spellbook Archive, p.7", reason = "Automatic languages" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Earth Glide (Ex), Earth Mastery (Ex), Push (Ex) & Elemental Traits" }, source = { source = "Spellbook Archive, p.7", reason = "Tiny Earth Elemental traits" } },
+]
+summary = "CR 1/2 · 1d8+1 HD (5 hp) · Tiny Elemental (Earth, Extraplanar) · Speed 20 ft. · AC 16 (+2 size, -1 Dex, +5 natural) · Slam +4 melee (1d3+3) · SA: Earth Mastery (+1 attack/damage if both touch ground; -4 vs. airborne/waterborne), Push (Ex) · SQ: Earth Glide (Ex), darkvision 60 ft., elemental traits · Str 15, Dex 8, Con 13, Int 4, Wis 11, Cha 11 · Feat: Power Attack; LA —."
+page = 7
+
+[[races]]
+id = "Elemental (Fire Tiny)"
+name = "Fire Elemental, Tiny"
+size = "T"
+speed_feet = 50
+creature_type = "Elemental"
+subtypes = ["Extraplanar", "Fire"]
+ability_adjustments = { STR = -2, DEX = 2, INT = -6 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 1
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Spellbook Archive, p.7", reason = "Natural armor" } } }, source = { source = "Spellbook Archive, p.7", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant", entity = { ruleset = "dnd35", source = "phb", entity_type = "feat", key = "improved_initiative" }, ignore_prerequisites = true }, source = { source = "Spellbook Archive, p.7", reason = "Bonus feat" } },
+  { phase = "race", action = { action = "grant", entity = { ruleset = "dnd35", source = "phb", entity_type = "feat", key = "weapon_finesse" }, ignore_prerequisites = true }, source = { source = "Spellbook Archive, p.7", reason = "Bonus feat" } },
+  { phase = "race", action = { action = "grant_tag", tag = "LANG|Ignan" }, source = { source = "Spellbook Archive, p.7", reason = "Automatic languages" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Burn (Ex: Ref DC 10, 1d3 fire), Immunity to Fire, Vulnerability to Cold & Elemental Traits" }, source = { source = "Spellbook Archive, p.7", reason = "Tiny Fire Elemental traits" } },
+]
+summary = "CR 1/2 · 1d8 HD (4 hp) · Tiny Elemental (Extraplanar, Fire) · Speed 50 ft. · AC 15 (+2 size, +1 Dex, +2 natural) · Slam +3 melee (1d3-1 plus 1d3 fire) · SA: Burn (Ex, Ref DC 10, 1d4 rounds) · SQ: Immunity to fire, vulnerability to cold, darkvision 60 ft., elemental traits · Str 8, Dex 13, Con 10, Int 4, Wis 11, Cha 11 · Feats: Improved Initiative (B), Weapon Finesse (B); LA —."
+page = 7
+
+[[races]]
+id = "Elemental (Water Tiny)"
+name = "Water Elemental, Tiny"
+size = "T"
+speed_feet = 20
+creature_type = "Elemental"
+subtypes = ["Extraplanar", "Water"]
+ability_adjustments = { STR = 2, CON = 2, INT = -6 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 1
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Spellbook Archive, p.7", reason = "Natural armor" } } }, source = { source = "Spellbook Archive, p.7", reason = "Natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Swim", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "Spellbook Archive, p.7", reason = "Swim speed 90 ft." } } }, source = { source = "Spellbook Archive, p.7", reason = "Racial Swim bonus" } },
+  { phase = "race", action = { action = "grant_tag", tag = "LANG|Aquan" }, source = { source = "Spellbook Archive, p.7", reason = "Automatic languages" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Swim 90 ft., Water Mastery (Ex), Drench (Ex), Vortex (Su: Ref DC 11, 1d3 damage, 10 ft. high) & Elemental Traits" }, source = { source = "Spellbook Archive, p.7", reason = "Tiny Water Elemental traits" } },
+]
+summary = "CR 1/2 · 1d8+1 HD (5 hp) · Tiny Elemental (Extraplanar, Water) · Speed 20 ft., swim 90 ft. · AC 16 (+2 size, +4 natural) · Slam +3 melee (1d3+1) · SA: Water Mastery (+1 attack/damage in water, -4 on land), Drench (Ex), Vortex (Su, 1/10 min, 10 ft. high, 1d3 damage, Ref DC 11) · SQ: Darkvision 60 ft., +8 racial Swim, elemental traits · Str 12, Dex 10, Con 13, Int 4, Wis 11, Cha 11 · Feat: Power Attack; LA —."
+page = 7
+
+# ------------------------------------------------------------------------------
+# Section 2: Blood Elemental (`Summon Blood Elemental`, pp. 17–18)
+# ------------------------------------------------------------------------------
+
+[[races]]
+id = "Blood Elemental"
+name = "Blood Elemental"
+size = "M"
+speed_feet = 20
+creature_type = "Outsider"
+subtypes = ["Evil", "Extraplanar"]
+ability_adjustments = { STR = 6, DEX = 2, CON = 6, CHA = 8 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 5
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 9, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Spellbook Archive, p.17", reason = "Natural armor" } } }, source = { source = "Spellbook Archive, p.17", reason = "Natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Swim", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "Spellbook Archive, p.17", reason = "Swim speed 90 ft." } } }, source = { source = "Spellbook Archive, p.17", reason = "Racial Swim bonus" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Swim 90 ft., Bloodbath (Ex: +5 racial grapple [+13 total] to engulf <=Medium foe in drowning blood; emerging survivor takes 1d6 Wis damage + nauseated 2d6 rounds [Fort DC 15 negates nausea])" }, source = { source = "Spellbook Archive, p.17", reason = "Bloodbath" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Cause Insanity (Su: 1/day insanity, CL 13th, Will DC 16)" }, source = { source = "Spellbook Archive, p.17", reason = "Cause Insanity" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "DR 5/magic (3.0 DR 5/+1), Incomprehensible (Ex: immune to language-dependent effects; impervious to tongues and all verbal communication) & Immunities (Ex: critical hits, mind-affecting effects, stunning)" }, source = { source = "Spellbook Archive, p.17", reason = "Blood Elemental qualities" } },
+]
+summary = "CR 6 · 5d8+15 HD (37 hp) · Medium Outsider (Evil, Extraplanar; NE) · Speed 20 ft., swim 90 ft. · AC 20 (+1 Dex, +9 natural) · Slam +8 melee (1d8+4) · SA: Bloodbath (Ex, +5 racial grapple to engulf <=Medium victim in drowning blood; emerging alive deals 1d6 Wis damage plus nauseated 2d6 rounds, Fort DC 15 negates nausea), Cause Insanity (Su, 1/day insanity, CL 13th, Will DC 16) · SQ: DR 5/magic, Incomprehensible (immune to language-dependent effects; no verbal communication possible), immune to critical hits, mind-affecting effects, and stunning, darkvision 60 ft. · Str 17, Dex 12, Con 17, Int 10, Wis 11, Cha 19 · Feats: Cleave, Power Attack; Advancement 6–10 HD (Medium), 11–15 HD (Large); LA —."
+page = 17

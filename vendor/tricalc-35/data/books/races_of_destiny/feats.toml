@@ -1,0 +1,387 @@
+format = "gladius.module"
+
+# ==============================================================================
+# Races of Destiny — Chapter 6: Feats (33 Net-New Feats, pp. 150–156)
+#   - 24 Racial & General Feats (pp. 150–154)
+#     Note: Urban Tracking (RoD p. 154) is canonically defined in
+#     unearthed_arcana/feats_traits_flaws.toml and omitted here to maintain
+#     zero cross-book duplicate IDs.
+#   - 8 Initiate Feats (pp. 154–155)
+#   - 1 Tactical Feat (p. 156): Crowd Tactics
+#     Note: Roofwalker (RoD p. 156 / Cityscape p. 63) is defined in
+#     cityscape/feats.toml and omitted here to maintain zero cross-book
+#     duplicate IDs.
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# Section 1: Racial & General Feats (24, pp. 150–154)
+# ------------------------------------------------------------------------------
+
+[[feats]]
+id = "Able Learner"
+name = "Able Learner"
+feat_types = ["Racial", "General"]
+summary = "1st level only; Human or Doppelganger. All skill ranks cost 1 skill point per rank even for cross-class skills (maximum cross-class rank cap and language/literacy costs are unchanged)."
+page = 150
+requirements = [
+  { character_level = { max = 1 } },
+  { race_matches = { specs = [{ kind = "name", value = "Human" }, { kind = "name", value = "Doppelganger" }, { kind = "subtype", value = "Human" }], min_count = 1 } },
+]
+
+[[feats]]
+id = "Bright Sigil"
+name = "Bright Sigil"
+feat_types = ["Racial"]
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Illumian" }], min_count = 1 } },
+]
+summary = "Concentrate as a standard action to brighten your orbiting Illumian sigils to shed illumination equivalent to a daylight spell for as long as you concentrate plus 1 round thereafter."
+page = 150
+
+[[feats]]
+id = "Channeled Rage"
+name = "Channeled Rage"
+feat_types = ["Racial"]
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Half-Orc" }], min_count = 1 } },
+  { special_ability = { prefixes = ["Rage"], min_count = 1 } },
+]
+summary = "Expend 1 daily use of Rage as an immediate action to add your Strength bonus on a Will saving throw."
+page = 150
+
+[[feats]]
+id = "City Slicker"
+name = "City Slicker"
+feat_types = ["General"]
+requirements = [
+  { character_level = { max = 1 } },
+]
+summary = "1st level only. Disguise, Forgery, Gather Information, and Knowledge (local) are permanently class skills for all of your classes."
+page = 150
+
+[[feats]]
+id = "Complementary Insight"
+name = "Complementary Insight"
+feat_types = ["Racial"]
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Half-Elf" }], min_count = 1 } },
+]
+summary = "Having 5 or more ranks in a skill grants a +3 synergy bonus (instead of +2) on checks with each of its synergistic skills."
+page = 150
+
+[[feats]]
+id = "Diverse Background"
+name = "Diverse Background"
+feat_types = ["Racial"]
+requirements = [
+  { character_level = { max = 1 } },
+  { race_matches = { specs = [
+    { kind = "name", value = "Half-Elf" },
+    { kind = "name", value = "Half-Orc" },
+    { kind = "name", value = "Half-Ogre" },
+    { kind = "subtype", value = "Human" },
+  ], min_count = 1 } },
+]
+summary = "1st level only; Half-human race. Choose one character class; that class becomes an additional favored class for you."
+page = 150
+
+[[feats]]
+id = "Enhanced Power Sigils"
+name = "Enhanced Power Sigils"
+feat_types = ["Racial"]
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Illumian" }], min_count = 1 } },
+  { character_level = { min = 2 } },
+]
+summary = "Req: Illumian, two power sigils. Increase the bonuses granted by each of your Illumian power sigils by +1 (from +2 to +3)."
+page = 152
+
+[[feats]]
+id = "Fearless Destiny"
+name = "Fearless Destiny"
+feat_types = ["Racial"]
+requirements = [
+  { race_matches = { specs = [{ kind = "subtype", value = "Human" }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Heroic Destiny" }], excluded = [], min_count = 1 } },
+  { character_level = { min = 6 } },
+]
+summary = "1/day, any hit point damage effect that would reduce you to -10 or fewer HP instead leaves you at -9 HP and stable (does not prevent non-HP death effects or disintegrate)."
+page = 152
+
+[[feats]]
+id = "Heroic Destiny"
+name = "Heroic Destiny"
+feat_types = ["Racial"]
+requirements = [
+  { race_matches = { specs = [
+    { kind = "subtype", value = "Human" },
+    { kind = "name", value = "Half-Elf" },
+    { kind = "name", value = "Half-Orc" },
+  ], min_count = 1 } },
+]
+summary = "1/day before rolling an attack roll, ability check, skill check, saving throw, or caster level check, roll 1d6 and add the result as a bonus on that roll."
+page = 152
+
+[[feats]]
+id = "Human Heritage"
+name = "Human Heritage"
+feat_types = ["Racial"]
+requirements = [
+  { character_level = { max = 1 } },
+  { not = { race_matches = { specs = [{ kind = "name", value = "Human" }], min_count = 1 } } },
+]
+summary = "1st level only; half-human or human-descended race (non-Human). Creature type becomes Humanoid with the (Human) subtype while retaining existing subtypes and racial/type traits (such as darkvision), and you gain +4 skill points."
+page = 152
+
+[[feats]]
+id = "Improved Sigil (Aesh)"
+name = "Improved Sigil (Aesh)"
+feat_types = ["Racial"]
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Illumian" }], min_count = 1 } },
+]
+summary = "Req: Illumian, aesh power sigil. Gain a +1 insight bonus per power sigil you possess on melee weapon damage rolls with any weapon for which you have Weapon Focus."
+page = 152
+
+[[feats]]
+id = "Improved Sigil (Hoon)"
+name = "Improved Sigil (Hoon)"
+feat_types = ["Racial"]
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Illumian" }], min_count = 1 } },
+]
+summary = "Req: Illumian, hoon power sigil. Gain a +1 insight bonus per power sigil on saves against death effects, massive damage, environmental heat/cold nonlethal damage, and suffocation."
+page = 152
+
+[[feats]]
+id = "Improved Sigil (Krau)"
+name = "Improved Sigil (Krau)"
+feat_types = ["Racial"]
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Illumian" }], min_count = 1 } },
+]
+summary = "Req: Illumian, krau power sigil. Choose 1 verbal-component spell you can cast per power sigil; cast chosen spells at +1 effective spell level (as Heighten Spell without raising slot or casting time; suppressed by Silent Spell; reassignable on gaining a new spell level)."
+page = 153
+
+[[feats]]
+id = "Improved Sigil (Naen)"
+name = "Improved Sigil (Naen)"
+feat_types = ["Racial"]
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Illumian" }], min_count = 1 } },
+]
+summary = "Req: Illumian, naen power sigil. Gain a +1 insight bonus per power sigil on saving throws against illusion spells/effects and language-dependent effects."
+page = 153
+
+[[feats]]
+id = "Improved Sigil (Uur)"
+name = "Improved Sigil (Uur)"
+feat_types = ["Racial"]
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Illumian" }], min_count = 1 } },
+]
+summary = "Req: Illumian, uur power sigil. Gain a +1 insight bonus per power sigil on ranged weapon damage rolls whenever your target is denied its Dexterity bonus to AC."
+page = 153
+
+[[feats]]
+id = "Improved Sigil (Vaul)"
+name = "Improved Sigil (Vaul)"
+feat_types = ["Racial"]
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Illumian" }], min_count = 1 } },
+]
+summary = "Req: Illumian, vaul power sigil. Gain a +1 insight bonus per power sigil on saving throws against mind-affecting spells and abilities."
+page = 153
+
+[[feats]]
+id = "Inside Connection"
+name = "Inside Connection"
+feat_types = ["General"]
+repeatable = true
+summary = "Choose one non-hostile organization (guild, church, militia, or Illumian cabal); gain a +4 circumstance bonus on Bluff, Diplomacy, Gather Information, Knowledge (local), and Sense Motive checks involving that organization."
+page = 153
+
+[[feats]]
+id = "Menacing Demeanor"
+name = "Menacing Demeanor"
+feat_types = ["Racial"]
+requirements = [
+  { race_matches = { specs = [
+    { kind = "name", value = "Half-Orc" },
+    { kind = "subtype", value = "Orc" },
+  ], min_count = 1 } },
+]
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "SKILL.Intimidate", operation = "add", value = { numerator = 4, denominator = 1 }, source = { source = "races_of_destiny", reason = "Menacing Demeanor" } } }, source = { source = "races_of_destiny", reason = "Menacing Demeanor" } },
+]
+summary = "Req: Orc blood or Orc subtype. Gain a +4 bonus on Intimidate checks."
+page = 153
+
+[[feats]]
+id = "Protected Destiny"
+name = "Protected Destiny"
+feat_types = ["Racial"]
+requirements = [
+  { race_matches = { specs = [
+    { kind = "subtype", value = "Human" },
+    { kind = "name", value = "Half-Elf" },
+    { kind = "name", value = "Half-Orc" },
+  ], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Heroic Destiny" }], excluded = [], min_count = 1 } },
+  { character_level = { min = 3 } },
+]
+summary = "1/day when you roll a natural 1 on a saving throw, reroll the saving throw."
+page = 153
+
+[[feats]]
+id = "Resourceful Buyer"
+name = "Resourceful Buyer"
+feat_types = ["General"]
+summary = "When purchasing goods, treat the settlement you are in as one size category larger for determining its gold piece limit on the most expensive item available (non-stacking)."
+page = 153
+
+[[feats]]
+id = "Smatterings"
+name = "Smatterings"
+feat_types = ["General"]
+requirements = [
+  { stat = { stat = "INT", min = 13 } },
+]
+summary = "After 2d6 days of listening to a spoken language, acquire enough conversational fluency to ask and understand simple questions and directions (refreshable in 1d4 days on later visits)."
+page = 153
+
+[[feats]]
+id = "Sociable Personality"
+name = "Sociable Personality"
+feat_types = ["Racial"]
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Half-Elf" }], min_count = 1 } },
+  { stat = { stat = "CHA", min = 13 } },
+]
+summary = "You may reroll any Diplomacy or Gather Information check (must accept the result of the reroll)."
+page = 153
+
+[[feats]]
+id = "Subtle Sigil"
+name = "Subtle Sigil"
+feat_types = ["Racial"]
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Illumian" }], min_count = 1 } },
+]
+summary = "Suppress or restore visibility of your Illumian sigils as a free action, and retain the full benefits of your power sigils and Illumian words even while your sigils are invisible."
+page = 154
+
+[[feats]]
+id = "Urban Stealth"
+name = "Urban Stealth"
+feat_types = ["General"]
+requirements = [
+  { skill_ranks = { specs = [{ name = "Knowledge (Local)", is_type = false, min_ranks = 2 }], min_count = 1 } },
+]
+summary = "Gain a +3 bonus on Hide and Move Silently checks made outdoors within a small city or larger settlement."
+page = 154
+
+# ------------------------------------------------------------------------------
+# Section 2: Initiate Feats (8, pp. 154–155)
+# ------------------------------------------------------------------------------
+
+[[feats]]
+id = "Arcane Insight"
+name = "Arcane Insight"
+feat_types = ["Initiate"]
+requirements = [
+  { class_requirement = { specs = [{ kind = "class", value = { class_id = "Cleric", min_level = 3 } }], min_count = 1 } },
+]
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "SKILL.Spellcraft", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Insight", source = { source = "races_of_destiny", reason = "Arcane Insight" } } }, source = { source = "races_of_destiny", reason = "Arcane Insight" } },
+]
+summary = "Req: Cleric 3rd, patron deity Boccob. Add Knowledge (arcana) to Cleric class skills, gain +2 insight bonus on Spellcraft checks, and add to Cleric spell list: 1st true strike, 3rd arcane sight, 5th Rary's telepathic bond, 7th greater arcane sight, 8th moment of prescience."
+page = 154
+
+[[feats]]
+id = "Dread Tyranny"
+name = "Dread Tyranny"
+feat_types = ["Initiate"]
+requirements = [
+  { class_requirement = { specs = [{ kind = "class", value = { class_id = "Cleric", min_level = 3 } }], min_count = 1 } },
+  { stat = { stat = "STR", min = 13 } },
+]
+summary = "Req: Cleric 3rd, Str 13, patron deity Hextor. Add Intimidate to Cleric class skills, add Str bonus (in addition to Cha) on Intimidate checks, take only -2 (instead of -4) when dealing nonlethal damage with a lethal weapon, and add to Cleric spell list: 2nd scare, 4th Evard's black tentacles, 5th dominate person, 6th eyebite, 8th demand, 9th dominate monster."
+page = 154
+
+[[feats]]
+id = "Eternal Strength"
+name = "Eternal Strength"
+feat_types = ["Initiate"]
+requirements = [
+  { class_requirement = { specs = [{ kind = "class", value = { class_id = "Cleric", min_level = 5 } }], min_count = 1 } },
+  { stat = { stat = "STR", min = 13 } },
+]
+summary = "Req: Cleric 5th, Str 13, patron deity Kord. Gain +4 bonus on saves against Strength damage and Strength drain, and add to Cleric spell list: 3rd heroism, 5th waves of fatigue, 6th greater heroism, 7th waves of exhaustion."
+page = 155
+
+[[feats]]
+id = "Far Horizons"
+name = "Far Horizons"
+feat_types = ["Initiate"]
+requirements = [
+  { class_requirement = { specs = [{ kind = "class", value = { class_id = "Cleric", min_level = 1 } }], min_count = 1 } },
+]
+summary = "Req: Cleric 1st, patron deity Fharlanghn. Add Climb, Jump, and Swim to Cleric class skills, intuitively know north (Ex), and add to Cleric spell list: 1st expeditious retreat, 3rd Leomund's tiny hut, 5th overland flight, 6th shadow walk."
+page = 155
+
+[[feats]]
+id = "Law Inviolate"
+name = "Law Inviolate"
+feat_types = ["Initiate"]
+requirements = [
+  { class_requirement = { specs = [{ kind = "class", value = { class_id = "Cleric", min_level = 1 } }], min_count = 1 } },
+  { alignment = { allowed = ["LG", "LN", "LE"] } },
+]
+summary = "Req: Cleric 1st, Lawful, patron deity St. Cuthbert. Natural and wielded weapons count as lawful-aligned for overcoming DR, and add to Cleric spell list: 1st color spray, 2nd daze monster, 3rd suggestion, 5th passwall, 6th mass suggestion, 8th power word stun."
+page = 155
+
+[[feats]]
+id = "Radiant Fire"
+name = "Radiant Fire"
+feat_types = ["Initiate"]
+requirements = [
+  { class_requirement = { specs = [{ kind = "class", value = { class_id = "Cleric", min_level = 3 } }], min_count = 1 } },
+]
+summary = "Req: Cleric 3rd, patron deity Pelor. Gain +2 insight bonus on damage rolls against Evil-subtype creatures, and add to Cleric spell list: 2nd scorching ray, and 3rd/5th/6th/8th summon monster III/V/VI/VIII (fire elementals only)."
+page = 155
+
+[[feats]]
+id = "Undying Fate"
+name = "Undying Fate"
+feat_types = ["Initiate"]
+requirements = [
+  { class_requirement = { specs = [{ kind = "class", value = { class_id = "Cleric", min_level = 3 } }], min_count = 1 } },
+]
+summary = "Req: Cleric 3rd, patron deity Wee Jas. Use deathwatch at will as a swift-action extraordinary ability, and add to Cleric spell list: 2nd false life, 3rd halt undead, 5th blight, 7th finger of death."
+page = 155
+
+[[feats]]
+id = "Whispered Secrets"
+name = "Whispered Secrets"
+feat_types = ["Initiate"]
+requirements = [
+  { class_requirement = { specs = [{ kind = "class", value = { class_id = "Cleric", min_level = 1 } }], min_count = 1 } },
+]
+summary = "Req: Cleric 1st, patron deity Vecna. Add Listen and Spot to Cleric class skills, automatically sense any divination (scrying) observation attempt against you (Ex), and add to Cleric spell list: 1st disguise self, 2nd darkvision, 3rd glibness, 4th arcane eye, 5th prying eyes, 6th analyze dweomer, 8th mind blank."
+page = 155
+
+# ------------------------------------------------------------------------------
+# Section 3: Tactical Feats (1, p. 156; Roofwalker in cityscape/feats.toml)
+# ------------------------------------------------------------------------------
+
+[[feats]]
+id = "Crowd Tactics"
+name = "Crowd Tactics"
+feat_types = ["Tactical"]
+requirements = [
+  { skill_ranks = { specs = [{ name = "Hide", is_type = false, min_ranks = 5 }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Dodge" }], excluded = [], min_count = 1 } },
+]
+summary = "Unlocks 3 tactical maneuvers in indifferent or friendly crowds: Moving with the Flow (enter crowd squares at no extra movement cost), One with the Crowd (+4 Hide in a crowd square), and Master of the Mob (+4 Diplomacy or Intimidate to direct a crowd)."
+page = 156

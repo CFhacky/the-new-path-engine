@@ -1,0 +1,298 @@
+format = "gladius.module"
+
+# ==============================================================================
+# D&D 3.5e Complete Divine — Base Classes (Ch. 1, pp. 5–20) + 2004-09 Errata
+# ==============================================================================
+
+[[classes]]
+id = "Favored Soul"
+name = "Favored Soul"
+zh_name = "天佑者"
+description = "Spontaneous 9-level divine spellcaster drawing from the Cleric spell list (Cha-based slots/eligibility, Wis-based save DCs) with three good saves, deity weapon Focus/Specialization, scaling energy resistances, flight wings, and alignment DR."
+kind = "base"
+hit_die = 8
+max_level = 20
+attack = "three_quarter"
+fortitude = "good"
+reflex = "good"
+will = "good"
+skill_points = 2
+class_skills = ["Concentration", "Craft (Alchemy)", "Craft (Armorsmithing)", "Craft (Weaponsmithing)", "Diplomacy", "Heal", "Jump", "Knowledge (Arcana)", "Profession", "Sense Motive", "Spellcraft", "TYPE.Craft", "TYPE.Profession"]
+page = 6
+bonus_feat_tracks = [
+  { id = "favored_soul_deity_weapon_focus", name = "Favored Soul Deity's Weapon Focus", levels = [3], allowed_feats = ["Weapon Focus"] },
+  { id = "favored_soul_deity_weapon_specialization", name = "Favored Soul Deity's Weapon Specialization", levels = [12], allowed_feats = ["Weapon Specialization"] },
+]
+features = [
+  { level = 1, anchor = "spells", name = "Spontaneous Divine Spellcasting", summary = "Spontaneously casts known Cleric list spells; minimum Cha = 10 + spell level and bonus slots from Cha, save DC = 10 + spell level + Wis modifier (swap 1 known spell at L4 and every even level)." },
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Favored souls are proficient with all simple weapons, with light and medium armor, and with shields (except tower shields). A favored soul is alos proficient with his diety's favored weapon.  Although a favored soul is not proficient with heavy armor, wearing it does not interfere with her spellcasting.", qualification = "not_assessed", execution = "not_implemented", note = "Level and RAW description recorded; no claim of a complete combat resolver.", anchor = "proficiencies" },
+  { level = 3, name = "Deity's Favor (optional replacement)", summary = "PHB II p.43: replaces deity weapon focus and specialization; one affected ally gains 3 × spell level temporary HP for spell level minutes. Actual Favored Soul 12 permits multiple affected allies. Uses overlap; if the spell grants temporary HP use the larger value and its duration. This extraordinary benefit does not change spell type.", qualification = "partial", execution = "partial", note = "One-use read-only benefit and recipient threshold resolved. Persistent overlapping temporary-HP pools are not committed by this probe." },
+  { level = 3, name = "Weapon Focus", summary = "At 3rd level, a favored soul gains the Weapon Focus feat with her deity's favored weapon. If the character already has that feat, she can choose a different one.", qualification = "not_assessed", execution = "not_implemented", note = "Level and RAW description recorded; no claim of a complete combat resolver.", anchor = "deity_weapon_focus" },
+  { level = 5, name = "Energy Resistance", summary = "At 5th level, a favored soul chooses an energy type and gains resistance 10 against that type. At 10th level and 15th level, the character gains resistance 10 against another energy type of her choosing.", qualification = "not_assessed", execution = "not_implemented", note = "Level and RAW description recorded; no claim of a complete combat resolver.", anchor = "energy_resistance_1" },
+  { level = 10, name = "Additional Energy Resistance", summary = "Choose another energy type; resistance 10.", qualification = "not_assessed", execution = "not_implemented", note = "Level and RAW description recorded; no claim of a complete combat resolver.", anchor = "energy_resistance_2" },
+  { level = 12, name = "Weapon Specialization", summary = "At 12th level, a favored soul gains the Weapon Specialization feat with her deity's favored weapon. If she already has that feat, she can choose a different one.", qualification = "not_assessed", execution = "not_implemented", note = "Level and RAW description recorded; no claim of a complete combat resolver.", anchor = "deity_weapon_specialization" },
+  { level = 15, name = "Additional Energy Resistance", summary = "Choose another energy type; resistance 10.", qualification = "not_assessed", execution = "not_implemented", note = "Level and RAW description recorded; no claim of a complete combat resolver.", anchor = "energy_resistance_3" },
+  { level = 17, name = "Wings", summary = "At 17th level, a favored soul gains wings and can fly at a speed of 60 feet (good maneuverability). A good-aligned favored soul grows feathered wings, and an evil-aligned favored soul gains batlike wings. A favored soul who is neither good nor evil may choose either type of wings.", qualification = "not_assessed", execution = "not_implemented", note = "Level and RAW description recorded; no claim of a complete combat resolver.", anchor = "wings" },
+  { level = 20, name = "Damage Reduction", summary = "A 20th-level favored soul gains damage reduction. If the character is lawful-aligned, the damage reduction is 10/silver. If the character is chaotic-aligned, the damage is 10/cold iron. A favored soul who is neither lawful nor chaotic may choose either type of damage reduction.", qualification = "not_assessed", execution = "not_implemented", note = "Level and RAW description recorded; no claim of a complete combat resolver.", anchor = "damage_reduction" },
+]
+[classes.casting]
+ability = "CHA"
+mode = "spontaneous"
+power = "divine"
+slots = [
+  { level = 1, slots = [5, 3] },
+  { level = 2, slots = [6, 4] },
+  { level = 3, slots = [6, 5] },
+  { level = 4, slots = [6, 6, 3] },
+  { level = 5, slots = [6, 6, 4] },
+  { level = 6, slots = [6, 6, 5, 3] },
+  { level = 7, slots = [6, 6, 6, 4] },
+  { level = 8, slots = [6, 6, 6, 5, 3] },
+  { level = 9, slots = [6, 6, 6, 6, 4] },
+  { level = 10, slots = [6, 6, 6, 6, 5, 3] },
+  { level = 11, slots = [6, 6, 6, 6, 6, 4] },
+  { level = 12, slots = [6, 6, 6, 6, 6, 5, 3] },
+  { level = 13, slots = [6, 6, 6, 6, 6, 6, 4] },
+  { level = 14, slots = [6, 6, 6, 6, 6, 6, 5, 3] },
+  { level = 15, slots = [6, 6, 6, 6, 6, 6, 6, 4] },
+  { level = 16, slots = [6, 6, 6, 6, 6, 6, 6, 5, 3] },
+  { level = 17, slots = [6, 6, 6, 6, 6, 6, 6, 6, 4] },
+  { level = 18, slots = [6, 6, 6, 6, 6, 6, 6, 5, 4, 3] },
+  { level = 19, slots = [6, 6, 6, 6, 6, 6, 6, 6, 6, 4] },
+  { level = 20, slots = [6, 6, 6, 6, 6, 6, 6, 6, 6, 6] },
+]
+known = [
+  { level = 1, slots = [4, 3] },
+  { level = 2, slots = [5, 3] },
+  { level = 3, slots = [5, 4] },
+  { level = 4, slots = [6, 4, 3] },
+  { level = 5, slots = [6, 5, 3] },
+  { level = 6, slots = [7, 5, 4, 3] },
+  { level = 7, slots = [7, 6, 4, 3] },
+  { level = 8, slots = [8, 6, 5, 4, 3] },
+  { level = 9, slots = [8, 6, 5, 4, 3] },
+  { level = 10, slots = [9, 6, 6, 5, 4, 3] },
+  { level = 11, slots = [9, 6, 6, 5, 4, 3] },
+  { level = 12, slots = [9, 6, 6, 6, 5, 4, 3] },
+  { level = 13, slots = [9, 6, 6, 6, 5, 4, 3] },
+  { level = 14, slots = [9, 6, 6, 6, 6, 5, 4, 3] },
+  { level = 15, slots = [9, 6, 6, 6, 6, 5, 4, 3] },
+  { level = 16, slots = [9, 6, 6, 6, 6, 6, 5, 4, 3] },
+  { level = 17, slots = [9, 6, 6, 6, 6, 6, 5, 4, 3] },
+  { level = 18, slots = [9, 6, 6, 6, 6, 6, 6, 5, 4, 3] },
+  { level = 19, slots = [9, 6, 6, 6, 6, 6, 6, 5, 4, 3] },
+  { level = 20, slots = [9, 6, 6, 6, 6, 6, 6, 6, 5, 4] },
+]
+[classes.magic]
+save_dc_ability = "WIS"
+list_access = [
+  { at_level = 1, list = "Cleric", divine_unless_on = [], target_class = "Favored Soul", power = "divine" },
+]
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple"], weapons = [], armor = ["light", "medium"], shields = ["buckler", "light", "heavy"] },
+]
+feature_values = [
+  { at_level = 3, name = "Deity's Weapon Focus", values = {  } },
+  { at_level = 5, name = "Energy Resistance", values = { resistance = "10", choices = "min(3,floor(CLASSLEVEL/5))" }, classification = { kind = "extraordinary", source = "Complete Divine printed p.8, Favored Soul: Energy Resistance. https://dtdnd.neocities.org/books/player/CompleteDivine.pdf" } },
+  { at_level = 12, name = "Deity's Weapon Specialization", values = {  } },
+  { at_level = 17, name = "Wings", values = { speed_feet = "60" }, classification = { kind = "extraordinary", source = "Complete Divine printed p.10, Favored Soul: Wings. https://dtdnd.neocities.org/books/player/CompleteDivine.pdf" } },
+  { at_level = 20, name = "Damage Reduction", values = { amount = "10" }, classification = { kind = "supernatural", source = "Complete Divine printed p.10, Favored Soul: Damage Reduction. https://dtdnd.neocities.org/books/player/CompleteDivine.pdf" } },
+]
+
+[[classes]]
+id = "Shugenja"
+name = "Shugenja"
+zh_name = "修验者"
+description = "Spontaneous 9-level Cha-based elemental divine spellcaster bound to one favored element (Air, Earth, Fire, or Water), barred from its opposite element, and sworn to a monastic Shugenja Order."
+kind = "base"
+hit_die = 6
+max_level = 20
+attack = "half"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 4
+class_skills = ["Concentration", "Craft (Alchemy)", "Craft (Armorsmithing)", "Craft (Weaponsmithing)", "Diplomacy", "Heal", "Knowledge (Arcana)", "Knowledge (Architecture and Engineering)", "Knowledge (Dungeoneering)", "Knowledge (Geography)", "Knowledge (History)", "Knowledge (Local)", "Knowledge (Nature)", "Knowledge (Nobility and Royalty)", "Knowledge (Religion)", "Knowledge (The Planes)", "Profession", "Spellcraft", "TYPE.Craft", "TYPE.Profession"]
+page = 10
+effects = [
+  { phase = "class", action = { action = "define_variable", name = "SenseElementsTimes", expression = "if(ClassLevel_shugenja>=11,3,if(ClassLevel_shugenja>=6,2,if(ClassLevel_shugenja>=1,1,0)))" }, source = { source = "cd_shugenja", rule_id = "35e:cd_shugenja:shugenja:senseelementstimes", reason = "Sense Elements daily uses" } },
+  { phase = "class", action = { action = "define_variable", name = "ElementFocusDCBonus", expression = "if(ClassLevel_shugenja>=1,1,0)" }, source = { source = "cd_shugenja", rule_id = "35e:cd_shugenja:shugenja:elementfocusdcbonus", reason = "Element Focus +1 save DC" } },
+]
+features = [
+  { level = 1, name = "Element Focus, Sense Elements 1/day, Shugenja Order", summary = "Element Focus (+1 save DC for spells of chosen element: Air, Earth, Fire, or Water). Sense Elements (Sp) 1/day detects chosen element within 10 ft/level. Prohibits opposing element spells.", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped.", anchor = "element_focus" },
+  { level = 1, anchor = "sense_elements", name = "Sense Elements 1/day", summary = "Su: Full-round action senses chosen element within 10 + 5/level ft. (Spellcraft check reveals exact magical/natural properties); rises to 2/day at L6 and 3/day at L11." },
+  { level = 1, anchor = "proficiencies", name = "Weapon and Armor Proficiency", summary = "Proficient with all simple weapons and short sword; no armor or shield proficiencies (wearing metal armor disrupts elemental attunement and blocks spellcasting for 24 hr)." },
+  { level = 6, name = "Sense Elements 2/day", summary = "Sense Elements uses increase to 2/day.", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 11, name = "Sense Elements 3/day", summary = "Sense Elements uses increase to 3/day.", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+]
+[classes.casting]
+ability = "CHA"
+mode = "spontaneous"
+power = "divine"
+slots = [
+  { level = 1, slots = [4, 3] },
+  { level = 2, slots = [5, 4] },
+  { level = 3, slots = [5, 5] },
+  { level = 4, slots = [6, 5, 3] },
+  { level = 5, slots = [6, 6, 4] },
+  { level = 6, slots = [6, 6, 5, 3] },
+  { level = 7, slots = [6, 6, 6, 4] },
+  { level = 8, slots = [6, 6, 6, 5, 3] },
+  { level = 9, slots = [6, 6, 6, 6, 4] },
+  { level = 10, slots = [6, 6, 6, 6, 5, 3] },
+  { level = 11, slots = [6, 6, 6, 6, 6, 4] },
+  { level = 12, slots = [6, 6, 6, 6, 6, 5, 3] },
+  { level = 13, slots = [6, 6, 6, 6, 6, 6, 4] },
+  { level = 14, slots = [6, 6, 6, 6, 6, 6, 5, 3] },
+  { level = 15, slots = [6, 6, 6, 6, 6, 6, 6, 4] },
+  { level = 16, slots = [6, 6, 6, 6, 6, 6, 6, 5, 3] },
+  { level = 17, slots = [6, 6, 6, 6, 6, 6, 6, 6, 4] },
+  { level = 18, slots = [6, 6, 6, 6, 6, 6, 6, 6, 5, 3] },
+  { level = 19, slots = [6, 6, 6, 6, 6, 6, 6, 6, 6, 4] },
+  { level = 20, slots = [6, 6, 6, 6, 6, 6, 6, 6, 6, 5] },
+]
+known = [
+  { level = 1, slots = [4, 2] },
+  { level = 2, slots = [5, 2] },
+  { level = 3, slots = [5, 3] },
+  { level = 4, slots = [6, 3, 1] },
+  { level = 5, slots = [6, 4, 2] },
+  { level = 6, slots = [7, 4, 2, 1] },
+  { level = 7, slots = [7, 5, 3, 2] },
+  { level = 8, slots = [8, 5, 3, 2, 1] },
+  { level = 9, slots = [8, 5, 4, 3, 2] },
+  { level = 10, slots = [9, 5, 4, 3, 2, 1] },
+  { level = 11, slots = [9, 5, 5, 4, 3, 2] },
+  { level = 12, slots = [9, 5, 5, 4, 3, 2, 1] },
+  { level = 13, slots = [9, 5, 5, 4, 4, 3, 2] },
+  { level = 14, slots = [9, 5, 5, 4, 4, 3, 2, 1] },
+  { level = 15, slots = [9, 5, 5, 4, 4, 4, 3, 2] },
+  { level = 16, slots = [9, 5, 5, 4, 4, 4, 3, 2, 1] },
+  { level = 17, slots = [9, 5, 5, 4, 4, 4, 3, 3, 2] },
+  { level = 18, slots = [9, 5, 5, 4, 4, 4, 3, 3, 2, 1] },
+  { level = 19, slots = [9, 5, 5, 4, 4, 4, 3, 3, 3, 2] },
+  { level = 20, slots = [9, 5, 5, 4, 4, 4, 3, 3, 3, 3] },
+]
+[classes.magic]
+list_access = [
+  { at_level = 1, list = "Cleric", divine_unless_on = [] },
+  { at_level = 1, list = "Druid", divine_unless_on = [] },
+]
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple"], weapons = ["Short Sword"], armor = [], shields = [] },
+]
+feature_values = [
+  { at_level = 1, name = "Element Focus", values = { dc_bonus = "1" }, classification = { kind = "extraordinary", source = "Complete Divine p.11" } },
+  { at_level = 1, name = "Sense Elements", values = { radius_feet = "10+5*CLASSLEVEL" }, daily_uses = "if(CLASSLEVEL>=11,3,if(CLASSLEVEL>=6,2,1))", classification = { kind = "supernatural", source = "Complete Divine p.12" } },
+]
+
+[[classes]]
+id = "Spirit Shaman"
+name = "Spirit Shaman"
+zh_name = "灵媒萨满"
+description = "Daily-retrieved spontaneous 9-level primal divine caster drawing from the Druid spell list (Wis-based slots/retrieval, Cha-based save DCs) accompanied by an incorporeal Spirit Guide and anti-spirit wards/chastisement."
+kind = "base"
+hit_die = 8
+max_level = 20
+attack = "three_quarter"
+fortitude = "good"
+reflex = "poor"
+will = "good"
+skill_points = 4
+class_skills = ["Concentration", "Craft (Alchemy)", "Craft (Armorsmithing)", "Craft (Weaponsmithing)", "Diplomacy", "Handle Animal", "Heal", "Knowledge (Geography)", "Knowledge (History)", "Knowledge (Local)", "Knowledge (Nature)", "Listen", "Profession", "Ride", "Spellcraft", "Spot", "Survival", "Swim", "TYPE.Craft", "TYPE.Profession"]
+page = 14
+pending = ["Recorded partial class. Native daily meditation, supported retrieval-time metamagic, exact-variant cast binding and recent-cast-aware class-specific recovery have English scene controls. Timed negative-level recovery, dynamic payment/context features, exceptional cost policies, full long-cast integration and other class abilities remain unfinished."]
+features = [
+  { level = 1, name = "Spell Retrieval", summary = "Druid-list divine casting: Wisdom for access/bonus slots, Charisma for DC; daily variants are fixed during one-hour meditation without ordinary spontaneous metamagic delay.", qualification = "partial", execution = "partial", note = "Recorded partial class. Native daily meditation, supported retrieval-time metamagic, exact-variant cast binding and recent-cast-aware class-specific recovery have English scene controls. Timed negative-level recovery, dynamic payment/context features, exceptional cost policies, full long-cast integration and other class abilities remain unfinished." },
+  { level = 1, name = "Spirit Guide", summary = "Internal guide grants Alertness; it is not a separate creature or familiar.", qualification = "not_implemented", execution = "not_implemented", note = "Source recorded; full source-specific execution remains unfinished. Spirit Guide Alertness uses the native bonus-feat grant.", anchor = "spirit_guide" },
+  { level = 1, name = "Wild Empathy", summary = "Influence animals using class level and Charisma; magical beasts excluded.", qualification = "partial", execution = "partial", note = "Native Spirit Shaman class-level plus current Charisma animal attitude resolution through shared Wild Empathy workflow, including timed interaction, observation/range/plane gates and English controls. Magical beasts explicitly excluded even at INT 1–2. Exceptional timing, retry adjudication and cross-class stacking remain unfinished.", anchor = "proficiencies" },
+  { level = 2, name = "Chastise Spirits", summary = "Standard-action pulse; class-level d6, 30 feet, Will half DC 10 + class level + Charisma; daily uses 3 + Charisma.", qualification = "partial", execution = "partial", note = "Native area damage and English scene controls: class-level d6, all eligible registered spirits within 30 feet/line of effect, Will half, one use/action, actual HP and injury concentration. Native spirit classification plus sourced additional categories. Weaken Spirits, exceptional defenses and complete scene discovery remain unfinished.", anchor = "chastise_spirits" },
+  { level = 3, name = "Detect Spirits", summary = "At-will spell-like detection using the printed spirit categories.", qualification = "partial", execution = "partial", note = "Native staged concentration detection, sourced cone/barriers/categories, actual injury/grapple/environment/non-damaging spell checks and English controls. Destroyed-spirit residuals have fixed location/plane, one original-power duration d6, dim detection and expiry without overwhelming stun. Actual activation injury sequencing, automatic cone/residual discovery, fractional HD and Guide Magic remain unfinished.", anchor = "detect_spirits" },
+  { level = 4, name = "Blessing of the Spirits", summary = "Ten-minute self rite; persistent protection against spirits until dismissed or dispelled.", qualification = "partial", execution = "partial", note = "Recorded timed self rite/lifecycle and English controls, typed current resistance baseline and +2 spirit-origin resistance save benefit in native spell/SLA, delayed enchantment and Chastise paths. Native casts freeze original spirit classification; temporary additional categories have source/profile/expiry binding. AC, mental-control/summoned contact, source exceptions and complete interruption sequencing remain unfinished.", anchor = "blessing_of_the_spirits" },
+  { level = 5, name = "Follow the Guide", summary = "One enchantment save retry one round later at the original DC.", qualification = "partial", execution = "partial", note = "Recorded failed native ongoing Enchantment save queues an independent one-round-later retry at original DC. Actual current saves/Countersong, supernatural-use guard, one-time resolution and source effect ending are integrated with English controls. Nonspell enchantments, suppression provenance, Lucky/Guardian interactions and historical replay remain unfinished.", anchor = "follow_the_guide" },
+  { level = 6, name = "Ghost Warrior", summary = "Held weapons gain ghost touch; use normal AC against incorporeal touch attacks.", qualification = "partial", execution = "partial", note = "Native held-weapon ghost touch and incoming incorporeal touch versus normal AC, with English controls. Melee resolves ordinary nonmagical immunity/separate damage-ignore and Ghost Strike/Weaken exceptions without granting magic enhancement/DR bypass. Holding/suppression evidence is manual; changing selected weapons invalidates old holding evidence. Full hand lifecycle, automatic AC assembly, exceptional defenses and source effect delivery remain unfinished.", anchor = "ghost_warrior" },
+  { level = 7, name = "Warding of the Spirits", summary = "One-minute rite once daily; spirit-focused circle protection for ten minutes per level.", qualification = "partial", execution = "partial", note = "Recorded one-minute daily rite with actual initial action/use, interruption and injury concentration, completion-time center contact, captured SLA CL and timed ten-foot outward emanation. Native sourced recipient resistance saves and self AC share nonstacking spirit protection. Non-self center paths bind actual positions. Actual status events preserve original expiry. Supported native weapon melee, held touch, single ray, Eldritch Blast and Spirit Form touch consume sourced nonstacking recipient deflection. Ordinary/Greater single-effect targeted dispel uses the captured CL and actual source-to-center geometry; successful checks end that circle, and dismissal requires touch-range access. Current covered hosts reject new spirit possessions without SR, preserving earlier possessions and original onset/source. Historical circle coverage, other attacks, ongoing mental control, summoned entry/contact, inward binding, automatic geometry and complete source-casting resource linkage remain unfinished.", anchor = "warding_of_the_spirits" },
+  { level = 9, name = "Spirit Form", summary = "One-minute incorporeality once daily, increasing to twice at 15 and three times at 20.", qualification = "partial", execution = "partial", note = "Native standard-action transformation, one-minute lifetime and 1/2/3 daily uses at class levels 9/15/20. Temporary derived incorporeality preserves base body/subtypes and feeds selected native ray, critical and precision consumers. Corporeal physical weapon delivery and unresolved incoming weapon paths are blocked while transformed. Native derived AC removes ordinary material armor/shields and positive natural armor, retains force Shield, and adds current Charisma as nonstacking Deflection (minimum +1). Native special melee touch uses Dexterity, actual d20/d6, ordinary critical confirmation, concealment/Blind-Fight, magic-only DR bypass and shared HP damage. Ghost-touch equipment, optional attack riders, Horizontal movement through solids spends one native move action, checks source-confirmed exterior adjacency/force barriers and crossed-object space, and records actual interior status. Ending inside requires actual resolved materialization before further native actions. Unstructured nonweapon sources, Source-resolved suppression/restoration updates form consumers without extending original duration or refunding a use; independent incorporeal sources remain. Interior cover/perception, automatic suppression geometry and automatic materialization remain unfinished.", anchor = "spirit_form" },
+  { level = 10, name = "Guide Magic", summary = "Guide maintains one concentration effect; shaman can act independently.", qualification = "partial", execution = "partial", note = "Native free-action Guide Magic assignment to Detect Spirits, class Detect Magic, Detect Evil or Augment Familiar, independent concentration, standard-action return, single-guide exclusivity and source-specific supernatural suppression. Independent suppression instances block assignment until all end; lost guided detection is archived and does not return automatically; Augment Familiar enters its original duration tail. Self-maintained detection is not silently reassigned. Other concentration spell/SLA paths, direct switching and automatic suppression geometry remain unfinished.", anchor = "guide_magic" },
+  { level = 11, name = "Recall Spirit", summary = "Weekly raise-dead-like recovery within one round, stabilized at -1 HP without ordinary loss penalties.", qualification = "partial", execution = "partial", note = "Recorded timed weekly SLA revival, defensive/grapple/native current damage and continuous-damage injury checks, harmless SR, -1 stable HP, damaged-zero recovery and classified ordinary poison/disease cures. Weapon/native-event aliases cannot repeat one injury. Incapacitating activation sequencing, earlier ongoing-damage timing, special bodies, exception policies and companion lifecycle remain unfinished.", anchor = "recall_spirit" },
+  { level = 13, name = "Exorcism", summary = "Full-round class-level plus Charisma check against possession; success bars same-victim repossession for 24 hours.", qualification = "partial", execution = "partial", note = "Recorded sourced actual possession binding, Spirit Shaman 13 full-round class-level/CHA check versus actual possessor HD/current CHA, once-only attempt records, relationship removal and same-pair 24-hour ban with English controls. Source-specific body return/placement, lingering effects and exceptional access remain unfinished.", anchor = "exorcism" },
+  { level = 16, name = "Weaken Spirits", summary = "Exchange each three Chastise damage dice for one round of selected defense loss; successful Will prevents weakening.", qualification = "partial", execution = "partial", note = "Native Chastise exchange and timed failed-save effects; SR zero and supported DR suppression consumers, with automatic expiry and English controls. Full incorporeal defenses/movement, source suppression, mixed adamantine bypass and exceptional interactions remain unfinished.", anchor = "weaken_spirits" },
+  { level = 17, name = "Spirit Journey", summary = "Daily self-only spirit-world travel based on Shadow Walk.", qualification = "not_implemented", execution = "not_implemented", note = "Source recorded; full source-specific execution remains unfinished. Spirit Guide Alertness uses the native bonus-feat grant.", anchor = "spirit_journey" },
+  { level = 19, name = "Favored of the Spirits", summary = "Eight-hour, 1000-XP protective rite with contingent recovery.", qualification = "partial", execution = "partial", note = "Recorded eight-hour native self rite, 1,000 actual XP with level-floor/payment proof, interruption/injury checks and completed protection. Native incoming HP damage and ability damage/drain trigger one Heal before death/zero-score consequences, using current Spirit Shaman class level. Actual dismissal/dispel/suppression events preserve costs and discharge. Exceptional Heal bodies/mental sources, full massive-damage timing, nonstandard loss paths and automatic source dispelling remain unfinished.", anchor = "favored_of_the_spirits" },
+  { level = 20, name = "Spirit Who Walks", summary = "Fey treatment for magical effects and DR 5/cold iron.", qualification = "partial", execution = "partial", note = "Native level-20 DR 5/cold iron and humanoid-to-fey magical target treatment. Shared spell/tapestry/effect-theft targeting and spirit classification consume the magical type without rewriting the physical actor. Perfect Self replacement conflicts require acquisition precedence; full type-sensitive consumers and source exceptions remain unfinished.", anchor = "spirit_who_walks" },
+]
+[classes.casting]
+ability = "WIS"
+mode = "spontaneous"
+power = "divine"
+slots = [
+  { level = 1, slots = [3, 2] },
+  { level = 2, slots = [4, 3] },
+  { level = 3, slots = [5, 4, 2] },
+  { level = 4, slots = [6, 5, 3] },
+  { level = 5, slots = [6, 6, 4, 2] },
+  { level = 6, slots = [6, 6, 5, 3] },
+  { level = 7, slots = [6, 6, 6, 4, 2] },
+  { level = 8, slots = [6, 6, 6, 5, 3] },
+  { level = 9, slots = [6, 6, 6, 6, 4, 2] },
+  { level = 10, slots = [6, 6, 6, 6, 5, 3] },
+  { level = 11, slots = [6, 6, 6, 6, 6, 4, 2] },
+  { level = 12, slots = [6, 6, 6, 6, 6, 5, 3] },
+  { level = 13, slots = [6, 6, 6, 6, 6, 6, 4, 2] },
+  { level = 14, slots = [6, 6, 6, 6, 6, 6, 5, 3] },
+  { level = 15, slots = [6, 6, 6, 6, 6, 6, 6, 4, 2] },
+  { level = 16, slots = [6, 6, 6, 6, 6, 6, 6, 5, 3] },
+  { level = 17, slots = [6, 6, 6, 6, 6, 6, 6, 6, 4, 2] },
+  { level = 18, slots = [6, 6, 6, 6, 6, 6, 6, 6, 5, 3] },
+  { level = 19, slots = [6, 6, 6, 6, 6, 6, 6, 6, 6, 4] },
+  { level = 20, slots = [6, 6, 6, 6, 6, 6, 6, 6, 6, 5] },
+]
+known = [
+  { level = 1, slots = [3, 1] },
+  { level = 2, slots = [3, 2] },
+  { level = 3, slots = [3, 2, 1] },
+  { level = 4, slots = [3, 3, 1] },
+  { level = 5, slots = [3, 3, 1, 1] },
+  { level = 6, slots = [3, 3, 2, 1] },
+  { level = 7, slots = [3, 3, 2, 1, 1] },
+  { level = 8, slots = [3, 3, 2, 2, 1] },
+  { level = 9, slots = [3, 3, 3, 2, 1, 1] },
+  { level = 10, slots = [3, 3, 3, 2, 2, 1] },
+  { level = 11, slots = [3, 3, 3, 3, 2, 1, 1] },
+  { level = 12, slots = [3, 3, 3, 3, 2, 2, 1] },
+  { level = 13, slots = [3, 3, 3, 3, 3, 2, 1, 1] },
+  { level = 14, slots = [3, 3, 3, 3, 3, 2, 2, 1] },
+  { level = 15, slots = [3, 3, 3, 3, 3, 3, 2, 1, 1] },
+  { level = 16, slots = [3, 3, 3, 3, 3, 3, 2, 2, 1] },
+  { level = 17, slots = [3, 3, 3, 3, 3, 3, 3, 2, 1, 1] },
+  { level = 18, slots = [3, 3, 3, 3, 3, 3, 3, 2, 2, 1] },
+  { level = 19, slots = [3, 3, 3, 3, 3, 3, 3, 3, 2, 2] },
+  { level = 20, slots = [3, 3, 3, 3, 3, 3, 3, 3, 3, 2] },
+]
+[classes.magic]
+save_dc_ability = "CHA"
+bonus_feats = [
+  { level = 1, feat = "Alertness" },
+]
+list_access = [
+  { at_level = 1, list = "Druid", divine_unless_on = [], target_class = "Spirit Shaman", power = "divine" },
+]
+proficiencies = [
+  { level = 1, weapon_groups = [], weapons = ["Club", "Dagger", "Dart", "Handaxe", "Javelin", "Longspear", "Quarterstaff", "Shortspear", "Spear", "Sling", "Shortbow", "Throwing Axe"], armor = ["light"], shields = ["buckler", "light", "heavy"] },
+]
+feature_values = [
+  { at_level = 2, name = "Chastise Spirits", values = {  }, daily_uses = "3+max(CHA,0)", classification = { kind = "supernatural", source = "Complete Divine, printed p.17, Chastise Spirits: https://dtdnd.neocities.org/books/player/CompleteDivine.pdf" } },
+  { at_level = 3, name = "Detect Spirits", values = {  }, classification = { kind = "spell_like", source = "Complete Divine, printed p.17, Detect Spirits: https://dtdnd.neocities.org/books/player/CompleteDivine.pdf" } },
+  { at_level = 4, name = "Blessing of the Spirits", values = {  }, classification = { kind = "spell_like", source = "Complete Divine, printed p.17, Blessing of the Spirits: https://dtdnd.neocities.org/books/player/CompleteDivine.pdf" } },
+  { at_level = 5, name = "Follow the Guide", values = {  }, classification = { kind = "supernatural", source = "Complete Divine, printed p.17, Follow the Guide: https://dtdnd.neocities.org/books/player/CompleteDivine.pdf" } },
+  { at_level = 6, name = "Ghost Warrior", values = {  }, classification = { kind = "supernatural", source = "Complete Divine, printed p.17, Ghost Warrior: https://dtdnd.neocities.org/books/player/CompleteDivine.pdf" } },
+  { at_level = 7, name = "Warding of the Spirits", values = {  }, daily_uses = "1", classification = { kind = "spell_like", source = "Complete Divine, printed p.17, Warding of the Spirits: https://dtdnd.neocities.org/books/player/CompleteDivine.pdf" } },
+  { at_level = 9, name = "Spirit Form", values = {  }, daily_uses = "if(CLASSLEVEL>=20,3,if(CLASSLEVEL>=15,2,1))", classification = { kind = "supernatural", source = "Complete Divine, printed p.17, Spirit Form: https://dtdnd.neocities.org/books/player/CompleteDivine.pdf" } },
+  { at_level = 10, name = "Guide Magic", values = {  }, classification = { kind = "supernatural", source = "Complete Divine, printed p.18, Guide Magic: https://dtdnd.neocities.org/books/player/CompleteDivine.pdf" } },
+  { at_level = 11, name = "Recall Spirit", values = {  }, classification = { kind = "spell_like", source = "Complete Divine, printed p.18, Recall Spirit: https://dtdnd.neocities.org/books/player/CompleteDivine.pdf" } },
+  { at_level = 13, name = "Exorcism", values = {  }, classification = { kind = "supernatural", source = "Complete Divine, printed p.18, Exorcism: https://dtdnd.neocities.org/books/player/CompleteDivine.pdf" } },
+  { at_level = 16, name = "Weaken Spirits", values = {  }, classification = { kind = "supernatural", source = "Complete Divine, printed p.18, Weaken Spirits: https://dtdnd.neocities.org/books/player/CompleteDivine.pdf" } },
+  { at_level = 17, name = "Spirit Journey", values = {  }, daily_uses = "1", classification = { kind = "spell_like", source = "Complete Divine, printed p.18, Spirit Journey: https://dtdnd.neocities.org/books/player/CompleteDivine.pdf" } },
+  { at_level = 19, name = "Favored of the Spirits", values = {  }, classification = { kind = "spell_like", source = "Complete Divine, printed p.18, Favored of the Spirits: https://dtdnd.neocities.org/books/player/CompleteDivine.pdf" } },
+]
+

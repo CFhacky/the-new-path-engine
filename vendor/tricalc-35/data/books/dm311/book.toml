@@ -1,0 +1,13 @@
+format = "gladius.book"
+id = "dm311"
+title = "Dragon Magazine 311"
+zh_title = "龙杂志第311期"
+publisher = "Paizo Publishing (Official Licensed)"
+edition = "3.5e"
+tier = "dragon_magazine"
+stage = "rewritten"
+bahamut_pcc = "data/35e/paizo/dragon_magazine/311/dm311.pcc"
+includes = [
+  "feats_and_spell_templates.toml",
+  "variants_and_classes.toml",
+]

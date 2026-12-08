@@ -1,0 +1,17 @@
+format = "gladius.book"
+id = "phb_30e"
+title = "Player's Handbook - Core Rulebook I v.3.0"
+zh_title = "玩家手册 v.3.0"
+publisher = "Wizards of the Coast"
+edition = "3.0e"
+tier = "wotc_legacy"
+stage = "rewritten"
+errata = "2002-05"
+bahamut_pcc = "data/3e/wizards_of_the_coast/core/players_handbook/_players_handbook.pcc"
+includes = [
+  "skills_and_races.toml",
+  "classes_30e.toml",
+  "feats_30e.toml",
+  "spells_30e.toml",
+  "equipment_30e.toml",
+]

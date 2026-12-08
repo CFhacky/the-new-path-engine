@@ -1,0 +1,9 @@
+format = "gladius.book"
+id = "wotc_web_enhancements"
+title = "Wizards of the Coast Web Enhancements (3.5e)"
+zh_title = "威世智官方网页增补 (3.5e)"
+publisher = "Wizards of the Coast"
+edition = "3.5e"
+tier = "wotc_supplement"
+stage = "rewritten"
+includes = ["classes_prestige.toml"]

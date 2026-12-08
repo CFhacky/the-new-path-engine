@@ -1,0 +1,239 @@
+format = "gladius.module"
+
+# ==============================================================================
+# D&D 3.5e OGL — Big Eyes, Small Mouth d20 Revised (Guardians of Order, 2004)
+# Module 8: Chapter 11 Anime Toys (p. 98), Vehicles (Table 11-3, pp. 102–105),
+#           and Bonus Material: Mecha Creation Chassis (pp. 157–172)
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# Section 1: Chapter 11 Anime Toys & Signature Gadgets (2 Items, p. 98)
+# ------------------------------------------------------------------------------
+
+[[equipment]]
+id = "Transformation Trinket"
+name = "Transformation Trinket"
+weight_lb = 0.5
+type_tags = ["Wondrous", "AnimeToy", "PersonalGear"]
+slot = "none"
+summary = "BESM Anime Toy (Chapter 11, p. 98): Magical Girl compact/wand or Sentai henshin wrist-changer paired with Alternate Form or Item of Power to trigger instantaneous battle-costume transformation."
+page = 98
+
+[[equipment]]
+id = "Monster Capture Capsule"
+name = "Monster Capture Capsule"
+weight_lb = 0.5
+type_tags = ["Gear", "AnimeToy", "PersonalGear"]
+slot = "none"
+summary = "BESM Anime Toy (Chapter 11, p. 98): Pocket-sized spatial containment sphere or sealing talisman used by Pet Monster Trainers with Train a Cute Monster to house and deploy tamed pocket monsters."
+page = 98
+
+# ------------------------------------------------------------------------------
+# Section 2: Table 11-3 Automobiles, Motorcycles & Heavy Road Vehicles (14 Items, pp. 102–104)
+# ------------------------------------------------------------------------------
+
+[[equipment]]
+id = "Compact Car"
+name = "Compact Car"
+weight_lb = 2200.0
+type_tags = ["Vehicle", "Land", "Automobile"]
+slot = "none"
+summary = "BESM Vehicle (Table 11-3; Skill: Drive [Car]): Top Speed 160 mph, Armour 4, 50 Hit Points; compact city hatchback or coupe."
+page = 103
+
+[[equipment]]
+id = "Passenger Car"
+name = "Passenger Car"
+weight_lb = 3200.0
+type_tags = ["Vehicle", "Land", "Automobile"]
+slot = "none"
+summary = "BESM Vehicle (Table 11-3; Skill: Drive [Car]): Top Speed 160 mph, Armour 5, 60 Hit Points; standard four-door sedan or police cruiser."
+page = 103
+
+[[equipment]]
+id = "Pickup Truck"
+name = "Pickup Truck"
+weight_lb = 4200.0
+type_tags = ["Vehicle", "Land", "Automobile"]
+slot = "none"
+summary = "BESM Vehicle (Table 11-3; Skill: Drive [Small Truck]): Top Speed 160 mph, Armour 6, 70 Hit Points; rugged open-bed utility pickup."
+page = 103
+
+[[equipment]]
+id = "Race Car"
+name = "Race Car"
+weight_lb = 2000.0
+type_tags = ["Vehicle", "Land", "Automobile"]
+slot = "none"
+summary = "BESM Vehicle (Table 11-3; Skill: Drive [Car]): Top Speed 300 mph, Armour 5, 60 Hit Points; high-downforce Formula/GT racing machine favored by Hot Rod characters."
+page = 103
+
+[[equipment]]
+id = "Sports Car"
+name = "Sports Car"
+weight_lb = 2800.0
+type_tags = ["Vehicle", "Land", "Automobile"]
+slot = "none"
+summary = "BESM Vehicle (Table 11-3; Skill: Drive [Car]): Top Speed 200 mph, Armour 4, 50 Hit Points; sleek street-racing coupe or exotic supercar."
+page = 103
+
+[[equipment]]
+id = "Sport/Utility Vehicle"
+name = "Sport/Utility Vehicle"
+weight_lb = 4800.0
+type_tags = ["Vehicle", "Land", "Automobile"]
+slot = "none"
+summary = "BESM Vehicle (Table 11-3 'Sport/Utility'; Skill: Drive [Small Truck]): Top Speed 160 mph, Armour 6, 70 Hit Points; four-wheel-drive off-road SUV."
+page = 103
+
+[[equipment]]
+id = "Stretched Limousine"
+name = "Stretched Limousine"
+weight_lb = 5500.0
+type_tags = ["Vehicle", "Land", "Automobile"]
+slot = "none"
+summary = "BESM Vehicle (Table 11-3; Skill: Drive [Car]): Top Speed 160 mph, Armour 5, 60 Hit Points; luxury executive limousine."
+page = 103
+
+[[equipment]]
+id = "Van"
+name = "Van"
+weight_lb = 5000.0
+type_tags = ["Vehicle", "Land", "Automobile"]
+slot = "none"
+summary = "BESM Vehicle (Table 11-3; Skill: Drive [Small Truck]): Top Speed 150 mph, Armour 7, 80 Hit Points; surveillance, cargo, or tactical team van."
+page = 103
+
+[[equipment]]
+id = "Scooter"
+name = "Scooter"
+weight_lb = 220.0
+type_tags = ["Vehicle", "Land", "Motorcycle"]
+slot = "none"
+summary = "BESM Vehicle (Table 11-3; Skill: Drive [Motorcycle]): Top Speed 120 mph, Armour 2 (rider exposed), 30 Hit Points; nimble urban motor scooter."
+page = 103
+
+[[equipment]]
+id = "Dirt Bike"
+name = "Dirt Bike"
+weight_lb = 260.0
+type_tags = ["Vehicle", "Land", "Motorcycle"]
+slot = "none"
+summary = "BESM Vehicle (Table 11-3; Skill: Drive [Motorcycle]): Top Speed 140 mph, Armour 3 (rider exposed), 40 Hit Points; off-road motocross motorcycle."
+page = 103
+
+[[equipment]]
+id = "Motorbike"
+name = "Motorbike"
+weight_lb = 420.0
+type_tags = ["Vehicle", "Land", "Motorcycle"]
+slot = "none"
+summary = "BESM Vehicle (Table 11-3; Skill: Drive [Motorcycle]): Top Speed 180 mph, Armour 3 (rider exposed), 40 Hit Points; high-performance cyberpunk/street superbike."
+page = 103
+
+[[equipment]]
+id = "Heavy Truck"
+name = "Heavy Truck"
+weight_lb = 14000.0
+type_tags = ["Vehicle", "Land", "Truck"]
+slot = "none"
+summary = "BESM Oversized Vehicle (Table 11-3; Skill: Drive [Small Truck/Big Rig]): Top Speed 150 mph, Armour 8, 90 Hit Points; heavy commercial or military transport truck."
+page = 103
+
+[[equipment]]
+id = "Bus"
+name = "Bus"
+weight_lb = 20000.0
+type_tags = ["Vehicle", "Land", "Bus"]
+slot = "none"
+summary = "BESM Oversized Vehicle (Table 11-3; Skill: Drive [Big Rig]): Top Speed 120 mph, Armour 9, 100 Hit Points; multi-passenger city or tour bus."
+page = 103
+
+[[equipment]]
+id = "Big Rig"
+name = "Big Rig"
+weight_lb = 35000.0
+type_tags = ["Vehicle", "Land", "Truck"]
+slot = "none"
+summary = "BESM Oversized Vehicle (Table 11-3; Skill: Drive [Big Rig]): Top Speed 150 mph, Armour 10, 110 Hit Points; 18-wheeler tractor-trailer rig or mobile mecha hauler."
+page = 103
+
+# ------------------------------------------------------------------------------
+# Section 3: Table 11-3 Helicopters & Fixed-Wing Aircraft (5 Items, p. 104)
+# ------------------------------------------------------------------------------
+
+[[equipment]]
+id = "Light Helicopter"
+name = "Light Helicopter"
+weight_lb = 2500.0
+type_tags = ["Vehicle", "Air", "Helicopter"]
+slot = "none"
+summary = "BESM Aircraft (Table 11-3; Skill: Pilot [Helicopter]): Top Speed 200 mph, Armour 4, 50 Hit Points; civilian news, police, or executive scout helicopter."
+page = 104
+
+[[equipment]]
+id = "Utility Helicopter"
+name = "Utility Helicopter"
+weight_lb = 10000.0
+type_tags = ["Vehicle", "Air", "Helicopter"]
+slot = "none"
+summary = "BESM Aircraft (Table 11-3; Skill: Pilot [Helicopter]): Top Speed 200 mph, Armour 7, 80 Hit Points; medium transport/rescue rotorcraft."
+page = 104
+
+[[equipment]]
+id = "Combat Helicopter"
+name = "Combat Helicopter"
+weight_lb = 15000.0
+type_tags = ["Vehicle", "Air", "Helicopter", "Military"]
+slot = "none"
+summary = "BESM Military Aircraft (Table 11-3; Skill: Pilot [Helicopter]): Top Speed 300 mph, Armour 10, 80 Hit Points; armored attack gunship."
+page = 104
+
+[[equipment]]
+id = "Light Airplane"
+name = "Light Airplane"
+weight_lb = 2400.0
+type_tags = ["Vehicle", "Air", "Airplane"]
+slot = "none"
+summary = "BESM Aircraft (Table 11-3; Skill: Pilot [Light Airplane]): Top Speed 350 mph, Armour 4, 50 Hit Points; single- or twin-propeller aircraft."
+page = 104
+
+[[equipment]]
+id = "Combat Jet"
+name = "Combat Jet"
+weight_lb = 30000.0
+type_tags = ["Vehicle", "Air", "Airplane", "Military"]
+slot = "none"
+summary = "BESM Military Aircraft (Table 11-3; Skill: Pilot [Jet Fighter]): Top Speed 2,500 mph (Mach 3+), Armour 16, 100 Hit Points; supersonic air-superiority interceptor."
+page = 104
+
+# ------------------------------------------------------------------------------
+# Section 4: Bonus Material — Mecha Creation Reference Chassis (3 Items, pp. 157–172)
+# ------------------------------------------------------------------------------
+
+[[equipment]]
+id = "Mecha Frame (Powered Suit)"
+name = "Mecha Frame (Powered Suit)"
+weight_lb = 450.0
+type_tags = ["Vehicle", "Mecha", "PoweredArmor"]
+slot = "none"
+summary = "BESM Mecha Chassis (Mecha Creation Rules, p. 157; Own a Big Mecha Ranks 1–2): Medium-to-Large exoskeleton/powered-armor battle suit enhancing wearer Strength, Armour DR, jump jets, and integrated ordnance."
+page = 157
+
+[[equipment]]
+id = "Mecha Frame (Standard Giant Robot)"
+name = "Mecha Frame (Standard Giant Robot)"
+weight_lb = 40000.0
+type_tags = ["Vehicle", "Mecha", "GiantRobot"]
+slot = "none"
+summary = "BESM Mecha Chassis (Mecha Creation Rules, p. 157; Own a Big Mecha Ranks 3–4; Skill: Pilot): Huge-to-Gargantuan tactical mobile suit or variable fighter built on Mecha Points with cockpit life support, heavy Armour DR, thrusters, and mecha-scale beam/ballistic weapons."
+page = 157
+
+[[equipment]]
+id = "Mecha Frame (Super Robot)"
+name = "Mecha Frame (Super Robot)"
+weight_lb = 200000.0
+type_tags = ["Vehicle", "Mecha", "SuperRobot"]
+slot = "none"
+summary = "BESM Mecha Chassis (Mecha Creation Rules, p. 157; Own a Big Mecha Ranks 5+; Skill: Pilot): Gargantuan-to-Colossal combining or legendary defender Super Robot equipped with Hyperflight, Force Fields, Exotic Mecha Abilities, and city-saving Special Attacks."
+page = 157

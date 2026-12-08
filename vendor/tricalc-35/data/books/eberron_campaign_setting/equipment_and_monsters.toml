@@ -1,0 +1,1204 @@
+format = "gladius.module"
+
+# ==============================================================================
+# D&D 3.5e Eberron Campaign Setting (2006-02 Errata) — Special Materials,
+# Exotic Weapons, Alchemical Gear, Dragonshards, Magic Items, Warforged
+# Components, Templates, Homunculi & Chapter 11 Monsters
+#
+# Cross-Book Canonical Deduplication Notes:
+#   - Eternal Wand (0–3), Scrying Shard, and Shiftweave are canonically defined
+#     in magic_item_compendium and omitted here.
+#   - Essence of the Guard is authored in races_of_eberron and omitted here.
+#   - Symbiont (Shadow Sibling) is canonically defined in fiend_folio and omitted
+#     here; ECS's four unique symbionts (Crawling Gauntlet, Living Breastplate,
+#     Tentacle Whip, Tongueworm) are authored here.
+#   - Living Spell template is canonically defined in monster_manual_3 and
+#     omitted here.
+#   - Changeling, Kalashtar, Shifter, and Warforged are authored in
+#     races_and_classes.toml.
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# Section 1: Special Materials & Bound-Elemental Item Modifiers (23)
+# ------------------------------------------------------------------------------
+
+[[equipment_modifiers]]
+id = "Bronzewood (Armor)"
+name = "Bronzewood (Armor)"
+cost_gp = 1000.0
+type_tags = ["BaseMaterial", "MasterworkQuality", "Armor"]
+item_types = ["Wooden", "Bronzewood", "Masterwork"]
+armor_check_penalty_delta = 1
+summary = "Hardness 10, 20 hp/in; replaces metal in light/medium armor (such as breastplate) with rigid Eldeen/Aereni wood (-10% weight, ACP lessened by 1, +2 circumstance Hide in woodland; wearable by Druids without breaking oath)."
+page = 126
+
+[[equipment_modifiers]]
+id = "Bronzewood (Weapon)"
+name = "Bronzewood (Weapon)"
+cost_gp = 500.0
+type_tags = ["BaseMaterial", "MasterworkQuality", "Weapon"]
+item_types = ["Wooden", "Bronzewood", "Masterwork"]
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "COMBAT.TOHIT", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Enhancement", source = { source = "ECS p.126", reason = "Bronzewood masterwork weapon" } } }, source = { source = "ECS p.126", reason = "Bronzewood (Weapon)" } },
+]
+summary = "Hardness 10, 20 hp/in; steel-hard wood (-10% weight; masterwork +1 enhancement to attack included; +500 gp/lb of normal weapon weight)."
+page = 126
+
+[[equipment_modifiers]]
+id = "Byeshk (Weapon)"
+name = "Byeshk (Weapon)"
+cost_gp = 1500.0
+type_tags = ["BaseMaterial", "MasterworkQuality", "Weapon"]
+item_types = ["Metal", "Byeshk", "Masterwork"]
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "COMBAT.TOHIT", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Enhancement", source = { source = "ECS p.126", reason = "Byeshk masterwork weapon" } } }, source = { source = "ECS p.126", reason = "Byeshk (Weapon)" } },
+]
+summary = "Hardness 8, 30 hp/in (+50% weight; masterwork included, +1,500 gp). Purple metal overcoming DR/byeshk of daelkyr, dolgaunts, and dolgrims; bludgeoning byeshk weapons deal +1 base damage."
+page = 126
+
+[[equipment_modifiers]]
+id = "Byeshk (Ammunition)"
+name = "Byeshk (Ammunition)"
+cost_gp = 30.0
+type_tags = ["BaseMaterial", "MasterworkQuality", "Ammunition"]
+item_types = ["Metal", "Byeshk", "Masterwork"]
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "COMBAT.TOHIT", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Enhancement", source = { source = "ECS p.126", reason = "Byeshk masterwork ammunition" } } }, source = { source = "ECS p.126", reason = "Byeshk (Ammunition)" } },
+]
+summary = "Hardness 8, 30 hp/in (+50% weight; masterwork +1 attack included, +30 gp/piece). Overcomes DR/byeshk; bludgeoning ammunition deals +1 damage."
+page = 126
+
+[[equipment_modifiers]]
+id = "Densewood"
+name = "Densewood"
+cost_gp = 0.0
+type_tags = ["BaseMaterial", "Weapon", "Shield"]
+item_types = ["Wooden", "Densewood"]
+summary = "Hardness 10, 20 hp/in (2x base cost, 2x base weight). Heavy Aereni timber giving wooden weapons and shields steel-grade hardness and hit points without metal."
+page = 126
+
+[[equipment_modifiers]]
+id = "Flametouched Iron (Weapon)"
+name = "Flametouched Iron (Weapon)"
+cost_gp = 1000.0
+type_tags = ["BaseMaterial", "MasterworkQuality", "Weapon"]
+item_types = ["Metal", "FlametouchedIron", "Good", "Masterwork"]
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "COMBAT.TOHIT", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Enhancement", source = { source = "ECS p.127", reason = "Flametouched Iron masterwork weapon" } } }, source = { source = "ECS p.127", reason = "Flametouched Iron (Weapon)" } },
+]
+summary = "Hardness 10, 30 hp/in (masterwork +1 attack included, +1,000 gp). Sacred Thrane ore treating the weapon as good-aligned for overcoming damage reduction of evil outsiders and undead."
+page = 127
+
+[[equipment_modifiers]]
+id = "Flametouched Iron (Ammunition)"
+name = "Flametouched Iron (Ammunition)"
+cost_gp = 20.0
+type_tags = ["BaseMaterial", "MasterworkQuality", "Ammunition"]
+item_types = ["Metal", "FlametouchedIron", "Good", "Masterwork"]
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "COMBAT.TOHIT", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Enhancement", source = { source = "ECS p.127", reason = "Flametouched Iron masterwork ammo" } } }, source = { source = "ECS p.127", reason = "Flametouched Iron (Ammunition)" } },
+]
+summary = "Hardness 10, 30 hp/in (masterwork +1 attack included, +20 gp/piece). Counts as good-aligned for overcoming damage reduction."
+page = 127
+
+[[equipment_modifiers]]
+id = "Flametouched Iron (Armor)"
+name = "Flametouched Iron (Armor)"
+cost_gp = 1500.0
+type_tags = ["BaseMaterial", "MasterworkQuality", "Armor"]
+item_types = ["Metal", "FlametouchedIron", "Masterwork"]
+armor_check_penalty_delta = 1
+summary = "Hardness 10, 30 hp/in (masterwork included, ACP lessened by 1). Grants wearer +1 effective Cleric level on Turn Undead checks and +1 resistance bonus on saves against evil outsider/undead spells and abilities."
+page = 127
+
+[[equipment_modifiers]]
+id = "Flametouched Iron (Shield)"
+name = "Flametouched Iron (Shield)"
+cost_gp = 750.0
+type_tags = ["BaseMaterial", "MasterworkQuality", "Shield"]
+item_types = ["Metal", "FlametouchedIron", "Masterwork"]
+armor_check_penalty_delta = 1
+summary = "Hardness 10, 30 hp/in (masterwork included, ACP lessened by 1, +750 gp). Grants +1 resistance bonus on saves against spells and abilities of evil outsiders and undead (does not stack with Flametouched Iron armor)."
+page = 127
+
+[[equipment_modifiers]]
+id = "Livewood"
+name = "Livewood"
+cost_gp = 0.0
+type_tags = ["BaseMaterial", "Weapon", "Shield"]
+item_types = ["Wooden", "Livewood"]
+summary = "Hardness 5, 10 hp/in (1.5x base cost). Aereni timber that remains biologically alive after shaping: heals 1 hp/hour when watered and sunlit, eligible for plant growth, speak with plants, and tree stride, and vulnerable to blight."
+page = 127
+
+[[equipment_modifiers]]
+id = "Mournlode"
+name = "Mournlode"
+cost_gp = 1400.0
+type_tags = ["BaseMaterial", "MasterworkQuality", "Weapon", "Armor"]
+item_types = ["Metal", "Mournlode", "Masterwork"]
+summary = "Purple-tinted Cyran iron alloy (masterwork included): weapons count as alchemical silver against undead DR without the -1 damage penalty; armor grants +2 sacred/profane resistance vs. undead energy drain and ability drain."
+page = 127
+
+[[equipment_modifiers]]
+id = "Riedran Crysteel"
+name = "Riedran Crysteel"
+cost_gp = 1500.0
+type_tags = ["BaseMaterial", "MasterworkQuality", "Weapon"]
+item_types = ["Metal", "Crystal", "Crysteel", "Masterwork"]
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "COMBAT.TOHIT", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Enhancement", source = { source = "ECS p.127", reason = "Riedran Crysteel masterwork weapon" } } }, source = { source = "ECS p.127", reason = "Riedran Crysteel" } },
+]
+summary = "Hardness 10, 30 hp/in (masterwork +1 attack included, +1,500 gp). Crystalline-iron Sarlonan alloy dealing +1 bonus weapon damage whenever its wielder has at least 1 psionic power point in reserve."
+page = 127
+
+[[equipment_modifiers]]
+id = "Soarwood"
+name = "Soarwood"
+cost_gp = 0.0
+type_tags = ["BaseMaterial"]
+item_types = ["Wooden", "Soarwood"]
+summary = "Hardness 6, 10 hp/in (4x base cost, 75% normal weight). Buoyant Aereni timber doubling water vessel speed and enabling elemental airships and skycoaches."
+page = 127
+
+[[equipment_modifiers]]
+id = "Targath"
+name = "Targath"
+cost_gp = 200.0
+type_tags = ["BaseMaterial", "Weapon"]
+item_types = ["Metal", "Targath"]
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "COMBAT.TOHIT", operation = "add", value = { numerator = -1, denominator = 1 }, source = { source = "ECS p.127", reason = "Targath soft metal penalty" } } }, source = { source = "ECS p.127", reason = "Targath" } },
+  { phase = "equipment", action = { action = "modify", modifier = { target = "COMBAT.DAMAGE", operation = "add", value = { numerator = -1, denominator = 1 }, source = { source = "ECS p.127", reason = "Targath soft metal penalty" } } }, source = { source = "ECS p.127", reason = "Targath" } },
+]
+summary = "Hardness 6, 10 hp/in. Soft medicinal alloy imposing -1 on attack and damage rolls (min 1) on weapons, overcoming DR/targath of deathless creatures, and granting +2 Fortitude save bonus against diseases while carried/worn."
+page = 127
+
+# --- Bound-Elemental Magic Armor & Weapon Special Abilities (pp. 265–266) ---
+
+[[equipment_modifiers]]
+id = "Burning (Armor)"
+name = "Burning"
+cost_gp = 90000.0
+type_tags = ["Magic", "Armor"]
+item_types = ["Armor"]
+summary = "Strong conjuration, CL 13th (+90,000 gp; Bind Elemental). Bound Medium fire elemental grants fire resistance 20 and wreathes wearer in flames dealing 1d6 fire damage to grappling/unarmed/natural-weapon attackers."
+page = 266
+
+[[equipment_modifiers]]
+id = "Stonemeld"
+name = "Stonemeld"
+cost_gp = 80000.0
+type_tags = ["Magic", "Armor"]
+item_types = ["Armor"]
+summary = "Strong conjuration, CL 13th (+80,000 gp; Bind Elemental). Bound Medium earth elemental grants acid resistance 20 and meld into stone at will on command."
+page = 266
+
+[[equipment_modifiers]]
+id = "Underwater Action"
+name = "Underwater Action"
+cost_gp = 86000.0
+type_tags = ["Magic", "Armor"]
+item_types = ["Armor"]
+summary = "Strong conjuration, CL 13th (+86,000 gp; Bind Elemental). Bound Medium water elemental grants cold resistance 20, water breathing, and a swim speed equal to base land speed (+8 Swim)."
+page = 266
+
+[[equipment_modifiers]]
+id = "Whirlwind"
+name = "Whirlwind"
+cost_gp = 90000.0
+type_tags = ["Magic", "Armor"]
+item_types = ["Armor"]
+summary = "Strong conjuration, CL 13th (+90,000 gp; Bind Elemental). Bound Medium air elemental grants electricity resistance 20 and fly 1/day (as overland flight) or 10-ft. whirlwind form 1/day."
+page = 266
+
+[[equipment_modifiers]]
+id = "Burning (Weapon)"
+name = "Burning"
+plus = 2
+type_tags = ["Magic", "Weapon"]
+item_types = ["Weapon"]
+summary = "Moderate conjuration, CL 9th (+2 bonus; Bind Elemental). Bound Small fire elemental deals +1d6 fire damage on hits (as flaming) plus +1d10 fire on crits, and ignites struck combustibles (Ref DC 14)."
+page = 266
+
+[[equipment_modifiers]]
+id = "Earthbound"
+name = "Earthbound"
+plus = 1
+type_tags = ["Magic", "Weapon"]
+item_types = ["Weapon"]
+summary = "Moderate conjuration, CL 9th (+1 bonus; Bind Elemental). Bound Small earth elemental grants +2 insight bonus on attack and damage rolls whenever both wielder and target touch the ground."
+page = 266
+
+[[equipment_modifiers]]
+id = "Finesse"
+name = "Finesse"
+plus = 3
+type_tags = ["Magic", "Weapon"]
+item_types = ["Weapon", "Light"]
+summary = "Moderate conjuration, CL 9th (+3 bonus, light weapons only; Bind Elemental). Bound Small air elemental grants the benefit of Weapon Finesse with this weapon and a +2 enhancement bonus to Dexterity while wielded."
+page = 266
+
+[[equipment_modifiers]]
+id = "Keeper's Fang"
+name = "Keeper's Fang"
+plus = 4
+type_tags = ["Magic", "Weapon"]
+item_types = ["Weapon", "Melee"]
+summary = "Strong necromancy [Evil], CL 15th (+4 bonus). Any living creature slain by a Keeper's Fang weapon has its soul trapped against raise dead, resurrection, and reincarnation (only wish/miracle can restore it)."
+page = 266
+
+[[equipment_modifiers]]
+id = "Waterborn"
+name = "Waterborn"
+plus = 1
+type_tags = ["Magic", "Weapon"]
+item_types = ["Weapon", "Melee"]
+summary = "Moderate conjuration, CL 9th (+1 bonus; Bind Elemental). Bound Small water elemental removes all underwater attack/damage penalties (allowing full slashing/bludgeoning melee attacks underwater as under freedom of movement)."
+page = 266
+
+# ------------------------------------------------------------------------------
+# Section 2: Exotic Weapons, Gear, Alchemical Items, Dragonshards & Magic Items (35)
+# ------------------------------------------------------------------------------
+
+# --- Table 6-1: Eberron Exotic Weapons (5, pp. 119–120 + 2006-02 Errata) ---
+
+[[equipment]]
+id = "Talenta Boomerang"
+name = "Talenta Boomerang"
+cost_gp = 15.0
+weight_lb = 1.0
+type_tags = ["Weapon", "Exotic", "Ranged", "Thrown", "Bludgeoning", "Slashing"]
+damage = "1d4"
+crit_mult = "x2"
+crit_range = 1
+wield = "Light"
+slot = "weapon"
+proficiency = "Talenta Boomerang"
+summary = "Exotic ranged thrown weapon (30-ft. range increment; Martial for Talenta halflings): deals 1d4 bludgeoning or slashing (Medium; 1d3 Small) and returns to thrower's square on a missed attack (DC 10 attack roll to catch)."
+page = 119
+
+[[equipment]]
+id = "Talenta Sharrash"
+name = "Talenta Sharrash"
+cost_gp = 18.0
+weight_lb = 10.0
+type_tags = ["Weapon", "Exotic", "Melee", "TwoHanded", "Slashing", "Reach"]
+damage = "1d10"
+crit_mult = "x2"
+crit_range = 2
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+proficiency = "Talenta Sharrash"
+summary = "Exotic two-handed reach polearm (10-ft. reach, trip; Martial for Talenta halflings): deals 1d10 slashing (Medium; 1d8 Small), critical 19–20/x2 (Errata 2006-02)."
+page = 119
+
+[[equipment]]
+id = "Talenta Tangat"
+name = "Talenta Tangat"
+cost_gp = 40.0
+weight_lb = 8.0
+type_tags = ["Weapon", "Exotic", "Melee", "TwoHanded", "Slashing"]
+damage = "1d10"
+crit_mult = "x2"
+crit_range = 3
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+proficiency = "Talenta Tangat"
+summary = "Exotic two-handed curved blade (Martial for Talenta halflings): deals 1d10 slashing (Medium; 1d8 Small), critical 18–20/x2."
+page = 119
+
+[[equipment]]
+id = "Valenar Double Scimitar"
+name = "Valenar Double Scimitar"
+cost_gp = 125.0
+weight_lb = 15.0
+type_tags = ["Weapon", "Exotic", "Melee", "TwoHanded", "Double", "Slashing"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 3
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+proficiency = "Valenar Double Scimitar"
+summary = "Exotic double melee weapon (Martial for Valenar elves): deals 1d6/1d6 slashing (Medium), critical 18–20/x2 on each blade."
+page = 119
+
+[[equipment]]
+id = "Xen'drik Boomerang"
+name = "Xen'drik Boomerang"
+cost_gp = 20.0
+weight_lb = 2.0
+type_tags = ["Weapon", "Exotic", "Ranged", "Thrown", "Bludgeoning"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "Xen'drik Boomerang"
+summary = "Exotic three-pronged thrown boomerang (20-ft. range increment; Martial for Xen'drik drow): deals 1d6 bludgeoning (Medium) and returns on a missed attack (DC 10 attack roll to catch)."
+page = 119
+
+# --- Adventuring, Civic & Clothing Gear (5, pp. 121–122) ---
+
+[[equipment]]
+id = "Glamerweave"
+name = "Glamerweave"
+cost_gp = 100.0
+weight_lb = 0.0
+type_tags = ["Goods", "Clothing"]
+slot = "body"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Diplomacy", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Circumstance", source = { source = "ECS p.122", reason = "Glamerweave attire" } } }, source = { source = "ECS p.122", reason = "Glamerweave" } },
+]
+summary = "Illusion-woven noble/artisan outfit (+100 gp added to noble's or entertainer's outfit) with subtle shifting lights granting a +1 circumstance bonus on Diplomacy checks."
+page = 122
+
+[[equipment]]
+id = "Identification Papers"
+name = "Identification Papers"
+cost_gp = 2.0
+weight_lb = 0.0
+type_tags = ["Goods", "Document"]
+slot = "none"
+summary = "House Sivis notarized Khorvaire civic identity parchment recording name, race, home nation, and residence (Forgery DC +5 due to arcane mark)."
+page = 122
+
+[[equipment]]
+id = "Identification Papers (With Portrait)"
+name = "Identification Papers (With Portrait)"
+cost_gp = 5.0
+weight_lb = 0.0
+type_tags = ["Goods", "Document"]
+slot = "none"
+summary = "House Sivis notarized identity document incorporating an inked likeness alongside arcane verification."
+page = 122
+
+[[equipment]]
+id = "Inquisitive's Kit"
+name = "Inquisitive's Kit"
+cost_gp = 300.0
+weight_lb = 4.0
+type_tags = ["Goods", "Tools"]
+slot = "none"
+summary = "Magnifying lens, tweezers, fingerprint/track powders, glass vials, and brushes granting a +2 circumstance bonus on Search checks to locate and analyze clues with the Investigate feat."
+page = 121
+
+[[equipment]]
+id = "Traveling Papers"
+name = "Traveling Papers"
+cost_gp = 0.2
+weight_lb = 0.0
+type_tags = ["Goods", "Document"]
+slot = "none"
+summary = "House Sivis / House Orien border-crossing transit pass specifying origin, destination, and authorized travel route across the Five Nations."
+page = 122
+
+# --- Alchemical Items (4, pp. 120–122) ---
+
+[[equipment]]
+id = "Acidic Fire"
+name = "Acidic Fire"
+cost_gp = 30.0
+weight_lb = 1.0
+type_tags = ["Goods", "Alchemical", "SplashWeapon", "Consumable"]
+slot = "none"
+summary = "Splash flask (10-ft. range increment; Craft [Alchemy] DC 25): direct hit deals 1d4 acid + 1d4 fire damage (plus 1 acid + 1 fire next round unless extinguished); 1 acid + 1 fire splash within 5 ft."
+page = 121
+
+[[equipment]]
+id = "Alchemist's Frost"
+name = "Alchemist's Frost"
+cost_gp = 25.0
+weight_lb = 1.0
+type_tags = ["Goods", "Alchemical", "SplashWeapon", "Consumable"]
+slot = "none"
+summary = "Splash flask (10-ft. range increment; Craft [Alchemy] DC 20): direct hit deals 1d6 cold damage (plus 1d6 cold next round unless scraped off); 1 cold splash damage within 5 ft."
+page = 121
+
+[[equipment]]
+id = "Alchemist's Spark"
+name = "Alchemist's Spark"
+cost_gp = 25.0
+weight_lb = 1.0
+type_tags = ["Goods", "Alchemical", "SplashWeapon", "Consumable"]
+slot = "none"
+summary = "Splash flask (10-ft. range increment; Craft [Alchemy] DC 20): direct hit deals 1d6 electricity damage (no ongoing damage); 1 electricity splash damage within 5 ft."
+page = 121
+
+[[equipment]]
+id = "Noxious Smokestick"
+name = "Noxious Smokestick"
+cost_gp = 80.0
+weight_lb = 0.5
+type_tags = ["Goods", "Alchemical", "Consumable"]
+slot = "none"
+summary = "Alchemical smoke stick (Craft [Alchemy] DC 25): fills a 10-ft. cube with opaque smoke (as fog cloud) for 1 round and forces living creatures inside to pass a DC 15 Fortitude save or become nauseated for 1 round."
+page = 122
+
+# --- Dragonshards (3, pp. 127–128) ---
+
+[[equipment]]
+id = "Eberron Dragonshard"
+name = "Eberron Dragonshard"
+cost_gp = 50.0
+weight_lb = 0.5
+type_tags = ["Goods", "Gem", "Dragonshard"]
+slot = "none"
+summary = "Pink-swirled crystalline shard dug from shallow soil; refined into arcane dust to substitute for magic item material costs and fuel general wondrous items such as eternal wands and cleansing stones."
+page = 127
+
+[[equipment]]
+id = "Khyber Dragonshard"
+name = "Khyber Dragonshard"
+cost_gp = 100.0
+weight_lb = 0.5
+type_tags = ["Goods", "Gem", "Dragonshard"]
+slot = "none"
+summary = "Midnight-blue/veined subterranean crystal possessing natural affinity for binding; required as the planar vessel for Bind Elemental items, elemental airships/galleons, and lightning rail engines."
+page = 128
+
+[[equipment]]
+id = "Siberys Dragonshard"
+name = "Siberys Dragonshard"
+cost_gp = 500.0
+weight_lb = 0.5
+type_tags = ["Goods", "Gem", "Dragonshard"]
+slot = "none"
+summary = "Amber-gold skyfall shard from the Ring of Siberys; channels and amplifies true Dragonmark powers in dragonmark focus items such as Speaking Stones and Wheels of Wind and Water."
+page = 128
+
+# --- ECS Magic & Dragonmark Focus Items (8, pp. 265–267) ---
+
+[[equipment]]
+id = "Arcane Signet Ring"
+name = "Arcane Signet Ring"
+cost_gp = 150.0
+weight_lb = 0.0
+type_tags = ["Magic", "Ring"]
+slot = "special"
+summary = "Faint universal, CL 1st. Dragonmarked house signet ring attuned to one bearer, stamping that individual's personal arcane mark onto documents or wax seals."
+page = 265
+
+[[equipment]]
+id = "Aureon's Spellshard"
+name = "Aureon's Spellshard"
+cost_gp = 6250.0
+weight_lb = 0.5
+type_tags = ["Magic", "Wondrous", "Spellbook"]
+slot = "none"
+summary = "Moderate divination, CL 11th. Faceted Eberron dragonshard functioning as a durable ink-free spellbook holding up to 500 pages of spells (scribing requires 24 hrs mental attunement per spell, zero gp material cost)."
+page = 265
+
+[[equipment]]
+id = "Cleansing Stone"
+name = "Cleansing Stone"
+cost_gp = 500.0
+weight_lb = 100.0
+type_tags = ["Magic", "Wondrous"]
+slot = "none"
+summary = "Faint transmutation, CL 1st. Civic Eberron dragonshard sphere embedded in squares and inns; touching it cleans dirt, grime, and stains from body and garments as prestidigitation."
+page = 265
+
+[[equipment]]
+id = "Collar of the Wild Bond"
+name = "Collar of the Wild Bond"
+cost_gp = 5000.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous", "DragonmarkFocus"]
+slot = "neck"
+summary = "Faint enchantment, CL 5th (Mark of Handling focus). When placed on an animal (and paired collar worn by a Mark of Handling heir), allows telepathic Handle Animal commands within 100 ft. and extends dominate animal duration to 1 hr/CL."
+page = 265
+
+[[equipment]]
+id = "Everbright Lantern"
+name = "Everbright Lantern"
+cost_gp = 212.0
+weight_lb = 3.0
+type_tags = ["Magic", "Wondrous", "LightSource"]
+slot = "none"
+summary = "Faint evocation, CL 3rd. Shutterable bullseye lantern housing an Eberron shard imbued with continual flame (60-ft. cone bright light, 120-ft. shadowy illumination, never consumes oil)."
+page = 265
+
+[[equipment]]
+id = "Keycharm"
+name = "Keycharm"
+cost_gp = 375.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous", "DragonmarkFocus"]
+slot = "none"
+summary = "Faint abjuration, CL 3rd (Mark of Warding focus). Linked miniature charm allowing a Mark of Warding heir to key alarm, arcane lock, fire trap, or glyph of warding spells so holders of linked keycharms bypass them safely and receive remote mental alerts."
+page = 266
+
+[[equipment]]
+id = "Speaking Stone"
+name = "Speaking Stone"
+cost_gp = 10000.0
+weight_lb = 50.0
+type_tags = ["Magic", "Wondrous", "DragonmarkFocus"]
+slot = "none"
+summary = "Moderate evocation, CL 9th (Mark of Scribing focus). Siberys dragonshard relay pedestal enabling any Gnome with Least/Lesser/Greater Mark of Scribing to transmit 25-word sending messages to other House Sivis message stations."
+page = 267
+
+[[equipment]]
+id = "Wheel of Wind and Water"
+name = "Wheel of Wind and Water"
+cost_gp = 10000.0
+weight_lb = 25.0
+type_tags = ["Magic", "Wondrous", "DragonmarkFocus"]
+slot = "none"
+summary = "Moderate transmutation, CL 9th (Mark of Storm focus). Siberys dragonshard helm wheel mounted on an airship or elemental galleon, allowing any Half-Elf bearing the Mark of Storm to mentally pilot its bound air or water elemental."
+page = 267
+
+# --- Warforged Components (9, pp. 267–270) ---
+
+[[equipment]]
+id = "Armblade"
+name = "Armblade"
+cost_gp = 2300.0
+weight_lb = 8.0
+type_tags = ["Magic", "Weapon", "Melee", "OneHanded", "Slashing", "Piercing", "WarforgedComponent"]
+damage = "1d8"
+crit_mult = "x3"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+summary = "Faint transmutation, CL 5th (Attached Warforged arm/hand component; Warforged only). +1 bastard sword/lance-like telescoping forearm blade dealing 1d8 slashing/piercing (x3 crit; +2 bonus against disarm, cannot be dropped)."
+page = 268
+
+[[equipment]]
+id = "Armbow"
+name = "Armbow"
+cost_gp = 20000.0
+weight_lb = 12.0
+type_tags = ["Magic", "Weapon", "Ranged", "Piercing", "WarforgedComponent"]
+damage = "1d8"
+crit_mult = "x2"
+crit_range = 2
+wield = "OneHanded"
+slot = "weapon"
+summary = "Moderate conjuration, CL 9th (Attached Warforged hand component; Warforged only). +2 repeating light crossbow (80-ft. range, 1d8, 19–20/x2) that generates its own magical bolts endlessly without reloading."
+page = 268
+
+[[equipment]]
+id = "Battlefist"
+name = "Battlefist"
+cost_gp = 2600.0
+weight_lb = 6.0
+type_tags = ["Magic", "Wondrous", "WarforgedComponent"]
+slot = "hands"
+summary = "Faint transmutation, CL 3rd (Attached Warforged hand component; Warforged only). Oversized spiked steel gauntlet granting +1 enhancement on slam attacks/damage, raising Warforged slam base damage from 1d4 to 1d8, and raising unarmed strike damage of a Warforged Monk by one size step."
+page = 268
+
+[[equipment]]
+id = "Disk of Energy Resistance (Minor)"
+name = "Disk of Energy Resistance (Minor)"
+cost_gp = 12000.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous", "WarforgedComponent"]
+slot = "neck"
+summary = "Faint abjuration, CL 3rd (Embedded Warforged chest/amulet component; Warforged only). Grants resistance 10 to one chosen energy type (acid, cold, electricity, fire, or sonic)."
+page = 268
+
+[[equipment]]
+id = "Disk of Energy Resistance (Major)"
+name = "Disk of Energy Resistance (Major)"
+cost_gp = 28000.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous", "WarforgedComponent"]
+slot = "neck"
+summary = "Moderate abjuration, CL 7th (Embedded Warforged chest/amulet component; Warforged only). Grants resistance 20 to one chosen energy type."
+page = 268
+
+[[equipment]]
+id = "Disk of Energy Resistance (Greater)"
+name = "Disk of Energy Resistance (Greater)"
+cost_gp = 44000.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous", "WarforgedComponent"]
+slot = "neck"
+summary = "Strong abjuration, CL 11th (Embedded Warforged chest/amulet component; Warforged only). Grants resistance 30 to one chosen energy type."
+page = 268
+
+[[equipment]]
+id = "Docent"
+name = "Docent"
+cost_gp = 15000.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous", "WarforgedComponent"]
+slot = "neck"
+summary = "Strong divination, CL 12th (Embedded Warforged chest/amulet component; Warforged only). Intelligent ancient Xen'drik sphere (Int/Wis/Cha 12–16+, Ego, telepathy with host, 60-ft. senses, multiple languages, and dedicated/lesser intelligent item powers such as detect magic or continual flame)."
+page = 268
+
+[[equipment]]
+id = "Essence of the Scout"
+name = "Essence of the Scout"
+cost_gp = 2500.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous", "WarforgedComponent"]
+slot = "neck"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Hide,Move Silently", operation = "add", value = { numerator = 5, denominator = 1 }, bonus_type = "Competence", source = { source = "ECS p.269", reason = "Essence of the Scout" } } }, source = { source = "ECS p.269", reason = "Essence of the Scout" } },
+]
+summary = "Faint illusion, CL 5th (Embedded Warforged chest/amulet component; Warforged only). Dampens plating clatter and sheen, granting +5 competence bonus on Hide and Move Silently checks."
+page = 269
+
+[[equipment]]
+id = "Wand Sheath"
+name = "Wand Sheath"
+cost_gp = 4000.0
+weight_lb = 2.0
+type_tags = ["Magic", "Wondrous", "WarforgedComponent"]
+slot = "wrist"
+summary = "Faint transmutation, CL 3rd (Embedded Warforged forearm/bracer component; Warforged only). Houses 1 wand inside the forearm, extending/retracting as a swift/free thought so the Warforged can activate the wand while keeping the hand free (cannot be disarmed)."
+page = 270
+
+# --- Wearable Daelkyr Symbionts (4, pp. 298–300) ---
+
+[[equipment]]
+id = "Crawling Gauntlet"
+name = "Crawling Gauntlet"
+cost_gp = 2000.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous", "Symbiont"]
+slot = "hands"
+summary = "Daelkyr symbiont (bonds for 1d2 Con damage on attachment/removal, Ego 5): grants host a primary claw natural attack (1d6 slashing Medium, +1 enhancement) and can detach to scuttle and fight independently while sharing empathic link."
+page = 299
+
+[[equipment]]
+id = "Living Breastplate"
+name = "Living Breastplate"
+cost_gp = 18000.0
+weight_lb = 15.0
+type_tags = ["Magic", "Armor", "Light", "Symbiont"]
+armor_bonus = 6
+max_dex_bonus = 5
+armor_check_penalty = -1
+arcane_failure_percent = 15
+slot = "body"
+summary = "Daelkyr symbiont (bonds for 1d4 Con damage, Ego 12): functions as a +1 light breastplate (+6 total AC, Max Dex +5, ACP -1, ASF 15%), grants DR 5/byeshk, +4 Con, stabilize automatically when dying, and transfers up to 1 hp/round between host and armor."
+page = 299
+
+[[equipment]]
+id = "Tentacle Whip"
+name = "Tentacle Whip"
+cost_gp = 8000.0
+weight_lb = 2.0
+type_tags = ["Magic", "Weapon", "Melee", "OneHanded", "Slashing", "Reach", "Symbiont"]
+damage = "1d4"
+crit_mult = "x2"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+summary = "Daelkyr symbiont (bonds for 1d3 Con damage, Ego 8): living 15-ft.-reach +1 whip grafted into forearm that deals lethal damage regardless of target armor, threatens 5–15 ft. squares, delivers host's touch spells, and stings for 1d3 Dex poison (Fort DC 13)."
+page = 300
+
+[[equipment]]
+id = "Tongueworm"
+name = "Tongueworm"
+cost_gp = 4500.0
+weight_lb = 0.5
+type_tags = ["Magic", "Wondrous", "Symbiont"]
+slot = "none"
+summary = "Daelkyr symbiont (replaces tongue for 1d2 Con damage, Ego 6): grants 5-ft. secondary sting attack delivering paralytic poison (Fort DC 12, 1d4 rounds paralysis) and +2 racial bonus on saves against poison."
+page = 300
+
+# ------------------------------------------------------------------------------
+# Section 3: Chapter 11 Templates (2, pp. 287–296)
+# ------------------------------------------------------------------------------
+
+[[templates]]
+id = "Horrid Animal"
+name = "Horrid Animal"
+kind = "inherited"
+playability = "non_playable"
+cr_adjustment = 2
+ability_adjustments = { CON = 4, WIS = 2 }
+type_override = "Dire Animal"
+summary = "Eldeen Reaches druidic war-bred animal template: becomes Dire Animal (Animal with all good saves), natural armor +5 (at least), +1d6 acid damage on primary natural attacks, Acid Immunity, Ill-Tempered (-4 Handle Animal/Wild Empathy), and Improved Natural Attack."
+page = 287
+
+[[templates]]
+id = "Magebred Animal"
+name = "Magebred Animal"
+kind = "inherited"
+playability = "non_playable"
+cr_adjustment = 1
+ability_adjustments = { STR = 2, DEX = 2, CON = 2 }
+summary = "House Vadalis dragonshard-bred domestic/war animal template (Int remains 2): +2 enhancement to natural armor, +4 to one physical ability and +2 to the other two, Excellent Learner (+2 max tricks, -2 Handle Animal DC), and 1 trait (Swift +10 ft. speed, Thick-Skinned +2 natural armor, or Tracking +4 Survival)."
+page = 295
+
+# ------------------------------------------------------------------------------
+# Section 4: Homunculi & Chapter 11 Eberron Monsters (27, pp. 276–304)
+# ------------------------------------------------------------------------------
+
+# --- Artificer Homunculi (5, pp. 285–287) ---
+
+[[races]]
+id = "Dedicated Wright"
+name = "Dedicated Wright"
+size = "T"
+speed_feet = 10
+creature_type = "Construct"
+ability_adjustments = { STR = -2, DEX = 0, WIS = 0, CHA = -4 }
+vision = ["Darkvision (60 ft.)", "Low-light"]
+playability = "non_playable"
+racial_hd = 1
+racial_hit_die = 10
+summary = "Tiny Construct (CR 1/2; Craft 4th CL, 2,100 gp + 160 XP). Anvil-backed workshop homunculus that remains at home performing 8 hrs/day of item crafting on its master's behalf after the Artificer initiates the item and expends gold/XP/prerequisites."
+page = 285
+
+[[races]]
+id = "Expeditious Messenger"
+name = "Expeditious Messenger"
+size = "T"
+speed_feet = 20
+creature_type = "Construct"
+ability_adjustments = { STR = -8, DEX = 8, INT = -2, WIS = 2, CHA = -2 }
+vision = ["Darkvision (60 ft.)", "Low-light"]
+playability = "non_playable"
+racial_hd = 1
+racial_hit_die = 10
+summary = "Tiny Construct (CR 1/2; fly 100 ft. [good]; Craft 4th CL, 1,450 gp + 112 XP). Winged courier homunculus sharing a 1-mile telepathic/speech link with its master so the master can converse remotely through the messenger."
+page = 285
+
+[[races]]
+id = "Furtive Filcher"
+name = "Furtive Filcher"
+size = "T"
+speed_feet = 50
+creature_type = "Construct"
+ability_adjustments = { STR = -4, DEX = 8, WIS = 2, CHA = -4 }
+vision = ["Darkvision (60 ft.)", "Low-light"]
+playability = "non_playable"
+racial_hd = 1
+racial_hit_die = 10
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Hide,Sleight of Hand", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "ECS p.286", reason = "Furtive Filcher stealth" } } }, source = { source = "ECS p.286", reason = "Furtive Filcher stealth" } },
+]
+summary = "Tiny Construct (CR 1/2; Craft 4th CL, 1,500 gp + 120 XP). Shadowy scouting and pickpocket homunculus with +8 racial bonus on Hide and Sleight of Hand checks."
+page = 286
+
+[[races]]
+id = "Iron Defender"
+name = "Iron Defender"
+size = "S"
+speed_feet = 50
+creature_type = "Construct"
+ability_adjustments = { STR = 4, DEX = 4, WIS = 0, CHA = -4 }
+vision = ["Darkvision (60 ft.)", "Low-light"]
+playability = "non_playable"
+racial_hd = 2
+racial_hit_die = 10
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "ECS p.287", reason = "Iron Defender natural armor" } } }, source = { source = "ECS p.287", reason = "Iron Defender natural armor" } },
+]
+summary = "Small Construct (CR 1; Craft 4th CL, 1,250 gp + 96 XP). Blade-plated steel hound guardian homunculus with +4 natural armor and a primary bite attack (1d6+3)."
+page = 287
+
+[[races]]
+id = "Packmate"
+name = "Packmate"
+size = "S"
+speed_feet = 30
+creature_type = "Construct"
+ability_adjustments = { STR = 4, DEX = 2, INT = -2, WIS = 2, CHA = -4 }
+vision = ["Darkvision (60 ft.)", "Low-light"]
+playability = "non_playable"
+racial_hd = 2
+racial_hit_die = 10
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "ECS p.285", reason = "Packmate natural armor" } } }, source = { source = "ECS p.285", reason = "Packmate natural armor" } },
+]
+summary = "Small Construct (CR 1). Multi-limbed iron-reinforced chest homunculus carrying gear, feeding potions to adjacent allies on mental command, and hurling stored flasks/vials."
+page = 285
+
+# --- Dinosaurs & Eberron Mounts (4, pp. 279–281, 302) ---
+
+[[races]]
+id = "Clawfoot"
+name = "Clawfoot"
+size = "M"
+speed_feet = 40
+creature_type = "Animal"
+ability_adjustments = { STR = 6, DEX = 6, CON = 4, INT = -8, WIS = 2, CHA = 0 }
+vision = ["Low-light"]
+playability = "non_playable"
+racial_hd = 2
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 3, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "ECS p.279", reason = "Clawfoot natural armor" } } }, source = { source = "ECS p.279", reason = "Clawfoot natural armor" } },
+]
+summary = "Medium Animal (Dinosaur) (CR 2; Scent). Talenta Plains halfling war-mount with talons (1d8+3), 2 foreclaws, bite, Pounce, and +8 racial bonus on Hide, Jump, Listen, Search, Spot, and Survival."
+page = 279
+
+[[races]]
+id = "Fastieth"
+name = "Fastieth"
+size = "M"
+speed_feet = 50
+creature_type = "Animal"
+ability_adjustments = { STR = 2, DEX = 8, CON = 4, INT = -8, WIS = 2, CHA = -2 }
+vision = ["Low-light"]
+playability = "non_playable"
+racial_hd = 2
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 3, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "ECS p.280", reason = "Fastieth natural armor" } } }, source = { source = "ECS p.280", reason = "Fastieth natural armor" } },
+]
+summary = "Medium Animal (Dinosaur) (CR 1; Scent). Fleet bipedal Talenta riding dinosaur with Quickness (Su/Ex: 1/hour boost land speed to 80 ft. and +2 dodge AC for 3 + Con mod rounds)."
+page = 280
+
+[[races]]
+id = "Glidewing"
+name = "Glidewing"
+size = "L"
+speed_feet = 20
+creature_type = "Animal"
+ability_adjustments = { STR = 6, DEX = 6, CON = 4, INT = -8, WIS = 4, CHA = 0 }
+vision = ["Low-light"]
+playability = "non_playable"
+racial_hd = 4
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "ECS p.280", reason = "Glidewing natural armor" } } }, source = { source = "ECS p.280", reason = "Glidewing natural armor" } },
+]
+summary = "Large Animal (Dinosaur) (CR 3; fly 70 ft. [average]; Space/Reach 10 ft./5 ft.). Pterosaur aerial mount of the Talenta halflings with Flyby Attack and Dive (double claw damage 2d6+6 on diving charge)."
+page = 280
+
+[[races]]
+id = "Valenar Riding Horse"
+name = "Valenar Riding Horse"
+size = "L"
+speed_feet = 70
+creature_type = "Animal"
+ability_adjustments = { STR = 6, DEX = 4, CON = 6, INT = -8, WIS = 2, CHA = -4 }
+vision = ["Low-light"]
+playability = "non_playable"
+racial_hd = 4
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "ECS p.302", reason = "Valenar Riding Horse natural armor" } } }, source = { source = "ECS p.302", reason = "Valenar Riding Horse natural armor" } },
+]
+summary = "Large Animal (CR 2; Scent; speed 70 ft.). Sacred swift warhorse of the Valenar elves with 2 hooves (1d6+3) and bite (1d4+1), Endurance, Run, and +4 racial Jump bonus; fiercely loyal to Valenar riders."
+page = 302
+
+# --- Aberrations & Symbiont Monsters (7, pp. 277, 283–284, 298–300) ---
+
+[[races]]
+id = "Carcass Crab"
+name = "Carcass Crab"
+size = "L"
+speed_feet = 30
+creature_type = "Aberration"
+ability_adjustments = { STR = 10, DEX = 2, CON = 6, INT = -8, WIS = 2, CHA = -8 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 5
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 10, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "ECS p.277", reason = "Carcass Crab armored shell (+6 base +4 battlefield debris)" } } }, source = { source = "ECS p.277", reason = "Carcass Crab shell" } },
+]
+summary = "Large Aberration (CR 3; Space/Reach 10 ft./10 ft.). Mournland scavenger crustacean gluing corpses and armor onto its adhesive shell (+4 extra armor, +10 Hide among battlefield wreckage), with 2 pincers (1d8+5 + Improved Grab) and poisonous spiny carapace."
+page = 277
+
+[[races]]
+id = "Dolgaunt"
+name = "Dolgaunt"
+size = "M"
+speed_feet = 30
+creature_type = "Aberration"
+ability_adjustments = { STR = 2, DEX = 6, CON = 2, INT = 2, WIS = 4, CHA = 0 }
+vision = ["Blindsight (60 ft.)"]
+favored_class = "Monk"
+playability = "playable"
+racial_hd = 2
+racial_hit_die = 8
+level_adjustment = 3
+damage_reduction = ["5/byeshk"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "ECS p.283", reason = "Dolgaunt natural armor" } } }, source = { source = "ECS p.283", reason = "Dolgaunt natural armor" } },
+]
+summary = "Medium Aberration (CR 2; 2d8 RHD + LA +3; Blindsight 60 ft., Sightless [immune to gaze/visual illusions]). Hobgoblin-derived daelkyr commander with 10-ft.-reach palm tentacles (1d3 + Improved Grab + Vitality Drain: 1d4 Con drain/round healing 5 hp per Con drained), DR 5/byeshk, Immunity to Disease. Favored Class: Monk."
+page = 283
+
+[[races]]
+id = "Dolgrim"
+name = "Dolgrim"
+size = "S"
+speed_feet = 30
+creature_type = "Aberration"
+ability_adjustments = { STR = 4, DEX = 2, CON = 2, INT = -4, CHA = -4 }
+vision = ["Darkvision (60 ft.)"]
+favored_class = "Fighter"
+playability = "playable"
+level_adjustment = 2
+damage_reduction = ["5/byeshk"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "ECS p.284", reason = "Dolgrim natural armor" } } }, source = { source = "ECS p.284", reason = "Dolgrim natural armor" } },
+]
+summary = "Small Aberration (CR 1; 0 RHD + LA +2). Four-armed, dual-brained goblinoid aberration crafted by the daelkyr: Dual Consciousness (rolls Will saves twice and keeps the higher result), Four Arms (wields up to 4 light weapons or two-handed weapon + shield + off-hand; Multiweapon Fighting), DR 5/byeshk. Favored Class: Fighter."
+page = 284
+
+[[races]]
+id = "Symbiont (Crawling Gauntlet)"
+name = "Symbiont (Crawling Gauntlet)"
+size = "T"
+speed_feet = 20
+creature_type = "Aberration"
+subtypes = ["Symbiont"]
+ability_adjustments = { STR = -4, DEX = 4, INT = 0, WIS = 2, CHA = 0 }
+vision = ["Blindsight (60 ft.)"]
+playability = "non_playable"
+racial_hd = 1
+racial_hit_die = 8
+summary = "Tiny Aberration (Symbiont) (CR 1/2; Ego 5). Sentient chitinous glove symbiont granting its host a +1 claw attack (1d6 Medium) and telepathy/share spells."
+page = 299
+
+[[races]]
+id = "Symbiont (Living Breastplate)"
+name = "Symbiont (Living Breastplate)"
+size = "S"
+speed_feet = 5
+creature_type = "Aberration"
+subtypes = ["Symbiont"]
+ability_adjustments = { STR = 0, DEX = 0, CON = 6, INT = 2, WIS = 4, CHA = 4 }
+vision = ["Blindsight (60 ft.)"]
+playability = "non_playable"
+racial_hd = 4
+racial_hit_die = 8
+damage_reduction = ["5/byeshk"]
+summary = "Small Aberration (Symbiont) (CR 2; Ego 12). Sentient organic breastplate symbiont bonding to a host's torso (+6 AC, DR 5/byeshk, +4 Con, auto-stabilize, shared hit points)."
+page = 299
+
+[[races]]
+id = "Symbiont (Tentacle Whip)"
+name = "Symbiont (Tentacle Whip)"
+size = "T"
+speed_feet = 15
+creature_type = "Aberration"
+subtypes = ["Symbiont"]
+ability_adjustments = { STR = -2, DEX = 6, CON = 2, INT = 0, WIS = 2, CHA = 2 }
+vision = ["Blindsight (60 ft.)"]
+playability = "non_playable"
+racial_hd = 1
+racial_hit_die = 8
+summary = "Tiny Aberration (Symbiont) (CR 1; Ego 8). Sentient 15-ft. whip-tentacle symbiont delivering touch spells and 1d3 Dex-poison stings."
+page = 300
+
+[[races]]
+id = "Symbiont (Tongueworm)"
+name = "Symbiont (Tongueworm)"
+size = "D"
+speed_feet = 10
+creature_type = "Aberration"
+subtypes = ["Symbiont"]
+ability_adjustments = { STR = -6, DEX = 4, CON = 2, INT = 0, WIS = 2, CHA = 0 }
+vision = ["Blindsight (60 ft.)"]
+playability = "non_playable"
+racial_hd = 1
+racial_hit_die = 8
+summary = "Diminutive Aberration (Symbiont) (CR 1/2; Ego 6). Mouth-grafted worm symbiont granting a 5-ft. paralytic poison sting (Fort DC 12) and +2 saves vs. poison."
+page = 300
+
+# --- Outsiders, Quori, Daelkyr & Inspired (5, pp. 281–283, 289–291, 296–298) ---
+
+[[races]]
+id = "Daelkyr"
+name = "Daelkyr"
+size = "M"
+speed_feet = 40
+creature_type = "Outsider"
+subtypes = ["Evil", "Extraplanar"]
+ability_adjustments = { STR = 16, DEX = 12, CON = 16, INT = 14, WIS = 14, CHA = 16 }
+vision = ["Darkvision (60 ft.)", "True Seeing"]
+playability = "non_playable"
+racial_hd = 20
+racial_hit_die = 8
+damage_reduction = ["15/byeshk"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 12, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "ECS p.281", reason = "Daelkyr natural armor" } } }, source = { source = "ECS p.281", reason = "Daelkyr natural armor" } },
+]
+summary = "Medium Outsider (Evil, Extraplanar) (CR 20; SR 31; DR 15/byeshk; Fast Healing 15). Alien flesh-sculpting lord of Xoriat wearing a Living Breastplate and Tentacle Whip, radiating Aura of Madness (30 ft., Will DC 28 or confusion), Corrupting Touch (6d6 + warp flesh), Slime Blast, and at-will baleful polymorph/insanity/teleport."
+page = 281
+
+[[races]]
+id = "Empty Vessel"
+name = "Empty Vessel (Chosen)"
+size = "M"
+speed_feet = 30
+creature_type = "Humanoid"
+subtypes = ["Human", "Psionic"]
+ability_adjustments = { CHA = 2 }
+favored_class = "Psion"
+playability = "playable"
+level_adjustment = 1
+summary = "Medium Humanoid (Human, Psionic) (LA +1). Riedran noble bloodline bred as willing hosts for Quori spirits: Naturally Psionic (+1 bonus PP/level), +2 Cha, +2 Bluff/Diplomacy/Intimidate, bonus 1st-level feat, and voluntary susceptibility to Quori possession (becoming an Inspired while possessed). Favored Class: Psion."
+page = 290
+
+[[races]]
+id = "Inspired"
+name = "Inspired"
+size = "M"
+speed_feet = 30
+creature_type = "Humanoid"
+subtypes = ["Human", "Psionic"]
+ability_adjustments = { INT = 4, WIS = 4, CHA = 6 }
+playability = "non_playable"
+racial_hd = 2
+racial_hit_die = 8
+summary = "Medium Humanoid (Human, Psionic) (CR +1/+2 template NPC). Empty Vessel actively inhabited by a Quori spirit of Dal Quor: merges Quori mental stats, skills, Dual Mind (+4 saves vs. mind-affecting, reroll failed Will saves), and psi-like abilities with the mortal vessel."
+page = 289
+
+[[races]]
+id = "Quori (Tsucora)"
+name = "Quori, Tsucora"
+size = "M"
+speed_feet = 40
+creature_type = "Outsider"
+subtypes = ["Evil", "Extraplanar", "Lawful", "Psionic", "Quori"]
+ability_adjustments = { STR = 6, DEX = 6, CON = 6, INT = 6, WIS = 6, CHA = 8 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 7
+racial_hit_die = 8
+damage_reduction = ["5/good"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 7, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "ECS p.296", reason = "Tsucora Quori natural armor" } } }, source = { source = "ECS p.296", reason = "Tsucora Quori natural armor" } },
+]
+summary = "Medium Outsider (Evil, Extraplanar, Lawful, Psionic, Quori) (CR 7; SR 18; DR 5/good; Acid/Cold/Electricity Resistance 10). Nightmare fiend of Dal Quor with 2 pincers, Terrifying Sting (1d4 + frightening mind-poison Will DC 17), Psionics (ML 7th: mindlink, brain lock, crisis of breath, dominate, recall agony), and Greater Teleport."
+page = 296
+
+[[races]]
+id = "Rakshasa (Zakya)"
+name = "Rakshasa, Zakya"
+size = "M"
+speed_feet = 40
+creature_type = "Outsider"
+subtypes = ["Native"]
+ability_adjustments = { STR = 6, DEX = 6, CON = 8, INT = 2, WIS = 4, CHA = 6 }
+vision = ["Darkvision (60 ft.)"]
+favored_class = "Fighter"
+playability = "playable"
+racial_hd = 7
+racial_hit_die = 8
+level_adjustment = 7
+damage_reduction = ["15/good and piercing"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 9, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "ECS p.297", reason = "Zakya Rakshasa natural armor" } } }, source = { source = "ECS p.297", reason = "Zakya Rakshasa natural armor" } },
+]
+summary = "Medium Outsider (Native) (CR 7; 7d8 RHD + LA +7; SR 27; DR 15/good and piercing). Martial tiger-fiend warrior of the Lords of Dust with Change Shape, Detect Thoughts (continuous), Martial Superiority (Weapon Focus/Weapon Specialization bonus feats), Vampiric Touch 3/day, and 1st-level Sorcerer casting. Favored Class: Fighter."
+page = 297
+
+# --- Deathless, Karrnathi Undead & Warforged Titan (6, pp. 276, 292–293, 301–304) ---
+
+[[races]]
+id = "Ascendant Councilor"
+name = "Ascendant Councilor"
+size = "M"
+speed_feet = 30
+creature_type = "Deathless"
+ability_adjustments = { STR = 4, DEX = 6, INT = 10, WIS = 12, CHA = 12 }
+vision = ["Darkvision (60 ft.)", "Low-light"]
+playability = "non_playable"
+racial_hd = 22
+racial_hit_die = 12
+damage_reduction = ["15/targath and evil"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "ECS p.276", reason = "Ascendant Councilor natural armor" } } }, source = { source = "ECS p.276", reason = "Ascendant Councilor natural armor" } },
+]
+summary = "Medium Deathless (CR 18; SR 28; Turn Resistance +6; DR 15/targath and evil). Supreme Aereni Undying Court elder fueled by positive energy (healed by cure spells, harmed by inflict), with Positive Energy Lash, Consecrate Aura, Tongues, and high-level Cleric/Wizard spellcasting."
+page = 276
+
+[[races]]
+id = "Karrnathi Skeleton"
+name = "Karrnathi Skeleton"
+size = "M"
+speed_feet = 30
+creature_type = "Undead"
+ability_adjustments = { STR = 4, DEX = 4, INT = 0, WIS = 0, CHA = 2 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 3
+racial_hit_die = 12
+damage_reduction = ["5/bludgeoning"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 3, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "ECS p.292", reason = "Karrnathi Skeleton natural armor" } } }, source = { source = "ECS p.292", reason = "Karrnathi Skeleton natural armor" } },
+]
+summary = "Medium Undead (CR 3; Turn Resistance +2; Immunity to Cold; DR 5/bludgeoning). Intelligent (Int 11) elite undead soldier of Karrnath retaining tactical discipline, Two-Weapon Fighting with dual scimitars, and martial weapon/armor proficiencies."
+page = 292
+
+[[races]]
+id = "Karrnathi Zombie"
+name = "Karrnathi Zombie"
+size = "M"
+speed_feet = 30
+creature_type = "Undead"
+ability_adjustments = { STR = 6, DEX = 0, INT = 0, WIS = 0, CHA = 2 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 6
+racial_hit_die = 12
+damage_reduction = ["5/slashing"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "ECS p.293", reason = "Karrnathi Zombie natural armor" } } }, source = { source = "ECS p.293", reason = "Karrnathi Zombie natural armor" } },
+]
+summary = "Medium Undead (CR 3; Turn Resistance +2; DR 5/slashing). Intelligent (Int 11), unhindered (not Single Actions Only!) Karrnathi shock-trooper corpse armored in half-plate with martial weapons and shields."
+page = 293
+
+[[races]]
+id = "Undying Councilor"
+name = "Undying Councilor"
+size = "M"
+speed_feet = 30
+creature_type = "Deathless"
+ability_adjustments = { DEX = 2, INT = 2, WIS = 4, CHA = 2 }
+vision = ["Darkvision (60 ft.)", "Low-light"]
+favored_class = "Wizard"
+playability = "playable"
+racial_hd = 12
+racial_hit_die = 12
+level_adjustment = 5
+damage_reduction = ["10/targath and bludgeoning"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 5, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "ECS p.301", reason = "Undying Councilor natural armor" } } }, source = { source = "ECS p.301", reason = "Undying Councilor natural armor" } },
+]
+summary = "Medium Deathless (CR +2 / sample CR 14; 12d12 RHD + LA +5; Turn Resistance +4; DR 10/targath and bludgeoning). Positive-energy immortal Aereni elf elder with Aura of Glory, Positive Energy Burst, Consecrate, Dispel Evil, Heal, and Seeming SLAs. Favored Class: Wizard."
+page = 301
+
+[[races]]
+id = "Undying Soldier"
+name = "Undying Soldier"
+size = "M"
+speed_feet = 30
+creature_type = "Deathless"
+ability_adjustments = { STR = 4, DEX = 2, INT = 0, WIS = 2, CHA = 2 }
+vision = ["Darkvision (60 ft.)", "Low-light"]
+playability = "non_playable"
+racial_hd = 4
+racial_hit_die = 12
+damage_reduction = ["5/targath"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "ECS p.302", reason = "Undying Soldier natural armor" } } }, source = { source = "ECS p.302", reason = "Undying Soldier natural armor" } },
+]
+summary = "Medium Deathless (CR 2; Turn Resistance +2; DR 5/targath). Positive-energy guardian warrior of Aerenal's City of the Dead with Smite Evil 1/day, bless weapon at will on its greatsword/scimitar, and cure healing."
+page = 302
+
+[[races]]
+id = "Warforged Titan"
+name = "Warforged Titan"
+size = "H"
+speed_feet = 30
+creature_type = "Construct"
+ability_adjustments = { STR = 18, DEX = -2, INT = -6, WIS = 0, CHA = -4 }
+vision = ["Darkvision (60 ft.)", "Low-light"]
+playability = "non_playable"
+racial_hd = 16
+racial_hit_die = 10
+damage_reduction = ["10/adamantine"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 15, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "ECS p.302", reason = "Warforged Titan adamantine plating" } } }, source = { source = "ECS p.302", reason = "Warforged Titan natural armor" } },
+]
+summary = "Huge Construct (CR 8; Space/Reach 15 ft./15 ft.; DR 10/adamantine). Pre-Warforged House Cannith siege colossus (non-Living Construct) armed with integrated Gargantuan axe (3d8+9, x3) and maul (2d8+9, x3 plus Awesome Blow/concussive slam), Trample (2d8+13), and crew platforms."
+page = 302

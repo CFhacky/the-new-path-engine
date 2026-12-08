@@ -1,0 +1,353 @@
+format = "gladius.module"
+
+# ==============================================================================
+# D&D 3.0e (3.5e-Adapted) Magic of Faerun — Chapter 6 Potions, Rings, Rods,
+# Staves, and Minor & Major Artifacts
+#
+# Cross-Book Canonical Deduplication Notes:
+#   - Potions reprinted in `ghostwalk` (Oil of Animate Dead) and
+#     `magic_item_compendium` (Dragon's Draught [all 10 chromatic/metallic
+#     varieties]) are omitted here.
+#   - Rings reprinted in `complete_arcane` (Ring of Lore, Ring of Spell-Battle)
+#     and `magic_item_compendium` (Bone Ring, Ring of the Darkhidden, Ring of
+#     Nine Lives) are omitted here.
+#   - Rods and Staves reprinted in `complete_arcane` (Rod of Fury, Staff of
+#     Entrapment, Staff of Ethereal Action, Staff of Eyes, Staff of Fiendish
+#     Darkness, Staff of Skulls, Staff of Transportation, Staff of Vision) and
+#     `magic_item_compendium` (Rod of Silence, Rod of Surprises, Rod of Viscid
+#     Globs, Rod of Whips) are omitted here.
+#   - Artifacts canonically defined in `city_of_splendors_waterdeep` (Azureedge)
+#     and `frcs` (Crown of Horns) are omitted here.
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# Section 1: Potions, Elixirs & Salves (4, p. 145)
+# ------------------------------------------------------------------------------
+
+[[equipment]]
+id = "Potion of Infertility"
+name = "Potion of Infertility"
+cost_gp = 150.0
+weight_lb = 0.0
+type_tags = ["Magic", "Potion", "Consumable"]
+slot = "none"
+summary = "Faint necromancy, CL 3rd. Prevents conception in a humanoid drinker for 1 month (harmless, reversible via remove curse or neutralize poison)."
+page = 145
+
+[[equipment]]
+id = "Elixir of Horus-Re"
+name = "Elixir of Horus-Re"
+cost_gp = 6500.0
+weight_lb = 0.0
+type_tags = ["Magic", "Potion", "Consumable"]
+slot = "none"
+summary = "Moderate conjuration/evocation, CL 11th. Solar Mulhorandi draught curing 3d8+11 hp, neutralizing poison/disease, and wreathing the drinker in searing sunlight damaging nearby undead."
+page = 145
+
+[[equipment]]
+id = "Moondraught"
+name = "Moondraught"
+cost_gp = 1500.0
+weight_lb = 0.0
+type_tags = ["Magic", "Potion", "Consumable"]
+slot = "none"
+summary = "Moderate conjuration, CL 8th. Silvery Selunite potion (per official Errata) curing 4d8+8 hp and soothing lycanthropic fury (+4 bonus on Control Shape checks for 24 hours)."
+page = 145
+
+[[equipment]]
+id = "Moonfire Salve"
+name = "Moonfire Salve"
+cost_gp = 2500.0
+weight_lb = 0.5
+type_tags = ["Magic", "Potion", "Consumable"]
+slot = "none"
+summary = "Moderate abjuration/evocation, CL 9th. Sacred luminescent ointment of Selune removing curses/diseases or coating a weapon to strike as ghost touch and +2d6 vs. undead for 1 hour."
+page = 145
+
+# ------------------------------------------------------------------------------
+# Section 2: Magic Rings (6, pp. 145–146)
+# ------------------------------------------------------------------------------
+
+[[equipment]]
+id = "Aribeth's Ring"
+name = "Aribeth's Ring"
+cost_gp = 50000.0
+weight_lb = 0.0
+type_tags = ["Magic", "Ring"]
+slot = "special"
+summary = "Strong abjuration, CL 15th. Neverwinter paladin's ring granting Spell Resistance 17 and Cold Resistance 10."
+page = 145
+
+[[equipment]]
+id = "Commander's Ring"
+name = "Commander's Ring"
+cost_gp = 120000.0
+weight_lb = 0.0
+type_tags = ["Magic", "Ring"]
+slot = "special"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "AC.Deflection", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Deflection", source = { source = "MoF p.145", reason = "Commander's Ring" } } }, source = { source = "MoF p.145", reason = "Commander's Ring AC" } },
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SAVE.Fortitude,Reflex,Will", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Resistance", source = { source = "MoF p.145", reason = "Commander's Ring" } } }, source = { source = "MoF p.145", reason = "Commander's Ring saves" } },
+]
+summary = "Strong abjuration/evocation, CL 12th. Cormyrian high-command signet granting +2 deflection AC, +2 resistance on saves, 3/day daylight, feather fall, knock, and wall of force, and sensing all Purple Dragon Rings within 100 ft. (coexists with a Purple Dragon Ring without using a 2nd ring slot)."
+page = 145
+
+[[equipment]]
+id = "Purple Dragon Ring"
+name = "Purple Dragon Ring"
+cost_gp = 2125.0
+weight_lb = 0.0
+type_tags = ["Magic", "Ring"]
+slot = "special"
+summary = "Faint divination/evocation, CL 3rd. Officer's ring of Cormyr's Purple Dragons granting at-will light and detect poison (does not count toward the two-ring limit when worn alongside a Commander's Ring)."
+page = 146
+
+[[equipment]]
+id = "Ring of Disease Immunity"
+name = "Ring of Disease Immunity"
+cost_gp = 8000.0
+weight_lb = 0.0
+type_tags = ["Magic", "Ring"]
+slot = "special"
+summary = "Faint conjuration, CL 5th. Renders the wearer completely immune to natural and magical diseases and restores +1 extra hit point per day of rest."
+page = 145
+
+[[equipment]]
+id = "Ring of Dragons"
+name = "Ring of Dragons"
+cost_gp = 25000.0
+weight_lb = 0.0
+type_tags = ["Magic", "Ring"]
+slot = "special"
+summary = "Moderate enchantment/evocation, CL 11th. Carved dragon-scale band granting Draconic speech, +4 bonus on Diplomacy with dragons, +2 saves vs. dragon breath/frightful presence, and 1/week telepathic call to dragons within 10 miles."
+page = 145
+
+[[equipment]]
+id = "Ring of Might"
+name = "Ring of Might"
+cost_gp = 4000.0
+weight_lb = 0.0
+type_tags = ["Magic", "Ring"]
+slot = "special"
+summary = "Faint transmutation, CL 5th. Iron-banded ring granting the wearer Improved Unarmed Strike and 1d8 Medium unarmed strike damage."
+page = 146
+
+# ------------------------------------------------------------------------------
+# Section 3: Magic Rods (6, pp. 147–148)
+# ------------------------------------------------------------------------------
+
+[[equipment]]
+id = "Rod of Cats (MoF)"
+name = "Rod of Cats (MoF)"
+cost_gp = 25000.0
+weight_lb = 5.0
+type_tags = ["Magic", "Rod", "Weapon", "Simple", "Melee", "Bludgeoning", "Double"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 1
+wield = "TwoHanded"
+slot = "weapon"
+proficiency = "Quarterstaff"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Climb,Hide,Move Silently", operation = "add", value = { numerator = 10, denominator = 1 }, bonus_type = "Competence", source = { source = "MoF p.147", reason = "Rod of Cats" } } }, source = { source = "MoF p.147", reason = "Rod of Cats" } },
+]
+summary = "Moderate transmutation, CL 9th (50 charges). +1/+1 quarterstaff concealing masterwork thieves' tools, granting Low-Light Vision, +10 competence on Climb, Hide, and Move Silently, and expending charges for cat's grace and feline stealth."
+page = 147
+
+[[equipment]]
+id = "Rod of Displacement"
+name = "Rod of Displacement"
+cost_gp = 48600.0
+weight_lb = 5.0
+type_tags = ["Magic", "Rod"]
+slot = "none"
+summary = "Moderate illusion/transmutation, CL 9th (50 charges). Grants 2/day jump and knock at will without charges, and expends charges to cloak the wielder in displacement or dimension door."
+page = 147
+
+[[equipment]]
+id = "Rod of Mirrors"
+name = "Rod of Mirrors"
+cost_gp = 40200.0
+weight_lb = 5.0
+type_tags = ["Magic", "Rod"]
+slot = "none"
+summary = "Strong abjuration/illusion, CL 13th (50 charges). Silvered rod whose tip unfolds into a hand mirror, expending charges for mirror image, scrying, and spell turning."
+page = 148
+
+[[equipment]]
+id = "Rod of Spheres"
+name = "Rod of Spheres"
+cost_gp = 8600.0
+weight_lb = 5.0
+type_tags = ["Magic", "Rod"]
+slot = "none"
+summary = "Faint evocation/transmutation, CL 5th (50 charges). Conjures glowing buoyant force spheres functioning as dancing lights, Tenser's floating disk cargo lifters, and feather fall cushions."
+page = 148
+
+[[equipment]]
+id = "Rod of Spiders"
+name = "Rod of Spiders"
+cost_gp = 40000.0
+weight_lb = 5.0
+type_tags = ["Magic", "Rod"]
+slot = "none"
+summary = "Moderate conjuration/transmutation, CL 9th (50 charges). Drow spider-tipped rod expending charges for spider climb, web,spider poison touch, and summoning monstrous spiders."
+page = 148
+
+[[equipment]]
+id = "Rod of Tuning"
+name = "Rod of Tuning"
+cost_gp = 84400.0
+weight_lb = 5.0
+type_tags = ["Magic", "Rod"]
+slot = "none"
+summary = "Strong evocation/conjuration, CL 13th (50 charges). Forked resonant bardic rod granting +4 Perform checks and expending charges for silence, shatter, shout, and harmonic healing."
+page = 148
+
+# ------------------------------------------------------------------------------
+# Section 4: Magic Staves (5, p. 150)
+# ------------------------------------------------------------------------------
+
+[[equipment]]
+id = "Staff of Miracles"
+name = "Staff of Miracles"
+cost_gp = 77000.0
+weight_lb = 5.0
+type_tags = ["Magic", "Staff"]
+slot = "none"
+summary = "Strong conjuration/evocation, CL 13th (50 charges). Ancient Myth Drannor multi-faith staff casting bless, prayer, cure serious wounds (1 charge), flame strike, raise dead, and heal (2 charges)."
+page = 150
+
+[[equipment]]
+id = "Staff of the Night"
+name = "Staff of the Night"
+cost_gp = 30000.0
+weight_lb = 5.0
+type_tags = ["Magic", "Staff"]
+slot = "none"
+summary = "Moderate evocation/transmutation, CL 9th (50 charges). Duskwood staff casting darkness, darkvision, sleep (1 charge), owl's wisdom, and deeper darkness / moonbeam (2 charges)."
+page = 150
+
+[[equipment]]
+id = "Staff of the Open Door"
+name = "Staff of the Open Door"
+cost_gp = 42200.0
+weight_lb = 5.0
+type_tags = ["Magic", "Staff"]
+slot = "none"
+summary = "Moderate conjuration/transmutation, CL 9th (50 charges). Portal-warden staff casting silent portal, knock (1 charge), dimension door, and passwall (2 charges)."
+page = 150
+
+[[equipment]]
+id = "Staff of Peace"
+name = "Staff of Peace"
+cost_gp = 175250.0
+weight_lb = 5.0
+type_tags = ["Magic", "Staff"]
+slot = "none"
+summary = "Strong abjuration/enchantment, CL 15th (50 charges). Sacred weirwood staff of Eldath granting +10 competence on Diplomacy to Eldath's faithful and casting sanctuary, calm emotions, shield other, and heroes' feast."
+page = 150
+
+[[equipment]]
+id = "Staff of Scrivening"
+name = "Staff of Scrivening"
+cost_gp = 56300.0
+weight_lb = 5.0
+type_tags = ["Magic", "Staff"]
+slot = "none"
+summary = "Moderate divination/transmutation, CL 9th (50 charges). Deneir/Oghma scholar's staff casting read magic, comprehend languages, erase, amanuensis (1 charge), illusory script, explosive runes, and sepia snake sigil (2 charges)."
+page = 150
+
+# ------------------------------------------------------------------------------
+# Section 5: Minor & Major Artifacts of Faerun (8, pp. 168–170)
+# ------------------------------------------------------------------------------
+
+[[equipment]]
+id = "Arbane's Sword of Agility"
+name = "Arbane's Sword of Agility"
+cost_gp = 0.0
+weight_lb = 4.0
+type_tags = ["Magic", "Artifact", "Weapon", "Martial", "Melee", "Slashing", "Sword"]
+damage = "1d8"
+crit_mult = "x2"
+crit_range = 2
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "Longsword"
+summary = "Strong abjuration/transmutation, CL 15th (Minor Artifact). +2 speed longsword granting continuous freedom of movement, immunity to Illusion (Pattern) effects, and 1/day daylight and jump."
+page = 168
+
+[[equipment]]
+id = "Blast Sceptre"
+name = "Blast Sceptre"
+cost_gp = 0.0
+weight_lb = 6.0
+type_tags = ["Magic", "Artifact", "Rod"]
+slot = "none"
+summary = "Strong abjuration/evocation, CL 20th (Minor Artifact, 50 self-identifying charges). Grants immunity to electricity, fire, and knockdown/bull rush while firing devastating cones of fire and strokes of lightning."
+page = 168
+
+[[equipment]]
+id = "Glowstone"
+name = "Glowstone"
+cost_gp = 0.0
+weight_lb = 0.5
+type_tags = ["Magic", "Artifact", "Gem"]
+slot = "none"
+summary = "Strong universal, CL 20th (Minor Artifact, 1,000 charges). Fist-sized golden crystal radiating continuous daylight and transferring its charges into depleted magic wands, rods, and staves."
+page = 169
+
+[[equipment]]
+id = "Great Druid's Staff"
+name = "Great Druid's Staff"
+cost_gp = 0.0
+weight_lb = 5.0
+type_tags = ["Magic", "Artifact", "Staff", "Weapon", "Simple", "Melee", "Bludgeoning", "Double"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 1
+wield = "TwoHanded"
+slot = "weapon"
+proficiency = "Quarterstaff"
+summary = "Strong abjuration/conjuration, CL 20th (Minor Artifact, 50 charges). +2/+1 ghost touch livewood quarterstaff granting Spell Resistance 23 and commanding weather, plant growth, and elder elementals."
+page = 169
+
+[[equipment]]
+id = "Greenstone Amulet"
+name = "Greenstone Amulet"
+cost_gp = 0.0
+weight_lb = 0.1
+type_tags = ["Magic", "Artifact", "Wondrous"]
+slot = "neck"
+summary = "Strong abjuration, CL 18th (Minor Artifact). Ancient green fist-amulet granting continuous mind blank and a +4 resistance bonus on all saving throws against Necromancy spells and effects."
+page = 169
+
+[[equipment]]
+id = "Rod of Valmaxian"
+name = "Rod of Valmaxian"
+cost_gp = 0.0
+weight_lb = 5.0
+type_tags = ["Magic", "Artifact", "Rod"]
+slot = "none"
+summary = "Strong universal, CL 20th (Minor Artifact, 50 charges). Grants its spellcaster bearer +1 bonus spell per day of every castable spell level (1st–9th arcane and divine) and expends charges for greater dispelling and spell absorption."
+page = 169
+
+[[equipment]]
+id = "Shimmaryn"
+name = "Shimmaryn"
+cost_gp = 0.0
+weight_lb = 0.5
+type_tags = ["Magic", "Artifact", "Gem"]
+slot = "none"
+summary = "Strong universal, CL 20th (Minor Artifact). Silvery sister-crystal to the Glowstone shedding continuous daylight and restoring charges to magical staves, rods, and wands."
+page = 170
+
+[[equipment]]
+id = "Naga Crown"
+name = "Naga Crown"
+cost_gp = 0.0
+weight_lb = 2.0
+type_tags = ["Magic", "Artifact", "Wondrous"]
+slot = "head"
+summary = "Overwhelming abjuration/enchantment, CL 20th (Major Artifact, self-identifying). Ancient creator-race circlet doubling arcane spells per day (1st–9th), granting at-will see invisibility, mental repulsion and spell turning, immunity to attack by Int <=2 reptiles (-3 morale on Int 3+ reptiles), and 1/day 1,500-ft. reptilian dominate monster."
+page = 170

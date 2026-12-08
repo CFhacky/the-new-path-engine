@@ -1,0 +1,738 @@
+format = "gladius.module"
+
+# ==============================================================================
+# Arms and Equipment Guide — Chapter 1 & Chapter 5:
+# Skills (2), Non-Duplicate Weapons & Ammunition (10), Armors & Shields (14),
+# Special Materials, Mundane Mods & Magic Item Modifiers (33)
+# ==============================================================================
+
+# --- Skills Referenced by Equipment (2, p. 28) ---
+
+[[skills]]
+id = "Perform (Buffoonery)"
+name = "Perform (Buffoonery)"
+key_stat = "CHA"
+trained_only = false
+type_tags = ["Perform"]
+page = 28
+
+[[skills]]
+id = "Profession (Cartographer)"
+name = "Profession (Cartographer)"
+key_stat = "WIS"
+trained_only = true
+type_tags = ["Profession"]
+page = 28
+
+# --- Non-Duplicate Weapons & Special Ammunition (10, pp. 5–10) ---
+
+[[equipment]]
+id = "Tiger Claws"
+name = "Tiger Claws"
+cost_gp = 5.0
+weight_lb = 2.0
+type_tags = ["Weapon", "Melee", "Exotic", "Light", "Monk", "Piercing", "Finesseable"]
+damage = "1d4"
+crit_mult = "x2"
+crit_range = 1
+wield = "Light"
+slot = "weapon"
+proficiency = "WEAPON|Tiger Claws"
+material = "Steel"
+summary = "Palm-spiked strap or glove (bagh nakh) dealing armed piercing damage; cannot be disarmed; special monk weapon usable with unarmed attack progression. Cost and weight are for 1 claw."
+page = 10
+
+[[equipment]]
+id = "Ward Cestus (A&EG)"
+name = "Ward Cestus (A&EG)"
+cost_gp = 10.0
+weight_lb = 4.0
+type_tags = ["Weapon", "Melee", "Exotic", "Light", "Unarmed", "Gauntlet", "Bludgeoning", "Finesseable"]
+damage = "1d4"
+crit_mult = "x2"
+crit_range = 1
+wield = "Light"
+slot = "weapon"
+proficiency = "WEAPON|Ward Cestus"
+material = "Leather"
+summary = "A&EG Printing: Metal-weighted leather gauntlet (1d4 bludgeoning; counts as an unarmed attack, cannot be disarmed, and grants an extra +1 AC bonus when taking the Total Defense action; cost and weight for 1)."
+page = 10
+
+[[equipment]]
+id = "Sai (A&EG)"
+name = "Sai (A&EG)"
+cost_gp = 1.0
+weight_lb = 2.0
+type_tags = ["Weapon", "Melee", "Exotic", "Light", "Monk", "Piercing", "Disarm", "Finesseable"]
+damage = "1d4"
+crit_mult = "x2"
+crit_range = 1
+wield = "Light"
+slot = "weapon"
+proficiency = "WEAPON|Sai (A&EG)"
+material = "Steel"
+summary = "A&EG Printing: Pronged piercing melee weapon (1d4 piercing, not thrown); grants +4 bonus on opposed attack rolls to disarm an opponent and counts as a special monk weapon."
+page = 9
+
+[[equipment]]
+id = "Sapara"
+name = "Sapara"
+cost_gp = 15.0
+weight_lb = 6.0
+type_tags = ["Weapon", "Melee", "Exotic", "Light", "Slashing", "Sword", "Trip", "Finesseable"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 2
+wield = "Light"
+slot = "weapon"
+proficiency = "WEAPON|Sapara"
+material = "Steel"
+summary = "Compact hooked ancient sword (1d6 slashing, 19-20/x2); can make trip attacks and may be dropped to avoid being counter-tripped."
+page = 9
+
+[[equipment]]
+id = "Double Mace"
+name = "Double Mace"
+cost_gp = 125.0
+weight_lb = 25.0
+type_tags = ["Weapon", "Melee", "Exotic", "Double", "Bludgeoning", "Mace"]
+damage = "1d8"
+crit_mult = "x2"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+proficiency = "WEAPON|Double Mace"
+material = "Steel"
+summary = "Heavy double weapon with spiked cylindrical heads at both ends (primary 1d8/x2 bludgeoning; off-hand 1d8/x2 bludgeoning treated as a light weapon when two-weapon fighting)."
+page = 8
+
+[[equipment]]
+id = "Gnome Calculus"
+name = "Gnome Calculus"
+cost_gp = 15.0
+weight_lb = 2.0
+type_tags = ["Weapon", "Ranged", "Projectile", "Exotic", "Sling", "Gnome"]
+wield = "Light"
+slot = "weapon"
+proficiency = "WEAPON|Gnome Calculus"
+material = "Leather"
+summary = "Oversized Small projectile sling engineered to hurl alchemical flasks (acid, alchemist's fire, holy water, etc.) with a 50-ft. range increment; damage and splash follow the launched flask."
+page = 6
+
+[[equipment]]
+id = "Throwing Iron"
+name = "Throwing Iron"
+cost_gp = 8.0
+weight_lb = 3.0
+type_tags = ["Weapon", "Ranged", "Thrown", "Exotic", "Light", "Slashing"]
+damage = "1d6"
+crit_mult = "x3"
+crit_range = 1
+wield = "Light"
+slot = "weapon"
+proficiency = "WEAPON|Throwing Iron"
+material = "Steel"
+summary = "Multi-pronged balanced throwing blade hurled horizontally or vertically (1d6 slashing, x3, 10-ft. range increment)."
+page = 10
+
+[[equipment]]
+id = "Elven Double Bow"
+name = "Elven Double Bow"
+cost_gp = 1000.0
+weight_lb = 3.0
+type_tags = ["Weapon", "Ranged", "Projectile", "Exotic", "Bow", "Piercing", "Elf"]
+damage = "1d8"
+crit_mult = "x3"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+proficiency = "WEAPON|Elven Double Bow"
+material = "Wood"
+summary = "Twin-stringed longbow (90-ft. range increment; usable as a standard longbow); proficient wielder can spend a move action to nock a second arrow and fire both at one target with a single attack roll at -2 (both deal normal damage; critical/precision damage applies to only one arrow)."
+page = 7
+
+[[equipment]]
+id = "Thundering Arrow"
+name = "Thundering Arrow"
+cost_gp = 2.0
+weight_lb = 0.3
+type_tags = ["Ammunition", "Arrow", "Alchemical"]
+slot = "none"
+material = "Wood"
+summary = "Thunderstone-tipped arrow (cost excludes thunderstone or crafted in bulk): deals no weapon damage on a hit, instead triggering a thunderstone sonic burst (10-ft. radius, Fort DC 15 or deafened 1 hour); misses scatter as a splash weapon."
+page = 5
+
+[[equipment]]
+id = "Tumbling Bolt (A&EG)"
+name = "Tumbling Bolt (A&EG)"
+cost_gp = 5.0
+weight_lb = 0.2
+type_tags = ["Ammunition", "Bolt"]
+slot = "none"
+material = "Wood"
+summary = "A&EG Printing: Air-channeled crossbow bolt that tumbles on launch, dealing +2 damage on a hit at half the crossbow's normal range increment."
+page = 6
+
+# --- Non-Duplicate Armors & Shields (14, pp. 14–17) ---
+
+[[equipment]]
+id = "Bark Armor"
+name = "Bark Armor"
+cost_gp = 5.0
+weight_lb = 15.0
+armor_bonus = 2
+max_dex_bonus = 5
+armor_check_penalty = -2
+arcane_failure_percent = 15
+type_tags = ["Armor", "Light", "Nonmetal"]
+slot = "body"
+proficiency = "ARMOR|Bark Armor"
+material = "Bark"
+summary = "Light nonmetal armor of treated ancient tree bark layered over quilted felt (+2 AC, Max Dex +5, ACP -2, 15% ASF; Druid-safe; excludes gauntlets)."
+page = 14
+
+[[equipment]]
+id = "Bondleaf Wrap"
+name = "Bondleaf Wrap"
+cost_gp = 1000.0
+weight_lb = 2.0
+armor_bonus = 1
+armor_check_penalty = 0
+arcane_failure_percent = 0
+type_tags = ["Armor", "Light", "Nonmetal"]
+slot = "body"
+proficiency = "ARMOR|Bondleaf Wrap"
+material = "Wood"
+summary = "Symbiotic giant leaf light armor (+1 AC, unlimited Max Dex, ACP 0, 0% ASF; Druid-safe); bonds to skin after 24 hours of wear and wraps or retracts on a standard-action command."
+page = 14
+
+[[equipment]]
+id = "Moon-Ivy Armor"
+name = "Moon-Ivy Armor"
+cost_gp = 16000.0
+weight_lb = 5.0
+armor_bonus = 4
+max_dex_bonus = 6
+armor_check_penalty = 0
+arcane_failure_percent = 10
+type_tags = ["Armor", "Light", "Nonmetal"]
+slot = "body"
+proficiency = "ARMOR|Moon-Ivy Armor"
+material = "Wood"
+summary = "Living ivy bodysuit grown overnight from a wreath choker (+4 AC, Max Dex +6, ACP 0, 10% ASF; Druid-safe); withers 5 rounds after removing the choker."
+page = 16
+
+[[equipment]]
+id = "Moon-Ivy Armor (Poison Ivy)"
+name = "Moon-Ivy Armor (Poison Ivy)"
+cost_gp = 16500.0
+weight_lb = 5.0
+armor_bonus = 4
+max_dex_bonus = 6
+armor_check_penalty = 0
+arcane_failure_percent = 10
+type_tags = ["Armor", "Light", "Nonmetal"]
+slot = "body"
+proficiency = "ARMOR|Moon-Ivy Armor"
+material = "Wood"
+summary = "Moon-ivy light armor (+4 AC, Max Dex +6, ACP 0, 10% ASF) grafted with poison ivy: 1/day on a successful grapple check, exposes foe to contact resin (Fort DC 14, 1d3 Con / 1d3 Con; wearer immune)."
+page = 16
+
+[[equipment]]
+id = "Moon-Ivy Armor (Explosive Spores)"
+name = "Moon-Ivy Armor (Explosive Spores)"
+cost_gp = 16500.0
+weight_lb = 5.0
+armor_bonus = 4
+max_dex_bonus = 6
+armor_check_penalty = 0
+arcane_failure_percent = 10
+type_tags = ["Armor", "Light", "Nonmetal"]
+slot = "body"
+proficiency = "ARMOR|Moon-Ivy Armor"
+material = "Wood"
+summary = "Moon-ivy light armor (+4 AC, Max Dex +6, ACP 0, 10% ASF) growing 1d3 spore pods/day (max 10): when struck by a bludgeoning attack, 1 pod bursts into the attacker's 5-ft. square (Fort DC 14 or nauseated 1d6 rounds; wearer immune)."
+page = 16
+
+[[equipment]]
+id = "Moon-Ivy Armor (Pheromones)"
+name = "Moon-Ivy Armor (Pheromones)"
+cost_gp = 16500.0
+weight_lb = 5.0
+armor_bonus = 4
+max_dex_bonus = 6
+armor_check_penalty = 0
+arcane_failure_percent = 10
+type_tags = ["Armor", "Light", "Nonmetal"]
+slot = "body"
+proficiency = "ARMOR|Moon-Ivy Armor"
+material = "Wood"
+summary = "Moon-ivy light armor (+4 AC, Max Dex +6, ACP 0, 10% ASF) grafted with aromatic blossoms: 1/day exudes pheromones granting +3 bonus on Charisma-based checks (+6 vs. creatures with scent; constructs/undead immune) for 3 hours."
+page = 16
+
+[[equipment]]
+id = "Wicker Armor"
+name = "Wicker Armor"
+cost_gp = 1.0
+weight_lb = 5.0
+armor_bonus = 1
+max_dex_bonus = 5
+armor_check_penalty = 0
+arcane_failure_percent = 10
+type_tags = ["Armor", "Light", "Nonmetal"]
+slot = "body"
+proficiency = "ARMOR|Wicker Armor"
+material = "Wicker"
+summary = "Inexpensive woven-reed light armor (+1 AC, Max Dex +5, ACP 0, 10% ASF; Nonmetal/Druid-safe)."
+page = 17
+
+[[equipment]]
+id = "Wood Armor"
+name = "Wood Armor"
+cost_gp = 15.0
+weight_lb = 15.0
+armor_bonus = 3
+max_dex_bonus = 4
+armor_check_penalty = -3
+arcane_failure_percent = 15
+type_tags = ["Armor", "Light", "Nonmetal"]
+slot = "body"
+proficiency = "ARMOR|Wood Armor"
+material = "Wood"
+summary = "Cloth or leather coat reinforced with hardwood strips (+3 AC, Max Dex +4, ACP -3, 15% ASF; Nonmetal/Druid-safe)."
+page = 17
+
+[[equipment]]
+id = "Lamellar Armor"
+name = "Lamellar Armor"
+cost_gp = 150.0
+weight_lb = 35.0
+armor_bonus = 5
+max_dex_bonus = 3
+armor_check_penalty = -4
+arcane_failure_percent = 30
+type_tags = ["Armor", "Medium"]
+slot = "body"
+proficiency = "ARMOR|Lamellar Armor"
+material = "Steel"
+summary = "Medium armor of overlapping small metal plates laced onto cloth or leather (+5 AC, Max Dex +3, ACP -4, 30% ASF; speed 20 ft./15 ft.)."
+page = 15
+
+[[equipment]]
+id = "Ring Armor"
+name = "Ring Armor"
+cost_gp = 75.0
+weight_lb = 35.0
+armor_bonus = 4
+max_dex_bonus = 4
+armor_check_penalty = -3
+arcane_failure_percent = 30
+type_tags = ["Armor", "Medium"]
+slot = "body"
+proficiency = "ARMOR|Ring Armor"
+material = "Steel"
+summary = "Medium armor of tough leather reinforced with hundreds of sewn metal rings (+4 AC, Max Dex +4, ACP -3, 30% ASF; speed 20 ft./15 ft.)."
+page = 17
+
+[[equipment]]
+id = "Coral Armor"
+name = "Coral Armor"
+cost_gp = 225.0
+weight_lb = 40.0
+armor_bonus = 6
+max_dex_bonus = 1
+armor_check_penalty = -7
+arcane_failure_percent = 30
+type_tags = ["Armor", "Heavy", "Nonmetal"]
+slot = "body"
+proficiency = "ARMOR|Coral Armor"
+material = "Coral"
+summary = "Custom-grown heavy coral breastplate and bracers (+6 AC, Max Dex +1, ACP -7 [-8 if not grown for wearer], 30% ASF; reduces Swim speed by 10 ft. and weighs 10 lb. less in water)."
+page = 15
+
+[[equipment]]
+id = "Dwarven Stone Armor"
+name = "Dwarven Stone Armor"
+cost_gp = 1750.0
+weight_lb = 80.0
+armor_bonus = 9
+max_dex_bonus = 0
+armor_check_penalty = -7
+arcane_failure_percent = 40
+type_tags = ["Armor", "Heavy", "Nonmetal"]
+slot = "body"
+proficiency = "ARMOR|Dwarven Stone Armor"
+material = "Stone"
+summary = "Heavy armor of treated marble-like stone sheets (+9 AC, Max Dex +0, ACP -7, 40% ASF; includes helmet and greaves, excludes gauntlets)."
+page = 17
+
+[[equipment]]
+id = "Beetle Buckler"
+name = "Beetle Buckler"
+cost_gp = 6600.0
+weight_lb = 5.0
+armor_bonus = 2
+armor_check_penalty = -1
+arcane_failure_percent = 5
+type_tags = ["Shield", "Buckler", "Nonmetal"]
+slot = "shield"
+proficiency = "SHIELD|Buckler"
+material = "Shell"
+summary = "Trained Tiny scarab buckler: after 24 hours of attunement, grants +2 total shield AC (masterwork buckler with nonmagical +1 enhancement); on command detaches to fly around wearer and deflect ranged attacks (as Deflect Arrows using the beetle's Reflex save)."
+page = 14
+
+[[equipment]]
+id = "Stiletto Shield"
+name = "Stiletto Shield"
+cost_gp = 30.0
+weight_lb = 10.0
+armor_bonus = 1
+armor_check_penalty = -1
+arcane_failure_percent = 5
+type_tags = ["Shield", "Light"]
+slot = "shield"
+proficiency = "SHIELD|Light"
+material = "Wood"
+summary = "Light wooden shield (+1 shield AC, ACP -1, 5% ASF) with an interior grip switch that extends or retracts five spring-loaded blades as a free action, functioning as a light spiked shield when extended."
+page = 17
+
+# --- Base Materials, Special Materials & Mundane Armor Mods (11, pp. 14–20) ---
+
+[[equipment_modifiers]]
+id = "Bark"
+name = "Bark"
+cost_gp = 0.0
+type_tags = ["BaseMaterial", "Nonmetal"]
+item_types = ["Bark", "Nonmetal"]
+summary = "Treated ancient tree bark base material (nonmetal, Druid-safe)."
+page = 14
+
+[[equipment_modifiers]]
+id = "Cord"
+name = "Cord"
+cost_gp = 0.0
+type_tags = ["BaseMaterial", "Nonmetal"]
+item_types = ["Cord", "Nonmetal"]
+summary = "Knotted hemp or plant-fiber cordage base material (nonmetal, Druid-safe)."
+page = 15
+
+[[equipment_modifiers]]
+id = "Wicker"
+name = "Wicker"
+cost_gp = 0.0
+type_tags = ["BaseMaterial", "Nonmetal"]
+item_types = ["Wicker", "Nonmetal"]
+summary = "Tightly woven reed wicker base material (nonmetal, Druid-safe)."
+page = 17
+
+[[equipment_modifiers]]
+id = "Shell"
+name = "Shell"
+cost_gp = 0.0
+type_tags = ["BaseMaterial", "Nonmetal"]
+item_types = ["Shell", "Nonmetal"]
+summary = "Pliable alchemically treated sea-shell base material (nonmetal, Druid-safe)."
+page = 17
+
+[[equipment_modifiers]]
+id = "Coral"
+name = "Coral"
+cost_gp = 0.0
+type_tags = ["BaseMaterial", "Nonmetal"]
+item_types = ["Coral", "Nonmetal"]
+summary = "Shaped marine coral base material (nonmetal)."
+page = 15
+
+[[equipment_modifiers]]
+id = "Astral Driftmetal (Armor)"
+name = "Astral Driftmetal (Armor)"
+cost_gp = 1000.0
+weight_lb = 5.0
+armor_check_penalty_delta = 1
+type_tags = ["BaseMaterial", "MasterworkQuality", "Armor"]
+item_types = ["Metal", "AstralDriftmetal", "Masterwork"]
+summary = "Astral Plane iron-like mineral for breastplates or heavy armor (hardness 12, 30 hp/in., +5 lb., includes masterwork): 25% chance to apply full armor bonus against incorporeal attacks as if made of force (+1,000 gp)."
+page = 19
+
+[[equipment_modifiers]]
+id = "Astral Driftmetal (Shield)"
+name = "Astral Driftmetal (Shield)"
+cost_gp = 1000.0
+weight_lb = 5.0
+armor_check_penalty_delta = 1
+type_tags = ["BaseMaterial", "MasterworkQuality", "Shield"]
+item_types = ["Metal", "AstralDriftmetal", "Masterwork"]
+summary = "Astral Plane iron-like mineral for metal shields (hardness 12, 30 hp/in., +5 lb., includes masterwork): 25% chance to apply full shield bonus against incorporeal attacks as if made of force (+1,000 gp)."
+page = 19
+
+[[equipment_modifiers]]
+id = "Elukian Clay (Armor)"
+name = "Elukian Clay (Armor)"
+cost_gp = 200.0
+armor_check_penalty_delta = -1
+type_tags = ["BaseMaterial", "Armor"]
+item_types = ["Clay", "ElukianClay", "Nonmetal"]
+summary = "Elemental Plane of Water sculpted clay armor (hardness 10, 30 hp/in. after 3 days of hardening; +200 gp per lb. of armor): worsens armor check penalty by 1, but negates armor weight/ACP penalty on Swim checks."
+page = 19
+
+[[equipment_modifiers]]
+id = "Elukian Clay (Shield)"
+name = "Elukian Clay (Shield)"
+cost_gp = 200.0
+armor_check_penalty_delta = -1
+type_tags = ["BaseMaterial", "Shield"]
+item_types = ["Clay", "ElukianClay", "Nonmetal"]
+summary = "Elemental Plane of Water sculpted clay shield (hardness 10, 30 hp/in. after 3 days of hardening; +200 gp per lb. of shield): worsens armor check penalty by 1, but negates shield weight/ACP penalty on Swim checks."
+page = 19
+
+[[equipment_modifiers]]
+id = "Gehennan Morghuth-Iron (Weapon)"
+name = "Gehennan Morghuth-Iron (Weapon)"
+cost_gp = 4000.0
+type_tags = ["BaseMaterial", "Weapon"]
+item_types = ["Metal", "GehennanMorghuthIron"]
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "COMBAT.TOHIT", operation = "add", value = { numerator = -1, denominator = 1 }, source = { source = "arms_and_equipment", reason = "Gehennan Morghuth-Iron" } } }, source = { source = "arms_and_equipment", reason = "Gehennan Morghuth-Iron" } },
+  { phase = "equipment", action = { action = "modify", modifier = { target = "COMBAT.DAMAGE", operation = "add", value = { numerator = -1, denominator = 1 }, source = { source = "arms_and_equipment", reason = "Gehennan Morghuth-Iron" } } }, source = { source = "arms_and_equipment", reason = "Gehennan Morghuth-Iron" } },
+]
+summary = "Pitted toxic volcanic iron from Gehenna for slashing/piercing weapons (hardness 9, 20 hp/in., +4,000 gp): imposes -1 penalty on attack and damage rolls, but coats every hit in natural injury venom (Fort DC 12, 1 Dex / 1d4 Dex)."
+page = 19
+
+[[equipment_modifiers]]
+id = "Quick-Escape"
+name = "Quick-Escape"
+cost_gp = 300.0
+weight_lb = 2.0
+type_tags = ["Armor"]
+item_types = ["Armor"]
+summary = "Custom hip twist-lock release mechanism (+300 gp, +2 lb.): allows the wearer to jettison the entire suit of armor as a single standard action."
+page = 15
+
+# --- Magic Armor & Shield Special Abilities (10, pp. 92–93) ---
+
+[[equipment_modifiers]]
+id = "Armor ~ Aquatic"
+name = "Aquatic"
+plus = 2
+type_tags = ["Magic", "Armor"]
+item_types = ["Enhancement", "Armor"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Armor"] }], min_count = 1 } }]
+summary = "Continuous (CL 5th): Wearer moves freely through water without needing Swim checks and ignores armor check penalties underwater (does not grant water breathing)."
+page = 92
+
+[[equipment_modifiers]]
+id = "Armor ~ Aquatic (Water Breathing)"
+name = "Aquatic (Water Breathing)"
+plus = 3
+type_tags = ["Magic", "Armor"]
+item_types = ["Enhancement", "Armor"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Armor"] }], min_count = 1 } }]
+summary = "Continuous (CL 5th): Functions as Aquatic armor and continuously grants water breathing."
+page = 92
+
+[[equipment_modifiers]]
+id = "Armor ~ Buffering"
+name = "Buffering"
+plus = 3
+type_tags = ["Magic", "Armor"]
+item_types = ["Enhancement", "Armor"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Armor"] }], min_count = 1 } }]
+summary = "Absorbs points of ability drain or negative levels per day up to the armor's enhancement bonus, and allows a Fortitude save to halve/negate energy drain effects that normally allow no save."
+page = 92
+
+[[equipment_modifiers]]
+id = "Shield ~ Buffering"
+name = "Buffering"
+plus = 3
+type_tags = ["Magic", "Shield"]
+item_types = ["Enhancement", "Shield"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Shield"] }], min_count = 1 } }]
+summary = "Absorbs points of ability drain or negative levels per day up to the shield's enhancement bonus, and allows a Fortitude save to halve/negate energy drain effects that normally allow no save."
+page = 92
+
+[[equipment_modifiers]]
+id = "Armor ~ Command"
+name = "Command"
+plus = 2
+type_tags = ["Magic", "Armor"]
+item_types = ["Enhancement", "Armor"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Armor"] }], min_count = 1 } }]
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Hide", operation = "add", value = { numerator = -6, denominator = 1 }, source = { source = "arms_and_equipment", reason = "Command armor" } } }, source = { source = "arms_and_equipment", reason = "Command armor" } },
+]
+summary = "Continuous: Grants +4 competence bonus on Charisma-based checks and +2 morale bonus on Will saves to allies within 30 ft., but imposes -6 penalty on Hide checks."
+page = 92
+
+[[equipment_modifiers]]
+id = "Armor ~ Distracting"
+name = "Distracting"
+plus = 3
+type_tags = ["Magic", "Armor"]
+item_types = ["Enhancement", "Armor"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Armor"] }], min_count = 1 } }]
+summary = "Hypnotically shimmering armor (CL 9th): each round, opponents in melee with the wearer must pass Will DC 11 or be dazed for 1 round; 1/day activate hypnotic pattern (Will DC 13)."
+page = 93
+
+[[equipment_modifiers]]
+id = "Shield ~ Distracting"
+name = "Distracting"
+plus = 3
+type_tags = ["Magic", "Shield"]
+item_types = ["Enhancement", "Shield"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Shield"] }], min_count = 1 } }]
+summary = "Hypnotically shimmering shield (CL 9th): each round, opponents in melee with the wielder must pass Will DC 11 or be dazed for 1 round; 1/day activate hypnotic pattern (Will DC 13)."
+page = 93
+
+[[equipment_modifiers]]
+id = "Armor ~ Feathered"
+name = "Feathered"
+plus = 2
+type_tags = ["Magic", "Armor"]
+item_types = ["Enhancement", "Armor"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Armor"] }], min_count = 1 } }]
+summary = "Command (CL 5th): Allows the wearer to fly for up to 50 minutes per day as the fly spell."
+page = 93
+
+[[equipment_modifiers]]
+id = "Shield ~ Feathered"
+name = "Feathered"
+plus = 2
+type_tags = ["Magic", "Shield"]
+item_types = ["Enhancement", "Shield"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Shield"] }], min_count = 1 } }]
+summary = "Command (CL 5th): Allows the wielder to fly for up to 50 minutes per day as the fly spell."
+page = 93
+
+[[equipment_modifiers]]
+id = "Shield ~ Wrapping"
+name = "Wrapping"
+plus = 1
+type_tags = ["Magic", "Shield"]
+item_types = ["Enhancement", "Shield"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Shield"] }], min_count = 1 } }]
+summary = "On a successful shield bash, adheres to the struck foe until released by command word or pried free (DC 20 Str check); while attached, both target and wielder take -5 armor check penalty and -2 penalty on attack rolls."
+page = 93
+
+# --- Magic Weapon Special Abilities (12, pp. 96–98, 112) ---
+
+[[equipment_modifiers]]
+id = "Weapon ~ Balanced"
+name = "Balanced"
+plus = 2
+type_tags = ["Magic", "Weapon"]
+item_types = ["Enhancement", "Weapon"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Weapon"] }], min_count = 1 } }]
+summary = "CL 9th: Weapon is magically counterweighted so a creature one size category smaller than normal can wield it in one hand."
+page = 96
+
+[[equipment_modifiers]]
+id = "Weapon ~ Bane (Shapechanger)"
+name = "Bane (Shapechanger)"
+plus = 1
+type_tags = ["Magic", "Weapon"]
+item_types = ["Enhancement", "Weapon"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Weapon"] }], min_count = 1 } }]
+summary = "Against creatures with the shapechanger subtype, the weapon's enhancement bonus is +2 higher than normal and it deals +2d6 bonus damage."
+page = 112
+
+[[equipment_modifiers]]
+id = "Weapon ~ Commanding"
+name = "Commanding"
+plus = 2
+type_tags = ["Magic", "Weapon"]
+item_types = ["Enhancement", "Weapon"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Weapon"] }], min_count = 1 } }]
+summary = "CL 7th: Grants +2 enhancement bonus on Bluff, Diplomacy, and Intimidate checks while stowed (+4 enhancement on Intimidate when drawn), plus 1/day suggestion."
+page = 96
+
+[[equipment_modifiers]]
+id = "Weapon ~ Crazed"
+name = "Crazed"
+plus = 1
+type_tags = ["Magic", "Weapon", "Melee"]
+item_types = ["Enhancement", "Weapon", "Melee"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Weapon", "Melee"] }], min_count = 1 } }]
+summary = "Melee only (CL 7th): 1/day enter a 3-round battle rage granting +2 morale bonus to Str and Con, +1 morale bonus on Will saves, and -1 AC (without reckless compulsion)."
+page = 96
+
+[[equipment_modifiers]]
+id = "Weapon ~ Fierce"
+name = "Fierce"
+plus = 2
+type_tags = ["Magic", "Weapon"]
+item_types = ["Enhancement", "Weapon"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Weapon"] }], min_count = 1 } }]
+summary = "CL 11th: Free action at the start of your turn to transfer some or all of your Dexterity bonus from AC into an equal bonus on weapon damage rolls until your next turn."
+page = 96
+
+[[equipment_modifiers]]
+id = "Weapon ~ Fortunate"
+name = "Fortunate"
+plus = 1
+type_tags = ["Magic", "Weapon"]
+item_types = ["Enhancement", "Weapon"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Weapon"] }], min_count = 1 } }]
+summary = "CL 7th: Grants the wielder a +1 luck bonus on all saving throws while held."
+page = 96
+
+[[equipment_modifiers]]
+id = "Weapon ~ Grasping"
+name = "Grasping"
+plus = 2
+type_tags = ["Magic", "Weapon", "Melee"]
+item_types = ["Enhancement", "Weapon", "Melee"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Weapon", "Melee"] }], min_count = 1 } }]
+summary = "Melee only (CL 9th): Grants +2 circumstance bonus on disarm and trip attempts, and disarm attempts made with the weapon do not provoke attacks of opportunity."
+page = 96
+
+[[equipment_modifiers]]
+id = "Weapon ~ Harmony"
+name = "Harmony"
+plus = 1
+type_tags = ["Magic", "Weapon", "Melee"]
+item_types = ["Enhancement", "Weapon", "Melee"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Weapon", "Melee"] }], min_count = 1 } }]
+summary = "Melee only (CL 9th): Increases the wielder's flanking bonus on attack rolls from +2 to +4."
+page = 96
+
+[[equipment_modifiers]]
+id = "Weapon ~ Heartfinder"
+name = "Heartfinder"
+plus = 2
+type_tags = ["Magic", "Weapon"]
+item_types = ["Enhancement", "Weapon"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Weapon"] }], min_count = 1 } }]
+summary = "CL 9th: Deals +1d6 precision damage against opponents denied their Dexterity bonus to AC or flanked by the wielder (creatures immune to critical hits are immune)."
+page = 96
+
+[[equipment_modifiers]]
+id = "Weapon ~ Proficient"
+name = "Proficient"
+plus = 2
+type_tags = ["Magic", "Weapon"]
+item_types = ["Enhancement", "Weapon"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Weapon"] }], min_count = 1 } }]
+summary = "CL 11th: Any wielder attacks with this weapon without taking a nonproficiency penalty."
+page = 97
+
+[[equipment_modifiers]]
+id = "Weapon ~ Radiant"
+name = "Radiant"
+plus = 2
+type_tags = ["Magic", "Weapon"]
+item_types = ["Enhancement", "Weapon"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Weapon"] }], min_count = 1 } }]
+summary = "CL 9th: Emits bright illumination as the daylight spell on command."
+page = 97
+
+[[equipment_modifiers]]
+id = "Weapon ~ Shrinking"
+name = "Shrinking"
+plus = 1
+type_tags = ["Magic", "Weapon"]
+item_types = ["Enhancement", "Weapon"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Weapon"] }], min_count = 1 } }]
+summary = "CL 5th: Shrinks to Tiny size (or returns to normal size) on command as shrink item."
+page = 98

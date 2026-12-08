@@ -1,0 +1,534 @@
+format = "gladius.module"
+
+# World of Warcraft (Revised) — Core & SC Spell List Extensions S–Z, Healer Domains & Azeroth Deities
+
+[[spell_list_extensions]]
+spell = "Scrying"
+source_book = "phb"
+class_levels = { "Arcanist (Warcraft)" = 4, "Healer (Warcraft)" = 5 }
+page = 333
+
+[[spell_list_extensions]]
+spell = "See Invisibility"
+source_book = "phb"
+class_levels = { "Arcanist (Warcraft)" = 2, "Elven Ranger" = 3 }
+page = 334
+
+[[spell_list_extensions]]
+spell = "Sending"
+source_book = "phb"
+class_levels = { "Arcanist (Warcraft)" = 5, "Healer (Warcraft)" = 4 }
+page = 335
+
+[[spell_list_extensions]]
+spell = "Shambler"
+source_book = "phb"
+class_levels = { "Druid (Warcraft)" = 9 }
+domains = ["Wild (Warcraft)"]
+page = 336
+
+[[spell_list_extensions]]
+spell = "Shapechange"
+source_book = "phb"
+class_levels = { "Druid (Warcraft)" = 9 }
+domains = ["Animal (Warcraft)"]
+page = 336
+
+[[spell_list_extensions]]
+spell = "Shield of Faith"
+source_book = "phb"
+class_levels = { "Paladin (Warcraft)" = 1, "Priest (Warcraft)" = 1 }
+domains = ["Protection (Warcraft)"]
+page = 337
+
+[[spell_list_extensions]]
+spell = "Silence"
+source_book = "phb"
+class_levels = { "Healer (Warcraft)" = 2 }
+page = 337
+
+[[spell_list_extensions]]
+spell = "Silent Image"
+source_book = "phb"
+class_levels = { "Arcanist (Warcraft)" = 1 }
+page = 337
+
+[[spell_list_extensions]]
+spell = "Snare"
+source_book = "phb"
+class_levels = { "Hunter (Warcraft)" = 2 }
+page = 338
+
+[[spell_list_extensions]]
+spell = "Solid Fog"
+source_book = "phb"
+class_levels = { "Arcanist (Warcraft)" = 4 }
+page = 338
+
+[[spell_list_extensions]]
+spell = "Speak with Animals"
+source_book = "phb"
+class_levels = { "Druid (Warcraft)" = 1, "Elven Ranger" = 1 }
+page = 338
+
+[[spell_list_extensions]]
+spell = "Speak with Plants"
+source_book = "phb"
+class_levels = { "Druid (Warcraft)" = 3, "Elven Ranger" = 2 }
+page = 339
+
+[[spell_list_extensions]]
+spell = "Spell Immunity"
+source_book = "phb"
+class_levels = { "Healer (Warcraft)" = 4 }
+domains = ["Protection (Warcraft)"]
+page = 339
+
+[[spell_list_extensions]]
+spell = "Spell Resistance"
+source_book = "phb"
+class_levels = { "Healer (Warcraft)" = 5 }
+domains = ["Protection (Warcraft)"]
+page = 339
+
+[[spell_list_extensions]]
+spell = "Spell Turning"
+source_book = "phb"
+class_levels = { "Arcanist (Warcraft)" = 7 }
+page = 339
+
+[[spell_list_extensions]]
+spell = "Stoneskin"
+source_book = "phb"
+class_levels = { "Arcanist (Warcraft)" = 4 }
+page = 340
+
+[[spell_list_extensions]]
+spell = "Suggestion"
+source_book = "phb"
+class_levels = { "Arcanist (Warcraft)" = 3, "Assassin (Warcraft)" = 3 }
+page = 341
+
+[[spell_list_extensions]]
+spell = "Summon Monster I"
+source_book = "phb"
+class_levels = { "Warlock (Warcraft)" = 1 }
+page = 341
+
+[[spell_list_extensions]]
+spell = "Summon Monster II"
+source_book = "phb"
+class_levels = { "Warlock (Warcraft)" = 2 }
+page = 341
+
+[[spell_list_extensions]]
+spell = "Summon Monster III"
+source_book = "phb"
+class_levels = { "Warlock (Warcraft)" = 3 }
+page = 342
+
+[[spell_list_extensions]]
+spell = "Summon Monster IV"
+source_book = "phb"
+class_levels = { "Warlock (Warcraft)" = 4 }
+page = 342
+
+[[spell_list_extensions]]
+spell = "Summon Monster IX"
+source_book = "phb"
+class_levels = { "Warlock (Warcraft)" = 9 }
+page = 342
+
+[[spell_list_extensions]]
+spell = "Summon Monster V"
+source_book = "phb"
+class_levels = { "Warlock (Warcraft)" = 5 }
+page = 342
+
+[[spell_list_extensions]]
+spell = "Summon Monster VI"
+source_book = "phb"
+class_levels = { "Warlock (Warcraft)" = 6 }
+page = 342
+
+[[spell_list_extensions]]
+spell = "Summon Monster VII"
+source_book = "phb"
+class_levels = { "Warlock (Warcraft)" = 7 }
+page = 342
+
+[[spell_list_extensions]]
+spell = "Summon Monster VIII"
+source_book = "phb"
+class_levels = { "Warlock (Warcraft)" = 8 }
+page = 342
+
+[[spell_list_extensions]]
+spell = "Summon Nature's Ally I"
+source_book = "phb"
+class_levels = { "Druid (Warcraft)" = 1, "Elven Ranger" = 1 }
+page = 342
+
+[[spell_list_extensions]]
+spell = "Summon Nature's Ally II"
+source_book = "phb"
+class_levels = { "Druid (Warcraft)" = 2, "Elven Ranger" = 2 }
+page = 343
+
+[[spell_list_extensions]]
+spell = "Summon Nature's Ally III"
+source_book = "phb"
+class_levels = { "Druid (Warcraft)" = 3, "Elven Ranger" = 3 }
+page = 344
+
+[[spell_list_extensions]]
+spell = "Summon Nature's Ally IV"
+source_book = "phb"
+class_levels = { "Druid (Warcraft)" = 4, "Elven Ranger" = 4 }
+domains = ["Animal (Warcraft)"]
+page = 344
+
+[[spell_list_extensions]]
+spell = "Summon Nature's Ally IX"
+source_book = "phb"
+class_levels = { "Druid (Warcraft)" = 9 }
+page = 345
+
+[[spell_list_extensions]]
+spell = "Summon Nature's Ally V"
+source_book = "phb"
+class_levels = { "Druid (Warcraft)" = 5 }
+page = 344
+
+[[spell_list_extensions]]
+spell = "Summon Nature's Ally VI"
+source_book = "phb"
+class_levels = { "Druid (Warcraft)" = 6 }
+page = 344
+
+[[spell_list_extensions]]
+spell = "Summon Nature's Ally VII"
+source_book = "phb"
+class_levels = { "Druid (Warcraft)" = 7 }
+domains = ["Animal (Warcraft)"]
+page = 345
+
+[[spell_list_extensions]]
+spell = "Summon Nature's Ally VIII"
+source_book = "phb"
+class_levels = { "Druid (Warcraft)" = 8 }
+page = 345
+
+[[spell_list_extensions]]
+spell = "Summon Swarm"
+source_book = "phb"
+class_levels = { "Druid (Warcraft)" = 2, "Warlock (Warcraft)" = 2 }
+page = 345
+
+[[spell_list_extensions]]
+spell = "Summon Undead I"
+source_book = "spell_compendium"
+class_levels = { "Necromancer (Warcraft)" = 1, "Priest (Warcraft)" = 1 }
+page = 346
+
+[[spell_list_extensions]]
+spell = "Summon Undead II"
+source_book = "spell_compendium"
+class_levels = { "Necromancer (Warcraft)" = 2, "Priest (Warcraft)" = 2 }
+page = 346
+
+[[spell_list_extensions]]
+spell = "Summon Undead III"
+source_book = "spell_compendium"
+class_levels = { "Necromancer (Warcraft)" = 3, "Priest (Warcraft)" = 3 }
+page = 346
+
+[[spell_list_extensions]]
+spell = "Summon Undead IV"
+source_book = "spell_compendium"
+class_levels = { "Necromancer (Warcraft)" = 4, "Priest (Warcraft)" = 4 }
+page = 346
+
+[[spell_list_extensions]]
+spell = "Summon Undead V"
+source_book = "spell_compendium"
+class_levels = { "Necromancer (Warcraft)" = 5, "Priest (Warcraft)" = 5 }
+domains = ["Death (Warcraft)"]
+page = 346
+
+[[spell_list_extensions]]
+spell = "Teleport"
+source_book = "phb"
+class_levels = { "Mage (Warcraft)" = 5 }
+page = 349
+
+[[spell_list_extensions]]
+spell = "Time Stop"
+source_book = "phb"
+class_levels = { "Mage (Warcraft)" = 9 }
+page = 350
+
+[[spell_list_extensions]]
+spell = "Tongues"
+source_book = "phb"
+class_levels = { "Arcanist (Warcraft)" = 3, "Healer (Warcraft)" = 4 }
+page = 351
+
+[[spell_list_extensions]]
+spell = "Touch of Fatigue"
+source_book = "phb"
+class_levels = { "Necromancer (Warcraft)" = 0 }
+page = 351
+
+[[spell_list_extensions]]
+spell = "Touch of Idiocy"
+source_book = "phb"
+class_levels = { "Arcanist (Warcraft)" = 2 }
+page = 351
+
+[[spell_list_extensions]]
+spell = "Transport via Plants"
+source_book = "phb"
+class_levels = { "Druid (Warcraft)" = 6 }
+page = 352
+
+[[spell_list_extensions]]
+spell = "True Resurrection"
+source_book = "phb"
+class_levels = { "Healer (Warcraft)" = 9 }
+page = 352
+
+[[spell_list_extensions]]
+spell = "True Seeing"
+source_book = "phb"
+class_levels = { "Arcanist (Warcraft)" = 6, "Healer (Warcraft)" = 5 }
+domains = ["Spirits"]
+page = 352
+
+[[spell_list_extensions]]
+spell = "Unholy Aura"
+source_book = "phb"
+class_levels = { "Priest (Warcraft)" = 8 }
+page = 353
+
+[[spell_list_extensions]]
+spell = "Wall of Force"
+source_book = "phb"
+class_levels = { "Arcanist (Warcraft)" = 5 }
+page = 355
+
+[[spell_list_extensions]]
+spell = "Wall of Thorns"
+source_book = "phb"
+class_levels = { "Druid (Warcraft)" = 5 }
+domains = ["Wild (Warcraft)"]
+page = 355
+
+[[spell_list_extensions]]
+spell = "Water Breathing"
+source_book = "phb"
+class_levels = { "Elven Ranger" = 3, "Hunter (Warcraft)" = 3, "Warlock (Warcraft)" = 3 }
+page = 355
+
+[[spell_list_extensions]]
+spell = "Whirlwind"
+source_book = "phb"
+class_levels = { "Shaman (Warcraft)" = 8 }
+domains = ["Spirits"]
+page = 356
+
+[[spell_list_extensions]]
+spell = "Wind Walk"
+source_book = "phb"
+class_levels = { "Shaman (Warcraft)" = 6 }
+page = 356
+
+[[spell_list_extensions]]
+spell = "Wish"
+source_book = "phb"
+class_levels = { "Arcanist (Warcraft)" = 9 }
+page = 356
+
+[[spell_list_extensions]]
+spell = "Zone of Truth"
+source_book = "phb"
+class_levels = { "Paladin (Warcraft)" = 2 }
+page = 357
+# ------------------------------------------------------------------------------
+# Healer Domains (9 Domains, pp. 72–73)
+# ------------------------------------------------------------------------------
+
+[[domains]]
+id = "Animal (Warcraft)"
+name = "Animal (Warcraft)"
+granted_power = "Lesser Power — Speak with Animals (Sp): Use speak with animals 1/day. Greater Power (10th+) — Wild Empathy (Su): Roll 1d20 + path level + Cha mod to improve the attitude of animals (or Int 1–2 magical beasts at -4)."
+spells = { "1" = "Charm Animal", "2" = "Hold Animal", "3" = "Dominate Animal", "4" = "Summon Nature's Ally IV", "5" = "Animal Growth", "6" = "Antilife Shell", "7" = "Summon Nature's Ally VII", "8" = "Animal Shapes", "9" = "Shapechange" }
+page = 72
+
+[[domains]]
+id = "Death (Warcraft)"
+name = "Death (Warcraft)"
+granted_power = "Lesser Power — Death Touch (Su): 1/day melee touch slays a living creature if 1d6/Priest level >= current hp. Greater Power (10th+) — Unhallowed Aura (Ex): Radiate overwhelming evil and grant undead in your service within 60 ft. +4 turn resistance."
+spells = { "1" = "Doom", "2" = "Death Coil, Lesser", "3" = "Shadow Word Pain", "4" = "Death Coil, Greater", "5" = "Summon Undead V", "6" = "Circle of Death", "7" = "Blasphemy", "8" = "Summon Undead VIII", "9" = "Energy Drain" }
+page = 72
+
+[[domains]]
+id = "Destruction (Warcraft)"
+name = "Destruction (Warcraft)"
+granted_power = "Lesser Power — Hand of Doom (Ex): Cast Destruction domain spells at +1 caster level. Greater Power (10th+) — Nuke (Su): 1/day imbue a weapon so its next hit explodes in a 20-ft. radius for +1d6/path level damage ignoring hardness (Ref DC 20 half; destroys the weapon)."
+spells = { "1" = "Burning Hands", "2" = "Flaming Sphere", "3" = "Contagion", "4" = "Rain of Fire (Warcraft)", "5" = "Withering Blight", "6" = "Harm", "7" = "Mass Inflict Serious Wounds", "8" = "Finger of Death", "9" = "Implosion" }
+page = 72
+
+[[domains]]
+id = "Elements"
+name = "Elements"
+granted_power = "Lesser Power — Master of Elements (Su): Cast Elements domain spells at +1 caster level. Greater Power (10th+) — Elemental Resistance Aura (Su): 1/day 5 ft./Cha mod aura granting allies resistance (Spt mod + 1/2 path level) to one chosen energy type for 1/2 path level rounds."
+spells = { "1" = "Lightning Guardians, Lesser", "2" = "Fog Cloud", "3" = "Frost Nova", "4" = "Control Water", "5" = "Fire Shield", "6" = "Chain Lightning", "7" = "Control Weather", "8" = "Iron Body", "9" = "Elemental Swarm" }
+page = 72
+
+[[domains]]
+id = "Healing (Warcraft)"
+name = "Healing (Warcraft)"
+granted_power = "Lesser Power — Greater Healing (Ex): Cast Healing spells at +1 caster level. Greater Power (10th+) — Flash Heal (Su): 1 + Spt mod/day cast a prepared cure/healing spell as an immediate/free action (even off-turn) using a spell slot +1 level higher."
+spells = { "1" = "Cure Light Wounds", "2" = "Cure Moderate Wounds", "3" = "Cure Serious Wounds", "4" = "Cure Critical Wounds", "5" = "Mass Cure Light Wounds", "6" = "Heal", "7" = "Regenerate", "8" = "Mass Cure Critical Wounds", "9" = "Mass Heal" }
+page = 73
+
+[[domains]]
+id = "Protection (Warcraft)"
+name = "Protection (Warcraft)"
+granted_power = "Lesser Power — Divine Protector (Ex): Cast Protection domain spells at +1 caster level. Greater Power (10th+) — Protection Aura (Su): 1/day 5 ft./Cha mod aura granting allies +Spt mod on saves and DR (Spt mod)/— for 1/2 path level rounds."
+spells = { "1" = "Shield of Faith", "2" = "Resist Energy", "3" = "Holy Word Shield", "4" = "Spell Immunity", "5" = "Spell Resistance", "6" = "Antilife Shell", "7" = "Repulsion", "8" = "Antimagic Field", "9" = "Antipathy" }
+page = 73
+
+[[domains]]
+id = "Spirits"
+name = "Spirits"
+granted_power = "Lesser Power — Favored of the Spirits (Ex): Cast Spirits domain spells at +1 caster level. Greater Power (10th+) — Far Sight (Su): 1/day gain +path level (max +20) divine bonus on Spot checks and 10x vision range for 3 + Spt mod rounds."
+spells = { "1" = "Bless", "2" = "Call of the Spirits", "3" = "Bloodlust", "4" = "Divination", "5" = "True Seeing", "6" = "Mass Bear's Endurance", "7" = "Earthquake", "8" = "Whirlwind", "9" = "Foresight" }
+page = 73
+
+[[domains]]
+id = "War (Warcraft)"
+name = "War (Warcraft)"
+granted_power = "Lesser Power — Martial Weapon Proficiency & Weapon Focus with faith's favored weapon. Greater Power (10th+) — Holy Strike (Su): 1/day (+1/5 path levels thereafter) imbue favored weapon with +Spt mod on attack and damage rolls for path level rounds."
+spells = { "1" = "War Drums", "2" = "Bladestorm", "3" = "Trueshot Aura", "4" = "Greater Magic Weapon", "5" = "Greater Heroism", "6" = "Blade Barrier", "7" = "Avatar (Warcraft)", "8" = "Mass Inflict Critical Wounds", "9" = "Starfall" }
+page = 73
+
+[[domains]]
+id = "Wild (Warcraft)"
+name = "Wild (Warcraft)"
+granted_power = "Lesser Power — Swiftpaws (Ex): Increase base land speed by +10 ft. while in animal form. Greater Power (10th+) — Adamantine Fang (Su): 1/day in animal form, natural weapons count as magic and gain +Spt mod divine bonus on attack and damage rolls for 1/2 Druid level rounds."
+spells = { "1" = "Roar", "2" = "Moonfire (Warcraft)", "3" = "Entangling Roots", "4" = "Mark of the Wild", "5" = "Wall of Thorns", "6" = "Force of Nature", "7" = "Animate Plants", "8" = "Control Plants", "9" = "Shambler" }
+page = 73
+
+# ------------------------------------------------------------------------------
+# Azeroth Faiths, Pantheons & Eternals (12, pp. 69–73)
+# ------------------------------------------------------------------------------
+
+[[deities]]
+id = "The Ancients of the Night Elves"
+name = "The Ancients of the Night Elves"
+alignment = "NG"
+domains = ["Animal (Warcraft)", "Healing (Warcraft)", "War (Warcraft)", "Wild (Warcraft)"]
+favored_weapon = "Moonglaive"
+pantheon = "The Ancients of the Night Elves"
+page = 70
+
+[[deities]]
+id = "Elune"
+name = "Elune"
+alignment = "NG"
+domains = ["Animal (Warcraft)", "Healing (Warcraft)", "Protection (Warcraft)", "War (Warcraft)"]
+favored_weapon = "Moonglaive"
+pantheon = "The Ancients of the Night Elves"
+page = 70
+
+[[deities]]
+id = "Malorne"
+name = "Malorne"
+alignment = "NG"
+domains = ["Animal (Warcraft)", "Healing (Warcraft)", "Wild (Warcraft)"]
+favored_weapon = "Longspear"
+pantheon = "The Ancients of the Night Elves"
+page = 70
+
+[[deities]]
+id = "Cenarius"
+name = "Cenarius"
+alignment = "NG"
+domains = ["Animal (Warcraft)", "Healing (Warcraft)", "War (Warcraft)", "Wild (Warcraft)"]
+favored_weapon = "Longspear"
+pantheon = "The Ancients of the Night Elves"
+page = 70
+
+[[deities]]
+id = "The Faith of the Holy Light"
+name = "The Faith of the Holy Light"
+alignment = "LG"
+domains = ["Healing (Warcraft)", "Protection (Warcraft)", "War (Warcraft)"]
+favored_weapon = "Warhammer"
+pantheon = "The Faith of the Holy Light"
+page = 70
+
+[[deities]]
+id = "The Cult of the Burning Legion"
+name = "The Cult of the Burning Legion"
+alignment = "CE"
+domains = ["Death (Warcraft)", "Destruction (Warcraft)", "War (Warcraft)"]
+favored_weapon = "Greatsword"
+pantheon = "The Cult of the Burning Legion"
+page = 70
+
+[[deities]]
+id = "The Sect of the Dragons"
+name = "The Sect of the Dragons"
+alignment = "TN"
+domains = ["Elements", "Healing (Warcraft)", "War (Warcraft)"]
+favored_weapon = "Halberd"
+pantheon = "The Sect of the Dragons"
+page = 70
+
+[[deities]]
+id = "Alexstrasza"
+name = "Alexstrasza"
+alignment = "NG"
+domains = ["Elements", "Healing (Warcraft)", "War (Warcraft)"]
+favored_weapon = "Halberd"
+pantheon = "The Sect of the Dragons"
+page = 70
+
+[[deities]]
+id = "Malygos"
+name = "Malygos"
+alignment = "LN"
+domains = ["Elements", "Healing (Warcraft)", "War (Warcraft)"]
+favored_weapon = "Halberd"
+pantheon = "The Sect of the Dragons"
+page = 70
+
+[[deities]]
+id = "Deathwing"
+name = "Deathwing"
+alignment = "CE"
+domains = ["Destruction (Warcraft)", "Elements", "War (Warcraft)"]
+favored_weapon = "Halberd"
+pantheon = "The Sect of the Dragons"
+page = 70
+
+[[deities]]
+id = "Nozdormu"
+name = "Nozdormu"
+alignment = "LN"
+domains = ["Elements", "Healing (Warcraft)", "War (Warcraft)"]
+favored_weapon = "Halberd"
+pantheon = "The Sect of the Dragons"
+page = 70
+
+[[deities]]
+id = "Ysera"
+name = "Ysera"
+alignment = "NG"
+domains = ["Elements", "Healing (Warcraft)", "War (Warcraft)", "Wild (Warcraft)"]
+favored_weapon = "Halberd"
+pantheon = "The Sect of the Dragons"
+page = 70

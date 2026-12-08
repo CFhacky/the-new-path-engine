@@ -1,0 +1,379 @@
+format = "gladius.module"
+
+# ==============================================================================
+# Savage Species (WotC, Feb 2003) — Chapter 5 & Chapter 6: Spells & Equipment
+# Unique Spells (pp. 63–72), Exotic Weapons & Alchemical Gear (pp. 43–48),
+# Specific Magic Weapons (p. 51), and Wondrous Items (pp. 55–58).
+# Cross-Book Deduplication Notes:
+#   - Spells reprinted in Spell Compendium (Air Breathing, Awaken Construct,
+#     Awaken Undead, Blindsight [Greater], Blood Wind, Cacophonic Burst, Cloud
+#     Wings, Dissonant Chant, Embrace the Wild, Extend Tentacles, Fins to Feet,
+#     Fuse Arms, Lion's Charge, Plant Body, Rapid Burrowing, Rejection,
+#     Resistance [Superior], Scent, Skeletal Guard, Sonorous Hum, Sound Lance,
+#     Speak to Allies, Spell Flower, Spider Plague, Stone Body, Vile Death,
+#     Vipergout, Wall of Limbs, Weapon of Energy, Wings of the Sea), Book of
+#     Vile Darkness (Claws of the Savage), and Frostburn (Glacial Ward / Greater)
+#     are omitted.
+#   - Items reprinted in Magic Item Compendium (Assassin Whip, Dragon Mask,
+#     Gauntlet of Gruumsh, Rogue Blade), Monster Manual II (Breathing Mask,
+#     Cablespool, Notbora), Expanded Psionics Handbook (Chatkcha, Gythka), and
+#     Stormwrack (Pincer Staff) are omitted.
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# Section 1: Savage Species Spells (7 unique / mechanically distinct, pp. 63–71)
+# ------------------------------------------------------------------------------
+
+[[spells]]
+id = "Bridge of Sound"
+name = "Bridge of Sound"
+school = "Conjuration"
+subschool = "Creation"
+descriptors = ["Sonic"]
+class_levels = { Bard = 2, Cleric = 3, Sorcerer = 3, Wizard = 3 }
+summary = "Medium, 5-ft.-wide invisible weightless sonic ribbon up to 10 ft./CL anchored at both ends, 1 round/CL (D), no save, SR No: supports up to 200 lb./CL across chasms (suppressed inside silence)."
+page = 63
+
+[[spells]]
+id = "Girallon's Blessing (Savage Species)"
+name = "Girallon's Blessing"
+school = "Transmutation"
+class_levels = { Cleric = 3, Sorcerer = 3, Wizard = 3 }
+summary = "Touch, 1 creature, 10 min/CL, Fortitude negates (harmless): sprouts 1 extra pair of clawed arms (1d4 + Str) per 4 CL (capped by size: Small 1 pair, Medium 2 pairs, Large 3 pairs, Huge+ 4 pairs; combat stress requires Will DC 19 or -2 on attacks/saves/checks)."
+page = 66
+
+[[spells]]
+id = "Improved Enlarge"
+name = "Improved Enlarge"
+school = "Transmutation"
+class_levels = { Sorcerer = 5, Wizard = 5 }
+summary = "Close, 1 living creature, 10 min/CL (D), Fortitude negates, SR Yes: increases any living creature's size by one full category (height x2, weight x8, standard MM size adjustments to Str/Dex/Con/NA/AC/attack and space/reach)."
+page = 68
+
+[[spells]]
+id = "Improved Reduce"
+name = "Improved Reduce"
+school = "Transmutation"
+class_levels = { Sorcerer = 5, Wizard = 5 }
+summary = "Close, 1 living creature, 10 min/CL (D), Fortitude negates, SR Yes: shrinks any living creature by one full size category (height x1/2, weight x1/8, standard MM size adjustments to Str/Dex/Con/AC/attack and space/reach)."
+page = 68
+
+[[spells]]
+id = "Incarnate Construct"
+name = "Incarnate Construct"
+school = "Transmutation"
+class_levels = { Cleric = 9, Sorcerer = 9, Wizard = 9 }
+summary = "8-hour cast, Touch, 1 humanoid-shaped construct, Instantaneous, Will negates (harmless), SR Yes (M: fresh humanoid heart; XP: 5,000): permanently transforms target into a living Humanoid or Giant via the Incarnate Construct template."
+page = 68
+
+[[spells]]
+id = "Stalking Spell"
+name = "Stalking Spell"
+school = "Illusion"
+subschool = "Glamer"
+class_levels = { Sorcerer = 8, Wizard = 8 }
+summary = "Personal or Touch, 1 hour/CL (D): conceals subject completely from vision (as greater invisibility), hearing, and scent, foiling blindsense, blindsight, and tremorsense."
+page = 70
+
+[[spells]]
+id = "Undead Mask"
+name = "Undead Mask"
+school = "Necromancy"
+descriptors = ["Evil"]
+class_levels = { Cleric = 7 }
+summary = "Touch, 1 living creature, 10 min/CL, Will negates, SR Yes: shrouds target in temporary undeath (Con becomes —, loses Con bonus HP, healed by negative energy/harmed by positive, ignored by mindless undead, turnable, and gains full Undead immunities)."
+page = 71
+
+# ------------------------------------------------------------------------------
+# Section 2: Exotic Monster Weapons & Alchemical Gear (pp. 43–48)
+# ------------------------------------------------------------------------------
+
+[[equipment]]
+id = "Barbed Chain"
+name = "Barbed Chain"
+cost_gp = 35.0
+weight_lb = 8.0
+type_tags = ["Weapon", "Melee", "OneHanded", "Exotic", "Bludgeoning", "Piercing"]
+damage = "2d6"
+crit_mult = "x2"
+crit_range = 1
+wield = "OneHanded"
+proficiency = "Barbed Chain"
+summary = "Exotic one-handed melee chain of short barbed iron bars: deals 2d6 bludgeoning and piercing damage, can make trip attacks, and grants +2 bonus on disarm attempts."
+page = 43
+
+[[equipment]]
+id = "Tail Blade"
+name = "Tail Blade"
+cost_gp = 20.0
+weight_lb = 4.0
+type_tags = ["Weapon", "Melee", "Light", "Exotic", "Slashing"]
+damage = "1d8"
+crit_mult = "x2"
+crit_range = 2
+wield = "Light"
+proficiency = "Tail Blade"
+summary = "Edged steel blade strapped to a muscular tail (19–20/x2 slashing; enables a secondary tail attack at -5 or enhances an existing tail slap)."
+page = 46
+
+[[equipment]]
+id = "Tail Club"
+name = "Tail Club"
+cost_gp = 12.0
+weight_lb = 8.0
+type_tags = ["Weapon", "Melee", "OneHanded", "Exotic", "Bludgeoning"]
+damage = "1d8"
+crit_mult = "x2"
+crit_range = 1
+wield = "OneHanded"
+proficiency = "Tail Club"
+summary = "Weighted spiked or flanged club strapped to a Large+ or reptilian tail, dealing 1d8 bludgeoning damage on tail attacks."
+page = 46
+
+[[equipment]]
+id = "Chain Lash"
+name = "Chain Lash"
+cost_gp = 25.0
+weight_lb = 10.0
+type_tags = ["Weapon", "Melee", "TwoHanded", "Exotic", "Double", "Bludgeoning"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 1
+wield = "TwoHanded"
+proficiency = "Chain Lash"
+summary = "Exotic chain weapon wieldable either as a 10-ft. reach weapon (threatening adjacent squares too) or as a double weapon (1d6/1d6); +2 disarm and trip."
+page = 44
+
+[[equipment]]
+id = "Salamander Spear"
+name = "Salamander Spear"
+cost_gp = 5.0
+weight_lb = 8.0
+type_tags = ["Weapon", "Melee", "OneHanded", "Exotic", "Piercing"]
+damage = "1d8"
+crit_mult = "x3"
+crit_range = 1
+wield = "OneHanded"
+proficiency = "Salamander Spear"
+summary = "All-metal spear forged to conduct a salamander's innate Heat (never scorches from fire damage; 20-ft. range increment when thrown)."
+page = 45
+
+[[equipment]]
+id = "Salamander Longspear"
+name = "Salamander Longspear"
+cost_gp = 15.0
+weight_lb = 18.0
+type_tags = ["Weapon", "Melee", "TwoHanded", "Exotic", "Reach", "Piercing"]
+damage = "2d6"
+crit_mult = "x3"
+crit_range = 1
+wield = "TwoHanded"
+proficiency = "Salamander Longspear"
+summary = "Large all-metal reach spear forged for noble salamanders to channel innate fire damage across 10–15 ft. reach (double damage when set against a charge)."
+page = 45
+
+[[equipment]]
+id = "Scissors Sword"
+name = "Scissors Sword"
+cost_gp = 35.0
+weight_lb = 10.0
+type_tags = ["Weapon", "Melee", "OneHanded", "Exotic", "Slashing"]
+damage = "1d8"
+crit_mult = "x3"
+crit_range = 1
+wield = "OneHanded"
+proficiency = "Scissors Sword"
+summary = "Twin-bladed shearing sword worked by Large or multi-fingered claws: grants +2 bonus on disarm checks and deals x3 critical slashing damage."
+page = 45
+
+[[equipment]]
+id = "Sharktooth Staff"
+name = "Sharktooth Staff"
+cost_gp = 35.0
+weight_lb = 8.0
+type_tags = ["Weapon", "Melee", "TwoHanded", "Exotic", "Slashing", "Piercing"]
+damage = "2d4"
+crit_mult = "x2"
+crit_range = 1
+wield = "TwoHanded"
+proficiency = "Sharktooth Staff"
+summary = "Serrated aquatic polearm lined with shark teeth (suffers no underwater slashing attack/damage penalties; deals extra tearing damage on grapple)."
+page = 46
+
+[[equipment]]
+id = "Howler Javelin"
+name = "Howler Javelin"
+cost_gp = 100.0
+weight_lb = 2.0
+type_tags = ["Weapon", "Ranged", "Thrown", "Exotic", "Piercing"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 1
+proficiency = "Javelin"
+summary = "Javelin tipped with Abyssal howler quills (30-ft. range increment): on hit, target must pass Reflex DC 16 or have a quill break off inside the wound (-1 attacks/saves/checks per quill; removing deals 1d6 damage unless Heal DC 20)."
+page = 45
+
+[[equipment]]
+id = "Aboleth Mucus"
+name = "Aboleth Mucus (Vial)"
+cost_gp = 20.0
+weight_lb = 1.0
+type_tags = ["Alchemical", "Consumable"]
+summary = "Preserved aboleth slime splash/contact vial: living creature struck must pass Fortitude DC 19 or lose the ability to breathe air and be forced to breathe water for 3 hours."
+page = 47
+
+[[equipment]]
+id = "Cable (50 ft.)"
+name = "Cable (50 ft.)"
+cost_gp = 50.0
+weight_lb = 50.0
+type_tags = ["AdventuringGear"]
+summary = "Braided steel monster-grade cable (50 ft.): Hardness 10, 20 HP, Break DC 30, supports up to 6,000 lb. for Huge+ creatures."
+page = 47
+
+[[equipment]]
+id = "Delver Slime"
+name = "Delver Slime (Vial)"
+cost_gp = 35.0
+weight_lb = 1.0
+type_tags = ["Alchemical", "Consumable"]
+summary = "Corrosive delver secretion (thrown splash weapon, 10-ft. range): deals 2d6 acid damage vs. stone and 1d8 acid damage vs. metal or flesh (ignores first 5 points of stone hardness)."
+page = 48
+
+# ------------------------------------------------------------------------------
+# Section 3: Specific Magic Weapons & Wondrous Items (pp. 51–58)
+# ------------------------------------------------------------------------------
+
+[[equipment]]
+id = "Ice Scythe"
+name = "Ice Scythe"
+cost_gp = 18818.0
+weight_lb = 10.0
+type_tags = ["Magic", "Weapon", "Melee", "TwoHanded", "Martial", "Piercing", "Slashing", "Specific"]
+damage = "2d4"
+crit_mult = "x4"
+crit_range = 1
+wield = "TwoHanded"
+proficiency = "Scythe"
+summary = "+1 frost scythe (1d6 bonus cold damage): slows target for 5 rounds on a critical hit (Will DC 14 negates) and renders struck inanimate objects brittle (halves hardness for 1 round)."
+page = 51
+
+[[equipment]]
+id = "Arms of the Naga"
+name = "Arms of the Naga"
+cost_gp = 56000.0
+weight_lb = 10.0
+type_tags = ["Magic", "Wondrous"]
+summary = "Leather harness bearing two silver Medium humanoid arms with opposable thumbs (CL 7th): duplicates wearer's Str and Dex so armless/serpentine creatures can manipulate objects and wield weapons/shields (grants no extra attacks; combat stress requires Will DC 19 or -2 on rolls/checks)."
+page = 55
+
+[[equipment]]
+id = "Babbling Wheel"
+name = "Babbling Wheel"
+cost_gp = 2500.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous"]
+summary = "Carved prayer-drum rod (CL 3rd): spinning emits an allip-like sonic mind-affecting compulsion in a 30-ft. radius forcing Will DC 11 or fascinated/hypnotized as hypnotism for 2d4 rounds (24-hr immunity on save)."
+page = 55
+
+[[equipment]]
+id = "Cloaker Flute"
+name = "Cloaker Flute"
+cost_gp = 27225.0
+weight_lb = 3.0
+type_tags = ["Magic", "Wondrous", "Instrument"]
+summary = "Throat-shaped woodwind (CL 5th, requires Perform): playing produces one of four cloaker moan effects (Unnerve [-2 morale on attacks/saves], Fear [cause fear], Nausea [stinking cloud], or Stupor [hold person]; cloakers immune)."
+page = 56
+
+[[equipment]]
+id = "Fingerbone Necklace"
+name = "Fingerbone Necklace"
+cost_gp = 7620.0
+weight_lb = 0.5
+type_tags = ["Magic", "Wondrous", "Necklace"]
+summary = "Grisly necklace of etched fingerbones (CL 5th): grants +2 profane/luck bonus on Initiative checks and snaps a bone 1/day to cast death knell or command undead."
+page = 56
+
+[[equipment]]
+id = "Gazeblind Goggles"
+name = "Gazeblind Goggles"
+cost_gp = 6000.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous", "Eyegear"]
+summary = "Smoked crystal goggles (CL 3rd): render the wearer completely immune to all gaze attacks while imposing 20% concealment miss chance against all targets you attack."
+page = 56
+
+[[equipment]]
+id = "Geas Acorn"
+name = "Geas Acorn"
+cost_gp = 8400.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous", "Consumable"]
+summary = "Enchanted dryad acorn (CL 11th): presenting or gifting it to a recipient binds them with lesser geas / geas-quest (Will DC 19) to fulfill one sylvan oath."
+page = 56
+
+[[equipment]]
+id = "Gloves of Man"
+name = "Gloves of Man"
+cost_gp = 42000.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous", "Gloves"]
+summary = "Supple leather gloves worn over paws or tentacles (CL 7th): transform non-humanoid forelimbs into functional humanoid fingers and opposable thumbs using the wearer's full Strength and Dexterity."
+page = 57
+
+[[equipment]]
+id = "Hag Eye"
+name = "Hag Eye"
+cost_gp = 22500.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous"]
+summary = "Coven-forged cat's-eye gem crafted from a real eye (CL 9th): any of the three attuned hags or owners can peer through the gem at will as arcane eye / clairvoyance (destroying the AC 22, 10-hp gem deals 1d10 damage and blinds the viewer 24 hrs)."
+page = 57
+
+[[equipment]]
+id = "Heartstone"
+name = "Heartstone"
+cost_gp = 1800.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous", "Amulet"]
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SAVE.ALL", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Resistance", source = { source = "Savage Species p.57", reason = "Heartstone" } } }, source = { source = "Savage Species p.57", reason = "Heartstone" } },
+]
+summary = "Night hag lusterless black periapt (CL 9th): cures any disease on touch (for a night hag, at will; for non-hags, shatters after 10 disease cures) and grants +2 resistance bonus on all saving throws."
+page = 57
+
+[[equipment]]
+id = "Horseshoes of Flame"
+name = "Horseshoes of Flame"
+cost_gp = 30240.0
+weight_lb = 12.0
+type_tags = ["Magic", "Wondrous"]
+summary = "Set of 4 blackened iron horseshoes (CL 9th): up to 3 hours/day on command, transforms an equine mount into a nightmare-like steed (Fly 90 ft. good, +2 Int, +6 Cha, +1d4 fire damage per hoof)."
+page = 57
+
+[[equipment]]
+id = "Mask of Fangs"
+name = "Mask of Fangs"
+cost_gp = 30000.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous", "Headgear"]
+summary = "Snarling predator mask (CL 7th): grants the wearer a magic primary/secondary bite natural weapon (1d8 Medium, counts as magic for DR) plus +5 competence bonus on Intimidate checks."
+page = 57
+
+[[equipment]]
+id = "Necklace of Natural Weapons"
+name = "Necklace of Natural Weapons"
+cost_gp = 2600.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous", "Necklace"]
+summary = "Beaded cord amulet (CL 3rd; base cost 600 gp + weapon enhancement cost x number of natural weapons affected; 2,600 gp for +1 on 1 natural weapon): applies +1 to +5 weapon enhancement bonuses and melee/thrown weapon special abilities directly to your chosen natural weapons or unarmed strikes."
+page = 58
+
+[[equipment]]
+id = "Satyr Pipes"
+name = "Satyr Pipes"
+cost_gp = 3000.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous", "Instrument"]
+summary = "Masterwork sylvan panpipes (CL 5th): playable by a satyr to focus its innate Pipes (charm person, sleep, fear in 60-ft. spread) or by a bard/musician (Perform DC 15) 1/day to cast charm person, sleep, or cause fear (Will DC 13)."
+page = 58

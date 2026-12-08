@@ -1,0 +1,217 @@
+format = "gladius.module"
+
+# ==============================================================================
+# D&D 3.0e Player's Handbook — Chapter 4: Retired & Renamed Skills (8)
+# Preserved as edition variants under `supersede_to_variant` and migrated to
+# 3.5e equivalents via `data/conversions/edition_30_to_35.toml`.
+# ==============================================================================
+
+[[skills]]
+id = "Alchemy"
+name = "Alchemy"
+key_stat = "INT"
+trained_only = true
+page = 63
+
+[[skills]]
+id = "Animal Empathy"
+name = "Animal Empathy"
+key_stat = "CHA"
+trained_only = true
+page = 63
+
+[[skills]]
+id = "Innuendo"
+name = "Innuendo"
+key_stat = "WIS"
+trained_only = true
+page = 69
+
+[[skills]]
+id = "Intuit Direction"
+name = "Intuit Direction"
+key_stat = "WIS"
+trained_only = true
+page = 70
+
+[[skills]]
+id = "Pick Pocket"
+name = "Pick Pocket"
+key_stat = "DEX"
+trained_only = true
+armor_check = true
+page = 71
+
+[[skills]]
+id = "Read Lips"
+name = "Read Lips"
+key_stat = "INT"
+trained_only = true
+page = 73
+
+[[skills]]
+id = "Scry"
+name = "Scry"
+key_stat = "INT"
+trained_only = true
+page = 73
+
+[[skills]]
+id = "Wilderness Lore"
+name = "Wilderness Lore"
+key_stat = "WIS"
+page = 76
+
+# ==============================================================================
+# D&D 3.0e Player's Handbook — Chapter 2: Materially Distinct 3.0e Races (6)
+# ==============================================================================
+
+[[races]]
+id = "Dwarf (3.0e)"
+name = "Dwarf (3.0e)"
+size = "M"
+speed_feet = 20
+creature_type = "Humanoid"
+subtypes = ["Dwarf"]
+ability_adjustments = { CON = 2, CHA = -2 }
+favored_class = "Fighter"
+vision = ["Darkvision (60 ft.)"]
+playable = true
+playability = "playable"
+level_adjustment = 0
+summary = "3.0e Printing: Medium Humanoid (Dwarf); base speed 20 ft. (reduced to 15 ft. by medium/heavy armor or load — no 3.5e unencumbered speed, Weapon Familiarity, or Stability); +2 Con, -2 Cha; Darkvision 60 ft.; Stonecunning (+2 racial Search on unusual stonework, auto-check within 10 ft., find stonework traps as a rogue, intuit depth); +2 racial save bonus vs. poison and vs. spells/spell-like effects; +1 racial attack bonus vs. orcs and goblinoids; +4 dodge bonus to AC vs. giants; +2 racial Appraise and Craft checks related to stone or metal; Favored Class: Fighter."
+page = 14
+effects = [
+  { phase = "race", action = { action = "grant_tag", tag = "LANG|Common|Dwarven" }, source = { source = "PHB 3.0e p.14", reason = "Dwarf automatic languages" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Stonecunning" }, source = { source = "PHB 3.0e p.14", reason = "Dwarf racial stonecunning" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Poison Save Bonus (+2)" }, source = { source = "PHB 3.0e p.14", reason = "Dwarf racial poison save bonus" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Spell Save Bonus (+2)" }, source = { source = "PHB 3.0e p.14", reason = "Dwarf racial save bonus vs. spells and spell-like effects" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Dwarven Hatred (+1 attack vs. orcs and goblinoids)" }, source = { source = "PHB 3.0e p.14", reason = "Dwarf racial attack bonus" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Giant Dodge (+4 AC vs. giants)" }, source = { source = "PHB 3.0e p.14", reason = "Dwarf racial dodge bonus vs. giants" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Stone and Metal Craft (+2 Appraise and Craft)" }, source = { source = "PHB 3.0e p.14", reason = "Dwarf racial Appraise and Craft bonus" } },
+]
+
+[[races]]
+id = "Elf (3.0e)"
+name = "Elf (3.0e)"
+size = "M"
+speed_feet = 30
+creature_type = "Humanoid"
+subtypes = ["Elf"]
+ability_adjustments = { DEX = 2, CON = -2 }
+favored_class = "Wizard"
+vision = ["Low-Light"]
+playable = true
+playability = "playable"
+level_adjustment = 0
+summary = "3.0e Printing: Medium Humanoid (Elf); base speed 30 ft.; +2 Dex, -2 Con; Low-Light Vision; Immunity to magic sleep spells/effects and +2 racial save bonus vs. Enchantment spells/effects; proficient with EITHER Rapier OR Longsword (choose one, rather than both as in 3.5e) plus Shortbow, Composite Shortbow, Longbow, and Composite Longbow; +2 racial Listen, Search, and Spot (automatic Search within 5 ft. of secret/concealed door); Trance (4 hours); Favored Class: Wizard."
+page = 15
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Listen", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "PHB 3.0e p.16", reason = "Elf racial skill bonus" } } }, source = { source = "PHB 3.0e p.16", reason = "Elf racial skill bonus" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Search", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "PHB 3.0e p.16", reason = "Elf racial skill bonus" } } }, source = { source = "PHB 3.0e p.16", reason = "Elf racial skill bonus" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Spot", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "PHB 3.0e p.16", reason = "Elf racial skill bonus" } } }, source = { source = "PHB 3.0e p.16", reason = "Elf racial skill bonus" } },
+  { phase = "race", action = { action = "grant_tag", tag = "WEAPONPROF|Longbow|Composite Longbow|Shortbow|Composite Shortbow" }, source = { source = "PHB 3.0e p.16", reason = "Elf bow proficiencies" } },
+  { phase = "race", action = { action = "grant_tag", tag = "LANG|Common|Elven" }, source = { source = "PHB 3.0e p.16", reason = "Elf automatic languages" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Martial Sword Choice (Rapier or Longsword)" }, source = { source = "PHB 3.0e p.16", reason = "3.0e Elf sword proficiency choice" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Immunity to Magic Sleep" }, source = { source = "PHB 3.0e p.16", reason = "Elf racial sleep immunity" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Enchantment Save Bonus (+2)" }, source = { source = "PHB 3.0e p.16", reason = "Elf racial enchantment save bonus" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Secret Door Sense" }, source = { source = "PHB 3.0e p.16", reason = "Elf automatic secret door detection" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Trance" }, source = { source = "PHB 3.0e p.16", reason = "Elf racial trance" } },
+]
+
+[[races]]
+id = "Gnome (3.0e)"
+name = "Gnome (3.0e)"
+size = "S"
+speed_feet = 20
+creature_type = "Humanoid"
+subtypes = ["Gnome"]
+ability_adjustments = { CON = 2, STR = -2 }
+favored_class = "Wizard"
+vision = ["Low-Light"]
+playable = true
+playability = "playable"
+level_adjustment = 0
+summary = "3.0e Printing: Small Humanoid (Gnome); base speed 20 ft.; +2 Con, -2 Str; Low-Light Vision; +2 racial save bonus vs. illusions (no +1 Illusion spell DC or Gnome Hooked Hammer Weapon Familiarity in 3.0e); +1 racial attack bonus vs. kobolds and goblinoids; +4 dodge AC vs. giants; +2 racial Listen and Alchemy checks; Spell-Like Abilities gated by Intelligence 10+ (1/day dancing lights, ghost sound, prestidigitation as 1st-level wizard, DC 10 + Int mod; plus 1/day speak with animals [burrowing mammal, 1 min]); Favored Class: Illusionist (Wizard specialist; changed to Bard in 3.5e)."
+page = 16
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Hide", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Size", source = { source = "PHB 3.0e p.17", reason = "Small size bonus to Hide" } } }, source = { source = "PHB 3.0e p.17", reason = "Small size bonus to Hide" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Listen", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "PHB 3.0e p.17", reason = "Gnome racial Listen bonus" } } }, source = { source = "PHB 3.0e p.17", reason = "Gnome racial Listen bonus" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Alchemy", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "PHB 3.0e p.17", reason = "Gnome racial Alchemy bonus" } } }, source = { source = "PHB 3.0e p.17", reason = "Gnome racial Alchemy bonus" } },
+  { phase = "race", action = { action = "grant_tag", tag = "LANG|Common|Gnome" }, source = { source = "PHB 3.0e p.17", reason = "Gnome automatic languages" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Illusion Save Bonus (+2)" }, source = { source = "PHB 3.0e p.17", reason = "Gnome racial illusion save bonus" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Gnome Hatred (+1 attack vs. kobolds and goblinoids)" }, source = { source = "PHB 3.0e p.17", reason = "Gnome racial attack bonus" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Giant Dodge (+4 AC vs. giants)" }, source = { source = "PHB 3.0e p.17", reason = "Gnome racial dodge bonus vs. giants" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Gnome Cantrips (Int 10+: Dancing Lights, Ghost Sound, Prestidigitation 1/day)" }, source = { source = "PHB 3.0e p.17", reason = "3.0e Intelligence-keyed Gnome spell-like abilities" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Favored Class: Illusionist" }, source = { source = "PHB 3.0e p.17", reason = "3.0e Gnome specialist favored class" } },
+]
+
+[[races]]
+id = "Half-Elf (3.0e)"
+name = "Half-Elf (3.0e)"
+size = "M"
+speed_feet = 30
+creature_type = "Humanoid"
+subtypes = ["Elf"]
+favored_class = "Any"
+vision = ["Low-Light"]
+playable = true
+playability = "playable"
+level_adjustment = 0
+summary = "3.0e Printing: Medium Humanoid (Elf); base speed 30 ft.; no ability adjustments; Low-Light Vision; Immunity to magic sleep spells/effects and +2 racial save bonus vs. Enchantment spells/effects; +1 racial Listen, Search, and Spot checks (no +2 Diplomacy or Gather Information bonus in 3.0e); Elven Blood; Favored Class: Any."
+page = 17
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Listen", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Racial", source = { source = "PHB 3.0e p.18", reason = "Half-Elf racial skill bonus" } } }, source = { source = "PHB 3.0e p.18", reason = "Half-Elf racial skill bonus" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Search", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Racial", source = { source = "PHB 3.0e p.18", reason = "Half-Elf racial skill bonus" } } }, source = { source = "PHB 3.0e p.18", reason = "Half-Elf racial skill bonus" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Spot", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Racial", source = { source = "PHB 3.0e p.18", reason = "Half-Elf racial skill bonus" } } }, source = { source = "PHB 3.0e p.18", reason = "Half-Elf racial skill bonus" } },
+  { phase = "race", action = { action = "grant_tag", tag = "LANG|Common|Elven" }, source = { source = "PHB 3.0e p.18", reason = "Half-Elf automatic languages" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Immunity to Magic Sleep" }, source = { source = "PHB 3.0e p.18", reason = "Half-Elf racial sleep immunity" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Enchantment Save Bonus (+2)" }, source = { source = "PHB 3.0e p.18", reason = "Half-Elf racial enchantment save bonus" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Elven Blood" }, source = { source = "PHB 3.0e p.18", reason = "Half-Elf elven blood trait" } },
+]
+
+[[races]]
+id = "Half-Orc (3.0e)"
+name = "Half-Orc (3.0e)"
+size = "M"
+speed_feet = 30
+creature_type = "Humanoid"
+subtypes = ["Orc"]
+ability_adjustments = { STR = 2, INT = -2, CHA = -2 }
+favored_class = "Barbarian"
+vision = ["Darkvision (60 ft.)"]
+playable = true
+playability = "playable"
+level_adjustment = 0
+summary = "3.0e Printing: Medium Humanoid (Orc); base speed 30 ft.; +2 Str, -2 Int (minimum starting Intelligence 3), -2 Cha; Darkvision 60 ft.; Orc Blood (counts as orc for special effects and magic items; Orc Double Axe strictly requires Exotic Weapon Proficiency); Favored Class: Barbarian; Automatic Languages: Common, Orc."
+page = 18
+effects = [
+  { phase = "race", action = { action = "grant_tag", tag = "LANG|Common|Orc" }, source = { source = "PHB 3.0e p.19", reason = "Half-Orc automatic languages" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Orc Blood" }, source = { source = "PHB 3.0e p.19", reason = "Half-Orc orc blood trait" } },
+]
+
+[[races]]
+id = "Halfling (3.0e)"
+name = "Halfling (3.0e)"
+size = "S"
+speed_feet = 20
+creature_type = "Humanoid"
+subtypes = ["Halfling"]
+ability_adjustments = { DEX = 2, STR = -2 }
+favored_class = "Rogue"
+playable = true
+playability = "playable"
+level_adjustment = 0
+summary = "3.0e Printing: Small Humanoid (Halfling); base speed 20 ft.; +2 Dex, -2 Str; +2 racial Climb, Jump, Move Silently, and Listen; +1 racial bonus on all saving throws; +2 morale save bonus vs. fear; +1 racial attack bonus with thrown weapons only (slings excluded until 3.5e); wields weapon sizes via 3.0e absolute weapon size categories; Favored Class: Rogue."
+page = 19
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Hide", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Size", source = { source = "PHB 3.0e p.20", reason = "Small size bonus to Hide" } } }, source = { source = "PHB 3.0e p.20", reason = "Small size bonus to Hide" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Climb", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "PHB 3.0e p.20", reason = "Halfling racial skill bonus" } } }, source = { source = "PHB 3.0e p.20", reason = "Halfling racial skill bonus" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Jump", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "PHB 3.0e p.20", reason = "Halfling racial skill bonus" } } }, source = { source = "PHB 3.0e p.20", reason = "Halfling racial skill bonus" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Move Silently", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "PHB 3.0e p.20", reason = "Halfling racial skill bonus" } } }, source = { source = "PHB 3.0e p.20", reason = "Halfling racial skill bonus" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Listen", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "PHB 3.0e p.20", reason = "Halfling racial skill bonus" } } }, source = { source = "PHB 3.0e p.20", reason = "Halfling racial skill bonus" } },
+  { phase = "race", action = { action = "grant_tag", tag = "LANG|Common|Halfling" }, source = { source = "PHB 3.0e p.20", reason = "Halfling automatic languages" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Halfling Luck (+1 racial bonus on all saves)" }, source = { source = "PHB 3.0e p.20", reason = "Halfling racial saving throw bonus" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Fearless (+2 morale save vs. fear)" }, source = { source = "PHB 3.0e p.20", reason = "Halfling morale fear save bonus" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Thrown Weapon Accuracy (+1 attack with thrown weapons)" }, source = { source = "PHB 3.0e p.20", reason = "3.0e Halfling thrown-only attack bonus" } },
+]

@@ -1,0 +1,73 @@
+format = "gladius.module"
+
+# ==============================================================================
+# Into the Dragon's Lair (WotC 2000) — Appendix Subrace & Magic Items
+#
+# Cross-Book Canonical 3.5e Deduplication Notes (Omitted Reprints):
+#   - `Shadow Creature` (Template, p. 96) ->
+#     `lords_of_madness/races_and_monsters.toml` (`id = "Shadow Creature"`) and
+#     `manual_of_the_planes_30e/templates.toml` (`id = "Shadow Creature (3.0e)"`)
+#   - All 6 shadow/Grodd spells (pp. 93–94) updated in `spell_compendium`:
+#       * `Claws of Darkness` -> `spell_compendium/spells_a_c.toml`
+#       * `Ironguard (Lesser)` -> `spell_compendium/spells_h_o.toml`
+#       * `Net of Shadows` -> `spell_compendium/spells_h_o.toml`
+#       * `Shadow Mask` -> `spell_compendium/spells_p_so.toml`
+#       * `Shadow Spray` -> `spell_compendium/spells_p_so.toml`
+#       * `Shadow Well` -> `spell_compendium/spells_p_so.toml`
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# Section 1: Grodd Goblin Subrace (1 Entry, pp. 86–87)
+# ------------------------------------------------------------------------------
+
+[[races]]
+id = "Goblin (Grodd)"
+name = "Goblin, Grodd"
+species_family = "Goblin"
+branch_axis = "subrace"
+counts_as = ["Goblin", "Goblinoid"]
+size = "S"
+speed_feet = 30
+creature_type = "Humanoid"
+subtypes = ["Goblinoid"]
+ability_adjustments = { STR = -2, DEX = 2, CHA = -2 }
+favored_class = "Fighter"
+vision = ["Darkvision (60 ft.)"]
+playability = "playable"
+level_adjustment = 0
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Move Silently", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "Into the Dragon's Lair, p.86", reason = "Grodd Goblin stealth" } } }, source = { source = "Into the Dragon's Lair, p.86", reason = "Racial Move Silently bonus" } },
+  { phase = "race", action = { action = "grant_tag", tag = "LANG|Elven" }, source = { source = "Into the Dragon's Lair, p.86", reason = "Corrupted Ancient Elven automatic language" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Shadow Kinship (Su: Immune to Touch Attacks of Shadows & Shadow Creatures; Instinctively Senses and Traverses Fixed Demiplanar Gateways)" }, source = { source = "Into the Dragon's Lair, p.86", reason = "Grodd Goblin Shadow Kinship" } },
+]
+summary = "Small Humanoid (Goblinoid) native to the shadow-steeped demiplanar city of Grodd bound to Nalavarauthatoryl's hoard. -2 Str, +2 Dex, -2 Cha; Walk 30 ft.; Darkvision 60 ft.; +4 racial Move Silently; speaks corrupted Ancient Elven; Shadow Kinship (unharmed by the touch of shadows and shadow creatures, instinctively locates/passes fixed Grodd portals; Grodd adepts rebuke/command shadows as evil clerics); Favored class: Fighter; LA +0."
+page = 86
+
+# ------------------------------------------------------------------------------
+# Section 2: ItDL-Exclusive Magic Items (2 Entries, p. 93)
+# ------------------------------------------------------------------------------
+
+[[equipment]]
+id = "Black Cage of Hagulrim"
+name = "Black Cage of Hagulrim"
+cost_gp = 81900.0
+weight_lb = 50.0
+type_tags = ["Magic", "Wondrous"]
+slot = "none"
+summary = "Strong evocation/necromancy [Evil], CL 13th. Collapsible black ironwork cage (packs into a backpack; holds up to 2 Medium or 3 Small creatures). Up to 5/day on command when holding sentient (Int 5+) prisoners, subjects each prisoner to enervation and—if any fail their save—fires a cone of energy dealing 1d6 fire damage per negative level inflicted (max 15d6, as prismatic spray red beam); if a prisoner dies from negative levels, the user also suffers enervation. Bestows 1 persistent negative level on good bearers."
+page = 93
+
+[[equipment]]
+id = "Mace of the Iron One"
+name = "Mace of the Iron One"
+cost_gp = 18305.0
+weight_lb = 6.0
+type_tags = ["Magic", "Weapon", "Simple", "Melee", "Bludgeoning", "Finesseable", "Specific"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 1
+wield = "Light"
+slot = "weapon"
+proficiency = "WEAPON|Light Mace"
+summary = "Moderate evocation [Evil], CL 7th. Armored-goblin iron idol functioning as a +1 unholy light mace (+2d6 damage vs. good creatures; bestows 1 persistent negative level on good wielders) and serving as a divine focus for worshipers of the Iron One (Maglubiyet) or the goblin pantheon."
+page = 93

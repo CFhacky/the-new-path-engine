@@ -1,0 +1,331 @@
+format = "gladius.module"
+
+# ==============================================================================
+# D&D 3.0e Player's Handbook — Chapter 7: Weapons & Shields (20)
+# Includes:
+# - 3.0e-exclusive items (`Halfspear`, `Light Lance`, `Heavy Lance`, `Small/Large Wooden/Steel Shield`)
+# - Materially distinct 3.0e weapons & shields (`Whip (3.0e)`, `Katana (3.0e)`, `Scythe (3.0e)`, `Tower Shield (3.0e)`, etc.)
+# ==============================================================================
+
+# --- 3.0e-Exclusive Weapons & Shields (7) ---
+
+[[equipment]]
+id = "Halfspear"
+name = "Halfspear"
+cost_gp = 1.0
+weight_lb = 3.0
+type_tags = ["Weapon", "Melee", "Ranged", "Thrown", "Simple", "Piercing"]
+damage = "1d6"
+crit_mult = "x3"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "WEAPON|Halfspear"
+material = "Wood"
+summary = "3.0e Exclusive Weapon (replaced by Shortspear in 3.5e): Medium Simple Melee/Thrown weapon; range increment 20 ft.; can be set against a charge for double damage."
+page = 98
+
+[[equipment]]
+id = "Light Lance"
+name = "Light Lance"
+cost_gp = 6.0
+weight_lb = 5.0
+type_tags = ["Weapon", "Melee", "Martial", "Reach", "Piercing"]
+damage = "1d6"
+crit_mult = "x3"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "WEAPON|Light Lance"
+material = "Wood"
+summary = "3.0e Exclusive Weapon (merged into single Lance in 3.5e): Medium Martial Reach weapon (10-ft. reach; cannot strike adjacent foes); deals double damage when used from the back of a charging mount; wielded one-handed while mounted."
+page = 98
+
+[[equipment]]
+id = "Heavy Lance"
+name = "Heavy Lance"
+cost_gp = 10.0
+weight_lb = 10.0
+type_tags = ["Weapon", "Melee", "Martial", "Reach", "Piercing"]
+damage = "1d8"
+crit_mult = "x3"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "WEAPON|Heavy Lance"
+material = "Wood"
+summary = "3.0e Exclusive Weapon (merged into single Lance in 3.5e): Medium Martial Reach weapon (10-ft. reach; cannot strike adjacent foes); deals double damage from a charging mount; wielded one-handed while mounted."
+page = 98
+
+[[equipment]]
+id = "Small Wooden Shield"
+name = "Small Wooden Shield"
+cost_gp = 3.0
+weight_lb = 5.0
+armor_bonus = 1
+armor_check_penalty = -1
+arcane_failure_percent = 5
+type_tags = ["Shield", "Light", "Nonmetal"]
+slot = "shield"
+proficiency = "SHIELD|Light"
+material = "Wood"
+summary = "3.0e Shield Table (renamed Light Wooden Shield in 3.5e): +1 armor bonus (shield bonuses stacked with armor as 'armor bonus' terminology in 3.0e, updated by errata), ACP -1, 5% arcane spell failure; shield hand can carry items."
+page = 104
+
+[[equipment]]
+id = "Small Steel Shield"
+name = "Small Steel Shield"
+cost_gp = 9.0
+weight_lb = 6.0
+armor_bonus = 1
+armor_check_penalty = -1
+arcane_failure_percent = 5
+type_tags = ["Shield", "Light"]
+slot = "shield"
+proficiency = "SHIELD|Light"
+material = "Steel"
+summary = "3.0e Shield Table (renamed Light Steel Shield in 3.5e): +1 shield AC, ACP -1, 5% arcane spell failure; shield bash deals 1d3 bludgeoning."
+page = 104
+
+[[equipment]]
+id = "Large Wooden Shield"
+name = "Large Wooden Shield"
+cost_gp = 7.0
+weight_lb = 10.0
+armor_bonus = 2
+armor_check_penalty = -2
+arcane_failure_percent = 15
+type_tags = ["Shield", "Heavy", "Nonmetal"]
+slot = "shield"
+proficiency = "SHIELD|Heavy"
+material = "Wood"
+summary = "3.0e Shield Table (renamed Heavy Wooden Shield in 3.5e): +2 shield AC, ACP -2, 15% arcane spell failure; shield bash deals 1d4 bludgeoning."
+page = 104
+
+[[equipment]]
+id = "Large Steel Shield"
+name = "Large Steel Shield"
+cost_gp = 20.0
+weight_lb = 15.0
+armor_bonus = 2
+armor_check_penalty = -2
+arcane_failure_percent = 15
+type_tags = ["Shield", "Heavy"]
+slot = "shield"
+proficiency = "SHIELD|Heavy"
+material = "Steel"
+summary = "3.0e Shield Table (renamed Heavy Steel Shield in 3.5e): +2 shield AC, ACP -2, 15% arcane spell failure; shield bash deals 1d4 bludgeoning."
+page = 104
+
+# --- Materially Distinct 3.0e Weapons & Shields (13) ---
+
+[[equipment]]
+id = "Whip (3.0e)"
+name = "Whip (3.0e)"
+cost_gp = 1.0
+weight_lb = 2.0
+type_tags = ["Weapon", "Ranged", "Exotic", "Slashing", "Nonlethal", "Trip", "Disarm"]
+damage = "1d2"
+crit_mult = "x2"
+crit_range = 1
+wield = "Light"
+slot = "weapon"
+proficiency = "WEAPON|Whip"
+material = "Leather"
+summary = "3.0e Printing: Classified as an Exotic RANGED weapon with a fixed 15-ft. maximum range (no range increments; provokes AoO as firing a ranged weapon) rather than a 15-ft. melee reach weapon! Deals 1d2 subdual damage (0 vs. +1+ armor or +3+ natural armor) and makes ranged trip/disarm attacks within 15 ft."
+page = 99
+
+[[equipment]]
+id = "Katana (3.0e)"
+name = "Katana (3.0e)"
+cost_gp = 400.0
+weight_lb = 6.0
+type_tags = ["Weapon", "Melee", "Exotic", "Martial", "Slashing", "Masterwork"]
+damage = "1d10"
+crit_mult = "x2"
+crit_range = 2
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "WEAPON|Bastard Sword"
+material = "Steel"
+summary = "3.0e Printing: Masterwork bastard sword (+1 enhancement bonus on attack rolls included in 400 gp price); Medium Exotic weapon one-handed, or Large Martial weapon two-handed."
+page = 101
+
+[[equipment]]
+id = "Wakizashi (3.0e)"
+name = "Wakizashi (3.0e)"
+cost_gp = 300.0
+weight_lb = 3.0
+type_tags = ["Weapon", "Melee", "Martial", "Piercing", "Masterwork", "Finesseable"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 2
+wield = "Light"
+slot = "weapon"
+proficiency = "WEAPON|Short Sword"
+material = "Steel"
+summary = "3.0e Printing: Masterwork short sword (+1 enhancement bonus on attack rolls included in 300 gp price); Small Martial light melee weapon."
+page = 103
+
+[[equipment]]
+id = "Scythe (3.0e)"
+name = "Scythe (3.0e)"
+cost_gp = 18.0
+weight_lb = 12.0
+type_tags = ["Weapon", "Melee", "Martial", "Piercing", "Slashing", "Trip"]
+damage = "2d4"
+crit_mult = "x4"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+proficiency = "WEAPON|Scythe"
+material = "Steel"
+summary = "3.0e Printing: Large Martial two-handed weapon weighing 12 lb. (reduced to 10 lb. in 3.5e); 2d4 piercing or slashing damage with x4 critical multiplier and trip capability."
+page = 99
+
+[[equipment]]
+id = "Kukri (3.0e)"
+name = "Kukri (3.0e)"
+cost_gp = 8.0
+weight_lb = 3.0
+type_tags = ["Weapon", "Melee", "Exotic", "Slashing", "Finesseable"]
+damage = "1d4"
+crit_mult = "x2"
+crit_range = 3
+wield = "Light"
+slot = "weapon"
+proficiency = "WEAPON|Kukri"
+material = "Steel"
+summary = "3.0e Printing: Tiny EXOTIC Melee weapon (reclassified as Martial in 3.5e!), 3 lb., 1d4 slashing, 18-20/x2 critical threat range (expands to 12-20 when stacking 3.0e Improved Critical + Keen!)."
+page = 99
+
+[[equipment]]
+id = "Shuriken (3.0e)"
+name = "Shuriken (3.0e)"
+cost_gp = 1.0
+weight_lb = 0.1
+type_tags = ["Weapon", "Ranged", "Thrown", "Exotic", "Monk", "Piercing"]
+damage = "1"
+crit_mult = "x2"
+crit_range = 1
+wield = "Light"
+slot = "weapon"
+proficiency = "WEAPON|Shuriken"
+material = "Steel"
+summary = "3.0e Printing: Tiny Exotic Ranged weapon (1 gp each, 10-ft. range increment) dealing 1 flat piercing damage (Strength bonus does NOT apply); up to THREE shuriken may be thrown per single attack at the same attack bonus!"
+page = 99
+
+[[equipment]]
+id = "Bastard Sword (3.0e)"
+name = "Bastard Sword (3.0e)"
+cost_gp = 35.0
+weight_lb = 10.0
+type_tags = ["Weapon", "Melee", "Exotic", "Martial", "Slashing"]
+damage = "1d10"
+crit_mult = "x2"
+crit_range = 2
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "WEAPON|Bastard Sword"
+material = "Steel"
+summary = "3.0e Printing: Weighs 10 lb. (6 lb. in 3.5e); Medium Exotic weapon when wielded one-handed by a Medium creature, or Large Martial weapon when wielded two-handed."
+page = 99
+
+[[equipment]]
+id = "Dwarven Waraxe (3.0e)"
+name = "Dwarven Waraxe (3.0e)"
+cost_gp = 30.0
+weight_lb = 15.0
+type_tags = ["Weapon", "Melee", "Exotic", "Martial", "Slashing"]
+damage = "1d10"
+crit_mult = "x3"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "WEAPON|Dwarven Waraxe"
+material = "Steel"
+summary = "3.0e Printing: Weighs 15 lb. (8 lb. in 3.5e); strictly requires Exotic Weapon Proficiency to wield one-handed EVEN FOR DWARVES (no racial Weapon Familiarity in 3.0e), or usable two-handed as a Martial weapon."
+page = 99
+
+[[equipment]]
+id = "Dwarven Urgrosh (3.0e)"
+name = "Dwarven Urgrosh (3.0e)"
+cost_gp = 50.0
+weight_lb = 15.0
+type_tags = ["Weapon", "Melee", "Exotic", "Double", "Slashing", "Piercing"]
+damage = "1d8"
+crit_mult = "x3"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+proficiency = "WEAPON|Dwarven Urgrosh"
+material = "Steel"
+summary = "3.0e Printing: Double weapon (1d8/1d6, x3/x3 slashing/piercing, 15 lb.); strictly requires Exotic Weapon Proficiency even for Dwarves in 3.0e (spear head can be set against a charge for double damage)."
+page = 99
+
+[[equipment]]
+id = "Gnome Hooked Hammer (3.0e)"
+name = "Gnome Hooked Hammer (3.0e)"
+cost_gp = 20.0
+weight_lb = 6.0
+type_tags = ["Weapon", "Melee", "Exotic", "Double", "Bludgeoning", "Piercing", "Trip"]
+damage = "1d6"
+crit_mult = "x3"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+proficiency = "WEAPON|Gnome Hooked Hammer"
+material = "Steel"
+summary = "3.0e Printing: Medium Exotic Double weapon (1d6/x3 hammer head and 1d4/x4 hook head regardless of whether wielded by a Small Gnome or Medium human under 3.0e fixed weapon-size rules; strictly requires Exotic Weapon Proficiency even for Gnomes)."
+page = 99
+
+[[equipment]]
+id = "Rapier (3.0e)"
+name = "Rapier (3.0e)"
+cost_gp = 20.0
+weight_lb = 3.0
+type_tags = ["Weapon", "Melee", "Martial", "Piercing", "Finesseable"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 3
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "WEAPON|Rapier"
+material = "Steel"
+summary = "3.0e Printing: Medium Martial weapon (3 lb., 1d6, 18-20/x2); cannot be wielded two-handed for 1.5x Strength bonus, and requires taking Weapon Finesse specifically for Rapier."
+page = 98
+
+[[equipment]]
+id = "Spiked Chain (3.0e)"
+name = "Spiked Chain (3.0e)"
+cost_gp = 25.0
+weight_lb = 15.0
+type_tags = ["Weapon", "Melee", "Exotic", "Reach", "Piercing", "Trip", "Disarm", "Finesseable"]
+damage = "2d4"
+crit_mult = "x2"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+proficiency = "WEAPON|Spiked Chain"
+material = "Steel"
+summary = "3.0e Printing: Weighs 15 lb. (10 lb. in 3.5e); 10-ft. reach AND strikes adjacent foes, +2 disarm, trip-capable, and eligible for dedicated Weapon Finesse (Spiked Chain)."
+page = 99
+
+[[equipment]]
+id = "Tower Shield (3.0e)"
+name = "Tower Shield (3.0e)"
+cost_gp = 30.0
+weight_lb = 45.0
+armor_bonus = 0
+armor_check_penalty = -10
+arcane_failure_percent = 50
+type_tags = ["Shield", "Tower", "Nonmetal"]
+slot = "shield"
+proficiency = "SHIELD|Tower Shield"
+material = "Wood"
+summary = "3.0e Printing: Included under standard Shield Proficiency with NO -2 attack penalty! Instead of granting a flat +4 shield AC, a 3.0e Tower Shield provides directional COVER each round: up to three-quarters (+7 cover AC, +3 Reflex), nine-tenths (+10 cover AC, +4 Reflex), or total cover."
+page = 104

@@ -1,0 +1,12 @@
+format = "gladius.book"
+id = "the_book_of_fiends"
+title = "The Book of Fiends"
+zh_title = "邪魔之书"
+publisher = "Green Ronin Publishing"
+edition = "3.5e"
+tier = "third_party"
+stage = "rewritten"
+bahamut_pcc = "data/35e/green_ronin/the_book_of_fiends/_the_book_of_fiends.pcc"
+includes = [
+  "classes_and_deities.toml",
+]

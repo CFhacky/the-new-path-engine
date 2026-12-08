@@ -1,0 +1,1191 @@
+format = "gladius.module"
+
+# ==============================================================================
+# D&D 3.5e Fiend Folio — Appendix 1 & Appendix 2: Prestige Classes, Graft Feats,
+# Kaorti Resin & Exotic Arms, Grafts, and Symbionts (pp. 68, 110, 199–222)
+#
+# Cross-Book Canonical Deduplication Note:
+#   - Undead Grafts (14 items) and Graft Flesh (Undead) are omitted because they
+#     are canonically updated in libris_mortis (pp. 27, 79–80).
+#   - Aboleth Grafts (Amphibious Skin, Inksac, Mucus Projector, Waterjet) and
+#     Illithid Grafts (Burrowing Claws, Darksight Eyes, Mind Blast Relay) plus
+#     Graft Flesh (Aboleth) / Graft Flesh (Illithid) are omitted because they
+#     are canonically updated in lords_of_madness (pp. 216–217).
+#   - Ghostly Visage is omitted because it is canonically authored in
+#     heroes_of_horror/equipment_and_monsters.toml.
+#   All Fiend Folio-exclusive Aboleth, Beholder, Fiendish, Illithid, Maug, and
+#   Yuan-ti Grafts, Symbionts, Kaorti Resin items, Etherblade, and all 3 Fiend
+#   Prestige Classes are authored below.
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# Section 1: Fiend Prestige Classes (3, pp. 199–206)
+# ------------------------------------------------------------------------------
+
+[[classes]]
+id = "Fiend of Blasphemy"
+name = "Fiend of Blasphemy"
+zh_name = "亵渎邪魔"
+description = "6-level fiendish cult-master prestige class gaining independent 1st–5th Wis prepared divine spellcasting, two patron domains, Blood Oath initiation rituals, spell-like ability transfer, cultist Cleric sponsorship, remote scrying/torture, and instant cultist execution."
+kind = "prestige"
+hit_die = 8
+max_level = 6
+attack = "three_quarter"
+fortitude = "good"
+reflex = "good"
+will = "good"
+skill_points = 2
+class_skills = ["Bluff", "Concentration", "Diplomacy", "Disguise", "Knowledge (Religion)", "Listen", "Search", "Sense Motive", "Spellcraft", "Spot"]
+page = 199
+requirements = [
+  { race_matches = { specs = [{ kind = "creature_type", value = "Outsider" }], min_count = 1 } },
+  { race_matches = { specs = [{ kind = "subtype", value = "Evil" }], min_count = 1 } },
+  { base_save = { save = "Will", min = 7 } },
+  { skill_ranks = { specs = [
+    { name = "Bluff", is_type = false, min_ranks = 10 },
+    { name = "Knowledge (Religion)", is_type = false, min_ranks = 10 },
+  ], min_count = 2 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Leadership" }], excluded = [], min_count = 1 } },
+]
+features = [
+  { level = 1, name = "Spells & Patron Domains", summary = "Prepares 1st–5th Fiend of Blasphemy divine spells (Wis-based) and gains access to two domains offered by its fiendish master (+1 domain slot per spell level and both granted powers)." },
+  { level = 1, name = "Blood Oath", summary = "Su: 1-day preparation + 2-hr ritual (+10 min/initiate) binds willing or coerced mortals into your cult (Will DC 15 + class level + Cha mod resists involuntary induction)." },
+  { level = 1, name = "Locate Cultist", summary = "Su: Sense the direction and location of any Blood Oath cultist at will as Locate Creature." },
+  { level = 1, name = "Undetectable Alignment", summary = "Ex: Continuously conceals your alignment from all divinations as Undetectable Alignment." },
+  { level = 2, name = "Transfer Spell-Like Ability", summary = "Su: Grant any of your innate spell-like abilities to a Blood Oath cultist (uses your CL/DC and counts against your daily uses; revocable as a free action at any range)." },
+  { level = 3, name = "Sponsor Worshiper", summary = "Su: Channel divine power from your fiendish patron to Blood Oath cultist Clerics of up to twice your Fiend of Blasphemy class level, granting full Cleric spells and two patron domains." },
+  { level = 4, name = "Scry on Cultist", summary = "Sp: 1/day per Blood Oath cultist on the same plane, observe that cultist as Scrying (no save for Blood Oath initiates)." },
+  { level = 4, name = "Torture Cultist", summary = "Su: Inflict wracking agony on any Blood Oath cultist on the same plane for 1 round/class level (-4 penalty on attacks, skill checks, and ability checks; Fort DC 10 + class level + Cha mod halves to -2)." },
+  { level = 5, name = "Mind Shielding", summary = "Ex: Complete immunity to Detect Thoughts and Discern Lies." },
+  { level = 6, name = "Kill Cultist", summary = "Su: Remotely slay any Blood Oath cultist on the same plane (death effect; Fort DC 10 + class level + Cha mod negates death and deals 3d6+6 damage instead)." },
+]
+[classes.casting]
+ability = "WIS"
+mode = "prepared"
+power = "divine"
+slots = [
+  { level = 1, slots = [0, 0] },
+  { level = 2, slots = [0, 1, 0] },
+  { level = 3, slots = [0, 1, 1, 0] },
+  { level = 4, slots = [0, 1, 1, 1, 0] },
+  { level = 5, slots = [0, 2, 1, 1, 1, 0] },
+  { level = 6, slots = [0, 2, 2, 1, 1, 1] },
+]
+[classes.magic]
+prepared_entire_list = true
+
+[[classes]]
+id = "Fiend of Corruption"
+name = "Fiend of Corruption"
+zh_name = "腐化邪魔"
+description = "6-level fiendish tempter prestige class mastering humanoid infiltration, addictive ability boons, Suggestion, Mark of Iniquity, Fiendish Graft bestowal, Major Creation, Geas, Wish granting, and mortal Soul Bargains."
+kind = "prestige"
+hit_die = 6
+max_level = 6
+attack = "three_quarter"
+fortitude = "good"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = ["Bluff", "Diplomacy", "Disguise", "Knowledge (Religion)", "Listen", "Search", "Sense Motive", "Spot"]
+page = 201
+requirements = [
+  { race_matches = { specs = [{ kind = "creature_type", value = "Outsider" }], min_count = 1 } },
+  { race_matches = { specs = [{ kind = "subtype", value = "Evil" }], min_count = 1 } },
+  { base_save = { save = "Will", min = 7 } },
+  { skill_ranks = { specs = [
+    { name = "Bluff", is_type = false, min_ranks = 10 },
+    { name = "Disguise", is_type = false, min_ranks = 10 },
+    { name = "Sense Motive", is_type = false, min_ranks = 10 },
+  ], min_count = 3 } },
+]
+features = [
+  { level = 1, name = "Alternate Form", summary = "Su: Standard action assumes any Small to Large Humanoid form (+10 circumstance bonus on Disguise checks)." },
+  { level = 1, name = "Fiend's Favor", summary = "Su: 1/day touch grants a creature +3 profane/untyped bonus to one ability score for 24 hours, followed by a -3 penalty to that score for the next 24 hours unless renewed." },
+  { level = 2, name = "Mind Shielding", summary = "Ex: Complete immunity to Detect Thoughts, Discern Lies, and magical alignment detection." },
+  { level = 2, name = "Suggestion 3/day", summary = "Sp: Use Suggestion 3/day (Will DC 15 + Cha mod; targets currently charmed by you take a -2 save penalty)." },
+  { level = 3, name = "Mark of Iniquity", summary = "Sp: Use Mark of Justice 1/day (CL = class level)." },
+  { level = 4, name = "Fiendish Graft", summary = "Su: 1/month bestow one fiendish graft or fiendish symbiont upon a willing mortal without needing Graft Flesh or expending XP." },
+  { level = 4, name = "Major Creation 3/day", summary = "Sp: Cast Major Creation 3/day (CL = class level)." },
+  { level = 5, name = "Geas 1/day", summary = "Sp: Cast Geas/Quest 1/day (CL = class level)." },
+  { level = 5, name = "Temptation", summary = "Sp: Tempt good creatures to shift alignment toward evil as the temptation function of Atonement." },
+  { level = 6, name = "Grant Wish 1/day", summary = "Sp: 1/day grant a Wish to a living mortal non-outsider/non-elemental (fiend pays the normal Wish XP cost)." },
+  { level = 6, name = "Soul Bargain", summary = "Su: Enter a 1-hour binding pact with a willing mortal, sealing the mortal's soul into a soul gem upon death until the gem is recovered and destroyed." },
+]
+
+[[classes]]
+id = "Fiend of Possession"
+name = "Fiend of Possession"
+zh_name = "附身邪魔"
+description = "6-level insidious fiend prestige class turning ethereal at will to inhabit, curse, magically enhance, animate, and seize total control over objects, loose matter, and living creatures."
+kind = "prestige"
+hit_die = 6
+max_level = 6
+attack = "half"
+fortitude = "good"
+reflex = "good"
+will = "good"
+skill_points = 2
+class_skills = ["Bluff", "Diplomacy", "Disguise", "Hide", "Listen", "Search", "Sense Motive", "Spellcraft", "Spot"]
+page = 204
+requirements = [
+  { race_matches = { specs = [{ kind = "creature_type", value = "Outsider" }], min_count = 1 } },
+  { race_matches = { specs = [{ kind = "subtype", value = "Evil" }], min_count = 1 } },
+  { base_save = { save = "Will", min = 5 } },
+  { skill_ranks = { specs = [
+    { name = "Hide", is_type = false, min_ranks = 6 },
+    { name = "Knowledge (Arcana)", is_type = false, min_ranks = 6 },
+  ], min_count = 2 } },
+]
+features = [
+  { level = 1, name = "Ethereal Form", summary = "Su: Become ethereal at will as Etherealness (CL = HD + class level)." },
+  { level = 1, name = "Hide Presence", summary = "Ex: Make Int-based Hide checks (+4 bonus if passive) while possessing an object or creature to bypass Magic Circle against Evil, Forbiddance, and Detect Evil." },
+  { level = 1, name = "Possess Object", summary = "Su: While ethereal, inhabit a Tiny to Huge Material Plane object (magic or attended items get Will DC 10 + class level + Cha mod)." },
+  { level = 2, name = "Curse", summary = "Su: Cause a possessed item to inflict Bestow Curse (Will DC 10 + class level + Cha mod) on the next creature touching it." },
+  { level = 2, name = "Magic Item", summary = "Su: Bestow temporary magical enhancement/weapon/armor special abilities up to +class level total bonus on a possessed weapon or armor." },
+  { level = 3, name = "Control Object", summary = "Su: Control the movement and mechanical parts of a possessed object with inherent mobility (carts, clocks, crossbows, doors)." },
+  { level = 4, name = "Animate Object", summary = "Su: Animate rigid possessed objects with no moving parts as Animate Objects; maximum possessed object size increases to Gargantuan." },
+  { level = 4, name = "Possess Creature", summary = "Su: Standard action while ethereal adjacent to a target possesses it (Will DC 10 + class level + Cha mod; evil targets or those committing evil acts take -2; blocked by Protection from Evil)." },
+  { level = 5, name = "Ally or Enemy", summary = "Su: Free action grants +4 profane bonus or inflicts -4 profane penalty (no save) to one ability score of a possessed creature." },
+  { level = 5, name = "Possess Noncontinuous Object", summary = "Su: Possess loose/noncontinuous matter (pools of water, dust clouds, wall sections) and objects up to Colossal size." },
+  { level = 6, name = "Control Creature", summary = "Su: Standard action forces a possessed creature to save (Will DC 10 + class level + Cha mod) or yield full bodily/mental control for (class level + Cha mod + prior control count) rounds." },
+]
+
+# ------------------------------------------------------------------------------
+# Section 2: Fiend of Blasphemy Spell List Extensions (56 PHB Spells, p. 200)
+# ------------------------------------------------------------------------------
+
+[[spell_list_extensions]]
+spell = "Bane"
+source_book = "phb"
+class_levels = { "Fiend of Blasphemy" = 1 }
+page = 200
+
+[[spell_list_extensions]]
+spell = "Bless"
+source_book = "phb"
+class_levels = { "Fiend of Blasphemy" = 1 }
+page = 200
+
+[[spell_list_extensions]]
+spell = "Cause Fear"
+source_book = "phb"
+class_levels = { "Fiend of Blasphemy" = 1 }
+page = 200
+
+[[spell_list_extensions]]
+spell = "Command"
+source_book = "phb"
+class_levels = { "Fiend of Blasphemy" = 1 }
+page = 200
+
+[[spell_list_extensions]]
+spell = "Detect Chaos"
+source_book = "phb"
+class_levels = { "Fiend of Blasphemy" = 1 }
+page = 200
+
+[[spell_list_extensions]]
+spell = "Detect Evil"
+source_book = "phb"
+class_levels = { "Fiend of Blasphemy" = 1 }
+page = 200
+
+[[spell_list_extensions]]
+spell = "Detect Good"
+source_book = "phb"
+class_levels = { "Fiend of Blasphemy" = 1 }
+page = 200
+
+[[spell_list_extensions]]
+spell = "Detect Law"
+source_book = "phb"
+class_levels = { "Fiend of Blasphemy" = 1 }
+page = 200
+
+[[spell_list_extensions]]
+spell = "Protection from Chaos"
+source_book = "phb"
+class_levels = { "Fiend of Blasphemy" = 1 }
+page = 200
+
+[[spell_list_extensions]]
+spell = "Protection from Evil"
+source_book = "phb"
+class_levels = { "Fiend of Blasphemy" = 1 }
+page = 200
+
+[[spell_list_extensions]]
+spell = "Protection from Good"
+source_book = "phb"
+class_levels = { "Fiend of Blasphemy" = 1 }
+page = 200
+
+[[spell_list_extensions]]
+spell = "Protection from Law"
+source_book = "phb"
+class_levels = { "Fiend of Blasphemy" = 1 }
+page = 200
+
+[[spell_list_extensions]]
+spell = "Sanctuary"
+source_book = "phb"
+class_levels = { "Fiend of Blasphemy" = 1 }
+page = 200
+
+[[spell_list_extensions]]
+spell = "Shield of Faith"
+source_book = "phb"
+class_levels = { "Fiend of Blasphemy" = 1 }
+page = 200
+
+[[spell_list_extensions]]
+spell = "Aid"
+source_book = "phb"
+class_levels = { "Fiend of Blasphemy" = 2 }
+page = 200
+
+[[spell_list_extensions]]
+spell = "Bear's Endurance"
+source_book = "phb"
+class_levels = { "Fiend of Blasphemy" = 2 }
+page = 200
+
+[[spell_list_extensions]]
+spell = "Bull's Strength"
+source_book = "phb"
+class_levels = { "Fiend of Blasphemy" = 2 }
+page = 200
+
+[[spell_list_extensions]]
+spell = "Darkness"
+source_book = "phb"
+class_levels = { "Fiend of Blasphemy" = 2 }
+page = 200
+
+[[spell_list_extensions]]
+spell = "Desecrate"
+source_book = "phb"
+class_levels = { "Fiend of Blasphemy" = 2 }
+page = 200
+
+[[spell_list_extensions]]
+spell = "Enthrall"
+source_book = "phb"
+class_levels = { "Fiend of Blasphemy" = 2 }
+page = 200
+
+[[spell_list_extensions]]
+spell = "Hold Person"
+source_book = "phb"
+class_levels = { "Fiend of Blasphemy" = 2 }
+page = 200
+
+[[spell_list_extensions]]
+spell = "Silence"
+source_book = "phb"
+class_levels = { "Fiend of Blasphemy" = 2 }
+page = 200
+
+[[spell_list_extensions]]
+spell = "Undetectable Alignment"
+source_book = "phb"
+class_levels = { "Fiend of Blasphemy" = 2 }
+page = 200
+
+[[spell_list_extensions]]
+spell = "Bestow Curse"
+source_book = "phb"
+class_levels = { "Fiend of Blasphemy" = 3 }
+page = 200
+
+[[spell_list_extensions]]
+spell = "Contagion"
+source_book = "phb"
+class_levels = { "Fiend of Blasphemy" = 3 }
+page = 200
+
+[[spell_list_extensions]]
+spell = "Create Food and Water"
+source_book = "phb"
+class_levels = { "Fiend of Blasphemy" = 3 }
+page = 200
+
+[[spell_list_extensions]]
+spell = "Deeper Darkness"
+source_book = "phb"
+class_levels = { "Fiend of Blasphemy" = 3 }
+page = 200
+
+[[spell_list_extensions]]
+spell = "Dispel Magic"
+source_book = "phb"
+class_levels = { "Fiend of Blasphemy" = 3 }
+page = 200
+
+[[spell_list_extensions]]
+spell = "Invisibility Purge"
+source_book = "phb"
+class_levels = { "Fiend of Blasphemy" = 3 }
+page = 200
+
+[[spell_list_extensions]]
+spell = "Magic Circle against Chaos"
+source_book = "phb"
+class_levels = { "Fiend of Blasphemy" = 3 }
+page = 200
+
+[[spell_list_extensions]]
+spell = "Magic Circle against Evil"
+source_book = "phb"
+class_levels = { "Fiend of Blasphemy" = 3 }
+page = 200
+
+[[spell_list_extensions]]
+spell = "Magic Circle against Good"
+source_book = "phb"
+class_levels = { "Fiend of Blasphemy" = 3 }
+page = 200
+
+[[spell_list_extensions]]
+spell = "Magic Circle against Law"
+source_book = "phb"
+class_levels = { "Fiend of Blasphemy" = 3 }
+page = 200
+
+[[spell_list_extensions]]
+spell = "Prayer"
+source_book = "phb"
+class_levels = { "Fiend of Blasphemy" = 3 }
+page = 200
+
+[[spell_list_extensions]]
+spell = "Death Ward"
+source_book = "phb"
+class_levels = { "Fiend of Blasphemy" = 4 }
+page = 200
+
+[[spell_list_extensions]]
+spell = "Discern Lies"
+source_book = "phb"
+class_levels = { "Fiend of Blasphemy" = 4 }
+page = 200
+
+[[spell_list_extensions]]
+spell = "Imbue with Spell Ability"
+source_book = "phb"
+class_levels = { "Fiend of Blasphemy" = 4 }
+page = 200
+
+[[spell_list_extensions]]
+spell = "Lesser Planar Ally"
+source_book = "phb"
+class_levels = { "Fiend of Blasphemy" = 4 }
+page = 200
+
+[[spell_list_extensions]]
+spell = "Poison"
+source_book = "phb"
+class_levels = { "Fiend of Blasphemy" = 4 }
+page = 200
+
+[[spell_list_extensions]]
+spell = "Sending"
+source_book = "phb"
+class_levels = { "Fiend of Blasphemy" = 4 }
+page = 200
+
+[[spell_list_extensions]]
+spell = "Spell Immunity"
+source_book = "phb"
+class_levels = { "Fiend of Blasphemy" = 4 }
+page = 200
+
+[[spell_list_extensions]]
+spell = "Status"
+source_book = "phb"
+class_levels = { "Fiend of Blasphemy" = 4 }
+page = 200
+
+[[spell_list_extensions]]
+spell = "Tongues"
+source_book = "phb"
+class_levels = { "Fiend of Blasphemy" = 4 }
+page = 200
+
+[[spell_list_extensions]]
+spell = "Atonement"
+source_book = "phb"
+class_levels = { "Fiend of Blasphemy" = 5 }
+page = 200
+
+[[spell_list_extensions]]
+spell = "Commune"
+source_book = "phb"
+class_levels = { "Fiend of Blasphemy" = 5 }
+page = 200
+
+[[spell_list_extensions]]
+spell = "Dispel Chaos"
+source_book = "phb"
+class_levels = { "Fiend of Blasphemy" = 5 }
+page = 200
+
+[[spell_list_extensions]]
+spell = "Dispel Evil"
+source_book = "phb"
+class_levels = { "Fiend of Blasphemy" = 5 }
+page = 200
+
+[[spell_list_extensions]]
+spell = "Dispel Good"
+source_book = "phb"
+class_levels = { "Fiend of Blasphemy" = 5 }
+page = 200
+
+[[spell_list_extensions]]
+spell = "Dispel Law"
+source_book = "phb"
+class_levels = { "Fiend of Blasphemy" = 5 }
+page = 200
+
+[[spell_list_extensions]]
+spell = "Greater Command"
+source_book = "phb"
+class_levels = { "Fiend of Blasphemy" = 5 }
+page = 200
+
+[[spell_list_extensions]]
+spell = "Mark of Justice"
+source_book = "phb"
+class_levels = { "Fiend of Blasphemy" = 5 }
+page = 200
+
+[[spell_list_extensions]]
+spell = "Plane Shift"
+source_book = "phb"
+class_levels = { "Fiend of Blasphemy" = 5 }
+page = 200
+
+[[spell_list_extensions]]
+spell = "Scrying"
+source_book = "phb"
+class_levels = { "Fiend of Blasphemy" = 5 }
+page = 200
+
+[[spell_list_extensions]]
+spell = "Slay Living"
+source_book = "phb"
+class_levels = { "Fiend of Blasphemy" = 5 }
+page = 200
+
+[[spell_list_extensions]]
+spell = "Spell Resistance"
+source_book = "phb"
+class_levels = { "Fiend of Blasphemy" = 5 }
+page = 200
+
+[[spell_list_extensions]]
+spell = "True Seeing"
+source_book = "phb"
+class_levels = { "Fiend of Blasphemy" = 5 }
+page = 200
+
+# ------------------------------------------------------------------------------
+# Section 3: Fiend Folio Graft Feats (4, p. 207)
+# ------------------------------------------------------------------------------
+
+[[feats]]
+id = "Graft Flesh (Beholder)"
+name = "Graft Flesh (Beholder)"
+feat_types = ["ItemCreation"]
+requirements = [
+  { skill_ranks = { specs = [{ name = "Heal", is_type = false, min_ranks = 10 }], min_count = 1 } },
+]
+summary = "Craft and surgically implant Beholder Grafts onto living creatures or yourself (1 day per 1,000 gp market price; costs 1/2 price in raw materials and 1/25 price in XP)."
+page = 207
+
+[[feats]]
+id = "Graft Flesh (Fiendish)"
+name = "Graft Flesh (Fiendish)"
+feat_types = ["ItemCreation"]
+requirements = [
+  { skill_ranks = { specs = [{ name = "Heal", is_type = false, min_ranks = 10 }], min_count = 1 } },
+  { any = [
+    { race_matches = { specs = [{ kind = "creature_type", value = "Outsider" }], min_count = 1 } },
+    { template_count = { names = ["Fiendish", "Half-Fiend"], min_count = 1 } },
+  ] },
+]
+summary = "Req: Fiend, Heal 10 ranks. Craft and attach Fiendish Grafts onto living creatures or yourself (1 day per 1,000 gp market price; costs 1/2 price in raw materials and 1/25 price in XP)."
+page = 207
+
+[[feats]]
+id = "Graft Flesh (Maug)"
+name = "Graft Flesh (Maug)"
+feat_types = ["ItemCreation"]
+requirements = [
+  { skill_ranks = { specs = [{ name = "Craft (Sculpting)", is_type = false, min_ranks = 10 }, { name = "Heal", is_type = false, min_ranks = 10 }], min_count = 1 } },
+]
+summary = "Sculpt and attach Acheronian stone Maug Grafts onto Maugs, constructs, or corporeal creatures (1 day per 1,000 gp market price; costs 1/2 price in raw materials and 1/25 price in XP)."
+page = 207
+
+[[feats]]
+id = "Graft Flesh (Yuan-ti)"
+name = "Graft Flesh (Yuan-ti)"
+feat_types = ["ItemCreation"]
+requirements = [
+  { skill_ranks = { specs = [{ name = "Heal", is_type = false, min_ranks = 10 }], min_count = 1 } },
+  { race_matches = { specs = [{ kind = "subtype", value = "Reptilian" }], min_count = 1 } },
+]
+summary = "Req: Yuan-ti, Heal 10 ranks. Craft and implant serpentine Yuan-ti Grafts onto living creatures or yourself (1 day per 1,000 gp market price; costs 1/2 price in raw materials and 1/25 price in XP)."
+page = 207
+
+# ------------------------------------------------------------------------------
+# Section 4: Special Materials, Exotic Weapons & Armor (4, pp. 68, 110)
+# ------------------------------------------------------------------------------
+
+[[equipment_modifiers]]
+id = "Kaorti Resin (Weapon)"
+name = "Kaorti Resin (Weapon)"
+cost_gp = 300.0
+type_tags = ["BaseMaterial", "MasterworkQuality", "Weapon"]
+item_types = ["KaortiResin", "Masterwork", "Exotic"]
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "COMBAT.TOHIT", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Enhancement", source = { source = "Fiend Folio p.110", reason = "Kaorti Resin masterwork weapon" } } }, source = { source = "Fiend Folio p.110", reason = "Kaorti Resin masterwork weapon" } },
+]
+summary = "Alchemically hardened Far Realm resin excreted by kaortis: upgrades any piercing or slashing weapon's critical multiplier to x4 and requires Exotic Weapon Proficiency in the resin version; untreated resin items crumble after 500 days unless maintained by a kaorti."
+page = 110
+
+[[equipment]]
+id = "Ribbon Dagger"
+name = "Ribbon Dagger"
+cost_gp = 50.0
+weight_lb = 1.0
+type_tags = ["Weapon", "Melee", "Exotic", "Light", "Piercing", "Slashing", "Disarm", "Finesseable"]
+damage = "1d4"
+crit_mult = "x4"
+crit_range = 1
+wield = "Light"
+slot = "weapon"
+proficiency = "Ribbon Dagger"
+material = "KaortiResin"
+summary = "Exotic light melee kaorti resin blade (1-ft. flexible razor strip): deals 1d4 slashing/piercing with an x4 critical multiplier and grants a +2 bonus on Disarm attempts."
+page = 110
+
+[[equipment]]
+id = "Resin Suit"
+name = "Resin Suit"
+cost_gp = 250.0
+weight_lb = 15.0
+armor_bonus = 4
+max_dex_bonus = 3
+armor_check_penalty = -4
+arcane_failure_percent = 25
+type_tags = ["Armor", "Light", "Nonmetal", "Masterwork"]
+slot = "body"
+proficiency = "ARMOR|Resin Suit"
+material = "KaortiResin"
+summary = "Masterwork light armor of layered kaorti resin bandages (+4 AC, Max Dex +3, ACP -4, 25% ASF): shields a kaorti wearer from Material Plane environmental damage; non-kaortis wearing it suffer an itching rash (-1 penalty on attacks/checks)."
+page = 110
+
+[[equipment]]
+id = "Etherblade"
+name = "Etherblade"
+cost_gp = 800.0
+weight_lb = 10.0
+type_tags = ["Weapon", "Melee", "Ranged", "Exotic", "TwoHanded", "Slashing", "Force"]
+damage = "1d10"
+crit_mult = "x3"
+crit_range = 1
+wield = "TwoHanded"
+slot = "weapon"
+proficiency = "Etherblade"
+material = "Steel"
+summary = "Exotic ethergaunt technological short-glaive (1d10 slashing, x3 crit in melee) that also fires up to 50 non-rechargeable force rays (40-ft. range increment ranged touch attack dealing 1d6 force damage)."
+page = 68
+
+# ------------------------------------------------------------------------------
+# Section 5: Fiend Folio Grafts & Symbionts (51, pp. 208–222)
+# ------------------------------------------------------------------------------
+
+# --- Aboleth Grafts (4 FF-exclusive items, p. 208) ---
+
+[[equipment]]
+id = "Aboleth Tentacle"
+name = "Aboleth Tentacle"
+cost_gp = 50000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Aboleth Graft", "Graft", "Magic"]
+summary = "Aboleth Graft (arm/shoulder): Adds a 10-ft. reach tentacle slam (1d6 + Str) delivering aboleth slime transformation (Fort DC 19 or skin turns into clear water-dependent membrane in 1d4+1 min)."
+page = 208
+
+[[equipment]]
+id = "Mucus Sheath"
+name = "Mucus Sheath"
+cost_gp = 5000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Aboleth Graft", "Graft", "Magic"]
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Escape Artist", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "Fiend Folio p.208", reason = "Mucus Sheath" } } }, source = { source = "Fiend Folio p.208", reason = "Mucus Sheath" } },
+]
+summary = "Aboleth Graft (skin): Coats body in slick aboleth mucus granting water breathing, +8 bonus on Escape Artist checks and grapple escape checks, and -2 penalty on Handle Animal/Diplomacy."
+page = 208
+
+[[equipment]]
+id = "Skum Eyes"
+name = "Skum Eyes"
+cost_gp = 600.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Aboleth Graft", "Graft", "Magic"]
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Spot,Search", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "Fiend Folio p.208", reason = "Skum Eyes" } } }, source = { source = "Fiend Folio p.208", reason = "Skum Eyes" } },
+]
+summary = "Aboleth Graft (eyes): Grants Darkvision 60 ft. and +2 bonus on Search and Spot checks (+4 underwater), with -1 light sensitivity penalty in bright sunlight."
+page = 208
+
+[[equipment]]
+id = "Skum Tail"
+name = "Skum Tail"
+cost_gp = 6000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Aboleth Graft", "Graft", "Magic"]
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Swim", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "Fiend Folio p.208", reason = "Skum Tail" } } }, source = { source = "Fiend Folio p.208", reason = "Skum Tail" } },
+]
+summary = "Aboleth Graft (tail): Muscular finned tail granting Swim speed equal to base land speed (+8 racial Swim) and a secondary tail slap attack (1d6 Medium)."
+page = 208
+
+# --- Beholder Grafts (6 items, pp. 208–209) ---
+
+[[equipment]]
+id = "Crown of Eyes"
+name = "Crown of Eyes"
+cost_gp = 60000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Beholder Graft", "Graft", "Magic"]
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Search,Spot", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "Fiend Folio p.208", reason = "Crown of Eyes" } } }, source = { source = "Fiend Folio p.208", reason = "Crown of Eyes" } },
+]
+summary = "Beholder Graft (head): Six small beholder eyes around the skull grant Darkvision 60 ft., all-around vision (+4 racial Search and Spot), and immunity to flanking."
+page = 208
+
+[[equipment]]
+id = "Eye Stalk"
+name = "Eye Stalk"
+cost_gp = 195000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Beholder Graft", "Graft", "Magic"]
+summary = "Beholder Graft (head): Grafted beholder eyestalk fires one chosen beholder eye ray (Charm Monster, Charm Person, Disintegrate, Fear, Finger of Death, Flesh to Stone, Inflict Moderate Wounds, Sleep, Slow, or Telekinesis) 3/day up to 150 ft. (DC 18, CL 13th)."
+page = 209
+
+[[equipment]]
+id = "Gazing Eye"
+name = "Gazing Eye"
+cost_gp = 195000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Beholder Graft", "Graft", "Magic"]
+summary = "Beholder Graft (eye): Replaces one natural eye with a beholder eye projecting a 30-ft. continuous gaze attack (Charm Monster, Fear, Flesh to Stone, or Sleep; DC 18)."
+page = 209
+
+[[equipment]]
+id = "Plated Skin"
+name = "Plated Skin"
+cost_gp = 64000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Beholder Graft", "Graft", "Magic"]
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Fiend Folio p.209", reason = "Plated Skin" } } }, source = { source = "Fiend Folio p.209", reason = "Plated Skin" } },
+]
+summary = "Beholder Graft (skin): Chitinous beholder armor plates improve natural armor bonus by +4 (-2 Dexterity penalty)."
+page = 209
+
+[[equipment]]
+id = "Replacement Eye"
+name = "Replacement Eye"
+cost_gp = 195000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Beholder Graft", "Graft", "Magic"]
+summary = "Beholder Graft (eye): Replaces one natural eye to fire a chosen beholder eye ray 3/day up to 50 ft. (DC 18, CL 13th) without visible external stalk."
+page = 209
+
+[[equipment]]
+id = "Third Eye"
+name = "Third Eye"
+cost_gp = 165000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Beholder Graft", "Graft", "Magic"]
+summary = "Beholder Graft (forehead): Implanted beholder central eye projects a 50-ft. Antimagic Cone for 1 round 3/day (CL 13th)."
+page = 209
+
+# --- Fiendish Grafts (16 items, pp. 209–211) ---
+
+[[equipment]]
+id = "Charming Eye"
+name = "Charming Eye"
+cost_gp = 120000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Fiendish Graft", "Graft", "Magic"]
+summary = "Fiendish Graft (eye): Golden slit-pupiled fiend eye sees in all darkness (including Deeper Darkness) up to 60 ft. and projects a 30-ft. Charm Monster gaze (Will DC 16)."
+page = 210
+
+[[equipment]]
+id = "Clawed Arm"
+name = "Clawed Arm"
+cost_gp = 50000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Fiendish Graft", "Graft", "Magic"]
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "STAT.STR", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Inherent", source = { source = "Fiend Folio p.210", reason = "Clawed Arm" } } }, source = { source = "Fiend Folio p.210", reason = "Clawed Arm" } },
+]
+summary = "Fiendish Graft (arm): Replaces arm with a scaly fiend limb granting +4 inherent Strength and a 1d6 magic/evil claw natural attack (non-evil wearers risk corruptive urges)."
+page = 210
+
+[[equipment]]
+id = "Fast Leg"
+name = "Fast Leg"
+cost_gp = 5000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Fiendish Graft", "Graft", "Magic"]
+summary = "Fiendish Graft (legs): Digitigrade fiendish legs increase base land speed by +10 ft. and grant +2 competence bonus on Balance and Jump checks."
+page = 210
+
+[[equipment]]
+id = "Fearsome Eye"
+name = "Fearsome Eye"
+cost_gp = 40000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Fiendish Graft", "Graft", "Magic"]
+summary = "Fiendish Graft (eye): Glowing red eye sees through magical darkness up to 60 ft. and projects a 30-ft. Fear gaze (Will DC 14 or shaken/panicked)."
+page = 210
+
+[[equipment]]
+id = "Feathered Wings"
+name = "Feathered Wings"
+cost_gp = 10000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Fiendish Graft", "Graft", "Magic"]
+summary = "Fiendish Graft (shoulders): Black erinyes-like feathered wings grant a Fly speed equal to twice base land speed (average maneuverability)."
+page = 210
+
+[[equipment]]
+id = "Fiendish Ear"
+name = "Fiendish Ear"
+cost_gp = 2500.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Fiendish Graft", "Graft", "Magic"]
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Listen", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "Fiend Folio p.210", reason = "Fiendish Ear" } } }, source = { source = "Fiend Folio p.210", reason = "Fiendish Ear" } },
+]
+summary = "Fiendish Graft (ear): Pointed fiend ear grants +4 bonus on Listen checks and allows pinpointing invisible/hidden creatures within 30 ft. on a DC 20 Listen check."
+page = 210
+
+[[equipment]]
+id = "Fiendish Jaw"
+name = "Fiendish Jaw"
+cost_gp = 2000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Fiendish Graft", "Graft", "Magic"]
+summary = "Fiendish Graft (jaw): Distended fanged maw grants a magic/evil bite natural attack (1d6 Medium, +1.5x Str if sole attack or +0.5x Str secondary)."
+page = 210
+
+[[equipment]]
+id = "Fiendish Skin"
+name = "Fiendish Skin"
+cost_gp = 55000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Fiendish Graft", "Graft", "Magic"]
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 3, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Fiend Folio p.211", reason = "Fiendish Skin" } } }, source = { source = "Fiend Folio p.211", reason = "Fiendish Skin" } },
+]
+summary = "Fiendish Graft (skin): Scaly crimson/ebon hide grants +3 natural armor, DR 10/good (or 5/good in 3.5e scaling), and +4 bonus on Intimidate checks (-4 Disguise)."
+page = 211
+
+[[equipment]]
+id = "Flexible Arm"
+name = "Flexible Arm"
+cost_gp = 27000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Fiendish Graft", "Graft", "Magic"]
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Climb,Escape Artist", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "Fiend Folio p.211", reason = "Flexible Arm" } } }, source = { source = "Fiend Folio p.211", reason = "Flexible Arm" } },
+]
+summary = "Fiendish Graft (arm): Multi-jointed rubbery fiend arm grants +5 ft. melee reach with that arm, +4 bonus on Climb, Escape Artist, and grapple checks, and a 1d6 slam."
+page = 211
+
+[[equipment]]
+id = "Grappling Tentacle"
+name = "Grappling Tentacle"
+cost_gp = 20000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Fiendish Graft", "Graft", "Magic"]
+summary = "Fiendish Graft (torso): Suckered 10-ft. fiendish tentacle makes a secondary natural slam (1d6 Medium) with Improved Grab and Constrict (1d6 + Str)."
+page = 211
+
+[[equipment]]
+id = "Long Arm"
+name = "Long Arm"
+cost_gp = 5000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Fiendish Graft", "Graft", "Magic"]
+summary = "Fiendish Graft (arm): Elongated simian-fiend limb extends natural reach with that arm by +5 ft."
+page = 211
+
+[[equipment]]
+id = "Membranous Wings"
+name = "Membranous Wings"
+cost_gp = 10000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Fiendish Graft", "Graft", "Magic"]
+summary = "Fiendish Graft (shoulders): Leathery batlike wings grant a Fly speed equal to twice base land speed (poor maneuverability) and immunity to strong wind knockdown."
+page = 211
+
+[[equipment]]
+id = "Springing Leg"
+name = "Springing Leg"
+cost_gp = 35000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Fiendish Graft", "Graft", "Magic"]
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Jump", operation = "add", value = { numerator = 10, denominator = 1 }, bonus_type = "Racial", source = { source = "Fiend Folio p.211", reason = "Springing Leg" } } }, source = { source = "Fiend Folio p.211", reason = "Springing Leg" } },
+]
+summary = "Fiendish Graft (legs): Powerful coiled legs grant +10 racial bonus on Jump checks (no running start needed) and Spring Attack as a bonus feat."
+page = 211
+
+[[equipment]]
+id = "Stinging Tail"
+name = "Stinging Tail"
+cost_gp = 24000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Fiendish Graft", "Graft", "Magic"]
+summary = "Fiendish Graft (tail): Barbed scorpion-devil tail makes a secondary sting attack (1d4 + poison: Fort DC 16, 1d4 Con/1d4 Con)."
+page = 211
+
+[[equipment]]
+id = "Strong Leg"
+name = "Strong Leg"
+cost_gp = 8000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Fiendish Graft", "Graft", "Magic"]
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "STAT.CON", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Inherent", source = { source = "Fiend Folio p.211", reason = "Strong Leg" } } }, source = { source = "Fiend Folio p.211", reason = "Strong Leg" } },
+]
+summary = "Fiendish Graft (legs): Thick muscular legs grant +2 inherent Constitution and +4 stability bonus against bull rush and trip attempts."
+page = 211
+
+[[equipment]]
+id = "Trampling Leg"
+name = "Trampling Leg"
+cost_gp = 5000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Fiendish Graft", "Graft", "Magic"]
+summary = "Fiendish Graft (legs): Cloven iron-hard hooves grant 2 secondary hoof attacks (1d4 Medium) and the Trample special attack (1d8 + 1.5x Str)."
+page = 211
+
+[[equipment]]
+id = "Whip Tail"
+name = "Whip Tail"
+cost_gp = 30000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Fiendish Graft", "Graft", "Magic"]
+summary = "Fiendish Graft (tail): 10-ft. sinuous tail makes a secondary tail slap (1d8 Medium) with +2 bonus on Trip and Disarm attempts."
+page = 211
+
+# --- Illithid Grafts (8 FF-exclusive items, pp. 211–212) ---
+
+[[equipment]]
+id = "Antennae Graft"
+name = "Antennae Graft"
+cost_gp = 12000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Illithid Graft", "Graft", "Magic"]
+summary = "Illithid Graft (brow): Paired insectile feelers grant Tremorsense 60 ft."
+page = 211
+
+[[equipment]]
+id = "Climbing Legs"
+name = "Climbing Legs"
+cost_gp = 9000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Illithid Graft", "Graft", "Magic"]
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Climb", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "Fiend Folio p.212", reason = "Climbing Legs" } } }, source = { source = "Fiend Folio p.212", reason = "Climbing Legs" } },
+]
+summary = "Illithid Graft (legs): Chitinous hooked lower limbs grant Climb speed 20 ft. and +8 racial bonus on Climb checks."
+page = 212
+
+[[equipment]]
+id = "Goring Horn"
+name = "Goring Horn"
+cost_gp = 6000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Illithid Graft", "Graft", "Magic"]
+summary = "Illithid Graft (head): Heavy brow horn grants a gore natural attack (1d8 Medium; double damage on a charge)."
+page = 212
+
+[[equipment]]
+id = "Grasping Mandibles"
+name = "Grasping Mandibles"
+cost_gp = 8000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Illithid Graft", "Graft", "Magic"]
+summary = "Illithid Graft (jaw): Umber-hulk-like pincer mandibles grant a secondary bite attack (1d8 Medium) with Improved Grab."
+page = 212
+
+[[equipment]]
+id = "Hauling Back"
+name = "Hauling Back"
+cost_gp = 14000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Illithid Graft", "Graft", "Magic"]
+summary = "Illithid Graft (torso): Reinforced dorsal musculature doubles carrying capacity (treated as quadruped of one size category larger for encumbrance)."
+page = 212
+
+[[equipment]]
+id = "Raking Tentacles"
+name = "Raking Tentacles"
+cost_gp = 15000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Illithid Graft", "Graft", "Magic"]
+summary = "Illithid Graft (waist): Barbed lower-torso tentacles grant two rake attacks (1d6 Medium) against grappled foes."
+page = 212
+
+[[equipment]]
+id = "Rending Claw"
+name = "Rending Claw"
+cost_gp = 5000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Illithid Graft", "Graft", "Magic"]
+summary = "Illithid Graft (hand): Serrated chitin claw replaces one hand, granting a claw natural attack (1d6 Medium, 19–20/x3 critical)."
+page = 212
+
+[[equipment]]
+id = "Weapon Graft"
+name = "Weapon Graft"
+cost_gp = 1000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Illithid Graft", "Graft", "Magic"]
+summary = "Illithid Graft (arm): Permanently fuses a masterwork or magic one-handed/light melee weapon into the forearm (+1 morale bonus on attack and damage; cannot be disarmed)."
+page = 212
+
+# --- Maug Grafts (6 items, pp. 212–213) ---
+
+[[equipment]]
+id = "Locking Hand"
+name = "Locking Hand"
+cost_gp = 2000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Maug Graft", "Graft", "Magic"]
+summary = "Maug Graft (hand): Stone-clamp hand grants a 1d6 slam attack, Improved Grab, +4 bonus on grapple checks, and immunity to disarm with held weapons (-2 Con if non-construct)."
+page = 213
+
+[[equipment]]
+id = "Rollers"
+name = "Rollers"
+cost_gp = 10000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Maug Graft", "Graft", "Magic"]
+summary = "Maug Graft (legs): Replaces legs with stone cylinder rollers granting base land speed 40 ft. on flat terrain and a 2d6 + 1.5x Str Trample attack (halves Climb/Jump)."
+page = 213
+
+[[equipment]]
+id = "Shoving Arm"
+name = "Shoving Arm"
+cost_gp = 2000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Maug Graft", "Graft", "Magic"]
+summary = "Maug Graft (arm): Piston-driven stone arm grants Improved Bull Rush and +4 bonus on Strength checks to bull rush or break objects."
+page = 213
+
+[[equipment]]
+id = "Shudder Plate"
+name = "Shudder Plate"
+cost_gp = 8000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Maug Graft", "Graft", "Magic"]
+summary = "Maug Graft (chest): Vibrating stone chestplate grants Tremorsense 30 ft. and a 5/day sonic pulse (adjacent foes take 3d6 sonic damage or shatter crystalline items, Fort DC 15 half)."
+page = 213
+
+[[equipment]]
+id = "Spike Stones (Graft)"
+name = "Spike Stones (Maug Graft)"
+cost_gp = 4000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Maug Graft", "Graft", "Magic"]
+summary = "Maug Graft (skin): Extruded stone spikes act as masterwork armor spikes (1d8 piercing on grapple) and can be launched 3/day in a 15-ft. burst (2d6 piercing, Ref DC 14 half)."
+page = 213
+
+[[equipment]]
+id = "Stone Spitter"
+name = "Stone Spitter"
+cost_gp = 2000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Maug Graft", "Graft", "Magic"]
+summary = "Maug Graft (shoulder): Spring-loaded stone mortar fires sling bullets or pebbles up to 50 ft. range increment as a free action 1/round (1d8 + Str bludgeoning, holds 20 stones)."
+page = 213
+
+# --- Yuan-ti Grafts (5 items, pp. 214–215) ---
+
+[[equipment]]
+id = "Added Tail"
+name = "Added Tail"
+cost_gp = 6000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Yuan-ti Graft", "Graft", "Magic"]
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Balance,Climb,Swim", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "Fiend Folio p.214", reason = "Added Tail" } } }, source = { source = "Fiend Folio p.214", reason = "Added Tail" } },
+]
+summary = "Yuan-ti Graft (tail): Serpentine tail grants +4 bonus on Balance, Climb, and Swim checks, plus a secondary tail slap (1d6) with Improved Grab and Constrict (1d6 + Str)."
+page = 214
+
+[[equipment]]
+id = "Poison Fangs"
+name = "Poison Fangs"
+cost_gp = 8000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Yuan-ti Graft", "Graft", "Magic"]
+summary = "Yuan-ti Graft (jaw): Retractable viper fangs grant a secondary bite attack (1d4 + Con poison: Fort DC 10 + 1/2 HD + Con mod, 1d6 Con/1d6 Con)."
+page = 215
+
+[[equipment]]
+id = "Replacement Tail"
+name = "Replacement Tail"
+cost_gp = 12000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Yuan-ti Graft", "Graft", "Magic"]
+summary = "Yuan-ti Graft (lower body): Replaces legs with a giant serpent coil granting Climb 20 ft., Swim 20 ft., +8 stability vs. bull rush/trip, Improved Grab, and Constrict (1d8 + 1.5x Str)."
+page = 215
+
+[[equipment]]
+id = "Scaly Skin"
+name = "Scaly Skin"
+cost_gp = 12000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Yuan-ti Graft", "Graft", "Magic"]
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 3, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Fiend Folio p.215", reason = "Scaly Skin" } } }, source = { source = "Fiend Folio p.215", reason = "Scaly Skin" } },
+]
+summary = "Yuan-ti Graft (skin): Supple serpent scales grant +3 natural armor bonus and +4 bonus on Escape Artist checks."
+page = 215
+
+[[equipment]]
+id = "Serpent Arm"
+name = "Serpent Arm"
+cost_gp = 24000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Yuan-ti Graft", "Graft", "Magic"]
+summary = "Yuan-ti Graft (arm): Replaces one arm with a living viper head (+5 ft. reach) making an independent free-action bite attack each round (1d6 + 1d6 Con/1d6 Con poison)."
+page = 215
+
+# --- Fiend Folio Symbionts as Bonded Equipment (6 items, pp. 217–222) ---
+
+[[equipment]]
+id = "Cerebral Hood (Symbiont)"
+name = "Cerebral Hood (Symbiont)"
+cost_gp = 44000.0
+weight_lb = 3.0
+slot = "head"
+type_tags = ["Symbiont", "Cerebral Symbiont", "Magic"]
+summary = "Living Tiny aberration symbiont (Ego 12) enveloping the head: removes host need to eat/breathe, grants Blindsight 60 ft., Mind Blast 1/day (60-ft. cone Will DC 15), and Telepathy 100 ft. (deals 1 Int drain/day)."
+page = 217
+
+[[equipment]]
+id = "Gutworm (Symbiont)"
+name = "Gutworm (Symbiont)"
+cost_gp = 2000.0
+weight_lb = 1.0
+slot = "special"
+type_tags = ["Symbiont", "Fiendish Symbiont", "Magic"]
+summary = "Living Fine fiendish parasite (Ego 5) in the stomach: neutralizes ingested poisons, grants Rage 1/day (as Barbarian) and +2 Fortitude vs. disease/poison (imposes -2 Wis while hosted)."
+page = 219
+
+[[equipment]]
+id = "Mind Leech (Symbiont)"
+name = "Mind Leech (Symbiont)"
+cost_gp = 8000.0
+weight_lb = 0.5
+slot = "special"
+type_tags = ["Symbiont", "Cerebral Symbiont", "Magic"]
+summary = "Living Fine aberration symbiont (Ego 8): grants +2 resistance on Will saves, Detect Thoughts at will, and Mindlink; deals 1 Wis damage/day."
+page = 217
+
+[[equipment]]
+id = "Psionic Sinew (Symbiont)"
+name = "Psionic Sinew (Symbiont)"
+cost_gp = 8000.0
+weight_lb = 1.0
+slot = "arms"
+type_tags = ["Symbiont", "Cerebral Symbiont", "Magic"]
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "STAT.STR", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Enhancement", source = { source = "Fiend Folio p.218", reason = "Psionic Sinew" } } }, source = { source = "Fiend Folio p.218", reason = "Psionic Sinew" } },
+]
+summary = "Living Diminutive aberration tendon-symbiont (Ego 8): grants +4 enhancement to Strength, +4 Jump, Blindsight 15 ft., and Inertial Armor (+4 AC); deals 1 Dex damage/day."
+page = 218
+
+[[equipment]]
+id = "Shadow Sibling (Symbiont)"
+name = "Shadow Sibling (Symbiont)"
+cost_gp = 8000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Symbiont", "Undead Symbiont", "Magic"]
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Hide,Move Silently", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Competence", source = { source = "Fiend Folio p.222", reason = "Shadow Sibling" } } }, source = { source = "Fiend Folio p.222", reason = "Shadow Sibling" } },
+]
+summary = "Living Small incorporeal undead symbiont (Ego 10) merging with host's shadow: grants +4 Hide and Move Silently and 50% concealment miss chance in non-daylight N/rounds per day."
+page = 222
+
+[[equipment]]
+id = "Soul Tick (Symbiont)"
+name = "Soul Tick (Symbiont)"
+cost_gp = 4000.0
+weight_lb = 0.5
+slot = "special"
+type_tags = ["Symbiont", "Fiendish Symbiont", "Magic"]
+summary = "Living Fine fiendish arachnid symbiont (Ego 7): drinks 1 Con damage/day to grant +2 profane bonus on caster level checks or spell save DCs 3/day and Death Knell 1/day."
+page = 220

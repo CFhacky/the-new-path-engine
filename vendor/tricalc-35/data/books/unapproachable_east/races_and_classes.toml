@@ -1,0 +1,815 @@
+format = "gladius.module"
+
+# ==============================================================================
+# D&D 3.5e Unapproachable East (PGtF 3.5e Update & UE Errata) —
+# Chapter 1: Races of the East & Chapter 2: Prestige Classes
+#
+# Cross-Book Canonical Deduplication Notes:
+#   - Gnoll is canonically defined in mm (Monster Manual).
+#   - Spirit Folk (Bamboo), Spirit Folk (River), and Spirit Folk (Sea) are
+#     canonically defined in oriental_adventures; Spirit Folk (Mountain) is
+#     exclusive to Unapproachable East and authored here.
+#   - Gray Orc originates in Races of Faerun (p. 65) and is omitted here.
+#   - Black Flame Zealot (UE p. 20) was reprinted in Complete Divine (p. 21) and
+#     is canonically defined in complete_divine; the remaining 11 UE-exclusive
+#     prestige classes are authored here in full.
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# Section 1: Playable Eastern Races (5, pp. 9–16, 73–74, 80)
+# ------------------------------------------------------------------------------
+
+[[races]]
+id = "Star Elf"
+name = "Star Elf"
+species_family = "Elf"
+branch_axis = "subrace"
+counts_as = ["Elf"]
+size = "M"
+speed_feet = 30
+creature_type = "Humanoid"
+subtypes = ["Elf", "Extraplanar"]
+ability_adjustments = { CON = -2, CHA = 2 }
+vision = ["Low-light"]
+favored_class = "Bard"
+playability = "playable"
+level_adjustment = 0
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Listen", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "UE p.10", reason = "Star Elf keen senses" } } }, source = { source = "UE p.10", reason = "Star Elf Listen" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Search", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "UE p.10", reason = "Star Elf keen senses" } } }, source = { source = "UE p.10", reason = "Star Elf Search" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Spot", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "UE p.10", reason = "Star Elf keen senses" } } }, source = { source = "UE p.10", reason = "Star Elf Spot" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Immunity to Magic Sleep & +2 Enchantment Saves" }, source = { source = "UE p.10", reason = "Elven sleep immunity and enchantment resistance" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Otherworldly Touch (Su)" }, source = { source = "UE p.10", reason = "Star Elf Otherworldly Touch (ghost touch from sunset to sunrise)" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Extraplanar (Sildeyuir)" }, source = { source = "UE p.10", reason = "Star Elf extraplanar origin in Sildeyuir" } },
+]
+summary = "Medium Humanoid (Elf, Extraplanar); +2 Cha, -2 Con; speed 30 ft.; Low-light vision. Immune to magic sleep effects and +2 racial save bonus vs. enchantment spells/effects; +2 racial bonus on Listen, Search, and Spot (automatic Search check within 5 ft. of secret doors); no racial weapon proficiencies; Extraplanar on Faerun (banishment/dismissal returns a star elf to Sildeyuir); Otherworldly Touch (Su: between sunset and sunrise, any melee weapon held and armor worn gain the ghost touch property while held/worn). Automatic Languages: Common, Elven. Favored Class: Bard."
+page = 10
+
+[[races]]
+id = "Hagspawn"
+name = "Hagspawn"
+branch_axis = "base"
+size = "M"
+speed_feet = 30
+creature_type = "Monstrous Humanoid"
+ability_adjustments = { STR = 2, CON = 2, CHA = -2 }
+vision = ["Darkvision (60 ft.)"]
+favored_class = "Barbarian"
+playability = "playable"
+level_adjustment = 2
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "UE p.12", reason = "Hagspawn tough hide" } } }, source = { source = "UE p.12", reason = "Hagspawn natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Spell Resistance (11 + Character Level)" }, source = { source = "UE p.12", reason = "Hagspawn innate spell resistance" } },
+]
+summary = "Medium Monstrous Humanoid (0 RHD + LA +2); +2 Str, +2 Con, -2 Cha; speed 30 ft.; Darkvision 60 ft. Male mortal offspring of hags with +2 natural armor bonus to AC and innate Spell Resistance equal to 11 + character level. Automatic Languages: Common, Giant. Favored Class: Barbarian."
+page = 12
+
+[[races]]
+id = "Spirit Folk (Mountain)"
+name = "Spirit Folk (Mountain)"
+species_family = "Spirit Folk"
+branch_axis = "heritage"
+counts_as = ["Spirit Folk"]
+size = "M"
+speed_feet = 30
+creature_type = "Humanoid"
+subtypes = ["Spirit"]
+vision = ["Low-light"]
+favored_class = "Any"
+playability = "playable"
+level_adjustment = 0
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Climb", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "UE p.13", reason = "Mountain Spirit Folk climb speed" } } }, source = { source = "UE p.13", reason = "Mountain Spirit Folk Climb" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Balance", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "UE p.13", reason = "Mountain Spirit Folk agility" } } }, source = { source = "UE p.13", reason = "Mountain Spirit Folk Balance" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Jump", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "UE p.13", reason = "Mountain Spirit Folk agility" } } }, source = { source = "UE p.13", reason = "Mountain Spirit Folk Jump" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Tumble", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "UE p.13", reason = "Mountain Spirit Folk agility" } } }, source = { source = "UE p.13", reason = "Mountain Spirit Folk Tumble" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Climb Speed 30 ft." }, source = { source = "UE p.13", reason = "Mountain Spirit Folk climb speed" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Speak with Animals (Birds) 1/day (Sp)" }, source = { source = "UE p.13", reason = "Mountain Spirit Folk SLA" } },
+]
+summary = "Medium Humanoid (Spirit); speed 30 ft., climb 30 ft.; Low-light vision. Descendants of mortals and Rashemi mountain spirits: +8 racial bonus on Climb checks (can always take 10 on Climb even when rushed or threatened, retains Dex to AC while climbing), +2 racial bonus on Balance, Jump, and Tumble checks, and speak with animals (birds only) 1/day (Sp, CL 1st). Automatic Languages: Common, Sylvan. Favored Class: Any (highest-level class)."
+page = 13
+
+[[races]]
+id = "Taer"
+name = "Taer"
+branch_axis = "base"
+size = "M"
+speed_feet = 30
+creature_type = "Giant"
+subtypes = ["Cold"]
+ability_adjustments = { STR = 4, CON = 2, INT = -4, CHA = -2 }
+vision = ["Darkvision (60 ft.)", "Low-light"]
+favored_class = "Barbarian"
+playability = "playable"
+racial_hd = 2
+racial_hit_die = 8
+level_adjustment = 1
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "UE p.14", reason = "Taer thick hide" } } }, source = { source = "UE p.14", reason = "Taer natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Climb", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "UE p.14", reason = "Taer climb speed" } } }, source = { source = "UE p.14", reason = "Taer Climb" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Climb Speed 30 ft." }, source = { source = "UE p.14", reason = "Taer climb speed" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Immunity to Cold & Vulnerability to Fire" }, source = { source = "UE p.14", reason = "Taer Cold subtype" } },
+]
+summary = "Medium Giant (Cold) (CR 1; 2d8 Giant RHD + LA +1); +4 Str, +2 Con, -4 Int, -2 Cha; speed 30 ft., climb 30 ft.; Darkvision 60 ft., Low-light vision. Shaggy white-furred Icerim Mountains primitives with +2 natural armor, +8 racial bonus on Climb checks (always take 10), 2 primary slams (1d3) and secondary bite (1d4), Cold Immunity and Fire Vulnerability, greatclub and longspear treated as simple weapons, racial class skills (Climb, Hide, Spot), and alchemical craft of Taer Stench Grease. Automatic Languages: Common, Giant. Favored Class: Barbarian."
+page = 14
+
+[[races]]
+id = "Volodni"
+name = "Volodni"
+branch_axis = "base"
+size = "M"
+speed_feet = 30
+creature_type = "Plant"
+ability_adjustments = { CON = 2, INT = -2, WIS = 2, CHA = -2 }
+vision = ["Low-light"]
+favored_class = "Druid"
+playability = "playable"
+level_adjustment = 2
+effects = [
+  { phase = "race", action = { action = "grant_special_ability", name = "Plant Traits" }, source = { source = "UE p.15", reason = "Volodni Plant immunities" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Half Damage from Piercing Weapons (Ex)" }, source = { source = "UE p.15", reason = "Volodni woody flesh" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Resistance to Cold 5" }, source = { source = "UE p.15", reason = "Volodni cold resistance" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Sustenance (2 hr sleep, 1/4 food/water)" }, source = { source = "UE p.15", reason = "Volodni plant sustenance" } },
+]
+summary = "Medium Plant (0 RHD + LA +2); +2 Con, +2 Wis, -2 Int, -2 Cha; speed 30 ft.; Low-light vision. Pine-blooded forest folk of the Great Dale with full Plant traits (immune to mind-affecting effects, poison, sleep, paralysis, polymorph, stunning, and critical hits/sneak attacks), Half Damage from Piercing Weapons (min 1), Cold Resistance 5, +4 racial Hide bonus in forests/woodlands, and Sustenance (need only 2 hrs sleep and 1/4 normal food/water). Automatic Languages: Common, Sylvan. Favored Class: Druid."
+page = 15
+
+# ------------------------------------------------------------------------------
+# Section 2: Unapproachable East Prestige Classes (11, pp. 18–39)
+# ------------------------------------------------------------------------------
+
+[[classes]]
+id = "Aglarondan Griffonrider"
+name = "Aglarondan Griffonrider"
+zh_name = "阿格拉隆狮鹫骑手"
+description = "10-level full-BAB aerial cavalry defender of Aglarond bonded to a loyal griffon war-mount, mastering Flyby Attack, Aerial Evasion, Hover, Improved Mounted Combat (up to 3/round), Power Dive, Superior Flight, and Fell Swoop."
+kind = "prestige"
+hit_die = 8
+max_level = 10
+attack = "full"
+fortitude = "poor"
+reflex = "good"
+will = "poor"
+skill_points = 2
+class_skills = [
+  "TYPE.Craft",
+  "Diplomacy",
+  "Handle Animal",
+  "Heal",
+  "Knowledge (Local)",
+  "Knowledge (Nobility and Royalty)",
+  "Listen",
+  "TYPE.Profession",
+  "Ride",
+  "Sense Motive",
+  "Spot",
+]
+page = 18
+requirements = [
+  { alignment = { allowed = ["LG", "NG", "CG", "LN", "TN", "CN"] } },
+  { total_bab = { min = 3 } },
+  { skill_ranks = { specs = [{ name = "Diplomacy", is_type = false, min_ranks = 5 }, { name = "Ride", is_type = false, min_ranks = 10 }, { name = "Spot", is_type = false, min_ranks = 5 }], min_count = 3 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Mounted Combat" }, { kind = "name", value = "Ride-By Attack" }], excluded = [], min_count = 2 } },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Proficient with all simple and martial weapons (entry also requires Aglarond home region or 2 ranks in Knowledge [Local: Aglarond], plus sworn oath to Aglarond)." },
+  { level = 1, name = "Bonded Mount & Flyby Attack", summary = "Bond with a loyal griffon mount (+2 bonus HD, +4 natural armor, +1 Str, empathic link, Evasion, scaling up to +8 HD/+10 natural armor/+4 Str/SR 15 + class level at L9–10); rider and bonded griffon gain the benefits of Flyby Attack while mounted." },
+  { level = 2, name = "Aerial Evasion", summary = "Ex: Rider and bonded griffon gain Evasion while flying together (no damage on successful Reflex save against half-damage area effects)." },
+  { level = 3, name = "Improved Mounted Combat (1/round)", summary = "Ex: Attempt Ride checks via Mounted Combat to negate hits on your mount without using up your own action, usable 1/round (2/round at 5th, 3/round at 7th; max 1 attempt per attack)." },
+  { level = 4, name = "Hover", summary = "Ex: Bonded griffon gains the benefit of the Hover feat while you ride it." },
+  { level = 5, name = "Improved Mounted Combat (2/round)", summary = "Mounted Combat negation attempts increase to 2/round." },
+  { level = 6, name = "Power Dive", summary = "Ex: Bonded griffon may execute an aerial dive charge dealing double claw/rake damage while you attack simultaneously from horseback." },
+  { level = 7, name = "Improved Mounted Combat (3/round)", summary = "Mounted Combat negation attempts increase to 3/round." },
+  { level = 9, name = "Superior Flight", summary = "Ex: While ridden by you, your bonded griffon's fly speed increases by +20 ft. and its maneuverability improves to good." },
+  { level = 10, name = "Fell Swoop", summary = "Ex: When charging or diving on your bonded griffon, deal double melee weapon damage (triple damage with a lance; quadrupled with Spirited Charge)." },
+]
+[classes.magic]
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple", "Martial"], weapons = [], armor = [], shields = [] },
+]
+
+[[classes]]
+id = "Durthan"
+name = "Durthan"
+zh_name = "杜尔珊暗巫"
+description = "10-level sinister female Rashemi spirit-witch rivaling the Hathran, advancing full spellcasting (10/10) while wielding Rashemi Place Magic, expanded storm/nature spells, Spirit Sight, Telthor/Orglash/Thomil dominion, Cold Immunity, and Utter Cold."
+kind = "prestige"
+hit_die = 4
+max_level = 10
+attack = "half"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = [
+  "Concentration",
+  "TYPE.Craft",
+  "Disguise",
+  "Intimidate",
+  "TYPE.Knowledge",
+  "TYPE.Profession",
+  "Spellcraft",
+  "Survival",
+  "Swim",
+]
+page = 22
+requirements = [
+  { alignment = { allowed = ["LN", "LE", "TN", "NE", "CN", "CE"] } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Improved Counterspell" }, { kind = "name", value = "Iron Will" }], excluded = [], min_count = 2 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "type", value = "Metamagic" }], excluded = [], min_count = 1 } },
+  { spell_type = { specs = [{ spell_type = "Arcane", min_level = 2 }, { spell_type = "Divine", min_level = 2 }], count = 2 } },
+]
+advancement = [
+  { level = 1, scope = "any" },
+  { level = 2, scope = "any" },
+  { level = 3, scope = "any" },
+  { level = 4, scope = "any" },
+  { level = 5, scope = "any" },
+  { level = 6, scope = "any" },
+  { level = 7, scope = "any" },
+  { level = 8, scope = "any" },
+  { level = 9, scope = "any" },
+  { level = 10, scope = "any" },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Gains no new weapon, armor, or shield proficiencies (entry requires female gender, Rashemen region or Knowledge [Local: Rashemen] 2 ranks, and induction into a Durthan coven)." },
+  { level = 1, name = "Bonus Spells, Place Magic & +1 Spellcasting", summary = "Adds Call Lightning (3rd), Control Winds (4th), Commune with Nature (5th), Repel Wood (6th), Waterspout (7th), Whirlwind (8th), and Elemental Swarm (9th) to spell list; within Rashemen, spontaneously cast any known/domain/list spell using open or sacrificed slots via Place Magic (Su); +1 level of existing spellcasting class (all 10 levels)." },
+  { level = 2, name = "Awe of the Durthan & Spirit Sight", summary = "Ex/Su: +2 morale/circumstance bonus on Intimidate checks against Rashemi natives (+4 at 6th); continuously see invisible and ethereal creatures within 60 ft. as see invisibility." },
+  { level = 3, name = "Rebuke Spirits", summary = "Su: Rebuke or command Rashemi nature spirits (telthors, orglashes, thomils, and fey/elementals) (3 + Cha mod)/day as an evil Cleric rebukes undead." },
+  { level = 4, name = "Resistance to Cold 5", summary = "Ex: Gain Resistance to Cold 5 (increases to 10 at 6th, and Cold Immunity at 9th)." },
+  { level = 5, name = "Exorcism", summary = "Su: Force possessing spirits or charms out of creatures/places via caster level check." },
+  { level = 6, name = "Resistance to Cold 10", summary = "Cold resistance increases to 10." },
+  { level = 7, name = "Fearsome Gaze", summary = "Su: 30-ft. gaze usable 1/day (2/day at 9th) causes target to cower/flee as fear (Will DC 10 + class level + Cha mod negates)." },
+  { level = 8, name = "Planar Binding (Elementals & Fey)", summary = "Sp: Call and bind elementals, fey, or telthors 1/week as planar binding." },
+  { level = 9, name = "Immunity to Cold", summary = "Gain complete immunity to cold damage." },
+  { level = 10, name = "Utter Cold", summary = "Su: Save DCs of all spells with the [Cold] descriptor increase by +2, and half of all cold spell damage becomes raw spiritual cold bypassing cold resistance and immunity." },
+]
+
+[[classes]]
+id = "Master of the Yuirwood"
+name = "Master of the Yuirwood"
+zh_name = "尤尔森林宗师"
+description = "10-level elven/half-elven guardian of Aglarond's ancient Yuirwood advancing spellcasting (10/10) while awakening standing-stone menhir portals across Faerun, Sildeyuir, and other planes, plus Portal Sense and Forest's Grace (+Cha to all saves)."
+kind = "prestige"
+hit_die = 8
+max_level = 10
+attack = "three_quarter"
+fortitude = "good"
+reflex = "poor"
+will = "poor"
+skill_points = 4
+class_skills = [
+  "Climb",
+  "Concentration",
+  "Handle Animal",
+  "Hide",
+  "Jump",
+  "Knowledge (Nature)",
+  "Listen",
+  "Move Silently",
+  "TYPE.Profession",
+  "Search",
+  "Spellcraft",
+  "Spot",
+  "Survival",
+]
+page = 24
+requirements = [
+  { alignment = { allowed = ["LG", "NG", "CG", "LN", "TN", "CN"] } },
+  { race_matches = { specs = [{ kind = "name", value = "Elf" }, { kind = "name", value = "Half-Elf" }, { kind = "name", value = "Star Elf" }, { kind = "subtype", value = "Elf" }], min_count = 1 } },
+  { skill_ranks = { specs = [{ name = "Knowledge (Nature)", is_type = false, min_ranks = 5 }, { name = "Survival", is_type = false, min_ranks = 10 }], min_count = 2 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Alertness" }, { kind = "name", value = "Track" }], excluded = [], min_count = 2 } },
+  { spell_type = { specs = [{ spell_type = "Arcane", min_level = 1 }, { spell_type = "Divine", min_level = 1 }], count = 1 } },
+]
+advancement = [
+  { level = 1, scope = "any" },
+  { level = 2, scope = "any" },
+  { level = 3, scope = "any" },
+  { level = 4, scope = "any" },
+  { level = 5, scope = "any" },
+  { level = 6, scope = "any" },
+  { level = 7, scope = "any" },
+  { level = 8, scope = "any" },
+  { level = 9, scope = "any" },
+  { level = 10, scope = "any" },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Proficient with all simple and martial weapons (entry requires Aglarond or Star Elf region, or 2 ranks in Knowledge [Local: Aglarond/Star Elf])." },
+  { level = 1, name = "Work Menhir Circle (Yuirwood) & +1 Spellcasting", summary = "Su: Activate Yuirwood menhir stone circles to cast augury/divination or open portals between Yuirwood circles and Sildeyuir; +1 level of existing spellcasting class at every level (1–10)." },
+  { level = 2, name = "Portal Sense & Woodland Stride", summary = "Su/Ex: Automatically sense active/inactive portals within 60 ft. (Search/Spellcraft analyzes keys and destinations); move unimpeded through natural undergrowth." },
+  { level = 3, name = "Trackless Step", summary = "Ex: Leave no trail in natural surroundings and cannot be tracked unless choosing to leave a trail." },
+  { level = 4, name = "Work Menhir Circle (Outbound Woodland)", summary = "Su: Open one-way portals from any Yuirwood menhir circle to any wooded location across Faerun." },
+  { level = 5, name = "Pass without Trace", summary = "Ex: Continuously benefit from pass without trace while in natural woodland." },
+  { level = 6, name = "Hide in Plain Sight (Woodland)", summary = "Ex: Use Hide in natural forest/woodland terrain even while being observed." },
+  { level = 7, name = "Work Menhir Circle (Two-Way Woodland)", summary = "Su: Open return portals from any wooded region on Faerun back to a Yuirwood menhir circle." },
+  { level = 9, name = "Forest's Grace", summary = "Su: Add positive Charisma modifier (min +0) as a bonus on all Fortitude, Reflex, and Will saving throws." },
+  { level = 10, name = "Work Menhir Circle (Interplanar)", summary = "Su: Open portals via menhir circles to and from forested regions on other planes and worlds." },
+]
+[classes.magic]
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple", "Martial"], weapons = [], armor = [], shields = [] },
+]
+
+[[classes]]
+id = "Nar Demonbinder"
+name = "Nar Demonbinder"
+zh_name = "纳尔缚魔师"
+description = "7-level inheritor of ancient Narfell's fiend-binding sorcery, spontaneously casting 4th–8th-level Charisma-based arcane conjurations and planar bindings (adding a prior spellcasting class to caster level), crafting Iron/Brazen/Silver Signs, and channeling half-infernal Baleful Energy."
+kind = "prestige"
+hit_die = 6
+max_level = 7
+attack = "half"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = [
+  "Concentration",
+  "TYPE.Craft",
+  "Decipher Script",
+  "Diplomacy",
+  "Intimidate",
+  "Knowledge (Arcana)",
+  "Knowledge (The Planes)",
+  "TYPE.Profession",
+  "Sense Motive",
+  "Spellcraft",
+]
+page = 25
+requirements = [
+  { skill_ranks = { specs = [{ name = "Intimidate", is_type = false, min_ranks = 5 }, { name = "Knowledge (The Planes)", is_type = false, min_ranks = 10 }, { name = "Sense Motive", is_type = false, min_ranks = 2 }], min_count = 3 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Iron Will" }, { kind = "name", value = "Spell Focus" }, { kind = "name", value = "Spell Focus (Conjuration)" }], excluded = [], min_count = 2 } },
+  { spell_type = { specs = [{ spell_type = "Arcane", min_level = 4 }, { spell_type = "Divine", min_level = 4 }], count = 1 } },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Gains no new weapon, armor, or shield proficiencies (entry requires Abyssal language, Spell Focus [Conjuration], and knowledge of at least one summon monster spell)." },
+  { level = 1, name = "Spells per Day / Spells Known (4th–5th)", summary = "Spontaneously cast 4th–8th-level arcane spells from the Nar Demonbinder list (Cha-based; effective caster level equals Nar Demonbinder level plus levels in one chosen prior spellcasting class)." },
+  { level = 1, name = "Fiendish Familiar & Inimical Casting", summary = "Call an imp or quasit familiar as Improved Familiar; when casting aligned spells from the Nar Demonbinder list (such as Magic Circle against Good, Dispel Good, Blasphemy, or Holy Aura), reverse or substitute any alignment descriptor (Chaos, Evil, Good, Law) on the fly." },
+  { level = 2, name = "Iron Sign", summary = "Craft a consumable Iron Sign (3 days, 1,000 gp) usable either as an instant Magic Circle + Dimensional Anchor calling diagram or a Demon Trap forcing a free-roaming outsider into containment (Will DC 10 + class level + Cha mod [+4 at L3], SR applies)." },
+  { level = 3, name = "Master Summoner & 6th-Level Spells", summary = "Ex: +4 bonus on opposed Charisma checks to trap or compel outsiders via planar binding spells (and +4 DC on Demon Trap signs); unlock 6th-level Nar Demonbinder spells." },
+  { level = 4, name = "Brazen Sign", summary = "Craft a Brazen Sign (5 days, 2,000 gp) functioning as an Iron Sign except Demon Trap completely bypasses the target outsider's spell resistance." },
+  { level = 5, name = "Infernal Certitude & 7th-Level Spells", summary = "Ex: +4 bonus on caster level checks to overcome the spell resistance of any outsider; unlock 7th-level Nar Demonbinder spells." },
+  { level = 6, name = "Silver Sign", summary = "Craft a Silver Sign (7 days, 5,000 gp) functioning as a Brazen Sign (bypasses SR) with Demon Trap Will save DC increased by +5 (DC 15 + class level + Cha mod [+4 Master Summoner])." },
+  { level = 7, name = "Baleful Energy & 8th-Level Spells", summary = "Su: Half of all hit point damage dealt by any damaging spell you cast derives directly from infernal power and ignores energy resistance/immunity; unlock 8th-level Nar Demonbinder spells." },
+]
+[classes.casting]
+ability = "CHA"
+mode = "spontaneous"
+power = "arcane"
+slots = [
+  { level = 1, slots = [0, 0, 0, 0, 2, 1] },
+  { level = 2, slots = [0, 0, 0, 0, 2, 2] },
+  { level = 3, slots = [0, 0, 0, 0, 3, 2, 1] },
+  { level = 4, slots = [0, 0, 0, 0, 3, 3, 2] },
+  { level = 5, slots = [0, 0, 0, 0, 3, 3, 2, 1] },
+  { level = 6, slots = [0, 0, 0, 0, 4, 3, 3, 2] },
+  { level = 7, slots = [0, 0, 0, 0, 4, 4, 3, 2, 1] },
+]
+known = [
+  { level = 1, slots = [0, 0, 0, 0, 3, 1] },
+  { level = 2, slots = [0, 0, 0, 0, 4, 2] },
+  { level = 3, slots = [0, 0, 0, 0, 4, 2, 1] },
+  { level = 4, slots = [0, 0, 0, 0, 4, 3, 2] },
+  { level = 5, slots = [0, 0, 0, 0, 4, 3, 2, 1] },
+  { level = 6, slots = [0, 0, 0, 0, 4, 4, 3, 2] },
+  { level = 7, slots = [0, 0, 0, 0, 4, 4, 3, 2, 1] },
+]
+[classes.magic]
+first_spell_level = 4
+
+[[classes]]
+id = "Nentyar Hunter"
+name = "Nentyar Hunter"
+zh_name = "嫩提亚猎手"
+description = "5-level woodland scout-mystic of the Circle of Leth in the Great Dale preparing 1st–5th-level Wisdom divine nature/arcane-hybrid spells while gaining Woodland Stride, Swift Tracker, Swiftness of the Stag (+10 ft.), Eyes of the Hawk (+4 Spot), and Heart of the Lion."
+kind = "prestige"
+hit_die = 8
+max_level = 5
+attack = "three_quarter"
+fortitude = "good"
+reflex = "good"
+will = "poor"
+skill_points = 4
+class_skills = [
+  "Balance",
+  "Climb",
+  "Concentration",
+  "TYPE.Craft",
+  "Handle Animal",
+  "Hide",
+  "Jump",
+  "Knowledge (Nature)",
+  "Listen",
+  "Move Silently",
+  "TYPE.Profession",
+  "Search",
+  "Sense Motive",
+  "Spot",
+  "Survival",
+  "Swim",
+]
+page = 28
+requirements = [
+  { alignment = { allowed = ["LG", "NG", "CG", "LN", "TN", "CN"] } },
+  { skill_ranks = { specs = [{ name = "Search", is_type = false, min_ranks = 4 }, { name = "Spot", is_type = false, min_ranks = 8 }, { name = "Survival", is_type = false, min_ranks = 8 }], min_count = 3 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Alertness" }, { kind = "name", value = "Combat Casting" }, { kind = "name", value = "Track" }], excluded = [], min_count = 1 } },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Gains no new weapon, armor, or shield proficiencies (entry requires Great Dale region or 2 ranks in Knowledge [Local: Great Dale], plus sponsorship by the Circle of Leth)." },
+  { level = 1, name = "Divine Spells (1st–5th) & Woodland Stride", summary = "Prepares Wisdom-based divine spells (1st–5th level) from the Nentyar Hunter list; moves through natural undergrowth at normal speed without damage." },
+  { level = 2, name = "Swift Tracker", summary = "Ex: Move at normal speed while following tracks via Survival without taking the normal -5 penalty (only -10 at 2x speed)." },
+  { level = 3, name = "Swiftness of the Stag", summary = "Ex: Base land speed increases by +10 ft. when wearing light or no armor and carrying no more than a light load." },
+  { level = 4, name = "Eyes of the Hawk", summary = "Ex: Gain a +4 competence/class bonus on Spot checks." },
+  { level = 5, name = "Heart of the Lion", summary = "Su: Immunity to fear effects and fatigue/exhaustion penalties on forced marches." },
+]
+[classes.casting]
+ability = "WIS"
+mode = "prepared"
+power = "divine"
+slots = [
+  { level = 1, slots = [0, 2] },
+  { level = 2, slots = [0, 2, 1] },
+  { level = 3, slots = [0, 3, 2, 1] },
+  { level = 4, slots = [0, 3, 2, 2, 1] },
+  { level = 5, slots = [0, 3, 3, 2, 2, 1] },
+]
+[classes.magic]
+prepared_entire_list = true
+first_spell_level = 1
+
+[[classes]]
+id = "Raumathari Battlemage"
+name = "Raumathari Battlemage"
+zh_name = "劳玛萨战斗法师"
+description = "10-level sword-and-spell heir of ancient Raumathar with 3/4 BAB and 9/10 arcane spellcasting progression, attuning a bastard sword as a +1 CL/+1 DC Sword Focus to Channel Spells through melee strikes and apply free-action Battle Spell metamagic."
+kind = "prestige"
+hit_die = 6
+max_level = 10
+attack = "three_quarter"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = [
+  "Concentration",
+  "TYPE.Craft",
+  "Decipher Script",
+  "Knowledge (Arcana)",
+  "Knowledge (History)",
+  "TYPE.Profession",
+  "Ride",
+  "Spellcraft",
+  "Use Magic Device",
+]
+page = 29
+requirements = [
+  { total_bab = { min = 4 } },
+  { skill_ranks = { specs = [{ name = "Concentration", is_type = false, min_ranks = 8 }, { name = "Knowledge (Arcana)", is_type = false, min_ranks = 8 }, { name = "Spellcraft", is_type = false, min_ranks = 8 }], min_count = 3 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Combat Casting" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Exotic Weapon Proficiency" }, { kind = "name", value = "Exotic Weapon Proficiency (Bastard Sword)" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "type", value = "Metamagic" }], excluded = [], min_count = 1 } },
+  { spell_type = { specs = [{ spell_type = "Arcane", min_level = 3 }], count = 1 } },
+]
+advancement = [
+  { level = 1, scope = "arcane" },
+  { level = 2, scope = "arcane" },
+  { level = 3, scope = "arcane" },
+  { level = 4, scope = "arcane" },
+  { level = 6, scope = "arcane" },
+  { level = 7, scope = "arcane" },
+  { level = 8, scope = "arcane" },
+  { level = 9, scope = "arcane" },
+  { level = 10, scope = "arcane" },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Gains no new weapon, armor, or shield proficiencies (entry requires Exotic Weapon Proficiency [Bastard Sword] and literacy in Roushoum/Imaskari script)." },
+  { level = 1, name = "Sword Focus, Channel Spell (1st, 1/day) & +1 Arcane Spellcasting", summary = "Su: Attune 1 masterwork/magic sword (3 days, 1,000 gp) to replace <=50 gp material components and grant +1 effective caster level while wielded; free action 1/day channel a touch/ray/single-target spell (max 1st lvl) through melee attack, adding +spell level to that attack roll; +1 arcane spellcasting (all levels except 5th)." },
+  { level = 2, name = "Battle Spell (Silent, 1/day)", summary = "Su: 1/day (+1/day per 2 levels: 2/day at L4, 3/day at L6, 4/day at L8, 5/day at L10) apply Silent Spell to a cast spell as a free action without increasing its spell slot or casting time." },
+  { level = 3, name = "Channel Spell (2nd, 2/day)", summary = "Channel Spell increases to 2/day and up to 2nd-level spells." },
+  { level = 4, name = "Battle Spell (Still, 2/day)", summary = "Battle Spell (2/day) can now apply Silent Spell or Still Spell." },
+  { level = 5, name = "Sublime Sword", summary = "Su: Save DCs of all spells cast while wielding your attuned Sword Focus increase by +1 (no spellcasting advancement at 5th level)." },
+  { level = 6, name = "Battle Spell (Empower, 3/day)", summary = "Battle Spell (3/day) can now apply Silent Spell, Still Spell, or Empower Spell." },
+  { level = 7, name = "Channel Spell (3rd, 3/day)", summary = "Channel Spell increases to 3/day and up to 3rd-level spells." },
+  { level = 8, name = "Battle Spell (Quicken, 4/day)", summary = "Battle Spell (4/day) can now apply Silent, Still, Empower, or Quicken Spell." },
+  { level = 9, name = "Channel Spell (4th, 4/day)", summary = "Channel Spell increases to 4/day and up to 4th-level spells." },
+  { level = 10, name = "Battle Spell (Maximize, 5/day)", summary = "Battle Spell (5/day) can now apply Silent, Still, Empower, Quicken, or Maximize Spell." },
+]
+
+[[classes]]
+id = "Runescarred Berserker"
+name = "Runescarred Berserker"
+zh_name = "符疤狂战士"
+description = "10-level full-BAB d10 elite Rashemi berserker-bodyguard of the Hathran carving up to 7 self-targeted 1st–5th-level Wisdom divine Runescars into their own flesh alongside Extra Rage, Ritual Scarring natural armor, Cold Resistance, DR, and Greater Rage."
+kind = "prestige"
+hit_die = 10
+max_level = 10
+attack = "full"
+fortitude = "good"
+reflex = "poor"
+will = "poor"
+skill_points = 4
+class_skills = ["Climb", "TYPE.Craft", "Handle Animal", "Intimidate", "Jump", "Listen", "Ride", "Sense Motive", "Survival", "Swim"]
+page = 31
+requirements = [
+  { total_bab = { min = 5 } },
+  { skill_ranks = { specs = [{ name = "Intimidate", is_type = false, min_ranks = 4 }, { name = "Survival", is_type = false, min_ranks = 5 }], min_count = 2 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Endurance" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Iron Will" }], excluded = [], min_count = 1 } },
+]
+effects = [
+  { phase = "class", action = { action = "define_variable", name = "RunescarredBerserkerMaxRunescars", expression = "7" }, source = { source = "ue_w9", rule_id = "35e:ue_w9:class:runescarred_berserker:runescarredberserkermaxrunescars", reason = "Unapproachable East p. 31" } },
+  { phase = "class", action = { action = "define_variable", name = "RunescarredBerserkerMaxSpellLevel", expression = "min(5,floor((ClassLevel_runescarred_20berserker+1)/2))" }, source = { source = "ue_w9", rule_id = "35e:ue_w9:class:runescarred_berserker:runescarredberserkermaxspelllevel", reason = "Unapproachable East p. 31" } },
+  { phase = "class", action = { action = "define_variable", name = "RunescarredBerserkerExtraRageUses", expression = "floor((ClassLevel_runescarred_20berserker+1)/3)" }, source = { source = "ue_w9", rule_id = "35e:ue_w9:class:runescarred_berserker:runescarredberserkerextrarageuses", reason = "Unapproachable East p. 31" } },
+  { phase = "class", action = { action = "define_variable", name = "RunescarredBerserkerDRCold", expression = "if(ClassLevel_runescarred_20berserker>=9,3,if(ClassLevel_runescarred_20berserker>=6,2,if(ClassLevel_runescarred_20berserker>=3,1,0)))" }, source = { source = "ue_w9", rule_id = "35e:ue_w9:class:runescarred_berserker:runescarredberserkerdrcold", reason = "Unapproachable East p. 31" } },
+  { phase = "class", action = { action = "define_variable", name = "RunescarredBerserkerRitualScarBonus", expression = "floor((ClassLevel_runescarred_20berserker+2)/4)" }, source = { source = "ue_w9", rule_id = "35e:ue_w9:class:runescarred_berserker:runescarredberserkerritualscarbonus", reason = "Unapproachable East p. 31" } },
+]
+features = [
+  { level = 1, name = "Runescarred Berserker 1: Runescarred Berserker Max Runescars, Runescarred Berserker Max Spell Level, Runescarred Berserker Extra Rage Uses, Runescarred Berserker DRCold, Runescarred Berserker Ritual Scar Bonus", summary = "Unapproachable East p. 31, level 1: RunescarredBerserkerMaxRunescars = 7; RunescarredBerserkerMaxSpellLevel = min(5,floor((1+1)/2)); RunescarredBerserkerExtraRageUses = floor((1+1)/3); RunescarredBerserkerDRCold = if(1>=9,3,if(1>=6,2,if(1>=3,1,0))); RunescarredBerserkerRitualScarBonus = floor((1+2)/4).", qualification = "partial", execution = "partial", note = "Boundary: Runescar spell choices, crafting rituals and costs, rage activation, regional eligibility and the requested DRCold variable require explicit campaign and encounter context." },
+  { level = 2, name = "Runescarred Berserker 2: Runescarred Berserker Max Runescars, Runescarred Berserker Max Spell Level, Runescarred Berserker Extra Rage Uses, Runescarred Berserker DRCold, Runescarred Berserker Ritual Scar Bonus", summary = "Unapproachable East p. 31, level 2: RunescarredBerserkerMaxRunescars = 7; RunescarredBerserkerMaxSpellLevel = min(5,floor((2+1)/2)); RunescarredBerserkerExtraRageUses = floor((2+1)/3); RunescarredBerserkerDRCold = if(2>=9,3,if(2>=6,2,if(2>=3,1,0))); RunescarredBerserkerRitualScarBonus = floor((2+2)/4).", qualification = "partial", execution = "partial", note = "Boundary: Runescar spell choices, crafting rituals and costs, rage activation, regional eligibility and the requested DRCold variable require explicit campaign and encounter context." },
+  { level = 3, name = "Runescarred Berserker 3: Runescarred Berserker Max Runescars, Runescarred Berserker Max Spell Level, Runescarred Berserker Extra Rage Uses, Runescarred Berserker DRCold, Runescarred Berserker Ritual Scar Bonus", summary = "Unapproachable East p. 31, level 3: RunescarredBerserkerMaxRunescars = 7; RunescarredBerserkerMaxSpellLevel = min(5,floor((3+1)/2)); RunescarredBerserkerExtraRageUses = floor((3+1)/3); RunescarredBerserkerDRCold = if(3>=9,3,if(3>=6,2,if(3>=3,1,0))); RunescarredBerserkerRitualScarBonus = floor((3+2)/4).", qualification = "partial", execution = "partial", note = "Boundary: Runescar spell choices, crafting rituals and costs, rage activation, regional eligibility and the requested DRCold variable require explicit campaign and encounter context." },
+  { level = 4, name = "Runescarred Berserker 4: Runescarred Berserker Max Runescars, Runescarred Berserker Max Spell Level, Runescarred Berserker Extra Rage Uses, Runescarred Berserker DRCold, Runescarred Berserker Ritual Scar Bonus", summary = "Unapproachable East p. 31, level 4: RunescarredBerserkerMaxRunescars = 7; RunescarredBerserkerMaxSpellLevel = min(5,floor((4+1)/2)); RunescarredBerserkerExtraRageUses = floor((4+1)/3); RunescarredBerserkerDRCold = if(4>=9,3,if(4>=6,2,if(4>=3,1,0))); RunescarredBerserkerRitualScarBonus = floor((4+2)/4).", qualification = "partial", execution = "partial", note = "Boundary: Runescar spell choices, crafting rituals and costs, rage activation, regional eligibility and the requested DRCold variable require explicit campaign and encounter context." },
+  { level = 5, name = "Runescarred Berserker 5: Runescarred Berserker Max Runescars, Runescarred Berserker Max Spell Level, Runescarred Berserker Extra Rage Uses, Runescarred Berserker DRCold, Runescarred Berserker Ritual Scar Bonus", summary = "Unapproachable East p. 31, level 5: RunescarredBerserkerMaxRunescars = 7; RunescarredBerserkerMaxSpellLevel = min(5,floor((5+1)/2)); RunescarredBerserkerExtraRageUses = floor((5+1)/3); RunescarredBerserkerDRCold = if(5>=9,3,if(5>=6,2,if(5>=3,1,0))); RunescarredBerserkerRitualScarBonus = floor((5+2)/4).", qualification = "partial", execution = "partial", note = "Boundary: Runescar spell choices, crafting rituals and costs, rage activation, regional eligibility and the requested DRCold variable require explicit campaign and encounter context." },
+  { level = 6, name = "Runescarred Berserker 6: Runescarred Berserker Max Runescars, Runescarred Berserker Max Spell Level, Runescarred Berserker Extra Rage Uses, Runescarred Berserker DRCold, Runescarred Berserker Ritual Scar Bonus", summary = "Unapproachable East p. 31, level 6: RunescarredBerserkerMaxRunescars = 7; RunescarredBerserkerMaxSpellLevel = min(5,floor((6+1)/2)); RunescarredBerserkerExtraRageUses = floor((6+1)/3); RunescarredBerserkerDRCold = if(6>=9,3,if(6>=6,2,if(6>=3,1,0))); RunescarredBerserkerRitualScarBonus = floor((6+2)/4).", qualification = "partial", execution = "partial", note = "Boundary: Runescar spell choices, crafting rituals and costs, rage activation, regional eligibility and the requested DRCold variable require explicit campaign and encounter context." },
+  { level = 7, name = "Runescarred Berserker 7: Runescarred Berserker Max Runescars, Runescarred Berserker Max Spell Level, Runescarred Berserker Extra Rage Uses, Runescarred Berserker DRCold, Runescarred Berserker Ritual Scar Bonus", summary = "Unapproachable East p. 31, level 7: RunescarredBerserkerMaxRunescars = 7; RunescarredBerserkerMaxSpellLevel = min(5,floor((7+1)/2)); RunescarredBerserkerExtraRageUses = floor((7+1)/3); RunescarredBerserkerDRCold = if(7>=9,3,if(7>=6,2,if(7>=3,1,0))); RunescarredBerserkerRitualScarBonus = floor((7+2)/4).", qualification = "partial", execution = "partial", note = "Boundary: Runescar spell choices, crafting rituals and costs, rage activation, regional eligibility and the requested DRCold variable require explicit campaign and encounter context." },
+  { level = 8, name = "Runescarred Berserker 8: Runescarred Berserker Max Runescars, Runescarred Berserker Max Spell Level, Runescarred Berserker Extra Rage Uses, Runescarred Berserker DRCold, Runescarred Berserker Ritual Scar Bonus", summary = "Unapproachable East p. 31, level 8: RunescarredBerserkerMaxRunescars = 7; RunescarredBerserkerMaxSpellLevel = min(5,floor((8+1)/2)); RunescarredBerserkerExtraRageUses = floor((8+1)/3); RunescarredBerserkerDRCold = if(8>=9,3,if(8>=6,2,if(8>=3,1,0))); RunescarredBerserkerRitualScarBonus = floor((8+2)/4).", qualification = "partial", execution = "partial", note = "Boundary: Runescar spell choices, crafting rituals and costs, rage activation, regional eligibility and the requested DRCold variable require explicit campaign and encounter context." },
+  { level = 9, name = "Runescarred Berserker 9: Runescarred Berserker Max Runescars, Runescarred Berserker Max Spell Level, Runescarred Berserker Extra Rage Uses, Runescarred Berserker DRCold, Runescarred Berserker Ritual Scar Bonus", summary = "Unapproachable East p. 31, level 9: RunescarredBerserkerMaxRunescars = 7; RunescarredBerserkerMaxSpellLevel = min(5,floor((9+1)/2)); RunescarredBerserkerExtraRageUses = floor((9+1)/3); RunescarredBerserkerDRCold = if(9>=9,3,if(9>=6,2,if(9>=3,1,0))); RunescarredBerserkerRitualScarBonus = floor((9+2)/4).", qualification = "partial", execution = "partial", note = "Boundary: Runescar spell choices, crafting rituals and costs, rage activation, regional eligibility and the requested DRCold variable require explicit campaign and encounter context." },
+  { level = 10, name = "Runescarred Berserker 10: Runescarred Berserker Max Runescars, Runescarred Berserker Max Spell Level, Runescarred Berserker Extra Rage Uses, Runescarred Berserker DRCold, Runescarred Berserker Ritual Scar Bonus", summary = "Unapproachable East p. 31, level 10: RunescarredBerserkerMaxRunescars = 7; RunescarredBerserkerMaxSpellLevel = min(5,floor((10+1)/2)); RunescarredBerserkerExtraRageUses = floor((10+1)/3); RunescarredBerserkerDRCold = if(10>=9,3,if(10>=6,2,if(10>=3,1,0))); RunescarredBerserkerRitualScarBonus = floor((10+2)/4).", qualification = "partial", execution = "partial", note = "Boundary: Runescar spell choices, crafting rituals and costs, rage activation, regional eligibility and the requested DRCold variable require explicit campaign and encounter context." },
+]
+[classes.casting]
+ability = "WIS"
+mode = "spontaneous"
+power = "divine"
+slots = [
+  { level = 1, slots = [0, 1] },
+  { level = 2, slots = [0, 2] },
+  { level = 3, slots = [0, 2, 1] },
+  { level = 4, slots = [0, 3, 2] },
+  { level = 5, slots = [0, 3, 2, 1] },
+  { level = 6, slots = [0, 3, 3, 2] },
+  { level = 7, slots = [0, 4, 3, 2, 1] },
+  { level = 8, slots = [0, 4, 3, 3, 2] },
+  { level = 9, slots = [0, 4, 4, 3, 2, 1] },
+  { level = 10, slots = [0, 4, 4, 3, 3, 2] },
+]
+known = [
+  { level = 1, slots = [0, 1] },
+  { level = 2, slots = [0, 2] },
+  { level = 3, slots = [0, 2, 1] },
+  { level = 4, slots = [0, 3, 2] },
+  { level = 5, slots = [0, 3, 2, 1] },
+  { level = 6, slots = [0, 3, 3, 2] },
+  { level = 7, slots = [0, 4, 3, 2, 1] },
+  { level = 8, slots = [0, 4, 3, 3, 2] },
+  { level = 9, slots = [0, 4, 4, 3, 2, 1] },
+  { level = 10, slots = [0, 4, 4, 3, 3, 2] },
+]
+[classes.magic]
+first_spell_level = 1
+feature_values = [
+  { at_level = 1, name = "RunescarredBerserkerMaxRunescars", values = { value = "7" } },
+  { at_level = 1, name = "RunescarredBerserkerMaxSpellLevel", values = { value = "min(5,floor((CLASSLEVEL+1)/2))" } },
+  { at_level = 1, name = "RunescarredBerserkerExtraRageUses", values = { value = "floor((CLASSLEVEL+1)/3)" } },
+  { at_level = 1, name = "RunescarredBerserkerDRCold", values = { value = "if(CLASSLEVEL>=9,3,if(CLASSLEVEL>=6,2,if(CLASSLEVEL>=3,1,0)))" } },
+  { at_level = 1, name = "RunescarredBerserkerRitualScarBonus", values = { value = "floor((CLASSLEVEL+2)/4)" } },
+]
+
+[[classes]]
+id = "Shou Disciple"
+name = "Shou Disciple"
+zh_name = "寿龙武徒"
+description = "5-level full-BAB d10 Kara-Tur martial artist of the Shou Expatriate enclaves, retaining Monk abilities and scaling unarmed damage in light armor while unlocking Martial Flurry with any light melee weapon (3rd) and any melee weapon (5th)."
+kind = "prestige"
+hit_die = 10
+max_level = 5
+attack = "full"
+fortitude = "good"
+reflex = "good"
+will = "poor"
+skill_points = 2
+class_skills = [
+  "Balance",
+  "Climb",
+  "TYPE.Craft",
+  "Diplomacy",
+  "Escape Artist",
+  "Jump",
+  "Listen",
+  "Move Silently",
+  "TYPE.Profession",
+  "Spot",
+  "Swim",
+  "Tumble",
+]
+page = 32
+requirements = [
+  { total_bab = { min = 3 } },
+  { base_save = { save = "Reflex", min = 2 } },
+  { skill_ranks = { specs = [{ name = "Balance", is_type = false, min_ranks = 4 }, { name = "Jump", is_type = false, min_ranks = 8 }, { name = "Tumble", is_type = false, min_ranks = 4 }], min_count = 3 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Dodge" }, { kind = "name", value = "Improved Unarmed Strike" }], excluded = [], min_count = 2 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Weapon Focus" }, { kind = "name", value = "Weapon Focus (Unarmed Strike)" }], excluded = [], min_count = 1 } },
+]
+feat_pools = [
+  { id = "shou_disciple_bonus_feat", name = "Shou Disciple Bonus Feat", levels = [2, 4], allowed_types = [], allowed_feats = ["Combat Expertise", "Combat Reflexes", "Deflect Arrows", "Endurance", "Improved Initiative", "Improved Trip", "Mobility", "Power Attack", "Spring Attack", "Weapon Finesse", "Weapon Specialization"] },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Proficient with all martial weapons, kama, nunchaku, siangham, and light armor (light armor does not impair Shou Disciple abilities or Martial Flurry; Monks may freely multiclass; requires Shou Expatriate/Thesk region or 2 ranks Knowledge [Local])." },
+  { level = 1, name = "Dodge Bonus +1 & Unarmed Strike (1d6)", summary = "Ex: +1 dodge bonus to AC in light or no armor (+2 at 3rd, +3 at 5th; stacks with Dodge feat); unarmed damage deals 1d6 Medium (1d8 at 2nd, 1d10 at 3rd, 2d6 at 5th, or stacks with Monk levels)." },
+  { level = 2, name = "Bonus Feat & Unarmed Strike (1d8)", summary = "Select a Shou Disciple martial bonus feat; Medium unarmed strike increases to 1d8." },
+  { level = 3, name = "Dodge Bonus +2, Martial Flurry (Light) & Unarmed Strike (1d10)", summary = "Ex: Perform Flurry of Blows in light or no armor using unarmed strikes, special monk weapons, or any light melee weapon; Dodge bonus rises to +2 and unarmed strike to 1d10." },
+  { level = 4, name = "Bonus Feat", summary = "Select a second Shou Disciple martial bonus feat." },
+  { level = 5, name = "Dodge Bonus +3, Martial Flurry (Any Melee) & Unarmed Strike (2d6)", summary = "Ex: Perform Flurry of Blows with any melee weapon (not just light/monk weapons); Dodge bonus rises to +3 and Medium unarmed strike reaches 2d6." },
+]
+[classes.magic]
+proficiencies = [
+  { level = 1, weapon_groups = ["Martial"], weapons = ["Kama", "Nunchaku", "Siangham"], armor = ["light"], shields = [] },
+]
+
+[[classes]]
+id = "Talontar Blightlord"
+name = "Talontar Blightlord"
+zh_name = "塔洛纳疫主"
+description = "10-level plague-priest of Talona and the Rotting Man in the Rawlinswood, advancing divine spellcasting (8/10) while gaining the Blightbringer domain, Blightblood disease immunity, Blight Touch, Blightspawned animal companion, Black Glaive, and Winterheart."
+kind = "prestige"
+hit_die = 8
+max_level = 10
+attack = "three_quarter"
+fortitude = "good"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = [
+  "Concentration",
+  "TYPE.Craft",
+  "Handle Animal",
+  "Heal",
+  "Hide",
+  "Knowledge (Local)",
+  "Knowledge (Nature)",
+  "Listen",
+  "TYPE.Profession",
+  "Spellcraft",
+  "Spot",
+  "Survival",
+]
+page = 34
+requirements = [
+  { alignment = { allowed = ["LE", "NE", "CE"] } },
+  { base_save = { save = "Fortitude", min = 4 } },
+  { skill_ranks = { specs = [{ name = "Knowledge (Nature)", is_type = false, min_ranks = 6 }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Great Fortitude" }], excluded = [], min_count = 1 } },
+  { spell_type = { specs = [{ spell_type = "Divine", min_level = 4 }], count = 1 } },
+]
+advancement = [
+  { level = 1, scope = "divine" },
+  { level = 2, scope = "divine" },
+  { level = 3, scope = "divine" },
+  { level = 4, scope = "divine" },
+  { level = 5, scope = "divine" },
+  { level = 7, scope = "divine" },
+  { level = 8, scope = "divine" },
+  { level = 9, scope = "divine" },
+]
+features = [
+  { level = 1, name = "Weapon Proficiency, Blightbringer Domain & +1 Divine Spellcasting", summary = "Proficient with the glaive (requires patron Talona); gain the Blightbringer bonus domain (rebuke/command blightspawned creatures and evil animals/plants 3 + Cha mod/day, plus domain spells/slots) and +1 divine spellcasting (levels 1–5 and 7–9)." },
+  { level = 2, name = "Blightblood", summary = "Ex: Complete immunity to all natural and supernatural diseases (including mummy rot and Talona's blight) while remaining a contagious carrier." },
+  { level = 3, name = "Blight Touch (1/day)", summary = "Su: Melee touch attack inflicts Talona's blight disease (Fort DC 10 + class level + Wis mod negates; 1d6 Str + 1d6 Con immediate/daily) 1/day (2/day at 5th, 3/day at 7th, 4/day at 9th)." },
+  { level = 4, name = "Blightspawned Companion", summary = "Gain (or transform an existing animal companion into) a loyal Blightspawned animal companion that does not degenerate into a juju zombie." },
+  { level = 5, name = "Blight Touch (2/day)", summary = "Blight Touch increases to 2/day." },
+  { level = 6, name = "Black Glaive (+1 Icy Burst)", summary = "Su: Any glaive wielded by you becomes a +1 icy burst glaive capable of channeling Blight Touch and touch spells on melee hits (no spellcasting advancement at 6th)." },
+  { level = 7, name = "Blight Touch (3/day)", summary = "Blight Touch increases to 3/day." },
+  { level = 8, name = "Corrupting Blows (+2 Icy Burst Wounding)", summary = "Su: Your Black Glaive upgrades to a +2 icy burst wounding glaive (1 Con damage per hit)." },
+  { level = 9, name = "Blight Touch (4/day)", summary = "Blight Touch increases to 4/day." },
+  { level = 10, name = "Winterheart (Plant Apotheosis)", summary = "Type becomes Plant: gain immunity to cold, poison, sleep, paralysis, stunning, polymorph, mind-affecting effects, and critical hits/sneak attacks (no spellcasting advancement at 10th)." },
+]
+[classes.magic]
+proficiencies = [
+  { level = 1, weapon_groups = [], weapons = ["Glaive"], armor = [], shields = [] },
+]
+
+[[classes]]
+id = "Telflammar Shadowlord"
+name = "Telflammar Shadowlord"
+zh_name = "特尔弗拉玛影主"
+description = "6-level Shadowmaster assassin of Thesk requiring the Shadow-Walker template, preparing 1st–3rd-level Intelligence arcane shadow spells while mastering Shadowsight, Shadow Blur, Shadow Walk, Shadow Pounce (full attack after any teleportation!), Shadow Discorporation, and Death Attack."
+kind = "prestige"
+hit_die = 6
+max_level = 6
+attack = "three_quarter"
+fortitude = "poor"
+reflex = "good"
+will = "poor"
+skill_points = 4
+class_skills = ["Appraise", "Balance", "Bluff", "Climb", "TYPE.Craft", "Disguise", "Escape Artist", "Hide", "Jump", "Listen", "Move Silently", "Open Lock", "TYPE.Profession", "Search", "Sleight of Hand", "Spot", "Tumble", "Use Magic Device", "Use Rope"]
+page = 36
+requirements = [
+  { skill_ranks = { specs = [{ name = "Hide", is_type = false, min_ranks = 10 }, { name = "Move Silently", is_type = false, min_ranks = 10 }], min_count = 2 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Blind-Fight" }, { kind = "name", value = "Dodge" }, { kind = "name", value = "Mobility" }, { kind = "name", value = "Spring Attack" }], excluded = [], min_count = 4 } },
+]
+effects = [
+  { phase = "class", action = { action = "define_variable", name = "ShadowlordShadowBlurPercent", expression = "if(ClassLevel_telflammar_20shadowlord>=3,20,0)" }, source = { source = "telflammar_shadowlord_w5", rule_id = "35e:telflammar_shadowlord_w5:telflammar_shadowlord:shadowlordshadowblurpercent", reason = "Telflammar Shadowlord: ShadowlordShadowBlurPercent (p. 36)" } },
+  { phase = "class", action = { action = "define_variable", name = "ShadowlordShadowPounceActive", expression = "if(ClassLevel_telflammar_20shadowlord>=4,1,0)" }, source = { source = "telflammar_shadowlord_w5", rule_id = "35e:telflammar_shadowlord_w5:telflammar_shadowlord:shadowlordshadowpounceactive", reason = "Telflammar Shadowlord: ShadowlordShadowPounceActive (p. 36)" } },
+  { phase = "class", action = { action = "define_variable", name = "ShadowlordShadowJumpFeet", expression = "20*ClassLevel_telflammar_20shadowlord" }, source = { source = "ue_minmax", rule_id = "35e:ue_minmax:class:telflammar_shadowlord:shadowlordshadowjumpfeet", reason = "Unapproachable East p. 36: ShadowlordShadowJumpFeet" } },
+  { phase = "class", action = { action = "define_variable", name = "ShadowlordShadowBlurActive", expression = "if(ClassLevel_telflammar_20shadowlord>=2,1,0)" }, source = { source = "ue_minmax", rule_id = "35e:ue_minmax:class:telflammar_shadowlord:shadowlordshadowbluractive", reason = "Unapproachable East p. 36: ShadowlordShadowBlurActive" } },
+  { phase = "class", action = { action = "define_variable", name = "ShadowlordShadowWalkUses", expression = "if(ClassLevel_telflammar_20shadowlord>=3,1,0)" }, source = { source = "ue_minmax", rule_id = "35e:ue_minmax:class:telflammar_shadowlord:shadowlordshadowwalkuses", reason = "Unapproachable East p. 36: ShadowlordShadowWalkUses" } },
+  { phase = "class", action = { action = "define_variable", name = "ShadowlordShadowPounce", expression = "if(ClassLevel_telflammar_20shadowlord>=4,1,0)" }, source = { source = "ue_minmax", rule_id = "35e:ue_minmax:class:telflammar_shadowlord:shadowlordshadowpounce", reason = "Unapproachable East p. 36: ShadowlordShadowPounce" } },
+  { phase = "class", action = { action = "define_variable", name = "ShadowlordShadowDiscorporation", expression = "if(ClassLevel_telflammar_20shadowlord>=5,1,0)" }, source = { source = "ue_minmax", rule_id = "35e:ue_minmax:class:telflammar_shadowlord:shadowlordshadowdiscorporation", reason = "Unapproachable East p. 36: ShadowlordShadowDiscorporation" } },
+  { phase = "class", action = { action = "define_variable", name = "ShadowlordDeathAttackDice", expression = "if(ClassLevel_telflammar_20shadowlord>=6,1,0)" }, source = { source = "ue_minmax", rule_id = "35e:ue_minmax:class:telflammar_shadowlord:shadowlorddeathattackdice", reason = "Unapproachable East p. 36: ShadowlordDeathAttackDice" } },
+]
+features = [
+  { level = 1, name = "Shadow jump", summary = "Unapproachable East p. 36, level 1: ShadowlordShadowJumpFeet = 20*1; ShadowlordShadowBlurActive = if(1>=2,1,0); ShadowlordShadowWalkUses = if(1>=3,1,0); ShadowlordShadowPounce = if(1>=4,1,0); ShadowlordShadowDiscorporation = if(1>=5,1,0); ShadowlordDeathAttackDice = if(1>=6,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Regional and sneak-attack entry, shadow routes and additional attacks after teleportation require explicit table evidence." },
+  { level = 2, name = "Shadow blur", summary = "Unapproachable East p. 36, level 2: ShadowlordShadowJumpFeet = 20*2; ShadowlordShadowBlurActive = if(2>=2,1,0); ShadowlordShadowWalkUses = if(2>=3,1,0); ShadowlordShadowPounce = if(2>=4,1,0); ShadowlordShadowDiscorporation = if(2>=5,1,0); ShadowlordDeathAttackDice = if(2>=6,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Regional and sneak-attack entry, shadow routes and additional attacks after teleportation require explicit table evidence." },
+  { level = 3, name = "Shadow walk", summary = "Unapproachable East p. 36, level 3: ShadowlordShadowJumpFeet = 20*3; ShadowlordShadowBlurActive = if(3>=2,1,0); ShadowlordShadowWalkUses = if(3>=3,1,0); ShadowlordShadowPounce = if(3>=4,1,0); ShadowlordShadowDiscorporation = if(3>=5,1,0); ShadowlordDeathAttackDice = if(3>=6,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Regional and sneak-attack entry, shadow routes and additional attacks after teleportation require explicit table evidence." },
+  { level = 4, name = "Shadow pounce", summary = "Unapproachable East p. 36, level 4: ShadowlordShadowJumpFeet = 20*4; ShadowlordShadowBlurActive = if(4>=2,1,0); ShadowlordShadowWalkUses = if(4>=3,1,0); ShadowlordShadowPounce = if(4>=4,1,0); ShadowlordShadowDiscorporation = if(4>=5,1,0); ShadowlordDeathAttackDice = if(4>=6,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Regional and sneak-attack entry, shadow routes and additional attacks after teleportation require explicit table evidence." },
+  { level = 5, name = "Shadow discorporation", summary = "Unapproachable East p. 36, level 5: ShadowlordShadowJumpFeet = 20*5; ShadowlordShadowBlurActive = if(5>=2,1,0); ShadowlordShadowWalkUses = if(5>=3,1,0); ShadowlordShadowPounce = if(5>=4,1,0); ShadowlordShadowDiscorporation = if(5>=5,1,0); ShadowlordDeathAttackDice = if(5>=6,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Regional and sneak-attack entry, shadow routes and additional attacks after teleportation require explicit table evidence." },
+  { level = 6, name = "Death attack", summary = "Unapproachable East p. 36, level 6: ShadowlordShadowJumpFeet = 20*6; ShadowlordShadowBlurActive = if(6>=2,1,0); ShadowlordShadowWalkUses = if(6>=3,1,0); ShadowlordShadowPounce = if(6>=4,1,0); ShadowlordShadowDiscorporation = if(6>=5,1,0); ShadowlordDeathAttackDice = if(6>=6,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Regional and sneak-attack entry, shadow routes and additional attacks after teleportation require explicit table evidence." },
+]
+[classes.casting]
+ability = "INT"
+mode = "prepared"
+power = "arcane"
+slots = [
+  { level = 1, slots = [0, 0] },
+  { level = 2, slots = [0, 1] },
+  { level = 3, slots = [0, 1, 0] },
+  { level = 4, slots = [0, 2, 1] },
+  { level = 5, slots = [0, 2, 1, 0] },
+  { level = 6, slots = [0, 2, 2, 1] },
+]
+[classes.magic]
+first_spell_level = 1
+feature_values = [
+  { at_level = 1, name = "ShadowlordShadowJumpFeet", values = { value = "20*CLASSLEVEL" } },
+  { at_level = 1, name = "ShadowlordShadowBlurActive", values = { value = "if(CLASSLEVEL>=2,1,0)" } },
+  { at_level = 1, name = "ShadowlordShadowWalkUses", values = { value = "if(CLASSLEVEL>=3,1,0)" } },
+  { at_level = 1, name = "ShadowlordShadowPounce", values = { value = "if(CLASSLEVEL>=4,1,0)" } },
+  { at_level = 1, name = "ShadowlordShadowDiscorporation", values = { value = "if(CLASSLEVEL>=5,1,0)" } },
+  { at_level = 1, name = "ShadowlordDeathAttackDice", values = { value = "if(CLASSLEVEL>=6,1,0)" } },
+]
+
+[[classes]]
+id = "Thayan Slaver"
+name = "Thayan Slaver"
+zh_name = "塞尔捕奴者"
+description = "10-level cruel Thayan manhunter preparing 1st–4th-level Intelligence arcane enchantment/subjugation spells alongside Ruthless Beating, Enervating Attack, Break Will (Wis damage via Intimidate), +3d6 Sneak Attack, Crippling Strike, and Stunning Blow."
+kind = "prestige"
+hit_die = 6
+max_level = 10
+attack = "three_quarter"
+fortitude = "poor"
+reflex = "good"
+will = "poor"
+skill_points = 4
+class_skills = [
+  "Appraise",
+  "Bluff",
+  "Concentration",
+  "TYPE.Craft",
+  "Diplomacy",
+  "Forgery",
+  "Heal",
+  "Hide",
+  "Intimidate",
+  "Listen",
+  "Move Silently",
+  "TYPE.Profession",
+  "Search",
+  "Sense Motive",
+  "Spot",
+  "Use Rope",
+]
+page = 37
+requirements = [
+  { alignment = { allowed = ["LE", "NE", "CE"] } },
+  { skill_ranks = { specs = [{ name = "Appraise", is_type = false, min_ranks = 10 }, { name = "Intimidate", is_type = false, min_ranks = 10 }, { name = "Use Rope", is_type = false, min_ranks = 5 }], min_count = 3 } },
+]
+features = [
+  { level = 1, name = "Weapon Proficiency & Arcane Spells (1st–4th)", summary = "Proficient with all simple weapons plus net, sap, spiked chain, and whip (entry requires Thay region or Knowledge [Local: Thay] 2 ranks, and Sneak Attack +2d6); prepares Int-based 1st–4th-level arcane spells from a spellbook using the Thayan Slaver list." },
+  { level = 1, name = "Ruthless Beating & Enervating Attack", summary = "Ex: Deal nonlethal damage with any melee weapon without the standard -4 attack penalty (and deal nonlethal Sneak Attack damage at -2); 3-round study melee sneak attack paralyzes/stuns target 1d6 + level rounds (Fort DC 10 + class level + Int mod negates)." },
+  { level = 2, name = "Break Will", summary = "Ex: Whenever you beat an opponent's opposed Intimidate/level check by 10 or more while demoralizing/coercing, the target also takes 1d2 points of Wisdom damage." },
+  { level = 4, name = "Sneak Attack +1d6", summary = "Ex: +1d6 precision damage (+2d6 at 7th, +3d6 at 10th; stacks with other Sneak Attack sources)." },
+  { level = 6, name = "Crippling Strike", summary = "Ex: Living foes damaged by your Sneak Attack also take 2 points of Strength damage per hit." },
+  { level = 7, name = "Sneak Attack +2d6", summary = "Thayan Slaver Sneak Attack increases to +2d6." },
+  { level = 8, name = "Stunning Blow (1/day)", summary = "Ex: Declare a melee attack 1/day (2/day at 10th) forcing struck foe to pass Fort DC (10 + class level + Int mod) or be stunned for 1d4 rounds." },
+  { level = 10, name = "Sneak Attack +3d6 & Stunning Blow (2/day)", summary = "Thayan Slaver Sneak Attack reaches +3d6 and Stunning Blow increases to 2/day." },
+]
+[classes.casting]
+ability = "INT"
+mode = "prepared"
+power = "arcane"
+slots = [
+  { level = 1, slots = [0, 0] },
+  { level = 2, slots = [0, 1] },
+  { level = 3, slots = [0, 1, 0] },
+  { level = 4, slots = [0, 1, 1] },
+  { level = 5, slots = [0, 2, 1, 0] },
+  { level = 6, slots = [0, 2, 1, 1] },
+  { level = 7, slots = [0, 2, 2, 1, 0] },
+  { level = 8, slots = [0, 3, 2, 1, 1] },
+  { level = 9, slots = [0, 3, 2, 2, 1] },
+  { level = 10, slots = [0, 3, 3, 2, 1] },
+]
+[classes.magic]
+first_spell_level = 1
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple"], weapons = ["Net", "Sap", "Chain (Spiked)", "Whip"], armor = [], shields = [] },
+]

@@ -1,0 +1,263 @@
+format = "gladius.module"
+
+# ==============================================================================
+# D&D 3.0e Player's Handbook — Chapter 5: Feats (25)
+# Includes:
+# - Exact Invariant-2 target `Power Attack` (superseded by `phb:feat:Power Attack`)
+# - 3.0e-exclusive / renamed feats (`Ambidexterity`, `Expertise`, `Sunder`)
+# - Materially distinct 3.0e printings (`<Name> (3.0e)`)
+# ==============================================================================
+
+[[feats]]
+id = "Power Attack"
+name = "Power Attack"
+feat_types = ["General", "Fighter"]
+requirements = [
+  { stat = { stat = "STR", min = 13 } },
+]
+summary = "3.0e Original Printing: Subtract up to BAB from melee attack rolls for a flat +1 damage per -1 on all melee weapons (including light and two-handed; no 2-for-1 two-handed multiplier or light-weapon ban)."
+page = 83
+
+[[feats]]
+id = "Ambidexterity"
+name = "Ambidexterity"
+feat_types = ["General", "Fighter"]
+requirements = [
+  { stat = { stat = "DEX", min = 15 } },
+]
+summary = "3.0e Exclusive Feat: You are neither left-handed nor right-handed, ignoring the standard -4 penalty on attacks made with an off-hand weapon (combines with Two-Weapon Fighting to reduce dual-wielding penalties to -2/-2 with a light off-hand weapon; folded into Two-Weapon Fighting in 3.5e)."
+page = 80
+
+[[feats]]
+id = "Expertise"
+name = "Expertise"
+feat_types = ["General", "Fighter"]
+requirements = [
+  { stat = { stat = "INT", min = 13 } },
+]
+summary = "3.0e Renamed Feat (Combat Expertise in 3.5e): When using the attack or full attack action in melee, subtract up to 5 (capped by BAB) from melee attack rolls and add as a dodge bonus to AC until your next action."
+page = 81
+
+[[feats]]
+id = "Sunder"
+name = "Sunder"
+feat_types = ["General", "Fighter"]
+requirements = [
+  { stat = { stat = "STR", min = 13 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Power Attack" }], excluded = [], min_count = 1 } },
+]
+summary = "3.0e Renamed Feat (Improved Sunder in 3.5e): Strike an opponent's weapon or shield without provoking an attack of opportunity (grants no +4 bonus on the opposed attack roll in 3.0e)."
+page = 85
+
+[[feats]]
+id = "Deflect Arrows (3.0e)"
+name = "Deflect Arrows (3.0e)"
+feat_types = ["General", "Fighter"]
+requirements = [
+  { stat = { stat = "DEX", min = 13 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Improved Unarmed Strike" }, { kind = "name", value = "Improved Unarmed Strike (3.0e)" }], excluded = [], min_count = 1 } },
+]
+summary = "3.0e Printing: Once per round with at least one hand free, attempt a Reflex save (DC 20 + magic enhancement bonus of projectile) to deflect a ranged weapon attack that would hit you (3.5e removed the DC 20 Reflex save)."
+page = 81
+
+[[feats]]
+id = "Dodge (3.0e)"
+name = "Dodge (3.0e)"
+feat_types = ["General", "Fighter"]
+requirements = [
+  { stat = { stat = "DEX", min = 13 } },
+]
+summary = "3.0e Printing: During your action, designate an opponent and receive a +1 dodge bonus to AC against attacks from that opponent (can switch target on each of your actions)."
+page = 81
+
+[[feats]]
+id = "Exotic Weapon Proficiency (3.0e)"
+name = "Exotic Weapon Proficiency (3.0e)"
+feat_types = ["General", "Fighter"]
+repeatable = true
+choice = { category = "WEAPONPROF", types = ["Exotic"] }
+requirements = [
+  { total_bab = { min = 1 } },
+]
+summary = "3.0e Printing: Make normal attack rolls with one chosen exotic weapon without the -4 nonproficiency penalty. Required in 3.0e even for Dwarven Waraxe (one-handed), Dwarven Urgrosh, Gnome Hooked Hammer, and Kukri (no racial Weapon Familiarity in 3.0e)."
+page = 81
+
+[[feats]]
+id = "Improved Bull Rush (3.0e)"
+name = "Improved Bull Rush (3.0e)"
+feat_types = ["General", "Fighter"]
+requirements = [
+  { stat = { stat = "STR", min = 13 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Power Attack" }], excluded = [], min_count = 1 } },
+]
+summary = "3.0e Printing: Initiate a bull rush without provoking an attack of opportunity from the defender (grants no +4 Strength check bonus in 3.0e)."
+page = 82
+
+[[feats]]
+id = "Improved Critical (3.0e)"
+name = "Improved Critical (3.0e)"
+feat_types = ["General", "Fighter"]
+repeatable = true
+choice = { category = "WEAPONPROF", types = ["PC"] }
+requirements = [
+  { total_bab = { min = 8 } },
+]
+summary = "3.0e Printing: Double the critical threat range of one chosen proficient weapon. Stacks with the keen weapon quality and Keen Edge spell in 3.0e (e.g., expanding an 18-20 scimitar or rapier to 12-20)!"
+page = 82
+
+[[feats]]
+id = "Improved Disarm (3.0e)"
+name = "Improved Disarm (3.0e)"
+feat_types = ["General", "Fighter"]
+requirements = [
+  { stat = { stat = "INT", min = 13 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Expertise" }, { kind = "name", value = "Combat Expertise" }], excluded = [], min_count = 1 } },
+]
+summary = "3.0e Printing: Do not provoke an attack of opportunity when attempting to disarm an opponent, nor does the opponent get a chance to disarm you on a failure (grants no +4 attack bonus in 3.0e)."
+page = 82
+
+[[feats]]
+id = "Improved Trip (3.0e)"
+name = "Improved Trip (3.0e)"
+feat_types = ["General", "Fighter"]
+requirements = [
+  { stat = { stat = "INT", min = 13 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Expertise" }, { kind = "name", value = "Combat Expertise" }], excluded = [], min_count = 1 } },
+]
+summary = "3.0e Printing: If you trip an opponent in melee combat, you immediately get a melee attack against that opponent as if you hadn't used your attack for the trip attempt (grants no +4 Strength check bonus or standalone unarmed AoO waiver in 3.0e)."
+page = 83
+
+[[feats]]
+id = "Improved Two-Weapon Fighting (3.0e)"
+name = "Improved Two-Weapon Fighting (3.0e)"
+feat_types = ["General", "Fighter"]
+requirements = [
+  { total_bab = { min = 9 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Ambidexterity" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Two-Weapon Fighting" }, { kind = "name", value = "Two-Weapon Fighting (3.0e)" }], excluded = [], min_count = 1 } },
+]
+summary = "3.0e Printing: Requires BAB +9, Ambidexterity, and Two-Weapon Fighting (no Dex 17 requirement in 3.0e; Greater Two-Weapon Fighting did not exist in 3.0e PHB). Grants a second attack with your off-hand weapon at a -5 penalty."
+page = 83
+
+[[feats]]
+id = "Improved Unarmed Strike (3.0e)"
+name = "Improved Unarmed Strike (3.0e)"
+feat_types = ["General", "Fighter"]
+summary = "3.0e Printing: Considered armed even when unarmed (do not provoke attacks of opportunity from armed opponents and threaten adjacent squares; deal 1d3 Medium / 1d2 Small lethal or subdual damage without the -4 lethal penalty)."
+page = 83
+
+[[feats]]
+id = "Leadership (3.0e)"
+name = "Leadership (3.0e)"
+feat_types = ["General"]
+requirements = [
+  { character_level = { min = 6 } },
+]
+summary = "3.0e Printing: Core PHB feat (moved to DMG in 3.5e) attracting a loyal cohort and followers based on Leadership score (character level + Cha modifier + reputation modifiers)."
+page = 83
+
+[[feats]]
+id = "Quicken Spell (3.0e)"
+name = "Quicken Spell (3.0e)"
+feat_types = ["Metamagic", "Wizard"]
+spell_rule = "quicken"
+metamagic_cost = { slot_increase = 4, casting_only = true }
+summary = "3.0e Printing: Cast a quickened spell as a free action (+4 spell slot levels; max 1 quickened spell/round; unavailable to spontaneous casters). Combines with 3.0e Haste's extra partial action to cast up to three spells in a single round."
+page = 84
+
+[[feats]]
+id = "Shield Proficiency (3.0e)"
+name = "Shield Proficiency (3.0e)"
+feat_types = ["General"]
+summary = "3.0e Printing: Use bucklers, small shields, large shields, AND tower shields without applying armor check penalty to attack rolls and skill checks (no separate Tower Shield Proficiency feat in 3.0e)."
+page = 84
+
+[[feats]]
+id = "Silent Spell (3.0e)"
+name = "Silent Spell (3.0e)"
+feat_types = ["Metamagic", "Wizard"]
+spell_rule = "silent"
+metamagic_cost = { slot_increase = 1, casting_only = true }
+summary = "3.0e Printing: Cast a spell with no verbal components (+1 spell slot level). Unlike 3.5e, 3.0e Silent Spell has NO restriction barring Bard spells."
+page = 85
+
+[[feats]]
+id = "Skill Focus (3.0e)"
+name = "Skill Focus (3.0e)"
+feat_types = ["General"]
+repeatable = true
+choice = { category = "SKILL", types = ["Charisma", "Constitution", "Dexterity", "Intelligence", "Strength", "Wisdom"] }
+summary = "3.0e Printing: Grants a +2 bonus on all skill checks with one chosen skill (increased to +3 in 3.5e; repeatable for different skills)."
+page = 85
+
+[[feats]]
+id = "Spell Focus (3.0e)"
+name = "Spell Focus (3.0e)"
+feat_types = ["General"]
+repeatable = true
+choice = { category = "SCHOOLS", types = ["ALL"] }
+summary = "3.0e Printing: Add +2 to the Difficulty Class for all saving throws against spells from one chosen school of magic (reduced to +1 in 3.5e; repeatable for different schools)."
+page = 85
+
+[[feats]]
+id = "Stunning Fist (3.0e)"
+name = "Stunning Fist (3.0e)"
+feat_types = ["General", "Fighter"]
+requirements = [
+  { stat = { stat = "DEX", min = 13 } },
+  { stat = { stat = "WIS", min = 13 } },
+  { total_bab = { min = 8 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Improved Unarmed Strike" }, { kind = "name", value = "Improved Unarmed Strike (3.0e)" }], excluded = [], min_count = 1 } },
+]
+summary = "3.0e Printing: Declare before an unarmed attack (usable 1/day per 4 levels for non-monks); target damaged must make a Fortitude save (DC 10 + 1/2 character level + Wis mod) or be stunned for 1 round."
+page = 85
+
+[[feats]]
+id = "Toughness (3.0e)"
+name = "Toughness (3.0e)"
+feat_types = ["General"]
+repeatable = true
+summary = "3.0e Printing: Gain +3 hit points each time you take this feat (repeatable and stackable; Endurance was a 2nd-level spell rather than a feat prerequisite for Diehard in 3.0e)."
+page = 85
+
+[[feats]]
+id = "Track (3.0e)"
+name = "Track (3.0e)"
+feat_types = ["General"]
+summary = "3.0e Printing: Use Wilderness Lore checks (migrated to Survival in 3.5e) to find and follow tracks across terrain where DC exceeds 10; move at half normal speed (or -5 at normal speed)."
+page = 85
+
+[[feats]]
+id = "Two-Weapon Fighting (3.0e)"
+name = "Two-Weapon Fighting (3.0e)"
+feat_types = ["General", "Fighter"]
+summary = "3.0e Printing: Has NO Dexterity prerequisite in 3.0e! Reduces primary-hand penalty by 2 and off-hand penalty by 6 (from -6/-10 to -4/-8, or -2/-6 with a light off-hand weapon; requires separate Ambidexterity feat to reduce off-hand penalty to -2)."
+page = 86
+
+[[feats]]
+id = "Weapon Finesse (3.0e)"
+name = "Weapon Finesse (3.0e)"
+feat_types = ["General", "Fighter"]
+repeatable = true
+choice = { category = "WEAPONPROF", types = ["PC"] }
+requirements = [
+  { total_bab = { min = 1 } },
+]
+summary = "3.0e Printing: Must be selected separately for ONE specific light weapon (or rapier/spiked chain for Medium+ wielders) rather than applying to all finesseable weapons at once; uses Dexterity modifier instead of Strength on attack rolls with that weapon."
+page = 86
+
+[[feats]]
+id = "Whirlwind Attack (3.0e)"
+name = "Whirlwind Attack (3.0e)"
+feat_types = ["General", "Fighter"]
+requirements = [
+  { stat = { stat = "INT", min = 13 } },
+  { stat = { stat = "DEX", min = 13 } },
+  { total_bab = { min = 4 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Expertise" }, { kind = "name", value = "Combat Expertise" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Dodge" }, { kind = "name", value = "Dodge (3.0e)" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Mobility" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Spring Attack" }], excluded = [], min_count = 1 } },
+]
+summary = "3.0e Printing: Give up regular attacks on a full attack action to make one melee attack at full BAB against each opponent within 5 feet (3.0e printing did not contain the 3.5e clause forfeiting bonus attacks from Cleave/Great Cleave)."
+page = 86

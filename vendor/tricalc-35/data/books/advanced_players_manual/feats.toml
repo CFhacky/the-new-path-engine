@@ -1,0 +1,124 @@
+format = "gladius.module"
+
+# ==============================================================================
+# D&D 3.5e OGL — Advanced Player's Manual (Green Ronin Publishing, 2005)
+# Chapter 5: Feats — Tactical, Spellcasting, Thread & Mass-Combat Feats (pp. 53–55)
+# ==============================================================================
+
+[[feats]]
+id = "Armored Caster"
+name = "Armored Caster"
+feat_types = ["General"]
+summary = "Reduce arcane spell failure chance from worn armor by 10% (to a minimum of 5% arcane spell failure)."
+page = 53
+
+[[feats]]
+id = "Coordinated Melee Attack"
+name = "Coordinated Melee Attack"
+feat_types = ["General"]
+requirements = [
+  { stat = { stat = "INT", min = 11 } },
+  { total_bab = { min = 1 } },
+]
+summary = "When you and at least 2 allies who also have this feat (within 30 ft. and line of sight, acting on the same initiative) melee-attack the same foe, each gains +2 on attack rolls (+1 per extra ally up to your Int bonus). Unit Battle: +2 melee attack when 3+ allied units with this feat attack the same enemy unit."
+page = 54
+
+[[feats]]
+id = "Crushing Charge"
+name = "Crushing Charge"
+feat_types = ["General"]
+requirements = [
+  { total_bab = { min = 10 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Improved Bull Rush" }, { kind = "name", value = "Power Attack" }], excluded = [], min_count = 2 } },
+]
+summary = "On a hit during a charge, immediately enter the foe's square to overrun (dealing size-based trample damage [1d6 Medium, 1d8 Large] if knocked prone); if your charge drops or knocks prone the foe, continue charging in a straight line to make remaining iterative attacks (compatible with Mounted Combat/Trample via DC 20+ Ride checks)."
+page = 53
+
+[[feats]]
+id = "Fighting Withdrawal"
+name = "Fighting Withdrawal"
+feat_types = ["General"]
+requirements = [
+  { stat = { stat = "INT", min = 13 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Combat Expertise" }], excluded = [], min_count = 1 } },
+]
+summary = "Full-round action: make a single melee attack against an adjacent foe and move up to your speed (first square exited is unthreatened; if your attack hits, target cannot make AoOs against your movement this round; half speed if restricted to a standard/move action). Unit Battle: order unit to strike and withdraw."
+page = 54
+
+[[feats]]
+id = "Frightful Charge"
+name = "Frightful Charge"
+feat_types = ["General", "Fighter"]
+requirements = [
+  { stat = { stat = "CHA", min = 11 } },
+  { total_bab = { min = 5 } },
+  { skill_ranks = { specs = [{ name = "Intimidate", is_type = false, min_ranks = 3 }], min_count = 1 } },
+]
+summary = "3 + Cha mod/day as part of a charge, make an Intimidate check (+2 bonus) vs. target and adjacent foes: foes failing level check by <=4 are shaken 1 round; failing by 5+ are frightened 1d4 rounds and immediately flee (allowing you to continue charging along the line). Unit Battle: force charged unit to make a morale check."
+page = 54
+
+[[feats]]
+id = "Improved Coordinated Melee Attack"
+name = "Improved Coordinated Melee Attack"
+feat_types = ["General"]
+requirements = [
+  { stat = { stat = "INT", min = 11 } },
+  { total_bab = { min = 5 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Combat Reflexes" }, { kind = "name", value = "Coordinated Melee Attack" }], excluded = [], min_count = 2 } },
+]
+summary = "When using Coordinated Melee Attack, if you or any participating ally hits the shared target, you may make an immediate attack of opportunity against that foe (counts against AoOs/round; does not stack with Rogue Opportunist)."
+page = 54
+
+[[feats]]
+id = "Rapid Sniping"
+name = "Rapid Sniping"
+feat_types = ["General"]
+requirements = [
+  { stat = { stat = "DEX", min = 13 } },
+  { total_bab = { min = 6 } },
+  { skill_ranks = { specs = [{ name = "Hide", is_type = false, min_ranks = 5 }], min_count = 1 } },
+]
+summary = "If you begin your turn hidden at least 30 ft. from your target, you may make a ranged full attack and re-hide immediately afterward as a free action (still taking the -10 sniping Hide penalty instead of -20 move-action sniping)."
+page = 54
+
+[[feats]]
+id = "Share Lesser Divination"
+name = "Share Lesser Divination"
+feat_types = ["General"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Spell Focus" }], excluded = [], min_count = 1 } },
+]
+summary = "Requires Spell Focus (Divination): Share the sensory/informational benefits of one active Divination spell of 3rd level or lower (e.g., See Invisibility or Detect Magic) with chosen allies within 30 ft. who maintain line of sight and effect. Unit Battle: share with allies in the same unit space."
+page = 54
+
+[[feats]]
+id = "Taunt"
+name = "Taunt"
+feat_types = ["General"]
+requirements = [
+  { skill_ranks = { specs = [{ name = "Bluff", is_type = false, min_ranks = 3 }], min_count = 1 } },
+]
+summary = "Standard action (mind-affecting, language-dependent, 30 ft.): Bluff check opposed by foe's Sense Motive (using higher of BAB or base Will save); on success, angered foe takes -2 AC, -4 attack vs. you, -2 attack vs. others, and must pass Concentration DC 15 + spell level to cast spells until end of its next turn."
+page = 55
+
+[[feats]]
+id = "Thread Focus"
+name = "Thread Focus"
+feat_types = ["General"]
+repeatable = true
+requirements = [
+  { stat = { stat = "INT", min = 13 } },
+]
+summary = "Choose one Eldritch Weaver magical thread (such as Thread of Air or Thread of Fire): cast all spells belonging to the chosen thread at +1 caster level (repeatable for different threads)."
+page = 55
+
+[[feats]]
+id = "Wrath of the Faithful"
+name = "Wrath of the Faithful"
+feat_types = ["General"]
+requirements = [
+  { skill_ranks = { specs = [{ name = "Knowledge (Religion)", is_type = false, min_ranks = 5 }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Extra Turning" }], excluded = [], min_count = 1 } },
+]
+summary = "Full-round action: expend a Turn/Rebuke Undead attempt (rolling turning check & turning damage as bolstering) to bolster compatible-alignment allies within a 50-ft. burst with +1 bonus on attacks, saves, skill & ability checks, and +1 deflection AC for 1 + Cha mod rounds."
+page = 55

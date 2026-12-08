@@ -1,0 +1,663 @@
+format = "gladius.module"
+
+# ==============================================================================
+# Dragon Magazine #358 (August 2007) — Feats & Master's Forge Item Qualities
+# Semantic authority: Dragon Magazine #358 (Paizo Publishing, August 2007) RAW.
+#
+# Coverage & .LST Trap Fixes:
+#   - Section 1: 11 RAW Feats:
+#     * "The Master's Forge" (Rodney Thompson, p. 39): Artisan Craftsman split
+#       by its 3 finite RAW Craft skills — Armorsmithing, Bowmaking, and
+#       Weaponsmithing (strips PCGen's 23 internal Special Ability pool choice
+#       rows and fixes .lst's "Dragon Magazine 330" / "Artisan Craftman" typos).
+#     * "Class Acts: Arcane — Arcane Feats" (Jonathan Drain, Tim Hitchcock,
+#       John E. Ling Jr., Hal Maclean & Troy E. Taylor, pp. 86–87): Arcane Focus
+#       Item, Arcane Shorthand, Book Smart, Eldritch Claws, Forceful Spell,
+#       Grappling Blast, Slimy Spell, and Wedded to the Light.
+#   - Section 2: 46 Master's Forge Craftsmanship Modifiers across all 18 RAW
+#     non-magical masterwork item qualities (pp. 40–42):
+#     * Fixes .lst bugs: Reinforced uses base `armor_bonus = 1` (not magical
+#       Enhancement) and RAW Craft DC +5 (not +10); fixes `MasterQuality` tag
+#       typos to `MasterworkQuality`; restores accurate item-specific summaries
+#       on Lightweight shields, Ornate armor/shields, and Segmented armor.
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# Section 1: Feats (11 Feats: Master's Forge p. 39 & Arcane Feats pp. 86–87)
+# ------------------------------------------------------------------------------
+
+[[feats]]
+id = "Artisan Craftsman (Armorsmithing)"
+name = "Artisan Craftsman (Armorsmithing)"
+feat_types = ["General"]
+requirements = [
+  { skill_ranks = { specs = [{ name = "Craft (Armorsmithing)", is_type = false, min_ranks = 4 }], min_count = 1 } },
+]
+summary = "Learn 1 armorsmithing item quality plus 1 additional item quality per 5 ranks in Craft (Armorsmithing) (up to 5 qualities at 20 ranks). Apply any or all known item qualities when crafting masterwork armor or shields (modifying masterwork cost and Craft DC accordingly)."
+page = 39
+
+[[feats]]
+id = "Artisan Craftsman (Bowmaking)"
+name = "Artisan Craftsman (Bowmaking)"
+feat_types = ["General"]
+requirements = [
+  { skill_ranks = { specs = [{ name = "Craft (Bowmaking)", is_type = false, min_ranks = 4 }], min_count = 1 } },
+]
+summary = "Learn 1 bowmaking item quality plus 1 additional item quality per 5 ranks in Craft (Bowmaking) (up to 5 qualities at 20 ranks). Apply any or all known item qualities when crafting masterwork bows or crossbows (modifying masterwork cost and Craft DC accordingly)."
+page = 39
+
+[[feats]]
+id = "Artisan Craftsman (Weaponsmithing)"
+name = "Artisan Craftsman (Weaponsmithing)"
+feat_types = ["General"]
+requirements = [
+  { skill_ranks = { specs = [{ name = "Craft (Weaponsmithing)", is_type = false, min_ranks = 4 }], min_count = 1 } },
+]
+summary = "Learn 1 weaponsmithing item quality plus 1 additional item quality per 5 ranks in Craft (Weaponsmithing) (up to 5 qualities at 20 ranks). Apply any or all known item qualities when crafting masterwork melee or thrown weapons (modifying masterwork cost and Craft DC accordingly)."
+page = 39
+
+[[feats]]
+id = "Arcane Focus Item"
+name = "Arcane Focus Item"
+feat_types = ["General", "Wizard"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Craft Wondrous Item" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "type", value = "Metamagic" }], excluded = [], min_count = 1 } },
+  { class_requirement = { specs = [{ kind = "spellcaster", value = { kind = "Arcane", min_level = 3 } }], min_count = 1 } },
+]
+summary = "Craft a personal signature focus item (100 gp, 24 hours). While held in hand, 3/day spontaneous casters apply a known metamagic feat without increasing casting time, or prepared casters spontaneously sacrifice a higher-level prepared spell to apply a known metamagic feat to a lower-level prepared spell; lacking the focus imposes -1 caster level until recovered or replaced."
+page = 86
+
+[[feats]]
+id = "Arcane Shorthand"
+name = "Arcane Shorthand"
+feat_types = ["General", "Wizard"]
+requirements = [
+  { class_requirement = { specs = [{ kind = "spellcaster", value = { kind = "Arcane", min_level = 1 } }], min_count = 1 } },
+]
+summary = "Requires preparing spells from a spellbook: scribe spells into your spellbook in half the normal time, using half as many pages and half the normal special material costs; increases the Spellcraft DC for others attempting to learn or prepare spells from your shorthand spellbook to 25 + spell level."
+page = 86
+
+[[feats]]
+id = "Book Smart"
+name = "Book Smart"
+feat_types = ["General"]
+requirements = [
+  { stat = { stat = "INT", min = 15 } },
+  { skill_ranks = { specs = [
+    { name = "Knowledge (Arcana)", is_type = false, min_ranks = 6 },
+    { name = "Knowledge (Architecture and Engineering)", is_type = false, min_ranks = 6 },
+    { name = "Knowledge (Dungeoneering)", is_type = false, min_ranks = 6 },
+    { name = "Knowledge (Geography)", is_type = false, min_ranks = 6 },
+    { name = "Knowledge (History)", is_type = false, min_ranks = 6 },
+    { name = "Knowledge (Local)", is_type = false, min_ranks = 6 },
+    { name = "Knowledge (Nature)", is_type = false, min_ranks = 6 },
+    { name = "Knowledge (Nobility and Royalty)", is_type = false, min_ranks = 6 },
+    { name = "Knowledge (Psionics)", is_type = false, min_ranks = 6 },
+    { name = "Knowledge (Religion)", is_type = false, min_ranks = 6 },
+    { name = "Knowledge (The Planes)", is_type = false, min_ranks = 6 },
+  ], min_count = 3 } },
+  { spell_type = { specs = [{ spell_type = "Arcane", min_level = 1 }], count = 1 } },
+]
+summary = "Requires ability to cast at least three arcane divination spells: make untrained Knowledge checks for DCs higher than 10."
+page = 86
+
+[[feats]]
+id = "Eldritch Claws"
+name = "Eldritch Claws"
+feat_types = ["General"]
+requirements = [
+  { any = [
+    { special_ability = { prefixes = ["Eldritch Blast 2d6", "Eldritch Blast 3d6", "Eldritch Blast 4d6", "Eldritch Blast 5d6", "Eldritch Blast 6d6", "Eldritch Blast 7d6", "Eldritch Blast 8d6", "Eldritch Blast 9d6"], min_count = 1 } },
+    { class_requirement = { specs = [{ kind = "class", value = { class_id = "Warlock", min_level = 3 } }], min_count = 1 } },
+  ] },
+]
+summary = "As a free action, form your eldritch blast into two shadowy primary natural claw attacks (lasting until the start of your next turn) that deal your unarmed strike damage plus your eldritch blast damage; while active, you cannot use ranged eldritch blast or combine the claws with a monk's flurry of blows."
+page = 87
+
+[[feats]]
+id = "Forceful Spell"
+name = "Forceful Spell"
+feat_types = ["Metamagic", "Wizard"]
+metamagic_cost = { slot_increase = 1, casting_only = false }
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "type", value = "Metamagic" }], excluded = [], min_count = 1 } },
+]
+summary = "Metamagic (+1 spell slot level): modify a spell targeting one or more creatures so one chosen target struck must succeed on a Fortitude save (at the spell's DC) or be knocked prone and stunned for 1 round."
+page = 87
+
+[[feats]]
+id = "Grappling Blast"
+name = "Grappling Blast"
+feat_types = ["General"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Improved Grapple" }], excluded = [], min_count = 1 } },
+  { any = [
+    { special_ability = { prefixes = ["Eldritch Blast 3d6", "Eldritch Blast 4d6", "Eldritch Blast 5d6", "Eldritch Blast 6d6", "Eldritch Blast 7d6", "Eldritch Blast 8d6", "Eldritch Blast 9d6"], min_count = 1 } },
+    { class_requirement = { specs = [{ kind = "class", value = { class_id = "Warlock", min_level = 5 } }], min_count = 1 } },
+  ] },
+]
+summary = "Whenever you succeed on a grapple check to deal damage, also discharge your eldritch blast against the grappled foe (no blast shape invocations allowed) and gain a circumstance bonus on your next grapple check within 1 round equal to half the eldritch blast damage dealt."
+page = 87
+
+[[feats]]
+id = "Slimy Spell"
+name = "Slimy Spell"
+feat_types = ["Metamagic", "Wizard"]
+metamagic_cost = { slot_increase = 1, casting_only = false }
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "type", value = "Metamagic" }], excluded = [], min_count = 1 } },
+]
+summary = "Metamagic (+1 spell slot level): modify a spell targeting one or more creatures so one chosen target struck must succeed on a Reflex save (at the spell's DC) or be coated in slime and nauseated for 1 round."
+page = 87
+
+[[feats]]
+id = "Wedded to the Light"
+name = "Wedded to the Light"
+feat_types = ["General", "Wizard"]
+requirements = [
+  { alignment = { allowed = ["LG", "NG", "CG"] } },
+  { any = [
+    { special_ability = { prefixes = ["Summon Familiar"], min_count = 1 } },
+    { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Obtain Familiar" }], excluded = [], min_count = 1 } },
+  ] },
+]
+summary = "Positive Energy Plane bond with your familiar grants scaling illumination/healing abilities: if destroyed, your familiar can sacrifice itself in positive energy to restore you to life (stable at negative HP, no level loss, full familiar-death XP cost, 1-month replacement wait), and at 17th level you and your familiar gain fast healing 1 while within 5 ft.; casting a [Darkness], [Death], or [Evil] spell suppresses benefits for 24 hours."
+page = 87
+
+# ------------------------------------------------------------------------------
+# Section 2: Master's Forge Craftsmanship Item Qualities (46 Modifiers, pp. 40–42)
+# ------------------------------------------------------------------------------
+
+[[equipment_modifiers]]
+id = "Acid Washed (Light Armor)"
+name = "Acid Washed (Light Armor)"
+cost_gp = 100.0
+type_tags = ["Craftsmanship", "MasterworkQuality", "Armor", "Light"]
+item_types = ["Armor", "Light", "Metal", "Masterwork"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Masterwork", "Armor", "Light", "Metal"] }], min_count = 1 } }]
+summary = "Master's Forge armorsmithing quality (+100 gp, Craft DC +5; requires Artisan Craftsman [Armorsmithing]): acid-etched metal light armor gains a +4 bonus on saving throws against acid, rust, and disintegration."
+page = 40
+
+[[equipment_modifiers]]
+id = "Acid Washed (Medium Armor)"
+name = "Acid Washed (Medium Armor)"
+cost_gp = 200.0
+type_tags = ["Craftsmanship", "MasterworkQuality", "Armor", "Medium"]
+item_types = ["Armor", "Medium", "Metal", "Masterwork"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Masterwork", "Armor", "Medium", "Metal"] }], min_count = 1 } }]
+summary = "Master's Forge armorsmithing quality (+200 gp, Craft DC +5; requires Artisan Craftsman [Armorsmithing]): acid-etched metal medium armor gains a +4 bonus on saving throws against acid, rust, and disintegration."
+page = 40
+
+[[equipment_modifiers]]
+id = "Acid Washed (Heavy Armor)"
+name = "Acid Washed (Heavy Armor)"
+cost_gp = 200.0
+type_tags = ["Craftsmanship", "MasterworkQuality", "Armor", "Heavy"]
+item_types = ["Armor", "Heavy", "Metal", "Masterwork"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Masterwork", "Armor", "Heavy", "Metal"] }], min_count = 1 } }]
+summary = "Master's Forge armorsmithing quality (+200 gp, Craft DC +5; requires Artisan Craftsman [Armorsmithing]): acid-etched metal heavy armor gains a +4 bonus on saving throws against acid, rust, and disintegration."
+page = 40
+
+[[equipment_modifiers]]
+id = "Acid Washed (Shield)"
+name = "Acid Washed (Shield)"
+cost_gp = 100.0
+type_tags = ["Craftsmanship", "MasterworkQuality", "Shield"]
+item_types = ["Shield", "Metal", "Masterwork"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Masterwork", "Shield", "Metal"] }], min_count = 1 } }]
+summary = "Master's Forge armorsmithing quality (+100 gp, Craft DC +5; requires Artisan Craftsman [Armorsmithing]): acid-etched metal shield gains a +4 bonus on saving throws against acid, rust, and disintegration."
+page = 40
+
+[[equipment_modifiers]]
+id = "Acid Washed (Weapon)"
+name = "Acid Washed (Weapon)"
+cost_gp = 100.0
+type_tags = ["Craftsmanship", "MasterworkQuality", "Weapon"]
+item_types = ["Weapon", "Metal", "Masterwork"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Masterwork", "Weapon", "Metal"] }], min_count = 1 } }]
+summary = "Master's Forge weaponsmithing quality (+100 gp, Craft DC +5; requires Artisan Craftsman [Weaponsmithing]): acid-etched metal weapon gains a +4 bonus on saving throws against acid, rust, and disintegration."
+page = 40
+
+[[equipment_modifiers]]
+id = "Basket Hilt"
+name = "Basket Hilt"
+cost_gp = 50.0
+type_tags = ["Craftsmanship", "MasterworkQuality", "Weapon", "Sword"]
+item_types = ["Weapon", "Sword", "Metal", "Masterwork"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Masterwork", "Sword", "Metal"] }], min_count = 1 } }]
+summary = "Master's Forge weaponsmithing quality (+50 gp, Craft DC +3; requires Artisan Craftsman [Weaponsmithing]): caged hilt guard on a sword grants +4 bonus on opposed attack rolls made to resist disarm attempts."
+page = 40
+
+[[equipment_modifiers]]
+id = "Blood Groove"
+name = "Blood Groove"
+cost_gp = 100.0
+type_tags = ["Craftsmanship", "MasterworkQuality", "Weapon", "Sword"]
+item_types = ["Weapon", "Sword", "Metal", "Masterwork"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Masterwork", "Sword", "Metal"] }], min_count = 1 } }]
+summary = "Master's Forge weaponsmithing quality (+100 gp, Craft DC +5; requires Artisan Craftsman [Weaponsmithing]): forged blade fuller reduces sword weight by 20% (min 0.5 lb. reduction) and increases Hardness by +2."
+page = 40
+
+[[equipment_modifiers]]
+id = "Caster Armor (Light Armor)"
+name = "Caster Armor (Light Armor)"
+cost_gp = 400.0
+arcane_failure_delta = -5
+type_tags = ["Craftsmanship", "MasterworkQuality", "Armor", "Light"]
+item_types = ["Armor", "Light", "Masterwork"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Masterwork", "Armor", "Light"] }], min_count = 1 } }]
+summary = "Master's Forge armorsmithing quality (+400 gp, Craft DC +7; requires Artisan Craftsman [Armorsmithing]): articulated joints reduce light armor's arcane spell failure chance by 5% (min 0%)."
+page = 40
+
+[[equipment_modifiers]]
+id = "Caster Armor (Medium Armor)"
+name = "Caster Armor (Medium Armor)"
+cost_gp = 800.0
+arcane_failure_delta = -5
+type_tags = ["Craftsmanship", "MasterworkQuality", "Armor", "Medium"]
+item_types = ["Armor", "Medium", "Masterwork"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Masterwork", "Armor", "Medium"] }], min_count = 1 } }]
+summary = "Master's Forge armorsmithing quality (+800 gp, Craft DC +7; requires Artisan Craftsman [Armorsmithing]): articulated joints reduce medium armor's arcane spell failure chance by 5% (min 0%)."
+page = 40
+
+[[equipment_modifiers]]
+id = "Caster Armor (Heavy Armor)"
+name = "Caster Armor (Heavy Armor)"
+cost_gp = 1000.0
+arcane_failure_delta = -5
+type_tags = ["Craftsmanship", "MasterworkQuality", "Armor", "Heavy"]
+item_types = ["Armor", "Heavy", "Masterwork"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Masterwork", "Armor", "Heavy"] }], min_count = 1 } }]
+summary = "Master's Forge armorsmithing quality (+1,000 gp, Craft DC +7; requires Artisan Craftsman [Armorsmithing]): articulated joints reduce heavy armor's arcane spell failure chance by 5% (min 0%)."
+page = 40
+
+[[equipment_modifiers]]
+id = "Caster Armor (Light Shield)"
+name = "Caster Armor (Light Shield)"
+cost_gp = 400.0
+arcane_failure_delta = -5
+type_tags = ["Craftsmanship", "MasterworkQuality", "Shield", "Light"]
+item_types = ["Shield", "Light", "Masterwork"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Masterwork", "Shield", "Light"] }], min_count = 1 } }]
+summary = "Master's Forge armorsmithing quality (+400 gp, Craft DC +7; requires Artisan Craftsman [Armorsmithing]): ergonomic grip and balance reduce light shield's arcane spell failure chance by 5% (min 0%)."
+page = 40
+
+[[equipment_modifiers]]
+id = "Caster Armor (Heavy Shield)"
+name = "Caster Armor (Heavy Shield)"
+cost_gp = 1000.0
+arcane_failure_delta = -5
+type_tags = ["Craftsmanship", "MasterworkQuality", "Shield", "Heavy"]
+item_types = ["Shield", "Heavy", "Masterwork"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Masterwork", "Shield", "Heavy"] }], min_count = 1 } }]
+summary = "Master's Forge armorsmithing quality (+1,000 gp, Craft DC +7; requires Artisan Craftsman [Armorsmithing]): ergonomic grip and balance reduce heavy shield's arcane spell failure chance by 5% (min 0%)."
+page = 40
+
+[[equipment_modifiers]]
+id = "Deceptive"
+name = "Deceptive"
+cost_gp = 800.0
+type_tags = ["Craftsmanship", "MasterworkQuality", "Weapon"]
+item_types = ["Weapon", "Masterwork"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Masterwork", "Weapon"] }], min_count = 1 } }]
+summary = "Master's Forge weaponsmithing/bowmaking quality (+800 gp, Craft DC +7; requires Artisan Craftsman [Weaponsmithing or Bowmaking]): disguises weapon as an innocuous mundane object, granting +4 circumstance bonus on Sleight of Hand checks made to hide or disguise the weapon."
+page = 40
+
+[[equipment_modifiers]]
+id = "Enhanced Bracing"
+name = "Enhanced Bracing"
+cost_gp = 100.0
+type_tags = ["Craftsmanship", "MasterworkQuality", "Weapon"]
+item_types = ["Weapon", "Masterwork"]
+requirements = [
+  { item = { specs = [
+    { kind = "types", value = ["Masterwork", "Weapon", "Spear"] },
+    { kind = "types", value = ["Masterwork", "Weapon", "Polearm"] },
+  ], min_count = 1 } },
+]
+summary = "Master's Forge weaponsmithing quality (+100 gp, Craft DC +3; requires Artisan Craftsman [Weaponsmithing]): reinforced butt-spike on a spear or polearm grants +2 circumstance bonus on damage rolls when set against a charge."
+page = 40
+
+[[equipment_modifiers]]
+id = "Environmentally Designed (Cold)"
+name = "Environmentally Designed (Cold)"
+cost_gp = 100.0
+type_tags = ["Craftsmanship", "MasterworkQuality", "Armor"]
+item_types = ["Armor", "Masterwork"]
+replaces = ["Environmentally Designed (Heat)"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Masterwork", "Armor"] }], min_count = 1 } }]
+summary = "Master's Forge armorsmithing quality (+100 gp, Craft DC +5; requires Artisan Craftsman [Armorsmithing]): insulated fur-lined backing grants +2 circumstance bonus on Fortitude saves against cold weather hazards."
+page = 40
+
+[[equipment_modifiers]]
+id = "Environmentally Designed (Heat)"
+name = "Environmentally Designed (Heat)"
+cost_gp = 100.0
+type_tags = ["Craftsmanship", "MasterworkQuality", "Armor"]
+item_types = ["Armor", "Masterwork"]
+replaces = ["Environmentally Designed (Cold)"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Masterwork", "Armor"] }], min_count = 1 } }]
+summary = "Master's Forge armorsmithing quality (+100 gp, Craft DC +5; requires Artisan Craftsman [Armorsmithing]): ventilated heat-shedding design grants +2 circumstance bonus on Fortitude saves against hot weather hazards."
+page = 40
+
+[[equipment_modifiers]]
+id = "Folded Metal"
+name = "Folded Metal"
+cost_gp = 200.0
+type_tags = ["Craftsmanship", "MasterworkQuality", "Weapon"]
+item_types = ["Weapon", "Metal", "Masterwork"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Masterwork", "Weapon", "Metal"] }], min_count = 1 } }]
+summary = "Master's Forge weaponsmithing quality (+200 gp, Craft DC +7; requires Artisan Craftsman [Weaponsmithing]): repeatedly folded and tempered steel increases metal weapon Hardness by +4."
+page = 41
+
+[[equipment_modifiers]]
+id = "Lightweight (Light Armor)"
+name = "Lightweight (Light Armor)"
+cost_gp = 200.0
+type_tags = ["Craftsmanship", "MasterworkQuality", "Armor", "Light"]
+item_types = ["Armor", "Light", "Masterwork"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Masterwork", "Armor", "Light"] }], min_count = 1 } }]
+summary = "Master's Forge armorsmithing quality (+200 gp, Craft DC +7; requires Artisan Craftsman [Armorsmithing]): pared-down construction reduces light armor weight by 20% (min 1 lb. reduction)."
+page = 41
+
+[[equipment_modifiers]]
+id = "Lightweight (Medium Armor)"
+name = "Lightweight (Medium Armor)"
+cost_gp = 200.0
+type_tags = ["Craftsmanship", "MasterworkQuality", "Armor", "Medium"]
+item_types = ["Armor", "Medium", "Masterwork"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Masterwork", "Armor", "Medium"] }], min_count = 1 } }]
+summary = "Master's Forge armorsmithing quality (+200 gp, Craft DC +7; requires Artisan Craftsman [Armorsmithing]): pared-down construction reduces medium armor weight by 20% (min 1 lb. reduction)."
+page = 41
+
+[[equipment_modifiers]]
+id = "Lightweight (Heavy Armor)"
+name = "Lightweight (Heavy Armor)"
+cost_gp = 500.0
+type_tags = ["Craftsmanship", "MasterworkQuality", "Armor", "Heavy"]
+item_types = ["Armor", "Heavy", "Masterwork"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Masterwork", "Armor", "Heavy"] }], min_count = 1 } }]
+summary = "Master's Forge armorsmithing quality (+500 gp, Craft DC +7; requires Artisan Craftsman [Armorsmithing]): pared-down construction reduces heavy armor weight by 20% (min 1 lb. reduction)."
+page = 41
+
+[[equipment_modifiers]]
+id = "Lightweight (Light Shield)"
+name = "Lightweight (Light Shield)"
+cost_gp = 200.0
+type_tags = ["Craftsmanship", "MasterworkQuality", "Shield", "Light"]
+item_types = ["Shield", "Light", "Masterwork"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Masterwork", "Shield", "Light"] }], min_count = 1 } }]
+summary = "Master's Forge armorsmithing quality (+200 gp, Craft DC +7; requires Artisan Craftsman [Armorsmithing]): pared-down construction reduces light shield weight by 20% (min 1 lb. reduction)."
+page = 41
+
+[[equipment_modifiers]]
+id = "Lightweight (Heavy Shield)"
+name = "Lightweight (Heavy Shield)"
+cost_gp = 500.0
+type_tags = ["Craftsmanship", "MasterworkQuality", "Shield", "Heavy"]
+item_types = ["Shield", "Heavy", "Masterwork"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Masterwork", "Shield", "Heavy"] }], min_count = 1 } }]
+summary = "Master's Forge armorsmithing quality (+500 gp, Craft DC +7; requires Artisan Craftsman [Armorsmithing]): pared-down construction reduces heavy shield weight by 20% (min 1 lb. reduction)."
+page = 41
+
+[[equipment_modifiers]]
+id = "Long-Range"
+name = "Long-Range"
+cost_gp = 100.0
+type_tags = ["Craftsmanship", "MasterworkQuality", "Weapon", "Ranged"]
+item_types = ["Weapon", "Ranged", "Masterwork"]
+requirements = [
+  { item = { specs = [
+    { kind = "types", value = ["Masterwork", "Weapon", "Bow"] },
+    { kind = "types", value = ["Masterwork", "Weapon", "Crossbow"] },
+  ], min_count = 1 } },
+]
+summary = "Master's Forge bowmaking quality (+100 gp, Craft DC +3; requires Artisan Craftsman [Bowmaking]): high-tension limbs increase a bow or crossbow's base range increment by +20 feet."
+page = 41
+
+[[equipment_modifiers]]
+id = "Ornate (Light Armor)"
+name = "Ornate (Light Armor)"
+cost_gp = 400.0
+type_tags = ["Craftsmanship", "MasterworkQuality", "Armor", "Light"]
+item_types = ["Armor", "Light", "Masterwork"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Masterwork", "Armor", "Light"] }], min_count = 1 } }]
+summary = "Master's Forge armorsmithing quality (+400 gp, Craft DC +5; requires Artisan Craftsman [Armorsmithing]): filigreed light armor grants +2 circumstance bonus on Diplomacy or Intimidate checks (chosen when crafted) in appropriate settings."
+page = 41
+
+[[equipment_modifiers]]
+id = "Ornate (Medium Armor)"
+name = "Ornate (Medium Armor)"
+cost_gp = 600.0
+type_tags = ["Craftsmanship", "MasterworkQuality", "Armor", "Medium"]
+item_types = ["Armor", "Medium", "Masterwork"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Masterwork", "Armor", "Medium"] }], min_count = 1 } }]
+summary = "Master's Forge armorsmithing quality (+600 gp, Craft DC +5; requires Artisan Craftsman [Armorsmithing]): filigreed medium armor grants +2 circumstance bonus on Diplomacy or Intimidate checks (chosen when crafted) in appropriate settings."
+page = 41
+
+[[equipment_modifiers]]
+id = "Ornate (Heavy Armor)"
+name = "Ornate (Heavy Armor)"
+cost_gp = 600.0
+type_tags = ["Craftsmanship", "MasterworkQuality", "Armor", "Heavy"]
+item_types = ["Armor", "Heavy", "Masterwork"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Masterwork", "Armor", "Heavy"] }], min_count = 1 } }]
+summary = "Master's Forge armorsmithing quality (+600 gp, Craft DC +5; requires Artisan Craftsman [Armorsmithing]): filigreed heavy armor grants +2 circumstance bonus on Diplomacy or Intimidate checks (chosen when crafted) in appropriate settings."
+page = 41
+
+[[equipment_modifiers]]
+id = "Ornate (Light Shield)"
+name = "Ornate (Light Shield)"
+cost_gp = 400.0
+type_tags = ["Craftsmanship", "MasterworkQuality", "Shield", "Light"]
+item_types = ["Shield", "Light", "Masterwork"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Masterwork", "Shield", "Light"] }], min_count = 1 } }]
+summary = "Master's Forge armorsmithing quality (+400 gp, Craft DC +5; requires Artisan Craftsman [Armorsmithing]): filigreed light shield grants +2 circumstance bonus on Diplomacy or Intimidate checks (chosen when crafted) in appropriate settings."
+page = 41
+
+[[equipment_modifiers]]
+id = "Ornate (Heavy Shield)"
+name = "Ornate (Heavy Shield)"
+cost_gp = 600.0
+type_tags = ["Craftsmanship", "MasterworkQuality", "Shield", "Heavy"]
+item_types = ["Shield", "Heavy", "Masterwork"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Masterwork", "Shield", "Heavy"] }], min_count = 1 } }]
+summary = "Master's Forge armorsmithing quality (+600 gp, Craft DC +5; requires Artisan Craftsman [Armorsmithing]): filigreed heavy shield grants +2 circumstance bonus on Diplomacy or Intimidate checks (chosen when crafted) in appropriate settings."
+page = 41
+
+[[equipment_modifiers]]
+id = "Ornate (Weapon)"
+name = "Ornate (Weapon)"
+cost_gp = 500.0
+type_tags = ["Craftsmanship", "MasterworkQuality", "Weapon"]
+item_types = ["Weapon", "Masterwork"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Masterwork", "Weapon"] }], min_count = 1 } }]
+summary = "Master's Forge weaponsmithing/bowmaking quality (+500 gp, Craft DC +5; requires Artisan Craftsman [Weaponsmithing or Bowmaking]): filigreed weapon grants +2 circumstance bonus on Diplomacy or Intimidate checks (chosen when crafted) when displayed in appropriate settings."
+page = 41
+
+[[equipment_modifiers]]
+id = "Perfect Balance"
+name = "Perfect Balance"
+cost_gp = 100.0
+type_tags = ["Craftsmanship", "MasterworkQuality", "Weapon", "Melee"]
+item_types = ["Weapon", "Melee", "Masterwork"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Masterwork", "Weapon", "Melee"] }], min_count = 1 } }]
+summary = "Master's Forge weaponsmithing quality (+100 gp, Craft DC +5; requires Artisan Craftsman [Weaponsmithing]): counterweighted melee weapon grants its wielder an extra +1 bonus to AC when taking the total defense action."
+page = 41
+
+[[equipment_modifiers]]
+id = "Razor Sharp"
+name = "Razor Sharp"
+cost_gp = 1000.0
+type_tags = ["Craftsmanship", "MasterworkQuality", "Weapon", "Slashing"]
+item_types = ["Weapon", "Slashing", "Metal", "Masterwork"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Masterwork", "Weapon", "Slashing", "Metal"] }], min_count = 1 } }]
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "COMBAT.DAMAGE", operation = "add", value = { numerator = 1, denominator = 1 }, source = { source = "Dragon 358 p.41", reason = "Razor Sharp" } } }, source = { source = "Dragon 358 p.41", reason = "Razor Sharp" } },
+]
+summary = "Master's Forge weaponsmithing quality (+1,000 gp, Craft DC +6; requires Artisan Craftsman [Weaponsmithing]): honed metal slashing blade deals +1 extra point of damage on every successful hit."
+page = 41
+
+[[equipment_modifiers]]
+id = "Reinforced (Light Armor)"
+name = "Reinforced (Light Armor)"
+cost_gp = 800.0
+armor_bonus = 1
+type_tags = ["Craftsmanship", "MasterworkQuality", "Armor", "Light"]
+item_types = ["Armor", "Light", "Masterwork"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Masterwork", "Armor", "Light"] }], min_count = 1 } }]
+summary = "Master's Forge armorsmithing quality (+800 gp, Craft DC +5; requires Artisan Craftsman [Armorsmithing]): extra backing plates increase light armor's base armor bonus by +1 and increase its weight by 10% (min +2 lb.)."
+page = 42
+
+[[equipment_modifiers]]
+id = "Reinforced (Medium Armor)"
+name = "Reinforced (Medium Armor)"
+cost_gp = 1000.0
+armor_bonus = 1
+type_tags = ["Craftsmanship", "MasterworkQuality", "Armor", "Medium"]
+item_types = ["Armor", "Medium", "Masterwork"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Masterwork", "Armor", "Medium"] }], min_count = 1 } }]
+summary = "Master's Forge armorsmithing quality (+1,000 gp, Craft DC +5; requires Artisan Craftsman [Armorsmithing]): extra backing plates increase medium armor's base armor bonus by +1 and increase its weight by 10% (min +2 lb.)."
+page = 42
+
+[[equipment_modifiers]]
+id = "Reinforced (Heavy Armor)"
+name = "Reinforced (Heavy Armor)"
+cost_gp = 1200.0
+armor_bonus = 1
+type_tags = ["Craftsmanship", "MasterworkQuality", "Armor", "Heavy"]
+item_types = ["Armor", "Heavy", "Masterwork"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Masterwork", "Armor", "Heavy"] }], min_count = 1 } }]
+summary = "Master's Forge armorsmithing quality (+1,200 gp, Craft DC +5; requires Artisan Craftsman [Armorsmithing]): extra backing plates increase heavy armor's base armor bonus by +1 and increase its weight by 10% (min +2 lb.)."
+page = 42
+
+[[equipment_modifiers]]
+id = "Reinforced (Light Shield)"
+name = "Reinforced (Light Shield)"
+cost_gp = 800.0
+armor_bonus = 1
+type_tags = ["Craftsmanship", "MasterworkQuality", "Shield", "Light"]
+item_types = ["Shield", "Light", "Masterwork"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Masterwork", "Shield", "Light"] }], min_count = 1 } }]
+summary = "Master's Forge armorsmithing quality (+800 gp, Craft DC +5; requires Artisan Craftsman [Armorsmithing]): reinforced boss and rim increase light shield's base shield bonus by +1 and increase its weight by 10% (min +2 lb.)."
+page = 42
+
+[[equipment_modifiers]]
+id = "Reinforced (Heavy Shield)"
+name = "Reinforced (Heavy Shield)"
+cost_gp = 1200.0
+armor_bonus = 1
+type_tags = ["Craftsmanship", "MasterworkQuality", "Shield", "Heavy"]
+item_types = ["Shield", "Heavy", "Masterwork"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Masterwork", "Shield", "Heavy"] }], min_count = 1 } }]
+summary = "Master's Forge armorsmithing quality (+1,200 gp, Craft DC +5; requires Artisan Craftsman [Armorsmithing]): reinforced boss and rim increase heavy shield's base shield bonus by +1 and increase its weight by 10% (min +2 lb.)."
+page = 42
+
+[[equipment_modifiers]]
+id = "Resilient (Armor)"
+name = "Resilient (Armor)"
+cost_gp = 200.0
+type_tags = ["Craftsmanship", "MasterworkQuality", "Armor"]
+item_types = ["Armor", "Masterwork"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Masterwork", "Armor"] }], min_count = 1 } }]
+summary = "Master's Forge armorsmithing quality (+200 gp, Craft DC +5; requires Artisan Craftsman [Armorsmithing]): reinforced rivets and seams increase the armor's item hit points by +5."
+page = 42
+
+[[equipment_modifiers]]
+id = "Resilient (Shield)"
+name = "Resilient (Shield)"
+cost_gp = 200.0
+type_tags = ["Craftsmanship", "MasterworkQuality", "Shield"]
+item_types = ["Shield", "Masterwork"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Masterwork", "Shield"] }], min_count = 1 } }]
+summary = "Master's Forge armorsmithing quality (+200 gp, Craft DC +5; requires Artisan Craftsman [Armorsmithing]): reinforced bracing increases the shield's item hit points by +5."
+page = 42
+
+[[equipment_modifiers]]
+id = "Resilient (Weapon)"
+name = "Resilient (Weapon)"
+cost_gp = 200.0
+type_tags = ["Craftsmanship", "MasterworkQuality", "Weapon"]
+item_types = ["Weapon", "Masterwork"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Masterwork", "Weapon"] }], min_count = 1 } }]
+summary = "Master's Forge weaponsmithing/bowmaking quality (+200 gp, Craft DC +5; requires Artisan Craftsman [Weaponsmithing or Bowmaking]): resilient core construction increases the weapon's item hit points by +5."
+page = 42
+
+[[equipment_modifiers]]
+id = "Segmented (Light Armor)"
+name = "Segmented (Light Armor)"
+cost_gp = 200.0
+max_dex_bonus_delta = 1
+type_tags = ["Craftsmanship", "MasterworkQuality", "Armor", "Light"]
+item_types = ["Armor", "Light", "Masterwork"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Masterwork", "Armor", "Light"] }], min_count = 1 } }]
+summary = "Master's Forge armorsmithing quality (+200 gp, Craft DC +5; requires Artisan Craftsman [Armorsmithing]): overlapping lames increase light armor's maximum Dexterity bonus by +1."
+page = 42
+
+[[equipment_modifiers]]
+id = "Segmented (Medium Armor)"
+name = "Segmented (Medium Armor)"
+cost_gp = 200.0
+max_dex_bonus_delta = 1
+type_tags = ["Craftsmanship", "MasterworkQuality", "Armor", "Medium"]
+item_types = ["Armor", "Medium", "Masterwork"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Masterwork", "Armor", "Medium"] }], min_count = 1 } }]
+summary = "Master's Forge armorsmithing quality (+200 gp, Craft DC +5; requires Artisan Craftsman [Armorsmithing]): overlapping lames increase medium armor's maximum Dexterity bonus by +1."
+page = 42
+
+[[equipment_modifiers]]
+id = "Segmented (Heavy Armor)"
+name = "Segmented (Heavy Armor)"
+cost_gp = 300.0
+max_dex_bonus_delta = 1
+type_tags = ["Craftsmanship", "MasterworkQuality", "Armor", "Heavy"]
+item_types = ["Armor", "Heavy", "Masterwork"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Masterwork", "Armor", "Heavy"] }], min_count = 1 } }]
+summary = "Master's Forge armorsmithing quality (+300 gp, Craft DC +5; requires Artisan Craftsman [Armorsmithing]): overlapping lames increase heavy armor's maximum Dexterity bonus by +1."
+page = 42
+
+[[equipment_modifiers]]
+id = "Serrated"
+name = "Serrated"
+cost_gp = 600.0
+type_tags = ["Craftsmanship", "MasterworkQuality", "Weapon"]
+item_types = ["Weapon", "Metal", "Masterwork"]
+requirements = [
+  { item = { specs = [
+    { kind = "types", value = ["Masterwork", "Weapon", "Metal", "Slashing"] },
+    { kind = "types", value = ["Masterwork", "Weapon", "Metal", "Piercing"] },
+  ], min_count = 1 } },
+]
+summary = "Master's Forge weaponsmithing quality (+600 gp, Craft DC +5; requires Artisan Craftsman [Weaponsmithing]): saw-toothed edge on a metal piercing or slashing weapon inflicts 1 extra point of bleeding damage per round for 1d4 rounds on a successful critical hit against a target subject to critical hits."
+page = 42
+
+[[equipment_modifiers]]
+id = "Vital Coverage (Light Armor)"
+name = "Vital Coverage (Light Armor)"
+cost_gp = 200.0
+type_tags = ["Craftsmanship", "MasterworkQuality", "Armor", "Light"]
+item_types = ["Armor", "Light", "Masterwork"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Masterwork", "Armor", "Light"] }], min_count = 1 } }]
+summary = "Master's Forge armorsmithing quality (+200 gp, Craft DC +7; requires Artisan Craftsman [Armorsmithing]): gorget and joint gussets on light armor grant an additional +2 armor bonus to AC against attack rolls made to confirm critical hits."
+page = 42
+
+[[equipment_modifiers]]
+id = "Vital Coverage (Medium Armor)"
+name = "Vital Coverage (Medium Armor)"
+cost_gp = 400.0
+type_tags = ["Craftsmanship", "MasterworkQuality", "Armor", "Medium"]
+item_types = ["Armor", "Medium", "Masterwork"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Masterwork", "Armor", "Medium"] }], min_count = 1 } }]
+summary = "Master's Forge armorsmithing quality (+400 gp, Craft DC +7; requires Artisan Craftsman [Armorsmithing]): gorget and joint gussets on medium armor grant an additional +2 armor bonus to AC against attack rolls made to confirm critical hits."
+page = 42
+
+[[equipment_modifiers]]
+id = "Vital Coverage (Heavy Armor)"
+name = "Vital Coverage (Heavy Armor)"
+cost_gp = 1000.0
+type_tags = ["Craftsmanship", "MasterworkQuality", "Armor", "Heavy"]
+item_types = ["Armor", "Heavy", "Masterwork"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Masterwork", "Armor", "Heavy"] }], min_count = 1 } }]
+summary = "Master's Forge armorsmithing quality (+1,000 gp, Craft DC +7; requires Artisan Craftsman [Armorsmithing]): gorget and joint gussets on heavy armor grant an additional +2 armor bonus to AC against attack rolls made to confirm critical hits."
+page = 42

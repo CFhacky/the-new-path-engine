@@ -1,0 +1,2408 @@
+format = "gladius.module"
+
+# ==============================================================================
+# Shield Properties (28)
+# ==============================================================================
+
+[[equipment_modifiers]]
+id = "Shield ~ Acidic"
+name = "Acidic"
+plus = 1
+type_tags = ["Magic", "Shield"]
+item_types = ["Enhancement", "Shield"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Shield"] }], min_count = 1 } }]
+summary = "Continuous: The shield releases an acidic coating dealing 2d4 points of acid damage per full round of contact (such as during a grapple)."
+page = 6
+
+[[equipment_modifiers]]
+id = "Shield ~ Averter"
+name = "Averter"
+cost_gp = 13000.0
+type_tags = ["Magic", "Shield"]
+item_types = ["Enhancement", "Shield"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Shield"] }], min_count = 1 } }]
+summary = "3/day (standard, command): All creatures within 30 feet that can see the shield must succeed on a DC 14 Will save or stay at least 30 feet away from it for 3 rounds."
+page = 7
+
+[[equipment_modifiers]]
+id = "Shield ~ Axeblock"
+name = "Axeblock"
+plus = 2
+type_tags = ["Magic", "Shield"]
+item_types = ["Enhancement", "Shield"]
+damage_reduction = ["5/bludgeoning or piercing"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Shield"] }], min_count = 1 } }]
+summary = "Continuous: Grants damage reduction 5/bludgeoning or piercing (DR 5 against slashing attacks). Does not stack additively with Hammerblock or Spearblock; if multiple are worn, DR applies only against damage types not shared by any of them."
+page = 7
+
+[[equipment_modifiers]]
+id = "Shield ~ Called"
+name = "Called"
+cost_gp = 2000.0
+type_tags = ["Magic", "Shield"]
+item_types = ["Enhancement", "Shield"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Shield"] }], min_count = 1 } }]
+summary = "1/round (standard, command): Teleports the shield onto your arm (properly donned) from anywhere on the same plane."
+page = 9
+
+[[equipment_modifiers]]
+id = "Shield ~ Commander"
+name = "Commander"
+cost_gp = 2000.0
+type_tags = ["Magic", "Shield"]
+item_types = ["Enhancement", "Shield"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Shield"] }], min_count = 1 } }]
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Diplomacy", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Competence", source = { source = "Magic Item Compendium, p.9", reason = "Commander shield" } } }, source = { source = "Magic Item Compendium, p.9", reason = "Commander shield" } },
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Hide", operation = "add", value = { numerator = -5, denominator = 1 }, source = { source = "Magic Item Compendium, p.9", reason = "Commander shield" } } }, source = { source = "Magic Item Compendium, p.9", reason = "Commander shield" } },
+]
+summary = "Continuous: Grants a +2 competence bonus on Diplomacy checks, grants allies within 30 feet a +1 morale bonus on Will saves, and imposes an untyped -5 penalty on your Hide checks."
+page = 9
+
+[[equipment_modifiers]]
+id = "Shield ~ Daylight"
+name = "Daylight"
+cost_gp = 3000.0
+type_tags = ["Magic", "Shield"]
+item_types = ["Enhancement", "Shield"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Shield"] }], min_count = 1 } }]
+summary = "Command (up to 30 minutes/day, need not be continuous): Emits bright illumination as the daylight spell (60-ft. radius bright light, 60-ft. shadowy illumination; CL 5th)."
+page = 9
+
+[[equipment_modifiers]]
+id = "Shield ~ Death Ward"
+name = "Death Ward"
+plus = 1
+type_tags = ["Magic", "Shield"]
+item_types = ["Enhancement", "Shield"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Shield"] }], min_count = 1 } }]
+summary = "1/day (immediate, mental): Ignore the effect of one death spell, magical death effect, energy drain, or negative energy effect."
+page = 10
+
+[[equipment_modifiers]]
+id = "Shield ~ Ectoplasmic Wall"
+name = "Ectoplasmic Wall"
+plus = 2
+type_tags = ["Magic", "Shield"]
+item_types = ["Enhancement", "Shield"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Shield"] }], min_count = 1 } }]
+summary = "1/day (standard, command; when shield is dropped): Creates an ectoplasmic wall (up to ten 10-ft. squares, or a 10-ft.-radius sphere or hemisphere) lasting up to 7 rounds or until you pick up the shield."
+page = 11
+
+[[equipment_modifiers]]
+id = "Shield ~ Acid Defense"
+name = "Acid Defense"
+plus = 1
+type_tags = ["Magic", "Shield", "Synergy"]
+item_types = ["Enhancement", "Shield"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Shield"] }], min_count = 1 } }]
+summary = "Synergy (requires Acid Resistance, Improved Acid Resistance, or Greater Acid Resistance). 3/day (swift, command): Wreaths the shield in acid for 5 rounds; every creature that strikes you with a natural weapon, unarmed attack, or nonreach melee weapon takes 1d6+10 points of acid damage."
+page = 11
+
+[[equipment_modifiers]]
+id = "Shield ~ Cold Defense"
+name = "Cold Defense"
+plus = 1
+type_tags = ["Magic", "Shield", "Synergy"]
+item_types = ["Enhancement", "Shield"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Shield"] }], min_count = 1 } }]
+summary = "Synergy (requires Cold Resistance, Improved Cold Resistance, or Greater Cold Resistance). 3/day (swift, command): Wreaths the shield in cold for 5 rounds; every creature that strikes you with a natural weapon, unarmed attack, or nonreach melee weapon takes 1d6+10 points of cold damage."
+page = 11
+
+[[equipment_modifiers]]
+id = "Shield ~ Electricity Defense"
+name = "Electricity Defense"
+plus = 1
+type_tags = ["Magic", "Shield", "Synergy"]
+item_types = ["Enhancement", "Shield"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Shield"] }], min_count = 1 } }]
+summary = "Synergy (requires Electricity Resistance, Improved Electricity Resistance, or Greater Electricity Resistance). 3/day (swift, command): Wreaths the shield in electricity for 5 rounds; every creature that strikes you with a natural weapon, unarmed attack, or nonreach melee weapon takes 1d6+10 points of electricity damage."
+page = 11
+
+[[equipment_modifiers]]
+id = "Shield ~ Fire Defense"
+name = "Fire Defense"
+plus = 1
+type_tags = ["Magic", "Shield", "Synergy"]
+item_types = ["Enhancement", "Shield"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Shield"] }], min_count = 1 } }]
+summary = "Synergy (requires Fire Resistance, Improved Fire Resistance, or Greater Fire Resistance). 3/day (swift, command): Wreaths the shield in fire for 5 rounds; every creature that strikes you with a natural weapon, unarmed attack, or nonreach melee weapon takes 1d6+10 points of fire damage."
+page = 11
+
+[[equipment_modifiers]]
+id = "Shield ~ Sonic Defense"
+name = "Sonic Defense"
+plus = 1
+type_tags = ["Magic", "Shield", "Synergy"]
+item_types = ["Enhancement", "Shield"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Shield"] }], min_count = 1 } }]
+summary = "Synergy (requires Sonic Resistance, Improved Sonic Resistance, or Greater Sonic Resistance). 3/day (swift, command): Wreaths the shield in sonic energy for 5 rounds; every creature that strikes you with a natural weapon, unarmed attack, or nonreach melee weapon takes 1d6+10 points of sonic damage."
+page = 11
+
+[[equipment_modifiers]]
+id = "Shield ~ Energy Immunity"
+name = "Energy Immunity"
+plus = 2
+type_tags = ["Magic", "Shield"]
+item_types = ["Enhancement", "Shield"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Shield"] }], min_count = 1 } }]
+summary = "1/day (immediate, command): Grants 1 minute of immunity to damage from one energy type of your choice (acid, cold, electricity, or fire)."
+page = 11
+
+[[equipment_modifiers]]
+id = "Shield ~ Fearsome"
+name = "Fearsome"
+cost_gp = 15000.0
+type_tags = ["Magic", "Shield"]
+item_types = ["Enhancement", "Shield"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Shield"] }], min_count = 1 } }]
+summary = "3/day (standard, command): All creatures within 20 feet become panicked for 1 round (DC 16 Will save reduces to shaken for 1 round). This is a mind-affecting effect (Official April 2007 Errata)."
+page = 11
+
+[[equipment_modifiers]]
+id = "Shield ~ Hammerblock"
+name = "Hammerblock"
+plus = 2
+type_tags = ["Magic", "Shield"]
+item_types = ["Enhancement", "Shield"]
+damage_reduction = ["5/piercing or slashing"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Shield"] }], min_count = 1 } }]
+summary = "Continuous: Grants damage reduction 5/piercing or slashing (DR 5 against bludgeoning attacks). Does not stack additively with Axeblock or Spearblock; if multiple are worn, DR applies only against damage types not shared by any of them."
+page = 12
+
+[[equipment_modifiers]]
+id = "Shield ~ Heartening"
+name = "Heartening"
+cost_gp = 2000.0
+type_tags = ["Magic", "Shield"]
+item_types = ["Enhancement", "Shield"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Shield"] }], min_count = 1 } }]
+summary = "2/day (swift, command): Grants 5 temporary hit points for 5 minutes."
+page = 12
+
+[[equipment_modifiers]]
+id = "Shield ~ Linked"
+name = "Linked"
+cost_gp = 6000.0
+type_tags = ["Magic", "Shield"]
+item_types = ["Enhancement", "Shield"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Shield"] }], min_count = 1 } }]
+summary = "3/day (standard, mental): Establishes a telepathic bond with any other creature wearing a linked armor or shield within 10 miles for 1 hour."
+page = 12
+
+[[equipment_modifiers]]
+id = "Shield ~ Manifester"
+name = "Manifester"
+cost_gp = 6000.0
+type_tags = ["Magic", "Shield", "Psionic"]
+item_types = ["Enhancement", "Shield"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Shield"] }], min_count = 1 } }]
+summary = "1/day (free, mental): Provides up to 3 power points toward manifesting a psionic power (cannot combine with power points from another source on that power)."
+page = 12
+
+[[equipment_modifiers]]
+id = "Shield ~ Mindarmor"
+name = "Mindarmor"
+cost_gp = 3000.0
+type_tags = ["Magic", "Shield"]
+item_types = ["Enhancement", "Shield"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Shield"] }], min_count = 1 } }]
+summary = "3/day (immediate, mental): Grants a +5 morale bonus on Will saving throws until the end of your next turn."
+page = 13
+
+[[equipment_modifiers]]
+id = "Shield ~ Ranged"
+name = "Ranged"
+plus = 1
+type_tags = ["Magic", "Shield"]
+item_types = ["Enhancement", "Shield"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Shield"] }], min_count = 1 } }]
+summary = "Continuous: You can throw the shield with a 30-foot range increment, dealing 1d6 damage (buckler or light shield) or 1d8 damage (heavy shield) plus Strength bonus; it returns to your hand before your next turn (or lands at your feet if you cannot catch it)."
+page = 13
+
+[[equipment_modifiers]]
+id = "Shield ~ Soulbound"
+name = "Soulbound"
+plus = 1
+type_tags = ["Magic", "Shield", "Incarnum"]
+item_types = ["Enhancement", "Shield"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Shield"] }], min_count = 1 } }]
+summary = "Continuous: Serves as an essentia receptacle (capacity 2, or your personal capacity if lower). Each invested point of essentia increases the shield's enhancement bonus to AC by +1, up to a maximum of +3. Aura: Moderate transmutation (Official April 2007 Errata)."
+page = 14
+
+[[equipment_modifiers]]
+id = "Shield ~ Soulbound (Greater)"
+name = "Soulbound (Greater)"
+plus = 2
+type_tags = ["Magic", "Shield", "Incarnum", "Synergy"]
+item_types = ["Enhancement", "Shield"]
+requirements = [
+  { item = { specs = [{ kind = "types", value = ["Enhancement", "Shield"] }], min_count = 1 } },
+  { has_entity = { entity = { ruleset = "dnd35", source = "magic_item_compendium", entity_type = "equipmod", key = "shield_~_soulbound" } } },
+]
+summary = "Synergy (requires Soulbound; +2 incremental bonus, +3 total equivalent). Functions as Soulbound, except the shield's essentia capacity is 4 (instead of 2), allowing invested essentia to increase the shield's enhancement bonus to AC up to a maximum of +5. Aura: Strong transmutation (Official April 2007 Errata)."
+page = 14
+
+[[equipment_modifiers]]
+id = "Shield ~ Spearblock"
+name = "Spearblock"
+plus = 2
+type_tags = ["Magic", "Shield"]
+item_types = ["Enhancement", "Shield"]
+damage_reduction = ["5/bludgeoning or slashing"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Shield"] }], min_count = 1 } }]
+summary = "Continuous: Grants damage reduction 5/bludgeoning or slashing (DR 5 against piercing attacks). Does not stack additively with Axeblock or Hammerblock; if multiple are worn, DR applies only against damage types not shared by any of them."
+page = 14
+
+[[equipment_modifiers]]
+id = "Shield ~ Speed"
+name = "Speed"
+cost_gp = 6000.0
+type_tags = ["Magic", "Shield"]
+item_types = ["Enhancement", "Shield"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Shield"] }], min_count = 1 } }]
+summary = "3/day (swift, command): Grants the benefit of a haste spell for 1 round (CL 5th)."
+page = 14
+
+[[equipment_modifiers]]
+id = "Shield ~ Time Buttress"
+name = "Time Buttress"
+plus = 5
+type_tags = ["Magic", "Shield"]
+item_types = ["Enhancement", "Shield"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Shield"] }], min_count = 1 } }]
+summary = "1/day (standard, mental): Become completely invulnerable to all attacks, spells, and powers (harmful and helpful) from activation until the end of your next turn."
+page = 15
+
+[[equipment_modifiers]]
+id = "Shield ~ Vanishing"
+name = "Vanishing"
+plus = 3
+type_tags = ["Magic", "Shield"]
+item_types = ["Enhancement", "Shield"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Shield"] }], min_count = 1 } }]
+summary = "2/day (swift, command): Become invisible to all nonmagical senses for 3 minutes or until you attack; creatures immune to mind-affecting spells can still perceive you normally."
+page = 15
+
+[[equipment_modifiers]]
+id = "Shield ~ Variable"
+name = "Variable"
+plus = 1
+type_tags = ["Magic", "Shield"]
+item_types = ["Enhancement", "Shield"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Shield"] }], min_count = 1 } }]
+summary = "Standard (command): Changes the shield's size among buckler, light shield, heavy shield, and tower shield (sized appropriately for the wielder)."
+page = 15
+
+# ==============================================================================
+# Armor Properties (80)
+# ==============================================================================
+
+[[equipment_modifiers]]
+id = "Armor ~ Acidic"
+name = "Acidic"
+plus = 1
+type_tags = ["Magic", "Armor"]
+item_types = ["Enhancement", "Armor"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Armor"] }], min_count = 1 } }]
+summary = "Continuous: The armor releases an acidic coating dealing 2d4 points of acid damage per full round of contact (such as during a grapple)."
+page = 6
+
+[[equipment_modifiers]]
+id = "Armor ~ Agility"
+name = "Agility"
+cost_gp = 500.0
+type_tags = ["Magic", "Armor"]
+item_types = ["Enhancement", "Armor"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Armor"] }], min_count = 1 } }]
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SAVE.Reflex", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Resistance", source = { source = "Magic Item Compendium, p.6", reason = "Agility armor" } } }, source = { source = "Magic Item Compendium, p.6", reason = "Agility armor" } },
+]
+summary = "Continuous: Grants a +1 resistance bonus on Reflex saving throws."
+page = 6
+
+[[equipment_modifiers]]
+id = "Armor ~ Agility (Greater)"
+name = "Agility (Greater)"
+cost_gp = 8000.0
+type_tags = ["Magic", "Armor", "Synergy"]
+item_types = ["Enhancement", "Armor"]
+replaces = ["Armor ~ Agility (Improved)"]
+requirements = [
+  { item = { specs = [{ kind = "types", value = ["Enhancement", "Armor"] }], min_count = 1 } },
+  { has_entity = { entity = { ruleset = "dnd35", source = "magic_item_compendium", entity_type = "equipmod", key = "armor_~_agility_(improved)" } } },
+]
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SAVE.Reflex", operation = "add", value = { numerator = 5, denominator = 1 }, bonus_type = "Resistance", source = { source = "Magic Item Compendium, p.6", reason = "Greater Agility armor" } } }, source = { source = "Magic Item Compendium, p.6", reason = "Greater Agility armor" } },
+]
+summary = "Synergy (requires Improved Agility; +8,000 gp incremental, 12,500 gp total). Continuous: Grants a +5 resistance bonus on Reflex saving throws."
+page = 6
+
+[[equipment_modifiers]]
+id = "Armor ~ Agility (Improved)"
+name = "Agility (Improved)"
+cost_gp = 4000.0
+type_tags = ["Magic", "Armor", "Synergy"]
+item_types = ["Enhancement", "Armor"]
+replaces = ["Armor ~ Agility"]
+requirements = [
+  { item = { specs = [{ kind = "types", value = ["Enhancement", "Armor"] }], min_count = 1 } },
+  { has_entity = { entity = { ruleset = "dnd35", source = "magic_item_compendium", entity_type = "equipmod", key = "armor_~_agility" } } },
+]
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SAVE.Reflex", operation = "add", value = { numerator = 3, denominator = 1 }, bonus_type = "Resistance", source = { source = "Magic Item Compendium, p.6", reason = "Improved Agility armor" } } }, source = { source = "Magic Item Compendium, p.6", reason = "Improved Agility armor" } },
+]
+summary = "Synergy (requires Agility; +4,000 gp incremental, 4,500 gp total). Continuous: Grants a +3 resistance bonus on Reflex saving throws."
+page = 6
+
+[[equipment_modifiers]]
+id = "Armor ~ Anchoring"
+name = "Anchoring"
+plus = 1
+type_tags = ["Magic", "Armor"]
+item_types = ["Enhancement", "Armor", "Shield"]
+requirements = [{ any = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Armor"] }], min_count = 1 } }, { item = { specs = [{ kind = "types", value = ["Enhancement", "Shield"] }], min_count = 1 } }] }]
+summary = "Armor or shield. Continuous: Grants a +5 bonus on ability checks or Strength checks to resist bull rush, overrun, or trip attacks."
+page = 6
+
+[[equipment_modifiers]]
+id = "Armor ~ Anchoring (Greater)"
+name = "Anchoring (Greater)"
+plus = 1
+type_tags = ["Magic", "Armor", "Synergy"]
+item_types = ["Enhancement", "Armor", "Shield"]
+replaces = ["Armor ~ Anchoring"]
+requirements = [
+  { any = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Armor"] }], min_count = 1 } }, { item = { specs = [{ kind = "types", value = ["Enhancement", "Shield"] }], min_count = 1 } }] },
+  { has_entity = { entity = { ruleset = "dnd35", source = "magic_item_compendium", entity_type = "equipmod", key = "armor_~_anchoring" } } },
+]
+summary = "Armor or shield. Synergy (requires Anchoring; +1 incremental bonus, +2 total equivalent). Continuous: Grants a +10 bonus on ability checks or Strength checks to resist bull rush, overrun, or trip attacks."
+page = 6
+
+[[equipment_modifiers]]
+id = "Armor ~ Aporter"
+name = "Aporter"
+cost_gp = 20000.0
+type_tags = ["Magic", "Armor"]
+item_types = ["Enhancement", "Armor", "Shield"]
+requirements = [{ any = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Armor"] }], min_count = 1 } }, { item = { specs = [{ kind = "types", value = ["Enhancement", "Shield"] }], min_count = 1 } }] }]
+summary = "Armor or shield. 2/day (standard, mental): Teleports you and your carried gear up to 800 feet as dimension door (CL 10th)."
+page = 6
+
+[[equipment_modifiers]]
+id = "Armor ~ Axeblock"
+name = "Axeblock"
+plus = 2
+type_tags = ["Magic", "Armor"]
+item_types = ["Enhancement", "Armor"]
+damage_reduction = ["5/bludgeoning or piercing"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Armor"] }], min_count = 1 } }]
+summary = "Continuous: Grants damage reduction 5/bludgeoning or piercing (DR 5 against slashing attacks). Does not stack additively with Hammerblock or Spearblock; if multiple are worn, DR applies only against damage types not shared by any of them."
+page = 7
+
+[[equipment_modifiers]]
+id = "Armor ~ Balance"
+name = "Balance"
+cost_gp = 3750.0
+type_tags = ["Magic", "Armor"]
+item_types = ["Enhancement", "Armor"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Armor"] }], min_count = 1 } }]
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Balance", operation = "add", value = { numerator = 5, denominator = 1 }, bonus_type = "Competence", source = { source = "Magic Item Compendium, p.7", reason = "Balance armor" } } }, source = { source = "Magic Item Compendium, p.7", reason = "Balance armor" } },
+]
+summary = "Continuous: Grants a +5 competence bonus on Balance checks. Aura: Faint divination (Official April 2007 Errata)."
+page = 7
+
+[[equipment_modifiers]]
+id = "Armor ~ Balance (Greater)"
+name = "Balance (Greater)"
+cost_gp = 18750.0
+type_tags = ["Magic", "Armor", "Synergy"]
+item_types = ["Enhancement", "Armor"]
+replaces = ["Armor ~ Balance (Improved)"]
+requirements = [
+  { item = { specs = [{ kind = "types", value = ["Enhancement", "Armor"] }], min_count = 1 } },
+  { has_entity = { entity = { ruleset = "dnd35", source = "magic_item_compendium", entity_type = "equipmod", key = "armor_~_balance_(improved)" } } },
+]
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Balance", operation = "add", value = { numerator = 15, denominator = 1 }, bonus_type = "Competence", source = { source = "Magic Item Compendium, p.7", reason = "Greater Balance armor" } } }, source = { source = "Magic Item Compendium, p.7", reason = "Greater Balance armor" } },
+]
+summary = "Synergy (requires Improved Balance; +18,750 gp incremental, 33,750 gp total). Continuous: Grants a +15 competence bonus on Balance checks. Aura: Moderate divination (Official April 2007 Errata)."
+page = 7
+
+[[equipment_modifiers]]
+id = "Armor ~ Balance (Improved)"
+name = "Balance (Improved)"
+cost_gp = 11250.0
+type_tags = ["Magic", "Armor", "Synergy"]
+item_types = ["Enhancement", "Armor"]
+replaces = ["Armor ~ Balance"]
+requirements = [
+  { item = { specs = [{ kind = "types", value = ["Enhancement", "Armor"] }], min_count = 1 } },
+  { has_entity = { entity = { ruleset = "dnd35", source = "magic_item_compendium", entity_type = "equipmod", key = "armor_~_balance" } } },
+]
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Balance", operation = "add", value = { numerator = 10, denominator = 1 }, bonus_type = "Competence", source = { source = "Magic Item Compendium, p.7", reason = "Improved Balance armor" } } }, source = { source = "Magic Item Compendium, p.7", reason = "Improved Balance armor" } },
+]
+summary = "Synergy (requires Balance; +11,250 gp incremental, 15,000 gp total). Continuous: Grants a +10 competence bonus on Balance checks. Aura: Moderate divination (Official April 2007 Errata)."
+page = 7
+
+[[equipment_modifiers]]
+id = "Armor ~ Bane Blind (Aberration)"
+name = "Bane Blind (Aberration)"
+cost_gp = 15000.0
+type_tags = ["Magic", "Armor"]
+item_types = ["Enhancement", "Armor"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Armor"] }], min_count = 1 } }]
+summary = "3/day (swift, mental): Wearer becomes imperceptible (as invisibility) to aberrations for 10 rounds or until you attack."
+page = 7
+
+[[equipment_modifiers]]
+id = "Armor ~ Bane Blind (Animal)"
+name = "Bane Blind (Animal)"
+cost_gp = 15000.0
+type_tags = ["Magic", "Armor"]
+item_types = ["Enhancement", "Armor"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Armor"] }], min_count = 1 } }]
+summary = "3/day (swift, mental): Wearer becomes imperceptible (as invisibility) to animals for 10 rounds or until you attack."
+page = 7
+
+[[equipment_modifiers]]
+id = "Armor ~ Bane Blind (Construct)"
+name = "Bane Blind (Construct)"
+cost_gp = 15000.0
+type_tags = ["Magic", "Armor"]
+item_types = ["Enhancement", "Armor"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Armor"] }], min_count = 1 } }]
+summary = "3/day (swift, mental): Wearer becomes imperceptible (as invisibility) to constructs for 10 rounds or until you attack."
+page = 7
+
+[[equipment_modifiers]]
+id = "Armor ~ Bane Blind (Dragon)"
+name = "Bane Blind (Dragon)"
+cost_gp = 15000.0
+type_tags = ["Magic", "Armor"]
+item_types = ["Enhancement", "Armor"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Armor"] }], min_count = 1 } }]
+summary = "3/day (swift, mental): Wearer becomes imperceptible (as invisibility) to dragons for 10 rounds or until you attack."
+page = 7
+
+[[equipment_modifiers]]
+id = "Armor ~ Bane Blind (Elemental)"
+name = "Bane Blind (Elemental)"
+cost_gp = 15000.0
+type_tags = ["Magic", "Armor"]
+item_types = ["Enhancement", "Armor"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Armor"] }], min_count = 1 } }]
+summary = "3/day (swift, mental): Wearer becomes imperceptible (as invisibility) to elementals for 10 rounds or until you attack."
+page = 7
+
+[[equipment_modifiers]]
+id = "Armor ~ Bane Blind (Fey)"
+name = "Bane Blind (Fey)"
+cost_gp = 15000.0
+type_tags = ["Magic", "Armor"]
+item_types = ["Enhancement", "Armor"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Armor"] }], min_count = 1 } }]
+summary = "3/day (swift, mental): Wearer becomes imperceptible (as invisibility) to fey for 10 rounds or until you attack."
+page = 7
+
+[[equipment_modifiers]]
+id = "Armor ~ Bane Blind (Giant)"
+name = "Bane Blind (Giant)"
+cost_gp = 15000.0
+type_tags = ["Magic", "Armor"]
+item_types = ["Enhancement", "Armor"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Armor"] }], min_count = 1 } }]
+summary = "3/day (swift, mental): Wearer becomes imperceptible (as invisibility) to giants for 10 rounds or until you attack."
+page = 7
+
+[[equipment_modifiers]]
+id = "Armor ~ Bane Blind (Humanoid)"
+name = "Bane Blind (Humanoid)"
+cost_gp = 15000.0
+type_tags = ["Magic", "Armor"]
+item_types = ["Enhancement", "Armor"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Armor"] }], min_count = 1 } }]
+summary = "3/day (swift, mental): Wearer becomes imperceptible (as invisibility) to humanoids for 10 rounds or until you attack."
+page = 7
+
+[[equipment_modifiers]]
+id = "Armor ~ Bane Blind (Magical Beast)"
+name = "Bane Blind (Magical Beast)"
+cost_gp = 15000.0
+type_tags = ["Magic", "Armor"]
+item_types = ["Enhancement", "Armor"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Armor"] }], min_count = 1 } }]
+summary = "3/day (swift, mental): Wearer becomes imperceptible (as invisibility) to magical beasts for 10 rounds or until you attack."
+page = 7
+
+[[equipment_modifiers]]
+id = "Armor ~ Bane Blind (Monstrous Humanoid)"
+name = "Bane Blind (Monstrous Humanoid)"
+cost_gp = 15000.0
+type_tags = ["Magic", "Armor"]
+item_types = ["Enhancement", "Armor"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Armor"] }], min_count = 1 } }]
+summary = "3/day (swift, mental): Wearer becomes imperceptible (as invisibility) to monstrous humanoids for 10 rounds or until you attack."
+page = 7
+
+[[equipment_modifiers]]
+id = "Armor ~ Bane Blind (Ooze)"
+name = "Bane Blind (Ooze)"
+cost_gp = 15000.0
+type_tags = ["Magic", "Armor"]
+item_types = ["Enhancement", "Armor"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Armor"] }], min_count = 1 } }]
+summary = "3/day (swift, mental): Wearer becomes imperceptible (as invisibility) to oozes for 10 rounds or until you attack."
+page = 7
+
+[[equipment_modifiers]]
+id = "Armor ~ Bane Blind (Outsider (Chaotic))"
+name = "Bane Blind (Outsider (Chaotic))"
+cost_gp = 15000.0
+type_tags = ["Magic", "Armor"]
+item_types = ["Enhancement", "Armor"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Armor"] }], min_count = 1 } }]
+summary = "3/day (swift, mental): Wearer becomes imperceptible (as invisibility) to chaotic outsiders for 10 rounds or until you attack."
+page = 7
+
+[[equipment_modifiers]]
+id = "Armor ~ Bane Blind (Outsider (Lawful))"
+name = "Bane Blind (Outsider (Lawful))"
+cost_gp = 15000.0
+type_tags = ["Magic", "Armor"]
+item_types = ["Enhancement", "Armor"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Armor"] }], min_count = 1 } }]
+summary = "3/day (swift, mental): Wearer becomes imperceptible (as invisibility) to lawful outsiders for 10 rounds or until you attack."
+page = 7
+
+[[equipment_modifiers]]
+id = "Armor ~ Bane Blind (Outsider (Evil))"
+name = "Bane Blind (Outsider (Evil))"
+cost_gp = 15000.0
+type_tags = ["Magic", "Armor"]
+item_types = ["Enhancement", "Armor"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Armor"] }], min_count = 1 } }]
+summary = "3/day (swift, mental): Wearer becomes imperceptible (as invisibility) to evil outsiders for 10 rounds or until you attack."
+page = 7
+
+[[equipment_modifiers]]
+id = "Armor ~ Bane Blind (Outsider (Good))"
+name = "Bane Blind (Outsider (Good))"
+cost_gp = 15000.0
+type_tags = ["Magic", "Armor"]
+item_types = ["Enhancement", "Armor"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Armor"] }], min_count = 1 } }]
+summary = "3/day (swift, mental): Wearer becomes imperceptible (as invisibility) to good outsiders for 10 rounds or until you attack."
+page = 7
+
+[[equipment_modifiers]]
+id = "Armor ~ Bane Blind (Plant)"
+name = "Bane Blind (Plant)"
+cost_gp = 15000.0
+type_tags = ["Magic", "Armor"]
+item_types = ["Enhancement", "Armor"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Armor"] }], min_count = 1 } }]
+summary = "3/day (swift, mental): Wearer becomes imperceptible (as invisibility) to plants for 10 rounds or until you attack."
+page = 7
+
+[[equipment_modifiers]]
+id = "Armor ~ Bane Blind (Undead)"
+name = "Bane Blind (Undead)"
+cost_gp = 15000.0
+type_tags = ["Magic", "Armor"]
+item_types = ["Enhancement", "Armor"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Armor"] }], min_count = 1 } }]
+summary = "3/day (swift, mental): Wearer becomes imperceptible (as invisibility) to undead for 10 rounds or until you attack."
+page = 7
+
+[[equipment_modifiers]]
+id = "Armor ~ Bane Blind (Vermin)"
+name = "Bane Blind (Vermin)"
+cost_gp = 15000.0
+type_tags = ["Magic", "Armor"]
+item_types = ["Enhancement", "Armor"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Armor"] }], min_count = 1 } }]
+summary = "3/day (swift, mental): Wearer becomes imperceptible (as invisibility) to vermin for 10 rounds or until you attack."
+page = 7
+
+[[equipment_modifiers]]
+id = "Armor ~ Beastskin"
+name = "Beastskin"
+plus = 2
+type_tags = ["Magic", "Armor"]
+item_types = ["Enhancement", "Armor"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Armor"] }], min_count = 1 } }]
+summary = "Continuous: When activating wild shape, you may expend one additional daily use of wild shape to have the armor transform with you and fit your new form."
+page = 7
+
+[[equipment_modifiers]]
+id = "Armor ~ Blinking"
+name = "Blinking"
+cost_gp = 15000.0
+type_tags = ["Magic", "Armor"]
+item_types = ["Enhancement", "Armor"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Armor"] }], min_count = 1 } }]
+summary = "1/day (standard, command): Grants the effect of a blink spell for 1 minute (CL 10th)."
+page = 9
+
+[[equipment_modifiers]]
+id = "Armor ~ Blueshine"
+name = "Blueshine"
+cost_gp = 1500.0
+type_tags = ["Magic", "Armor", "Metal"]
+item_types = ["Enhancement", "Armor", "Metal"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Armor", "Metal"] }], min_count = 1 } }]
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Hide", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Competence", source = { source = "Magic Item Compendium, p.9", reason = "Blueshine armor" } } }, source = { source = "Magic Item Compendium, p.9", reason = "Blueshine armor" } },
+]
+summary = "Metal armor only. Continuous: Grants a +2 competence bonus on Hide checks; the armor never tarnishes and is immune to acid damage and rusting effects (such as a rust monster or rusting grasp)."
+page = 9
+
+[[equipment_modifiers]]
+id = "Armor ~ Blurring"
+name = "Blurring"
+plus = 1
+type_tags = ["Magic", "Armor"]
+item_types = ["Enhancement", "Armor"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Armor"] }], min_count = 1 } }]
+summary = "3/day (swift, command): Grants the benefit of a blur spell (20% miss chance) for 5 rounds (CL 5th)."
+page = 9
+
+[[equipment_modifiers]]
+id = "Armor ~ Blurring (Greater)"
+name = "Blurring (Greater)"
+plus = 2
+type_tags = ["Magic", "Armor", "Synergy"]
+item_types = ["Enhancement", "Armor"]
+replaces = ["Armor ~ Blurring"]
+requirements = [
+  { item = { specs = [{ kind = "types", value = ["Enhancement", "Armor"] }], min_count = 1 } },
+  { has_entity = { entity = { ruleset = "dnd35", source = "magic_item_compendium", entity_type = "equipmod", key = "armor_~_blurring" } } },
+]
+summary = "Synergy (requires Blurring; +2 incremental bonus, +3 total equivalent). At will (swift, command): Grants the benefit of a blur spell (20% miss chance) for 10 minutes per activation (CL 12th)."
+page = 9
+
+[[equipment_modifiers]]
+id = "Armor ~ Buoyant"
+name = "Buoyant"
+cost_gp = 4000.0
+type_tags = ["Magic", "Armor"]
+item_types = ["Enhancement", "Armor"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Armor"] }], min_count = 1 } }]
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Swim", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Competence", source = { source = "Magic Item Compendium, p.9", reason = "Buoyant armor" } } }, source = { source = "Magic Item Compendium, p.9", reason = "Buoyant armor" } },
+]
+summary = "Continuous: Negates the armor's armor check penalty on Swim checks (including the doubled Swim ACP penalty) and grants a +2 competence bonus on Swim checks."
+page = 9
+
+[[equipment_modifiers]]
+id = "Armor ~ Called"
+name = "Called"
+cost_gp = 2000.0
+type_tags = ["Magic", "Armor"]
+item_types = ["Enhancement", "Armor"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Armor"] }], min_count = 1 } }]
+summary = "1/round (standard, command): Teleports the armor onto your body (properly donned) from anywhere on the same plane."
+page = 9
+
+[[equipment_modifiers]]
+id = "Armor ~ Commander"
+name = "Commander"
+cost_gp = 2000.0
+type_tags = ["Magic", "Armor"]
+item_types = ["Enhancement", "Armor"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Armor"] }], min_count = 1 } }]
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Diplomacy", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Competence", source = { source = "Magic Item Compendium, p.9", reason = "Commander armor" } } }, source = { source = "Magic Item Compendium, p.9", reason = "Commander armor" } },
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Hide", operation = "add", value = { numerator = -5, denominator = 1 }, source = { source = "Magic Item Compendium, p.9", reason = "Commander armor" } } }, source = { source = "Magic Item Compendium, p.9", reason = "Commander armor" } },
+]
+summary = "Continuous: Grants a +2 competence bonus on Diplomacy checks, grants allies within 30 feet a +1 morale bonus on Will saves, and imposes an untyped -5 penalty on your Hide checks."
+page = 9
+
+[[equipment_modifiers]]
+id = "Armor ~ Daylight"
+name = "Daylight"
+cost_gp = 3000.0
+type_tags = ["Magic", "Armor"]
+item_types = ["Enhancement", "Armor"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Armor"] }], min_count = 1 } }]
+summary = "Command (up to 30 minutes/day, need not be continuous): Emits bright illumination as the daylight spell (60-ft. radius bright light, 60-ft. shadowy illumination; CL 5th)."
+page = 9
+
+[[equipment_modifiers]]
+id = "Armor ~ Death Ward"
+name = "Death Ward"
+plus = 1
+type_tags = ["Magic", "Armor"]
+item_types = ["Enhancement", "Armor"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Armor"] }], min_count = 1 } }]
+summary = "1/day (immediate, mental): Ignore the effect of one death spell, magical death effect, energy drain, or negative energy effect."
+page = 10
+
+[[equipment_modifiers]]
+id = "Armor ~ Deepdweller"
+name = "Deepdweller"
+cost_gp = 12000.0
+type_tags = ["Magic", "Armor"]
+item_types = ["Enhancement", "Armor"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Armor"] }], min_count = 1 } }]
+summary = "Continuous: Allows you to breathe water, grants immunity to cold water damage and extreme depth pressure, negates armor check penalty on Swim checks, doubles underwater vision range, and lets you converse with water-breathing creatures."
+page = 10
+
+[[equipment_modifiers]]
+id = "Armor ~ Displacement"
+name = "Displacement"
+plus = 1
+type_tags = ["Magic", "Armor"]
+item_types = ["Enhancement", "Armor"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Armor"] }], min_count = 1 } }]
+summary = "1/day (swift, command): Grants the benefit of a displacement spell (50% miss chance) for 5 rounds."
+page = 10
+
+[[equipment_modifiers]]
+id = "Armor ~ Dragondodger"
+name = "Dragondodger"
+plus = 1
+type_tags = ["Magic", "Armor", "Light"]
+item_types = ["Enhancement", "Armor", "Light"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Armor", "Light"] }], min_count = 1 } }]
+summary = "Light armor only. Continuous: Grants evasion specifically against breath weapons (no damage on a successful Reflex save)."
+page = 10
+
+[[equipment_modifiers]]
+id = "Armor ~ Easy Travel"
+name = "Easy Travel"
+cost_gp = 1500.0
+type_tags = ["Magic", "Armor"]
+item_types = ["Enhancement", "Armor"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Armor"] }], min_count = 1 } }]
+summary = "Continuous: Carry up to a medium load as if it were a light load (no speed reduction or ACP increase), and walk up to 10 hours/day before making Constitution checks for forced-march nonlethal damage."
+page = 10
+
+[[equipment_modifiers]]
+id = "Armor ~ Ectoplasmic Feedback"
+name = "Ectoplasmic Feedback"
+plus = 1
+type_tags = ["Magic", "Armor"]
+item_types = ["Enhancement", "Armor"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Armor"] }], min_count = 1 } }]
+summary = "Continuous: Any incorporeal creature that attacks you takes 1d6 points of damage with no miss chance."
+page = 10
+
+[[equipment_modifiers]]
+id = "Armor ~ Acid Defense"
+name = "Acid Defense"
+plus = 1
+type_tags = ["Magic", "Armor", "Synergy"]
+item_types = ["Enhancement", "Armor"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Armor"] }], min_count = 1 } }]
+summary = "Synergy (requires Acid Resistance, Improved Acid Resistance, or Greater Acid Resistance). 3/day (swift, command): Wreaths the armor in acid for 5 rounds; every creature that strikes you with a natural weapon, unarmed attack, or nonreach melee weapon takes 1d6+10 points of acid damage."
+page = 11
+
+[[equipment_modifiers]]
+id = "Armor ~ Cold Defense"
+name = "Cold Defense"
+plus = 1
+type_tags = ["Magic", "Armor", "Synergy"]
+item_types = ["Enhancement", "Armor"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Armor"] }], min_count = 1 } }]
+summary = "Synergy (requires Cold Resistance, Improved Cold Resistance, or Greater Cold Resistance). 3/day (swift, command): Wreaths the armor in cold for 5 rounds; every creature that strikes you with a natural weapon, unarmed attack, or nonreach melee weapon takes 1d6+10 points of cold damage."
+page = 11
+
+[[equipment_modifiers]]
+id = "Armor ~ Electricity Defense"
+name = "Electricity Defense"
+plus = 1
+type_tags = ["Magic", "Armor", "Synergy"]
+item_types = ["Enhancement", "Armor"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Armor"] }], min_count = 1 } }]
+summary = "Synergy (requires Electricity Resistance, Improved Electricity Resistance, or Greater Electricity Resistance). 3/day (swift, command): Wreaths the armor in electricity for 5 rounds; every creature that strikes you with a natural weapon, unarmed attack, or nonreach melee weapon takes 1d6+10 points of electricity damage."
+page = 11
+
+[[equipment_modifiers]]
+id = "Armor ~ Fire Defense"
+name = "Fire Defense"
+plus = 1
+type_tags = ["Magic", "Armor", "Synergy"]
+item_types = ["Enhancement", "Armor"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Armor"] }], min_count = 1 } }]
+summary = "Synergy (requires Fire Resistance, Improved Fire Resistance, or Greater Fire Resistance). 3/day (swift, command): Wreaths the armor in fire for 5 rounds; every creature that strikes you with a natural weapon, unarmed attack, or nonreach melee weapon takes 1d6+10 points of fire damage."
+page = 11
+
+[[equipment_modifiers]]
+id = "Armor ~ Sonic Defense"
+name = "Sonic Defense"
+plus = 1
+type_tags = ["Magic", "Armor", "Synergy"]
+item_types = ["Enhancement", "Armor"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Armor"] }], min_count = 1 } }]
+summary = "Synergy (requires Sonic Resistance, Improved Sonic Resistance, or Greater Sonic Resistance). 3/day (swift, command): Wreaths the armor in sonic energy for 5 rounds; every creature that strikes you with a natural weapon, unarmed attack, or nonreach melee weapon takes 1d6+10 points of sonic damage."
+page = 11
+
+[[equipment_modifiers]]
+id = "Armor ~ Energy Immunity"
+name = "Energy Immunity"
+plus = 2
+type_tags = ["Magic", "Armor"]
+item_types = ["Enhancement", "Armor"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Armor"] }], min_count = 1 } }]
+summary = "1/day (immediate, command): Grants 1 minute of immunity to damage from one energy type of your choice (acid, cold, electricity, or fire)."
+page = 11
+
+[[equipment_modifiers]]
+id = "Armor ~ Fearsome"
+name = "Fearsome"
+cost_gp = 15000.0
+type_tags = ["Magic", "Armor"]
+item_types = ["Enhancement", "Armor"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Armor"] }], min_count = 1 } }]
+summary = "3/day (standard, command): All creatures within 20 feet become panicked for 1 round (DC 16 Will save reduces to shaken for 1 round). This is a mind-affecting effect (Official April 2007 Errata)."
+page = 11
+
+[[equipment_modifiers]]
+id = "Armor ~ Freedom"
+name = "Freedom"
+plus = 5
+type_tags = ["Magic", "Armor"]
+item_types = ["Enhancement", "Armor"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Armor"] }], min_count = 1 } }]
+summary = "Continuous: Grants the wearer the effect of a freedom of movement spell."
+page = 11
+
+[[equipment_modifiers]]
+id = "Armor ~ Ghost Ward"
+name = "Ghost Ward"
+plus = 1
+type_tags = ["Magic", "Armor"]
+item_types = ["Enhancement", "Armor", "Shield"]
+requirements = [{ any = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Armor"] }], min_count = 1 } }, { item = { specs = [{ kind = "types", value = ["Enhancement", "Shield"] }], min_count = 1 } }] }]
+summary = "Armor or shield. Continuous: Applies the armor's or shield's enhancement bonus to AC against incorporeal touch attacks."
+page = 11
+
+[[equipment_modifiers]]
+id = "Armor ~ Gilled"
+name = "Gilled"
+cost_gp = 6000.0
+type_tags = ["Magic", "Armor"]
+item_types = ["Enhancement", "Armor"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Armor"] }], min_count = 1 } }]
+summary = "Continuous: Allows a water-breathing wearer to breathe air normally."
+page = 11
+
+[[equipment_modifiers]]
+id = "Armor ~ Hammerblock"
+name = "Hammerblock"
+plus = 2
+type_tags = ["Magic", "Armor"]
+item_types = ["Enhancement", "Armor"]
+damage_reduction = ["5/piercing or slashing"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Armor"] }], min_count = 1 } }]
+summary = "Continuous: Grants damage reduction 5/piercing or slashing (DR 5 against bludgeoning attacks). Does not stack additively with Axeblock or Spearblock; if multiple are worn, DR applies only against damage types not shared by any of them."
+page = 12
+
+[[equipment_modifiers]]
+id = "Armor ~ Healing"
+name = "Healing"
+cost_gp = 8000.0
+type_tags = ["Magic", "Armor"]
+item_types = ["Enhancement", "Armor"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Armor"] }], min_count = 1 } }]
+summary = "1/day (swift, mental; or automatic when reduced to -1 to -9 hp): Heals the wearer of 2d8+5 points of damage as cure moderate wounds (CL 5th)."
+page = 12
+
+[[equipment_modifiers]]
+id = "Armor ~ Healing (Greater)"
+name = "Healing (Greater)"
+cost_gp = 24000.0
+type_tags = ["Magic", "Armor", "Synergy"]
+item_types = ["Enhancement", "Armor"]
+replaces = ["Armor ~ Healing"]
+requirements = [
+  { item = { specs = [{ kind = "types", value = ["Enhancement", "Armor"] }], min_count = 1 } },
+  { has_entity = { entity = { ruleset = "dnd35", source = "magic_item_compendium", entity_type = "equipmod", key = "armor_~_healing" } } },
+]
+summary = "Synergy (requires Healing; +24,000 gp incremental, 32,000 gp total). 2/day (swift, mental; or automatic when reduced to -1 to -9 hp): Heals the wearer of 3d8+15 points of damage as cure serious wounds (CL 15th)."
+page = 12
+
+[[equipment_modifiers]]
+id = "Armor ~ Landing"
+name = "Landing"
+cost_gp = 4000.0
+type_tags = ["Magic", "Armor"]
+item_types = ["Enhancement", "Armor"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Armor"] }], min_count = 1 } }]
+summary = "Continuous: Automatically cushions falls up to 60 feet (no falling damage) and ensures you always land on your feet."
+page = 12
+
+[[equipment_modifiers]]
+id = "Armor ~ Linked"
+name = "Linked"
+cost_gp = 6000.0
+type_tags = ["Magic", "Armor"]
+item_types = ["Enhancement", "Armor"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Armor"] }], min_count = 1 } }]
+summary = "3/day (standard, mental): Establishes a telepathic bond with any other creature wearing a linked armor or shield within 10 miles for 1 hour."
+page = 12
+
+[[equipment_modifiers]]
+id = "Armor ~ Magic-Eating"
+name = "Magic-Eating"
+cost_gp = 10000.0
+type_tags = ["Magic", "Armor"]
+item_types = ["Enhancement", "Armor"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Armor"] }], min_count = 1 } }]
+summary = "Continuous: Whenever you succeed on a saving throw against a spell, the armor heals you of 1 point of damage per spell level."
+page = 12
+
+[[equipment_modifiers]]
+id = "Armor ~ Masking"
+name = "Masking"
+cost_gp = 40000.0
+type_tags = ["Magic", "Armor"]
+item_types = ["Enhancement", "Armor"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Armor"] }], min_count = 1 } }]
+summary = "Continuous: Grants the effect of a nondetection spell (caster level check DC 25)."
+page = 12
+
+[[equipment_modifiers]]
+id = "Armor ~ Menacing"
+name = "Menacing"
+cost_gp = 30000.0
+type_tags = ["Magic", "Armor"]
+item_types = ["Enhancement", "Armor"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Armor"] }], min_count = 1 } }]
+summary = "3/day (swift, mental): One creature within 30 feet with fewer HD than you must succeed on a Will save (DC 10 + 1/2 your HD + Cha modifier) or be panicked for 5 rounds (shaken for 1 round on a successful save; target affected at most once per 24 hours). This is a mind-affecting effect (Official April 2007 Errata)."
+page = 13
+
+[[equipment_modifiers]]
+id = "Armor ~ Mindarmor"
+name = "Mindarmor"
+cost_gp = 3000.0
+type_tags = ["Magic", "Armor"]
+item_types = ["Enhancement", "Armor"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Armor"] }], min_count = 1 } }]
+summary = "3/day (immediate, mental): Grants a +5 morale bonus on Will saving throws until the end of your next turn."
+page = 13
+
+[[equipment_modifiers]]
+id = "Armor ~ Mobility"
+name = "Mobility"
+plus = 1
+type_tags = ["Magic", "Armor", "Light"]
+item_types = ["Enhancement", "Armor", "Light"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Armor", "Light"] }], min_count = 1 } }]
+effects = [
+  { phase = "equipment", action = { action = "grant", entity = { ruleset = "dnd35", source = "phb", entity_type = "feat", key = "mobility" }, ignore_prerequisites = true }, source = { source = "Magic Item Compendium, p.13", reason = "Mobility armor" } },
+]
+summary = "Light armor only. Continuous: Grants the Mobility feat (+4 dodge bonus to AC against attacks of opportunity provoked by moving out of or within a threatened area), even without meeting prerequisites."
+page = 13
+
+[[equipment_modifiers]]
+id = "Armor ~ Nimbleness"
+name = "Nimbleness"
+plus = 1
+max_dex_bonus_delta = 1
+armor_check_penalty_delta = 2
+type_tags = ["Magic", "Armor"]
+item_types = ["Enhancement", "Armor"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Armor"] }], min_count = 1 } }]
+summary = "Continuous: Increases the armor's maximum Dexterity bonus by 1 and reduces its armor check penalty by 2 (toward 0)."
+page = 13
+
+[[equipment_modifiers]]
+id = "Armor ~ Quickness"
+name = "Quickness"
+cost_gp = 5000.0
+type_tags = ["Magic", "Armor"]
+item_types = ["Enhancement", "Armor"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Armor"] }], min_count = 1 } }]
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "MOVEADD.Walk", operation = "add", value = { numerator = 5, denominator = 1 }, bonus_type = "Enhancement", source = { source = "Magic Item Compendium, p.13", reason = "Quickness armor" } } }, source = { source = "Magic Item Compendium, p.13", reason = "Quickness armor" } },
+]
+summary = "Continuous: Grants a +5-foot enhancement bonus to your land speed."
+page = 13
+
+[[equipment_modifiers]]
+id = "Armor ~ Radiant"
+name = "Radiant"
+plus = 4
+type_tags = ["Magic", "Armor"]
+item_types = ["Enhancement", "Armor"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Armor"] }], min_count = 1 } }]
+summary = "Continuous: Grants energy resistance 10 against acid, cold, electricity, fire, and sonic damage; whenever the armor absorbs energy damage, it emits bright light in a 30-foot radius for 1 round."
+page = 13
+
+[[equipment_modifiers]]
+id = "Armor ~ Retaliation"
+name = "Retaliation"
+plus = 2
+type_tags = ["Magic", "Armor"]
+item_types = ["Enhancement", "Armor"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Armor"] }], min_count = 1 } }]
+summary = "Continuous: Each time a single melee attack deals 10 or more points of damage to you, the armor deals 1d6 points of magic damage to the attacker (3d6 points if the attack drops you below 0 hp)."
+page = 14
+
+[[equipment_modifiers]]
+id = "Armor ~ Roaring"
+name = "Roaring"
+plus = 3
+type_tags = ["Magic", "Armor"]
+item_types = ["Enhancement", "Armor"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Armor"] }], min_count = 1 } }]
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "COMBAT.INITIATIVE", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Competence", source = { source = "Magic Item Compendium, p.14", reason = "Roaring armor" } } }, source = { source = "Magic Item Compendium, p.14", reason = "Roaring armor" } },
+]
+summary = "Continuous: Grants a +4 competence bonus on initiative checks, and whenever a nonmagical projectile that would deal 10 or fewer points of damage hits you, you take no damage and the projectile rebounds to strike the original attacker."
+page = 14
+
+[[equipment_modifiers]]
+id = "Armor ~ Soulbound"
+name = "Soulbound"
+plus = 1
+type_tags = ["Magic", "Armor", "Incarnum"]
+item_types = ["Enhancement", "Armor"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Armor"] }], min_count = 1 } }]
+summary = "Continuous: Serves as an essentia receptacle (capacity 2, or your personal capacity if lower). Each invested point of essentia increases the armor's enhancement bonus to AC by +1, up to a maximum of +3. Aura: Moderate transmutation (Official April 2007 Errata)."
+page = 14
+
+[[equipment_modifiers]]
+id = "Armor ~ Soulbound (Greater)"
+name = "Soulbound (Greater)"
+plus = 2
+type_tags = ["Magic", "Armor", "Incarnum", "Synergy"]
+item_types = ["Enhancement", "Armor"]
+requirements = [
+  { item = { specs = [{ kind = "types", value = ["Enhancement", "Armor"] }], min_count = 1 } },
+  { has_entity = { entity = { ruleset = "dnd35", source = "magic_item_compendium", entity_type = "equipmod", key = "armor_~_soulbound" } } },
+]
+summary = "Synergy (requires Soulbound; +2 incremental bonus, +3 total equivalent). Functions as Soulbound, except the armor's essentia capacity is 4 (instead of 2), allowing invested essentia to increase the armor's enhancement bonus to AC up to a maximum of +5. Aura: Strong transmutation (Official April 2007 Errata)."
+page = 14
+
+[[equipment_modifiers]]
+id = "Armor ~ Spearblock"
+name = "Spearblock"
+plus = 2
+type_tags = ["Magic", "Armor"]
+item_types = ["Enhancement", "Armor"]
+damage_reduction = ["5/bludgeoning or slashing"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Armor"] }], min_count = 1 } }]
+summary = "Continuous: Grants damage reduction 5/bludgeoning or slashing (DR 5 against piercing attacks). Does not stack additively with Axeblock or Hammerblock; if multiple are worn, DR applies only against damage types not shared by any of them."
+page = 14
+
+[[equipment_modifiers]]
+id = "Armor ~ Speed"
+name = "Speed"
+cost_gp = 6000.0
+type_tags = ["Magic", "Armor"]
+item_types = ["Enhancement", "Armor"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Armor"] }], min_count = 1 } }]
+summary = "3/day (swift, command): Grants the benefit of a haste spell for 1 round (CL 5th)."
+page = 14
+
+[[equipment_modifiers]]
+id = "Armor ~ Stamina"
+name = "Stamina"
+cost_gp = 500.0
+type_tags = ["Magic", "Armor"]
+item_types = ["Enhancement", "Armor"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Armor"] }], min_count = 1 } }]
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SAVE.Fortitude", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Resistance", source = { source = "Magic Item Compendium, p.15", reason = "Stamina armor" } } }, source = { source = "Magic Item Compendium, p.15", reason = "Stamina armor" } },
+]
+summary = "Continuous: Grants a +1 resistance bonus on Fortitude saving throws."
+page = 15
+
+[[equipment_modifiers]]
+id = "Armor ~ Stamina (Greater)"
+name = "Stamina (Greater)"
+cost_gp = 8000.0
+type_tags = ["Magic", "Armor", "Synergy"]
+item_types = ["Enhancement", "Armor"]
+replaces = ["Armor ~ Stamina (Improved)"]
+requirements = [
+  { item = { specs = [{ kind = "types", value = ["Enhancement", "Armor"] }], min_count = 1 } },
+  { has_entity = { entity = { ruleset = "dnd35", source = "magic_item_compendium", entity_type = "equipmod", key = "armor_~_stamina_(improved)" } } },
+]
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SAVE.Fortitude", operation = "add", value = { numerator = 5, denominator = 1 }, bonus_type = "Resistance", source = { source = "Magic Item Compendium, p.15", reason = "Greater Stamina armor" } } }, source = { source = "Magic Item Compendium, p.15", reason = "Greater Stamina armor" } },
+]
+summary = "Synergy (requires Improved Stamina; +8,000 gp incremental, 12,500 gp total). Continuous: Grants a +5 resistance bonus on Fortitude saving throws."
+page = 15
+
+[[equipment_modifiers]]
+id = "Armor ~ Stamina (Improved)"
+name = "Stamina (Improved)"
+cost_gp = 4000.0
+type_tags = ["Magic", "Armor", "Synergy"]
+item_types = ["Enhancement", "Armor"]
+replaces = ["Armor ~ Stamina"]
+requirements = [
+  { item = { specs = [{ kind = "types", value = ["Enhancement", "Armor"] }], min_count = 1 } },
+  { has_entity = { entity = { ruleset = "dnd35", source = "magic_item_compendium", entity_type = "equipmod", key = "armor_~_stamina" } } },
+]
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SAVE.Fortitude", operation = "add", value = { numerator = 3, denominator = 1 }, bonus_type = "Resistance", source = { source = "Magic Item Compendium, p.15", reason = "Improved Stamina armor" } } }, source = { source = "Magic Item Compendium, p.15", reason = "Improved Stamina armor" } },
+]
+summary = "Synergy (requires Stamina; +4,000 gp incremental, 4,500 gp total). Continuous: Grants a +3 resistance bonus on Fortitude saving throws."
+page = 15
+
+[[equipment_modifiers]]
+id = "Armor ~ Styptic"
+name = "Styptic"
+plus = 1
+type_tags = ["Magic", "Armor"]
+item_types = ["Enhancement", "Armor"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Armor"] }], min_count = 1 } }]
+summary = "Continuous: Wearer is immune to ongoing blood loss (automatically stabilizes if dying from bleeding) and has a 25% chance to negate blood drain or Constitution-draining attacks."
+page = 15
+
+[[equipment_modifiers]]
+id = "Armor ~ Twilight"
+name = "Twilight"
+plus = 1
+arcane_failure_delta = -10
+type_tags = ["Magic", "Armor"]
+item_types = ["Enhancement", "Armor"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Armor"] }], min_count = 1 } }]
+summary = "Continuous: Reduces the armor's arcane spell failure chance by 10% (minimum 0%)."
+page = 15
+
+[[equipment_modifiers]]
+id = "Armor ~ Vanishing"
+name = "Vanishing"
+plus = 3
+type_tags = ["Magic", "Armor"]
+item_types = ["Enhancement", "Armor"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Armor"] }], min_count = 1 } }]
+summary = "2/day (swift, command): Become invisible to all nonmagical senses for 3 minutes or until you attack; creatures immune to mind-affecting spells can still perceive you normally."
+page = 15
+
+[[equipment_modifiers]]
+id = "Armor ~ Woodwalk"
+name = "Woodwalk"
+cost_gp = 9000.0
+type_tags = ["Magic", "Armor"]
+item_types = ["Enhancement", "Armor"]
+requirements = [
+  { item = { specs = [{ kind = "types", value = ["Enhancement", "Armor"] }], min_count = 1 } },
+  { special_ability = { prefixes = ["Woodland Stride"], min_count = 1 } },
+]
+summary = "3/day (standard, command; requires woodland stride class feature): Step into a tree and emerge from another as tree stride for 1 round."
+page = 15
+
+# ==============================================================================
+# Weapon Properties (115)
+# ==============================================================================
+
+[[equipment_modifiers]]
+id = "Weapon ~ Acid Burst"
+name = "Acid Burst"
+plus = 1
+type_tags = ["Magic", "Weapon", "Synergy"]
+item_types = ["Enhancement", "Weapon"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Weapon"] }], min_count = 1 } }]
+summary = "Synergy (requires Corrosive; +1 incremental bonus, +2 total equivalent). Continuous: Functions as corrosive (+1d6 acid damage on hits) and explodes with acid on a critical hit (+1d10 for x2, +2d10 for x3, +3d10 for x4). Projectile weapons bestow this property on their ammunition."
+page = 28
+
+[[equipment_modifiers]]
+id = "Weapon ~ Aquan"
+name = "Aquan"
+plus = 2
+type_tags = ["Magic", "Weapon"]
+item_types = ["Enhancement", "Weapon"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Weapon"] }], min_count = 1 } }]
+summary = "Continuous: Deals an extra 2d6 points of damage against creatures with the fire subtype. Bestows 1 negative level on any creature with the fire subtype that holds or wields it (cannot be removed while held)."
+page = 28
+
+[[equipment_modifiers]]
+id = "Weapon ~ Aquatic"
+name = "Aquatic"
+cost_gp = 2000.0
+type_tags = ["Magic", "Weapon"]
+item_types = ["Enhancement", "Weapon"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Weapon"] }], min_count = 1 } }]
+summary = "Continuous: While underwater, the wielder benefits from freedom of movement."
+page = 28
+
+[[equipment_modifiers]]
+id = "Weapon ~ Arcane Might"
+name = "Arcane Might"
+plus = 1
+type_tags = ["Magic", "Weapon", "Ranged"]
+item_types = ["Enhancement", "Weapon", "Longbow", "Shortbow"]
+requirements = [{ all = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Weapon"] }], min_count = 1 } }, { any = [{ item = { specs = [{ kind = "types", value = ["Longbow"] }], min_count = 1 } }, { item = { specs = [{ kind = "types", value = ["Shortbow"] }], min_count = 1 } }] }] }]
+summary = "Longbow or shortbow only. Free (mental): Sacrifice an arcane spell slot or prepared spell to add its spell level to the damage roll of your next shot."
+page = 28
+
+[[equipment_modifiers]]
+id = "Weapon ~ Auran"
+name = "Auran"
+plus = 2
+type_tags = ["Magic", "Weapon"]
+item_types = ["Enhancement", "Weapon"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Weapon"] }], min_count = 1 } }]
+summary = "Continuous: Deals an extra 2d6 points of damage against creatures with the earth subtype. Bestows 1 negative level on any creature with the earth subtype that holds or wields it (cannot be removed while held)."
+page = 28
+
+[[equipment_modifiers]]
+id = "Weapon ~ Banishing"
+name = "Banishing"
+plus = 2
+type_tags = ["Magic", "Weapon"]
+item_types = ["Enhancement", "Weapon"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Weapon"] }], min_count = 1 } }]
+summary = "3/day (swift, command): An extraplanar outsider struck by the weapon is subject to a banishment effect (Will DC 20 negates; modified by +2/-2 per presented/opposed item)."
+page = 28
+
+[[equipment_modifiers]]
+id = "Weapon ~ Berserker"
+name = "Berserker"
+plus = 1
+type_tags = ["Magic", "Weapon", "Melee", "TwoHanded"]
+item_types = ["Enhancement", "Weapon", "Melee", "TwoHanded"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Weapon", "Melee", "TwoHanded"] }], min_count = 1 } }]
+summary = "Two-handed melee weapon only. Continuous: Deals an extra 1d8 points of damage on successful hits while you are raging."
+page = 29
+
+[[equipment_modifiers]]
+id = "Weapon ~ Binding"
+name = "Binding"
+plus = 1
+type_tags = ["Magic", "Weapon"]
+item_types = ["Enhancement", "Weapon"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Weapon"] }], min_count = 1 } }]
+summary = "2/day (swift, command): The next creature struck is affected as by dimensional anchor for 10 minutes (no save)."
+page = 29
+
+[[equipment_modifiers]]
+id = "Weapon ~ Blessed"
+name = "Blessed"
+plus = 1
+type_tags = ["Magic", "Weapon"]
+item_types = ["Enhancement", "Weapon"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Weapon"] }], min_count = 1 } }]
+summary = "Continuous: Good-aligned for overcoming damage reduction. 3/day (swift, command): Automatically confirm all critical threats scored with this weapon until the end of your turn."
+page = 29
+
+[[equipment_modifiers]]
+id = "Weapon ~ Blindsighted"
+name = "Blindsighted"
+plus = 2
+type_tags = ["Magic", "Weapon"]
+item_types = ["Enhancement", "Weapon"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Weapon"] }], min_count = 1 } }]
+summary = "3/day (swift, command): Grants blindsight out to 30 feet for 1 minute (sound-based; fails within a silence effect)."
+page = 29
+
+[[equipment_modifiers]]
+id = "Weapon ~ Bloodfeeding"
+name = "Bloodfeeding"
+plus = 1
+type_tags = ["Magic", "Weapon", "Melee"]
+item_types = ["Enhancement", "Weapon", "Melee"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Weapon", "Melee"] }], min_count = 1 } }]
+summary = "Melee weapon only. Continuous / Swift (mental): Stores 1 blood point on each hit against a living creature (max 10); spend up to 5 points before an attack to deal +2 damage per point spent on the next hit."
+page = 29
+
+[[equipment_modifiers]]
+id = "Weapon ~ Bloodstone"
+name = "Bloodstone"
+plus = 1
+type_tags = ["Magic", "Weapon", "Melee"]
+item_types = ["Enhancement", "Weapon", "Melee"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Weapon", "Melee"] }], min_count = 1 } }]
+summary = "Melee weapon only. Stores a single vampiric touch spell (empowered as if by Empower Spell without increasing spell level); discharges on a successful melee hit."
+page = 29
+
+[[equipment_modifiers]]
+id = "Weapon ~ Blurstrike"
+name = "Blurstrike"
+plus = 2
+type_tags = ["Magic", "Weapon", "Melee"]
+item_types = ["Enhancement", "Weapon", "Melee"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Weapon", "Melee"] }], min_count = 1 } }]
+summary = "Melee weapon only. 10/day (swift, command): The first creature you hit this round is treated as flat-footed against that attack unless it does not rely on sight for combat."
+page = 29
+
+[[equipment_modifiers]]
+id = "Weapon ~ Bodyfeeder"
+name = "Bodyfeeder"
+plus = 3
+type_tags = ["Magic", "Weapon", "Melee"]
+item_types = ["Enhancement", "Weapon", "Melee"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Weapon", "Melee"] }], min_count = 1 } }]
+summary = "Melee weapon only. Continuous: On a critical hit, grants temporary hit points equal to half the damage dealt (last 1 minute; do not stack with other temporary hp from Bodyfeeder)."
+page = 30
+
+[[equipment_modifiers]]
+id = "Weapon ~ Brash"
+name = "Brash"
+plus = 1
+type_tags = ["Magic", "Weapon", "Melee"]
+item_types = ["Enhancement", "Weapon", "Melee"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Weapon", "Melee"] }], min_count = 1 } }]
+summary = "Melee weapon only. Continuous: When you enter a rage while wielding this weapon, your rage lasts 3 rounds longer than normal, and you are immune to fear while raging and wielding it."
+page = 30
+
+[[equipment_modifiers]]
+id = "Weapon ~ Brutal Surge"
+name = "Brutal Surge"
+plus = 1
+type_tags = ["Magic", "Weapon", "Melee"]
+item_types = ["Enhancement", "Weapon", "Melee"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Weapon", "Melee"] }], min_count = 1 } }]
+summary = "Melee weapon only. (1 + Con modifier)/day (swift, command; on hit): Initiates a bull rush against the target (+2 bonus if two-handed), pushing it back as far as possible without moving you."
+page = 30
+
+[[equipment_modifiers]]
+id = "Weapon ~ Changeling"
+name = "Changeling"
+cost_gp = 2000.0
+type_tags = ["Magic", "Weapon", "Melee", "Piercing"]
+item_types = ["Enhancement", "Weapon", "Spear"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Weapon", "Spear"] }], min_count = 1 } }]
+summary = "Spear only. 1/round (swift, command): Transforms into any other spear length (shortspear, spear, or longspear) and mimics any material appearance without changing actual game statistics."
+page = 31
+
+[[equipment_modifiers]]
+id = "Weapon ~ Chargebreaker"
+name = "Chargebreaker"
+plus = 1
+type_tags = ["Magic", "Weapon", "Melee"]
+item_types = ["Enhancement", "Weapon", "Melee"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Weapon", "Melee"] }], min_count = 1 } }]
+summary = "Melee weapon only. Continuous: Any charging creature struck by this weapon must succeed on a DC 14 Fortitude save or be knocked prone."
+page = 31
+
+[[equipment_modifiers]]
+id = "Weapon ~ Charging"
+name = "Charging"
+plus = 1
+type_tags = ["Magic", "Weapon", "Melee"]
+item_types = ["Enhancement", "Weapon", "Melee"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Weapon", "Melee"] }], min_count = 1 } }]
+summary = "Melee weapon only. Continuous: Deals an extra 2d6 points of damage on a mounted charge attack."
+page = 31
+
+[[equipment_modifiers]]
+id = "Weapon ~ Collision"
+name = "Collision"
+plus = 2
+type_tags = ["Magic", "Weapon"]
+item_types = ["Enhancement", "Weapon"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Weapon"] }], min_count = 1 } }]
+summary = "Continuous: Deals an extra 5 points of damage (untyped, multiplied on critical hits) on each successful hit. Projectile weapons bestow this property on their ammunition."
+page = 31
+
+[[equipment_modifiers]]
+id = "Weapon ~ Consumptive"
+name = "Consumptive"
+plus = 2
+type_tags = ["Magic", "Weapon"]
+item_types = ["Enhancement", "Weapon"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Weapon"] }], min_count = 1 } }]
+summary = "Standard (command): While active, deals an extra 1d8 points of damage to any living creature struck. Projectile weapons bestow this property on their ammunition."
+page = 31
+
+[[equipment_modifiers]]
+id = "Weapon ~ Corrosive"
+name = "Corrosive"
+plus = 1
+type_tags = ["Magic", "Weapon"]
+item_types = ["Enhancement", "Weapon"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Weapon"] }], min_count = 1 } }]
+summary = "Standard (command): While active, deals an extra 1d6 points of acid damage on each successful hit. Projectile weapons bestow this property on their ammunition."
+page = 31
+
+[[equipment_modifiers]]
+id = "Weapon ~ Cursespewing"
+name = "Cursespewing"
+plus = 3
+type_tags = ["Magic", "Weapon"]
+item_types = ["Enhancement", "Weapon"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Weapon"] }], min_count = 1 } }]
+summary = "Continuous: On a critical hit, bestows a curse imposing a -4 penalty on attack rolls, saving throws, skill checks, and ability checks for 1 minute (noncumulative)."
+page = 31
+
+[[equipment_modifiers]]
+id = "Weapon ~ Deadly Precision"
+name = "Deadly Precision"
+plus = 1
+type_tags = ["Magic", "Weapon"]
+item_types = ["Enhancement", "Weapon"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Weapon"] }], min_count = 1 } }]
+summary = "Continuous: Increases your sneak attack or sudden strike damage by +1d6 when attacking with this weapon."
+page = 32
+
+[[equipment_modifiers]]
+id = "Weapon ~ Defensive Surge"
+name = "Defensive Surge"
+plus = 1
+type_tags = ["Magic", "Weapon", "Melee"]
+item_types = ["Enhancement", "Weapon", "Melee"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Weapon", "Melee"] }], min_count = 1 } }]
+summary = "Melee weapon only. (1 + Int modifier)/day (swift, command): When using Combat Expertise, adds +2 to your AC bonus until the start of your next turn."
+page = 32
+
+[[equipment_modifiers]]
+id = "Weapon ~ Desiccating"
+name = "Desiccating"
+plus = 1
+type_tags = ["Magic", "Weapon"]
+item_types = ["Enhancement", "Weapon"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Weapon"] }], min_count = 1 } }]
+summary = "Continuous: Always active; deals an extra 1d4 points of desiccation damage to living creatures (1d8 against plants or creatures with the water subtype). Projectile weapons bestow this property on their ammunition."
+page = 32
+
+[[equipment_modifiers]]
+id = "Weapon ~ Desiccating Burst"
+name = "Desiccating Burst"
+plus = 1
+type_tags = ["Magic", "Weapon", "Synergy"]
+item_types = ["Enhancement", "Weapon"]
+requirements = [
+  { item = { specs = [{ kind = "types", value = ["Enhancement", "Weapon"] }], min_count = 1 } },
+  { has_entity = { entity = { ruleset = "dnd35", source = "magic_item_compendium", entity_type = "equipmod", key = "weapon_~_desiccating" } } },
+]
+summary = "Synergy (requires Desiccating; +1 incremental bonus, +2 total equivalent). Continuous (desiccating ability is always active per Official April 2007 Errata): On a critical hit, deals an extra 1d8 damage to living creatures (2d8 for x3, 3d8 for x4) or 2d8/4d8/6d8 to plants and water-subtype creatures, and fatigues the target for 8 hours or until it drinks at least 1 gallon of water."
+page = 32
+
+[[equipment_modifiers]]
+id = "Weapon ~ Disarming"
+name = "Disarming"
+plus = 2
+type_tags = ["Magic", "Weapon"]
+item_types = ["Enhancement", "Weapon"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Weapon"] }], min_count = 1 } }]
+summary = "Continuous: Grants a +2 bonus on disarm attempts and renders you immune to being disarmed while wielding the weapon."
+page = 32
+
+[[equipment_modifiers]]
+id = "Weapon ~ Dislocator"
+name = "Dislocator"
+plus = 1
+type_tags = ["Magic", "Weapon"]
+item_types = ["Enhancement", "Weapon"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Weapon"] }], min_count = 1 } }]
+summary = "3/day (swift, command): A creature struck must succeed on a DC 17 Will save or be teleported up to 10 feet into an unoccupied space of your choice."
+page = 32
+
+[[equipment_modifiers]]
+id = "Weapon ~ Dislocator (Greater)"
+name = "Dislocator (Greater)"
+plus = 1
+type_tags = ["Magic", "Weapon", "Synergy"]
+item_types = ["Enhancement", "Weapon"]
+replaces = ["Weapon ~ Dislocator"]
+requirements = [
+  { item = { specs = [{ kind = "types", value = ["Enhancement", "Weapon"] }], min_count = 1 } },
+  { has_entity = { entity = { ruleset = "dnd35", source = "magic_item_compendium", entity_type = "equipmod", key = "weapon_~_dislocator" } } },
+]
+summary = "Synergy (requires Dislocator; +1 incremental bonus, +2 total equivalent). 3/day (swift, command): A creature struck must succeed on a DC 20 Will save or be teleported up to 30 feet into an unoccupied space of your choice."
+page = 33
+
+[[equipment_modifiers]]
+id = "Weapon ~ Dispelling"
+name = "Dispelling"
+plus = 1
+type_tags = ["Magic", "Weapon"]
+item_types = ["Enhancement", "Weapon"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Weapon"] }], min_count = 1 } }]
+summary = "3/day (swift, command; on hit): Targets the struck creature with dispel magic (CL 5th)."
+page = 33
+
+[[equipment_modifiers]]
+id = "Weapon ~ Dispelling (Greater)"
+name = "Dispelling (Greater)"
+plus = 1
+type_tags = ["Magic", "Weapon", "Synergy"]
+item_types = ["Enhancement", "Weapon"]
+replaces = ["Weapon ~ Dispelling"]
+requirements = [
+  { item = { specs = [{ kind = "types", value = ["Enhancement", "Weapon"] }], min_count = 1 } },
+  { has_entity = { entity = { ruleset = "dnd35", source = "magic_item_compendium", entity_type = "equipmod", key = "weapon_~_dispelling" } } },
+]
+summary = "Synergy (requires Dispelling; +1 incremental bonus, +2 total equivalent). 3/day (swift, command; on hit): Targets the struck creature with greater dispel magic (CL 15th)."
+page = 33
+
+[[equipment_modifiers]]
+id = "Weapon ~ Divine Wrath"
+name = "Divine Wrath"
+plus = 1
+type_tags = ["Magic", "Weapon"]
+item_types = ["Enhancement", "Weapon"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Weapon"] }], min_count = 1 } }]
+summary = "Swift (mental; expend 1 turn undead attempt): Deals an extra 1d6 points of damage per point of your Charisma bonus on your next hit against an undead creature."
+page = 33
+
+[[equipment_modifiers]]
+id = "Weapon ~ Domineering"
+name = "Domineering"
+plus = 2
+type_tags = ["Magic", "Weapon"]
+item_types = ["Enhancement", "Weapon"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Weapon"] }], min_count = 1 } }]
+summary = "Continuous: Any creature struck becomes shaken for 1 minute (Will DC 16 negates; does not stack with other fear effects)."
+page = 33
+
+[[equipment_modifiers]]
+id = "Weapon ~ Doom Burst"
+name = "Doom Burst"
+plus = 2
+type_tags = ["Magic", "Weapon"]
+item_types = ["Enhancement", "Weapon"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Weapon"] }], min_count = 1 } }]
+summary = "Continuous: On a critical hit, the target becomes shaken for 5 rounds (no save, even if immune to critical hits; noncumulative with other fear effects). This is a mind-affecting effect (Official April 2007 Errata)."
+page = 33
+
+[[equipment_modifiers]]
+id = "Weapon ~ Dragondoom"
+name = "Dragondoom"
+plus = 1
+type_tags = ["Magic", "Weapon", "Melee"]
+item_types = ["Enhancement", "Weapon", "Melee"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Weapon", "Melee"] }], min_count = 1 } }]
+summary = "Melee weapon only. 3/day (swift, command): Smite a Large or larger dragon, dealing +1d6 extra damage per size category above Medium."
+page = 33
+
+[[equipment_modifiers]]
+id = "Weapon ~ Dragonhunter"
+name = "Dragonhunter"
+plus = 1
+type_tags = ["Magic", "Weapon", "Ranged"]
+item_types = ["Enhancement", "Weapon", "Ranged"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Weapon", "Ranged"] }], min_count = 1 } }]
+summary = "Ranged weapon only. Continuous: Deals 1 point of Strength damage to dragons on a critical hit and increases the weapon's critical multiplier by +1 against dragons. Aura: Faint transmutation (Official April 2007 Errata)."
+page = 33
+
+[[equipment_modifiers]]
+id = "Weapon ~ Eager"
+name = "Eager"
+plus = 1
+type_tags = ["Magic", "Weapon", "Melee"]
+item_types = ["Enhancement", "Weapon", "Melee"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Weapon", "Melee"] }], min_count = 1 } }]
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "COMBAT.INITIATIVE", operation = "add", value = { numerator = 2, denominator = 1 }, source = { source = "Magic Item Compendium, p.34", reason = "Eager weapon" } } }, source = { source = "Magic Item Compendium, p.34", reason = "Eager weapon" } },
+]
+summary = "Melee weapon only. Continuous: Can be drawn as a free action; while held, grants a +2 untyped bonus on initiative checks and a +2 bonus on damage rolls during a surprise round and the first round of combat. Aura: None (Official April 2007 Errata)."
+page = 34
+
+[[equipment_modifiers]]
+id = "Weapon ~ Energy Aura"
+name = "Energy Aura"
+plus = 2
+type_tags = ["Magic", "Weapon"]
+item_types = ["Enhancement", "Weapon"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Weapon"] }], min_count = 1 } }]
+summary = "Standard (command): Choose acid, cold, electricity, or fire upon activation; while active, deals an extra 1d6 points of that energy damage on each hit. Aura: Moderate conjuration (Official April 2007 Errata)."
+page = 34
+
+[[equipment_modifiers]]
+id = "Weapon ~ Energy Surge"
+name = "Energy Surge"
+plus = 1
+type_tags = ["Magic", "Weapon", "Synergy"]
+item_types = ["Enhancement", "Weapon"]
+requirements = [
+  { item = { specs = [{ kind = "types", value = ["Enhancement", "Weapon"] }], min_count = 1 } },
+  { has_entity = { entity = { ruleset = "dnd35", source = "magic_item_compendium", entity_type = "equipmod", key = "weapon_~_energy_aura" } } },
+]
+summary = "Synergy (requires Energy Aura; +1 incremental bonus, +3 total equivalent). (1 + Con modifier)/day (swift, command): Deals an extra 3d6 points of the weapon's active energy type on your next successful hit."
+page = 34
+
+[[equipment_modifiers]]
+id = "Weapon ~ Enervating"
+name = "Enervating"
+plus = 2
+type_tags = ["Magic", "Weapon"]
+item_types = ["Enhancement", "Weapon"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Weapon"] }], min_count = 1 } }]
+summary = "Continuous: On a critical hit against a living creature, bestows 1 negative level that lasts for 1 hour before fading."
+page = 34
+
+[[equipment_modifiers]]
+id = "Weapon ~ Ethereal Reaver"
+name = "Ethereal Reaver"
+plus = 3
+type_tags = ["Magic", "Weapon", "Melee"]
+item_types = ["Enhancement", "Weapon", "Melee"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Weapon", "Melee"] }], min_count = 1 } }]
+summary = "Melee weapon only. Continuous: Functions as a ghost touch weapon and grants see invisibility while held."
+page = 34
+
+[[equipment_modifiers]]
+id = "Weapon ~ Everbright"
+name = "Everbright"
+cost_gp = 2000.0
+type_tags = ["Magic", "Weapon"]
+item_types = ["Enhancement", "Weapon"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Weapon"] }], min_count = 1 } }]
+summary = "2/day (standard, command): Flashes with bright light, blinding all creatures within 20 feet for 1 round (Reflex DC 14 negates); the wielder is not affected by the blinding ability (Official April 2007 Errata; Cost to Create: 1,000 gp, 80 XP, 2 days)."
+page = 34
+
+[[equipment_modifiers]]
+id = "Weapon ~ Fiercebane"
+name = "Fiercebane"
+plus = 1
+type_tags = ["Magic", "Weapon", "Synergy"]
+item_types = ["Enhancement", "Weapon"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Weapon"] }], min_count = 1 } }]
+summary = "Synergy (requires Bane; +1 incremental bonus, +2 total equivalent). Continuous: Glows within 60 feet of its designated bane foe and deals extra damage on a critical hit against that foe (+1d10 for x2, +2d10 for x3, +3d10 for x4)."
+page = 35
+
+[[equipment_modifiers]]
+id = "Weapon ~ Fleshgrinding"
+name = "Fleshgrinding"
+plus = 2
+type_tags = ["Magic", "Weapon", "Melee", "Piercing", "Slashing"]
+item_types = ["Enhancement", "Weapon", "Melee"]
+requirements = [{ all = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Weapon", "Melee"] }], min_count = 1 } }, { any = [{ item = { specs = [{ kind = "types", value = ["Piercing"] }], min_count = 1 } }, { item = { specs = [{ kind = "types", value = ["Slashing"] }], min_count = 1 } }] }] }]
+summary = "Piercing or slashing melee weapon only. Swift (mental; after hitting): Release the weapon to animate inside the wound, automatically dealing normal damage each round for up to 5 rounds or until the target dies or someone pulls it free (DC 20 Strength check). It will not return to your hand if a creature other than you pulls the weapon free and still holds it (Official April 2007 Errata)."
+page = 35
+
+[[equipment_modifiers]]
+id = "Weapon ~ Force"
+name = "Force"
+plus = 2
+type_tags = ["Magic", "Weapon", "Ranged"]
+item_types = ["Enhancement", "Weapon", "Ranged"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Weapon", "Ranged"] }], min_count = 1 } }]
+summary = "Ranged weapon only. Continuous: Projectiles fired become force attacks, overcoming damage reduction and ignoring incorporeal miss chance, but dealing no damage to creatures immune to force effects."
+page = 35
+
+[[equipment_modifiers]]
+id = "Weapon ~ Ghost Strike"
+name = "Ghost Strike"
+plus = 1
+type_tags = ["Magic", "Weapon", "Melee", "Synergy"]
+item_types = ["Enhancement", "Weapon", "Melee"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Weapon", "Melee"] }], min_count = 1 } }]
+summary = "Melee weapon only. Synergy (requires Ghost Touch; +1 incremental bonus, +2 total equivalent). Continuous: Allows critical hits and sneak attacks to affect undead creatures as if they were living. Aura: Moderate abjuration (Official April 2007 Errata)."
+page = 35
+
+[[equipment_modifiers]]
+id = "Weapon ~ Harmonizing"
+name = "Harmonizing"
+plus = 1
+type_tags = ["Magic", "Weapon", "Melee"]
+item_types = ["Enhancement", "Weapon", "Melee"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Weapon", "Melee"] }], min_count = 1 } }]
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Perform (Sing)", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Competence", source = { source = "Magic Item Compendium, p.35", reason = "Harmonizing weapon" } } }, source = { source = "Magic Item Compendium, p.35", reason = "Harmonizing weapon" } },
+]
+summary = "Melee weapon only. Continuous: Grants a +2 competence bonus on Perform (Sing) checks while drawn, and can sustain your active bardic music effect for up to 10 rounds."
+page = 35
+
+[[equipment_modifiers]]
+id = "Weapon ~ Heavenly Burst"
+name = "Heavenly Burst"
+plus = 1
+type_tags = ["Magic", "Weapon"]
+item_types = ["Enhancement", "Weapon"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Weapon"] }], min_count = 1 } }]
+summary = "Continuous: On a critical hit against an evil creature, deals an extra 3d6 points of damage and blinds the target for 1 round (Fortitude DC 14 negates blindness)."
+page = 36
+
+[[equipment_modifiers]]
+id = "Weapon ~ Hideaway"
+name = "Hideaway"
+cost_gp = 2000.0
+type_tags = ["Magic", "Weapon"]
+item_types = ["Enhancement", "Weapon"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Weapon"] }], min_count = 1 } }]
+summary = "Swift (command): Folds to become two size categories smaller than normal, granting a +2 bonus on Sleight of Hand checks to conceal it."
+page = 36
+
+[[equipment_modifiers]]
+id = "Weapon ~ Holy Surge"
+name = "Holy Surge"
+plus = 1
+type_tags = ["Magic", "Weapon", "Synergy"]
+item_types = ["Enhancement", "Weapon"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Weapon"] }], min_count = 1 } }]
+summary = "Synergy (requires Holy; +1 incremental bonus, +3 total equivalent). (1 + Cha modifier)/day (swift, command; on hit): Deals an extra 3d6 points of damage against an evil creature (wasted if used against a non-evil creature)."
+page = 36
+
+[[equipment_modifiers]]
+id = "Weapon ~ Hunting"
+name = "Hunting"
+plus = 1
+type_tags = ["Magic", "Weapon"]
+item_types = ["Enhancement", "Weapon"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Weapon"] }], min_count = 1 } }]
+summary = "Continuous: Grants an extra +4 bonus on weapon damage rolls against your favored enemies."
+page = 36
+
+[[equipment_modifiers]]
+id = "Weapon ~ Ignan"
+name = "Ignan"
+plus = 2
+type_tags = ["Magic", "Weapon"]
+item_types = ["Enhancement", "Weapon"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Weapon"] }], min_count = 1 } }]
+summary = "Continuous: Deals an extra 2d6 points of damage against creatures with the water subtype. Bestows 1 negative level on any creature with the water subtype that holds or wields it (cannot be removed while held)."
+page = 36
+
+[[equipment_modifiers]]
+id = "Weapon ~ Illuminating"
+name = "Illuminating"
+cost_gp = 500.0
+type_tags = ["Magic", "Weapon"]
+item_types = ["Enhancement", "Weapon"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Weapon"] }], min_count = 1 } }]
+summary = "Continuous while drawn: Glows with pure white light, shedding bright illumination in a 20-foot radius and shadowy illumination 20 feet beyond that."
+page = 36
+
+[[equipment_modifiers]]
+id = "Weapon ~ Illusion Bane"
+name = "Illusion Bane"
+plus = 1
+type_tags = ["Magic", "Weapon"]
+item_types = ["Enhancement", "Weapon"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Weapon"] }], min_count = 1 } }]
+summary = "Continuous: Ignores miss chances from illusion spells (such as blur or displacement). 1/day (swift, command): Target a creature or illusion effect with a dispel check (1d20+10) to destroy illusions."
+page = 36
+
+[[equipment_modifiers]]
+id = "Weapon ~ Illusion Theft"
+name = "Illusion Theft"
+plus = 2
+type_tags = ["Magic", "Weapon", "Synergy"]
+item_types = ["Enhancement", "Weapon"]
+requirements = [
+  { item = { specs = [{ kind = "types", value = ["Enhancement", "Weapon"] }], min_count = 1 } },
+  { has_entity = { entity = { ruleset = "dnd35", source = "magic_item_compendium", entity_type = "equipmod", key = "weapon_~_illusion_bane" } } },
+]
+summary = "Synergy (requires Illusion Bane; +2 incremental bonus, +3 total equivalent). Continuous: Stores beneficial illusion spells dispelled by Illusion Bane, functioning like spell storing (illusion spells only)."
+page = 37
+
+[[equipment_modifiers]]
+id = "Weapon ~ Impact"
+name = "Impact"
+plus = 1
+type_tags = ["Magic", "Weapon", "Bludgeoning"]
+item_types = ["Enhancement", "Weapon", "Bludgeoning"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Weapon", "Bludgeoning"] }], min_count = 1 } }]
+summary = "Bludgeoning weapon only. Continuous: Doubles the weapon's threat range (does not stack with other threat-range doubling effects)."
+page = 37
+
+[[equipment_modifiers]]
+id = "Weapon ~ Impaling"
+name = "Impaling"
+plus = 1
+type_tags = ["Magic", "Weapon", "Melee", "Piercing"]
+item_types = ["Enhancement", "Weapon", "Melee", "Piercing"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Weapon", "Melee", "Piercing"] }], min_count = 1 } }]
+summary = "Piercing melee weapon only. 3/day (swift, command): Resolve your next melee attack as a touch attack. Aura: None (Official April 2007 Errata)."
+page = 37
+
+[[equipment_modifiers]]
+id = "Weapon ~ Impedance"
+name = "Impedance"
+plus = 2
+type_tags = ["Magic", "Weapon"]
+item_types = ["Enhancement", "Weapon"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Weapon"] }], min_count = 1 } }]
+summary = "Continuous: Any creature struck cannot cast spells or use spell-like abilities for 1d6 rounds unless it succeeds on a Spellcraft check or caster level check (DC 15 + spell level)."
+page = 37
+
+[[equipment_modifiers]]
+id = "Weapon ~ Implacable"
+name = "Implacable"
+plus = 3
+type_tags = ["Magic", "Weapon"]
+item_types = ["Enhancement", "Weapon"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Weapon"] }], min_count = 1 } }]
+summary = "Continuous: Wounds dealt bleed for 2 points of damage per round for 5 rounds unless stopped by a DC 15 Heal check or a healing spell (which requires a DC 15 caster level check). Counts as adamantine for overcoming DR of aberrations."
+page = 37
+
+[[equipment_modifiers]]
+id = "Weapon ~ Incorporeal Binding"
+name = "Incorporeal Binding"
+plus = 1
+type_tags = ["Magic", "Weapon", "Melee", "Synergy"]
+item_types = ["Enhancement", "Weapon", "Melee"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Weapon", "Melee"] }], min_count = 1 } }]
+summary = "Melee weapon only. Synergy (requires Ghost Touch; +1 incremental bonus, +2 total equivalent). Continuous: Any incorporeal creature struck loses its incorporeal miss chance and chance to ignore spells for 1 round."
+page = 38
+
+[[equipment_modifiers]]
+id = "Weapon ~ Knockback"
+name = "Knockback"
+plus = 1
+type_tags = ["Magic", "Weapon"]
+item_types = ["Enhancement", "Weapon"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Weapon"] }], min_count = 1 } }]
+summary = "3/day (swift, command): A creature struck must succeed on a DC 19 Fortitude save or be pushed back 5 feet."
+page = 38
+
+[[equipment_modifiers]]
+id = "Weapon ~ Lucky"
+name = "Lucky"
+plus = 1
+type_tags = ["Magic", "Weapon"]
+item_types = ["Enhancement", "Weapon"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Weapon"] }], min_count = 1 } }]
+summary = "1/day (free, mental): Reroll a single failed attack roll made with this weapon (must take the result of the reroll)."
+page = 38
+
+[[equipment_modifiers]]
+id = "Weapon ~ Magebane"
+name = "Magebane"
+plus = 1
+type_tags = ["Magic", "Weapon"]
+item_types = ["Enhancement", "Weapon"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Weapon"] }], min_count = 1 } }]
+summary = "Continuous: Against arcane spellcasters and creatures with arcane spell-like abilities, effective enhancement bonus increases by +2 and deals an extra 2d6 points of damage."
+page = 38
+
+[[equipment_modifiers]]
+id = "Weapon ~ Maiming"
+name = "Maiming"
+plus = 1
+type_tags = ["Magic", "Weapon"]
+item_types = ["Enhancement", "Weapon"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Weapon"] }], min_count = 1 } }]
+summary = "Continuous: Deals extra damage on a critical hit based on the weapon's critical multiplier (+1d6 for x2, +2d6 for x3, +3d6 for x4)."
+page = 38
+
+[[equipment_modifiers]]
+id = "Weapon ~ Manifester"
+name = "Manifester"
+cost_gp = 12000.0
+type_tags = ["Magic", "Weapon", "Psionic"]
+item_types = ["Enhancement", "Weapon"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Weapon"] }], min_count = 1 } }]
+summary = "1/day (free, mental): Draw up to 5 power points from this weapon to manifest a psionic power; all points must be spent on the same power without combining with power points from another source."
+page = 38
+
+[[equipment_modifiers]]
+id = "Weapon ~ Metalline"
+name = "Metalline"
+plus = 2
+type_tags = ["Magic", "Weapon"]
+item_types = ["Enhancement", "Weapon"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Weapon"] }], min_count = 1 } }]
+summary = "Standard (command): Changes the weapon's metallic composition among adamantine, alchemical silver, cold iron, and steel."
+page = 38
+
+[[equipment_modifiers]]
+id = "Weapon ~ Mighty Smiting"
+name = "Mighty Smiting"
+plus = 1
+type_tags = ["Magic", "Weapon", "Melee"]
+item_types = ["Enhancement", "Weapon", "Melee"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Weapon", "Melee"] }], min_count = 1 } }]
+summary = "Melee weapon only. Continuous: Grants a +2 bonus on attack and damage rolls when making a smite attack, and grants one additional daily use of smite."
+page = 39
+
+[[equipment_modifiers]]
+id = "Weapon ~ Mindcrusher"
+name = "Mindcrusher"
+plus = 2
+type_tags = ["Magic", "Weapon", "Psionic"]
+item_types = ["Enhancement", "Weapon"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Weapon"] }], min_count = 1 } }]
+summary = "Continuous: A psionic creature struck loses power points equal to half the base weapon damage dealt; a nonpsionic creature (or psionic creature with 0 PP) must succeed on a DC 17 Will save or take 1 point of Wisdom damage."
+page = 39
+
+[[equipment_modifiers]]
+id = "Weapon ~ Mindfeeder"
+name = "Mindfeeder"
+plus = 1
+type_tags = ["Magic", "Weapon", "Psionic"]
+item_types = ["Enhancement", "Weapon"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Weapon"] }], min_count = 1 } }]
+summary = "Continuous: On a critical hit, grants 1 temporary power point per 5 points of critical hit damage dealt (temporary power points last up to 1 minute)."
+page = 39
+
+[[equipment_modifiers]]
+id = "Weapon ~ Morphing"
+name = "Morphing"
+plus = 1
+type_tags = ["Magic", "Weapon", "Melee", "Thrown"]
+item_types = ["Enhancement", "Weapon", "Melee", "Thrown"]
+requirements = [{ all = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Weapon"] }], min_count = 1 } }, { any = [{ item = { specs = [{ kind = "types", value = ["Melee"] }], min_count = 1 } }, { item = { specs = [{ kind = "types", value = ["Thrown"] }], min_count = 1 } }] }] }]
+summary = "Melee or thrown weapon only. Activation: standard (command) (Official April 2007 Errata). Reshapes into any other melee or thrown weapon of the same size and weapon type (light, one-handed, or two-handed)."
+page = 39
+
+[[equipment_modifiers]]
+id = "Weapon ~ Necrotic Focus"
+name = "Necrotic Focus"
+plus = 3
+type_tags = ["Magic", "Weapon", "Melee"]
+item_types = ["Enhancement", "Weapon", "Melee"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Weapon", "Melee"] }], min_count = 1 } }]
+summary = "Melee weapon only. Continuous: Channels your energy drain or ability drain natural attack through the weapon, adding its enhancement bonus to the save DC."
+page = 39
+
+[[equipment_modifiers]]
+id = "Weapon ~ Paralytic Burst"
+name = "Paralytic Burst"
+plus = 2
+type_tags = ["Magic", "Weapon"]
+item_types = ["Enhancement", "Weapon"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Weapon"] }], min_count = 1 } }]
+summary = "Continuous: On a critical hit, the target must succeed on a DC 17 Will save or be paralyzed for 1 round."
+page = 39
+
+[[equipment_modifiers]]
+id = "Weapon ~ Paralyzing"
+name = "Paralyzing"
+plus = 1
+type_tags = ["Magic", "Weapon", "Melee"]
+item_types = ["Enhancement", "Weapon", "Melee"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Weapon", "Melee"] }], min_count = 1 } }]
+summary = "Melee weapon only. 1/day (swift, command): The next time you hit a creature with the weapon before the end of your turn (Official April 2007 Errata), it must succeed on a DC 17 Will save or be paralyzed for 10 rounds (new save each round to end)."
+page = 39
+
+[[equipment_modifiers]]
+id = "Weapon ~ Parrying"
+name = "Parrying"
+plus = 2
+type_tags = ["Magic", "Weapon"]
+item_types = ["Enhancement", "Weapon"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Weapon"] }], min_count = 1 } }]
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SAVE.Fortitude", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Insight", source = { source = "Magic Item Compendium, p.40", reason = "Parrying weapon" } } }, source = { source = "Magic Item Compendium, p.40", reason = "Parrying weapon" } },
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SAVE.Reflex", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Insight", source = { source = "Magic Item Compendium, p.40", reason = "Parrying weapon" } } }, source = { source = "Magic Item Compendium, p.40", reason = "Parrying weapon" } },
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SAVE.Will", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Insight", source = { source = "Magic Item Compendium, p.40", reason = "Parrying weapon" } } }, source = { source = "Magic Item Compendium, p.40", reason = "Parrying weapon" } },
+]
+summary = "Continuous while held: Grants a +1 insight bonus to AC and a +1 insight bonus on all saving throws."
+page = 40
+
+[[equipment_modifiers]]
+id = "Weapon ~ Power Storing"
+name = "Power Storing"
+plus = 1
+type_tags = ["Magic", "Weapon", "Psionic"]
+item_types = ["Enhancement", "Weapon"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Weapon"] }], min_count = 1 } }]
+summary = "Stores a single targeted psionic power of up to 5 power points (manifesting time 1 standard action); upon hitting and dealing damage, the wielder can manifest the stored power on the struck target as a free command action."
+page = 40
+
+[[equipment_modifiers]]
+id = "Weapon ~ Precise"
+name = "Precise"
+plus = 1
+type_tags = ["Magic", "Weapon", "Ranged", "Thrown"]
+item_types = ["Enhancement", "Weapon", "Ranged", "Thrown"]
+requirements = [{ all = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Weapon"] }], min_count = 1 } }, { any = [{ item = { specs = [{ kind = "types", value = ["Ranged"] }], min_count = 1 } }, { item = { specs = [{ kind = "types", value = ["Thrown"] }], min_count = 1 } }] }] }]
+effects = [
+  { phase = "equipment", action = { action = "grant", entity = { ruleset = "dnd35", source = "phb", entity_type = "feat", key = "precise_shot" }, ignore_prerequisites = true }, source = { source = "Magic Item Compendium, p.40", reason = "Precise weapon" } },
+]
+summary = "Ranged or thrown weapon only. Continuous while wielded: Grants the benefit of the Precise Shot feat (attack targets in melee without the -4 penalty), even without meeting prerequisites."
+page = 40
+
+[[equipment_modifiers]]
+id = "Weapon ~ Prismatic Burst"
+name = "Prismatic Burst"
+cost_gp = 30000.0
+type_tags = ["Magic", "Weapon"]
+item_types = ["Enhancement", "Weapon"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Weapon"] }], min_count = 1 } }]
+summary = "Continuous: On a critical hit, triggers a prismatic spray effect (DC 20) against the target (Cost to Create: 15,000 gp, 1,200 XP, 30 days per Official April 2007 Errata)."
+page = 40
+
+[[equipment_modifiers]]
+id = "Weapon ~ Profane"
+name = "Profane"
+plus = 1
+type_tags = ["Magic", "Weapon"]
+item_types = ["Enhancement", "Weapon"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Weapon"] }], min_count = 1 } }]
+summary = "Swift (command): Evil-aligned. While active, deals an extra 1d6 points of damage to living creatures (2d6 against good outsiders), and deals 1 point of Constitution damage per round to the wielder."
+page = 40
+
+[[equipment_modifiers]]
+id = "Weapon ~ Profane Burst"
+name = "Profane Burst"
+plus = 1
+type_tags = ["Magic", "Weapon", "Synergy"]
+item_types = ["Enhancement", "Weapon"]
+requirements = [
+  { item = { specs = [{ kind = "types", value = ["Enhancement", "Weapon"] }], min_count = 1 } },
+  { has_entity = { entity = { ruleset = "dnd35", source = "magic_item_compendium", entity_type = "equipmod", key = "weapon_~_profane" } } },
+]
+summary = "Synergy (requires Profane; +1 incremental bonus, +2 total equivalent). Continuous: On a critical hit against a living creature, deals extra negative energy damage (+1d10 for x2, +2d10 for x3, +3d10 for x4; doubled against good outsiders) and deals 1d4 Constitution damage to the wielder (unless lacking a Con score)."
+page = 40
+
+[[equipment_modifiers]]
+id = "Weapon ~ Psibane"
+name = "Psibane"
+plus = 2
+type_tags = ["Magic", "Weapon", "Psionic"]
+item_types = ["Enhancement", "Weapon"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Weapon"] }], min_count = 1 } }]
+summary = "Continuous: Against creatures with the psionic subtype, effective enhancement bonus increases by +2 and deals an extra 2d6 points of damage. Bestows 1 negative level on any psionic creature that holds or wields it."
+page = 41
+
+[[equipment_modifiers]]
+id = "Weapon ~ Psychic"
+name = "Psychic"
+plus = 2
+type_tags = ["Magic", "Weapon", "Psionic"]
+item_types = ["Enhancement", "Weapon"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Weapon"] }], min_count = 1 } }]
+summary = "Continuous: Weapon's enhancement bonus scales with the wielder's current power point reserve (+1 at 0 PP or nonpsionic, +2 at 1-29 PP, +3 at 30-79 PP, +4 at 80-129 PP, +5 at 130+ PP; does not stack with inherent enhancement bonus)."
+page = 41
+
+[[equipment_modifiers]]
+id = "Weapon ~ Psychokinetic"
+name = "Psychokinetic"
+plus = 1
+type_tags = ["Magic", "Weapon", "Psionic"]
+item_types = ["Enhancement", "Weapon"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Weapon"] }], min_count = 1 } }]
+summary = "Continuous (or command): Deals an extra 1d4 points of force damage on each successful hit. Projectile weapons bestow this property on their ammunition."
+page = 41
+
+[[equipment_modifiers]]
+id = "Weapon ~ Psychokinetic Burst"
+name = "Psychokinetic Burst"
+plus = 1
+type_tags = ["Magic", "Weapon", "Psionic", "Synergy"]
+item_types = ["Enhancement", "Weapon"]
+requirements = [
+  { item = { specs = [{ kind = "types", value = ["Enhancement", "Weapon"] }], min_count = 1 } },
+  { has_entity = { entity = { ruleset = "dnd35", source = "magic_item_compendium", entity_type = "equipmod", key = "weapon_~_psychokinetic" } } },
+]
+summary = "Synergy (requires Psychokinetic; +1 incremental bonus, +2 total equivalent). Functions as Psychokinetic (+1d4 force damage on hits) and explodes with force energy on a critical hit (+1d8 for x2, +2d8 for x3, +3d8 for x4)."
+page = 41
+
+[[equipment_modifiers]]
+id = "Weapon ~ Quick Loading"
+name = "Quick Loading"
+plus = 1
+type_tags = ["Magic", "Weapon", "Ranged"]
+item_types = ["Enhancement", "Weapon", "Crossbow"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Weapon", "Crossbow"] }], min_count = 1 } }]
+summary = "Crossbow only. Continuous: Links to an extradimensional space holding up to 100 bolts; allows reloading a hand or light crossbow as a free action and a heavy crossbow as a move action."
+page = 41
+
+[[equipment_modifiers]]
+id = "Weapon ~ Resounding"
+name = "Resounding"
+plus = 1
+type_tags = ["Magic", "Weapon", "Melee"]
+item_types = ["Enhancement", "Weapon", "Melee"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Weapon", "Melee"] }], min_count = 1 } }]
+summary = "Melee weapon only. Continuous: Each successful hit emits a resonant ring granting you and allies within 30 feet a +1 morale bonus on attack rolls and saves against fear for 1 round."
+page = 42
+
+[[equipment_modifiers]]
+id = "Weapon ~ Revealing"
+name = "Revealing"
+plus = 1
+type_tags = ["Magic", "Weapon"]
+item_types = ["Enhancement", "Weapon"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Weapon"] }], min_count = 1 } }]
+summary = "Continuous: Any opponent struck is outlined by faerie fire for 1 round."
+page = 42
+
+[[equipment_modifiers]]
+id = "Weapon ~ Sacred"
+name = "Sacred"
+plus = 1
+type_tags = ["Magic", "Weapon"]
+item_types = ["Enhancement", "Weapon"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Weapon"] }], min_count = 1 } }]
+summary = "Swift (command): Good-aligned. While active, deals an extra 1d6 points of damage to undead (2d6 against evil outsiders), and deals 1 point of Charisma damage per round to an undead wielder."
+page = 42
+
+[[equipment_modifiers]]
+id = "Weapon ~ Sacred Burst"
+name = "Sacred Burst"
+plus = 1
+type_tags = ["Magic", "Weapon", "Synergy"]
+item_types = ["Enhancement", "Weapon"]
+requirements = [
+  { item = { specs = [{ kind = "types", value = ["Enhancement", "Weapon"] }], min_count = 1 } },
+  { has_entity = { entity = { ruleset = "dnd35", source = "magic_item_compendium", entity_type = "equipmod", key = "weapon_~_sacred" } } },
+]
+summary = "Synergy (requires Sacred; +1 incremental bonus, +2 total equivalent). Continuous: On a critical hit against undead, deals extra positive energy damage (+1d10 for x2, +2d10 for x3, +3d10 for x4; doubled against evil outsiders); an undead wielder takes 1d4 Charisma damage."
+page = 42
+
+[[equipment_modifiers]]
+id = "Weapon ~ Screaming"
+name = "Screaming"
+plus = 1
+type_tags = ["Magic", "Weapon"]
+item_types = ["Enhancement", "Weapon"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Weapon"] }], min_count = 1 } }]
+summary = "Standard (command): While active, deals an extra 1d4 points of sonic damage on each successful hit. Projectile weapons bestow this property on their ammunition."
+page = 42
+
+[[equipment_modifiers]]
+id = "Weapon ~ Screaming Burst"
+name = "Screaming Burst"
+plus = 1
+type_tags = ["Magic", "Weapon", "Synergy"]
+item_types = ["Enhancement", "Weapon"]
+requirements = [
+  { item = { specs = [{ kind = "types", value = ["Enhancement", "Weapon"] }], min_count = 1 } },
+  { has_entity = { entity = { ruleset = "dnd35", source = "magic_item_compendium", entity_type = "equipmod", key = "weapon_~_screaming" } } },
+]
+summary = "Synergy (requires Screaming; +1 incremental bonus, +2 total equivalent). Continuous: Functions as screaming and bursts with sonic energy on a critical hit (+1d8 for x2, +2d8 for x3, +3d8 for x4)."
+page = 42
+
+[[equipment_modifiers]]
+id = "Weapon ~ Shadowstrike"
+name = "Shadowstrike"
+cost_gp = 5000.0
+type_tags = ["Magic", "Weapon"]
+item_types = ["Enhancement", "Weapon"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Weapon"] }], min_count = 1 } }]
+summary = "1/day (swift, command): Extends reach by 5 feet for one attack; the target is denied its Dexterity bonus to AC against that attack."
+page = 43
+
+[[equipment_modifiers]]
+id = "Weapon ~ Shattermantle"
+name = "Shattermantle"
+plus = 1
+type_tags = ["Magic", "Weapon"]
+item_types = ["Enhancement", "Weapon"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Weapon"] }], min_count = 1 } }]
+summary = "Continuous: Each successful hit reduces the target's spell resistance by 2 for 1 round (stacking with multiple hits in the same round)."
+page = 43
+
+[[equipment_modifiers]]
+id = "Weapon ~ Shielding"
+name = "Shielding"
+plus = 1
+type_tags = ["Magic", "Weapon", "Melee", "Light"]
+item_types = ["Enhancement", "Weapon", "Melee", "Light"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Weapon", "Melee", "Light"] }], min_count = 1 } }]
+summary = "Light melee weapon only. Swift (command): Transforms into a heavy steel shield with an enhancement bonus equal to the weapon's enhancement bonus (and back again)."
+page = 43
+
+[[equipment_modifiers]]
+id = "Weapon ~ Sizing"
+name = "Sizing"
+cost_gp = 5000.0
+type_tags = ["Magic", "Weapon"]
+item_types = ["Enhancement", "Weapon"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Weapon"] }], min_count = 1 } }]
+summary = "Swift (command): Changes the weapon's size category to any size you desire."
+page = 43
+
+[[equipment_modifiers]]
+id = "Weapon ~ Slow Burst"
+name = "Slow Burst"
+cost_gp = 5000.0
+type_tags = ["Magic", "Weapon"]
+item_types = ["Enhancement", "Weapon"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Weapon"] }], min_count = 1 } }]
+summary = "Continuous: On a critical hit, subjects the target to a slow effect for 3 rounds (Will DC 14 negates), even if the target is immune to critical hits."
+page = 43
+
+[[equipment_modifiers]]
+id = "Weapon ~ Soulbound"
+name = "Soulbound"
+plus = 1
+type_tags = ["Magic", "Weapon", "Incarnum"]
+item_types = ["Enhancement", "Weapon"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Weapon"] }], min_count = 1 } }]
+summary = "Continuous: Serves as an essentia receptacle (capacity 2, or your personal capacity if lower). Each invested point of essentia increases the weapon's enhancement bonus by +1, up to a maximum of +3 (additional chakra-bind effects apply if bound)."
+page = 43
+
+[[equipment_modifiers]]
+id = "Weapon ~ Soulbound (Greater)"
+name = "Soulbound (Greater)"
+plus = 2
+type_tags = ["Magic", "Weapon", "Incarnum", "Synergy"]
+item_types = ["Enhancement", "Weapon"]
+requirements = [
+  { item = { specs = [{ kind = "types", value = ["Enhancement", "Weapon"] }], min_count = 1 } },
+  { has_entity = { entity = { ruleset = "dnd35", source = "magic_item_compendium", entity_type = "equipmod", key = "weapon_~_soulbound" } } },
+]
+summary = "Synergy (requires Soulbound; +2 incremental bonus, +3 total equivalent). Functions as Soulbound, except the weapon's essentia capacity is 4 (instead of 2), allowing invested essentia to increase its enhancement bonus up to a maximum of +5."
+page = 43
+
+[[equipment_modifiers]]
+id = "Weapon ~ Soulbreaker"
+name = "Soulbreaker"
+plus = 1
+type_tags = ["Magic", "Weapon", "Synergy"]
+item_types = ["Enhancement", "Weapon"]
+requirements = [
+  { item = { specs = [{ kind = "types", value = ["Enhancement", "Weapon"] }], min_count = 1 } },
+  { has_entity = { entity = { ruleset = "dnd35", source = "magic_item_compendium", entity_type = "equipmod", key = "weapon_~_enervating" } } },
+]
+summary = "Synergy (requires Enervating; +1 incremental bonus, +3 total equivalent). Continuous: Negative levels bestowed by the enervating property do not fade after 1 hour; the victim must succeed on a DC 18 Fortitude save after 24 hours or each becomes a permanent level loss."
+page = 44
+
+[[equipment_modifiers]]
+id = "Weapon ~ Souldrinking"
+name = "Souldrinking"
+plus = 1
+type_tags = ["Magic", "Weapon", "Melee", "Synergy"]
+item_types = ["Enhancement", "Weapon", "Melee"]
+requirements = [
+  { item = { specs = [{ kind = "types", value = ["Enhancement", "Weapon", "Melee"] }], min_count = 1 } },
+  { has_entity = { entity = { ruleset = "dnd35", source = "magic_item_compendium", entity_type = "equipmod", key = "weapon_~_enervating" } } },
+]
+summary = "Melee weapon only. Synergy (requires Enervating; +1 incremental bonus, +3 total equivalent). Continuous: On a critical hit, grants 5 temporary hit points and a +2 morale bonus on melee damage rolls for 10 minutes."
+page = 44
+
+[[equipment_modifiers]]
+id = "Weapon ~ Spellstrike"
+name = "Spellstrike"
+plus = 1
+type_tags = ["Magic", "Weapon"]
+item_types = ["Enhancement", "Weapon"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Weapon"] }], min_count = 1 } }]
+summary = "Free (mental; at start of turn): Transfer some or all of the weapon's enhancement bonus as a bonus on your saving throws until your next turn."
+page = 44
+
+[[equipment_modifiers]]
+id = "Weapon ~ Stunning"
+name = "Stunning"
+plus = 1
+type_tags = ["Magic", "Weapon", "Synergy"]
+item_types = ["Enhancement", "Weapon"]
+requirements = [
+  { item = { specs = [{ kind = "types", value = ["Enhancement", "Weapon"] }], min_count = 1 } },
+  { has_entity = { entity = { ruleset = "dnd35", source = "magic_item_compendium", entity_type = "equipmod", key = "weapon_~_screaming" } } },
+]
+summary = "Synergy (requires Screaming; +1 incremental bonus, +2 total equivalent). Continuous: On a critical hit, the target must succeed on a DC 17 Fortitude save or be stunned for 1 round."
+page = 44
+
+[[equipment_modifiers]]
+id = "Weapon ~ Stunning Surge"
+name = "Stunning Surge"
+plus = 1
+type_tags = ["Magic", "Weapon"]
+item_types = ["Enhancement", "Weapon"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Weapon"] }], min_count = 1 } }]
+summary = "(1 + Cha modifier)/day (swift, command; on hit): Target must succeed on a Fortitude save (DC 10 + 1/2 your character level + Cha modifier) or be stunned for 1 round."
+page = 44
+
+[[equipment_modifiers]]
+id = "Weapon ~ Stygian"
+name = "Stygian"
+plus = 1
+type_tags = ["Magic", "Weapon"]
+item_types = ["Enhancement", "Weapon"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Weapon"] }], min_count = 1 } }]
+summary = "3/day (swift, command; on hit): Bestows 1 negative level on the struck creature for 10 minutes (cannot result in permanent level loss)."
+page = 44
+
+[[equipment_modifiers]]
+id = "Weapon ~ Sundering"
+name = "Sundering"
+plus = 1
+type_tags = ["Magic", "Weapon", "Melee"]
+item_types = ["Enhancement", "Weapon", "Melee"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Weapon", "Melee"] }], min_count = 1 } }]
+effects = [
+  { phase = "equipment", action = { action = "grant", entity = { ruleset = "dnd35", source = "phb", entity_type = "feat", key = "improved_sunder" }, ignore_prerequisites = true }, source = { source = "Magic Item Compendium, p.44", reason = "Sundering weapon" } },
+]
+summary = "Melee weapon only. Continuous: Grants the Improved Sunder feat even without meeting prerequisites, and deals an extra 1d6 points of damage on sunder attempts."
+page = 44
+
+[[equipment_modifiers]]
+id = "Weapon ~ Sweeping"
+name = "Sweeping"
+plus = 1
+type_tags = ["Magic", "Weapon", "Melee"]
+item_types = ["Enhancement", "Weapon", "Melee"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Weapon", "Melee"] }], min_count = 1 } }]
+summary = "Melee weapon only. Continuous: Grants a +2 competence bonus on Strength checks made to trip an opponent."
+page = 44
+
+[[equipment_modifiers]]
+id = "Weapon ~ Terran"
+name = "Terran"
+plus = 2
+type_tags = ["Magic", "Weapon"]
+item_types = ["Enhancement", "Weapon"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Weapon"] }], min_count = 1 } }]
+summary = "Continuous: Deals an extra 2d6 points of damage against creatures with the air subtype. Bestows 1 negative level on any creature with the air subtype that holds or wields it (cannot be removed while held)."
+page = 45
+
+[[equipment_modifiers]]
+id = "Weapon ~ Transmuting"
+name = "Transmuting"
+plus = 2
+type_tags = ["Magic", "Weapon"]
+item_types = ["Enhancement", "Weapon"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Weapon"] }], min_count = 1 } }]
+summary = "Continuous: Upon striking a creature with damage reduction, transforms on your next turn to overcome that creature's DR for 10 rounds (overridden if you strike a creature with a different DR)."
+page = 45
+
+[[equipment_modifiers]]
+id = "Weapon ~ Unholy Surge"
+name = "Unholy Surge"
+plus = 1
+type_tags = ["Magic", "Weapon", "Melee", "Synergy"]
+item_types = ["Enhancement", "Weapon", "Melee"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Weapon", "Melee"] }], min_count = 1 } }]
+summary = "Melee weapon only. Synergy (requires Unholy; +1 incremental bonus, +3 total equivalent). (1 + Cha modifier)/day (swift, command; on hit): Deals an extra 3d6 points of damage against a good creature (wasted if used against a non-good creature)."
+page = 45
+
+[[equipment_modifiers]]
+id = "Weapon ~ Vampiric"
+name = "Vampiric"
+plus = 2
+type_tags = ["Magic", "Weapon", "Melee"]
+item_types = ["Enhancement", "Weapon", "Melee"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Weapon", "Melee"] }], min_count = 1 } }]
+summary = "Melee weapon only. Continuous: Deals an extra 1d6 points of damage to living creatures on each hit and heals you for the same amount."
+page = 45
+
+[[equipment_modifiers]]
+id = "Weapon ~ Vanishing"
+name = "Vanishing"
+cost_gp = 8000.0
+type_tags = ["Magic", "Weapon", "Melee"]
+item_types = ["Enhancement", "Weapon", "Melee"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Weapon", "Melee"] }], min_count = 1 } }]
+summary = "Melee weapon only. 1/day (swift, command; after a successful hit): Teleports you and your gear up to 60 feet as dimension door."
+page = 45
+
+[[equipment_modifiers]]
+id = "Weapon ~ Venomous"
+name = "Venomous"
+plus = 1
+type_tags = ["Magic", "Weapon"]
+item_types = ["Enhancement", "Weapon"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Weapon"] }], min_count = 1 } }]
+summary = "3/day (swift, command): Coats the weapon (or projectile ammunition) in injury poison (Fortitude DC 14, initial and secondary damage 1d4 Strength) lasting 1 minute or until your next successful attack."
+page = 45
+
+[[equipment_modifiers]]
+id = "Weapon ~ Warning"
+name = "Warning"
+plus = 1
+type_tags = ["Magic", "Weapon"]
+item_types = ["Enhancement", "Weapon"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Weapon"] }], min_count = 1 } }]
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "COMBAT.INITIATIVE", operation = "add", value = { numerator = 5, denominator = 1 }, bonus_type = "Insight", source = { source = "Magic Item Compendium, p.46", reason = "Warning weapon" } } }, source = { source = "Magic Item Compendium, p.46", reason = "Warning weapon" } },
+]
+summary = "Continuous while held: Grants a +5 insight bonus on initiative checks."
+page = 46
+
+[[equipment_modifiers]]
+id = "Weapon ~ Weakening"
+name = "Weakening"
+plus = 1
+type_tags = ["Magic", "Weapon"]
+item_types = ["Enhancement", "Weapon"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Weapon"] }], min_count = 1 } }]
+summary = "Continuous: On a critical hit, inflicts a -4 penalty to the target's Strength for 10 minutes (no save; noncumulative)."
+page = 46
+
+[[equipment_modifiers]]
+id = "Weapon ~ Whirling"
+name = "Whirling"
+plus = 1
+type_tags = ["Magic", "Weapon", "Melee", "Slashing"]
+item_types = ["Enhancement", "Weapon", "Melee", "Slashing"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Weapon", "Melee", "Slashing"] }], min_count = 1 } }]
+summary = "Slashing melee weapon only. 3/day (standard, command): Make one melee attack at your highest base attack bonus against each opponent within reach."
+page = 46

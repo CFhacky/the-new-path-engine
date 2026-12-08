@@ -1,0 +1,1141 @@
+format = "gladius.module"
+# Dungeon Master's Guide (3.5e + 2004-03 Errata) — Equipment Modifiers
+
+[[equipment_modifiers]]
+id = "Adamantine (Ammunition)"
+name = "Adamantine (Ammunition)"
+cost_gp = 60.0
+type_tags = ["BaseMaterial", "MasterworkQuality", "Ammunition"]
+item_types = ["Metal", "Adamantine", "Masterwork"]
+replaces = ["Alchemical Silver (Ammunition)", "Cold Iron", "Darkwood (Ammunition)", "Mithral (Weapon)"]
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "COMBAT.TOHIT", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Enhancement", source = { source = "dmg", reason = "Adamantine (Ammunition)" } } }, source = { source = "dmg", reason = "Adamantine (Ammunition)" } },
+]
+page = 283
+summary = "Hardness 20, 40 hp/in; ignores hardness <20 and DR/adamantine; masterwork (+1 enhancement to attack) included (+60 gp per piece)."
+
+[[equipment_modifiers]]
+id = "Adamantine (Armor/Light)"
+name = "Adamantine (Light Armor)"
+cost_gp = 5000.0
+type_tags = ["BaseMaterial", "MasterworkQuality", "Armor", "Light"]
+item_types = ["Metal", "Adamantine", "Masterwork"]
+armor_check_penalty_delta = 1
+damage_reduction = ["1/-"]
+replaces = ["Adamantine (Armor/Medium)", "Adamantine (Armor/Heavy)", "Dragonhide", "Mithral (Armor/Light)", "Mithral (Armor/Medium)", "Mithral (Armor/Heavy)"]
+page = 283
+summary = "Hardness 20, 40 hp/in; grants DR 1/-; masterwork included (ACP lessened by 1)."
+
+[[equipment_modifiers]]
+id = "Adamantine (Armor/Medium)"
+name = "Adamantine (Medium Armor)"
+cost_gp = 10000.0
+type_tags = ["BaseMaterial", "MasterworkQuality", "Armor", "Medium"]
+item_types = ["Metal", "Adamantine", "Masterwork"]
+armor_check_penalty_delta = 1
+damage_reduction = ["2/-"]
+replaces = ["Adamantine (Armor/Light)", "Adamantine (Armor/Heavy)", "Dragonhide", "Mithral (Armor/Light)", "Mithral (Armor/Medium)", "Mithral (Armor/Heavy)"]
+page = 283
+summary = "Hardness 20, 40 hp/in; grants DR 2/-; masterwork included (ACP lessened by 1)."
+
+[[equipment_modifiers]]
+id = "Adamantine (Armor/Heavy)"
+name = "Adamantine (Heavy Armor)"
+cost_gp = 15000.0
+type_tags = ["BaseMaterial", "MasterworkQuality", "Armor", "Heavy"]
+item_types = ["Metal", "Adamantine", "Masterwork"]
+armor_check_penalty_delta = 1
+damage_reduction = ["3/-"]
+replaces = ["Adamantine (Armor/Light)", "Adamantine (Armor/Medium)", "Dragonhide", "Mithral (Armor/Light)", "Mithral (Armor/Medium)", "Mithral (Armor/Heavy)"]
+page = 283
+summary = "Hardness 20, 40 hp/in; grants DR 3/-; masterwork included (ACP lessened by 1)."
+
+[[equipment_modifiers]]
+id = "Adamantine (Shield)"
+name = "Adamantine (Shield)"
+cost_gp = 2000.0
+type_tags = ["BaseMaterial", "MasterworkQuality", "Shield"]
+item_types = ["Metal", "Adamantine", "Masterwork"]
+armor_check_penalty_delta = 1
+replaces = ["Darkwood (Shield)", "Dragonhide", "Mithral (Shield)"]
+page = 283
+summary = "Hardness 20, 40 hp/in (+1/3 hp); grants no passive DR; masterwork included (ACP lessened by 1)."
+
+[[equipment_modifiers]]
+id = "Adamantine (Weapon)"
+name = "Adamantine (Weapon)"
+cost_gp = 3000.0
+type_tags = ["BaseMaterial", "MasterworkQuality", "Weapon"]
+item_types = ["Metal", "Adamantine", "Masterwork"]
+replaces = ["Alchemical Silver (Weapon/Light)", "Alchemical Silver (Weapon/One-Handed)", "Alchemical Silver (Weapon/Two-Handed)", "Cold Iron", "Darkwood (Weapon)", "Mithral (Weapon)"]
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "COMBAT.TOHIT", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Enhancement", source = { source = "dmg", reason = "Adamantine (Weapon)" } } }, source = { source = "dmg", reason = "Adamantine (Weapon)" } },
+]
+page = 283
+summary = "Hardness 20, 40 hp/in; ignores hardness <20 and DR/adamantine; masterwork (+1 enhancement to attack) included."
+
+[[equipment_modifiers]]
+id = "Alchemical Silver (Ammunition)"
+name = "Alchemical Silver (Ammunition)"
+cost_gp = 2.0
+type_tags = ["BaseMaterial", "Ammunition"]
+item_types = ["Metal", "Silver"]
+replaces = ["Adamantine (Ammunition)", "Cold Iron", "Darkwood (Ammunition)", "Mithral (Weapon)"]
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "COMBAT.DAMAGE", operation = "add", value = { numerator = -1, denominator = 1 }, source = { source = "dmg", reason = "Alchemical Silver (Ammunition)" } } }, source = { source = "dmg", reason = "Alchemical Silver (Ammunition)" } },
+]
+page = 284
+summary = "Hardness 8, 10 hp/in; bypasses DR/silver; -1 penalty to damage (min 1); not automatically masterwork (+2 gp/ammo)."
+
+[[equipment_modifiers]]
+id = "Alchemical Silver (Weapon/Light)"
+name = "Alchemical Silver (Light Weapon)"
+cost_gp = 20.0
+type_tags = ["BaseMaterial", "Weapon", "Light"]
+item_types = ["Metal", "Silver"]
+replaces = ["Adamantine (Weapon)", "Alchemical Silver (Weapon/One-Handed)", "Alchemical Silver (Weapon/Two-Handed)", "Cold Iron", "Darkwood (Weapon)", "Mithral (Weapon)"]
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "COMBAT.DAMAGE", operation = "add", value = { numerator = -1, denominator = 1 }, source = { source = "dmg", reason = "Alchemical Silver (Light Weapon)" } } }, source = { source = "dmg", reason = "Alchemical Silver (Light Weapon)" } },
+]
+page = 284
+summary = "Hardness 8, 10 hp/in; bypasses DR/silver; -1 penalty to damage (min 1); not automatically masterwork (+20 gp light weapon)."
+
+[[equipment_modifiers]]
+id = "Alchemical Silver (Weapon/One-Handed)"
+name = "Alchemical Silver (One-Handed Weapon)"
+cost_gp = 90.0
+type_tags = ["BaseMaterial", "Weapon", "OneHanded"]
+item_types = ["Metal", "Silver"]
+replaces = ["Adamantine (Weapon)", "Alchemical Silver (Weapon/Light)", "Alchemical Silver (Weapon/Two-Handed)", "Cold Iron", "Darkwood (Weapon)", "Mithral (Weapon)"]
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "COMBAT.DAMAGE", operation = "add", value = { numerator = -1, denominator = 1 }, source = { source = "dmg", reason = "Alchemical Silver (One-Handed Weapon)" } } }, source = { source = "dmg", reason = "Alchemical Silver (One-Handed Weapon)" } },
+]
+page = 284
+summary = "Hardness 8, 10 hp/in; bypasses DR/silver; -1 penalty to damage (min 1); not automatically masterwork (+90 gp one-handed or single head)."
+
+[[equipment_modifiers]]
+id = "Alchemical Silver (Weapon/Two-Handed)"
+name = "Alchemical Silver (Two-Handed Weapon)"
+cost_gp = 180.0
+type_tags = ["BaseMaterial", "Weapon", "TwoHanded"]
+item_types = ["Metal", "Silver"]
+replaces = ["Adamantine (Weapon)", "Alchemical Silver (Weapon/Light)", "Alchemical Silver (Weapon/One-Handed)", "Cold Iron", "Darkwood (Weapon)", "Mithral (Weapon)"]
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "COMBAT.DAMAGE", operation = "add", value = { numerator = -1, denominator = 1 }, source = { source = "dmg", reason = "Alchemical Silver (Two-Handed Weapon)" } } }, source = { source = "dmg", reason = "Alchemical Silver (Two-Handed Weapon)" } },
+]
+page = 284
+summary = "Hardness 8, 10 hp/in; bypasses DR/silver; -1 penalty to damage (min 1); not automatically masterwork (+180 gp two-handed or double weapon)."
+
+[[equipment_modifiers]]
+id = "Cold Iron"
+name = "Cold Iron"
+cost_gp = 0.0
+type_tags = ["BaseMaterial", "Weapon", "Ammunition"]
+item_types = ["Metal", "ColdIron"]
+replaces = ["Adamantine (Weapon)", "Alchemical Silver (Weapon/Light)", "Alchemical Silver (Weapon/One-Handed)", "Alchemical Silver (Weapon/Two-Handed)", "Darkwood (Weapon)", "Mithral (Weapon)", "Adamantine (Ammunition)", "Alchemical Silver (Ammunition)", "Darkwood (Ammunition)"]
+page = 284
+summary = "Hardness 10, 30 hp/in; bypasses DR/cold iron; costs 2x base weapon/ammo price (+2,000 gp extra for magic enhancements, +40 gp/ammo); not auto-masterwork."
+
+[[equipment_modifiers]]
+id = "Darkwood (Shield)"
+name = "Darkwood (Shield)"
+cost_gp = 150.0
+type_tags = ["BaseMaterial", "MasterworkQuality", "Shield"]
+item_types = ["Wooden", "Darkwood", "Masterwork"]
+armor_check_penalty_delta = 2
+replaces = ["Adamantine (Shield)", "Dragonhide", "Mithral (Shield)"]
+page = 283
+summary = "Hardness 5, 10 hp/in; weight halved; ACP lessened by 2 total (includes masterwork); cost = base + 150 gp + 10 gp/lb of original weight."
+
+[[equipment_modifiers]]
+id = "Darkwood (Weapon)"
+name = "Darkwood (Weapon)"
+cost_gp = 300.0
+type_tags = ["BaseMaterial", "MasterworkQuality", "Weapon"]
+item_types = ["Wooden", "Darkwood", "Masterwork"]
+replaces = ["Adamantine (Weapon)", "Alchemical Silver (Weapon/Light)", "Alchemical Silver (Weapon/One-Handed)", "Alchemical Silver (Weapon/Two-Handed)", "Cold Iron", "Mithral (Weapon)"]
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "COMBAT.TOHIT", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Enhancement", source = { source = "dmg", reason = "Darkwood (Weapon)" } } }, source = { source = "dmg", reason = "Darkwood (Weapon)" } },
+]
+page = 283
+summary = "Hardness 5, 10 hp/in; weight halved; masterwork (+1 enhancement to attack) included; cost = base + 300 gp + 10 gp/lb of original weight."
+
+[[equipment_modifiers]]
+id = "Darkwood (Ammunition)"
+name = "Darkwood (Ammunition)"
+cost_gp = 6.0
+type_tags = ["BaseMaterial", "MasterworkQuality", "Ammunition"]
+item_types = ["Wooden", "Darkwood", "Masterwork"]
+replaces = ["Adamantine (Ammunition)", "Alchemical Silver (Ammunition)", "Cold Iron", "Mithral (Weapon)"]
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "COMBAT.TOHIT", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Enhancement", source = { source = "dmg", reason = "Darkwood (Ammunition)" } } }, source = { source = "dmg", reason = "Darkwood (Ammunition)" } },
+]
+page = 283
+summary = "Hardness 5, 10 hp/in; weight halved; masterwork (+1 enhancement to attack) included; cost = base + 6 gp + 10 gp/lb of original weight."
+
+[[equipment_modifiers]]
+id = "Dragonhide"
+name = "Dragonhide"
+cost_gp = 0.0
+type_tags = ["BaseMaterial", "MasterworkQuality", "Armor", "Shield"]
+item_types = ["Dragonhide", "Nonmetal", "Masterwork"]
+armor_check_penalty_delta = 1
+replaces = ["Adamantine (Armor/Light)", "Adamantine (Armor/Medium)", "Adamantine (Armor/Heavy)", "Mithral (Armor/Light)", "Mithral (Armor/Medium)", "Mithral (Armor/Heavy)", "Adamantine (Shield)", "Darkwood (Shield)", "Mithral (Shield)"]
+page = 284
+summary = "Hardness 10, 10 hp/in; nonmetal (Druid-legal); masterwork included (ACP lessened by 1); total price = 2 x (base cost + 150 gp masterwork)."
+
+[[equipment_modifiers]]
+id = "Mithral (Armor/Light)"
+name = "Mithral (Light Armor)"
+cost_gp = 1000.0
+type_tags = ["BaseMaterial", "MasterworkQuality", "Armor", "Light"]
+item_types = ["Metal", "Mithral", "Masterwork"]
+max_dex_bonus_delta = 2
+armor_check_penalty_delta = 3
+arcane_failure_delta = -10
+replaces = ["Adamantine (Armor/Light)", "Adamantine (Armor/Medium)", "Adamantine (Armor/Heavy)", "Dragonhide", "Mithral (Armor/Medium)", "Mithral (Armor/Heavy)"]
+page = 284
+summary = "Hardness 15, 30 hp/in; weight halved; Max Dex +2, ACP lessened by 3 (includes masterwork), ASF -10%."
+
+[[equipment_modifiers]]
+id = "Mithral (Armor/Medium)"
+name = "Mithral (Medium Armor)"
+cost_gp = 4000.0
+type_tags = ["BaseMaterial", "MasterworkQuality", "Armor", "Medium"]
+item_types = ["Metal", "Mithral", "Masterwork"]
+armor_types = ["Medium->Light"]
+max_dex_bonus_delta = 2
+armor_check_penalty_delta = 3
+arcane_failure_delta = -10
+replaces = ["Adamantine (Armor/Light)", "Adamantine (Armor/Medium)", "Adamantine (Armor/Heavy)", "Dragonhide", "Mithral (Armor/Light)", "Mithral (Armor/Heavy)"]
+page = 284
+summary = "Hardness 15, 30 hp/in; weight halved; treated as light armor; Max Dex +2, ACP lessened by 3 (includes masterwork), ASF -10%."
+
+[[equipment_modifiers]]
+id = "Mithral (Armor/Heavy)"
+name = "Mithral (Heavy Armor)"
+cost_gp = 9000.0
+type_tags = ["BaseMaterial", "MasterworkQuality", "Armor", "Heavy"]
+item_types = ["Metal", "Mithral", "Masterwork"]
+armor_types = ["Heavy->Medium"]
+max_dex_bonus_delta = 2
+armor_check_penalty_delta = 3
+arcane_failure_delta = -10
+replaces = ["Adamantine (Armor/Light)", "Adamantine (Armor/Medium)", "Adamantine (Armor/Heavy)", "Dragonhide", "Mithral (Armor/Light)", "Mithral (Armor/Medium)"]
+page = 284
+summary = "Hardness 15, 30 hp/in; weight halved; treated as medium armor; Max Dex +2, ACP lessened by 3 (includes masterwork), ASF -10%."
+
+[[equipment_modifiers]]
+id = "Mithral (Shield)"
+name = "Mithral (Shield)"
+cost_gp = 1000.0
+type_tags = ["BaseMaterial", "MasterworkQuality", "Shield"]
+item_types = ["Metal", "Mithral", "Masterwork"]
+max_dex_bonus_delta = 2
+armor_check_penalty_delta = 3
+arcane_failure_delta = -10
+replaces = ["Adamantine (Shield)", "Darkwood (Shield)", "Dragonhide"]
+page = 284
+summary = "Hardness 15, 30 hp/in; weight halved; Max Dex +2, ACP lessened by 3 (includes masterwork), ASF -10%."
+
+[[equipment_modifiers]]
+id = "Mithral (Weapon)"
+name = "Mithral (Weapon)"
+cost_gp = 0.0
+type_tags = ["BaseMaterial", "MasterworkQuality", "Weapon", "Ammunition", "Other"]
+item_types = ["Metal", "Mithral", "Masterwork"]
+replaces = ["Adamantine (Weapon)", "Alchemical Silver (Weapon/Light)", "Alchemical Silver (Weapon/One-Handed)", "Alchemical Silver (Weapon/Two-Handed)", "Cold Iron", "Darkwood (Weapon)", "Adamantine (Ammunition)", "Alchemical Silver (Ammunition)", "Darkwood (Ammunition)"]
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "COMBAT.TOHIT", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Enhancement", source = { source = "dmg", reason = "Mithral (Weapon)" } } }, source = { source = "dmg", reason = "Mithral (Weapon)" } },
+]
+page = 284
+summary = "Hardness 15, 30 hp/in; weight halved; masterwork (+1 enhancement to attack) included; cost = base + 500 gp per lb of original weight."
+
+[[equipment_modifiers]]
+id = "PLUS1A"
+name = "+1 (Enhancement to Armor)"
+plus = 1
+cost_gp = 1000.0
+type_tags = ["Enhancement", "Magic", "Armor"]
+item_types = ["Masterwork", "Enhancement", "Magic", "Plus1"]
+replaces = ["PLUS2A", "PLUS3A", "PLUS4A", "PLUS5A"]
+page = 217
+summary = "+1 enhancement bonus to armor AC (requires masterwork armor (+150 gp if base armor is not already masterwork))."
+
+[[equipment_modifiers]]
+id = "PLUS2A"
+name = "+2 (Enhancement to Armor)"
+plus = 2
+cost_gp = 4000.0
+type_tags = ["Enhancement", "Magic", "Armor"]
+item_types = ["Masterwork", "Enhancement", "Magic", "Plus2"]
+replaces = ["PLUS1A", "PLUS3A", "PLUS4A", "PLUS5A"]
+page = 217
+summary = "+2 enhancement bonus to armor AC (requires masterwork armor)."
+
+[[equipment_modifiers]]
+id = "PLUS3A"
+name = "+3 (Enhancement to Armor)"
+plus = 3
+cost_gp = 9000.0
+type_tags = ["Enhancement", "Magic", "Armor"]
+item_types = ["Masterwork", "Enhancement", "Magic", "Plus3"]
+replaces = ["PLUS1A", "PLUS2A", "PLUS4A", "PLUS5A"]
+page = 217
+summary = "+3 enhancement bonus to armor AC (requires masterwork armor)."
+
+[[equipment_modifiers]]
+id = "PLUS4A"
+name = "+4 (Enhancement to Armor)"
+plus = 4
+cost_gp = 16000.0
+type_tags = ["Enhancement", "Magic", "Armor"]
+item_types = ["Masterwork", "Enhancement", "Magic", "Plus4"]
+replaces = ["PLUS1A", "PLUS2A", "PLUS3A", "PLUS5A"]
+page = 217
+summary = "+4 enhancement bonus to armor AC (requires masterwork armor)."
+
+[[equipment_modifiers]]
+id = "PLUS5A"
+name = "+5 (Enhancement to Armor)"
+plus = 5
+cost_gp = 25000.0
+type_tags = ["Enhancement", "Magic", "Armor"]
+item_types = ["Masterwork", "Enhancement", "Magic", "Plus5"]
+replaces = ["PLUS1A", "PLUS2A", "PLUS3A", "PLUS4A"]
+page = 217
+summary = "+5 enhancement bonus to armor AC (requires masterwork armor)."
+
+[[equipment_modifiers]]
+id = "PLUS1S"
+name = "+1 (Enhancement to Shield)"
+plus = 1
+cost_gp = 1000.0
+type_tags = ["Enhancement", "Magic", "Shield"]
+item_types = ["Masterwork", "Enhancement", "Magic", "Plus1"]
+replaces = ["PLUS2S", "PLUS3S", "PLUS4S", "PLUS5S"]
+page = 217
+summary = "+1 enhancement bonus to shield AC (requires masterwork shield (+150 gp if base shield is not already masterwork))."
+
+[[equipment_modifiers]]
+id = "PLUS2S"
+name = "+2 (Enhancement to Shield)"
+plus = 2
+cost_gp = 4000.0
+type_tags = ["Enhancement", "Magic", "Shield"]
+item_types = ["Masterwork", "Enhancement", "Magic", "Plus2"]
+replaces = ["PLUS1S", "PLUS3S", "PLUS4S", "PLUS5S"]
+page = 217
+summary = "+2 enhancement bonus to shield AC (requires masterwork shield)."
+
+[[equipment_modifiers]]
+id = "PLUS3S"
+name = "+3 (Enhancement to Shield)"
+plus = 3
+cost_gp = 9000.0
+type_tags = ["Enhancement", "Magic", "Shield"]
+item_types = ["Masterwork", "Enhancement", "Magic", "Plus3"]
+replaces = ["PLUS1S", "PLUS2S", "PLUS4S", "PLUS5S"]
+page = 217
+summary = "+3 enhancement bonus to shield AC (requires masterwork shield)."
+
+[[equipment_modifiers]]
+id = "PLUS4S"
+name = "+4 (Enhancement to Shield)"
+plus = 4
+cost_gp = 16000.0
+type_tags = ["Enhancement", "Magic", "Shield"]
+item_types = ["Masterwork", "Enhancement", "Magic", "Plus4"]
+replaces = ["PLUS1S", "PLUS2S", "PLUS3S", "PLUS5S"]
+page = 217
+summary = "+4 enhancement bonus to shield AC (requires masterwork shield)."
+
+[[equipment_modifiers]]
+id = "PLUS5S"
+name = "+5 (Enhancement to Shield)"
+plus = 5
+cost_gp = 25000.0
+type_tags = ["Enhancement", "Magic", "Shield"]
+item_types = ["Masterwork", "Enhancement", "Magic", "Plus5"]
+replaces = ["PLUS1S", "PLUS2S", "PLUS3S", "PLUS4S"]
+page = 217
+summary = "+5 enhancement bonus to shield AC (requires masterwork shield)."
+
+[[equipment_modifiers]]
+id = "PLUS1W"
+name = "+1 (Enhancement to Weapon or Ammunition)"
+plus = 1
+cost_gp = 2000.0
+type_tags = ["Enhancement", "Magic", "Weapon", "Ammunition"]
+item_types = ["Masterwork", "Enhancement", "Magic", "Plus1"]
+replaces = ["PLUS2W", "PLUS3W", "PLUS4W", "PLUS5W"]
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "COMBAT.TOHIT", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Enhancement", source = { source = "dmg", reason = "+1 (Enhancement to Weapon or Ammunition)" } } }, source = { source = "dmg", reason = "+1 (Enhancement to Weapon or Ammunition)" } },
+  { phase = "equipment", action = { action = "modify", modifier = { target = "COMBAT.DAMAGE", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Enhancement", source = { source = "dmg", reason = "+1 (Enhancement to Weapon or Ammunition)" } } }, source = { source = "dmg", reason = "+1 (Enhancement to Weapon or Ammunition)" } },
+]
+page = 222
+summary = "+1 enhancement bonus to attack and damage (2,000 gp per weapon or 50 pieces of ammunition; +40 gp per single piece of ammo)."
+
+[[equipment_modifiers]]
+id = "PLUS2W"
+name = "+2 (Enhancement to Weapon or Ammunition)"
+plus = 2
+cost_gp = 8000.0
+type_tags = ["Enhancement", "Magic", "Weapon", "Ammunition"]
+item_types = ["Masterwork", "Enhancement", "Magic", "Plus2"]
+replaces = ["PLUS1W", "PLUS3W", "PLUS4W", "PLUS5W"]
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "COMBAT.TOHIT", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Enhancement", source = { source = "dmg", reason = "+2 (Enhancement to Weapon or Ammunition)" } } }, source = { source = "dmg", reason = "+2 (Enhancement to Weapon or Ammunition)" } },
+  { phase = "equipment", action = { action = "modify", modifier = { target = "COMBAT.DAMAGE", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Enhancement", source = { source = "dmg", reason = "+2 (Enhancement to Weapon or Ammunition)" } } }, source = { source = "dmg", reason = "+2 (Enhancement to Weapon or Ammunition)" } },
+]
+page = 222
+summary = "+2 enhancement bonus to attack and damage (8,000 gp per weapon or 50 ammo; +160 gp/ammo)."
+
+[[equipment_modifiers]]
+id = "PLUS3W"
+name = "+3 (Enhancement to Weapon or Ammunition)"
+plus = 3
+cost_gp = 18000.0
+type_tags = ["Enhancement", "Magic", "Weapon", "Ammunition"]
+item_types = ["Masterwork", "Enhancement", "Magic", "Plus3"]
+replaces = ["PLUS1W", "PLUS2W", "PLUS4W", "PLUS5W"]
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "COMBAT.TOHIT", operation = "add", value = { numerator = 3, denominator = 1 }, bonus_type = "Enhancement", source = { source = "dmg", reason = "+3 (Enhancement to Weapon or Ammunition)" } } }, source = { source = "dmg", reason = "+3 (Enhancement to Weapon or Ammunition)" } },
+  { phase = "equipment", action = { action = "modify", modifier = { target = "COMBAT.DAMAGE", operation = "add", value = { numerator = 3, denominator = 1 }, bonus_type = "Enhancement", source = { source = "dmg", reason = "+3 (Enhancement to Weapon or Ammunition)" } } }, source = { source = "dmg", reason = "+3 (Enhancement to Weapon or Ammunition)" } },
+]
+page = 222
+summary = "+3 enhancement bonus to attack and damage (18,000 gp per weapon or 50 ammo; +360 gp/ammo; overcomes cold iron/silver DR at +3)."
+
+[[equipment_modifiers]]
+id = "PLUS4W"
+name = "+4 (Enhancement to Weapon or Ammunition)"
+plus = 4
+cost_gp = 32000.0
+type_tags = ["Enhancement", "Magic", "Weapon", "Ammunition"]
+item_types = ["Masterwork", "Enhancement", "Magic", "Plus4"]
+replaces = ["PLUS1W", "PLUS2W", "PLUS3W", "PLUS5W"]
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "COMBAT.TOHIT", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Enhancement", source = { source = "dmg", reason = "+4 (Enhancement to Weapon or Ammunition)" } } }, source = { source = "dmg", reason = "+4 (Enhancement to Weapon or Ammunition)" } },
+  { phase = "equipment", action = { action = "modify", modifier = { target = "COMBAT.DAMAGE", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Enhancement", source = { source = "dmg", reason = "+4 (Enhancement to Weapon or Ammunition)" } } }, source = { source = "dmg", reason = "+4 (Enhancement to Weapon or Ammunition)" } },
+]
+page = 222
+summary = "+4 enhancement bonus to attack and damage (32,000 gp per weapon or 50 ammo; +640 gp/ammo; overcomes adamantine DR at +4)."
+
+[[equipment_modifiers]]
+id = "PLUS5W"
+name = "+5 (Enhancement to Weapon or Ammunition)"
+plus = 5
+cost_gp = 50000.0
+type_tags = ["Enhancement", "Magic", "Weapon", "Ammunition"]
+item_types = ["Masterwork", "Enhancement", "Magic", "Plus5"]
+replaces = ["PLUS1W", "PLUS2W", "PLUS3W", "PLUS4W"]
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "COMBAT.TOHIT", operation = "add", value = { numerator = 5, denominator = 1 }, bonus_type = "Enhancement", source = { source = "dmg", reason = "+5 (Enhancement to Weapon or Ammunition)" } } }, source = { source = "dmg", reason = "+5 (Enhancement to Weapon or Ammunition)" } },
+  { phase = "equipment", action = { action = "modify", modifier = { target = "COMBAT.DAMAGE", operation = "add", value = { numerator = 5, denominator = 1 }, bonus_type = "Enhancement", source = { source = "dmg", reason = "+5 (Enhancement to Weapon or Ammunition)" } } }, source = { source = "dmg", reason = "+5 (Enhancement to Weapon or Ammunition)" } },
+]
+page = 222
+summary = "+5 enhancement bonus to attack and damage (50,000 gp per weapon or 50 ammo; +1,000 gp/ammo; overcomes alignment DR at +5)."
+
+[[equipment_modifiers]]
+id = "Glamered"
+name = "Glamered"
+cost_gp = 2700.0
+type_tags = ["SpecialAbility", "Magic", "Armor"]
+item_types = ["Magic"]
+page = 219
+summary = "Command word transforms armor to look like normal clothing while retaining all armor properties."
+
+[[equipment_modifiers]]
+id = "Fortification (Light)"
+name = "Fortification (Light)"
+type_tags = ["SpecialAbility", "Magic", "Armor", "Shield", "Plus1Equivalent"]
+item_types = ["Magic"]
+replaces = ["Fortification (Moderate)", "Fortification (Heavy)"]
+page = 219
+summary = "+1 bonus equivalent; 25% chance to negate critical hits and sneak attacks."
+
+[[equipment_modifiers]]
+id = "Fortification (Moderate)"
+name = "Fortification (Moderate)"
+type_tags = ["SpecialAbility", "Magic", "Armor", "Shield", "Plus3Equivalent"]
+item_types = ["Magic"]
+replaces = ["Fortification (Light)", "Fortification (Heavy)"]
+page = 219
+summary = "+3 bonus equivalent; 75% chance to negate critical hits and sneak attacks."
+
+[[equipment_modifiers]]
+id = "Fortification (Heavy)"
+name = "Fortification (Heavy)"
+type_tags = ["SpecialAbility", "Magic", "Armor", "Shield", "Plus5Equivalent"]
+item_types = ["Magic"]
+replaces = ["Fortification (Light)", "Fortification (Moderate)"]
+page = 219
+summary = "+5 bonus equivalent; 100% chance to negate critical hits and sneak attacks."
+
+[[equipment_modifiers]]
+id = "Slick"
+name = "Slick"
+cost_gp = 3750.0
+type_tags = ["SpecialAbility", "Magic", "Armor"]
+item_types = ["Magic"]
+replaces = ["Slick (Improved)", "Slick (Greater)"]
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Escape Artist", operation = "add", value = { numerator = 5, denominator = 1 }, bonus_type = "Competence", source = { source = "dmg", reason = "Slick" } } }, source = { source = "dmg", reason = "Slick" } },
+]
+page = 219
+summary = "+5 competence bonus on wearer's Escape Artist checks."
+
+[[equipment_modifiers]]
+id = "Slick (Improved)"
+name = "Slick (Improved)"
+cost_gp = 15000.0
+type_tags = ["SpecialAbility", "Magic", "Armor"]
+item_types = ["Magic"]
+replaces = ["Slick", "Slick (Greater)"]
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Escape Artist", operation = "add", value = { numerator = 10, denominator = 1 }, bonus_type = "Competence", source = { source = "dmg", reason = "Slick (Improved)" } } }, source = { source = "dmg", reason = "Slick (Improved)" } },
+]
+page = 219
+summary = "+10 competence bonus on wearer's Escape Artist checks."
+
+[[equipment_modifiers]]
+id = "Slick (Greater)"
+name = "Slick (Greater)"
+cost_gp = 33750.0
+type_tags = ["SpecialAbility", "Magic", "Armor"]
+item_types = ["Magic"]
+replaces = ["Slick", "Slick (Improved)"]
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Escape Artist", operation = "add", value = { numerator = 15, denominator = 1 }, bonus_type = "Competence", source = { source = "dmg", reason = "Slick (Greater)" } } }, source = { source = "dmg", reason = "Slick (Greater)" } },
+]
+page = 219
+summary = "+15 competence bonus on wearer's Escape Artist checks."
+
+[[equipment_modifiers]]
+id = "Shadow"
+name = "Shadow"
+cost_gp = 3750.0
+type_tags = ["SpecialAbility", "Magic", "Armor"]
+item_types = ["Magic"]
+replaces = ["Shadow (Improved)", "Shadow (Greater)"]
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Hide", operation = "add", value = { numerator = 5, denominator = 1 }, bonus_type = "Competence", source = { source = "dmg", reason = "Shadow" } } }, source = { source = "dmg", reason = "Shadow" } },
+]
+page = 219
+summary = "+5 competence bonus on wearer's Hide checks."
+
+[[equipment_modifiers]]
+id = "Shadow (Improved)"
+name = "Shadow (Improved)"
+cost_gp = 15000.0
+type_tags = ["SpecialAbility", "Magic", "Armor"]
+item_types = ["Magic"]
+replaces = ["Shadow", "Shadow (Greater)"]
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Hide", operation = "add", value = { numerator = 10, denominator = 1 }, bonus_type = "Competence", source = { source = "dmg", reason = "Shadow (Improved)" } } }, source = { source = "dmg", reason = "Shadow (Improved)" } },
+]
+page = 219
+summary = "+10 competence bonus on wearer's Hide checks."
+
+[[equipment_modifiers]]
+id = "Shadow (Greater)"
+name = "Shadow (Greater)"
+cost_gp = 33750.0
+type_tags = ["SpecialAbility", "Magic", "Armor"]
+item_types = ["Magic"]
+replaces = ["Shadow", "Shadow (Improved)"]
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Hide", operation = "add", value = { numerator = 15, denominator = 1 }, bonus_type = "Competence", source = { source = "dmg", reason = "Shadow (Greater)" } } }, source = { source = "dmg", reason = "Shadow (Greater)" } },
+]
+page = 219
+summary = "+15 competence bonus on wearer's Hide checks."
+
+[[equipment_modifiers]]
+id = "Silent Moves"
+name = "Silent Moves"
+cost_gp = 3750.0
+type_tags = ["SpecialAbility", "Magic", "Armor"]
+item_types = ["Magic"]
+replaces = ["Silent Moves (Improved)", "Silent Moves (Greater)"]
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Move Silently", operation = "add", value = { numerator = 5, denominator = 1 }, bonus_type = "Competence", source = { source = "dmg", reason = "Silent Moves" } } }, source = { source = "dmg", reason = "Silent Moves" } },
+]
+page = 219
+summary = "+5 competence bonus on wearer's Move Silently checks."
+
+[[equipment_modifiers]]
+id = "Silent Moves (Improved)"
+name = "Silent Moves (Improved)"
+cost_gp = 15000.0
+type_tags = ["SpecialAbility", "Magic", "Armor"]
+item_types = ["Magic"]
+replaces = ["Silent Moves", "Silent Moves (Greater)"]
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Move Silently", operation = "add", value = { numerator = 10, denominator = 1 }, bonus_type = "Competence", source = { source = "dmg", reason = "Silent Moves (Improved)" } } }, source = { source = "dmg", reason = "Silent Moves (Improved)" } },
+]
+page = 219
+summary = "+10 competence bonus on wearer's Move Silently checks."
+
+[[equipment_modifiers]]
+id = "Silent Moves (Greater)"
+name = "Silent Moves (Greater)"
+cost_gp = 33750.0
+type_tags = ["SpecialAbility", "Magic", "Armor"]
+item_types = ["Magic"]
+replaces = ["Silent Moves", "Silent Moves (Improved)"]
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Move Silently", operation = "add", value = { numerator = 15, denominator = 1 }, bonus_type = "Competence", source = { source = "dmg", reason = "Silent Moves (Greater)" } } }, source = { source = "dmg", reason = "Silent Moves (Greater)" } },
+]
+page = 219
+summary = "+15 competence bonus on wearer's Move Silently checks."
+
+[[equipment_modifiers]]
+id = "Spell Resistance (13)"
+name = "Spell Resistance (13)"
+type_tags = ["SpecialAbility", "Magic", "Armor", "Shield", "Plus2Equivalent"]
+item_types = ["Magic"]
+spell_resistance = "13"
+replaces = ["Spell Resistance (15)", "Spell Resistance (17)", "Spell Resistance (19)"]
+page = 219
+summary = "+2 bonus equivalent; grants wearer spell resistance 13."
+
+[[equipment_modifiers]]
+id = "Spell Resistance (15)"
+name = "Spell Resistance (15)"
+type_tags = ["SpecialAbility", "Magic", "Armor", "Shield", "Plus3Equivalent"]
+item_types = ["Magic"]
+spell_resistance = "15"
+replaces = ["Spell Resistance (13)", "Spell Resistance (17)", "Spell Resistance (19)"]
+page = 219
+summary = "+3 bonus equivalent; grants wearer spell resistance 15."
+
+[[equipment_modifiers]]
+id = "Spell Resistance (17)"
+name = "Spell Resistance (17)"
+type_tags = ["SpecialAbility", "Magic", "Armor", "Shield", "Plus4Equivalent"]
+item_types = ["Magic"]
+spell_resistance = "17"
+replaces = ["Spell Resistance (13)", "Spell Resistance (15)", "Spell Resistance (19)"]
+page = 219
+summary = "+4 bonus equivalent; grants wearer spell resistance 17."
+
+[[equipment_modifiers]]
+id = "Spell Resistance (19)"
+name = "Spell Resistance (19)"
+type_tags = ["SpecialAbility", "Magic", "Armor", "Shield", "Plus5Equivalent"]
+item_types = ["Magic"]
+spell_resistance = "19"
+replaces = ["Spell Resistance (13)", "Spell Resistance (15)", "Spell Resistance (17)"]
+page = 219
+summary = "+5 bonus equivalent; grants wearer spell resistance 19."
+
+[[equipment_modifiers]]
+id = "Acid Resistance"
+name = "Acid Resistance"
+cost_gp = 18000.0
+type_tags = ["SpecialAbility", "Magic", "Armor", "Shield"]
+item_types = ["Magic"]
+replaces = ["Acid Resistance (Improved)", "Acid Resistance (Greater)"]
+page = 218
+summary = "Absorbs the first 10 points of acid damage per attack."
+
+[[equipment_modifiers]]
+id = "Acid Resistance (Improved)"
+name = "Acid Resistance (Improved)"
+cost_gp = 42000.0
+type_tags = ["SpecialAbility", "Magic", "Armor", "Shield"]
+item_types = ["Magic"]
+replaces = ["Acid Resistance", "Acid Resistance (Greater)"]
+page = 218
+summary = "Absorbs the first 20 points of acid damage per attack."
+
+[[equipment_modifiers]]
+id = "Acid Resistance (Greater)"
+name = "Acid Resistance (Greater)"
+cost_gp = 66000.0
+type_tags = ["SpecialAbility", "Magic", "Armor", "Shield"]
+item_types = ["Magic"]
+replaces = ["Acid Resistance", "Acid Resistance (Improved)"]
+page = 218
+summary = "Absorbs the first 30 points of acid damage per attack."
+
+[[equipment_modifiers]]
+id = "Cold Resistance"
+name = "Cold Resistance"
+cost_gp = 18000.0
+type_tags = ["SpecialAbility", "Magic", "Armor", "Shield"]
+item_types = ["Magic"]
+replaces = ["Cold Resistance (Improved)", "Cold Resistance (Greater)"]
+page = 218
+summary = "Absorbs the first 10 points of cold damage per attack."
+
+[[equipment_modifiers]]
+id = "Cold Resistance (Improved)"
+name = "Cold Resistance (Improved)"
+cost_gp = 42000.0
+type_tags = ["SpecialAbility", "Magic", "Armor", "Shield"]
+item_types = ["Magic"]
+replaces = ["Cold Resistance", "Cold Resistance (Greater)"]
+page = 218
+summary = "Absorbs the first 20 points of cold damage per attack."
+
+[[equipment_modifiers]]
+id = "Cold Resistance (Greater)"
+name = "Cold Resistance (Greater)"
+cost_gp = 66000.0
+type_tags = ["SpecialAbility", "Magic", "Armor", "Shield"]
+item_types = ["Magic"]
+replaces = ["Cold Resistance", "Cold Resistance (Improved)"]
+page = 218
+summary = "Absorbs the first 30 points of cold damage per attack."
+
+[[equipment_modifiers]]
+id = "Electricity Resistance"
+name = "Electricity Resistance"
+cost_gp = 18000.0
+type_tags = ["SpecialAbility", "Magic", "Armor", "Shield"]
+item_types = ["Magic"]
+replaces = ["Electricity Resistance (Improved)", "Electricity Resistance (Greater)"]
+page = 218
+summary = "Absorbs the first 10 points of electricity damage per attack."
+
+[[equipment_modifiers]]
+id = "Electricity Resistance (Improved)"
+name = "Electricity Resistance (Improved)"
+cost_gp = 42000.0
+type_tags = ["SpecialAbility", "Magic", "Armor", "Shield"]
+item_types = ["Magic"]
+replaces = ["Electricity Resistance", "Electricity Resistance (Greater)"]
+page = 218
+summary = "Absorbs the first 20 points of electricity damage per attack."
+
+[[equipment_modifiers]]
+id = "Electricity Resistance (Greater)"
+name = "Electricity Resistance (Greater)"
+cost_gp = 66000.0
+type_tags = ["SpecialAbility", "Magic", "Armor", "Shield"]
+item_types = ["Magic"]
+replaces = ["Electricity Resistance", "Electricity Resistance (Improved)"]
+page = 218
+summary = "Absorbs the first 30 points of electricity damage per attack."
+
+[[equipment_modifiers]]
+id = "Fire Resistance"
+name = "Fire Resistance"
+cost_gp = 18000.0
+type_tags = ["SpecialAbility", "Magic", "Armor", "Shield"]
+item_types = ["Magic"]
+replaces = ["Fire Resistance (Improved)", "Fire Resistance (Greater)"]
+page = 219
+summary = "Absorbs the first 10 points of fire damage per attack."
+
+[[equipment_modifiers]]
+id = "Fire Resistance (Improved)"
+name = "Fire Resistance (Improved)"
+cost_gp = 42000.0
+type_tags = ["SpecialAbility", "Magic", "Armor", "Shield"]
+item_types = ["Magic"]
+replaces = ["Fire Resistance", "Fire Resistance (Greater)"]
+page = 219
+summary = "Absorbs the first 20 points of fire damage per attack."
+
+[[equipment_modifiers]]
+id = "Fire Resistance (Greater)"
+name = "Fire Resistance (Greater)"
+cost_gp = 66000.0
+type_tags = ["SpecialAbility", "Magic", "Armor", "Shield"]
+item_types = ["Magic"]
+replaces = ["Fire Resistance", "Fire Resistance (Improved)"]
+page = 219
+summary = "Absorbs the first 30 points of fire damage per attack."
+
+[[equipment_modifiers]]
+id = "Sonic Resistance"
+name = "Sonic Resistance"
+cost_gp = 18000.0
+type_tags = ["SpecialAbility", "Magic", "Armor", "Shield"]
+item_types = ["Magic"]
+replaces = ["Sonic Resistance (Improved)", "Sonic Resistance (Greater)"]
+page = 219
+summary = "Absorbs the first 10 points of sonic damage per attack."
+
+[[equipment_modifiers]]
+id = "Sonic Resistance (Improved)"
+name = "Sonic Resistance (Improved)"
+cost_gp = 42000.0
+type_tags = ["SpecialAbility", "Magic", "Armor", "Shield"]
+item_types = ["Magic"]
+replaces = ["Sonic Resistance", "Sonic Resistance (Greater)"]
+page = 219
+summary = "Absorbs the first 20 points of sonic damage per attack."
+
+[[equipment_modifiers]]
+id = "Sonic Resistance (Greater)"
+name = "Sonic Resistance (Greater)"
+cost_gp = 66000.0
+type_tags = ["SpecialAbility", "Magic", "Armor", "Shield"]
+item_types = ["Magic"]
+replaces = ["Sonic Resistance", "Sonic Resistance (Improved)"]
+page = 219
+summary = "Absorbs the first 30 points of sonic damage per attack."
+
+[[equipment_modifiers]]
+id = "Ghost Touch (Armor)"
+name = "Ghost Touch (Armor/Shield)"
+type_tags = ["SpecialAbility", "Magic", "Armor", "Shield", "Plus3Equivalent"]
+item_types = ["Magic"]
+page = 219
+summary = "+3 bonus equivalent; armor/shield and its enhancement bonus apply against incorporeal touch attacks, and armor can be worn by incorporeal creatures."
+
+[[equipment_modifiers]]
+id = "Invulnerability"
+name = "Invulnerability"
+type_tags = ["SpecialAbility", "Magic", "Armor", "Plus3Equivalent"]
+item_types = ["Magic"]
+damage_reduction = ["5/magic"]
+page = 219
+summary = "+3 bonus equivalent; grants wearer damage reduction 5/magic."
+
+[[equipment_modifiers]]
+id = "Wild"
+name = "Wild"
+type_tags = ["SpecialAbility", "Magic", "Armor", "Shield", "Plus3Equivalent"]
+item_types = ["Magic"]
+page = 219
+summary = "+3 bonus equivalent; preserves armor/shield bonus and enhancement bonus while wearer is in wild shape (no ACP or ASF applies while melded)."
+
+[[equipment_modifiers]]
+id = "Etherealness"
+name = "Etherealness"
+cost_gp = 49000.0
+type_tags = ["SpecialAbility", "Magic", "Armor"]
+item_types = ["Magic"]
+page = 219
+summary = "Wearer can become ethereal (as ethereal jaunt) 1/day on command."
+
+[[equipment_modifiers]]
+id = "Undead Controlling"
+name = "Undead Controlling"
+cost_gp = 49000.0
+type_tags = ["SpecialAbility", "Magic", "Armor", "Shield"]
+item_types = ["Magic"]
+page = 219
+summary = "Wearer can control up to 26 HD of undead per day (as control undead) upon command."
+
+[[equipment_modifiers]]
+id = "Arrow Catching"
+name = "Arrow Catching"
+type_tags = ["SpecialAbility", "Magic", "Shield", "Plus1Equivalent"]
+item_types = ["Magic"]
+page = 218
+summary = "+1 bonus equivalent; grants +1 deflection bonus to AC against ranged weapons and attracts ranged attacks aimed within 5 ft toward the wielder."
+
+[[equipment_modifiers]]
+id = "Bashing"
+name = "Bashing"
+type_tags = ["SpecialAbility", "Magic", "Shield", "Plus1Equivalent"]
+item_types = ["Bashing", "Weapon", "Melee", "Magic"]
+page = 218
+summary = "+1 bonus equivalent; shield bash deals damage as two size categories larger (1d6 light, 1d8 heavy) and acts as a +1 weapon (not +1 AC)."
+
+[[equipment_modifiers]]
+id = "Blinding"
+name = "Blinding"
+type_tags = ["SpecialAbility", "Magic", "Shield", "Plus1Equivalent"]
+item_types = ["Magic"]
+page = 218
+summary = "+1 bonus equivalent; 2/day on command flashes bright light, blinding foes within 20 ft for 1d4 rounds (Ref DC 14 negates)."
+
+[[equipment_modifiers]]
+id = "Animated"
+name = "Animated"
+type_tags = ["SpecialAbility", "Magic", "Shield", "Plus2Equivalent"]
+item_types = ["Magic"]
+page = 218
+summary = "+2 bonus equivalent; floats within 2 ft. on command, protecting wielder and freeing both hands (only one shield at a time; normal ACP, ASF, and nonproficiency penalties still apply)."
+
+[[equipment_modifiers]]
+id = "Arrow Deflection"
+name = "Arrow Deflection"
+type_tags = ["SpecialAbility", "Magic", "Shield", "Plus2Equivalent"]
+item_types = ["Magic"]
+page = 218
+summary = "+2 bonus equivalent; once per round deflects one ranged weapon that would hit (Ref DC 20 + weapon enhancement bonus)."
+
+[[equipment_modifiers]]
+id = "Reflecting"
+name = "Reflecting"
+type_tags = ["SpecialAbility", "Magic", "Shield", "Plus5Equivalent"]
+item_types = ["Magic"]
+page = 219
+summary = "+5 bonus equivalent; 1/day reflects a targeted spell back upon its caster as spell turning."
+
+[[equipment_modifiers]]
+id = "Bane"
+name = "Bane"
+plus = 1
+type_tags = ["SpecialAbility", "Magic", "Weapon", "Melee", "Ranged", "Ammunition"]
+item_types = ["Magic"]
+page = 224
+summary = "Against a designated foe type, weapon enhancement bonus is +2 higher and deals +2d6 bonus damage."
+
+[[equipment_modifiers]]
+id = "Defending"
+name = "Defending"
+plus = 1
+type_tags = ["SpecialAbility", "Magic", "Weapon", "Melee"]
+item_types = ["Magic"]
+page = 224
+summary = "Free action before attacking to transfer some or all of the weapon's enhancement bonus to AC (stacks with all bonuses)."
+
+[[equipment_modifiers]]
+id = "Distance"
+name = "Distance"
+plus = 1
+type_tags = ["SpecialAbility", "Magic", "Weapon", "Ranged", "Thrown"]
+item_types = ["Magic"]
+page = 224
+summary = "Ranged weapons only (NOT ammunition); doubles the weapon's range increment."
+
+[[equipment_modifiers]]
+id = "Flaming"
+name = "Flaming"
+plus = 1
+type_tags = ["SpecialAbility", "Magic", "Weapon", "Melee", "Ranged", "Ammunition"]
+item_types = ["Magic"]
+page = 224
+summary = "Deals +1d6 fire damage on hit (bestowed on ammunition if on a projectile weapon)."
+
+[[equipment_modifiers]]
+id = "Frost"
+name = "Frost"
+plus = 1
+type_tags = ["SpecialAbility", "Magic", "Weapon", "Melee", "Ranged", "Ammunition"]
+item_types = ["Magic"]
+page = 224
+summary = "Deals +1d6 cold damage on hit (bestowed on ammunition if on a projectile weapon)."
+
+[[equipment_modifiers]]
+id = "Ghost Touch"
+name = "Ghost Touch"
+plus = 1
+type_tags = ["SpecialAbility", "Magic", "Weapon", "Melee", "Ranged", "Ammunition"]
+item_types = ["Magic"]
+page = 224
+summary = "Deals full normal damage against incorporeal creatures without miss chance; usable by incorporeal creatures."
+
+[[equipment_modifiers]]
+id = "Keen"
+name = "Keen"
+plus = 1
+type_tags = ["SpecialAbility", "Magic", "Weapon", "Melee", "Piercing", "Slashing"]
+item_types = ["Magic"]
+page = 225
+summary = "Errata 2004-03: Melee piercing or slashing weapons only; doubles threat range (does not stack with Improved Critical or keen edge)."
+
+[[equipment_modifiers]]
+id = "Ki Focus"
+name = "Ki Focus"
+plus = 1
+type_tags = ["SpecialAbility", "Magic", "Weapon", "Melee"]
+item_types = ["Magic"]
+page = 225
+summary = "Melee weapons only; wielder can channel ki attacks (stunning fist, quivering palm, etc.) through the weapon."
+
+[[equipment_modifiers]]
+id = "Merciful"
+name = "Merciful"
+plus = 1
+type_tags = ["SpecialAbility", "Magic", "Weapon", "Melee", "Ranged", "Ammunition"]
+item_types = ["Magic"]
+page = 225
+summary = "Deals +1d6 damage and converts all weapon damage to nonlethal (can be suppressed/resumed as a free action)."
+
+[[equipment_modifiers]]
+id = "Mighty Cleaving"
+name = "Mighty Cleaving"
+plus = 1
+type_tags = ["SpecialAbility", "Magic", "Weapon", "Melee"]
+item_types = ["Magic"]
+page = 225
+summary = "Melee weapons only; allows one extra cleave attempt per round if wielder has the Cleave feat."
+
+[[equipment_modifiers]]
+id = "Returning"
+name = "Returning"
+plus = 1
+type_tags = ["SpecialAbility", "Magic", "Weapon", "Ranged", "Thrown"]
+item_types = ["Magic"]
+page = 225
+summary = "Thrown weapons only; flies back to the thrower's hand just before their next turn."
+
+[[equipment_modifiers]]
+id = "Seeking"
+name = "Seeking"
+plus = 1
+type_tags = ["SpecialAbility", "Magic", "Weapon", "Ranged", "Thrown"]
+item_types = ["Magic"]
+page = 225
+summary = "Ranged weapons only; veers toward target, negating miss chances such as concealment (wielder must still aim at right square)."
+
+[[equipment_modifiers]]
+id = "Shock"
+name = "Shock"
+plus = 1
+type_tags = ["SpecialAbility", "Magic", "Weapon", "Melee", "Ranged", "Ammunition"]
+item_types = ["Magic"]
+page = 225
+summary = "Deals +1d6 electricity damage on hit (bestowed on ammunition if on a projectile weapon)."
+
+[[equipment_modifiers]]
+id = "Spell Storing"
+name = "Spell Storing"
+plus = 1
+type_tags = ["SpecialAbility", "Magic", "Weapon", "Melee"]
+item_types = ["Magic"]
+page = 225
+summary = "Melee weapons only; stores one targeted spell of up to 3rd level (1 standard action casting time) and discharges it on hit."
+
+[[equipment_modifiers]]
+id = "Throwing"
+name = "Throwing"
+plus = 1
+type_tags = ["SpecialAbility", "Magic", "Weapon", "Melee"]
+item_types = ["Magic", "Ranged", "Thrown"]
+page = 225
+summary = "Melee weapons only; allows weapon to be thrown with a 10-ft range increment by proficient wielders."
+
+[[equipment_modifiers]]
+id = "Thundering"
+name = "Thundering"
+plus = 1
+type_tags = ["SpecialAbility", "Magic", "Weapon", "Melee", "Ranged", "Ammunition"]
+item_types = ["Magic"]
+page = 225
+summary = "Deals +1d8/+2d8/+3d8 sonic damage on critical hit (x2/x3/x4) and permanently deafens target (Fort DC 14 negates)."
+
+[[equipment_modifiers]]
+id = "Vicious"
+name = "Vicious"
+plus = 1
+type_tags = ["SpecialAbility", "Magic", "Weapon", "Melee"]
+item_types = ["Magic"]
+page = 226
+summary = "Melee weapons only; deals +2d6 damage to target and 1d6 damage to wielder on each hit."
+
+[[equipment_modifiers]]
+id = "Anarchic"
+name = "Anarchic"
+plus = 2
+type_tags = ["SpecialAbility", "Magic", "Weapon", "Melee", "Ranged", "Ammunition", "Chaotic"]
+item_types = ["Magic", "Chaotic"]
+page = 223
+summary = "Chaotic-aligned; +2d6 damage vs lawful foes; bestows 1 negative level on lawful wielder while held."
+
+[[equipment_modifiers]]
+id = "Axiomatic"
+name = "Axiomatic"
+plus = 2
+type_tags = ["SpecialAbility", "Magic", "Weapon", "Melee", "Ranged", "Ammunition", "Lawful"]
+item_types = ["Magic", "Lawful"]
+page = 223
+summary = "Lawful-aligned; +2d6 damage vs chaotic foes; bestows 1 negative level on chaotic wielder while held."
+
+[[equipment_modifiers]]
+id = "Disruption"
+name = "Disruption"
+plus = 2
+type_tags = ["SpecialAbility", "Magic", "Weapon", "Melee", "Bludgeoning"]
+item_types = ["Magic"]
+page = 224
+summary = "Melee bludgeoning weapons only; undead struck must succeed on Will DC 14 or be destroyed."
+
+[[equipment_modifiers]]
+id = "Flaming Burst"
+name = "Flaming Burst"
+plus = 2
+type_tags = ["SpecialAbility", "Magic", "Weapon", "Melee", "Ranged", "Ammunition"]
+item_types = ["Magic"]
+page = 224
+summary = "Deals +1d6 fire damage plus +1d10/+2d10/+3d10 fire damage on critical hit (x2/x3/x4)."
+
+[[equipment_modifiers]]
+id = "Holy"
+name = "Holy"
+plus = 2
+type_tags = ["SpecialAbility", "Magic", "Weapon", "Melee", "Ranged", "Ammunition", "Good"]
+item_types = ["Magic", "Good"]
+page = 225
+summary = "Good-aligned; +2d6 damage vs evil foes; bestows 1 negative level on evil wielder while held."
+
+[[equipment_modifiers]]
+id = "Icy Burst"
+name = "Icy Burst"
+plus = 2
+type_tags = ["SpecialAbility", "Magic", "Weapon", "Melee", "Ranged", "Ammunition"]
+item_types = ["Magic"]
+page = 225
+summary = "Deals +1d6 cold damage plus +1d10/+2d10/+3d10 cold damage on critical hit (x2/x3/x4)."
+
+[[equipment_modifiers]]
+id = "Shocking Burst"
+name = "Shocking Burst"
+plus = 2
+type_tags = ["SpecialAbility", "Magic", "Weapon", "Melee", "Ranged", "Ammunition"]
+item_types = ["Magic"]
+page = 225
+summary = "Deals +1d6 electricity damage plus +1d10/+2d10/+3d10 electricity damage on critical hit (x2/x3/x4)."
+
+[[equipment_modifiers]]
+id = "Unholy"
+name = "Unholy"
+plus = 2
+type_tags = ["SpecialAbility", "Magic", "Weapon", "Melee", "Ranged", "Ammunition", "Evil"]
+item_types = ["Magic", "Evil"]
+page = 226
+summary = "Evil-aligned; +2d6 damage vs good foes; bestows 1 negative level on good wielder while held."
+
+[[equipment_modifiers]]
+id = "Wounding"
+name = "Wounding"
+plus = 2
+type_tags = ["SpecialAbility", "Magic", "Weapon", "Melee"]
+item_types = ["Magic"]
+page = 226
+summary = "Melee weapons only; deals 1 point of Constitution damage per hit (3.5e update)."
+
+[[equipment_modifiers]]
+id = "Speed"
+name = "Speed"
+plus = 3
+type_tags = ["SpecialAbility", "Magic", "Weapon", "Melee", "Ranged"]
+item_types = ["Magic"]
+page = 225
+summary = "+3 bonus (3.5e update); grants 1 extra attack at highest BAB during full attack (does not stack with haste)."
+
+[[equipment_modifiers]]
+id = "Brilliant Energy"
+name = "Brilliant Energy"
+plus = 4
+type_tags = ["SpecialAbility", "Magic", "Weapon", "Melee", "Thrown", "Ammunition"]
+item_types = ["Magic"]
+page = 224
+summary = "Melee, thrown, or ammunition only; ignores armor/shield AC bonuses (incl. enhancement); cannot harm undead, constructs, or objects."
+
+[[equipment_modifiers]]
+id = "Dancing"
+name = "Dancing"
+plus = 4
+type_tags = ["SpecialAbility", "Magic", "Weapon", "Melee"]
+item_types = ["Magic"]
+page = 224
+summary = "Melee weapons only; standard action to loose, fighting independently for 4 rounds using wielder's BAB before dropping."
+
+[[equipment_modifiers]]
+id = "Vorpal"
+name = "Vorpal"
+plus = 5
+type_tags = ["SpecialAbility", "Magic", "Weapon", "Melee", "Slashing"]
+item_types = ["Magic"]
+page = 226
+summary = "Melee slashing weapons only; on natural 20 (confirmed critical hit) severs opponent's head (3.5e update)."

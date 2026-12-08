@@ -1,0 +1,902 @@
+format = "gladius.module"
+
+# ==============================================================================
+# D&D 3.0e (3.5e-Adapted) Book of Vile Darkness — Chapter 5: Prestige Classes
+# (18 Prestige Classes, pp. 52–76)
+#
+# Semantic Authority & .LST Hygiene Notes:
+#   - Stripped all 6 hidden `Corrupted` / `Corrupted Spells (...)` pseudo-class
+#     carriers from `bv_classes.lst` (Corrupt spells use native prepared-caster
+#     spell lists and `Corrupt` descriptor/class tags).
+#   - Fixed PCGen .lst bugs against BoVD RAW prose & tables:
+#     * Cancer Mage: Knowledge (Nature) 2 ranks prerequisite restored (matching
+#       BoVD p. 52); 3.0e Wilderness Lore/Pick Pocket adapted to Survival/Sleight
+#       of Hand.
+#     * Disciple of Dispater: Fixed 1-level off-by-one shift across L1–L9 features
+#       (L1 Device Lore, L2 Iron Hews, L3 Rusting Grasp, L4 Iron Power +1, L5
+#       Summon Erinyes, L6 Greater Iron Hews, L7 Ironskin, L8 Iron Power +2,
+#       L9 Summon 1d4 Erinyes, L10 Iron Body) and saves (good Fort/Will, poor Ref).
+#     * Lifedrinker: Fixed Special Attack Boost (Empower) level to L4 per RAW text.
+#     * Soul Eater: Fixed inverted PCGen `PRERACE:Humanoid` bug — RAW p. 66
+#       requires "Any living nonhumanoid" (`!Humanoid`, `!Undead`, `!Construct`).
+#     * Thrall of Juiblex: Fixed saves (good Fort, poor Ref/Will) and L9 Summon
+#       Major Demon.
+#     * Vermin Lord: Restored missing 10th-level `+1 existing spellcasting class`
+#       advancement (6/10 total: L1, L3, L5, L7, L9, L10 per p. 74).
+#   - Cross-Book Disambiguation:
+#     * `Ur-Priest (BoVD)` preserves the distinct BoVD printing (requiring `Malign
+#       Spell Focus` and rebuking undead at full class level) without colliding
+#       with `complete_divine`'s 3.5e `Ur-Priest`.
+# ==============================================================================
+
+[[classes]]
+id = "Cancer Mage"
+name = "Cancer Mage"
+zh_name = "癌法师"
+description = "10-level pestilent assassin-mystic hosting every contagion without harm, bonding with an intelligent tumor companion, crafting tatterdemalion rag-armor, and dissolving into an airborne living disease."
+kind = "prestige"
+hit_die = 6
+max_level = 10
+attack = "three_quarter"
+fortitude = "good"
+reflex = "poor"
+will = "good"
+skill_points = 6
+class_skills = ["Balance", "Bluff", "Climb", "TYPE.Craft", "Disable Device", "Disguise", "Escape Artist", "Gather Information", "Heal", "Hide", "Intimidate", "Jump", "Knowledge (Nature)", "Listen", "Move Silently", "TYPE.Profession", "Ride", "Search", "Sense Motive", "Sleight of Hand", "Spot", "Survival", "Swim", "Tumble", "Use Rope"]
+page = 52
+requirements = [
+  { alignment = { allowed = ["LE", "NE", "CE"] } },
+  { base_save = { save = "Fortitude", min = 5 } },
+  { skill_ranks = { specs = [
+    { name = "Heal", is_type = false, min_ranks = 3 },
+    { name = "Hide", is_type = false, min_ranks = 6 },
+    { name = "Knowledge (Nature)", is_type = false, min_ranks = 2 },
+    { name = "Move Silently", is_type = false, min_ranks = 6 },
+  ], min_count = 4 } },
+  { ability_requirement = { category = "FEAT", wanted = [
+    { kind = "name", value = "Great Fortitude" },
+    { kind = "name", value = "Poison Immunity" },
+    { kind = "name", value = "Toughness" },
+  ], excluded = [], min_count = 3 } },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Proficient with all simple and martial weapons, all armor, and shields (must have previously suffered from both a disease and a poison)." },
+  { level = 1, name = "Disease Host & Sneak Attack +1d6", summary = "Ex: Suffer zero ill effects from any disease while carrying all encountered diseases (remove disease deals 1d6/CL damage, Fort negates, and suppresses Cancerous Companion 1d10 days); gain +1d6 Sneak Attack (+2d6 at L5, +3d6 at L9)." },
+  { level = 2, name = "Cancerous Companion & Contagion", summary = "Ex/Sp: Sentient telepathic tumor grows on body (blindsight 30 ft., Int 5 + class level; grants Evasion L4, Uncanny Dodge L5, 50% mind-affecting absorption L6, autonomous SLA action 1/day L4 & 2/day L7, 1-ft. touch tendril L9, blindsight 60 ft. L10); touch casts contagion 1/day/class level (DC 13 + Wis mod)." },
+  { level = 3, name = "Tatterdemalion & Poison", summary = "Ex/Sp: Fashion discarded rags into masterwork light armor (+4 armor AC, +5 max Dex, -1 ACP, 15% ASF, 20 lb., functions only for L3+ Cancer Mage); touch casts poison 1/day/class level (DC 14 + Wis mod)." },
+  { level = 4, name = "Children of the Night 1/day", summary = "Su: Standard action calls 2d6 Small monstrous spiders, 4d8 dire rats, or 10d10 bats (arriving in 2d6 rounds, serving 10 min/class level)." },
+  { level = 5, name = "Sneak Attack +2d6 & Viral Agent", summary = "Ex/Su: Sneak Attack rises to +2d6; invest 1 Int point into an internal disease delivered via contagion to spy telepathically on its host within 1 mile/class level." },
+  { level = 6, name = "Infected Wound", summary = "Ex: 1/day/class level on a melee hit, inflict 1 Con damage immediately plus 1d6 Con damage 1 hour later (Fort DC 10 + class level + Wis mod negates secondary)." },
+  { level = 7, name = "Insect Armor & Insect Plague 1/day", summary = "Su/Sp: Crawling vermin grant +4 natural armor bonus while wearing light or no armor; cast insect plague 1/day (CL = class level)." },
+  { level = 8, name = "Viral Ally", summary = "Su: Invest 3 Int points into a disease delivered via contagion to control a humanoid host as dominate person for as long as the disease persists." },
+  { level = 9, name = "Sneak Attack +3d6", summary = "Ex: Class Sneak Attack bonus increases to +3d6." },
+  { level = 10, name = "Disease Form 1/day", summary = "Su: Transform into an invisible, intangible airborne disease (infects target within 100 ft. or within 10 ft., Fort DC 20; deals 1d3 Con/day and forces Cha mod/day rounds of controlled actions, Will DC 18 + Wis mod)." },
+]
+[classes.magic]
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple", "Martial"], weapons = [], armor = ["light", "medium", "heavy"], shields = ["buckler", "light", "heavy"] },
+]
+
+[[classes]]
+id = "Demonologist"
+name = "Demonologist"
+zh_name = "恶魔学者"
+description = "10-level Chaotic Evil abyssal summoner casting spontaneous 1st–4th Cha arcane spells, binding a quasit familiar, accelerating Summon Monster lists up to +4 tiers for chaotic evil outsiders, and compelling demons."
+kind = "prestige"
+hit_die = 4
+max_level = 10
+attack = "half"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 4
+class_skills = ["Bluff", "Concentration", "Craft (Alchemy)", "Decipher Script", "Forgery", "Intimidate", "Knowledge (Arcana)", "Knowledge (Religion)", "Knowledge (The Planes)", "Ride", "Sense Motive", "Spellcraft"]
+page = 54
+requirements = [
+  { alignment = { allowed = ["CE"] } },
+  { skill_ranks = { specs = [
+    { name = "Knowledge (Arcana)", is_type = false, min_ranks = 4 },
+    { name = "Knowledge (The Planes)", is_type = false, min_ranks = 8 },
+  ], min_count = 2 } },
+  { ability_requirement = { category = "FEAT", wanted = [
+    { kind = "name", value = "Evil Brand" },
+    { kind = "name", value = "Malign Spell Focus" },
+    { kind = "name", value = "Sacrificial Mastery" },
+  ], excluded = [], min_count = 3 } },
+  { spell_school = { specs = [{ school = "Conjuration", min_level = 1 }], count = 6 } },
+  { spell_school = { specs = [{ school = "Conjuration", min_level = 3 }], count = 1 } },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Gains no new weapon, armor, or shield proficiencies." },
+  { level = 1, name = "Spells & Charm Demon 1/day", summary = "Spontaneously casts 1st–4th Cha-based arcane spells from the entire Demonologist spell list; 1/day charm a CE outsider as charm person (ignores SR, Will DC 11 + Cha mod) (Sp)." },
+  { level = 2, name = "Quasit Familiar", summary = "Ex: Gain a quasit familiar using Demonologist level as master level (devours and replaces any existing familiar without XP loss)." },
+  { level = 3, name = "Summoning Mastery (+2 Lists)", summary = "Su: Summon monster spells pull chaotic evil creatures from the list 2 spell levels higher (+3 levels at L6, +4 levels at L9)." },
+  { level = 4, name = "Abyssal Resistances", summary = "Su: Gain acid resistance 10, cold resistance 10, fire resistance 10, and electricity resistance 20." },
+  { level = 5, name = "Poison Immunity", summary = "Ex: Gain complete immunity to all poisons." },
+  { level = 6, name = "Greater Summoning Mastery (+3 Lists)", summary = "Su: Summon monster spells pull chaotic evil creatures from the list 3 spell levels higher." },
+  { level = 7, name = "Hold Demon 1/day", summary = "Sp: 1/day paralyze a CE outsider as hold person (ignores SR, Will DC 12 + Cha mod)." },
+  { level = 8, name = "Telepathy (100 ft.)", summary = "Su: Communicate telepathically with any creature within 100 ft. that has a language." },
+  { level = 9, name = "Superior Summoning Mastery (+4 Lists)", summary = "Su: Summon monster spells pull chaotic evil creatures from the list 4 spell levels higher." },
+  { level = 10, name = "Dominate Demon 1/day", summary = "Sp: 1/day dominate a CE outsider as dominate person (ignores SR, Will DC 15 + Cha mod)." },
+]
+[classes.casting]
+ability = "CHA"
+mode = "spontaneous"
+power = "arcane"
+slots = [
+  { level = 1, slots = [0, 1] },
+  { level = 2, slots = [0, 1, 1] },
+  { level = 3, slots = [0, 2, 1, 1] },
+  { level = 4, slots = [0, 2, 2, 1, 1] },
+  { level = 5, slots = [0, 3, 2, 2, 1] },
+  { level = 6, slots = [0, 3, 3, 2, 2] },
+  { level = 7, slots = [0, 3, 3, 3, 2] },
+  { level = 8, slots = [0, 4, 3, 3, 3] },
+  { level = 9, slots = [0, 4, 4, 3, 3] },
+  { level = 10, slots = [0, 4, 4, 4, 3] },
+]
+[classes.magic]
+knows_entire_list = true
+first_spell_level = 1
+
+[[classes]]
+id = "Diabolist"
+name = "Diabolist"
+zh_name = "魔鬼契术师"
+description = "10-level Lawful Evil soul-bargaining spellcaster advancing full 10/10 spellcasting while binding an imp familiar and infusing spells with unholy and vile hellfire damage against good foes."
+kind = "prestige"
+hit_die = 4
+max_level = 10
+attack = "half"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = ["Bluff", "Concentration", "Diplomacy", "Intimidate", "Knowledge (Arcana)", "Knowledge (The Planes)", "Spellcraft", "Spot"]
+page = 56
+requirements = [
+  { alignment = { allowed = ["LE"] } },
+  { base_save = { save = "Will", min = 5 } },
+  { skill_ranks = { specs = [
+    { name = "Bluff", is_type = false, min_ranks = 3 },
+    { name = "Intimidate", is_type = false, min_ranks = 3 },
+  ], min_count = 1 } },
+  { skill_ranks = { specs = [{ name = "Knowledge (The Planes)", is_type = false, min_ranks = 8 }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [
+    { kind = "name", value = "Corrupt Spell" },
+    { kind = "name", value = "Evil Brand" },
+  ], excluded = [], min_count = 2 } },
+  { known_spell = { names = ["Shriveling"] } },
+]
+advancement = [
+  { level = 1, scope = "any" },
+  { level = 2, scope = "any" },
+  { level = 3, scope = "any" },
+  { level = 4, scope = "any" },
+  { level = 5, scope = "any" },
+  { level = 6, scope = "any" },
+  { level = 7, scope = "any" },
+  { level = 8, scope = "any" },
+  { level = 9, scope = "any" },
+  { level = 10, scope = "any" },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Gains no new weapon, armor, or shield proficiencies (must pledge soul to Baator in exchange for power)." },
+  { level = 1, name = "Spells per Day & Diabolism (+1d6)", summary = "Advances existing spellcasting at all 10 levels; (1 + floor(class level / 3))/day infuse a spell with [Evil] so good targets take +1d6 unholy damage (+2d6 at L5, +3d6 at L10) (Ex)." },
+  { level = 2, name = "Imp Familiar", summary = "Ex: Gain an imp familiar using Diabolist level as master level (devours and replaces any existing familiar without XP loss)." },
+  { level = 5, name = "Diabolism (+2d6)", summary = "Ex: Diabolism bonus unholy damage against good targets increases to +2d6." },
+  { level = 8, name = "Vile Diabolism", summary = "Ex: May convert Diabolism's unholy bonus damage into half that many points (rounded down) of vile damage." },
+  { level = 10, name = "Diabolism (+3d6)", summary = "Ex: Diabolism bonus unholy damage against good targets increases to +3d6 (4/day)." },
+]
+
+[[classes]]
+id = "Disciple of Asmodeus"
+name = "Disciple of Asmodeus"
+zh_name = "阿斯摩蒂尔斯门徒"
+description = "10-level tyrannical archdevil envoy advancing 6/10 spellcasting while commanding lesser villains via Evil Authority, summoning hellcats and major devils, and claiming +2 divine Dread Might."
+kind = "prestige"
+hit_die = 6
+max_level = 10
+attack = "three_quarter"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 4
+class_skills = ["Bluff", "Concentration", "Decipher Script", "Diplomacy", "Gather Information", "Hide", "Intimidate", "TYPE.Knowledge", "Listen", "Search", "Sense Motive", "Spellcraft", "Spot"]
+page = 57
+requirements = [
+  { alignment = { allowed = ["LE", "NE"] } },
+  { skill_ranks = { specs = [
+    { name = "Bluff", is_type = false, min_ranks = 4 },
+    { name = "Diplomacy", is_type = false, min_ranks = 5 },
+    { name = "Sense Motive", is_type = false, min_ranks = 4 },
+  ], min_count = 3 } },
+  { ability_requirement = { category = "FEAT", wanted = [
+    { kind = "name", value = "Disciple of Darkness" },
+    { kind = "name", value = "Evil Brand" },
+    { kind = "name", value = "Leadership" },
+  ], excluded = [], min_count = 3 } },
+]
+advancement = [
+  { level = 1, scope = "any" },
+  { level = 3, scope = "any" },
+  { level = 5, scope = "any" },
+  { level = 7, scope = "any" },
+  { level = 9, scope = "any" },
+  { level = 10, scope = "any" },
+]
+effects = [
+  { phase = "class", condition = { class_requirement = { specs = [{ kind = "class", value = { class_id = "Disciple of Asmodeus", min_level = 10 } }], min_count = 1 } }, action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Profane", source = { source = "book_of_vile_darkness", reason = "Dread Might" } } }, source = { source = "book_of_vile_darkness", reason = "Dread Might" } },
+  { phase = "class", condition = { class_requirement = { specs = [{ kind = "class", value = { class_id = "Disciple of Asmodeus", min_level = 10 } }], min_count = 1 } }, action = { action = "modify", modifier = { target = "COMBAT.TOHIT", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Profane", source = { source = "book_of_vile_darkness", reason = "Dread Might" } } }, source = { source = "book_of_vile_darkness", reason = "Dread Might" } },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Gains no new weapon, armor, or shield proficiencies (requires sect initiation)." },
+  { level = 1, name = "Spells per Day, Charm 1/day & Learn Secret", summary = "Advances existing spellcasting at L1, L3, L5, L7, L9, L10; cast charm person 1/day (Sp); gain +10 competence on Gather Information 1/week (+1/week at L3, L5, L7; 1/day at L9) (Ex)." },
+  { level = 2, name = "Command 1/day", summary = "Sp: Cast command 1/day at effective caster level." },
+  { level = 4, name = "Summon Hellcat 1/day", summary = "Sp: Summon 1 hellcat (bezikira) 1/day at effective caster level (upgrades to 1d4 hellcats at L9)." },
+  { level = 6, name = "Evil Authority 1/day", summary = "Sp: Evil creatures within 50 ft. with fewer HD than you must pass Will save (DC 10 + class level + Cha mod) or obey you as mass suggestion for 24 hours." },
+  { level = 8, name = "Summon Major Devil 1/week", summary = "Sp: Cast greater planar ally 1/week to bargain with a devil." },
+  { level = 9, name = "Greater Command 1/day & Summon 1d4 Hellcats", summary = "Sp: Cast greater command 1/day, use Learn Secret 1/day, and summon 1d4 hellcats 1/day." },
+  { level = 10, name = "Dread Might", summary = "Ex: Permanent +2 divine (profane) bonus to AC, attack rolls, and all saving throws." },
+]
+
+[[classes]]
+id = "Disciple of Baalzebul"
+name = "Disciple of Baalzebul"
+zh_name = "巴尔泽布门徒"
+description = "10-level silver-tongued infiltrator of the Lord of the Flies adding Intelligence to Bluff, striking with +3d6 Sneak Attack, summoning osyluths, biting fly swarms, and cornugons, and gaining +4 inherent Charisma."
+kind = "prestige"
+hit_die = 6
+max_level = 10
+attack = "three_quarter"
+fortitude = "poor"
+reflex = "good"
+will = "good"
+skill_points = 6
+class_skills = ["Appraise", "Balance", "Bluff", "Climb", "Decipher Script", "Diplomacy", "Disable Device", "Disguise", "Escape Artist", "Gather Information", "Hide", "Intimidate", "Jump", "Knowledge (Religion)", "Listen", "Move Silently", "Open Lock", "TYPE.Profession", "Ride", "Search", "Sense Motive", "Sleight of Hand", "Spot", "Use Magic Device"]
+page = 58
+requirements = [
+  { alignment = { allowed = ["LE", "NE", "CE"] } },
+  { skill_ranks = { specs = [
+    { name = "Bluff", is_type = false, min_ranks = 10 },
+    { name = "Diplomacy", is_type = false, min_ranks = 4 },
+    { name = "Gather Information", is_type = false, min_ranks = 4 },
+  ], min_count = 3 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Disciple of Darkness" }], excluded = [], min_count = 1 } },
+]
+effects = [
+  { phase = "class", condition = { class_requirement = { specs = [{ kind = "class", value = { class_id = "Disciple of Baalzebul", min_level = 10 } }], min_count = 1 } }, action = { action = "modify", modifier = { target = "STAT.CHA", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Inherent", source = { source = "book_of_vile_darkness", reason = "King of Lies" } } }, source = { source = "book_of_vile_darkness", reason = "King of Lies" } },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Proficient with all simple and martial weapons and light armor, but no shields." },
+  { level = 1, name = "Tongue of the Devil", summary = "Ex: Add your Intelligence modifier in addition to Charisma modifier on all Bluff checks." },
+  { level = 2, name = "Sneak Attack +1d6", summary = "Ex: Gain +1d6 Sneak Attack (+2d6 at L5, +3d6 at L8), stacking with other sources." },
+  { level = 3, name = "Suggestion 1/day", summary = "Sp: Cast suggestion 1/day (Will DC 10 + class level + Cha mod)." },
+  { level = 4, name = "Summon Osyluth 1/day", summary = "Sp: Summon 1 bone devil (osyluth) 1/day (CL 15th)." },
+  { level = 5, name = "Sneak Attack +2d6", summary = "Ex: Class Sneak Attack bonus rises to +2d6." },
+  { level = 6, name = "Insect Plague 1/day", summary = "Sp: Cast insect plague (biting flies) 1/day (CL 15th)." },
+  { level = 7, name = "Beguiling Nature", summary = "Sp: Once every 2 days, cast mass charm monster (Will DC 10 + class level + Cha mod)." },
+  { level = 8, name = "Sneak Attack +3d6", summary = "Ex: Class Sneak Attack bonus rises to +3d6." },
+  { level = 9, name = "Summon Cornugon 1/day", summary = "Sp: Summon 1 horned devil (cornugon) 1/day (CL 15th)." },
+  { level = 10, name = "King of Lies", summary = "Ex: Gain a permanent +4 inherent bonus to Charisma." },
+]
+[classes.magic]
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple", "Martial"], weapons = [], armor = ["light"], shields = [] },
+]
+
+[[classes]]
+id = "Disciple of Dispater"
+name = "Disciple of Dispater"
+zh_name = "迪斯帕特门徒"
+description = "10-level ironclad martial champion of the Iron Tower mastering metal traps, doubling and tripling critical threat ranges with iron and steel weapons, summoning erinyes, and assuming Iron Body."
+kind = "prestige"
+hit_die = 10
+max_level = 10
+attack = "full"
+fortitude = "good"
+reflex = "poor"
+will = "good"
+skill_points = 4
+class_skills = ["Balance", "Climb", "Disable Device", "Disguise", "Escape Artist", "Hide", "Intimidate", "Jump", "Knowledge (Religion)", "Listen", "Move Silently", "TYPE.Profession", "Ride", "Search", "Sense Motive", "Spot"]
+page = 60
+requirements = [
+  { alignment = { allowed = ["LE", "NE", "CE"] } },
+  { total_bab = { min = 6 } },
+  { ability_requirement = { category = "FEAT", wanted = [
+    { kind = "name", value = "Combat Expertise" },
+    { kind = "name", value = "Disciple of Darkness" },
+    { kind = "name", value = "Power Attack" },
+  ], excluded = [], min_count = 3 } },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency & Device Lore", summary = "Proficient with all simple and martial weapons, all armor, and shields; find mostly-metal traps as a Rogue and gain +2 competence on Disable Device vs. metal devices (Ex)." },
+  { level = 2, name = "Iron Hews", summary = "Su: (Con bonus)/day (min 1) add +3 divine bonus on weapon damage rolls for 1 full round." },
+  { level = 3, name = "Rusting Grasp 1/day", summary = "Sp: Cast rusting grasp 1/day (CL 15th)." },
+  { level = 4, name = "Iron Power (+1, 2x Threat)", summary = "Ex: With iron or steel weapons, gain +1 insight on attack and damage rolls and double critical threat range (stacks with Improved Critical, not keen)." },
+  { level = 5, name = "Summon Erinyes 1/day", summary = "Sp: Summon 1 erinyes 1/day (CL 15th; upgrades to 1d4 erinyes at L9)." },
+  { level = 6, name = "Greater Iron Hews", summary = "Su: (Con bonus)/day add +6 divine bonus on weapon damage rolls for 1 full round (separate pool from Iron Hews)." },
+  { level = 7, name = "Ironskin 1/day", summary = "Sp: Cast stoneskin (personal only) 1/day (CL 15th)." },
+  { level = 8, name = "Iron Power (+2, 3x Threat)", summary = "Ex: Iron/steel weapon insight bonus rises to +2 attack/damage and critical threat range triples." },
+  { level = 9, name = "Summon 1d4 Erinyes 1/day", summary = "Sp: Summon Erinyes now calls 1d4 erinyes 1/day." },
+  { level = 10, name = "Iron Body 1/day", summary = "Sp: Cast iron body 1/day (CL 18th)." },
+]
+[classes.magic]
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple", "Martial"], weapons = [], armor = ["light", "medium", "heavy"], shields = ["buckler", "light", "heavy"] },
+]
+
+[[classes]]
+id = "Disciple of Mammon"
+name = "Disciple of Mammon"
+zh_name = "玛门门徒"
+description = "10-level avaricious swindler-thief deflecting truth magic, cheating fate, telekinetically snatching valuables, redirecting melee attacks and targeted spells onto other foes, and summoning gelugons."
+kind = "prestige"
+hit_die = 6
+max_level = 10
+attack = "three_quarter"
+fortitude = "poor"
+reflex = "good"
+will = "good"
+skill_points = 4
+class_skills = ["Appraise", "Balance", "Bluff", "Disable Device", "Disguise", "Escape Artist", "Forgery", "Hide", "Intimidate", "TYPE.Knowledge", "Listen", "Move Silently", "Open Lock", "TYPE.Profession", "Search", "Sleight of Hand", "Spot"]
+page = 61
+requirements = [
+  { alignment = { allowed = ["LE", "NE", "CE"] } },
+  { total_bab = { min = 4 } },
+  { skill_ranks = { specs = [
+    { name = "Appraise", is_type = false, min_ranks = 6 },
+    { name = "Open Lock", is_type = false, min_ranks = 4 },
+    { name = "Sleight of Hand", is_type = false, min_ranks = 4 },
+  ], min_count = 3 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Disciple of Darkness" }], excluded = [], min_count = 1 } },
+]
+effects = [
+  { phase = "class", action = { action = "modify", modifier = { target = "SKILL.Bluff", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Competence", source = { source = "book_of_vile_darkness", reason = "Lie" } } }, source = { source = "book_of_vile_darkness", reason = "Lie" } },
+  { phase = "class", condition = { class_requirement = { specs = [{ kind = "class", value = { class_id = "Disciple of Mammon", min_level = 3 } }], min_count = 1 } }, action = { action = "modify", modifier = { target = "SKILL.Open Lock,Sleight of Hand", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Competence", source = { source = "book_of_vile_darkness", reason = "Thief" } } }, source = { source = "book_of_vile_darkness", reason = "Thief" } },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency & Lie", summary = "Proficient with simple and martial weapons (no armor/shields); gain +4 competence on Bluff and SR (11 + class level) against truth-revealing spells even if SR: No (Su)." },
+  { level = 2, name = "Cheat", summary = "Sp: Cast cheat 1/day/class level (CL 15th)." },
+  { level = 3, name = "Thief & Steal", summary = "Ex/Sp: +4 competence on Open Lock and Sleight of Hand; telekinetically draw an unattended <=5-lb. object 1/day (CL 15th)." },
+  { level = 4, name = "Divert Attack 3/day", summary = "Ex: 3/day redirect a melee attack aimed at you onto another valid foe of the attacker within the attacker's reach." },
+  { level = 5, name = "Summon Osyluth 1/day", summary = "Sp: Summon 1 bone devil (osyluth) 1/day (CL 15th)." },
+  { level = 6, name = "Take Object", summary = "Ex: +4 competence on disarm checks and provoke no AoO when disarming unarmed." },
+  { level = 7, name = "Enhance Value", summary = "Ex: Spend 1 hour modifying a nonmagical gem, art object, or item once to permanently raise its market value by +1% per Appraise check point." },
+  { level = 8, name = "Divert Spell 1/day", summary = "Ex: 1/day redirect a spell targeted at you onto another valid foe of the caster within range." },
+  { level = 9, name = "Nondetection", summary = "Sp: Continuous undispellable nondetection (CL 18th)." },
+  { level = 10, name = "Summon Gelugon 1/day", summary = "Sp: Summon 1 ice devil (gelugon) 1/day (CL 18th)." },
+]
+[classes.magic]
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple", "Martial"], weapons = [], armor = [], shields = [] },
+]
+
+[[classes]]
+id = "Disciple of Mephistopheles"
+name = "Disciple of Mephistopheles"
+zh_name = "墨菲斯托费勒斯门徒"
+description = "10-level hellfire-wielding champion of Cania hurling at-will 4d6 hellfire blasts, summoning barbed devils, unleashing Hellfire Storm, and transforming into living flame."
+kind = "prestige"
+hit_die = 8
+max_level = 10
+attack = "full"
+fortitude = "good"
+reflex = "good"
+will = "poor"
+skill_points = 4
+class_skills = ["Balance", "Climb", "Disable Device", "Disguise", "Escape Artist", "Hide", "Intimidate", "Jump", "Knowledge (Religion)", "Listen", "Move Silently", "TYPE.Profession", "Ride", "Search", "Sense Motive", "Spot"]
+page = 62
+requirements = [
+  { alignment = { allowed = ["LE", "NE", "CE"] } },
+  { total_bab = { min = 6 } },
+  { ability_requirement = { category = "FEAT", wanted = [
+    { kind = "name", value = "Disciple of Darkness" },
+    { kind = "name", value = "Evil Brand" },
+  ], excluded = [], min_count = 2 } },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Proficient with all simple and martial weapons, all armor, and shields (requires sacrificing an intelligent being in magical fire)." },
+  { level = 1, name = "Hellfire Grasp & Fire Adept", summary = "Su: Deal 1d6 fire damage on melee touch at will (added to unarmed strikes); +1 caster level on all [Fire] spells." },
+  { level = 2, name = "Fire Resistance 10", summary = "Su: Gain fire resistance 10 (increases to fire resistance 20 at L6)." },
+  { level = 3, name = "Hellfire Blast", summary = "Su: At-will 30-ft. ranged touch attack dealing 4d6 fire damage." },
+  { level = 4, name = "Flare", summary = "Sp: Cast flare 1/day/class level (CL 15th)." },
+  { level = 5, name = "Summon Hamatula 1/day", summary = "Sp: Summon 1 barbed devil (hamatula) 1/day (CL 15th; upgrades to 1d4 hamatulas at L9)." },
+  { level = 6, name = "Fire Resistance 20 & Hellfire 3/day", summary = "Su/Sp: Fire resistance increases to 20; cast hellfire 3/day (CL 15th)." },
+  { level = 7, name = "Fire Shield 2/day", summary = "Sp: Cast fire shield 2/day (CL 15th)." },
+  { level = 8, name = "Hellfire Storm 2/day", summary = "Sp: Cast hellfire storm 2/day (CL 15th)." },
+  { level = 9, name = "Summon 1d4 Hamatulas 1/day", summary = "Sp: Summon Hamatula now calls 1d4 barbed devils 1/day." },
+  { level = 10, name = "Body of Flame 1/day", summary = "Su: Transform into living flame for up to 10 minutes 1/day (fire immunity, DR 15/magic [3.0e 30/+1], touch ignites foes Ref DC 15, unarmed/natural attackers take 2d6 fire and ignite)." },
+]
+[classes.magic]
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple", "Martial"], weapons = [], armor = ["light", "medium", "heavy"], shields = ["buckler", "light", "heavy"] },
+]
+
+[[classes]]
+id = "Lifedrinker"
+name = "Lifedrinker"
+zh_name = "饮命吸血鬼"
+description = "10-level vampire-exclusive prestige class storing stolen life energy and blood in a Lifewell reservoir to fuel free metamagic boosts, empowered supernatural attacks, planar allies, and sunlight-defying Blood Revels."
+kind = "prestige"
+hit_die = 12
+max_level = 10
+attack = "full"
+fortitude = "poor"
+reflex = "good"
+will = "good"
+skill_points = 4
+class_skills = ["Bluff", "Hide", "Knowledge (Arcana)", "Listen", "Move Silently", "TYPE.Profession", "Search", "Sense Motive", "Spellcraft", "Spot"]
+page = 63
+requirements = [
+  { alignment = { allowed = ["LE", "NE", "CE"] } },
+  { skill_ranks = { specs = [
+    { name = "Knowledge (Arcana)", is_type = false, min_ranks = 6 },
+    { name = "Spellcraft", is_type = false, min_ranks = 6 },
+  ], min_count = 2 } },
+  { template_count = { names = ["Vampire"], min_count = 1 } },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Gains no additional weapon, armor, or shield proficiencies." },
+  { level = 1, name = "Lifewell & Invigorate", summary = "Ex: Store up to (3 x class level) lifewell points (+2 per negative level bestowed, +1 per Con drained; 0 pts risks Will DC 20 frenzy); spend up to class level pts/day for 1d6 stacking temporary HP/pt (24 hr)." },
+  { level = 2, name = "Spell Boost (Empower)", summary = "Ex: Spend 4 lifewell points to Empower a spell without increasing its slot or casting time." },
+  { level = 3, name = "Spell Boost (Heighten)", summary = "Ex: Spend 2 lifewell points per +1 effective spell level to Heighten a spell without changing its slot." },
+  { level = 4, name = "Special Attack Boost (Empower & Heighten)", summary = "Ex: Spend 4 lifewell points to Empower (x1.5) a vampire/monster special attack, or 2 points per +1 effective level to raise its save DC." },
+  { level = 5, name = "Blood Servant & Boost Defenses", summary = "Ex: Spend 10 lifewell points to call an evil lesser planar ally for 24 hr; spend 8 points for +2 natural armor, +2 turn resistance, +10 cold/electricity resist, and DR 15/silver and magic (3.0e 20/+2) for 24 hr." },
+  { level = 6, name = "Spell Boost (Maximize)", summary = "Ex: Spend 6 lifewell points to Maximize a spell without increasing its slot." },
+  { level = 7, name = "Greater Blood Drain & Special Attack Boost (Maximize)", summary = "Ex: Vampire blood drain increases to 1d6 Con drain; spend 6 lifewell points to Maximize any special attack." },
+  { level = 8, name = "Spell Boost (Quicken)", summary = "Ex: Spend 8 lifewell points to Quicken a spell without increasing its slot." },
+  { level = 9, name = "Greater Invigorate", summary = "Ex: Spending lifewell points on Invigorate in a single action also grants +1 enhancement bonus to Strength per point spent for 24 hours." },
+  { level = 10, name = "Blood Revel", summary = "Ex: After draining blood, enter a 10-round frenzy (+4 profane Str, DR 15/good and magic [3.0e 25/+3], Fast Healing 10, immune to sunlight/garlic/mirrors/holy symbols/running water; must reach coffin within 2 hr afterward or be destroyed)." },
+]
+
+[[classes]]
+id = "Mortal Hunter"
+name = "Mortal Hunter"
+zh_name = "猎凡邪魔"
+description = "10-level evil Outsider stalker grafting mortal skin to polymorph, casting spontaneous 1st–4th Cha arcane spells, smiting and slaying living non-outsiders, and spurning mortal magic."
+kind = "prestige"
+hit_die = 10
+max_level = 10
+attack = "full"
+fortitude = "good"
+reflex = "poor"
+will = "poor"
+skill_points = 4
+class_skills = ["Bluff", "Climb", "Concentration", "Disguise", "Hide", "Jump", "Knowledge (Arcana)", "Knowledge (Religion)", "Knowledge (The Planes)", "Listen", "Move Silently", "Search", "Sense Motive", "Spot", "Survival"]
+page = 65
+requirements = [
+  { alignment = { allowed = ["LE", "NE", "CE"] } },
+  { total_bab = { min = 5 } },
+  { race_type = { type_tag = "Outsider" } },
+  { language = { names = ["Common"] } },
+  { skill_ranks = { specs = [
+    { name = "Move Silently", is_type = false, min_ranks = 3 },
+    { name = "Survival", is_type = false, min_ranks = 5 },
+  ], min_count = 2 } },
+  { ability_requirement = { category = "FEAT", wanted = [
+    { kind = "name", value = "Alertness" },
+    { kind = "name", value = "Mortalbane" },
+    { kind = "name", value = "Track" },
+  ], excluded = [], min_count = 3 } },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Gains no additional weapon, armor, or shield proficiencies." },
+  { level = 1, name = "Spells, Mortal Hunting +1 & Mortal Skin", summary = "Spontaneously casts 1st–4th Cha arcane spells from Mortal Hunter list; +1 attack/damage (within 30 ft.) and Bluff/Listen/Sense Motive/Spot/Survival vs. mortals (+2 L3, +3 L6, +4 L9, stacks with Favored Enemy) (Ex); 1/day polymorph via grafted mortal flesh into humanoid (non-dragon L5, any mortal L8) (Su)." },
+  { level = 2, name = "Detect Mortals & Boost Spell-Like Ability", summary = "Su: At-will detect mortals (CL 15th); gain Boost Spell-Like Ability as a bonus feat." },
+  { level = 3, name = "Mortal Hunting +2", summary = "Ex: Bonus against mortals increases to +2." },
+  { level = 4, name = "Smite Mortals 1/day", summary = "Su: 1/day add positive Wis mod to melee attack roll and +(2 x class level) bonus damage against a mortal (non-outsider, non-undead, non-construct, non-fey)." },
+  { level = 5, name = "Spurn Mortal Magic & Mortal Skin (Non-Dragon)", summary = "Su: Add positive Wis modifier as an extra bonus on all saving throws vs. mortal spells/SLAs; Mortal Skin adopts any non-dragon mortal form." },
+  { level = 6, name = "Mortal Hunting +3", summary = "Ex: Bonus against mortals increases to +3." },
+  { level = 7, name = "Claws of the Overfiend", summary = "Ex: Damage dice of all your natural attacks increase by one size step." },
+  { level = 8, name = "Mortalbane Shout 1/day & Mortal Skin (Any)", summary = "Su: 1/day 50-ft. shout stuns all mortals for 1 round (Fort DC 10 + class level + Cha mod); Mortal Skin adopts any mortal form including dragons." },
+  { level = 9, name = "Mortal Hunting +4", summary = "Ex: Bonus against mortals increases to +4." },
+  { level = 10, name = "Slay Mortal 1/day", summary = "Su: 1/day melee touch forces a mortal to pass Fortitude save (DC 10 + class level + Cha mod) or die instantly." },
+]
+[classes.casting]
+ability = "CHA"
+mode = "spontaneous"
+power = "arcane"
+slots = [
+  { level = 1, slots = [0, 0] },
+  { level = 2, slots = [0, 1] },
+  { level = 3, slots = [0, 1, 0] },
+  { level = 4, slots = [0, 1, 1] },
+  { level = 5, slots = [0, 1, 1, 0] },
+  { level = 6, slots = [0, 1, 1, 1] },
+  { level = 7, slots = [0, 2, 1, 1, 0] },
+  { level = 8, slots = [0, 2, 1, 1, 1] },
+  { level = 9, slots = [0, 2, 2, 1, 1] },
+  { level = 10, slots = [0, 2, 2, 2, 1] },
+]
+[classes.magic]
+knows_entire_list = true
+first_spell_level = 1
+
+[[classes]]
+id = "Soul Eater"
+name = "Soul Eater"
+zh_name = "噬魂怪"
+description = "10-level monstrous prestige class for living non-humanoids bestowing negative levels by touch to supercharge Strength, Constitution, Dexterity, saves, shapechanging, wight enslavement, and double daily SLA uses."
+kind = "prestige"
+hit_die = 8
+max_level = 10
+attack = "full"
+fortitude = "good"
+reflex = "good"
+will = "good"
+skill_points = 4
+class_skills = ["Climb", "Concentration", "Hide", "Intimidate", "Jump", "Listen", "Move Silently", "TYPE.Profession", "Search", "Spellcraft", "Spot", "Swim", "Use Rope"]
+page = 66
+requirements = [
+  { alignment = { allowed = ["LE", "NE", "CE"] } },
+  { total_bab = { min = 5 } },
+  { not = { race_type = { type_tag = "Humanoid" } } },
+  { not = { race_type = { type_tag = "Undead" } } },
+  { not = { race_type = { type_tag = "Construct" } } },
+  { skill_ranks = { specs = [{ name = "Knowledge (Arcana)", is_type = false, min_ranks = 2 }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [
+    { kind = "name", value = "Alertness" },
+    { kind = "name", value = "Weapon Focus" },
+  ], excluded = [], min_count = 2 } },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency & Energy Drain (1 Level)", summary = "No new weapon/armor proficiencies (requires Weapon Focus [claw or other natural weapon]); melee touch bestows 1 negative level (2 negative levels at L7) (Su)." },
+  { level = 2, name = "Soul Strength", summary = "Su: Draining energy grants +4 enhancement bonus to Strength for 24 hours." },
+  { level = 3, name = "Soul Blast 1/day", summary = "Su: On a day you drained energy, fire a 100-ft. force ray dealing 1d6/class level damage (Ref DC 10 + class level + Cha mod negates)." },
+  { level = 4, name = "Soul Enhancement", summary = "Su: Draining energy grants +2 enhancement bonus on all saving throws, ability checks, and skill checks for 24 hours." },
+  { level = 5, name = "Soul Endurance", summary = "Su: Draining energy grants +4 enhancement bonus to Constitution for 24 hours." },
+  { level = 6, name = "Soul Radiance", summary = "Su: Slaying a victim via Energy Drain lets you assume that victim's exact form and abilities (as shapechange) for 24 hours." },
+  { level = 7, name = "Energy Drain (2 Levels)", summary = "Su: Touch now bestows 2 negative levels per hit." },
+  { level = 8, name = "Soul Agility", summary = "Su: Draining energy grants +4 enhancement bonus to Dexterity for 24 hours." },
+  { level = 9, name = "Soul Slave", summary = "Su: Any creature slain by your Energy Drain rises as an enslaved wight under your command." },
+  { level = 10, name = "Soul Power", summary = "Su: For 24 hours after draining energy, all your SLAs and Su abilities gain +2 profane save DC and double their normal daily uses." },
+]
+
+[[classes]]
+id = "Thrall of Demogorgon"
+name = "Thrall of Demogorgon"
+zh_name = "狄摩高根奴仆"
+description = "10-level Chaotic Evil dual-minded champion of the Prince of Demons gaining 4 bonus-feat-or-spellcasting-level choices, scaly armor, tentacle reach, 2/day full-round Dual Actions, Rotting Touch, and Limited Wish."
+kind = "prestige"
+hit_die = 8
+max_level = 10
+attack = "full"
+fortitude = "good"
+reflex = "poor"
+will = "poor"
+skill_points = 4
+class_skills = ["Climb", "Concentration", "Hide", "Intimidate", "Jump", "Listen", "Move Silently", "TYPE.Profession", "Search", "Spellcraft", "Spot", "Swim", "Use Rope"]
+page = 67
+requirements = [
+  { alignment = { allowed = ["CE"] } },
+  { total_bab = { min = 4 } },
+  { skill_ranks = { specs = [
+    { name = "Knowledge (Arcana)", is_type = false, min_ranks = 2 },
+    { name = "Knowledge (Religion)", is_type = false, min_ranks = 2 },
+  ], min_count = 2 } },
+  { ability_requirement = { category = "FEAT", wanted = [
+    { kind = "name", value = "Thrall to Demon" },
+    { kind = "name", value = "Willing Deformity" },
+  ], excluded = [], min_count = 2 } },
+  { any = [
+    { spellcasting_level = { level = 1, scope = "any" } },
+    { special_ability = { prefixes = ["Sneak Attack"], min_count = 1 } },
+  ] },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Proficient with all simple and martial weapons, all armor, and shields." },
+  { level = 1, name = "Bonus Feat or Spells, Scaly Flesh +1 & Hypnosis", summary = "At L1, L4, L7, and L10, choose either +1 level of an existing spellcasting class OR 1 bonus feat; gain +1 stacking natural armor (+2 L4, +3 L7, +4 L10) (Ex); 30-ft. hypnotism gaze 1/day (Will DC 10 + class level + Cha mod) (Sp)." },
+  { level = 2, name = "Touch of Fear 3/day", summary = "Sp: Cast cause fear 3/day (Will DC 10 + class level + Cha mod)." },
+  { level = 3, name = "Reaching Touch 3/day", summary = "Su: 3/day stretch tentacle-like arms to gain +5 ft. natural reach for 1 round." },
+  { level = 4, name = "Bonus Feat or Spells, Scaly Flesh +2 & Dual Actions 2/day", summary = "Gain +1 spellcasting level or bonus feat; natural armor +2; 2/day take two full rounds' worth of actions in a single round (Su)." },
+  { level = 5, name = "Summon Demon 1/day (<=5 HD)", summary = "Sp: Summon 1 demon of <=5 HD 1/day (CL 15th; upgrades to <=10 HD at L9)." },
+  { level = 6, name = "Rotting Touch 3/day", summary = "Sp: Melee touch deals 1d6 Constitution damage 3/day." },
+  { level = 7, name = "Bonus Feat or Spells & Scaly Flesh +3", summary = "Gain +1 spellcasting level or bonus feat; Scaly Flesh natural armor rises to +3." },
+  { level = 8, name = "Two Personas", summary = "Ex: Split personality eliminates all multiclass XP penalties." },
+  { level = 9, name = "Death Touch 1/day & Summon Demon (<=10 HD)", summary = "Sp: Cast slay living 1/day (Fort DC 10 + class level + Cha mod); Summon Demon calls up to 10 HD." },
+  { level = 10, name = "Bonus Feat or Spells, Scaly Flesh +4 & Demogorgon's Will", summary = "Gain +1 spellcasting level or bonus feat; natural armor +4; 1/day invoke limited wish (3-round prayer, normal XP/material cost) (Sp)." },
+]
+[classes.magic]
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple", "Martial"], weapons = [], armor = ["light", "medium", "heavy"], shields = ["buckler", "light", "heavy"] },
+]
+
+[[classes]]
+id = "Thrall of Graz'zt"
+name = "Thrall of Graz'zt"
+zh_name = "格拉兹特奴仆"
+description = "10-level seductive arcane/divine betrayer of the Dark Prince advancing 6/10 spellcasting while dealing up to +5d6 Spell Betrayal damage to flat-footed targets and +2d6 Spellstrike damage to threatened foes."
+kind = "prestige"
+hit_die = 6
+max_level = 10
+attack = "half"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 4
+class_skills = ["Bluff", "Concentration", "Decipher Script", "Diplomacy", "Gather Information", "Hide", "TYPE.Knowledge", "Listen", "Move Silently", "Open Lock", "TYPE.Perform", "Search", "Sense Motive", "Sleight of Hand", "Spellcraft", "Spot", "Survival", "Use Magic Device"]
+page = 68
+requirements = [
+  { alignment = { allowed = ["LE", "NE", "CE"] } },
+  { skill_ranks = { specs = [
+    { name = "Bluff", is_type = false, min_ranks = 2 },
+    { name = "Diplomacy", is_type = false, min_ranks = 2 },
+    { name = "Knowledge (Arcana)", is_type = false, min_ranks = 5 },
+  ], min_count = 3 } },
+  { ability_requirement = { category = "FEAT", wanted = [
+    { kind = "name", value = "Thrall to Demon" },
+    { kind = "name", value = "Violate Spell" },
+  ], excluded = [], min_count = 2 } },
+  { spell_descriptor = { specs = [{ descriptor = "Evil", min_level = 3 }], count = 1 } },
+  { spell_school = { specs = [{ school = "Conjuration", min_level = 3 }], count = 1 } },
+]
+advancement = [
+  { level = 1, scope = "any" },
+  { level = 3, scope = "any" },
+  { level = 5, scope = "any" },
+  { level = 7, scope = "any" },
+  { level = 9, scope = "any" },
+  { level = 10, scope = "any" },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Gains no additional weapon, armor, or shield proficiencies." },
+  { level = 1, name = "Spells per Day & Charm 1/day", summary = "Advances existing spellcasting at L1, L3, L5, L7, L9, L10; cast charm person 1/day (CL = class level) (Sp)." },
+  { level = 2, name = "Spell Betrayal +1d6", summary = "Su: Damaging spells deal +1d6 bonus damage to targets denied their Dexterity bonus to AC (+2d6 L4, +3d6 L6, +4d6 L8, +5d6 L10)." },
+  { level = 3, name = "Dark Charisma +1", summary = "Ex: +1 enhancement bonus on Bluff, Diplomacy, Gather Information, Handle Animal, and Perform checks with evil creatures (+2 at L5, +3 at L7)." },
+  { level = 4, name = "Spell Betrayal +2d6 & Summon Demon (<=5 HD)", summary = "Spell Betrayal rises to +2d6; summon 1 demon of <=5 HD 1/day (CL 15th; <=10 HD at L9) (Sp)." },
+  { level = 5, name = "Dark Charisma +2", summary = "Ex: Dark Charisma bonus rises to +2." },
+  { level = 6, name = "Spell Betrayal +3d6 & Spellstrike +1d6", summary = "Su: Spell Betrayal rises to +3d6; damaging spells cast on targets threatened in melee deal +1d6 bonus damage (+2d6 at L8)." },
+  { level = 7, name = "Dark Charisma +3", summary = "Ex: Dark Charisma bonus rises to +3." },
+  { level = 8, name = "Spell Betrayal +4d6 & Spellstrike +2d6", summary = "Su: Spell Betrayal rises to +4d6 and Spellstrike rises to +2d6." },
+  { level = 9, name = "Summon Demon (<=10 HD)", summary = "Sp: Summon Demon now calls a demon of up to 10 HD 1/day." },
+  { level = 10, name = "Spell Betrayal +5d6", summary = "Su: Spell Betrayal reaches +5d6." },
+]
+
+[[classes]]
+id = "Thrall of Juiblex"
+name = "Thrall of Juiblex"
+zh_name = "朱庇莱克斯奴仆"
+description = "10-level slime-drenched amorphous warrior of the Faceless Lord secreting corrosive acid, summoning oozes, black puddings, and demons, polymorphing at will, and shedding discernible anatomy."
+kind = "prestige"
+hit_die = 10
+max_level = 10
+attack = "full"
+fortitude = "good"
+reflex = "poor"
+will = "poor"
+skill_points = 2
+class_skills = ["Climb", "Disguise", "Escape Artist", "Intimidate", "Jump", "Knowledge (Religion)", "Listen", "Move Silently", "Spot"]
+page = 70
+requirements = [
+  { alignment = { allowed = ["LE", "NE", "CE"] } },
+  { skill_ranks = { specs = [{ name = "Escape Artist", is_type = false, min_ranks = 5 }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [
+    { kind = "name", value = "Thrall to Demon" },
+    { kind = "name", value = "Willing Deformity" },
+  ], excluded = [], min_count = 2 } },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency & Sickening Slime", summary = "Proficient with simple/martial weapons, all armor, and shields; 5-ft. slime aura forces Fort save (DC 10 + class level + Con mod) or -1 penalty on attacks and skill checks (Ex)." },
+  { level = 2, name = "Corrosive Touch 3/day", summary = "Ex: 3/day coat hand in caustic slime dealing unarmed damage + 2d6 acid without provoking AoOs." },
+  { level = 3, name = "Summon Ooze 1/day", summary = "Sp: 1/day summon a green slime patch, gray ooze, ochre jelly, or gelatinous cube (CL = class level)." },
+  { level = 4, name = "Alter Self (At Will) & Contagion 1/day", summary = "Su: Use alter self at will (CL 4th) and contagion 1/day (CL 10th)." },
+  { level = 5, name = "Summon Demon 1/day (<=5 HD)", summary = "Sp: Summon 1 demon of <=5 HD 1/day (CL 15th; upgrades to <=10 HD at L9)." },
+  { level = 6, name = "Corrosive Spew 1/day", summary = "Ex: Spit a 30-ft. line of acid 1/day dealing 8d6 acid damage (Ref DC 10 + class level + Con mod half)." },
+  { level = 7, name = "Summon Pudding 1/day", summary = "Sp: Summon 1 black pudding 1/day (CL = class level)." },
+  { level = 8, name = "Polymorph (At Will)", summary = "Su: Change form at will as polymorph (CL 8th)." },
+  { level = 9, name = "Summon Demon (<=10 HD)", summary = "Sp: Summon Demon now calls up to 10 HD 1/day." },
+  { level = 10, name = "No Discernible Anatomy", summary = "Ex: Amorphous body grants complete immunity to critical hits, sneak attacks, poison, paralysis, and stunning (potions no longer function on you)." },
+]
+[classes.magic]
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple", "Martial"], weapons = [], armor = ["light", "medium", "heavy"], shields = ["buckler", "light", "heavy"] },
+]
+
+[[classes]]
+id = "Thrall of Orcus"
+name = "Thrall of Orcus"
+zh_name = "奥喀斯奴仆"
+description = "10-level death-sworn champion of the Demon Prince of the Undead gaining 4 bonus-feat-or-spellcasting-level choices, Carrion Stench, Demon Wings, undead and nightwing summoning, and Death Touch."
+kind = "prestige"
+hit_die = 8
+max_level = 10
+attack = "full"
+fortitude = "good"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = ["Bluff", "Concentration", "TYPE.Craft", "Hide", "Intimidate", "TYPE.Knowledge", "Move Silently", "TYPE.Profession", "Spot"]
+page = 71
+requirements = [
+  { alignment = { allowed = ["LE", "NE", "CE"] } },
+  { total_bab = { min = 4 } },
+  { skill_ranks = { specs = [
+    { name = "Knowledge (Arcana)", is_type = false, min_ranks = 2 },
+    { name = "Knowledge (Religion)", is_type = false, min_ranks = 2 },
+  ], min_count = 2 } },
+  { ability_requirement = { category = "FEAT", wanted = [
+    { kind = "name", value = "Lichloved" },
+    { kind = "name", value = "Thrall to Demon" },
+  ], excluded = [], min_count = 2 } },
+  { spell_school = { specs = [{ school = "Necromancy", min_level = 1 }], count = 1 } },
+]
+feat_pools = [
+  { id = "orcus_deformity", name = "Massive Girth / Skeletal Visage", levels = [4], allowed_types = [], allowed_feats = ["Deformity (Gaunt)", "Deformity (Obese)"] },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Proficient with all simple and martial weapons, all armor, and shields." },
+  { level = 1, name = "Bonus Feat or Spells & Carrion Stench", summary = "At L1, L4, L7, and L10, choose either +1 level of an existing spellcasting class OR 1 bonus feat; emit 10-ft. stench at will forcing Fort save (DC 10 + class level + Con mod) or -2 attacks/damage/saves/checks for 1 round/level, while mindless undead treat you as undead (Ex)." },
+  { level = 2, name = "Touch of Fear 3/day", summary = "Sp: Cast cause fear 3/day (CL 10th)." },
+  { level = 3, name = "Demon Wings (1 hr/day)", summary = "Su: Sprout black wings 1/day to fly at land speed (average) for up to 1 hour (becomes at-will with unlimited duration at L7)." },
+  { level = 4, name = "Bonus Feat or Spells & Massive Girth / Skeletal Visage", summary = "Gain +1 spellcasting level or bonus feat; also gain Deformity (Obese) or Deformity (Gaunt) as a bonus feat even without Willing Deformity." },
+  { level = 5, name = "Summon Minor Undead 1/day", summary = "Sp: Summon 1d4 ghouls, 1d3 shadows, 1 wight, or 1 wraith 1/day (CL = class level)." },
+  { level = 6, name = "Pallor of Death 1/day", summary = "Su: Assume undead humanoid guise (as alter self) for 1 min/level 1/day with a 25-ft. fear aura (CL 6th) affecting living non-outsiders." },
+  { level = 7, name = "Bonus Feat or Spells & Demon Wings (At Will)", summary = "Gain +1 spellcasting level or bonus feat; Demon Wings become usable at will." },
+  { level = 8, name = "Death Touch 1/day", summary = "Sp: Melee touch slays a living target on a failed Fortitude save (DC 10 + class level + Cha mod)." },
+  { level = 9, name = "Summon Major Undead 1/day", summary = "Sp: Summon Undead upgrades to 1d3 mummies, 1 spectre, 1 mohrg, 1 vampire, or 1 ghost (level = class level - 1)." },
+  { level = 10, name = "Bonus Feat or Spells & Summon Nightwing 1/week", summary = "Gain +1 spellcasting level or bonus feat; summon 1 nightwing 1/week (CL 15th) (Sp)." },
+]
+[classes.magic]
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple", "Martial"], weapons = [], armor = ["light", "medium", "heavy"], shields = ["buckler", "light", "heavy"] },
+]
+
+[[classes]]
+id = "Ur-Priest (BoVD)"
+name = "Ur-Priest (BoVD)"
+zh_name = "窃神祭司 (秽暗之书)"
+description = "Original BoVD printing of the 10-level god-defying divine thief requiring Malign Spell Focus, siphoning 0th–9th Cleric spells, rebuking undead at full class level, and stealing outsider spell-like abilities."
+kind = "prestige"
+hit_die = 8
+max_level = 10
+attack = "three_quarter"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = ["Bluff", "Concentration", "TYPE.Craft", "Knowledge (Arcana)", "Knowledge (Religion)", "Knowledge (The Planes)", "TYPE.Profession", "Spellcraft"]
+page = 72
+requirements = [
+  { alignment = { allowed = ["LE", "NE", "CE"] } },
+  { base_save = { save = "Fortitude", min = 3 } },
+  { base_save = { save = "Will", min = 3 } },
+  { skill_ranks = { specs = [
+    { name = "Bluff", is_type = false, min_ranks = 6 },
+    { name = "Knowledge (Arcana)", is_type = false, min_ranks = 5 },
+    { name = "Knowledge (Religion)", is_type = false, min_ranks = 8 },
+    { name = "Knowledge (The Planes)", is_type = false, min_ranks = 5 },
+    { name = "Spellcraft", is_type = false, min_ranks = 8 },
+  ], min_count = 5 } },
+  { ability_requirement = { category = "FEAT", wanted = [
+    { kind = "name", value = "Iron Will" },
+    { kind = "name", value = "Malign Spell Focus" },
+  ], excluded = [], min_count = 2 } },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency & Spells", summary = "Proficient with simple weapons only (must forsake any prior divine spellcasting); prepares 0th–9th Wis-based divine spells from the Cleric list (CL = Ur-Priest level + 1/2 non-ex-Cleric spellcasting levels)." },
+  { level = 2, name = "Rebuke Undead", summary = "Su: Rebuke or command undead as an evil Cleric of your full Ur-Priest class level, (3 + Cha mod)/day." },
+  { level = 4, name = "Divine Spell Resistance 15", summary = "Su: Gain SR 15 against divine spells and all spell-like abilities of outsiders (rises to SR 20 at L8)." },
+  { level = 6, name = "Siphon Spell Power", summary = "Ex: 1/day combine two or more lower-level unused spell slots to prepare one extra spell of level <= floor(3/4 x sum of sacrificed slot levels)." },
+  { level = 8, name = "Divine Spell Resistance 20", summary = "Su: Divine/outsider spell resistance rises to SR 20." },
+  { level = 10, name = "Steal Spell-Like Ability 1/day", summary = "Su: 1/day copy one SLA from a creature within 50 ft. for 24 hours, usable up to min(3/day, creature's normal limit) at its CL and DC." },
+]
+[classes.casting]
+ability = "WIS"
+mode = "prepared"
+power = "divine"
+slots = [
+  { level = 1, slots = [4, 2] },
+  { level = 2, slots = [5, 3, 0] },
+  { level = 3, slots = [5, 3, 1, 0] },
+  { level = 4, slots = [6, 3, 2, 1, 0] },
+  { level = 5, slots = [6, 3, 3, 2, 1, 0] },
+  { level = 6, slots = [6, 3, 3, 3, 2, 1, 0] },
+  { level = 7, slots = [6, 4, 3, 3, 3, 2, 1, 0] },
+  { level = 8, slots = [6, 4, 4, 3, 3, 3, 2, 1, 0] },
+  { level = 9, slots = [6, 5, 4, 4, 4, 4, 3, 2, 1, 0] },
+  { level = 10, slots = [6, 5, 5, 4, 4, 4, 4, 3, 2, 1] },
+]
+[classes.magic]
+prepared_entire_list = true
+list_access = [
+  { at_level = 1, target_class = "Ur-Priest (BoVD)", list = "Cleric", divine_unless_on = [] },
+]
+turning_from_level = 2
+turning_mode = "rebuke"
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple"], weapons = [], armor = [], shields = [] },
+]
+
+[[classes]]
+id = "Vermin Lord"
+name = "Vermin Lord"
+zh_name = "虫群领主"
+description = "10-level chitin-plated swarm caster advancing 6/10 spellcasting while commanding three Magical Beast vermin familiars, draining blood with venomous mandibles, wearing swarm armor, and forming a Hivemind."
+kind = "prestige"
+hit_die = 6
+max_level = 10
+attack = "half"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 4
+class_skills = ["Bluff", "Climb", "Concentration", "Hide", "Knowledge (Nature)", "Listen", "Move Silently", "TYPE.Perform", "Search", "Sleight of Hand", "Spellcraft", "Spot"]
+page = 73
+requirements = [
+  { alignment = { allowed = ["LE", "NE", "CE"] } },
+  { skill_ranks = { specs = [
+    { name = "Hide", is_type = false, min_ranks = 3 },
+    { name = "Knowledge (Nature)", is_type = false, min_ranks = 2 },
+    { name = "Move Silently", is_type = false, min_ranks = 3 },
+  ], min_count = 3 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Verminfriend" }], excluded = [], min_count = 1 } },
+  { known_spell = { names = ["Giant Vermin"] } },
+]
+advancement = [
+  { level = 1, scope = "any" },
+  { level = 3, scope = "any" },
+  { level = 5, scope = "any" },
+  { level = 7, scope = "any" },
+  { level = 9, scope = "any" },
+  { level = 10, scope = "any" },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Gains no new weapon, armor, or shield proficiencies." },
+  { level = 1, name = "Spells per Day, Chitin +1 & Vermin Servant (1 HD)", summary = "Advances existing spellcasting at L1, L3, L5, L7, L9, L10; gain +1 stacking natural armor (+2 L4, +3 L7, +4 L10) (Ex); gain a <=1 HD vermin familiar (additional <=4 HD at L5 and <=16 HD at L9)." },
+  { level = 2, name = "Blood Drain", summary = "Su: Grow insectoid mandibles (1 piercing bite + free grapple without AoO; deals 2d6 blood-drain damage/round in grapple)." },
+  { level = 3, name = "Spider Hand 1/day", summary = "Sp: Cast spider hand 1/day at effective caster level." },
+  { level = 4, name = "Chitin +2 & Swarm Armor", summary = "Chitin +2; unarmored insect coat absorbs up to 10 damage/hit and up to (5 x class level) HP/day (Su)." },
+  { level = 5, name = "Wings of the Vermin 1/day & Vermin Servant (4 HD)", summary = "Su: Fly at land speed (average) for 1 hour 1/day; gain a second vermin familiar up to 4 HD." },
+  { level = 6, name = "Spider Legs 1/day", summary = "Sp: Cast spider legs 1/day at effective caster level." },
+  { level = 7, name = "Chitin +3 & Spew Vermin 1/day", summary = "Chitin +3; exhale 30-ft. cone dealing 1d6/class level damage (Ref DC 10 + class level + Con mod half) that remains as a controlled summon swarm (Sp)." },
+  { level = 8, name = "Poison", summary = "Ex: Mandible bite delivers venom (Fort DC 10 + class level + Con mod, primary/secondary 1 Str)." },
+  { level = 9, name = "Vermin Servant (16 HD)", summary = "Gain a third vermin familiar of up to 16 HD." },
+  { level = 10, name = "Chitin +4 & Hivemind", summary = "Chitin +4; form and control a Chapter 2 vermin Hivemind gaining its insight bonuses and collective spellcasting (Su)." },
+]
+
+[[classes]]
+id = "Warrior of Darkness"
+name = "Warrior of Darkness"
+zh_name = "暗黑战士"
+description = "10-level scarred black-magic martial alchemist permanently anointing himself with four Black Magic Oils and three Black Magic Elixirs while wielding Darkling Weapons, DR, and SR 20."
+kind = "prestige"
+hit_die = 10
+max_level = 10
+attack = "full"
+fortitude = "good"
+reflex = "poor"
+will = "good"
+skill_points = 4
+class_skills = ["Bluff", "Climb", "Concentration", "Craft (Alchemy)", "Hide", "Jump", "Knowledge (Arcana)", "Knowledge (The Planes)", "Move Silently", "Ride", "Spellcraft"]
+page = 75
+requirements = [
+  { alignment = { allowed = ["LE", "NE", "CE"] } },
+  { total_bab = { min = 5 } },
+  { any = [
+    { language = { names = ["Abyssal"] } },
+    { language = { names = ["Infernal"] } },
+  ] },
+  { skill_ranks = { specs = [
+    { name = "Craft (Alchemy)", is_type = false, min_ranks = 3 },
+    { name = "Knowledge (Arcana)", is_type = false, min_ranks = 3 },
+    { name = "Spellcraft", is_type = false, min_ranks = 1 },
+  ], min_count = 3 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Iron Will" }], excluded = [], min_count = 1 } },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency & Black Magic Oil (1st)", summary = "Proficient with simple/martial weapons, all armor, and shields; brew permanent personal oil (tier <= class level + Cha mod; additional oils at L4, L7, L10): Dweller in Darkness (Blind-Fight), Demonic Celerity (3+: Combat Reflexes), Ensorcelled Flesh (5+: +1 natural armor), Hellpower (7+: +1 inherent Str/Dex/Con), Rapid Step (9+: +10 ft. speed), Unholy Strike (10+: +2d6 vs. good 3/day), or Malign Fury (11+: move + full attack 3 rounds/day) (Su)." },
+  { level = 2, name = "Darkling Weapon", summary = "Su: 3 rounds + 50 gp alchemicals imbue a held weapon with +1 enhancement (or a +1-equivalent weapon property if already magical) for 1 hour/class level." },
+  { level = 3, name = "Black Magic Elixir (1st)", summary = "Su: Brew permanent personal elixir (tier <= class level + Cha mod; additional elixirs at L6, L9): Violent Knowledge (combat bonus feat, repeatable), Aura of Evil (4+: +1 deflection AC), Inner Hellpower (7+: +1 inherent Int/Wis/Cha), Dark Senses (9+: tremorsense 60 ft.), or Demonic Wings (10+: demon wings 1/day)." },
+  { level = 4, name = "Black Magic Oil (2nd)", summary = "Su: Gain a second permanent Black Magic Oil ability." },
+  { level = 5, name = "Scarred Flesh", summary = "Su: Ritual scarification grants DR 5/magic (3.0e DR 5/+3)." },
+  { level = 6, name = "Black Magic Elixir (2nd)", summary = "Su: Gain a second permanent Black Magic Elixir ability." },
+  { level = 7, name = "Black Magic Oil (3rd)", summary = "Su: Gain a third permanent Black Magic Oil ability." },
+  { level = 8, name = "Repellent Flesh", summary = "Su: Obscene ritual tattooing grants Spell Resistance 20." },
+  { level = 9, name = "Black Magic Elixir (3rd)", summary = "Su: Gain a third permanent Black Magic Elixir ability." },
+  { level = 10, name = "Black Magic Oil (4th)", summary = "Su: Gain a fourth permanent Black Magic Oil ability." },
+]
+[classes.magic]
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple", "Martial"], weapons = [], armor = ["light", "medium", "heavy"], shields = ["buckler", "light", "heavy"] },
+]

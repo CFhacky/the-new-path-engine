@@ -1,0 +1,1161 @@
+format = "gladius.module"
+
+# ==============================================================================
+# D&D 3.5e Races of Stone — Ch. 1–3, Ch. 7 & Ch. 8: Deities, Spells, Exotic
+# Weapons & Armors, Mundane/Alchemical Gear, Magical Forges, Rune Circles &
+# Monsters (pp. 18–20, 43–45, 68–70, 153–170, 185–191)
+#
+# Cross-Book Canonical Deduplication Note:
+#   - Deities omitted (canonically in phb / complete_divine):
+#     Moradin, Laduguer, Garl Glittergold, Callarduran Smoothhands.
+#   - Psionic Powers omitted (all 8 canonically reprinted in complete_psionic):
+#     Blackstone Hammer, Earth Walk, Heavy Earth, Perfect Archery,
+#     Perfect Riposte, Power Claws, Power Weapon, Stone Mind.
+#   - Exotic Weapons omitted (canonically in complete_warrior):
+#     Dwarven Buckler-Axe, Gnome Tortoise Blade.
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# Section 1: Dwarven, Gnome & Goliath Deities (28)
+#   - Dwarven Pantheon (Table 1-1, p. 18): 14 net-new deities
+#   - Gnome Pantheon (Table 2-1, p. 43): 8 net-new deities
+#   - Goliath Pantheon (Table 3-2, p. 68): 6 net-new deities
+# ------------------------------------------------------------------------------
+
+[[deities]]
+id = "Abbathor"
+name = "Abbathor"
+alignment = "NE"
+domains = ["Evil", "Luck", "Trickery"]
+favored_weapon = "Dagger"
+pantheon = "Dwarven"
+page = 18
+
+[[deities]]
+id = "Berronar Truesilver"
+name = "Berronar Truesilver"
+alignment = "LG"
+domains = ["Good", "Healing", "Law", "Protection"]
+favored_weapon = "Heavy Mace"
+pantheon = "Dwarven"
+page = 18
+
+[[deities]]
+id = "Clanggedin Silverbeard"
+name = "Clanggedin Silverbeard"
+alignment = "LG"
+domains = ["Good", "Law", "Strength", "War"]
+favored_weapon = "Battleaxe"
+pantheon = "Dwarven"
+page = 18
+
+[[deities]]
+id = "Dugmaren Brightmantle"
+name = "Dugmaren Brightmantle"
+alignment = "CG"
+domains = ["Chaos", "Good", "Knowledge"]
+favored_weapon = "Short Sword"
+pantheon = "Dwarven"
+page = 18
+
+[[deities]]
+id = "Dumathoin"
+name = "Dumathoin"
+alignment = "TN"
+domains = ["Earth", "Knowledge", "Protection"]
+favored_weapon = "Warhammer"
+pantheon = "Dwarven"
+page = 18
+
+[[deities]]
+id = "Hanseath"
+name = "Hanseath"
+alignment = "CN"
+domains = ["Chaos", "Strength", "Travel", "War"]
+favored_weapon = "Greataxe"
+pantheon = "Dwarven"
+page = 18
+
+[[deities]]
+id = "Muamman Duathal"
+name = "Muamman Duathal"
+alignment = "NG"
+domains = ["Good", "Protection", "Travel"]
+favored_weapon = "Heavy Mace"
+pantheon = "Dwarven"
+page = 18
+
+[[deities]]
+id = "Mya"
+name = "Mya"
+alignment = "NG"
+domains = ["Community", "Good", "Healing", "Protection"]
+favored_weapon = "Light Mace"
+pantheon = "Dwarven"
+page = 18
+
+[[deities]]
+id = "Roknar"
+name = "Roknar"
+alignment = "NE"
+domains = ["Destruction", "Earth", "Evil", "Trickery"]
+favored_weapon = "Dagger"
+pantheon = "Dwarven"
+page = 18
+
+[[deities]]
+id = "Thard Harr"
+name = "Thard Harr"
+alignment = "CG"
+domains = ["Animal", "Chaos", "Good", "Plant"]
+favored_weapon = "Spiked Gauntlet"
+pantheon = "Dwarven"
+page = 18
+
+[[deities]]
+id = "Tharmekhul"
+name = "Tharmekhûl"
+alignment = "TN"
+domains = ["Destruction", "Fire", "War"]
+favored_weapon = "Warhammer"
+pantheon = "Dwarven"
+page = 18
+
+[[deities]]
+id = "Thautam"
+name = "Thautam"
+alignment = "TN"
+domains = ["Earth", "Luck", "Magic"]
+favored_weapon = "Heavy Pick"
+pantheon = "Dwarven"
+page = 18
+
+[[deities]]
+id = "Valkauna"
+name = "Valkauna"
+alignment = "LN"
+domains = ["Death", "Healing", "Law"]
+favored_weapon = "Heavy Flail"
+pantheon = "Dwarven"
+page = 18
+
+[[deities]]
+id = "Vergadain"
+name = "Vergadain"
+alignment = "TN"
+domains = ["Luck", "Travel", "Trickery"]
+favored_weapon = "Longsword"
+pantheon = "Dwarven"
+page = 18
+
+[[deities]]
+id = "Baervan Wildwanderer"
+name = "Baervan Wildwanderer"
+alignment = "NG"
+domains = ["Animal", "Good", "Plant", "Travel"]
+favored_weapon = "Spear"
+pantheon = "Gnome"
+page = 43
+
+[[deities]]
+id = "Baravar Cloakshadow"
+name = "Baravar Cloakshadow"
+alignment = "NG"
+domains = ["Good", "Magic", "Protection", "Trickery"]
+favored_weapon = "Dagger"
+pantheon = "Gnome"
+page = 43
+
+[[deities]]
+id = "Flandal Steelskin"
+name = "Flandal Steelskin"
+alignment = "NG"
+domains = ["Earth", "Fire", "Good", "Strength"]
+favored_weapon = "Warhammer"
+pantheon = "Gnome"
+page = 43
+
+[[deities]]
+id = "Gaerdal Ironhand"
+name = "Gaerdal Ironhand"
+alignment = "LG"
+domains = ["Good", "Law", "Protection", "War"]
+favored_weapon = "Warhammer"
+pantheon = "Gnome"
+page = 43
+
+[[deities]]
+id = "Gelf Darkhearth"
+name = "Gelf Darkhearth"
+alignment = "CN"
+domains = ["Chaos", "Destruction", "War"]
+favored_weapon = "Warhammer"
+pantheon = "Gnome"
+page = 43
+
+[[deities]]
+id = "Nebelun"
+name = "Nebelun"
+alignment = "CG"
+domains = ["Chaos", "Good", "Knowledge", "Luck"]
+favored_weapon = "Light Hammer"
+pantheon = "Gnome"
+page = 43
+
+[[deities]]
+id = "Segojan Earthcaller"
+name = "Segojan Earthcaller"
+alignment = "NG"
+domains = ["Animal", "Earth", "Good"]
+favored_weapon = "Heavy Mace"
+pantheon = "Gnome"
+page = 43
+
+[[deities]]
+id = "Urdlen"
+name = "Urdlen"
+alignment = "CE"
+domains = ["Chaos", "Earth", "Evil"]
+favored_weapon = "Spiked Gauntlet"
+pantheon = "Gnome"
+page = 43
+
+[[deities]]
+id = "Kavaki"
+name = "Kavaki"
+alignment = "TN"
+domains = ["Protection", "Strength", "Travel", "War"]
+favored_weapon = "Greatclub"
+pantheon = "Goliath"
+page = 68
+
+[[deities]]
+id = "Kuliak"
+name = "Kuliak"
+alignment = "TN"
+domains = ["Death", "Magic", "Travel", "Water"]
+favored_weapon = "Morningstar"
+pantheon = "Goliath"
+page = 68
+
+[[deities]]
+id = "Manethak"
+name = "Manethak"
+alignment = "TN"
+domains = ["Animal", "Knowledge", "Luck"]
+favored_weapon = "Spear"
+pantheon = "Goliath"
+page = 68
+
+[[deities]]
+id = "Naki-Uthai"
+name = "Naki-Uthai"
+alignment = "TN"
+domains = ["Earth", "Strength", "Sun"]
+favored_weapon = "Heavy Pick"
+pantheon = "Goliath"
+page = 68
+
+[[deities]]
+id = "Theleya"
+name = "Theleya"
+alignment = "TN"
+domains = ["Healing", "Magic", "Plant"]
+favored_weapon = "Sickle"
+pantheon = "Goliath"
+page = 68
+
+[[deities]]
+id = "Vanua"
+name = "Vanua"
+alignment = "TN"
+domains = ["Destruction", "Fire", "Trickery"]
+favored_weapon = "Heavy Flail"
+pantheon = "Goliath"
+page = 68
+
+# ------------------------------------------------------------------------------
+# Section 2: Vancian Spells (7 RoS-Exclusive Spells, pp. 162–163)
+# ------------------------------------------------------------------------------
+
+[[spells]]
+id = "Earth Glide"
+name = "Earth Glide"
+school = "Transmutation"
+descriptors = ["Earth"]
+class_levels = { Druid = 8, Sorcerer = 8, Wizard = 8 }
+summary = "V, S, DF; 1 std; Touch; 1 min/level; Will negates (harmless), SR Yes (harmless). Touched creature glides effortlessly through stone, dirt, or nonmetal earth at its base land speed without leaving a tunnel (as an earth elemental)."
+page = 162
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "touch", duration = "1 min./level", instantaneous = false, targets_creatures = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Earth Hammer"
+name = "Earth Hammer"
+school = "Transmutation"
+descriptors = ["Earth"]
+class_levels = { Cleric = 5, Paladin = 3 }
+summary = "V; 1 swift; Touch (melee weapon); 1 round/level; Will negates (harmless, object), SR Yes (harmless, object). Touched weapon increases base damage by 1 size step, deals bludgeoning damage, and overcomes damage reduction as adamantine (overriding its normal material)."
+page = 162
+profile = { verbal = true, somatic = false, material_or_focus = false, casting_time = "swift", range = "touch", duration = "1 round/level", instantaneous = false, affects_objects = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Eye of Stone"
+name = "Eye of Stone"
+school = "Divination"
+subschool = "Scrying"
+descriptors = ["Earth"]
+class_levels = { Sorcerer = 6, Wizard = 6 }
+summary = "V, S; 1 std; Personal (sensor); 1 round/level (D); None, SR No. Creates an invisible scrying sensor as arcane eye (30 ft./round, darkvision 60 ft.) capable of moving straight through solid nonmagical stone and earth."
+page = 162
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "personal", duration = "1 round/level (D)", instantaneous = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Harmonize"
+name = "Harmonize"
+school = "Transmutation"
+class_levels = { Bard = 2 }
+summary = "V, S; 1 std; Personal; 1 min/level (D); None, SR No. Starting a Bardic Music effect requires only a move action instead of a standard action (maintaining concentration still requires a standard action)."
+page = 162
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "personal", duration = "1 min./level (D)", instantaneous = false, targets_creatures = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Harmonize, Greater"
+name = "Harmonize, Greater"
+school = "Transmutation"
+class_levels = { Bard = 4 }
+summary = "V, S; 1 std; Personal; 1 min/level (D); None, SR No. Both starting a Bardic Music effect and concentrating to maintain a Bardic Music effect require only a move action instead of a standard action."
+page = 162
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "personal", duration = "1 min./level (D)", instantaneous = false, targets_creatures = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Stone Fist"
+name = "Stone Fist"
+school = "Transmutation"
+descriptors = ["Earth"]
+class_levels = { Cleric = 2, Paladin = 2 }
+summary = "V, S, DF; 1 std; Personal; 1 round/level (D); None, SR No. Hardens your hands into stone so unarmed strikes count as armed, deal lethal bludgeoning damage (1d6 Small, 2d6 Medium, 3d6 Large), and bypass DR as cold iron if you are a dwarf or goliath."
+page = 163
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "personal", duration = "1 round/level (D)", instantaneous = false, targets_creatures = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Walk the Mountain's Path"
+name = "Walk the Mountain's Path"
+school = "Transmutation"
+descriptors = ["Earth"]
+class_levels = { Druid = 3, Sorcerer = 3, Wizard = 3 }
+summary = "V, S, M; 1 std; Touch; 10 min/level; Will negates (harmless), SR Yes (harmless). Subject ignores movement penalties from slopes, gains a climb speed equal to its base land speed, and receives a +10 enhancement bonus on Balance and Jump checks."
+page = 163
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "touch", duration = "10 min./level", instantaneous = false, targets_creatures = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+# ------------------------------------------------------------------------------
+# Section 3: Armor/Shield Modifications & Dwarvencraft Quality (5, pp. 158–159)
+# ------------------------------------------------------------------------------
+
+[[equipment_modifiers]]
+id = "Dwarvencraft"
+name = "Dwarvencraft"
+cost_gp = 300.0
+type_tags = ["MasterworkQuality", "Weapon", "Armor", "Shield"]
+item_types = ["Weapon", "Armor", "Shield"]
+summary = "Superior dwarven metal/stone craftsmanship (+600 gp for weapons, +300 gp for metal/stone armor or shields, replacing masterwork cost). Counts as masterwork (+1 attack or -1 ACP) and increases the item's hardness by +2, hit points by +10, and all item saving throws by +2."
+page = 159
+
+[[equipment_modifiers]]
+id = "Fast-Donning Straps"
+name = "Fast-Donning Straps"
+cost_gp = 150.0
+type_tags = ["Armor"]
+item_types = ["Armor"]
+summary = "Quick-release buckle harness fitted to armor (+150 gp); donning the armor hastily imposes no extra armor check penalty (though AC bonus is still reduced by 1)."
+page = 158
+
+[[equipment_modifiers]]
+id = "Riding Straps"
+name = "Riding Straps"
+cost_gp = 200.0
+type_tags = ["Armor"]
+item_types = ["Armor"]
+summary = "Saddle-anchoring straps fitted to armor (+200 gp) granting a +1 circumstance bonus on Ride checks (stacking with a military saddle's bonus to stay in the saddle)."
+page = 158
+
+[[equipment_modifiers]]
+id = "Shield Sheath"
+name = "Shield Sheath"
+cost_gp = 25.0
+type_tags = ["Shield"]
+item_types = ["Shield"]
+summary = "Concealed scabbard mounted inside a shield (+25 gp) holding 1 light weapon (+2 bonus on Sleight of Hand checks to conceal the weapon; draw normally)."
+page = 158
+
+[[equipment_modifiers]]
+id = "Signature Crest"
+name = "Signature Crest"
+cost_gp = 50.0
+type_tags = ["Armor", "Shield"]
+item_types = ["Armor", "Shield"]
+summary = "Elaborately embossed clan or personal heraldry on armor or a shield (+50 gp)."
+page = 158
+
+# ------------------------------------------------------------------------------
+# Section 4: Exotic Weapons (7 Net-New Weapons, pp. 153–155)
+# ------------------------------------------------------------------------------
+
+[[equipment]]
+id = "Throwing Hammer"
+name = "Throwing Hammer"
+cost_gp = 30.0
+weight_lb = 2.0
+type_tags = ["Weapon", "Melee", "Ranged", "Thrown", "Exotic", "Bludgeoning", "Hammer", "Dwarven", "Finesseable"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 1
+wield = "Light"
+slot = "weapon"
+proficiency = "WEAPON|Throwing Hammer"
+material = "Steel"
+summary = "Aerodynamically balanced dwarven throwing hammer (20-ft. range increment; usable in light melee or thrown)."
+page = 154
+
+[[equipment]]
+id = "Gnome Quickrazor"
+name = "Gnome Quickrazor"
+cost_gp = 45.0
+weight_lb = 1.0
+type_tags = ["Weapon", "Melee", "Exotic", "Slashing", "Gnome", "Finesseable"]
+damage = "1d4"
+crit_mult = "x2"
+crit_range = 2
+wield = "Light"
+slot = "weapon"
+proficiency = "WEAPON|Gnome Quickrazor"
+material = "Steel"
+summary = "Wrist-sheathed flicking blade (19–20/x2). Free action to draw on attack and free action to stow afterward (keeping hand free for spells/instruments, though wielder counts as unarmed off-turn; -2 improvised penalty if held continuously). Grants +4 Sleight of Hand to conceal and +2 Bluff to feint."
+page = 154
+
+[[equipment]]
+id = "Gnome Swordcatcher"
+name = "Gnome Swordcatcher"
+cost_gp = 35.0
+weight_lb = 5.0
+type_tags = ["Weapon", "Melee", "Exotic", "Slashing", "Piercing", "Sword", "Gnome", "Disarm"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 2
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "WEAPON|Gnome Swordcatcher"
+material = "Steel"
+summary = "Pronged one-handed blade (19–20/x2) granting proficient wielder a +4 bonus on disarm checks and negating the usual -4 penalty when disarming a two-handed weapon."
+page = 155
+
+[[equipment]]
+id = "Goliath Greathammer"
+name = "Goliath Greathammer"
+cost_gp = 30.0
+weight_lb = 30.0
+type_tags = ["Weapon", "Melee", "Exotic", "Bludgeoning", "Hammer", "Goliath"]
+damage = "1d12"
+crit_mult = "x4"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+proficiency = "WEAPON|Goliath Greathammer"
+material = "Steel"
+summary = "Massive two-handed warhammer (1d12 Medium / 3d6 Large, x4 critical); grants +2 bonus on opposed attack rolls to sunder an opponent's weapon or shield."
+page = 154
+
+[[equipment]]
+id = "Dwarven Double Spear"
+name = "Dwarven Double Spear"
+cost_gp = 115.0
+weight_lb = 15.0
+type_tags = ["Weapon", "Melee", "Exotic", "Double", "Piercing", "Slashing", "Spear", "Dwarven", "SetVsCharge"]
+damage = "1d8"
+crit_mult = "x3"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+proficiency = "WEAPON|Dwarven Double Spear"
+material = "Steel"
+summary = "Double weapon (1d8/1d8 Piercing or Slashing, x3 critical); off-hand end counts as light when two-weapon fighting, and weapon can be set against a charge for double damage."
+page = 154
+
+[[equipment]]
+id = "Dwarven Warpike"
+name = "Dwarven Warpike"
+cost_gp = 45.0
+weight_lb = 15.0
+type_tags = ["Weapon", "Melee", "Exotic", "Reach", "Piercing", "Slashing", "Polearm", "Dwarven", "SetVsCharge", "Trip"]
+damage = "2d6"
+crit_mult = "x3"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+proficiency = "WEAPON|Dwarven Warpike"
+material = "Steel"
+summary = "Two-handed dwarven reach polearm (10-ft. reach, 2d6 Piercing or Slashing, x3 critical); can be set against a charge for double damage and used to make trip attacks (drop to avoid counter-trip)."
+page = 155
+
+[[equipment]]
+id = "Great Crossbow"
+name = "Great Crossbow"
+cost_gp = 150.0
+weight_lb = 14.0
+type_tags = ["Weapon", "Ranged", "Exotic", "Projectile", "Crossbow", "Piercing"]
+damage = "2d8"
+crit_mult = "x2"
+crit_range = 3
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+proficiency = "WEAPON|Great Crossbow"
+material = "Wood"
+summary = "Oversized 2d8 (18–20/x2) winch crossbow with a 120-ft. range increment; full-round action to reload (provokes AoO), -4 penalty if fired one-handed, or -2 attack penalty if fired while prone."
+page = 153
+
+# ------------------------------------------------------------------------------
+# Section 5: Heavy & Exotic Armors and Shields (9 Armors + 6 Shields, pp. 155–159)
+# ------------------------------------------------------------------------------
+
+[[equipment]]
+id = "Stone Plate"
+name = "Stone Plate"
+cost_gp = 750.0
+weight_lb = 35.0
+armor_bonus = 6
+max_dex_bonus = 1
+armor_check_penalty = -7
+arcane_failure_percent = 30
+type_tags = ["Armor", "Heavy", "Nonmetal"]
+slot = "body"
+proficiency = "ARMOR|Stone Plate"
+material = "Stone"
+summary = "Standard heavy armor crafted from fitted alchemically treated stone plates (nonmetal, usable by Druids without violating oath); +6 AC, Max Dex +1, ACP -7, 30% ASF; speed 20 ft. (15 ft. Small)."
+page = 158
+
+[[equipment]]
+id = "Heavy Plate"
+name = "Heavy Plate"
+cost_gp = 2000.0
+weight_lb = 100.0
+armor_bonus = 9
+max_dex_bonus = 0
+armor_check_penalty = -8
+arcane_failure_percent = 45
+type_tags = ["Armor", "Heavy"]
+slot = "body"
+proficiency = "ARMOR|Heavy Plate"
+material = "Steel"
+summary = "Standard heavy armor heavier than full plate; +9 AC, Max Dex +0, ACP -8, 45% ASF; reduces base speed to 15 ft. (30 ft. base) or 10 ft. (20 ft. base; Dwarves maintain 20 ft.)."
+page = 155
+
+[[equipment]]
+id = "Gnome Twist Cloth"
+name = "Gnome Twist Cloth"
+cost_gp = 150.0
+weight_lb = 5.0
+armor_bonus = 1
+armor_check_penalty = 0
+arcane_failure_percent = 5
+type_tags = ["Armor", "Light", "Exotic", "Nonmetal"]
+slot = "body"
+proficiency = "ARMOR|Gnome Twist Cloth"
+material = "Cloth"
+summary = "Exotic light cloth armor with no Maximum Dexterity cap (+1 AC, ACP 0, 5% ASF); proficient wearer applies its armor bonus (including magic enhancement bonuses) against touch attacks."
+page = 159
+
+[[equipment]]
+id = "Mammoth Leather"
+name = "Mammoth Leather"
+cost_gp = 45.0
+weight_lb = 30.0
+armor_bonus = 4
+max_dex_bonus = 4
+armor_check_penalty = -4
+arcane_failure_percent = 20
+type_tags = ["Armor", "Light", "Exotic", "Nonmetal"]
+slot = "body"
+proficiency = "ARMOR|Mammoth Leather"
+material = "Leather"
+summary = "Exotic thick furred light armor (+4 AC, Max Dex +4, ACP -4, 20% ASF) granting +2 circumstance bonus on Fortitude saves against cold weather exposure."
+page = 157
+
+[[equipment]]
+id = "Interlocking Scale"
+name = "Interlocking Scale"
+cost_gp = 250.0
+weight_lb = 30.0
+armor_bonus = 4
+max_dex_bonus = 2
+armor_check_penalty = -6
+arcane_failure_percent = 30
+type_tags = ["Armor", "Medium", "Exotic", "Dwarven"]
+slot = "body"
+proficiency = "ARMOR|Interlocking Scale"
+material = "Steel"
+summary = "Exotic dwarven medium armor (+4 AC, Max Dex +2, ACP -6, 30% ASF); whenever proficient wearer moves <= 5 ft. on their turn, scales lock together for an extra +2 armor bonus (+6 AC total) until the start of their next turn."
+page = 156
+
+[[equipment]]
+id = "Tumbler's Breastplate"
+name = "Tumbler's Breastplate"
+cost_gp = 450.0
+weight_lb = 30.0
+armor_bonus = 5
+max_dex_bonus = 4
+armor_check_penalty = -4
+arcane_failure_percent = 25
+type_tags = ["Armor", "Medium", "Exotic"]
+slot = "body"
+proficiency = "ARMOR|Tumbler's Breastplate"
+material = "Steel"
+summary = "Exotic articulated medium armor (+5 AC, Max Dex +4, ACP -4, 25% ASF); proficient wearer gains +2 circumstance bonus on Tumble checks."
+page = 158
+
+[[equipment]]
+id = "Interlocking Plate"
+name = "Interlocking Plate"
+cost_gp = 1750.0
+weight_lb = 50.0
+armor_bonus = 8
+max_dex_bonus = 0
+armor_check_penalty = -8
+arcane_failure_percent = 40
+type_tags = ["Armor", "Heavy", "Exotic", "Dwarven"]
+slot = "body"
+proficiency = "ARMOR|Interlocking Plate"
+material = "Steel"
+summary = "Exotic dwarven heavy armor (+8 AC, Max Dex +0, ACP -8, 40% ASF); whenever proficient wearer moves <= 5 ft. on their turn, plates lock together for an extra +2 armor bonus (+10 AC total) until the start of their next turn."
+page = 155
+
+[[equipment]]
+id = "Battle Plate"
+name = "Battle Plate"
+cost_gp = 2500.0
+weight_lb = 125.0
+armor_bonus = 9
+max_dex_bonus = 1
+armor_check_penalty = -7
+arcane_failure_percent = 50
+type_tags = ["Armor", "Heavy", "Exotic", "Dwarven"]
+slot = "body"
+proficiency = "ARMOR|Battle Plate"
+material = "Steel"
+summary = "Exotic dwarven heavy armor (+9 AC, Max Dex +1, ACP -7, 50% ASF); includes spiked gauntlets."
+page = 155
+
+[[equipment]]
+id = "Mountain Plate"
+name = "Mountain Plate"
+cost_gp = 3250.0
+weight_lb = 225.0
+armor_bonus = 10
+max_dex_bonus = 0
+armor_check_penalty = -9
+arcane_failure_percent = 60
+type_tags = ["Armor", "Heavy", "Exotic", "Dwarven"]
+slot = "body"
+proficiency = "ARMOR|Mountain Plate"
+material = "Steel"
+summary = "Exotic fortress-grade dwarven heavy armor (+10 AC, Max Dex +0, ACP -9, 60% ASF); halves wearer's speed (even for Dwarves: 10 ft.) and prevents running (maximum x2 double move)."
+page = 157
+
+[[equipment]]
+id = "Steel Tower Shield"
+name = "Steel Tower Shield"
+cost_gp = 75.0
+weight_lb = 100.0
+armor_bonus = 4
+max_dex_bonus = 2
+armor_check_penalty = -10
+arcane_failure_percent = 50
+type_tags = ["Shield", "Tower"]
+slot = "shield"
+proficiency = "SHIELD|Tower Shield"
+material = "Steel"
+summary = "All-steel tower shield (+4 shield AC, Max Dex +2, ACP -10, 50% ASF, hardness 10, 30 HP; standard action grants total cover; -2 penalty on attack rolls)."
+page = 158
+
+[[equipment]]
+id = "Gnome Battle Cloak"
+name = "Gnome Battle Cloak"
+cost_gp = 5.0
+weight_lb = 1.0
+armor_bonus = 1
+armor_check_penalty = 0
+arcane_failure_percent = 0
+type_tags = ["Shield", "Exotic", "Nonmetal"]
+slot = "shield"
+proficiency = "SHIELD|Gnome Battle Cloak"
+material = "Cloth"
+summary = "Weighted off-hand dueling cloak (+1 shield AC when proficient, ACP 0, 0% ASF); grants proficient wielder +4 bonus on disarm checks (cannot shield bash)."
+page = 155
+
+[[equipment]]
+id = "Extreme Wooden Shield"
+name = "Extreme Wooden Shield"
+cost_gp = 10.0
+weight_lb = 15.0
+armor_bonus = 3
+armor_check_penalty = -4
+arcane_failure_percent = 15
+type_tags = ["Shield", "Exotic", "Nonmetal"]
+slot = "shield"
+proficiency = "SHIELD|Extreme Shield"
+material = "Wood"
+summary = "Oversized exotic wooden shield (+3 shield AC, ACP -4, 15% ASF); occupies shield hand completely and cannot make shield bash attacks."
+page = 157
+
+[[equipment]]
+id = "Extreme Steel Shield"
+name = "Extreme Steel Shield"
+cost_gp = 30.0
+weight_lb = 25.0
+armor_bonus = 3
+armor_check_penalty = -4
+arcane_failure_percent = 15
+type_tags = ["Shield", "Exotic"]
+slot = "shield"
+proficiency = "SHIELD|Extreme Shield"
+material = "Steel"
+summary = "Oversized exotic steel shield (+3 shield AC, ACP -4, 15% ASF); occupies shield hand completely and cannot make shield bash attacks."
+page = 157
+
+[[equipment]]
+id = "Gauntlet Shield"
+name = "Gauntlet Shield"
+cost_gp = 50.0
+weight_lb = 20.0
+armor_bonus = 2
+armor_check_penalty = -2
+arcane_failure_percent = 35
+type_tags = ["Shield", "Exotic"]
+slot = "shield"
+proficiency = "SHIELD|Gauntlet Shield"
+material = "Steel"
+summary = "Exotic heavy shield built into an articulated steel gauntlet (+2 shield AC, ACP -2, 35% ASF); leaves fingers free to carry/manipulate items (not wield weapons) and deals 1d4 bludgeoning on a bash."
+page = 158
+
+[[equipment]]
+id = "Rider's Shield"
+name = "Rider's Shield"
+cost_gp = 75.0
+weight_lb = 15.0
+armor_bonus = 2
+armor_check_penalty = -2
+arcane_failure_percent = 15
+type_tags = ["Shield", "Exotic"]
+slot = "shield"
+proficiency = "SHIELD|Rider's Shield"
+material = "Steel"
+summary = "Notched exotic cavalry shield (+2 shield AC, ACP -2, 15% ASF); proficient mounted wielder can hold reins or brace a lance/spear two-handed without forfeiting the shield's AC bonus."
+page = 158
+
+# ------------------------------------------------------------------------------
+# Section 6: Mundane, Alchemical & Mount Gear (14 Items, pp. 159–161)
+# ------------------------------------------------------------------------------
+
+[[equipment]]
+id = "Blasting Pellets"
+name = "Blasting Pellets"
+cost_gp = 50.0
+weight_lb = 2.0
+type_tags = ["Alchemical", "Thrown", "Consumable"]
+slot = "none"
+summary = "Pouch of unstable gravel-like alchemical pellets (10-ft. thrown range increment or scattered on a 5-ft. square): deals 2d6 sonic damage on impact or when stepped on by a Small+ creature (Ref DC 15 half; Craft [Alchemy] DC 25)."
+page = 159
+
+[[equipment]]
+id = "Blister Oil"
+name = "Blister Oil"
+cost_gp = 15.0
+weight_lb = 0.5
+type_tags = ["Alchemical", "Consumable"]
+slot = "none"
+summary = "Caustic alchemical oil (1d4 doses/vial; Craft [Alchemy] DC 25); skin contact forces Fortitude DC 15 or raises painful blisters imposing -2 penalty on Dexterity checks and attack rolls for 24 hours (or until healed)."
+page = 159
+
+[[equipment]]
+id = "Earthsilk Jersey"
+name = "Earthsilk Jersey"
+cost_gp = 150.0
+weight_lb = 2.0
+type_tags = ["Goods", "Clothing"]
+slot = "none"
+summary = "Subterranean fungal-silk shirt worn beneath light/medium/heavy armor, granting DR 2/bludgeoning or slashing against piercing ranged projectiles for 1 hit before tearing (or reducing armor chafing)."
+page = 160
+
+[[equipment]]
+id = "Earthsilk Rope (50 ft.)"
+name = "Earthsilk Rope (50 ft.)"
+cost_gp = 12.0
+weight_lb = 7.0
+type_tags = ["Goods", "AdventuringGear"]
+slot = "none"
+summary = "50-ft. subterranean earthsilk rope with 6 HP and Strength DC 26 to burst (+2 circumstance bonus on Use Rope checks)."
+page = 160
+
+[[equipment]]
+id = "Goliath Healing Kit"
+name = "Goliath Healing Kit"
+cost_gp = 50.0
+weight_lb = 1.0
+type_tags = ["Goods", "Tools"]
+slot = "none"
+summary = "10-use mountain poultice kit granting +2 circumstance bonus on Heal checks (+3 when treating goliaths or altitude sickness)."
+page = 160
+
+[[equipment]]
+id = "Hearthfire (12 uses)"
+name = "Hearthfire (12 uses)"
+cost_gp = 10.0
+weight_lb = 2.0
+type_tags = ["Alchemical", "Consumable"]
+slot = "none"
+summary = "12-cube jar of smokeless blue-glowing alchemical paste; 1 cube dampened with water sheds torch-bright cool light (20-ft. bright, 40-ft. shadowy) for 24 hours without consuming oxygen."
+page = 160
+
+[[equipment]]
+id = "Hearthfire Lantern"
+name = "Hearthfire Lantern"
+cost_gp = 7.0
+weight_lb = 2.0
+type_tags = ["Goods", "AdventuringGear"]
+slot = "none"
+summary = "Shuttered dwarven brass housing for hearthfire cubes allowing instant hooding or directional 60-ft. cone illumination."
+page = 160
+
+[[equipment]]
+id = "Song Collar"
+name = "Song Collar"
+cost_gp = 15.0
+weight_lb = 2.0
+type_tags = ["Goods", "AdventuringGear"]
+slot = "none"
+summary = "Tuned brass-reed collar fitted to a hound or mount so wind/panting whistles audible coded tones as it runs."
+page = 160
+
+[[equipment]]
+id = "Burrower's Pack Saddle"
+name = "Burrower's Pack Saddle"
+cost_gp = 20.0
+weight_lb = 12.0
+type_tags = ["Goods", "MountGear"]
+slot = "none"
+summary = "Low-profile armored leather pack harness engineered not to snag or shear off when a burrowing mount tunnels underground."
+page = 160
+
+[[equipment]]
+id = "Burrower's Riding Saddle"
+name = "Burrower's Riding Saddle"
+cost_gp = 40.0
+weight_lb = 25.0
+type_tags = ["Goods", "MountGear"]
+slot = "none"
+summary = "Streamlined enclosed harness strapping a rider flat against a subterranean or burrowing mount (+2 Ride to stay mounted in tight tunnels)."
+page = 160
+
+[[equipment]]
+id = "Flyer's Military Saddle"
+name = "Flyer's Military Saddle"
+cost_gp = 70.0
+weight_lb = 25.0
+type_tags = ["Goods", "MountGear"]
+slot = "none"
+summary = "Wing-cleared aerial war saddle (+2 circumstance Ride to stay mounted and 75% chance to remain strapped in if knocked unconscious mid-flight)."
+page = 160
+
+[[equipment]]
+id = "Flyer's Pack Saddle"
+name = "Flyer's Pack Saddle"
+cost_gp = 18.0
+weight_lb = 15.0
+type_tags = ["Goods", "MountGear"]
+slot = "none"
+summary = "Balanced cargo harness tailored to clear the wing-shoulders of flying mounts."
+page = 160
+
+[[equipment]]
+id = "Flyer's Riding Saddle"
+name = "Flyer's Riding Saddle"
+cost_gp = 35.0
+weight_lb = 25.0
+type_tags = ["Goods", "MountGear"]
+slot = "none"
+summary = "Wing-cleared aerial riding saddle allowing a flying mount to beat its wings unimpeded."
+page = 160
+
+[[equipment]]
+id = "Spiderlily Essence"
+name = "Spiderlily Essence"
+cost_gp = 75.0
+weight_lb = 0.0
+type_tags = ["Alchemical", "Consumable"]
+slot = "none"
+summary = "Cave-flower extract (Craft [Alchemy] DC 25): applied to eyes for 1 hour to negate light blindness/light sensitivity dazzle penalties, at the cost of -2 Spot in shadowy illumination."
+page = 160
+
+# ------------------------------------------------------------------------------
+# Section 7: Magical Forges & Sample Rune Circles (13 Magic Installations, pp. 166–170)
+# ------------------------------------------------------------------------------
+
+[[equipment]]
+id = "Forge of Sustenance"
+name = "Forge of Sustenance"
+cost_gp = 10000.0
+weight_lb = 2000.0
+type_tags = ["Wondrous", "Magic"]
+slot = "none"
+summary = "Faint conjuration, CL 5th. Stationary dwarven magic forge: a dwarf crafting continuously at the forge needs no food, water, or sleep (working 24 hrs/day for 3x normal daily Craft progress)."
+page = 166
+
+[[equipment]]
+id = "Forge of Thautam"
+name = "Forge of Thautam"
+cost_gp = 15000.0
+weight_lb = 2500.0
+type_tags = ["Wondrous", "Magic"]
+slot = "none"
+summary = "Strong conjuration, CL 12th. Stationary dwarven magic forge: a dwarf smith working at the forge can create magic weapons and armor as if possessing Craft Magic Arms and Armor (using character level as CL; spell prerequisites must still be supplied)."
+page = 167
+
+[[equipment]]
+id = "Forge of the Armorsmith"
+name = "Forge of the Armorsmith"
+cost_gp = 10000.0
+weight_lb = 2000.0
+type_tags = ["Wondrous", "Magic"]
+slot = "none"
+summary = "Moderate transmutation, CL 10th. Stationary dwarven magic forge granting a dwarf user +20 competence bonus on Craft (Armorsmithing) checks and accelerated high-DC crafting."
+page = 167
+
+[[equipment]]
+id = "Forge of the Weaponsmith"
+name = "Forge of the Weaponsmith"
+cost_gp = 10000.0
+weight_lb = 2000.0
+type_tags = ["Wondrous", "Magic"]
+slot = "none"
+summary = "Moderate transmutation, CL 10th. Stationary dwarven magic forge granting a dwarf user +20 competence bonus on Craft (Weaponsmithing) checks and accelerated high-DC crafting."
+page = 167
+
+[[equipment]]
+id = "Furnace of Flames"
+name = "Furnace of Flames"
+cost_gp = 15000.0
+weight_lb = 2500.0
+type_tags = ["Wondrous", "Magic"]
+slot = "none"
+summary = "Moderate evocation, CL 10th. Stationary dwarven magic furnace: a dwarf crafter using it automatically satisfies any [Fire] spell prerequisite when creating magic arms and armor (effective CL = character level)."
+page = 167
+
+[[equipment]]
+id = "Deep Hollow Circle"
+name = "Deep Hollow Circle"
+cost_gp = 34700.0
+weight_lb = 0.0
+type_tags = ["Wondrous", "Magic", "RuneCircle"]
+slot = "none"
+summary = "Moderate conjuration, CL 9th (10-ft.-radius stationary rune circle). Bound to the Elemental Plane of Earth: summon monster / summon nature's ally spells cast inside to summon [Earth] creatures summon +1 additional creature of the same kind."
+page = 168
+
+[[equipment]]
+id = "Dwarfheim Circle"
+name = "Dwarfheim Circle"
+cost_gp = 34700.0
+weight_lb = 0.0
+type_tags = ["Wondrous", "Magic", "RuneCircle"]
+slot = "none"
+summary = "Moderate universal, CL 9th (10-ft.-radius stationary rune circle). Dwarf spellcasters standing wholly within the circle cast all spells at +1 effective caster level and +1 save DC."
+page = 168
+
+[[equipment]]
+id = "Dwarven Holdfast Ring"
+name = "Dwarven Holdfast Ring"
+cost_gp = 20000.0
+weight_lb = 0.0
+type_tags = ["Wondrous", "Magic", "RuneCircle"]
+slot = "none"
+summary = "Faint abjuration/enchantment, CL 5th (10-ft.-radius stationary rune circle). Dwarves standing inside gain +2 morale bonus on attack rolls, +2 deflection AC, +2 resistance on saves, and protection against mental control (as magic circle against evil/chaos)."
+page = 168
+
+[[equipment]]
+id = "Gnome Chanting Circle"
+name = "Gnome Chanting Circle"
+cost_gp = 15000.0
+weight_lb = 0.0
+type_tags = ["Wondrous", "Magic", "RuneCircle"]
+slot = "none"
+summary = "Moderate illusion, CL 7th (10-ft.-radius stationary rune circle). Grants creatures inside +5 competence on Perform checks and +1 Illusion spell DC; gnomes inside can maintain Bardic Music concentration as a free action."
+page = 169
+
+[[equipment]]
+id = "Gnome Charming Circle"
+name = "Gnome Charming Circle"
+cost_gp = 10000.0
+weight_lb = 0.0
+type_tags = ["Wondrous", "Magic", "RuneCircle"]
+slot = "none"
+summary = "Moderate conjuration, CL 7th (10-ft.-radius stationary rune circle). Conjuration (Healing) spells cast by creatures standing inside are automatically maximized (as Maximize Spell, +0 slot level)."
+page = 169
+
+[[equipment]]
+id = "Goliath Rage Ring"
+name = "Goliath Rage Ring"
+cost_gp = 18000.0
+weight_lb = 0.0
+type_tags = ["Wondrous", "Magic", "RuneCircle"]
+slot = "none"
+summary = "Moderate transmutation, CL 7th (15-ft.-radius stationary rune circle). Any full round a raging creature spends entirely within the circle does not count against the duration of its Rage or Mountain Rage."
+page = 169
+
+[[equipment]]
+id = "Goliath Speaking Circle"
+name = "Goliath Speaking Circle"
+cost_gp = 20000.0
+weight_lb = 0.0
+type_tags = ["Wondrous", "Magic", "RuneCircle"]
+slot = "none"
+summary = "Moderate evocation, CL 7th (10-ft.-radius stationary rune circle). Allows a goliath standing at the center to cast sending (CL 7th) to another linked Goliath Speaking Circle or known goliath tribe elder as a full-round action."
+page = 169
+
+[[equipment]]
+id = "Healing Circle"
+name = "Healing Circle"
+cost_gp = 9000.0
+weight_lb = 0.0
+type_tags = ["Wondrous", "Magic", "RuneCircle"]
+slot = "none"
+summary = "Faint conjuration, CL 5th (10-ft.-radius stationary rune circle). Living creatures resting inside double natural healing rates and gain +4 sacred bonus on saves against disease and poison (1/day cure light wounds on command)."
+page = 169
+
+# ------------------------------------------------------------------------------
+# Section 8: Creatures of Stone (6 Monsters, Ch. 8, pp. 185–191)
+# ------------------------------------------------------------------------------
+
+[[races]]
+id = "Deep Hound"
+name = "Deep Hound"
+size = "L"
+speed_feet = 40
+creature_type = "Magical Beast"
+ability_adjustments = { STR = 12, DEX = 2, CON = 6, INT = -8, WIS = 2, CHA = -4 }
+vision = ["Darkvision (120 ft.)", "Low-Light"]
+playability = "non_playable"
+racial_hd = 6
+racial_hit_die = 10
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 6, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "races_of_stone", reason = "Natural armor" } } }, source = { source = "races_of_stone", reason = "Natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Jump", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "races_of_stone", reason = "Deep Hound Jump bonus" } } }, source = { source = "races_of_stone", reason = "Deep Hound Jump bonus" } },
+  { phase = "race", action = { action = "grant", entity = { ruleset = "dnd35", source = "phb", entity_type = "feat", key = "track" }, ignore_prerequisites = true }, source = { source = "races_of_stone", reason = "Deep Hound bonus feat" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Scent, Light Sensitivity & Trainable (Ex, no +5 Handle Animal DC; +2 for Dwarves)" }, source = { source = "races_of_stone", reason = "Deep Hound traits" } },
+]
+summary = "CR 4, LA —. Large Magical Beast (6d10+18 HD); speed 40 ft.; Space/Reach 10 ft./5 ft.; NA +6; Bite 2d6+9; Darkvision 120 ft., low-light vision, scent, light sensitivity; +4 racial Jump and +4 Survival tracking by scent; bonus Track feat; Trainable without +5 Magical Beast Handle Animal DC (+2 circumstance for Dwarves)."
+page = 185
+
+[[races]]
+id = "Dire Eagle"
+name = "Dire Eagle"
+size = "L"
+speed_feet = 10
+creature_type = "Animal"
+ability_adjustments = { STR = 10, DEX = 8, CON = 6, INT = -8, WIS = 4, CHA = -4 }
+vision = ["Low-Light"]
+playability = "non_playable"
+racial_hd = 5
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 5, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "races_of_stone", reason = "Natural armor" } } }, source = { source = "races_of_stone", reason = "Natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Spot", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "races_of_stone", reason = "Dire Eagle Spot bonus" } } }, source = { source = "races_of_stone", reason = "Dire Eagle Spot bonus" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Fly 60 ft. (Average)" }, source = { source = "races_of_stone", reason = "Dire Eagle flight" } },
+]
+summary = "CR 3, LA —. Large Animal (5d8+15 HD); Walk 10 ft., Fly 60 ft. (average); Space/Reach 10 ft./10 ft.; NA +5; 2 Talons 1d8+5 and Bite 1d8+2; Low-light vision; +8 racial bonus on Spot checks."
+page = 186
+
+[[races]]
+id = "Earth Whisper"
+name = "Earth Whisper"
+size = "M"
+speed_feet = 0
+creature_type = "Elemental"
+subtypes = ["Earth", "Extraplanar", "Incorporeal"]
+ability_adjustments = { DEX = 12, CON = 2, INT = 2, WIS = 4, CHA = 8 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 4
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "grant_special_ability", name = "Fly 40 ft. (Perfect) & Incorporeal Touch (1d4 Dex damage + Fort DC 13 petrification at 0 Dex)" }, source = { source = "races_of_stone", reason = "Earth Whisper attack" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Avarice (Sp, 30 ft., Will DC 18 or attack nearest wealth-bearer 1d4+1 rds)" }, source = { source = "races_of_stone", reason = "Earth Whisper SLA" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Cavern Fear (Sp, 30 ft. underground, Will DC 16 or flee deeper into earth 1 min)" }, source = { source = "races_of_stone", reason = "Earth Whisper SLA" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Control Earth Creatures (Su, Rebuke Earth as 4th-level Cleric, 3 + Cha mod/day) & SLAs (at will stone shape; 3/day spike stones, wall of stone; CL 10th)" }, source = { source = "races_of_stone", reason = "Earth Whisper abilities" } },
+]
+summary = "CR 5, LA —. Medium Elemental (Earth, Extraplanar, Incorporeal; 4d8+4 HD); Fly 40 ft. (perfect); Incorporeal touch deals 1d4 Dex damage (Fort DC 13 at Dex 0 or petrified); Avarice (Sp, Will DC 18), Cavern Fear (Sp, Will DC 16), Control Earth Creatures (Su, 7/day), SLAs (CL 10th: at will stone shape; 3/day spike stones, wall of stone)."
+page = 187
+
+[[races]]
+id = "Hammer Archon"
+name = "Hammer Archon"
+size = "L"
+speed_feet = 30
+creature_type = "Outsider"
+subtypes = ["Archon", "Earth", "Extraplanar", "Good", "Lawful"]
+ability_adjustments = { STR = 14, CON = 12, INT = 2, WIS = 4 }
+vision = ["Darkvision (60 ft.)", "Low-Light"]
+playability = "non_playable"
+racial_hd = 10
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 9, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "races_of_stone", reason = "Natural armor" } } }, source = { source = "races_of_stone", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Celestial Spear (Su, hurled stone spear 2d8+Str + 2d6 vs. evil)" }, source = { source = "races_of_stone", reason = "Hammer Archon attack" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Earth Glide (Ex) & Earth Mastery (Ex, +1 hit/dmg on ground)" }, source = { source = "races_of_stone", reason = "Hammer Archon earth traits" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Archon Traits (DR 10/evil, SR 20, Aura of Menace DC 15, Magic Circle against Evil, Greater Teleport, Tongues, Electricity/Petrification Immunity)" }, source = { source = "races_of_stone", reason = "Archon traits" } },
+]
+summary = "CR 9, LA —. Large Outsider (Archon, Earth, Extraplanar, Good, Lawful; 10d8+60 HD); speed 30 ft., Earth Glide; Space/Reach 10 ft./10 ft.; NA +9; wields Large +1/+1 warhammers (good/lawful-aligned), Celestial Spear (2d8+7 + 2d6 vs. evil); DR 10/evil, SR 20, Aura of Menace (Will DC 15), Earth Mastery, SLAs (CL 10th: at will aid, detect evil, greater teleport; 3/day stone shape, wall of stone)."
+page = 188
+
+[[races]]
+id = "Stone Drake"
+name = "Stone Drake"
+size = "M"
+speed_feet = 40
+creature_type = "Dragon"
+subtypes = ["Earth"]
+ability_adjustments = { STR = 6, DEX = 4, CON = 8, INT = 4, WIS = 2, CHA = 4 }
+vision = ["Darkvision (60 ft.)", "Low-Light"]
+playable = true
+playability = "playable"
+racial_hd = 6
+racial_hit_die = 12
+level_adjustment = 4
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "races_of_stone", reason = "Natural armor" } } }, source = { source = "races_of_stone", reason = "Natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Hide,Move Silently", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "races_of_stone", reason = "Stone Drake stealth" } } }, source = { source = "races_of_stone", reason = "Stone Drake stealth" } },
+  { phase = "race", action = { action = "grant", entity = { ruleset = "dnd35", source = "phb", entity_type = "feat", key = "track" }, ignore_prerequisites = true }, source = { source = "races_of_stone", reason = "Stone Drake bonus feat" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Climb 40 ft. with Perfect Climbing (Ex, ceilings/overhangs with no Climb checks)" }, source = { source = "races_of_stone", reason = "Stone Drake climbing" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Acid Bite (+1d6 acid), Ambush (2x bite damage on charge vs. flat-footed), Light Sensitivity & Dragon Immunities" }, source = { source = "races_of_stone", reason = "Stone Drake traits" } },
+]
+summary = "CR 4, LA +4 (ECL 10 with 6d12 Dragon RHD). Medium Dragon (Earth); Walk 40 ft., Climb 40 ft. (Perfect Climbing); NA +8; Bite 1d8+3 + 1d6 acid and 2 Claws 1d6+1; Ambush (double bite damage on charge vs. flat-footed foe); +4 racial Hide and Move Silently; bonus Track feat; light sensitivity, sleep/paralysis/acid immunities."
+page = 189
+
+[[races]]
+id = "Thrum Worm"
+name = "Thrum Worm"
+size = "M"
+speed_feet = 20
+creature_type = "Magical Beast"
+ability_adjustments = { STR = 2, DEX = 2, CON = 4, INT = -8, WIS = 2, CHA = -4 }
+vision = ["Darkvision (60 ft.)", "Low-Light", "Tremorsense (60 ft.)"]
+playability = "non_playable"
+racial_hd = 2
+racial_hit_die = 10
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 3, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "races_of_stone", reason = "Natural armor" } } }, source = { source = "races_of_stone", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Burrow 20 ft. & Sonic Ray (Su, 30-ft. ranged touch 1/round, 1d8 sonic)" }, source = { source = "races_of_stone", reason = "Thrum Worm abilities" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Trainable (Ex, no +5 Handle Animal DC; +2 circumstance for Gnomes)" }, source = { source = "races_of_stone", reason = "Thrum Worm trait" } },
+]
+summary = "CR 2, LA —. Medium Magical Beast (2d10+4 HD); Walk 20 ft., Burrow 20 ft.; NA +3; Sonic Ray (Su: 30-ft. ranged touch 1/round dealing 1d8 sonic) or Bite 1d4+1; Darkvision 60 ft., low-light vision, tremorsense 60 ft.; Trainable without +5 Magical Beast Handle Animal DC (+2 circumstance for Gnomes)."
+page = 190

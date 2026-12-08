@@ -1,0 +1,15 @@
+format = "gladius.book"
+id = "stormwrack"
+title = "Stormwrack"
+zh_title = "风暴之怒"
+publisher = "Wizards of the Coast"
+edition = "3.5e"
+tier = "wotc_supplement"
+stage = "rewritten"
+bahamut_pcc = "data/35e/wizards_of_the_coast/supplement/stormwrack/_stormwrack.pcc"
+includes = [
+  "races_and_classes.toml",
+  "feats.toml",
+  "spells_and_equipment.toml",
+  "monsters.toml",
+]

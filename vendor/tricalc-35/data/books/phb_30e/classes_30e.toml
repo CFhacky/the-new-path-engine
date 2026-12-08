@@ -1,0 +1,578 @@
+format = "gladius.module"
+
+# ==============================================================================
+# D&D 3.0e Player's Handbook — Chapter 3: Core Classes (11)
+# - `Ranger` keeps exact unsuffixed `id = "Ranger"` for `phb`'s `supersedes` link.
+# - All other 10 classes use `<Class> (3.0e)` in `id` and `name`.
+# ==============================================================================
+
+[[classes]]
+id = "Ranger"
+name = "Ranger"
+zh_name = "巡林客 (3.0e 原版)"
+description = "3.0e Original Printing: d10 Hit Die, 4 skill points/level, medium armor proficiency, front-loaded Track + virtual Ambidexterity & Two-Weapon Fighting at 1st level (no 6th/11th style scaling or Evasion), auto-incrementing Favored Enemies, and Animal Friendship spellcasting."
+kind = "base"
+hit_die = 10
+max_level = 20
+attack = "full"
+fortitude = "good"
+reflex = "poor"
+will = "poor"
+skill_points = 4
+class_skills = ["Animal Empathy", "Climb", "Concentration", "Craft (Weaponsmithing)", "Handle Animal", "Heal", "Hide", "Intuit Direction", "Jump", "Knowledge (Nature)", "Listen", "Move Silently", "Profession", "Ride", "Search", "Spot", "Swim", "Use Rope", "Wilderness Lore"]
+page = 45
+features = [
+  { level = 1, name = "Track & Virtual Two-Weapon / Ambidexterity", summary = "3.0e printing: d10 HD, poor Reflex save, medium armor proficiency, Track bonus feat, and virtual Ambidexterity + Two-Weapon Fighting in light or no armor at 1st level." },
+  { level = 1, name = "1st Favored Enemy (+1)", summary = "+1 bonus on Bluff, Listen, Sense Motive, Spot, and Wilderness Lore checks and +1 weapon damage (ranged within 30 ft.) against chosen creature type; older favored enemies increment by +1 automatically at 5th, 10th, 15th, and 20th." },
+  { level = 4, name = "Divine Spellcasting (Animal Friendship)", summary = "Prepares Ranger divine spells (CL = 1/2 Ranger level); acquires animal companions via the 1st-level Animal Friendship spell (up to 2 HD/caster level) rather than a 4th-level class feature." },
+  { level = 5, name = "2nd Favored Enemy (+2 / +1)", summary = "Gain a 2nd favored enemy at +1 while 1st favored enemy automatically increases to +2." },
+  { level = 10, name = "3rd Favored Enemy (+3 / +2 / +1)", summary = "Gain a 3rd favored enemy at +1 while earlier favored enemies automatically increase to +3 and +2." },
+  { level = 15, name = "4th Favored Enemy (+4 / +3 / +2 / +1)", summary = "Gain a 4th favored enemy at +1 while earlier favored enemies automatically increase to +4, +3, and +2." },
+  { level = 20, name = "5th Favored Enemy (+5 / +4 / +3 / +2 / +1)", summary = "Gain a 5th favored enemy at +1 while earlier favored enemies automatically increase to +5, +4, +3, and +2." },
+]
+[classes.casting]
+ability = "WIS"
+mode = "prepared"
+power = "divine"
+slots = [
+  { level = 4, slots = [0, 0] },
+  { level = 5, slots = [0, 0] },
+  { level = 6, slots = [0, 1] },
+  { level = 7, slots = [0, 1] },
+  { level = 8, slots = [0, 1, 0] },
+  { level = 9, slots = [0, 1, 0] },
+  { level = 10, slots = [0, 1, 1] },
+  { level = 11, slots = [0, 1, 1, 0] },
+  { level = 12, slots = [0, 1, 1, 1] },
+  { level = 13, slots = [0, 1, 1, 1] },
+  { level = 14, slots = [0, 2, 1, 1, 0] },
+  { level = 15, slots = [0, 2, 1, 1, 1] },
+  { level = 16, slots = [0, 2, 2, 1, 1] },
+  { level = 17, slots = [0, 2, 2, 2, 1] },
+  { level = 18, slots = [0, 3, 2, 2, 1] },
+  { level = 19, slots = [0, 3, 3, 3, 2] },
+  { level = 20, slots = [0, 3, 3, 3, 3] },
+]
+[classes.magic]
+prepared_entire_list = true
+first_spell_level = 1
+caster_level_formula = "if(CASTINGLEVEL>=4,floor(CASTINGLEVEL/2),0)"
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple", "Martial"], weapons = [], armor = ["light", "medium"], shields = ["buckler", "light", "heavy"] },
+]
+bonus_feats = [
+  { level = 1, feat = "Track" },
+]
+
+[[classes]]
+id = "Barbarian (3.0e)"
+name = "Barbarian (3.0e)"
+zh_name = "野蛮人 (3.0e)"
+description = "3.0e Printing: d12 warrior with flat Rage (+4 Str/+4 Con/+2 Will at all levels, winded immunity at 15th), Uncanny Dodge trap scaling (10th/13th/16th/19th), and Damage Reduction 1/— through 4/— starting at 11th level."
+kind = "base"
+hit_die = 12
+max_level = 20
+attack = "full"
+fortitude = "good"
+reflex = "poor"
+will = "poor"
+skill_points = 4
+class_skills = ["Climb", "Craft (Weaponsmithing)", "Handle Animal", "Intimidate", "Intuit Direction", "Jump", "Listen", "Ride", "Swim", "Wilderness Lore"]
+requirements = [
+  { alignment = { allowed = ["NG", "CG", "TN", "CN", "NE", "CE"] } },
+]
+page = 24
+features = [
+  { level = 1, name = "Fast Movement, Illiteracy & Rage 1/day", summary = "+10 ft. speed in light/medium/no armor; Rage grants +4 Str, +4 Con, +2 morale Will, -2 AC for 3 + new Con mod rounds (no Greater/Mighty Rage scaling in 3.0e)." },
+  { level = 2, name = "Uncanny Dodge (Dex Bonus to AC)", summary = "Retains Dexterity bonus to AC even if flat-footed or struck by an invisible attacker." },
+  { level = 4, name = "Rage 2/day", summary = "Second daily use of Rage." },
+  { level = 5, name = "Uncanny Dodge (Can't Be Flanked)", summary = "Cannot be flanked except by a Rogue at least 4 levels higher." },
+  { level = 8, name = "Rage 3/day", summary = "Third daily use of Rage." },
+  { level = 10, name = "Uncanny Dodge (+1 vs. Traps)", summary = "+1 bonus on Reflex saves and +1 dodge AC against traps (+1 at 13th, 16th, 19th)." },
+  { level = 11, name = "Damage Reduction 1/—", summary = "3.0e DR schedule begins at 11th level: subtract 1 from weapon/natural attack damage." },
+  { level = 12, name = "Rage 4/day", summary = "Fourth daily use of Rage." },
+  { level = 13, name = "Uncanny Dodge (+2 vs. Traps)", summary = "+2 Reflex and dodge AC against traps." },
+  { level = 14, name = "Damage Reduction 2/—", summary = "Damage reduction increases to 2/—." },
+  { level = 15, name = "Tireless Rage", summary = "No longer becomes winded/fatigued after raging (gained at 15th level in 3.0e rather than 17th)." },
+  { level = 16, name = "Rage 5/day & Uncanny Dodge (+3 vs. Traps)", summary = "Fifth daily Rage and +3 trap defense." },
+  { level = 17, name = "Damage Reduction 3/—", summary = "Damage reduction increases to 3/—." },
+  { level = 19, name = "Uncanny Dodge (+4 vs. Traps)", summary = "+4 Reflex and dodge AC against traps." },
+  { level = 20, name = "Damage Reduction 4/— & Rage 6/day", summary = "Damage reduction reaches 4/—; sixth daily Rage." },
+]
+[classes.magic]
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple", "Martial"], weapons = [], armor = ["light", "medium"], shields = ["buckler", "light", "heavy"] },
+]
+
+[[classes]]
+id = "Bard (3.0e)"
+name = "Bard (3.0e)"
+zh_name = "吟游诗人 (3.0e)"
+description = "3.0e Printing: 4 skill points/level, medium armor proficiency (with normal arcane spell failure in all armor), and Bardic Music effects unlocked strictly by Perform ranks rather than class level."
+kind = "base"
+hit_die = 6
+max_level = 20
+attack = "three_quarter"
+fortitude = "poor"
+reflex = "good"
+will = "good"
+skill_points = 4
+class_skills = ["Alchemy", "Appraise", "Balance", "Bluff", "Climb", "Concentration", "Craft (Weaponsmithing)", "Decipher Script", "Diplomacy", "Disguise", "Escape Artist", "Gather Information", "Hide", "Innuendo", "Intuit Direction", "Jump", "Knowledge (Arcana)", "Knowledge (History)", "Knowledge (Local)", "Knowledge (Nobility and Royalty)", "Listen", "Move Silently", "Perform (Oratory)", "Perform (String Instruments)", "Pick Pocket", "Profession", "Read Lips", "Scry", "Sense Motive", "Speak Language", "Spellcraft", "Swim", "Tumble", "Use Magic Device"]
+requirements = [
+  { alignment = { allowed = ["NG", "CG", "TN", "CN", "NE", "CE"] } },
+]
+page = 26
+features = [
+  { level = 1, name = "Bardic Knowledge & Perform-Rank Bardic Music", summary = "1/day per Bard level music pool; songs gated purely by Perform ranks: 3 ranks (Countersong, Fascinate, Inspire Courage +1 flat), 6 ranks (Inspire Competence +2), 9 ranks (Suggestion), 12 ranks (Inspire Greatness). Suffer normal arcane spell failure in all armor." },
+]
+[classes.casting]
+ability = "CHA"
+mode = "spontaneous"
+power = "arcane"
+slots = [
+  { level = 1, slots = [2] },
+  { level = 2, slots = [3, 0] },
+  { level = 3, slots = [3, 1] },
+  { level = 4, slots = [3, 2, 0] },
+  { level = 5, slots = [3, 3, 1] },
+  { level = 6, slots = [3, 3, 2] },
+  { level = 7, slots = [3, 3, 2, 0] },
+  { level = 8, slots = [3, 3, 3, 1] },
+  { level = 9, slots = [3, 3, 3, 2] },
+  { level = 10, slots = [3, 3, 3, 2, 0] },
+  { level = 11, slots = [3, 3, 3, 3, 1] },
+  { level = 12, slots = [3, 3, 3, 3, 2] },
+  { level = 13, slots = [3, 3, 3, 3, 2, 0] },
+  { level = 14, slots = [4, 3, 3, 3, 3, 1] },
+  { level = 15, slots = [4, 4, 3, 3, 3, 2] },
+  { level = 16, slots = [4, 4, 4, 3, 3, 2, 0] },
+  { level = 17, slots = [4, 4, 4, 4, 3, 3, 1] },
+  { level = 18, slots = [4, 4, 4, 4, 4, 3, 2] },
+  { level = 19, slots = [4, 4, 4, 4, 4, 4, 3] },
+  { level = 20, slots = [4, 4, 4, 4, 4, 4, 4] },
+]
+known = [
+  { level = 1, slots = [4] },
+  { level = 2, slots = [5, 2] },
+  { level = 3, slots = [6, 3] },
+  { level = 4, slots = [6, 3, 2] },
+  { level = 5, slots = [6, 4, 3] },
+  { level = 6, slots = [6, 4, 3] },
+  { level = 7, slots = [6, 4, 4, 2] },
+  { level = 8, slots = [6, 4, 4, 3] },
+  { level = 9, slots = [6, 4, 4, 3] },
+  { level = 10, slots = [6, 4, 4, 4, 2] },
+  { level = 11, slots = [6, 4, 4, 4, 3] },
+  { level = 12, slots = [6, 4, 4, 4, 3] },
+  { level = 13, slots = [6, 4, 4, 4, 4, 2] },
+  { level = 14, slots = [6, 4, 4, 4, 4, 3] },
+  { level = 15, slots = [6, 4, 4, 4, 4, 3] },
+  { level = 16, slots = [6, 5, 4, 4, 4, 4, 2] },
+  { level = 17, slots = [6, 5, 5, 4, 4, 4, 3] },
+  { level = 18, slots = [6, 5, 5, 5, 4, 4, 3] },
+  { level = 19, slots = [6, 5, 5, 5, 5, 4, 4] },
+  { level = 20, slots = [6, 5, 5, 5, 5, 5, 4] },
+]
+[classes.magic]
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple"], weapons = ["Longsword", "Rapier", "Sap", "Short Sword", "Shortbow", "Whip"], armor = ["light", "medium"], shields = ["buckler", "light", "heavy"] },
+]
+
+[[classes]]
+id = "Cleric (3.0e)"
+name = "Cleric (3.0e)"
+zh_name = "牧师 (3.0e)"
+description = "3.0e Printing: 9-level divine caster with Scry class skill, automatic Tower Shield proficiency via Shield Proficiency, two Domains, Spontaneous Cure/Inflict, and Turn/Rebuke Undead."
+kind = "base"
+hit_die = 8
+max_level = 20
+attack = "three_quarter"
+fortitude = "good"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = ["Concentration", "Craft (Armorsmithing)", "Craft (Weaponsmithing)", "Diplomacy", "Heal", "Knowledge (Arcana)", "Knowledge (Religion)", "Profession", "Scry", "Spellcraft"]
+page = 29
+features = [
+  { level = 1, name = "Two Domains, Spontaneous Cure/Inflict & Turn/Rebuke Undead", summary = "3.0e Cleric class skill list (includes Scry; omits Knowledge [History/The Planes]) and full shield proficiency including 3.0e cover-granting Tower Shields." },
+]
+[classes.casting]
+ability = "WIS"
+mode = "prepared"
+power = "divine"
+slots = [
+  { level = 1, slots = [3, 1] },
+  { level = 2, slots = [4, 2] },
+  { level = 3, slots = [4, 2, 1] },
+  { level = 4, slots = [5, 3, 2] },
+  { level = 5, slots = [5, 3, 2, 1] },
+  { level = 6, slots = [5, 3, 3, 2] },
+  { level = 7, slots = [6, 4, 3, 2, 1] },
+  { level = 8, slots = [6, 4, 3, 3, 2] },
+  { level = 9, slots = [6, 4, 4, 3, 2, 1] },
+  { level = 10, slots = [6, 4, 4, 3, 3, 2] },
+  { level = 11, slots = [6, 5, 4, 4, 3, 2, 1] },
+  { level = 12, slots = [6, 5, 4, 4, 3, 3, 2] },
+  { level = 13, slots = [6, 5, 5, 4, 4, 3, 2, 1] },
+  { level = 14, slots = [6, 5, 5, 4, 4, 3, 3, 2] },
+  { level = 15, slots = [6, 5, 5, 5, 4, 4, 3, 2, 1] },
+  { level = 16, slots = [6, 5, 5, 5, 4, 4, 3, 3, 2] },
+  { level = 17, slots = [6, 5, 5, 5, 5, 4, 4, 3, 2, 1] },
+  { level = 18, slots = [6, 5, 5, 5, 5, 4, 4, 3, 3, 2] },
+  { level = 19, slots = [6, 5, 5, 5, 5, 5, 4, 4, 3, 3] },
+  { level = 20, slots = [6, 5, 5, 5, 5, 5, 4, 4, 4, 4] },
+]
+[classes.magic]
+prepared_entire_list = true
+turning_from_level = 1
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple"], weapons = [], armor = ["light", "medium", "heavy"], shields = ["buckler", "light", "heavy", "tower"] },
+]
+
+[[classes]]
+id = "Druid (3.0e)"
+name = "Druid (3.0e)"
+zh_name = "德鲁伊 (3.0e)"
+description = "3.0e Printing: Strict weapon & armor oath (using non-druid weapons suppresses powers for 24 hours), Animal Friendship spell instead of scaling Animal Companion, no spontaneous Summon Nature's Ally, and Dire Animal Wild Shape at 12th level."
+kind = "base"
+hit_die = 8
+max_level = 20
+attack = "three_quarter"
+fortitude = "good"
+reflex = "poor"
+will = "good"
+skill_points = 4
+class_skills = ["Animal Empathy", "Concentration", "Craft (Weaponsmithing)", "Diplomacy", "Handle Animal", "Heal", "Intuit Direction", "Knowledge (Nature)", "Profession", "Scry", "Spellcraft", "Swim", "Wilderness Lore"]
+requirements = [
+  { alignment = { allowed = ["NG", "LN", "TN", "CN", "NE"] } },
+]
+page = 33
+features = [
+  { level = 1, name = "Nature Sense, Animal Friendship & Strict Druid Oath", summary = "Identify plants/animals and safe water; gain animal companions via the 1st-level Animal Friendship spell (up to 2 HD/level); wielding non-druid weapons OR wearing metal armor suppresses spells and abilities for 24 hours." },
+  { level = 2, name = "Woodland Stride", summary = "Move through natural thorns, briars, and overgrown areas at normal speed." },
+  { level = 3, name = "Trackless Step", summary = "Leave no trail in natural surroundings and cannot be tracked." },
+  { level = 4, name = "Resist Nature's Lure", summary = "+4 bonus on saving throws against spell-like abilities of fey." },
+  { level = 5, name = "Wild Shape (1/day, Small/Medium Animal)", summary = "3.0e Wild Shape: lasts indefinitely until the Druid chooses to change back (2/day L6, 3/day L7, Large L8, 4/day L10, Tiny L11, Dire Animal L12, 5/day L14, Huge L15)." },
+  { level = 8, name = "Wild Shape (Large)", summary = "May assume Large animal forms." },
+  { level = 9, name = "Venom Immunity", summary = "Immunity to all organic poisons." },
+  { level = 11, name = "Wild Shape (Tiny)", summary = "May assume Tiny animal forms." },
+  { level = 12, name = "Wild Shape (Dire Animal)", summary = "3.0e exclusive tier: may assume Dire Animal forms (replaced by Plant forms in 3.5e)." },
+  { level = 13, name = "A Thousand Faces", summary = "Change appearance at will." },
+  { level = 15, name = "Timeless Body & Wild Shape (Huge)", summary = "Ignore aging penalties; may assume Huge animal forms." },
+  { level = 16, name = "Wild Shape (Elemental 1/day)", summary = "Assume Small, Medium, or Large Air/Earth/Fire/Water Elemental form (2/day L18, 3/day L20)." },
+]
+[classes.casting]
+ability = "WIS"
+mode = "prepared"
+power = "divine"
+slots = [
+  { level = 1, slots = [3, 1] },
+  { level = 2, slots = [4, 2] },
+  { level = 3, slots = [4, 2, 1] },
+  { level = 4, slots = [5, 3, 2] },
+  { level = 5, slots = [5, 3, 2, 1] },
+  { level = 6, slots = [5, 3, 3, 2] },
+  { level = 7, slots = [6, 4, 3, 2, 1] },
+  { level = 8, slots = [6, 4, 3, 3, 2] },
+  { level = 9, slots = [6, 4, 4, 3, 2, 1] },
+  { level = 10, slots = [6, 4, 4, 3, 3, 2] },
+  { level = 11, slots = [6, 5, 4, 4, 3, 2, 1] },
+  { level = 12, slots = [6, 5, 4, 4, 3, 3, 2] },
+  { level = 13, slots = [6, 5, 5, 4, 4, 3, 2, 1] },
+  { level = 14, slots = [6, 5, 5, 4, 4, 3, 3, 2] },
+  { level = 15, slots = [6, 5, 5, 5, 4, 4, 3, 2, 1] },
+  { level = 16, slots = [6, 5, 5, 5, 4, 4, 3, 3, 2] },
+  { level = 17, slots = [6, 5, 5, 5, 5, 4, 4, 3, 2, 1] },
+  { level = 18, slots = [6, 5, 5, 5, 5, 4, 4, 3, 3, 2] },
+  { level = 19, slots = [6, 5, 5, 5, 5, 5, 4, 4, 3, 3] },
+  { level = 20, slots = [6, 5, 5, 5, 5, 5, 4, 4, 4, 4] },
+]
+[classes.magic]
+prepared_entire_list = true
+proficiencies = [
+  { level = 1, weapon_groups = [], weapons = ["Club", "Dagger", "Dart", "Halfspear", "Longspear", "Quarterstaff", "Scimitar", "Sickle", "Shortspear", "Sling"], armor = ["light", "medium"], shields = ["buckler", "light", "heavy"] },
+]
+
+[[classes]]
+id = "Fighter (3.0e)"
+name = "Fighter (3.0e)"
+zh_name = "战士 (3.0e)"
+description = "3.0e Printing: d10 martial combatant with 11 Fighter bonus feats, automatic Tower Shield proficiency, and original 3.0e class skill list (without Intimidate)."
+kind = "base"
+hit_die = 10
+max_level = 20
+attack = "full"
+fortitude = "good"
+reflex = "poor"
+will = "poor"
+skill_points = 2
+class_skills = ["Climb", "Craft (Armorsmithing)", "Craft (Weaponsmithing)", "Handle Animal", "Jump", "Ride", "Swim"]
+page = 37
+feat_pools = [
+  { id = "fighter_bonus_30e", name = "Fighter (3.0e) Bonus Feat", levels = [1, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20], allowed_types = ["Fighter"] }
+]
+features = [
+  { level = 1, name = "Fighter Bonus Feats (1st, 2nd, and Every Even Level)", summary = "11 bonus combat feats across levels 1-20 (qualifies for Weapon Specialization at 4th; Greater Weapon Focus/Specialization did not exist in 3.0e PHB)." },
+]
+[classes.magic]
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple", "Martial"], weapons = [], armor = ["light", "medium", "heavy"], shields = ["buckler", "light", "heavy", "tower"] },
+]
+
+[[classes]]
+id = "Monk (3.0e)"
+name = "Monk (3.0e)"
+zh_name = "武僧 (3.0e)"
+description = "3.0e Printing: Separate 3-point iterative Unarmed Base Attack Bonus (+15/+12/+9/+6/+3 at 20th), 1d20 unarmed damage at 16th-20th, fixed Stunning Attack / Deflect Arrows / Improved Trip feats, Ki Strike (+1/+2/+3), and DR 20/+1 Perfect Self."
+kind = "base"
+hit_die = 8
+max_level = 20
+attack = "three_quarter"
+fortitude = "good"
+reflex = "good"
+will = "good"
+skill_points = 4
+class_skills = ["Balance", "Climb", "Concentration", "Craft (Weaponsmithing)", "Diplomacy", "Escape Artist", "Hide", "Jump", "Knowledge (Arcana)", "Listen", "Move Silently", "Perform (Oratory)", "Profession", "Swim", "Tumble"]
+requirements = [
+  { alignment = { allowed = ["LG", "LN", "LE"] } },
+]
+page = 38
+features = [
+  { level = 1, name = "Separate Unarmed Attack Schedule, Flurry of Blows & Stunning Attack", summary = "Unarmed strikes iterate every 3 BAB points (+15/+12/+9/+6/+3 at 20th); Medium unarmed damage scales 1d6 (L1-3), 1d8 (L4-7), 1d10 (L8-11), 1d12 (L12-15), 1d20 (L16-20); Stunning Attack usable 1/day per Monk level; unarmored Wis + floor(level/5) AC." },
+  { level = 2, name = "Deflect Arrows & Evasion", summary = "Gain Deflect Arrows as a fixed bonus feat (without Dex 13 req) and Evasion." },
+  { level = 3, name = "Fast Movement & Still Mind", summary = "Unarmored speed increases (+10 ft. every 3 levels; becomes Supernatural at 9th); +2 save vs. Enchantment." },
+  { level = 4, name = "Slow Fall (20 ft.)", summary = "Reduce falling damage near a wall (20 ft. L4, 30 ft. L6, 50 ft. L8, any distance L18)." },
+  { level = 5, name = "Purity of Body", summary = "Immunity to all nonmagical diseases." },
+  { level = 6, name = "Improved Trip", summary = "Gain Improved Trip as a fixed bonus feat (without Int 13 / Expertise prerequisites)." },
+  { level = 7, name = "Leap of the Clouds & Wholeness of Body", summary = "Jumping distance (vertical or horizontal) is uncapped by height; heal 2 x Monk level HP/day." },
+  { level = 9, name = "Improved Evasion", summary = "No damage on successful Reflex save and half damage on failed save." },
+  { level = 10, name = "Ki Strike (+1)", summary = "Unarmed strikes bypass DR as +1 magic weapons (+2 at 13th, +3 at 16th)." },
+  { level = 11, name = "Diamond Body", summary = "Immunity to poison of all kinds." },
+  { level = 12, name = "Abundant Step", summary = "Slip between spaces as Dimension Door 1/day (Su)." },
+  { level = 13, name = "Diamond Soul & Ki Strike (+2)", summary = "Spell Resistance equal to Monk level + 10; unarmed strikes count as +2 weapons." },
+  { level = 15, name = "Quivering Palm", summary = "1/week fatal vibration attack (Fort DC 10 + 1/2 Monk level + Wis mod)." },
+  { level = 16, name = "1d20 Unarmed Strike & Ki Strike (+3)", summary = "Medium unarmed base damage reaches 1d20; unarmed strikes bypass DR as +3 weapons." },
+  { level = 17, name = "Timeless Body & Tongue of the Sun and Moon", summary = "Ignore aging penalties and speak with any living creature." },
+  { level = 19, name = "Empty Body", summary = "Become ethereal as Etherealness for 1 round/Monk level per day." },
+  { level = 20, name = "Perfect Self (DR 20/+1)", summary = "Become a magical creature (Outsider) with Damage Reduction 20/+1 (migrates to 20/magic in 3.5e)." },
+]
+[classes.magic]
+proficiencies = [
+  { level = 1, weapon_groups = [], weapons = ["Club", "Light Crossbow", "Heavy Crossbow", "Dagger", "Handaxe", "Javelin", "Kama", "Nunchaku", "Quarterstaff", "Shuriken", "Siangham", "Sling"], armor = [], shields = [] },
+]
+bonus_feats = [
+  { level = 1, feat = "Improved Unarmed Strike" },
+]
+
+[[classes]]
+id = "Paladin (3.0e)"
+name = "Paladin (3.0e)"
+zh_name = "圣武士 (3.0e)"
+description = "3.0e Printing: Front-loaded L1 Divine Grace, Lay on Hands & Divine Health, L2 Aura of Courage & single 1/day Smite Evil (never scales in uses/day), L3 Turn Undead & Remove Disease 1/week, and L5 permanent Special Mount."
+kind = "base"
+hit_die = 10
+max_level = 20
+attack = "full"
+fortitude = "good"
+reflex = "poor"
+will = "poor"
+skill_points = 2
+class_skills = ["Concentration", "Craft (Armorsmithing)", "Craft (Weaponsmithing)", "Diplomacy", "Handle Animal", "Heal", "Knowledge (Religion)", "Profession", "Ride"]
+requirements = [
+  { alignment = { allowed = ["LG"] } },
+]
+page = 41
+features = [
+  { level = 1, name = "Detect Evil, Divine Grace, Lay on Hands & Divine Health", summary = "3.0e front-loaded chassis: add Cha bonus to all saves, heal Cha bonus x Paladin level HP/day, and immunity to all diseases at 1st level." },
+  { level = 2, name = "Aura of Courage & Smite Evil (1/day)", summary = "Immunity to fear (+4 morale save to allies within 10 ft.); Smite Evil 1/day (+Cha attack, +Paladin level damage; never gains extra daily uses in 3.0e)." },
+  { level = 3, name = "Turn Undead & Remove Disease 1/week", summary = "Turn undead as a Cleric of (Paladin level - 2), 3 + Cha/day (gained at 3rd level in 3.0e rather than 4th); Remove Disease 1/week (+1/week at 6, 9, 12, 15, 18)." },
+  { level = 4, name = "Divine Spellcasting", summary = "Prepares Paladin divine spells (CL = 1/2 Paladin level)." },
+  { level = 5, name = "Special Mount", summary = "Call an intelligent, permanently bonded warhorse mount (not 2 hr/level conjuration)." },
+]
+[classes.casting]
+ability = "WIS"
+mode = "prepared"
+power = "divine"
+slots = [
+  { level = 4, slots = [0, 0] },
+  { level = 5, slots = [0, 0] },
+  { level = 6, slots = [0, 1] },
+  { level = 7, slots = [0, 1] },
+  { level = 8, slots = [0, 1, 0] },
+  { level = 9, slots = [0, 1, 0] },
+  { level = 10, slots = [0, 1, 1] },
+  { level = 11, slots = [0, 1, 1, 0] },
+  { level = 12, slots = [0, 1, 1, 1] },
+  { level = 13, slots = [0, 1, 1, 1] },
+  { level = 14, slots = [0, 2, 1, 1, 0] },
+  { level = 15, slots = [0, 2, 1, 1, 1] },
+  { level = 16, slots = [0, 2, 2, 1, 1] },
+  { level = 17, slots = [0, 2, 2, 2, 1] },
+  { level = 18, slots = [0, 3, 2, 2, 1] },
+  { level = 19, slots = [0, 3, 3, 3, 2] },
+  { level = 20, slots = [0, 3, 3, 3, 3] },
+]
+[classes.magic]
+prepared_entire_list = true
+first_spell_level = 1
+caster_level_formula = "if(CASTINGLEVEL>=4,floor(CASTINGLEVEL/2),0)"
+turning_from_level = 3
+turning_mode = "turn"
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple", "Martial"], weapons = [], armor = ["light", "medium", "heavy"], shields = ["buckler", "light", "heavy", "tower"] },
+]
+
+[[classes]]
+id = "Rogue (3.0e)"
+name = "Rogue (3.0e)"
+zh_name = "游荡者 (3.0e)"
+description = "3.0e Printing: 8 skill points/level with Innuendo, Intuit Direction, Pick Pocket & Read Lips, earlier Uncanny Dodge (3rd Dex to AC, 6th flank immunity, 11th/14th/17th/20th vs. traps), and +1d6 Sneak Attack every odd level."
+kind = "base"
+hit_die = 6
+max_level = 20
+attack = "three_quarter"
+fortitude = "poor"
+reflex = "good"
+will = "poor"
+skill_points = 8
+class_skills = ["Appraise", "Balance", "Bluff", "Climb", "Craft (Trapmaking)", "Decipher Script", "Diplomacy", "Disable Device", "Disguise", "Escape Artist", "Forgery", "Gather Information", "Hide", "Innuendo", "Intimidate", "Intuit Direction", "Jump", "Listen", "Move Silently", "Open Lock", "Perform (Oratory)", "Pick Pocket", "Profession", "Read Lips", "Search", "Sense Motive", "Spot", "Swim", "Tumble", "Use Magic Device", "Use Rope"]
+page = 47
+features = [
+  { level = 1, name = "Sneak Attack +1d6 & Traps", summary = "+1d6 precision damage every odd Rogue level (+10d6 at 19th); locate DC > 20 traps and disarm magic traps." },
+  { level = 2, name = "Evasion", summary = "Take no damage on passed Reflex saves against half-damage effects in light or no armor." },
+  { level = 3, name = "Uncanny Dodge (Dex Bonus to AC) & Sneak Attack +2d6", summary = "Retains Dexterity bonus to AC when flat-footed (gained at 3rd level in 3.0e rather than 4th)." },
+  { level = 6, name = "Uncanny Dodge (Can't Be Flanked)", summary = "Cannot be flanked except by a Rogue at least 4 levels higher (gained at 6th level in 3.0e rather than 8th)." },
+  { level = 10, name = "Special Abilities (10th, 13th, 16th, 19th)", summary = "Select Crippling Strike (1 Str damage in 3.0e), Defensive Roll, Improved Evasion, Opportunist, Skill Mastery, Slippery Mind, or a feat." },
+  { level = 11, name = "Uncanny Dodge (+1 vs. Traps)", summary = "+1 Reflex and dodge AC against traps (+2 L14, +3 L17, +4 L20)." },
+]
+[classes.magic]
+proficiencies = [
+  { level = 1, weapon_groups = [], weapons = ["Club", "Dagger", "Dart", "Hand Crossbow", "Light Crossbow", "Light Mace", "Morningstar", "Quarterstaff", "Rapier", "Sap", "Shortbow", "Short Sword"], armor = ["light"], shields = [] },
+]
+
+[[classes]]
+id = "Sorcerer (3.0e)"
+name = "Sorcerer (3.0e)"
+zh_name = "术士 (3.0e)"
+description = "3.0e Printing: Spontaneous 9-level arcane caster with Alchemy & Scry class skills (no Bluff), permanently locked known spells (no even-level spell swapping), and 3.0e Familiar bonuses (+2 Con from Toad)."
+kind = "base"
+hit_die = 4
+max_level = 20
+attack = "half"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = ["Alchemy", "Concentration", "Craft (Weaponsmithing)", "Knowledge (Arcana)", "Profession", "Scry", "Spellcraft"]
+page = 50
+features = [
+  { level = 1, name = "Summon Familiar & Locked Spontaneous Repertoire", summary = "Spontaneous Sorcerer/Wizard casting with NO even-level spell replacement; 3.0e Familiar table grants +2 Constitution from a Toad familiar." },
+]
+[classes.casting]
+ability = "CHA"
+mode = "spontaneous"
+power = "arcane"
+slots = [
+  { level = 1, slots = [5, 3] },
+  { level = 2, slots = [6, 4] },
+  { level = 3, slots = [6, 5] },
+  { level = 4, slots = [6, 6, 3] },
+  { level = 5, slots = [6, 6, 4] },
+  { level = 6, slots = [6, 6, 5, 3] },
+  { level = 7, slots = [6, 6, 6, 4] },
+  { level = 8, slots = [6, 6, 6, 5, 3] },
+  { level = 9, slots = [6, 6, 6, 6, 4] },
+  { level = 10, slots = [6, 6, 6, 6, 5, 3] },
+  { level = 11, slots = [6, 6, 6, 6, 6, 4] },
+  { level = 12, slots = [6, 6, 6, 6, 6, 5, 3] },
+  { level = 13, slots = [6, 6, 6, 6, 6, 6, 4] },
+  { level = 14, slots = [6, 6, 6, 6, 6, 6, 5, 3] },
+  { level = 15, slots = [6, 6, 6, 6, 6, 6, 6, 4] },
+  { level = 16, slots = [6, 6, 6, 6, 6, 6, 6, 5, 3] },
+  { level = 17, slots = [6, 6, 6, 6, 6, 6, 6, 6, 4] },
+  { level = 18, slots = [6, 6, 6, 6, 6, 6, 6, 6, 5, 3] },
+  { level = 19, slots = [6, 6, 6, 6, 6, 6, 6, 6, 6, 4] },
+  { level = 20, slots = [6, 6, 6, 6, 6, 6, 6, 6, 6, 6] },
+]
+known = [
+  { level = 1, slots = [4, 2] },
+  { level = 2, slots = [5, 2] },
+  { level = 3, slots = [5, 3] },
+  { level = 4, slots = [6, 3, 1] },
+  { level = 5, slots = [6, 4, 2] },
+  { level = 6, slots = [7, 4, 2, 1] },
+  { level = 7, slots = [7, 5, 3, 2] },
+  { level = 8, slots = [8, 5, 3, 2, 1] },
+  { level = 9, slots = [8, 5, 4, 3, 2] },
+  { level = 10, slots = [9, 5, 4, 3, 2, 1] },
+  { level = 11, slots = [9, 5, 5, 4, 3, 2] },
+  { level = 12, slots = [9, 5, 5, 4, 3, 2, 1] },
+  { level = 13, slots = [9, 5, 5, 4, 4, 3, 2] },
+  { level = 14, slots = [9, 5, 5, 4, 4, 3, 2, 1] },
+  { level = 15, slots = [9, 5, 5, 4, 4, 4, 3, 2] },
+  { level = 16, slots = [9, 5, 5, 4, 4, 4, 3, 2, 1] },
+  { level = 17, slots = [9, 5, 5, 4, 4, 4, 3, 3, 2] },
+  { level = 18, slots = [9, 5, 5, 4, 4, 4, 3, 3, 2, 1] },
+  { level = 19, slots = [9, 5, 5, 4, 4, 4, 3, 3, 3, 2] },
+  { level = 20, slots = [9, 5, 5, 4, 4, 4, 3, 3, 3, 3] },
+]
+[classes.magic]
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple"], weapons = [], armor = [], shields = [] },
+]
+
+[[classes]]
+id = "Wizard (3.0e)"
+name = "Wizard (3.0e)"
+zh_name = "法师 (3.0e)"
+description = "3.0e Printing: Spellbook scholar with Alchemy & Scry class skills, asymmetric 3.0e School Specialization opposition costs (allowing Divination to be prohibited and single-school opposition for Abjurer/Enchanter/Illusionist/Necromancer), and +2 Con Toad familiar."
+kind = "base"
+hit_die = 4
+max_level = 20
+attack = "half"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = ["Alchemy", "Concentration", "Craft (Weaponsmithing)", "Knowledge (Arcana)", "Knowledge (Architecture and Engineering)", "Knowledge (Dungeoneering)", "Knowledge (Geography)", "Knowledge (History)", "Knowledge (Local)", "Knowledge (Nature)", "Knowledge (Nobility and Royalty)", "Knowledge (Religion)", "Knowledge (The Planes)", "Profession", "Scry", "Spellcraft"]
+page = 52
+feat_pools = [
+  { id = "wizard_bonus_30e", name = "Wizard (3.0e) Bonus Feat", levels = [5, 10, 15, 20], allowed_types = ["Metamagic", "ItemCreation", "Wizard"] }
+]
+features = [
+  { level = 1, name = "Spellbook, Scribe Scroll, 3.0e Specialization & Familiar", summary = "Table 3-17 asymmetric prohibited school costs (Divination may be barred; Abjurer/Enchanter/Illusionist/Necromancer can bar 1 major school instead of 2); Toad familiar grants +2 Con." },
+  { level = 5, name = "Wizard Bonus Feats (5th, 10th, 15th, 20th)", summary = "Select a Metamagic, Item Creation, or Spell Mastery feat every 5 Wizard levels." },
+]
+[classes.casting]
+ability = "INT"
+mode = "prepared"
+power = "arcane"
+slots = [
+  { level = 1, slots = [3, 1] },
+  { level = 2, slots = [4, 2] },
+  { level = 3, slots = [4, 2, 1] },
+  { level = 4, slots = [4, 3, 2] },
+  { level = 5, slots = [4, 3, 2, 1] },
+  { level = 6, slots = [4, 3, 3, 2] },
+  { level = 7, slots = [4, 4, 3, 2, 1] },
+  { level = 8, slots = [4, 4, 3, 3, 2] },
+  { level = 9, slots = [4, 4, 4, 3, 2, 1] },
+  { level = 10, slots = [4, 4, 4, 3, 3, 2] },
+  { level = 11, slots = [4, 4, 4, 4, 3, 2, 1] },
+  { level = 12, slots = [4, 4, 4, 4, 3, 3, 2] },
+  { level = 13, slots = [4, 4, 4, 4, 4, 3, 2, 1] },
+  { level = 14, slots = [4, 4, 4, 4, 4, 3, 3, 2] },
+  { level = 15, slots = [4, 4, 4, 4, 4, 4, 3, 2, 1] },
+  { level = 16, slots = [4, 4, 4, 4, 4, 4, 3, 3, 2] },
+  { level = 17, slots = [4, 4, 4, 4, 4, 4, 4, 3, 2, 1] },
+  { level = 18, slots = [4, 4, 4, 4, 4, 4, 4, 3, 3, 2] },
+  { level = 19, slots = [4, 4, 4, 4, 4, 4, 4, 4, 3, 3] },
+  { level = 20, slots = [4, 4, 4, 4, 4, 4, 4, 4, 4, 4] },
+]
+[classes.magic]
+bonus_feats = [
+  { level = 1, feat = "Scribe Scroll" }
+]
+proficiencies = [
+  { level = 1, weapon_groups = [], weapons = ["Club", "Dagger", "Heavy Crossbow", "Light Crossbow", "Quarterstaff"], armor = [], shields = [] },
+]

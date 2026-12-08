@@ -1,0 +1,22 @@
+format = "gladius.book"
+id = "pf1_advanced"
+title = "Pathfinder Roleplaying Game: Advanced Player's Guide, Class Guide, Ultimate Magic & Combat"
+zh_title = "开拓者RPG 进阶玩家指南、职业指南、终极魔法与终极战斗"
+publisher = "Paizo Publishing"
+edition = "PF1"
+dialect = "pf1"
+ruleset = "pf1"
+tier = "third_party"
+stage = "rewritten"
+includes = [
+  "classes_apg_um_uc.toml",
+  "classes_acg.toml",
+  "classes_prestige.toml",
+  "archetypes.toml",
+  "races.toml",
+  "feats.toml",
+  "traits.toml",
+  "subsystems.toml",
+  "equipment.toml",
+  "spells.toml",
+]

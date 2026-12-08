@@ -1,0 +1,543 @@
+format = "gladius.module"
+
+# ==============================================================================
+# D&D 3.5e OGL — Advanced Player's Manual (Green Ronin Publishing, 2005)
+# Chapter 8: Magic & Spells — 53 Original Spells across Arcane Threads &
+# Divine/Gish Class Lists (pp. 112–179)
+#
+# Cross-Book Homonym Disambiguation:
+#   - Dimension Hop (Advanced Player's Manual) (vs. players_handbook_2 / complete_psionic)
+#   - Dust Cloud (Advanced Player's Manual) (vs. savage_species feat)
+#   - Ring of Fire (Advanced Player's Manual) (vs. tome_of_battle maneuver)
+#   - Tremor (Advanced Player's Manual) (vs. spell_compendium)
+#   - Windrazor (Advanced Player's Manual) (vs. monster_manual_4 race)
+# ==============================================================================
+
+[[spells]]
+id = "Affect Flames"
+name = "Affect Flames"
+school = "Transmutation"
+descriptors = ["Fire"]
+class_levels = { "Eldritch Weaver" = 1, Druid = 1, Sorcerer = 1, Wizard = 1, Spellmaster = 1 }
+summary = "Thread of Fire / Shadows / Sun & Moon: Dampen or fan nonmagical fires in a 10-ft.-radius area, halving or doubling illumination and heat radius."
+page = 126
+profile = { verbal = true, somatic = true, casting_time = "standard", range = "medium", duration = "1 min./level", instantaneous = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Air and Water"
+name = "Air and Water"
+school = "Transmutation"
+descriptors = ["Air", "Water"]
+class_levels = { "Eldritch Weaver" = 5, Druid = 5, Sorcerer = 5, Wizard = 5, Spellmaster = 5 }
+summary = "Thread of Air: Allow touched creatures to breathe and move freely in both air and water simultaneously, ignoring underwater combat penalties."
+page = 127
+profile = { verbal = true, somatic = true, casting_time = "standard", range = "touch", duration = "1 hour/level", instantaneous = false, harmless_or_willing = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Air Bubble"
+name = "Air Bubble"
+school = "Conjuration"
+subschool = "Creation"
+descriptors = ["Air"]
+class_levels = { "Eldritch Weaver" = 2, Druid = 2, Sorcerer = 2, Wizard = 2, Spellmaster = 2 }
+summary = "Thread of Spheres: Conjures a globe of breathable fresh air around subject's head, allowing normal breathing underwater, in vacuum, or inside toxic vapors."
+page = 127
+profile = { verbal = false, somatic = true, material_or_focus = true, casting_time = "standard", range = "touch", duration = "10 min./level", instantaneous = false, harmless_or_willing = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Airform"
+name = "Airform"
+school = "Transmutation"
+descriptors = ["Air"]
+class_levels = { "Eldritch Weaver" = 9, Druid = 9, Sorcerer = 9, Wizard = 9 }
+summary = "Thread of Air: Transmute your body and gear into living air, gaining +6 Dex, fly 90 ft. (perfect), DR 10/magic, immunity to critical hits/sneak attacks/air effects, and whirlwind strike."
+page = 128
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "personal", duration = "1 min./level", instantaneous = false, harmless_or_willing = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Alter Liquid"
+name = "Alter Liquid"
+school = "Transmutation"
+descriptors = ["Water"]
+class_levels = { "Eldritch Weaver" = 1, Cleric = 1, Druid = 1, Sorcerer = 1, Wizard = 1, Spellmaster = 1 }
+summary = "Thread of Water: Transmute up to 1 pint/level (max 5 pints) of nonmagical liquid into another nonmagical liquid of similar value (such as water, wine, vinegar, or brine)."
+page = 129
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "touch", duration = "Instantaneous", instantaneous = true, defense = { save = "fortitude", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Alter Metal"
+name = "Alter Metal"
+school = "Transmutation"
+descriptors = ["Earth"]
+class_levels = { "Eldritch Weaver" = 5, Sorcerer = 5, Wizard = 5, Spellmaster = 5 }
+summary = "Thread of Changes / Earth: Permanently transmute 1 lb./level (max 20 lb.) of nonmagical metal objects from one common metal into another or reshape metallic form."
+page = 129
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "touch", duration = "Instantaneous", instantaneous = true, defense = { save = "fortitude", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Arcane Ram"
+name = "Arcane Ram"
+school = "Evocation"
+descriptors = ["Force"]
+class_levels = { "Eldritch Weaver" = 3, Sorcerer = 3, Wizard = 3, Thanemage = 2, Spellmaster = 3 }
+summary = "Thread of the Warrior: Hurl a battering ram of shaped force dealing 3d6 force damage and delivering a bull rush (+CL + key ability check)."
+page = 130
+profile = { verbal = true, somatic = true, ranged_touch = false, hit_point_damage = true, casting_time = "standard", range = "medium", duration = "Instantaneous", instantaneous = true, defense = { save = "reflex", on_save = "half", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Lesser Arcane Seal"
+name = "Lesser Arcane Seal"
+school = "Abjuration"
+class_levels = { "Eldritch Weaver" = 2, Sorcerer = 2, Wizard = 2, Spellmaster = 2 }
+summary = "Thread of the Scribe: Magical glyph seals a door, chest, or portal (adding +5 break DC) and discharges energy damage against anyone forcing it open."
+page = 131
+profile = { verbal = true, somatic = true, material_or_focus = true, hit_point_damage = true, casting_time = "standard", range = "touch", duration = "Permanent until discharged", instantaneous = false, discharged = true, defense = { save = "reflex", on_save = "half", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Arcane Seal"
+name = "Arcane Seal"
+school = "Abjuration"
+class_levels = { "Eldritch Weaver" = 4, Sorcerer = 4, Wizard = 4, Spellmaster = 4 }
+summary = "Thread of the Scribe: As Lesser Arcane Seal, except grants +10 break DC and unleashes heightened elemental/force ward damage when breached."
+page = 131
+profile = { verbal = true, somatic = true, material_or_focus = true, hit_point_damage = true, casting_time = "standard", range = "touch", duration = "Permanent until discharged", instantaneous = false, discharged = true, defense = { save = "reflex", on_save = "half", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Brimstone"
+name = "Brimstone"
+school = "Conjuration"
+subschool = "Creation"
+descriptors = ["Fire"]
+class_levels = { "Eldritch Weaver" = 1, Sorcerer = 1, Wizard = 1, Thanemage = 1, Spellmaster = 1 }
+summary = "Thread of Spheres: Conjure a sulfurous fiery stone usable as a melee touch or thrown splash weapon dealing 1d4 fire damage/level (max 5d4) and nauseating the target for 1 round (Fort negates nausea)."
+page = 133
+profile = { verbal = true, somatic = true, ranged_touch = true, energy = "fire", hit_point_damage = true, casting_time = "standard", range = "personal", duration = "1 round/level or until discharged", instantaneous = false, discharged = true, defense = { save = "fortitude", on_save = "partial", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Crown of Valor"
+name = "Crown of Valor"
+school = "Enchantment"
+subschool = "Compulsion"
+descriptors = ["Mind-Affecting"]
+class_levels = { "Evangelist (Advanced Player's Manual)" = 2, "Warpriest (Advanced Player's Manual)" = 2, Cleric = 2, Paladin = 2, Bard = 2, Spellmaster = 2 }
+summary = "Golden halo radiates 10 ft. around you: you and allies within 10 ft. gain +1 morale bonus on attack rolls and checks, plus +2 morale bonus on saves against fear."
+page = 136
+profile = { verbal = true, somatic = true, material_or_focus = true, spellguard_defensive = true, casting_time = "standard", range = "personal", duration = "1 min./level", instantaneous = false, harmless_or_willing = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Deadly Tempest"
+name = "Deadly Tempest"
+school = "Evocation"
+descriptors = ["Air", "Electricity"]
+class_levels = { "Eldritch Weaver" = 9, Druid = 9, Sorcerer = 9, Wizard = 9 }
+summary = "Thread of Air: Summon a catastrophic roaring vortex ofrazor-gales and lightning bolts scourging a wide cylinder with bludgeoning and electricity damage while hurling foes skyward."
+page = 137
+profile = { verbal = true, somatic = true, energy = "electricity", hit_point_damage = true, casting_time = "standard", range = "long", duration = "1 round/level", instantaneous = false, defense = { save = "reflex", on_save = "half", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Dimension Hop (Advanced Player's Manual)"
+name = "Dimension Hop (Advanced Player's Manual)"
+school = "Conjuration"
+subschool = "Teleportation"
+class_levels = { "Eldritch Weaver" = 2, Sorcerer = 2, Wizard = 2, Thanemage = 2, Spellmaster = 2 }
+summary = "Thread of Dimension: Instantly teleport yourself, carried gear, and your familiar or companion to any visible spot within Close range (25 ft. + 5 ft./2 levels)."
+page = 138
+profile = { verbal = true, somatic = false, casting_time = "standard", range = "close", duration = "Instantaneous", instantaneous = true, harmless_or_willing = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Dust Cloud (Advanced Player's Manual)"
+name = "Dust Cloud (Advanced Player's Manual)"
+school = "Conjuration"
+subschool = "Creation"
+descriptors = ["Earth"]
+class_levels = { "Eldritch Weaver" = 4, Druid = 4, Sorcerer = 4, Wizard = 4, Spellmaster = 4 }
+summary = "Thread of Earth: Choking grit cloud obscures all sight beyond 5 ft., halves movement speed, and blinds creatures inside who fail a Fortitude save."
+page = 140
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "medium", duration = "1 round/level", instantaneous = false, defense = { save = "fortitude", on_save = "partial", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Dust Wall"
+name = "Dust Wall"
+school = "Conjuration"
+subschool = "Creation"
+descriptors = ["Earth"]
+class_levels = { "Eldritch Weaver" = 2, Druid = 2, Sorcerer = 2, Wizard = 2, Spellmaster = 2 }
+summary = "Thread of Earth: Swirling curtain of airborne dust provides soft cover (+4 AC vs. ranged) and blinds living creatures passing through for 1d4 rounds on a failed Fortitude save."
+page = 140
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "medium", duration = "1 round/level", instantaneous = false, defense = { save = "fortitude", on_save = "negates", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Eagle Eyes"
+name = "Eagle Eyes"
+school = "Transmutation"
+class_levels = { "Eldritch Weaver" = 1, Druid = 1, Ranger = 1, Sorcerer = 1, Wizard = 1, Thanemage = 1, Spellmaster = 1 }
+summary = "Thread of Vision: Sharpen your eyesight, granting a +5 competence bonus on Spot checks and halving range penalties on Spot checks."
+page = 141
+profile = { verbal = true, somatic = true, casting_time = "standard", range = "personal", duration = "10 min./level", instantaneous = false, harmless_or_willing = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Earthform"
+name = "Earthform"
+school = "Transmutation"
+descriptors = ["Earth"]
+class_levels = { "Eldritch Weaver" = 9, Druid = 9, Sorcerer = 9, Wizard = 9 }
+summary = "Thread of Earth: Transmute your body into living stone and earth, gaining +8 Str, +4 natural armor, burrow 30 ft. (earth glide), DR 15/adamantine, tremorsense, and critical hit immunity."
+page = 142
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "personal", duration = "1 min./level", instantaneous = false, harmless_or_willing = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Earthmaw"
+name = "Earthmaw"
+school = "Transmutation"
+descriptors = ["Earth"]
+class_levels = { "Eldritch Weaver" = 2, Druid = 2, Sorcerer = 2, Wizard = 2, Spellmaster = 2 }
+summary = "Thread of Earth: Open a fanged stony maw in earthen or stone ground that bites, grapples, and swallows creatures standing in or entering its 5-ft. square."
+page = 143
+profile = { verbal = true, somatic = true, hit_point_damage = true, casting_time = "standard", range = "medium", duration = "1 round/level", instantaneous = false, defense = { save = "reflex", on_save = "negates", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Earthwalk"
+name = "Earthwalk"
+school = "Transmutation"
+descriptors = ["Earth"]
+class_levels = { "Eldritch Weaver" = 7, Druid = 7, Sorcerer = 7, Wizard = 7 }
+summary = "Thread of Earth: Grant touched subject a burrow speed of 20 ft. through dirt, clay, sand, and unworked stone without leaving a tunnel."
+page = 143
+profile = { verbal = true, somatic = true, casting_time = "standard", range = "touch", duration = "10 min./level", instantaneous = false, harmless_or_willing = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Enchanting Flames"
+name = "Enchanting Flames"
+school = "Enchantment"
+subschool = "Charm"
+descriptors = ["Fire", "Mind-Affecting"]
+class_levels = { "Eldritch Weaver" = 5, Bard = 4, Sorcerer = 5, Wizard = 5, Spellmaster = 5 }
+summary = "Thread of Fire: Cause a nonmagical fire to dance with hypnotic patterns, fascinating onlookers within 30 ft. who fail a Will save and drawing them toward the flames."
+page = 144
+profile = { verbal = true, somatic = true, casting_time = "standard", range = "medium", duration = "Concentration + 2 rounds", instantaneous = false, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Fire Imps"
+name = "Fire Imps"
+school = "Conjuration"
+subschool = "Summoning"
+descriptors = ["Fire"]
+class_levels = { "Eldritch Weaver" = 6, Druid = 6, Sorcerer = 6, Wizard = 6, Spellmaster = 6 }
+summary = "Thread of Fire: Conjure a crackling swarm of Tiny fire elementals that harry opponents with swarm fire damage, distraction, and ignition."
+page = 146
+profile = { verbal = true, somatic = true, energy = "fire", hit_point_damage = true, casting_time = "full_round", range = "medium", duration = "1 round/level", instantaneous = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Fireform"
+name = "Fireform"
+school = "Transmutation"
+descriptors = ["Fire"]
+class_levels = { "Eldritch Weaver" = 9, Druid = 9, Sorcerer = 9, Wizard = 9 }
+summary = "Thread of Fire: Transmute your body into coherent living flame, gaining +6 Dex, +20 ft. speed, DR 10/magic, fire immunity, critical hit immunity, and searing touch/backlash aura."
+page = 146
+profile = { verbal = true, somatic = true, material_or_focus = true, energy = "fire", casting_time = "standard", range = "personal", duration = "1 min./level", instantaneous = false, harmless_or_willing = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Foozle"
+name = "Foozle"
+school = "Transmutation"
+class_levels = { "Eldritch Weaver" = 4, Bard = 3, Sorcerer = 4, Wizard = 4, Spellmaster = 4 }
+summary = "Thread of Chicanery: Inflict acute clumsiness on targets in a burst, imposing -4 penalty on Dexterity-based checks, attack rolls, Reflex saves, and forcing Concentration checks to cast."
+page = 148
+profile = { verbal = true, somatic = true, casting_time = "standard", range = "medium", duration = "1 round/level", instantaneous = false, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Lesser Spiritbow"
+name = "Lesser Spiritbow"
+school = "Evocation"
+descriptors = ["Force"]
+class_levels = { "Eldritch Weaver" = 4, Sorcerer = 4, Wizard = 4, Thanemage = 3, Spellmaster = 4 }
+summary = "Thread of the Archer: Conjure a luminous bow of magical force that you can wield or direct to fire autonomously using your BAB + key caster mod, firing 1d8 force arrows."
+page = 168
+profile = { verbal = true, somatic = true, material_or_focus = true, hit_point_damage = true, casting_time = "standard", range = "close", duration = "1 round/level", instantaneous = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Spiritbow"
+name = "Spiritbow"
+school = "Evocation"
+descriptors = ["Force"]
+class_levels = { "Eldritch Weaver" = 6, Sorcerer = 6, Wizard = 6, Spellmaster = 6 }
+summary = "Thread of the Archer: As Lesser Spiritbow, except long range, heightened force damage (+1 per 3 CL), and arrows gain the Brilliant Energy quality against living foes."
+page = 168
+profile = { verbal = true, somatic = true, material_or_focus = true, hit_point_damage = true, casting_time = "standard", range = "close", duration = "1 round/level", instantaneous = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Greater Spiritbow"
+name = "Greater Spiritbow"
+school = "Evocation"
+descriptors = ["Force"]
+class_levels = { "Eldritch Weaver" = 9, Sorcerer = 9, Wizard = 9 }
+summary = "Thread of the Archer: Supreme force longbow firing devastating 2d8 + enhancement force volleys with Brilliant Energy, Ghost Touch, and stun-on-crit properties."
+page = 169
+profile = { verbal = true, somatic = true, material_or_focus = true, hit_point_damage = true, casting_time = "standard", range = "close", duration = "1 round/level", instantaneous = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Heat Lightning"
+name = "Heat Lightning"
+school = "Evocation"
+descriptors = ["Electricity"]
+class_levels = { "Eldritch Weaver" = 1, Druid = 1, Sorcerer = 1, Wizard = 1, Thanemage = 1, Spellmaster = 1 }
+summary = "Thread of Storms: Sheet of crackling vertical flashes deals 1d6 + 1/level (max +5) nonlethal electricity damage and dazzles creatures for 1 round."
+page = 151
+profile = { verbal = true, somatic = true, energy = "electricity", hit_point_damage = true, casting_time = "standard", range = "close", duration = "Instantaneous", instantaneous = true, defense = { save = "reflex", on_save = "half", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Id Seizure"
+name = "Id Seizure"
+school = "Enchantment"
+subschool = "Compulsion"
+descriptors = ["Mind-Affecting"]
+class_levels = { "Eldritch Weaver" = 1, Bard = 1, "Evangelist (Advanced Player's Manual)" = 1, Sorcerer = 1, Wizard = 1, Spellmaster = 1 }
+summary = "Thread of Emotions / Surcease: Flood a creature's mind with erratic impulses, restricting it to a single move or standard action per round for 1d4 rounds on a failed Will save."
+page = 152
+profile = { verbal = true, somatic = true, casting_time = "standard", range = "close", duration = "1d4 rounds", instantaneous = false, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Obscure Text"
+name = "Obscure Text"
+school = "Illusion"
+subschool = "Glamer"
+class_levels = { "Eldritch Weaver" = 2, Bard = 2, Sorcerer = 2, Wizard = 2, Spellmaster = 2 }
+summary = "Thread of the Scribe: Render up to 1 page/level of mundane or magical writing completely illegible to unauthorized readers (defeats Read Magic and Comprehend Languages unless CL check succeeds)."
+page = 156
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "touch", duration = "1 day/level", instantaneous = false, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Pearl of Brilliance"
+name = "Pearl of Brilliance"
+school = "Evocation"
+descriptors = ["Light"]
+class_levels = { "Eldritch Weaver" = 1, Cleric = 1, "Evangelist (Advanced Player's Manual)" = 1, "Warpriest (Advanced Player's Manual)" = 1, Sorcerer = 1, Wizard = 1, Spellmaster = 1 }
+summary = "Thread of Spheres: Conjure a silvery radiant sphere usable as a melee touch or thrown splash weapon dealing 1d6 + 1/level (max +5) light damage and dazzling foes (2d6 + 2/level and blinds undead)."
+page = 157
+profile = { verbal = true, somatic = true, ranged_touch = true, hit_point_damage = true, casting_time = "standard", range = "personal", duration = "1 round/level or until discharged", instantaneous = false, discharged = true, defense = { save = "fortitude", on_save = "partial", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Produce Searing Flame"
+name = "Produce Searing Flame"
+school = "Evocation"
+descriptors = ["Fire"]
+class_levels = { "Eldritch Weaver" = 5, Druid = 5, Sorcerer = 5, Wizard = 5, Thanemage = 4, Spellmaster = 5 }
+summary = "Thread of the Archer / Fire: White-hot flames in your palm deliver melee touch or 120-ft. hurled ranged touch attacks dealing 2d6 + 1/level (max +15) fire damage."
+page = 159
+profile = { verbal = true, somatic = true, ranged_touch = true, energy = "fire", hit_point_damage = true, casting_time = "standard", range = "personal", duration = "1 min./level", instantaneous = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Quickscribe"
+name = "Quickscribe"
+school = "Transmutation"
+class_levels = { "Eldritch Weaver" = 1, Bard = 1, Cleric = 1, "Evangelist (Advanced Player's Manual)" = 1, Sorcerer = 1, Wizard = 1, Spellmaster = 1 }
+summary = "Thread of Gemini / Scribe: Animate a quill or stylus to instantaneously copy nonmagical text/illustrations or transcribe spoken words verbatim."
+page = 160
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "touch", duration = "10 min./level", instantaneous = false, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Read Emotions"
+name = "Read Emotions"
+school = "Divination"
+descriptors = ["Mind-Affecting"]
+class_levels = { "Eldritch Weaver" = 1, Bard = 1, "Evangelist (Advanced Player's Manual)" = 1, Sorcerer = 1, Wizard = 1, Spellmaster = 1 }
+summary = "Thread of Emotions / Mind: Perceive the prevailing emotional states and intensity of creatures in a 60-ft. cone, granting +2 insight bonus on Sense Motive and Diplomacy."
+page = 161
+profile = { verbal = true, somatic = true, casting_time = "standard", range = "fixed" , fixed_range_feet = 60, duration = "Concentration, up to 1 min./level", instantaneous = false, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Read History"
+name = "Read History"
+school = "Divination"
+class_levels = { "Eldritch Weaver" = 2, Bard = 2, Cleric = 2, Sorcerer = 2, Wizard = 2, Spellmaster = 2 }
+summary = "Thread of Knowledge / Mind: Psychometrically sense notable events, former owners, and emotional imprints from a touched object's or location's past (up to 1 year/CL)."
+page = 161
+profile = { verbal = true, somatic = true, casting_time = "longer", range = "touch", duration = "Concentration", instantaneous = false, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Ride Winds"
+name = "Ride Winds"
+school = "Transmutation"
+descriptors = ["Air"]
+class_levels = { "Eldritch Weaver" = 2, Druid = 2, Sorcerer = 2, Wizard = 2, Spellmaster = 2 }
+summary = "Thread of Air / Travelers: Cushion falls as Feather Fall, hover/levitate 20 ft./round, and glide effortlessly along prevailing winds."
+page = 162
+profile = { verbal = true, somatic = true, casting_time = "standard", range = "touch", duration = "10 min./level", instantaneous = false, harmless_or_willing = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Ring of Fire (Advanced Player's Manual)"
+name = "Ring of Fire (Advanced Player's Manual)"
+school = "Evocation"
+descriptors = ["Fire"]
+class_levels = { "Eldritch Weaver" = 8, Druid = 8, Sorcerer = 8, Wizard = 8 }
+summary = "Thread of Fire: Surround yourself or an area with a blazing ring of shimmering violet fire dealing 2d6 fire/round within 10 ft., 1d6 out to 20 ft., and 4d6 + 1/CL to creatures crossing the ring."
+page = 163
+profile = { verbal = true, somatic = true, material_or_focus = true, energy = "fire", hit_point_damage = true, casting_time = "standard", range = "medium", duration = "1 round/level", instantaneous = false, defense = { save = "reflex", on_save = "half", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Secret Speech"
+name = "Secret Speech"
+school = "Transmutation"
+descriptors = ["Language-Dependent"]
+class_levels = { "Eldritch Weaver" = 4, Bard = 3, "Evangelist (Advanced Player's Manual)" = 4, Sorcerer = 4, Wizard = 4, Spellmaster = 4 }
+summary = "Thread of Oration: You and up to 1 ally/level weave undetectable hidden messages inside ordinary conversation (defeats Bluff/Sense Motive eavesdropping and Comprehend Languages)."
+page = 164
+profile = { verbal = true, somatic = true, casting_time = "standard", range = "close", duration = "10 min./level", instantaneous = false, harmless_or_willing = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Senses of the Wyrmling"
+name = "Senses of the Wyrmling"
+school = "Transmutation"
+class_levels = { "Eldritch Weaver" = 2, Sorcerer = 2, Wizard = 2, Thanemage = 2, Spellmaster = 2 }
+summary = "Thread of the Wyrm: Gain draconic Blindsense 15 ft., Low-Light Vision, and a +1 enhancement bonus per level (max +5) on Listen, Search, and Spot checks."
+page = 165
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "personal", duration = "1 min./level", instantaneous = false, harmless_or_willing = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Shadow Curtain"
+name = "Shadow Curtain"
+school = "Illusion"
+subschool = "Shadow"
+descriptors = ["Darkness"]
+class_levels = { "Eldritch Weaver" = 2, Bard = 2, Sorcerer = 2, Wizard = 2, Spellmaster = 2 }
+summary = "Thread of Veils: Erect an opaque vertical curtain or hemisphere of umbral blackness that blocks normal vision, darkvision, and mundane/low-level light."
+page = 166
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "medium", duration = "1 min./level", instantaneous = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Showall"
+name = "Showall"
+school = "Divination"
+class_levels = { "Eldritch Weaver" = 9, Cleric = 9, Sorcerer = 9, Wizard = 9 }
+summary = "Thread of Knowledge: Functions as True Seeing (120 ft.) plus allows you to concentrate on any creature, object, or chamber to reveal its magical properties, alignments, and hidden mechanisms."
+page = 167
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 500, casting_time = "standard", range = "personal", duration = "1 min./level", instantaneous = false, harmless_or_willing = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Slip Bonds"
+name = "Slip Bonds"
+school = "Transmutation"
+class_levels = { "Eldritch Weaver" = 1, Bard = 1, Ranger = 1, Sorcerer = 1, Wizard = 1, Thanemage = 1, Spellmaster = 1 }
+summary = "Thread of the Rogue: Grant +10 competence bonus on Escape Artist checks and allow subject to squeeze through tight openings one size category narrower without movement/AC penalties."
+page = 167
+profile = { verbal = true, somatic = false, casting_time = "standard", range = "touch", duration = "1 min./level", instantaneous = false, harmless_or_willing = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Spacious Sleeves"
+name = "Spacious Sleeves"
+school = "Conjuration"
+subschool = "Creation"
+class_levels = { "Eldritch Weaver" = 1, Bard = 1, Sorcerer = 1, Wizard = 1, Spellmaster = 1 }
+summary = "Thread of Dimension: Imbue a garment's sleeves with extradimensional pockets storing up to 60 lb. or 6 cubic ft. of gear, retrievable as a move action (+4 Sleight of Hand to conceal)."
+page = 168
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "touch", duration = "1 hour/level", instantaneous = false, harmless_or_willing = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Steam Jet"
+name = "Steam Jet"
+school = "Evocation"
+descriptors = ["Fire", "Water"]
+class_levels = { "Eldritch Weaver" = 4, Druid = 4, Sorcerer = 4, Wizard = 4, Spellmaster = 4 }
+summary = "Thread of Water: Unleash a scalding 60-ft. line of high-pressure steam dealing 1d6/level (max 10d6) fire damage, heating metal gear, and bull-rushing targets backward."
+page = 170
+profile = { verbal = true, somatic = true, energy = "fire", hit_point_damage = true, casting_time = "standard", range = "fixed", fixed_range_feet = 60, duration = "Instantaneous", instantaneous = true, defense = { save = "reflex", on_save = "half", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Stonefist"
+name = "Stonefist"
+school = "Transmutation"
+descriptors = ["Earth"]
+class_levels = { "Eldritch Weaver" = 2, Druid = 2, Sorcerer = 2, Wizard = 2, Thanemage = 1, "Warpriest (Advanced Player's Manual)" = 2, Spellmaster = 2 }
+summary = "Thread of Earth: Encase your fists in granite shells, granting Improved Unarmed Strike, lethal 1d8 bludgeoning unarmed damage (Medium), and +1 enhancement per 3 CL (max +5)."
+page = 171
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "personal", duration = "1 min./level", instantaneous = false, harmless_or_willing = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Teeth of the Wind"
+name = "Teeth of the Wind"
+school = "Evocation"
+descriptors = ["Air"]
+class_levels = { "Eldritch Weaver" = 4, Druid = 4, Sorcerer = 4, Wizard = 4, Spellmaster = 4 }
+summary = "Thread of Air: Concussive blast of battering air deals 1d6 bludgeoning/slashing damage per level (max 10d6) in a line/cone and knocks targets prone or backward on a failed Fortitude save."
+page = 172
+profile = { verbal = true, somatic = true, hit_point_damage = true, casting_time = "standard", range = "medium", duration = "Instantaneous", instantaneous = true, defense = { save = "fortitude", on_save = "half", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Telekinetic Puppet"
+name = "Telekinetic Puppet"
+school = "Transmutation"
+class_levels = { "Eldritch Weaver" = 1, Bard = 1, Sorcerer = 1, Wizard = 1, Spellmaster = 1 }
+summary = "Thread of the Mind: Invisibly manipulate a Small or smaller unattended object (up to 5 lb./level) within Close range as if puppeted on strings."
+page = 172
+profile = { verbal = true, somatic = true, casting_time = "standard", range = "close", duration = "Concentration, up to 1 min./level", instantaneous = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Thought Sphere"
+name = "Thought Sphere"
+school = "Divination"
+descriptors = ["Mind-Affecting"]
+class_levels = { "Eldritch Weaver" = 1, Bard = 1, Sorcerer = 1, Wizard = 1, Spellmaster = 1 }
+summary = "Thread of Spheres: Project your or a willing touched creature's surface thoughts and mental images into a visible glowing illusion sphere above your palm."
+page = 173
+profile = { verbal = true, somatic = true, casting_time = "standard", range = "touch", duration = "1 min./level", instantaneous = false, harmless_or_willing = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Torchdim"
+name = "Torchdim"
+school = "Transmutation"
+descriptors = ["Darkness"]
+class_levels = { "Eldritch Weaver" = 1, Bard = 1, Sorcerer = 1, Wizard = 1, Thanemage = 1, Spellmaster = 1 }
+summary = "Thread of Benighting / Shadows: Halve the illumination radius of all nonmagical and 1st-level or lower magical light sources within an area, turning bright light to shadowy illumination."
+page = 174
+profile = { verbal = true, somatic = true, casting_time = "standard", range = "medium", duration = "10 min./level", instantaneous = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Tremor (Advanced Player's Manual)"
+name = "Tremor (Advanced Player's Manual)"
+school = "Evocation"
+descriptors = ["Earth"]
+class_levels = { "Eldritch Weaver" = 3, Cleric = 3, Druid = 3, "Warpriest (Advanced Player's Manual)" = 3, Sorcerer = 3, Wizard = 3, Spellmaster = 3 }
+summary = "Thread of Earth: Localized 40-ft.-radius ground shockwave deals 1d6 nonlethal damage per 2 levels, knocks standing creatures prone (Reflex negates), and cracks weak masonry."
+page = 175
+profile = { verbal = true, somatic = true, hit_point_damage = true, casting_time = "standard", range = "medium", duration = "Instantaneous", instantaneous = true, defense = { save = "reflex", on_save = "half", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Water Jet"
+name = "Water Jet"
+school = "Evocation"
+descriptors = ["Water"]
+class_levels = { "Eldritch Weaver" = 2, Druid = 2, Sorcerer = 2, Wizard = 2, Spellmaster = 2 }
+summary = "Thread of Water: Fire a high-pressure 30-ft. line of water dealing 1d6 bludgeoning damage per 2 levels (max 5d6; 1d6/level vs. fire creatures), extinguishing flames and bull-rushing foes."
+page = 177
+profile = { verbal = true, somatic = true, hit_point_damage = true, casting_time = "standard", range = "fixed", fixed_range_feet = 30, duration = "Instantaneous", instantaneous = true, defense = { save = "reflex", on_save = "half", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Water Shape"
+name = "Water Shape"
+school = "Transmutation"
+descriptors = ["Water"]
+class_levels = { "Eldritch Weaver" = 3, Druid = 3, Sorcerer = 3, Wizard = 3, Spellmaster = 3 }
+summary = "Thread of Water: Transform target into fluid living water, granting swim 30 ft., slam attack, DR 5/magic, squeeze through cracks, and 50% fortification against critical hits."
+page = 177
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "touch", duration = "1 min./level", instantaneous = false, harmless_or_willing = true, defense = { save = "fortitude", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Waterform"
+name = "Waterform"
+school = "Transmutation"
+descriptors = ["Water"]
+class_levels = { "Eldritch Weaver" = 9, Druid = 9, Sorcerer = 9, Wizard = 9 }
+summary = "Thread of Water: Transmute your body into coherent surging water, gaining +6 Str, +6 Con, swim 60 ft., water breathing, DR 10/magic, water/critical immunity, and vortex drench."
+page = 178
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "personal", duration = "1 min./level", instantaneous = false, harmless_or_willing = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Windrazor (Advanced Player's Manual)"
+name = "Windrazor (Advanced Player's Manual)"
+school = "Evocation"
+descriptors = ["Air"]
+class_levels = { "Eldritch Weaver" = 4, Druid = 4, Sorcerer = 4, Wizard = 4, Thanemage = 3, Spellmaster = 4 }
+summary = "Thread of Air: Hurl a spinning crescent blade of compressed air as a ranged attack dealing 1d8 slashing damage per 2 levels (max 10d8, 19–20/x2 critical)."
+page = 179
+profile = { verbal = true, somatic = true, ranged_touch = true, hit_point_damage = true, casting_time = "standard", range = "medium", duration = "Instantaneous", instantaneous = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = true } }

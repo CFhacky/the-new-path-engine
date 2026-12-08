@@ -1,0 +1,15 @@
+format = "gladius.book"
+id = "frcs"
+title = "Forgotten Realms Campaign Setting"
+zh_title = "被遗忘的国度战役设定集"
+publisher = "Wizards of the Coast"
+edition = "3.5e"
+tier = "wotc_setting"
+setting = "Forgotten Realms"
+stage = "rewritten"
+bahamut_pcc = "data/35e/wizards_of_the_coast/campaign_settings/forgotten_realms/players_guide_to_faerun/frcs/_frcs.pcc"
+includes = [
+  "classes_and_feats.toml",
+  "deities_and_spells.toml",
+  "equipment_and_monsters.toml",
+]

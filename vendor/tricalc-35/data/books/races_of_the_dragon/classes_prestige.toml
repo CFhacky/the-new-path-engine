@@ -1,0 +1,372 @@
+format = "gladius.module"
+
+# ==============================================================================
+# Races of the Dragon — Chapter 5: Prestige Classes (5, pp. 75–97) &
+# Web Enhancement Racial Paragon Class (Kobold Paragon)
+# ==============================================================================
+
+[[classes]]
+id = "Disciple of the Eye"
+name = "Disciple of the Eye"
+zh_name = "龙眼门徒"
+description = "5-level lawful dragonblood martial-ascetic prestige class stacking Monk fast movement and flurry of blows while awakening an arcane-eye draconic sensor, scaling natural armor, frightful attacks, keen draconic vision, enraged dragon glare, and 30-ft. blindsense."
+kind = "prestige"
+hit_die = 8
+max_level = 5
+attack = "three_quarter"
+fortitude = "good"
+reflex = "good"
+will = "good"
+skill_points = 4
+class_skills = [
+  "Climb",
+  "Concentration",
+  "TYPE.Craft",
+  "Diplomacy",
+  "Gather Information",
+  "Hide",
+  "Intimidate",
+  "Jump",
+  "Knowledge (Arcana)",
+  "Knowledge (Geography)",
+  "Listen",
+  "Move Silently",
+  "TYPE.Profession",
+  "Sense Motive",
+  "Spot",
+  "Survival",
+  "Swim",
+  "Tumble",
+]
+page = 75
+requirements = [
+  { alignment = { allowed = ["LG", "LN", "LE"] } },
+  { any = [
+    { race_matches = { specs = [{ kind = "subtype", value = "Dragonblood" }, { kind = "creature_type", value = "Dragon" }], min_count = 1 } },
+    { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Dragontouched" }], excluded = [], min_count = 1 } },
+  ] },
+  { skill_ranks = { specs = [
+    { name = "Concentration", is_type = false, min_ranks = 8 },
+    { name = "Spot", is_type = false, min_ranks = 8 },
+  ], min_count = 2 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Improved Unarmed Strike" }], excluded = [], min_count = 1 } },
+]
+effects = [
+  { phase = "class", condition = { class_requirement = { specs = [{ kind = "class", value = { class_id = "Disciple of the Eye", min_level = 2 } }], min_count = 1 } }, action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "races_of_the_dragon", reason = "Disciple of the Eye Natural Armor +1" } } }, source = { source = "races_of_the_dragon", reason = "Disciple of the Eye Natural Armor +1" } },
+  { phase = "class", condition = { class_requirement = { specs = [{ kind = "class", value = { class_id = "Disciple of the Eye", min_level = 4 } }], min_count = 1 } }, action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "races_of_the_dragon", reason = "Disciple of the Eye Natural Armor +2" } } }, source = { source = "races_of_the_dragon", reason = "Disciple of the Eye Natural Armor +2" } },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Gains no additional weapon, armor, or shield proficiencies." },
+  { level = 1, name = "Fast Movement & Flurry of Blows", summary = "Ex: Class levels stack with Monk levels (or count as equivalent Monk levels if none) to determine unarmored speed bonus and flurry of blows attack bonuses." },
+  { level = 1, name = "Wandering Eyes", summary = "Sp: Standard action creates a Fine dragon-shaped arcane eye sensor for up to 1 min/day per class level (usable in 1-round increments while concentrating)." },
+  { level = 2, name = "Natural Armor Bonus (+1) & Frightful Attack", summary = "Ex: Natural armor improves by +1; any attack roll against a non-dragon, non-dragonblood foe with HD < character level forces a Will save (DC 10 + 1/2 character level + Cha mod) or leaves the target shaken for 1d4 rounds (24-hr immunity on save)." },
+  { level = 3, name = "Keen Senses", summary = "Ex: Gain Darkvision 120 ft. and see 4x as far as a human in shadowy illumination and 2x as far in normal light." },
+  { level = 4, name = "Natural Armor Bonus (+2) & Glare of the Enraged Dragon", summary = "Su: Natural armor bonus rises to +2; class level/day swift action glare at 1 creature within 30 ft. forces a Will save (DC 10 + 1/2 character level + Cha mod) or shakes the target for 1d4 rounds (frightened if already shaken)." },
+  { level = 5, name = "Blindsense (30 ft.)", summary = "Ex: Gain blindsense out to 30 feet." },
+]
+
+[[classes]]
+id = "Dracolexi"
+name = "Dracolexi"
+zh_name = "龙语学者"
+description = "10-level spontaneous arcane philologist mastering spoken Draconic Words (swift-action and spell-woven utterances), discounted Power Word spells, bonus language-dependent spells known, and spell-slot silence suppression."
+kind = "prestige"
+hit_die = 6
+max_level = 10
+attack = "half"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 4
+class_skills = [
+  "Climb",
+  "Concentration",
+  "TYPE.Craft",
+  "Decipher Script",
+  "Gather Information",
+  "Jump",
+  "TYPE.Knowledge",
+  "TYPE.Profession",
+  "Search",
+  "Sense Motive",
+  "Speak Language",
+  "Spellcraft",
+  "Swim",
+  "Use Magic Device",
+]
+page = 79
+requirements = [
+  { skill_ranks = { specs = [
+    { name = "Knowledge (Arcana)", is_type = false, min_ranks = 8 },
+    { name = "Perform (Oratory)", is_type = false, min_ranks = 4 },
+    { name = "Spellcraft", is_type = false, min_ranks = 4 },
+  ], min_count = 3 } },
+  { ability_requirement = { category = "FEAT", wanted = [
+    { kind = "name", value = "Eschew Materials" },
+    { kind = "name", value = "Still Spell" },
+  ], excluded = [], min_count = 1 } },
+  { casting_type_is = { prepared = false } },
+  { spell_type = { specs = [{ spell_type = "Arcane", min_level = 2 }], count = 1 } },
+]
+feat_pools = [
+  { id = "dracolexi_bonus_feat", name = "Dracolexi Bonus Feat", levels = [2], allowed_types = ["General", "Metamagic"], allowed_feats = ["Eschew Materials", "Still Spell"] },
+]
+advancement = [
+  { level = 2, scope = "arcane_spontaneous" },
+  { level = 3, scope = "arcane_spontaneous" },
+  { level = 4, scope = "arcane_spontaneous" },
+  { level = 5, scope = "arcane_spontaneous" },
+  { level = 6, scope = "arcane_spontaneous" },
+  { level = 7, scope = "arcane_spontaneous" },
+  { level = 8, scope = "arcane_spontaneous" },
+  { level = 9, scope = "arcane_spontaneous" },
+  { level = 10, scope = "arcane_spontaneous" },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Gains no additional weapon, armor, or shield proficiencies (additionally requires speaking Draconic plus 2 of Auran, Dwarven, Elven, or Ignan, and knowing >=1 language-dependent spell)." },
+  { level = 1, name = "Draconic Words (1st Known)", summary = "Su: Learn 1 Draconic Word at 1st, 4th, 7th, and 10th level (at-will swift action, 30 ft., 1/rd, 1/target/24 hrs per word, DC 10 + class level + Cha mod; 20% misspeak if deafened). 1st+ options: Renthisj ('speak': universal speech for class level hrs), Ssifisv ('rest': removes fatigue / downgrades exhaustion, or removes both at 7th+), Vor ('learn': +class level competence on Knowledge & Spellcraft for 1 hr)." },
+  { level = 2, name = "Bonus Feat & Spellcasting", summary = "Gain Eschew Materials or Still Spell as a bonus feat; +1 level of existing arcane spellcasting class (levels 2–10)." },
+  { level = 3, name = "Power Word Spells (1st)", summary = "Su: Add any 1 Power Word spell to 1 spontaneous arcane class spell list (and spells known once castable) at 1 spell level lower than normal (if already known, shift down 1 level and learn a replacement spell at its original level)." },
+  { level = 4, name = "Draconic Words (2nd Known & Verbal Weaving)", summary = "Learn 2nd Draconic Word and weave a known word free into the verbal component of any spontaneously cast arcane spell. 4th+ options: Ocuir ('see': +class level competence Search & Spot 1 hr), Osvith ('flee': Will or shaken 1d4 rds, frightened if HD <= class level), Ssearth ('prolong': heal 1 HP/CL, or free Extend Spell when woven)." },
+  { level = 5, name = "Bonus Spells Known", summary = "Add 2 language-dependent spells of different castable levels from your spontaneous arcane class list to your spells known." },
+  { level = 6, name = "Power Word Spells (2nd)", summary = "Select a 2nd Power Word spell at -1 spell level." },
+  { level = 7, name = "Draconic Words (3rd Known)", summary = "Learn 3rd Draconic Word. 7th+ options: Strix ('invigorate': 2 x class level temp HP for 1 hr), Veschik ('replenish': target regains 1 expended spontaneous arcane spell slot of its highest expended level)." },
+  { level = 8, name = "Voice in Silence", summary = "Ex: Move action expend an arcane spell slot to suppress silence effects in your space and make your voice audible in your space despite deafness for slot-level rounds." },
+  { level = 9, name = "Power Word Spells (3rd)", summary = "Select a 3rd Power Word spell at -1 spell level." },
+  { level = 10, name = "Draconic Words (4th Known)", summary = "Learn 4th Draconic Word. 10th-level options: Ossalur ('travel': +30 ft. enhancement to all existing speeds for class level rounds), Valignat ('burn': deal 5d6 fire damage, or free Empower/Widen Spell when woven into a [Fire] spell)." },
+]
+
+[[classes]]
+id = "Dragon Devotee"
+name = "Dragon Devotee"
+zh_name = "崇龙信徒"
+description = "5-level transformation prestige class for non-draconic characters awakening draconic blood (+2 Cha/+2 Con/+2 Str, +1 natural armor, bonus Fighter feats or precision damage, 0th/1st armored casting, 2 levels of Sorcerer casting, claws, and the LA-free Draconic Creature template)."
+kind = "prestige"
+hit_die = 6
+max_level = 5
+attack = "three_quarter"
+fortitude = "good"
+reflex = "poor"
+will = "poor"
+skill_points = 4
+class_skills = [
+  "Climb",
+  "Concentration",
+  "Intimidate",
+  "Jump",
+  "Knowledge (Arcana)",
+  "Listen",
+  "Sense Motive",
+  "Spellcraft",
+  "Spot",
+]
+page = 84
+requirements = [
+  { total_bab = { min = 5 } },
+  { skill_ranks = { specs = [{ name = "Knowledge (Arcana)", is_type = false, min_ranks = 1 }], min_count = 1 } },
+  { not = { race_matches = { specs = [{ kind = "creature_type", value = "Dragon" }, { kind = "subtype", value = "Dragonblood" }], min_count = 1 } } },
+  { not = { template_count = { names = ["Draconic Creature"], min_count = 1 } } },
+]
+effects = [
+  { phase = "class", condition = { class_requirement = { specs = [{ kind = "class", value = { class_id = "Dragon Devotee", min_level = 1 } }], min_count = 1 } }, action = { action = "modify", modifier = { target = "STAT.CHA", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Untyped", source = { source = "races_of_the_dragon", reason = "Dragon Devotee Cha +2" } } }, source = { source = "races_of_the_dragon", reason = "Dragon Devotee Cha +2" } },
+  { phase = "class", condition = { class_requirement = { specs = [{ kind = "class", value = { class_id = "Dragon Devotee", min_level = 1 } }], min_count = 1 } }, action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "races_of_the_dragon", reason = "Dragon Devotee Natural Armor" } } }, source = { source = "races_of_the_dragon", reason = "Dragon Devotee Natural Armor" } },
+  { phase = "class", condition = { class_requirement = { specs = [{ kind = "class", value = { class_id = "Dragon Devotee", min_level = 3 } }], min_count = 1 } }, action = { action = "modify", modifier = { target = "STAT.CON", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Untyped", source = { source = "races_of_the_dragon", reason = "Dragon Devotee Con +2" } } }, source = { source = "races_of_the_dragon", reason = "Dragon Devotee Con +2" } },
+  { phase = "class", condition = { class_requirement = { specs = [{ kind = "class", value = { class_id = "Dragon Devotee", min_level = 5 } }], min_count = 1 } }, action = { action = "modify", modifier = { target = "STAT.STR", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Untyped", source = { source = "races_of_the_dragon", reason = "Dragon Devotee Str +2" } } }, source = { source = "races_of_the_dragon", reason = "Dragon Devotee Str +2" } },
+]
+feat_pools = [
+  { id = "dragon_devotee_combat_technique", name = "Dragon Devotee Combat Technique", levels = [2, 4], allowed_types = ["Fighter"] },
+]
+advancement = [
+  { level = 3, scope = "arcane_spontaneous" },
+  { level = 5, scope = "arcane_spontaneous" },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Gains no additional weapon, armor, or shield proficiencies (requires Speak Language [Draconic])." },
+  { level = 1, name = "Ability Increase (Cha +2) & Natural Armor (+1)", summary = "Ex: Charisma increases by +2 and natural armor bonus improves by +1." },
+  { level = 2, name = "Combat Technique (1st) & Draconic Resistance", summary = "Ex: Gain a Fighter bonus feat OR +1d6 to an existing sneak attack, skirmish, or sudden strike progression; gain +4 bonus on saves vs. magic sleep and paralysis." },
+  { level = 3, name = "Ability Increase (Con +2), Ignore Spell Failure & Sorcerer Spellcasting", summary = "Ex: Constitution increases by +2; ignore arcane spell failure on 0-level and 1st-level arcane spells; +1 level of Sorcerer spellcasting (or gain 1st-level Sorcerer casting if none prior), adding magic fang (1st) and greater magic fang (3rd) to your Sorcerer spell list." },
+  { level = 4, name = "Claws & Combat Technique (2nd)", summary = "Ex: Gain 2 primary claw attacks (1d3 Small, 1d4 Medium, 1d6 Large) and a 2nd Combat Technique choice (Fighter feat or +1d6 existing precision damage)." },
+  { level = 5, name = "Ability Increase (Str +2), Draconic Template & Sorcerer Spellcasting", summary = "Gain +2 Strength, +1 level of Sorcerer spellcasting, and all remaining Draconic Creature template traits (Dragonblood subtype, Darkvision 60 ft., Low-light vision, +2 Intimidate and Spot) with +0 Level Adjustment." },
+]
+
+[[classes]]
+id = "Dragonheart Mage"
+name = "Dragonheart Mage"
+zh_name = "龙心法师"
+description = "10-level spontaneous arcane prestige class channeling spell slots into an intensifying Draconic Breath weapon (2d6 -> 2d8 -> 3d6 per slot level) while gaining three bonus Draconic feats and 8/10 spellcasting progression."
+kind = "prestige"
+hit_die = 6
+max_level = 10
+attack = "half"
+fortitude = "good"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = [
+  "Bluff",
+  "Concentration",
+  "TYPE.Craft",
+  "Gather Information",
+  "Intimidate",
+  "TYPE.Knowledge",
+  "Listen",
+  "TYPE.Profession",
+  "Search",
+  "Speak Language",
+  "Spellcraft",
+  "Spot",
+]
+page = 88
+requirements = [
+  { skill_ranks = { specs = [{ name = "Knowledge (Arcana)", is_type = false, min_ranks = 8 }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Draconic Heritage" }], excluded = [], min_count = 1 } },
+  { casting_type_is = { prepared = false } },
+  { spell_type = { specs = [{ spell_type = "Arcane", min_level = 1 }], count = 1 } },
+]
+feat_pools = [
+  { id = "dragonheart_mage_draconic_feat", name = "Dragonheart Mage Bonus Draconic Feat", levels = [2, 4, 8], allowed_types = ["Draconic"] },
+]
+advancement = [
+  { level = 2, scope = "any" },
+  { level = 3, scope = "any" },
+  { level = 4, scope = "any" },
+  { level = 5, scope = "any" },
+  { level = 7, scope = "any" },
+  { level = 8, scope = "any" },
+  { level = 9, scope = "any" },
+  { level = 10, scope = "any" },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Gains no additional weapon, armor, or shield proficiencies (requires Speak Language [Draconic])." },
+  { level = 1, name = "Draconic Breath (2d6/slot level)", summary = "Su: Gain Draconic Breath as a bonus feat (std action expend arcane slot for 30-ft. cone or 60-ft. line dealing 2d6 energy damage per slot level, Ref DC 10 + slot level + Cha mod half)." },
+  { level = 2, name = "Bonus Draconic Feat (1st) & Spellcasting", summary = "Gain 1 bonus Draconic feat (also at 4th and 8th); +1 level of existing spellcasting class at every level except 1st and 6th." },
+  { level = 4, name = "Bonus Draconic Feat (2nd)", summary = "Gain a 2nd bonus Draconic feat." },
+  { level = 6, name = "Draconic Breath (2d8/slot level)", summary = "Su: Draconic Breath damage increases to 2d8 points per expended spell slot level." },
+  { level = 8, name = "Bonus Draconic Feat (3rd)", summary = "Gain a 3rd bonus Draconic feat." },
+  { level = 10, name = "Draconic Breath (3d6/slot level)", summary = "Su: Draconic Breath damage reaches 3d6 points per expended spell slot level." },
+]
+[classes.magic]
+bonus_feats = [
+  { level = 1, feat = "Draconic Breath" },
+]
+
+[[classes]]
+id = "Singer of Concordance"
+name = "Singer of Concordance"
+zh_name = "协律歌者"
+description = "10-level full-progression divine servant of Io attuning to a demiplanar Sphere of Concordance to project compulsion-warding peace, sanctuary refuge, spell-excluding globes, amplified healing, planar-locked safety, and at-will planar transit."
+kind = "prestige"
+hit_die = 6
+max_level = 10
+attack = "half"
+fortitude = "poor"
+reflex = "good"
+will = "good"
+skill_points = 4
+class_skills = [
+  "Concentration",
+  "TYPE.Craft",
+  "Diplomacy",
+  "Heal",
+  "Knowledge (Arcana)",
+  "Knowledge (Religion)",
+  "Knowledge (The Planes)",
+  "TYPE.Profession",
+  "Sense Motive",
+  "Spellcraft",
+  "Survival",
+]
+page = 91
+requirements = [
+  { deity = { names = ["Io"], min_count = 1 } },
+  { any = [
+    { race_matches = { specs = [{ kind = "subtype", value = "Dragonblood" }, { kind = "creature_type", value = "Dragon" }], min_count = 1 } },
+    { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Dragontouched" }], excluded = [], min_count = 1 } },
+  ] },
+  { skill_ranks = { specs = [{ name = "Knowledge (Religion)", is_type = false, min_ranks = 8 }], min_count = 1 } },
+  { spell_type = { specs = [{ spell_type = "Divine", min_level = 3 }], count = 1 } },
+]
+advancement = [
+  { level = 1, scope = "any" },
+  { level = 2, scope = "any" },
+  { level = 3, scope = "any" },
+  { level = 4, scope = "any" },
+  { level = 5, scope = "any" },
+  { level = 6, scope = "any" },
+  { level = 7, scope = "any" },
+  { level = 8, scope = "any" },
+  { level = 9, scope = "any" },
+  { level = 10, scope = "any" },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Gains no additional weapon, armor, or shield proficiencies." },
+  { level = 1, name = "Aspect of Peace & Full Spellcasting", summary = "Su: While conscious, ignore the first compulsion effect against you each day and grant self and allies within 10 ft. +4 morale on saves vs. compulsions; +1 level of existing spellcasting class at all 10 levels." },
+  { level = 2, name = "Bonus Domain", summary = "Gain 1 bonus Cleric domain from Io's Concordance list: Dragon, Healing, Knowledge, Magic, Strength, Travel, or Wealth." },
+  { level = 3, name = "Aspect of Refuge", summary = "Su: Standard action projects a 20-ft.-radius sanctuary zone (dismissed by swift action, moving >20 ft., or attacking); creatures inside attempting to attack/target another creature must make a Will save (DC 10 + 1/2 character level + Wis mod) or lose the attack and remain unable to attack inside." },
+  { level = 5, name = "Aspect of Exclusion (1/day)", summary = "Sp: 1/day std creates an immobile 10-ft.-radius globe of invulnerability (blocks <=4th-level spells, 6th-level effect) for up to 1 round/CL." },
+  { level = 6, name = "Aspect of Healing", summary = "Su: While conscious, any healing performed within 10 ft. (or initiated by you) cures +1d8 HP, and cure spells deal +1d8 damage to undead within 10 ft." },
+  { level = 8, name = "Aspect of Exclusion (2/day)", summary = "Aspect of Exclusion usable 2/day." },
+  { level = 9, name = "Aspect of Safety (1/day)", summary = "Su: 1/day std creates an immobile 10-ft.-radius sphere for up to 1 min/CL blocking external planar travel and dealing 6d6 damage to undesignated entrants (Will DC 10 + 1/2 character level + Wis mod half)." },
+  { level = 10, name = "Sphere of Concordance", summary = "Sp: At-will transport self and up to 8 willing companions to and from your attuned Sphere of Concordance demiplane (7th-level effect)." },
+]
+
+# ------------------------------------------------------------------------------
+# Web Enhancement ('Kobolds: Of Traps and Perfection'): Kobold Paragon
+# ------------------------------------------------------------------------------
+
+[[classes]]
+id = "Kobold Paragon"
+name = "Kobold Paragon"
+zh_name = "狗头人典范"
+description = "3-level Kobold racial paragon class from the official Races of the Dragon Web Enhancement ('Kobolds: Of Traps and Perfection') advancing Sorcerer spellcasting, trapmaking/mining/search mastery, darkvision, daylight adaptation, and +2 Cha."
+kind = "racial_paragon"
+hit_die = 6
+max_level = 3
+attack = "three_quarter"
+fortitude = "poor"
+reflex = "good"
+will = "poor"
+skill_points = 4
+class_skills = [
+  "Bluff",
+  "Climb",
+  "Concentration",
+  "TYPE.Craft",
+  "Disable Device",
+  "Escape Artist",
+  "Gather Information",
+  "Hide",
+  "Jump",
+  "Knowledge (Arcana)",
+  "Knowledge (Dungeoneering)",
+  "Listen",
+  "Move Silently",
+  "TYPE.Profession",
+  "Search",
+  "Sleight of Hand",
+  "Spellcraft",
+  "Spot",
+  "Swim",
+  "Tumble",
+]
+page = 39
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Kobold" }, { kind = "pattern", value = "%Kobold%" }], min_count = 1 } },
+]
+effects = [
+  { phase = "class", condition = { class_requirement = { specs = [{ kind = "class", value = { class_id = "Kobold Paragon", min_level = 3 } }], min_count = 1 } }, action = { action = "modify", modifier = { target = "STAT.CHA", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Untyped", source = { source = "races_of_the_dragon", reason = "Kobold Paragon Ability Boost" } } }, source = { source = "races_of_the_dragon", reason = "Kobold Paragon Ability Boost" } },
+]
+advancement = [
+  { level = 1, scope = "arcane_spontaneous" },
+  { level = 3, scope = "arcane_spontaneous" },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Proficient with all simple weapons and light armor; not proficient with shields." },
+  { level = 1, name = "Extraordinary Trap & Mining Mastery & Spells per Day (+1 Sorcerer)", summary = "Ex: Add Kobold Paragon class level to Craft (Trapmaking), Profession (Miner), and Search checks; +1 level of existing Sorcerer spellcasting." },
+  { level = 2, name = "Improved Darkvision (+30 ft.) & Light Sensitivity Removal", summary = "Ex: Darkvision range increases by +30 ft. (to 90 ft.) and racial Light Sensitivity is permanently lost." },
+  { level = 3, name = "Ability Boost (Cha +2) & Spells per Day (+1 Sorcerer)", summary = "Ex: Charisma permanently increases by +2; +1 level of existing Sorcerer spellcasting." },
+]
+[classes.magic]
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple"], weapons = [], armor = ["light"], shields = [] },
+]

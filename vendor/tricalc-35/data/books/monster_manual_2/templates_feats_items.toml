@@ -1,0 +1,535 @@
+format = "gladius.module"
+
+# ==============================================================================
+# D&D 3.5e Monster Manual II (WotC + Official v.3.5 Accessory Update Booklet) —
+# Chapter 2 Templates, Creature Feats, Skills, Weapon Enhancements & Equipment
+#
+# Cross-Book Canonical Deduplication Notes:
+# - `Spellstitched` template (MM2 p. 215) is omitted because it is canonically
+#   updated in `complete_arcane/monsters.toml`.
+# - `Beget Bogun` spell (MM2 p. 36) is omitted because it is canonically updated
+#   in `complete_divine/spells.toml` and `spell_compendium/spells_a_c.toml`.
+# - `Gythka` and `Chatkcha` weapons (MM2 p. 195) are omitted because they are
+#   canonically updated in `expanded_psionics_handbook/equipment.toml`.
+# - Core monster feats reprinted in MM1 (`Ability Focus`, `Flyby Attack`,
+#   `Hover`, `Multiattack`, `Multiweapon Fighting`, `Quicken Spell-Like Ability`,
+#   `Snatch`, `Wingover`) live in `mm/rules_and_feats.toml`.
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# Section 1: Monster Manual II Templates (11 Templates, pp. 204–219)
+# ------------------------------------------------------------------------------
+
+[[templates]]
+id = "Captured One"
+name = "Captured One"
+kind = "acquired"
+playability = "non_playable"
+type_override = "Construct"
+type_tags = ["Template", "Acquired"]
+requirements = [
+  { race_matches = { specs = [
+    { kind = "creature_type", value = "Animal" },
+    { kind = "creature_type", value = "Giant" },
+    { kind = "creature_type", value = "Humanoid" },
+    { kind = "creature_type", value = "Monstrous Humanoid" },
+    { kind = "creature_type", value = "Vermin" },
+  ], min_count = 1 } },
+]
+effects = [
+  { phase = "template", action = { action = "grant_tag", tag = "LANG|Common" }, source = { source = "Monster Manual II, p.204", reason = "Captured One spoken Common" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Shared Senses (Ex, Raggamoffyn Symbiosis)" }, source = { source = "Monster Manual II, p.204", reason = "Captured One trait" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Shared Damage (Ex, 50% Damage Split Between Host & Raggamoffyn)" }, source = { source = "Monster Manual II, p.204", reason = "Captured One trait" } },
+]
+summary = "Acquired construct-thrall template applied when a Common, Guttersnipe, or Shrapnyl Raggamoffyn wraps and dominates an Animal, Giant, Humanoid, Monstrous Humanoid, or Vermin of its size or smaller. Effective type becomes Construct while enveloped, gains Common language, uses the better of host or raggamoffyn AC and attack bonus, shares senses, and splits all hit point damage 50%/50% between raggamoffyn and host (reverts if raggamoffyn is slain or removed). CR = max(host, raggamoffyn) + 1; LA —."
+page = 204
+
+[[templates]]
+id = "Chimeric Creature"
+name = "Chimeric Creature"
+kind = "inherited"
+playability = "cohort_only"
+level_adjustment = 2
+cr_adjustment = 1
+ability_adjustments = { STR = 4, DEX = 2, CON = 4, INT = 2 }
+hit_die_override = "d10"
+type_override = "Magical Beast"
+vision = ["Darkvision (60 ft.)", "Low-Light"]
+type_tags = ["Template", "Inherited"]
+requirements = [
+  { size_at_least = { size = "M" } },
+  { race_matches = { specs = [
+    { kind = "creature_type", value = "Animal" },
+    { kind = "creature_type", value = "Magical Beast" },
+    { kind = "creature_type", value = "Vermin" },
+  ], min_count = 1 } },
+]
+effects = [
+  { phase = "template", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 6, denominator = 1 }, bonus_type = "NaturalArmor", stack_key = "stack", source = { source = "Monster Manual II, p.205", reason = "Chimeric Creature natural armor" } } }, source = { source = "Monster Manual II, p.205", reason = "Chimeric Creature natural armor" } },
+  { phase = "template", action = { action = "modify", modifier = { target = "SKILL.Listen,Spot", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual II, p.205", reason = "Chimeric Creature three heads" } } }, source = { source = "Monster Manual II, p.205", reason = "Chimeric Creature three heads" } },
+  { phase = "template", action = { action = "grant", entity = { ruleset = "dnd35", source = "mm", entity_type = "feat", key = "Multiattack" }, ignore_prerequisites = true }, source = { source = "Monster Manual II, p.205", reason = "Chimeric Creature bonus feat" } },
+  { phase = "template", action = { action = "grant_tag", tag = "LANG|Draconic" }, source = { source = "Monster Manual II, p.205", reason = "Chimeric Creature language" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Three Heads (Dragon Bite 2d6, Lion Bite 2d6, Goat Gore 1d8)" }, source = { source = "Monster Manual II, p.205", reason = "Chimeric Creature natural attacks" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Breath Weapon (Su, 3d8 Chromatic Cone/Line Every 1d4 Rounds, Ref DC 10 + 1/2 HD + Con)" }, source = { source = "Monster Manual II, p.205", reason = "Chimeric Creature breath weapon" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Scent (Ex)" }, source = { source = "Monster Manual II, p.205", reason = "Chimeric Creature trait" } },
+]
+summary = "Inherited three-headed template for Medium to Huge Animals, Magical Beasts, or Vermin. Type becomes Magical Beast (minimum 9d10 HD, minimum Int 4), gains Fly 50 ft. (poor), +6 natural armor, Str +4, Dex +2, Con +4, Int +2, +2 racial Listen and Spot, Multiattack bonus feat, Scent, Draconic language, dragon bite (2d6), lion bite (2d6), goat horn gore (1d8), and a 3d8 chromatic dragon breath weapon every 1d4 rounds (Black 40-ft. acid line, Blue 40-ft. lightning line, Green 20-ft. acid gas cone, Red 20-ft. fire cone, or White 20-ft. cold cone). CR +1 (or min CR 7); LA +2 (cohort)."
+page = 205
+
+[[templates]]
+id = "Death Knight"
+name = "Death Knight"
+kind = "acquired"
+playability = "playable"
+level_adjustment = 5
+cr_adjustment = 3
+ability_adjustments = { STR = 4, WIS = 2, CHA = 2 }
+hit_die_override = "d12"
+type_override = "Undead"
+subtypes = ["Augmented"]
+vision = ["Darkvision (60 ft.)"]
+damage_reduction = [
+  { value = "15/bludgeoning and magic", condition = { hit_dice = { min = 1 } } },
+]
+spell_resistance = "max(20,TL+10)"
+type_tags = ["Template", "Acquired"]
+requirements = [
+  { alignment = { allowed = ["LE", "NE", "CE"] } },
+  { character_level = { min = 6 } },
+  { race_matches = { specs = [
+    { kind = "creature_type", value = "Giant" },
+    { kind = "creature_type", value = "Humanoid" },
+    { kind = "creature_type", value = "Monstrous Humanoid" },
+  ], min_count = 1 } },
+]
+effects = [
+  { phase = "template", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 5, denominator = 1 }, bonus_type = "NaturalArmor", stack_key = "stack", source = { source = "Monster Manual II, p.207", reason = "Death Knight natural armor" } } }, source = { source = "Monster Manual II, p.207", reason = "Death Knight natural armor" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Touch Attack (1d8+Cha Negative Energy + 1 Con Damage, Will DC 10 + 1/2 HD + Cha)" }, source = { source = "Monster Manual II, p.208", reason = "Death Knight special attack" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Abyssal Blast (Su, 1/day 20-ft. Spread, 1d6/HD Half Fire/Half Divine, Ref DC 10 + 1/2 HD + Cha)" }, source = { source = "Monster Manual II, p.208", reason = "Death Knight special attack" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Fear Aura (Su, 15-ft. Radius, Will DC 10 + 1/2 HD + Cha)" }, source = { source = "Monster Manual II, p.208", reason = "Death Knight special attack" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Undead Followers (Su, Up to 2x HD of Skeletons/Zombies/Wights)" }, source = { source = "Monster Manual II, p.208", reason = "Death Knight special quality" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Turn Immunity & Immunity to Cold, Electricity, and Polymorph (Ex)" }, source = { source = "Monster Manual II, p.208", reason = "Death Knight immunities" } },
+]
+summary = "Acquired martial undead template for evil 6th+-level Giants, Humanoids, or Monstrous Humanoids cursed for betraying dark oaths. Type becomes Undead (Augmented), d12 HD (no Con), Str +4, Wis +2, Cha +2, +5 natural armor, 1d8+Cha negative energy + 1 Con damage touch, 1/day Abyssal Blast (400 ft. + 40 ft./HD range, 20-ft. burst, 1d6/HD half fire/half divine), 15-ft. Fear Aura (<5 HD panicked), Undead Followers (and special undead mount if Paladin/Blackguard), DR 15/bludgeoning and magic (3.5e Update), SR 20 (+1/level above 10th), Turn Immunity, and immunity to cold, electricity, and polymorph. CR +3; LA +5."
+page = 207
+
+[[templates]]
+id = "Half-Golem (Clay)"
+name = "Half-Golem (Clay)"
+kind = "acquired"
+playability = "non_playable"
+cr_adjustment = 3
+ability_adjustments = { STR = 8, DEX = -2, CON = 4, INT = -6, CHA = -6 }
+damage_reduction = [
+  { value = "5/adamantine and bludgeoning", condition = { hit_dice = { min = 1 } } },
+]
+type_tags = ["Template", "Acquired", "Half-Golem"]
+requirements = [
+  { race_matches = { specs = [
+    { kind = "creature_type", value = "Animal" },
+    { kind = "creature_type", value = "Giant" },
+    { kind = "creature_type", value = "Humanoid" },
+    { kind = "creature_type", value = "Magical Beast" },
+    { kind = "creature_type", value = "Monstrous Humanoid" },
+  ], min_count = 1 } },
+]
+effects = [
+  { phase = "template", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 7, denominator = 1 }, bonus_type = "NaturalArmor", stack_key = "stack", source = { source = "Monster Manual II, p.209", reason = "Half-Golem (Clay) natural armor" } } }, source = { source = "Monster Manual II, p.209", reason = "Half-Golem (Clay) natural armor" } },
+  { phase = "template", action = { action = "modify", modifier = { target = "SAVE.Fortitude", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual II, p.209", reason = "Half-Golem fortitude" } } }, source = { source = "Monster Manual II, p.209", reason = "Half-Golem fortitude" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Cursed Wound (Ex) & Berserk (Ex)" }, source = { source = "Monster Manual II, p.210", reason = "Clay Golem limb traits" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Immunity to Magic (Ex, As Clay Golem; Acid Heals)" }, source = { source = "Monster Manual II, p.210", reason = "Half-Golem magic immunity" } },
+]
+summary = "Acquired construct-limb template grafting sculpted clay golem prosthetics onto a corporeal living creature. Grants +7 natural armor, +2 racial Fortitude, Str +8, Dex -2, Con +4, Int -6, Cha -6 (cannot run; failed cumulative Will DC 15 + 2/limb turns type into NE Construct with Con — and bonus Construct HP), slam attack (1d8 Medium) inflicting Cursed Wounds, Berserk, Haste 1/day (3 rounds), DR 5/adamantine and bludgeoning (or 10/adamantine and bludgeoning if Construct), and Clay Golem Magic Immunity. CR +3; LA —."
+page = 209
+
+[[templates]]
+id = "Half-Golem (Flesh)"
+name = "Half-Golem (Flesh)"
+kind = "acquired"
+playability = "non_playable"
+cr_adjustment = 3
+ability_adjustments = { STR = 6, DEX = -2, CON = 4, INT = -6, CHA = -6 }
+damage_reduction = [
+  { value = "5/adamantine", condition = { hit_dice = { min = 1 } } },
+]
+type_tags = ["Template", "Acquired", "Half-Golem"]
+requirements = [
+  { race_matches = { specs = [
+    { kind = "creature_type", value = "Animal" },
+    { kind = "creature_type", value = "Giant" },
+    { kind = "creature_type", value = "Humanoid" },
+    { kind = "creature_type", value = "Magical Beast" },
+    { kind = "creature_type", value = "Monstrous Humanoid" },
+  ], min_count = 1 } },
+]
+effects = [
+  { phase = "template", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 5, denominator = 1 }, bonus_type = "NaturalArmor", stack_key = "stack", source = { source = "Monster Manual II, p.209", reason = "Half-Golem (Flesh) natural armor" } } }, source = { source = "Monster Manual II, p.209", reason = "Half-Golem (Flesh) natural armor" } },
+  { phase = "template", action = { action = "modify", modifier = { target = "SAVE.Fortitude", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual II, p.209", reason = "Half-Golem fortitude" } } }, source = { source = "Monster Manual II, p.209", reason = "Half-Golem fortitude" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Berserk (Ex)" }, source = { source = "Monster Manual II, p.210", reason = "Flesh Golem limb trait" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Immunity to Magic (Ex, As Flesh Golem; Fire/Cold Slows, Electricity Heals)" }, source = { source = "Monster Manual II, p.210", reason = "Half-Golem magic immunity" } },
+]
+summary = "Acquired construct-limb template grafting stitched flesh golem limbs onto a corporeal living creature. Grants +5 natural armor, +2 racial Fortitude, Str +6, Dex -2, Con +4, Int -6, Cha -6 (cannot run; failed Will DC 15 + 2/limb shifts creature to NE Construct with Con —), slam attack (1d8 Medium), Berserk, DR 5/adamantine, and Flesh Golem Magic Immunity (fire and cold slow 2d6 rounds, electricity heals 1 hp per 3 damage). CR +3; LA —."
+page = 209
+
+[[templates]]
+id = "Half-Golem (Iron)"
+name = "Half-Golem (Iron)"
+kind = "acquired"
+playability = "non_playable"
+cr_adjustment = 3
+ability_adjustments = { STR = 12, DEX = -2, CON = 4, INT = -6, CHA = -6 }
+damage_reduction = [
+  { value = "5/adamantine", condition = { hit_dice = { min = 1 } } },
+]
+type_tags = ["Template", "Acquired", "Half-Golem"]
+requirements = [
+  { race_matches = { specs = [
+    { kind = "creature_type", value = "Animal" },
+    { kind = "creature_type", value = "Giant" },
+    { kind = "creature_type", value = "Humanoid" },
+    { kind = "creature_type", value = "Magical Beast" },
+    { kind = "creature_type", value = "Monstrous Humanoid" },
+  ], min_count = 1 } },
+]
+effects = [
+  { phase = "template", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 11, denominator = 1 }, bonus_type = "NaturalArmor", stack_key = "stack", source = { source = "Monster Manual II, p.209", reason = "Half-Golem (Iron) natural armor" } } }, source = { source = "Monster Manual II, p.209", reason = "Half-Golem (Iron) natural armor" } },
+  { phase = "template", action = { action = "modify", modifier = { target = "SAVE.Fortitude", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual II, p.209", reason = "Half-Golem fortitude" } } }, source = { source = "Monster Manual II, p.209", reason = "Half-Golem fortitude" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Breath Weapon (Su, 10-ft. Poison Gas Cube, 1d4 Con / 3d4 Con, Fort DC 17)" }, source = { source = "Monster Manual II, p.210", reason = "Iron Golem limb trait" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Immunity to Magic (Ex, As Iron Golem; Electricity Slows, Fire Heals, Rust Vulnerability)" }, source = { source = "Monster Manual II, p.210", reason = "Half-Golem magic immunity" } },
+]
+summary = "Acquired construct-limb template grafting forged iron golem limbs onto a corporeal living creature. Grants +11 natural armor, +2 racial Fortitude, Str +12, Dex -2, Con +4, Int -6, Cha -6 (cannot run; failed Will DC 15 + 2/limb shifts creature to NE Construct with Con —), slam attack (1d8 Medium), Poison Gas Breath Weapon every 1d4+1 rounds (10-ft. cube, Fort DC 17, 1d4 Con / 3d4 Con), DR 5/adamantine (or 15/adamantine if Construct), Rust Vulnerability, and Iron Golem Magic Immunity. CR +3; LA —."
+page = 209
+
+[[templates]]
+id = "Half-Golem (Stone)"
+name = "Half-Golem (Stone)"
+kind = "acquired"
+playability = "non_playable"
+cr_adjustment = 3
+ability_adjustments = { STR = 10, DEX = -2, CON = 4, INT = -6, CHA = -6 }
+damage_reduction = [
+  { value = "5/adamantine", condition = { hit_dice = { min = 1 } } },
+]
+type_tags = ["Template", "Acquired", "Half-Golem"]
+requirements = [
+  { race_matches = { specs = [
+    { kind = "creature_type", value = "Animal" },
+    { kind = "creature_type", value = "Giant" },
+    { kind = "creature_type", value = "Humanoid" },
+    { kind = "creature_type", value = "Magical Beast" },
+    { kind = "creature_type", value = "Monstrous Humanoid" },
+  ], min_count = 1 } },
+]
+effects = [
+  { phase = "template", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 9, denominator = 1 }, bonus_type = "NaturalArmor", stack_key = "stack", source = { source = "Monster Manual II, p.209", reason = "Half-Golem (Stone) natural armor" } } }, source = { source = "Monster Manual II, p.209", reason = "Half-Golem (Stone) natural armor" } },
+  { phase = "template", action = { action = "modify", modifier = { target = "SAVE.Fortitude", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual II, p.209", reason = "Half-Golem fortitude" } } }, source = { source = "Monster Manual II, p.209", reason = "Half-Golem fortitude" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Slow (Su, Free Action Every 2 Rounds, 10-ft. Target, Will DC 17)" }, source = { source = "Monster Manual II, p.210", reason = "Stone Golem limb trait" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Immunity to Magic (Ex, As Stone Golem; Transmute Rock to Mud Slows)" }, source = { source = "Monster Manual II, p.210", reason = "Half-Golem magic immunity" } },
+]
+summary = "Acquired construct-limb template grafting carved stone golem limbs onto a corporeal living creature. Grants +9 natural armor, +2 racial Fortitude, Str +10, Dex -2, Con +4, Int -6, Cha -6 (cannot run; failed Will DC 15 + 2/limb shifts creature to NE Construct with Con —), slam attack (1d8 Medium), Slow every 2 rounds (10 ft., 7 rounds, Will DC 17), DR 5/adamantine (or 10/adamantine if Construct), and Stone Golem Magic Immunity. CR +3; LA —."
+page = 209
+
+[[templates]]
+id = "Monster of Legend"
+name = "Monster of Legend"
+kind = "inherited"
+playability = "playable"
+level_adjustment = 7
+cr_adjustment = 2
+ability_adjustments = { STR = 10, DEX = 6, CON = 10, INT = 2, WIS = 2, CHA = 4 }
+type_override = "Outsider"
+subtypes = ["Augmented", "Native"]
+vision = ["Darkvision (60 ft.)", "Low-Light"]
+type_tags = ["Template", "Inherited"]
+requirements = [
+  { race_matches = { specs = [
+    { kind = "creature_type", value = "Animal" },
+    { kind = "creature_type", value = "Magical Beast" },
+    { kind = "creature_type", value = "Monstrous Humanoid" },
+  ], min_count = 1 } },
+]
+effects = [
+  { phase = "template", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 5, denominator = 1 }, bonus_type = "NaturalArmor", stack_key = "stack", source = { source = "Monster Manual II, p.213", reason = "Monster of Legend natural armor" } } }, source = { source = "Monster Manual II, p.213", reason = "Monster of Legend natural armor" } },
+  { phase = "template", action = { action = "modify", modifier = { target = "SAVE.Fortitude,Reflex,Will", operation = "add", value = { numerator = 3, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual II, p.213", reason = "Monster of Legend saves" } } }, source = { source = "Monster Manual II, p.213", reason = "Monster of Legend saves" } },
+  { phase = "template", action = { action = "grant", entity = { ruleset = "dnd35", source = "phb", entity_type = "feat", key = "improved_initiative" }, ignore_prerequisites = true }, source = { source = "Monster Manual II, p.214", reason = "Monster of Legend bonus feat" } },
+  { phase = "template", action = { action = "grant", entity = { ruleset = "dnd35", source = "mm", entity_type = "feat", key = "Multiattack" }, ignore_prerequisites = true }, source = { source = "Monster Manual II, p.214", reason = "Monster of Legend bonus feat" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Legendary Special Attack (Choose 1: Breath Weapon 3d6, Frightful Presence, Greater Damage, Poison, Raging Blood, or 5th-Level Cleric Spells + Protection/Strength/War)" }, source = { source = "Monster Manual II, p.213", reason = "Monster of Legend special attack" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Legendary Special Qualities (Choose 2: Energy Immunity, DR 10/magic, Fast Healing 5, Haste, Reflective Hide, See in Darkness, Spell Turning, or SR 10+HD)" }, source = { source = "Monster Manual II, p.214", reason = "Monster of Legend special qualities" } },
+]
+summary = "Inherited mythic beast template for Animals, Magical Beasts, or Monstrous Humanoids. Type becomes Outsider (Augmented, Native; minimum d8 HD), +5 natural armor, +3 racial bonus on all saving throws, Str +10, Dex +6, Con +10, Int +2, Wis +2, Cha +4, Improved Initiative & Multiattack bonus feats, natural weapon damage increased by 1 step, 1 Legendary Special Attack (including 5th-level Cleric casting with Protection, Strength, and War domain spells), and 2 Legendary Special Qualities. CR +2; LA +7."
+page = 213
+
+[[templates]]
+id = "Tauric Creature"
+name = "Tauric Creature"
+kind = "inherited"
+playability = "playable"
+level_adjustment = 3
+hit_die_override = "d8"
+type_override = "Monstrous Humanoid"
+vision = ["Darkvision (60 ft.)"]
+type_tags = ["Template", "Inherited"]
+requirements = [
+  { race_matches = { specs = [
+    { kind = "creature_type", value = "Fey" },
+    { kind = "creature_type", value = "Humanoid" },
+    { kind = "creature_type", value = "Monstrous Humanoid" },
+  ], min_count = 1 } },
+]
+effects = [
+  { phase = "template", action = { action = "grant", entity = { ruleset = "dnd35", source = "mm", entity_type = "feat", key = "Multiattack" }, ignore_prerequisites = true }, source = { source = "Monster Manual II, p.216", reason = "Tauric Creature bonus feat" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Tauric Fusion (Upper Humanoid/Fey Torso Mental Scores & Weapon Use + Lower Quadruped/Multipod Physical Scores, Size, Speed & Natural Attacks)" }, source = { source = "Monster Manual II, p.216", reason = "Tauric Creature fusion" } },
+]
+summary = "Inherited centaur-like hybrid template fusing a Small or Medium Fey, Humanoid, or Monstrous Humanoid upper torso with a Medium, Large, or Huge corporeal quadruped/multipod Animal, Magical Beast, or Vermin lower body. Type becomes Monstrous Humanoid (all racial HD become d8s = upper RHD [min 1] + lower RHD), uses lower creature's size, speeds, Str/Dex/Con, and lower-body natural attacks alongside upper creature's Int/Wis/Cha, upper limbs/weapons, and mental traits, better natural armor of the two, and Multiattack bonus feat. CR = lower CR + 1 (or upper CR + 1); LA = upper creature LA + 3."
+page = 216
+
+[[templates]]
+id = "Titanic Creature"
+name = "Titanic Creature"
+kind = "inherited"
+playability = "non_playable"
+hit_die_override = "d8"
+type_tags = ["Template", "Inherited"]
+requirements = [
+  { race_matches = { specs = [
+    { kind = "creature_type", value = "Animal" },
+    { kind = "creature_type", value = "Vermin" },
+  ], min_count = 1 } },
+]
+effects = [
+  { phase = "template", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 20, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual II, p.217", reason = "Titanic Creature natural armor" } } }, source = { source = "Monster Manual II, p.217", reason = "Titanic Creature natural armor" } },
+  { phase = "template", action = { action = "grant", entity = { ruleset = "dnd35", source = "phb", entity_type = "feat", key = "great_fortitude" }, ignore_prerequisites = true }, source = { source = "Monster Manual II, p.218", reason = "Titanic Creature bonus feat" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Titanic Size (Gargantuan, 25d8 RHD, 20-ft. Space / 15-ft. Reach, Gargantuan Size Ability & Damage Scaling)" }, source = { source = "Monster Manual II, p.217", reason = "Titanic Creature size" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Trample (Ex, 2d8 + 1.5x Str, Ref DC 22 + Str Mod Half) & Area Attack (Ex)" }, source = { source = "Monster Manual II, p.218", reason = "Titanic Creature attacks" } },
+]
+summary = "Inherited colossus-beast template applied to any Medium or smaller Animal or Vermin. Size becomes Gargantuan (20-ft. space, 15-ft. reach), racial Hit Dice become 25d8, all movement speeds become at least 20 ft., natural armor becomes +20, ability scores and natural weapon dice scale by size steps up to Gargantuan (e.g., Medium base gains +24 Str, -2 Dex, +12 Con; poison damage scales to 2d6/2d6), gains Great Fortitude bonus feat, Trample (2d8 + 1.5x Str), and Area Attack. CR = 13; LA —."
+page = 217
+
+[[templates]]
+id = "Warbeast"
+name = "Warbeast"
+kind = "acquired"
+playability = "non_playable"
+cr_adjustment = 1
+ability_adjustments = { STR = 3, CON = 3, WIS = 2 }
+type_tags = ["Template", "Acquired"]
+requirements = [
+  { size_at_least = { size = "M" } },
+  { race_matches = { specs = [
+    { kind = "creature_type", value = "Animal" },
+    { kind = "creature_type", value = "Vermin" },
+  ], min_count = 1 } },
+]
+effects = [
+  { phase = "template", action = { action = "modify", modifier = { target = "MOVEADD.Walk", operation = "add", value = { numerator = 10, denominator = 1 }, source = { source = "Monster Manual II, p.219", reason = "Warbeast speed" } } }, source = { source = "Monster Manual II, p.219", reason = "Warbeast speed" } },
+  { phase = "template", action = { action = "modify", modifier = { target = "SKILL.Listen,Spot", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual II, p.219", reason = "Warbeast alertness" } } }, source = { source = "Monster Manual II, p.219", reason = "Warbeast alertness" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Combative Mount (Ex, Proficient with Light/Medium/Heavy Armor Barding, +2 Bonus on Ride Checks; Non-Vermin Only)" }, source = { source = "Monster Manual II, p.219", reason = "Warbeast training" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Extra Hit Die (+1 Racial HD from Warbeast Training)" }, source = { source = "Monster Manual II, p.219", reason = "Warbeast training" } },
+]
+summary = "Acquired battle-reared mount template for Medium or larger Animals or Vermin (excluding domestic heavy/light warhorses and warponies; requires 2 months and Handle Animal DC 20 + HD). Grants +1 racial Hit Die, Str +3, Con +3, Wis +2, +10 ft. base land speed, +1 racial Listen and Spot, and Combative Mount (+2 circumstance bonus on Ride checks and proficiency with light, medium, and heavy armor barding; mindless vermin omit Combative Mount). Market price: 50 gp/HD (<=3 HD) or 100 gp + 75 gp/HD (4+ HD). CR +1; LA —."
+page = 219
+
+# ------------------------------------------------------------------------------
+# Section 2: Monster Manual II Skills & Feats (2 Entries, pp. 19, 155)
+# ------------------------------------------------------------------------------
+
+[[skills]]
+id = "Profession (Farmer)"
+name = "Profession (Farmer)"
+key_stat = "WIS"
+trained_only = true
+armor_check = false
+type_tags = ["Wisdom", "Profession"]
+page = 155
+
+[[feats]]
+id = "Multidexterity"
+name = "Multidexterity"
+feat_types = ["General", "Monster"]
+repeatable = false
+requirements = [
+  { stat = { stat = "DEX", min = 15 } },
+]
+summary = "Prereq: Dex 15, three or more arms. Ignore all off-hand penalties when fighting or acting with multiple off hands (in D&D 3.5e Accessory Update, folded into Multiweapon Fighting)."
+page = 19
+
+# ------------------------------------------------------------------------------
+# Section 3: Monster Manual II Weapon Enhancements & Equipment (15 Entries)
+# ------------------------------------------------------------------------------
+
+[[equipment_modifiers]]
+id = "Greater Wounding"
+name = "Greater Wounding"
+plus = 4
+type_tags = ["SpecialAbility", "Magic", "Weapon", "Melee"]
+item_types = ["Magic"]
+summary = "Melee weapons only (+4 bonus equivalent, CL 15th); deals 2 points of Constitution damage from blood loss on every hit (creatures immune to critical hits are immune to the Constitution loss)."
+page = 64
+
+[[equipment]]
+id = "Notbora"
+name = "Notbora"
+cost_gp = 20.0
+weight_lb = 10.0
+type_tags = ["Weapon", "Melee", "Exotic", "TwoHanded", "Double", "Slashing", "Bludgeoning"]
+damage = "2d6"
+crit_mult = "x2"
+crit_range = 2
+wield = "TwoHanded"
+slot = "weapon"
+proficiency = "Notbora"
+material = "Wood"
+summary = "Large exotic Desmodu double weapon (blunt ironwood staff at one end dealing 2d6 bludgeoning [x2], curved steel blade at the other dealing 2d6 slashing [19–20/x2]; Medium version deals 1d8/1d8)."
+page = 65
+
+[[equipment]]
+id = "Taklif Arrow"
+name = "Taklif Arrow"
+cost_gp = 120.0
+weight_lb = 0.15
+type_tags = ["Magic", "Ammunition", "Arrow", "Piercing"]
+slot = "none"
+material = "Wood"
+summary = "Cursed marrash arrow: any living non-outsider hit must succeed on a Fortitude save (DC 14) or contract marrash filth fever (1-day incubation, 1d3 Dex/1d3 Con); failing any subsequent daily Fortitude save slays the victim instantly (blocking raise dead/resurrection) and spawns a new marrash from the corpse in 1d6 days."
+page = 145
+
+[[equipment]]
+id = "Brass Golem Greataxe"
+name = "Brass Golem Greataxe"
+cost_gp = 50320.0
+weight_lb = 24.0
+type_tags = ["Magic", "Weapon", "Melee", "Martial", "TwoHanded", "Slashing", "Specific"]
+damage = "3d6"
+crit_mult = "x3"
+crit_range = 1
+wield = "TwoHanded"
+slot = "weapon"
+proficiency = "Greataxe"
+material = "Steel"
+summary = "Specific Large +3 wounding greataxe forged for a Brass Golem (3d6+3 slashing plus 1 Con damage per hit; dissolves into molten slag if separated from a slain Brass Golem unless crafted independently)."
+page = 116
+
+[[equipment]]
+id = "Kelvezu Scimitar"
+name = "Kelvezu Scimitar"
+cost_gp = 50315.0
+weight_lb = 4.0
+type_tags = ["Magic", "Weapon", "Melee", "Martial", "OneHanded", "Slashing", "Specific"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 3
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "Scimitar"
+material = "Steel"
+summary = "Specific +1 greater wounding scimitar wielded by Kelvezu assassin-demons (1d6+1 slashing, 18–20/x2, plus 2 points of Constitution damage per hit)."
+page = 64
+
+[[equipment]]
+id = "Kelvezu Dagger"
+name = "Kelvezu Dagger"
+cost_gp = 18302.0
+weight_lb = 1.0
+type_tags = ["Magic", "Weapon", "Melee", "Ranged", "Thrown", "Simple", "Light", "Piercing", "Slashing", "Finesseable", "Specific"]
+damage = "1d4"
+crit_mult = "x2"
+crit_range = 2
+wield = "Light"
+slot = "weapon"
+proficiency = "Dagger"
+material = "Steel"
+summary = "Specific +1 wounding dagger wielded in the off hand by Kelvezu assassin-demons (1d4+1 piercing/slashing, 19–20/x2, 10-ft. range increment, plus 1 point of Constitution damage per hit)."
+page = 64
+
+[[equipment]]
+id = "Frostfire"
+name = "Frostfire (Flask)"
+cost_gp = 40.0
+weight_lb = 1.0
+type_tags = ["Alchemical", "Consumable", "Splash", "Liquid"]
+slot = "none"
+summary = "Desmodu alchemical liquid hurled as a splash weapon (10-ft. range increment): deals 1d6 cold damage on a direct hit (1 cold splash within 5 ft.) and deals an extra 1d6 cold damage on the following round unless scraped/smothered as a full-round action (Ref DC 15)."
+page = 65
+
+[[equipment]]
+id = "Breathing Mask"
+name = "Breathing Mask"
+cost_gp = 50.0
+weight_lb = 4.0
+type_tags = ["Clothing", "Headgear", "Masterwork", "Alchemical"]
+slot = "head"
+summary = "Desmodu fitted leather-and-glass respirator mask: when connected to an Air Supply canister, grants complete immunity to inhaled poisons, gases, and spores for 1 hour."
+page = 65
+
+[[equipment]]
+id = "Air Supply"
+name = "Air Supply"
+cost_gp = 950.0
+weight_lb = 1.0
+type_tags = ["Alchemical", "Consumable", "Liquid"]
+slot = "none"
+summary = "Pressurized Desmodu alchemical flask that generates 1 hour of clean breathable air when fitted into a Breathing Mask."
+page = 65
+
+[[equipment]]
+id = "Kinship Badge"
+name = "Kinship Badge"
+cost_gp = 5.0
+weight_lb = 0.0
+type_tags = ["Adventuring Gear", "Desmodu"]
+slot = "none"
+summary = "Resonant metal Desmodu medallion tuned to emit a distinct clan-identifying ultrasonic chord whenever struck by Desmodu blindsense echolocation."
+page = 65
+
+[[equipment]]
+id = "Cablespool"
+name = "Cablespool"
+cost_gp = 125.0
+weight_lb = 2.0
+type_tags = ["Adventuring Gear", "Container", "Desmodu"]
+slot = "none"
+summary = "Spring-wound Desmodu belt reel holding up to 200 ft. of metal climbing cable, allowing rapid controlled descent or rewind."
+page = 65
+
+[[equipment]]
+id = "Cable (Metal, 100 ft.)"
+name = "Cable (Metal, 100 ft.)"
+cost_gp = 50.0
+weight_lb = 4.0
+type_tags = ["Adventuring Gear", "Rope", "Desmodu"]
+slot = "none"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Use Rope", operation = "add", value = { numerator = -2, denominator = 1 }, bonus_type = "Circumstance", source = { source = "Monster Manual II, p.65", reason = "Stiff braided metal cable" } } }, source = { source = "Monster Manual II, p.65", reason = "Stiff braided metal cable" } },
+]
+summary = "100-ft. braided steel Desmodu climbing line (Hardness 10, 10 hp, Break DC 28; supports up to 3,000 lb., -2 circumstance penalty on Use Rope checks to tie knots)."
+page = 65
+
+[[equipment]]
+id = "Desmodu Harness"
+name = "Desmodu Harness"
+cost_gp = 20.0
+weight_lb = 2.0
+type_tags = ["Clothing", "Belt", "Container", "Nonmetal"]
+slot = "waist"
+summary = "Reinforced subterranean leather climbing harness with quick-release mounts for 1 Cablespool and 2 sheathed weapons."
+page = 65
+
+[[equipment]]
+id = "Half-Golem Laboratory"
+name = "Half-Golem Laboratory"
+cost_gp = 500.0
+weight_lb = 40.0
+type_tags = ["Tools", "Artisan", "Construct"]
+slot = "none"
+summary = "Specialized surgical, alchemical, and arcane grafting laboratory required to sculpt and attach Half-Golem prosthetic limbs."
+page = 209
+
+[[equipment]]
+id = "Moonbeast Moonstone"
+name = "Moonbeast Moonstone"
+cost_gp = 500.0
+weight_lb = 0.0
+type_tags = ["Gem", "Psionic"]
+slot = "none"
+summary = "Psionically attuned moonstone gem: after 1d6+3 weeks of possession, forces a DC 30 Will save or compels the owner to never part with it while awakening its linked Moonbeast to hunt down and slay the bearer."
+page = 150

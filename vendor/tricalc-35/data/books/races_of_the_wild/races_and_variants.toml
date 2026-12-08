@@ -1,0 +1,493 @@
+format = "gladius.module"
+
+# ==============================================================================
+# D&D 3.5e Races of the Wild — Playable Races, Monster Class & Racial
+# Substitution Levels (Ch. 3, Ch. 4 & Ch. 6, pp. 68–106, 154–163)
+#
+# Cross-Book Canonical Deduplication Note:
+#   - Centaur and Gnoll playable races omitted from [[races]] (canonically owned
+#     by mm/races_playable.toml); the 6-level Centaur Monster Class progression
+#     unique to Races of the Wild (p. 95) is authored below under [[classes]].
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# Section 1: Playable PC Races (3 Races, pp. 68, 92, 102)
+# ------------------------------------------------------------------------------
+
+[[races]]
+id = "Raptoran"
+name = "Raptoran"
+branch_axis = "base"
+size = "M"
+speed_feet = 30
+creature_type = "Humanoid"
+subtypes = ["Raptoran"]
+favored_class = "Cleric"
+vision = ["Low-light"]
+playable = true
+playability = "playable"
+level_adjustment = 0
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Climb,Spot", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "races_of_the_wild", reason = "Raptoran keen grip and sight" } } }, source = { source = "races_of_the_wild", reason = "Raptoran keen grip and sight" } },
+  { phase = "race", action = { action = "grant_tag", tag = "LANG|Common|Tuilvilanuue" }, source = { source = "races_of_the_wild", reason = "Raptoran automatic languages" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Gliding (Ex, 40 ft. average, light load, negates fall damage; unconscious corkscrew caps fall at 1d6)" }, source = { source = "races_of_the_wild", reason = "Raptoran Gliding" } },
+  { phase = "race", condition = { hit_dice = { min = 5 } }, action = { action = "grant_special_ability", name = "Flight (Ex, 40 ft. average; 5–9 HD: Con mod rds [min 1, 2x fatigued, max 10 min/day]; 10+ HD: effortless; piercing dive attack 2x damage)" }, source = { source = "races_of_the_wild", reason = "Raptoran Flight progression" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Pact with Wind Lords (Ex, +1 caster level on [Air] spells)" }, source = { source = "races_of_the_wild", reason = "Raptoran Wind Lords pact" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Unerring Direction (Ex, instinctive north sense on Material Plane)" }, source = { source = "races_of_the_wild", reason = "Raptoran Unerring Direction" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Weapon Familiarity (Footbow treated as martial weapon)" }, source = { source = "races_of_the_wild", reason = "Raptoran Weapon Familiarity" } },
+]
+summary = "Medium Humanoid (Raptoran); speed 30 ft.; Low-light vision; Gliding (Ex: 40 ft. average, 20 ft. forward per 5 ft. descent, light load only, negates falling damage; 1d6 max fall if helpless/unconscious); Flight (Ex: at 5 HD fly 40 ft. average for Con mod rds [min 1, up to 2x with fatigue, max 10 min/day]; at 10 HD unlimited flight; piercing dive attack deals 2x damage after >=30 ft. move & >=10 ft. descent); Pact with Wind Lords (+1 CL on [Air] spells); Unerring Direction (Material Plane); Weapon Familiarity (Footbow); +2 racial Climb and Spot; Automatic Languages: Common, Tuilvilanuue; Favored Class: Cleric; LA +0."
+page = 68
+
+[[races]]
+id = "Catfolk"
+name = "Catfolk"
+branch_axis = "base"
+size = "M"
+speed_feet = 40
+creature_type = "Humanoid"
+subtypes = ["Catfolk"]
+ability_adjustments = { DEX = 4, CHA = 2 }
+favored_class = "Ranger"
+vision = ["Low-light"]
+playable = true
+playability = "playable"
+level_adjustment = 1
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "races_of_the_wild", reason = "Catfolk natural armor" } } }, source = { source = "races_of_the_wild", reason = "Catfolk natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Listen,Move Silently", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "races_of_the_wild", reason = "Catfolk racial skills" } } }, source = { source = "races_of_the_wild", reason = "Catfolk racial skills" } },
+  { phase = "race", action = { action = "grant_tag", tag = "LANG|Common|Feline" }, source = { source = "races_of_the_wild", reason = "Catfolk automatic languages" } },
+]
+summary = "Medium Humanoid (Catfolk); +4 Dex, +2 Cha; speed 40 ft.; Low-light vision; +1 natural armor bonus; +2 racial bonus on Listen and Move Silently checks; Automatic Languages: Common, Feline; Bonus Languages: Draconic, Gnoll, Halfling, Sylvan; Favored Class: Ranger; LA +1."
+page = 92
+
+[[races]]
+id = "Killoren"
+name = "Killoren"
+branch_axis = "base"
+size = "M"
+speed_feet = 30
+creature_type = "Fey"
+subtypes = ["Killoren"]
+favored_class = "Druid"
+vision = ["Low-light"]
+playable = true
+playability = "playable"
+level_adjustment = 0
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Handle Animal,Survival", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "races_of_the_wild", reason = "Killoren racial skills" } } }, source = { source = "races_of_the_wild", reason = "Killoren racial skills" } },
+  { phase = "race", action = { action = "grant_tag", tag = "LANG|Common|Sylvan" }, source = { source = "races_of_the_wild", reason = "Killoren automatic languages" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Immunity to Magic Sleep & +2 Racial Bonus on Enchantment Saves" }, source = { source = "races_of_the_wild", reason = "Killoren fey resilience" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Cold Iron Anathema (Su, -2 attack penalty with cold iron weapons or ammunition)" }, source = { source = "races_of_the_wild", reason = "Killoren Cold Iron Anathema" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Manifest Nature's Might (Su, choose daily at dawn: Ancient [+HD Knowledge (Nature), +2 enchantment saves], Destroyer [1/hr up to Cha/day smite +Cha hit/+HD dmg vs. unnatural foes], or Hunter [+2 Hide/Listen/Move Silently/Spot & initiative])" }, source = { source = "races_of_the_wild", reason = "Killoren Manifest Nature's Might" } },
+]
+summary = "Medium Fey (advances by character class); speed 30 ft.; Low-light vision; immune to magic sleep and +2 racial save bonus vs. enchantment; +2 racial Handle Animal and Survival; Cold Iron Anathema (Su: -2 attack penalty when wielding/firing cold iron); Manifest Nature's Might (Su: 10-min dawn meditation selects 1 aspect for 24 hrs — Ancient [+HD racial Knowledge (Nature), +2 stacking enchantment save], Destroyer [1/hr up to Cha mod/day min 1 smite: +Cha attack, +HD damage vs. aberrations, constructs, humanoids, oozes, outsiders, undead], or Hunter [+2 racial Hide, Listen, Move Silently, Spot, and initiative]); Automatic Languages: Common, Sylvan; Favored Class: Druid; LA +0."
+page = 102
+
+# ------------------------------------------------------------------------------
+# Section 2: Monster Class Progression (1 Class, p. 95)
+# ------------------------------------------------------------------------------
+
+[[classes]]
+id = "Centaur Monster Class"
+name = "Centaur (Monster Class)"
+zh_name = "半人马怪物进阶职业"
+description = "6-level monstrous progression allowing a Centaur PC to begin play at 1st level and acquire full 4d8 Monstrous Humanoid RHD, Large size, 50-ft. speed, +3 natural armor, and ability adjustments across ECL 1–6 (levels 3 and 5 represent LA without Hit Dice)."
+kind = "monster_progression"
+hit_die = 8
+max_level = 6
+attack = "three_quarter"
+fortitude = "poor"
+reflex = "good"
+will = "good"
+skill_points = 2
+class_skills = ["Listen", "Move Silently", "Spot", "Survival"]
+page = 95
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Centaur" }], min_count = 1 } },
+]
+features = [
+  { level = 1, name = "Centaur Body (1st Level)", summary = "1d8 HD, BAB +1, Ref/Will +2; Medium Monstrous Humanoid, speed 40 ft., Darkvision 60 ft., +1 natural armor, 2 hooves (1d4), automatic Common/Elven/Sylvan, proficient with simple weapons plus longsword,composite longbow,longbow." },
+  { level = 2, name = "Ability Increase (+2 Str, +2 Wis)", summary = "2d8 HD, BAB +2, Ref/Will +3; gain +2 Strength and +2 Wisdom." },
+  { level = 3, name = "Ability & Hide Increase (No HD)", summary = "Remains 2d8 HD (no new HD/skill points); gain +2 Strength, +2 Constitution, and natural armor improves to +2." },
+  { level = 4, name = "Ability Increase (+2 Str, +2 Dex)", summary = "3d8 HD, BAB +3, Fort +1, Ref/Will +3; gain +2 Strength and +2 Dexterity." },
+  { level = 5, name = "Swift Stride & Tough Hide (No HD)", summary = "Remains 3d8 HD (no new HD/skill points); gain +2 Strength, +2 Constitution, base land speed 50 ft., and natural armor +3." },
+  { level = 6, name = "Full Growth (Large Size)", summary = "4d8 HD, BAB +4, Fort +1, Ref/Will +4; grow to Large size (space 10 ft., reach 5 ft., Undersized Weapons for humanoid upper torso, hooves upgrade to 1d6, total +8 Str/+4 Dex/+4 Con/-2 Int/+2 Wis)." },
+]
+
+# ------------------------------------------------------------------------------
+# Section 3: Racial Substitution Levels (27 Level Options across 9 Classes, pp. 154–163)
+# ------------------------------------------------------------------------------
+
+# --- Elf Paladin Substitution Levels (1st, 3rd, 5th — p. 155) ---
+
+[[variants]]
+id = "rotw:sub:elf_paladin_1"
+name = "Elf Paladin 1: Ranged Smite Evil"
+target_class = "Paladin"
+kind = "racial_substitution"
+replaces = ["Smite Evil"]
+grants = [
+  { level = 1, name = "Ranged Smite Evil 1/day", summary = "Su: Expend daily Smite Evil with a longbow, composite longbow, shortbow, or composite shortbow against an evil target within 30 ft. (+Cha attack, +Paladin level damage; loses melee Smite Evil; progresses extra daily uses at standard Paladin levels)." },
+]
+summary = "Req: Elf, Paladin 1st. Trades melee Smite Evil for Ranged Smite Evil within 30 ft. using a shortbow or longbow."
+page = 155
+
+[[variants]]
+id = "rotw:sub:elf_paladin_3"
+name = "Elf Paladin 3: Aura of Freedom"
+target_class = "Paladin"
+kind = "racial_substitution"
+replaces = ["Aura of Courage"]
+grants = [
+  { level = 3, name = "Aura of Freedom", summary = "Su: Immune to enchantment [compulsion] spells and effects while conscious; allies within 10 ft. gain +4 morale bonus on saves against compulsion effects." },
+]
+summary = "Req: Elf, Paladin 3rd. Trades Aura of Courage for compulsion immunity and a 10-ft. +4 morale aura vs. compulsion."
+page = 155
+
+[[variants]]
+id = "rotw:sub:elf_paladin_5"
+name = "Elf Paladin 5: Unicorn Mount"
+target_class = "Paladin"
+kind = "racial_substitution"
+replaces = ["Special Mount"]
+grants = [
+  { level = 5, name = "Unicorn Special Mount", summary = "Sp: Call a celestial unicorn special mount (requires Paladin level 6th+ or -1 effective mount level adjustment; advances as Paladin Special Mount)." },
+]
+summary = "Req: Elf, Paladin 5th. Replaces standard warhorse Special Mount with a unicorn special mount (available starting at 6th Paladin level)."
+page = 155
+
+# --- Elf Ranger Substitution Levels (1st, 4th, 10th — pp. 155–157) ---
+
+[[variants]]
+id = "rotw:sub:elf_ranger_1"
+name = "Elf Ranger 1: Elf Favored Enemy"
+target_class = "Ranger"
+kind = "racial_substitution"
+override_hit_die = 6
+override_skill_points = 8
+add_class_skills = ["Balance"]
+replaces = ["1st Favored Enemy"]
+grants = [
+  { level = 1, name = "Elf Favored Enemy", summary = "Ex: Gain +3 favored enemy bonus (instead of +2, and +3 per subsequent boost) if choosing Humanoid (Orc), Undead, or Servants of Lolth (drow, driders, and monstrous spiders); otherwise +2 as standard." },
+]
+summary = "Req: Elf, Ranger 1st (d6 HD, 8 skill pts, adds Balance). Trades standard 1st Favored Enemy for +3 bonus vs. Orcs, Undead, or Servants of Lolth (drow/driders/monstrous spiders)."
+page = 156
+
+[[variants]]
+id = "rotw:sub:elf_ranger_4"
+name = "Elf Ranger 4: Elven Hound Companion"
+target_class = "Ranger"
+kind = "racial_substitution"
+override_hit_die = 6
+override_skill_points = 8
+add_class_skills = ["Balance"]
+replaces = ["Animal Companion"]
+grants = [
+  { level = 4, name = "Elven Hound Companion", summary = "Ex: Gain a loyal Elven Hound magical beast companion advancing at effective Druid level = floor(Ranger level / 2)." },
+]
+summary = "Req: Elf, Ranger 4th (d6 HD, 8 skill pts, adds Balance). Replaces standard Ranger Animal Companion with an Elven Hound."
+page = 156
+
+[[variants]]
+id = "rotw:sub:elf_ranger_10"
+name = "Elf Ranger 10: Strongheart Slayer"
+target_class = "Ranger"
+kind = "racial_substitution"
+override_hit_die = 6
+override_skill_points = 8
+add_class_skills = ["Balance"]
+replaces = ["3rd Favored Enemy"]
+grants = [
+  { level = 10, name = "Strongheart Slayer", summary = "Ex: Gain +4 bonus on Will saves against spells and SLAs of drow and driders, and +4 bonus on Fortitude saves against monstrous spider poison (still gains normal +2 boost to one existing favored enemy)." },
+]
+summary = "Req: Elf, Ranger 10th (d6 HD, 8 skill pts, adds Balance). Trades new 10th-level Favored Enemy for +4 Will vs. drow/drider magic and +4 Fort vs. monstrous spider venom."
+page = 157
+
+# --- Elf Wizard Substitution Levels (1st, 3rd, 5th — p. 157) ---
+
+[[variants]]
+id = "rotw:sub:elf_wizard_1"
+name = "Elf Wizard 1: Generalist Wizardry"
+target_class = "Wizard"
+kind = "racial_substitution"
+add_class_skills = ["Search"]
+replaces = ["Arcane School Specialization"]
+grants = [
+  { level = 1, name = "Generalist Wizardry", summary = "Forgo school specialization to start with 1 extra 1st-level spell in spellbook, learn 3 (instead of 2) free spells per new Wizard level, and prepare 1 extra spell per day of your highest castable Wizard spell level." },
+]
+summary = "Req: Elf, Wizard 1st (adds Search). Trades school specialization for +1 spell prepared/day of highest castable level and +1 extra spell scribed per Wizard level."
+page = 157
+
+[[variants]]
+id = "rotw:sub:elf_wizard_3"
+name = "Elf Wizard 3: Natural Link"
+target_class = "Wizard"
+kind = "racial_substitution"
+add_class_skills = ["Search"]
+replaces = ["Familiar Deliver Touch Spells", "Familiar Speak with Animals of Its Kind"]
+grants = [
+  { level = 3, name = "Natural Link", summary = "Su: Doubles the skill, save, or HP bonus granted by your familiar whenever it is within arm's reach (replaces Deliver Touch Spells at 3rd and Speak with Animals of Its Kind at 7th)." },
+]
+summary = "Req: Elf, Wizard 3rd (adds Search). Doubles familiar's granted bonus while within arm's reach in exchange for Deliver Touch Spells and Speak with Animals of Its Kind."
+page = 157
+
+[[variants]]
+id = "rotw:sub:elf_wizard_5"
+name = "Elf Wizard 5: Archery Bonus Feat"
+target_class = "Wizard"
+kind = "racial_substitution"
+add_class_skills = ["Search"]
+replaces = ["5th-Level Wizard Bonus Feat"]
+grants = [
+  { level = 5, name = "Elven Archery Bonus Feat", summary = "Select 1 qualified feat from Defensive Archery, Far Shot, Point Blank Shot, Precise Shot, Rapid Shot, or Weapon Focus (longbow or shortbow) instead of a metamagic/item creation feat." },
+]
+summary = "Req: Elf, Wizard 5th (adds Search). Replaces 5th-level Wizard bonus feat with an archery bonus feat."
+page = 157
+
+# --- Halfling Druid Substitution Levels (1st, 5th, 13th — pp. 157–158) ---
+
+[[variants]]
+id = "rotw:sub:halfling_druid_1"
+name = "Halfling Druid 1: Spontaneous Casting & Enhanced Link"
+target_class = "Druid"
+kind = "racial_substitution"
+override_skill_points = 6
+add_class_skills = ["Climb", "Hide", "Jump", "Move Silently"]
+replaces = ["Spontaneous Summon Nature's Ally", "Animal Companion Link"]
+grants = [
+  { level = 1, name = "Spontaneous Mobility & Warding Spells", summary = "Convert prepared Druid spells into Jump (1st), Spider Climb (2nd), Protection from Energy (3rd), Freedom of Movement (4th), Tree Stride (5th), Summon Nature's Ally VI–IX (6th–9th; air/woodland creatures)." },
+  { level = 1, name = "Enhanced Link", summary = "Ex: Gain +4 bonus on Ride checks when riding your animal companion (in addition to standard Link benefits)." },
+]
+summary = "Req: Halfling, Druid 1st (6 skill pts, adds Climb/Hide/Jump/Move Silently). Trades spontaneous SNA 1–5 for mobility/warding spells and adds +4 Ride on animal companion."
+page = 158
+
+[[variants]]
+id = "rotw:sub:halfling_druid_5"
+name = "Halfling Druid 5: Undersized Wild Shape"
+target_class = "Druid"
+kind = "racial_substitution"
+override_skill_points = 6
+add_class_skills = ["Climb", "Hide", "Jump", "Move Silently"]
+replaces = ["Wild Shape (Standard Size Progression)"]
+grants = [
+  { level = 5, name = "Undersized Wild Shape (+1/day)", summary = "Su: Gain +1 extra Wild Shape use/day, shifted down 1 size category (Tiny/Small at 5th, Medium at 8th, Diminutive at 11th, Tiny–Medium plant at 12th, Large animal at 15th, Small–Medium elemental at 16th)." },
+]
+summary = "Req: Halfling, Druid 5th (6 skill pts, adds Climb/Hide/Jump/Move Silently). Shifts Wild Shape forms 1 size smaller (unlocking Tiny at 5th) and grants +1 extra Wild Shape/day."
+page = 158
+
+[[variants]]
+id = "rotw:sub:halfling_druid_13"
+name = "Halfling Druid 13: Woods Camouflage"
+target_class = "Druid"
+kind = "racial_substitution"
+override_skill_points = 6
+add_class_skills = ["Climb", "Hide", "Jump", "Move Silently"]
+replaces = ["A Thousand Faces"]
+grants = [
+  { level = 13, name = "Camouflage", summary = "Ex: Make Hide checks in any sort of natural terrain even when it does not grant cover or concealment (as the Ranger ability)." },
+]
+summary = "Req: Halfling, Druid 13th (6 skill pts, adds Climb/Hide/Jump/Move Silently). Trades A Thousand Faces for Camouflage in any natural terrain."
+page = 158
+
+# --- Halfling Monk Substitution Levels (1st, 2nd, 7th — pp. 158–159) ---
+
+[[variants]]
+id = "rotw:sub:halfling_monk_1"
+name = "Halfling Monk 1: Skirmish"
+target_class = "Monk"
+kind = "racial_substitution"
+override_hit_die = 6
+override_skill_points = 6
+replaces = ["Flurry of Blows", "1st-Level Monk Bonus Feat"]
+grants = [
+  { level = 1, name = "Skirmish (+1d6, -> +2d6/+1 AC at 11th)", summary = "Ex: In any round you move >=10 ft. (unarmored, light load), gain +1d6 damage on melee/30-ft. ranged attacks (+1d6/+1 competence AC at 5th/9th/13th/17th -> +1d6 at 1st, +1d6/+1 AC at 5th, +2d6/+1 AC at 9th, +2d6/+2 AC at 13th, +3d6/+2 AC at 17th)." },
+  { level = 1, name = "Mobility", summary = "Gain Mobility as a bonus feat even without meeting its prerequisites." },
+]
+summary = "Req: Halfling, Monk 1st (d6 HD, 6 skill pts). Trades Flurry of Blows and 1st-level bonus feat for scaling Skirmish and Mobility."
+page = 159
+
+[[variants]]
+id = "rotw:sub:halfling_monk_2"
+name = "Halfling Monk 2: Weapon Finesse"
+target_class = "Monk"
+kind = "racial_substitution"
+override_hit_die = 6
+override_skill_points = 6
+replaces = ["2nd-Level Monk Bonus Feat"]
+grants = [
+  { level = 2, name = "Weapon Finesse", summary = "Gain Weapon Finesse as your 2nd-level Monk bonus feat." },
+]
+summary = "Req: Halfling, Monk 2nd (d6 HD, 6 skill pts). Replaces 2nd-level Monk bonus feat with Weapon Finesse."
+page = 159
+
+[[variants]]
+id = "rotw:sub:halfling_monk_7"
+name = "Halfling Monk 7: Size Matters Not"
+target_class = "Monk"
+kind = "racial_substitution"
+override_hit_die = 6
+override_skill_points = 6
+replaces = ["Wholeness of Body"]
+grants = [
+  { level = 7, name = "Size Matters Not", summary = "Ex: Against foes >=2 size categories larger, gain +4 bonus on grapple checks (if holding Improved Grapple) and +4 DC on Stunning Fist attempts." },
+]
+summary = "Req: Halfling, Monk 7th (d6 HD, 6 skill pts). Trades Wholeness of Body for +4 grapple and +4 Stunning Fist DC vs. foes >=2 sizes larger."
+page = 159
+
+# --- Halfling Rogue Substitution Levels (1st, 3rd, 10th — pp. 159–161) ---
+
+[[variants]]
+id = "rotw:sub:halfling_rogue_1"
+name = "Halfling Rogue 1: Ranged Sneak Attack"
+target_class = "Rogue"
+kind = "racial_substitution"
+replaces = ["Sneak Attack +1d6 (Standard)"]
+grants = [
+  { level = 1, name = "Ranged Sneak Attack (+1d6 Thrown/Sling, -1d6 Melee)", summary = "Ex: Deal +1d6 extra Sneak Attack damage (+2d6 total at 1st level) with thrown weapons and slings within 30 ft., while melee/other Sneak Attack is reduced by 1d6 (0d6 at 1st level; maintains +1d6/-1d6 differential as Rogue levels advance)." },
+]
+summary = "Req: Halfling, Rogue 1st. Shifts Sneak Attack by +1d6 on thrown weapons and slings (+2d6 at 1st) and -1d6 on melee/other weapons (0d6 at 1st)."
+page = 160
+
+[[variants]]
+id = "rotw:sub:halfling_rogue_3"
+name = "Halfling Rogue 3: Thief's Luck"
+target_class = "Rogue"
+kind = "racial_substitution"
+replaces = ["Trap Sense"]
+grants = [
+  { level = 3, name = "Thief's Luck 1/day", summary = "Ex: 1/day immediately reroll a Reflex saving throw before the result is revealed (must keep the second roll; replaces entire Trap Sense progression)." },
+]
+summary = "Req: Halfling, Rogue 3rd. Trades Trap Sense progression for 1/day Reflex save reroll before outcome is revealed."
+page = 160
+
+[[variants]]
+id = "rotw:sub:halfling_rogue_10"
+name = "Halfling Rogue 10: Sniping Mastery"
+target_class = "Rogue"
+kind = "racial_substitution"
+replaces = ["Rogue Special Ability (10th)"]
+grants = [
+  { level = 10, name = "Sniping Mastery", summary = "Ex: Reduce sniping Hide penalty from -20 to -10, and re-hide as a free action after making one or more ranged attacks from hiding." },
+]
+summary = "Req: Halfling, Rogue 10th. Trades 10th-level Rogue Special Ability for -10 sniping Hide penalty and free-action re-hiding after multiple ranged attacks."
+page = 161
+
+# --- Raptoran Cleric Substitution Levels (1st, 3rd, 7th — pp. 161–162) ---
+
+[[variants]]
+id = "rotw:sub:raptoran_cleric_1"
+name = "Raptoran Cleric 1: Air Mastery & Empathy of the Winds"
+target_class = "Cleric"
+kind = "racial_substitution"
+override_hit_die = 6
+replaces = ["Heavy Armor Proficiency"]
+grants = [
+  { level = 1, name = "Air Mastery", summary = "Ex: Airborne creatures take a -1 penalty on attack and damage rolls against you." },
+  { level = 1, name = "Empathy of the Winds", summary = "Ex: Gain Auran as a bonus language, +4 circumstance Diplomacy with [Air] creatures, +4 turning check to bolster [Air] creatures, and +1 morale attack/damage for allied air elementals within 60 ft." },
+]
+summary = "Req: Raptoran, Air or Sky domain, Cleric 1st (d6 HD). Trades Heavy Armor Proficiency for Air Mastery (-1 enemy airborne hit/dmg) and Empathy of the Winds."
+page = 161
+
+[[variants]]
+id = "rotw:sub:raptoran_cleric_3"
+name = "Raptoran Cleric 3: Air Summoning Talent"
+target_class = "Cleric"
+kind = "racial_substitution"
+override_hit_die = 6
+replaces = ["Standard Summon Monster Earth Options"]
+grants = [
+  { level = 3, name = "Air Summoning Talent", summary = "Add Small/Medium/Large/Huge/Greater/Elder Air Elementals and Air/Dust/Ice Mephits to Summon Monster II–IX (1 tier earlier than normal), while losing access to all [Earth] creatures on Summon Monster lists." },
+]
+summary = "Req: Raptoran, Air or Sky domain, Cleric 3rd (d6 HD). Unlocks Air Elementals and Mephits 1 spell level early on Summon Monster lists while barring [Earth] summons."
+page = 161
+
+[[variants]]
+id = "rotw:sub:raptoran_cleric_7"
+name = "Raptoran Cleric 7: Open the Wind Gate"
+target_class = "Cleric"
+kind = "racial_substitution"
+override_hit_die = 6
+replaces = ["Non-Air Planar Ally Access"]
+grants = [
+  { level = 7, name = "Open the Wind Gate", summary = "Lesser Planar Ally, Planar Ally, and Greater Planar Ally call up to +2 extra HD of [Air] elementals/outsiders (8/14/20 HD caps) at half payment cost, but can never call non-[Air] creatures." },
+]
+summary = "Req: Raptoran, Air or Sky domain, Cleric 7th (d6 HD). Enhances Planar Ally HD caps (+2 HD) and halves payment for [Air] outsiders/elementals while barring non-[Air] callings."
+page = 162
+
+# --- Raptoran Fighter Substitution Levels (1st, 4th, 8th — p. 162) ---
+
+[[variants]]
+id = "rotw:sub:raptoran_fighter_1"
+name = "Raptoran Fighter 1: Encumbered Flight"
+target_class = "Fighter"
+kind = "racial_substitution"
+replaces = ["Heavy Armor Proficiency"]
+grants = [
+  { level = 1, name = "Encumbered Flight", summary = "Ex: Glide (and fly once unlocked at 5 HD) normally while carrying a medium load (still barred in heavy armor or heavy load)." },
+]
+summary = "Req: Raptoran, Fighter 1st. Trades Heavy Armor Proficiency to glide and fly while carrying a medium load."
+page = 162
+
+[[variants]]
+id = "rotw:sub:raptoran_fighter_4"
+name = "Raptoran Fighter 4: Airborne Strike"
+target_class = "Fighter"
+kind = "racial_substitution"
+replaces = ["4th-Level Fighter Bonus Feat"]
+grants = [
+  { level = 4, name = "Airborne Strike", summary = "Ex: Deal +2 damage on melee weapon attacks while flying and positioned higher than your target." },
+]
+summary = "Req: Raptoran, Fighter 4th. Trades 4th-level Fighter bonus feat for +2 melee weapon damage when flying above foes."
+page = 162
+
+[[variants]]
+id = "rotw:sub:raptoran_fighter_8"
+name = "Raptoran Fighter 8: Fast Flight"
+target_class = "Fighter"
+kind = "racial_substitution"
+replaces = ["8th-Level Fighter Bonus Feat"]
+grants = [
+  { level = 8, name = "Fast Flight (+10 ft.)", summary = "Ex: Racial glide and fly speeds increase by +10 ft. (stacks with spell and item enhancement bonuses)." },
+]
+summary = "Req: Raptoran, Fighter 8th. Trades 8th-level Fighter bonus feat for +10 ft. racial glide and fly speed."
+page = 162
+
+# --- Raptoran Sorcerer Substitution Levels (1st, 5th, 11th — pp. 162–163) ---
+
+[[variants]]
+id = "rotw:sub:raptoran_sorcerer_1"
+name = "Raptoran Sorcerer 1: Air Magic & Elemental Familiar"
+target_class = "Sorcerer"
+kind = "racial_substitution"
+replaces = ["Summon Familiar (Standard)"]
+grants = [
+  { level = 1, name = "Air Magic", summary = "Add Air Walk (4th), Control Winds (5th), Wind Walk (6th), and Whirlwind (8th) to your Sorcerer class spell list." },
+  { level = 1, name = "Air Elemental Familiar", summary = "Summon a Tiny Air Elemental (Small in whirlwind/effective scaling; fly 100 ft. perfect) as your familiar instead of a standard animal familiar, granting +2 Reflex saves." },
+]
+summary = "Req: Raptoran, Sorcerer 1st. Adds 4 [Air] spells to Sorcerer list and replaces animal familiar with an Air Elemental familiar (+2 Reflex)."
+page = 163
+
+[[variants]]
+id = "rotw:sub:raptoran_sorcerer_5"
+name = "Raptoran Sorcerer 5: Command the Winds"
+target_class = "Sorcerer"
+kind = "racial_substitution"
+replaces = ["5th-Level New 2nd-Level Spell Known"]
+grants = [
+  { level = 5, name = "Air Magic & Command the Winds", summary = "Add Air Magic spells to class list, and immediately learn Gust of Wind, Whispering Wind, and Wind Wall (treating Wind Wall as a 2nd-level Sorcerer spell) in place of 1 normal 2nd-level spell known." },
+]
+summary = "Req: Raptoran, Sorcerer 5th. Trades 1 new 2nd-level spell known for learning Gust of Wind, Whispering Wind, and 2nd-level Wind Wall simultaneously."
+page = 163
+
+[[variants]]
+id = "rotw:sub:raptoran_sorcerer_11"
+name = "Raptoran Sorcerer 11: Spell on the Wing"
+target_class = "Sorcerer"
+kind = "racial_substitution"
+replaces = ["11th-Level New 5th-Level Spell Known"]
+grants = [
+  { level = 11, name = "Air Magic & Spell on the Wing", summary = "Ex: Add Air Magic spells to class list; while flying, move both before and after casting any standard-action (or faster) spell as long as total distance moved does not exceed your fly speed." },
+]
+summary = "Req: Raptoran, Sorcerer 11th. Trades 1 new 5th-level spell known for Flyby-Attack-style split movement around standard-action spellcasting."
+page = 163

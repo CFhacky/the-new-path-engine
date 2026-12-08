@@ -1,0 +1,254 @@
+format = "gladius.module"
+
+# ==============================================================================
+# Monster Compendium: Monsters of Faerun (WotC 2001 + Official v.3.5 Player's
+# Guide to Faerun Web Enhancement "Monster Update") — Templates, Spells & Items
+#
+# Cross-Book Canonical 3.5e Deduplication Notes (Omitted Reprints):
+#   - `Curst` -> `lost_empires_of_faerun/spells_items_monsters.toml`
+#   - `Revenant` & `Spectral Harpist` -> `frcs/equipment_and_monsters.toml`
+#   - `Alhoon` -> `lords_of_madness/races_and_monsters.toml`
+#   - `Lycanthrope (Werebat)` & `Lycanthrope (Wereshark)` -> `races_of_faerun`
+#   - `Lycanthrope (Drow Werebat)` & `Lycanthrope (Werecat)` -> `lost_empires_of_faerun`
+#   - `Lycanthrope (Werecrocodile)` -> `sandstorm/monsters.toml`
+#   - `Yuan-ti (Broodguard)` & `Yuan-ti (Tainted One)` -> `ghostwalk`
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# Section 1: Faerunian Monster Templates (6 Entries, Appendix pp. 86–90)
+# ------------------------------------------------------------------------------
+
+[[templates]]
+id = "Beast of Xvim"
+name = "Beast of Xvim"
+kind = "acquired"
+playability = "non_playable"
+cr_adjustment = 1
+ability_adjustments = { CHA = 4 }
+vision = ["Darkvision (60 ft.)"]
+damage_reduction = [
+  { value = "5/magic", condition = { hit_dice = { min = 4 } } },
+]
+type_tags = ["Template", "Acquired"]
+requirements = [
+  { alignment = { allowed = ["LE"] } },
+  { race_matches = { specs = [
+    { kind = "creature_type", value = "Aberration" },
+    { kind = "creature_type", value = "Animal" },
+    { kind = "creature_type", value = "Dragon" },
+    { kind = "creature_type", value = "Magical Beast" },
+    { kind = "creature_type", value = "Outsider" },
+    { kind = "creature_type", value = "Undead" },
+  ], min_count = 1 } },
+]
+effects = [
+  { phase = "template", action = { action = "grant_special_ability", name = "Feed (Su: Devour Slain Foes to Gain +1 HD per 8 HD Consumed; Blocks Resurrection)" }, source = { source = "Monsters of Faerun, p.86", reason = "Beast of Xvim trait" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Smite Good (Su, 1/day +HD Damage), Frightful Presence (30 ft.) & +1 Die Size on Natural Weapons" }, source = { source = "Monsters of Faerun, p.86", reason = "Beast of Xvim attacks" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Immunity to Fear and Poison & Glowing Emerald Eyes (+1 Racial HD; Animals Become Magical Beasts)" }, source = { source = "Monsters of Faerun, p.86", reason = "Beast of Xvim qualities" } },
+]
+summary = "Acquired green-eyed template bestowed by Iyachtu Xvim / Bane upon Aberrations, Animals (type becomes Magical Beast), Dragons, Magical Beasts, Outsiders, or Undead. Alignment becomes LE, gains +1 HD, +4 Cha, natural weapon damage increased by one die step, Darkvision 60 ft., DR 5/magic (at 4+ HD), Feed (+1 permanent HD per 8 HD devoured), Smite Good 1/day, Frightful Presence (30 ft.), and immunity to fear and poison. CR +1; LA —."
+page = 86
+
+[[templates]]
+id = "Watchghost"
+name = "Watchghost"
+kind = "acquired"
+playability = "non_playable"
+cr_adjustment = 2
+ability_adjustments = { CHA = 4 }
+hit_die_override = "d12"
+type_override = "Undead"
+subtypes = ["Augmented", "Incorporeal"]
+vision = ["Darkvision (60 ft.)"]
+type_tags = ["Template", "Acquired", "Ghost"]
+effects = [
+  { phase = "template", action = { action = "grant_special_ability", name = "Fly 30 ft. (Perfect), Manifestation, Chill Ray (Ranged Touch 2d6 Cold/Negative Energy) & Cold Radiance (Su: Magic Items Within 60 ft. Glow)" }, source = { source = "Monsters of Faerun, p.89", reason = "Watchghost traits" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Turn Resistance +4, Rejuvenation & Eternal Site Warding (Unaffected by Holy Water)" }, source = { source = "Monsters of Faerun, p.89", reason = "Watchghost qualities" } },
+]
+summary = "Acquired incorporeal Undead (Augmented, Incorporeal) Faerunian ghost template ('unsleeping guardian') created via high necromancy to guard a vault, portal, or sanctuary forever. Gains d12 HD, Fly 30 ft. (perfect), +4 Cha, +Cha deflection AC, Manifestation, Chill Ray (2d6), Cold Radiance (illuminates magic items within 60 ft.), Turn Resistance +4, and Rejuvenation. CR +2; LA —."
+page = 89
+
+[[templates]]
+id = "Zhentarim Spirit"
+name = "Zhentarim Spirit"
+kind = "acquired"
+playability = "non_playable"
+cr_adjustment = 3
+ability_adjustments = { CHA = 4 }
+hit_die_override = "d12"
+type_override = "Undead"
+subtypes = ["Augmented", "Incorporeal"]
+vision = ["Darkvision (60 ft.)"]
+type_tags = ["Template", "Acquired", "Ghost"]
+requirements = [
+  { alignment = { allowed = ["LE", "NE", "CE"] } },
+]
+effects = [
+  { phase = "template", action = { action = "grant_special_ability", name = "Malevolence/Possession (Su: As Magic Jar Within 1/2 Mile) & Energy-Draining Touch (1d4 Negative Levels)" }, source = { source = "Monsters of Faerun, p.89", reason = "Zhentarim Spirit attacks" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Near-Total Spell Immunity (Ex: Affected Only by Magic Missile, Protection from Evil, Finger of Death, Power Word Kill, and Wish), Turn Immunity & 100-Day Rejuvenation" }, source = { source = "Monsters of Faerun, p.89", reason = "Zhentarim Spirit qualities" } },
+]
+summary = "Acquired incorporeal Undead (Augmented, Incorporeal) ghost template of a slain Zhentarim wizard persisting through sheer malice to destroy its killers. Retains full arcane spellcasting, Fly 30 ft. (perfect), +4 Cha, Malevolence possession, Energy-Draining Touch, Turn Immunity, 100-day Rejuvenation until its killer dies, and immunity to all spells except magic missile, protection from evil, finger of death, power word kill, and wish. CR +3; LA —."
+page = 89
+
+[[templates]]
+id = "Banelich"
+name = "Banelich"
+kind = "acquired"
+playability = "playable"
+level_adjustment = 4
+cr_adjustment = 2
+ability_adjustments = { INT = 2, WIS = 2, CHA = 2 }
+hit_die_override = "d12"
+type_override = "Undead"
+subtypes = ["Augmented"]
+vision = ["Darkvision (60 ft.)"]
+damage_reduction = [
+  { value = "15/bludgeoning and magic", condition = { hit_dice = { min = 1 } } },
+]
+type_tags = ["Template", "Acquired", "Lich"]
+requirements = [
+  { alignment = { allowed = ["LE", "NE"] } },
+  { character_level = { min = 11 } },
+]
+effects = [
+  { phase = "template", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 5, denominator = 1 }, bonus_type = "NaturalArmor", stack_key = "stack", source = { source = "Monsters of Faerun, p.89", reason = "Banelich natural armor" } } }, source = { source = "Monsters of Faerun, p.89", reason = "Banelich natural armor" } },
+  { phase = "template", action = { action = "modify", modifier = { target = "SKILL.Hide,Listen,Move Silently,Search,Sense Motive,Spot", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "Monsters of Faerun, p.89", reason = "Lich keen senses" } } }, source = { source = "Monsters of Faerun, p.89", reason = "Lich racial skills" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Coldfire Despair Touch (1d8+5 Negative Energy + Permanent Paralysis, Will DC 10 + 1/2 HD + Cha) & Fear Aura (60 ft.)" }, source = { source = "Monsters of Faerun, p.89", reason = "Banelich special attacks" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Component-Free Bane Divine Casting, Turn Resistance +4, Banelich Phylactery & Immunity to Cold, Electricity, Polymorph, and Mind-Affecting" }, source = { source = "Monsters of Faerun, p.89", reason = "Banelich qualities" } },
+]
+summary = "Acquired divine lich template granted to high priests of Bane (CL 11th+, traditionally 17th+). Type becomes Undead (Augmented), d12 HD, Int +2, Wis +2, Cha +2, +5 natural armor, DR 15/bludgeoning and magic, Turn Resistance +4, +8 racial lich skills, Coldfire Paralyzing Touch, 60-ft. Fear Aura, divine spells cast without material components, phylactery rejuvenation, and immunity to cold, electricity, polymorph, and mind-affecting. CR +2; LA +4."
+page = 89
+
+[[templates]]
+id = "Archlich"
+name = "Archlich"
+kind = "acquired"
+playability = "playable"
+level_adjustment = 4
+cr_adjustment = 2
+ability_adjustments = { INT = 2, WIS = 2, CHA = 2 }
+hit_die_override = "d12"
+type_override = "Undead"
+subtypes = ["Augmented"]
+vision = ["Darkvision (60 ft.)"]
+damage_reduction = [
+  { value = "15/bludgeoning and magic", condition = { hit_dice = { min = 1 } } },
+]
+type_tags = ["Template", "Acquired", "Lich"]
+requirements = [
+  { alignment = { allowed = ["LG", "NG", "CG"] } },
+  { character_level = { min = 11 } },
+]
+effects = [
+  { phase = "template", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 5, denominator = 1 }, bonus_type = "NaturalArmor", stack_key = "stack", source = { source = "Monsters of Faerun, p.90", reason = "Archlich natural armor" } } }, source = { source = "Monsters of Faerun, p.90", reason = "Archlich natural armor" } },
+  { phase = "template", action = { action = "modify", modifier = { target = "SKILL.Hide,Listen,Move Silently,Search,Sense Motive,Spot", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "Monsters of Faerun, p.90", reason = "Archlich senses" } } }, source = { source = "Monsters of Faerun, p.90", reason = "Archlich racial skills" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Paralyzing Touch (1d8+5 + Paralysis, Suppressible), Selective Fear Aura (60 ft.) & Turn Undead as Good Cleric" }, source = { source = "Monsters of Faerun, p.90", reason = "Archlich attacks" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Turn Immunity, Water Walk at Will, Noble Phylactery & Immunity to Cold, Electricity, Polymorph, and Mind-Affecting" }, source = { source = "Monsters of Faerun, p.90", reason = "Archlich qualities" } },
+]
+summary = "Acquired noble good-aligned lich template for devoted wizards, sorcerers, clerics, or bards (CL 11th+) entering undeath for a selfless guardianship. Type becomes Undead (Augmented), d12 HD, Int +2, Wis +2, Cha +2, +5 natural armor, DR 15/bludgeoning and magic, Turn Immunity (turns undead as a good cleric), selective 60-ft. Fear Aura, Paralyzing Touch, water walk, phylactery (spellbook/instrument), and immunity to cold, electricity, polymorph, and mind-affecting. CR +2; LA +4."
+page = 90
+
+[[templates]]
+id = "Baelnorn"
+name = "Baelnorn"
+kind = "acquired"
+playability = "playable"
+level_adjustment = 4
+cr_adjustment = 2
+ability_adjustments = { INT = 2, WIS = 2, CHA = 2 }
+hit_die_override = "d12"
+type_override = "Undead"
+subtypes = ["Augmented"]
+vision = ["Darkvision (60 ft.)", "Low-Light"]
+damage_reduction = [
+  { value = "15/bludgeoning and magic", condition = { hit_dice = { min = 1 } } },
+]
+type_tags = ["Template", "Acquired", "Lich"]
+requirements = [
+  { alignment = { allowed = ["LG", "NG", "CG", "LN", "TN", "CN"] } },
+  { race_matches = { specs = [{ kind = "subtype", value = "Elf" }], min_count = 1 } },
+]
+effects = [
+  { phase = "template", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 5, denominator = 1 }, bonus_type = "NaturalArmor", stack_key = "stack", source = { source = "Monsters of Faerun, p.90", reason = "Baelnorn natural armor" } } }, source = { source = "Monsters of Faerun, p.90", reason = "Baelnorn natural armor" } },
+  { phase = "template", action = { action = "modify", modifier = { target = "SKILL.Hide,Listen,Move Silently,Search,Sense Motive,Spot", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "Monsters of Faerun, p.90", reason = "Baelnorn senses" } } }, source = { source = "Monsters of Faerun, p.90", reason = "Baelnorn racial skills" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Paralyzing/Positive-Energy Touch (1d8+5), Spectral Projection (Su: Duplicate Within Warded Demesne) & Turn Undead" }, source = { source = "Monsters of Faerun, p.90", reason = "Baelnorn powers" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Turn Immunity, Seldarine/Mythal Sustenance (No Evil Phylactery Needed) & Immunity to Cold, Electricity, Polymorph, and Mind-Affecting" }, source = { source = "Monsters of Faerun, p.90", reason = "Baelnorn qualities" } },
+]
+summary = "Acquired sacred elven guardian-lich template sanctioned by the Seldarine or an elven mythal to watch over an elven house, crypt, or lore vault (such as Myth Drannor). Type becomes Undead (Augmented), d12 HD, Int +2, Wis +2, Cha +2, +5 natural armor, DR 15/bludgeoning and magic, Turn Immunity, Spectral Projection within its warded demesne, Paralyzing Touch, and immunity to cold, electricity, polymorph, and mind-affecting. CR +2; LA +4."
+page = 90
+
+# ------------------------------------------------------------------------------
+# Section 2: Monsters of Faerun Exclusive Spells (4 Spells)
+# ------------------------------------------------------------------------------
+
+[[spells]]
+id = "Create Chosen One"
+name = "Create Chosen One"
+school = "Transmutation"
+descriptors = ["Evil"]
+class_levels = { "Red Wizard" = 5, Sorcerer = 5, Wizard = 5 }
+summary = "V, S, M (alchemical unguents; Red Wizard caster); 1 hour; Touch (1 human of <=3 HD/levels); Instantaneous; Will negates, SR Yes. Warps a helpless or willing low-level human into a Chaotic Evil Chosen One monstrous humanoid bound to obey the caster (caster suffers 1 nonlethal damage each time the Chosen One is struck)."
+page = 29
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "longer", range = "touch", duration = "Instantaneous", instantaneous = true, targets_creatures = true, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Create Crawling Claw"
+name = "Create Crawling Claw"
+school = "Transmutation"
+class_levels = { Sorcerer = 3, Wizard = 3 }
+summary = "V, S, M (dried ghoul skin and darkwood dust); 1 hour; Close (up to 2/CL severed left hands within a 5-ft.-radius circle); Instantaneous; None, SR Yes. Permanently animates severed humanoid left hands into obedient crawling claws (or a crawling claw swarm at sufficient count) responsive to mental or spoken commands."
+page = 30
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "longer", range = "close", duration = "Instantaneous", instantaneous = true, affects_objects = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Create Darkenbeast"
+name = "Create Darkenbeast"
+school = "Transmutation"
+descriptors = ["Evil"]
+class_levels = { Sorcerer = 5, Wizard = 5 }
+summary = "V, S, M (200 gp wyvern blood and nightshade); 1 hour; Close (1 Small or Medium animal of <=2 HD); Instantaneous; Will negates, SR Yes. Permanently transmutes an ordinary animal into an obedient Darkenbeast magical beast (optionally imprinting one <=4th-level spell on it at creation)."
+page = 31
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 200, casting_time = "longer", range = "close", duration = "Instantaneous", instantaneous = true, targets_creatures = true, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Shape Metal"
+name = "Shape Metal"
+school = "Transmutation"
+class_levels = { Cleric = 4, Sorcerer = 5, Wizard = 5 }
+summary = "V, S, M/DF (iron filings and acid drop); 1 std; Touch (metal or metal object up to 10 cu. ft. + 1 cu. ft./level); Instantaneous; Fortitude negates (object), SR Yes (object). Sculpts solid metal into any crude shape (as stone shape, except affecting non-adamantine metal instead of stone; cannot produce fine mechanical parts)."
+page = 48
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "touch", duration = "Instantaneous", instantaneous = true, affects_objects = true, defense = { save = "fortitude", on_save = "negates", harmless = false, spell_resistance = true } }
+
+# ------------------------------------------------------------------------------
+# Section 3: Shalarin Aquatic Armors (2 Equipment Entries, p. 76)
+# ------------------------------------------------------------------------------
+
+[[equipment]]
+id = "Silverweave Armor"
+name = "Silverweave Armor"
+cost_gp = 50.0
+weight_lb = 20.0
+armor_bonus = 3
+max_dex_bonus = 5
+armor_check_penalty = -1
+arcane_failure_percent = 15
+type_tags = ["Armor", "Light", "Nonmetal", "Silverweave"]
+slot = "body"
+proficiency = "ARMOR|Silverweave Armor"
+summary = "Shalarin aquatic light armor woven from living silver coral fronds tailored for dorsal-finned underwater swimmers (+3 AC, Max Dex +5, ACP -1, 15% ASF; nonmetal)."
+page = 76
+
+[[equipment]]
+id = "Pearl Armor"
+name = "Pearl Armor"
+cost_gp = 300.0
+weight_lb = 40.0
+armor_bonus = 5
+max_dex_bonus = 2
+armor_check_penalty = -5
+arcane_failure_percent = 30
+type_tags = ["Armor", "Medium", "Nonmetal"]
+slot = "body"
+proficiency = "ARMOR|Pearl Armor"
+summary = "Shalarin aquatic medium armor crafted from interlocking giant clam shells and whole pearls (+5 AC, Max Dex +2, ACP -5, 30% ASF; nonmetal)."
+page = 76

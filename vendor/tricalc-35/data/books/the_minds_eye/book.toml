@@ -1,0 +1,17 @@
+format = "gladius.book"
+id = "the_minds_eye"
+title = "The Mind's Eye"
+zh_title = "心灵之眼"
+publisher = "Wizards of the Coast"
+edition = "3.5e"
+tier = "wotc_supplement"
+stage = "rewritten"
+bahamut_pcc = "data/35e/wizards_of_the_coast/web/the_minds_eye/_the_minds_eye.pcc"
+includes = [
+  "classes_base_and_variants.toml",
+  "classes_prestige.toml",
+  "feats_and_skills.toml",
+  "powers.toml",
+  "equipment.toml",
+  "races_and_monsters.toml",
+]

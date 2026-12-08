@@ -1,0 +1,1258 @@
+format = "gladius.module"
+
+# ==============================================================================
+# D&D 3.5e Eberron Campaign Setting (2006-02 Errata) — Spells, Infusions,
+# Spell List Extensions, Cleric Domains & Eberron Deities/Faiths
+#
+# Cross-Book Canonical Deduplication Notes:
+#   - Spells canonically defined in other authored books and omitted here:
+#     Bolts of Bedevilment (spell_compendium, complete_divine),
+#     Detect Aberration (lords_of_madness), Greater Status (book_of_exalted_deeds),
+#     Hardening (spell_compendium), Maddening Scream (spell_compendium, complete_divine),
+#     Repair Light/Moderate/Serious/Critical Damage (spell_compendium, complete_arcane),
+#     Touch of Madness (spell_compendium, complete_divine),
+#     True Creation (spell_compendium, complete_divine),
+#     Withering Palm (spell_compendium, complete_arcane).
+#   - Cleric Domains canonically defined in spell_compendium / complete_divine
+#     and omitted here: Charm, Community, Madness, Weather.
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# Section 1: Artificer Infusions & ECS-Exclusive Spells (40, pp. 108–117)
+# ------------------------------------------------------------------------------
+
+[[spells]]
+id = "Armor Enhancement, Lesser"
+name = "Armor Enhancement, Lesser"
+school = "Transmutation"
+class_levels = { Artificer = 1 }
+summary = "S, M (10 gp ointment); 1 min; Touch (armor or shield touched); 10 min/level; None (object), SR No (object). Imbues touched armor or shield with 1 magic armor/shield special ability worth up to +1 bonus or 5,000 gp (no base +1 enhancement required)."
+page = 109
+profile = { verbal = false, somatic = true, material_or_focus = true, material_cost_gp = 10, casting_time = "longer", range = "touch", duration = "10 min./level", instantaneous = false, affects_objects = true, spellguard_defensive = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Armor Enhancement"
+name = "Armor Enhancement"
+school = "Transmutation"
+class_levels = { Artificer = 2 }
+summary = "S, M (50 gp ointment); 1 min; Touch (armor or shield touched); 10 min/level; None (object), SR No (object). Imbues touched armor or shield with 1 magic armor/shield special ability worth up to +3 bonus or 35,000 gp."
+page = 108
+profile = { verbal = false, somatic = true, material_or_focus = true, material_cost_gp = 50, casting_time = "longer", range = "touch", duration = "10 min./level", instantaneous = false, affects_objects = true, spellguard_defensive = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Armor Enhancement, Greater"
+name = "Armor Enhancement, Greater"
+school = "Transmutation"
+class_levels = { Artificer = 3 }
+summary = "S, M (100 gp ointment); 1 min; Touch (armor or shield touched); 10 min/level; None (object), SR No (object). Imbues touched armor or shield with 1 magic armor/shield special ability worth up to +5 bonus or 100,000 gp."
+page = 109
+profile = { verbal = false, somatic = true, material_or_focus = true, material_cost_gp = 100, casting_time = "longer", range = "touch", duration = "10 min./level", instantaneous = false, affects_objects = true, spellguard_defensive = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Construct Energy Ward"
+name = "Construct Energy Ward"
+school = "Abjuration"
+class_levels = { Artificer = 3 }
+summary = "S; 1 round; Touch (construct touched); 10 min/level; Will negates (harmless), SR Yes (harmless). Functions as resist energy (energy resistance 10, 20 at CL 7th, 30 at CL 11th), except it targets a construct (including Living Constructs)."
+page = 109
+profile = { verbal = false, somatic = true, material_or_focus = false, casting_time = "longer", range = "touch", duration = "10 min./level", instantaneous = false, harmless_or_willing = true, spellguard_defensive = true, targets_creatures = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Construct Energy Ward, Greater"
+name = "Construct Energy Ward, Greater"
+school = "Abjuration"
+class_levels = { Artificer = 4 }
+summary = "S; 1 round; Touch (construct touched); 10 min/level or until discharged; Will negates (harmless), SR Yes (harmless). Functions as protection from energy (absorbs 12 pts/CL, max 120), except it targets a construct."
+page = 109
+profile = { verbal = false, somatic = true, material_or_focus = false, casting_time = "longer", range = "touch", duration = "10 min./level or until discharged", instantaneous = false, discharged = true, harmless_or_willing = true, spellguard_defensive = true, targets_creatures = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Control Deathless"
+name = "Control Deathless"
+school = "Necromancy"
+domains = ["Deathless"]
+summary = "V, S, DF; 1 std; Close (up to 2 HD/CL of deathless, all within 30 ft.); 1 min/level; Will negates, SR Yes. Commands targeted deathless creatures by voice regardless of shared language."
+page = 109
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "close", duration = "1 min./level", instantaneous = false, targets_creatures = true, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Create Deathless"
+name = "Create Deathless"
+school = "Necromancy"
+descriptors = ["Good"]
+domains = ["Deathless"]
+summary = "V, S, M (grave dirt, pure water, and 50 gp/HD moonstone); 1 hour; Close (1 corpse); Instantaneous; None, SR No. Calls positive energy into a corpse to create an uncontrolled Undying Soldier."
+page = 109
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 50, casting_time = "longer", range = "close", duration = "Instantaneous", instantaneous = true, affects_objects = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Create Greater Deathless"
+name = "Create Greater Deathless"
+school = "Necromancy"
+descriptors = ["Good"]
+domains = ["Deathless"]
+summary = "V, S, M (50 gp/HD moonstone); 1 hour; Close (1 corpse); Instantaneous; None, SR No. Functions as create deathless, except it creates an Undying Councilor (never an Ascendant Councilor)."
+page = 110
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 50, casting_time = "longer", range = "close", duration = "Instantaneous", instantaneous = true, affects_objects = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Detoxify"
+name = "Detoxify"
+school = "Conjuration"
+subschool = "Healing"
+domains = ["Feast"]
+summary = "V, S, DF; 1 std; 30-ft.-radius spread centered on you; Instantaneous and 10 min/level; Will negates (object), SR Yes (object). Ends ongoing poison effects on all creatures, neutralizes environmental/weapon/food poisons, and suppresses venomous creatures' poison for 10 min/CL."
+page = 110
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "fixed", fixed_range_feet = 30, duration = "Instantaneous and 10 min./level", instantaneous = false, affects_objects = true, targets_creatures = true, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Disable Construct"
+name = "Disable Construct"
+school = "Transmutation"
+class_levels = { Artificer = 6 }
+summary = "V, S; 1 std; Touch (construct touched); Instantaneous; Will half (cannot reduce below 1 hp on successful save), SR Yes. Deals 10 damage per caster level (max 150 at CL 15th) to a touched construct."
+page = 111
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "touch", duration = "Instantaneous", instantaneous = true, hit_point_damage = true, targets_creatures = true, defense = { save = "will", on_save = "half", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Energy Alteration"
+name = "Energy Alteration"
+school = "Transmutation"
+class_levels = { Artificer = 1 }
+summary = "S, M (50 gp five-energy ointment); 1 round; Touch (magic item touched); 10 min/level; Will negates (object), SR Yes (object). Changes a magic item's energy damage type or energy protection type to another energy type among acid, cold, electricity, fire, or sonic."
+page = 111
+profile = { verbal = false, somatic = true, material_or_focus = true, material_cost_gp = 50, casting_time = "longer", range = "touch", duration = "10 min./level", instantaneous = false, affects_objects = true, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Enhancement Alteration"
+name = "Enhancement Alteration"
+school = "Transmutation"
+class_levels = { Artificer = 1 }
+summary = "S; 1 round; Touch (magic weapon or shield touched); 10 min/level (D); Will negates (object), SR Yes (object). Shifts part or all of a shield's AC enhancement bonus to shield bash attack/damage, or shifts part or all of a weapon's enhancement bonus to AC when fighting defensively, using Combat Expertise/total defense, or off-hand with Two-Weapon Defense."
+page = 111
+profile = { verbal = false, somatic = true, material_or_focus = false, casting_time = "longer", range = "touch", duration = "10 min./level (D)", instantaneous = false, affects_objects = true, spellguard_defensive = true, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Feast of Champions"
+name = "Feast of Champions"
+school = "Conjuration"
+subschool = "Creation"
+class_levels = { Cleric = 9 }
+domains = ["Feast"]
+summary = "V, S, DF; 10 min; Close (feast for 1 creature/CL); 1 hr + 12 hrs; None, SR No. Partakers cure all disease/nausea/sickness/fatigue/exhaustion, neutralize poison, heal 2d8 + CL (max +20), gain 1d8 + CL/2 (max +10) temp hp, and gain 12-hr poison/fear immunity plus +1 morale on attacks, saves, skill checks, and ability checks."
+page = 111
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "longer", range = "close", duration = "1 hour plus 12 hours", instantaneous = false, harmless_or_willing = true, spellguard_defensive = true, targets_creatures = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Halt Deathless"
+name = "Halt Deathless"
+school = "Necromancy"
+domains = ["Deathless"]
+summary = "V, S, DF; 1 std; Medium (up to 3 deathless within 30 ft.); 1 round/level; Will negates, SR Yes. Renders affected deathless creatures immobile (ends if attacked or damaged)."
+page = 111
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "medium", duration = "1 round/level", instantaneous = false, targets_creatures = true, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Hero's Blade"
+name = "Hero's Blade"
+school = "Necromancy"
+domains = ["Deathless"]
+summary = "V, DF; 1 std; Touch (melee weapon touched); 1 min/level; Will negates (harmless, object), SR Yes (harmless, object). Weapon becomes good-aligned and keen, deals +2d6 vs. evil (+2d8 vs. evil outsiders/undead) plus +2d10/+2d12 on crits, and critical hits blind/deafen evil foes 1d4 rounds and banish evil extraplanar foes (Will negates, SR applies)."
+page = 112
+profile = { verbal = true, somatic = false, material_or_focus = true, casting_time = "standard", range = "touch", duration = "1 min./level", instantaneous = false, affects_objects = true, harmless_or_willing = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Inflict Light Damage"
+name = "Inflict Light Damage"
+school = "Transmutation"
+class_levels = { Artificer = 1 }
+summary = "V, S; 1 std; Touch (construct touched); Instantaneous; None, SR Yes. Melee touch transmutes a construct's structure to deal 1d8 + CL (max +5) damage."
+page = 112
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "touch", duration = "Instantaneous", instantaneous = true, hit_point_damage = true, variable_numeric_effect = true, targets_creatures = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Inflict Moderate Damage"
+name = "Inflict Moderate Damage"
+school = "Transmutation"
+class_levels = { Artificer = 2 }
+summary = "V, S; 1 std; Touch (construct touched); Instantaneous; None, SR Yes. Melee touch deals 2d8 + CL (max +10) damage to a construct."
+page = 113
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "touch", duration = "Instantaneous", instantaneous = true, hit_point_damage = true, variable_numeric_effect = true, targets_creatures = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Inflict Serious Damage"
+name = "Inflict Serious Damage"
+school = "Transmutation"
+class_levels = { Artificer = 3 }
+summary = "V, S; 1 std; Touch (construct touched); Instantaneous; None, SR Yes. Melee touch deals 3d8 + CL (max +15) damage to a construct."
+page = 113
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "touch", duration = "Instantaneous", instantaneous = true, hit_point_damage = true, variable_numeric_effect = true, targets_creatures = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Inflict Critical Damage"
+name = "Inflict Critical Damage"
+school = "Transmutation"
+class_levels = { Artificer = 4 }
+summary = "V, S; 1 std; Touch (construct touched); Instantaneous; None, SR Yes. Melee touch deals 4d8 + CL (max +20) damage to a construct."
+page = 112
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "touch", duration = "Instantaneous", instantaneous = true, hit_point_damage = true, variable_numeric_effect = true, targets_creatures = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Iron Construct"
+name = "Iron Construct"
+school = "Transmutation"
+class_levels = { Artificer = 4 }
+summary = "S, M (iron shard); 1 round; Touch (construct touched); 1 min/level; Will negates (harmless), SR Yes (harmless). Construct gains DR 15/adamantine, +4 enhancement to Strength, -4 Dexterity (min 1), half damage from acid and fire, 5x weight, and iron golem special vulnerabilities."
+page = 113
+profile = { verbal = false, somatic = true, material_or_focus = true, casting_time = "longer", range = "touch", duration = "1 min./level", instantaneous = false, harmless_or_willing = true, spellguard_defensive = true, targets_creatures = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Item Alteration"
+name = "Item Alteration"
+school = "Transmutation"
+class_levels = { Artificer = 4 }
+summary = "S; 1 round; Touch (magic item touched); 10 min/level; Will negates (object), SR Yes (object). Changes the bonus type granted by a magic item to another legal bonus type on the same stat/roll (cannot create or alter sacred, profane, or dodge AC bonuses)."
+page = 113
+profile = { verbal = false, somatic = true, material_or_focus = false, casting_time = "longer", range = "touch", duration = "10 min./level", instantaneous = false, affects_objects = true, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Magecraft"
+name = "Magecraft"
+school = "Divination"
+class_levels = { Magewright = 1, Sorcerer = 1, Wizard = 1 }
+summary = "V, F (artisan tools); 1 round; Personal; 1 day; None, SR No. Grants a +5 competence bonus on one Craft check representing a day's work (or a week's check if cast daily all week)."
+page = 113
+profile = { verbal = true, somatic = false, material_or_focus = true, casting_time = "longer", range = "personal", duration = "1 day", instantaneous = false, harmless_or_willing = true, targets_creatures = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Metamagic Item"
+name = "Metamagic Item"
+school = "Transmutation"
+class_levels = { Artificer = 3 }
+summary = "V, S; 1 round; Touch (spell trigger magic item touched); 1 round/level; Will negates (harmless, object), SR Yes (harmless, object). Temporarily imbues 1 spell in a spell trigger item (such as a wand or staff) with 1 metamagic feat you know without spending extra charges."
+page = 113
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "longer", range = "touch", duration = "1 round/level", instantaneous = false, affects_objects = true, harmless_or_willing = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Nature's Wrath"
+name = "Nature's Wrath"
+school = "Evocation"
+class_levels = { Druid = 4, Ranger = 4 }
+summary = "V, S (Gatekeeper Initiate/Gatekeepers); 1 std; Medium (20-ft.-radius burst); Instantaneous and 1 round; Will partial or Will half, SR Yes. Deals 1d6/CL (max 10d6) + 1-round daze to aberrations/undead/ooze-corruptions (Will half & negates daze), and 1d8 per 2 CL (max 5d8, Will half) to humanoids/dragons/giants/magical beasts/monstrous humanoids/non-elemental outsiders; animals/fey/plants/vermin/elementals unharmed."
+page = 114
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "medium", duration = "Instantaneous and 1 round", instantaneous = false, hit_point_damage = true, variable_numeric_effect = true, widenable = true, defense = { save = "will", on_save = "partial", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Power Surge"
+name = "Power Surge"
+school = "Transmutation"
+class_levels = { Artificer = 3 }
+summary = "S, XP (5 XP x highest spell level in item); 1 std; Touch (wand or staff with >=1 charge); 1 min/level; None, SR No. Grants 1 temporary charge per 5 caster levels, expended before real charges."
+page = 114
+profile = { verbal = false, somatic = true, material_or_focus = false, xp_cost = 5, casting_time = "standard", range = "touch", duration = "1 min./level", instantaneous = false, affects_objects = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Resistance Item"
+name = "Resistance Item"
+school = "Abjuration"
+class_levels = { Artificer = 1 }
+summary = "S, M (spiced oil); 1 round; Touch (nonmagical item touched); 10 min/level; None, SR No. Imbued item grants its wearer/wielder a +1 resistance bonus on saving throws (+1 per 4 CL: +2 at 4th, +3 at 8th, +4 at 12th, +5 at 16th)."
+page = 114
+profile = { verbal = false, somatic = true, material_or_focus = true, casting_time = "longer", range = "touch", duration = "10 min./level", instantaneous = false, affects_objects = true, spellguard_defensive = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Return to Nature"
+name = "Return to Nature"
+school = "Transmutation"
+class_levels = { Druid = 7 }
+summary = "V, S, DF (Gatekeeper Initiate); 1 std; Close (1 living creature); Instantaneous; Fortitude partial, SR Yes. Inflicts 1d4 negative levels on arcane humanoids/monstrous humanoids; permanently shrinks giants 1 size (Fort negates); deals 1d6 Int damage + suppresses 1d4 Su/Sp 24 hrs on dragons/magical beasts (Fort half/negates); 1d8 per 2 CL (max 10d8) + 2d4 Su/Sp on non-elemental outsiders; 1d6/CL (max 20d6) + all Su/Sp 24 hrs on aberrations."
+page = 114
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "close", duration = "Instantaneous", instantaneous = true, hit_point_damage = true, variable_numeric_effect = true, targets_creatures = true, defense = { save = "fortitude", on_save = "partial", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Shield of Faith, Legion's"
+name = "Shield of Faith, Legion's"
+school = "Abjuration"
+class_levels = { Artificer = 4, Cleric = 4 }
+summary = "V, S, M; 1 std; Medium (allies in 20-ft.-radius burst); 1 min/level; Will negates (harmless), SR Yes (harmless). Grants +2 deflection bonus to AC (+1 per 6 CL, max +5 at CL 18th) to all allies in burst."
+page = 115
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "medium", duration = "1 min./level", instantaneous = false, harmless_or_willing = true, spellguard_defensive = true, targets_creatures = true, widenable = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Skill Enhancement"
+name = "Skill Enhancement"
+school = "Transmutation"
+class_levels = { Artificer = 1 }
+summary = "S, M (black thread); 1 round; Touch (item touched); 10 min/level; None, SR No. Imbued item grants its wearer/wielder a +2 circumstance bonus (+1 per 2 CL: +3 at 2nd, +4 at 4th, etc.) on checks with 1 chosen skill."
+page = 115
+profile = { verbal = false, somatic = true, material_or_focus = true, casting_time = "longer", range = "touch", duration = "10 min./level", instantaneous = false, affects_objects = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Spell Storing Item"
+name = "Spell Storing Item"
+school = "Transmutation"
+class_levels = { Artificer = 1 }
+summary = "S, XP (CL x stored spell level); 1 min; Touch (item touched); 1 hr/level or until discharged; None (object), SR No (object). Emulate any <=4th-level spell (max lvl = 1/2 Artificer lvl) via UMD (DC 20 + 3 x spell lvl) to store 1 single-use personal-command charge in the item."
+page = 115
+profile = { verbal = false, somatic = true, material_or_focus = false, xp_cost = 1, casting_time = "longer", range = "touch", duration = "1 hour/level or until discharged", instantaneous = false, discharged = true, affects_objects = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Spirit Steed"
+name = "Spirit Steed"
+school = "Necromancy"
+domains = ["Deathless"]
+summary = "V, DF; 1 std; Touch (living animal mount); 1 hr/level; Will negates (harmless), SR Yes (harmless). Mount gains +30 ft. enhancement to land speed, Run (or x6/x5 run multiplier if already possessing Run), and damage-free overland hustle (fatigued when spell ends)."
+page = 115
+profile = { verbal = true, somatic = false, material_or_focus = true, casting_time = "standard", range = "touch", duration = "1 hour/level", instantaneous = false, harmless_or_willing = true, targets_creatures = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Stone Construct"
+name = "Stone Construct"
+school = "Transmutation"
+class_levels = { Artificer = 3 }
+summary = "S, M (granite & 250 gp diamond dust); 1 round; Touch (construct touched); 10 min/level or until discharged; Will negates (harmless), SR Yes (harmless). Grants DR 10/adamantine until absorbing 10 points of damage per Artificer level (max 150)."
+page = 116
+profile = { verbal = false, somatic = true, material_or_focus = true, material_cost_gp = 250, casting_time = "longer", range = "touch", duration = "10 min./level or until discharged", instantaneous = false, discharged = true, harmless_or_willing = true, spellguard_defensive = true, targets_creatures = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Suppress Requirement"
+name = "Suppress Requirement"
+school = "Transmutation"
+class_levels = { Artificer = 3 }
+summary = "S, M (500 gp powdered gems); 1 round; Touch (magic item touched); 10 min/level; Will negates (object), SR Yes (object). Succeed on a Use Magic Device emulation check to suppress a magic item's race, class feature, ability score, or alignment requirement for any wielder."
+page = 116
+profile = { verbal = false, somatic = true, material_or_focus = true, material_cost_gp = 500, casting_time = "longer", range = "touch", duration = "10 min./level", instantaneous = false, affects_objects = true, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Total Repair"
+name = "Total Repair"
+school = "Transmutation"
+class_levels = { Artificer = 6 }
+summary = "V, S; 1 std; Touch (construct touched); Instantaneous; Will negates (harmless), SR Yes (harmless). Repairs 10 hp/CL (max 150 at CL 15th) on a construct and ends ability damage, blinded, confused, dazed, dazzled, deafened, feebleminded, and insanity."
+page = 116
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "touch", duration = "Instantaneous", instantaneous = true, harmless_or_willing = true, spellguard_defensive = true, targets_creatures = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Toughen Construct"
+name = "Toughen Construct"
+school = "Transmutation"
+class_levels = { Artificer = 2 }
+summary = "V, S; 1 std; Touch (construct touched); 10 min/level; None, SR Yes (harmless). Grants +2 enhancement bonus to natural armor (+1 per 3 CL above 3rd: +3 at 6th, +4 at 9th, max +5 at 12th)."
+page = 116
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "touch", duration = "10 min./level", instantaneous = false, harmless_or_willing = true, spellguard_defensive = true, targets_creatures = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Weapon Augmentation, Personal"
+name = "Weapon Augmentation, Personal"
+school = "Transmutation"
+class_levels = { Artificer = 1 }
+summary = "S, M (rabbit fur); 1 min; Touch (weapon touched); 10 min/level; None (object), SR No (object). Imbues touched weapon with 1 magic weapon special ability worth up to +1 bonus or 10,000 gp (functions only when wielded/fired by you; no base +1 required)."
+page = 117
+profile = { verbal = false, somatic = true, material_or_focus = true, casting_time = "longer", range = "touch", duration = "10 min./level", instantaneous = false, affects_objects = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Weapon Augmentation, Lesser"
+name = "Weapon Augmentation, Lesser"
+school = "Transmutation"
+class_levels = { Artificer = 2 }
+summary = "S, M (20 gp ointment); 1 min; Touch (1 weapon or 50 projectiles); 10 min/level; None (object), SR No (object). Functions for any wielder: imbues 1 weapon or 50 projectiles with 1 magic weapon special ability worth up to +1 bonus or 10,000 gp."
+page = 117
+profile = { verbal = false, somatic = true, material_or_focus = true, material_cost_gp = 20, casting_time = "longer", range = "touch", duration = "10 min./level", instantaneous = false, affects_objects = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Weapon Augmentation"
+name = "Weapon Augmentation"
+school = "Transmutation"
+class_levels = { Artificer = 4 }
+summary = "S, M (100 gp ointment); 1 min; Touch (1 weapon or 50 projectiles); 10 min/level; None (object), SR No (object). Imbues 1 weapon or 50 projectiles with 1 magic weapon special ability worth up to +3 bonus or 70,000 gp."
+page = 117
+profile = { verbal = false, somatic = true, material_or_focus = true, material_cost_gp = 100, casting_time = "longer", range = "touch", duration = "10 min./level", instantaneous = false, affects_objects = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Weapon Augmentation, Greater"
+name = "Weapon Augmentation, Greater"
+school = "Transmutation"
+class_levels = { Artificer = 6 }
+summary = "S, M (200 gp ointment); 1 min; Touch (1 weapon or 50 projectiles); 10 min/level; None (object), SR No (object). Imbues 1 weapon or 50 projectiles with 1 magic weapon special ability worth up to +5 bonus or 200,000 gp."
+page = 117
+profile = { verbal = false, somatic = true, material_or_focus = true, material_cost_gp = 200, casting_time = "longer", range = "touch", duration = "10 min./level", instantaneous = false, affects_objects = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Zone of Natural Purity"
+name = "Zone of Natural Purity"
+school = "Evocation"
+class_levels = { Druid = 2, Ranger = 2 }
+summary = "V, S, M (ivy & berries), DF (Gatekeeper Initiate/Gatekeepers); 1 std; Close (20-ft.-radius emanation); 2 hrs/level; None, SR No. Fey and plants in area gain +1 sacred bonus on attacks, damage, and saves; aberrations in area take -1 penalty on attacks, damage, and saves."
+page = 117
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "close", duration = "2 hours/level", instantaneous = false, spellguard_defensive = true, widenable = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+# ------------------------------------------------------------------------------
+# Section 2: Artificer Infusion, Magewright & Domain Spell List Extensions (85)
+# ------------------------------------------------------------------------------
+
+[[spell_list_extensions]]
+spell = "Alarm"
+source_book = "phb"
+class_levels = { Magewright = 1 }
+page = 256
+
+[[spell_list_extensions]]
+spell = "Align Weapon"
+source_book = "phb"
+class_levels = { Artificer = 2 }
+page = 102
+
+[[spell_list_extensions]]
+spell = "Animate Dead"
+source_book = "phb"
+class_levels = { Magewright = 4 }
+page = 256
+
+[[spell_list_extensions]]
+spell = "Animate Rope"
+source_book = "phb"
+class_levels = { Magewright = 1 }
+domains = ["Artifice"]
+page = 104
+
+[[spell_list_extensions]]
+spell = "Arcane Lock"
+source_book = "phb"
+class_levels = { Magewright = 2 }
+page = 256
+
+[[spell_list_extensions]]
+spell = "Arcane Mark"
+source_book = "phb"
+class_levels = { Magewright = 0 }
+page = 256
+
+[[spell_list_extensions]]
+spell = "Arcane Sight"
+source_book = "phb"
+class_levels = { Magewright = 3 }
+page = 256
+
+[[spell_list_extensions]]
+spell = "Augury"
+source_book = "phb"
+class_levels = { Magewright = 2 }
+page = 256
+
+[[spell_list_extensions]]
+spell = "Bear's Endurance"
+source_book = "phb"
+class_levels = { Artificer = 2 }
+page = 102
+
+[[spell_list_extensions]]
+spell = "Blade Barrier"
+source_book = "phb"
+class_levels = { Artificer = 6 }
+page = 103
+
+[[spell_list_extensions]]
+spell = "Bull's Strength"
+source_book = "phb"
+class_levels = { Artificer = 2 }
+page = 102
+
+[[spell_list_extensions]]
+spell = "Cat's Grace"
+source_book = "phb"
+class_levels = { Artificer = 2 }
+page = 102
+
+[[spell_list_extensions]]
+spell = "Chill Metal"
+source_book = "phb"
+class_levels = { Artificer = 2 }
+page = 102
+
+[[spell_list_extensions]]
+spell = "Clairaudience/Clairvoyance"
+source_book = "phb"
+class_levels = { Magewright = 3 }
+page = 256
+
+[[spell_list_extensions]]
+spell = "Comprehend Languages"
+source_book = "phb"
+class_levels = { Magewright = 1 }
+domains = ["Commerce", "Meditation"]
+page = 105
+
+[[spell_list_extensions]]
+spell = "Contact Other Plane"
+source_book = "phb"
+class_levels = { Magewright = 5 }
+page = 256
+
+[[spell_list_extensions]]
+spell = "Daylight"
+source_book = "phb"
+class_levels = { Magewright = 3 }
+page = 256
+
+[[spell_list_extensions]]
+spell = "Detect Aberration"
+source_book = "lords_of_madness"
+class_levels = { Druid = 1, Ranger = 1 }
+page = 110
+
+[[spell_list_extensions]]
+spell = "Detect Magic"
+source_book = "phb"
+class_levels = { Magewright = 0 }
+page = 256
+
+[[spell_list_extensions]]
+spell = "Detect Scrying"
+source_book = "phb"
+class_levels = { Magewright = 4 }
+page = 256
+
+[[spell_list_extensions]]
+spell = "Dispel Magic"
+source_book = "phb"
+class_levels = { Magewright = 3 }
+page = 256
+
+[[spell_list_extensions]]
+spell = "Disrupting Weapon"
+source_book = "phb"
+class_levels = { Artificer = 5 }
+domains = ["Life"]
+page = 103
+
+[[spell_list_extensions]]
+spell = "Divination"
+source_book = "phb"
+class_levels = { Magewright = 4 }
+page = 256
+
+[[spell_list_extensions]]
+spell = "Eagle's Splendor"
+source_book = "phb"
+class_levels = { Artificer = 2 }
+page = 102
+
+[[spell_list_extensions]]
+spell = "Erase"
+source_book = "phb"
+class_levels = { Magewright = 1 }
+page = 256
+
+[[spell_list_extensions]]
+spell = "Explosive Runes"
+source_book = "phb"
+class_levels = { Magewright = 3 }
+page = 256
+
+[[spell_list_extensions]]
+spell = "Fabricate"
+source_book = "phb"
+class_levels = { Artificer = 5, Magewright = 5 }
+domains = ["Artifice"]
+page = 103
+
+[[spell_list_extensions]]
+spell = "False Vision"
+source_book = "phb"
+class_levels = { Magewright = 5 }
+page = 256
+
+[[spell_list_extensions]]
+spell = "Fire Trap"
+source_book = "phb"
+class_levels = { Magewright = 4 }
+page = 256
+
+[[spell_list_extensions]]
+spell = "Fox's Cunning"
+source_book = "phb"
+class_levels = { Artificer = 2 }
+page = 102
+
+[[spell_list_extensions]]
+spell = "Gentle Repose"
+source_book = "phb"
+class_levels = { Magewright = 3 }
+page = 256
+
+[[spell_list_extensions]]
+spell = "Globe of Invulnerability"
+source_book = "phb"
+class_levels = { Artificer = 6 }
+page = 103
+
+[[spell_list_extensions]]
+spell = "Glyph of Warding"
+source_book = "phb"
+class_levels = { Magewright = 3 }
+page = 256
+
+[[spell_list_extensions]]
+spell = "Grease"
+source_book = "phb"
+class_levels = { Magewright = 1 }
+page = 256
+
+[[spell_list_extensions]]
+spell = "Greater Magic Weapon"
+source_book = "phb"
+class_levels = { Artificer = 3 }
+page = 102
+
+[[spell_list_extensions]]
+spell = "Hardening"
+source_book = "spell_compendium"
+class_levels = { Artificer = 6, Magewright = 4 }
+domains = ["Artifice"]
+page = 112
+
+[[spell_list_extensions]]
+spell = "Heat Metal"
+source_book = "phb"
+class_levels = { Artificer = 2 }
+page = 102
+
+[[spell_list_extensions]]
+spell = "Hold Portal"
+source_book = "phb"
+class_levels = { Magewright = 1 }
+page = 256
+
+[[spell_list_extensions]]
+spell = "Identify"
+source_book = "phb"
+class_levels = { Artificer = 1, Magewright = 1 }
+page = 101
+
+[[spell_list_extensions]]
+spell = "Illusory Script"
+source_book = "phb"
+class_levels = { Magewright = 3 }
+page = 256
+
+[[spell_list_extensions]]
+spell = "Illusory Wall"
+source_book = "phb"
+class_levels = { Magewright = 4 }
+page = 256
+
+[[spell_list_extensions]]
+spell = "Imbue with Spell Ability"
+source_book = "phb"
+class_levels = { Magewright = 4 }
+page = 256
+
+[[spell_list_extensions]]
+spell = "Leomund's Secret Chest"
+source_book = "phb"
+class_levels = { Magewright = 5 }
+domains = ["Commerce"]
+page = 256
+
+[[spell_list_extensions]]
+spell = "Leomund's Trap"
+source_book = "phb"
+class_levels = { Magewright = 2 }
+page = 256
+
+[[spell_list_extensions]]
+spell = "Lesser Globe of Invulnerability"
+source_book = "phb"
+class_levels = { Artificer = 4 }
+page = 103
+
+[[spell_list_extensions]]
+spell = "Light"
+source_book = "phb"
+class_levels = { Artificer = 1, Magewright = 0 }
+page = 101
+
+[[spell_list_extensions]]
+spell = "Locate Creature"
+source_book = "phb"
+class_levels = { Magewright = 4 }
+page = 256
+
+[[spell_list_extensions]]
+spell = "Locate Object"
+source_book = "phb"
+class_levels = { Magewright = 2 }
+domains = ["Meditation"]
+page = 256
+
+[[spell_list_extensions]]
+spell = "Mage Hand"
+source_book = "phb"
+class_levels = { Magewright = 0 }
+page = 256
+
+[[spell_list_extensions]]
+spell = "Magic Mouth"
+source_book = "phb"
+class_levels = { Magewright = 2 }
+page = 256
+
+[[spell_list_extensions]]
+spell = "Magic Stone"
+source_book = "phb"
+class_levels = { Artificer = 1 }
+page = 101
+
+[[spell_list_extensions]]
+spell = "Magic Vestment"
+source_book = "phb"
+class_levels = { Artificer = 1 }
+page = 101
+
+[[spell_list_extensions]]
+spell = "Magic Weapon"
+source_book = "phb"
+class_levels = { Artificer = 1 }
+page = 101
+
+[[spell_list_extensions]]
+spell = "Major Creation"
+source_book = "phb"
+class_levels = { Artificer = 5, Magewright = 5 }
+domains = ["Artifice"]
+page = 103
+
+[[spell_list_extensions]]
+spell = "Make Whole"
+source_book = "phb"
+class_levels = { Magewright = 2 }
+page = 256
+
+[[spell_list_extensions]]
+spell = "Mending"
+source_book = "phb"
+class_levels = { Magewright = 0 }
+page = 256
+
+[[spell_list_extensions]]
+spell = "Message"
+source_book = "phb"
+class_levels = { Magewright = 0 }
+page = 256
+
+[[spell_list_extensions]]
+spell = "Minor Creation"
+source_book = "phb"
+class_levels = { Artificer = 4, Magewright = 4 }
+domains = ["Artifice"]
+page = 103
+
+[[spell_list_extensions]]
+spell = "Misdirection"
+source_book = "phb"
+class_levels = { Magewright = 2 }
+page = 256
+
+[[spell_list_extensions]]
+spell = "Mount"
+source_book = "phb"
+class_levels = { Magewright = 1 }
+page = 256
+
+[[spell_list_extensions]]
+spell = "Move Earth"
+source_book = "phb"
+class_levels = { Artificer = 6 }
+page = 103
+
+[[spell_list_extensions]]
+spell = "Nondetection"
+source_book = "phb"
+class_levels = { Magewright = 3 }
+page = 256
+
+[[spell_list_extensions]]
+spell = "Nystul's Magic Aura"
+source_book = "phb"
+class_levels = { Magewright = 1 }
+page = 256
+
+[[spell_list_extensions]]
+spell = "Obscure Object"
+source_book = "phb"
+class_levels = { Magewright = 2 }
+page = 256
+
+[[spell_list_extensions]]
+spell = "Open/Close"
+source_book = "phb"
+class_levels = { Magewright = 0 }
+page = 256
+
+[[spell_list_extensions]]
+spell = "Owl's Wisdom"
+source_book = "phb"
+class_levels = { Artificer = 2 }
+domains = ["Meditation"]
+page = 102
+
+[[spell_list_extensions]]
+spell = "Permanency"
+source_book = "phb"
+class_levels = { Magewright = 5 }
+page = 256
+
+[[spell_list_extensions]]
+spell = "Phantom Steed"
+source_book = "phb"
+class_levels = { Magewright = 3 }
+page = 256
+
+[[spell_list_extensions]]
+spell = "Prestidigitation"
+source_book = "phb"
+class_levels = { Magewright = 0 }
+page = 256
+
+[[spell_list_extensions]]
+spell = "Read Magic"
+source_book = "phb"
+class_levels = { Magewright = 0 }
+page = 256
+
+[[spell_list_extensions]]
+spell = "Remove Curse"
+source_book = "phb"
+class_levels = { Magewright = 4 }
+domains = ["Exorcism"]
+page = 256
+
+[[spell_list_extensions]]
+spell = "Repair Critical Damage"
+source_book = "spell_compendium"
+class_levels = { Artificer = 4 }
+page = 114
+
+[[spell_list_extensions]]
+spell = "Repair Light Damage"
+source_book = "spell_compendium"
+class_levels = { Artificer = 1 }
+page = 114
+
+[[spell_list_extensions]]
+spell = "Repair Moderate Damage"
+source_book = "spell_compendium"
+class_levels = { Artificer = 2 }
+page = 114
+
+[[spell_list_extensions]]
+spell = "Repair Serious Damage"
+source_book = "spell_compendium"
+class_levels = { Artificer = 3 }
+page = 114
+
+[[spell_list_extensions]]
+spell = "Rusting Grasp"
+source_book = "phb"
+class_levels = { Artificer = 4 }
+page = 103
+
+[[spell_list_extensions]]
+spell = "Scrying"
+source_book = "phb"
+class_levels = { Magewright = 4 }
+page = 256
+
+[[spell_list_extensions]]
+spell = "Secret Page"
+source_book = "phb"
+class_levels = { Magewright = 3 }
+page = 256
+
+[[spell_list_extensions]]
+spell = "Sending"
+source_book = "phb"
+class_levels = { Magewright = 5 }
+page = 256
+
+[[spell_list_extensions]]
+spell = "Sepia Snake Sigil"
+source_book = "phb"
+class_levels = { Magewright = 3 }
+page = 256
+
+[[spell_list_extensions]]
+spell = "Shield of Faith"
+source_book = "phb"
+class_levels = { Artificer = 1 }
+page = 101
+
+[[spell_list_extensions]]
+spell = "Stone Shape"
+source_book = "phb"
+class_levels = { Magewright = 4 }
+domains = ["Artifice"]
+page = 256
+
+[[spell_list_extensions]]
+spell = "Symbol of Pain"
+source_book = "phb"
+class_levels = { Magewright = 5 }
+page = 256
+
+[[spell_list_extensions]]
+spell = "Symbol of Sleep"
+source_book = "phb"
+class_levels = { Magewright = 5 }
+page = 256
+
+[[spell_list_extensions]]
+spell = "Tenser's Floating Disk"
+source_book = "phb"
+class_levels = { Magewright = 1 }
+page = 256
+
+[[spell_list_extensions]]
+spell = "Tongues"
+source_book = "phb"
+class_levels = { Magewright = 3 }
+domains = ["Commerce", "Meditation"]
+page = 256
+
+[[spell_list_extensions]]
+spell = "True Creation"
+source_book = "spell_compendium"
+domains = ["Artifice"]
+page = 117
+
+[[spell_list_extensions]]
+spell = "Unseen Servant"
+source_book = "phb"
+class_levels = { Magewright = 1 }
+page = 256
+
+[[spell_list_extensions]]
+spell = "Wall of Force"
+source_book = "phb"
+class_levels = { Artificer = 5 }
+page = 103
+
+[[spell_list_extensions]]
+spell = "Wall of Iron"
+source_book = "phb"
+class_levels = { Artificer = 6 }
+page = 103
+
+[[spell_list_extensions]]
+spell = "Wall of Stone"
+source_book = "phb"
+class_levels = { Artificer = 5, Magewright = 5 }
+page = 103
+
+[[spell_list_extensions]]
+spell = "Whispering Wind"
+source_book = "phb"
+class_levels = { Magewright = 2 }
+page = 256
+
+[[spell_list_extensions]]
+spell = "Withering Palm"
+source_book = "spell_compendium"
+domains = ["Decay"]
+page = 117
+
+# ------------------------------------------------------------------------------
+# Section 3: Eberron Cleric Domains (12, pp. 104–108)
+# ------------------------------------------------------------------------------
+
+[[domains]]
+id = "Artifice"
+name = "Artifice"
+granted_power = "Ex: Gain +4 competence bonus on Craft checks and cast Conjuration (Creation) spells at +1 caster level."
+spells = { "1" = "Animate Rope", "2" = "Wood Shape", "3" = "Stone Shape", "4" = "Minor Creation", "5" = "Fabricate", "6" = "Major Creation", "7" = "Hardening", "8" = "True Creation", "9" = "Prismatic Sphere" }
+page = 104
+
+[[domains]]
+id = "Commerce"
+name = "Commerce"
+granted_power = "Ex: Add Appraise as a Cleric class skill and gain +10 competence bonus on Profession checks made to earn a living."
+spells = { "1" = "Comprehend Languages", "2" = "Zone of Truth", "3" = "Tongues", "4" = "Glibness", "5" = "True Seeing", "6" = "Leomund's Secret Chest", "7" = "Refuge", "8" = "Analyze Dweomer", "9" = "Polymorph Any Object" }
+page = 105
+
+[[domains]]
+id = "Deathless"
+name = "Deathless"
+granted_power = "Su: 1/day expend 1 Turn Undead attempt to perform a Greater Rebuking against deathless creatures (commanding deathless that would normally be rebuked)."
+spells = { "1" = "Detect Undead", "2" = "Consecrate", "3" = "Halt Deathless", "4" = "Spirit Steed", "5" = "Hallow", "6" = "Create Deathless", "7" = "Control Deathless", "8" = "Create Greater Deathless", "9" = "Hero's Blade" }
+page = 105
+
+[[domains]]
+id = "Decay"
+name = "Decay"
+granted_power = "Su: Touch of Decay 1/day melee touch attack deals 1d4 Con damage to living creatures (including Living Constructs), or 2d6 + Cleric level damage to undead, objects, and nonliving constructs."
+spells = { "1" = "Doom", "2" = "Ray of Enfeeblement", "3" = "Contagion", "4" = "Enervation", "5" = "Blight", "6" = "Antilife Shell", "7" = "Withering Palm", "8" = "Horrid Wilting", "9" = "Energy Drain" }
+page = 105
+
+[[domains]]
+id = "Dragon Below"
+name = "Dragon Below"
+granted_power = "Gain Augment Summoning as a bonus feat."
+spells = { "1" = "Cause Fear", "2" = "Death Knell", "3" = "Bestow Curse", "4" = "Lesser Planar Ally", "5" = "Slay Living", "6" = "Planar Ally", "7" = "Blasphemy", "8" = "Greater Planar Ally", "9" = "Gate" }
+page = 106
+
+[[domains]]
+id = "Exorcism"
+name = "Exorcism"
+granted_power = "Su: Force possessing spirits (magic jar, ghostly malevolence, fiendish/quori possession) out of inhabited hosts via a Turn Undead Charisma check; evicted spirit cannot re-possess the same victim for 24 hours."
+spells = { "1" = "Protection from Evil", "2" = "Magic Circle against Evil", "3" = "Remove Curse", "4" = "Dismissal", "5" = "Dispel Evil", "6" = "Banishment", "7" = "Holy Word", "8" = "Holy Aura", "9" = "Freedom" }
+page = 106
+
+[[domains]]
+id = "Feast"
+name = "Feast"
+granted_power = "Ex: Immunity to ingested poisons and diseases contracted by ingestion."
+spells = { "1" = "Goodberry", "2" = "Delay Poison", "3" = "Create Food and Water", "4" = "Neutralize Poison", "5" = "Leomund's Secure Shelter", "6" = "Heroes' Feast", "7" = "Mordenkainen's Magnificent Mansion", "8" = "Detoxify", "9" = "Feast of Champions" }
+page = 106
+
+[[domains]]
+id = "Life"
+name = "Life"
+granted_power = "Su: 1/day touch grants a living creature 1d6 + Cleric level temporary hit points lasting up to 1 hour/level."
+spells = { "1" = "Hide from Undead", "2" = "Lesser Restoration", "3" = "Plant Growth", "4" = "Death Ward", "5" = "Disrupting Weapon", "6" = "Animate Objects", "7" = "Regenerate", "8" = "Animate Plants", "9" = "Mass Heal" }
+page = 106
+
+[[domains]]
+id = "Meditation"
+name = "Meditation"
+granted_power = "Su: 1/day apply Empower Spell to any spell you cast without increasing its spell slot level or casting time."
+spells = { "1" = "Comprehend Languages", "2" = "Owl's Wisdom", "3" = "Locate Object", "4" = "Tongues", "5" = "Spell Resistance", "6" = "Find the Path", "7" = "Spell Turning", "8" = "Mind Blank", "9" = "Astral Projection" }
+page = 107
+
+[[domains]]
+id = "Necromancer"
+name = "Necromancer"
+granted_power = "Cast all Necromancy spells at +1 caster level."
+spells = { "1" = "Ray of Enfeeblement", "2" = "Command Undead", "3" = "Vampiric Touch", "4" = "Enervation", "5" = "Waves of Fatigue", "6" = "Eyebite", "7" = "Control Undead", "8" = "Horrid Wilting", "9" = "Energy Drain" }
+page = 107
+
+[[domains]]
+id = "Passion"
+name = "Passion"
+granted_power = "Su: Free action act as if under the rage spell for a total of 1 round per Cleric level per day."
+spells = { "1" = "Cause Fear", "2" = "Tasha's Hideous Laughter", "3" = "Confusion", "4" = "Crushing Despair", "5" = "Greater Command", "6" = "Greater Heroism", "7" = "Song of Discord", "8" = "Otto's Irresistible Dance", "9" = "Dominate Monster" }
+page = 107
+
+[[domains]]
+id = "Shadow"
+name = "Shadow"
+granted_power = "Gain Blind-Fight as a bonus feat."
+spells = { "1" = "Obscuring Mist", "2" = "Darkness", "3" = "Deeper Darkness", "4" = "Shadow Conjuration", "5" = "Shadow Evocation", "6" = "Shadow Walk", "7" = "Greater Shadow Conjuration", "8" = "Greater Shadow Evocation", "9" = "Shades" }
+page = 108
+
+# ------------------------------------------------------------------------------
+# Section 4: Eberron Deities, Pantheons & Religions (22, pp. 34–42)
+# ------------------------------------------------------------------------------
+
+[[deities]]
+id = "Church of the Silver Flame"
+name = "Church of the Silver Flame"
+alignment = "LG"
+domains = ["Exorcism", "Good", "Law", "Protection"]
+favored_weapon = "Longbow"
+pantheon = "Eberron"
+page = 34
+
+# --- The Sovereign Host (Pantheon & Nine Sovereigns, pp. 35–38) ---
+
+[[deities]]
+id = "The Sovereign Host"
+name = "The Sovereign Host"
+alignment = "NG"
+domains = ["Air", "Animal", "Artifice", "Chaos", "Charm", "Commerce", "Community", "Earth", "Feast", "Fire", "Good", "Healing", "Knowledge", "Law", "Life", "Luck", "Magic", "Plant", "Protection", "Strength", "Sun", "Travel", "War", "Weather"]
+favored_weapon = "Longsword"
+pantheon = "The Sovereign Host"
+page = 35
+
+[[deities]]
+id = "Arawai"
+name = "Arawai"
+alignment = "NG"
+domains = ["Good", "Life", "Plant", "Weather"]
+favored_weapon = "Morningstar"
+pantheon = "The Sovereign Host"
+page = 36
+
+[[deities]]
+id = "Aureon"
+name = "Aureon"
+alignment = "LN"
+domains = ["Knowledge", "Law", "Magic"]
+favored_weapon = "Quarterstaff"
+pantheon = "The Sovereign Host"
+page = 36
+
+[[deities]]
+id = "Balinor"
+name = "Balinor"
+alignment = "TN"
+domains = ["Air", "Animal", "Earth"]
+favored_weapon = "Battleaxe"
+pantheon = "The Sovereign Host"
+page = 36
+
+[[deities]]
+id = "Boldrei"
+name = "Boldrei"
+alignment = "LG"
+domains = ["Community", "Good", "Law", "Protection"]
+favored_weapon = "Spear"
+pantheon = "The Sovereign Host"
+page = 37
+
+[[deities]]
+id = "Dol Arrah"
+name = "Dol Arrah"
+alignment = "LG"
+domains = ["Good", "Law", "Sun", "War"]
+favored_weapon = "Halberd"
+pantheon = "The Sovereign Host"
+page = 37
+
+[[deities]]
+id = "Dol Dorn"
+name = "Dol Dorn"
+alignment = "CG"
+domains = ["Chaos", "Good", "Strength", "War"]
+favored_weapon = "Longsword"
+pantheon = "The Sovereign Host"
+page = 37
+
+[[deities]]
+id = "Kol Korran"
+name = "Kol Korran"
+alignment = "TN"
+domains = ["Charm", "Commerce", "Travel"]
+favored_weapon = "Heavy Mace"
+pantheon = "The Sovereign Host"
+page = 37
+
+[[deities]]
+id = "Olladra"
+name = "Olladra"
+alignment = "NG"
+domains = ["Feast", "Good", "Healing", "Luck"]
+favored_weapon = "Sickle"
+pantheon = "The Sovereign Host"
+page = 38
+
+[[deities]]
+id = "Onatar"
+name = "Onatar"
+alignment = "NG"
+domains = ["Artifice", "Fire", "Good"]
+favored_weapon = "Warhammer"
+pantheon = "The Sovereign Host"
+page = 38
+
+# --- The Dark Six (Pantheon & Six Dark Gods, pp. 38–40) ---
+
+[[deities]]
+id = "The Dark Six"
+name = "The Dark Six"
+alignment = "NE"
+domains = ["Artifice", "Chaos", "Death", "Decay", "Destruction", "Evil", "Madness", "Magic", "Passion", "Shadow", "Travel", "Trickery", "War", "Water", "Weather"]
+favored_weapon = "Kama"
+pantheon = "The Dark Six"
+page = 38
+
+[[deities]]
+id = "The Devourer"
+name = "The Devourer"
+alignment = "NE"
+domains = ["Destruction", "Evil", "Water", "Weather"]
+favored_weapon = "Trident"
+pantheon = "The Dark Six"
+page = 38
+
+[[deities]]
+id = "The Fury"
+name = "The Fury"
+alignment = "NE"
+domains = ["Evil", "Madness", "Passion"]
+favored_weapon = "Rapier"
+pantheon = "The Dark Six"
+page = 39
+
+[[deities]]
+id = "The Keeper"
+name = "The Keeper"
+alignment = "NE"
+domains = ["Death", "Decay", "Evil"]
+favored_weapon = "Scythe"
+pantheon = "The Dark Six"
+page = 39
+
+[[deities]]
+id = "The Mockery"
+name = "The Mockery"
+alignment = "NE"
+domains = ["Destruction", "Evil", "Trickery", "War"]
+favored_weapon = "Kama"
+pantheon = "The Dark Six"
+page = 39
+
+[[deities]]
+id = "The Shadow"
+name = "The Shadow"
+alignment = "CE"
+domains = ["Chaos", "Evil", "Magic", "Shadow"]
+favored_weapon = "Quarterstaff"
+pantheon = "The Dark Six"
+page = 39
+
+[[deities]]
+id = "The Traveler"
+name = "The Traveler"
+alignment = "CN"
+domains = ["Artifice", "Chaos", "Travel", "Trickery"]
+favored_weapon = "Scimitar"
+pantheon = "The Dark Six"
+page = 39
+
+# --- Other Major Eberron Faiths (4, pp. 40–42) ---
+
+[[deities]]
+id = "The Blood of Vol"
+name = "The Blood of Vol"
+alignment = "LE"
+domains = ["Death", "Evil", "Law", "Necromancer"]
+favored_weapon = "Dagger"
+pantheon = "Eberron"
+page = 40
+
+[[deities]]
+id = "The Cults of the Dragon Below"
+name = "The Cults of the Dragon Below"
+alignment = "NE"
+domains = ["Dragon Below", "Earth", "Evil", "Madness"]
+favored_weapon = "Heavy Pick"
+pantheon = "Eberron"
+page = 40
+
+[[deities]]
+id = "The Path of Light"
+name = "The Path of Light"
+alignment = "LN"
+domains = ["Law", "Meditation", "Protection"]
+favored_weapon = "Unarmed Strike"
+pantheon = "Eberron"
+page = 41
+
+[[deities]]
+id = "The Undying Court"
+name = "The Undying Court"
+alignment = "NG"
+domains = ["Deathless", "Good", "Protection"]
+favored_weapon = "Scimitar"
+pantheon = "Eberron"
+page = 41

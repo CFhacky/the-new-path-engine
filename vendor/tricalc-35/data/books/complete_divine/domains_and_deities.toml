@@ -1,0 +1,874 @@
+format = "gladius.module"
+
+# ==============================================================================
+# D&D 3.5e Complete Divine — Cleric Domains (Ch. 6, pp. 137–141)
+# (Rokugan Shugenja Orders are excluded per subsystem separation rules.)
+# ==============================================================================
+
+[[domains]]
+id = "Celerity"
+name = "Celerity"
+granted_power = "Ex: +10 ft. land speed when wearing light or no armor and carrying no more than a light load."
+spells = { "1" = "Expeditious Retreat", "2" = "Cat's Grace", "3" = "Blur", "4" = "Haste", "5" = "Tree Stride", "6" = "Wind Walk", "7" = "Mass Cat's Grace", "8" = "Blink (Improved)", "9" = "Time Stop" }
+page = 137
+
+[[domains]]
+id = "Cold"
+name = "Cold"
+granted_power = "Su: Turn or destroy fire creatures as a good Cleric turns undead, and rebuke, command, or bolster cold creatures as an evil Cleric rebukes undead; usable (3 + Cha modifier)/day."
+spells = { "1" = "Chill Touch", "2" = "Chill Metal", "3" = "Sleet Storm", "4" = "Ice Storm", "5" = "Wall of Ice", "6" = "Cone of Cold", "7" = "Control Weather", "8" = "Polar Ray", "9" = "Obedient Avalanche" }
+page = 137
+
+[[domains]]
+id = "Community"
+name = "Community"
+granted_power = "Sp/Ex: Use Calm Emotions 1/day (CL = Cleric level); gain +2 competence bonus on Diplomacy checks."
+spells = { "1" = "Bless", "2" = "Status", "3" = "Prayer", "4" = "Tongues", "5" = "Rary's Telepathic Bond", "6" = "Heroes' Feast", "7" = "Refuge", "8" = "Mordenkainen's Magnificent Mansion", "9" = "Mass Heal" }
+page = 137
+
+[[domains]]
+id = "Competition"
+name = "Competition"
+granted_power = "Ex: +1 sacred (or profane) bonus on all opposed checks."
+spells = { "1" = "Remove Fear", "2" = "Zeal", "3" = "Prayer", "4" = "Divine Power", "5" = "Righteous Might", "6" = "Zealot Pact", "7" = "Regenerate", "8" = "Moment of Prescience", "9" = "Visage of the Deity (Greater)" }
+page = 138
+
+[[domains]]
+id = "Creation"
+name = "Creation"
+granted_power = "Cast Conjuration (Creation) spells at +1 caster level."
+spells = { "1" = "Create Water", "2" = "Minor Image", "3" = "Create Food and Water", "4" = "Minor Creation", "5" = "Major Creation", "6" = "Heroes' Feast", "7" = "Permanent Image", "8" = "True Creation", "9" = "Pavilion of Grandeur" }
+page = 138
+
+[[domains]]
+id = "Domination"
+name = "Domination"
+granted_power = "Gain Spell Focus (Enchantment) as a bonus feat (+1 save DC on Enchantment spells)."
+spells = { "1" = "Command", "2" = "Enthrall", "3" = "Suggestion", "4" = "Dominate Person", "5" = "Greater Command", "6" = "Geas/Quest", "7" = "Mass Suggestion", "8" = "True Domination", "9" = "Monstrous Thrall" }
+page = 138
+
+[[domains]]
+id = "Dream"
+name = "Dream"
+granted_power = "Ex: Immunity to all fear effects."
+spells = { "1" = "Sleep", "2" = "Augury", "3" = "Deep Slumber", "4" = "Phantasmal Killer", "5" = "Nightmare", "6" = "Dream Sight", "7" = "Greater Scrying", "8" = "Power Word Stun", "9" = "Weird" }
+page = 138
+
+[[domains]]
+id = "Force"
+name = "Force"
+granted_power = "Su: 1/day reroll any one damage roll (weapon or spell) and keep the higher result."
+spells = { "1" = "Mage Armor", "2" = "Magic Missile", "3" = "Blast of Force", "4" = "Otiluke's Resilient Sphere", "5" = "Wall of Force", "6" = "Repulsion", "7" = "Forcecage", "8" = "Otiluke's Telekinetic Sphere", "9" = "Bigby's Crushing Hand" }
+page = 138
+
+[[domains]]
+id = "Glory"
+name = "Glory"
+granted_power = "Su: +2 bonus on Turn Undead checks and +1d6 on turning damage rolls when channeling positive energy against undead."
+spells = { "1" = "Disrupt Undead", "2" = "Bless Weapon", "3" = "Searing Light", "4" = "Holy Smite", "5" = "Holy Sword", "6" = "Bolt of Glory", "7" = "Sunbeam", "8" = "Crown of Glory", "9" = "Gate" }
+page = 139
+
+[[domains]]
+id = "Inquisition"
+name = "Inquisition"
+granted_power = "Su: +4 bonus on all dispel checks."
+spells = { "1" = "Detect Chaos", "2" = "Zone of Truth", "3" = "Detect Thoughts", "4" = "Discern Lies", "5" = "True Seeing", "6" = "Geas/Quest", "7" = "Dictum", "8" = "Shield of Law", "9" = "Imprisonment" }
+page = 139
+
+[[domains]]
+id = "Liberation"
+name = "Liberation"
+granted_power = "Ex: If you fail a save against a charm, compulsion, or fear effect, attempt one extra save 1 round later at the original DC."
+spells = { "1" = "Omen of Peril", "2" = "Undetectable Alignment", "3" = "Rage", "4" = "Freedom of Movement", "5" = "Break Enchantment", "6" = "Greater Dispel Magic", "7" = "Refuge", "8" = "Mind Blank", "9" = "Unbinding" }
+page = 139
+
+[[domains]]
+id = "Madness"
+name = "Madness"
+granted_power = "Ex/Su: Gain Madness score = floor(class level / 2); take -1 penalty on all Wisdom-based skill checks and Will saves, and 1/day add Madness score as a bonus to a single Wisdom-based check or Will save before rolling."
+spells = { "1" = "Lesser Confusion", "2" = "Touch of Madness", "3" = "Rage", "4" = "Confusion", "5" = "Bolts of Bedevilment", "6" = "Phantasmal Killer", "7" = "Insanity", "8" = "Maddening Scream", "9" = "Weird" }
+page = 139
+
+[[domains]]
+id = "Mind"
+name = "Mind"
+granted_power = "Ex: +2 bonus on Bluff, Diplomacy, and Sense Motive checks; +2 bonus on Will saves against mind-affecting spells/abilities if Cleric has Wis 15+."
+spells = { "1" = "Comprehend Languages", "2" = "Detect Thoughts", "3" = "Telepathic Bond (Lesser)", "4" = "Discern Lies", "5" = "Rary's Telepathic Bond", "6" = "Probe Thoughts", "7" = "Brain Spider", "8" = "Mind Blank", "9" = "Weird" }
+page = 140
+
+[[domains]]
+id = "Mysticism"
+name = "Mysticism"
+granted_power = "Su: Free action 1/day grants +Cha modifier luck bonus (max +5, min +1) on all saving throws for 1 round/Cleric level. (Evil clerics prepare Blasphemy at 7th and Unholy Aura at 8th.)"
+spells = { "1" = "Divine Favor", "2" = "Spiritual Weapon", "3" = "Visage of the Deity (Lesser)", "4" = "Weapon of the Deity", "5" = "Righteous Might", "6" = "Visage of the Deity", "7" = "Holy Word", "8" = "Holy Aura", "9" = "Visage of the Deity (Greater)" }
+page = 140
+
+[[domains]]
+id = "Oracle"
+name = "Oracle"
+granted_power = "Cast all Divination spells at +2 caster level."
+spells = { "1" = "Identify", "2" = "Augury", "3" = "Divination", "4" = "Scrying", "5" = "Commune", "6" = "Legend Lore", "7" = "Greater Scrying", "8" = "Discern Location", "9" = "Foresight" }
+page = 140
+
+[[domains]]
+id = "Pact"
+name = "Pact"
+granted_power = "Add Appraise, Intimidate, and Sense Motive to Cleric class skills."
+spells = { "1" = "Command", "2" = "Shield Other", "3" = "Speak with Dead", "4" = "Divination", "5" = "Stalwart Pact", "6" = "Zealot Pact", "7" = "Renewal Pact", "8" = "Death Pact", "9" = "Gate" }
+page = 140
+
+[[domains]]
+id = "Pestilence"
+name = "Pestilence"
+granted_power = "Ex: Immunity to the effects of all diseases (still acts as an infectious carrier)."
+spells = { "1" = "Doom", "2" = "Summon Swarm", "3" = "Contagion", "4" = "Poison", "5" = "Plague of Rats", "6" = "Curse of Lycanthropy", "7" = "Scourge", "8" = "Horrid Wilting", "9" = "Otyugh Swarm" }
+page = 141
+
+[[domains]]
+id = "Purification"
+name = "Purification"
+granted_power = "Cast all Abjuration spells at +1 caster level."
+spells = { "1" = "Nimbus of Light", "2" = "Deific Vengeance", "3" = "Recitation", "4" = "Castigate", "5" = "Dance of the Unicorn", "6" = "Fires of Purity", "7" = "Righteous Wrath of the Faithful", "8" = "Sunburst", "9" = "Visage of the Deity (Greater)" }
+page = 141
+
+[[domains]]
+id = "Summoner"
+name = "Summoner"
+granted_power = "Cast all Conjuration (Summoning) and Conjuration (Calling) spells at +2 caster level."
+spells = { "1" = "Summon Monster I", "2" = "Summon Monster II", "3" = "Summon Monster III", "4" = "Lesser Planar Ally", "5" = "Summon Monster V", "6" = "Planar Ally", "7" = "Summon Monster VII", "8" = "Greater Planar Ally", "9" = "Gate" }
+page = 141
+
+[[domains]]
+id = "Weather"
+name = "Weather"
+granted_power = "Ex: Ignore rain/snow penalties on Search and Spot checks, move normally across snow/ice, and add Survival to Cleric class skills."
+spells = { "1" = "Obscuring Mist", "2" = "Fog Cloud", "3" = "Call Lightning", "4" = "Sleet Storm", "5" = "Binding Winds", "6" = "Cloudwalkers", "7" = "Control Weather", "8" = "Whirlwind", "9" = "Whirlwind (Greater)" }
+page = 141
+
+# ==============================================================================
+# D&D 3.5e Complete Divine — Deities (Ch. 5, pp. 108–125)
+# ==============================================================================
+
+[[deities]]
+id = "Bahamut"
+name = "Bahamut"
+alignment = "LG"
+domains = ["Air", "Cold", "Good", "Luck", "Protection"]
+favored_weapon = "Heavy Pick"
+pantheon = "Draconic"
+page = 108
+
+[[deities]]
+id = "Kurtulmak"
+name = "Kurtulmak"
+alignment = "LE"
+domains = ["Evil", "Law", "Luck", "Trickery"]
+favored_weapon = "Spear"
+pantheon = "Nonhuman"
+page = 113
+
+[[deities]]
+id = "Lolth"
+name = "Lolth"
+alignment = "CE"
+domains = ["Chaos", "Destruction", "Evil", "Trickery"]
+favored_weapon = "Whip"
+pantheon = "Nonhuman"
+page = 114
+
+[[deities]]
+id = "Tiamat"
+name = "Tiamat"
+alignment = "LE"
+domains = ["Destruction", "Evil", "Law", "Trickery"]
+favored_weapon = "Heavy Pick"
+pantheon = "Draconic"
+page = 117
+
+# --- Expanded Greyhawk Pantheon (Ch. 5, pp. 118–124) ---
+
+[[deities]]
+id = "Beltar"
+name = "Beltar"
+alignment = "CE"
+domains = ["Chaos", "Earth", "Evil", "War"]
+favored_weapon = "Spiked Gauntlet"
+pantheon = "Greyhawk"
+page = 118
+
+[[deities]]
+id = "Beory"
+name = "Beory"
+alignment = "TN"
+domains = ["Animal", "Earth", "Plant", "Sun", "Water", "Weather"]
+favored_weapon = "Club"
+pantheon = "Greyhawk"
+page = 118
+
+[[deities]]
+id = "Berei"
+name = "Berei"
+alignment = "NG"
+domains = ["Community", "Good", "Healing", "Plant", "Protection"]
+favored_weapon = "Sickle"
+pantheon = "Greyhawk"
+page = 118
+
+[[deities]]
+id = "Bleredd"
+name = "Bleredd"
+alignment = "LN"
+domains = ["Creation", "Earth", "Fire", "Strength"]
+favored_weapon = "Warhammer"
+pantheon = "Greyhawk"
+page = 118
+
+[[deities]]
+id = "Bralm"
+name = "Bralm"
+alignment = "TN"
+domains = ["Animal", "Community", "Law", "Pact", "Strength"]
+favored_weapon = "Shortspear"
+pantheon = "Greyhawk"
+page = 118
+
+[[deities]]
+id = "Celestian"
+name = "Celestian"
+alignment = "TN"
+domains = ["Knowledge", "Oracle", "Protection", "Travel"]
+favored_weapon = "Spear"
+pantheon = "Greyhawk"
+page = 119
+
+[[deities]]
+id = "Cyndor"
+name = "Cyndor"
+alignment = "LN"
+domains = ["Law", "Oracle", "Protection", "Travel"]
+favored_weapon = "Sling"
+pantheon = "Greyhawk"
+page = 119
+
+[[deities]]
+id = "Dalt"
+name = "Dalt"
+alignment = "CG"
+domains = ["Chaos", "Good", "Liberation", "Protection", "Trickery"]
+favored_weapon = "Dagger"
+pantheon = "Greyhawk"
+page = 119
+
+[[deities]]
+id = "Delleb"
+name = "Delleb"
+alignment = "LG"
+domains = ["Good", "Knowledge", "Law", "Magic"]
+favored_weapon = "Dart"
+pantheon = "Greyhawk"
+page = 119
+
+[[deities]]
+id = "Fortubo"
+name = "Fortubo"
+alignment = "LG"
+domains = ["Community", "Creation", "Earth", "Good", "Law", "Protection"]
+favored_weapon = "Warhammer"
+pantheon = "Greyhawk"
+page = 119
+
+[[deities]]
+id = "Geshtai"
+name = "Geshtai"
+alignment = "TN"
+domains = ["Plant", "Travel", "Water", "Weather"]
+favored_weapon = "Spear"
+pantheon = "Greyhawk"
+page = 119
+
+[[deities]]
+id = "Incabulos"
+name = "Incabulos"
+alignment = "NE"
+domains = ["Death", "Destruction", "Dream", "Evil", "Pestilence"]
+favored_weapon = "Quarterstaff"
+pantheon = "Greyhawk"
+page = 120
+
+[[deities]]
+id = "Istus"
+name = "Istus"
+alignment = "TN"
+domains = ["Chaos", "Knowledge", "Law", "Luck", "Mind", "Oracle"]
+favored_weapon = "Net"
+pantheon = "Greyhawk"
+page = 120
+
+[[deities]]
+id = "Iuz"
+name = "Iuz"
+alignment = "CE"
+domains = ["Chaos", "Evil", "Madness", "Trickery"]
+favored_weapon = "Greatsword"
+pantheon = "Greyhawk"
+page = 120
+
+[[deities]]
+id = "Joramy"
+name = "Joramy"
+alignment = "TN"
+domains = ["Destruction", "Fire", "Protection", "War", "Weather"]
+favored_weapon = "Quarterstaff"
+pantheon = "Greyhawk"
+page = 120
+
+[[deities]]
+id = "Kurell"
+name = "Kurell"
+alignment = "CN"
+domains = ["Chaos", "Luck", "Trickery"]
+favored_weapon = "Short Sword"
+pantheon = "Greyhawk"
+page = 120
+
+[[deities]]
+id = "Lendor"
+name = "Lendor"
+alignment = "LN"
+domains = ["Knowledge", "Law", "Oracle", "Protection"]
+favored_weapon = "Greatsword"
+pantheon = "Greyhawk"
+page = 121
+
+[[deities]]
+id = "Lirr"
+name = "Lirr"
+alignment = "CG"
+domains = ["Chaos", "Good", "Knowledge", "Magic", "Travel"]
+favored_weapon = "Rapier"
+pantheon = "Greyhawk"
+page = 121
+
+[[deities]]
+id = "Llerg"
+name = "Llerg"
+alignment = "CN"
+domains = ["Animal", "Chaos", "Competition", "Strength"]
+favored_weapon = "Greataxe"
+pantheon = "Greyhawk"
+page = 121
+
+[[deities]]
+id = "Lydia"
+name = "Lydia"
+alignment = "NG"
+domains = ["Good", "Knowledge", "Magic", "Sun"]
+favored_weapon = "Spear"
+pantheon = "Greyhawk"
+page = 121
+
+[[deities]]
+id = "Mayaheine"
+name = "Mayaheine"
+alignment = "LG"
+domains = ["Glory", "Good", "Law", "Protection", "War"]
+favored_weapon = "Bastard Sword"
+pantheon = "Greyhawk"
+page = 121
+
+[[deities]]
+id = "Merikka"
+name = "Merikka"
+alignment = "LG"
+domains = ["Good", "Law", "Plant", "Protection"]
+favored_weapon = "Sickle"
+pantheon = "Greyhawk"
+page = 121
+
+[[deities]]
+id = "Mouqol"
+name = "Mouqol"
+alignment = "TN"
+domains = ["Knowledge", "Luck", "Pact", "Travel", "Trickery"]
+favored_weapon = "Light Crossbow"
+pantheon = "Greyhawk"
+page = 121
+
+[[deities]]
+id = "Murlynd"
+name = "Murlynd"
+alignment = "LG"
+domains = ["Creation", "Good", "Knowledge", "Law", "Mind", "War"]
+favored_weapon = "Longsword"
+pantheon = "Greyhawk"
+page = 121
+
+[[deities]]
+id = "Myhriss"
+name = "Myhriss"
+alignment = "NG"
+domains = ["Community", "Good", "Healing", "Protection"]
+favored_weapon = "Shortbow"
+pantheon = "Greyhawk"
+page = 122
+
+[[deities]]
+id = "Norebo"
+name = "Norebo"
+alignment = "CN"
+domains = ["Celerity", "Chaos", "Luck", "Trickery"]
+favored_weapon = "Dagger"
+pantheon = "Greyhawk"
+page = 122
+
+[[deities]]
+id = "Osprem"
+name = "Osprem"
+alignment = "LN"
+domains = ["Law", "Protection", "Travel", "Water", "Weather"]
+favored_weapon = "Trident"
+pantheon = "Greyhawk"
+page = 122
+
+[[deities]]
+id = "Phaulkon"
+name = "Phaulkon"
+alignment = "CG"
+domains = ["Air", "Animal", "Celerity", "Chaos", "Good", "War", "Weather"]
+favored_weapon = "Longbow"
+pantheon = "Greyhawk"
+page = 122
+
+[[deities]]
+id = "Pholtus"
+name = "Pholtus"
+alignment = "LG"
+domains = ["Glory", "Good", "Knowledge", "Law", "Purification", "Sun"]
+favored_weapon = "Quarterstaff"
+pantheon = "Greyhawk"
+page = 122
+
+[[deities]]
+id = "Procan"
+name = "Procan"
+alignment = "CN"
+domains = ["Animal", "Chaos", "Travel", "Water", "Weather"]
+favored_weapon = "Trident"
+pantheon = "Greyhawk"
+page = 122
+
+[[deities]]
+id = "Pyremius"
+name = "Pyremius"
+alignment = "NE"
+domains = ["Destruction", "Evil", "Fire", "Trickery"]
+favored_weapon = "Longsword"
+pantheon = "Greyhawk"
+page = 122
+
+[[deities]]
+id = "Ralishaz"
+name = "Ralishaz"
+alignment = "CN"
+domains = ["Chaos", "Destruction", "Luck", "Madness"]
+favored_weapon = "Quarterstaff"
+pantheon = "Greyhawk"
+page = 123
+
+[[deities]]
+id = "Rao"
+name = "Rao"
+alignment = "LG"
+domains = ["Community", "Good", "Knowledge", "Law", "Mind", "Protection"]
+favored_weapon = "Light Mace"
+pantheon = "Greyhawk"
+page = 123
+
+[[deities]]
+id = "Rudd"
+name = "Rudd"
+alignment = "CN"
+domains = ["Celerity", "Chaos", "Competition", "Luck"]
+favored_weapon = "Rapier"
+pantheon = "Greyhawk"
+page = 123
+
+[[deities]]
+id = "Sotillion"
+name = "Sotillion"
+alignment = "CG"
+domains = ["Air", "Celerity", "Chaos", "Good", "Healing", "Plant"]
+favored_weapon = "Net"
+pantheon = "Greyhawk"
+page = 123
+
+[[deities]]
+id = "Syrul"
+name = "Syrul"
+alignment = "NE"
+domains = ["Evil", "Knowledge", "Law", "Mind", "Trickery"]
+favored_weapon = "Dagger"
+pantheon = "Greyhawk"
+page = 123
+
+[[deities]]
+id = "Telchur"
+name = "Telchur"
+alignment = "CN"
+domains = ["Air", "Chaos", "Cold", "Strength", "Weather"]
+favored_weapon = "Shortspear"
+pantheon = "Greyhawk"
+page = 123
+
+[[deities]]
+id = "Tharizdun"
+name = "Tharizdun"
+alignment = "NE"
+domains = ["Chaos", "Destruction", "Evil", "Force", "Madness"]
+favored_weapon = "Dagger"
+pantheon = "Greyhawk"
+page = 123
+
+[[deities]]
+id = "Trithereon"
+name = "Trithereon"
+alignment = "CG"
+domains = ["Chaos", "Good", "Liberation", "Protection", "Summoner", "War"]
+favored_weapon = "Spear"
+pantheon = "Greyhawk"
+page = 124
+
+[[deities]]
+id = "Ulaa"
+name = "Ulaa"
+alignment = "LG"
+domains = ["Community", "Earth", "Good", "Law", "Protection", "War"]
+favored_weapon = "Warhammer"
+pantheon = "Greyhawk"
+page = 124
+
+[[deities]]
+id = "Velnius"
+name = "Velnius"
+alignment = "TN"
+domains = ["Air", "Travel", "Water", "Weather"]
+favored_weapon = "Spear"
+pantheon = "Greyhawk"
+page = 124
+
+[[deities]]
+id = "Wastri"
+name = "Wastri"
+alignment = "LN"
+domains = ["Animal", "Domination", "Evil", "Law", "Purification", "War"]
+favored_weapon = "Glaive"
+pantheon = "Greyhawk"
+page = 124
+
+[[deities]]
+id = "Wenta"
+name = "Wenta"
+alignment = "CG"
+domains = ["Air", "Chaos", "Community", "Good", "Plant", "Weather"]
+favored_weapon = "Club"
+pantheon = "Greyhawk"
+page = 124
+
+[[deities]]
+id = "Xan Yae"
+name = "Xan Yae"
+alignment = "TN"
+domains = ["Celerity", "Knowledge", "Mind", "Trickery", "War"]
+favored_weapon = "Falchion"
+pantheon = "Greyhawk"
+page = 124
+
+[[deities]]
+id = "Zagyg"
+name = "Zagyg"
+alignment = "CN"
+domains = ["Chaos", "Knowledge", "Madness", "Magic"]
+favored_weapon = "Club"
+pantheon = "Greyhawk"
+page = 124
+
+[[deities]]
+id = "Zodal"
+name = "Zodal"
+alignment = "NG"
+domains = ["Community", "Good", "Healing", "Liberation", "Protection"]
+favored_weapon = "Unarmed Strike"
+pantheon = "Greyhawk"
+page = 124
+
+[[deities]]
+id = "Zuoken"
+name = "Zuoken"
+alignment = "TN"
+domains = ["Celerity", "Knowledge", "Mind", "Strength", "War"]
+favored_weapon = "Nunchaku"
+pantheon = "Greyhawk"
+page = 124
+
+# --- Monster Deities (Table 5-2, p. 125) ---
+
+[[deities]]
+id = "Annam"
+name = "Annam"
+alignment = "TN"
+domains = ["Knowledge", "Magic", "Plant", "Sun"]
+favored_weapon = "Shortspear"
+pantheon = "Monster"
+page = 125
+
+[[deities]]
+id = "Blibdoolpoolp"
+name = "Blibdoolpoolp"
+alignment = "CE"
+domains = ["Destruction", "Evil", "Water"]
+favored_weapon = "Quarterstaff"
+pantheon = "Monster"
+page = 125
+
+[[deities]]
+id = "Callarduran Smoothhands"
+name = "Callarduran Smoothhands"
+alignment = "TN"
+domains = ["Earth", "Good", "Healing", "Protection"]
+favored_weapon = "Battleaxe"
+pantheon = "Monster"
+page = 125
+
+[[deities]]
+id = "Deep Sashelas"
+name = "Deep Sashelas"
+alignment = "CG"
+domains = ["Chaos", "Good", "Protection", "Water"]
+favored_weapon = "Trident"
+pantheon = "Monster"
+page = 125
+
+[[deities]]
+id = "Diirinka"
+name = "Diirinka"
+alignment = "CE"
+domains = ["Chaos", "Dream", "Evil", "Magic", "Trickery"]
+favored_weapon = "Dagger"
+pantheon = "Monster"
+page = 125
+
+[[deities]]
+id = "Eadro"
+name = "Eadro"
+alignment = "TN"
+domains = ["Animal", "Protection", "Water"]
+favored_weapon = "Spear"
+pantheon = "Monster"
+page = 125
+
+[[deities]]
+id = "Great Mother"
+name = "Great Mother"
+alignment = "CE"
+domains = ["Chaos", "Death", "Evil", "Strength"]
+favored_weapon = "Greataxe"
+pantheon = "Monster"
+page = 125
+
+[[deities]]
+id = "Grolantor"
+name = "Grolantor"
+alignment = "CE"
+domains = ["Chaos", "Death", "Earth", "Evil"]
+favored_weapon = "Club"
+pantheon = "Monster"
+page = 125
+
+[[deities]]
+id = "Hiatea"
+name = "Hiatea"
+alignment = "NG"
+domains = ["Animal", "Good", "Plant", "Sun"]
+favored_weapon = "Spear"
+pantheon = "Monster"
+page = 125
+
+[[deities]]
+id = "Hruggek"
+name = "Hruggek"
+alignment = "CE"
+domains = ["Chaos", "Evil", "Trickery", "War"]
+favored_weapon = "Morningstar"
+pantheon = "Monster"
+page = 125
+
+[[deities]]
+id = "Iallanis"
+name = "Iallanis"
+alignment = "NG"
+domains = ["Good", "Healing", "Strength", "Sun"]
+favored_weapon = "Battleaxe"
+pantheon = "Monster"
+page = 125
+
+[[deities]]
+id = "Ilsensine"
+name = "Ilsensine"
+alignment = "LE"
+domains = ["Evil", "Knowledge", "Law", "Magic", "Mind"]
+favored_weapon = "Unarmed Strike"
+pantheon = "Monster"
+page = 125
+
+[[deities]]
+id = "Kaelthiere"
+name = "Kaelthiere"
+alignment = "NE"
+domains = ["Destruction", "Evil", "Fire", "War"]
+favored_weapon = "Spear"
+pantheon = "Monster"
+page = 125
+
+[[deities]]
+id = "Laduguer"
+name = "Laduguer"
+alignment = "LE"
+domains = ["Domination", "Earth", "Evil", "Law", "War"]
+favored_weapon = "Warhammer"
+pantheon = "Monster"
+page = 125
+
+[[deities]]
+id = "Laogzed"
+name = "Laogzed"
+alignment = "CE"
+domains = ["Chaos", "Death", "Destruction", "Evil"]
+favored_weapon = "Javelin"
+pantheon = "Monster"
+page = 125
+
+[[deities]]
+id = "Maglubiyet"
+name = "Maglubiyet"
+alignment = "NE"
+domains = ["Chaos", "Destruction", "Evil", "Trickery"]
+favored_weapon = "Battleaxe"
+pantheon = "Monster"
+page = 125
+
+[[deities]]
+id = "Memnor"
+name = "Memnor"
+alignment = "NE"
+domains = ["Death", "Evil", "Trickery"]
+favored_weapon = "Morningstar"
+pantheon = "Monster"
+page = 125
+
+[[deities]]
+id = "Merrshaulk"
+name = "Merrshaulk"
+alignment = "CE"
+domains = ["Chaos", "Destruction", "Evil", "Plant"]
+favored_weapon = "Longsword"
+pantheon = "Monster"
+page = 125
+
+[[deities]]
+id = "Panzuriel"
+name = "Panzuriel"
+alignment = "NE"
+domains = ["Destruction", "Evil", "War", "Water"]
+favored_weapon = "Quarterstaff"
+pantheon = "Monster"
+page = 125
+
+[[deities]]
+id = "Sekolah"
+name = "Sekolah"
+alignment = "LE"
+domains = ["Evil", "Law", "Strength", "War"]
+favored_weapon = "Trident"
+pantheon = "Monster"
+page = 125
+
+[[deities]]
+id = "Semuanya"
+name = "Semuanya"
+alignment = "TN"
+domains = ["Animal", "Plant", "Water"]
+favored_weapon = "Greatclub"
+pantheon = "Monster"
+page = 125
+
+[[deities]]
+id = "Shekinester"
+name = "Shekinester"
+alignment = "TN"
+domains = ["Destruction", "Knowledge", "Magic", "Protection"]
+favored_weapon = "Dagger"
+pantheon = "Monster"
+page = 125
+
+[[deities]]
+id = "Sixin"
+name = "Sixin"
+alignment = "LE"
+domains = ["Evil", "Law", "Strength", "Travel"]
+favored_weapon = "Short Sword"
+pantheon = "Monster"
+page = 125
+
+[[deities]]
+id = "Skerrit"
+name = "Skerrit"
+alignment = "NG"
+domains = ["Animal", "Healing", "Plant", "Sun"]
+favored_weapon = "Spear"
+pantheon = "Monster"
+page = 125
+
+[[deities]]
+id = "Skoraeus Stonebones"
+name = "Skoraeus Stonebones"
+alignment = "TN"
+domains = ["Earth", "Healing", "Knowledge", "Protection"]
+favored_weapon = "Warhammer"
+pantheon = "Monster"
+page = 125
+
+[[deities]]
+id = "Stronmaus"
+name = "Stronmaus"
+alignment = "CG"
+domains = ["Chaos", "Good", "Protection", "War", "Weather"]
+favored_weapon = "Warhammer"
+pantheon = "Monster"
+page = 125
+
+[[deities]]
+id = "Surtr"
+name = "Surtr"
+alignment = "LE"
+domains = ["Evil", "Fire", "Law", "Strength", "War"]
+favored_weapon = "Greatsword"
+pantheon = "Monster"
+page = 125
+
+[[deities]]
+id = "Thrym"
+name = "Thrym"
+alignment = "CE"
+domains = ["Chaos", "Cold", "Destruction", "Evil", "War"]
+favored_weapon = "Greataxe"
+pantheon = "Monster"
+page = 125
+
+[[deities]]
+id = "Vaprak"
+name = "Vaprak"
+alignment = "CE"
+domains = ["Chaos", "Destruction", "Evil", "Strength"]
+favored_weapon = "Greatclub"
+pantheon = "Monster"
+page = 125

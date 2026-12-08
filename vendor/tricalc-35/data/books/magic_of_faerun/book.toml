@@ -1,0 +1,20 @@
+format = "gladius.book"
+id = "magic_of_faerun"
+title = "Magic of Faerun"
+zh_title = "费伦魔法"
+publisher = "Wizards of the Coast"
+edition = "3.0e_adapted"
+tier = "wotc_legacy"
+setting = "Forgotten Realms"
+stage = "rewritten"
+bahamut_pcc = "data/35e/wizards_of_the_coast/campaign_settings/forgotten_realms/magic_of_faerun/_magic_of_faerun.pcc"
+includes = [
+  "skills_and_feats.toml",
+  "classes.toml",
+  "spells.toml",
+  "materials_and_herbs.toml",
+  "specific_arms.toml",
+  "rings_rods_staves_and_artifacts.toml",
+  "wondrous_a_m.toml",
+  "wondrous_n_z_and_monsters.toml",
+]

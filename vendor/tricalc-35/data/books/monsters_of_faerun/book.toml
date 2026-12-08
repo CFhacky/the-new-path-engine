@@ -1,0 +1,16 @@
+format = "gladius.book"
+id = "monsters_of_faerun"
+title = "Monster Compendium: Monsters of Faerun"
+zh_title = "费伦怪物图鉴"
+publisher = "Wizards of the Coast"
+edition = "3.0e_adapted"
+tier = "wotc_legacy"
+setting = "Forgotten Realms"
+stage = "rewritten"
+bahamut_pcc = "data/35e/wizards_of_the_coast/campaign_settings/forgotten_realms/monsters_of_faerun/_monsters_of_faerun.pcc"
+includes = [
+  "monsters_a_g.toml",
+  "monsters_i_z.toml",
+  "dragons.toml",
+  "templates_spells_items.toml",
+]

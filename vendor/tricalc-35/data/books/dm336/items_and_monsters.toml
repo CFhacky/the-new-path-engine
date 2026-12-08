@@ -1,0 +1,190 @@
+format = "gladius.module"
+
+# ==============================================================================
+# D&D 3.5e Dragon Magazine #336 (October 2005) — Magic Items, Herbs & Monsters
+#   - Section 1: Bazaar of the Bizarre — Curios of Corruption (7 Items, pp. 70–72)
+#   - Section 2: Class Acts — Herbal Remedies (5 Wilderness Herbs, pp. 98–99)
+#   - Section 3: Template & Monster (Favored Spawn of Kyuss p. 64 &
+#                Primordial Colossus p. 89)
+#
+# Cross-Book Canonical Disambiguation & RAW Hygiene Notes:
+#   - Fleshshiver (Herb) is disambiguated from spell_compendium's Fleshshiver spell.
+#   - All monsters and templates with RAW Level Adjustment: — strictly set
+#     playability = "non_playable".
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# Section 1: Bazaar of the Bizarre — Curios of Corruption (7 Items, pp. 70–72)
+# ------------------------------------------------------------------------------
+
+[[equipment]]
+id = "Blasphemous Figurines of the Void"
+name = "Blasphemous Figurines of the Void"
+cost_gp = 14000.0
+weight_lb = 2.0
+type_tags = ["Magic", "Wondrous"]
+slot = "none"
+summary = "Set of four jade figurines in a black velvet bag (CL 5th; must be stored together nightly to recharge; 1/day each, one active at a time): Alintyl the Corruptor (+5 profane Bluff/Diplomacy 1 hr), Ilanserbli the Seductress (touch Charm Person 1 hr), Nolanlor the Devourer (30-ft. food/water spoilage and Darkness 1 hr), and Vandommezeron the Destroyer (personal Rage)."
+page = 70
+
+[[equipment]]
+id = "Brush of the Fallen Master"
+name = "Brush of the Fallen Master"
+cost_gp = 14000.0
+weight_lb = 2.0
+type_tags = ["Magic", "Wondrous", "Cursed"]
+slot = "none"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Craft (Painting)", operation = "add", value = { numerator = 20, denominator = 1 }, bonus_type = "Competence", source = { source = "dm336", reason = "Brush of the Fallen Master" } } }, source = { source = "dm336", reason = "Brush of the Fallen Master" } },
+]
+summary = "Cursed darkwood paintbrush (CL 5th) granting +20 competence bonus on Craft (painting) checks, but bestowing 1 unremovable negative level per painting created (vanishes only if discarded) and compelling weekly painting; discarding requires a 1/day Will save (DC 20 + paintings created)."
+page = 71
+
+[[equipment]]
+id = "Carcosa Codex"
+name = "The Carcosa Codex"
+cost_gp = 0.0
+weight_lb = 3.0
+type_tags = ["Magic", "Wondrous", "Artifact", "MinorArtifact"]
+slot = "none"
+summary = "Minor Artifact tome of the King in Yellow (CL 20th): reading it in full deals 2d4 Wisdom damage upon comprehension, but grants virtual Craft Wondrous Item and spell prerequisites solely to craft a Pallid Mask."
+page = 71
+
+[[equipment]]
+id = "Carnivorous Tome"
+name = "Carnivorous Tome"
+cost_gp = 75000.0
+weight_lb = 3.0
+type_tags = ["Magic", "Wondrous", "Cursed"]
+slot = "none"
+summary = "Face-bound tome (CL 17th) that blends in among ordinary books; touching it without speaking the command word triggers a Trap the Soul bite/absorption (Will DC 23 negates), destroying the victim's body and recording their likeness on one of its 101 pages."
+page = 71
+
+[[equipment]]
+id = "Fiendish Elixir"
+name = "Fiendish Elixir"
+cost_gp = 5100.0
+weight_lb = 0.5
+type_tags = ["Magic", "Potion", "Consumable"]
+slot = "none"
+summary = "Corrupted celestial-blood draught (CL 7th): for 1 hour grants +2 enhancement Strength, +2 natural armor, acid/cold resistance 5, +5 circumstance Fortitude vs. poison, alignment-keyed DR 5 (silver if lawful, cold iron if chaotic, magic if neutral), and the Extraplanar and Evil subtypes."
+page = 71
+
+[[equipment]]
+id = "Mask of Endless Laughter"
+name = "Mask of Endless Laughter"
+cost_gp = 12250.0
+weight_lb = 0.5
+type_tags = ["Magic", "Wondrous", "Cursed"]
+slot = "head"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "STAT.CHA", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Enhancement", source = { source = "dm336", reason = "Mask of Endless Laughter" } } }, source = { source = "dm336", reason = "Mask of Endless Laughter" } },
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Perform (Comedy)", operation = "add", value = { numerator = 5, denominator = 1 }, bonus_type = "Competence", source = { source = "dm336", reason = "Mask of Endless Laughter" } } }, source = { source = "dm336", reason = "Mask of Endless Laughter" } },
+]
+summary = "Cursed white porcelain harlequin mask (CL 5th): grants +2 enhancement Charisma, +5 competence Perform (comedy), and subjects comedy audiences to Tasha's Hideous Laughter (Will DC 13 negates); removing the mask forces a DC 23 Will save or death in 1d4 rounds."
+page = 72
+
+[[equipment]]
+id = "Pallid Mask"
+name = "The Pallid Mask"
+cost_gp = 10000.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous"]
+slot = "head"
+summary = "Porcelain mask marked with the Yellow Sign (CL 10th): deals 1d4 Wisdom damage when donned (unhealable while worn) and 1d4 Wisdom damage when removed (Will DC 15 negates each); creatures attempting telepathy or mind-reading against wearer take 1d6 Wisdom damage (Will DC 15 negates); casts Confusion 3/day."
+page = 72
+
+# ------------------------------------------------------------------------------
+# Section 2: Class Acts — Herbal Remedies (5 Wilderness Herbs, pp. 98–99)
+# ------------------------------------------------------------------------------
+
+[[equipment]]
+id = "Fleshshiver (Herb)"
+name = "Fleshshiver"
+cost_gp = 25.0
+weight_lb = 0.5
+type_tags = ["Goods", "Consumable", "Alchemical", "Herb"]
+slot = "none"
+summary = "Tropical medicinal mushroom (forage/prepare Survival DC 20): applied in a cool mud compress to grant a +2 alchemical bonus on Fortitude saves against nonmagical diseases for 24 hours."
+page = 98
+
+[[equipment]]
+id = "Goldencup"
+name = "Goldencup"
+cost_gp = 50.0
+weight_lb = 0.1
+type_tags = ["Goods", "Consumable", "Alchemical", "Herb"]
+slot = "none"
+summary = "Oily yellow tundra moss (forage/prepare Survival DC 25): chewed for 1 minute to grant a +2 alchemical bonus on saves vs. fear and compulsion for 30 minutes, but entering combat requires a DC 10 Will save or Confusion for the remaining duration."
+page = 98
+
+[[equipment]]
+id = "Lish Nut"
+name = "Lish Nut"
+cost_gp = 10.0
+weight_lb = 0.5
+type_tags = ["Goods", "Consumable", "Alchemical", "Herb"]
+slot = "none"
+summary = "Nutritious mountain nut (forage/prepare Survival DC 10): eating one (full-round action; a handful sustains a Medium creature for 1 day) exudes an odor for 2 hours that forces vermin touching the user to pass a DC 11 Will save or be sickened for 2d4 rounds."
+page = 98
+
+[[equipment]]
+id = "Tereeka Root"
+name = "Tereeka Root"
+cost_gp = 150.0
+weight_lb = 0.2
+type_tags = ["Goods", "Consumable", "Alchemical", "Herb"]
+slot = "none"
+summary = "Bitter white temperate tuber (forage/prepare Survival DC 30): chewed for 1 minute to numb pain for 12 hours, allowing consciousness and normal action down to -5 HP and doubling natural rest healing as if under long-term care (2 HP/level)."
+page = 99
+
+[[equipment]]
+id = "Visma Paste"
+name = "Visma Paste"
+cost_gp = 30.0
+weight_lb = 0.5
+type_tags = ["Goods", "Consumable", "Alchemical", "Herb"]
+slot = "none"
+summary = "Boiled tropical-leaf burn poultice (forage/prepare Survival DC 15): heals 1d3 points of nonlethal heat-exposure damage and grants a +2 alchemical bonus on the next save against environmental heat within 1 hour."
+page = 99
+
+# ------------------------------------------------------------------------------
+# Section 3: Template & Monster (pp. 64, 89)
+# ------------------------------------------------------------------------------
+
+[[templates]]
+id = "Favored Spawn of Kyuss"
+name = "Favored Spawn of Kyuss"
+kind = "acquired"
+playability = "non_playable"
+cr_adjustment = 2
+ability_adjustments = { STR = 4, INT = 2, WIS = 2, CHA = 2 }
+hit_die_override = "d12"
+type_override = "Undead"
+vision = ["Darkvision (60 ft.)"]
+damage_reduction = ["5/silver"]
+type_tags = ["Template", "Acquired", "Undead"]
+effects = [
+  { phase = "template", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "dm336", reason = "Favored Spawn of Kyuss natural armor" } } }, source = { source = "dm336", reason = "Favored Spawn of Kyuss natural armor" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Create Spawn / Kyuss Worm Transfer (Su: fling or melee-implant burrowing green worms dealing Int/Con damage and spawning undead), Fear Aura (Su), Fast Healing 5 (10 at 10+ HD), DR 5/silver (10/silver at 10+ HD), Turn Resistance +3 & Bonus Feat (Improved Unarmed Strike)" }, source = { source = "dm336", reason = "Favored Spawn of Kyuss traits" } },
+]
+summary = "Acquired Chaotic Evil intelligent Undead template for champions blessed by Kyuss: d12 HD, +4 Str, +2 Int, +2 Wis, +2 Cha, +4 natural armor, Improved Unarmed Strike, Turn Resistance +3, Fast Healing 5 (10 at 10+ HD), DR 5/silver (10/silver at 10+ HD), Fear Aura, and burrowing Kyuss worms. CR +2 (<=9 HD) or +3 (10+ HD); LA —."
+page = 64
+
+[[races]]
+id = "Primordial Colossus"
+name = "Primordial Colossus"
+size = "C"
+speed_feet = 40
+creature_type = "Construct"
+ability_adjustments = { STR = 50, DEX = -2, CHA = -10 }
+vision = ["Darkvision (60 ft.)", "Low-Light"]
+playability = "non_playable"
+racial_hd = 54
+racial_hit_die = 10
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 25, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "dm336", reason = "Primordial Colossus stone-and-earth hide" } } }, source = { source = "dm336", reason = "Primordial Colossus stone-and-earth hide" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "DR 15/adamantine, Construct Traits, Impassive (Ex: foes may scale its 300-ft. body with Climb DC 20; failed checks while moving deal 4d8+19 damage) & Vital Sigil Weak Points" }, source = { source = "dm336", reason = "Primordial Colossus traits" } },
+]
+summary = "Colossal Construct (300-ft.-tall elemental monolith; Str 61, Dex 9, Con —, Int —, Wis 11, Cha 1); 54d10+80 HD, CR 18, LA —; speed 40 ft.; +25 natural armor, DR 15/adamantine; Impassive climbable frame (Climb DC 20; 4d8+19 shake/fall damage) and vital weak-point sigils."
+page = 89

@@ -1,0 +1,359 @@
+format = "gladius.module"
+
+# ==============================================================================
+# Sword & Fist (3.0e) — Chapter 2: Prestige Classes M–W (9 classes, pp. 27–39)
+# Incorporates Official WotC Sword & Fist Web Errata (2001-05).
+# ==============================================================================
+
+[[classes]]
+id = "Master of Chains"
+name = "Master of Chains"
+zh_name = "锁链大师"
+description = "10-level nongood chain fighter binding, armor-wrapping, double-wielding, deflecting, bleeding, and animating chains."
+kind = "prestige"
+hit_die = 10
+max_level = 10
+attack = "full"
+fortitude = "poor"
+reflex = "good"
+will = "poor"
+skill_points = 4
+class_skills = ["Balance", "Climb", "Craft", "Escape Artist", "Hide", "Intimidate", "Open Lock"]
+page = 27
+requirements = [
+  { alignment = { allowed = ["LN", "TN", "CN", "LE", "NE", "CE"] } },
+  { stat = { stat = "INT", min = 13 } },
+  { skill_ranks = { specs = [{ name = "Escape Artist", is_type = false, min_ranks = 6 }, { name = "Intimidate", is_type = false, min_ranks = 4 }, { name = "Open Lock", is_type = false, min_ranks = 4 }], min_count = 3 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Exotic Weapon Proficiency (Spiked Chain)" }, { kind = "name", value = "Exotic Weapon Proficiency" }, { kind = "name", value = "Exotic Weapon Proficiency (3.0e)" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Expertise" }, { kind = "name", value = "Combat Expertise" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Improved Disarm" }, { kind = "name", value = "Improved Disarm (3.0e)" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Improved Trip" }, { kind = "name", value = "Improved Trip (3.0e)" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Weapon Focus (Spiked Chain)" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Weapon Specialization (Spiked Chain)" }], excluded = [], min_count = 1 } },
+]
+features = [
+  { level = 1, name = "Scare 1/day", summary = "Su: Rattle chains as a standard action to induce Scare (CL = class level; no added weapon or armor proficiencies)." },
+  { level = 2, name = "Climb Fighting", summary = "Keep Dexterity to AC and incur no attack penalties while climbing ropes or chains; gain +2 dodge AC when hanging from a chain able to swing >5 ft." },
+  { level = 3, name = "Superior Weapon Focus", summary = "+1 bonus on attack rolls with a spiked chain (stacks with Weapon Focus)." },
+  { level = 4, name = "Chain Bind", summary = "Full-round action with 10+ ft. chain and lock entangles a Small, Medium, or Large foe as a net (Escape Artist DC 25, Burst DC 30; spiked chain deals 1 damage/round unless motionless)." },
+  { level = 5, name = "Chain Armor & Double Chain", summary = "Wrap 20+ ft. of chain for +5 armor AC (ACP -2, no max Dex, 30% ASF, full speed); switch spiked chain each round between a reach weapon and a double weapon." },
+  { level = 6, name = "Extra Lash & Deflect Attacks", summary = "Full attack with spiked chain deals +1d6 damage; Ex: move-equivalent spinning chain grants +4 deflection AC against attacks from a chosen 180-degree arc." },
+  { level = 7, name = "Superior Weapon Specialization", summary = "+2 bonus on damage rolls with a chain or spiked chain (stacks with Weapon Specialization)." },
+  { level = 8, name = "Superior Spiked Chain", summary = "Modify spiked chain with detachable barbs (25 gp, 10 gp per 5 uses) inflicting 1 bleed/round until Heal DC 15 or magical healing." },
+  { level = 9, name = "Swinging Attack", summary = "Full-round swing from an overhead chain at a foe within 10 ft.: target is treated as flat-footed, +2 attack bonus, and +3d6 bonus damage." },
+  { level = 10, name = "Chain Mastery", summary = "Su: 3 + Cha bonus times/day animate up to 50 ft. of chain (as Animate Rope) for 10 rounds." },
+]
+[classes.magic]
+
+[[classes]]
+id = "Master Samurai"
+name = "Master Samurai"
+zh_name = "剑豪武士"
+description = "10-level honorable retainer mastering two-handed katana strikes (2x Str damage), counter-delaying Blades of Fury, Supreme Cleave, Supreme Mobility, and ki-charged blows."
+kind = "prestige"
+hit_die = 10
+max_level = 10
+attack = "full"
+fortitude = "poor"
+reflex = "good"
+will = "good"
+skill_points = 2
+class_skills = ["Intimidate", "Jump", "Knowledge (Code of Martial Honor)", "Knowledge (Nobility and Royalty)", "Ride", "Tumble"]
+page = 29
+requirements = [
+  { alignment = { allowed = ["LG", "LN", "LE"] } },
+  { total_bab = { min = 5 } },
+  { skill_ranks = { specs = [{ name = "Intimidate", is_type = false, min_ranks = 4 }, { name = "Knowledge (Nobility and Royalty)", is_type = false, min_ranks = 4 }, { name = "Ride", is_type = false, min_ranks = 4 }], min_count = 3 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Cleave" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Improved Initiative" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Mounted Archery" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Mounted Combat" }, { kind = "name", value = "Mounted Combat (3.0e)" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Power Attack" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Weapon Focus (Bastard Sword)" }, { kind = "name", value = "Weapon Focus (Katana)" }], excluded = [], min_count = 1 } },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency, Code of Conduct & Support", summary = "Proficient with all simple and martial weapons, all armor, and shields (Errata sets Hit Die to d10); bound by martial code of honor; feudal lord provides upkeep and masterwork arms unless ronin." },
+  { level = 1, name = "Great Cleave & Tumble +2", summary = "Gain Great Cleave as a bonus feat and +2 competence bonus on Tumble checks." },
+  { level = 2, name = "Supreme Cleave & Blades of Fury", summary = "Take a 5-ft. step before Cleave or Great Cleave attacks; gain +2 on katana attack and damage rolls when delaying your action until after being attacked in melee that round." },
+  { level = 3, name = "Supreme Mobility", summary = "+6 dodge bonus to AC against movement-provoked AoOs (supersedes Mobility)." },
+  { level = 4, name = "Blades of Death", summary = "Add double your Strength modifier (2x Str) to damage rolls when wielding a katana two-handed." },
+  { level = 5, name = "Ki Strength 1/day (Ex)", summary = "Errata (Ex): Channel ki for +2 Strength lasting Wisdom bonus rounds (2/day at 7th, 3/day at 9th)." },
+  { level = 6, name = "Ki Attack 1/day (Ex)", summary = "Errata (Ex): Free action imbues melee weapon until next hit to bypass damage reduction as a magic weapon with enhancement bonus equal to Wisdom modifier (2/day at 8th, 3/day at 10th)." },
+  { level = 7, name = "Ki Strength 2/day", summary = "Ki Strength usable 2/day." },
+  { level = 8, name = "Ki Attack 2/day", summary = "Ki Attack usable 2/day." },
+  { level = 9, name = "Ki Strength 3/day", summary = "Ki Strength usable 3/day." },
+  { level = 10, name = "Ki Attack 3/day", summary = "Ki Attack usable 3/day." },
+]
+[classes.magic]
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple", "Martial"], weapons = [], armor = ["light", "medium", "heavy"], shields = ["buckler", "light", "heavy", "tower"] },
+]
+
+[[classes]]
+id = "Ninja of the Crescent Moon"
+name = "Ninja of the Crescent Moon"
+zh_name = "新月忍者"
+description = "10-level shadow assassin stacking Monk-like unarmored AC and +1d6 to +5d6 Sneak Attack with hypnotic Kuji-Kiri gestures, Silencing Attack, Invisibility, Gaseous Form, 60-ft. Blindsight, and free-action Ethereal Jaunt."
+kind = "prestige"
+hit_die = 8
+max_level = 10
+attack = "three_quarter"
+fortitude = "poor"
+reflex = "good"
+will = "poor"
+skill_points = 4
+class_skills = ["Alchemy", "Balance", "Climb", "Craft", "Escape Artist", "Hide", "Jump", "Listen", "Move Silently", "Swim", "Tumble"]
+page = 30
+requirements = [
+  { total_bab = { min = 6 } },
+  { skill_ranks = { specs = [{ name = "Hide", is_type = false, min_ranks = 10 }, { name = "Move Silently", is_type = false, min_ranks = 10 }], min_count = 2 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Deflect Arrows" }, { kind = "name", value = "Deflect Arrows (3.0e)" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Improved Unarmed Strike" }, { kind = "name", value = "Improved Unarmed Strike (3.0e)" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Quick Draw" }], excluded = [], min_count = 1 } },
+  { special_ability = { prefixes = ["Evasion"], min_count = 1 } },
+]
+features = [
+  { level = 1, name = "Monk-Like AC Bonuses & Sneak Attack +1d6", summary = "Unarmored and unshielded, add Wisdom bonus to AC plus +1 at 5th and +2 at 10th (stacks with Monk AC); +1d6 Sneak Attack (+1d6 every odd level to +5d6 at 9th; stacks)." },
+  { level = 2, name = "Improved Evasion & Kuji-Kiri (Sp)", summary = "Take half damage on failed Reflex saves; Sp (Errata): 1/level/day standard action hypnotic gestures affect 2d4 + class level HD as Hypnotic Pattern (Will DC 12 + Cha bonus)." },
+  { level = 3, name = "Poison Use & Sneak Attack +2d6", summary = "Never risk self-poisoning when applying poison to a weapon; Sneak Attack +2d6." },
+  { level = 4, name = "Fast Climb & Silencing Attack (Su)", summary = "Climb half speed as move action or full speed as full-round action while keeping Dex to AC; Su (Errata): melee hit vs. flat-footed foe prevents speech and verbal spells for 1 round." },
+  { level = 5, name = "Fast Sneak, AC +1 & Sneak Attack +3d6", summary = "Move at full normal speed while using Hide and Move Silently with no penalty; unarmored AC +1; Sneak Attack +3d6." },
+  { level = 6, name = "Invisibility (Sp) & Opportunist", summary = "Sp (Errata): 1/level/day self Invisibility; 1/round make a melee AoO against a foe just damaged in melee by an ally." },
+  { level = 7, name = "Gaseous Form 1/day (Sp) & Sneak Attack +4d6", summary = "Sp (Errata): 1/day full-round action Gaseous Form for 1 round/level; Sneak Attack +4d6." },
+  { level = 8, name = "Improved Kuji-Kiri (Sp)", summary = "Sp (Errata): Kuji-Kiri affects 3d6 + class level HD with Will save DC 15 + Cha bonus." },
+  { level = 9, name = "Blindsight 60 ft. (Ex) & Sneak Attack +5d6", summary = "Ex (Errata): Gain 60-ft. blindsight; Sneak Attack +5d6." },
+  { level = 10, name = "Always Sneaky, Ethereal Jaunt 3/day (Sp) & AC +2", summary = "Always take 10 on Hide and Move Silently; Sp (Errata): 3/day free-action Ethereal Jaunt lasting 1 round; unarmored AC +2." },
+]
+[classes.magic]
+
+[[classes]]
+id = "Order of the Bow Initiate (3.0e)"
+name = "Order of the Bow Initiate (3.0e)"
+zh_name = "弓道修会武者 (3.0e)"
+description = "3.0e Printing: d10 philosophical master archer gaining full-attack Ranged Sneak Attack (+1d6 to +5d6), Close Combat Shot, Wis+Dex-stacking Zen Archery, Free Attack on ally AoOs, and wall-ricochet Banked Shots."
+kind = "prestige"
+hit_die = 10
+max_level = 10
+attack = "full"
+fortitude = "poor"
+reflex = "good"
+will = "good"
+skill_points = 2
+class_skills = ["Craft", "Knowledge (Religion)", "Ride", "Spot", "Swim"]
+page = 32
+requirements = [
+  { total_bab = { min = 5 } },
+  { skill_ranks = { specs = [{ name = "Knowledge (Religion)", is_type = false, min_ranks = 2 }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Point Blank Shot" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Precise Shot" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Rapid Shot" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Weapon Focus (Longbow)" }, { kind = "name", value = "Weapon Focus (Composite Longbow)" }, { kind = "name", value = "Weapon Focus (Shortbow)" }, { kind = "name", value = "Weapon Focus (Composite Shortbow)" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Weapon Specialization (Longbow)" }, { kind = "name", value = "Weapon Specialization (Composite Longbow)" }, { kind = "name", value = "Weapon Specialization (Shortbow)" }, { kind = "name", value = "Weapon Specialization (Composite Shortbow)" }], excluded = [], min_count = 1 } },
+]
+features = [
+  { level = 1, name = "Ranged Sneak Attack +1d6", summary = "Deal +1d6 sneak attack damage on ranged attacks within 30 ft. whenever target is denied Dexterity to AC (+2d6 at 3rd, +3d6 at 5th, +4d6 at 8th, +5d6 at 10th; stacks with Rogue Sneak Attack; no added proficiencies)." },
+  { level = 2, name = "Close Combat Shot", summary = "Attack with a ranged weapon in a threatened area without provoking attacks of opportunity." },
+  { level = 3, name = "Ranged Sneak Attack +2d6", summary = "Ranged Sneak Attack rises to +2d6." },
+  { level = 4, name = "Superior Weapon Focus", summary = "+1 bonus on all attack rolls with your bow (stacks with Weapon Focus)." },
+  { level = 5, name = "Ranged Sneak Attack +3d6", summary = "Ranged Sneak Attack rises to +3d6." },
+  { level = 6, name = "Free Attack & Zen Archery", summary = "1/round when an ally in line of sight gains an AoO against a foe, make 1 free-action ranged attack at highest BAB against that foe; gain Zen Archery free (if already possessed, Wisdom modifier stacks with Dexterity modifier on ranged attacks)." },
+  { level = 7, name = "Superior Weapon Specialization", summary = "+2 bonus on all damage rolls with a longbow or shortbow (stacks with Weapon Specialization)." },
+  { level = 8, name = "Ranged Sneak Attack +4d6", summary = "Ranged Sneak Attack rises to +4d6." },
+  { level = 9, name = "Banked Shot (Ex)", summary = "Ex: Full-round action fires an arrow off a wall at a target within 20 ft. of (but not adjacent to) the wall, treating the target as flat-footed for AC and damage." },
+  { level = 10, name = "Ranged Sneak Attack +5d6", summary = "Ranged Sneak Attack reaches +5d6." },
+]
+[classes.magic]
+
+[[classes]]
+id = "Ravager (3.0e)"
+name = "Ravager (3.0e)"
+zh_name = "屠戮者 (3.0e)"
+description = "3.0e Printing: Ferocious devoted marauder of Erythnul (allowing Chaotic Neutral, Neutral Evil, or Chaotic Evil) delivering level-scaled Pain Touch, Aura of Fear, Cruelest Cut Con damage, and touch-delivered Visage of Terror."
+kind = "prestige"
+hit_die = 10
+max_level = 10
+attack = "full"
+fortitude = "good"
+reflex = "poor"
+will = "poor"
+skill_points = 2
+class_skills = ["Intimidate", "Knowledge (Religion)", "Move Silently", "Profession", "Ride"]
+page = 33
+requirements = [
+  { alignment = { allowed = ["CN", "NE", "CE"] } },
+  { total_bab = { min = 5 } },
+  { skill_ranks = { specs = [{ name = "Intimidate", is_type = false, min_ranks = 3 }, { name = "Knowledge (Religion)", is_type = false, min_ranks = 3 }, { name = "Wilderness Lore", is_type = false, min_ranks = 4 }], min_count = 3 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Dirty Fighting" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Power Attack" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Sunder" }, { kind = "name", value = "Improved Sunder" }], excluded = [], min_count = 1 } },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency & Pain Touch 1/day", summary = "Proficient with all simple and martial weapons, all armor, and shields (special entry: Ravager initiation); Su: unarmed touch deals 1d8 + class level damage, or weapon hit adds +1d4 + class level damage (2/day at 4th, 3/day at 7th, 4/day at 10th)." },
+  { level = 2, name = "Aura of Fear 10 ft. 1/day", summary = "Su: Enemies within 10 ft. suffer -2 morale penalty on all saves (20 ft. 2/day at 5th; 30 ft. 3/day at 8th)." },
+  { level = 3, name = "Cruelest Cut 1/day", summary = "Su: Declare before melee attack rolls to deal 1d4 temporary Constitution damage in addition to normal damage on one hit (2/day at 6th, 3/day at 9th)." },
+  { level = 4, name = "Pain Touch 2/day", summary = "Pain Touch usable 2/day." },
+  { level = 5, name = "Aura of Fear 20 ft. 2/day", summary = "Aura of Fear expands to 20 ft. 2/day." },
+  { level = 6, name = "Cruelest Cut 2/day", summary = "Cruelest Cut usable 2/day." },
+  { level = 7, name = "Pain Touch 3/day", summary = "Pain Touch usable 3/day." },
+  { level = 8, name = "Aura of Fear 30 ft. 3/day", summary = "Aura of Fear expands to 30 ft. 3/day." },
+  { level = 9, name = "Cruelest Cut 3/day", summary = "Cruelest Cut usable 3/day." },
+  { level = 10, name = "Visage of Terror 1/day & Pain Touch 4/day", summary = "Sp: 1/day standard action touch-delivered Phantasmal Killer (save DC 14 + class level); Pain Touch 4/day." },
+]
+[classes.magic]
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple", "Martial"], weapons = [], armor = ["light", "medium", "heavy"], shields = ["buckler", "light", "heavy", "tower"] },
+]
+
+[[classes]]
+id = "Red Avenger"
+name = "Red Avenger"
+zh_name = "赤红复仇者"
+description = "10-level ki-channeling martial artist unleashing 30-ft. sonic Stunning and Deadly Shouts, Wisdom-boosted saves and skills, Ki Healing, and 10th-level double-Wisdom Free Ki."
+kind = "prestige"
+hit_die = 8
+max_level = 10
+attack = "three_quarter"
+fortitude = "good"
+reflex = "good"
+will = "good"
+skill_points = 4
+class_skills = ["Balance", "Gather Information", "Hide", "Listen", "Move Silently", "Spot", "Tumble"]
+page = 34
+requirements = [
+  { total_bab = { min = 5 } },
+  { skill_ranks = { specs = [{ name = "Listen", is_type = false, min_ranks = 8 }, { name = "Tumble", is_type = false, min_ranks = 8 }], min_count = 2 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Improved Unarmed Strike" }, { kind = "name", value = "Improved Unarmed Strike (3.0e)" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Stunning Fist" }, { kind = "name", value = "Stunning Fist (3.0e)" }], excluded = [], min_count = 1 } },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency, Ki & Stunning Shout 1/day", summary = "Proficient with simple weapons, light and medium armor, and shields (Monks may freely multiclass); Sp: 30-ft. sonic cone stuns all targets for 1 round unless Fortitude save succeeds (DC 15 + Wis mod; 2/day at 5th, 3/day at 9th)." },
+  { level = 2, name = "Ki Save", summary = "Ex: 1/level/day declare before rolling to add Wisdom bonus to one saving throw." },
+  { level = 3, name = "Ki Skill", summary = "Ex: 1/level/day declare before rolling to add Wisdom bonus to one Red Avenger class skill check." },
+  { level = 4, name = "Ki Healing", summary = "Sp: Lay on hands to heal up to class level x Wisdom bonus hit points per day (divisible among multiple recipients)." },
+  { level = 5, name = "Deadly Shout 1/day & Stunning Shout 2/day", summary = "Sp: 30-ft. sonic cone deals 3d6 + Wis mod damage (Fort DC 15 + Wis bonus half; 2/day at 9th); Stunning Shout 2/day." },
+  { level = 8, name = "Greater Ki Healing", summary = "Sp: Daily Ki Healing pool doubles to 2 x class level x Wisdom bonus hit points." },
+  { level = 9, name = "Stunning Shout 3/day & Deadly Shout 2/day", summary = "Stunning Shout 3/day and Deadly Shout 2/day." },
+  { level = 10, name = "Free Ki", summary = "Add double your Wisdom bonus (2x Wis) whenever using any ki-imbued Red Avenger class ability." },
+]
+[classes.magic]
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple"], weapons = [], armor = ["light", "medium"], shields = ["buckler", "light", "heavy"] },
+]
+
+[[classes]]
+id = "Tribal Protector"
+name = "Tribal Protector"
+zh_name = "部族守护者"
+description = "10-level non-PHB humanoid/monstrous-humanoid homeland champion gaining Fighter bonus feats, Tribal Enemy precision, Wild Fighting flurries, Homeland deflection AC, and Smite."
+kind = "prestige"
+hit_die = 10
+max_level = 10
+attack = "full"
+fortitude = "good"
+reflex = "good"
+will = "poor"
+skill_points = 2
+class_skills = ["Bluff", "Climb", "Craft", "Hide", "Intimidate", "Intuit Direction", "Jump", "Move Silently", "Sense Motive", "Wilderness Lore"]
+feat_pools = [
+  { id = "tribal_protector_bonus", name = "Tribal Protector Bonus Feat", levels = [1, 5, 9], allowed_types = ["Fighter"] },
+]
+page = 35
+requirements = [
+  { total_bab = { min = 5 } },
+  { skill_ranks = { specs = [{ name = "Wilderness Lore", is_type = false, min_ranks = 4 }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Cleave" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Great Cleave" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Power Attack" }], excluded = [], min_count = 1 } },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency, Bonus Feat, Tribal Enemy & Homeland", summary = "Proficient with simple/martial weapons, all armor, and shields (non-core humanoid/monstrous humanoid matching tribe's alignment); Fighter bonus feat; +3 Bluff, Sense Motive, and weapon damage (<=30 ft.) vs. chosen Tribal Enemy (stacks with Favored Enemy); +2 Hide, Intuit Direction, Move Silently, and Wilderness Lore in tribal homeland." },
+  { level = 2, name = "Wild Fighting (Ex)", summary = "Ex: Gain 1 extra attack per round at highest BAB while taking a -2 penalty on all attacks (including AoOs) for the round." },
+  { level = 3, name = "Terrain AC Bonus +2", summary = "+2 deflection bonus to AC while within tribal homeland (+3 at 6th, +4 at 8th)." },
+  { level = 4, name = "Smite 1/day (Su)", summary = "Su: Declare before 1 melee attack against a Tribal Enemy to gain +4 attack bonus and +class level damage (2/day at 7th, 3/day at 10th)." },
+  { level = 5, name = "Bonus Feat", summary = "Second Fighter bonus feat." },
+  { level = 6, name = "Terrain AC Bonus +3", summary = "Homeland deflection bonus rises to +3." },
+  { level = 7, name = "Smite 2/day", summary = "Smite usable 2/day." },
+  { level = 8, name = "Terrain AC Bonus +4", summary = "Homeland deflection bonus reaches +4." },
+  { level = 9, name = "Bonus Feat", summary = "Third Fighter bonus feat." },
+  { level = 10, name = "Smite 3/day", summary = "Smite usable 3/day." },
+]
+[classes.magic]
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple", "Martial"], weapons = [], armor = ["light", "medium", "heavy"], shields = ["buckler", "light", "heavy", "tower"] },
+]
+
+[[classes]]
+id = "Warmaster"
+name = "Warmaster"
+zh_name = "战争统帅"
+description = "10-level battlefield commander elevating Leadership score, inspiring troops with Battle Cries and Battle Standards, rallying allies down to -10 hp, and earning progressively grander strongholds."
+kind = "prestige"
+hit_die = 10
+max_level = 10
+attack = "full"
+fortitude = "good"
+reflex = "poor"
+will = "poor"
+skill_points = 4
+class_skills = ["Bluff", "Craft", "Diplomacy", "Intimidate", "Knowledge", "Profession", "Ride", "Sense Motive"]
+page = 37
+requirements = [
+  { alignment = { allowed = ["LG", "NG", "LN", "TN"] } },
+  { total_bab = { min = 7 } },
+  { skill_ranks = { specs = [{ name = "Diplomacy", is_type = false, min_ranks = 5 }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Leadership" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Weapon Specialization" }], excluded = [], min_count = 1 } },
+]
+features = [
+  { level = 1, name = "Brotherhood & Leadership Bonus +1", summary = "+4 competence on Diplomacy checks with other Warmasters; +1 bonus to Leadership score (+1 every odd level to +5 at 9th)." },
+  { level = 2, name = "Battle Cry (Su)", summary = "Su: 1/level/day Inspire Courage (as Bard) lasting Charisma bonus rounds." },
+  { level = 3, name = "Direct Troops (Su) & Leadership Bonus +2", summary = "Su: Full-round action grants allies within 30 ft. +2 competence on either attacks or skill checks for Cha bonus rounds; Leadership +2." },
+  { level = 4, name = "Rally Troops (Su) & Tower", summary = "Su: Allies within 30 ft. gain a second save vs. active fear/charm effects (and reduce failed fear severity by 1 step); patron builds a 3-story stone tower." },
+  { level = 5, name = "Hard March & Leadership Bonus +3", summary = "Companions gain +4 morale on Constitution checks for forced marches and extended exertion; Leadership +3." },
+  { level = 6, name = "Keep", summary = "Patron builds a fortified 15–25 room stone keep." },
+  { level = 7, name = "Battle Standard (Su) & Leadership Bonus +4", summary = "Su: Allies within 30 ft. of your held heraldic standard continuously gain Battle Cry and Rally Troops (-1 morale attack/damage if captured); Leadership +4." },
+  { level = 8, name = "Castle", summary = "Patron surrounds keep with a 15-ft. high, 10-ft. thick four-tower curtain wall." },
+  { level = 9, name = "Die for Your Country (Su) & Leadership Bonus +5", summary = "Su: Allies within 30 ft. continue fighting while disabled or dying without penalty until reaching -10 hp; Leadership +5." },
+  { level = 10, name = "Huge Castle", summary = "Patron expands stronghold into a 20-ft. high, 10-ft. thick six-tower castle complex with baileys and outbuildings." },
+]
+[classes.magic]
+
+[[classes]]
+id = "Weapon Master"
+name = "Weapon Master"
+zh_name = "武器大师"
+description = "10-level transcendent master of a single Weapon of Choice maximizing base weapon dice via Ki Damage, raising critical multiplier, stacking +2 threat range after multipliers, and executing standard-action Ki Whirlwind Attacks."
+kind = "prestige"
+hit_die = 10
+max_level = 10
+attack = "full"
+fortitude = "poor"
+reflex = "good"
+will = "poor"
+skill_points = 2
+class_skills = ["Intimidate", "Knowledge (Weaponry)", "Listen", "Sense Motive", "Spot"]
+page = 38
+requirements = [
+  { total_bab = { min = 5 } },
+  { stat = { stat = "DEX", min = 13 } },
+  { skill_ranks = { specs = [{ name = "Intimidate", is_type = false, min_ranks = 4 }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Combat Reflexes" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Dodge" }, { kind = "name", value = "Dodge (3.0e)" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Expertise" }, { kind = "name", value = "Combat Expertise" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Mobility" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Weapon Focus" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Whirlwind Attack" }], excluded = [], min_count = 1 } },
+]
+features = [
+  { level = 1, name = "Ki Damage (1/level/day)", summary = "1/level/day after hitting with your weapon of choice on a non-critical hit, deal maximum base weapon damage instead of rolling (Monks may freely multiclass; special entry: masterwork weapon of choice unless unarmed)." },
+  { level = 2, name = "Increased Multiplier 1/day", summary = "Declare before rolling damage to increase your weapon of choice's critical multiplier by +1 (+1/day every even level to 5/day at 10th)." },
+  { level = 3, name = "Superior Weapon Focus", summary = "+1 bonus on all attack rolls with your weapon of choice (stacks with Weapon Focus)." },
+  { level = 4, name = "Increased Multiplier 2/day", summary = "Increased Multiplier usable 2/day." },
+  { level = 5, name = "Superior Combat Reflexes", summary = "Make up to Dexterity modifier + Wisdom modifier attacks of opportunity per round." },
+  { level = 6, name = "Increased Multiplier 3/day", summary = "Increased Multiplier usable 3/day." },
+  { level = 7, name = "Ki Critical", summary = "Gain Improved Critical with your weapon of choice for free; if you already possess Improved Critical, add +2 to its critical threat range (applied last after Improved Critical and keen multipliers)." },
+  { level = 8, name = "Increased Multiplier 4/day", summary = "Increased Multiplier usable 4/day." },
+  { level = 9, name = "Ki Whirlwind Attack", summary = "Execute a Whirlwind Attack as a standard action rather than a full-attack action (max 1/round)." },
+  { level = 10, name = "Increased Multiplier 5/day", summary = "Increased Multiplier usable 5/day." },
+]
+[classes.magic]

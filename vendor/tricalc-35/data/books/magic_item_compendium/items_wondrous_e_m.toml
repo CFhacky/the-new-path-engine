@@ -1,0 +1,1592 @@
+format = "gladius.module"
+# Magic Item Compendium (3.5e + Official Errata) — Wondrous Items E–M (153 entries)
+
+[[equipment]]
+id = "Eagle Claw Talisman"
+name = "Eagle Claw Talisman"
+cost_gp = 1000.0
+weight_lb = 0.0
+slot = "neck"
+type_tags = ["Wondrous", "Magic", "Throat", "Neckwear"]
+page = 96
+summary = "Swift (command), 3/day: gain +5 competence bonus on Strength checks and unarmed strike damage rolls made to break or burst objects. Aura: Faint evocation (Errata); CL 3rd."
+
+[[equipment]]
+id = "Ehlonna's Seed Pouch"
+name = "Ehlonna's Seed Pouch"
+cost_gp = 1400.0
+weight_lb = 4.0
+slot = "none"
+type_tags = ["Relic", "Wondrous", "Magic", "Tools", "Slotless"]
+page = 158
+summary = "Relic (Ehlonna; LG, NG, CG, TN): yields 3 acorns/day functioning as goodberry for LG, NG, CG, or N users. With True Believer + 15 HD (or 8th-level divine spell sacrifice), throwing an acorn up to 100 ft. creates a changestaff treant (1 hr), wall of thorns, or fire seeds (11d6 fire). Aura: Strong transmutation; CL 20th."
+
+[[equipment]]
+id = "Electric Eel Elixir"
+name = "Electric Eel Elixir"
+cost_gp = 400.0
+weight_lb = 0.0
+slot = "none"
+type_tags = ["Wondrous", "Magic", "Tools", "Held", "Consumable"]
+page = 158
+summary = "Standard (manipulation), consumable: turns skin silvery for 12 hours, granting +1 enhancement bonus to existing natural armor and ability to deliver one melee touch attack dealing electricity damage. Aura: Faint transmutation; CL 5th."
+
+[[equipment]]
+id = "Elixir of Adamantine Blood"
+name = "Elixir of Adamantine Blood"
+cost_gp = 500.0
+weight_lb = 1.0
+slot = "none"
+type_tags = ["Wondrous", "Magic", "Tools", "Held", "Consumable"]
+page = 158
+summary = "Standard (manipulation), consumable: gain 10 temporary hit points for 1 hour (20 temporary HP while wearing adamantine armor; non-stacking). Aura: Faint abjuration; CL 5th."
+
+[[equipment]]
+id = "Elixir of Flaming Fists"
+name = "Elixir of Flaming Fists"
+cost_gp = 300.0
+weight_lb = 0.0
+slot = "none"
+type_tags = ["Wondrous", "Magic", "Tools", "Held", "Consumable"]
+page = 159
+summary = "Standard (manipulation), consumable: unarmed strikes deal +1d6 fire damage for 1 minute (10 rounds). Aura: Faint evocation; CL 5th."
+
+[[equipment]]
+id = "Empowered Spellshard 1st"
+name = "Empowered Spellshard 1st"
+cost_gp = 1500.0
+weight_lb = 0.25
+slot = "neck"
+type_tags = ["Wondrous", "Magic", "Throat", "Neckwear"]
+page = 96
+summary = "Swift (mental), 3/day: attuned to one 1st-level arcane spell; empowers that spell as Empower Spell without increasing spell slot level or casting time. Aura: Moderate transmutation; CL 11th."
+
+[[equipment]]
+id = "Empowered Spellshard 2nd"
+name = "Empowered Spellshard 2nd"
+cost_gp = 3000.0
+weight_lb = 0.25
+slot = "neck"
+type_tags = ["Wondrous", "Magic", "Throat", "Neckwear"]
+page = 96
+summary = "Swift (mental), 3/day: attuned to one 2nd-level arcane spell; empowers that spell as Empower Spell without increasing spell slot level or casting time. Aura: Moderate transmutation; CL 11th."
+
+[[equipment]]
+id = "Empowered Spellshard 3rd"
+name = "Empowered Spellshard 3rd"
+cost_gp = 6000.0
+weight_lb = 0.25
+slot = "neck"
+type_tags = ["Wondrous", "Magic", "Throat", "Neckwear"]
+page = 96
+summary = "Swift (mental), 3/day: attuned to one 3rd-level arcane spell; empowers that spell as Empower Spell without increasing spell slot level or casting time. Aura: Moderate transmutation; CL 11th."
+
+[[equipment]]
+id = "Enduring Amulet"
+name = "Enduring Amulet"
+cost_gp = 1500.0
+weight_lb = 0.0
+slot = "neck"
+type_tags = ["Wondrous", "Magic", "Throat", "Neckwear"]
+page = 97
+summary = "Continuous endure elements; 3 charges/day (immediate command, renew at dawn) grant cold and fire resistance 10 (1 charge), 15 (2 charges), or 20 (3 charges) for 1 round. Aura: Faint abjuration; CL 5th."
+
+[[equipment]]
+id = "Enemy Spirit Pouch"
+name = "Enemy Spirit Pouch"
+cost_gp = 2100.0
+weight_lb = 1.0
+slot = "neck"
+type_tags = ["Wondrous", "Magic", "Throat", "Neckwear"]
+page = 97
+summary = "Keyed to one creature type: continuous +1 bonus on attack rolls vs. that creature type (or increases ranger favored enemy bonus by +2). Inflicts 1 negative level while worn by a creature of the keyed type. Aura: Faint divination; CL 5th."
+
+[[equipment]]
+id = "Enveloping Pit"
+name = "Enveloping Pit"
+cost_gp = 3600.0
+weight_lb = 0.0
+slot = "none"
+type_tags = ["Relic", "Wondrous", "Magic", "Tools", "Slotless"]
+page = 159
+summary = "Relic (Kurtulmak; LE, LN, NE): unfolds into a 10-ft. by 10-ft., 50-ft.-deep extradimensional pit (like portable hole). With True Believer + 9 HD (or 5th-level divine spell sacrifice), open or close the pit remotely from up to 60 ft. as a swift command action. Aura: Strong conjuration; CL 20th."
+
+[[equipment]]
+id = "Essentia Helm"
+name = "Essentia Helm"
+cost_gp = 3000.0
+weight_lb = 3.0
+slot = "head"
+type_tags = ["Wondrous", "Magic", "Head", "Headgear"]
+page = 97
+summary = "Free (mental), 1/day: fills one soulmeld, incarnum feat, or essentia receptacle with its maximum essentia capacity (without draining your pool) for 1 round. Aura: None (Errata); ML 9th."
+
+[[equipment]]
+id = "Essentia Jewel"
+name = "Essentia Jewel"
+cost_gp = 400.0
+weight_lb = 0.0
+slot = "none"
+type_tags = ["Wondrous", "Magic", "Tools", "Slotless", "Consumable"]
+page = 159
+summary = "Free (command), consumable: adds 1 point of essentia to your essentia pool for 1 round (max 1/round); crumbles to dust after use. Aura: Faint transmutation; CL 3rd."
+
+[[equipment]]
+id = "Eternal Wand (0)"
+name = "Eternal Wand (0)"
+cost_gp = 460.0
+weight_lb = 0.0
+slot = "none"
+type_tags = ["Wondrous", "Magic", "Tools", "Held"]
+page = 159
+summary = "Standard (command), 2/day: arcane wand storing a fixed 0-level arcane spell; any arcane spellcaster can cast it 2/day regardless of class spell list. Aura: Faint evocation (or school of stored spell); CL 1st."
+
+[[equipment]]
+id = "Eternal Wand (1)"
+name = "Eternal Wand (1)"
+cost_gp = 820.0
+weight_lb = 0.0
+slot = "none"
+type_tags = ["Wondrous", "Magic", "Tools", "Held"]
+page = 159
+summary = "Standard (command), 2/day: arcane wand storing a fixed 1st-level arcane spell; any arcane spellcaster can cast it 2/day regardless of class spell list. Aura: Faint (school of stored spell); CL 1st."
+
+[[equipment]]
+id = "Eternal Wand (2)"
+name = "Eternal Wand (2)"
+cost_gp = 4420.0
+weight_lb = 0.0
+slot = "none"
+type_tags = ["Wondrous", "Magic", "Tools", "Held"]
+page = 159
+summary = "Standard (command), 2/day: arcane wand storing a fixed 2nd-level arcane spell; any arcane spellcaster can cast it 2/day regardless of class spell list. Aura: Faint (school of stored spell); CL 3rd."
+
+[[equipment]]
+id = "Eternal Wand (3)"
+name = "Eternal Wand (3)"
+cost_gp = 10900.0
+weight_lb = 0.0
+slot = "none"
+type_tags = ["Wondrous", "Magic", "Tools", "Held"]
+page = 159
+summary = "Standard (command), 2/day: arcane wand storing a fixed 3rd-level arcane spell; any arcane spellcaster can cast it 2/day regardless of class spell list. Aura: Faint (school of stored spell); CL 5th."
+
+[[equipment]]
+id = "Everfull Mug"
+name = "Everfull Mug"
+cost_gp = 200.0
+weight_lb = 0.0
+slot = "none"
+type_tags = ["Wondrous", "Magic", "Tools", "Held"]
+page = 160
+summary = "Standard (command), 3/day: fills with 12 oz. of fresh water, cheap ale, or watery wine. Aura: Faint conjuration; CL 1st."
+
+[[equipment]]
+id = "Everlasting Feedbag"
+name = "Everlasting Feedbag"
+cost_gp = 800.0
+weight_lb = 1.0
+slot = "none"
+type_tags = ["Wondrous", "Magic", "Tools", "Slotless"]
+page = 160
+summary = "Standard (manipulation), 1/day: fills with feed sufficient for one equine until removed. Aura: Faint conjuration; CL 1st."
+
+[[equipment]]
+id = "Everlasting Rations"
+name = "Everlasting Rations"
+cost_gp = 350.0
+weight_lb = 2.0
+slot = "none"
+type_tags = ["Wondrous", "Magic", "Tools", "Slotless"]
+page = 160
+summary = "Continuous: creates one day's trail rations for a Medium creature each morning at sunrise. Aura: Faint conjuration; CL 1st."
+
+[[equipment]]
+id = "Executioner's Hood"
+name = "Executioner's Hood"
+cost_gp = 6000.0
+weight_lb = 0.0
+slot = "head"
+type_tags = ["Relic", "Wondrous", "Magic", "Head", "Headgear"]
+page = 97
+summary = "Relic (Erythnul; CE, CN, NE): perform a coup de grace as a standard action rather than a full-round action. With True Believer + 9 HD (or 5th-level divine spell sacrifice), each successful coup de grace grants a cumulative +2 bonus to Strength and Constitution (max +10) for 5 minutes. Aura: Strong transmutation; CL 20th."
+
+[[equipment]]
+id = "Exploding Spike"
+name = "Exploding Spike"
+cost_gp = 1500.0
+weight_lb = 0.5
+slot = "none"
+type_tags = ["Wondrous", "Magic", "Tools", "Held", "Consumable"]
+page = 160
+summary = "Standard (manipulation), consumable trap: turns invisible 1 round after planting; detonates as a 10d6 fireball (20-ft. radius, Reflex DC 14 half) when any creature comes within 10 ft. Aura: Moderate evocation; CL 10th."
+
+[[equipment]]
+id = "Eyes of Expanded Vision"
+name = "Eyes of Expanded Vision"
+cost_gp = 3200.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Wondrous", "Magic", "Face", "Facewear"]
+page = 98
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Spot", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Competence", source = { source = "Magic Item Compendium", reason = "Eyes of Expanded Vision" } } }, source = { source = "Magic Item Compendium", reason = "Eyes of Expanded Vision" } },
+]
+summary = "Continuous: +2 competence bonus on Spot checks; flankers gain only +1 attack bonus (you are still flanked); -2 penalty on saving throws against gaze attacks. Aura: Faint transmutation; CL 3rd."
+
+[[equipment]]
+id = "Eyes of Power Leech"
+name = "Eyes of Power Leech"
+cost_gp = 10000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Wondrous", "Magic", "Face", "Facewear", "Psionic"]
+page = 98
+summary = "Standard (command), 1/day: gaze within 40 ft. drains 1d6 power points/round (Will DC 16 negates, up to 7 rounds concentration); you gain 1 PP/round up to your normal maximum. Aura: Necromancy (Errata); ML 7th."
+
+[[equipment]]
+id = "Eyes of Power Leech, Vampiric"
+name = "Eyes of Power Leech, Vampiric"
+cost_gp = 20000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Wondrous", "Magic", "Face", "Facewear", "Psionic"]
+page = 98
+summary = "Standard (command), 1/day: as eyes of power leech, concentrates up to 13 rounds and gained power points can exceed normal maximum (excess fades after 8 hours). Aura: None (Errata); ML 13th."
+
+[[equipment]]
+id = "Eyes of Truth"
+name = "Eyes of Truth"
+cost_gp = 5500.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Wondrous", "Magic", "Face", "Facewear"]
+page = 99
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Spot", operation = "add", value = { numerator = 5, denominator = 1 }, bonus_type = "Competence", source = { source = "Magic Item Compendium", reason = "Eyes of Truth" } } }, source = { source = "Magic Item Compendium", reason = "Eyes of Truth" } },
+]
+summary = "Continuous: +5 competence bonus on Spot checks. Swift (command), 1/day: gain true seeing for 1 round. Aura: Moderate divination; CL 10th."
+
+[[equipment]]
+id = "Fanged Mask"
+name = "Fanged Mask"
+cost_gp = 8300.0
+weight_lb = 1.0
+slot = "special"
+type_tags = ["Wondrous", "Magic", "Face", "Facewear"]
+page = 99
+summary = "Continuous: grants a primary or secondary natural bite attack (1d6 damage for Medium + Str modifier, counts as magic); 3/day on bite hit forces Fort DC 13 or target is stunned for 1 round. Aura: Faint transmutation; CL 5th."
+
+[[equipment]]
+id = "Farspeaking Amulet"
+name = "Farspeaking Amulet"
+cost_gp = 6000.0
+weight_lb = 0.0
+slot = "neck"
+type_tags = ["Wondrous", "Magic", "Throat", "Neckwear"]
+page = 99
+summary = "Standard (mental), 3/day: throat amulet with 4 removable charms creates a 10-minute same-plane telepathic/auditory link with charm bearers; recall charms as standard mental action. Aura: Moderate divination; CL 9th."
+
+[[equipment]]
+id = "Field Provisions Box"
+name = "Field Provisions Box"
+cost_gp = 2000.0
+weight_lb = 1.0
+slot = "none"
+type_tags = ["Wondrous", "Magic", "Tools", "Slotless"]
+page = 160
+summary = "Standard (command), 1/day: produces a full day's sustenance (food and water) for up to 15 humans or 5 horses. Aura: Faint conjuration; CL 5th."
+
+[[equipment]]
+id = "Fiendhelm"
+name = "Fiendhelm"
+cost_gp = 10000.0
+weight_lb = 2.0
+slot = "head"
+type_tags = ["Wondrous", "Magic", "Head", "Headgear"]
+page = 99
+summary = "Continuous (evil wearer): melee attacks overcome DR as evil-aligned. Full-round (command), 1/day each SLA (CL equals character level): dispel good, inflict critical wounds, resist energy (fire or electricity). Aura: Moderate evocation; CL 9th."
+
+[[equipment]]
+id = "Fiery Tunic"
+name = "Fiery Tunic"
+cost_gp = 5000.0
+weight_lb = 2.0
+slot = "special"
+type_tags = ["Wondrous", "Magic", "Torso", "Shirt"]
+page = 99
+summary = "Continuous: fire resistance 5. Swift (command), 1/day for 5 rounds: gain warm fire shield (1d6 + CL fire damage to melee attackers) and held melee weapons gain flaming. Aura: Moderate evocation; CL 7th."
+
+[[equipment]]
+id = "Finned Gauntlets"
+name = "Finned Gauntlets"
+cost_gp = 3500.0
+weight_lb = 1.0
+slot = "hands"
+type_tags = ["Wondrous", "Magic", "Hands", "Handwear"]
+page = 100
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "MOVEADD.swim", operation = "add", value = { numerator = 30, denominator = 1 }, source = { source = "Magic Item Compendium", reason = "Finned Gauntlets" } } }, source = { source = "Magic Item Compendium", reason = "Finned Gauntlets" } },
+]
+summary = "Continuous: grants a 30-ft. swim speed (+8 bonus on Swim checks for special actions or hazards, can always take 10 while swimming, and can use run action while swimming). Aura: Faint transmutation; CL 3rd."
+
+[[equipment]]
+id = "Fireflower Pendant"
+name = "Fireflower Pendant"
+cost_gp = 13000.0
+weight_lb = 0.0
+slot = "neck"
+type_tags = ["Wondrous", "Magic", "Throat", "Neckwear"]
+page = 100
+summary = "Continuous: fire resistance 10. Immediate (command): gain immunity to fire until the start of your next turn, after which the pendant is powerless for 1 hour. Aura: Moderate abjuration; CL 7th."
+
+[[equipment]]
+id = "Flesh Ring of Scorn"
+name = "Flesh Ring of Scorn"
+cost_gp = 8000.0
+weight_lb = 0.0
+slot = "neck"
+type_tags = ["Wondrous", "Magic", "Throat", "Neckwear"]
+page = 100
+summary = "Continuous: immunity to stunning (pierced into upper chest, Throat slot). Immediate (mental; Errata), 1/day: when you take melee or ranged damage, deal 2d6 damage back to the attacker. Aura: Moderate abjuration and necromancy; CL 7th."
+
+[[equipment]]
+id = "Flesheater"
+name = "Flesheater"
+cost_gp = 12000.0
+weight_lb = 3.0
+slot = "none"
+type_tags = ["Wondrous", "Magic", "Tools", "Held"]
+page = 160
+summary = "Standard (command), 2/day: scepter summons spectral vermin swarming one living creature within 30 ft., dealing 3d6 damage per round for 4 rounds (Fort DC 18 negates). Aura: Strong conjuration; CL 13th."
+
+[[equipment]]
+id = "Fochlucan Bandore"
+name = "Fochlucan Bandore"
+cost_gp = 1350.0
+weight_lb = 3.0
+slot = "none"
+type_tags = ["Wondrous", "Magic", "Tools", "Held"]
+page = 161
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Perform (String Instruments)", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Circumstance", source = { source = "Magic Item Compendium", reason = "Fochlucan Bandore" } } }, source = { source = "Magic Item Compendium", reason = "Fochlucan Bandore" } },
+]
+summary = "Continuous: masterwork three-stringed instrument granting +2 circumstance bonus on Perform (string instruments) checks. With 2+ ranks in Perform (string instruments), 1/day each SLA (standard command): flare, light, mending, message. Aura: Faint evocation and transmutation; CL 3rd."
+
+[[equipment]]
+id = "Formless Vest"
+name = "Formless Vest"
+cost_gp = 3200.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Wondrous", "Magic", "Torso", "Shirt"]
+page = 100
+summary = "Immediate (mental), 1/day: become briefly amorphous to take only half damage from a critical hit or sneak attack. Aura: Faint transmutation; CL 5th."
+
+[[equipment]]
+id = "Gauntlet of Gruumsh"
+name = "Gauntlet of Gruumsh"
+cost_gp = 8302.0
+weight_lb = 1.0
+slot = "hands"
+type_tags = ["Wondrous", "Magic", "Hands", "Handwear"]
+page = 101
+summary = "Functions as +1 adamantine spiked gauntlet. Standard (mental; Errata), 3/day: make a melee touch attack with this gauntlet to blind a target creature for 1 hour (Fort DC 14 negates). Aura: Moderate transmutation; CL 7th."
+
+[[equipment]]
+id = "Gauntlet of Infinite Blades"
+name = "Gauntlet of Infinite Blades"
+cost_gp = 6500.0
+weight_lb = 1.0
+slot = "hands"
+type_tags = ["Wondrous", "Magic", "Hands", "Handwear"]
+page = 101
+summary = "Swift (manipulation): conjure a mundane dagger (lasts 3 rounds). 5 charges/day (renew at dawn): 1 charge = +3 dagger, 3 charges = +3 seeking dagger, 5 charges = +3 seeking bane dagger. Aura: Moderate conjuration; CL 9th."
+
+[[equipment]]
+id = "Gauntlets of Arrow Reflection"
+name = "Gauntlets of Arrow Reflection"
+cost_gp = 2000.0
+weight_lb = 1.0
+slot = "hands"
+type_tags = ["Wondrous", "Magic", "Hands", "Handwear"]
+page = 101
+summary = "Continuous/non-action, 3/day: if you possess the Deflect Arrows feat, reflect a deflected ranged weapon back at its attacker using your ranged attack bonus. Aura: Faint abjuration; CL 5th."
+
+[[equipment]]
+id = "Gauntlets of the Blazing Arc"
+name = "Gauntlets of the Blazing Arc"
+cost_gp = 6300.0
+weight_lb = 0.5
+slot = "hands"
+type_tags = ["Wondrous", "Magic", "Hands", "Handwear"]
+page = 101
+summary = "Standard (command), 3/day: unleash a 15-ft. cone of fire dealing 4d4+4 fire damage (Reflex DC 14 half). Aura: Faint evocation; CL 5th."
+
+[[equipment]]
+id = "Gauntlets of the Blood-Lord"
+name = "Gauntlets of the Blood-Lord"
+cost_gp = 5120.0
+weight_lb = 2.0
+slot = "hands"
+type_tags = ["Relic", "Wondrous", "Magic", "Hands", "Handwear"]
+page = 101
+summary = "Relic (Hextor; LE, LN, NE): function as +1 spiked gauntlets. With worship of Hextor + True Believer + 7 HD (or 4th-level divine spell sacrifice), gain +2 luck bonus on melee touch attacks; with True Believer + 11 HD (or 6th-level divine spell sacrifice), automatically empower <=3rd-level melee touch spells without slot or casting time increase. Aura: Strong necromancy; CL 20th."
+
+[[equipment]]
+id = "Gauntlets of Eldritch Energy"
+name = "Gauntlets of Eldritch Energy"
+cost_gp = 5000.0
+weight_lb = 0.5
+slot = "hands"
+type_tags = ["Wondrous", "Magic", "Hands", "Handwear"]
+page = 102
+summary = "Swift (mental), 3/day: change the energy type of your eldritch blast to acid, cold, electricity, or fire for 1 round. Aura: None (Errata); CL 7th."
+
+[[equipment]]
+id = "Gauntlets of Energy Transformation"
+name = "Gauntlets of Energy Transformation"
+cost_gp = 1000.0
+weight_lb = 0.0
+slot = "hands"
+type_tags = ["Wondrous", "Magic", "Hands", "Handwear"]
+page = 102
+summary = "Swift (command), 3/day: convert one energy damage type (acid, cold, electricity, or fire) dealt by a held melee weapon to another of those four types for 1 round. Aura: Faint transmutation; CL 5th."
+
+[[equipment]]
+id = "Gauntlets of Extended Range"
+name = "Gauntlets of Extended Range"
+cost_gp = 2000.0
+weight_lb = 0.5
+slot = "hands"
+type_tags = ["Wondrous", "Magic", "Hands", "Handwear"]
+page = 103
+summary = "Continuous: doubles the range increment of any weapon or object you throw. Aura: Faint transmutation; CL 3rd."
+
+[[equipment]]
+id = "Gauntlets of Giantfelling"
+name = "Gauntlets of Giantfelling"
+cost_gp = 2000.0
+weight_lb = 0.0
+slot = "hands"
+type_tags = ["Wondrous", "Magic", "Hands", "Handwear"]
+page = 103
+summary = "Swift (command), 3/day: next weapon damage roll this turn deals bonus damage against a larger target scaling by size category difference (+1d6/+2d6/+3d6). Aura: Faint transmutation; CL 5th."
+
+[[equipment]]
+id = "Gauntlets of Lassitude"
+name = "Gauntlets of Lassitude"
+cost_gp = 6600.0
+weight_lb = 2.0
+slot = "hands"
+type_tags = ["Wondrous", "Magic", "Hands", "Handwear"]
+page = 103
+summary = "Standard (mental; Errata), 3/day: activate these gauntlets to make a melee touch attack subjecting the target to a slow effect (Will DC 14 negates). Price 6,600 gp (Errata; was 5,000 gp). Aura: Moderate transmutation; CL 7th."
+
+[[equipment]]
+id = "Gauntlets of Mindfire"
+name = "Gauntlets of Mindfire"
+cost_gp = 11000.0
+weight_lb = 0.5
+slot = "hands"
+type_tags = ["Wondrous", "Magic", "Hands", "Handwear"]
+page = 103
+summary = "Standard (command), 1/day: 15-ft. cone inflicts mindfire disease immediately (Fort DC 14 negates, 1d4 Int damage). Aura: Necromancy (Errata); CL 7th."
+
+[[equipment]]
+id = "Gauntlets of the Talon"
+name = "Gauntlets of the Talon"
+cost_gp = 4000.0
+weight_lb = 2.0
+slot = "hands"
+type_tags = ["Relic", "Wondrous", "Magic", "Hands", "Handwear"]
+page = 103
+summary = "Relic (Bahamut; LG, LN, NG): grant two 1d6 magic primary claw attacks. With True Believer + 5 HD (or 3rd-level divine spell sacrifice), treat monk level as 5 higher for AC, unarmed damage, and ki strike, and unarmed strikes can deal slashing damage. Aura: Strong transmutation; CL 20th."
+
+[[equipment]]
+id = "Gauntlets of Throwing"
+name = "Gauntlets of Throwing"
+cost_gp = 2000.0
+weight_lb = 0.0
+slot = "hands"
+type_tags = ["Wondrous", "Magic", "Hands", "Handwear"]
+page = 104
+summary = "Swift (command), 3/day: imbue one held melee weapon with the throwing and returning properties for 1 round. Aura: Faint transmutation; CL 5th."
+
+[[equipment]]
+id = "Gauntlets of Weaponry Arcane"
+name = "Gauntlets of Weaponry Arcane"
+cost_gp = 6000.0
+weight_lb = 1.0
+slot = "hands"
+type_tags = ["Wondrous", "Magic", "Hands", "Handwear"]
+page = 104
+summary = "Continuous: held weapons overcome damage reduction as magic silvered weapons. Aura: Faint transmutation; CL 5th."
+
+[[equipment]]
+id = "Gem of the Glitterdepth"
+name = "Gem of the Glitterdepth"
+cost_gp = 4500.0
+weight_lb = 0.0
+slot = "neck"
+type_tags = ["Relic", "Wondrous", "Magic", "Throat", "Neckwear"]
+page = 104
+effects = [
+  { phase = "equipment", condition = { alignment = { allowed = ["LG", "NG", "CG", "TN", "N"] } }, action = { action = "modify", modifier = { target = "STAT.WIS", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Enhancement", source = { source = "Magic Item Compendium", reason = "Gem of the Glitterdepth" } } }, source = { source = "Magic Item Compendium", reason = "Gem of the Glitterdepth" } },
+]
+summary = "Relic (Garl Glittergold; LG, NG, CG, TN): continuous +2 enhancement bonus to Wisdom (LG, NG, CG, or TN wearer). With True Believer + 9 HD (or 5th-level divine spell sacrifice), gain 30-ft. blindsense and instinctive cavern wall, ceiling, and floor awareness. Aura: Strong transmutation; CL 20th."
+
+[[equipment]]
+id = "Ghost Shroud"
+name = "Ghost Shroud"
+cost_gp = 5000.0
+weight_lb = 0.0
+slot = "body"
+type_tags = ["Wondrous", "Magic", "Body", "Bodywear"]
+page = 104
+summary = "Continuous: +1 deflection bonus to AC (not emitted as AC effect) and melee attacks affect incorporeal creatures as ghost touch weapons. Aura: Faint abjuration; CL 5th."
+
+[[equipment]]
+id = "Ghoul Gauntlets"
+name = "Ghoul Gauntlets"
+cost_gp = 10000.0
+weight_lb = 1.0
+slot = "hands"
+type_tags = ["Wondrous", "Magic", "Hands", "Handwear"]
+page = 104
+summary = "Standard (command): melee touch (or unarmed/natural attack) paralyzes target for 1d6+2 rounds (Fort DC 13 negates; elves, constructs, and undead immune). Aura: Faint necromancy; CL 3rd."
+
+[[equipment]]
+id = "Githborn Talisman"
+name = "Githborn Talisman"
+cost_gp = 1800.0
+weight_lb = 0.0
+slot = "neck"
+type_tags = ["Wondrous", "Magic", "Throat", "Neckwear"]
+page = 105
+summary = "Immediate (command), 3/day: +2 insight bonus on attacks/damage vs. aberrations and Will saves vs. their abilities for 1 round (+4 for githyanki or githzerai). Aura: Faint divination; CL 5th."
+
+[[equipment]]
+id = "Glitter Stone"
+name = "Glitter Stone"
+cost_gp = 450.0
+weight_lb = 0.0
+slot = "none"
+type_tags = ["Wondrous", "Magic", "Tools", "Held", "Consumable"]
+page = 161
+summary = "Standard (thrown), consumable: thrown stone (10-ft. range increment, ranged touch) bursts in a 10-ft. radius, coating invisible creatures in glittering dust (Will DC 13 negates blinding). Aura: Faint conjuration; CL 3rd."
+
+[[equipment]]
+id = "Globe of Sunlight"
+name = "Globe of Sunlight"
+cost_gp = 6000.0
+weight_lb = 1.0
+slot = "none"
+type_tags = ["Wondrous", "Magic", "Tools", "Held", "Consumable"]
+page = 161
+summary = "Standard (thrown), consumable: thrown orb (up to 50 ft.) detonates as sunburst in a 40-ft. radius (Reflex DC 22 partial). Aura: Strong evocation; CL 15th."
+
+[[equipment]]
+id = "Gloves of Agile Striking"
+name = "Gloves of Agile Striking"
+cost_gp = 2200.0
+weight_lb = 0.0
+slot = "hands"
+type_tags = ["Wondrous", "Magic", "Hands", "Handwear"]
+page = 105
+summary = "Swift (mental), 2/day: deal +1d6 damage (+2d6 on skirmish attacks) with ranged, light, or finessable weapons for 1 round. Aura: Faint transmutation; CL 3rd."
+
+[[equipment]]
+id = "Gloves of the Balanced Hand"
+name = "Gloves of the Balanced Hand"
+cost_gp = 8000.0
+weight_lb = 0.0
+slot = "hands"
+type_tags = ["Wondrous", "Magic", "Hands", "Handwear"]
+page = 105
+summary = "Continuous: grants the Two-Weapon Fighting feat (or Improved Two-Weapon Fighting if you already have Two-Weapon Fighting). Aura: Moderate transmutation; CL 7th."
+
+[[equipment]]
+id = "Gloves of Eldritch Admixture"
+name = "Gloves of Eldritch Admixture"
+cost_gp = 2500.0
+weight_lb = 0.0
+slot = "hands"
+type_tags = ["Wondrous", "Magic", "Hands", "Handwear"]
+page = 105
+summary = "Swift (command), 3 charges/day (renew at dawn): add +2d6 (1 charge), +3d6 (2 charges), or +4d6 (3 charges) acid, cold, or fire damage to your next eldritch blast this turn. Aura: Evocation or conjuration (Errata); CL 7th."
+
+[[equipment]]
+id = "Gloves of Flame"
+name = "Gloves of Flame"
+cost_gp = 7000.0
+weight_lb = 0.5
+slot = "hands"
+type_tags = ["Wondrous", "Magic", "Hands", "Handwear"]
+page = 105
+summary = "Continuous: endure elements (cold) and cold resistance 5. Standard (command), 5/day: conjure flame for a melee touch attack or 15-ft. cone (5d4 fire damage, Reflex DC 14 half). Aura: Faint evocation; CL 5th."
+
+[[equipment]]
+id = "Gloves of Fortunate Striking"
+name = "Gloves of Fortunate Striking"
+cost_gp = 2000.0
+weight_lb = 0.0
+slot = "hands"
+type_tags = ["Wondrous", "Magic", "Hands", "Handwear"]
+page = 105
+summary = "Immediate/non-action, 1/day: reroll one attack roll you just made and take the new result. Aura: Faint divination; CL 5th."
+
+[[equipment]]
+id = "Gloves of Incarnum Theft"
+name = "Gloves of Incarnum Theft"
+cost_gp = 8000.0
+weight_lb = 1.0
+slot = "hands"
+type_tags = ["Wondrous", "Magic", "Hands", "Handwear"]
+page = 106
+summary = "Standard (mental): unarmed melee touch attack steals 1 point of invested essentia for immediate reallocation (matched pair costs 12,000 gp and steals 2 points as a full-round action). Aura: Moderate necromancy; CL 9th."
+
+[[equipment]]
+id = "Gloves of Lightning"
+name = "Gloves of Lightning"
+cost_gp = 2000.0
+weight_lb = 0.0
+slot = "hands"
+type_tags = ["Wondrous", "Magic", "Hands", "Handwear"]
+page = 106
+summary = "Standard (command), 3/day: shoot a 30-ft. ranged touch attack dealing electricity damage (+3 attack bonus vs. metal-clad targets). Aura: Faint evocation; CL 5th."
+
+[[equipment]]
+id = "Gloves of Manual Prowess"
+name = "Gloves of Manual Prowess"
+cost_gp = 3000.0
+weight_lb = 0.0
+slot = "hands"
+type_tags = ["Wondrous", "Magic", "Hands", "Handwear"]
+page = 106
+summary = "Swift (mental), 3 charges/day (renew at dawn): gain +5 (1 charge), +7 (2 charges), or +10 (3 charges) competence bonus on your next Disable Device, Forgery, Open Lock, Sleight of Hand, or Use Rope check within 1 round (cannot take 10 or 20). Aura: Faint transmutation; CL 3rd."
+
+[[equipment]]
+id = "Gloves of Object Reading"
+name = "Gloves of Object Reading"
+cost_gp = 3000.0
+weight_lb = 0.0
+slot = "hands"
+type_tags = ["Wondrous", "Magic", "Hands", "Handwear"]
+page = 107
+summary = "Continuous: handling an inanimate object reveals psychic impressions of prior owners (as object reading). Aura: Faint divination; CL 5th."
+
+[[equipment]]
+id = "Gloves of Spell Disruption"
+name = "Gloves of Spell Disruption"
+cost_gp = 1000.0
+weight_lb = 0.0
+slot = "hands"
+type_tags = ["Wondrous", "Magic", "Hands", "Handwear"]
+page = 107
+summary = "Continuous: melee hit against an active spellcaster adds +5 to their Concentration DC to avoid losing the spell. Aura: Faint abjuration; CL 5th."
+
+[[equipment]]
+id = "Gloves of the Titan's Grip"
+name = "Gloves of the Titan's Grip"
+cost_gp = 14000.0
+weight_lb = 2.0
+slot = "hands"
+type_tags = ["Wondrous", "Magic", "Hands", "Handwear"]
+page = 107
+summary = "Swift (command), 3/day: gain +8 enhancement bonus on grapple checks for 7 rounds. Aura: Moderate transmutation; CL 7th."
+
+[[equipment]]
+id = "Gloves of the Uldra Savant"
+name = "Gloves of the Uldra Savant"
+cost_gp = 3100.0
+weight_lb = 2.0
+slot = "hands"
+type_tags = ["Wondrous", "Magic", "Hands", "Handwear"]
+page = 107
+summary = "At-will ray of frost (standard command); 3/day (standard command) imbues a held melee weapon with the frost property for 5 rounds. Aura: Faint evocation; CL 5th."
+
+[[equipment]]
+id = "Glyph Seal"
+name = "Glyph Seal"
+cost_gp = 1000.0
+weight_lb = 0.0
+slot = "none"
+type_tags = ["Wondrous", "Magic", "Tools", "Held"]
+page = 161
+summary = "Standard (manipulation): reusable seal keyed to a spell of 2nd level or lower and pressed onto a surface as glyph of warding (Search/Disable Device DC 30); retrievable after triggering. Aura: Faint abjuration (Errata); CL 5th."
+
+[[equipment]]
+id = "Glyph Seal (Greater)"
+name = "Glyph Seal (Greater)"
+cost_gp = 4000.0
+weight_lb = 0.0
+slot = "none"
+type_tags = ["Wondrous", "Magic", "Tools", "Held"]
+page = 161
+summary = "Standard (manipulation): reusable seal keyed to a spell of 5th level or lower and pressed onto a surface as greater glyph of warding (Search/Disable Device DC 33); retrievable after triggering. Aura: Moderate abjuration (Errata); CL 11th."
+
+[[equipment]]
+id = "Goggles of Day"
+name = "Goggles of Day"
+cost_gp = 4500.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Wondrous", "Magic", "Face", "Facewear"]
+page = 107
+summary = "Continuous: negate penalties from bright light (including flare, sunbeam, and sunburst); a vampire wearer gets one full-round action in sunlight before destruction. Aura: Faint transmutation; CL 5th."
+
+[[equipment]]
+id = "Goggles of Draconic Vision"
+name = "Goggles of Draconic Vision"
+cost_gp = 16000.0
+weight_lb = 1.0
+slot = "special"
+type_tags = ["Wondrous", "Magic", "Face", "Facewear"]
+page = 107
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Spot", operation = "add", value = { numerator = 5, denominator = 1 }, bonus_type = "Competence", source = { source = "Magic Item Compendium", reason = "Goggles of Draconic Vision" } } }, source = { source = "Magic Item Compendium", reason = "Goggles of Draconic Vision" } },
+]
+summary = "Continuous: +5 competence bonus on Spot checks, low-light vision, darkvision 60 ft., and immunity to blindness from a hovering dragon's cloud. Standard (command), 1/day: gain 30-ft. blindsense for 1 minute. Aura: Moderate transmutation; CL 9th."
+
+[[equipment]]
+id = "Goggles of the Ebon Hunter"
+name = "Goggles of the Ebon Hunter"
+cost_gp = 18000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Wondrous", "Magic", "Face", "Facewear"]
+page = 108
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "COMBAT.TOHIT.RANGED", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Competence", source = { source = "Magic Item Compendium", reason = "Goggles of the Ebon Hunter" } } }, source = { source = "Magic Item Compendium", reason = "Goggles of the Ebon Hunter" } },
+]
+summary = "Continuous: darkvision 30 ft., +1 competence bonus on ranged attack rolls and ranged weapon damage rolls (damage bonus noted in summary). Aura: Faint divination; CL 5th."
+
+[[equipment]]
+id = "Goggles of Foefinding"
+name = "Goggles of Foefinding"
+cost_gp = 2500.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Wondrous", "Magic", "Face", "Facewear"]
+page = 108
+summary = "Continuous: ranged and melee reach attacks ignore all cover bonuses short of total cover. Aura: Faint divination; CL 3rd."
+
+[[equipment]]
+id = "Goggles of Lifesight"
+name = "Goggles of Lifesight"
+cost_gp = 2000.0
+weight_lb = 1.0
+slot = "special"
+type_tags = ["Wondrous", "Magic", "Face", "Facewear"]
+page = 108
+summary = "Continuous: deathwatch effect within 30 ft. Aura: Faint necromancy (Errata); CL 3rd."
+
+[[equipment]]
+id = "Goodberry Bracelet"
+name = "Goodberry Bracelet"
+cost_gp = 2000.0
+weight_lb = 0.0
+slot = "arms"
+type_tags = ["Wondrous", "Magic", "Arms", "Armwear"]
+page = 108
+summary = "Standard (command), 1/day (at dawn): creates 5 goodberries (each heals 1 HP plus magic Wisdom bonus). Aura: Faint transmutation; CL 3rd."
+
+[[equipment]]
+id = "Greater Piwafwi"
+name = "Greater Piwafwi"
+cost_gp = 6500.0
+weight_lb = 1.0
+slot = "special"
+type_tags = ["Wondrous", "Magic", "Shoulders", "Cape"]
+page = 108
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Hide", operation = "add", value = { numerator = 5, denominator = 1 }, bonus_type = "Competence", source = { source = "Magic Item Compendium", reason = "Greater Piwafwi" } } }, source = { source = "Magic Item Compendium", reason = "Greater Piwafwi" } },
+]
+summary = "Continuous: fire resistance 5 and +5 competence bonus on Hide checks. Aura: Faint abjuration and illusion; CL 5th."
+
+[[equipment]]
+id = "Greatreach Bracers"
+name = "Greatreach Bracers"
+cost_gp = 2000.0
+weight_lb = 5.0
+slot = "arms"
+type_tags = ["Wondrous", "Magic", "Arms", "Armwear"]
+page = 108
+summary = "Swift (command), 3/day: increase melee weapon reach by +10 ft. for 1 round. Aura: Faint transmutation; CL 5th."
+
+[[equipment]]
+id = "Gwaeron's Belt"
+name = "Gwaeron's Belt"
+cost_gp = 21000.0
+weight_lb = 1.0
+slot = "waist"
+type_tags = ["Wondrous", "Magic", "Waist", "Belt"]
+page = 109
+summary = "Standard (command), 1/day each: imbue held weapon with flaming for 12 rounds, or wind walk affecting only the wearer. Aura: Strong evocation and transmutation; CL 12th."
+
+[[equipment]]
+id = "Gwaeron's Boots"
+name = "Gwaeron's Boots"
+cost_gp = 6000.0
+weight_lb = 1.0
+slot = "feet"
+type_tags = ["Wondrous", "Magic", "Feet", "Footwear"]
+page = 109
+summary = "Continuous: pass without trace effect and wearer emits no odor (undetectable by scent). Aura: Faint transmutation; CL 3rd."
+
+[[equipment]]
+id = "Hair Shirt of Suffering"
+name = "Hair Shirt of Suffering"
+cost_gp = 3400.0
+weight_lb = 1.0
+slot = "special"
+type_tags = ["Wondrous", "Magic", "Torso", "Shirt"]
+page = 109
+summary = "Continuous: +1 enhancement bonus to existing natural armor (not emitted as AC effect). Standard (command), 1/day: cast cure serious wounds on another creature (never yourself). Aura: Faint conjuration and transmutation; CL 5th."
+
+[[equipment]]
+id = "Hammersphere"
+name = "Hammersphere"
+cost_gp = 1500.0
+weight_lb = 0.5
+slot = "none"
+type_tags = ["Wondrous", "Magic", "Tools", "Held"]
+page = 161
+summary = "Standard (command), 1/day: conjure a floating spiritual hammer that attacks enemies for 3d6 force damage per hit without requiring concentration. Aura: Moderate evocation; CL 9th."
+
+[[equipment]]
+id = "Hand of the Oak Father"
+name = "Hand of the Oak Father"
+cost_gp = 5000.0
+weight_lb = 1.0
+slot = "neck"
+type_tags = ["Wondrous", "Magic", "Throat", "Neckwear"]
+page = 109
+summary = "Standard (command), 1/day each SLA: barkskin, entangle, goodberry, plant growth, speak with plants, and tree shape. Aura: Faint divination and transmutation; CL 5th."
+
+[[equipment]]
+id = "Hat of Anonymity"
+name = "Hat of Anonymity"
+cost_gp = 12500.0
+weight_lb = 1.0
+slot = "head"
+type_tags = ["Wondrous", "Magic", "Head", "Headgear"]
+page = 109
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Hide", operation = "add", value = { numerator = 5, denominator = 1 }, bonus_type = "Competence", source = { source = "Magic Item Compendium", reason = "Hat of Anonymity" } } }, source = { source = "Magic Item Compendium", reason = "Hat of Anonymity" } },
+]
+summary = "Continuous: nondetection effect and +5 competence bonus on Hide checks while worn. Aura: Faint abjuration and illusion; CL 5th."
+
+[[equipment]]
+id = "Headband of Conscious Effort"
+name = "Headband of Conscious Effort"
+cost_gp = 2000.0
+weight_lb = 0.0
+slot = "head"
+type_tags = ["Wondrous", "Magic", "Head", "Headgear"]
+page = 109
+summary = "Immediate (mental), 1/day: substitute a Concentration check for a Fortitude saving throw (must decide before rolling; natural 1 still fails). Aura: Faint transmutation; CL 3rd."
+
+[[equipment]]
+id = "Headband of the Lorebinder"
+name = "Headband of the Lorebinder"
+cost_gp = 1600.0
+weight_lb = 0.0
+slot = "head"
+type_tags = ["Wondrous", "Magic", "Head", "Headgear"]
+page = 110
+summary = "Continuous: +4 sacred bonus on bardic knowledge and loremaster lore checks. Standard (command), 3/day: gain read magic for 30 minutes. Aura: Faint divination; CL 3rd."
+
+[[equipment]]
+id = "Healing Belt"
+name = "Healing Belt"
+cost_gp = 750.0
+weight_lb = 1.0
+slot = "waist"
+type_tags = ["Wondrous", "Magic", "Waist", "Belt"]
+page = 110
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Heal", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Competence", source = { source = "Magic Item Compendium", reason = "Healing Belt" } } }, source = { source = "Magic Item Compendium", reason = "Healing Belt" } },
+]
+summary = "Continuous: +2 competence bonus on Heal checks. Standard (command), 3 charges/day (renew at dawn): touch heals living (or harms undead) for 2d8 (1 charge), 3d8 (2 charges), or 4d8 (3 charges) damage. Aura: Faint conjuration; CL 3rd."
+
+[[equipment]]
+id = "Healing Salve"
+name = "Healing Salve"
+cost_gp = 2250.0
+weight_lb = 1.0
+slot = "none"
+type_tags = ["Wondrous", "Magic", "Tools", "Held", "Consumable"]
+page = 162
+summary = "Standard (manipulation), consumable (10 doses): smearing on a wound heals 1d8+1 (1 dose), 2d8+3 (2 doses), or 3d8+5 (3 doses) hit points. Aura: Faint conjuration; CL 5th."
+
+[[equipment]]
+id = "Heartseeking Amulet"
+name = "Heartseeking Amulet"
+cost_gp = 3000.0
+weight_lb = 0.0
+slot = "neck"
+type_tags = ["Wondrous", "Magic", "Throat", "Neckwear"]
+page = 110
+summary = "Swift (command), 3/day: make your next melee attack before the end of your turn a melee touch attack. Aura: Divination (Errata); CL 5th."
+
+[[equipment]]
+id = "Hellcat Gauntlets"
+name = "Hellcat Gauntlets"
+cost_gp = 3200.0
+weight_lb = 0.0
+slot = "hands"
+type_tags = ["Wondrous", "Magic", "Hands", "Handwear"]
+page = 111
+summary = "Swift (command), 3/day (not consecutive rounds): next single-target spell you cast this turn deals +1d6 slashing damage per spell level (negated if spell has no effect). Aura: Moderate evocation; CL 7th."
+
+[[equipment]]
+id = "Helm of Battle"
+name = "Helm of Battle"
+cost_gp = 2000.0
+weight_lb = 0.0
+slot = "head"
+type_tags = ["Wondrous", "Magic", "Head", "Headgear"]
+page = 111
+summary = "Swift (command), 3/day: gain +2 bonus on your next attack roll or ability check this turn to attempt a bull rush, disarm, overrun, sunder, or trip. Aura: Faint transmutation; CL 3rd."
+
+[[equipment]]
+id = "Helm of Gazes"
+name = "Helm of Gazes"
+cost_gp = 5000.0
+weight_lb = 3.0
+slot = "head"
+type_tags = ["Wondrous", "Magic", "Head", "Headgear"]
+page = 111
+summary = "Continuous/automatic, 3/day: absorbs up to 3 gaze attacks per day with no action required whenever you would save against a gaze attack. Aura: Faint abjuration; CL 5th."
+
+[[equipment]]
+id = "Helm of Glorious Recovery"
+name = "Helm of Glorious Recovery"
+cost_gp = 5600.0
+weight_lb = 3.0
+slot = "head"
+type_tags = ["Wondrous", "Magic", "Head", "Headgear"]
+page = 111
+summary = "Swift (command), 1/day: heal yourself of 4d8+7 points of damage. Aura: Moderate conjuration; CL 7th."
+
+[[equipment]]
+id = "Helm of Heroes"
+name = "Helm of Heroes"
+cost_gp = 5600.0
+weight_lb = 1.0
+slot = "head"
+type_tags = ["Wondrous", "Magic", "Head", "Headgear"]
+page = 111
+summary = "Triggered with Marshal's grant move action, 1/day: allow each affected ally to make a single melee attack at full base attack bonus instead of moving. Aura: Faint enchantment; CL 5th."
+
+[[equipment]]
+id = "Helm of the Purple Plume"
+name = "Helm of the Purple Plume"
+cost_gp = 4500.0
+weight_lb = 4.0
+slot = "head"
+type_tags = ["Relic", "Wondrous", "Magic", "Head", "Headgear"]
+page = 111
+effects = [
+  { phase = "equipment", condition = { alignment = { allowed = ["LG", "NG", "LN"] } }, action = { action = "modify", modifier = { target = "STAT.CHA", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Enhancement", source = { source = "Magic Item Compendium", reason = "Helm of the Purple Plume" } } }, source = { source = "Magic Item Compendium", reason = "Helm of the Purple Plume" } },
+]
+summary = "Relic (Heironeous; LG, NG, LN): continuous +2 enhancement bonus to Charisma if LG, NG, or LN. With True Believer + 7 HD (or 4th-level divine spell sacrifice), +5 morale bonus on saves vs. fear, and saving against fear (or being immune when targeted) grants heroism for 10 rounds. Aura: Strong transmutation; CL 20th."
+
+[[equipment]]
+id = "Hexbands"
+name = "Hexbands"
+cost_gp = 3100.0
+weight_lb = 3.0
+slot = "arms"
+type_tags = ["Wondrous", "Magic", "Arms", "Armwear"]
+page = 112
+summary = "Continuous: +1 to save DC of hexblade's curse. Swift (command), 5/day: add Charisma bonus to weapon damage for 1 round against creatures under your hexblade's curse. Aura: Faint enchantment; CL 5th."
+
+[[equipment]]
+id = "Horn of Plenty"
+name = "Horn of Plenty"
+cost_gp = 12000.0
+weight_lb = 2.0
+slot = "none"
+type_tags = ["Wondrous", "Magic", "Tools", "Held"]
+page = 162
+summary = "Standard (manipulation), 1/day: blow the horn to create a heroes' feast effect for up to 12 creatures. Aura: Moderate conjuration; CL 11th."
+
+[[equipment]]
+id = "Horned Helm"
+name = "Horned Helm"
+cost_gp = 8000.0
+weight_lb = 1.0
+slot = "head"
+type_tags = ["Wondrous", "Magic", "Head", "Headgear"]
+page = 112
+summary = "Continuous: antlers fuse to skull while worn, granting a natural gore attack (1d8 + 1/2 Str as secondary attack, or 1d8 + Str as primary) treated as magic for overcoming DR. Aura: Faint transmutation; CL 5th."
+
+[[equipment]]
+id = "Icy Strand of the North"
+name = "Icy Strand of the North"
+cost_gp = 2500.0
+weight_lb = 1.0
+slot = "none"
+type_tags = ["Wondrous", "Magic", "Tools", "Held", "Consumable"]
+page = 162
+summary = "Standard (thrown), consumable (6 crystals): detach and throw crystal up to 80 ft.; 2 opaque crystals create sleet storm, 4 transparent crystals create ice storm. Aura: Moderate evocation; CL 7th."
+
+[[equipment]]
+id = "Impervious Vestment"
+name = "Impervious Vestment"
+cost_gp = 34000.0
+weight_lb = 3.0
+slot = "special"
+type_tags = ["Wondrous", "Magic", "Torso", "Shirt"]
+page = 112
+summary = "Continuous: +5 armor bonus to AC (not emitted as AC effect). Standard (command), 1/day: create a ringed blade barrier (20 ft. high, up to 90 ft. diameter, centered on you, 18 minutes or dismiss). Aura: Strong conjuration and evocation; CL 18th."
+
+[[equipment]]
+id = "Incarnum Focus (Amulet)"
+name = "Incarnum Focus (Amulet)"
+cost_gp = 15000.0
+weight_lb = 0.0
+slot = "neck"
+type_tags = ["Wondrous", "Magic", "Throat", "Neckwear", "Incarnum"]
+page = 112
+summary = "Continuous: +1 essentia capacity to any soulmeld occupying or bound to your Throat chakra (up to your Constitution bonus); does not block chakra binds and prevents unshaping or essentia drain when bound. Aura: None (Errata); ML 15th."
+
+[[equipment]]
+id = "Incarnum Focus (Belt)"
+name = "Incarnum Focus (Belt)"
+cost_gp = 15000.0
+weight_lb = 1.0
+slot = "waist"
+type_tags = ["Wondrous", "Magic", "Waist", "Belt", "Incarnum"]
+page = 112
+summary = "Continuous: +1 essentia capacity to any soulmeld occupying or bound to your Waist chakra (up to your Constitution bonus); does not block chakra binds and prevents unshaping or essentia drain when bound. Aura: None (Errata); ML 15th."
+
+[[equipment]]
+id = "Incarnum Focus (Boots)"
+name = "Incarnum Focus (Boots)"
+cost_gp = 15000.0
+weight_lb = 2.0
+slot = "feet"
+type_tags = ["Wondrous", "Magic", "Feet", "Footwear", "Incarnum"]
+page = 112
+summary = "Continuous: +1 essentia capacity to any soulmeld occupying or bound to your Feet chakra (up to your Constitution bonus); does not block chakra binds and prevents unshaping or essentia drain when bound. Aura: None (Errata); ML 15th."
+
+[[equipment]]
+id = "Incarnum Focus (Bracers)"
+name = "Incarnum Focus (Bracers)"
+cost_gp = 15000.0
+weight_lb = 1.0
+slot = "arms"
+type_tags = ["Wondrous", "Magic", "Arms", "Armwear", "Incarnum"]
+page = 112
+summary = "Continuous: +1 essentia capacity to any soulmeld occupying or bound to your Arms chakra (up to your Constitution bonus); does not block chakra binds and prevents unshaping or essentia drain when bound. Aura: None (Errata); ML 15th."
+
+[[equipment]]
+id = "Incarnum Focus (Circlet)"
+name = "Incarnum Focus (Circlet)"
+cost_gp = 15000.0
+weight_lb = 0.0
+slot = "head"
+type_tags = ["Wondrous", "Magic", "Head", "Headgear", "Incarnum"]
+page = 112
+summary = "Continuous: +1 essentia capacity to any soulmeld occupying or bound to your Crown chakra (up to your Constitution bonus); does not block chakra binds and prevents unshaping or essentia drain when bound. Aura: None (Errata); ML 15th."
+
+[[equipment]]
+id = "Incarnum Focus (Cloak)"
+name = "Incarnum Focus (Cloak)"
+cost_gp = 15000.0
+weight_lb = 1.0
+slot = "special"
+type_tags = ["Wondrous", "Magic", "Shoulders", "Cape", "Incarnum"]
+page = 112
+summary = "Continuous: +1 essentia capacity to any soulmeld occupying or bound to your Shoulders chakra (up to your Constitution bonus); does not block chakra binds and prevents unshaping or essentia drain when bound. Aura: None (Errata); ML 15th."
+
+[[equipment]]
+id = "Incarnum Focus (Gauntlets)"
+name = "Incarnum Focus (Gauntlets)"
+cost_gp = 15000.0
+weight_lb = 2.0
+slot = "hands"
+type_tags = ["Wondrous", "Magic", "Hands", "Handwear", "Incarnum"]
+page = 112
+summary = "Continuous: +1 essentia capacity to any soulmeld occupying or bound to your Hands chakra (up to your Constitution bonus); does not block chakra binds and prevents unshaping or essentia drain when bound. Aura: None (Errata); ML 15th."
+
+[[equipment]]
+id = "Incarnum Focus (Goggles)"
+name = "Incarnum Focus (Goggles)"
+cost_gp = 15000.0
+weight_lb = 1.0
+slot = "special"
+type_tags = ["Wondrous", "Magic", "Face", "Facewear", "Incarnum"]
+page = 112
+summary = "Continuous: +1 essentia capacity to any soulmeld occupying or bound to your Brow chakra (up to your Constitution bonus); does not block chakra binds and prevents unshaping or essentia drain when bound. Aura: None (Errata); ML 15th."
+
+[[equipment]]
+id = "Incarnum Focus (Robe)"
+name = "Incarnum Focus (Robe)"
+cost_gp = 15000.0
+weight_lb = 2.0
+slot = "body"
+type_tags = ["Wondrous", "Magic", "Body", "Bodywear", "Incarnum"]
+page = 112
+summary = "Continuous: +1 essentia capacity to any soulmeld occupying or bound to your Soul chakra (up to your Constitution bonus); does not block chakra binds and prevents unshaping or essentia drain when bound. Aura: None (Errata); ML 15th."
+
+[[equipment]]
+id = "Incarnum Focus (Vestments)"
+name = "Incarnum Focus (Vestments)"
+cost_gp = 15000.0
+weight_lb = 1.0
+slot = "special"
+type_tags = ["Wondrous", "Magic", "Torso", "Shirt", "Incarnum"]
+page = 112
+summary = "Continuous: +1 essentia capacity to any soulmeld occupying or bound to your Heart chakra (up to your Constitution bonus); does not block chakra binds and prevents unshaping or essentia drain when bound. Aura: None (Errata); ML 15th."
+
+[[equipment]]
+id = "Incense of Concentration"
+name = "Incense of Concentration"
+cost_gp = 250.0
+weight_lb = 0.0
+slot = "none"
+type_tags = ["Wondrous", "Magic", "Tools", "Slotless", "Consumable"]
+page = 162
+summary = "Standard (manipulation), consumable: burned during daily spell preparation to prepare one extra 1st-level spell for that day (usable at most once per 24 hours). Aura: Faint transmutation; CL 5th."
+
+[[equipment]]
+id = "Infinite Scrollcase"
+name = "Infinite Scrollcase"
+cost_gp = 2800.0
+weight_lb = 3.0
+slot = "none"
+type_tags = ["Wondrous", "Magic", "Tools", "Held"]
+page = 162
+summary = "Move (manipulation): holds up to 50 scrolls; unfurls desired scroll ready to read/cast (part of move action if BAB +1+). Grants +4 competence bonus on Concentration checks to cast defensively from an unfurled scroll. Aura: Moderate conjuration; CL 9th."
+
+[[equipment]]
+id = "Inquisitor Bracers"
+name = "Inquisitor Bracers"
+cost_gp = 1500.0
+weight_lb = 1.0
+slot = "arms"
+type_tags = ["Wondrous", "Magic", "Arms", "Armwear"]
+page = 113
+summary = "Swift (command), 3/day: your next melee attack before the end of your turn delivers a cure moderate wounds effect in addition to normal weapon damage. Aura: Faint conjuration; CL 3rd."
+
+[[equipment]]
+id = "Jumping Caltrops"
+name = "Jumping Caltrops"
+cost_gp = 250.0
+weight_lb = 2.0
+slot = "none"
+type_tags = ["Wondrous", "Magic", "Tools", "Slotless"]
+page = 162
+summary = "Standard (command): deploys caltrops in one 5-ft. square; each round at start of your turn, if unoccupied, caltrops hop 5 ft. toward the nearest enemy and attack on entry. Aura: Faint transmutation; CL 3rd."
+
+[[equipment]]
+id = "Ki Straps"
+name = "Ki Straps"
+cost_gp = 5000.0
+weight_lb = 0.0
+slot = "hands"
+type_tags = ["Wondrous", "Magic", "Hands", "Handwear"]
+page = 113
+summary = "Continuous: +2 enhancement bonus to the save DC of your Stunning Fist attacks and other effects powered by expending Stunning Fist daily uses. Aura: Faint transmutation; CL 3rd."
+
+[[equipment]]
+id = "Lens of the Desert"
+name = "Lens of the Desert"
+cost_gp = 20000.0
+weight_lb = 0.0
+slot = "none"
+type_tags = ["Wondrous", "Magic", "Tools", "Held"]
+page = 163
+summary = "Standard (command), 3/day: emits a beam of sunlight equivalent to a sunbeam spell. Aura: Strong evocation; CL 13th."
+
+[[equipment]]
+id = "Lenses of Bright Vision"
+name = "Lenses of Bright Vision"
+cost_gp = 600.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Wondrous", "Magic", "Face", "Facewear"]
+page = 113
+summary = "Swift (command), 3/day: project a 15-ft. cone of bright light from your eyes (no shadowy illumination) for 10 minutes or until dismissed (swift). Aura: Faint evocation; CL 1st."
+
+[[equipment]]
+id = "Lenses of True Form"
+name = "Lenses of True Form"
+cost_gp = 10000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Wondrous", "Magic", "Face", "Facewear"]
+page = 113
+summary = "Continuous: +10 circumstance bonus on Spot checks to see through disguises. Standard (command), 1/day: force one shapeshifted creature within 30 ft. (Will DC 14 negates) to revert to natural form for 2d4 rounds. Aura: Moderate divination and transmutation; CL 7th."
+
+[[equipment]]
+id = "Life Ring"
+name = "Life Ring"
+cost_gp = 400.0
+weight_lb = 5.0
+slot = "none"
+type_tags = ["Wondrous", "Magic", "Tools", "Held", "Consumable"]
+page = 163
+summary = "Standard (manipulation), consumable: breaking twine activates hoop for 10 rounds; up to 4 creatures touching it gain feather fall for the remaining duration, after which it becomes inert. Aura: Faint transmutation; CL 3rd."
+
+[[equipment]]
+id = "Lightning Gauntlets"
+name = "Lightning Gauntlets"
+cost_gp = 1000.0
+weight_lb = 1.0
+slot = "hands"
+type_tags = ["Wondrous", "Magic", "Hands", "Handwear"]
+page = 113
+summary = "Standard (command), 3 charges/day (renew at dawn): touch or adjacent target takes electricity damage (Reflex DC 14 half): 1 charge = 2d6, 2 charges = 3d6, 3 charges = 4d6. Aura: Faint evocation; CL 5th."
+
+[[equipment]]
+id = "Lightning Tunic"
+name = "Lightning Tunic"
+cost_gp = 8000.0
+weight_lb = 1.0
+slot = "special"
+type_tags = ["Wondrous", "Magic", "Torso", "Shirt"]
+page = 114
+summary = "Swift (command), 3 charges/day (renew at dawn): surround yourself for 3 rounds with lightning dealing electricity damage to creatures striking with natural or nonreach melee attacks: 1 = 2d6, 2 = 3d6, 3 = 4d6. Aura: Moderate evocation; CL 7th."
+
+[[equipment]]
+id = "Lore Gem"
+name = "Lore Gem"
+cost_gp = 7500.0
+weight_lb = 0.0
+slot = "head"
+type_tags = ["Wondrous", "Magic", "Head", "Headgear"]
+page = 114
+summary = "Functions as a spellbook holding up to 30 spells; spending a full round in contemplation (mental) grants +2 competence bonus on Knowledge checks. Aura: Faint divination; CL 5th."
+
+[[equipment]]
+id = "Mac-Fuirmidh Cithern"
+name = "Mac-Fuirmidh Cithern"
+cost_gp = 2100.0
+weight_lb = 3.0
+slot = "none"
+type_tags = ["Wondrous", "Magic", "Tools", "Held"]
+page = 163
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Perform (String Instruments)", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Circumstance", source = { source = "Magic Item Compendium", reason = "Mac-Fuirmidh Cithern" } } }, source = { source = "Magic Item Compendium", reason = "Mac-Fuirmidh Cithern" } },
+]
+summary = "Continuous: masterwork string instrument granting +2 circumstance bonus on Perform (string instruments) checks. With 4+ ranks in Perform (string instruments), 1/day each SLA (standard command): cure light wounds, mage armor, sleep. Aura: Faint conjuration and enchantment; CL 3rd."
+
+[[equipment]]
+id = "Magic Bedroll"
+name = "Magic Bedroll"
+cost_gp = 500.0
+weight_lb = 6.0
+slot = "none"
+type_tags = ["Wondrous", "Magic", "Tools", "Slotless"]
+page = 163
+summary = "Full-round (manipulation): grants endure elements while inside, and sleeping 8 hours heals +1 extra HP per character level. Aura: Faint conjuration and abjuration (Errata); CL 3rd."
+
+[[equipment]]
+id = "Magic Siphon"
+name = "Magic Siphon"
+cost_gp = 25000.0
+weight_lb = 3.0
+slot = "none"
+type_tags = ["Wondrous", "Magic", "Tools", "Held"]
+page = 164
+summary = "Standard (command), 1/day: targets every adjacent creature with a targeted greater dispel magic effect that drains active spell effects. Aura: Strong abjuration; CL 20th."
+
+[[equipment]]
+id = "Mantle of Second Chances"
+name = "Mantle of Second Chances"
+cost_gp = 12000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Wondrous", "Magic", "Shoulders", "Cape"]
+page = 115
+summary = "Immediate (mental), 1/day: reroll any one failed die roll you just made and take the better result. Aura: None (Errata); CL 11th."
+
+[[equipment]]
+id = "Map of Unseen Lands"
+name = "Map of Unseen Lands"
+cost_gp = 5200.0
+weight_lb = 0.0
+slot = "none"
+type_tags = ["Relic", "Wondrous", "Magic", "Tools", "Held"]
+page = 164
+effects = [
+  { phase = "equipment", condition = { alignment = { allowed = ["LG", "NG", "CG", "TN", "N"] } }, action = { action = "modify", modifier = { target = "SKILL.Knowledge (Geography)", operation = "add", value = { numerator = 5, denominator = 1 }, bonus_type = "Competence", source = { source = "Magic Item Compendium", reason = "Map of Unseen Lands" } } }, source = { source = "Magic Item Compendium", reason = "Map of Unseen Lands" } },
+  { phase = "equipment", condition = { alignment = { allowed = ["LG", "NG", "CG", "TN", "N"] } }, action = { action = "modify", modifier = { target = "SKILL.Survival", operation = "add", value = { numerator = 5, denominator = 1 }, bonus_type = "Competence", source = { source = "Magic Item Compendium", reason = "Map of Unseen Lands" } } }, source = { source = "Magic Item Compendium", reason = "Map of Unseen Lands" } },
+]
+summary = "Relic (Yondalla; LG, NG, CG, TN): continuous +5 competence bonus on Knowledge (geography) and Survival checks while held by LG, NG, CG, or TN. With True Believer + 9 HD (or 5th-level divine spell sacrifice), 1/day (2 minutes) redraws to map terrain within a 10-mile radius including structures and high-CR lairs. Aura: Strong divination (Errata); CL 20th."
+
+[[equipment]]
+id = "Mask of Blood"
+name = "Mask of Blood"
+cost_gp = 3300.0
+weight_lb = 1.0
+slot = "special"
+type_tags = ["Wondrous", "Magic", "Face", "Facewear"]
+page = 115
+summary = "Continuous: extends duration of rage or frenzy entered while worn by +1 round. Standard (mental), 2/day: spit acid stream as 30-ft. ranged touch attack for 4d6 acid damage. Aura: Faint conjuration and transmutation; CL 5th."
+
+[[equipment]]
+id = "Mask of Lies"
+name = "Mask of Lies"
+cost_gp = 4500.0
+weight_lb = 1.0
+slot = "special"
+type_tags = ["Wondrous", "Magic", "Face", "Facewear"]
+page = 115
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Bluff", operation = "add", value = { numerator = 5, denominator = 1 }, bonus_type = "Competence", source = { source = "Magic Item Compendium", reason = "Mask of Lies" } } }, source = { source = "Magic Item Compendium", reason = "Mask of Lies" } },
+]
+summary = "Continuous: +5 competence bonus on Bluff checks and undetectable alignment effect. Swift (mental), 3/day: cast disguise self. Aura: Faint illusion; CL 3rd."
+
+[[equipment]]
+id = "Mask of Mental Armor"
+name = "Mask of Mental Armor"
+cost_gp = 4000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Wondrous", "Magic", "Face", "Facewear"]
+page = 115
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SAVE.Will", operation = "add", value = { numerator = 3, denominator = 1 }, bonus_type = "Resistance", source = { source = "Magic Item Compendium", reason = "Mask of Mental Armor" } } }, source = { source = "Magic Item Compendium", reason = "Mask of Mental Armor" } },
+]
+summary = "Continuous: +3 resistance bonus on Will saving throws. Aura: Faint abjuration; CL 5th."
+
+[[equipment]]
+id = "Mask of Silent Trickery"
+name = "Mask of Silent Trickery"
+cost_gp = 5000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Wondrous", "Magic", "Face", "Facewear"]
+page = 116
+summary = "Swift (mental), 2/day: omit verbal component of next enchantment or illusion spell cast this turn (as Silent Spell without level or casting time increase). Aura: Faint illusion (Errata); CL 5th."
+
+[[equipment]]
+id = "Mask of Sweet Air"
+name = "Mask of Sweet Air"
+cost_gp = 2000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Wondrous", "Magic", "Face", "Facewear"]
+page = 116
+summary = "Continuous: breathe freely in smoke, dust, or fumes; continuous water breathing; and +5 bonus on saves vs. airborne stench and inhaled poisons. Aura: Faint transmutation; CL 5th."
+
+[[equipment]]
+id = "Medal of Gallantry"
+name = "Medal of Gallantry"
+cost_gp = 1350.0
+weight_lb = 0.0
+slot = "neck"
+type_tags = ["Wondrous", "Magic", "Throat", "Neckwear"]
+page = 116
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Diplomacy", operation = "add", value = { numerator = 2, denominator = 1 }, source = { source = "Magic Item Compendium", reason = "Medal of Gallantry" } } }, source = { source = "Magic Item Compendium", reason = "Medal of Gallantry" } },
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Bluff", operation = "add", value = { numerator = -2, denominator = 1 }, source = { source = "Magic Item Compendium", reason = "Medal of Gallantry" } } }, source = { source = "Magic Item Compendium", reason = "Medal of Gallantry" } },
+]
+summary = "Continuous: +2 bonus on Diplomacy checks and -2 penalty on Bluff checks. Swift (command), 3/day: gain sanctuary (attacking while active imposes -1 morale penalty on attacks for 1 hour). Aura: Faint abjuration; CL 3rd."
+
+[[equipment]]
+id = "Memento Magica (1)"
+name = "Memento Magica (1)"
+cost_gp = 1500.0
+weight_lb = 0.0
+slot = "none"
+type_tags = ["Wondrous", "Magic", "Tools", "Held"]
+page = 164
+summary = "Standard (command), 1/day: allows a spontaneous spellcaster to recover one expended 1st-level spell slot. Aura: None (Errata); CL 1st."
+
+[[equipment]]
+id = "Memento Magica (2)"
+name = "Memento Magica (2)"
+cost_gp = 6000.0
+weight_lb = 0.0
+slot = "none"
+type_tags = ["Wondrous", "Magic", "Tools", "Held"]
+page = 164
+summary = "Standard (command), 1/day: allows a spontaneous spellcaster to recover one expended 2nd-level spell slot. Aura: None (Errata); CL 3rd."
+
+[[equipment]]
+id = "Memento Magica (3)"
+name = "Memento Magica (3)"
+cost_gp = 13500.0
+weight_lb = 0.0
+slot = "none"
+type_tags = ["Wondrous", "Magic", "Tools", "Held"]
+page = 164
+summary = "Standard (command), 1/day: allows a spontaneous spellcaster to recover one expended 3rd-level spell slot. Aura: None (Errata); CL 5th."
+
+[[equipment]]
+id = "Memento Magica (4)"
+name = "Memento Magica (4)"
+cost_gp = 24000.0
+weight_lb = 0.0
+slot = "none"
+type_tags = ["Wondrous", "Magic", "Tools", "Held"]
+page = 164
+summary = "Standard (command), 1/day: allows a spontaneous spellcaster to recover one expended 4th-level spell slot. Aura: None (Errata); CL 7th."
+
+[[equipment]]
+id = "Memento Magica (5)"
+name = "Memento Magica (5)"
+cost_gp = 37500.0
+weight_lb = 0.0
+slot = "none"
+type_tags = ["Wondrous", "Magic", "Tools", "Held"]
+page = 164
+summary = "Standard (command), 1/day: allows a spontaneous spellcaster to recover one expended 5th-level spell slot. Aura: None (Errata); CL 9th."
+
+[[equipment]]
+id = "Memento Magica (6)"
+name = "Memento Magica (6)"
+cost_gp = 54000.0
+weight_lb = 0.0
+slot = "none"
+type_tags = ["Wondrous", "Magic", "Tools", "Held"]
+page = 164
+summary = "Standard (command), 1/day: allows a spontaneous spellcaster to recover one expended 6th-level spell slot. Aura: None (Errata); CL 11th."
+
+[[equipment]]
+id = "Memento Magica (7)"
+name = "Memento Magica (7)"
+cost_gp = 73500.0
+weight_lb = 0.0
+slot = "none"
+type_tags = ["Wondrous", "Magic", "Tools", "Held"]
+page = 164
+summary = "Standard (command), 1/day: allows a spontaneous spellcaster to recover one expended 7th-level spell slot. Aura: None (Errata); CL 13th."
+
+[[equipment]]
+id = "Memento Magica (8)"
+name = "Memento Magica (8)"
+cost_gp = 96000.0
+weight_lb = 0.0
+slot = "none"
+type_tags = ["Wondrous", "Magic", "Tools", "Held"]
+page = 164
+summary = "Standard (command), 1/day: allows a spontaneous spellcaster to recover one expended 8th-level spell slot. Aura: None (Errata); CL 15th."
+
+[[equipment]]
+id = "Memento Magica (9)"
+name = "Memento Magica (9)"
+cost_gp = 121500.0
+weight_lb = 0.0
+slot = "none"
+type_tags = ["Wondrous", "Magic", "Tools", "Held"]
+page = 164
+summary = "Standard (command), 1/day: allows a spontaneous spellcaster to recover one expended 9th-level spell slot. Aura: None (Errata); CL 17th."
+
+[[equipment]]
+id = "Mesmerist's Gloves"
+name = "Mesmerist's Gloves"
+cost_gp = 8000.0
+weight_lb = 1.0
+slot = "hands"
+type_tags = ["Wondrous", "Magic", "Hands", "Handwear"]
+page = 116
+summary = "Free (mental), 2/day: when casting a single-target enchantment spell of 3rd level or lower against an enemy, also target a second enemy within 10 ft. of the first. Aura: Moderate enchantment; CL 7th."
+
+[[equipment]]
+id = "Mind Blade Gauntlet"
+name = "Mind Blade Gauntlet"
+cost_gp = 24000.0
+weight_lb = 1.0
+slot = "hands"
+type_tags = ["Wondrous", "Magic", "Hands", "Handwear", "Psionic"]
+page = 117
+summary = "Swift/free on psionic focus expenditure: stores a +2-equivalent weapon property usable by a soulknife on a manifested mind blade. Aura: None (Errata); ML 9th."
+
+[[equipment]]
+id = "Mind Blade Gauntlet (Greater)"
+name = "Mind Blade Gauntlet (Greater)"
+cost_gp = 42000.0
+weight_lb = 1.0
+slot = "hands"
+type_tags = ["Wondrous", "Magic", "Hands", "Handwear", "Psionic"]
+page = 117
+summary = "Swift/free on psionic focus expenditure: stores a +3-equivalent weapon property usable by a soulknife on a manifested mind blade. Aura: None (Errata); ML 12th."
+
+[[equipment]]
+id = "Mind Blade Gauntlet (Lesser)"
+name = "Mind Blade Gauntlet (Lesser)"
+cost_gp = 10000.0
+weight_lb = 1.0
+slot = "hands"
+type_tags = ["Wondrous", "Magic", "Hands", "Handwear", "Psionic"]
+page = 117
+summary = "Swift/free on psionic focus expenditure: stores a +1-equivalent weapon property usable by a soulknife on a manifested mind blade. Aura: None (Errata); ML 6th."
+
+[[equipment]]
+id = "Mindvault"
+name = "Mindvault"
+cost_gp = 8000.0
+weight_lb = 0.0
+slot = "head"
+type_tags = ["Wondrous", "Magic", "Head", "Headgear"]
+page = 117
+summary = "Immediate (command, after 24 hr attuned wear, even after learning save failure), 1/day: gain immunity to mind-affecting spells and abilities for 1 round, becoming dazed for 1 round. Aura: Moderate abjuration; CL 9th."
+
+[[equipment]]
+id = "Mirror of Suggestion"
+name = "Mirror of Suggestion"
+cost_gp = 3600.0
+weight_lb = 0.5
+slot = "none"
+type_tags = ["Wondrous", "Magic", "Tools", "Held"]
+page = 165
+summary = "Standard (command), 2/day: target looking into mirror within 30 ft. must succeed on a Will save (DC 13; DC 17 psionic variant) or suffer suggestion. Aura: Faint enchantment; CL 3rd."
+
+[[equipment]]
+id = "Mirror of Time Hop"
+name = "Mirror of Time Hop"
+cost_gp = 9000.0
+weight_lb = 0.5
+slot = "none"
+type_tags = ["Wondrous", "Magic", "Tools", "Held", "Psionic"]
+page = 165
+summary = "Standard (command), 2/day: target looking into mirror within 30 ft. must succeed on a DC 14 Will save or be pushed 5 rounds forward in time as time hop. Aura: Faint psychoportation; ML 5th."
+
+[[equipment]]
+id = "Mithral Bells"
+name = "Mithral Bells"
+cost_gp = 3700.0
+weight_lb = 1.0
+slot = "arms"
+type_tags = ["Wondrous", "Magic", "Arms", "Armwear"]
+page = 117
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Perform", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Competence", source = { source = "Magic Item Compendium", reason = "Mithral Bells" } } }, source = { source = "Magic Item Compendium", reason = "Mithral Bells" } },
+]
+summary = "Continuous: bracelet of 11 mithral bells granting +2 competence bonus on Perform checks while at least 1 bell remains. Standard (thrown): detach and throw a bell (40-ft. range increment) to trigger sound burst. Aura: Faint evocation; CL 3rd."
+
+[[equipment]]
+id = "Monocle of Perusal"
+name = "Monocle of Perusal"
+cost_gp = 6500.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Wondrous", "Magic", "Face", "Facewear"]
+page = 117
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Appraise", operation = "add", value = { numerator = 5, denominator = 1 }, bonus_type = "Competence", source = { source = "Magic Item Compendium", reason = "Monocle of Perusal" } } }, source = { source = "Magic Item Compendium", reason = "Monocle of Perusal" } },
+]
+summary = "Continuous: +5 competence bonus on Appraise checks. Standard (command), 3/day: cast identify. Aura: Faint divination; CL 5th."
+
+[[equipment]]
+id = "Moonstone Mask"
+name = "Moonstone Mask"
+cost_gp = 15000.0
+weight_lb = 1.0
+slot = "special"
+type_tags = ["Wondrous", "Magic", "Face", "Facewear"]
+page = 118
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Listen", operation = "add", value = { numerator = 5, denominator = 1 }, bonus_type = "Competence", source = { source = "Magic Item Compendium", reason = "Moonstone Mask" } } }, source = { source = "Magic Item Compendium", reason = "Moonstone Mask" } },
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Spot", operation = "add", value = { numerator = 5, denominator = 1 }, bonus_type = "Competence", source = { source = "Magic Item Compendium", reason = "Moonstone Mask" } } }, source = { source = "Magic Item Compendium", reason = "Moonstone Mask" } },
+]
+summary = "Continuous: +5 competence bonus on Listen and Spot checks, plus darkvision out to 30 ft. Aura: Faint divination and transmutation; CL 3rd."

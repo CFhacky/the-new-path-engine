@@ -1,0 +1,15 @@
+format = "gladius.book"
+id = "oriental_adventures"
+title = "Oriental Adventures"
+zh_title = "东方冒险"
+publisher = "Wizards of the Coast"
+edition = "3.5e"
+tier = "wotc_setting"
+setting = "Oriental Adventures"
+errata = "Dragon #318 (2004-04) 3.5e Oriental Adventures Update"
+bahamut_pcc = "data/35e/wizards_of_the_coast/campaign_settings/oriental_adventures/oriental_adventures/_oriental_adventures.pcc"
+stage = "rewritten"
+includes = [
+  "races_and_classes.toml",
+  "skills_feats_spells_items_monsters.toml",
+]

@@ -1,0 +1,1231 @@
+format = "gladius.module"
+
+# ==============================================================================
+# Complete Warrior — Chapter 3 & Chapter 4: Feats, Skill & Guardian Familiars
+# (pp. 94–114, 119–121, 151–153) + 2004-09 Errata
+# ==============================================================================
+
+# --- General Feats (59) ---
+
+[[feats]]
+id = "Arcane Strike"
+name = "Arcane Strike"
+feat_types = ["General"]
+summary = "Free action: sacrifice one prepared arcane spell or arcane spell slot (1st+) to gain +1 attack per spell level and +1d4 damage per spell level with one chosen melee weapon (or unarmed/natural weapons) for 1 round."
+page = 96
+requirements = [
+  { total_bab = { min = 4 } },
+  { spell_type = { specs = [{ spell_type = "Arcane", min_level = 3 }], count = 1 } },
+]
+
+[[feats]]
+id = "Arterial Strike"
+name = "Arterial Strike"
+feat_types = ["General", "Fighter"]
+requirements = [
+  { total_bab = { min = 4 } },
+  { any = [
+    { variable = { name = "SneakAttackDice", min = 1 } },
+    { special_ability = { prefixes = ["Sneak Attack"], min_count = 1 } },
+  ] },
+]
+summary = "Sacrifice 1d6 sneak attack damage on a hit to inflict 1 point of ongoing bleeding damage per round (stacks from multiple hits; stops on DC 15 Heal check or any cure spell)."
+page = 96
+
+[[feats]]
+id = "Axiomatic Strike"
+name = "Axiomatic Strike"
+feat_types = ["General"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Stunning Fist" }], excluded = [], min_count = 1 } },
+  { special_ability = { prefixes = ["Ki Strike (Lawful)"], min_count = 1 } },
+]
+summary = "Free action before attack roll: spend 1 Stunning Fist attempt to deal +2d6 unarmed damage against a chaotic opponent."
+page = 96
+
+[[feats]]
+id = "Clever Wrestling"
+name = "Clever Wrestling"
+feat_types = ["General"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Improved Unarmed Strike" }], excluded = [], min_count = 1 } },
+]
+summary = "Small or Medium humanoid only: gain circumstance bonus on grapple or Escape Artist checks to escape a grapple or pin against Larger foes (+2 vs. Large, +4 Huge, +6 Gargantuan, +8 Colossal)."
+page = 97
+
+[[feats]]
+id = "Close-Quarters Fighting"
+name = "Close-Quarters Fighting"
+feat_types = ["General", "Fighter"]
+requirements = [
+  { total_bab = { min = 3 } },
+]
+summary = "Gain an AoO whenever an enemy attempts to grapple you (even if it has Improved Grapple or improved grab); if your AoO deals damage, the grapple fails or you add that damage to your opposed grapple check to resist."
+page = 97
+
+[[feats]]
+id = "Dash"
+name = "Dash"
+feat_types = ["General"]
+summary = "+5 ft. to land speed when wearing no or light armor and not carrying a medium or heavy load."
+page = 97
+
+[[feats]]
+id = "Defensive Strike"
+name = "Defensive Strike"
+feat_types = ["General", "Fighter"]
+requirements = [
+  { stat = { stat = "DEX", min = 13 } },
+  { stat = { stat = "INT", min = 13 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Combat Expertise" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Dodge" }], excluded = [], min_count = 1 } },
+]
+summary = "If an opponent attacks you and misses while you are using total defense, gain +4 bonus on your first melee attack roll against that opponent on your next turn."
+page = 97
+
+[[feats]]
+id = "Defensive Throw"
+name = "Defensive Throw"
+feat_types = ["General", "Fighter"]
+requirements = [
+  { stat = { stat = "DEX", min = 13 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Combat Reflexes" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Dodge" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Improved Trip" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Improved Unarmed Strike" }], excluded = [], min_count = 1 } },
+]
+summary = "When the opponent chosen for your Dodge bonus attacks you in melee and misses, make an immediate Improved Trip AoO against that foe."
+page = 97
+
+[[feats]]
+id = "Destructive Rage"
+name = "Destructive Rage"
+feat_types = ["General"]
+summary = "While raging or frenzying, gain +8 bonus on Strength checks to break open doors or break inanimate, immobile objects."
+page = 97
+requirements = [
+  { special_ability = { prefixes = ["Rage", "Frenzy", "Whirling Frenzy"], min_count = 1 } },
+]
+
+[[feats]]
+id = "Eagle Claw Attack"
+name = "Eagle Claw Attack"
+feat_types = ["General"]
+requirements = [
+  { stat = { stat = "WIS", min = 13 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Improved Sunder" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Improved Unarmed Strike" }], excluded = [], min_count = 1 } },
+]
+summary = "Strike objects with unarmed strikes or special monk weapons, adding Wisdom bonus to damage rolls against objects."
+page = 97
+
+[[feats]]
+id = "Earth's Embrace"
+name = "Earth's Embrace"
+feat_types = ["General", "Fighter"]
+requirements = [
+  { stat = { stat = "STR", min = 15 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Improved Unarmed Strike" }], excluded = [], min_count = 1 } },
+  { any = [
+    { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Improved Grapple" }], excluded = [], min_count = 1 } },
+    { special_ability = { prefixes = ["Improved Grab"], min_count = 1 } },
+  ] },
+]
+summary = "When you pin an opponent in a grapple and maintain the pin for 1 full round, deal normal unarmed damage plus +1d12 extra critical-like damage each round (you lose Dex bonus to AC against non-pinned foes)."
+page = 97
+
+[[feats]]
+id = "Extend Rage"
+name = "Extend Rage"
+feat_types = ["General"]
+repeatable = true
+requirements = [
+  { special_ability = { prefixes = ["Rage", "Frenzy", "Whirling Frenzy"], min_count = 1 } },
+]
+summary = "Each rage or frenzy lasts +5 additional rounds (repeatable; effects stack)."
+page = 97
+
+[[feats]]
+id = "Extra Rage"
+name = "Extra Rage"
+feat_types = ["General"]
+repeatable = true
+summary = "Rage or frenzy +2 additional times per day (repeatable; effects stack)."
+page = 98
+requirements = [
+  { special_ability = { prefixes = ["Rage", "Frenzy", "Whirling Frenzy"], min_count = 1 } },
+]
+
+[[feats]]
+id = "Extra Smiting"
+name = "Extra Smiting"
+feat_types = ["General", "Fighter"]
+repeatable = true
+requirements = [
+  { total_bab = { min = 4 } },
+  { special_ability = { prefixes = ["Smite", "Kiai Smite"], min_count = 1 } },
+]
+summary = "Gain +2 additional uses per day of your class/racial Smite ability (repeatable; effects stack)."
+page = 98
+
+[[feats]]
+id = "Extra Stunning"
+name = "Extra Stunning"
+feat_types = ["General", "Fighter"]
+repeatable = true
+requirements = [
+  { total_bab = { min = 2 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Stunning Fist" }], excluded = [], min_count = 1 } },
+]
+summary = "Gain +3 additional Stunning Fist attempts per day (repeatable; effects stack)."
+page = 98
+
+[[feats]]
+id = "Eyes in the Back of Your Head"
+name = "Eyes in the Back of Your Head"
+feat_types = ["General", "Fighter"]
+requirements = [
+  { stat = { stat = "WIS", min = 13 } },
+  { total_bab = { min = 1 } },
+]
+summary = "Attackers do not gain the +2 flanking bonus on attack rolls against you while you are conscious and retain Dexterity to AC (you can still be sneak attacked when flanked)."
+page = 98
+
+[[feats]]
+id = "Faster Healing"
+name = "Faster Healing"
+feat_types = ["General"]
+summary = "Prerequisite: Base Fortitude save +5. Recover hit points and ability score damage from rest at an accelerated rate (up to +1/+2 per rest tier depending on care and activity)."
+page = 98
+
+[[feats]]
+id = "Favored Power Attack"
+name = "Favored Power Attack"
+feat_types = ["General"]
+requirements = [
+  { total_bab = { min = 4 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Power Attack" }], excluded = [], min_count = 1 } },
+  { special_ability = { prefixes = ["1st Favored Enemy", "Favored Enemy"], min_count = 1 } },
+]
+summary = "Against favored enemies, Power Attack grants +2 melee damage per -1 attack penalty with one-handed weapons, or +3 melee damage per -1 attack penalty with two-handed non-double weapons."
+page = 98
+
+[[feats]]
+id = "Fists of Iron"
+name = "Fists of Iron"
+feat_types = ["General"]
+requirements = [
+  { total_bab = { min = 2 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Improved Unarmed Strike" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Stunning Fist" }], excluded = [], min_count = 1 } },
+]
+summary = "Declare before rolling an unarmed attack and spend 1 Stunning Fist attempt to deal +1d6 extra unarmed damage on a hit."
+page = 99
+
+[[feats]]
+id = "Fleet of Foot"
+name = "Fleet of Foot"
+feat_types = ["General"]
+requirements = [
+  { stat = { stat = "DEX", min = 15 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Run" }], excluded = [], min_count = 1 } },
+]
+summary = "Make one direction change of up to 90 degrees during a run or charge (requires at least 10 ft. before turning; no/light armor and no medium/heavy load)."
+page = 99
+
+[[feats]]
+id = "Flick of the Wrist"
+name = "Flick of the Wrist"
+feat_types = ["General"]
+summary = "Draw a light weapon and make a melee attack with it in the same round to catch your target flat-footed for that single attack (max 1/round and 1/combat per opponent)."
+page = 99
+requirements = [
+  { stat = { stat = "DEX", min = 17 } },
+  { skill_ranks = { specs = [{ name = "Sleight of Hand", is_type = false, min_ranks = 5 }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Quick Draw" }], excluded = [], min_count = 1 } },
+]
+effects = [
+  { phase = "feat", action = { action = "define_variable", name = "FlickOfTheWristFlatFootedAttack", expression = "1" }, source = { source = "cw_minmax", rule_id = "35e:cw_minmax:feat:flick_of_the_wrist:flickofthewristflatfootedattack", reason = "Complete Warrior p. 99" } },
+]
+
+[[feats]]
+id = "Flying Kick"
+name = "Flying Kick"
+feat_types = ["General"]
+requirements = [
+  { stat = { stat = "STR", min = 13 } },
+  { skill_ranks = { specs = [{ name = "Jump", is_type = false, min_ranks = 4 }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Improved Unarmed Strike" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Power Attack" }], excluded = [], min_count = 1 } },
+]
+summary = "Deal +1d12 extra damage on unarmed melee attacks made when charging."
+page = 99
+
+[[feats]]
+id = "Freezing the Lifeblood"
+name = "Freezing the Lifeblood"
+feat_types = ["General", "Fighter"]
+requirements = [
+  { stat = { stat = "WIS", min = 17 } },
+  { total_bab = { min = 10 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Improved Unarmed Strike" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Stunning Fist" }], excluded = [], min_count = 1 } },
+]
+summary = "Spend 1 Stunning Fist attempt on an unarmed strike against a humanoid: deals no damage, but target must pass Fortitude DC (10 + 1/2 character level + Wis mod) or be paralyzed for 1d4+1 rounds."
+page = 99
+
+[[feats]]
+id = "Greater Kiai Shout"
+name = "Greater Kiai Shout"
+feat_types = ["General", "Fighter"]
+requirements = [
+  { stat = { stat = "CHA", min = 13 } },
+  { total_bab = { min = 9 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Kiai Shout" }], excluded = [], min_count = 1 } },
+]
+summary = "Opponents affected by your Kiai Shout (fewer HD within 30 ft., Will DC 10 + 1/2 character level + Cha mod negates) become panicked for 2d6 rounds instead of shaken."
+page = 99
+
+[[feats]]
+id = "Greater Resiliency"
+name = "Greater Resiliency"
+feat_types = ["General"]
+requirements = [
+  { special_ability = { prefixes = ["Damage Reduction"], min_count = 1 } },
+]
+summary = "Increase your innate or class-granted Damage Reduction by +1 (cannot be taken more than once; does not increase spell- or item-granted DR)."
+page = 99
+
+[[feats]]
+id = "Greater Two-Weapon Defense"
+name = "Greater Two-Weapon Defense"
+feat_types = ["General", "Fighter"]
+requirements = [
+  { stat = { stat = "DEX", min = 19 } },
+  { total_bab = { min = 11 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Improved Two-Weapon Defense" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Improved Two-Weapon Fighting" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Two-Weapon Defense" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Two-Weapon Fighting" }], excluded = [], min_count = 1 } },
+]
+summary = "When wielding a double weapon or two weapons (excluding unarmed/natural), gain +3 shield bonus to AC (+6 when fighting defensively or using total defense)."
+page = 100
+
+[[feats]]
+id = "Hamstring"
+name = "Hamstring"
+feat_types = ["General", "Fighter"]
+requirements = [
+  { total_bab = { min = 4 } },
+  { any = [
+    { variable = { name = "SneakAttackDice", min = 2 } },
+    { special_ability = { prefixes = ["Sneak Attack"], min_count = 1 } },
+  ] },
+]
+summary = "Sacrifice 2d6 sneak attack damage on a hit to halve a legged foe's base land speed until healed (DC 15 Heal, 1+ magical healing, or 24 hours; max once per foe until healed; 4-legged foes require two hits)."
+page = 100
+
+[[feats]]
+id = "Hold the Line"
+name = "Hold the Line"
+feat_types = ["General", "Fighter"]
+requirements = [
+  { total_bab = { min = 2 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Combat Reflexes" }], excluded = [], min_count = 1 } },
+]
+summary = "Make an AoO against any charging opponent as soon as it enters an area you threaten, resolved immediately before the foe's charge attack."
+page = 100
+
+[[feats]]
+id = "Improved Buckler Defense"
+name = "Improved Buckler Defense"
+feat_types = ["General", "Fighter"]
+requirements = [
+  { shield_prof = { categories = ["buckler"] } },
+]
+summary = "Retain your buckler's shield bonus to AC even when attacking with a weapon in your off hand (the -1 attack penalty on off-hand attacks still applies)."
+page = 100
+
+[[feats]]
+id = "Improved Combat Expertise"
+name = "Improved Combat Expertise"
+feat_types = ["General", "Fighter"]
+requirements = [
+  { stat = { stat = "INT", min = 13 } },
+  { total_bab = { min = 6 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Combat Expertise" }], excluded = [], min_count = 1 } },
+]
+summary = "Remove the -5 cap on Combat Expertise: trade any melee attack penalty up to your full BAB for an equal dodge bonus to AC until your next action."
+page = 100
+
+[[feats]]
+id = "Improved Familiar"
+name = "Improved Familiar"
+feat_types = ["General"]
+summary = "Expands Improved Familiar options for martial arcane spellcasters (alignment within 1 step): Krenshar or Worg (arcane CL 3, BAB +3); Blink Dog or Hell Hound (CL 5, BAB +5); Hippogriff, Howler, or Winter Wolf (CL 7, BAB +7); plus Construct Guardian Familiars: Spark Guardian (CL 7), Gauntlet Guardian (CL 9), Blade Guardian (CL 11)."
+page = 100
+
+[[feats]]
+id = "Improved Favored Enemy"
+name = "Improved Favored Enemy"
+feat_types = ["General"]
+requirements = [
+  { total_bab = { min = 5 } },
+  { special_ability = { prefixes = ["1st Favored Enemy", "Favored Enemy"], min_count = 1 } },
+]
+summary = "Deal +3 extra weapon damage against all of your favored enemies (stacks with standard Favored Enemy damage bonus)."
+page = 101
+
+[[feats]]
+id = "Improved Mounted Archery"
+name = "Improved Mounted Archery"
+feat_types = ["General", "Fighter"]
+requirements = [
+  { skill_ranks = { specs = [{ name = "Ride", is_type = false, min_ranks = 1 }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Mounted Archery" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Mounted Combat" }], excluded = [], min_count = 1 } },
+]
+summary = "Eliminate the ranged attack penalty when your mount makes a double move (0 instead of -2), reduce the penalty when your mount runs to -2 (instead of -4), and fire at any point during the mount's movement."
+page = 101
+
+[[feats]]
+id = "Improved Rapid Shot"
+name = "Improved Rapid Shot"
+feat_types = ["General", "Fighter"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Manyshot" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Point Blank Shot" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Rapid Shot" }], excluded = [], min_count = 1 } },
+]
+summary = "Ignore the -2 attack penalty on all attacks when using Rapid Shot."
+page = 101
+
+[[feats]]
+id = "Improved Toughness"
+name = "Improved Toughness"
+feat_types = ["General", "Fighter"]
+summary = "Prerequisite: Base Fortitude save +2. Gain +1 hit point per current Hit Die, plus +1 hit point whenever you gain a new Hit Die."
+page = 101
+
+[[feats]]
+id = "Improved Two-Weapon Defense"
+name = "Improved Two-Weapon Defense"
+feat_types = ["General", "Fighter"]
+requirements = [
+  { stat = { stat = "DEX", min = 17 } },
+  { total_bab = { min = 6 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Two-Weapon Defense" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Two-Weapon Fighting" }], excluded = [], min_count = 1 } },
+]
+summary = "When wielding a double weapon or two weapons (excluding unarmed/natural), gain +2 shield bonus to AC (+4 when fighting defensively or using total defense)."
+page = 101
+
+[[feats]]
+id = "Improved Weapon Familiarity"
+name = "Improved Weapon Familiarity"
+feat_types = ["General", "Fighter"]
+requirements = [
+  { total_bab = { min = 1 } },
+]
+summary = "Treat all exotic weapons associated with your race as martial weapons rather than exotic weapons."
+page = 101
+
+[[feats]]
+id = "Instantaneous Rage"
+name = "Instantaneous Rage"
+feat_types = ["General"]
+requirements = [
+  { special_ability = { prefixes = ["Rage", "Frenzy", "Whirling Frenzy"], min_count = 1 } },
+]
+summary = "Enter a rage or frenzy as a free action out of turn (including before acting in surprise) in response to another creature's action, provided you are aware of it and not helpless/unconscious."
+page = 101
+
+[[feats]]
+id = "Intimidating Rage"
+name = "Intimidating Rage"
+feat_types = ["General"]
+summary = "While raging or frenzying, designate one foe within 30 ft. as a free action (1/rage) and roll Intimidate to demoralize; if shaken, foe stays shaken as long as it remains within 30 ft. and your rage continues."
+page = 102
+requirements = [
+  { special_ability = { prefixes = ["Rage", "Frenzy", "Whirling Frenzy"], min_count = 1 } },
+]
+
+[[feats]]
+id = "Karmic Strike"
+name = "Karmic Strike"
+feat_types = ["General"]
+summary = "Activate on your turn to take a -4 AC penalty and make an AoO against any melee opponent that hits you in melee (resolved immediately after the foe's attack)."
+page = 102
+requirements = [
+  { stat = { stat = "DEX", min = 13 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Combat Expertise" }, { kind = "name", value = "Dodge" }], excluded = [], min_count = 2 } },
+]
+
+[[feats]]
+id = "Kiai Shout"
+name = "Kiai Shout"
+feat_types = ["General", "Fighter"]
+requirements = [
+  { stat = { stat = "CHA", min = 13 } },
+  { total_bab = { min = 1 } },
+]
+summary = "3/day as a standard action, emit a shout forcing opponents within 30 ft. who have fewer HD than you to pass Will DC (10 + 1/2 character level + Cha mod) or become shaken for 1d6 rounds."
+page = 102
+
+[[feats]]
+id = "Monkey Grip"
+name = "Monkey Grip"
+feat_types = ["General", "Fighter"]
+requirements = [
+  { total_bab = { min = 1 } },
+]
+summary = "Wield melee weapons one size category larger than you with the same handedness effort at a -2 attack penalty (cannot use on off-hand weapons or double weapons)."
+page = 103
+
+[[feats]]
+id = "Pain Touch"
+name = "Pain Touch"
+feat_types = ["General"]
+requirements = [
+  { stat = { stat = "WIS", min = 15 } },
+  { total_bab = { min = 2 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Stunning Fist" }], excluded = [], min_count = 1 } },
+]
+summary = "Living targets stunned by your Stunning Fist are also nauseated for 1 round on the round immediately following the stun."
+page = 103
+
+[[feats]]
+id = "Phalanx Fighting"
+name = "Phalanx Fighting"
+feat_types = ["General", "Fighter"]
+requirements = [
+  { total_bab = { min = 1 } },
+  { shield_prof = { categories = ["heavy"] } },
+]
+summary = "Gain +1 AC when wielding a heavy shield and a light weapon; if adjacent to an ally who also has Phalanx Fighting (forming a shield wall), gain an additional +2 AC and +1 Reflex."
+page = 103
+
+[[feats]]
+id = "Pin Shield"
+name = "Pin Shield"
+feat_types = ["General", "Fighter"]
+requirements = [
+  { total_bab = { min = 4 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Two-Weapon Fighting" }], excluded = [], min_count = 1 } },
+]
+summary = "During a full attack with two weapons against a shield-bearing foe within 1 size category, forego all off-hand attacks to make an opposed grapple check; success negates the foe's shield AC bonus until your next turn."
+page = 103
+
+[[feats]]
+id = "Power Critical"
+name = "Power Critical"
+feat_types = ["General", "Fighter"]
+repeatable = true
+choice = { category = "WEAPONPROF", types = ["WeaponFocus"] }
+requirements = [
+  { total_bab = { min = 4 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Weapon Focus" }], excluded = [], min_count = 1 } },
+]
+summary = "+4 bonus on rolls to confirm critical hits with one chosen weapon for which you have Weapon Focus (repeatable for different weapons)."
+page = 103
+
+[[feats]]
+id = "Prone Attack"
+name = "Prone Attack"
+feat_types = ["General", "Fighter"]
+requirements = [
+  { stat = { stat = "DEX", min = 15 } },
+  { total_bab = { min = 2 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Lightning Reflexes" }], excluded = [], min_count = 1 } },
+]
+summary = "Attack from prone with no -4 melee attack penalty (defenders gain no AC bonus against you); if your melee attack hits, stand up immediately as a free action without provoking AoO."
+page = 103
+
+[[feats]]
+id = "Ranged Disarm"
+name = "Ranged Disarm"
+feat_types = ["General", "Fighter"]
+repeatable = true
+choice = { category = "WEAPONPROF", types = ["WeaponFocus"] }
+requirements = [
+  { stat = { stat = "DEX", min = 15 } },
+  { total_bab = { min = 5 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Point Blank Shot" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Precise Shot" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Weapon Focus" }], excluded = [], min_count = 1 } },
+]
+summary = "Make disarm attempts within 30 ft. using one chosen ranged weapon with Weapon Focus (-4 penalty as a light weapon; provokes no AoO except normal ranged AoO; repeatable for different ranged weapons)."
+page = 103
+
+[[feats]]
+id = "Ranged Pin"
+name = "Ranged Pin"
+feat_types = ["General", "Fighter"]
+summary = "Perform a ranged grapple attempt within 30 ft. using a piercing/slashing ranged weapon against a clothed/winged foe within 5 ft. of a wall or tree; success pins foe in place (no damage) until freed (DC 15 Str or Escape Artist standard action)."
+page = 104
+requirements = [
+  { total_bab = { min = 5 } },
+  { stat = { stat = "DEX", min = 15 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Point Blank Shot" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Precise Shot" }], excluded = [], min_count = 1 } },
+]
+effects = [
+  { phase = "feat", action = { action = "define_variable", name = "RangedPinGrappleActive", expression = "1" }, source = { source = "cw_w10", rule_id = "35e:cw_w10:feat:ranged_pin:rangedpingrappleactive", reason = "Complete Warrior p. 104" } },
+]
+
+[[feats]]
+id = "Ranged Sunder"
+name = "Ranged Sunder"
+feat_types = ["General", "Fighter"]
+requirements = [
+  { stat = { stat = "STR", min = 13 } },
+  { total_bab = { min = 5 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Point Blank Shot" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Precise Shot" }], excluded = [], min_count = 1 } },
+]
+summary = "Within 30 ft., ranged sunder attacks with slashing or piercing weapons deal full damage to objects/weapons (instead of half), and bludgeoning ranged weapons deal half damage (instead of none)."
+page = 104
+
+[[feats]]
+id = "Rapid Stunning"
+name = "Rapid Stunning"
+feat_types = ["General", "Fighter"]
+repeatable = true
+requirements = [
+  { total_bab = { min = 6 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Combat Reflexes" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Stunning Fist" }], excluded = [], min_count = 1 } },
+]
+summary = "Declare +1 additional Stunning Fist attempt per round (repeatable; effects stack)."
+page = 104
+
+[[feats]]
+id = "Roundabout Kick"
+name = "Roundabout Kick"
+feat_types = ["General", "Fighter"]
+requirements = [
+  { stat = { stat = "STR", min = 15 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Improved Unarmed Strike" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Power Attack" }], excluded = [], min_count = 1 } },
+]
+summary = "Scoring a confirmed critical hit on an unarmed attack grants an immediate extra unarmed strike against the same opponent at the same attack bonus (max 1/round)."
+page = 105
+
+[[feats]]
+id = "Sharp-Shooting"
+name = "Sharp-Shooting"
+feat_types = ["General", "Fighter"]
+summary = "Targets with cover receive only a +2 cover bonus to AC against your ranged attacks instead of +4 (no effect against foes with no cover or total cover)."
+page = 105
+requirements = [
+  { total_bab = { min = 3 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Point Blank Shot" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Precise Shot" }], excluded = [], min_count = 1 } },
+]
+effects = [
+  { phase = "feat", action = { action = "define_variable", name = "SharpShootingCoverBonusDivisor", expression = "2" }, source = { source = "cw_w10", rule_id = "35e:cw_w10:feat:sharp-shooting:sharpshootingcoverbonusdivisor", reason = "Complete Warrior p. 105" } },
+]
+
+[[feats]]
+id = "Shield Charge"
+name = "Shield Charge"
+feat_types = ["General", "Fighter"]
+requirements = [
+  { total_bab = { min = 3 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Improved Shield Bash" }], excluded = [], min_count = 1 } },
+]
+summary = "Hitting with a shield bash on a charge deals normal damage and grants an immediate free trip attempt without provoking AoO or risking counter-trip."
+page = 105
+
+[[feats]]
+id = "Shield Slam"
+name = "Shield Slam"
+feat_types = ["General", "Fighter"]
+requirements = [
+  { total_bab = { min = 6 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Improved Shield Bash" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Shield Charge" }], excluded = [], min_count = 1 } },
+]
+summary = "Hitting with a shield bash on a charge or as a full-round action forces the target to pass Fortitude DC (10 + 1/2 character level + Str mod) or be dazed for 1 round."
+page = 105
+
+[[feats]]
+id = "Swarmfighting"
+name = "Swarmfighting"
+feat_types = ["General"]
+requirements = [
+  { stat = { stat = "DEX", min = 13 } },
+  { total_bab = { min = 1 } },
+]
+summary = "Small size only: occupy the same 5-ft. square with up to 3 other Small Swarmfighting allies at no penalty, gaining +1 morale bonus on melee attacks per such ally in the square (max +Dex bonus) against Medium+ foes."
+page = 105
+
+[[feats]]
+id = "Throw Anything"
+name = "Throw Anything"
+feat_types = ["General", "Fighter"]
+requirements = [
+  { stat = { stat = "DEX", min = 15 } },
+  { total_bab = { min = 2 } },
+]
+summary = "Throw any melee weapon with which you are proficient with no nonproficiency penalty and a 10-ft. range increment."
+page = 105
+
+[[feats]]
+id = "Weakening Touch"
+name = "Weakening Touch"
+feat_types = ["General", "Fighter"]
+requirements = [
+  { stat = { stat = "WIS", min = 17 } },
+  { total_bab = { min = 2 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Improved Unarmed Strike" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Stunning Fist" }], excluded = [], min_count = 1 } },
+]
+summary = "Spend 1 Stunning Fist attempt to make an unarmed attack that deals no damage, imposing a -6 penalty to target's Strength score (min 1) for 1 minute (does not stack)."
+page = 105
+
+[[feats]]
+id = "Zen Archery"
+name = "Zen Archery"
+feat_types = ["General"]
+summary = "Use Wisdom modifier instead of Dexterity modifier on ranged attack rolls."
+page = 105
+requirements = [
+  { stat = { stat = "WIS", min = 13 } },
+  { total_bab = { min = 1 } },
+]
+
+[[feats]]
+id = "Divine Cleansing"
+name = "Divine Cleansing"
+feat_types = ["Divine"]
+requirements = [
+  { special_ability = { prefixes = ["Turn", "Rebuke", "Command Undead"], min_count = 1 } },
+]
+summary = "Standard action: spend 1 turn or rebuke undead attempt to grant yourself and allies within a 60-ft. burst a +2 sacred bonus on Fortitude saves for Cha modifier rounds."
+page = 106
+
+[[feats]]
+id = "Divine Might"
+name = "Divine Might"
+feat_types = ["Divine", "General"]
+summary = "Free action: spend 1 turn or rebuke undead attempt to add your Charisma bonus to weapon damage rolls for 1 full round."
+page = 106
+requirements = [
+  { stat = { stat = "STR", min = 13 } },
+  { stat = { stat = "CHA", min = 13 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Power Attack" }], excluded = [], min_count = 1 } },
+]
+
+[[feats]]
+id = "Divine Resistance"
+name = "Divine Resistance"
+feat_types = ["Divine"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Divine Cleansing" }], excluded = [], min_count = 1 } },
+  { special_ability = { prefixes = ["Turn", "Rebuke", "Command Undead"], min_count = 1 } },
+]
+summary = "Standard action: spend 1 turn or rebuke undead attempt to grant yourself and allies within a 60-ft. burst cold, electricity, and fire resistance 5 for Cha modifier rounds."
+page = 106
+
+[[feats]]
+id = "Divine Shield"
+name = "Divine Shield"
+feat_types = ["Divine"]
+requirements = [
+  { shield_prof = { categories = ["light"] } },
+  { special_ability = { prefixes = ["Turn", "Rebuke", "Command Undead"], min_count = 1 } },
+]
+summary = "Standard action: spend 1 turn or rebuke undead attempt to add your Charisma bonus to your shield's AC bonus for rounds equal to 1/2 your character level."
+page = 106
+
+[[feats]]
+id = "Divine Vigor"
+name = "Divine Vigor"
+feat_types = ["Divine"]
+requirements = [
+  { special_ability = { prefixes = ["Turn", "Rebuke", "Command Undead"], min_count = 1 } },
+]
+summary = "Standard action: spend 1 turn or rebuke undead attempt to gain +10 ft. base land speed and +2 temporary HP per character level for Cha modifier minutes."
+page = 108
+
+[[feats]]
+id = "Sacred Vengeance"
+name = "Sacred Vengeance"
+feat_types = ["Divine"]
+requirements = [
+  { special_ability = { prefixes = ["Turn"], min_count = 1 } },
+]
+summary = "Free action: spend 1 turn undead attempt to add +2d6 damage to all your melee hits against undead until the end of the current round."
+page = 108
+
+# --- Tactical Feats (8, pp. 108–112) ---
+
+[[feats]]
+id = "Cavalry Charger"
+name = "Cavalry Charger"
+feat_types = ["Tactical", "Fighter"]
+requirements = [
+  { total_bab = { min = 6 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Mounted Combat" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Spirited Charge" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Trample" }], excluded = [], min_count = 1 } },
+]
+summary = "Unlocks 3 mounted maneuvers: Unhorse (mounted charge melee hit grants free bull rush knocking enemy rider off mount), Leaping Charge (DC 10 Ride jump on charge deals +4 melee damage, -4 AC), and Fell Trample (multiple overrun attacks along mount's charge line)."
+page = 108
+
+[[feats]]
+id = "Combat Brute"
+name = "Combat Brute"
+feat_types = ["Tactical", "Fighter"]
+requirements = [
+  { total_bab = { min = 6 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Improved Sunder" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Power Attack" }], excluded = [], min_count = 1 } },
+]
+summary = "Unlocks 3 power maneuvers: Advancing Blows (+1 attack/damage per 5 ft. pushed next round after bull rush), Sundering Cleave (immediate melee attack against wielder after sundering weapon/shield), and Momentum Swing (Power Attack >= -5 on round after a charge yields 3-for-2 one-handed or 3-for-1 two-handed PA damage)."
+page = 110
+
+[[feats]]
+id = "Elusive Target"
+name = "Elusive Target"
+feat_types = ["Tactical", "Fighter"]
+requirements = [
+  { total_bab = { min = 6 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Dodge" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Mobility" }], excluded = [], min_count = 1 } },
+]
+summary = "Unlocks 3 evasive maneuvers: Negate Power Attack (your Dodge target gains zero bonus damage from Power Attack against you, while keeping its attack penalty), Diverting Defense (when flanked, first melee attack by Dodge flanker auto-misses you and rolls against the other flanker), and Cause Overreach (free trip attempt when a foe misses an AoO provoked by your movement)."
+page = 110
+
+[[feats]]
+id = "Formation Expert"
+name = "Formation Expert"
+feat_types = ["Tactical", "Fighter"]
+requirements = [
+  { total_bab = { min = 6 } },
+]
+summary = "Unlocks 3 line maneuvers: Lock Shields (+1 shield AC to self and two adjacent shield-bearing allies), Step into the Breach (immediate 5-ft. step to fill fallen adjacent ally's square without AoO), and Wall of Polearms (+2 melee attack when flanked by two reach-wielding allies)."
+page = 110
+
+[[feats]]
+id = "Giantbane"
+name = "Giantbane"
+feat_types = ["Tactical", "Fighter"]
+requirements = [
+  { total_bab = { min = 6 } },
+  { skill_ranks = { specs = [{ name = "Tumble", is_type = false, min_ranks = 5 }], min_count = 1 } },
+]
+summary = "Medium or smaller only; unlocks 3 anti-giant maneuvers against foes 2+ sizes larger: Duck Underneath (total defense miss lets you move into foe's square, leaving it flat-footed next round), Death from Below (immediate melee attack vs. flat-footed AC after Duck Underneath), and Climb Aboard (move action DC 10 Climb onto foe's back: foe takes -4 attack against you)."
+page = 111
+
+[[feats]]
+id = "Raptor School"
+name = "Raptor School"
+feat_types = ["Tactical", "Fighter"]
+requirements = [
+  { stat = { stat = "WIS", min = 13 } },
+  { total_bab = { min = 6 } },
+  { skill_ranks = { specs = [{ name = "Jump", is_type = false, min_ranks = 5 }], min_count = 1 } },
+]
+summary = "Unlocks 3 aerial/stalking maneuvers: Eagle's Swoop (jumping downward melee strike from higher ground deals +2/+4/+6 damage via DC 15/25/35 Jump check; failure lands prone), Falcon's Feathers (1 round full-round cloak twirl grants +2 dodge AC next round), and Hawk's Eye (1–3 rounds uninterrupted observation grants +2/+4/+6 bonus on single melee strike)."
+page = 111
+
+[[feats]]
+id = "Shock Trooper"
+name = "Shock Trooper"
+feat_types = ["Tactical", "Fighter"]
+summary = "Unlocks 3 shock maneuvers: Directed Bull Rush (angle bull-rushed foe 1 square left or right per square pushed back), Domino Rush (bull rushing one foe into another grants free trip against both), and Heedless Charge (shift Power Attack penalty >= -5 on a charge from your attack roll onto your AC)."
+page = 112
+requirements = [
+  { total_bab = { min = 6 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Improved Bull Rush" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Power Attack" }], excluded = [], min_count = 1 } },
+]
+
+[[feats]]
+id = "Sun School"
+name = "Sun School"
+feat_types = ["Tactical", "Fighter"]
+requirements = [
+  { total_bab = { min = 4 } },
+  { special_ability = { prefixes = ["Flurry of Blows"], min_count = 1 } },
+]
+summary = "Fighter or 6th-level Monk bonus feat; unlocks 3 unarmed maneuvers: Inexorable Progress of Dawn (push foe back 5 ft. when hitting with first two unarmed attacks of round), Blinding Sun of Noon (hit thrice in a round to dazzle foe for 5 rounds, Fort DC 10 + 1/2 character level + Wis mod negates), and Flash of Sunset (make one immediate melee attack after emerging adjacent to a foe via Dimension Door or teleportation)."
+page = 112
+
+# --- Weapon Style Feats (10, pp. 112–114 — all eligible as Fighter Bonus Feats) ---
+
+[[feats]]
+id = "Anvil of Thunder"
+name = "Anvil of Thunder"
+feat_types = ["Style", "Fighter"]
+requirements = [
+  { stat = { stat = "STR", min = 13 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Improved Sunder" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Power Attack" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Two-Weapon Fighting" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Weapon Focus (Warhammer)" }, { kind = "name", value = "Weapon Focus (Light Hammer)" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Weapon Focus (Battleaxe)" }, { kind = "name", value = "Weapon Focus (Dwarven Waraxe)" }, { kind = "name", value = "Weapon Focus (Handaxe)" }], excluded = [], min_count = 1 } },
+]
+summary = "Hit the same creature with both your axe and your hammer in the same round to force Fortitude DC (10 + 1/2 character level + Str mod) or daze it for 1 round."
+page = 112
+
+[[feats]]
+id = "Bear Fang"
+name = "Bear Fang"
+feat_types = ["Style", "Fighter"]
+requirements = [
+  { stat = { stat = "STR", min = 15 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Power Attack" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Two-Weapon Fighting" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Weapon Focus (Dagger)" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Weapon Focus (Battleaxe)" }, { kind = "name", value = "Weapon Focus (Dwarven Waraxe)" }, { kind = "name", value = "Weapon Focus (Handaxe)" }], excluded = [], min_count = 1 } },
+]
+summary = "Hit the same creature with both your axe and your dagger in the same round to initiate an immediate free grapple check (no AoO), dropping the axe while keeping the dagger in hand."
+page = 112
+
+[[feats]]
+id = "Crescent Moon"
+name = "Crescent Moon"
+feat_types = ["Style", "Fighter"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Improved Disarm" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Improved Two-Weapon Fighting" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Two-Weapon Fighting" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Weapon Focus (Dagger)" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Weapon Focus (Bastard Sword)" }, { kind = "name", value = "Weapon Focus (Longsword)" }, { kind = "name", value = "Weapon Focus (Scimitar)" }, { kind = "name", value = "Weapon Focus (Short Sword)" }], excluded = [], min_count = 1 } },
+]
+summary = "Hit the same creature with both your sword and your dagger in the same round to make an immediate free disarm attempt using the sword."
+page = 113
+
+[[feats]]
+id = "Hammer's Edge"
+name = "Hammer's Edge"
+feat_types = ["Style", "Fighter"]
+requirements = [
+  { stat = { stat = "STR", min = 15 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Improved Bull Rush" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Two-Weapon Fighting" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Weapon Focus (Bastard Sword)" }, { kind = "name", value = "Weapon Focus (Longsword)" }, { kind = "name", value = "Weapon Focus (Scimitar)" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Weapon Focus (Warhammer)" }, { kind = "name", value = "Weapon Focus (Light Hammer)" }], excluded = [], min_count = 1 } },
+]
+summary = "Hit the same creature with both your sword and your hammer in the same round to force Fortitude DC (10 + 1/2 character level + Str mod; +4 stability/extra legs applies) or knock it prone."
+page = 113
+
+[[feats]]
+id = "High Sword Low Axe"
+name = "High Sword Low Axe"
+feat_types = ["Style", "Fighter"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Improved Trip" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Two-Weapon Fighting" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Weapon Focus (Bastard Sword)" }, { kind = "name", value = "Weapon Focus (Longsword)" }, { kind = "name", value = "Weapon Focus (Scimitar)" }, { kind = "name", value = "Weapon Focus (Short Sword)" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Weapon Focus (Battleaxe)" }, { kind = "name", value = "Weapon Focus (Dwarven Waraxe)" }, { kind = "name", value = "Weapon Focus (Handaxe)" }], excluded = [], min_count = 1 } },
+]
+summary = "Hit the same creature with both your sword and your axe in the same round to make an immediate free Improved Trip attempt (including the follow-up melee attack if tripped)."
+page = 113
+
+[[feats]]
+id = "Lightning Mace"
+name = "Lightning Mace"
+feat_types = ["Style", "Fighter"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Combat Reflexes" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Two-Weapon Fighting" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Weapon Focus (Light Mace)" }], excluded = [], min_count = 1 } },
+]
+summary = "While wielding a light mace in each hand, every critical threat you roll grants an immediate extra attack at the same attack bonus."
+page = 113
+
+[[feats]]
+id = "Net and Trident"
+name = "Net and Trident"
+feat_types = ["Style", "Fighter"]
+requirements = [
+  { stat = { stat = "DEX", min = 15 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Exotic Weapon Proficiency (Net)" }, { kind = "name", value = "Exotic Weapon Proficiency" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Two-Weapon Fighting" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Weapon Focus (Trident)" }], excluded = [], min_count = 1 } },
+]
+summary = "Full-round action: throw off-hand net at foe within 10 ft.; if entangled and you win opposed Strength check to pull foe adjacent, take a free 5-ft. step and make a full melee attack with your trident."
+page = 114
+
+[[feats]]
+id = "Quick Staff"
+name = "Quick Staff"
+feat_types = ["Style", "Fighter"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Combat Expertise" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Dodge" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Two-Weapon Fighting" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Weapon Focus (Quarterstaff)" }], excluded = [], min_count = 1 } },
+]
+summary = "When using Combat Expertise while wielding a quarterstaff and taking at least a -2 attack penalty, add an extra +2 dodge bonus to AC (e.g., -2 attack grants +4 dodge AC)."
+page = 114
+
+[[feats]]
+id = "Spinning Halberd"
+name = "Spinning Halberd"
+feat_types = ["Style", "Fighter"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Combat Reflexes" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Two-Weapon Fighting" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Weapon Focus (Halberd)" }], excluded = [], min_count = 1 } },
+]
+summary = "During a full attack with a halberd, gain +1 dodge bonus to AC and one extra haft strike at -5 attack dealing 1d6 + 1/2 Str bludgeoning damage."
+page = 114
+
+[[feats]]
+id = "Three Mountains"
+name = "Three Mountains"
+feat_types = ["Style", "Fighter"]
+requirements = [
+  { stat = { stat = "STR", min = 13 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Cleave" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Improved Bull Rush" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Power Attack" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Weapon Focus (Greatclub)" }, { kind = "name", value = "Weapon Focus (Heavy Mace)" }, { kind = "name", value = "Weapon Focus (Morningstar)" }], excluded = [], min_count = 1 } },
+]
+summary = "Hit the same creature twice in the same round with a greatclub, heavy mace, or morningstar (with Weapon Focus) to force Fortitude DC (10 + 1/2 character level + Str mod) or nauseate it for 1 round."
+page = 114
+
+# --- Epic Feats (12, pp. 151–153) ---
+
+[[feats]]
+id = "Armor Skin"
+name = "Armor Skin"
+feat_types = ["Epic"]
+repeatable = true
+requirements = [
+  { character_level = { min = 21 } },
+]
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "NaturalArmor", stack_key = "stack", source = { source = "complete_warrior", reason = "Armor Skin" } } }, source = { source = "complete_warrior", reason = "Armor Skin" } },
+]
+summary = "Gain +1 natural armor bonus to AC, or increase existing natural armor by +1 (repeatable; effects stack)."
+page = 151
+
+[[feats]]
+id = "Combat Archery"
+name = "Combat Archery"
+feat_types = ["Epic"]
+requirements = [
+  { character_level = { min = 21 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Dodge" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Mobility" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Point Blank Shot" }], excluded = [], min_count = 1 } },
+]
+summary = "Do not provoke attacks of opportunity when firing a bow while threatened."
+page = 151
+
+[[feats]]
+id = "Combat Insight"
+name = "Combat Insight"
+feat_types = ["Epic"]
+requirements = [
+  { character_level = { min = 21 } },
+  { total_bab = { min = 15 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Combat Expertise" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Epic Prowess" }], excluded = [], min_count = 1 } },
+]
+summary = "Add Intelligence modifier instead of Strength modifier to melee weapon damage rolls."
+page = 151
+
+[[feats]]
+id = "Damage Reduction"
+name = "Damage Reduction"
+feat_types = ["Epic"]
+repeatable = true
+requirements = [
+  { character_level = { min = 21 } },
+  { stat = { stat = "CON", min = 21 } },
+]
+summary = "Gain DR 3/— (stacks with permanent magical, class, and repeated uses of this feat; repeatable)."
+page = 151
+
+[[feats]]
+id = "Epic Combat Expertise"
+name = "Epic Combat Expertise"
+feat_types = ["Epic"]
+requirements = [
+  { character_level = { min = 21 } },
+  { stat = { stat = "INT", min = 19 } },
+  { total_bab = { min = 21 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Combat Expertise" }], excluded = [], min_count = 1 } },
+]
+summary = "Take up to -5 melee attack penalty to grant an equal dodge AC bonus (up to +5) to both yourself and one adjacent ally until your next action (supersedes Combat Expertise when used)."
+page = 151
+
+[[feats]]
+id = "Epic Prowess"
+name = "Epic Prowess"
+feat_types = ["Epic"]
+repeatable = true
+requirements = [
+  { character_level = { min = 21 } },
+]
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "COMBAT.TOHIT", operation = "add", value = { numerator = 1, denominator = 1 }, source = { source = "complete_warrior", reason = "Epic Prowess" } } }, source = { source = "complete_warrior", reason = "Epic Prowess" } },
+]
+summary = "+1 bonus on all attack rolls (repeatable; effects stack)."
+page = 151
+
+[[feats]]
+id = "Epic Sunder"
+name = "Epic Sunder"
+feat_types = ["Epic"]
+requirements = [
+  { character_level = { min = 21 } },
+  { stat = { stat = "STR", min = 25 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Epic Prowess" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Improved Sunder" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Power Attack" }], excluded = [], min_count = 1 } },
+]
+summary = "Double Strength-derived extra damage when attacking objects, and gain +4 bonus on Strength checks to break objects."
+page = 151
+
+[[feats]]
+id = "Epic Toughness"
+name = "Epic Toughness"
+feat_types = ["Epic"]
+repeatable = true
+requirements = [
+  { character_level = { min = 21 } },
+]
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "HP.CURRENTMAX", operation = "add", value = { numerator = 30, denominator = 1 }, source = { source = "complete_warrior", reason = "Epic Toughness" } } }, source = { source = "complete_warrior", reason = "Epic Toughness" } },
+]
+summary = "Gain +30 hit points (repeatable; effects stack)."
+page = 151
+
+[[feats]]
+id = "Epic Weapon Focus"
+name = "Epic Weapon Focus"
+feat_types = ["Epic"]
+repeatable = true
+choice = { category = "WEAPONPROF", types = ["GreaterWeaponFocus"] }
+requirements = [
+  { character_level = { min = 21 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Greater Weapon Focus" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Weapon Focus" }], excluded = [], min_count = 1 } },
+]
+summary = "+2 bonus on attack rolls with one chosen weapon for which you have Weapon Focus and Greater Weapon Focus (stacks; repeatable for different weapons)."
+page = 151
+
+[[feats]]
+id = "Legendary Rider"
+name = "Legendary Rider"
+feat_types = ["Epic"]
+requirements = [
+  { character_level = { min = 21 } },
+  { skill_ranks = { specs = [{ name = "Ride", is_type = false, min_ranks = 24 }], min_count = 1 } },
+]
+summary = "Take no -5 Ride penalty when riding bareback, and never need Ride checks or actions to control a mount (even an untrained mount) in combat."
+page = 152
+
+[[feats]]
+id = "Perfect Two-Weapon Fighting"
+name = "Perfect Two-Weapon Fighting"
+feat_types = ["Epic"]
+requirements = [
+  { character_level = { min = 21 } },
+  { stat = { stat = "DEX", min = 25 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Greater Two-Weapon Fighting" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Improved Two-Weapon Fighting" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Two-Weapon Fighting" }], excluded = [], min_count = 1 } },
+]
+summary = "Make as many iterative attacks with your off-hand weapon during a full attack as with your primary weapon, using the same iterative base attack bonuses."
+page = 152
+
+[[feats]]
+id = "Wield Oversized Weapon"
+name = "Wield Oversized Weapon"
+feat_types = ["Epic"]
+requirements = [
+  { character_level = { min = 21 } },
+  { stat = { stat = "STR", min = 25 } },
+  { total_bab = { min = 21 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Monkey Grip" }], excluded = [], min_count = 1 } },
+]
+summary = "Treat any weapon as one size category smaller and one handedness category lighter when determining effort to wield, with no attack penalty and full normal weapon damage."
+page = 153
+
+# ==============================================================================
+# Chapter 3: New Skill Subspecialty & Construct Guardian Familiars (pp. 119–121)
+# ==============================================================================
+
+[[skills]]
+id = "Perform (Weapon Drill)"
+name = "Perform (Weapon Drill)"
+key_stat = "CHA"
+trained_only = true
+type_tags = ["Perform"]
+page = 121
+
+[[races]]
+id = "Spark Guardian"
+name = "Spark Guardian"
+size = "T"
+speed_feet = 20
+creature_type = "Construct"
+subtypes = []
+ability_adjustments = { STR = -2, DEX = 4, CHA = -10 }
+vision = ["Darkvision (60 ft.)", "Low-Light"]
+playability = "non_playable"
+racial_hd = 2
+racial_hit_die = 10
+damage_reduction = ["5/-"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Complete Warrior, p.119", reason = "Natural armor" } } }, source = { source = "Complete Warrior, p.119", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Fast Healing 1" }, source = { source = "Complete Warrior, p.119", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Find Master (Su)" }, source = { source = "Complete Warrior, p.119", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Sparks (Su)" }, source = { source = "Complete Warrior, p.119", reason = "Racial trait" } },
+]
+summary = "Tiny mindless construct Guardian Familiar (CR 3, LA —; Improved Familiar at arcane CL 7th). Speed 20 ft., fly 20 ft. (good). Natural attacks: talons (1d2-1) and sparks (100-ft. ranged touch, 1d8 electricity). Construct traits, DR 5/—, fast healing 1, Find Master (Su)."
+page = 119
+
+[[races]]
+id = "Gauntlet Guardian"
+name = "Gauntlet Guardian"
+size = "S"
+speed_feet = 20
+creature_type = "Construct"
+subtypes = []
+ability_adjustments = { STR = 10, DEX = 2, CHA = -10 }
+vision = ["Darkvision (60 ft.)", "Low-Light"]
+playability = "non_playable"
+racial_hd = 4
+racial_hit_die = 10
+damage_reduction = ["5/-"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 7, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Complete Warrior, p.120", reason = "Natural armor" } } }, source = { source = "Complete Warrior, p.120", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Fast Healing 1" }, source = { source = "Complete Warrior, p.120", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Find Master (Su)" }, source = { source = "Complete Warrior, p.120", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Spell Storing (Sp)" }, source = { source = "Complete Warrior, p.120", reason = "Racial trait" } },
+]
+summary = "Small mindless construct Guardian Familiar (CR 4, LA —; Improved Familiar at arcane CL 9th). Speed 20 ft. Natural attacks: 2 slams (1d6+5). Construct traits, DR 5/—, fast healing 1, Find Master (Su), Spell Storing (Sp, 1 spell up to 2nd level)."
+page = 120
+
+[[races]]
+id = "Blade Guardian"
+name = "Blade Guardian"
+size = "M"
+speed_feet = 20
+creature_type = "Construct"
+subtypes = []
+ability_adjustments = { STR = 14, CHA = -10 }
+vision = ["Darkvision (60 ft.)", "Low-Light"]
+playability = "non_playable"
+racial_hd = 8
+racial_hit_die = 10
+damage_reduction = ["5/-"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 10, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Complete Warrior, p.120", reason = "Natural armor" } } }, source = { source = "Complete Warrior, p.120", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Fast Healing 1" }, source = { source = "Complete Warrior, p.120", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Find Master (Su)" }, source = { source = "Complete Warrior, p.120", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Guard (Ex)" }, source = { source = "Complete Warrior, p.120", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Spell Storing (Sp)" }, source = { source = "Complete Warrior, p.120", reason = "Racial trait" } },
+]
+summary = "Medium mindless construct Guardian Familiar (CR 6, LA —; Improved Familiar at arcane CL 11th). Speed 20 ft. Natural attacks: 2 claws (1d6+7). Construct traits, DR 5/—, fast healing 1, Find Master (Su), Guard (Ex, attacks against adjacent master take -2), Spell Storing (Sp, 1 spell up to 3rd level)."
+page = 120

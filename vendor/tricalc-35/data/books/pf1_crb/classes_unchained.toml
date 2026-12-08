@@ -1,0 +1,108 @@
+format = "gladius.module"
+
+# Pathfinder Unchained: Unchained Barbarian, Unchained Monk, and Unchained Rogue
+
+[[classes]]
+id = "Barbarian (Unchained)"
+name = "Barbarian (Unchained)"
+zh_name = "野蛮人（进阶精解）"
+description = "Pathfinder Unchained Barbarian replacing Constitution-scaling Rage with flat +2 melee attack/damage, +2 Will, and temporary hit points (eliminating Sudden Barbarian Death)."
+kind = "base"
+class_family = "barbarian"
+hit_die = 12
+max_level = 20
+attack = "full"
+fortitude = "good"
+reflex = "poor"
+will = "poor"
+skill_points = 4
+class_skills = ["Acrobatics", "Climb", "Craft (Armorsmithing)", "Craft (Weaponsmithing)", "Handle Animal", "Intimidate", "Knowledge (Nature)", "Perception", "Ride", "Survival", "Swim"]
+page = 8
+requirements = [
+  { alignment = { allowed = ["NG", "CG", "TN", "CN", "NE", "CE"] } },
+]
+features = [
+  { level = 1, anchor = "fast_movement", name = "Fast Movement", summary = "+10 ft. land speed in no, light, or medium armor without heavy load." },
+  { level = 1, anchor = "unchained_rage", name = "Unchained Rage (Temp HP)", summary = "+2 melee attack, +2 melee/thrown damage, +2 morale Will, -2 AC, and 2 temporary HP per HD (lost first, no sudden death on end)." },
+  { level = 2, anchor = "rage_power", name = "Unchained Rage Power & Uncanny Dodge", summary = "Selects an Unchained Rage Power every even level; retains Dex to AC when flat-footed." },
+  { level = 3, anchor = "danger_sense", name = "Danger Sense +1", summary = "+1 Reflex saves, dodge AC vs. traps, and Perception to avoid surprise (+1 every 3 levels)." },
+  { level = 7, anchor = "damage_reduction", name = "Damage Reduction 1/—", summary = "DR 1/— increasing by +1 every 3 levels thereafter." },
+  { level = 11, anchor = "greater_rage", name = "Greater Unchained Rage", summary = "+3 melee attack/damage, +3 morale Will, and 3 temporary HP per HD." },
+  { level = 17, anchor = "tireless_rage", name = "Tireless Rage", summary = "No longer fatigued when rage ends." },
+  { level = 20, anchor = "mighty_rage", name = "Mighty Unchained Rage", summary = "+4 melee attack/damage, +4 morale Will, and 4 temporary HP per HD." },
+]
+[classes.magic]
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple", "Martial"], weapons = [], armor = ["light", "medium"], shields = ["buckler", "light", "heavy"] },
+]
+
+[[classes]]
+id = "Monk (Unchained)"
+name = "Monk (Unchained)"
+zh_name = "武僧（进阶精解）"
+description = "Pathfinder Unchained Monk with d10 HD, Full BAB, full-BAB Flurry of Blows, Ki Powers, and Style Strikes."
+kind = "base"
+class_family = "monk"
+hit_die = 10
+max_level = 20
+attack = "full"
+fortitude = "good"
+reflex = "good"
+will = "poor"
+skill_points = 4
+class_skills = ["Acrobatics", "Climb", "Craft (Alchemy)", "Escape Artist", "Intimidate", "Knowledge (History)", "Knowledge (Religion)", "Perception", "Perform (Oratory)", "Profession", "Ride", "Sense Motive", "Stealth", "Swim"]
+page = 14
+requirements = [
+  { alignment = { allowed = ["LG", "LN", "LE"] } },
+]
+features = [
+  { level = 1, anchor = "ac_bonus_wisdom", name = "AC Bonus (Wisdom)", summary = "Adds Wisdom modifier to AC and CMD while unarmored and unencumbered (+1 every 4 levels)." },
+  { level = 1, anchor = "flurry_of_blows", name = "Unchained Flurry of Blows", summary = "One extra attack at full BAB during a full attack with unarmed strikes or monk weapons (two extra attacks at L11+)." },
+  { level = 1, anchor = "unarmed_strike", name = "Unarmed Strike & Stunning Fist", summary = "Scaling unarmed strike die (1d6 -> 2d10) and Stunning Fist bonus feat." },
+  { level = 2, anchor = "evasion", name = "Evasion", summary = "No damage on successful Reflex save against half-damage effects." },
+  { level = 3, anchor = "still_mind", name = "Still Mind & Fast Movement", summary = "+2 saves vs. enchantment; +10 ft. enhancement bonus to speed scaling every 3 levels." },
+  { level = 4, anchor = "ki_pool_wisdom", name = "Ki Pool (Wisdom) & Ki Power", summary = "Ki pool (1/2 level + Wis mod) fueling extra full-BAB flurry strike and Ki Powers." },
+  { level = 5, anchor = "style_strike", name = "Style Strike (Flying Kick)", summary = "Attaches special martial maneuvers such as Flying Kick to unarmed strikes during a Flurry of Blows." },
+  { level = 6, anchor = "ki_power_6", name = "Ki Power (6th)", summary = "Selects an additional Unchained Monk Ki Power." },
+  { level = 8, anchor = "ki_power_8", name = "Ki Power (8th)", summary = "Selects an additional Unchained Monk Ki Power." },
+  { level = 10, anchor = "ki_power_10", name = "Ki Power (10th)", summary = "Selects an additional Unchained Monk Ki Power (unlocking high-tier ki powers)." },
+  { level = 11, anchor = "flurry_extra_2", name = "Flurry of Blows (Two Extra Attacks)", summary = "Grants a second extra full-BAB strike during Flurry of Blows." },
+  { level = 12, anchor = "ki_power_12", name = "Ki Power (12th)", summary = "Selects an additional Unchained Monk Ki Power (preserved under Scaled Fist Alter of ki_pool container)." },
+  { level = 14, anchor = "ki_power_14", name = "Ki Power (14th)", summary = "Selects an additional Unchained Monk Ki Power." },
+  { level = 16, anchor = "ki_power_16", name = "Ki Power (16th)", summary = "Selects an additional Unchained Monk Ki Power." },
+  { level = 18, anchor = "ki_power_18", name = "Ki Power (18th)", summary = "Selects an additional Unchained Monk Ki Power." },
+  { level = 20, anchor = "perfect_self", name = "Perfect Self & Ki Power (20th)", summary = "Becomes a magical Outsider (native) with DR 10/chaotic and gains final Ki Power." },
+]
+[classes.magic]
+proficiencies = [
+  { level = 1, weapon_groups = [], weapons = ["Club", "Dagger", "Quarterstaff", "Shortspear", "Sling", "Unarmed Strike"], armor = [], shields = [] },
+]
+
+[[classes]]
+id = "Rogue (Unchained)"
+name = "Rogue (Unchained)"
+zh_name = "游荡者（进阶精解）"
+description = "Pathfinder Unchained Rogue granting Weapon Finesse at 1st level, Finesse Training (Dexterity to melee damage) at 3rd level, Debilitating Injury, and Rogue's Edge Skill Unlocks."
+kind = "base"
+class_family = "rogue"
+hit_die = 8
+max_level = 20
+attack = "three_quarter"
+fortitude = "poor"
+reflex = "good"
+will = "poor"
+skill_points = 8
+class_skills = ["Acrobatics", "Appraise", "Bluff", "Climb", "Craft (Alchemy)", "Diplomacy", "Disable Device", "Disguise", "Escape Artist", "Intimidate", "Knowledge (Dungeoneering)", "Knowledge (Local)", "Linguistics", "Perception", "Perform (Oratory)", "Profession", "Sense Motive", "Sleight of Hand", "Stealth", "Swim", "Use Magic Device"]
+page = 20
+features = [
+  { level = 1, anchor = "finesse_training_1", name = "Finesse Training (Weapon Finesse)", summary = "Gains Weapon Finesse as a bonus feat at 1st level." },
+  { level = 1, anchor = "sneak_attack", name = "Sneak Attack +1d6 & Trapfinding", summary = "+1d6 precision damage (+1d6 every odd level); +1/2 level Perception/Disable Device for traps." },
+  { level = 2, anchor = "evasion", name = "Evasion & Rogue Talent", summary = "Avoids half-damage Reflex effects; selects an Unchained Rogue Talent every even level." },
+  { level = 3, anchor = "finesse_training_3", name = "Finesse Training (Melee Dexterity to Damage)", summary = "Adds Dexterity modifier instead of Strength on melee damage rolls with chosen finessable weapon (strictly AttackDelivery::Melee, never Thrown)." },
+  { level = 4, anchor = "debilitating_injury", name = "Debilitating Injury & Uncanny Dodge", summary = "Sneak attacks apply Bewildered, Disoriented, or Hampered for 1 round." },
+  { level = 5, anchor = "rogues_edge", name = "Rogue's Edge (Skill Unlock)", summary = "Unlocks Signature Skill benefits for chosen skills at levels 5, 10, 15, and 20." },
+]
+[classes.magic]
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple"], weapons = ["Dagger", "Rapier", "Sap", "Short Sword", "Shortbow"], armor = ["light"], shields = [] },
+]

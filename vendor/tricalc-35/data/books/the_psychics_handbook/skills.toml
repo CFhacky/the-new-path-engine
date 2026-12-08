@@ -1,0 +1,457 @@
+format = "gladius.module"
+
+# ==============================================================================
+# General Knowledge Specialties (Chapter One & Chapter Two, pp. 13, 21)
+# ==============================================================================
+
+[[skills]]
+id = "Knowledge (Psychic)"
+name = "Knowledge (Psychic)"
+key_stat = "INT"
+trained_only = true
+type_tags = ["Knowledge"]
+page = 21
+
+[[skills]]
+id = "Knowledge (Spirits) (Psychic's Handbook)"
+name = "Knowledge (Spirits) (Psychic's Handbook)"
+key_stat = "INT"
+trained_only = true
+type_tags = ["Knowledge"]
+page = 13
+
+# ==============================================================================
+# Basic Psychic Skills (Chapter Two, pp. 34–35; unlocked by Psychic Ability)
+# ==============================================================================
+
+[[skills]]
+id = "Psychic (Psychic Sense)"
+name = "Psychic (Psychic Sense)"
+key_stat = "WIS"
+trained_only = false
+type_tags = ["Psychic", "Psychic Ability", "Psychic Sense"]
+page = 34
+
+[[skills]]
+id = "Psychic (Psychic Shield)"
+name = "Psychic (Psychic Shield)"
+key_stat = "WIS"
+trained_only = false
+type_tags = ["Psychic", "Psychic Ability", "Psychic Shield"]
+page = 35
+
+# ==============================================================================
+# Clairsentience Skills (Chapter Two, pp. 25–38)
+# ==============================================================================
+
+[[skills]]
+id = "Psychic (Combat Sense)"
+name = "Psychic (Combat Sense)"
+key_stat = "WIS"
+trained_only = true
+type_tags = ["Psychic", "Clairsentience", "Combat Sense"]
+page = 25
+
+[[skills]]
+id = "Psychic (Cyberkinesis)"
+name = "Psychic (Cyberkinesis)"
+key_stat = "INT"
+trained_only = true
+type_tags = ["Psychic", "Clairsentience", "Cyberkinesis"]
+page = 26
+
+[[skills]]
+id = "Psychic (Enhance Senses)"
+name = "Psychic (Enhance Senses)"
+key_stat = "WIS"
+trained_only = true
+type_tags = ["Psychic", "Clairsentience", "Psychometabolism", "Enhance Senses"]
+page = 29
+
+[[skills]]
+id = "Psychic (Precognition)"
+name = "Psychic (Precognition)"
+key_stat = "WIS"
+trained_only = false
+type_tags = ["Psychic", "Clairsentience", "Precognition"]
+page = 33
+
+[[skills]]
+id = "Psychic (Psychometry)"
+name = "Psychic (Psychometry)"
+key_stat = "WIS"
+trained_only = true
+type_tags = ["Psychic", "Clairsentience", "Psychometry"]
+page = 36
+
+[[skills]]
+id = "Psychic (Remote Viewing)"
+name = "Psychic (Remote Viewing)"
+key_stat = "WIS"
+trained_only = true
+type_tags = ["Psychic", "Clairsentience", "Remote Viewing"]
+page = 38
+
+# ==============================================================================
+# Psychokinesis Skills (Chapter Two, pp. 25–40)
+# ==============================================================================
+
+[[skills]]
+id = "Psychic (Cryokinesis)"
+name = "Psychic (Cryokinesis)"
+key_stat = "INT"
+trained_only = true
+type_tags = ["Psychic", "Psychokinesis", "Cryokinesis"]
+page = 25
+
+[[skills]]
+id = "Psychic (Electrokinesis)"
+name = "Psychic (Electrokinesis)"
+key_stat = "INT"
+trained_only = true
+type_tags = ["Psychic", "Psychokinesis", "Electrokinesis"]
+page = 28
+
+[[skills]]
+id = "Psychic (Photokinesis)"
+name = "Psychic (Photokinesis)"
+key_stat = "INT"
+trained_only = true
+type_tags = ["Psychic", "Psychokinesis", "Photokinesis"]
+page = 32
+
+[[skills]]
+id = "Psychic (Pyrokinesis)"
+name = "Psychic (Pyrokinesis)"
+key_stat = "INT"
+trained_only = true
+type_tags = ["Psychic", "Psychokinesis", "Pyrokinesis"]
+page = 37
+
+[[skills]]
+id = "Psychic (Telekinesis)"
+name = "Psychic (Telekinesis)"
+key_stat = "INT"
+trained_only = true
+type_tags = ["Psychic", "Psychokinesis", "Telekinesis"]
+page = 39
+
+[[skills]]
+id = "Psychic (Telekinetic Blast)"
+name = "Psychic (Telekinetic Blast)"
+key_stat = "INT"
+trained_only = true
+type_tags = ["Psychic", "Psychokinesis", "Telekinetic Blast"]
+page = 40
+
+[[skills]]
+id = "Psychic (Telekinetic Grip)"
+name = "Psychic (Telekinetic Grip)"
+key_stat = "INT"
+trained_only = true
+type_tags = ["Psychic", "Psychokinesis", "Telekinetic Grip"]
+page = 40
+
+[[skills]]
+id = "Psychic (Telekinetic Shield)"
+name = "Psychic (Telekinetic Shield)"
+key_stat = "INT"
+trained_only = true
+type_tags = ["Psychic", "Psychokinesis", "Telekinetic Shield"]
+page = 40
+
+# ==============================================================================
+# Psychometabolism Skills (Chapter Two, pp. 24–33)
+# ==============================================================================
+
+[[skills]]
+id = "Psychic (Adaptation)"
+name = "Psychic (Adaptation)"
+key_stat = "WIS"
+trained_only = true
+type_tags = ["Psychic", "Psychometabolism", "Adaptation"]
+page = 24
+
+[[skills]]
+id = "Psychic (Body Control)"
+name = "Psychic (Body Control)"
+key_stat = "WIS"
+trained_only = false
+type_tags = ["Psychic", "Psychometabolism", "Body Control"]
+page = 24
+
+[[skills]]
+id = "Psychic (Drain Ability (STR))"
+name = "Psychic (Drain Ability (STR))"
+key_stat = "WIS"
+trained_only = true
+type_tags = ["Psychic", "Psychometabolism", "Drain Ability"]
+page = 26
+
+[[skills]]
+id = "Psychic (Drain Ability (DEX))"
+name = "Psychic (Drain Ability (DEX))"
+key_stat = "WIS"
+trained_only = true
+type_tags = ["Psychic", "Psychometabolism", "Drain Ability"]
+page = 26
+
+[[skills]]
+id = "Psychic (Drain Ability (CON))"
+name = "Psychic (Drain Ability (CON))"
+key_stat = "WIS"
+trained_only = true
+type_tags = ["Psychic", "Psychometabolism", "Drain Ability"]
+page = 26
+
+[[skills]]
+id = "Psychic (Drain Ability (INT))"
+name = "Psychic (Drain Ability (INT))"
+key_stat = "WIS"
+trained_only = true
+type_tags = ["Psychic", "Psychometabolism", "Drain Ability"]
+page = 26
+
+[[skills]]
+id = "Psychic (Drain Ability (WIS))"
+name = "Psychic (Drain Ability (WIS))"
+key_stat = "WIS"
+trained_only = true
+type_tags = ["Psychic", "Psychometabolism", "Drain Ability"]
+page = 26
+
+[[skills]]
+id = "Psychic (Drain Ability (CHA))"
+name = "Psychic (Drain Ability (CHA))"
+key_stat = "WIS"
+trained_only = true
+type_tags = ["Psychic", "Psychometabolism", "Drain Ability"]
+page = 26
+
+[[skills]]
+id = "Psychic (Drain Power)"
+name = "Psychic (Drain Power)"
+key_stat = "WIS"
+trained_only = true
+type_tags = ["Psychic", "Psychometabolism", "Drain Power"]
+page = 27
+
+[[skills]]
+id = "Psychic (Drain Vitality)"
+name = "Psychic (Drain Vitality)"
+key_stat = "WIS"
+trained_only = true
+type_tags = ["Psychic", "Psychometabolism", "Drain Vitality"]
+page = 27
+
+[[skills]]
+id = "Psychic (Enhance Ability)"
+name = "Psychic (Enhance Ability)"
+key_stat = "WIS"
+trained_only = true
+type_tags = ["Psychic", "Psychometabolism", "Enhance Ability"]
+page = 29
+
+[[skills]]
+id = "Psychic (Life Drain)"
+name = "Psychic (Life Drain)"
+key_stat = "WIS"
+trained_only = true
+type_tags = ["Psychic", "Psychometabolism", "Life Drain"]
+page = 30
+
+[[skills]]
+id = "Psychic (Life Extension)"
+name = "Psychic (Life Extension)"
+key_stat = "WIS"
+trained_only = true
+type_tags = ["Psychic", "Psychometabolism", "Life Extension"]
+page = 30
+
+[[skills]]
+id = "Psychic (Psychic Healing)"
+name = "Psychic (Psychic Healing)"
+key_stat = "WIS"
+trained_only = true
+type_tags = ["Psychic", "Psychometabolism", "Psychic Healing"]
+page = 33
+
+# ==============================================================================
+# Psychoportation Skills (Chapter Two, pp. 24–41)
+# ==============================================================================
+
+[[skills]]
+id = "Psychic (Apport)"
+name = "Psychic (Apport)"
+key_stat = "INT"
+trained_only = true
+type_tags = ["Psychic", "Psychoportation", "Apport"]
+page = 24
+
+[[skills]]
+id = "Psychic (Blink Teleport)"
+name = "Psychic (Blink Teleport)"
+key_stat = "NONE"
+trained_only = true
+type_tags = ["Psychic", "Psychoportation", "Blink Teleport"]
+page = 24
+
+[[skills]]
+id = "Psychic (Dimensional Phase)"
+name = "Psychic (Dimensional Phase)"
+key_stat = "NONE"
+trained_only = true
+type_tags = ["Psychic", "Psychoportation", "Dimensional Phase"]
+page = 26
+
+[[skills]]
+id = "Psychic (Teleport)"
+name = "Psychic (Teleport)"
+key_stat = "INT"
+trained_only = true
+type_tags = ["Psychic", "Psychoportation", "Teleport"]
+page = 41
+
+# ==============================================================================
+# Telepathy Skills (Chapter Two, pp. 26–39)
+# ==============================================================================
+
+[[skills]]
+id = "Psychic (Domination)"
+name = "Psychic (Domination)"
+key_stat = "CHA"
+trained_only = true
+type_tags = ["Psychic", "Telepathy", "Domination"]
+page = 26
+
+[[skills]]
+id = "Psychic (Drain Emotion)"
+name = "Psychic (Drain Emotion)"
+key_stat = "CHA"
+trained_only = true
+type_tags = ["Psychic", "Telepathy", "Drain Emotion"]
+page = 27
+
+[[skills]]
+id = "Psychic (Dreamwalk)"
+name = "Psychic (Dreamwalk)"
+key_stat = "WIS"
+trained_only = true
+type_tags = ["Psychic", "Telepathy", "Dreamwalk"]
+page = 27
+
+[[skills]]
+id = "Psychic (Empathic Projection)"
+name = "Psychic (Empathic Projection)"
+key_stat = "CHA"
+trained_only = true
+type_tags = ["Psychic", "Telepathy", "Empathic Projection"]
+page = 29
+
+[[skills]]
+id = "Psychic (Empathy)"
+name = "Psychic (Empathy)"
+key_stat = "WIS"
+trained_only = false
+type_tags = ["Psychic", "Telepathy", "Empathy"]
+page = 29
+
+[[skills]]
+id = "Psychic (Illusion)"
+name = "Psychic (Illusion)"
+key_stat = "CHA"
+trained_only = true
+type_tags = ["Psychic", "Telepathy", "Illusion"]
+page = 30
+
+[[skills]]
+id = "Psychic (Mental Contact)"
+name = "Psychic (Mental Contact)"
+key_stat = "CHA"
+trained_only = false
+type_tags = ["Psychic", "Telepathy", "Mental Contact"]
+page = 31
+
+[[skills]]
+id = "Psychic (Mind Reading)"
+name = "Psychic (Mind Reading)"
+key_stat = "CHA"
+trained_only = true
+type_tags = ["Psychic", "Telepathy", "Mind Reading"]
+page = 31
+
+[[skills]]
+id = "Psychic (Psychic Blast)"
+name = "Psychic (Psychic Blast)"
+key_stat = "CHA"
+trained_only = true
+type_tags = ["Psychic", "Telepathy", "Psychic Blast"]
+page = 33
+
+[[skills]]
+id = "Psychic (Psychic Static)"
+name = "Psychic (Psychic Static)"
+key_stat = "CHA"
+trained_only = true
+type_tags = ["Psychic", "Telepathy", "Psychic Static"]
+page = 35
+
+[[skills]]
+id = "Psychic (Psychic Surgery)"
+name = "Psychic (Psychic Surgery)"
+key_stat = "WIS"
+trained_only = true
+type_tags = ["Psychic", "Telepathy", "Psychic Surgery"]
+page = 35
+
+[[skills]]
+id = "Psychic (Sense Minds)"
+name = "Psychic (Sense Minds)"
+key_stat = "WIS"
+trained_only = true
+type_tags = ["Psychic", "Telepathy", "Sense Minds"]
+page = 38
+
+[[skills]]
+id = "Psychic (Sleep)"
+name = "Psychic (Sleep)"
+key_stat = "CHA"
+trained_only = true
+type_tags = ["Psychic", "Telepathy", "Sleep"]
+page = 39
+
+[[skills]]
+id = "Psychic (Suggestion)"
+name = "Psychic (Suggestion)"
+key_stat = "CHA"
+trained_only = true
+type_tags = ["Psychic", "Telepathy", "Suggestion"]
+page = 39
+
+# ==============================================================================
+# Advanced Talent Feat Skills (Chapter Two, pp. 26, 32, 36)
+# ==============================================================================
+
+[[skills]]
+id = "Psychic (Dimensional Shift)"
+name = "Psychic (Dimensional Shift)"
+key_stat = "INT"
+trained_only = true
+type_tags = ["Psychic", "Psychoportation", "Dimensional Shift"]
+page = 26
+
+[[skills]]
+id = "Psychic (Mind Switch)"
+name = "Psychic (Mind Switch)"
+key_stat = "CHA"
+trained_only = true
+type_tags = ["Psychic", "Telepathy", "Mind Switch"]
+page = 32
+
+[[skills]]
+id = "Psychic (Psychic Weapon)"
+name = "Psychic (Psychic Weapon)"
+key_stat = "WIS"
+trained_only = true
+type_tags = ["Psychic", "Psychic Weapon"]
+page = 36

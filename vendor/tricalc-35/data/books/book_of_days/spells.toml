@@ -1,0 +1,554 @@
+format = "gladius.module"
+
+# ==============================================================================
+# Hamunaptra: The Book of Days — Spells of Khemti (57, pp. 81–93)
+# ==============================================================================
+
+[[spells]]
+id = "Animate Sand"
+name = "Animate Sand"
+school = "Transmutation"
+class_levels = { Cleric = 6, Druid = 6 }
+summary = "V, S; 1 std; Medium; 1 round/level; None, SR No. Animates one or more patches of sand or grainy earth to grapple and pummel foes."
+page = 81
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "medium", duration = "1 round/level", instantaneous = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Antimagic Bastion"
+name = "Antimagic Bastion"
+school = "Abjuration"
+class_levels = { Cleric = 9, Sorcerer = 8, Wizard = 8 }
+summary = "V, S, M/DF (100 gp); 1 std; 10-ft.-radius emanation; 10 min/level (D); None, SR See text. Functions as antimagic field, except you suppress only arcane magic or only divine magic."
+page = 81
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 100, casting_time = "standard", range = "fixed", fixed_range_feet = 10, duration = "10 min./level (D)", instantaneous = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Banquet of Ashes"
+name = "Banquet of Ashes"
+school = "Transmutation"
+class_levels = { Druid = 3, Sorcerer = 3, Wizard = 3 }
+summary = "V, S; 1 std; Touch; 1 day/level; Fortitude negates, SR Yes. Curses touched creature so food turns to ash in its mouth, preventing nourishment."
+page = 81
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "touch", duration = "1 day/level", instantaneous = false, defense = { save = "fortitude", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Barge of Ra"
+name = "Barge of Ra"
+school = "Conjuration"
+subschool = "Summoning"
+class_levels = { Cleric = 8, Sorcerer = 8, Wizard = 8 }
+domains = ["Creation (Book of Days)"]
+summary = "V, S, M; 1 round; Close; 1 hour/level (D); None, SR No. Summons a flying solar barge with sails and oars carrying up to 400 lb./caster level."
+page = 82
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "full_round", range = "close", duration = "1 hour/level (D)", instantaneous = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Blessing of Shade"
+name = "Blessing of Shade"
+school = "Abjuration"
+descriptors = ["Darkness"]
+class_levels = { Cleric = 1, Druid = 1 }
+domains = ["Darkness (Book of Days)"]
+summary = "V, S, DF; 1 std; Touch (1 creature/2 levels); 1 hour/level; Will negates (harmless), SR Yes (harmless). Wraps subjects in cool protective shadows against desert heat and glare."
+page = 82
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "touch", duration = "1 hour/level", instantaneous = false, harmless_or_willing = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Burst of Speed (Book of Days)"
+name = "Burst of Speed (Book of Days)"
+school = "Transmutation"
+class_levels = { Bard = 0, Sorcerer = 0, Wizard = 0 }
+summary = "V, S; 1 std; Personal; 1 minute. Increases your base land speed by +10 ft. (enhancement bonus)."
+page = 82
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "personal", duration = "1 minute", instantaneous = false }
+
+[[spells]]
+id = "Call Animal"
+name = "Call Animal"
+school = "Conjuration"
+subschool = "Summoning"
+class_levels = { Cleric = 1, Druid = 1, Ranger = 1 }
+summary = "V, S, DF; 1 round; Close; 1 hour/level (D); None, SR No. Summons a Tiny or smaller animal to serve as a guide or messenger."
+page = 82
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "full_round", range = "close", duration = "1 hour/level (D)", instantaneous = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Call Corpse"
+name = "Call Corpse"
+school = "Necromancy"
+class_levels = { Cleric = 2, Sorcerer = 2, Wizard = 2 }
+summary = "V, S; 1 round; Close; Instantaneous; None, SR No. Draws one or more buried corpses up out of sand or earth to appear at your feet."
+page = 82
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "full_round", range = "close", duration = "Instantaneous", instantaneous = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Call Sphinx"
+name = "Call Sphinx"
+school = "Conjuration"
+subschool = "Calling"
+class_levels = { Bard = 6, Sorcerer = 9, Wizard = 9 }
+domains = ["Prophecy (Book of Days)"]
+summary = "V, S, M (1,000 gp); 1 hour; Close; Instantaneous; See text, SR See text. Calls the nearest great sphinx to bargain and aid you."
+page = 83
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 1000, casting_time = "longer", range = "close", duration = "Instantaneous", instantaneous = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Circle of Bes"
+name = "Circle of Bes"
+school = "Abjuration"
+descriptors = ["Good"]
+class_levels = { Cleric = 3, Sorcerer = 3, Wizard = 3 }
+summary = "V, S, M/DF (cooperative); 4–7 rounds; See text; 1 min/level (D); Will negates (harmless), SR No. Cooperative ritual warding participants with protection from evil and bless."
+page = 83
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "longer", range = "unknown", duration = "1 min./level (D)", instantaneous = false, harmless_or_willing = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Detect Divine Blood"
+name = "Detect Divine Blood"
+school = "Divination"
+class_levels = { Bard = 1, Cleric = 1, Sorcerer = 1, Wizard = 1 }
+summary = "V, S, M/DF; 1 std; 60-ft. cone; Concentration, up to 10 min/level (D); None, SR No. Detects the presence and potency of divine or pharaonic bloodlines within 60 ft."
+page = 84
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "fixed", fixed_range_feet = 60, duration = "Concentration, up to 10 min./level (D)", instantaneous = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Endure"
+name = "Endure"
+school = "Transmutation"
+class_levels = { Cleric = 1, Druid = 1, Ranger = 1 }
+summary = "V, S, M; 1 std; Touch; 1 hour/level; Will negates (harmless), SR Yes. Bestows the benefits of the Endurance feat on the touched creature."
+page = 84
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "touch", duration = "1 hour/level", instantaneous = false, harmless_or_willing = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Eye of Ra"
+name = "Eye of Ra"
+school = "Divination"
+subschool = "Scrying"
+class_levels = { Sorcerer = 3, Wizard = 3 }
+summary = "V, S, M; 1 round; Unlimited; 1 min/level (D); None, SR No. Grants an aerial bird's-eye view of your surroundings and a +10 bonus on Spot checks to detect hidden creatures."
+page = 84
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "full_round", range = "unknown", duration = "1 min./level (D)", instantaneous = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Eyes of Isis"
+name = "Eyes of Isis"
+school = "Divination"
+class_levels = { Cleric = 0, Sorcerer = 0, Wizard = 0 }
+summary = "V, S; 1 std; Personal; 1 min/level (D). Automatically identifies the next spell you witness being cast (discharging on identification)."
+page = 84
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "personal", duration = "1 min./level (D)", instantaneous = false }
+
+[[spells]]
+id = "Flesh to Salt (Book of Days)"
+name = "Flesh to Salt (Book of Days)"
+school = "Transmutation"
+class_levels = { Sorcerer = 6, Wizard = 6 }
+domains = ["Vengeance"]
+summary = "V, S, M; 1 std; Medium; Instantaneous; Fortitude negates, SR Yes. Petrifies one creature into a brittle statue of crystalline salt."
+page = 84
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "medium", duration = "Instantaneous", instantaneous = true, defense = { save = "fortitude", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Flight of the Ba"
+name = "Flight of the Ba"
+school = "Necromancy"
+class_levels = { Bard = 5, Sorcerer = 5, Wizard = 5 }
+summary = "V, S, F; 10 minutes; Personal; 1 hour/level (D); None, SR No. Projects your soul (ba) from your quiescent body as an incorporeal human-headed hawk."
+page = 85
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "longer", range = "personal", duration = "1 hour/level (D)", instantaneous = false }
+
+[[spells]]
+id = "Heart Clutch"
+name = "Heart Clutch"
+school = "Necromancy"
+class_levels = { Sorcerer = 7, Wizard = 7 }
+summary = "V, S; 1 std; Close; Instantaneous; Fortitude partial, SR Yes. Stops a living target's heart and tears it free from its chest, killing the victim (3d6 + 1/level damage on successful save)."
+page = 85
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "close", duration = "Instantaneous", instantaneous = true, hit_point_damage = true, defense = { save = "fortitude", on_save = "partial", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Jackal's Bite"
+name = "Jackal's Bite"
+school = "Transmutation"
+class_levels = { Cleric = 1, Druid = 1, Ranger = 1 }
+summary = "V, S, M; 1 std; Touch; 1 min/level; Will negates (harmless), SR Yes (harmless). Grants touched living creature a savage jackal bite attack dealing 1d8 damage (Medium)."
+page = 85
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "touch", duration = "1 min./level", instantaneous = false, harmless_or_willing = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Know Deity"
+name = "Know Deity"
+school = "Divination"
+class_levels = { Bard = 1, Cleric = 1, Druid = 1, Paladin = 1, Sorcerer = 1, Wizard = 1 }
+summary = "V, S; 1 std; 60 ft.; Instantaneous; Will negates, SR Yes. Reveals the patron deity venerated by one living or undead creature within 60 ft."
+page = 85
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "fixed", fixed_range_feet = 60, duration = "Instantaneous", instantaneous = true, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Know Superior"
+name = "Know Superior"
+school = "Divination"
+class_levels = { Bard = 1 }
+domains = ["Secrets"]
+summary = "V, S; 1 std; 60 ft.; Instantaneous; Will negates, SR Yes. Reveals the immediate master or superior to whom one living creature within 60 ft. answers."
+page = 85
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "fixed", fixed_range_feet = 60, duration = "Instantaneous", instantaneous = true, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Locate Water (Book of Days)"
+name = "Locate Water (Book of Days)"
+school = "Divination"
+class_levels = { Cleric = 2, Druid = 0, Ranger = 1, Sorcerer = 3, Wizard = 3 }
+domains = ["Life (Book of Days)", "Prophecy (Book of Days)", "Survival (Book of Days)"]
+summary = "V, S, DF; 1 std; Long (400 ft. + 40 ft./level radius); 1 min/level. Senses the direction and distance to the nearest source of potable fresh water."
+page = 85
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "long", duration = "1 min./level", instantaneous = false }
+
+[[spells]]
+id = "Meld into Sand"
+name = "Meld into Sand"
+school = "Transmutation"
+descriptors = ["Earth"]
+class_levels = { Cleric = 3, Druid = 3 }
+summary = "V, S, DF; 1 std; Personal; 10 min/level. Merges your body and equipment into an adjacent expanse of sand at least as large as you."
+page = 86
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "personal", duration = "10 min./level", instantaneous = false }
+
+[[spells]]
+id = "Mental Map"
+name = "Mental Map"
+school = "Divination"
+class_levels = { Bard = 1, Druid = 1, Ranger = 1, Sorcerer = 1, Wizard = 1 }
+summary = "V, S; 1 std; Personal; 10 min/level (memory permanent). Imprints a flawless directional recollection of every path and corridor traversed during the spell's duration."
+page = 86
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "personal", duration = "10 min./level", instantaneous = false }
+
+[[spells]]
+id = "Minor Miracle"
+name = "Minor Miracle"
+school = "Evocation"
+class_levels = { Cleric = 7 }
+domains = ["Community (Book of Days)"]
+summary = "V, S, DF, XP (300 XP); 1 std; See text; Instantaneous/See text; See text, SR Yes. Petitions your deity for lesser divine intercession duplicating lower-level spells or wondrous aid."
+page = 86
+profile = { verbal = true, somatic = true, material_or_focus = true, xp_cost = 300, casting_time = "standard", range = "unknown", duration = "See text", instantaneous = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Moment of Cunning"
+name = "Moment of Cunning"
+school = "Transmutation"
+class_levels = { Bard = 0, Sorcerer = 0, Wizard = 0 }
+summary = "V, S; 1 std; Touch; 1 round/2 levels (min 1 round); Will negates (harmless), SR Yes. Grants touched creature a brief +2 divine bonus to Intelligence."
+page = 86
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "touch", duration = "1 round/2 levels", instantaneous = false, harmless_or_willing = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Moment of Endurance"
+name = "Moment of Endurance"
+school = "Transmutation"
+class_levels = { Cleric = 0, Druid = 0, Ranger = 1, Sorcerer = 0, Wizard = 0 }
+summary = "V, S, F; 1 std; Touch; 1 round/2 levels (min 1 round); Will negates (harmless), SR Yes. Grants touched creature a brief +2 divine bonus to Constitution."
+page = 87
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "touch", duration = "1 round/2 levels", instantaneous = false, harmless_or_willing = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Moment of Grace"
+name = "Moment of Grace"
+school = "Transmutation"
+class_levels = { Bard = 0, Druid = 0, Ranger = 1, Sorcerer = 0, Wizard = 0 }
+summary = "V, S, F; 1 std; Touch; 1 round/2 levels (min 1 round); Will negates (harmless), SR Yes. Grants touched creature a brief +2 divine bonus to Dexterity."
+page = 87
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "touch", duration = "1 round/2 levels", instantaneous = false, harmless_or_willing = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Moment of Splendor"
+name = "Moment of Splendor"
+school = "Transmutation"
+class_levels = { Bard = 0, Cleric = 0, Paladin = 1, Sorcerer = 0, Wizard = 0 }
+summary = "V, S, F; 1 std; Touch; 1 round/2 levels (min 1 round); Will negates (harmless), SR Yes. Grants touched creature a brief +2 divine bonus to Charisma."
+page = 87
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "touch", duration = "1 round/2 levels", instantaneous = false, harmless_or_willing = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Moment of Strength"
+name = "Moment of Strength"
+school = "Transmutation"
+class_levels = { Cleric = 0, Druid = 0, Paladin = 1, Sorcerer = 0, Wizard = 0 }
+summary = "V, S, F; 1 std; Touch; 1 round/2 levels (min 1 round); Will negates (harmless), SR Yes. Grants touched creature a brief +2 divine bonus to Strength."
+page = 87
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "touch", duration = "1 round/2 levels", instantaneous = false, harmless_or_willing = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Moment of Wisdom"
+name = "Moment of Wisdom"
+school = "Transmutation"
+class_levels = { Cleric = 0, Druid = 0, Paladin = 1, Ranger = 1, Sorcerer = 0, Wizard = 0 }
+summary = "V, S, F; 1 std; Touch; 1 round/2 levels (min 1 round); Will negates (harmless), SR Yes. Grants touched creature a brief +2 divine bonus to Wisdom."
+page = 88
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "touch", duration = "1 round/2 levels", instantaneous = false, harmless_or_willing = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Mummify (Book of Days)"
+name = "Mummify (Book of Days)"
+school = "Transmutation"
+class_levels = { Cleric = 1 }
+summary = "V, S, M; 1 std (see text); Touch; Instantaneous; None, SR No. Desiccates and embalms a touched corpse for sacred burial, preserving it from decay."
+page = 88
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "touch", duration = "Instantaneous", instantaneous = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Pebble to Boulder"
+name = "Pebble to Boulder"
+school = "Transmutation"
+descriptors = ["Earth"]
+class_levels = { Druid = 4, Sorcerer = 4, Wizard = 4 }
+summary = "V, S, M; 1 std; Touch; Instantaneous or 1 round/level; None, SR No. Enlarges thrown nonmagical pebbles in midair into crushing boulders dealing 1d6/level bludgeoning damage (max 15d6)."
+page = 88
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "touch", duration = "1 round/level", instantaneous = false, hit_point_damage = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Phantom Chariot"
+name = "Phantom Chariot"
+school = "Conjuration"
+subschool = "Creation"
+class_levels = { Sorcerer = 5, Wizard = 5 }
+summary = "V, S; 10 minutes; 0 ft.; 1 hour/level (D); None, SR No. Conjures a swift quasi-real war chariot drawn by two phantom horses."
+page = 88
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "longer", range = "fixed", fixed_range_feet = 0, duration = "1 hour/level (D)", instantaneous = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Quench Thirst"
+name = "Quench Thirst"
+school = "Conjuration"
+subschool = "Healing"
+class_levels = { Cleric = 3, Druid = 2 }
+domains = ["Survival (Book of Days)"]
+summary = "V, S; 1 std; Touch; Instantaneous; Fortitude negates (harmless), SR Yes (harmless). Completely slakes a touched creature's thirst and removes dehydration for 24 hours."
+page = 88
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "touch", duration = "Instantaneous", instantaneous = true, harmless_or_willing = true, defense = { save = "fortitude", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Quick Scribe"
+name = "Quick Scribe"
+school = "Conjuration"
+subschool = "Creation"
+class_levels = { Cleric = 0, Sorcerer = 0, Wizard = 0 }
+summary = "V, S; 1 round; 0 ft.; 1 hour/level (writing permanent); None, SR No. Conjures a sheet of papyrus, a reed quill, and nonmagical ink."
+page = 89
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "full_round", range = "fixed", fixed_range_feet = 0, duration = "1 hour/level", instantaneous = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Ray of Dehydration"
+name = "Ray of Dehydration"
+school = "Transmutation"
+class_levels = { Druid = 5, Sorcerer = 5, Wizard = 5 }
+summary = "V, S, M; 1 std; Close (ray); Instantaneous; Fortitude partial, SR Yes. Ranged touch ray drains moisture from a living target, dealing 1d6/level nonlethal damage (max 20d6) and severe dehydration."
+page = 89
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "close", duration = "Instantaneous", instantaneous = true, ranged_touch = true, hit_point_damage = true, defense = { save = "fortitude", on_save = "partial", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Ray of Thirst"
+name = "Ray of Thirst"
+school = "Transmutation"
+class_levels = { Druid = 3, Sorcerer = 3, Wizard = 3 }
+summary = "V, S, M; 1 std; Close (ray); Instantaneous; Fortitude negates, SR Yes. Ranged touch ray parches one living target for 1d6 nonlethal damage and immediate thirst/dehydration."
+page = 89
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "close", duration = "Instantaneous", instantaneous = true, ranged_touch = true, hit_point_damage = true, defense = { save = "fortitude", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Renenutet's Whisper"
+name = "Renenutet's Whisper"
+school = "Divination"
+class_levels = { Cleric = 7, Sorcerer = 7, Wizard = 7 }
+domains = ["Fate (Book of Days)"]
+summary = "V, S, M (500 gp); 1 std; Personal; 1 hour/level or until discharged. Foresight-warning ward lets you act immediately before one impending danger or ambush occurs."
+page = 89
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 500, casting_time = "standard", range = "personal", duration = "1 hour/level or until discharged", instantaneous = false, discharged = true }
+
+[[spells]]
+id = "Revive"
+name = "Revive"
+school = "Conjuration"
+subschool = "Healing"
+class_levels = { Cleric = 2, Druid = 1, Paladin = 2, Ranger = 1 }
+domains = ["Survival (Book of Days)"]
+summary = "V, S; 2 rounds; Touch; 1 hour/level; Will negates (harmless), SR Yes (harmless). Refreshes a weary creature against desert heat and overland fatigue."
+page = 89
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "longer", range = "touch", duration = "1 hour/level", instantaneous = false, harmless_or_willing = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Root"
+name = "Root"
+school = "Transmutation"
+class_levels = { Druid = 4 }
+summary = "V, S, M; 10 minutes; Touch; Permanent; None, SR No. Permanently roots a living tree or bush into barren sand, gravel, or stone so it thrives there."
+page = 90
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "longer", range = "touch", duration = "Permanent", instantaneous = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Sand-Swim"
+name = "Sand-Swim"
+school = "Transmutation"
+descriptors = ["Earth"]
+class_levels = { Cleric = 5, Druid = 5 }
+domains = ["Survival (Book of Days)"]
+summary = "V, S, DF; 1 std; Personal; 10 min/level. Enables you to swim freely through loose sand and breathe normally while submerged beneath dunes."
+page = 90
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "personal", duration = "10 min./level", instantaneous = false }
+
+[[spells]]
+id = "Screaming Sandstorm"
+name = "Screaming Sandstorm"
+school = "Evocation"
+descriptors = ["Air", "Earth"]
+class_levels = { Cleric = 8, Druid = 7 }
+summary = "V, S, DF; 1 std; Long (30-ft.-radius, 30-ft.-high cylinder); 1 round/level (D); Reflex half or none, SR Yes. Conjures a howling vortex of razor sand dealing scouring damage and blinding visibility."
+page = 90
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "long", duration = "1 round/level (D)", instantaneous = false, hit_point_damage = true, defense = { save = "reflex", on_save = "half", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Searing Touch"
+name = "Searing Touch"
+school = "Evocation"
+descriptors = ["Fire"]
+class_levels = { Druid = 1, Sorcerer = 1, Wizard = 1 }
+summary = "V, S; 1 std; Touch; Instantaneous; None, SR Yes. Melee touch attack scorches a creature or object for 1d6/level fire damage (max 5d6)."
+page = 91
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "touch", duration = "Instantaneous", instantaneous = true, hit_point_damage = true, energy = "fire", defense = { save = "none", on_save = "none", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Shadow Step"
+name = "Shadow Step"
+school = "Conjuration"
+subschool = "Teleportation"
+class_levels = { Bard = 2, Sorcerer = 2, Wizard = 2 }
+domains = ["Darkness (Book of Days)"]
+summary = "V; 1 std; Long; Instantaneous; None, SR No. Instantly teleports you to any shadow within range that is contiguous with your own shadow."
+page = 91
+profile = { verbal = true, somatic = false, material_or_focus = false, casting_time = "standard", range = "long", duration = "Instantaneous", instantaneous = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Shape Sand"
+name = "Shape Sand"
+school = "Transmutation"
+descriptors = ["Earth"]
+class_levels = { Cleric = 3, Druid = 3, Sorcerer = 5, Wizard = 5 }
+domains = ["Creation (Book of Days)"]
+summary = "V, S, M/DF; 1 std; Close; 10 min/level; None, SR No. Sculpts up to 10 + 1 cu. ft./level of sand into solid functional objects or barriers."
+page = 91
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "close", duration = "10 min./level", instantaneous = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Silent Scribe"
+name = "Silent Scribe"
+school = "Conjuration"
+subschool = "Creation"
+class_levels = { Bard = 2, Sorcerer = 2, Wizard = 2 }
+summary = "V, S, F; 1 std; 30 ft.; 1 min/level (D). Conjures papyrus and writing tools that silently transcribe spoken words or your directed thoughts."
+page = 91
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "fixed", fixed_range_feet = 30, duration = "1 min./level (D)", instantaneous = false }
+
+[[spells]]
+id = "Sink (Book of Days)"
+name = "Sink (Book of Days)"
+school = "Transmutation"
+class_levels = { Druid = 1, Ranger = 1 }
+summary = "V, S, DF; 1 std; Long (40-ft.-radius spread); 1 min/level (D); Reflex partial, SR No. Liquefies sand or soft earth into boggy quicksand-like terrain hindering movement."
+page = 91
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "long", duration = "1 min./level (D)", instantaneous = false, defense = { save = "reflex", on_save = "partial", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Skin of Bronze"
+name = "Skin of Bronze"
+school = "Abjuration"
+class_levels = { Druid = 7, Sorcerer = 6, Wizard = 6 }
+summary = "V, S, M (100 gp); 1 std; Touch; 10 min/level or until discharged; Will negates (harmless), SR Yes (harmless). Hardens target's skin like burnished bronze, granting DR 15/— (absorbs up to 15 points/level)."
+page = 92
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 100, casting_time = "standard", range = "touch", duration = "10 min./level or until discharged", instantaneous = false, discharged = true, harmless_or_willing = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Solar Scourge"
+name = "Solar Scourge"
+school = "Transmutation"
+class_levels = { Cleric = 2, Druid = 2 }
+summary = "V, S; 1 std; Touch; 1 day/level (D); Will negates, SR Yes. Renders touched creature acutely vulnerable to sunlight and desert heat."
+page = 92
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "touch", duration = "1 day/level (D)", instantaneous = false, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Summon Focus"
+name = "Summon Focus"
+school = "Conjuration"
+subschool = "Summoning"
+class_levels = { Bard = 3, Cleric = 4, Druid = 4, Sorcerer = 3, Wizard = 3 }
+summary = "V, S; 1 std; 0 ft.; 1 min/level; None, SR No. Temporarily summons an arcane or divine focus you own to your hand."
+page = 92
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "fixed", fixed_range_feet = 0, duration = "1 min./level", instantaneous = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Tanglefoot Touch"
+name = "Tanglefoot Touch"
+school = "Transmutation"
+class_levels = { Bard = 2, Sorcerer = 2, Wizard = 2 }
+summary = "V, S; 1 std; Touch; 10 min/level; None, SR Yes. Melee touch attack stiffens a foe's limbs, applying a 1d6 Dexterity penalty."
+page = 92
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "touch", duration = "10 min./level", instantaneous = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Temporary Oasis"
+name = "Temporary Oasis"
+school = "Conjuration"
+subschool = "Creation"
+class_levels = { Druid = 6, Sorcerer = 7, Wizard = 7 }
+domains = ["Creation (Book of Days)"]
+summary = "V, S, M; 10 minutes; Close (30 + 1 ft./level radius); 1 hour/level; None, SR No. Conjures a shaded palm oasis with cool spring water and dates."
+page = 92
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "longer", range = "close", duration = "1 hour/level", instantaneous = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Tireless Vigil"
+name = "Tireless Vigil"
+school = "Transmutation"
+class_levels = { Bard = 0, Cleric = 0, Druid = 0, Paladin = 1, Ranger = 1, Sorcerer = 0, Wizard = 0 }
+summary = "V, S, F; 1 std; Touch; 1 hour; Will negates (harmless), SR Yes. Grants touched creature a +2 divine bonus on Listen and Spot checks for 1 hour."
+page = 92
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "touch", duration = "1 hour", instantaneous = false, harmless_or_willing = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Touch of Starvation"
+name = "Touch of Starvation"
+school = "Transmutation"
+class_levels = { Bard = 1, Druid = 1, Sorcerer = 1, Wizard = 1 }
+summary = "V, S; 1 std; Touch; Instantaneous; Fortitude negates, SR Yes. Melee touch deals 1d6 nonlethal damage and subjects a living target to immediate starvation."
+page = 93
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "touch", duration = "Instantaneous", instantaneous = true, hit_point_damage = true, defense = { save = "fortitude", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Transmute Sand to Stone (Book of Days)"
+name = "Transmute Sand to Stone (Book of Days)"
+school = "Transmutation"
+descriptors = ["Earth"]
+class_levels = { Druid = 5, Sorcerer = 5, Wizard = 5 }
+summary = "V, S, M; 1 std; Medium (up to two 10-ft. cubes/level); Permanent; See text, SR No. Fuses loose sand into solid sandstone."
+page = 93
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "medium", duration = "Permanent", instantaneous = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Turn to Sand"
+name = "Turn to Sand"
+school = "Transmutation"
+descriptors = ["Earth"]
+class_levels = { Cleric = 5, Druid = 5, Sorcerer = 5, Wizard = 5 }
+summary = "V, S, M (100 gp); 1 std; Personal; 1 round/level (D). Transforms your body and gear into a flowing mass of animate sand."
+page = 93
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 100, casting_time = "standard", range = "personal", duration = "1 round/level (D)", instantaneous = false }
+
+[[spells]]
+id = "Ward of Anubis"
+name = "Ward of Anubis"
+school = "Abjuration"
+class_levels = { Cleric = 7, Sorcerer = 7, Wizard = 7 }
+summary = "V, S, M (3,000 gp), XP (3,000 XP); 40+ minutes; Enclosed tomb/structure up to 200 sq. ft./level; Permanent/See text; None, SR Yes. Consecrates a tomb or sanctuary with layered curses and wards against grave robbers."
+page = 93
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 3000, xp_cost = 3000, casting_time = "longer", range = "unknown", duration = "Permanent (see text)", instantaneous = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = true } }

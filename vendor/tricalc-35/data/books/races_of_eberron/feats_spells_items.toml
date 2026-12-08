@@ -1,0 +1,1228 @@
+format = "gladius.module"
+
+# ==============================================================================
+# D&D 3.5e Races of Eberron — Chapters 6, 8 & 9:
+#   - 55 Net-New Feats (Chapter 6, pp. 106–120)
+#   - 2 Cleric Domains (Chapter 9, pp. 180–181): Transformation, Truth
+#   - 35 Net-New Vancian Spells & Artificer Infusions (Chapter 9, pp. 183–191)
+#   - 18 Net-New Exotic Weapons, Armor, Wondrous Items & Warforged Components
+#     (Chapter 8, pp. 171–178)
+#
+# Cross-Book Canonical Deduplication Notes:
+#   - ECS Racial Feats omitted (authored in `eberron_campaign_setting`):
+#     Adamantine Body, Beasthide Elite, Cliffwalk Elite, Extra Shifter Trait,
+#     Great Bite, Great Rend, Greater Shifter Defense, Healing Factor,
+#     Improved Damage Reduction, Improved Fortification, Longstride Elite,
+#     Mithral Body, Mithral Fluidity, Recognize Impostor, Shifter Defense,
+#     Shifter Ferocity, Shifter Multiattack.
+#   - Kalashtar/Host Feats omitted (canonically reprinted in `complete_psionic`
+#     p. 60): Spiritual Force, Strength of Two.
+#   - Later Eberron Feats outside RoE: Psiforged Body (Magic of Eberron p. 51)
+#     and Shocking Fist (Player's Guide to Eberron p. 151) do not appear in RoE.
+#   - Vancian Spells omitted: Discern Shapechanger (in `complete_arcane` and
+#     `spell_compendium`).
+#   - Psionic Powers omitted (both RoE p. 192 powers canonically reprinted in
+#     `complete_psionic` pp. 95, 102): Primal Fear, Suggestion, Implanted.
+#   - Equipment omitted: ECS Table 5-2 regional weapons and components belong to
+#     `eberron_campaign_setting`; Chitin Armor belongs to `stormwrack`;
+#     Shiftweave belongs to `magic_item_compendium`.
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# Section 1: Changeling Racial Feats (5, pp. 109–110)
+# ------------------------------------------------------------------------------
+
+[[feats]]
+id = "Disturbing Visage"
+name = "Disturbing Visage"
+feat_types = ["Racial"]
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Changeling" }, { kind = "pattern", value = "%Changeling%" }], min_count = 1 } },
+  { skill_ranks = { specs = [
+    { name = "Bluff", is_type = false, min_ranks = 6 },
+    { name = "Intimidate", is_type = false, min_ranks = 6 },
+  ], min_count = 2 } },
+]
+summary = "Req: Changeling, Bluff 6 ranks, Intimidate 6 ranks. Swift action twist facial features via Minor Change Shape to feint in combat against 1 adjacent foe (opposed Bluff vs. Sense Motive + BAB) or gain +4 bonus on Intimidate checks to demoralize until your next turn."
+page = 109
+
+[[feats]]
+id = "Mutable Body"
+name = "Mutable Body"
+feat_types = ["Racial"]
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Changeling" }, { kind = "pattern", value = "%Changeling%" }], min_count = 1 } },
+]
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "SKILL.Disguise", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "races_of_eberron", reason = "Mutable Body" } } }, source = { source = "races_of_eberron", reason = "Mutable Body" } },
+]
+summary = "Req: Changeling. Gain +2 racial bonus on Disguise checks and +4 bonus on Fortitude saves against hostile Transmutation spells and effects (such as baleful polymorph or flesh to stone)."
+page = 110
+
+[[feats]]
+id = "Persona Immersion"
+name = "Persona Immersion"
+feat_types = ["Racial"]
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Changeling" }, { kind = "pattern", value = "%Changeling%" }], min_count = 1 } },
+  { skill_ranks = { specs = [
+    { name = "Bluff", is_type = false, min_ranks = 5 },
+    { name = "Disguise", is_type = false, min_ranks = 5 },
+  ], min_count = 2 } },
+]
+summary = "Req: Changeling, Bluff 5 ranks, Disguise 5 ranks. When targeted by a divination spell or telepathic power that reads thoughts, motives, or alignment (such as detect thoughts, discern lies, or detect evil), make a Will save (DC 10 + spell/power level + caster ability mod, even if normally save-none) to supply false persona answers and alignment."
+page = 110
+
+[[feats]]
+id = "Quick Change"
+name = "Quick Change"
+feat_types = ["Racial"]
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Changeling" }, { kind = "pattern", value = "%Changeling%" }], min_count = 1 } },
+  { skill_ranks = { specs = [{ name = "Bluff", is_type = false, min_ranks = 4 }], min_count = 1 } },
+]
+summary = "Req: Changeling, Bluff 4 ranks. Activate racial Minor Change Shape as a move action instead of a full-round action."
+page = 110
+
+[[feats]]
+id = "Racial Emulation"
+name = "Racial Emulation"
+feat_types = ["Racial"]
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Changeling" }, { kind = "pattern", value = "%Changeling%" }], min_count = 1 } },
+]
+summary = "Req: Changeling. When using Minor Change Shape to assume the form of a Humanoid, emulate that race's Humanoid subtype (losing the Shapechanger subtype for effects targeting humanoids by subtype), negate the -2 cross-race Disguise penalty, and count as a member of that race for magic items and spells."
+page = 110
+
+# ------------------------------------------------------------------------------
+# Section 2: Kalashtar Racial, Psionic & Tactical Feats (5, pp. 110–117)
+# ------------------------------------------------------------------------------
+
+[[feats]]
+id = "Dancing with Shadows"
+name = "Dancing with Shadows"
+feat_types = ["Racial", "Tactical"]
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Kalashtar" }, { kind = "pattern", value = "%Kalashtar%" }], min_count = 1 } },
+  { total_bab = { min = 4 } },
+  { skill_ranks = { specs = [{ name = "Perform (Dance)", is_type = false, min_ranks = 8 }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Combat Expertise" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Path of Shadows" }], excluded = [], min_count = 1 } },
+]
+summary = "Kalashtar Tactical Feat: Unlocks 3 shadow-dance maneuvers — (1) Flowing Motion, Still Mind (fight defensively or take >=-2 Combat Expertise 1 rd to gain matching bonus on next rd's first melee attack/Concentration check); (2) Lingering Defense (take >=-4 Combat Expertise 2 consecutive rds to keep half that dodge bonus on the 3rd rd without penalty); (3) Shadow Fade (expend psionic focus while fighting defensively to gain 20% concealment for 1 rd)."
+page = 117
+
+[[feats]]
+id = "Kalashtar Thoughtshifter"
+name = "Kalashtar Thoughtshifter"
+feat_types = ["Racial", "Tactical"]
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Kalashtar" }, { kind = "pattern", value = "%Kalashtar%" }], min_count = 1 } },
+  { total_bab = { min = 4 } },
+  { special_ability = { prefixes = ["Mind Blade"], min_count = 1 } },
+]
+summary = "Kalashtar Tactical Feat: Unlocks 3 mind-blade maneuvers — (1) Burrowing Blade (after a full attack vs. a shield-bearing foe, spend 1 PP so next rd's first mind blade attack ignores its shield AC bonus); (2) Nemesis (hit the same foe 2 consecutive rds with mind blade to gain +1 insight attack/damage vs. it and -2 vs. others until combat ends); (3) Shifting Blade (swift action spend 1 PP to change mind blade damage type to bludgeoning, piercing, or slashing for 1 rd)."
+page = 117
+
+[[feats]]
+id = "Path of Shadows"
+name = "Path of Shadows"
+feat_types = ["Racial"]
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Kalashtar" }, { kind = "pattern", value = "%Kalashtar%" }], min_count = 1 } },
+  { skill_ranks = { specs = [{ name = "Perform (Dance)", is_type = false, min_ranks = 4 }], min_count = 1 } },
+]
+summary = "Req: Kalashtar, Perform (Dance) 4 ranks. Treat Perform (Dance) as a permanent class skill for all classes, and substitute a Perform (Dance) check in place of a Concentration check whenever manifesting a psionic power defensively."
+page = 110
+
+[[feats]]
+id = "Shield of Thought"
+name = "Shield of Thought"
+feat_types = ["Psionic", "Racial"]
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Kalashtar" }, { kind = "pattern", value = "%Kalashtar%" }], min_count = 1 } },
+  { special_ability = { prefixes = ["Mind Blade"], min_count = 1 } },
+]
+summary = "Req: Kalashtar, Mind Blade class feature. Move action materialize a translucent mind shield in an off hand granting +1 shield bonus to AC (0 ACP, 0% ASF; +1 enhancement per 4 Soulknife levels: +2 at 4th, +3 at 8th, +4 at 12th, +5 at 16th, +6 at 20th); dissipates if released."
+page = 111
+
+[[feats]]
+id = "Soulblade Warrior"
+name = "Soulblade Warrior"
+feat_types = ["Racial"]
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Kalashtar" }, { kind = "pattern", value = "%Kalashtar%" }], min_count = 1 } },
+  { special_ability = { prefixes = ["Mind Blade"], min_count = 1 } },
+]
+summary = "Req: Kalashtar, Mind Blade class feature. Materialize your mind blade as a swift action (or gain Free Draw if already possessed, or +2 Initiative if you already have Free Draw), and treat Soulknife character levels as +2 higher solely for determining which Shape Mind Blade forms you can assume."
+page = 112
+
+# ------------------------------------------------------------------------------
+# Section 3: Shifter Racial & Tactical Feats (14, pp. 113–118)
+# ------------------------------------------------------------------------------
+
+[[feats]]
+id = "Battleshifter Training"
+name = "Battleshifter Training"
+feat_types = ["Shifter", "Tactical"]
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Shifter" }, { kind = "pattern", value = "%Shifter%" }], min_count = 1 } },
+  { total_bab = { min = 6 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Combat Expertise" }], excluded = ["Ragewild Fighting"], min_count = 1 } },
+]
+summary = "Shifter Tactical Feat (mutually exclusive with Ragewild Fighting): Unlocks 3 disciplined maneuvers while shifting — (1) False Opening (provoke a melee AoO by moving; if it misses, make an immediate retaliatory melee attack at +4); (2) Snap Riposte (disarm a foe while shifting to make an immediate natural weapon attack against it); (3) Tiring Defense (fight defensively or use Combat Expertise 2 consecutive rds while shifting to fatigue any melee foe that misses you in both rds, Fort DC 10 + 1/2 level + Wis mod negates)."
+page = 116
+
+[[feats]]
+id = "Dreamsight Elite"
+name = "Dreamsight Elite"
+feat_types = ["Shifter"]
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Shifter" }, { kind = "pattern", value = "%Shifter%" }], min_count = 1 } },
+]
+summary = "Req: Shifter with Dreamsight trait. Spend a standard action while shifting to gain +5 insight bonus on Search and Spot checks and see invisible and ethereal creatures as see invisibility for the remainder of your shift."
+page = 114
+
+[[feats]]
+id = "Gorebrute Elite"
+name = "Gorebrute Elite"
+feat_types = ["Shifter"]
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Shifter" }, { kind = "pattern", value = "%Shifter%" }], min_count = 1 } },
+]
+summary = "Req: Shifter with Gorebrute trait. Whenever you hit an opponent of your size +1 or smaller with your Gorebrute charge attack while shifting, attempt an immediate free knockdown (target makes Reflex or Str/Dex check DC 10 + half damage dealt or falls prone without provoking an AoO or counter-trip)."
+page = 114
+
+[[feats]]
+id = "Longtooth Elite"
+name = "Longtooth Elite"
+feat_types = ["Shifter"]
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Shifter" }, { kind = "pattern", value = "%Shifter%" }], min_count = 1 } },
+]
+summary = "Req: Shifter with Longtooth trait. While shifting, every successful Longtooth bite attack deals 1 point of Constitution damage in addition to normal bite damage (creatures immune to critical hits are immune to this Con damage)."
+page = 114
+
+[[feats]]
+id = "Ragewild Fighting"
+name = "Ragewild Fighting"
+feat_types = ["Shifter", "Tactical"]
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Shifter" }, { kind = "pattern", value = "%Shifter%" }], min_count = 1 } },
+  { total_bab = { min = 6 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Power Attack" }], excluded = ["Battleshifter Training"], min_count = 1 } },
+]
+summary = "Shifter Tactical Feat (mutually exclusive with Battleshifter Training): Unlocks 3 feral maneuvers — (1) Brutal Charge (spend 1 action point on a shifting charge hit to add +Str bonus extra damage); (2) Instinctive Strike (when failing a Will save vs. a nonharmless spell within melee reach of its caster while shifting, make 1 immediate melee attack before the spell resolves); (3) Rattle the Weakling (hit a same-size or smaller foe 1 rd and hit it next rd with >=-5 Power Attack to daze it 1 rd, Fort DC 10 + 1/2 level + Str mod negates)."
+page = 118
+
+[[feats]]
+id = "Razorclaw Elite"
+name = "Razorclaw Elite"
+feat_types = ["Shifter"]
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Shifter" }, { kind = "pattern", value = "%Shifter%" }], min_count = 1 } },
+]
+summary = "Req: Shifter with Razorclaw trait. While shifting, attack with both Razorclaw claws at the end of a charge (both claws use the +2 charge bonus)."
+page = 114
+
+[[feats]]
+id = "Reactive Shifting"
+name = "Reactive Shifting"
+feat_types = ["Shifter"]
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Shifter" }, { kind = "pattern", value = "%Shifter%" }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Improved Initiative" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "type", value = "Shifter" }], excluded = [], min_count = 2 } },
+]
+summary = "Req: Shifter, Improved Initiative, 2 other Shifter feats. Activate racial shifting as an immediate action (instead of a free action on your turn), even while flat-footed."
+page = 115
+
+[[feats]]
+id = "Shifter Agility"
+name = "Shifter Agility"
+feat_types = ["Shifter"]
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Shifter" }, { kind = "pattern", value = "%Shifter%" }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "type", value = "Shifter" }], excluded = [], min_count = 1 } },
+]
+summary = "Req: Shifter with Cliffwalk or Swiftwing trait, 1 other Shifter feat. While shifting, gain +1 dodge bonus to AC and +1 bonus on Reflex saves."
+page = 115
+
+[[feats]]
+id = "Shifter Instincts"
+name = "Shifter Instincts"
+feat_types = ["Shifter"]
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Shifter" }, { kind = "pattern", value = "%Shifter%" }], min_count = 1 } },
+]
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "SKILL.Listen,Sense Motive,Spot", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Racial", source = { source = "races_of_eberron", reason = "Shifter Instincts" } } }, source = { source = "races_of_eberron", reason = "Shifter Instincts" } },
+  { phase = "feat", action = { action = "modify", modifier = { target = "COMBAT.INITIATIVE", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Untyped", source = { source = "races_of_eberron", reason = "Shifter Instincts" } } }, source = { source = "races_of_eberron", reason = "Shifter Instincts" } },
+]
+summary = "Req: Shifter. Gain +1 racial bonus on Listen, Sense Motive, and Spot checks and +2 bonus on Initiative checks."
+page = 115
+
+[[feats]]
+id = "Shifter Savagery"
+name = "Shifter Savagery"
+feat_types = ["Shifter"]
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Shifter" }, { kind = "pattern", value = "%Shifter%" }], min_count = 1 } },
+  { total_bab = { min = 6 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "type", value = "Shifter" }], excluded = [], min_count = 2 } },
+]
+summary = "Req: Shifter, BAB +6, Rage or Frenzy ability, 2 other Shifter feats. While simultaneously shifting and raging/frenzying, all natural weapons deal damage as 2 size categories larger and double their critical threat range (to 19–20, does not stack with Improved Critical/keen)."
+page = 115
+
+[[feats]]
+id = "Shifter Stamina"
+name = "Shifter Stamina"
+feat_types = ["Shifter"]
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Shifter" }, { kind = "pattern", value = "%Shifter%" }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Endurance" }], excluded = [], min_count = 1 } },
+]
+summary = "Req: Shifter with Beasthide, Truedive, or Wildhunt trait, Endurance. While shifting, gain immunity to nonlethal damage and ignore all penalties from fatigue and exhaustion until shifting ends."
+page = 116
+
+[[feats]]
+id = "Swiftwing Elite"
+name = "Swiftwing Elite"
+feat_types = ["Shifter"]
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Shifter" }, { kind = "pattern", value = "%Shifter%" }], min_count = 1 } },
+]
+summary = "Req: Shifter with Swiftwing trait. While shifting, Swiftwing fly speed increases by +10 ft. (to 30 ft.) and aerial maneuverability improves from average to good."
+page = 116
+
+[[feats]]
+id = "Truedive Elite"
+name = "Truedive Elite"
+feat_types = ["Shifter"]
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Shifter" }, { kind = "pattern", value = "%Shifter%" }], min_count = 1 } },
+]
+summary = "Req: Shifter with Truedive trait. While shifting, Truedive swim speed increases by +10 ft. (to 40 ft.) and underwater slashing/bludgeoning melee attacks suffer no attack or half-damage penalties (as freedom of movement for underwater combat)."
+page = 116
+
+[[feats]]
+id = "Wildhunt Elite"
+name = "Wildhunt Elite"
+feat_types = ["Shifter"]
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Shifter" }, { kind = "pattern", value = "%Shifter%" }], min_count = 1 } },
+]
+summary = "Req: Shifter with Wildhunt trait. While shifting, gain Blindsense out to 30 feet."
+page = 116
+
+# ------------------------------------------------------------------------------
+# Section 4: Warforged Racial & Tactical Feats (10, pp. 116–120)
+# ------------------------------------------------------------------------------
+
+[[feats]]
+id = "Brute Fighting"
+name = "Brute Fighting"
+feat_types = ["Warforged", "Tactical", "Fighter"]
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Warforged" }, { kind = "pattern", value = "%Warforged%" }], min_count = 1 } },
+  { stat = { stat = "STR", min = 13 } },
+  { total_bab = { min = 3 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Power Attack" }], excluded = [], min_count = 1 } },
+]
+summary = "Warforged Tactical Feat: Unlocks 3 heavy maneuvers — (1) Combat Momentum (bull rush a foe >=5 ft. to gain bonus equal to squares pushed on next rd's Power Attack melee damage vs. it); (2) Dispatch the Fallen (knock a foe prone to gain +4 melee attack and +4 damage on your next melee strike against it while prone); (3) Frenzied Attack (miss with a two-handed weapon or slam using >=-3 Power Attack to gain +2 morale on next rd's melee attack vs. that foe, stacking up to +6 on consecutive misses)."
+page = 116
+
+[[feats]]
+id = "Cold Iron Tracery"
+name = "Cold Iron Tracery"
+feat_types = ["Warforged", "Fighter"]
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Warforged" }, { kind = "pattern", value = "%Warforged%" }], min_count = 1 } },
+  { not = { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Unarmored Body" }], excluded = [], min_count = 1 } } },
+]
+summary = "Req: Warforged (without Unarmored Body). Natural weapons and grapple damage count as cold iron for overcoming DR, and you gain +1 bonus on Will saves against spells and spell-like abilities."
+page = 119
+
+[[feats]]
+id = "Construct Lock"
+name = "Construct Lock"
+feat_types = ["Warforged", "Fighter"]
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Warforged" }, { kind = "pattern", value = "%Warforged%" }], min_count = 1 } },
+  { skill_ranks = { specs = [{ name = "Knowledge (Arcana)", is_type = false, min_ranks = 2 }], min_count = 1 } },
+]
+summary = "Req: Warforged, Knowledge (Arcana) 2 ranks. Gain +2 bonus on melee damage rolls against constructs and living constructs; on a critical threat against a construct, roll a critical confirmation check (even if immune to crits) to immobilize it for 1 round on confirmation (Fort DC 10 + 1/2 level + Str mod negates)."
+page = 119
+
+[[feats]]
+id = "Improved Resiliency"
+name = "Improved Resiliency"
+feat_types = ["Warforged", "Fighter"]
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Warforged" }, { kind = "pattern", value = "%Warforged%" }], min_count = 1 } },
+]
+summary = "Req: Warforged. Gain complete construct immunity to nonlethal damage, at the cost of no longer benefiting from any fast healing or regeneration effects."
+page = 119
+
+[[feats]]
+id = "Ironwood Body"
+name = "Ironwood Body"
+feat_types = ["Warforged"]
+requirements = [
+  { character_level = { max = 1 } },
+  { race_matches = { specs = [{ kind = "name", value = "Warforged" }, { kind = "pattern", value = "%Warforged%" }], min_count = 1 } },
+]
+summary = "1st level only, Warforged: Composite plating is living ironwood treated as light nonmetallic armor (Druid-safe) granting +3 armor bonus to AC (+4 max Dex, -2 ACP, 15% ASF) and DR 2/slashing."
+page = 119
+
+[[feats]]
+id = "Jaws of Death"
+name = "Jaws of Death"
+feat_types = ["Warforged", "Fighter"]
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Warforged" }, { kind = "pattern", value = "%Warforged%" }], min_count = 1 } },
+]
+summary = "Req: Warforged. Gain a secondary natural bite attack dealing 1d6 slashing/piercing/bludgeoning damage (Medium; 1d4 Small) plus 1/2 Str bonus."
+page = 119
+
+[[feats]]
+id = "Second Slam"
+name = "Second Slam"
+feat_types = ["Warforged", "Fighter"]
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Warforged" }, { kind = "pattern", value = "%Warforged%" }], min_count = 1 } },
+  { total_bab = { min = 6 } },
+]
+summary = "Req: Warforged, BAB +6. When making a full attack using only natural weapons, deliver a second slam attack at a -5 attack penalty (adding full Str bonus to damage on both slams if no other primary weapon is used)."
+page = 120
+
+[[feats]]
+id = "Silver Tracery"
+name = "Silver Tracery"
+feat_types = ["Warforged", "Fighter"]
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Warforged" }, { kind = "pattern", value = "%Warforged%" }], min_count = 1 } },
+  { not = { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Unarmored Body" }], excluded = [], min_count = 1 } } },
+]
+summary = "Req: Warforged (without Unarmored Body). Natural weapons and grapple damage count as alchemical silver for overcoming DR (without the -1 silver damage penalty), and you gain +1 bonus on Fortitude saves against spells and spell-like abilities."
+page = 120
+
+[[feats]]
+id = "Spiked Body"
+name = "Spiked Body"
+feat_types = ["Warforged", "Fighter"]
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Warforged" }, { kind = "pattern", value = "%Warforged%" }], min_count = 1 } },
+  { not = { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Unarmored Body" }], excluded = [], min_count = 1 } } },
+]
+summary = "Req: Warforged (without Unarmored Body). Integrated armor spikes deal 1d6 piercing damage (Medium) on a successful grapple check or as a martial off-hand light melee weapon."
+page = 120
+
+[[feats]]
+id = "Unarmored Body"
+name = "Unarmored Body"
+feat_types = ["Warforged"]
+requirements = [
+  { character_level = { max = 1 } },
+  { race_matches = { specs = [{ kind = "name", value = "Warforged" }, { kind = "pattern", value = "%Warforged%" }], min_count = 1 } },
+]
+summary = "1st level only, Warforged: Lose composite plating (+2 AC and 5% innate ASF), freeing the body slot to wear normal armor and magic robes like a humanoid."
+page = 120
+
+# ------------------------------------------------------------------------------
+# Section 5: Action Point, Regional & Cultural Feats (21, pp. 106–112)
+# ------------------------------------------------------------------------------
+
+[[feats]]
+id = "Aerenal Beastmaster"
+name = "Aerenal Beastmaster"
+feat_types = ["General"]
+requirements = [
+  { race_matches = { specs = [{ kind = "subtype", value = "Elf" }, { kind = "name", value = "Elf" }, { kind = "pattern", value = "%Elf%" }], min_count = 1 } },
+  { special_ability = { prefixes = ["Animal Companion"], min_count = 1 } },
+]
+summary = "Req: Elf (Aerenal), Animal Companion class feature. Gain a sacred baboon animal companion with +3 effective Druid level for bonus HD, NA, Str/Dex, and tricks (up to character HD), plus +2 bonus on Handle Animal and Wild Empathy checks with primates."
+page = 106
+
+[[feats]]
+id = "Ancestral Guidance"
+name = "Ancestral Guidance"
+feat_types = ["Racial"]
+requirements = [
+  { race_matches = { specs = [{ kind = "subtype", value = "Elf" }, { kind = "name", value = "Elf" }, { kind = "pattern", value = "%Elf%" }], min_count = 1 } },
+]
+summary = "Req: Elf (Aerenal or Valenar). Whenever you spend an action point to modify a d20 roll, reroll any action point d6 that comes up 1 or 2 once (keeping the second roll); also receive guidance on 1 daily Knowledge check (+2 insight)."
+page = 107
+
+[[feats]]
+id = "Bladebearer of the Valenar"
+name = "Bladebearer of the Valenar"
+feat_types = ["Racial", "Fighter"]
+requirements = [
+  { race_matches = { specs = [{ kind = "subtype", value = "Elf" }, { kind = "name", value = "Elf" }, { kind = "pattern", value = "%Elf%" }], min_count = 1 } },
+  { total_bab = { min = 1 } },
+]
+summary = "Req: Elf (Valenar), BAB +1. Treat Valenar double scimitar as a martial weapon; gain +1 damage with scimitar, falchion, and Valenar double scimitar while mounted; Weapon Focus/Specialization/Improved Critical in one applies to all three; spending an action point on an attack with one also adds the action die result to damage."
+page = 107
+
+[[feats]]
+id = "Boomerang Daze"
+name = "Boomerang Daze"
+feat_types = ["General", "Fighter"]
+requirements = [
+  { total_bab = { min = 4 } },
+]
+summary = "Req: Proficient with Talenta boomerang or Xen'drik boomerang, BAB +4. Any creature dealt damage by your thrown Talenta or Xen'drik boomerang must succeed on a Fortitude save (DC 10 + damage dealt) or be dazed for 1 round."
+page = 108
+
+[[feats]]
+id = "Boomerang Ricochet"
+name = "Boomerang Ricochet"
+feat_types = ["General", "Fighter"]
+requirements = [
+  { stat = { stat = "DEX", min = 13 } },
+  { total_bab = { min = 4 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Point Blank Shot" }], excluded = [], min_count = 1 } },
+]
+summary = "Req: Dex 13, Point Blank Shot, proficient with Talenta or Xen'drik boomerang, BAB +4. When you hit a target with a thrown boomerang, make an immediate second ranged attack at -2 against an adjacent secondary target (ignoring cover provided by the primary target)."
+page = 108
+
+[[feats]]
+id = "Call of the Undying"
+name = "Call of the Undying"
+feat_types = ["Racial"]
+requirements = [
+  { race_matches = { specs = [{ kind = "subtype", value = "Elf" }, { kind = "name", value = "Elf" }, { kind = "pattern", value = "%Elf%" }], min_count = 1 } },
+]
+summary = "Req: Elf (Aerenal), Deathless domain. Expend your daily Deathless domain granted power as a swift action to recall any 1 domain spell of up to 4th level that you already cast within the past 24 hours."
+page = 108
+
+[[feats]]
+id = "Darguun Mauler"
+name = "Darguun Mauler"
+feat_types = ["Racial", "Fighter"]
+requirements = [
+  { race_matches = { specs = [{ kind = "subtype", value = "Goblinoid" }, { kind = "name", value = "Goblin" }, { kind = "name", value = "Hobgoblin" }, { kind = "name", value = "Bugbear" }], min_count = 1 } },
+]
+summary = "Req: Goblinoid (Darguun), proficient with flail or heavy flail. Treat dire flail and spiked chain as martial weapons; gain +1 melee damage with flail, heavy flail, dire flail, and spiked chain; weapon-specific feats apply across all four; spending an action point on an attack with one also adds the action die result to damage."
+page = 108
+
+[[feats]]
+id = "Daylight Adaptation"
+name = "Daylight Adaptation"
+feat_types = ["General"]
+summary = "Req: Light Blindness or Light Sensitivity racial trait. Completely negate all penalties (blindness and dazzled conditions) caused by bright sunlight or the daylight spell."
+page = 109
+
+[[feats]]
+id = "Dinosaur Hunter"
+name = "Dinosaur Hunter"
+feat_types = ["Racial"]
+requirements = [
+  { race_matches = { specs = [{ kind = "subtype", value = "Halfling" }, { kind = "name", value = "Halfling" }, { kind = "pattern", value = "%Halfling%" }], min_count = 1 } },
+  { skill_ranks = { specs = [{ name = "Survival", is_type = false, min_ranks = 1 }], min_count = 1 } },
+]
+summary = "Req: Halfling (Talenta Plains), Survival 1 rank. Gain +2 competence bonus on Knowledge (Nature), Listen, Spot, and Survival checks regarding dinosaurs and +2 bonus on weapon damage rolls against dinosaurs."
+page = 109
+
+[[feats]]
+id = "Dinosaur Wrangler"
+name = "Dinosaur Wrangler"
+feat_types = ["Racial"]
+requirements = [
+  { race_matches = { specs = [{ kind = "subtype", value = "Halfling" }, { kind = "name", value = "Halfling" }, { kind = "pattern", value = "%Halfling%" }], min_count = 1 } },
+]
+summary = "Req: Halfling (Talenta Plains). Gain +4 competence bonus on Handle Animal, Ride, and Wild Empathy checks involving dinosaurs, and reduce the time required to rear or train a dinosaur by half."
+page = 109
+
+[[feats]]
+id = "Drow Skirmisher"
+name = "Drow Skirmisher"
+feat_types = ["Racial", "Fighter"]
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Drow" }, { kind = "pattern", value = "%Drow%" }], min_count = 1 } },
+  { total_bab = { min = 1 } },
+]
+summary = "Req: Drow (Xen'drik), BAB +1. Treat Xen'drik boomerang, drow long knife, and drow scorpion chain as martial weapons; gain +1 damage with them when moving >=10 ft. before attacking; weapon-specific feats apply across all three; spending an action point on an attack with one also adds the action die result to damage."
+page = 109
+
+[[feats]]
+id = "Heroic Metamagic"
+name = "Heroic Metamagic"
+feat_types = ["General"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "type", value = "Metamagic" }], excluded = [], min_count = 1 } },
+  { spell_type = { specs = [{ spell_type = "ANY", min_level = 2 }], count = 1 } },
+]
+summary = "Req: Any Metamagic feat, ability to cast 2nd-level spells. Spend action points equal to a known metamagic feat's slot level adjustment (minimum 1 AP) when casting a spell to apply that metamagic feat spontaneously without increasing spell slot level or casting time."
+page = 109
+
+[[feats]]
+id = "Master Linguist"
+name = "Master Linguist"
+feat_types = ["General"]
+summary = "Req: Speak at least 4 languages. Speak Language is always a class skill for you, and you automatically learn 1 bonus language of your choice immediately and upon gaining each subsequent character level."
+page = 109
+
+[[feats]]
+id = "Mror Stalwart"
+name = "Mror Stalwart"
+feat_types = ["Racial", "Fighter"]
+requirements = [
+  { race_matches = { specs = [{ kind = "subtype", value = "Dwarf" }, { kind = "name", value = "Dwarf" }, { kind = "pattern", value = "%Dwarf%" }], min_count = 1 } },
+  { total_bab = { min = 1 } },
+]
+summary = "Req: Dwarf (Mror Holds), proficient with battleaxe or warhammer, BAB +1. Gain +1 melee damage with battleaxe, warhammer, dwarven waraxe, and dwarven urgrosh during any round in which you move no more than 5 ft.; weapon-specific feats apply across all four; spending an action point on an attack with one also adds the action die result to damage."
+page = 109
+
+[[feats]]
+id = "Relic Hunter"
+name = "Relic Hunter"
+feat_types = ["General"]
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "SKILL.Appraise", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Untyped", source = { source = "races_of_eberron", reason = "Relic Hunter" } } }, source = { source = "races_of_eberron", reason = "Relic Hunter" } },
+]
+summary = "Gain +2 bonus on all Appraise checks, plus +5 competence bonus on Appraise, Knowledge (History), Search, and Bardic Knowledge checks involving Dhakaani or Xen'drik relics and ruins."
+page = 111
+
+[[feats]]
+id = "Shadow Marches Warmonger"
+name = "Shadow Marches Warmonger"
+feat_types = ["Racial", "Fighter"]
+requirements = [
+  { race_matches = { specs = [{ kind = "subtype", value = "Orc" }, { kind = "name", value = "Orc" }, { kind = "name", value = "Half-Orc" }, { kind = "pattern", value = "%Orc%" }], min_count = 1 } },
+  { total_bab = { min = 1 } },
+]
+summary = "Req: Orc or Half-Orc (Shadow Marches), BAB +1. Treat orc double axe as a martial weapon; gain +1 melee damage with battleaxe, greataxe, and orc double axe on a charge; weapon-specific feats apply across all three; spending an action point on an attack with one also adds the action die result to damage."
+page = 111
+
+[[feats]]
+id = "Shaped Splash"
+name = "Shaped Splash"
+feat_types = ["General"]
+requirements = [
+  { stat = { stat = "DEX", min = 13 } },
+  { total_bab = { min = 1 } },
+]
+summary = "Req: Dex 13, BAB +1 (Halflings ignore Dex prerequisite). Shape thrown splash weapons on a direct hit to exclude chosen adjacent squares from splash damage OR deal double splash damage (2 points) to 1 chosen adjacent creature."
+page = 111
+
+[[feats]]
+id = "Ship Savvy"
+name = "Ship Savvy"
+feat_types = ["General"]
+requirements = [
+  { skill_ranks = { specs = [
+    { name = "Balance", is_type = false, min_ranks = 2 },
+    { name = "Profession (Sailor)", is_type = false, min_ranks = 2 },
+  ], min_count = 2 } },
+]
+summary = "Req: Balance 2 ranks, Profession (Sailor) 2 ranks. Gain +2 competence bonus on Balance, Climb, Profession (Sailor), and Use Rope checks aboard waterborne or elemental airship vessels, plus +1 dodge bonus to AC while aboard a ship."
+page = 111
+
+[[feats]]
+id = "Stable Footing"
+name = "Stable Footing"
+feat_types = ["Racial"]
+requirements = [
+  { race_matches = { specs = [{ kind = "subtype", value = "Dwarf" }, { kind = "name", value = "Dwarf" }, { kind = "name", value = "Warforged" }, { kind = "pattern", value = "%Dwarf%" }, { kind = "pattern", value = "%Warforged%" }], min_count = 1 } },
+]
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "SKILL.Balance", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Untyped", source = { source = "races_of_eberron", reason = "Stable Footing" } } }, source = { source = "races_of_eberron", reason = "Stable Footing" } },
+]
+summary = "Req: Dwarf or Warforged. Gain +4 stability bonus on checks to resist bull rush and trip attempts while standing on the ground (stacking with Dwarven Stability to +8) and +2 bonus on Balance checks."
+page = 112
+
+[[feats]]
+id = "Talenta Warrior"
+name = "Talenta Warrior"
+feat_types = ["Racial", "Fighter"]
+requirements = [
+  { race_matches = { specs = [{ kind = "subtype", value = "Halfling" }, { kind = "name", value = "Halfling" }, { kind = "pattern", value = "%Halfling%" }], min_count = 1 } },
+  { total_bab = { min = 1 } },
+]
+summary = "Req: Halfling (Talenta Plains), BAB +1. Treat Talenta sharrash, Talenta tangat, and Talenta boomerang as martial weapons; gain +1 damage with them while mounted; weapon-specific feats apply across all three; spending an action point on an attack with one also adds the action die result to damage."
+page = 112
+
+[[feats]]
+id = "White Scorpion Strike"
+name = "White Scorpion Strike"
+feat_types = ["Racial", "Fighter"]
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Drow" }, { kind = "pattern", value = "%Drow%" }], min_count = 1 } },
+  { special_ability = { prefixes = ["Ki Strike"], min_count = 1 } },
+]
+summary = "Req: Drow, Ki Strike (Magic). Unarmed strikes gain the ghost touch weapon property against incorporeal creatures and deal +1d6 bonus damage against undead."
+page = 112
+
+# ------------------------------------------------------------------------------
+# Section 6: Cleric Domains (2, pp. 180–181)
+# ------------------------------------------------------------------------------
+
+[[domains]]
+id = "Transformation"
+name = "Transformation"
+granted_power = "Available to divine casters with the Shapechanger subtype who revere no single deity: cast all Transmutation spells at +1 caster level."
+spells = { "1" = "Enlarge Person", "2" = "Alter Self", "3" = "Gaseous Form", "4" = "Polymorph", "5" = "Baleful Polymorph", "6" = "Flesh to Stone", "7" = "Doppelganger Transformation", "8" = "Polymorph Any Object", "9" = "Shapechange" }
+page = 180
+
+[[domains]]
+id = "Truth"
+name = "Truth"
+granted_power = "Gain a competence bonus on Sense Motive checks equal to your Cleric level, and cast all Divination spells at +1 caster level."
+spells = { "1" = "Detect Thoughts", "2" = "Zone of Truth", "3" = "See Invisibility", "4" = "Discern Lies", "5" = "True Seeing", "6" = "Force Shapechange", "7" = "Illusion Purge", "8" = "Discern Location", "9" = "True Seeing (Mass)" }
+page = 181
+
+# ------------------------------------------------------------------------------
+# Section 7: Vancian Spells & Artificer Infusions (35, pp. 183–191)
+# ------------------------------------------------------------------------------
+
+[[spells]]
+id = "Aspect of the Werebeast"
+name = "Aspect of the Werebeast"
+school = "Transmutation"
+descriptors = ["Mindset"]
+class_levels = { Druid = 4, Ranger = 4 }
+summary = "V, S, DF; 1 std; Personal (Shifter only); 1 round/level; None, SR No. Mindset: +1 rd shifting duration while prepared. Cast: assume hybrid Bear (+8 Str, +2 Con, +3 NA, 2 claws 1d4 + bite 1d6), Tiger (+4 Str, +2 Dex, +2 Con, +2 NA, 2 claws 1d6 + bite 1d6, pounce), or Wolf (+2 Str, +4 Dex, +2 Con, +2 NA, bite 1d6 + trip)."
+page = 183
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "personal", duration = "1 round/level", instantaneous = false, spellguard_defensive = true, targets_creatures = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Construct Essence"
+name = "Construct Essence"
+school = "Transmutation"
+class_levels = { Artificer = 5, Sorcerer = 5, Wizard = 5 }
+summary = "V, S; 1 std; Touch (1 living construct); 1 min/level; Will negates (harmless), SR Yes (harmless). Confers moderate fortification (75% crit/sneak negation), immunity to nonlethal damage, stunning, ability damage/drain, death effects, and necromancy, Darkvision 60 ft., Low-light vision, and blocks Conjuration (Healing) spells."
+page = 183
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "touch", duration = "1 minute/level", instantaneous = false, spellguard_defensive = true, harmless_or_willing = true, targets_creatures = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Construct Essence (Greater)"
+name = "Construct Essence (Greater)"
+school = "Transmutation"
+class_levels = { Sorcerer = 9, Wizard = 9 }
+summary = "V, S; 1 std; Touch (1 living construct); 1 min/level; Will negates (harmless), SR Yes (harmless). Functions as construct essence, plus grants 100% immunity to critical hits, sneak attacks, and mind-affecting effects, and causes target to be destroyed immediately at 0 HP."
+page = 183
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "touch", duration = "1 minute/level", instantaneous = false, spellguard_defensive = true, harmless_or_willing = true, targets_creatures = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Construct Essence (Lesser)"
+name = "Construct Essence (Lesser)"
+school = "Transmutation"
+class_levels = { Artificer = 2, Sorcerer = 2, Wizard = 2 }
+summary = "V, S; 1 std; Touch (1 living construct); 1 min/level; Will negates (harmless), SR Yes (harmless). Grants Low-light vision, automatic stabilization between -1 and -9 HP, and full action capability while disabled/dying down to -9 HP without losing 1 HP per strenuous action."
+page = 184
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "touch", duration = "1 minute/level", instantaneous = false, spellguard_defensive = true, harmless_or_willing = true, targets_creatures = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Doppelganger Transformation"
+name = "Doppelganger Transformation"
+school = "Transmutation"
+descriptors = ["Mindset"]
+class_levels = { Sorcerer = 7, Wizard = 7 }
+domains = ["Transformation"]
+summary = "V, S, M/DF; 1 std; Personal; 1 round/level; None, SR No. Mindset: +2 Bluff/Disguise and +2 saves vs. sleep/charm while prepared. Cast (+1 CL if Changeling): gain +2 enhancement Str/Dex/Con/Cha, +4 enhancement Wis, +4 natural armor, Darkvision 60 ft., immunity to sleep and charm, and 2 slam attacks (1d6 M)."
+page = 184
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "personal", duration = "1 round/level", instantaneous = false, spellguard_defensive = true, targets_creatures = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Enhanced Shifting"
+name = "Enhanced Shifting"
+school = "Transmutation"
+class_levels = { Druid = 2, Ranger = 2 }
+summary = "V, S, DF; 1 swift; Personal (Shifter only); Duration of current shift; None, SR No. Grants the temporary benefits of 1 Elite shifter feat matching a currently active shifter trait for the remainder of your shift."
+page = 185
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "swift", range = "personal", duration = "Current shift", instantaneous = false, targets_creatures = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Extend Shifting"
+name = "Extend Shifting"
+school = "Transmutation"
+class_levels = { Druid = 1, Ranger = 1 }
+summary = "V, S; 1 swift; Personal (Shifter only); Instantaneous; None, SR No. Extends the duration of your currently active racial shifting by +4 rounds."
+page = 185
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "swift", range = "personal", duration = "Instantaneous", instantaneous = true, targets_creatures = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Force Shapechange"
+name = "Force Shapechange"
+school = "Abjuration"
+class_levels = { Cleric = 6, Druid = 6 }
+domains = ["Truth"]
+summary = "V, S, DF; 1 std; Medium (1 creature/level within 30 ft.); 1 round/level; Will partial, SR Yes. Forces creatures using Ex, Su, Sp, or spell-based alternate form/change shape/polymorph/wild shape/shifting into natural form, dealing 3d10 damage on failed save (1d10 and retains form on successful save) and locking natural form for duration."
+page = 185
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "medium", duration = "1 round/level", instantaneous = false, hit_point_damage = true, variable_numeric_effect = true, targets_creatures = true, defense = { save = "will", on_save = "partial", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Furnace Within"
+name = "Furnace Within"
+school = "Evocation"
+descriptors = ["Fire", "Mindset"]
+class_levels = { Cleric = 3, Paladin = 2, Sorcerer = 2, Wizard = 2 }
+summary = "V, S, M; 1 std; 10-ft.-radius burst centered on you; Instantaneous; Reflex half, SR Yes. Mindset: +1 fire damage on unarmed, natural, and metal melee attacks while prepared. Cast (+1 CL if Dwarf): deals 1d8 fire damage per 2 CL (max 5d8) to all other creatures in a 10-ft. burst around you."
+page = 185
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "fixed", fixed_range_feet = 10, duration = "Instantaneous", instantaneous = true, energy = "fire", hit_point_damage = true, variable_numeric_effect = true, widenable = true, defense = { save = "reflex", on_save = "half", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Humanoid Essence"
+name = "Humanoid Essence"
+school = "Transmutation"
+class_levels = { Artificer = 4, Cleric = 4 }
+summary = "V, S; 1 std; Touch (1 construct or living construct); 1 round/level; Will negates, SR Yes. Temporarily imposes Humanoid vulnerabilities: Construct receives 100% healing from Conjuration (Healing) spells, loses crit/sneak and nonlethal immunities (living construct loses light fortification); hostile use overcomes construct magic immunity if SR applies."
+page = 186
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "touch", duration = "1 round/level", instantaneous = false, targets_creatures = true, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Humanoid Essence (Greater)"
+name = "Humanoid Essence (Greater)"
+school = "Transmutation"
+class_levels = { Cleric = 7 }
+summary = "V, S; 1 std; Touch (1 construct or living construct); 1 round/level; Will negates, SR Yes. Temporarily changes target's creature type to Humanoid: receives full Conjuration (Healing) benefits and loses all construct traits/immunities (becoming vulnerable to crits, sneak attacks, mind-affecting, poison, paralysis, stunning, necromancy, and fort saves)."
+page = 186
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "touch", duration = "1 round/level", instantaneous = false, targets_creatures = true, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Humanoid Essence (Lesser)"
+name = "Humanoid Essence (Lesser)"
+school = "Transmutation"
+class_levels = { Artificer = 2, Cleric = 3 }
+summary = "V, S; 1 std; Touch (1 construct or living construct); 1 round/level; Will negates (harmless), SR Yes (harmless). Allows a construct or living construct to receive 100% normal healing from Conjuration (Healing) spells without stripping its construct immunities."
+page = 186
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "touch", duration = "1 round/level", instantaneous = false, spellguard_defensive = true, harmless_or_willing = true, targets_creatures = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Illusion Purge"
+name = "Illusion Purge"
+school = "Evocation"
+class_levels = { Cleric = 8, Sorcerer = 8, Wizard = 8 }
+domains = ["Truth"]
+summary = "V, S; 1 std; 5 ft./level emanation centered on you; 1 min/level (D); None, SR No. Suppresses and renders transparent all Illusion spells and spell-like effects of 7th level or lower within a 5-ft./CL radius around you."
+page = 186
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "personal", duration = "1 minute/level (D)", instantaneous = false, widenable = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Insidious Insight"
+name = "Insidious Insight"
+school = "Divination"
+descriptors = ["Mind-Affecting", "Mindset"]
+class_levels = { Bard = 2, Sorcerer = 3, Wizard = 3 }
+summary = "V, S; 1 std; Close (1 living creature); 10 min/level; Will negates, SR Yes. Mindset: +2 competence on Bluff and Sense Motive while prepared. Cast (+1 CL if Gnome): read target's desires to gain +10 insight bonus on Bluff, Diplomacy, Intimidate, and Sense Motive checks against that target."
+page = 187
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "close", duration = "10 min./level", instantaneous = false, targets_creatures = true, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Insidious Suggestion"
+name = "Insidious Suggestion"
+school = "Enchantment"
+subschool = "Compulsion"
+descriptors = ["Language-Dependent", "Mind-Affecting", "Mindset"]
+class_levels = { Bard = 4, Sorcerer = 5, Wizard = 5 }
+summary = "V, M; 1 std; Close (1 living creature); 1 hour/level or until completed; Will negates, SR Yes. Mindset: +2 competence on Bluff, Diplomacy, and Intimidate while prepared. Cast (+1 CL if Gnome): as suggestion, except on a successful Will save the suggestion repeats automatically each round for up to 1 round/CL until the target fails a save."
+page = 187
+profile = { verbal = true, somatic = false, material_or_focus = true, casting_time = "standard", range = "close", duration = "1 hour/level", instantaneous = false, targets_creatures = true, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Involuntary Shapeshifting"
+name = "Involuntary Shapeshifting"
+school = "Transmutation"
+class_levels = { Bard = 4, Sorcerer = 5, Wizard = 5 }
+summary = "V, S; 1 std; Close (1 creature with Shapechanger subtype); 1 round/level; Fortitude negates, SR Yes. Forces a shapechanger to uncontrollably cycle random forms each round, fatiguing it immediately and forcing a DC 19 Concentration check before any spell/SLA/action."
+page = 187
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "close", duration = "1 round/level", instantaneous = false, targets_creatures = true, defense = { save = "fortitude", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Irian's Light"
+name = "Irian's Light"
+school = "Evocation"
+descriptors = ["Good", "Light"]
+class_levels = { Cleric = 3, Druid = 3 }
+summary = "V, S, DF; 1 std; Medium (60-ft. bright light + rays); Instantaneous / 10 min/level; None, SR Yes. Sheds 60-ft. daylight for 10 min/level and fires 1 positive energy ray per 4 CL (max 5 rays, Close range) healing living targets 2d8 HP or dealing 2d8 damage to undead (4d8 to light-vulnerable undead)."
+page = 187
+profile = { ranged_touch = true, verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "medium", duration = "10 min./level", instantaneous = false, hit_point_damage = true, variable_numeric_effect = true, targets_creatures = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Misrepresent Alignment"
+name = "Misrepresent Alignment"
+school = "Illusion"
+subschool = "Glamer"
+class_levels = { Bard = 2, Cleric = 3, Sorcerer = 2, Wizard = 2 }
+summary = "V, S, M/DF; 1 std; Close (1 creature or object); 1 hour/level (D); Will negates (object), SR Yes (object). Masks target's aura to register as any chosen alignment against all alignment-detecting divinations (such as detect evil or know alignment)."
+page = 188
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "close", duration = "1 hour/level (D)", instantaneous = false, affects_objects = true, targets_creatures = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Natural Weapon Augmentation"
+name = "Natural Weapon Augmentation"
+school = "Transmutation"
+class_levels = { Artificer = 3 }
+summary = "S, M (50 gp ointment); 1 min; Touch (1 natural weapon of a creature); 10 min/level; Will negates (harmless), SR Yes (harmless). Artificer Infusion: imbues 1 natural weapon with any weapon special ability worth up to a +2 bonus equivalent (or up to +10,000 gp flat cost)."
+page = 188
+profile = { verbal = false, somatic = true, material_or_focus = true, material_cost_gp = 50, casting_time = "longer", range = "touch", duration = "10 min./level", instantaneous = false, harmless_or_willing = true, targets_creatures = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Natural Weapon Augmentation (Greater)"
+name = "Natural Weapon Augmentation (Greater)"
+school = "Transmutation"
+class_levels = { Artificer = 5 }
+summary = "S, M (100 gp ointment); 1 min; Touch (1 natural weapon of a creature); 10 min/level; Will negates (harmless), SR Yes (harmless). Artificer Infusion: imbues 1 natural weapon with any weapon special ability worth up to a +3 bonus equivalent (or up to +70,000 gp flat cost)."
+page = 188
+profile = { verbal = false, somatic = true, material_or_focus = true, material_cost_gp = 100, casting_time = "longer", range = "touch", duration = "10 min./level", instantaneous = false, harmless_or_willing = true, targets_creatures = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Natural Weapon Augmentation (Lesser)"
+name = "Natural Weapon Augmentation (Lesser)"
+school = "Transmutation"
+class_levels = { Artificer = 1 }
+summary = "S, M (20 gp ointment); 1 min; Touch (1 natural weapon of a creature); 10 min/level; Will negates (harmless), SR Yes (harmless). Artificer Infusion: imbues 1 natural weapon with any +1-equivalent weapon special ability (or up to +5,000 gp flat cost)."
+page = 188
+profile = { verbal = false, somatic = true, material_or_focus = true, material_cost_gp = 20, casting_time = "longer", range = "touch", duration = "10 min./level", instantaneous = false, harmless_or_willing = true, targets_creatures = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Natural Weapon Augmentation (Personal)"
+name = "Natural Weapon Augmentation (Personal)"
+school = "Transmutation"
+class_levels = { Artificer = 1 }
+summary = "S; 1 round; Personal (1 of your own natural weapons); 1 min/level; None, SR No. Artificer Infusion: imbues 1 of your own natural weapons (such as a warforged slam or bite) with any +1-equivalent weapon special ability (or up to +5,000 gp flat cost)."
+page = 188
+profile = { verbal = false, somatic = true, material_or_focus = false, casting_time = "full_round", range = "personal", duration = "1 minute/level", instantaneous = false, targets_creatures = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Reachwalker's Wariness"
+name = "Reachwalker's Wariness"
+school = "Transmutation"
+class_levels = { Druid = 2, Ranger = 2 }
+summary = "V, S; 1 std; Personal; 10 min/level; None, SR No. Retain Dexterity bonus to AC even when flat-footed or struck by an invisible attacker, and reduce unexpected-terrain Balance/Tumble DCs by 5 (+1 CL if Shifter)."
+page = 189
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "personal", duration = "10 min./level", instantaneous = false, spellguard_defensive = true, targets_creatures = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Repair Critical Damage (Mass)"
+name = "Repair Critical Damage (Mass)"
+school = "Transmutation"
+class_levels = { Artificer = 8, Sorcerer = 8, Wizard = 8 }
+summary = "V, S; 1 std; Close (1 construct/level within 30 ft.); Instantaneous; Will negates (harmless), SR Yes (harmless). Repairs 4d8 + 1/CL (max +40) points of damage to each targeted construct or living construct."
+page = 189
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "close", duration = "Instantaneous", instantaneous = true, spellguard_defensive = true, variable_numeric_effect = true, harmless_or_willing = true, targets_creatures = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Repair Light Damage (Mass)"
+name = "Repair Light Damage (Mass)"
+school = "Transmutation"
+class_levels = { Artificer = 5, Sorcerer = 5, Wizard = 5 }
+summary = "V, S; 1 std; Close (1 construct/level within 30 ft.); Instantaneous; Will negates (harmless), SR Yes (harmless). Repairs 1d8 + 1/CL (max +25) points of damage to each targeted construct or living construct."
+page = 189
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "close", duration = "Instantaneous", instantaneous = true, spellguard_defensive = true, variable_numeric_effect = true, harmless_or_willing = true, targets_creatures = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Repair Moderate Damage (Mass)"
+name = "Repair Moderate Damage (Mass)"
+school = "Transmutation"
+class_levels = { Artificer = 6, Sorcerer = 6, Wizard = 6 }
+summary = "V, S; 1 std; Close (1 construct/level within 30 ft.); Instantaneous; Will negates (harmless), SR Yes (harmless). Repairs 2d8 + 1/CL (max +30) points of damage to each targeted construct or living construct."
+page = 189
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "close", duration = "Instantaneous", instantaneous = true, spellguard_defensive = true, variable_numeric_effect = true, harmless_or_willing = true, targets_creatures = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Repair Serious Damage (Mass)"
+name = "Repair Serious Damage (Mass)"
+school = "Transmutation"
+class_levels = { Artificer = 7, Sorcerer = 7, Wizard = 7 }
+summary = "V, S; 1 std; Close (1 construct/level within 30 ft.); Instantaneous; Will negates (harmless), SR Yes (harmless). Repairs 3d8 + 1/CL (max +35) points of damage to each targeted construct or living construct."
+page = 189
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "close", duration = "Instantaneous", instantaneous = true, spellguard_defensive = true, variable_numeric_effect = true, harmless_or_willing = true, targets_creatures = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Ride of the Valenar"
+name = "Ride of the Valenar"
+school = "Transmutation"
+class_levels = { Bard = 2, Druid = 1, Ranger = 1 }
+summary = "V, S; 1 std; Personal; 10 min/level; None, SR No. Grants +5 competence bonus on Ride checks (or +10 if mounted on a Valenar riding horse) and lets you spur your mount (+10 ft. speed) without dealing damage to it (+1 CL if Elf)."
+page = 189
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "personal", duration = "10 min./level", instantaneous = false, targets_creatures = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Scorpion Tail"
+name = "Scorpion Tail"
+school = "Transmutation"
+class_levels = { Bard = 3, Cleric = 3, Sorcerer = 3, Wizard = 3 }
+summary = "V, S, M; 1 std; Touch (willing living creature); 1 round/level (D); None, SR No. Grows a segmented venomous scorpion tail granting a secondary sting attack (1d6 piercing Medium + 1/2 Str) that stuns struck targets for 1 round (Fortitude save = spell DC negates stun; +1 CL if Drow)."
+page = 189
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "touch", duration = "1 round/level (D)", instantaneous = false, harmless_or_willing = true, targets_creatures = true, defense = { save = "fortitude", on_save = "partial", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Shifter Prowess"
+name = "Shifter Prowess"
+school = "Transmutation"
+class_levels = { Druid = 3, Ranger = 2 }
+summary = "V, S; 1 swift; Personal (Shifter only); Duration of current shift; None, SR No. Increases all natural weapon damage dice by +1 size category and grants +5 competence bonus on Balance, Climb, Jump, Swim, and Tumble checks while shifting."
+page = 190
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "swift", range = "personal", duration = "Current shift", instantaneous = false, targets_creatures = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Touch of Jorasco"
+name = "Touch of Jorasco"
+school = "Conjuration"
+subschool = "Healing"
+class_levels = { Cleric = 1 }
+summary = "V, S; 1 std; Personal; 10 min/level or until discharged; None, SR No. Stores up to 2 x CL HP of healing pool (max 20 HP; +1 CL if Halfling), which you parcel out via standard-action touches in any increments until exhausted."
+page = 190
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "personal", duration = "10 min./level or until discharged", instantaneous = false, discharged = true, spellguard_defensive = true, targets_creatures = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "True Seeing (Mass)"
+name = "True Seeing (Mass)"
+school = "Divination"
+class_levels = { Cleric = 9 }
+domains = ["Truth"]
+summary = "V, S, M (1,000 gp ointment); 1 std; Close (1 creature/level within 30 ft.); 1 min/level; Will negates (harmless), SR Yes (harmless). Confers true seeing out to 120 ft. upon multiple creatures."
+page = 190
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 1000, casting_time = "standard", range = "close", duration = "1 minute/level", instantaneous = false, harmless_or_willing = true, targets_creatures = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Unfettered Heroism"
+name = "Unfettered Heroism"
+school = "Transmutation"
+class_levels = { Bard = 5, Sorcerer = 5, Wizard = 5 }
+summary = "V; 1 immediate; Personal; 1 round/level; None, SR No. Gain 1 free temporary action point each round (lost if unspent that round) and spend more than 1 action point per round (+1 CL if Human); fatigued when the spell ends."
+page = 190
+profile = { verbal = true, somatic = false, material_or_focus = false, casting_time = "immediate", range = "personal", duration = "1 round/level", instantaneous = false, spellguard_defensive = true, targets_creatures = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Unseen Crafter"
+name = "Unseen Crafter"
+school = "Conjuration"
+subschool = "Creation"
+class_levels = { Artificer = 2, Sorcerer = 2, Wizard = 2 }
+summary = "V, S, M; 1 min; Close; 1 day/level; None, SR No. Conjures an invisible force that performs mundane Craft tasks continuously using your Craft ranks + Int modifier (able to take 10)."
+page = 191
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "longer", range = "close", duration = "1 day/level", instantaneous = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Wild Instincts"
+name = "Wild Instincts"
+school = "Divination"
+descriptors = ["Mindset"]
+class_levels = { Druid = 2, Ranger = 3 }
+summary = "V, S; 1 swift; Personal; 1 min/level; None, SR No. Mindset: +1 insight on Listen and Spot (+2 if Shifter) while prepared. Cast: gain +10 insight bonus on Listen and Spot checks and retain Dexterity bonus to AC even when flat-footed."
+page = 191
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "swift", range = "personal", duration = "1 minute/level", instantaneous = false, spellguard_defensive = true, targets_creatures = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+# ------------------------------------------------------------------------------
+# Section 8: Exotic Weapons, Armor, Wondrous Items & Warforged Components
+#            (18 Items, Chapter 8, pp. 171–178)
+# ------------------------------------------------------------------------------
+
+[[equipment]]
+id = "Scorpion Breastplate"
+name = "Scorpion Breastplate"
+cost_gp = 300.0
+weight_lb = 20.0
+armor_bonus = 4
+max_dex_bonus = 4
+armor_check_penalty = -3
+arcane_failure_percent = 20
+proficiency = "Medium"
+slot = "body"
+type_tags = ["Armor", "Medium", "Suit", "Nonmetal"]
+summary = "Xen'drik giant scorpion chitin breastplate (+4 AC, +4 max Dex, -3 ACP, 20% ASF, 20 ft. speed); contains no metal and can be worn by Druids without violating oaths."
+page = 171
+
+[[equipment]]
+id = "Drow Long Knife"
+name = "Drow Long Knife"
+cost_gp = 15.0
+weight_lb = 2.0
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 19
+wield = "Light"
+proficiency = "Drow Long Knife"
+slot = "weapon"
+type_tags = ["Weapon", "Exotic", "Melee", "Ranged", "Thrown", "Light", "Piercing", "Drow"]
+summary = "Xen'drik drow hooked fighting/throwing blade (10-ft. range increment; treated as a martial weapon with Drow Skirmisher)."
+page = 172
+
+[[equipment]]
+id = "Drow Scorpion Chain"
+name = "Drow Scorpion Chain"
+cost_gp = 30.0
+weight_lb = 4.0
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 19
+wield = "TwoHanded"
+proficiency = "Drow Scorpion Chain"
+slot = "weapon"
+type_tags = ["Weapon", "Exotic", "Melee", "TwoHanded", "Reach", "Slashing", "Finesseable", "Drow"]
+summary = "Xen'drik bladed reach chain striking both 10-ft. and adjacent foes; usable with Weapon Finesse, grants +2 disarm and trip, and counts as a martial weapon with Drow Skirmisher."
+page = 172
+
+[[equipment]]
+id = "Ribbonweave"
+name = "Ribbonweave"
+cost_gp = 30.0
+weight_lb = 3.0
+damage = "1d8"
+crit_mult = "x2"
+crit_range = 19
+wield = "OneHanded"
+proficiency = "Ribbonweave"
+slot = "weapon"
+type_tags = ["Weapon", "Exotic", "Melee", "OneHanded", "Slashing", "Finesseable"]
+summary = "Kalashtar walking-stick weapon (+4 Sleight of Hand/Search DC to conceal as a club) that extends a flexible slashing ribbon blade as a free action; usable with Weapon Finesse."
+page = 172
+
+[[equipment]]
+id = "Burglar's Vest"
+name = "Burglar's Vest"
+cost_gp = 5000.0
+weight_lb = 1.0
+slot = "body"
+type_tags = ["Magic", "Wondrous", "Clothing"]
+summary = "Multi-pocketed vest bearing 28 detachable cloth patches (2 each of antitoxin, backpack, caltrops, chest, crowbar, flint & steel, grappling hook, magnifying glass, masterwork thieves' tools, 50-ft. silk rope, smokestick, tanglefoot bag, thunderstone, and lit tindertwig)."
+page = 172
+
+[[equipment]]
+id = "Dust of Disturbance"
+name = "Dust of Disturbance"
+cost_gp = 4500.0
+weight_lb = 0.0
+slot = "none"
+type_tags = ["Magic", "Wondrous", "Consumable"]
+summary = "Single-use 'insomnia sand' flung in a 10-ft.-radius spread: living sleepers/creatures fail DC 17 Will save or suffer sleepless nightmares preventing arcane spell recovery and inflicting fatigue (day 1) then exhaustion (day 2+) until cured by remove curse or dispel evil."
+page = 173
+
+[[equipment]]
+id = "Lajandra's Lantern"
+name = "Lajandra's Lantern"
+cost_gp = 9000.0
+weight_lb = 3.0
+slot = "none"
+type_tags = ["Magic", "Wondrous", "LightSource"]
+summary = "Iron box lantern that burns poured potions/oils/elixirs (1 hr per 1 gp value) to shed a 60-ft.-radius daylight and magic circle against evil emanation (incorporeal undead entering must pass DC 15 Will save or take -2 turn resistance & -2 attacks/saves)."
+page = 173
+
+[[equipment]]
+id = "Mephit Decanter"
+name = "Mephit Decanter"
+cost_gp = 20000.0
+weight_lb = 2.0
+slot = "none"
+type_tags = ["Magic", "Wondrous"]
+summary = "Aquamarine-fluted silver carafe; 1/day command word pours forth a loyal water mephit or ooze mephit to serve for up to 1 hour (CL 11th)."
+page = 174
+
+[[equipment]]
+id = "Robe of Professions"
+name = "Robe of Professions"
+cost_gp = 5000.0
+weight_lb = 1.0
+slot = "body"
+type_tags = ["Magic", "Wondrous", "Clothing"]
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Disguise", operation = "add", value = { numerator = 5, denominator = 1 }, bonus_type = "Competence", source = { source = "races_of_eberron", reason = "Robe of Professions" } } }, source = { source = "races_of_eberron", reason = "Robe of Professions" } },
+]
+summary = "Std action pluck a collar/cuff patch to transform outfit and summon mundane vocational tools for a chosen trade, granting +5 competence bonus on Disguise checks."
+page = 174
+
+[[equipment]]
+id = "Vestment of Many Styles"
+name = "Vestment of Many Styles"
+cost_gp = 500.0
+weight_lb = 0.0
+slot = "body"
+type_tags = ["Magic", "Wondrous", "Clothing"]
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Disguise", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Circumstance", source = { source = "races_of_eberron", reason = "Vestment of Many Styles" } } }, source = { source = "races_of_eberron", reason = "Vestment of Many Styles" } },
+]
+summary = "Changeling-crafted clothing that physically reshapes fabric, cut, and color on command, granting +2 circumstance bonus on Disguise checks where attire matters (does not disguise worn armor)."
+page = 174
+
+[[equipment]]
+id = "Command Circlet"
+name = "Command Circlet"
+cost_gp = 12500.0
+weight_lb = 0.5
+slot = "head"
+type_tags = ["Magic", "Wondrous", "Warforged Component", "Attached"]
+summary = "Attached Warforged Component (head): Grants 100-ft. line-of-sight telepathy with other warforged and constructs, and allows commanding mindless constructs or relaying silent tactical orders."
+page = 176
+
+[[equipment]]
+id = "Essence of the Guard"
+name = "Essence of the Guard"
+cost_gp = 6250.0
+weight_lb = 0.0
+slot = "neck"
+type_tags = ["Magic", "Wondrous", "Warforged Component", "Embedded"]
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Listen,Spot", operation = "add", value = { numerator = 5, denominator = 1 }, bonus_type = "Competence", source = { source = "races_of_eberron", reason = "Essence of the Guard" } } }, source = { source = "races_of_eberron", reason = "Essence of the Guard" } },
+]
+summary = "Embedded Warforged Component (throat/amulet): Coppery disk granting +5 competence bonus on Listen and Spot checks."
+page = 176
+
+[[equipment]]
+id = "Essence of the Guard (Improved)"
+name = "Essence of the Guard (Improved)"
+cost_gp = 25000.0
+weight_lb = 0.0
+slot = "neck"
+type_tags = ["Magic", "Wondrous", "Warforged Component", "Embedded"]
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Listen,Spot", operation = "add", value = { numerator = 10, denominator = 1 }, bonus_type = "Competence", source = { source = "races_of_eberron", reason = "Essence of the Guard (Improved)" } } }, source = { source = "races_of_eberron", reason = "Essence of the Guard (Improved)" } },
+]
+summary = "Embedded Warforged Component (throat/amulet): Grants +10 competence bonus on Listen and Spot checks."
+page = 176
+
+[[equipment]]
+id = "Essence of the Guard (Greater)"
+name = "Essence of the Guard (Greater)"
+cost_gp = 56250.0
+weight_lb = 0.0
+slot = "neck"
+type_tags = ["Magic", "Wondrous", "Warforged Component", "Embedded"]
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Listen,Spot", operation = "add", value = { numerator = 15, denominator = 1 }, bonus_type = "Competence", source = { source = "races_of_eberron", reason = "Essence of the Guard (Greater)" } } }, source = { source = "races_of_eberron", reason = "Essence of the Guard (Greater)" } },
+]
+summary = "Embedded Warforged Component (throat/amulet): Grants +15 competence bonus on Listen and Spot checks."
+page = 176
+
+[[equipment]]
+id = "Tracker Mask"
+name = "Tracker Mask"
+cost_gp = 18000.0
+weight_lb = 1.0
+slot = "head"
+type_tags = ["Magic", "Wondrous", "Warforged Component", "Attached"]
+summary = "Attached Warforged Component (face/goggles): Vented silver mask that fuses to the lower face and grants the Scent special ability."
+page = 177
+
+[[equipment]]
+id = "Traction Claws"
+name = "Traction Claws"
+cost_gp = 3000.0
+weight_lb = 2.0
+slot = "hands"
+type_tags = ["Magic", "Wondrous", "Warforged Component", "Attached"]
+summary = "Attached Warforged Component (hands & feet): Clawed gauntlets and crampons granting +5 competence bonus on Climb checks (excluding ropes) and +5 competence bonus on Balance checks on icy, oiled, or slippery surfaces."
+page = 177
+
+[[equipment]]
+id = "Winged Cape"
+name = "Winged Cape"
+cost_gp = 12000.0
+weight_lb = 5.0
+slot = "body"
+type_tags = ["Magic", "Wondrous", "Warforged Component", "Attached"]
+summary = "Attached Warforged Component (shoulders): Articulated metallic-membrane wings granting continuous feather fall glide and 3/day fly 40 ft. (average maneuverability, 5 minutes per use; unusable with Adamantine Body or heavy load)."
+page = 177
+
+[[equipment]]
+id = "Dragonshard Core"
+name = "Dragonshard Core"
+cost_gp = 0.0
+weight_lb = 2.0
+slot = "special"
+type_tags = ["Magic", "Artifact", "Major Artifact", "Warforged Component", "Embedded"]
+summary = "Embedded Major Artifact Warforged Component (chest): Pulsing Siberys dragonshard core granting fast healing 2, SR 15 + HD, and 3/day empowered repair critical damage on self (CL 20th)."
+page = 178

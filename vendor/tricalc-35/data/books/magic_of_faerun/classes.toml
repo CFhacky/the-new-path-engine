@@ -1,0 +1,665 @@
+format = "gladius.module"
+
+# ==============================================================================
+# D&D 3.0e (3.5e-Adapted) Magic of Faerun — Chapter 3 Prestige Classes (10)
+#
+# Cross-Book Canonical Deduplication & Official Errata Notes:
+#   - Guild Wizard of Waterdeep is canonically authored in
+#     `city_of_splendors_waterdeep` and omitted here; Spellfire Hierophant
+#     (Epic) is in `players_guide_to_faerun` while MoF's 10-level Spellfire
+#     Channeler is authored here.
+#   - MoF's mechanically distinct 3.0e anti-extraplanar/anti-ethereal
+#     Incantatrix (Send Away, See/Strike Ethereal, Hardy Spirit, Drain Item) is
+#     authored as `Incantatrix (MoF)` alongside PGtF's 3.5e Incantatrix.
+#   - Official Magic of Faerun Errata applied: Spelldancer grants full 5/5 "+1
+#     level of existing spellcasting class" progression (fixing mag_classes.lst
+#     omission); bogus `SUBCLASS:Elementalist COST:0` .lst hack stripped.
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# Section 3: Chapter 3 Prestige Classes (10, pp. 25–41)
+# ------------------------------------------------------------------------------
+
+[[classes]]
+id = "Gnome Artificer"
+name = "Gnome Artificer"
+zh_name = "侏儒奇械匠"
+description = "10-level Lantanese/gnomish clockwork and alchemical inventor constructing nonmagical charged Artificer Items (0th–4th-level device powers), Bonus Items, Salvage components, Prototypes, and 9th-level magical Shadow Effect devices."
+kind = "prestige"
+hit_die = 6
+max_level = 10
+attack = "three_quarter"
+fortitude = "poor"
+reflex = "good"
+will = "poor"
+skill_points = 4
+class_skills = [
+  "Appraise",
+  "Concentration",
+  "TYPE.Craft",
+  "Disable Device",
+  "Knowledge (Architecture and Engineering)",
+  "Listen",
+  "TYPE.Profession",
+  "Search",
+  "Use Rope",
+]
+page = 25
+requirements = [
+  { race_matches = { specs = [
+    { kind = "name", value = "Gnome" },
+    { kind = "subtype", value = "Gnome" },
+    { kind = "name", value = "Human" },
+    { kind = "subtype", value = "Human" },
+  ], min_count = 1 } },
+  { skill_ranks = { specs = [
+    { name = "Craft (Alchemy)", is_type = false, min_ranks = 3 },
+    { name = "Disable Device", is_type = false, min_ranks = 2 },
+    { name = "Knowledge (Architecture and Engineering)", is_type = false, min_ranks = 4 },
+  ], min_count = 3 } },
+  { skill_ranks = { specs = [
+    { name = "Craft (Armorsmithing)", is_type = false, min_ranks = 8 },
+    { name = "Craft (Blacksmithing)", is_type = false, min_ranks = 8 },
+    { name = "Craft (Gemcutting)", is_type = false, min_ranks = 8 },
+    { name = "Craft (Locksmithing)", is_type = false, min_ranks = 8 },
+    { name = "Craft (Metalworking)", is_type = false, min_ranks = 8 },
+    { name = "Craft (Trapmaking)", is_type = false, min_ranks = 8 },
+    { name = "Craft (Weaponsmithing)", is_type = false, min_ranks = 8 },
+  ], min_count = 1 } },
+  { skill_ranks = { specs = [
+    { name = "Craft (Armorsmithing)", is_type = false, min_ranks = 4 },
+    { name = "Craft (Blacksmithing)", is_type = false, min_ranks = 4 },
+    { name = "Craft (Gemcutting)", is_type = false, min_ranks = 4 },
+    { name = "Craft (Locksmithing)", is_type = false, min_ranks = 4 },
+    { name = "Craft (Metalworking)", is_type = false, min_ranks = 4 },
+    { name = "Craft (Trapmaking)", is_type = false, min_ranks = 4 },
+    { name = "Craft (Weaponsmithing)", is_type = false, min_ranks = 4 },
+  ], min_count = 3 } },
+  { skill_ranks = { specs = [
+    { name = "Profession (Apothecary)", is_type = false, min_ranks = 3 },
+    { name = "Profession (Engineer)", is_type = false, min_ranks = 3 },
+    { name = "Profession (Siege Engineer)", is_type = false, min_ranks = 3 },
+  ], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Lightning Reflexes" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Skill Focus" }], excluded = [], min_count = 1 } },
+  { spell_type = { specs = [{ spell_type = "Arcane", min_level = 1 }], count = 1 } },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Proficient with all simple weapons, light and medium armor, and shields (including tower shields). Entry requires Gnome or Lantan Human, Skill Focus in an eligible Craft skill, and ability to cast three 0-level and one 1st-level arcane Illusion spells." },
+  { level = 1, name = "Artificer Item & Device Schematics", summary = "Learn 0th–4th-level Intelligence-based mundane device schematics from the Gnome Artificer list and build bulky nonmagical charged devices (1–50 charges; base cost = power lvl x CL x 30 gp per charge, no XP cost; works inside dead magic/antimagic unless Shadow Effect) (Ex)." },
+  { level = 2, name = "Bonus Item (1 device)", summary = "Receive free salvage/workshop materials to construct 1 single-function Artificer Item at no gp cost (+1 free Bonus Item every 2 levels: 2 at 4th, 3 at 6th, 4 at 8th, 5 at 10th)." },
+  { level = 3, name = "Skill Focus (Disable Device)", summary = "Gain Skill Focus (Disable Device) as a bonus feat." },
+  { level = 4, name = "Bonus Item (2 devices)", summary = "Total free Bonus Items maintained/created rises to 2." },
+  { level = 5, name = "Salvage", summary = "Disassemble an unwanted Artificer Item over 1 day to recover 75% of its raw material value toward building new Artificer Items (Ex)." },
+  { level = 6, name = "Bonus Item (3 devices)", summary = "Total free Bonus Items rises to 3." },
+  { level = 7, name = "Prototype", summary = "Construct rushed experimental single-power devices in half the normal time at 75% cost (10% cumulative malfunction chance per activation after the first) (Ex)." },
+  { level = 8, name = "Bonus Item (4 devices)", summary = "Total free Bonus Items rises to 4." },
+  { level = 9, name = "Shadow Effect", summary = "Infuse devices with arcane shadow stuff, adding fly, haste, and sleet storm (3rd) and ice storm, wall of fire, and wall of ice (4th) to your device list (Shadow Effect devices count as supernatural/magical) (Su)." },
+  { level = 10, name = "Bonus Item (5 devices)", summary = "Total free Bonus Items reaches 5." },
+]
+[classes.casting]
+ability = "INT"
+mode = "spontaneous"
+power = "unknown"
+slots = [
+  { level = 1, slots = [0, 0] },
+  { level = 2, slots = [0, 0] },
+  { level = 3, slots = [0, 0, 0] },
+  { level = 4, slots = [0, 0, 0] },
+  { level = 5, slots = [0, 0, 0, 0] },
+  { level = 6, slots = [0, 0, 0, 0] },
+  { level = 7, slots = [0, 0, 0, 0, 0] },
+  { level = 8, slots = [0, 0, 0, 0, 0] },
+  { level = 9, slots = [0, 0, 0, 0, 0] },
+  { level = 10, slots = [0, 0, 0, 0, 0] },
+]
+known = [
+  { level = 1, slots = [4, 2] },
+  { level = 2, slots = [5, 2] },
+  { level = 3, slots = [5, 3, 1] },
+  { level = 4, slots = [6, 3, 2] },
+  { level = 5, slots = [6, 4, 2, 1] },
+  { level = 6, slots = [7, 4, 3, 2] },
+  { level = 7, slots = [7, 5, 3, 2, 1] },
+  { level = 8, slots = [8, 5, 4, 3, 2] },
+  { level = 9, slots = [8, 5, 4, 3, 2] },
+  { level = 10, slots = [9, 5, 5, 4, 3] },
+]
+[classes.magic]
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple"], weapons = [], armor = ["light", "medium"], shields = ["buckler", "light", "heavy", "tower"] },
+]
+
+[[classes]]
+id = "Harper Mage"
+name = "Harper Mage"
+zh_name = "竖琴手法师"
+description = "5-level arcane scholar-agent of Those Who Harp advancing full 5/5 arcane spellcasting alongside Harper Knowledge, Oghma's Insight, bonus Skill Focus, free daily Extend Spell, Eschew Materials, and Mystra's Grace."
+kind = "prestige"
+hit_die = 4
+max_level = 5
+attack = "half"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 4
+class_skills = [
+  "Bluff",
+  "Concentration",
+  "TYPE.Craft",
+  "Decipher Script",
+  "Diplomacy",
+  "Disguise",
+  "Gather Information",
+  "Heal",
+  "Hide",
+  "TYPE.Knowledge",
+  "Listen",
+  "Move Silently",
+  "TYPE.Perform",
+  "TYPE.Profession",
+  "Ride",
+  "Sense Motive",
+  "Speak Language",
+  "Spellcraft",
+  "Spot",
+]
+page = 29
+requirements = [
+  { alignment = { allowed = ["LG", "NG", "CG", "LN", "TN", "CN"] } },
+  { skill_ranks = { specs = [
+    { name = "Concentration", is_type = false, min_ranks = 4 },
+    { name = "Sense Motive", is_type = false, min_ranks = 2 },
+    { name = "Spellcraft", is_type = false, min_ranks = 8 },
+  ], min_count = 3 } },
+  { skill_ranks = { specs = [{ name = "Knowledge", is_type = true, min_ranks = 8 }], min_count = 1 } },
+  { skill_ranks = { specs = [{ name = "Knowledge", is_type = true, min_ranks = 4 }], min_count = 2 } },
+  { ability_requirement = { category = "FEAT", wanted = [
+    { kind = "name", value = "Alertness" },
+    { kind = "name", value = "Education" },
+    { kind = "name", value = "Extend Spell" },
+  ], excluded = [], min_count = 3 } },
+  { spell_type = { specs = [{ spell_type = "Arcane", min_level = 3 }], count = 1 } },
+]
+advancement = [
+  { level = 1, scope = "arcane" },
+  { level = 2, scope = "arcane" },
+  { level = 3, scope = "arcane" },
+  { level = 4, scope = "arcane" },
+  { level = 5, scope = "arcane" },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Proficient with all simple weapons; no new armor or shield proficiencies (entry requires High Harper approval and non-evil patron)." },
+  { level = 1, name = "Harper Knowledge, Oghma's Insight & +1 Arcane Spellcasting", summary = "Roll Harper Knowledge (1d20 + class level + Int mod, stacks with Bardic Knowledge); choose two Knowledge skills to gain a permanent +2 insight bonus (Oghma's Insight); +1 level of existing arcane spellcasting class." },
+  { level = 2, name = "Bonus Skill Focus & +1 Arcane Spellcasting", summary = "Gain Skill Focus (Knowledge [Arcana]) or Skill Focus (Spellcraft) as a bonus feat; +1 arcane spellcasting." },
+  { level = 3, name = "Extend Spell 1/day & +1 Arcane Spellcasting", summary = "1/day cast any spell as if modified by Extend Spell without increasing spell slot level or casting time; +1 arcane spellcasting." },
+  { level = 4, name = "Eschew Materials & +1 Arcane Spellcasting", summary = "Gain Eschew Materials as a bonus feat; +1 arcane spellcasting." },
+  { level = 5, name = "Mystra's Grace & +1 Arcane Spellcasting", summary = "Gain a +2 insight bonus on all saving throws against spells (Su); +1 arcane spellcasting." },
+]
+[classes.magic]
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple"], weapons = [], armor = [], shields = [] },
+]
+
+[[classes]]
+id = "Harper Priest"
+name = "Harper Priest"
+zh_name = "竖琴手牧师"
+description = "5-level divine envoy of the Harpers advancing full 5/5 divine spellcasting while receiving Harper Knowledge, scaling Deity's Blessings of the Harper gods, bonus Skill Focus, free daily Extend Spell, Eschew Materials, and Mystra's Grace."
+kind = "prestige"
+hit_die = 8
+max_level = 5
+attack = "three_quarter"
+fortitude = "good"
+reflex = "poor"
+will = "good"
+skill_points = 4
+class_skills = [
+  "Concentration",
+  "TYPE.Craft",
+  "Diplomacy",
+  "Handle Animal",
+  "Heal",
+  "TYPE.Knowledge",
+  "Listen",
+  "TYPE.Perform",
+  "Sense Motive",
+  "Spellcraft",
+  "Spot",
+  "Survival",
+  "Swim",
+]
+page = 30
+requirements = [
+  { alignment = { allowed = ["LG", "NG", "CG", "LN", "TN", "CN"] } },
+  { skill_ranks = { specs = [
+    { name = "Diplomacy", is_type = false, min_ranks = 4 },
+    { name = "Knowledge (Arcana)", is_type = false, min_ranks = 4 },
+    { name = "Knowledge (Religion)", is_type = false, min_ranks = 8 },
+    { name = "Spellcraft", is_type = false, min_ranks = 8 },
+  ], min_count = 4 } },
+  { ability_requirement = { category = "FEAT", wanted = [
+    { kind = "name", value = "Alertness" },
+    { kind = "name", value = "Iron Will" },
+  ], excluded = [], min_count = 2 } },
+  { spell_type = { specs = [{ spell_type = "Divine", min_level = 3 }], count = 1 } },
+]
+advancement = [
+  { level = 1, scope = "divine" },
+  { level = 2, scope = "divine" },
+  { level = 3, scope = "divine" },
+  { level = 4, scope = "divine" },
+  { level = 5, scope = "divine" },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Proficient with all simple weapons, all armor (light, medium, heavy), and all shields (including tower shields). Requires High Harper approval." },
+  { level = 1, name = "Blessing, Harper Knowledge & +1 Divine Spellcasting", summary = "Gain 1 Harper Blessing per class level whose threshold <= (class level + Wis mod): Silvanus/Mielikki (+2 Handle Animal/Wild Empathy), Deneir (+2 saves vs. glyphs/runes/symbols), Lliira (+2 saves vs. compulsion/fear), Eldath (1/day calm emotions), Tymora (+1 luck on all saves), or Mystra (+2 insight vs. spells); gain Harper Knowledge and +1 divine spellcasting." },
+  { level = 2, name = "Bonus Skill Focus & +1 Divine Spellcasting", summary = "Gain Skill Focus (Knowledge [Arcana]) or Skill Focus (Spellcraft) as a bonus feat; +1 divine spellcasting." },
+  { level = 3, name = "Extend Spell 1/day & +1 Divine Spellcasting", summary = "1/day cast any divine spell as if modified by Extend Spell without increasing spell slot level or casting time; +1 divine spellcasting." },
+  { level = 4, name = "Eschew Materials & +1 Divine Spellcasting", summary = "Gain Eschew Materials as a bonus feat; +1 divine spellcasting." },
+  { level = 5, name = "Mystra's Grace & +1 Divine Spellcasting", summary = "Gain a +2 insight bonus on all saving throws against spells (if not already chosen via Blessing, Su); +1 divine spellcasting." },
+]
+[classes.magic]
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple"], weapons = [], armor = ["light", "medium", "heavy"], shields = ["buckler", "light", "heavy", "tower"] },
+]
+
+[[classes]]
+id = "Incantatrix (MoF)"
+name = "Incantatrix (MoF)"
+zh_name = "咒法女巫（费伦魔法版）"
+description = "10-level 3.0e planar-warding abjurer and metamagic specialist barring one extra school to gain Abjuration specialization, 10/10 arcane spellcasting, three bonus metamagic feats, Send Away, See/Strike Ethereal, Hardy Spirit death/drain immunity, Instant/Improved Metamagic, and Drain Item."
+kind = "prestige"
+hit_die = 4
+max_level = 10
+attack = "half"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = [
+  "Concentration",
+  "TYPE.Craft",
+  "Heal",
+  "Intimidate",
+  "Knowledge (Arcana)",
+  "Knowledge (The Planes)",
+  "TYPE.Profession",
+  "Spellcraft",
+]
+page = 31
+requirements = [
+  { skill_ranks = { specs = [
+    { name = "Concentration", is_type = false, min_ranks = 4 },
+    { name = "Knowledge (Arcana)", is_type = false, min_ranks = 8 },
+    { name = "Knowledge (The Planes)", is_type = false, min_ranks = 4 },
+    { name = "Spellcraft", is_type = false, min_ranks = 8 },
+  ], min_count = 4 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Iron Will" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "type", value = "Metamagic" }], excluded = [], min_count = 1 } },
+  { spell_type = { specs = [{ spell_type = "Arcane", min_level = 3 }], count = 1 } },
+]
+feat_pools = [
+  { id = "incantatrix_mof_metamagic", name = "Incantatrix (MoF) Metamagic", levels = [1, 5, 10], allowed_types = ["Metamagic"], allowed_feats = [] },
+]
+advancement = [
+  { level = 1, scope = "arcane" },
+  { level = 2, scope = "arcane" },
+  { level = 3, scope = "arcane" },
+  { level = 4, scope = "arcane" },
+  { level = 5, scope = "arcane" },
+  { level = 6, scope = "arcane" },
+  { level = 7, scope = "arcane" },
+  { level = 8, scope = "arcane" },
+  { level = 9, scope = "arcane" },
+  { level = 10, scope = "arcane" },
+]
+features = [
+  { level = 1, name = "School Specialization (Abjuration), Bonus Metamagic & +1 Arcane Spellcasting", summary = "Gain Abjurer specialist benefits (+1 Abjuration slot/spell level, +2 Spellcraft on Abjuration) and prohibit 1 additional school (cannot bar Abjuration, Divination, or Transmutation); gain 1 bonus Metamagic feat and +1 level of existing arcane spellcasting." },
+  { level = 2, name = "Send Away & +1 Arcane Spellcasting", summary = "+2 bonus on dispel checks and caster level checks to harm, banish, trap, or overcome SR of extraplanar creatures/outsiders (Ex); +1 arcane spellcasting." },
+  { level = 3, name = "See Ethereal & +1 Arcane Spellcasting", summary = "1/day see 60 ft. into the Ethereal Plane for Int mod minutes (min 1 min, Su); +1 arcane spellcasting." },
+  { level = 4, name = "Strike Ethereal & +1 Arcane Spellcasting", summary = "Modify any cast spell on the fly (+1 spell slot level as a spontaneous/prepared adjustment, or free when targeting seen ethereal foes per MoF) so its effects cross onto the Ethereal Plane (Su); +1 arcane spellcasting." },
+  { level = 5, name = "Bonus Metamagic Feat (5th) & +1 Arcane Spellcasting", summary = "Gain a second bonus Metamagic feat; +1 arcane spellcasting." },
+  { level = 6, name = "Hardy Spirit & +1 Arcane Spellcasting", summary = "Become immune to death effects and energy drain attacks (Su); +1 arcane spellcasting." },
+  { level = 7, name = "Instant Metamagic 1/day & +1 Arcane Spellcasting", summary = "1/day (2/day at 9th) apply a known metamagic feat to a spell on the fly without increasing its spell slot level or casting time (Su); +1 arcane spellcasting." },
+  { level = 8, name = "Improved Metamagic & +1 Arcane Spellcasting", summary = "Reduce the spell slot level increase of all metamagic feats by 1 level (minimum +1 level above base spell level, Ex); +1 arcane spellcasting." },
+  { level = 9, name = "Instant Metamagic 2/day & +1 Arcane Spellcasting", summary = "Instant Metamagic becomes usable 2/day; +1 arcane spellcasting." },
+  { level = 10, name = "Drain Item, Bonus Metamagic (10th) & +1 Arcane Spellcasting", summary = "Standard-action touch drains 1 charge from a charged magic item to heal 1d6 hp per highest spell level in the item (excess becomes temporary hp for 1 hour; attended Will DC 10 + class lvl + Int/Cha mod negates, Sp); gain 3rd bonus Metamagic feat and +1 arcane spellcasting." },
+]
+
+[[classes]]
+id = "Mage-Killer"
+name = "Mage-Killer"
+zh_name = "弑法师"
+description = "10-level ruthless spellcaster-hunter advancing full 10/10 arcane or divine spellcasting while gaining +5 untyped Fortitude and Reflex save bonuses, Augment Summoning, and four bonus Spell Focus feats."
+kind = "prestige"
+hit_die = 4
+max_level = 10
+attack = "half"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = [
+  "Concentration",
+  "TYPE.Craft",
+  "Gather Information",
+  "Intimidate",
+  "TYPE.Knowledge",
+  "Spellcraft",
+]
+page = 33
+requirements = [
+  { skill_ranks = { specs = [{ name = "Spellcraft", is_type = false, min_ranks = 10 }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [
+    { kind = "name", value = "Combat Casting" },
+    { kind = "name", value = "Great Fortitude" },
+    { kind = "name", value = "Lightning Reflexes" },
+  ], excluded = [], min_count = 3 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Martial Weapon Proficiency" }], excluded = [], min_count = 1 } },
+  { spell_type = { specs = [{ spell_type = "Arcane", min_level = 4 }, { spell_type = "Divine", min_level = 4 }], count = 1 } },
+]
+advancement = [
+  { level = 1, scope = "any" },
+  { level = 2, scope = "any" },
+  { level = 3, scope = "any" },
+  { level = 4, scope = "any" },
+  { level = 5, scope = "any" },
+  { level = 6, scope = "any" },
+  { level = 7, scope = "any" },
+  { level = 8, scope = "any" },
+  { level = 9, scope = "any" },
+  { level = 10, scope = "any" },
+]
+features = [
+  { level = 1, name = "Improved Saves +1 & +1 Spellcasting", summary = "Choose Fortitude or Reflex to gain an extra +1 save bonus (increases by +1 every odd level at 1st, 3rd, 5th, 7th, and 9th, chosen independently each time); entry requires casting >=3 Fort-save and >=3 Ref-save/no-save damage spells; +1 existing spellcasting." },
+  { level = 2, name = "Augment Summoning & +1 Spellcasting", summary = "Gain Augment Summoning as a bonus feat; +1 existing spellcasting." },
+  { level = 3, name = "Improved Saves +2 & +1 Spellcasting", summary = "Gain a second +1 bonus to Fortitude or Reflex saves; +1 existing spellcasting." },
+  { level = 4, name = "Bonus Spell Focus (1st) & +1 Spellcasting", summary = "Gain Spell Focus (chosen school) as a bonus feat (repeated for new schools at 6th, 8th, and 10th); +1 existing spellcasting." },
+  { level = 5, name = "Improved Saves +3 & +1 Spellcasting", summary = "Gain a third +1 bonus to Fortitude or Reflex saves; +1 existing spellcasting." },
+  { level = 6, name = "Bonus Spell Focus (2nd) & +1 Spellcasting", summary = "Gain a second Spell Focus bonus feat; +1 existing spellcasting." },
+  { level = 7, name = "Improved Saves +4 & +1 Spellcasting", summary = "Gain a fourth +1 bonus to Fortitude or Reflex saves; +1 existing spellcasting." },
+  { level = 8, name = "Bonus Spell Focus (3rd) & +1 Spellcasting", summary = "Gain a third Spell Focus bonus feat; +1 existing spellcasting." },
+  { level = 9, name = "Improved Saves +5 & +1 Spellcasting", summary = "Gain a fifth +1 bonus to Fortitude or Reflex saves; +1 existing spellcasting." },
+  { level = 10, name = "Bonus Spell Focus (4th) & +1 Spellcasting", summary = "Gain a fourth Spell Focus bonus feat; +1 existing spellcasting." },
+]
+
+[[classes]]
+id = "Master Alchemist"
+name = "Master Alchemist"
+zh_name = "炼金大师"
+description = "10-level arcane or divine potion-master advancing full 10/10 spellcasting while accelerating potion brewing up to 4 potions/day, identifying potions alchemically, and brewing high-level potions of up to 9th-level spells."
+kind = "prestige"
+hit_die = 4
+max_level = 10
+attack = "half"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = [
+  "Concentration",
+  "TYPE.Craft",
+  "Knowledge (Arcana)",
+  "TYPE.Profession",
+  "Spellcraft",
+]
+page = 34
+requirements = [
+  { skill_ranks = { specs = [
+    { name = "Craft (Alchemy)", is_type = false, min_ranks = 10 },
+    { name = "Spellcraft", is_type = false, min_ranks = 10 },
+  ], min_count = 2 } },
+  { ability_requirement = { category = "FEAT", wanted = [
+    { kind = "name", value = "Brew Potion" },
+    { kind = "name", value = "Skill Focus" },
+  ], excluded = [], min_count = 2 } },
+  { ability_requirement = { category = "FEAT", wanted = [
+    { kind = "name", value = "Magical Artisan (Faerun)" },
+    { kind = "name", value = "Magical Artisan" },
+  ], excluded = [], min_count = 1 } },
+  { spell_type = { specs = [{ spell_type = "Arcane", min_level = 4 }, { spell_type = "Divine", min_level = 4 }], count = 1 } },
+]
+advancement = [
+  { level = 1, scope = "any" },
+  { level = 2, scope = "any" },
+  { level = 3, scope = "any" },
+  { level = 4, scope = "any" },
+  { level = 5, scope = "any" },
+  { level = 6, scope = "any" },
+  { level = 7, scope = "any" },
+  { level = 8, scope = "any" },
+  { level = 9, scope = "any" },
+  { level = 10, scope = "any" },
+]
+features = [
+  { level = 1, name = "Brew (2/day) & +1 Spellcasting", summary = "Entry requires Skill Focus (Craft [Alchemy]) and Magical Artisan (Brew Potion). Brew up to 2 potions per day (total base price <=1,000 gp/day; rises to 3/day at 5th and 4/day at 9th, Ex); +1 level of existing spellcasting." },
+  { level = 2, name = "Brew Potion (4th Level) & +1 Spellcasting", summary = "Brew potions of 4th-level spells; +1 existing spellcasting." },
+  { level = 3, name = "Brew Potion (5th Level) & +1 Spellcasting", summary = "Brew potions of up to 5th-level spells; +1 existing spellcasting." },
+  { level = 4, name = "Brew Potion (6th Level) & +1 Spellcasting", summary = "Brew potions of up to 6th-level spells; +1 existing spellcasting." },
+  { level = 5, name = "Brew (3/day) & +1 Spellcasting", summary = "Brew up to 3 potions per day; +1 existing spellcasting." },
+  { level = 6, name = "Improved Identification & +1 Spellcasting", summary = "Identify any potion in 1 minute with a Craft (Alchemy) check (DC 15 + spell level) at no gp cost (Ex); +1 existing spellcasting." },
+  { level = 7, name = "Brew Potion (7th Level) & +1 Spellcasting", summary = "Brew potions of up to 7th-level spells; +1 existing spellcasting." },
+  { level = 8, name = "Brew Potion (8th Level) & +1 Spellcasting", summary = "Brew potions of up to 8th-level spells; +1 existing spellcasting." },
+  { level = 9, name = "Brew (4/day) & +1 Spellcasting", summary = "Brew up to 4 potions per day; +1 existing spellcasting." },
+  { level = 10, name = "Brew Potion (9th Level) & +1 Spellcasting", summary = "Brew potions of up to 9th-level spells; +1 existing spellcasting." },
+]
+
+[[classes]]
+id = "Mystic Wanderer"
+name = "Mystic Wanderer"
+zh_name = "神秘漫游者"
+description = "10-level non-lawful wandering divine mystic of Sune, Chauntea, Lliira, Mielikki, or Mystra advancing full 10/10 divine spellcasting alongside unarmored Charisma AC, a familiar, Attune Gem,Greater Potions, enchantment SLAs, and Timeless Body."
+kind = "prestige"
+hit_die = 8
+max_level = 10
+attack = "half"
+fortitude = "poor"
+reflex = "good"
+will = "good"
+skill_points = 2
+class_skills = [
+  "Concentration",
+  "TYPE.Craft",
+  "Diplomacy",
+  "Heal",
+  "Knowledge (Arcana)",
+  "Knowledge (Nature)",
+  "Knowledge (Religion)",
+  "TYPE.Perform",
+  "TYPE.Profession",
+  "Spellcraft",
+]
+page = 35
+requirements = [
+  { alignment = { allowed = ["NG", "TN", "NE", "CG", "CN", "CE"] } },
+  { skill_ranks = { specs = [
+    { name = "Craft (Alchemy)", is_type = false, min_ranks = 3 },
+    { name = "Knowledge (Nature)", is_type = false, min_ranks = 3 },
+    { name = "Profession (Herbalist)", is_type = false, min_ranks = 3 },
+  ], min_count = 3 } },
+  { skill_ranks = { specs = [{ name = "Perform", is_type = true, min_ranks = 3 }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Iron Will" }], excluded = [], min_count = 1 } },
+  { spell_type = { specs = [{ spell_type = "Divine", min_level = 2 }], count = 1 } },
+]
+advancement = [
+  { level = 1, scope = "divine" },
+  { level = 2, scope = "divine" },
+  { level = 3, scope = "divine" },
+  { level = 4, scope = "divine" },
+  { level = 5, scope = "divine" },
+  { level = 6, scope = "divine" },
+  { level = 7, scope = "divine" },
+  { level = 8, scope = "divine" },
+  { level = 9, scope = "divine" },
+  { level = 10, scope = "divine" },
+]
+features = [
+  { level = 1, name = "Glory of the Divine, Sleep 1/day & +1 Divine Spellcasting", summary = "Add positive Charisma bonus as a sacred/profane AC bonus while unarmored and unencumbered (Su); cast sleep 1/day (Sp, CL = class level); +1 level of existing divine spellcasting." },
+  { level = 2, name = "Lore of Nature, Summon Familiar & +1 Divine Spellcasting", summary = "+2 competence bonus on Knowledge (Nature) and Profession (Herbalist) checks; summon a familiar as a Sorcerer/Wizard of class level; +1 divine spellcasting." },
+  { level = 3, name = "Gem Magic, Resist Charm & +1 Divine Spellcasting", summary = "Gain Attune Gem as a bonus feat usable with divine spells, plus +2 bonus on saves vs. charm effects; +1 divine spellcasting." },
+  { level = 4, name = "Brew Potion & +1 Divine Spellcasting", summary = "Gain Brew Potion as a bonus feat; +1 divine spellcasting." },
+  { level = 5, name = "Suggestion 1/day & +1 Divine Spellcasting", summary = "Use suggestion 1/day (Sp, CL = class level); +1 divine spellcasting." },
+  { level = 6, name = "Greater Potion (4th) & +1 Divine Spellcasting", summary = "Brew potions of up to 4th-level divine spells (rises to 5th-level at 8th, Ex); +1 divine spellcasting." },
+  { level = 7, name = "Charm Monster 1/day & +1 Divine Spellcasting", summary = "Use charm monster 1/day (Sp, CL = class level); +1 divine spellcasting." },
+  { level = 8, name = "Greater Potion (5th) & +1 Divine Spellcasting", summary = "Brew potions of up to 5th-level divine spells; +1 divine spellcasting." },
+  { level = 9, name = "Mass Charm Monster 1/day & +1 Divine Spellcasting", summary = "Use mass charm monster 1/day (Sp, CL = class level); +1 divine spellcasting." },
+  { level = 10, name = "Timeless Body & +1 Divine Spellcasting", summary = "No longer take ability score penalties for aging and cannot be magically aged (Ex); +1 divine spellcasting." },
+]
+
+[[classes]]
+id = "Spelldancer"
+name = "Spelldancer"
+zh_name = "咒舞者"
+description = "5-level ecstatic elven/Faerunian spell-dancer advancing full 5/5 spellcasting (per Table 3-10 & official Errata) while weaving free metamagic via Spelldance, Evasion, Cooperative Dance, and Enthralling/Sleep/Confusing Dances."
+kind = "prestige"
+hit_die = 6
+max_level = 5
+attack = "half"
+fortitude = "poor"
+reflex = "good"
+will = "good"
+skill_points = 4
+class_skills = ["Concentration", "TYPE.Craft", "Jump", "Knowledge (Arcana)", "TYPE.Perform", "TYPE.Profession", "Spellcraft", "Swim", "Tumble"]
+page = 37
+requirements = [
+  { skill_ranks = { specs = [{ name = "Perform (Dance)", is_type = false, min_ranks = 6 }, { name = "Tumble", is_type = false, min_ranks = 4 }], min_count = 2 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Combat Casting" }, { kind = "name", value = "Dodge" }, { kind = "name", value = "Mobility" }, { kind = "name", value = "Endurance" }], excluded = [], min_count = 4 } },
+  { spell_type = { specs = [{ spell_type = "ANY", min_level = 3 }], count = 1 } },
+]
+effects = [
+  { phase = "class", action = { action = "define_variable", name = "SpelldanceFreeMetamagicActive", expression = "1" }, source = { source = "spelldancer_w5", rule_id = "35e:spelldancer_w5:spelldancer:spelldancefreemetamagicactive", reason = "Spelldancer: SpelldanceFreeMetamagicActive (p. 37)" } },
+  { phase = "class", action = { action = "define_variable", name = "SpelldancerCooperativeModifier", expression = "2*floor(ClassLevel_spelldancer/2)" }, source = { source = "spelldancer_w5", rule_id = "35e:spelldancer_w5:spelldancer:spelldancercooperativemodifier", reason = "Spelldancer: SpelldancerCooperativeModifier (p. 37)" } },
+]
+advancement = [
+  { level = 1, scope = "any" },
+  { level = 2, scope = "any" },
+  { level = 3, scope = "any" },
+  { level = 4, scope = "any" },
+  { level = 5, scope = "any" },
+]
+features = [
+  { level = 1, name = "Spelldance / +1 any level", summary = "Magic of Faerûn p. 37: SpelldanceFreeMetamagicActive = 1; SpelldancerCooperativeModifier = 2*floor(1/2). Advances one selected any class by one level.", qualification = "partial", execution = "partial", note = "Boundary: Spelldancing checks, dance duration, fatigue and cooperative participants require encounter adjudication." },
+  { level = 2, name = "Evasion; enthralling dance / +1 any level", summary = "Magic of Faerûn p. 37: SpelldanceFreeMetamagicActive = 1; SpelldancerCooperativeModifier = 2*floor(2/2). Advances one selected any class by one level.", qualification = "partial", execution = "partial", note = "Boundary: Spelldancing checks, dance duration, fatigue and cooperative participants require encounter adjudication." },
+  { level = 3, name = "Cooperative dance / +1 any level", summary = "Magic of Faerûn p. 37: SpelldanceFreeMetamagicActive = 1; SpelldancerCooperativeModifier = 2*floor(3/2). Advances one selected any class by one level.", qualification = "partial", execution = "partial", note = "Boundary: Spelldancing checks, dance duration, fatigue and cooperative participants require encounter adjudication." },
+  { level = 4, name = "Sleep dance / +1 any level", summary = "Magic of Faerûn p. 37: SpelldanceFreeMetamagicActive = 1; SpelldancerCooperativeModifier = 2*floor(4/2). Advances one selected any class by one level.", qualification = "partial", execution = "partial", note = "Boundary: Spelldancing checks, dance duration, fatigue and cooperative participants require encounter adjudication." },
+  { level = 5, name = "Confusing dance / +1 any level", summary = "Magic of Faerûn p. 37: SpelldanceFreeMetamagicActive = 1; SpelldancerCooperativeModifier = 2*floor(5/2). Advances one selected any class by one level.", qualification = "partial", execution = "partial", note = "Boundary: Spelldancing checks, dance duration, fatigue and cooperative participants require encounter adjudication." },
+]
+[classes.magic]
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple"], weapons = [], armor = [], shields = [] },
+]
+feature_values = [
+  { at_level = 1, name = "SpelldanceFreeMetamagicActive", values = { value = "1" } },
+  { at_level = 1, name = "SpelldancerCooperativeModifier", values = { value = "2*floor(CLASSLEVEL/2)" } },
+]
+
+[[classes]]
+id = "Spellfire Channeler"
+name = "Spellfire Channeler"
+zh_name = "咒火导能者"
+description = "10-level master of Mystra's raw spellfire multiplying Constitution energy storage up to 5x, draining charged and permanent magic items, flying on silver-blue fire, deflecting missiles, wearing the Crown of Fire (SR 32, DR 10/magic), and unleashing a Maelstrom of Fire."
+kind = "prestige"
+hit_die = 4
+max_level = 10
+attack = "half"
+fortitude = "good"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = [
+  "Bluff",
+  "Concentration",
+  "TYPE.Craft",
+  "Disguise",
+  "Heal",
+  "Intimidate",
+  "Knowledge (Arcana)",
+  "TYPE.Profession",
+  "Sense Motive",
+  "Spellcraft",
+  "Survival",
+]
+page = 38
+requirements = [
+  { skill_ranks = { specs = [
+    { name = "Concentration", is_type = false, min_ranks = 8 },
+    { name = "Knowledge (Arcana)", is_type = false, min_ranks = 2 },
+    { name = "Spellcraft", is_type = false, min_ranks = 2 },
+  ], min_count = 3 } },
+  { ability_requirement = { category = "FEAT", wanted = [
+    { kind = "name", value = "Endurance" },
+    { kind = "name", value = "Spellfire Wielder" },
+  ], excluded = [], min_count = 2 } },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Proficient with all simple weapons; gains no armor or shield proficiencies." },
+  { level = 1, name = "Drain Charged Item & Increased Storage (2x Con)", summary = "Touch drains charges from wands/staves/charged items into spellfire energy levels (attended Will DC 10 negates, Sp); spellfire storage capacity rises to 2x Con (3x at 3rd, 4x at 5th, 5x at 7th; checks apply above lower tiers)." },
+  { level = 2, name = "Improved Healing", summary = "Healing spellfire restores 1d4+1 hit points per spellfire energy level expended instead of 2 hp (Su)." },
+  { level = 3, name = "Increased Storage (3x Con) & Weapon Focus (Spellfire)", summary = "Gain Weapon Focus (Spellfire) (+1 ranged touch with spellfire blasts) and store up to 3x Con spellfire levels." },
+  { level = 4, name = "Rapid Blast (2 blasts)", summary = "Fire two spellfire blasts as a single standard action at a -2 attack penalty on each (or three blasts at -4 each at 8th level, Su)." },
+  { level = 5, name = "Drain Permanent Item & Increased Storage (4x Con)", summary = "Standard-action touch suppresses a permanent magic item for 24 hours, gaining spellfire levels = 1/2 item CL (attended Will DC 10 + 1/2 class lvl + Cha mod negates, Sp); storage rises to 4x Con." },
+  { level = 6, name = "Flight", summary = "Expend spellfire energy levels to fly at 60 ft. (good maneuverability) for 1 minute per level spent, leaving a visible trail of light (Su)." },
+  { level = 7, name = "Deflect Arrows & Increased Storage (5x Con)", summary = "Expend 1 spellfire level as a reaction to deflect a ranged weapon attack as Deflect Arrows (Su); storage reaches 5x Con." },
+  { level = 8, name = "Rapid Blast (3 blasts)", summary = "Fire up to three spellfire blasts as a standard action (-4 penalty on all three)." },
+  { level = 9, name = "Crown of Fire", summary = "Spend 10 spellfire levels/round (free action to maintain) to manifest a blazing halo granting daylight illumination, DR 10/magic (melting nonmagical weapons that strike you), and SR 32 (Su)." },
+  { level = 10, name = "Maelstrom of Fire", summary = "Unleash stored spellfire in a 20-ft.-radius centered spread dealing 1d6 half-fire/half-raw damage per spellfire level spent to all other creatures in range (Ref DC 10 + class lvl + Cha mod half, Su)." },
+]
+[classes.magic]
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple"], weapons = [], armor = [], shields = [] },
+]
+
+[[classes]]
+id = "War Wizard of Cormyr"
+name = "War Wizard of Cormyr"
+zh_name = "科米尔战法师"
+description = "5-level royal battlefield arcanist sworn to the Forest Kingdom of Cormyr, advancing full 5/5 arcane spellcasting while gaining Weapon Focus, martial/metamagic bonus feats, free daily Widen Spell, and Enhanced Spell Area (+100% radius)."
+kind = "prestige"
+hit_die = 4
+max_level = 5
+attack = "half"
+fortitude = "good"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = [
+  "Concentration",
+  "TYPE.Craft",
+  "Diplomacy",
+  "Intimidate",
+  "TYPE.Knowledge",
+  "TYPE.Profession",
+  "Ride",
+  "Sense Motive",
+  "Spellcraft",
+  "Spot",
+]
+page = 40
+requirements = [
+  { alignment = { allowed = ["LG", "NG", "LN", "TN"] } },
+  { skill_ranks = { specs = [{ name = "Spellcraft", is_type = false, min_ranks = 10 }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [
+    { kind = "name", value = "Enlarge Spell" },
+    { kind = "name", value = "Widen Spell" },
+  ], excluded = [], min_count = 2 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Martial Weapon Proficiency" }], excluded = [], min_count = 1 } },
+  { spell_type = { specs = [{ spell_type = "Arcane", min_level = 4 }], count = 1 } },
+]
+feat_pools = [
+  { id = "war_wizard_cormyr_bonus", name = "War Wizard of Cormyr Bonus Feat", levels = [2, 4], allowed_types = ["Metamagic", "Fighter"], allowed_feats = ["Leadership", "Spell Focus", "Spell Penetration", "Greater Spell Focus", "Greater Spell Penetration"] },
+]
+advancement = [
+  { level = 1, scope = "arcane" },
+  { level = 2, scope = "arcane" },
+  { level = 3, scope = "arcane" },
+  { level = 4, scope = "arcane" },
+  { level = 5, scope = "arcane" },
+]
+features = [
+  { level = 1, name = "Bonus Weapon Focus & +1 Arcane Spellcasting", summary = "Swear fealty to the Crown of Cormyr; gain Weapon Focus (in a proficient martial weapon) as a bonus feat and +1 level of existing arcane spellcasting." },
+  { level = 2, name = "Bonus Feat (2nd) & +1 Arcane Spellcasting", summary = "Select a bonus Metamagic, Fighter, Spell Focus/Penetration, or Leadership feat; +1 arcane spellcasting." },
+  { level = 3, name = "Widen Spell (1 + Cha mod/day) & +1 Arcane Spellcasting", summary = "(1 + max(0, Cha mod))/day cast a burst, emanation, line, or spread spell widened by +50% without increasing spell slot level or casting time (Su); +1 arcane spellcasting." },
+  { level = 4, name = "Bonus Feat (4th) & +1 Arcane Spellcasting", summary = "Select a second War Wizard bonus feat; +1 arcane spellcasting." },
+  { level = 5, name = "Enhanced Spell Area & +1 Arcane Spellcasting", summary = "Whenever you apply Widen Spell (normal or 3rd-level ability), the spell's area/radius increases by +100% (doubled) rather than +50% (Ex); +1 arcane spellcasting." },
+]

@@ -1,0 +1,645 @@
+format = "gladius.module"
+
+# ==============================================================================
+# Monster Manual v.3.0 — Distinct 3.0e Monsters (M–Z)
+# Semantic authority: D&D 3.0e Monster Manual (WotC, 2000 + Errata).
+# Captures retired 3.0e creature types (Beast, Shapechanger), 3.0e +1..+5 DR
+# thresholds, 3.0e Magic Immunity, and 3.0e HD/CR/SLA differences vs. 3.5e MM.
+# ==============================================================================
+
+[[races]]
+id = "Marilith (3.0e)"
+name = "Marilith (3.0e)"
+size = "L"
+speed_feet = 40
+creature_type = "Outsider"
+subtypes = ["Chaotic", "Evil"]
+ability_adjustments = { STR = 10, DEX = 8, CON = 10, INT = 8, WIS = 8, CHA = 10 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 9
+racial_hit_die = 8
+damage_reduction = ["20/+2"]
+summary = "3.0e Large Outsider (Chaotic, Evil) (MM v.3.0 p. 44, Tanar'ri; CR 17). 9d8+45 HD (85 hp; vs. 16d8 in 3.5e); 5 ft. by 5 ft. coiled facing, 10-ft. reach; DR 20/+2 (vs. 10/cold iron or good in 3.5e); SR 25; six-armed multiweapon flurry + tail slam (4d6+10 + Improved Grab/Constrict); blade barrier, polymorph self, telekinesis at will."
+page = 44
+
+[[races]]
+id = "Medusa (3.0e)"
+name = "Medusa (3.0e)"
+size = "M"
+speed_feet = 30
+creature_type = "Monstrous Humanoid"
+ability_adjustments = { DEX = 4, CON = 2, INT = 2, WIS = 2, CHA = 4 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 6
+racial_hit_die = 8
+summary = "3.0e Medium-Size Monstrous Humanoid (MM v.3.0 p. 133; CR 7). 6d8+6 HD (33 hp); Petrifying Gaze (30 ft., Fort DC 15 permanent stone), snakes melee bite 1d4 + poison (Fort DC 14, 1d6/2d6 Str)."
+page = 133
+
+[[races]]
+id = "Mimic (3.0e)"
+name = "Mimic (3.0e)"
+size = "L"
+speed_feet = 10
+creature_type = "Aberration"
+subtypes = ["Shapechanger"]
+ability_adjustments = { STR = 8, DEX = 2, CON = 6, WIS = 2 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 7
+racial_hit_die = 8
+summary = "3.0e Large Shapechanger (MM v.3.0 p. 134; CR 4; reclassified to Aberration (Shapechanger) in 3.5e). 7d8+21 HD (52 hp); Adhesive (Ref DC 16 weapon stick, auto-grapple), Crush 1d8+4, Acid Immunity, Mimic Shape."
+page = 134
+
+[[races]]
+id = "Mind Flayer (3.0e)"
+name = "Mind Flayer (3.0e)"
+size = "M"
+speed_feet = 30
+creature_type = "Aberration"
+ability_adjustments = { STR = 2, DEX = 4, CON = 2, INT = 8, WIS = 6, CHA = 6 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 8
+racial_hit_die = 8
+summary = "3.0e Medium-Size Aberration (MM v.3.0 p. 136; CR 8). 8d8+8 HD (44 hp); SR 25; Mind Blast (60-ft. cone, Will DC 17 stun 3d4 rounds), 4 tentacles (Improved Grab + Extract brain on all 4 attached), astral projection, charm monster, detect thoughts, levitate, plane shift, suggestion at will."
+page = 136
+
+[[races]]
+id = "Minotaur (3.0e)"
+name = "Minotaur (3.0e)"
+size = "L"
+speed_feet = 30
+creature_type = "Monstrous Humanoid"
+ability_adjustments = { STR = 8, CON = 4, INT = -4, CHA = -2 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 6
+racial_hit_die = 8
+summary = "3.0e Large Monstrous Humanoid (MM v.3.0 p. 137; CR 4). 6d8+12 HD (39 hp); 5 ft. by 5 ft. facing, 10-ft. reach; Natural Cunning (immune to maze, never lost, cannot be caught flat-footed — vs. Uncanny Dodge removal in 3.5e), Charge 4d6+6, Scent."
+page = 137
+
+[[races]]
+id = "Mummy (3.0e)"
+name = "Mummy (3.0e)"
+size = "M"
+speed_feet = 20
+creature_type = "Undead"
+ability_adjustments = { STR = 6, DEX = -2, INT = -4, WIS = 4, CHA = 4 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 6
+racial_hit_die = 12
+damage_reduction = ["5/+1"]
+summary = "3.0e Medium-Size Undead (MM v.3.0 p. 138; CR 3; vs. 8d12 CR 5 in 3.5e). 6d12 HD (39 hp); DR 5/+1 (and half damage from non-fire/non-bludgeoning in 3.0e); Despair (Will DC 15 paralysis 1d4 rounds), Mummy Rot (Fort DC 20, 1-min incubation, 1d6 Con + 1d6 Cha); Fire Vulnerability (double damage on failed save)."
+page = 138
+
+[[races]]
+id = "Night Hag (3.0e)"
+name = "Night Hag (3.0e)"
+size = "M"
+speed_feet = 20
+creature_type = "Outsider"
+subtypes = ["Evil"]
+ability_adjustments = { STR = 8, DEX = 2, CON = 8, INT = 6, WIS = 6, CHA = 2 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 8
+racial_hit_die = 8
+damage_reduction = ["20/+3"]
+summary = "3.0e Medium-Size Outsider (Evil) (MM v.3.0 p. 140; CR 9). 8d8+32 HD (68 hp); DR 20/+3 (vs. 10/cold iron and magic in 3.5e); SR 25; Immunity to fire, cold, charm, sleep, and fear; Dream Haunting (1 permanent Con drain/night), Heartstone disease cure + etherealness."
+page = 140
+
+[[races]]
+id = "Nightcrawler (3.0e)"
+name = "Nightcrawler (3.0e)"
+size = "G"
+speed_feet = 30
+creature_type = "Undead"
+subtypes = ["Extraplanar"]
+ability_adjustments = { STR = 38, CON = 0, INT = 10, WIS = 10, CHA = 8 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 25
+racial_hit_die = 12
+damage_reduction = ["25/+3"]
+summary = "3.0e Gargantuan Undead (Nightshade) (MM v.3.0 p. 141; CR 18). 25d12 HD (162 hp); DR 25/+3 (vs. 15/silver and magic in 3.5e); SR 31; Desecrating Aura, Swallow Whole + Energy Drain (2 negative levels/round), Poison Sting (Fort DC 22, 2d6/2d6 Str), Summon Undead."
+page = 141
+
+[[races]]
+id = "Nightmare (3.0e)"
+name = "Nightmare (3.0e)"
+size = "L"
+speed_feet = 40
+creature_type = "Outsider"
+subtypes = ["Evil"]
+ability_adjustments = { STR = 8, DEX = 4, CON = 6, INT = 2, WIS = 2, CHA = 2 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 6
+racial_hit_die = 8
+summary = "3.0e Large Outsider (Evil) (MM v.3.0 p. 142; CR 5). 6d8+18 HD (45 hp); 5 ft. by 10 ft. facing, 5-ft. reach; Fly 90 ft. (good); Flaming Hooves (+1d4 fire, sets combustibles alight), Smoke (concealment + Fort DC 16 sickened), Astral Projection & Etherealness."
+page = 142
+
+[[races]]
+id = "Nymph (3.0e)"
+name = "Nymph (3.0e)"
+size = "M"
+speed_feet = 30
+creature_type = "Fey"
+ability_adjustments = { DEX = 6, CON = 2, INT = 6, WIS = 6, CHA = 8 }
+vision = ["Low-Light Vision"]
+playability = "non_playable"
+racial_hd = 3
+racial_hit_die = 6
+summary = "3.0e Medium-Size Fey (MM v.3.0 p. 143; CR 6; vs. 6d6 CR 7 in 3.5e). 3d6+3 HD (13 hp); Blinding Beauty (30 ft., Fort DC 15 permanent blindness; unrobed gaze causes death on Will DC 15 failure in 3.0e!), Unnerving Gaze, Casts as 7th-level Druid, Dimension Door 1/day."
+page = 143
+
+[[races]]
+id = "Ogre (3.0e)"
+name = "Ogre (3.0e)"
+size = "L"
+speed_feet = 30
+creature_type = "Giant"
+ability_adjustments = { STR = 10, DEX = -2, CON = 4, INT = -4, CHA = -4 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 4
+racial_hit_die = 8
+summary = "3.0e Large Giant (MM v.3.0 p. 144; CR 2; vs. CR 3 with 40-ft. base speed in 3.5e). 4d8+8 HD (26 hp); 5 ft. by 5 ft. facing, 10-ft. reach; Huge greatclub (2d6+7 in 3.0e weapon sizing)."
+page = 144
+
+[[races]]
+id = "Ogre Mage (3.0e)"
+name = "Ogre Mage (3.0e)"
+size = "L"
+speed_feet = 40
+creature_type = "Giant"
+ability_adjustments = { STR = 10, CON = 6, INT = 4, WIS = 4, CHA = 6 }
+vision = ["Darkvision (90 ft.)", "Low-Light Vision"]
+playability = "non_playable"
+racial_hd = 5
+racial_hit_die = 8
+summary = "3.0e Large Giant (MM v.3.0 p. 144; CR 8). 5d8+15 HD (37 hp); Fly 40 ft. (good); SR 18; Regeneration 2 (fire/acid); Polymorph Self (humanoid/giant), Darkness & Invisibility at will, Charm Person, Cone of Cold (CL 9th), Gaseous Form, Sleep 1/day."
+page = 144
+
+[[races]]
+id = "Owlbear (3.0e)"
+name = "Owlbear (3.0e)"
+size = "L"
+speed_feet = 30
+creature_type = "Beast"
+ability_adjustments = { STR = 10, DEX = 2, CON = 10, INT = -8, WIS = 2, CHA = -6 }
+vision = ["Darkvision (60 ft.)", "Low-Light Vision"]
+playability = "non_playable"
+racial_hd = 5
+racial_hit_die = 10
+summary = "3.0e Large Beast (MM v.3.0 p. 148; CR 4; retired 3.0e Beast type with d10 HD and 3/4 BAB, reclassified to Magical Beast in 3.5e). 5d10+25 HD (52 hp); 5 ft. by 10 ft. facing; 2 claws 1d6+5 + bite 1d8+2, Improved Grab, Scent."
+page = 148
+
+[[races]]
+id = "Phasm (3.0e)"
+name = "Phasm (3.0e)"
+size = "M"
+speed_feet = 30
+creature_type = "Aberration"
+subtypes = ["Shapechanger"]
+ability_adjustments = { STR = 2, DEX = 4, CON = 4, INT = 6, WIS = 4, CHA = 4 }
+vision = ["Darkvision (60 ft.)", "Low-Light Vision"]
+playability = "non_playable"
+racial_hd = 15
+racial_hit_die = 8
+summary = "3.0e Medium-Size Shapechanger (MM v.3.0 p. 149; CR 7; retired standalone Shapechanger type in 3.0e). 15d8+30 HD (97 hp); Amorphous (immune to poison, sleep, paralysis, stun, polymorph, flanking, critical hits), Polymorph Self into almost any Diminutive-to-Large creature or object as a standard action, Tremorsense 60 ft."
+page = 149
+
+[[races]]
+id = "Pit Fiend (3.0e)"
+name = "Pit Fiend (3.0e)"
+size = "L"
+speed_feet = 40
+creature_type = "Outsider"
+subtypes = ["Evil", "Lawful"]
+ability_adjustments = { STR = 26, DEX = 6, CON = 16, INT = 16, WIS = 16, CHA = 14 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 13
+racial_hit_die = 8
+damage_reduction = ["25/+2"]
+summary = "3.0e Large Outsider (Baatezu) (MM v.3.0 p. 55; CR 16; vs. 18d8 CR 20 in 3.5e). 13d8+65 HD (123 hp); 5 ft. by 10 ft. facing, 10-ft. reach; DR 25/+2 (vs. 15/good and silver in 3.5e); SR 28; Regeneration 5; Fear Aura (20 ft.), Disease + Poison bite, Tail Constrict, Meteor Swarm 1/day, Wish 1/year."
+page = 55
+
+[[races]]
+id = "Planetar (3.0e)"
+name = "Planetar (3.0e)"
+size = "L"
+speed_feet = 30
+creature_type = "Outsider"
+subtypes = ["Good"]
+ability_adjustments = { STR = 14, DEX = 8, CON = 10, INT = 12, WIS = 12, CHA = 12 }
+vision = ["Darkvision (60 ft.)", "Low-Light Vision"]
+playability = "non_playable"
+racial_hd = 14
+racial_hit_die = 8
+damage_reduction = ["30/+3"]
+summary = "3.0e Large Outsider (Celestial) (MM v.3.0 p. 36; CR 16). 14d8+70 HD (133 hp); Fly 90 ft. (good); DR 30/+3 (vs. 10/evil in 3.5e); SR 30; Regeneration 10; Casts as 17th-level Cleric (with two domains) + extensive celestial SLAs."
+page = 36
+
+[[races]]
+id = "Purple Worm (3.0e)"
+name = "Purple Worm (3.0e)"
+size = "G"
+speed_feet = 20
+creature_type = "Beast"
+ability_adjustments = { STR = 24, DEX = -4, CON = 14, INT = -9, WIS = -2, CHA = -2 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 16
+racial_hit_die = 10
+summary = "3.0e Gargantuan Beast (MM v.3.0 p. 151; CR 12; retired 3.0e Beast type, reclassified to Magical Beast in 3.5e). 16d10+112 HD (200 hp); 20 ft. by 40 ft. coiled/long facing, 15-ft. reach; Tremorsense 60 ft., Bite 2d8+12 (Improved Grab + Swallow Whole) & Poison Sting 2d6+6 (Fort DC 24, 1d6/2d6 Str)."
+page = 151
+
+[[races]]
+id = "Rakshasa (3.0e)"
+name = "Rakshasa (3.0e)"
+size = "M"
+speed_feet = 40
+creature_type = "Outsider"
+subtypes = ["Evil", "Lawful"]
+ability_adjustments = { STR = 2, DEX = 4, CON = 6, INT = 2, WIS = 2, CHA = 6 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 7
+racial_hit_die = 8
+damage_reduction = ["20/+3"]
+summary = "3.0e Medium-Size Outsider (Evil, Lawful) (MM v.3.0 p. 152; CR 9; vs. CR 10 SR 27 in 3.5e). 7d8+21 HD (52 hp); DR 20/+3; Spell Immunity to all spells of 8th level or lower, and instantly slain if struck by a blessed crossbow bolt (classic 3.0e rule replaced in 3.5e); Casts as 7th-level Sorcerer + 3rd-level Cleric spells; Alter Self & Detect Thoughts."
+page = 152
+
+[[races]]
+id = "Roper (3.0e)"
+name = "Roper (3.0e)"
+size = "L"
+speed_feet = 10
+creature_type = "Magical Beast"
+ability_adjustments = { STR = 8, DEX = 2, CON = 6, INT = 2, WIS = 6, CHA = 2 }
+vision = ["Darkvision (60 ft.)", "Low-Light Vision"]
+playability = "non_playable"
+racial_hd = 10
+racial_hit_die = 10
+summary = "3.0e Large Magical Beast (MM v.3.0 p. 156; CR 10; vs. CR 12 in 3.5e). 10d10+30 HD (85 hp); SR 28, Electricity Immunity, Cold Resistance 30, Fire Vulnerability; 6 Strands (50-ft. ranged touch, Fort DC 18 or 2d8 temporary Str damage + 10 ft./round drag) + Bite 2d6+6."
+page = 156
+
+[[races]]
+id = "Rust Monster (3.0e)"
+name = "Rust Monster (3.0e)"
+size = "M"
+speed_feet = 40
+creature_type = "Aberration"
+ability_adjustments = { DEX = 6, CON = 2, INT = -8, WIS = 2, CHA = -2 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 5
+racial_hit_die = 8
+summary = "3.0e Medium-Size Aberration (MM v.3.0 p. 157; CR 3). 5d8+5 HD (27 hp); Scent (metals 90 ft.), Antennae Touch instantly corrodes ferrous metal objects (magic items Ref DC 17 negates; metal weapons striking it also rust)."
+page = 157
+
+[[races]]
+id = "Salamander, Noble (3.0e)"
+name = "Salamander, Noble (3.0e)"
+size = "L"
+speed_feet = 20
+creature_type = "Outsider"
+subtypes = ["Evil", "Fire"]
+ability_adjustments = { STR = 12, DEX = 2, CON = 6, INT = 6, WIS = 6, CHA = 4 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 15
+racial_hit_die = 8
+damage_reduction = ["20/+2"]
+summary = "3.0e Large Outsider (Evil, Fire) (MM v.3.0 p. 159; CR 10). 15d8+45 HD (112 hp); DR 20/+2 (vs. 15/magic in 3.5e); Fire Subtype, Heat (+1d8 fire on touch/metallic melee), Tail Constrict (2d8+6 + 1d8 fire), Fireball 3/day, Wall of Fire 1/day, Summon Huge Fire Elemental 1/day."
+page = 159
+
+[[races]]
+id = "Shadow (3.0e)"
+name = "Shadow (3.0e)"
+size = "M"
+speed_feet = 30
+creature_type = "Undead"
+subtypes = ["Incorporeal"]
+ability_adjustments = { DEX = 4, INT = -4, WIS = 2, CHA = 2 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 3
+racial_hit_die = 12
+summary = "3.0e Medium-Size Incorporeal Undead (MM v.3.0 p. 163; CR 3). 3d12 HD (19 hp); Fly 40 ft. (good); +2 Turn Resistance; Incorporeal Touch deals 1d6 Str damage (slaying at 0 Str and spawning a new shadow in 1d4 rounds)."
+page = 163
+
+[[races]]
+id = "Shield Guardian (3.0e)"
+name = "Shield Guardian (3.0e)"
+size = "L"
+speed_feet = 30
+creature_type = "Construct"
+ability_adjustments = { STR = 12, CON = 0 }
+vision = ["Darkvision (60 ft.)", "Low-Light Vision"]
+playability = "non_playable"
+racial_hd = 15
+racial_hit_die = 10
+summary = "3.0e Large Construct (MM v.3.0 p. 165; CR 8; flat 15d10=82 hp without 3.5e +30 bonus Construct HP). Fast Healing 5, Find Master, Guard, Shield Other (transfers half amulet wearer's damage), Spell Storing (1 spell up to 4th level)."
+page = 165
+
+[[races]]
+id = "Slaad, Death (3.0e)"
+name = "Slaad, Death (3.0e)"
+size = "M"
+speed_feet = 30
+creature_type = "Outsider"
+subtypes = ["Chaotic"]
+ability_adjustments = { STR = 10, DEX = 8, CON = 8, INT = 8, WIS = 8, CHA = 8 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 15
+racial_hit_die = 8
+damage_reduction = ["20/+2"]
+summary = "3.0e Medium-Size Outsider (Chaotic) (MM v.3.0 p. 167; CR 13). 15d8+60 HD (127 hp); DR 20/+2; Fast Healing 5; Stun Croak, Alternate Form, Finger of Death, Implosion, Circle of Death, Fireball, See Invisibility, Telekinesis."
+page = 167
+
+[[races]]
+id = "Solar (3.0e)"
+name = "Solar (3.0e)"
+size = "L"
+speed_feet = 50
+creature_type = "Outsider"
+subtypes = ["Good"]
+ability_adjustments = { STR = 18, DEX = 10, CON = 10, INT = 12, WIS = 14, CHA = 14 }
+vision = ["Darkvision (60 ft.)", "Low-Light Vision"]
+playability = "non_playable"
+racial_hd = 22
+racial_hit_die = 8
+damage_reduction = ["35/+4"]
+summary = "3.0e Large Outsider (Celestial) (MM v.3.0 p. 36; CR 19; vs. CR 23 in 3.5e). 22d8+110 HD (209 hp); Fly 150 ft. (good); DR 35/+4 (vs. 15/epic and evil in 3.5e); SR 32; Regeneration 15; +5 Dancing Vorpal Greatsword & +2 Composite Longbow generating Slaying Arrows on every shot; Casts as 20th-level Cleric + Wish 1/day."
+page = 36
+
+[[races]]
+id = "Spectre (3.0e)"
+name = "Spectre (3.0e)"
+size = "M"
+speed_feet = 40
+creature_type = "Undead"
+subtypes = ["Incorporeal"]
+ability_adjustments = { DEX = 6, INT = 4, WIS = 4, CHA = 4 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 7
+racial_hit_die = 12
+summary = "3.0e Medium-Size Incorporeal Undead (MM v.3.0 p. 169; CR 7). 7d12 HD (45 hp); Fly 80 ft. (good); +2 Turn Resistance, Sunlight Powerlessness, Unnatural Aura (30 ft.), Incorporeal Touch 1d8 + Energy Drain (2 negative levels, Fort DC 15 removes)."
+page = 169
+
+[[races]]
+id = "Stone Golem (3.0e)"
+name = "Stone Golem (3.0e)"
+size = "L"
+speed_feet = 20
+creature_type = "Construct"
+ability_adjustments = { STR = 18, DEX = -2, CON = 0 }
+vision = ["Darkvision (60 ft.)", "Low-Light Vision"]
+playability = "non_playable"
+racial_hd = 14
+racial_hit_die = 10
+damage_reduction = ["30/+2"]
+summary = "3.0e Large Construct (MM v.3.0 p. 108; CR 11). 14d10 HD (77 hp; no 3.5e size bonus HP); DR 30/+2 (vs. 10/adamantine in 3.5e); 3.0e Magic Immunity (immune to all spells/SLAs/Su effects except rock to mud slowing, mud to rock healing, stone to flesh suppressing DR/Magic Immunity); Slow (Su, free action every 2 rounds, 10 ft., Will DC 17)."
+page = 108
+
+[[races]]
+id = "Storm Giant (3.0e)"
+name = "Storm Giant (3.0e)"
+size = "H"
+speed_feet = 40
+creature_type = "Giant"
+ability_adjustments = { STR = 28, DEX = 4, CON = 12, INT = 6, WIS = 10, CHA = 4 }
+vision = ["Low-Light Vision"]
+playability = "non_playable"
+racial_hd = 19
+racial_hit_die = 8
+summary = "3.0e Huge Giant (MM v.3.0 p. 102; CR 13). 19d8+114 HD (199 hp); 10 ft. by 10 ft. facing, 15-ft. reach; Swim 30 ft. (Water Breathing), Electricity Immunity, Freedom of Movement, Call Lightning & Chain Lightning SLAs."
+page = 102
+
+[[races]]
+id = "Succubus (3.0e)"
+name = "Succubus (3.0e)"
+size = "M"
+speed_feet = 30
+creature_type = "Outsider"
+subtypes = ["Chaotic", "Evil"]
+ability_adjustments = { STR = 2, DEX = 2, CON = 2, INT = 6, WIS = 4, CHA = 10 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 6
+racial_hit_die = 8
+damage_reduction = ["10/+2"]
+summary = "3.0e Medium-Size Outsider (Tanar'ri) (MM v.3.0 p. 43; CR 9; vs. CR 7 in 3.5e). 6d8+6 HD (33 hp); Fly 50 ft. (average); DR 10/+2 (vs. 10/cold iron or good in 3.5e); SR 12; Energy Drain kiss (1 negative level + suggestion Will DC 18), Polymorph Self (humanoid), Ethereal Jaunt & Teleport without Error at will."
+page = 43
+
+[[races]]
+id = "Tarrasque (3.0e)"
+name = "Tarrasque (3.0e)"
+size = "C"
+speed_feet = 20
+creature_type = "Magical Beast"
+ability_adjustments = { STR = 34, DEX = 6, CON = 24, INT = -8, WIS = 4, CHA = 4 }
+vision = ["Darkvision (60 ft.)", "Low-Light Vision"]
+playability = "non_playable"
+racial_hd = 48
+racial_hit_die = 10
+damage_reduction = ["30/+5"]
+summary = "3.0e Colossal Magical Beast (MM v.3.0 p. 174; CR 20). 48d10+576 HD (840 hp); 30 ft. by 50 ft. facing, 20-ft. reach; DR 30/+5 (vs. 15/epic in 3.5e); SR 32; Regeneration 40 (only wish or miracle at -58 hp keeps it dead), Carapace reflects lines/rays/cones (30% back at caster), Augmented Critical bite (18-20/x3 + Swallow Whole), Frightful Presence (Will DC 36)."
+page = 174
+
+[[races]]
+id = "Titan (3.0e)"
+name = "Titan (3.0e)"
+size = "H"
+speed_feet = 60
+creature_type = "Outsider"
+subtypes = ["Chaotic", "Good"]
+ability_adjustments = { STR = 32, DEX = 2, CON = 28, INT = 10, WIS = 18, CHA = 14 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 20
+racial_hit_die = 8
+damage_reduction = ["30/+3"]
+summary = "3.0e Huge Outsider (Chaotic, Good) (MM v.3.0 p. 176; CR 21). 20d8+280 HD (370 hp); DR 30/+3 (vs. 15/lawful in 3.5e); SR 32; Casts as BOTH 20th-level Cleric AND 20th-level Wizard in 3.0e (replaced by SLAs in 3.5e!), plus Gate & Maze SLAs."
+page = 176
+
+[[races]]
+id = "Treant (3.0e)"
+name = "Treant (3.0e)"
+size = "H"
+speed_feet = 30
+creature_type = "Plant"
+ability_adjustments = { STR = 18, DEX = -2, CON = 10, INT = 2, WIS = 6, CHA = 2 }
+vision = ["Low-Light Vision"]
+playability = "non_playable"
+racial_hd = 7
+racial_hit_die = 8
+summary = "3.0e Huge Plant (MM v.3.0 p. 178; CR 8). 7d8+35 HD (66 hp); Half damage from piercing weapons, Fire Vulnerability, Double Damage against Objects (full-round attack), Animate Trees (2 trees within 180 ft.), Trample 2d12+13."
+page = 178
+
+[[races]]
+id = "Triceratops (3.0e)"
+name = "Triceratops (3.0e)"
+size = "H"
+speed_feet = 30
+creature_type = "Beast"
+ability_adjustments = { STR = 20, DEX = -2, CON = 14, INT = -9, WIS = 2, CHA = -4 }
+vision = ["Low-Light Vision"]
+playability = "non_playable"
+racial_hd = 16
+racial_hit_die = 10
+summary = "3.0e Huge Beast (Dinosaur) (MM v.3.0 p. 59; CR 9; retired 3.0e Beast type with d10 HD, reclassified to Animal in 3.5e). 16d10+112 HD (200 hp); 10 ft. by 20 ft. facing; Gore 2d8+15 (double on charge), Trample 2d12+10."
+page = 59
+
+[[races]]
+id = "Troll (3.0e)"
+name = "Troll (3.0e)"
+size = "L"
+speed_feet = 30
+creature_type = "Giant"
+ability_adjustments = { STR = 12, DEX = 4, CON = 12, INT = -4, WIS = -2, CHA = -4 }
+vision = ["Darkvision (90 ft.)", "Low-Light Vision"]
+playability = "non_playable"
+racial_hd = 6
+racial_hit_die = 8
+summary = "3.0e Large Giant (MM v.3.0 p. 180; CR 5). 6d8+36 HD (63 hp); 5 ft. by 5 ft. facing, 10-ft. reach; Regeneration 5 (fire/acid deal lethal damage; severed limbs reattach or regrow in 3d6 minutes), Rend 2d6+9 on two claw hits, Scent."
+page = 180
+
+[[races]]
+id = "Tyrannosaurus (3.0e)"
+name = "Tyrannosaurus (3.0e)"
+size = "H"
+speed_feet = 40
+creature_type = "Beast"
+ability_adjustments = { STR = 18, DEX = 2, CON = 10, INT = -8, WIS = 4, CHA = 0 }
+vision = ["Low-Light Vision"]
+playability = "non_playable"
+racial_hd = 18
+racial_hit_die = 10
+summary = "3.0e Huge Beast (Dinosaur) (MM v.3.0 p. 60; CR 8; retired 3.0e Beast type with d10 HD, reclassified to Animal in 3.5e). 18d10+90 HD (189 hp); 10 ft. by 10 ft. facing, 15-ft. reach; Bite 5d8+13 + Improved Grab & Swallow Whole, Scent."
+page = 60
+
+[[races]]
+id = "Umber Hulk (3.0e)"
+name = "Umber Hulk (3.0e)"
+size = "L"
+speed_feet = 20
+creature_type = "Aberration"
+ability_adjustments = { STR = 12, DEX = 2, CON = 8, INT = -2, CHA = 2 }
+vision = ["Darkvision (60 ft.)", "Tremorsense (60 ft.)"]
+playability = "non_playable"
+racial_hd = 8
+racial_hit_die = 8
+summary = "3.0e Large Aberration (MM v.3.0 p. 181; CR 7). 8d8+32 HD (68 hp); 5 ft. by 5 ft. facing, 10-ft. reach; Burrow 20 ft. (through solid stone at 5 ft.), Confusing Gaze (30 ft., Will DC 15 confusion as 8th-level caster)."
+page = 181
+
+[[races]]
+id = "Unicorn (3.0e)"
+name = "Unicorn (3.0e)"
+size = "L"
+speed_feet = 60
+creature_type = "Magical Beast"
+ability_adjustments = { STR = 10, DEX = 6, CON = 10, WIS = 10, CHA = 14 }
+vision = ["Darkvision (60 ft.)", "Low-Light Vision"]
+playability = "non_playable"
+racial_hd = 4
+racial_hit_die = 10
+summary = "3.0e Large Magical Beast (MM v.3.0 p. 182; CR 3). 4d10+20 HD (42 hp); 5 ft. by 10 ft. facing; Magic Circle against Evil (continuous), Immunity to poison, charm, and compulsion, Cure Light Wounds 3/day & Cure Moderate Wounds 1/day, Teleport without Error within home forest 1/day."
+page = 182
+
+[[races]]
+id = "Vrock (3.0e)"
+name = "Vrock (3.0e)"
+size = "L"
+speed_feet = 30
+creature_type = "Outsider"
+subtypes = ["Chaotic", "Evil"]
+ability_adjustments = { STR = 8, DEX = 4, CON = 10, INT = 4, WIS = 4, CHA = 4 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 8
+racial_hit_die = 8
+damage_reduction = ["15/+2"]
+summary = "3.0e Large Outsider (Tanar'ri) (MM v.3.0 p. 41; CR 13; vs. 10d8 CR 9 in 3.5e). 8d8+40 HD (76 hp); Fly 50 ft. (average); DR 15/+2; SR 22; Spores (1d8 + 1d2/round vine growth), Stunning Screech (Fort DC 19), Dance of Ruin (5 Vrocks channel 20d6 electricity in 100 ft.)."
+page = 41
+
+[[races]]
+id = "Will-o'-Wisp (3.0e)"
+name = "Will-o'-Wisp (3.0e)"
+size = "S"
+speed_feet = 0
+creature_type = "Aberration"
+subtypes = ["Air"]
+ability_adjustments = { STR = -9, DEX = 18, INT = 4, WIS = 6, CHA = 2 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 9
+racial_hit_die = 8
+summary = "3.0e Small Aberration (Air) (MM v.3.0 p. 184; CR 6). 9d8 HD (40 hp); Fly 50 ft. (perfect), AC 29 (+9 deflection, +9 Dex, +1 size), Shock melee touch 2d8 electricity, Magic Immunity (immune to all spells except magic missile and maze), Natural Invisibility."
+page = 184
+
+[[races]]
+id = "Wraith (3.0e)"
+name = "Wraith (3.0e)"
+size = "M"
+speed_feet = 30
+creature_type = "Undead"
+subtypes = ["Incorporeal"]
+ability_adjustments = { DEX = 6, INT = 4, WIS = 4, CHA = 4 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 5
+racial_hit_die = 12
+summary = "3.0e Medium-Size Incorporeal Undead (MM v.3.0 p. 185; CR 5). 5d12 HD (32 hp); Fly 60 ft. (good); +2 Turn Resistance, Daylight Powerlessness, Unnatural Aura (30 ft.), Incorporeal Touch 1d4 + 1d6 permanent Constitution drain (Fort DC 14 negates Con drain)."
+page = 185
+
+[[races]]
+id = "Wyvern (3.0e)"
+name = "Wyvern (3.0e)"
+size = "H"
+speed_feet = 20
+creature_type = "Dragon"
+ability_adjustments = { STR = 8, DEX = 2, CON = 6, INT = -4, WIS = 2, CHA = -2 }
+vision = ["Darkvision (60 ft.)", "Low-Light Vision"]
+playability = "non_playable"
+racial_hd = 7
+racial_hit_die = 12
+summary = "3.0e Huge Dragon (MM v.3.0 p. 186; CR 6; Huge size in 3.0e vs. Large in 3.5e!). 7d12+14 HD (59 hp); 10 ft. by 10 ft. facing, 10-ft. reach; Fly 60 ft. (poor); Poison Sting (Fort DC 17, 2d6/2d6 Con), Bite & Snatch/Improved Grab."
+page = 186
+
+[[races]]
+id = "Xorn, Elder (3.0e)"
+name = "Xorn, Elder (3.0e)"
+size = "L"
+speed_feet = 20
+creature_type = "Elemental"
+subtypes = ["Earth"]
+ability_adjustments = { STR = 14, CON = 10 }
+vision = ["Darkvision (60 ft.)", "Tremorsense (60 ft.)"]
+playability = "non_playable"
+racial_hd = 15
+racial_hit_die = 8
+summary = "3.0e Large Elemental (Earth) (MM v.3.0 p. 188; CR 8; Elemental type in 3.0e vs. Outsider (Earth, Extraplanar) in 3.5e). 15d8+60 HD (127 hp); Burrow 20 ft. (Earth Glide without leaving tunnel), All-Around Vision (cannot be flanked), Cold/Fire Immunity, Electricity Resistance 10, Half damage from slashing."
+page = 188
+
+[[races]]
+id = "Yuan-ti Abomination (3.0e)"
+name = "Yuan-ti Abomination (3.0e)"
+size = "L"
+speed_feet = 30
+creature_type = "Monstrous Humanoid"
+ability_adjustments = { STR = 8, DEX = 2, CON = 6, INT = 8, WIS = 8, CHA = 8 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 9
+racial_hit_die = 8
+summary = "3.0e Large Monstrous Humanoid (MM v.3.0 p. 190; CR 7). 9d8+27 HD (67 hp); Climb 20 ft., Swim 20 ft.; SR 18; Bite + Poison (Fort DC 17, 1d6/1d6 Con) & Tail Constrict (1d6+6); Alternate Form (Tiny to Large viper), Animal Trance, Aversion, Deeper Darkness, Entangle, Fear, Neutralize Poison, Polymorph Other, Suggestion."
+page = 190

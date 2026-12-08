@@ -1,0 +1,226 @@
+format = "gladius.module"
+
+# ==============================================================================
+# D&D 3.0e Dungeon Master's Guide — Chapter 2: Sample & NPC Classes (6)
+# - `Witch (3.0e)` sample custom base class (DMG 3.0e pp. 26–29)
+# - 5 Core 3.0e NPC Classes: `Adept (3.0e)`, `Aristocrat (3.0e)`, `Commoner (3.0e)`,
+#   `Expert (3.0e)`, `Warrior (3.0e)` (DMG 3.0e pp. 37–40)
+# ==============================================================================
+
+[[classes]]
+id = "Witch (3.0e)"
+name = "Witch (3.0e)"
+zh_name = "女巫 (3.0e)"
+description = "3.0e DMG Sample Custom Base Class (pp. 26–29): Charisma-based spontaneous arcane caster built on the Sorcerer chassis with Summon Familiar and a dedicated 0th–9th-level Witch spell list blending enchantment, illusion, divination, healing, curse, and nature magic."
+kind = "base"
+hit_die = 4
+max_level = 20
+attack = "half"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = ["Alchemy", "Concentration", "Craft", "Heal", "Knowledge (Arcana)", "Knowledge (Nature)", "Profession", "Scry", "Sense Motive", "Spellcraft"]
+page = 29
+effects = [
+  { phase = "class", action = { action = "declare_variable", name = "FamiliarLVL", initial = { numerator = 0, denominator = 1 } }, source = { source = "DMG 3.0e p.29", reason = "Witch (3.0e) Summon Familiar progression" } },
+  { phase = "class", action = { action = "modify_variable", names = ["FamiliarLVL"], expression = "ClassLevel_witch_20_283.0e_29", source = { source = "DMG 3.0e p.29", reason = "Witch (3.0e) Summon Familiar" } }, source = { source = "DMG 3.0e p.29", reason = "Witch (3.0e) Summon Familiar" } },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Proficient with all simple weapons; not proficient with any type of armor nor with shields (armor incurs normal arcane spell failure)." },
+  { level = 1, name = "Spells (Witch Spell List)", summary = "Casts arcane spells spontaneously using Charisma and the Sorcerer spells-per-day and spells-known progression, drawing from the 3.0e DMG Witch spell list (0th–9th level, including healing, nature, divination, illusion, and curse spells; 3.0e errata replaces Cure Blindness/Deafness with Remove Blindness/Deafness at 3rd level)." },
+  { level = 1, name = "Summon Familiar", summary = "Obtain a magical animal companion just as a Sorcerer or Wizard does." },
+]
+[classes.casting]
+ability = "CHA"
+mode = "spontaneous"
+power = "arcane"
+slots = [
+  { level = 1, slots = [5, 3] },
+  { level = 2, slots = [6, 4] },
+  { level = 3, slots = [6, 5] },
+  { level = 4, slots = [6, 6, 3] },
+  { level = 5, slots = [6, 6, 4] },
+  { level = 6, slots = [6, 6, 5, 3] },
+  { level = 7, slots = [6, 6, 6, 4] },
+  { level = 8, slots = [6, 6, 6, 5, 3] },
+  { level = 9, slots = [6, 6, 6, 6, 4] },
+  { level = 10, slots = [6, 6, 6, 6, 5, 3] },
+  { level = 11, slots = [6, 6, 6, 6, 6, 4] },
+  { level = 12, slots = [6, 6, 6, 6, 6, 5, 3] },
+  { level = 13, slots = [6, 6, 6, 6, 6, 6, 4] },
+  { level = 14, slots = [6, 6, 6, 6, 6, 6, 5, 3] },
+  { level = 15, slots = [6, 6, 6, 6, 6, 6, 6, 4] },
+  { level = 16, slots = [6, 6, 6, 6, 6, 6, 6, 5, 3] },
+  { level = 17, slots = [6, 6, 6, 6, 6, 6, 6, 6, 4] },
+  { level = 18, slots = [6, 6, 6, 6, 6, 6, 6, 6, 5, 3] },
+  { level = 19, slots = [6, 6, 6, 6, 6, 6, 6, 6, 6, 4] },
+  { level = 20, slots = [6, 6, 6, 6, 6, 6, 6, 6, 6, 6] },
+]
+known = [
+  { level = 1, slots = [4, 2] },
+  { level = 2, slots = [5, 2] },
+  { level = 3, slots = [5, 3] },
+  { level = 4, slots = [6, 3, 1] },
+  { level = 5, slots = [6, 4, 2] },
+  { level = 6, slots = [7, 4, 2, 1] },
+  { level = 7, slots = [7, 5, 3, 2] },
+  { level = 8, slots = [8, 5, 3, 2, 1] },
+  { level = 9, slots = [8, 5, 4, 3, 2] },
+  { level = 10, slots = [9, 5, 4, 3, 2, 1] },
+  { level = 11, slots = [9, 5, 5, 4, 3, 2] },
+  { level = 12, slots = [9, 5, 5, 4, 3, 2, 1] },
+  { level = 13, slots = [9, 5, 5, 4, 4, 3, 2] },
+  { level = 14, slots = [9, 5, 5, 4, 4, 3, 2, 1] },
+  { level = 15, slots = [9, 5, 5, 4, 4, 4, 3, 2] },
+  { level = 16, slots = [9, 5, 5, 4, 4, 4, 3, 2, 1] },
+  { level = 17, slots = [9, 5, 5, 4, 4, 4, 3, 3, 2] },
+  { level = 18, slots = [9, 5, 5, 4, 4, 4, 3, 3, 2, 1] },
+  { level = 19, slots = [9, 5, 5, 4, 4, 4, 3, 3, 3, 2] },
+  { level = 20, slots = [9, 5, 5, 4, 4, 4, 3, 3, 3, 3] },
+]
+[classes.magic]
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple"], weapons = [], armor = [], shields = [] },
+]
+
+[[classes]]
+id = "Adept (3.0e)"
+name = "Adept (3.0e)"
+zh_name = "魔导士 (3.0e)"
+description = "3.0e NPC divine spellcaster preparing 0th–5th-level spells from the 3.0e Adept spell list, with Alchemy, Scry, and Wilderness Lore class skills and Summon Familiar at 2nd level."
+kind = "npc"
+hit_die = 6
+max_level = 20
+attack = "half"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = ["Alchemy", "Concentration", "Craft", "Handle Animal", "Heal", "Knowledge", "Profession", "Scry", "Spellcraft", "Wilderness Lore"]
+page = 37
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Skilled with all simple weapons; not proficient with any type of armor nor with shields." },
+  { level = 1, name = "Spells", summary = "Prepares Wisdom-based divine spells (0th–5th level) from the 3.0e Adept list (including Endurance, Polymorph Other, Polymorph Self, Protection from Elements, and Resist Elements); cannot spontaneously cast Cure or Inflict spells." },
+  { level = 2, name = "Summon Familiar", summary = "At 2nd level, call a familiar just as a Sorcerer or Wizard." },
+]
+[classes.casting]
+ability = "WIS"
+mode = "prepared"
+power = "divine"
+slots = [
+  { level = 1, slots = [3, 1] },
+  { level = 2, slots = [3, 1] },
+  { level = 3, slots = [3, 2] },
+  { level = 4, slots = [3, 2, 0] },
+  { level = 5, slots = [3, 2, 1] },
+  { level = 6, slots = [3, 2, 1] },
+  { level = 7, slots = [3, 3, 2] },
+  { level = 8, slots = [3, 3, 2, 0] },
+  { level = 9, slots = [3, 3, 2, 1] },
+  { level = 10, slots = [3, 3, 2, 1] },
+  { level = 11, slots = [3, 3, 3, 2] },
+  { level = 12, slots = [3, 3, 3, 2, 0] },
+  { level = 13, slots = [3, 3, 3, 2, 1] },
+  { level = 14, slots = [3, 3, 3, 2, 1] },
+  { level = 15, slots = [3, 3, 3, 3, 2] },
+  { level = 16, slots = [3, 3, 3, 3, 2, 0] },
+  { level = 17, slots = [3, 3, 3, 3, 2, 1] },
+  { level = 18, slots = [3, 3, 3, 3, 2, 1] },
+  { level = 19, slots = [3, 3, 3, 3, 3, 2] },
+  { level = 20, slots = [3, 3, 3, 3, 3, 2] },
+]
+[classes.magic]
+prepared_entire_list = true
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple"], weapons = [], armor = [], shields = [] },
+]
+
+[[classes]]
+id = "Aristocrat (3.0e)"
+name = "Aristocrat (3.0e)"
+zh_name = "贵族 (3.0e)"
+description = "3.0e NPC noble and courtier class with d8 Hit Die, 3/4 BAB, full martial weapon, armor, and shield proficiencies (including tower shields in 3.0e), and Innuendo, Read Lips, and Wilderness Lore class skills."
+kind = "npc"
+hit_die = 8
+max_level = 20
+attack = "three_quarter"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 4
+class_skills = ["Appraise", "Bluff", "Diplomacy", "Disguise", "Forgery", "Gather Information", "Handle Animal", "Innuendo", "Intimidate", "Knowledge", "Listen", "Perform", "Read Lips", "Ride", "Sense Motive", "Speak Language", "Spot", "Swim", "Wilderness Lore"]
+page = 38
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Proficient with all simple and martial weapons, all types of armor (light, medium, heavy), and all shields (including tower shields under 3.0e Shield Proficiency)." },
+]
+[classes.magic]
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple", "Martial"], weapons = [], armor = ["light", "medium", "heavy"], shields = ["buckler", "light", "heavy", "tower"] },
+]
+
+[[classes]]
+id = "Commoner (3.0e)"
+name = "Commoner (3.0e)"
+zh_name = "平民 (3.0e)"
+description = "3.0e NPC tradesperson and laborer class with d4 Hit Die, poor saving throws, 2 skill points/level, and proficiency with one chosen simple weapon."
+kind = "npc"
+hit_die = 4
+max_level = 20
+attack = "half"
+fortitude = "poor"
+reflex = "poor"
+will = "poor"
+skill_points = 2
+class_skills = ["Climb", "Craft", "Handle Animal", "Jump", "Listen", "Profession", "Ride", "Spot", "Swim", "Use Rope"]
+page = 38
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Proficient with one simple weapon; not proficient with any other weapons, nor with any type of armor or shields." },
+]
+
+[[classes]]
+id = "Expert (3.0e)"
+name = "Expert (3.0e)"
+zh_name = "专家 (3.0e)"
+description = "3.0e NPC specialist class (6 skill points/level) choosing any ten skills (including 3.0e skills such as Alchemy, Innuendo, Intuit Direction, Pick Pocket, Read Lips, Scry, and Wilderness Lore) as class skills at 1st level."
+kind = "npc"
+hit_die = 6
+max_level = 20
+attack = "three_quarter"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 6
+class_skills = []
+page = 39
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Proficient with all simple weapons and with light armor, but not with medium/heavy armor or shields." },
+  { level = 1, name = "Class Skills (Any Ten)", summary = "At 1st level, an Expert selects any ten skills to be class skills (DMG 3.0e p.39)." },
+]
+[classes.magic]
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple"], weapons = [], armor = ["light"], shields = [] },
+]
+
+[[classes]]
+id = "Warrior (3.0e)"
+name = "Warrior (3.0e)"
+zh_name = "武士 (3.0e)"
+description = "3.0e NPC guard, soldier, and mercenary class with d8 Hit Die, full BAB, good Fortitude save, and proficiency with all simple/martial weapons, all armor, and all shields (including tower shields)."
+kind = "npc"
+hit_die = 8
+max_level = 20
+attack = "full"
+fortitude = "good"
+reflex = "poor"
+will = "poor"
+skill_points = 2
+class_skills = ["Climb", "Handle Animal", "Intimidate", "Jump", "Ride", "Swim"]
+page = 40
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Proficient with all simple and martial weapons, all armor (light, medium, heavy), and all shields (including tower shields under 3.0e Shield Proficiency)." },
+]
+[classes.magic]
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple", "Martial"], weapons = [], armor = ["light", "medium", "heavy"], shields = ["buckler", "light", "heavy", "tower"] },
+]

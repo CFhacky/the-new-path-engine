@@ -1,0 +1,12 @@
+format = "gladius.book"
+id = "chaositech"
+title = "Chaositech"
+zh_title = "混沌科技"
+publisher = "Malhavoc Press"
+edition = "3.5e"
+tier = "third_party"
+stage = "rewritten"
+bahamut_pcc = "data/35e/malhavoc_press/chaositech/_chaositech.pcc"
+includes = [
+  "implants_and_monsters.toml",
+]

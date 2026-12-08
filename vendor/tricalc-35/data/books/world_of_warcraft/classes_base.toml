@@ -1,0 +1,530 @@
+format = "gladius.module"
+
+# ==============================================================================
+# World of Warcraft: The Roleplaying Game (Revised / 2nd Edition, 2005)
+# Chapter 3: Classes — Core Base Classes (9) & Arcane/Healer Path Variants (6)
+# (pp. 56–90)
+#
+# Semantic RAW & Disambiguation Notes:
+#   - All 9 base classes use ` (Warcraft)` IDs (`Arcanist (Warcraft)`,
+#     `Barbarian (Warcraft)`, `Healer (Warcraft)`, `Hunter (Warcraft)`,
+#     `Paladin (Warcraft)`, `Rogue (Warcraft)`, `Scout (Warcraft)`,
+#     `Tinker (Warcraft)`, `Warrior (Warcraft)`), and the 6 Arcane/Healer
+#     sub-paths (`Mage (Warcraft)`, `Necromancer (Warcraft)`,
+#     `Warlock (Warcraft)`, `Druid (Warcraft)`, `Priest (Warcraft)`,
+#     `Shaman (Warcraft)`) are modeled via `choices` + `[[variants]]` + path
+#     spell lists.
+#   - Restored Hunter 1st–4th-level divine spellcasting starting at 4th level
+#     (CL = 1/2 Hunter level, Table 3-10 p. 74), which `wow_classes.lst` omitted.
+#   - Corrected Scout source page to p. 83 (`wow_classes.lst` had typo p. 93).
+# ==============================================================================
+
+[[classes]]
+id = "Arcanist (Warcraft)"
+name = "Arcanist (Warcraft)"
+zh_name = "奥术师 (魔兽)"
+description = "20-level Intellect-based prepared 0th–9th-level arcane spellcaster with d6 Hit Die, Scribe Scroll, 4 bonus Metamagic/Item Creation feats, and one of three Arcane Paths (Mage, Necromancer, or Warlock)."
+kind = "base"
+hit_die = 6
+max_level = 20
+attack = "half"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = ["Concentration", "Craft", "Craft (Trade Skill)", "Decipher Script", "Knowledge", "Profession", "Speak Language", "Spellcraft"]
+page = 56
+feat_pools = [
+  { id = "arcanist_bonus_feat", name = "Arcanist Bonus Feat", levels = [5, 10, 15, 20], allowed_types = ["Metamagic", "ItemCreation"] },
+]
+features = [
+  { level = 1, name = "Weapon & Armor Proficiency", summary = "Proficient with club, dagger, heavy crossbow, light crossbow, and quarterstaff; not proficient with any armor or shield." },
+  { level = 1, name = "Arcane Path, Bonus Path Slot & Forbidden Arts", summary = "Advance in Mage, Necromancer, or Warlock path: +1 bonus spell slot/day per spell level from your path spell list, +1 save DC on path spells, +2 Spellcraft to learn path spells, and path arcana at 1st/4th/8th/12th/16th. Casting spells from another path incurs -2 CL, -2 save DC, and 2%/spell level failure; every 5 Necromancer or Warlock levels shifts alignment 1 step toward Evil (Arcane Corruption)." },
+  { level = 1, name = "Scribe Scroll", summary = "Gain Scribe Scroll as a bonus feat at 1st level." },
+  { level = 4, name = "Path Arcana (4th)", summary = "Mage: Call Elemental 1/day (2/day at 12th, 3/day at 20th). Necromancer: Death Resistance (immune to magical death effects). Warlock: Summoner (bonus Augment Summoning; at 6th, free doubled duration on Conjuration [Summoning] spells)." },
+  { level = 5, name = "Bonus Feat", summary = "Select a Metamagic or Item Creation feat at 5th, 10th, 15th, and 20th level." },
+  { level = 8, name = "Path Arcana (8th)", summary = "Mage: Enhanced Counterspell (+path level on counterspell checks; counter same-school non-Necromancy/Summoning spells of equal level). Necromancer: Animate Dead SLA (path level/2 uses/day, controls 2 HD/level). Warlock: Enslave Outsider (+Knowledge/Spellcraft ranks to planar binding CL and Cha checks)." },
+  { level = 12, name = "Path Arcana (12th)", summary = "Mage: Arcane Adept (+1 CL and +2 save DC on chosen Evocation or Transmutation). Necromancer: Dark Arts (+1 CL and +2 save DC on Necromancy). Warlock: Demonologist (+1 CL and +2 save DC on Conjuration [Summoning])." },
+  { level = 16, name = "Path Arcana (16th)", summary = "Mage: Fire and Frost (+1 memorized [Cold] or [Fire] spell per spell level cast with free Maximize Spell). Necromancer: Create Undead 2/day or Create Greater Undead 1/day. Warlock: Demon Mastery (rebuke/command/bolster outsiders 3 + Cha mod/day)." },
+]
+[classes.casting]
+ability = "INT"
+mode = "prepared"
+power = "arcane"
+slots = [
+  { level = 1, slots = [3, 1] },
+  { level = 2, slots = [4, 2] },
+  { level = 3, slots = [4, 2, 1] },
+  { level = 4, slots = [4, 3, 2] },
+  { level = 5, slots = [4, 3, 2, 1] },
+  { level = 6, slots = [4, 3, 3, 2] },
+  { level = 7, slots = [4, 4, 3, 2, 1] },
+  { level = 8, slots = [4, 4, 3, 3, 2] },
+  { level = 9, slots = [4, 4, 4, 3, 2, 1] },
+  { level = 10, slots = [4, 4, 4, 3, 3, 2] },
+  { level = 11, slots = [4, 4, 4, 4, 3, 2, 1] },
+  { level = 12, slots = [4, 4, 4, 4, 3, 3, 2] },
+  { level = 13, slots = [4, 4, 4, 4, 4, 3, 2, 1] },
+  { level = 14, slots = [4, 4, 4, 4, 4, 3, 3, 2] },
+  { level = 15, slots = [4, 4, 4, 4, 4, 4, 3, 2, 1] },
+  { level = 16, slots = [4, 4, 4, 4, 4, 4, 3, 3, 2] },
+  { level = 17, slots = [4, 4, 4, 4, 4, 4, 4, 3, 2, 1] },
+  { level = 18, slots = [4, 4, 4, 4, 4, 4, 4, 3, 3, 2] },
+  { level = 19, slots = [4, 4, 4, 4, 4, 4, 4, 4, 3, 3] },
+  { level = 20, slots = [4, 4, 4, 4, 4, 4, 4, 4, 4, 4] },
+]
+[classes.magic]
+bonus_feats = [{ level = 1, feat = "Scribe Scroll" }]
+proficiencies = [
+  { level = 1, weapon_groups = [], weapons = ["Club", "Dagger", "Heavy Crossbow", "Light Crossbow", "Quarterstaff"], armor = [], shields = [] },
+]
+choices = [
+  { key = "Arcanist.Path", label = "Arcane Path", at_level = 1, options = [
+    { value = "Mage (Warcraft)", alignments = [], class_skills = ["Diplomacy", "Sense Motive"] },
+    { value = "Necromancer (Warcraft)", alignments = [], class_skills = ["Bluff", "Disguise", "Forgery"] },
+    { value = "Warlock (Warcraft)", alignments = [], class_skills = ["Diplomacy", "Intimidate"] },
+  ] },
+]
+
+[[classes]]
+id = "Barbarian (Warcraft)"
+name = "Barbarian (Warcraft)"
+zh_name = "野蛮人 (魔兽)"
+description = "20-level primal warrior of Azeroth with d12 Hit Die, Fast Movement (+10 ft.), Rage / Greater Rage / Tireless Rage / Mighty Rage, Uncanny Dodge, Trap Sense, and Damage Reduction up to 5/—."
+kind = "base"
+hit_die = 12
+max_level = 20
+attack = "full"
+fortitude = "good"
+reflex = "poor"
+will = "poor"
+skill_points = 4
+class_skills = ["Climb", "Craft", "Craft (Trade Skill)", "Handle Animal", "Intimidate", "Jump", "Listen", "Ride", "Survival", "Swim"]
+page = 62
+features = [
+  { level = 1, name = "Fast Movement, Illiteracy & Rage", summary = "+10 ft. land speed in no/light/medium armor without heavy load; spend 2 skill points or multiclass for literacy; Rage 1/day (+1/day every 4 levels to 6/day at 20th; +4 Str, +4 Sta, +2 morale Will, -2 AC for 3 + improved Sta mod rounds)." },
+  { level = 2, name = "Uncanny Dodge", summary = "Retain Agility bonus to AC when flat-footed or struck by an invisible attacker." },
+  { level = 3, name = "Trap Sense +1", summary = "+1 Reflex save and +1 dodge AC vs. traps (+1 every 3 levels to +6 at 18th)." },
+  { level = 5, name = "Improved Uncanny Dodge", summary = "Cannot be flanked except by a rogue at least 4 levels higher." },
+  { level = 7, name = "Damage Reduction 1/—", summary = "Gain DR 1/— at 7th, rising to 2/— at 10th, 3/— at 13th, 4/— at 16th, and 5/— at 19th." },
+  { level = 11, name = "Greater Rage", summary = "Rage bonuses rise to +6 Str, +6 Sta, and +3 morale on Will saves." },
+  { level = 14, name = "Indomitable Will", summary = "+4 bonus on Will saves to resist Enchantment spells while raging." },
+  { level = 17, name = "Tireless Rage", summary = "No longer fatigued when a rage ends." },
+  { level = 20, name = "Mighty Rage", summary = "Rage bonuses reach +8 Str, +8 Sta, and +4 morale on Will saves." },
+]
+[classes.magic]
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple", "Martial"], weapons = [], armor = ["light", "medium"], shields = ["buckler", "light", "heavy"] },
+]
+
+[[classes]]
+id = "Healer (Warcraft)"
+name = "Healer (Warcraft)"
+zh_name = "治疗者 (魔兽)"
+description = "20-level Spirit-based prepared 0th–9th-level divine spellcaster with 4 skill points/level, Brew Potion, Lesser/Greater Domain progression, and one of three Healer Paths (Druid, Priest, or Shaman)."
+kind = "base"
+hit_die = 8
+max_level = 20
+attack = "three_quarter"
+fortitude = "good"
+reflex = "poor"
+will = "good"
+skill_points = 4
+class_skills = ["Bluff", "Concentration", "Craft", "Craft (Trade Skill)", "Diplomacy", "Heal", "Knowledge (Arcana)", "Knowledge (Religion)", "Knowledge (The Planes)", "Listen", "Profession", "Speak Language", "Spellcraft"]
+page = 65
+feat_pools = [
+  { id = "healer_bonus_feat", name = "Healer Bonus Feat", levels = [5, 10, 15, 20], allowed_types = ["Metamagic", "ItemCreation"], allowed_feats = ["Spell Focus", "Greater Spell Focus"] },
+]
+features = [
+  { level = 1, name = "Weapon & Armor Proficiency & Brew Potion", summary = "Proficient with all simple weapons and light armor (no shields); gain Brew Potion as a bonus feat at 1st level." },
+  { level = 1, name = "Healer's Path, Spontaneous Casting, Turn/Rebuke & Domains", summary = "Choose Druid (spontaneous summon nature's ally; turn/rebuke animals & plants; Animal/Wild domains), Priest (+2 Diplomacy & Knowledge [Religion]; spontaneous cure/inflict; turn/rebuke undead; Faith domains), or Shaman (+2 Craft [Alchemy] & Spellcraft; spontaneous cure/inflict; rebuke favored element / turn opposed element; Elements/Spirits domains). Gain 1st Lesser Domain (1st–3rd domain spells + lesser power) at 1st; upgrades to Greater Domain (4th–9th + greater power) plus 2nd Lesser Domain at 10th; 2nd upgrades to Greater Domain at 20th." },
+  { level = 1, name = "Path Ability (1st)", summary = "Druid: Strider (woodland stride + trackless step) & Animal Companion. Priest: Aegis (+2 divine save bonus 1 + Spt mod/day, +1/2 levels to +11). Shaman: Augur (augury SLA 1/day)." },
+  { level = 4, name = "Path Ability (4th)", summary = "Druid: Wild Shape (raven/raptor 4th, nightsaber cat 8th, dire bear 11th, ancient 15th; extra uses at 6th/7th/10th/14th/18th). Priest: Smite (sacrifice highest slot for +path level divine damage vs. undead/opposed outsiders). Shaman: Flametongue/Frostbrand (sacrifice 1st+ slot for flaming or frost weapon 1 + Spt mod rounds, 1/day at 4th, 2/day at 8th, 3/day at 12th)." },
+  { level = 5, name = "Bonus Feat", summary = "Select a Metamagic feat, Item Creation feat, or Spell Focus at 5th, 10th, 15th, and 20th level." },
+  { level = 8, name = "Path Ability (8th)", summary = "Druid: Dreamwalker (plane shift into the Emerald Dream 1/day from wild lands). Priest: Compel (suggestion SLA 1/day at 8th, 2/day at 14th, 3/day at 20th). Shaman: Ghostwolf (polymorph into ghostly Large wolf 1 hr/level)." },
+  { level = 12, name = "Path Ability (12th)", summary = "Druid: Group Stride (bestow Strider on 6 + Spt mod allies). Priest: Greater Aegis (1/day 30-ft. aura granting +1/2 path level on saves for 1 + Spt mod rounds). Shaman: Purge (targeted dispel check 1d20 + CL [max +10] against beneficial Transmutation spells)." },
+  { level = 16, name = "Path Ability (16th)", summary = "Druid: Greater Dreamwalk (bring Spt mod allies into Emerald Dream) & Timeless Body. Priest: Greater Compulsion (mass suggestion SLA 1/day). Shaman: Rebirth (sacrifice 5th+ slot to resurrect ally slain within 8 hrs 1/day at 16th, 2/day at 20th)." },
+]
+[classes.casting]
+ability = "WIS"
+mode = "prepared"
+power = "divine"
+slots = [
+  { level = 1, slots = [3, 1] },
+  { level = 2, slots = [4, 2] },
+  { level = 3, slots = [4, 2, 1] },
+  { level = 4, slots = [5, 3, 2] },
+  { level = 5, slots = [5, 3, 2, 1] },
+  { level = 6, slots = [5, 3, 3, 2] },
+  { level = 7, slots = [6, 4, 3, 2, 1] },
+  { level = 8, slots = [6, 4, 3, 3, 2] },
+  { level = 9, slots = [6, 4, 4, 3, 2, 1] },
+  { level = 10, slots = [6, 4, 4, 3, 3, 2] },
+  { level = 11, slots = [6, 5, 4, 4, 3, 2, 1] },
+  { level = 12, slots = [6, 5, 4, 4, 3, 3, 2] },
+  { level = 13, slots = [6, 5, 5, 4, 4, 3, 2, 1] },
+  { level = 14, slots = [6, 5, 5, 4, 4, 3, 3, 2] },
+  { level = 15, slots = [6, 5, 5, 5, 4, 4, 3, 2, 1] },
+  { level = 16, slots = [6, 5, 5, 5, 4, 4, 3, 3, 2] },
+  { level = 17, slots = [6, 5, 5, 5, 5, 4, 4, 3, 2, 1] },
+  { level = 18, slots = [6, 5, 5, 5, 5, 4, 4, 3, 3, 2] },
+  { level = 19, slots = [6, 5, 5, 5, 5, 5, 4, 4, 3, 3] },
+  { level = 20, slots = [6, 5, 5, 5, 5, 5, 4, 4, 4, 4] },
+]
+[classes.magic]
+prepared_entire_list = true
+bonus_feats = [{ level = 1, feat = "Brew Potion" }]
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple"], weapons = [], armor = ["light"], shields = [] },
+]
+choices = [
+  { key = "Healer.Path", label = "Healer's Path", at_level = 1, options = [
+    { value = "Druid (Warcraft)", alignments = [], class_skills = ["Handle Animal", "Knowledge (Nature)", "Stealth", "Survival"] },
+    { value = "Priest (Warcraft)", alignments = [], class_skills = ["Gather Information", "Sense Motive"] },
+    { value = "Shaman (Warcraft)", alignments = [], class_skills = ["Intimidate", "Knowledge (Nature)", "Survival"] },
+  ] },
+]
+
+[[classes]]
+id = "Hunter (Warcraft)"
+name = "Hunter (Warcraft)"
+zh_name = "猎人 (魔兽)"
+description = "20-level wilderness marksman and beast-tamer conjuring venomous ranged Stings, adopting animalistic Aspects, taming animal and magical-beast companions, and casting 1st–4th-level divine spells."
+kind = "base"
+hit_die = 8
+max_level = 20
+attack = "full"
+fortitude = "poor"
+reflex = "good"
+will = "poor"
+skill_points = 4
+class_skills = ["Climb", "Craft", "Craft (Trade Skill)", "Handle Animal", "Heal", "Jump", "Knowledge (Nature)", "Listen", "Profession", "Search", "Spot", "Stealth", "Survival", "Swim", "Use Rope"]
+page = 73
+effects = [
+  { phase = "class", action = { action = "modify", modifier = { target = "SKILL.Handle Animal", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Untyped", source = { source = "WoW p.74", reason = "Hunter Animal Empathy" } } }, source = { source = "WoW p.74", reason = "Hunter Animal Empathy" } },
+  { phase = "class", action = { action = "declare_variable", name = "HunterCompanionLVL", initial = { numerator = 0, denominator = 1 } }, source = { source = "WoW p.76", reason = "Hunter Companion tracker" } },
+  { phase = "class", condition = { class_requirement = { specs = [{ kind = "class", value = { class_id = "Hunter (Warcraft)", min_level = 5 } }], min_count = 1 } }, action = { action = "modify_variable", names = ["HunterCompanionLVL"], expression = "ClassLevel_hunter_20_28warcraft_29", source = { source = "WoW p.76", reason = "Hunter Tame Animal level" } }, source = { source = "WoW p.76", reason = "Hunter Tame Animal" } },
+]
+features = [
+  { level = 1, name = "Animal Empathy (+2) & Sting (Serpent Sting)", summary = "+2 Handle Animal; 3/day (+1/day every 5 levels to 7/day at 20th) imbue ranged shot with Sting poison: Serpent Sting (+1 damage + 1 damage/round for Hunter level rounds; learns Scorpid Sting [-1d4 Str & Agy, Fort negates] at 6th and Viper Sting [prevents spellcasting 1 rd, Will negates] at 11th)." },
+  { level = 3, name = "Aspects", summary = "Su: Free action 1/round adopt one continuous animal Aspect: Monkey (3rd: Evasion), Hawk (4th: +1 insight ranged damage per 3 levels, max +5), Beast (8th: trackless + woodland stride), Cheetah (10th: +5 ft. speed per 5 levels), Pack (13th: adjacent allies flank shared foe), Wilds (16th: +4 insight on all saves)." },
+  { level = 4, name = "Spells", summary = "Prepare Spirit-based 1st–4th-level divine spells from the Hunter spell list (CL = 1/2 Hunter level)." },
+  { level = 5, name = "Tame Animal", summary = "Su: Tame an animal of HD <= Hunter level - 2 (Handle Animal DC 18 + HD + Cha mod) as a loyal Hunter Companion." },
+  { level = 7, name = "Eagle Eye", summary = "Ex: Ranged weapon range increments increase to 150% (stacks with Far Shot); +2 Spot and -1 Spot per 20 ft. of distance instead of 10 ft." },
+  { level = 14, name = "Tame Magical Beast", summary = "Su: Tame magical beasts with Tame Animal at a -4 Handle Animal check penalty." },
+]
+[classes.casting]
+ability = "WIS"
+mode = "prepared"
+power = "divine"
+slots = [
+  { level = 4, slots = [0, 0] },
+  { level = 5, slots = [0, 0] },
+  { level = 6, slots = [0, 1] },
+  { level = 7, slots = [0, 1] },
+  { level = 8, slots = [0, 1, 0] },
+  { level = 9, slots = [0, 1, 0] },
+  { level = 10, slots = [0, 1, 1] },
+  { level = 11, slots = [0, 1, 1, 0] },
+  { level = 12, slots = [0, 1, 1, 1] },
+  { level = 13, slots = [0, 1, 1, 1] },
+  { level = 14, slots = [0, 2, 1, 1, 0] },
+  { level = 15, slots = [0, 2, 1, 1, 1] },
+  { level = 16, slots = [0, 2, 2, 1, 1] },
+  { level = 17, slots = [0, 2, 2, 2, 1] },
+  { level = 18, slots = [0, 3, 2, 2, 1] },
+  { level = 19, slots = [0, 3, 3, 3, 2] },
+  { level = 20, slots = [0, 3, 3, 3, 3] },
+]
+[classes.magic]
+prepared_entire_list = true
+first_spell_level = 1
+caster_level_formula = "if(CASTINGLEVEL>=4,floor(CASTINGLEVEL/2),0)"
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple", "Martial"], weapons = [], armor = ["light", "medium"], shields = [] },
+]
+
+[[classes]]
+id = "Paladin (Warcraft)"
+name = "Paladin (Warcraft)"
+zh_name = "圣骑士 (魔兽)"
+description = "20-level Good-aligned champion of the Holy Light wielding Holy Strike / Crusader Strike, radiant Auras (Might, Devotion, Healing, Retribution, Resistance, Wisdom), slot-draining Lay on Hands, Fist of Justice, and 1st–4th-level divine spells."
+kind = "base"
+hit_die = 10
+max_level = 20
+attack = "full"
+fortitude = "good"
+reflex = "poor"
+will = "poor"
+skill_points = 2
+class_skills = ["Concentration", "Craft", "Craft (Trade Skill)", "Diplomacy", "Handle Animal", "Heal", "Knowledge (Military Tactics)", "Knowledge (Nobility and Royalty)", "Knowledge (Religion)", "Profession", "Profession (Military Commander)", "Ride", "Sense Motive"]
+requirements = [
+  { alignment = { allowed = ["LG", "NG", "CG"] } },
+]
+page = 77
+features = [
+  { level = 1, name = "Aura of Good, Detect Undead, Holy Strike & Code of Conduct", summary = "Detect Undead at will (Sp); Holy Strike 1/day (+1/day every 5 levels to 5/day at 20th; melee hit deals +1d6 + Paladin level holy damage and counts as good-aligned); must remain Good-aligned and uphold honor." },
+  { level = 2, name = "Divine Grace", summary = "Add Charisma bonus (if positive) to all saving throws." },
+  { level = 3, name = "Auras & Divine Health", summary = "Immune to all diseases; activate an Aura 1/day at 3rd (+1/day every 3 levels to 6/day at 18th; 5 ft./Cha mod radius for 1 rd/Paladin level): Aura of Might (3rd: +1 sacred damage/3 levels, max +5), Devotion Aura (6th: +1 deflection AC/3 levels, max +5), Healing Aura (9th: fast healing 1), Retribution Aura (12th: melee attackers take 2d4/3d4/4d4 + Cha holy damage), Resistance Aura (15th: SR 5 + Paladin level), Aura of Wisdom (18th: Spt check DC 10 + 2x lvl preserves cast spell slots)." },
+  { level = 4, name = "Turn Undead, Lay on Hands & Spells", summary = "Turn Undead 3 + Cha mod/day (as Priest of level - 3); Lay on Hands (Su: standard action expend all remaining spell slots to heal 5 hp per expended spell-slot level, or deal equal Will-half holy damage to undead via melee touch); Spirit-based 1st–4th-level divine spells (CL = 1/2 Paladin level)." },
+  { level = 5, name = "Crusader Strike", summary = "Ex: Each subsequent Holy Strike against the same creature deals bonus damage equal to Cha bonus x cumulative Holy Strikes landed against it." },
+  { level = 7, name = "Fist of Justice", summary = "Gain Bash as a bonus feat and may use Bash with slashing and piercing weapons as well as bludgeoning weapons." },
+]
+[classes.casting]
+ability = "WIS"
+mode = "prepared"
+power = "divine"
+slots = [
+  { level = 4, slots = [0, 0] },
+  { level = 5, slots = [0, 0] },
+  { level = 6, slots = [0, 1] },
+  { level = 7, slots = [0, 1] },
+  { level = 8, slots = [0, 1, 0] },
+  { level = 9, slots = [0, 1, 0] },
+  { level = 10, slots = [0, 1, 1] },
+  { level = 11, slots = [0, 1, 1, 0] },
+  { level = 12, slots = [0, 1, 1, 1] },
+  { level = 13, slots = [0, 1, 1, 1] },
+  { level = 14, slots = [0, 2, 1, 1, 0] },
+  { level = 15, slots = [0, 2, 1, 1, 1] },
+  { level = 16, slots = [0, 2, 2, 1, 1] },
+  { level = 17, slots = [0, 2, 2, 2, 1] },
+  { level = 18, slots = [0, 3, 2, 2, 1] },
+  { level = 19, slots = [0, 3, 3, 3, 2] },
+  { level = 20, slots = [0, 3, 3, 3, 3] },
+]
+[classes.magic]
+prepared_entire_list = true
+first_spell_level = 1
+caster_level_formula = "if(CASTINGLEVEL>=4,floor(CASTINGLEVEL/2),0)"
+turning_from_level = 4
+turning_mode = "turn"
+bonus_feats = [{ level = 7, feat = "Bash" }]
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple", "Martial"], weapons = [], armor = ["light", "medium", "heavy"], shields = ["buckler", "light", "heavy"] },
+]
+
+[[classes]]
+id = "Rogue (Warcraft)"
+name = "Rogue (Warcraft)"
+zh_name = "潜行者 (魔兽)"
+description = "20-level stealthy operative with 8 skill points/level, Backstab (+1d6 to +10d6), Trapfinding, Evasion, Uncanny Dodge, and 6 Rogue Special Abilities starting at 3rd level (including Finishing Strike, Spell Stopper, Sprint, and Stalk)."
+kind = "base"
+hit_die = 6
+max_level = 20
+attack = "three_quarter"
+fortitude = "poor"
+reflex = "good"
+will = "poor"
+skill_points = 8
+class_skills = ["Appraise", "Balance", "Bluff", "Climb", "Craft", "Craft (Trade Skill)", "Diplomacy", "Disable Device", "Disguise", "Escape Artist", "Forgery", "Gather Information", "Intimidate", "Jump", "Knowledge (Local)", "Listen", "Open Lock", "Perform", "Profession", "Search", "Sense Motive", "Sleight of Hand", "Spot", "Stealth", "Swim", "Tumble", "Use Magic Device", "Use Rope"]
+page = 80
+features = [
+  { level = 1, name = "Weapon & Armor Proficiency, Backstab +1d6 & Trapfinding", summary = "Proficient with simple weapons, hand crossbow, sap, shortbow, short sword, warblade, and light armor (no shields); Backstab +1d6 at 1st (+1d6 every odd level to +10d6 at 19th); Trapfinding." },
+  { level = 2, name = "Evasion", summary = "Take no damage on successful Reflex saves for half damage in light or no armor." },
+  { level = 3, name = "Trap Sense +1 & Rogue Special Abilities", summary = "Trap Sense +1 (+1 every 3 levels to +6 at 18th); gain 1 Rogue Special Ability at 3rd, 6th, 9th, 12th, 15th, and 18th level from Crippling Strike (2 Str damage 1/day per 3 levels), Finishing Strike (follow-up Backstab combo 1–4/day), Improved Evasion, Opportunist, Skill Mastery, Spell Stopper (2x damage for Concentration DC 1/day per 3 levels), Sprint (+10 ft./5 levels 2/day), Stalk (slow-moving invisibility 1/2 level/day), or a bonus Feat." },
+  { level = 4, name = "Uncanny Dodge", summary = "Retain Agility bonus to AC when flat-footed or struck by an invisible attacker." },
+  { level = 8, name = "Improved Uncanny Dodge", summary = "Cannot be flanked except by a rogue at least 4 levels higher." },
+]
+[classes.magic]
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple"], weapons = ["Hand Crossbow", "Sap", "Shortbow", "Short Sword", "Warblade (Warcraft)"], armor = ["light"], shields = [] },
+]
+
+[[classes]]
+id = "Scout (Warcraft)"
+name = "Scout (Warcraft)"
+zh_name = "斥候 (魔兽)"
+description = "20-level wilderness tracker and outrider with 6 skill points/level, good Fortitude and Reflex saves, Wild Healing poultices, Woodland Stride, Trackless Step, Uncanny Dodge, Evasion, Venom Immunity, and pathfinding SLAs."
+kind = "base"
+hit_die = 8
+max_level = 20
+attack = "three_quarter"
+fortitude = "good"
+reflex = "good"
+will = "poor"
+skill_points = 6
+class_skills = ["Climb", "Craft", "Craft (Trade Skill)", "Heal", "Jump", "Knowledge (Military Tactics)", "Knowledge (Nature)", "Listen", "Profession", "Search", "Spot", "Stealth", "Survival", "Swim", "Use Rope"]
+page = 83
+effects = [
+  { phase = "class", action = { action = "modify", modifier = { target = "SKILL.Knowledge (Nature),Survival", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Untyped", source = { source = "WoW p.83", reason = "Scout Nature Sense" } } }, source = { source = "WoW p.83", reason = "Scout Nature Sense" } },
+]
+features = [
+  { level = 1, name = "Track & Nature Sense", summary = "Gain Track as a bonus feat and +2 bonus on Knowledge (Nature) and Survival checks." },
+  { level = 2, name = "Wild Healing", summary = "Ex: With 5+ Survival ranks, spend 1 hr (Survival DC 15) brewing a natural poultice healing (Heal check - 10) hp (1/day per subject; +5 competence on Wild Healing Heal check at 6th, +10 at 10th, +15 at 14th, +20 at 18th)." },
+  { level = 3, name = "Woodland Stride", summary = "Move through natural undergrowth at full speed without damage or impairment." },
+  { level = 4, name = "Trackless Step & Uncanny Dodge", summary = "Leave no trail in natural surroundings; retain Agility bonus to AC when flat-footed." },
+  { level = 5, name = "Trap Sense +1", summary = "+1 Reflex and dodge AC vs. traps (+1 every 3 levels to +6 at 20th)." },
+  { level = 6, name = "Locate Object 1/day", summary = "Sp: Cast locate object 1/day (CL = Scout level)." },
+  { level = 7, name = "Improved Uncanny Dodge", summary = "Cannot be flanked except by a rogue at least 4 levels higher." },
+  { level = 8, name = "Swift Tracker", summary = "Track at normal speed without penalty and at 2x speed at only -10." },
+  { level = 9, name = "Venom Immunity", summary = "Su: Immune to all organic and monster poisons." },
+  { level = 11, name = "Locate Creature 1/day", summary = "Sp: Cast locate creature 1/day (CL = Scout level)." },
+  { level = 12, name = "Evasion", summary = "Take no damage on successful Reflex saves for half damage in light or no armor." },
+  { level = 13, name = "Commune with Nature 1/day", summary = "Sp: Cast commune with nature 1/day (CL = Scout level)." },
+  { level = 16, name = "Find the Path 1/day", summary = "Sp: Cast find the path 1/day (CL = Scout level)." },
+  { level = 20, name = "Wind Walk 1/day", summary = "Sp: Cast wind walk 1/day (CL = Scout level)." },
+]
+[classes.magic]
+bonus_feats = [{ level = 1, feat = "Track" }]
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple", "Martial"], weapons = [], armor = ["light", "medium"], shields = ["buckler", "light", "heavy"] },
+]
+
+[[classes]]
+id = "Tinker (Warcraft)"
+name = "Tinker (Warcraft)"
+zh_name = "技师 (魔兽)"
+description = "20-level Azerothian gadgeteer and siege/steam engineer with 8 skill points/level, 5 bonus Technology feats, Packrat, Scavenge, Cobble rapid construction, Bomb Bouncing, Coolness Under Fire, Evasion / Improved Evasion, and up to 20 points of Energy Resistance."
+kind = "base"
+hit_die = 6
+max_level = 20
+attack = "three_quarter"
+fortitude = "poor"
+reflex = "good"
+will = "good"
+skill_points = 8
+class_skills = ["Appraise", "Concentration", "Craft", "Craft (Technological Device)", "Craft (Trade Skill)", "Decipher Script", "Disable Device", "Forgery", "Knowledge (Dungeoneering)", "Knowledge (Engineering)", "Knowledge (Geography)", "Knowledge (History)", "Knowledge (Local)", "Knowledge (Military Tactics)", "Knowledge (Nature)", "Knowledge (Nobility and Royalty)", "Knowledge (The Planes)", "Open Lock", "Profession", "Search", "Use Magic Device", "Use Technological Device"]
+page = 86
+feat_pools = [
+  { id = "tinker_bonus_feat", name = "Tinker Bonus Feat", levels = [1, 5, 10, 15, 20], allowed_types = ["Technology"], allowed_feats = ["Exotic Weapon Proficiency"] },
+]
+features = [
+  { level = 1, name = "Weapon Proficiency & Bonus Technology Feats", summary = "Proficient with all simple weapons (no armor or shields); gain a bonus Technology feat (or Exotic Weapon Proficiency in a non-firearm technological weapon) at 1st, 5th, 10th, 15th, and 20th level." },
+  { level = 2, name = "Packrat & Scavenge", summary = "Ex: Calculate carrying capacity at +5 effective Strength; Search check (DC 15 + device TS) gathers spare parts worth (Tinker level / 2) x 50 gp in raw materials." },
+  { level = 3, name = "Cobble", summary = "Ex: 1/week (+1/week every 5 levels to 4/week at 18th) make Craft (Technological Device) progress checks once per hour instead of once per week (+5 permanent Malfunction Rating, +1 MR per operation)." },
+  { level = 4, name = "Bomb Bouncing & Evasion", summary = "Ex: Double the range increment of thrown grenade-like weapons; gain Evasion in light or no armor." },
+  { level = 5, name = "Coolness Under Fire", summary = "Ex: 1/day (+1/day every odd level to 8/day at 19th) take 10 on any technological construction, operation, or repair check even under combat stress." },
+  { level = 6, name = "Energy Resistance (5–20)", summary = "Ex: Gain 5 energy resistance (acid, cold, electricity, fire, or sonic; stacks with spells) at 6th, plus +5 more at 12th, 16th, and 20th level." },
+  { level = 14, name = "Improved Evasion", summary = "Ex: Take no damage on successful Reflex saves and only half damage on failed Reflex saves in light or no armor." },
+]
+[classes.magic]
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple"], weapons = [], armor = [], shields = [] },
+]
+
+[[classes]]
+id = "Warrior (Warcraft)"
+name = "Warrior (Warcraft)"
+zh_name = "战士 (魔兽)"
+description = "20-level front-line martial master proficient with all simple/martial weapons, all armor, and all shields (including tower shields), gaining 11 Warrior Bonus Feats across martial, firearm, and battle-shout disciplines."
+kind = "base"
+hit_die = 10
+max_level = 20
+attack = "full"
+fortitude = "good"
+reflex = "poor"
+will = "poor"
+skill_points = 2
+class_skills = ["Climb", "Craft", "Craft (Trade Skill)", "Handle Animal", "Intimidate", "Jump", "Knowledge (Military Tactics)", "Profession (Military Commander)", "Ride", "Swim"]
+page = 88
+feat_pools = [
+  { id = "warrior_bonus_feat", name = "Warrior Bonus Feat", levels = [1, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20], allowed_types = ["Fighter", "Shout"] },
+]
+features = [
+  { level = 1, name = "Weapon & Armor Proficiency & Bonus Feats", summary = "Proficient with all simple and martial weapons, all armor (light, medium, heavy), and all shields (including tower shields); gain a Warrior Bonus Feat at 1st, 2nd, and every even level through 20th." },
+]
+[classes.magic]
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple", "Martial"], weapons = [], armor = ["light", "medium", "heavy"], shields = ["buckler", "light", "heavy", "tower"] },
+]
+
+# ------------------------------------------------------------------------------
+# Section 2: Arcane & Healer Path Variants (6, pp. 58–72)
+# ------------------------------------------------------------------------------
+
+[[variants]]
+id = "wow:variant:arcanist_mage"
+name = "Path of the Mage (Arcanist)"
+target_class = "Arcanist (Warcraft)"
+kind = "class_variant"
+add_class_skills = ["Diplomacy", "Sense Motive"]
+grants = [
+  { level = 1, name = "Summon Familiar", summary = "Su: Obtain an arcane familiar whose progression scales with Mage path level." },
+  { level = 4, name = "Call Elemental", summary = "Sp: Summon an air, earth, fire, or water elemental for 5 min x Int mod 1/day (2/day at 12th, 3/day at 20th)." },
+  { level = 8, name = "Enhanced Counterspell", summary = "Ex: Add Mage path level to counterspell checks and counter same-school equal-level spells (except Necromancy and Summoning)." },
+  { level = 12, name = "Arcane Adept", summary = "Ex: Cast chosen Evocation or Transmutation spells at +1 CL and +2 save DC." },
+  { level = 16, name = "Fire and Frost", summary = "Ex: Memorize 1 extra [Cold] or [Fire] spell per spell level cast with free Maximize Spell." },
+]
+summary = "Kirin Tor / Highborne Mage Path of the Arcanist (WoW p.60): adds Diplomacy and Sense Motive, unlocks the Mage path spell list without Arcane Corruption, and grants Summon Familiar, Call Elemental, Enhanced Counterspell, Arcane Adept, and Fire and Frost."
+page = 60
+
+[[variants]]
+id = "wow:variant:arcanist_necromancer"
+name = "Path of the Necromancer (Arcanist)"
+target_class = "Arcanist (Warcraft)"
+kind = "class_variant"
+add_class_skills = ["Bluff", "Disguise", "Forgery"]
+grants = [
+  { level = 1, name = "Death Touch", summary = "Su: Melee touch slays living target if 1d6/Necromancer level >= current hp (1/day at 1st, 2/day at 9th, 3/day at 18th)." },
+  { level = 4, name = "Death Resistance", summary = "Ex: Immune to all death spells and magical death effects." },
+  { level = 8, name = "Animate Dead", summary = "Su: Animate Dead path level/2 times per day (controlling up to 2 HD/level)." },
+  { level = 12, name = "Dark Arts", summary = "Ex: Cast Necromancy spells at +1 CL and +2 save DC." },
+  { level = 16, name = "Create Undead", summary = "Su: Cast create undead 2/day or create greater undead 1/day at path level." },
+]
+summary = "Scourge / Forsaken Necromancer Path of the Arcanist (WoW p.61): adds Bluff, Disguise, and Forgery, unlocks the Necromancer path spell list (incurring Arcane Corruption every 5 levels), and grants Death Touch, Death Resistance, Animate Dead, Dark Arts, and Create Undead."
+page = 61
+
+[[variants]]
+id = "wow:variant:arcanist_warlock"
+name = "Path of the Warlock (Arcanist)"
+target_class = "Arcanist (Warcraft)"
+kind = "class_variant"
+add_class_skills = ["Diplomacy", "Intimidate"]
+grants = [
+  { level = 1, name = "Fel Companion", summary = "Ex: Bind an evil outsider companion of HD <= path level (max 10 HD; 24-hr, 100 gp/HD ritual)." },
+  { level = 4, name = "Summoner", summary = "Ex: Bonus Augment Summoning feat; at 6th level, double duration of all Conjuration (Summoning) spells." },
+  { level = 8, name = "Enslave Outsider", summary = "Su: Add planar Knowledge or Spellcraft ranks to planar binding CL and Charisma checks." },
+  { level = 12, name = "Demonologist", summary = "Ex: Cast Conjuration (Summoning) spells at +1 CL and +2 save DC." },
+  { level = 16, name = "Demon Mastery", summary = "Su: Rebuke, command, or bolster outsiders 3 + Cha mod times per day." },
+]
+summary = "Fel-wielding Warlock Path of the Arcanist (WoW p.62): adds Diplomacy and Intimidate, unlocks the Warlock path spell list (incurring Arcane Corruption every 5 levels), and grants Fel Companion, Summoner, Enslave Outsider, Demonologist, and Demon Mastery."
+page = 62
+
+[[variants]]
+id = "wow:variant:healer_druid"
+name = "Path of the Druid (Healer)"
+target_class = "Healer (Warcraft)"
+kind = "class_variant"
+add_class_skills = ["Handle Animal", "Knowledge (Nature)", "Stealth", "Survival"]
+grants = [
+  { level = 1, name = "Strider, Animal Companion & Nature Channeling", summary = "Ex: Woodland stride + trackless step, Animal Companion, spontaneous summon nature's ally, turn/rebuke animals & plants, and Animal/Wild domains." },
+  { level = 4, name = "Wild Shape", summary = "Su: Transform into raven/raptor (4th), nightsaber cat (8th), dire bear (11th), or ancient (15th) for 1 hr/level." },
+  { level = 8, name = "Dreamwalker", summary = "Su: Enter the Emerald Dream 1/day from wild terrain as plane shift." },
+  { level = 12, name = "Group Stride", summary = "Ex: Extend Strider to 6 + Spt mod Small–Large companions." },
+  { level = 16, name = "Greater Dreamwalk & Timeless Body", summary = "Su/Ex: Bring Spt mod allies into the Emerald Dream; immune to aging penalties and death from old age." },
+]
+summary = "Cenarion Druid Path of the Healer (WoW p.68): adds Handle Animal, Knowledge (Nature), Stealth, and Survival, unlocks the Druid path spell list plus Animal & Wild domains, and grants Strider, Animal Companion, Wild Shape, Dreamwalker, Group Stride, Greater Dreamwalk, and Timeless Body."
+page = 68
+
+[[variants]]
+id = "wow:variant:healer_priest"
+name = "Path of the Priest (Healer)"
+target_class = "Healer (Warcraft)"
+kind = "class_variant"
+add_class_skills = ["Gather Information", "Sense Motive"]
+grants = [
+  { level = 1, name = "Aegis, Faith Bonus & Undead Channeling", summary = "+2 Diplomacy and Knowledge (Religion); Aegis (+2 to +11 divine save bonus 1 + Spt mod/day); spontaneous cure/inflict, turn/rebuke undead, and Faith domains." },
+  { level = 4, name = "Smite", summary = "Su: Sacrifice highest spell slot for +1 to +16 divine damage against undead or opposed outsiders." },
+  { level = 8, name = "Compel", summary = "Sp: Cast suggestion 1/day (2/day at 14th, 3/day at 20th)." },
+  { level = 12, name = "Greater Aegis", summary = "Su: 1/day 30-ft. aura granting +1/2 path level on saves for 1 + Spt mod rounds." },
+  { level = 16, name = "Greater Compulsion", summary = "Sp: Cast mass suggestion 1/day." },
+]
+summary = "Devout Priest Path of the Healer (WoW p.69): adds Gather Information and Sense Motive (+2 Diplomacy and Knowledge [Religion]), unlocks the Priest path spell list and Faith domains, and grants Aegis, Smite, Compel, Greater Aegis, and Greater Compulsion."
+page = 69
+
+[[variants]]
+id = "wow:variant:healer_shaman"
+name = "Path of the Shaman (Healer)"
+target_class = "Healer (Warcraft)"
+kind = "class_variant"
+add_class_skills = ["Intimidate", "Knowledge (Nature)", "Survival"]
+grants = [
+  { level = 1, name = "Augur, Spirit Lore & Elemental Channeling", summary = "+2 Craft (Alchemy) and Spellcraft; augury SLA 1/day; spontaneous cure/inflict, rebuke favored element / turn opposed element, and Elements & Spirits domains." },
+  { level = 4, name = "Flametongue / Frostbrand", summary = "Su: Sacrifice 1st+ spell slot to imbue wielded weapon with flaming or frost for 1 + Spt mod rounds (1/day at 4th, 2/day at 8th, 3/day at 12th)." },
+  { level = 8, name = "Ghostwolf", summary = "Su: Transform into a ghostly white Large wolf for 1 hr/level." },
+  { level = 12, name = "Purge", summary = "Su: Targeted dispel check (max +10) against beneficial Transmutation spells." },
+  { level = 16, name = "Rebirth", summary = "Su: Sacrifice 5th+ spell slot to resurrect a recently slain ally (dead <= 8 hrs) 1/day (2/day at 20th)." },
+]
+summary = "Horde Shaman Path of the Healer (WoW p.71): adds Intimidate, Knowledge (Nature), and Survival (+2 Craft [Alchemy] and Spellcraft), unlocks the Shaman path spell list plus Elements & Spirits domains, and grants Augur, Flametongue/Frostbrand, Ghostwolf, Purge, and Rebirth."
+page = 71

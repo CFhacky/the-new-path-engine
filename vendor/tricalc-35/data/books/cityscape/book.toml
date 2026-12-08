@@ -1,0 +1,14 @@
+format = "gladius.book"
+id = "cityscape"
+title = "Cityscape: An Essential Guide to Urban Adventuring"
+zh_title = "城市景观"
+publisher = "Wizards of the Coast"
+edition = "3.5e"
+tier = "wotc_supplement"
+stage = "rewritten"
+bahamut_pcc = "data/35e/wizards_of_the_coast/supplement/cityscape/_cityscape.pcc"
+includes = [
+  "classes_and_variants.toml",
+  "feats.toml",
+  "spells_equipment_monsters.toml",
+]

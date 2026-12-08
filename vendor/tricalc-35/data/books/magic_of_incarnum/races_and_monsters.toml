@@ -1,0 +1,379 @@
+format = "gladius.module"
+
+# ==============================================================================
+# Magic of Incarnum — Chapter 1: Playable Races (4, pp. 7–18)
+# & Chapter 7: Monsters and Templates (23 monsters + 3 templates, pp. 169–198)
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# Playable Incarnum Races (4)
+# ------------------------------------------------------------------------------
+
+[[races]]
+id = "Azurin"
+name = "Azurin"
+species_family = "Human"
+branch_axis = "heritage"
+counts_as = ["Human"]
+size = "M"
+speed_feet = 30
+creature_type = "Humanoid"
+subtypes = ["Human", "Incarnum"]
+favored_class = "Soulborn"
+bonus_first_level_feat = true
+playability = "playable"
+level_adjustment = 0
+effects = [
+  { phase = "race", action = { action = "grant_special_ability", name = "Essentia Pool +1 (Ex)" }, source = { source = "Magic of Incarnum, p.8", reason = "Azurin racial essentia" } },
+  { phase = "race", action = { action = "grant_tag", tag = "LANG|Common" }, source = { source = "Magic of Incarnum, p.8", reason = "Automatic languages" } },
+]
+summary = "Medium Humanoid (Human, Incarnum), 30 ft. 1 bonus feat at 1st level; +1 racial essentia pool (creates a 1-point essentia pool if none); Automatic language: Common (Bonus: Any); Favored class: Soulborn; LA +0."
+page = 7
+
+[[races]]
+id = "Duskling"
+name = "Duskling"
+branch_axis = "base"
+size = "M"
+speed_feet = 30
+creature_type = "Fey"
+subtypes = ["Extraplanar", "Incarnum"]
+ability_adjustments = { CON = 2, INT = -2 }
+favored_class = "Totemist"
+vision = ["Low-Light"]
+playability = "playable"
+level_adjustment = 0
+effects = [
+  { phase = "race", action = { action = "grant_special_ability", name = "Essentia Pool +1 (Ex)" }, source = { source = "Magic of Incarnum, p.10", reason = "Duskling racial essentia" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Speed Enhancement (+5 ft./essentia, capacity 1)" }, source = { source = "Magic of Incarnum, p.10", reason = "Duskling racial speed investment" } },
+  { phase = "race", action = { action = "grant_tag", tag = "LANG|Common|Sylvan" }, source = { source = "Magic of Incarnum, p.10", reason = "Automatic languages" } },
+]
+summary = "Medium Fey (Extraplanar, Incarnum), 30 ft. +2 Con, -2 Int; Low-light vision; +1 racial essentia pool; invest up to 1 essentia in racial speed for +5 ft. land speed; Automatic languages: Common, Sylvan; Favored class: Totemist; LA +0."
+page = 10
+
+[[races]]
+id = "Rilkan"
+name = "Rilkan"
+branch_axis = "base"
+size = "M"
+speed_feet = 30
+creature_type = "Humanoid"
+subtypes = ["Reptilian"]
+ability_adjustments = { STR = -2, DEX = 2 }
+favored_class = "Incarnate"
+playability = "playable"
+level_adjustment = 0
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Bluff", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "Magic of Incarnum, p.14", reason = "Rilkan racial skill bonus" } } }, source = { source = "Magic of Incarnum, p.14", reason = "Rilkan racial skill bonus" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Diplomacy", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "Magic of Incarnum, p.14", reason = "Rilkan racial skill bonus" } } }, source = { source = "Magic of Incarnum, p.14", reason = "Rilkan racial skill bonus" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Racial Knowledge (Untrained Knowledge & +1/+2 Competence)" }, source = { source = "Magic of Incarnum, p.14", reason = "Rilkan ancestral memory" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Racial Aid (+3 Aid Another for Rilkans)" }, source = { source = "Magic of Incarnum, p.14", reason = "Rilkan incarnum bond" } },
+  { phase = "race", action = { action = "grant_tag", tag = "LANG|Common" }, source = { source = "Magic of Incarnum, p.14", reason = "Automatic languages" } },
+]
+summary = "Medium Humanoid (Reptilian), 30 ft. -2 Str, +2 Dex; +2 racial Bluff and Diplomacy; Racial Knowledge (all Knowledge checks count as trained, +1 competence bonus or +2 with any shaped soulmeld); +3 bonus when using Aid Another to assist another Rilkan; Automatic language: Common; Favored class: Incarnate; LA +0."
+page = 12
+
+[[races]]
+id = "Skarn"
+name = "Skarn"
+branch_axis = "base"
+size = "M"
+speed_feet = 30
+creature_type = "Humanoid"
+subtypes = ["Reptilian"]
+ability_adjustments = { STR = 2, DEX = -2 }
+favored_class = "Incarnate"
+playability = "playable"
+level_adjustment = 0
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Climb", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "Magic of Incarnum, p.17", reason = "Skarn racial skill bonus" } } }, source = { source = "Magic of Incarnum, p.17", reason = "Skarn racial skill bonus" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Intimidate", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "Magic of Incarnum, p.17", reason = "Skarn racial skill bonus" } } }, source = { source = "Magic of Incarnum, p.17", reason = "Skarn racial skill bonus" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Arm Spines (1d6 piercing light/natural weapon)" }, source = { source = "Magic of Incarnum, p.17", reason = "Skarn arm spines" } },
+  { phase = "race", action = { action = "grant_tag", tag = "LANG|Common" }, source = { source = "Magic of Incarnum, p.17", reason = "Automatic languages" } },
+]
+summary = "Medium Humanoid (Reptilian), 30 ft. +2 Str, -2 Dex; +2 racial Climb and Intimidate; Arm Spines (1 attack/round as primary or off-hand light weapon dealing 1d6 piercing, 20/x2); Automatic language: Common; Favored class: Incarnate; LA +0."
+page = 15
+
+# ------------------------------------------------------------------------------
+# Chapter 7: Monsters (23 entries, including all 12 Incarnum Dragon ages)
+# ------------------------------------------------------------------------------
+
+[[races]]
+id = "Dissolution Ooze"
+name = "Dissolution Ooze"
+branch_axis = "base"
+size = "L"
+speed_feet = 15
+creature_type = "Ooze"
+ability_adjustments = { STR = 4, DEX = -10, CON = 18, WIS = -10, CHA = -10 }
+vision = ["Blindsight (60 ft.)"]
+playability = "non_playable"
+racial_hd = 6
+racial_hit_die = 10
+effects = [
+  { phase = "race", action = { action = "grant_special_ability", name = "Acid (Ex, +1d6 acid)" }, source = { source = "Magic of Incarnum, p.172", reason = "Monster trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Dissolution (Su, Fort DC 22 unshapes soulmeld)" }, source = { source = "Magic of Incarnum, p.172", reason = "Monster trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Incarnum Sense (Su, 60 ft.)" }, source = { source = "Magic of Incarnum, p.172", reason = "Monster trait" } },
+]
+summary = "Large mindless ooze (CR 5, LA —). Speed 15 ft.; Space/Reach 10 ft./5 ft. Slam 1d6 + 1d6 acid plus Dissolution (Su: Fort DC 22 or unshapes 1 random soulmeld, granting ooze +10 temp HP). Blindsight 60 ft., Incarnum Sense 60 ft., ooze traits."
+page = 172
+
+[[true_dragons]]
+species_id = "dragon_incarnum"
+species_name = "Incarnum Dragon"
+id_prefix = "Dragon (Incarnum "
+subtypes = ["Extraplanar", "Incarnum"]
+speed_feet = 40
+base_hd = 4
+emit_standard_dragon_traits = false
+page = 173
+source_book = "Magic of Incarnum"
+tiers = [
+  { size = "T", natural_armor = 2, playability = "playable", level_adjustment = 2, ability_adjustments = { CON = 2, INT = 4, CHA = 4 }, extra_effects = [{ phase = "race", action = { action = "grant_special_ability", name = "Resonating Breath (Su, 15-ft. cone, 1d8 + essentia drain)" }, source = { source = "{source}", reason = "Dragon breath" } }, { phase = "race", action = { action = "grant_special_ability", name = "Soulborn Meldshaping (1 soulmeld, ML 2)" }, source = { source = "{source}", reason = "Incarnum Dragon meldshaping" } }], summary = "CR 4, LA +2. Tiny Dragon (Extraplanar, Incarnum); Walk 40 ft., Fly 100 ft. (average). NA +2. Breath: 15-ft. cone, 1d8 resonant damage + essentia drain (Ref DC 13). Shapes 1 Soulborn soulmeld (ML 2). Immunities: paralysis, sleep, essentia/soulmeld unshaping." },
+  { size = "S", natural_armor = 4, playability = "playable", level_adjustment = 3, ability_adjustments = { STR = 2, CON = 2, INT = 4, CHA = 4 }, extra_effects = [{ phase = "race", action = { action = "grant_special_ability", name = "Resonating Breath (Su, 20-ft. cone, 2d8 + essentia drain)" }, source = { source = "{source}", reason = "Dragon breath" } }, { phase = "race", action = { action = "grant_special_ability", name = "Soulborn Meldshaping (1 soulmeld, ML 4)" }, source = { source = "{source}", reason = "Incarnum Dragon meldshaping" } }], summary = "CR 5, LA +3. Small Dragon (Extraplanar, Incarnum); Walk 40 ft., Fly 150 ft. (poor). NA +4. Breath: 20-ft. cone, 2d8 resonant damage + essentia drain (Ref DC 14). Shapes 1 Soulborn soulmeld (ML 4)." },
+  { size = "S", natural_armor = 7, playability = "playable", level_adjustment = 4, ability_adjustments = { STR = 4, CON = 4, INT = 6, WIS = 2, CHA = 6 }, extra_effects = [{ phase = "race", action = { action = "grant_special_ability", name = "Resonating Breath (Su, 20-ft. cone, 3d8 + essentia drain)" }, source = { source = "{source}", reason = "Dragon breath" } }, { phase = "race", action = { action = "grant_special_ability", name = "Soulborn Meldshaping (2 soulmelds, ML 6)" }, source = { source = "{source}", reason = "Incarnum Dragon meldshaping" } }], summary = "CR 7, LA +4. Small Dragon (Extraplanar, Incarnum); Walk 40 ft., Fly 150 ft. (poor). NA +7. Breath: 20-ft. cone, 3d8 resonant damage + essentia drain (Ref DC 17). Shapes 2 Soulborn soulmelds (ML 6)." },
+  { size = "M", natural_armor = 9, playability = "playable", level_adjustment = 5, ability_adjustments = { STR = 6, CON = 4, INT = 6, WIS = 2, CHA = 6 }, extra_effects = [{ phase = "race", action = { action = "grant_special_ability", name = "Resonating Breath (Su, 30-ft. cone, 4d8 + essentia drain)" }, source = { source = "{source}", reason = "Dragon breath" } }, { phase = "race", action = { action = "grant_special_ability", name = "Soulborn Meldshaping (2 soulmelds, Crown bind, ML 8)" }, source = { source = "{source}", reason = "Incarnum Dragon meldshaping" } }], summary = "CR 9, LA +5. Medium Dragon (Extraplanar, Incarnum); Walk 40 ft., Fly 150 ft. (poor). NA +9. Breath: 30-ft. cone, 4d8 resonant damage + essentia drain (Ref DC 18). Shapes 2 Soulborn soulmelds and binds Crown chakra (ML 8)." },
+  { size = "M", natural_armor = 12, damage_reduction = ["5/magic"], ability_adjustments = { STR = 8, CON = 6, INT = 8, WIS = 4, CHA = 8 }, summary = "CR 11, LA —. Medium Dragon (Extraplanar, Incarnum); Walk 40 ft., Fly 150 ft. (poor). NA +12, DR 5/magic, SR 19, Frightful Presence. Breath: 30-ft. cone, 5d8 resonant + essentia drain. Shapes 3 Soulborn soulmelds, 1 bind (Crown, ML 10)." },
+  { size = "L", natural_armor = 14, damage_reduction = ["5/magic"], ability_adjustments = { STR = 8, CON = 8, INT = 10, WIS = 4, CHA = 10 }, summary = "CR 13, LA — (corrects printed +0 table misprint per standard True Dragon LA cutoff). Large Dragon (Extraplanar, Incarnum); Walk 40 ft., Fly 150 ft. (poor). NA +14, DR 5/magic, SR 21. Breath: 40-ft. cone, 6d8 resonant. Shapes 3 Soulborn soulmelds, Crown bind (ML 12)." },
+  { size = "L", natural_armor = 17, damage_reduction = ["10/magic"], ability_adjustments = { STR = 10, CON = 10, INT = 10, WIS = 6, CHA = 10 }, summary = "CR 16, LA —. Large Dragon (Extraplanar, Incarnum); Walk 40 ft., Fly 150 ft. (poor). NA +17, DR 10/magic, SR 23. Breath: 40-ft. cone, 7d8 resonant. Shapes 4 Soulborn soulmelds, Crown bind (ML 14)." },
+  { size = "H", natural_armor = 19, damage_reduction = ["10/magic"], ability_adjustments = { STR = 12, DEX = -2, CON = 10, INT = 12, WIS = 8, CHA = 12 }, summary = "CR 18, LA —. Huge Dragon (Extraplanar, Incarnum); Walk 40 ft., Fly 150 ft. (poor). NA +19, DR 10/magic, SR 25. Breath: 50-ft. cone, 8d8 resonant. Shapes 4 Soulborn soulmelds, 2 binds (Brow, Crown; ML 16)." },
+  { size = "H", natural_armor = 22, damage_reduction = ["15/magic"], ability_adjustments = { STR = 14, DEX = -2, CON = 12, INT = 12, WIS = 8, CHA = 12 }, summary = "CR 20, LA —. Huge Dragon (Extraplanar, Incarnum); Walk 40 ft., Fly 150 ft. (poor). NA +22, DR 15/magic, SR 27. Breath: 50-ft. cone, 9d8 resonant. Shapes 5 Soulborn soulmelds, 2 binds (Brow, Crown; ML 18)." },
+  { size = "H", natural_armor = 24, damage_reduction = ["15/magic"], ability_adjustments = { STR = 16, DEX = -2, CON = 12, INT = 14, WIS = 10, CHA = 14 }, summary = "CR 21, LA —. Huge Dragon (Extraplanar, Incarnum); Walk 40 ft., Fly 150 ft. (poor). NA +24, DR 15/magic, SR 29, Consume Soulmeld bite. Breath: 50-ft. cone, 10d8 resonant. Shapes 5 Soulborn soulmelds, 2 binds (Brow, Crown; ML 20)." },
+  { size = "G", natural_armor = 25, damage_reduction = ["20/magic"], ability_adjustments = { STR = 18, DEX = -2, CON = 14, INT = 14, WIS = 10, CHA = 14 }, summary = "CR 22, LA —. Gargantuan Dragon (Extraplanar, Incarnum); Walk 40 ft., Fly 200 ft. (clumsy). NA +25, DR 20/magic, SR 31, Consume Soulmeld bite. Breath: 60-ft. cone, 11d8 resonant. Shapes 6 Soulborn soulmelds, 2 binds (Brow, Crown; ML 22)." },
+  { size = "G", natural_armor = 28, damage_reduction = ["20/magic"], ability_adjustments = { STR = 20, DEX = -2, CON = 14, INT = 16, WIS = 12, CHA = 16 }, summary = "CR 24, LA —. Gargantuan Dragon (Extraplanar, Incarnum); Walk 40 ft., Fly 200 ft. (clumsy). NA +28, DR 20/magic, SR 33, Consume Soulmeld bite. Breath: 60-ft. cone, 12d8 resonant. Shapes 6 Soulborn soulmelds, 3 binds (Brow, Crown, Throat; ML 24)." },
+]
+
+[[races]]
+id = "Giant (Totem)"
+name = "Totem Giant"
+species_family = "Giant"
+branch_axis = "subrace"
+counts_as = ["Giant"]
+size = "L"
+speed_feet = 40
+creature_type = "Giant"
+subtypes = ["Incarnum"]
+ability_adjustments = { STR = 12, DEX = 2, CON = 8, WIS = 4 }
+favored_class = "Totemist"
+vision = ["Darkvision (60 ft.)", "Low-Light"]
+playability = "playable"
+level_adjustment = 4
+racial_hd = 13
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 10, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Magic of Incarnum, p.178", reason = "Natural armor" } } }, source = { source = "Magic of Incarnum, p.178", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Innate Totemist Meldshaping (2 soulmelds, Totem chakra bind, 3 base essentia)" }, source = { source = "Magic of Incarnum, p.178", reason = "Totem Giant meldshaping" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Rock Throwing (120 ft.) & Rock Catching (+4 Reflex)" }, source = { source = "Magic of Incarnum, p.178", reason = "Giant traits" } },
+  { phase = "race", action = { action = "grant_tag", tag = "LANG|Giant" }, source = { source = "Magic of Incarnum, p.178", reason = "Automatic languages" } },
+]
+summary = "Large Giant (Incarnum), CR 10, 13d8 RHD, LA +4. Speed 40 ft.; NA +10; Space/Reach 10 ft./10 ft.; 2 slams 1d4. Shapes 2 Totemist soulmelds, binds 1 to Totem chakra (+1 capacity), base essentia pool 3; Rock Throwing (120 ft.) & Rock Catching; Favored class: Totemist."
+page = 178
+
+[[races]]
+id = "Incarnum Golem"
+name = "Incarnum Golem"
+branch_axis = "base"
+size = "L"
+speed_feet = 30
+creature_type = "Construct"
+subtypes = ["Incarnum"]
+ability_adjustments = { STR = 8, DEX = 2, CHA = -10 }
+vision = ["Darkvision (60 ft.)", "Low-Light"]
+playability = "non_playable"
+racial_hd = 11
+racial_hit_die = 10
+damage_reduction = ["5/adamantine"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Magic of Incarnum, p.179", reason = "Natural armor" } } }, source = { source = "Magic of Incarnum, p.179", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Adaptive Attack (Ex, cumulative +1 hit/dmg up to +5)" }, source = { source = "Magic of Incarnum, p.179", reason = "Monster trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Fast Healing 5 (Ex)" }, source = { source = "Magic of Incarnum, p.179", reason = "Monster trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Immunity to Magic (Ex)" }, source = { source = "Magic of Incarnum, p.179", reason = "Monster trait" } },
+]
+summary = "Large Construct (Incarnum), CR 10, LA —. Speed 30 ft.; Space/Reach 10 ft./10 ft.; NA +8, DR 5/adamantine, Fast Healing 5, Immunity to Magic. 2 slams 2d8 plus Adaptive Attack (+1 cumulative insight hit/dmg per round hitting a living foe, max +5)."
+page = 179
+
+[[races]]
+id = "Incarnum Wraith"
+name = "Incarnum Wraith"
+branch_axis = "base"
+size = "M"
+speed_feet = 0
+creature_type = "Undead"
+subtypes = ["Incarnum", "Incorporeal"]
+ability_adjustments = { DEX = 4, INT = -4, WIS = 4, CHA = 8 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 6
+racial_hit_die = 12
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Deflection", source = { source = "Magic of Incarnum, p.180", reason = "Deflection bonus" } } }, source = { source = "Magic of Incarnum, p.180", reason = "Deflection bonus" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Essentia Drain (Su, 1d4 essentia or Con damage, Fort DC 17)" }, source = { source = "Magic of Incarnum, p.180", reason = "Monster trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Create Spawn (Su)" }, source = { source = "Magic of Incarnum, p.180", reason = "Monster trait" } },
+]
+summary = "Medium Undead (Incarnum, Incorporeal), CR 5, LA —. Fly 40 ft. (good); Deflection +4. Incorporeal touch 1d4 plus Essentia Drain (Fort DC 17 or 1d4 essentia lost, overflow/non-incarnum dealt as Con damage) and Create Spawn (humanoids with essentia rise in 1d4 rounds)."
+page = 180
+
+[[races]]
+id = "Midnight Construct"
+name = "Midnight Construct"
+branch_axis = "base"
+size = "L"
+speed_feet = 40
+creature_type = "Construct"
+subtypes = ["Incarnum"]
+ability_adjustments = { STR = 22, DEX = 2 }
+vision = ["Darkvision (60 ft.)", "Low-Light"]
+playability = "non_playable"
+racial_hd = 10
+racial_hit_die = 10
+damage_reduction = ["5/magic"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 12, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Magic of Incarnum, p.185", reason = "Natural armor" } } }, source = { source = "Magic of Incarnum, p.185", reason = "Natural armor" } },
+]
+summary = "Large Construct (Incarnum), CR 7, LA —. Speed 40 ft.; Space/Reach 10 ft./10 ft.; NA +12, DR 5/magic. 2 slams 1d8 (magic). +10 racial Hide in darkness/shadow; customizable with Combat Power, DR, Land/Fly Speed, and Deadly Aura via Conjure Midnight Construct."
+page = 185
+
+[[tiered_species]]
+species_id = "midnight_construct"
+species_family = "Midnight Construct"
+chassis = "summon_tier"
+creature_type = "Construct"
+subtypes = ["Incarnum"]
+counts_as = ["Midnight Construct"]
+speed_feet = 40
+racial_hit_die = 10
+vision = ["Darkvision (60 ft.)", "Low-Light"]
+page = 184
+source_book = "Magic of Incarnum"
+tiers = [
+  { id = "Midnight Construct (Lesser)", name = "Midnight Construct, Lesser", tier_label = "Lesser", size = "M", racial_hd = 4, natural_armor = 6, damage_reduction = ["2/magic"], ability_adjustments = { STR = 10, DEX = 4 }, summary = "Medium Construct (Incarnum), CR 3, LA —. Speed 40 ft.; NA +6, DR 2/magic. 1 slam 1d6 (magic). +10 racial Hide in shadowy illumination or darkness; customizable via Conjure Lesser Midnight Construct essentia investments." },
+  { id = "Midnight Construct (Greater)", name = "Midnight Construct, Greater", tier_label = "Greater", size = "H", racial_hd = 16, speed_feet = 50, natural_armor = 18, page = 185, damage_reduction = ["10/magic"], ability_adjustments = { STR = 30 }, summary = "Huge Construct (Incarnum), CR 10, LA —. Speed 50 ft.; Space/Reach 15 ft./15 ft.; NA +18, DR 10/magic. 2 slams 2d6 (magic). +10 racial Hide in darkness/shadow; customizable with Teleportation and Soulburning Aura via Conjure Greater Midnight Construct." },
+]
+
+[[races]]
+id = "Souleater"
+name = "Souleater"
+branch_axis = "base"
+size = "L"
+speed_feet = 30
+creature_type = "Outsider"
+subtypes = ["Evil", "Extraplanar", "Incarnum"]
+ability_adjustments = { STR = 10, DEX = 2, CON = 10, WIS = 2, CHA = 4 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 8
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Magic of Incarnum, p.194", reason = "Natural armor" } } }, source = { source = "Magic of Incarnum, p.194", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Consume Soul (Su, 30 ft.)" }, source = { source = "Magic of Incarnum, p.194", reason = "Monster trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Soulless Aura (Su, 30 ft., 1 persistent negative level)" }, source = { source = "Magic of Incarnum, p.194", reason = "Monster trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Vulnerability to Turning (Ex)" }, source = { source = "Magic of Incarnum, p.194", reason = "Monster trait" } },
+]
+summary = "Large Outsider (Evil, Extraplanar, Incarnum), CR 7, LA —. Speed 30 ft.; Space/Reach 10 ft./10 ft.; NA +8, Telepathy 100 ft. Bite 2d6 and 2 claws 1d6; Soulless Aura (30 ft. bestows 1 persistent negative level); Consume Soul (+10 HP, +1 hit/saves per death within 30 ft.); Vulnerability to Turning (Fort DC 10 + turning level or dazed 1 rd)."
+page = 194
+
+[[races]]
+id = "Soulspark"
+name = "Soulspark"
+branch_axis = "base"
+size = "T"
+speed_feet = 20
+creature_type = "Outsider"
+subtypes = ["Incarnum", "Native"]
+ability_adjustments = { STR = 2, DEX = 8, CON = 4, INT = -4, WIS = 2, CHA = 6 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 6
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 3, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Magic of Incarnum, p.197", reason = "Natural armor" } } }, source = { source = "Magic of Incarnum, p.197", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Amorphous (Ex) & Soul Blast (Su, 5 ft.)" }, source = { source = "Magic of Incarnum, p.197", reason = "Soulspark traits" } },
+]
+summary = "Tiny Outsider (Incarnum, Native + alignment subtype), CR 5, LA —. Walk 20 ft., Fly 30 ft. (perfect); NA +3, DR 5/opposed alignment, Amorphous. 5-ft. Soul Blast ranged attack (1d8 + Cha bonus); natural soulsparks have 6 essentia."
+page = 197
+
+[[tiered_species]]
+species_id = "soulspark"
+species_family = "Soulspark"
+chassis = "summon_tier"
+creature_type = "Outsider"
+subtypes = ["Incarnum", "Native"]
+counts_as = ["Soulspark"]
+speed_feet = 20
+racial_hit_die = 8
+vision = ["Darkvision (60 ft.)"]
+page = 197
+source_book = "Magic of Incarnum"
+base_effects = [
+  { phase = "race", action = { action = "grant_special_ability", name = "Amorphous (Ex) & Soul Blast (Su, 5 ft.)" }, source = { source = "{source}", reason = "Soulspark traits" } },
+]
+tiers = [
+  { id = "Soulspark (Least)", name = "Least Soulspark", tier_label = "Least", size = "T", racial_hd = 2, natural_armor = 1, ability_adjustments = { DEX = 2, CON = 4, INT = -4, WIS = 2, CHA = 2 }, summary = "Tiny Outsider (Incarnum, Native + alignment subtype), CR 1, LA —. Walk 20 ft., Fly 30 ft. (perfect); NA +1, DR 1/opposed alignment, Amorphous (immune to critical hits and flanking). 5-ft. Soul Blast ranged attack (1d4 + Cha bonus); natural soulsparks have 2 essentia for Offense/Defense/Healing." },
+  { id = "Soulspark (Lesser)", name = "Lesser Soulspark", tier_label = "Lesser", size = "T", racial_hd = 4, natural_armor = 2, ability_adjustments = { DEX = 4, CON = 4, INT = -4, WIS = 2, CHA = 4 }, summary = "Tiny Outsider (Incarnum, Native + alignment subtype), CR 3, LA —. Walk 20 ft., Fly 30 ft. (perfect); NA +2, DR 3/opposed alignment, Amorphous. 5-ft. Soul Blast ranged attack (1d6 + Cha bonus); natural soulsparks have 4 essentia." },
+  { id = "Soulspark (Greater)", name = "Greater Soulspark", tier_label = "Greater", size = "T", racial_hd = 8, natural_armor = 4, ability_adjustments = { STR = 2, DEX = 10, CON = 4, INT = -4, WIS = 2, CHA = 10 }, summary = "Tiny Outsider (Incarnum, Native + alignment subtype), CR 7, LA —. Walk 20 ft., Fly 30 ft. (perfect); NA +4, DR 10/opposed alignment, Amorphous. 5-ft. Soul Blast ranged attack (2d6 + Cha bonus); natural soulsparks have 8 essentia." },
+]
+
+# ------------------------------------------------------------------------------
+# Chapter 7: Templates (3)
+# ------------------------------------------------------------------------------
+
+[[templates]]
+id = "Lost"
+name = "Lost"
+kind = "acquired"
+playability = "non_playable"
+cr_adjustment = 1
+ability_adjustments = { STR = 4, CON = 4, INT = -6 }
+stat_minimums = { INT = 3 }
+subtypes = ["Incarnum"]
+type_tags = ["Template", "Acquired", "Incarnum"]
+requirements = [
+  { alignment = { allowed = ["LE", "NE", "CE"] } },
+  { stat = { stat = "INT", min = 3 } },
+]
+effects = [
+  { phase = "template", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 3, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Magic of Incarnum, p.183", reason = "Lost natural armor" } } }, source = { source = "Magic of Incarnum, p.183", reason = "Lost natural armor" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Lost Emotion (Su: Bile of Hatred, Fury of Wrath, Mirror of Despair, or Song of Misery)" }, source = { source = "Magic of Incarnum, p.183", reason = "Lost emotion" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Twisted Mind (Ex: reroll failed mind-affecting save 1 round later)" }, source = { source = "Magic of Incarnum, p.183", reason = "Lost trait" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Damage Reduction ceil(TL/2)/magic (max 10/magic)" }, source = { source = "Magic of Incarnum, p.183", reason = "Lost DR" } },
+]
+summary = "Acquired template for living corporeal creatures of Int 3+ corrupted by raw emotional incarnum (becomes evil; LA —, CR +1). +4 Str, +4 Con, -6 Int (min 1); +3 natural armor; +10 ft. land speed; slam attack (magic); DR ceil(TL/2)/magic (max 10); Twisted Mind; and 1 Lost Emotion (Bile of Hatred, Fury of Wrath, Mirror of Despair, or Song of Misery)."
+page = 183
+
+[[templates]]
+id = "Necrocarnum Zombie"
+name = "Necrocarnum Zombie"
+kind = "acquired"
+playability = "non_playable"
+ability_adjustments = { STR = 4, DEX = 4 }
+hit_die_override = "d12"
+type_override = "Undead"
+subtypes = ["Evil", "Incarnum"]
+vision = ["Darkvision (60 ft.)"]
+damage_reduction = ["5/magic and slashing"]
+type_tags = ["Template", "Acquired", "Undead", "Incarnum"]
+effects = [
+  { phase = "template", action = { action = "grant", entity = { ruleset = "dnd35", source = "phb", entity_type = "feat", key = "toughness" }, ignore_prerequisites = true }, source = { source = "Magic of Incarnum, p.188", reason = "Necrocarnum Zombie bonus feat" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Essentia Pool 1 + floor(HD/6) (Incarnum Defense +E AC/saves, Incarnum Speed +10*E ft. & +2*E init)" }, source = { source = "Magic of Incarnum, p.188", reason = "Necrocarnum Zombie incarnum abilities" } },
+]
+summary = "Acquired undead template for corporeal living corpses animated via necrocarnum (NE, LA —). Type becomes Undead (Evil, Incarnum), all RHD become d12 (drops class HD), +4 Str, +4 Dex, no Con/Int, Wis 10, Cha 1, 3/4 BAB, good Ref, DR 5/magic and slashing, bonus Toughness, slam attack, and essentia pool 1 + floor(HD/6) fueling Incarnum Defense (+E AC/saves) and Incarnum Speed (+10*E ft. speed, +2*E init)."
+page = 188
+
+[[templates]]
+id = "Soulfused Construct"
+name = "Soulfused Construct"
+kind = "acquired"
+playability = "playable"
+level_adjustment = 1
+cr_adjustment = 1
+ability_adjustments = { DEX = 2, CHA = 4 }
+subtypes = ["Incarnum", "Living Construct"]
+type_tags = ["Template", "Acquired", "Construct", "Incarnum"]
+requirements = [
+  { race_matches = { specs = [{ kind = "creature_type", value = "Construct" }], min_count = 1 } },
+]
+effects = [
+  { phase = "template", action = { action = "grant_special_ability", name = "Essentia Pool 1 + floor(HD/6) & Soulbound Resistance (+E saves)" }, source = { source = "Magic of Incarnum, p.196", reason = "Soulfused Construct essentia" } },
+]
+summary = "Acquired template for mindless Constructs infused with living soulstuff (CR +1, LA +1). Gains Living Construct and Incarnum subtypes (retains No Con, loses mindless immunity, gains Int 3d6 & Wis 10+1d6, feats, and skills), +2 Dex, +4 Cha, essentia pool 1 + floor(HD/6), and Soulbound Resistance (+E resistance on all saves)."
+page = 196

@@ -1,0 +1,466 @@
+format = "gladius.module"
+
+# ==============================================================================
+# Tome of Battle — Chapter 6 & 7: Nine Swords of Legacy & Magic Items (pp. 131–150)
+# ==============================================================================
+
+# ==============================================================================
+# Weapon Special Abilities (2)
+# ==============================================================================
+
+[[equipment_modifiers]]
+id = "Aptitude"
+name = "Aptitude"
+plus = 1
+type_tags = ["SpecialAbility", "Magic", "Weapon", "Plus1Equivalent"]
+item_types = ["Magic"]
+page = 148
+summary = "+1 bonus equivalent; wielder applies any weapon-specific feats (Weapon Focus, Weapon Specialization, Improved Critical, etc.) to this weapon, or gains +1 attack and +1 damage if those feats already match this weapon's type. Faint transmutation; CL 7th."
+
+[[equipment_modifiers]]
+id = "Martial Discipline"
+name = "Martial Discipline"
+plus = 1
+type_tags = ["SpecialAbility", "Magic", "Weapon", "Plus1Equivalent"]
+item_types = ["Magic"]
+page = 148
+summary = "+1 bonus equivalent (keyed to 1 of the 9 martial disciplines); grants +1 attack if wielder knows >=1 maneuver of that discipline, rising to +3 attack when initiating a maneuver (or fighting in a stance) of that discipline. Faint evocation; CL 5th."
+
+# ==============================================================================
+# Martial Scripts (1)
+# ==============================================================================
+
+[[equipment]]
+id = "Martial Script"
+name = "Martial Script"
+cost_gp = 50.0
+weight_lb = 0.0
+slot = "none"
+type_tags = ["Magic", "Consumable", "MartialScript"]
+page = 147
+summary = "Single-use slip storing 1 martial maneuver (market price = IL x maneuver level x 50 gp; 50 gp baseline for 1st-level maneuver at IL 1). Standard/initiation activation; Martial Lore DC 20 + maneuver level if unread. Faint to strong divination."
+
+# ==============================================================================
+# Discipline Wondrous Items & Rings — Novice (3,000 gp), Scholar (15,000 gp), Master (45,000 gp) (27)
+# ==============================================================================
+
+[[equipment]]
+id = "Crown of White Ravens (Novice)"
+name = "Crown of White Ravens (Novice)"
+cost_gp = 3000.0
+weight_lb = 1.0
+slot = "head"
+type_tags = ["Magic", "Wondrous", "Head"]
+page = 149
+summary = "After 24 hours worn, grants knowledge of 1 predetermined White Raven maneuver (not stance) of <=3rd level if prerequisites are met (1/encounter if non-adept, or readied normally; does not satisfy PrC/feat prerequisites). Faint divination; CL 5th."
+
+[[equipment]]
+id = "Crown of White Ravens (Scholar)"
+name = "Crown of White Ravens (Scholar)"
+cost_gp = 15000.0
+weight_lb = 1.0
+slot = "head"
+type_tags = ["Magic", "Wondrous", "Head"]
+page = 149
+summary = "After 24 hours worn, grants knowledge of 1 predetermined White Raven maneuver (not stance) of <=6th level if prerequisites are met (1/encounter if non-adept, or readied normally; does not satisfy PrC/feat prerequisites). Moderate divination; CL 11th."
+
+[[equipment]]
+id = "Crown of White Ravens (Master)"
+name = "Crown of White Ravens (Master)"
+cost_gp = 45000.0
+weight_lb = 1.0
+slot = "head"
+type_tags = ["Magic", "Wondrous", "Head"]
+page = 149
+summary = "After 24 hours worn, grants knowledge of 1 predetermined White Raven maneuver (not stance) of <=9th level if prerequisites are met (1/encounter if non-adept, or readied normally; does not satisfy PrC/feat prerequisites). Strong divination; CL 17th."
+
+[[equipment]]
+id = "Desert Wind Cloak (Novice)"
+name = "Desert Wind Cloak (Novice)"
+cost_gp = 3000.0
+weight_lb = 1.0
+slot = "special"
+type_tags = ["Magic", "Wondrous", "Cloak"]
+page = 149
+summary = "Shoulders slot. After 24 hours worn, grants knowledge of 1 predetermined Desert Wind maneuver (not stance) of <=3rd level if prerequisites are met (1/encounter if non-adept, or readied normally). Faint divination; CL 5th."
+
+[[equipment]]
+id = "Desert Wind Cloak (Scholar)"
+name = "Desert Wind Cloak (Scholar)"
+cost_gp = 15000.0
+weight_lb = 1.0
+slot = "special"
+type_tags = ["Magic", "Wondrous", "Cloak"]
+page = 149
+summary = "Shoulders slot. After 24 hours worn, grants knowledge of 1 predetermined Desert Wind maneuver (not stance) of <=6th level if prerequisites are met (1/encounter if non-adept, or readied normally). Moderate divination; CL 11th."
+
+[[equipment]]
+id = "Desert Wind Cloak (Master)"
+name = "Desert Wind Cloak (Master)"
+cost_gp = 45000.0
+weight_lb = 1.0
+slot = "special"
+type_tags = ["Magic", "Wondrous", "Cloak"]
+page = 149
+summary = "Shoulders slot. After 24 hours worn, grants knowledge of 1 predetermined Desert Wind maneuver (not stance) of <=9th level if prerequisites are met (1/encounter if non-adept, or readied normally). Strong divination; CL 17th."
+
+[[equipment]]
+id = "Devoted Spirit Amulet (Novice)"
+name = "Devoted Spirit Amulet (Novice)"
+cost_gp = 3000.0
+weight_lb = 0.0
+slot = "neck"
+type_tags = ["Magic", "Wondrous", "Amulet", "Neck"]
+page = 149
+summary = "After 24 hours worn, grants knowledge of 1 predetermined Devoted Spirit maneuver (not stance) of <=3rd level if prerequisites are met (1/encounter if non-adept, or readied normally). Faint divination; CL 5th."
+
+[[equipment]]
+id = "Devoted Spirit Amulet (Scholar)"
+name = "Devoted Spirit Amulet (Scholar)"
+cost_gp = 15000.0
+weight_lb = 0.0
+slot = "neck"
+type_tags = ["Magic", "Wondrous", "Amulet", "Neck"]
+page = 149
+summary = "After 24 hours worn, grants knowledge of 1 predetermined Devoted Spirit maneuver (not stance) of <=6th level if prerequisites are met (1/encounter if non-adept, or readied normally). Moderate divination; CL 11th."
+
+[[equipment]]
+id = "Devoted Spirit Amulet (Master)"
+name = "Devoted Spirit Amulet (Master)"
+cost_gp = 45000.0
+weight_lb = 0.0
+slot = "neck"
+type_tags = ["Magic", "Wondrous", "Amulet", "Neck"]
+page = 149
+summary = "After 24 hours worn, grants knowledge of 1 predetermined Devoted Spirit maneuver (not stance) of <=9th level if prerequisites are met (1/encounter if non-adept, or readied normally). Strong divination; CL 17th."
+
+[[equipment]]
+id = "Iron Heart Vest (Novice)"
+name = "Iron Heart Vest (Novice)"
+cost_gp = 3000.0
+weight_lb = 1.0
+slot = "special"
+type_tags = ["Magic", "Wondrous", "Vest"]
+page = 149
+summary = "Torso slot. After 24 hours worn, grants knowledge of 1 predetermined Iron Heart maneuver (not stance) of <=3rd level if prerequisites are met (1/encounter if non-adept, or readied normally). Faint divination; CL 5th."
+
+[[equipment]]
+id = "Iron Heart Vest (Scholar)"
+name = "Iron Heart Vest (Scholar)"
+cost_gp = 15000.0
+weight_lb = 1.0
+slot = "special"
+type_tags = ["Magic", "Wondrous", "Vest"]
+page = 149
+summary = "Torso slot. After 24 hours worn, grants knowledge of 1 predetermined Iron Heart maneuver (not stance) of <=6th level if prerequisites are met (1/encounter if non-adept, or readied normally). Moderate divination; CL 11th."
+
+[[equipment]]
+id = "Iron Heart Vest (Master)"
+name = "Iron Heart Vest (Master)"
+cost_gp = 45000.0
+weight_lb = 1.0
+slot = "special"
+type_tags = ["Magic", "Wondrous", "Vest"]
+page = 149
+summary = "Torso slot. After 24 hours worn, grants knowledge of 1 predetermined Iron Heart maneuver (not stance) of <=9th level if prerequisites are met (1/encounter if non-adept, or readied normally). Strong divination; CL 17th."
+
+[[equipment]]
+id = "Ring of the Diamond Mind (Novice)"
+name = "Ring of the Diamond Mind (Novice)"
+cost_gp = 3000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Magic", "Ring"]
+page = 149
+summary = "After 24 hours worn, grants knowledge of 1 predetermined Diamond Mind maneuver (not stance) of <=3rd level if prerequisites are met (1/encounter if non-adept, or readied normally). Faint divination; CL 5th."
+
+[[equipment]]
+id = "Ring of the Diamond Mind (Scholar)"
+name = "Ring of the Diamond Mind (Scholar)"
+cost_gp = 15000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Magic", "Ring"]
+page = 149
+summary = "After 24 hours worn, grants knowledge of 1 predetermined Diamond Mind maneuver (not stance) of <=6th level if prerequisites are met (1/encounter if non-adept, or readied normally). Moderate divination; CL 11th."
+
+[[equipment]]
+id = "Ring of the Diamond Mind (Master)"
+name = "Ring of the Diamond Mind (Master)"
+cost_gp = 45000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Magic", "Ring"]
+page = 149
+summary = "After 24 hours worn, grants knowledge of 1 predetermined Diamond Mind maneuver (not stance) of <=9th level if prerequisites are met (1/encounter if non-adept, or readied normally). Strong divination; CL 17th."
+
+[[equipment]]
+id = "Shadow Hands (Novice)"
+name = "Shadow Hands (Novice)"
+cost_gp = 3000.0
+weight_lb = 0.0
+slot = "hands"
+type_tags = ["Magic", "Wondrous", "Glove", "Hands"]
+page = 150
+summary = "Gloves. After 24 hours worn, grants knowledge of 1 predetermined Shadow Hand maneuver (not stance) of <=3rd level if prerequisites are met (1/encounter if non-adept, or readied normally). Faint divination; CL 5th."
+
+[[equipment]]
+id = "Shadow Hands (Scholar)"
+name = "Shadow Hands (Scholar)"
+cost_gp = 15000.0
+weight_lb = 0.0
+slot = "hands"
+type_tags = ["Magic", "Wondrous", "Glove", "Hands"]
+page = 150
+summary = "Gloves. After 24 hours worn, grants knowledge of 1 predetermined Shadow Hand maneuver (not stance) of <=6th level if prerequisites are met (1/encounter if non-adept, or readied normally). Moderate divination; CL 11th."
+
+[[equipment]]
+id = "Shadow Hands (Master)"
+name = "Shadow Hands (Master)"
+cost_gp = 45000.0
+weight_lb = 0.0
+slot = "hands"
+type_tags = ["Magic", "Wondrous", "Glove", "Hands"]
+page = 150
+summary = "Gloves. After 24 hours worn, grants knowledge of 1 predetermined Shadow Hand maneuver (not stance) of <=9th level if prerequisites are met (1/encounter if non-adept, or readied normally). Strong divination; CL 17th."
+
+[[equipment]]
+id = "Slippers of the Setting Sun (Novice)"
+name = "Slippers of the Setting Sun (Novice)"
+cost_gp = 3000.0
+weight_lb = 0.5
+slot = "feet"
+type_tags = ["Magic", "Wondrous", "Boot", "Feet"]
+page = 150
+summary = "After 24 hours worn, grants knowledge of 1 predetermined Setting Sun maneuver (not stance) of <=3rd level if prerequisites are met (1/encounter if non-adept, or readied normally). Faint divination; CL 5th."
+
+[[equipment]]
+id = "Slippers of the Setting Sun (Scholar)"
+name = "Slippers of the Setting Sun (Scholar)"
+cost_gp = 15000.0
+weight_lb = 0.5
+slot = "feet"
+type_tags = ["Magic", "Wondrous", "Boot", "Feet"]
+page = 150
+summary = "After 24 hours worn, grants knowledge of 1 predetermined Setting Sun maneuver (not stance) of <=6th level if prerequisites are met (1/encounter if non-adept, or readied normally). Moderate divination; CL 11th."
+
+[[equipment]]
+id = "Slippers of the Setting Sun (Master)"
+name = "Slippers of the Setting Sun (Master)"
+cost_gp = 45000.0
+weight_lb = 0.5
+slot = "feet"
+type_tags = ["Magic", "Wondrous", "Boot", "Feet"]
+page = 150
+summary = "After 24 hours worn, grants knowledge of 1 predetermined Setting Sun maneuver (not stance) of <=9th level if prerequisites are met (1/encounter if non-adept, or readied normally). Strong divination; CL 17th."
+
+[[equipment]]
+id = "Stone Dragon Belt (Novice)"
+name = "Stone Dragon Belt (Novice)"
+cost_gp = 3000.0
+weight_lb = 1.0
+slot = "waist"
+type_tags = ["Magic", "Wondrous", "Belt", "Waist"]
+page = 150
+summary = "After 24 hours worn, grants knowledge of 1 predetermined Stone Dragon maneuver (not stance) of <=3rd level if prerequisites are met (1/encounter if non-adept, or readied normally). Faint divination; CL 5th."
+
+[[equipment]]
+id = "Stone Dragon Belt (Scholar)"
+name = "Stone Dragon Belt (Scholar)"
+cost_gp = 15000.0
+weight_lb = 1.0
+slot = "waist"
+type_tags = ["Magic", "Wondrous", "Belt", "Waist"]
+page = 150
+summary = "After 24 hours worn, grants knowledge of 1 predetermined Stone Dragon maneuver (not stance) of <=6th level if prerequisites are met (1/encounter if non-adept, or readied normally). Moderate divination; CL 11th."
+
+[[equipment]]
+id = "Stone Dragon Belt (Master)"
+name = "Stone Dragon Belt (Master)"
+cost_gp = 45000.0
+weight_lb = 1.0
+slot = "waist"
+type_tags = ["Magic", "Wondrous", "Belt", "Waist"]
+page = 150
+summary = "After 24 hours worn, grants knowledge of 1 predetermined Stone Dragon maneuver (not stance) of <=9th level if prerequisites are met (1/encounter if non-adept, or readied normally). Strong divination; CL 17th."
+
+[[equipment]]
+id = "Tiger Claw Bracers (Novice)"
+name = "Tiger Claw Bracers (Novice)"
+cost_gp = 3000.0
+weight_lb = 1.0
+slot = "wrist"
+type_tags = ["Magic", "Wondrous", "Bracer", "Wrist"]
+page = 150
+summary = "After 24 hours worn, grants knowledge of 1 predetermined Tiger Claw maneuver (not stance) of <=3rd level if prerequisites are met (1/encounter if non-adept, or readied normally). Faint divination; CL 5th."
+
+[[equipment]]
+id = "Tiger Claw Bracers (Scholar)"
+name = "Tiger Claw Bracers (Scholar)"
+cost_gp = 15000.0
+weight_lb = 1.0
+slot = "wrist"
+type_tags = ["Magic", "Wondrous", "Bracer", "Wrist"]
+page = 150
+summary = "After 24 hours worn, grants knowledge of 1 predetermined Tiger Claw maneuver (not stance) of <=6th level if prerequisites are met (1/encounter if non-adept, or readied normally). Moderate divination; CL 11th."
+
+[[equipment]]
+id = "Tiger Claw Bracers (Master)"
+name = "Tiger Claw Bracers (Master)"
+cost_gp = 45000.0
+weight_lb = 1.0
+slot = "wrist"
+type_tags = ["Magic", "Wondrous", "Bracer", "Wrist"]
+page = 150
+summary = "After 24 hours worn, grants knowledge of 1 predetermined Tiger Claw maneuver (not stance) of <=9th level if prerequisites are met (1/encounter if non-adept, or readied normally). Strong divination; CL 17th."
+
+# ==============================================================================
+# The Nine Swords — Weapons of Legacy (9)
+# ==============================================================================
+
+[[equipment]]
+id = "Blade of the Last Citadel"
+name = "Blade of the Last Citadel"
+cost_gp = 3315.0
+weight_lb = 4.0
+type_tags = ["Weapon", "Melee", "Martial", "Slashing", "Adamantine", "Masterwork", "Legacy", "Specific"]
+damage = "1d8"
+crit_mult = "x2"
+crit_range = 2
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "Longsword"
+base_item = "Longsword"
+material = "Adamantine"
+page = 132
+summary = "White Raven Legacy Weapon (nonlegacy base: masterwork adamantine longsword granting +2 competence Diplomacy). Awakens across Least/Lesser/Greater rituals up to +5 adamantine White Raven discipline longsword with tactical ally buffs, recall, and 1/day heal."
+
+[[equipment]]
+id = "Desert Wind"
+name = "Desert Wind"
+cost_gp = 2315.0
+weight_lb = 4.0
+type_tags = ["Weapon", "Melee", "Martial", "Slashing", "Magic", "Legacy", "Specific"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 3
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "Scimitar"
+base_item = "Scimitar"
+page = 134
+summary = "Desert Wind Legacy Weapon (nonlegacy base: +1 scimitar dealing +1 fire damage on hit). Awakens across Least/Lesser/Greater rituals with endure elements, fire resistance, flaming/flaming burst enhancements, and fan/wave of fire abilities."
+
+[[equipment]]
+id = "Eventide's Edge"
+name = "Eventide's Edge"
+cost_gp = 2510.0
+weight_lb = 1.0
+type_tags = ["Weapon", "Melee", "Martial", "Piercing", "Mithral", "Magic", "Legacy", "Specific"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 2
+wield = "Light"
+slot = "weapon"
+proficiency = "Short Sword"
+base_item = "Short Sword"
+material = "Mithral"
+page = 135
+summary = "Setting Sun Legacy Weapon (nonlegacy base: +1 mithral short sword). Awakens across Least/Lesser/Greater rituals with Setting Sun throw/counter enhancements, deflection, and dazzling sun-vanish mobility."
+
+[[equipment]]
+id = "Faithful Avenger"
+name = "Faithful Avenger"
+cost_gp = 4330.0
+weight_lb = 8.0
+type_tags = ["Weapon", "Melee", "Martial", "Slashing", "Cold Iron", "Magic", "Legacy", "Specific"]
+damage = "2d4"
+crit_mult = "x2"
+crit_range = 3
+wield = "TwoHanded"
+slot = "weapon"
+proficiency = "Falchion"
+base_item = "Falchion"
+material = "Cold Iron"
+page = 137
+summary = "Devoted Spirit Legacy Weapon (nonlegacy base: +1 cold iron falchion). Awakens across Least/Lesser/Greater rituals with alignment smites, axiomatic/holy/anarchic/unholy alignment resonance, and restorative surges."
+
+[[equipment]]
+id = "Kamate"
+name = "Kamate"
+cost_gp = 2335.0
+weight_lb = 6.0
+type_tags = ["Weapon", "Melee", "Exotic", "Slashing", "Magic", "Legacy", "Specific"]
+damage = "1d10"
+crit_mult = "x2"
+crit_range = 2
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "Bastard Sword"
+base_item = "Bastard Sword"
+page = 138
+summary = "Iron Heart Legacy Weapon (nonlegacy base: +1 bastard sword). Awakens across Least/Lesser/Greater rituals with Balance/lightning precision, shocking/lightning strikes, and supreme Iron Heart parry resilience."
+
+[[equipment]]
+id = "Supernal Clarity"
+name = "Supernal Clarity"
+cost_gp = 2820.0
+weight_lb = 2.0
+type_tags = ["Weapon", "Melee", "Martial", "Piercing", "Magic", "Legacy", "Specific"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 3
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "Rapier"
+base_item = "Rapier"
+page = 140
+summary = "Diamond Mind Legacy Weapon (nonlegacy base: +1 rapier with +2 competence Concentration). Awakens across Least/Lesser/Greater rituals with keen/speed mental focus, insight save/initiative boosts, and time-stop bursts."
+
+[[equipment]]
+id = "Tiger Fang"
+name = "Tiger Fang"
+cost_gp = 3130.0
+weight_lb = 2.0
+type_tags = ["Weapon", "Melee", "Martial", "Slashing", "Magic", "Legacy", "Specific"]
+damage = "1d4"
+crit_mult = "x2"
+crit_range = 3
+wield = "Light"
+slot = "weapon"
+proficiency = "Kukri"
+base_item = "Kukri"
+page = 142
+summary = "Tiger Claw Legacy Weapon (nonlegacy base: +1 kukri). Awakens across Least/Lesser/Greater rituals with Jump/feral charge boosts, keen criticals, swift self-healing on crits, and x4 critical multiplier (+4 confirmation)."
+
+[[equipment]]
+id = "Umbral Awn"
+name = "Umbral Awn"
+cost_gp = 2302.0
+weight_lb = 1.0
+type_tags = ["Weapon", "Melee", "Ranged", "Thrown", "Simple", "Piercing", "Slashing", "Magic", "Legacy", "Specific"]
+damage = "1d4"
+crit_mult = "x2"
+crit_range = 2
+wield = "Light"
+slot = "weapon"
+proficiency = "Dagger"
+base_item = "Dagger"
+page = 143
+summary = "Shadow Hand Legacy Weapon (nonlegacy base: +1 dagger). Awakens across Least/Lesser/Greater rituals with Hide/Move Silently boosts, shadow invisibility, sneak attack augmentation, and shadow teleportation."
+
+[[equipment]]
+id = "Unfettered"
+name = "Unfettered"
+cost_gp = 2350.0
+weight_lb = 8.0
+type_tags = ["Weapon", "Melee", "Martial", "Slashing", "Magic", "Legacy", "Specific"]
+damage = "2d6"
+crit_mult = "x2"
+crit_range = 2
+wield = "TwoHanded"
+slot = "weapon"
+proficiency = "Greatsword"
+base_item = "Greatsword"
+page = 145
+summary = "Stone Dragon Legacy Weapon (nonlegacy base: +1 greatsword resizing for Large/Powerful Build wielders). Awakens across Least/Lesser/Greater rituals with earth-anchored stability, hardness/DR shattering, and seismic strikes."

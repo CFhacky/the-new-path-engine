@@ -1,0 +1,547 @@
+format = "gladius.module"
+
+# ==============================================================================
+# Savage Species (WotC, Feb 2003) — Appendix: Anthropomorphic Animals & Races
+# 25 Anthropomorphic Animal playable races from Table A-58 (pp. 214–217) plus
+# 3 unique Savage Species monster/PC entries (Animated Chain Strips, Half-Ogre
+# [Savage Species], and Thri-Kreen [Savage Species]).
+# Note: 1-RHD Monstrous Humanoids replace their single racial Hit Die with their
+# 1st class level per Savage Species p. 215 / MM humanoid-style substitution.
+# ==============================================================================
+
+[[races]]
+id = "Anthropomorphic Ape"
+name = "Anthropomorphic Ape"
+species_family = "Ape"
+branch_axis = "prebaked_template"
+counts_as = ["Anthropomorphic Animal"]
+size = "M"
+speed_feet = 30
+creature_type = "Monstrous Humanoid"
+ability_adjustments = { STR = 2, DEX = 6, WIS = 4, CHA = -4 }
+favored_class = "Barbarian"
+vision = ["Darkvision (60 ft.)", "Low-Light Vision", "Scent"]
+playable = true
+level_adjustment = 0
+racial_hd = 2
+racial_hit_die = 8
+summary = "Medium Monstrous Humanoid (2d8 RHD, LA +0, ECL 2): 30 ft. land / 30 ft. climb (+8 Climb), +3 natural armor, +2 Str, +6 Dex, +4 Wis, -4 Cha, 2 claws (1d4) & bite (1d4), Scent; Favored Class: Barbarian."
+page = 215
+
+[[races]]
+id = "Anthropomorphic Badger"
+name = "Anthropomorphic Badger"
+species_family = "Badger"
+branch_axis = "prebaked_template"
+counts_as = ["Anthropomorphic Animal"]
+size = "S"
+speed_feet = 20
+creature_type = "Monstrous Humanoid"
+ability_adjustments = { STR = -2, DEX = 4, CON = 4, WIS = 4, CHA = -4 }
+favored_class = "Barbarian"
+vision = ["Darkvision (60 ft.)", "Low-Light Vision", "Scent"]
+playable = true
+level_adjustment = 1
+summary = "Small Monstrous Humanoid (LA +1): 20 ft. land / 10 ft. burrow, +1 natural armor, -2 Str, +4 Dex, +4 Con, +4 Wis, -4 Cha, 2 claws (1d2) & bite (1d3), Weapon Finesse, Scent, and involuntary Badger Rage (+4 Str, +4 Con, -2 AC when damaged); Favored Class: Barbarian."
+page = 215
+
+[[races]]
+id = "Anthropomorphic Baleen Whale"
+name = "Anthropomorphic Baleen Whale"
+species_family = "Baleen Whale"
+branch_axis = "prebaked_template"
+counts_as = ["Anthropomorphic Animal"]
+size = "L"
+speed_feet = 30
+creature_type = "Monstrous Humanoid"
+ability_adjustments = { STR = 8, DEX = 4, CON = 4, WIS = 4 }
+favored_class = "Druid"
+vision = ["Blindsight (120 ft.)", "Darkvision (60 ft.)", "Low-Light Vision"]
+playable = true
+level_adjustment = 0
+racial_hd = 3
+racial_hit_die = 8
+summary = "Large Monstrous Humanoid (3d8 RHD, LA +0, ECL 3): 30 ft. land / 40 ft. swim (+8 Swim), +9 natural armor, +8 Str, +4 Dex, +4 Con, +4 Wis, tail slap (1d8), Hold Breath (8x Con), and Blindsight 120 ft. (+4 Spot/Listen when blindsight active); Favored Class: Druid."
+page = 216
+
+[[races]]
+id = "Anthropomorphic Bat"
+name = "Anthropomorphic Bat"
+species_family = "Bat"
+branch_axis = "prebaked_template"
+counts_as = ["Anthropomorphic Animal"]
+size = "S"
+speed_feet = 5
+creature_type = "Monstrous Humanoid"
+ability_adjustments = { STR = -4, WIS = 6, CHA = -2 }
+favored_class = "Druid"
+vision = ["Blindsense (20 ft.)", "Darkvision (60 ft.)", "Low-Light Vision"]
+playable = true
+level_adjustment = 0
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Listen", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "Savage Species p.215", reason = "Anthropomorphic Bat echolocation" } } }, source = { source = "Savage Species p.215", reason = "Anthropomorphic Bat" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Spot", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "Savage Species p.215", reason = "Anthropomorphic Bat echolocation" } } }, source = { source = "Savage Species p.215", reason = "Anthropomorphic Bat" } },
+]
+summary = "Small Monstrous Humanoid (LA +0, ECL 1): 5 ft. land / Fly 20 ft. (average), -4 Str, +6 Wis, -2 Cha, Blindsense 20 ft. (echolocation), +4 racial Listen and Spot; Favored Class: Druid."
+page = 215
+
+[[races]]
+id = "Anthropomorphic Black Bear"
+name = "Anthropomorphic Black Bear"
+species_family = "Black Bear"
+branch_axis = "prebaked_template"
+counts_as = ["Anthropomorphic Animal"]
+size = "M"
+speed_feet = 30
+creature_type = "Monstrous Humanoid"
+ability_adjustments = { STR = 8, DEX = 2, CON = 4, WIS = 4, CHA = -4 }
+favored_class = "Ranger"
+vision = ["Darkvision (60 ft.)", "Low-Light Vision", "Scent"]
+playable = true
+level_adjustment = 1
+racial_hd = 2
+racial_hit_die = 8
+summary = "Medium Monstrous Humanoid (2d8 RHD, LA +1, ECL 3): 30 ft. land (+4 Swim), +2 natural armor, +8 Str, +2 Dex, +4 Con, +4 Wis, -4 Cha, 2 claws (1d4) & bite (1d6), Scent; Favored Class: Ranger."
+page = 215
+
+[[races]]
+id = "Anthropomorphic Cheetah"
+name = "Anthropomorphic Cheetah"
+species_family = "Cheetah"
+branch_axis = "prebaked_template"
+counts_as = ["Anthropomorphic Animal"]
+size = "M"
+speed_feet = 50
+creature_type = "Monstrous Humanoid"
+ability_adjustments = { STR = 6, DEX = 8, CON = 4, WIS = 4, CHA = -4 }
+favored_class = "Ranger"
+vision = ["Darkvision (60 ft.)", "Low-Light Vision", "Scent"]
+playable = true
+level_adjustment = 2
+racial_hd = 2
+racial_hit_die = 8
+summary = "Medium Monstrous Humanoid (2d8 RHD, LA +2, ECL 4): 50 ft. land speed, +1 natural armor, +6 Str, +8 Dex, +4 Con, +4 Wis, -4 Cha, bite (1d6) & 2 claws (1d2), Sprint (1/hour move 10x speed on a charge), Trip on bite/claw hit; Favored Class: Ranger."
+page = 215
+
+[[races]]
+id = "Anthropomorphic Constrictor Snake"
+name = "Anthropomorphic Constrictor Snake"
+species_family = "Constrictor Snake"
+branch_axis = "prebaked_template"
+counts_as = ["Anthropomorphic Animal"]
+size = "M"
+speed_feet = 30
+creature_type = "Monstrous Humanoid"
+ability_adjustments = { STR = 6, DEX = 6, CON = 2, WIS = 4, CHA = -4 }
+favored_class = "Rogue"
+vision = ["Darkvision (60 ft.)", "Low-Light Vision", "Scent"]
+playable = true
+level_adjustment = 1
+racial_hd = 2
+racial_hit_die = 8
+summary = "Medium Monstrous Humanoid (2d8 RHD, LA +1, ECL 3): 30 ft. land / 20 ft. climb / 20 ft. swim, +2 natural armor, +6 Str, +6 Dex, +2 Con, +4 Wis, -4 Cha, bite (1d3), Improved Grab & Constrict (1d3 + 1-1/2 Str), +4 Hide/Listen/Spot, +8 Balance/Climb; Favored Class: Rogue."
+page = 216
+
+[[races]]
+id = "Anthropomorphic Dog"
+name = "Anthropomorphic Dog"
+species_family = "Dog"
+branch_axis = "prebaked_template"
+counts_as = ["Anthropomorphic Animal"]
+size = "S"
+speed_feet = 20
+creature_type = "Monstrous Humanoid"
+ability_adjustments = { STR = 2, DEX = 6, CON = 4, WIS = 4, CHA = -4 }
+favored_class = "Ranger"
+vision = ["Darkvision (60 ft.)", "Low-Light Vision", "Scent"]
+playable = true
+level_adjustment = 1
+summary = "Small Monstrous Humanoid (LA +1): 20 ft. land speed, +1 natural armor, +2 Str, +6 Dex, +4 Con, +4 Wis, -4 Cha, bite (1d4), Scent (+4 Survival when tracking by scent), +2 Jump; Favored Class: Ranger."
+page = 215
+
+[[races]]
+id = "Anthropomorphic Donkey"
+name = "Anthropomorphic Donkey (Onager)"
+species_family = "Donkey"
+branch_axis = "prebaked_template"
+counts_as = ["Anthropomorphic Animal"]
+size = "M"
+speed_feet = 30
+creature_type = "Monstrous Humanoid"
+ability_adjustments = { DEX = 2, CON = 2, WIS = 2, CHA = -2 }
+favored_class = "Cleric"
+vision = ["Darkvision (60 ft.)", "Low-Light Vision", "Scent"]
+playable = true
+level_adjustment = 0
+racial_hd = 2
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Balance", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "Savage Species p.214", reason = "Onager surefootedness" } } }, source = { source = "Savage Species p.214", reason = "Anthropomorphic Donkey" } },
+]
+summary = "Sample Anthropomorphic Donkey ('Onager', Medium Monstrous Humanoid, 2d8 RHD, LA +0, ECL 2): 30 ft. land speed, +2 natural armor, +2 Dex, +2 Con, +2 Wis, -2 Cha, bite (1d2), +2 racial Balance, Scent; Favored Class: Cleric."
+page = 214
+
+[[races]]
+id = "Anthropomorphic Eagle"
+name = "Anthropomorphic Eagle"
+species_family = "Eagle"
+branch_axis = "prebaked_template"
+counts_as = ["Anthropomorphic Animal"]
+size = "S"
+speed_feet = 20
+creature_type = "Monstrous Humanoid"
+ability_adjustments = { DEX = 4, CON = 2, WIS = 6, CHA = -4 }
+favored_class = "Druid"
+vision = ["Darkvision (60 ft.)", "Low-Light Vision"]
+playable = true
+level_adjustment = 1
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Spot", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "Savage Species p.215", reason = "Anthropomorphic Eagle keen eyes" } } }, source = { source = "Savage Species p.215", reason = "Anthropomorphic Eagle" } },
+]
+summary = "Small Monstrous Humanoid (LA +1): 20 ft. land / Fly 40 ft. (average), +1 natural armor, +4 Dex, +2 Con, +6 Wis, -4 Cha, 2 talons (1d4) & bite (1d4), Weapon Finesse, +8 racial Spot; Favored Class: Druid."
+page = 215
+
+[[races]]
+id = "Anthropomorphic Elephant"
+name = "Anthropomorphic Elephant"
+species_family = "Elephant"
+branch_axis = "prebaked_template"
+counts_as = ["Anthropomorphic Animal"]
+size = "L"
+speed_feet = 30
+creature_type = "Monstrous Humanoid"
+ability_adjustments = { STR = 12, CON = 6, WIS = 4, CHA = -4 }
+favored_class = "Cleric"
+vision = ["Darkvision (60 ft.)", "Low-Light Vision", "Scent"]
+playable = true
+level_adjustment = 2
+racial_hd = 3
+racial_hit_die = 8
+summary = "Large Monstrous Humanoid (3d8 RHD, LA +2, ECL 5): 30 ft. land speed, +7 natural armor, +12 Str, +6 Con, +4 Wis, -4 Cha, slam/trunk (1d6), 2 stamps (1d6), gore/tusks (2d6), Trample, Scent; Favored Class: Cleric."
+page = 215
+
+[[races]]
+id = "Anthropomorphic Giant Octopus"
+name = "Anthropomorphic Giant Octopus"
+species_family = "Giant Octopus"
+branch_axis = "prebaked_template"
+counts_as = ["Anthropomorphic Animal"]
+size = "M"
+speed_feet = 30
+creature_type = "Monstrous Humanoid"
+subtypes = ["Aquatic"]
+ability_adjustments = { STR = 2, DEX = 6, CON = 2, WIS = 4, CHA = -4 }
+favored_class = "Rogue"
+vision = ["Darkvision (60 ft.)", "Low-Light Vision"]
+playable = true
+level_adjustment = 0
+racial_hd = 2
+racial_hit_die = 8
+summary = "Medium Monstrous Humanoid (Aquatic, 2d8 RHD, LA +0, ECL 2): 30 ft. land / 30 ft. swim (+8 Swim), +2 natural armor, +2 Str, +6 Dex, +2 Con, +4 Wis, -4 Cha, 6 tentacle attacks (1d3) & bite (1d6), Improved Grab, Constrict (2d6), Ink Cloud, Jet (200 ft.), +4 Hide, +10 Escape Artist; Favored Class: Rogue."
+page = 216
+
+[[races]]
+id = "Anthropomorphic Giant Squid"
+name = "Anthropomorphic Giant Squid"
+species_family = "Giant Squid"
+branch_axis = "prebaked_template"
+counts_as = ["Anthropomorphic Animal"]
+size = "L"
+speed_feet = 30
+creature_type = "Monstrous Humanoid"
+subtypes = ["Aquatic"]
+ability_adjustments = { STR = 8, DEX = 8, CON = -2, WIS = 4, CHA = -4 }
+favored_class = "Rogue"
+vision = ["Darkvision (60 ft.)", "Low-Light Vision"]
+playable = true
+level_adjustment = 1
+racial_hd = 3
+racial_hit_die = 8
+summary = "Large Monstrous Humanoid (Aquatic, 3d8 RHD, LA +1, ECL 4): 30 ft. land / 80 ft. swim (+8 Swim), +3 natural armor, +8 Str, +8 Dex, -2 Con, +4 Wis, -4 Cha, 8 tentacles (1d4) & bite (1d8), Improved Grab, Constrict, Ink Cloud, Jet (280 ft.); Favored Class: Rogue."
+page = 216
+
+[[races]]
+id = "Anthropomorphic Lion"
+name = "Anthropomorphic Lion"
+species_family = "Lion"
+branch_axis = "prebaked_template"
+counts_as = ["Anthropomorphic Animal"]
+size = "M"
+speed_feet = 30
+creature_type = "Monstrous Humanoid"
+ability_adjustments = { STR = 2, DEX = 6, WIS = 4, CHA = -4 }
+favored_class = "Barbarian"
+vision = ["Darkvision (60 ft.)", "Low-Light Vision", "Scent"]
+playable = true
+level_adjustment = 1
+racial_hd = 2
+racial_hit_die = 8
+summary = "Medium Monstrous Humanoid (2d8 RHD, LA +1, ECL 3): 30 ft. land speed, +3 natural armor, +2 Str, +6 Dex, +4 Wis, -4 Cha, 2 claws (1d3) & bite (1d6), Pounce, Improved Grab, Rake (1d3), +4 Balance/Hide/Move Silently; Favored Class: Barbarian."
+page = 215
+
+[[races]]
+id = "Anthropomorphic Monkey"
+name = "Anthropomorphic Monkey"
+species_family = "Monkey"
+branch_axis = "prebaked_template"
+counts_as = ["Anthropomorphic Animal"]
+size = "S"
+speed_feet = 20
+creature_type = "Monstrous Humanoid"
+ability_adjustments = { STR = -4, DEX = 2, WIS = 4, CHA = -2 }
+favored_class = "Druid"
+vision = ["Darkvision (60 ft.)", "Low-Light Vision"]
+playable = true
+level_adjustment = 0
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Balance", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "Savage Species p.216", reason = "Anthropomorphic Monkey" } } }, source = { source = "Savage Species p.216", reason = "Anthropomorphic Monkey" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Climb", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "Savage Species p.216", reason = "Anthropomorphic Monkey" } } }, source = { source = "Savage Species p.216", reason = "Anthropomorphic Monkey" } },
+]
+summary = "Small Monstrous Humanoid (LA +0, ECL 1): 20 ft. land / 30 ft. climb (uses Dex for Climb), -4 Str, +2 Dex, +4 Wis, -2 Cha, bite (1d3), Weapon Finesse, +8 racial Balance and Climb; Favored Class: Druid."
+page = 216
+
+[[races]]
+id = "Anthropomorphic Octopus"
+name = "Anthropomorphic Octopus"
+species_family = "Octopus"
+branch_axis = "prebaked_template"
+counts_as = ["Anthropomorphic Animal"]
+size = "S"
+speed_feet = 20
+creature_type = "Monstrous Humanoid"
+subtypes = ["Aquatic"]
+ability_adjustments = { STR = 2, DEX = 6, WIS = 4, CHA = -4 }
+favored_class = "Rogue"
+vision = ["Darkvision (60 ft.)", "Low-Light Vision"]
+playable = true
+level_adjustment = 0
+summary = "Small Monstrous Humanoid (Aquatic, LA +0, ECL 1): 20 ft. land / 30 ft. swim (+8 Swim), +2 Str, +6 Dex, +4 Wis, -4 Cha, arms & bite (1d3), Improved Grab, Ink Cloud, Jet (200 ft.), +4 racial Hide, +10 racial Escape Artist; Favored Class: Rogue."
+page = 216
+
+[[races]]
+id = "Anthropomorphic Orca Whale"
+name = "Anthropomorphic Orca Whale"
+species_family = "Orca Whale"
+branch_axis = "prebaked_template"
+counts_as = ["Anthropomorphic Animal"]
+size = "L"
+speed_feet = 30
+creature_type = "Monstrous Humanoid"
+ability_adjustments = { STR = 8, DEX = 6, CON = 6, WIS = 6, CHA = -4 }
+favored_class = "Barbarian"
+vision = ["Blindsight (120 ft.)", "Darkvision (60 ft.)", "Low-Light Vision"]
+playable = true
+level_adjustment = 2
+racial_hd = 3
+racial_hit_die = 8
+summary = "Large Monstrous Humanoid (3d8 RHD, LA +2, ECL 5): 30 ft. land / 50 ft. swim (+8 Swim), +6 natural armor, +8 Str, +6 Dex, +6 Con, +6 Wis, -4 Cha, bite (1d8), Hold Breath (8x Con), Blindsight 120 ft. (+4 Listen/Spot); Favored Class: Barbarian."
+page = 216
+
+[[races]]
+id = "Anthropomorphic Owl"
+name = "Anthropomorphic Owl"
+species_family = "Owl"
+branch_axis = "prebaked_template"
+counts_as = ["Anthropomorphic Animal"]
+size = "S"
+speed_feet = 20
+creature_type = "Monstrous Humanoid"
+ability_adjustments = { STR = -2, DEX = 4, WIS = 6, CHA = -2 }
+favored_class = "Druid"
+vision = ["Darkvision (60 ft.)", "Low-Light Vision"]
+playable = true
+level_adjustment = 1
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Listen", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "Savage Species p.216", reason = "Anthropomorphic Owl" } } }, source = { source = "Savage Species p.216", reason = "Anthropomorphic Owl" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Move Silently", operation = "add", value = { numerator = 14, denominator = 1 }, bonus_type = "Racial", source = { source = "Savage Species p.216", reason = "Anthropomorphic Owl silent wings" } } }, source = { source = "Savage Species p.216", reason = "Anthropomorphic Owl" } },
+]
+summary = "Small Monstrous Humanoid (LA +1): 20 ft. land / Fly 40 ft. (average), +2 natural armor, -2 Str, +4 Dex, +6 Wis, -2 Cha, talons (1d4), Weapon Finesse, +8 Listen, +14 Move Silently, +8 Spot in dusk/darkness; Favored Class: Druid."
+page = 216
+
+[[races]]
+id = "Anthropomorphic Porpoise"
+name = "Anthropomorphic Porpoise"
+species_family = "Porpoise"
+branch_axis = "prebaked_template"
+counts_as = ["Anthropomorphic Animal"]
+size = "M"
+speed_feet = 30
+creature_type = "Monstrous Humanoid"
+ability_adjustments = { DEX = 6, CON = 2, WIS = 4, CHA = -4 }
+favored_class = "Druid"
+vision = ["Blindsight (120 ft.)", "Darkvision (60 ft.)", "Low-Light Vision"]
+playable = true
+level_adjustment = 0
+racial_hd = 2
+racial_hit_die = 8
+summary = "Medium Monstrous Humanoid (2d8 RHD, LA +0, ECL 2): 30 ft. land / 80 ft. swim (+8 Swim), +2 natural armor, +6 Dex, +2 Con, +4 Wis, -4 Cha, slam (2d4), Weapon Finesse, Hold Breath (6x Con), Blindsight 120 ft. (+4 Listen/Spot); Favored Class: Druid."
+page = 216
+
+[[races]]
+id = "Anthropomorphic Raven"
+name = "Anthropomorphic Raven"
+species_family = "Raven"
+branch_axis = "prebaked_template"
+counts_as = ["Anthropomorphic Animal"]
+size = "S"
+speed_feet = 20
+creature_type = "Monstrous Humanoid"
+ability_adjustments = { STR = -6, DEX = 2, WIS = 4, CHA = -4 }
+favored_class = "Wizard"
+vision = ["Darkvision (60 ft.)", "Low-Light Vision"]
+playable = true
+level_adjustment = 0
+summary = "Small Monstrous Humanoid (LA +0, ECL 1): 20 ft. land / Fly 30 ft. (average), -6 Str, +2 Dex, +4 Wis, -4 Cha, claws (1d2), Weapon Finesse; Favored Class: Wizard."
+page = 216
+
+[[races]]
+id = "Anthropomorphic Tiger"
+name = "Anthropomorphic Tiger"
+species_family = "Tiger"
+branch_axis = "prebaked_template"
+counts_as = ["Anthropomorphic Animal"]
+size = "M"
+speed_feet = 30
+creature_type = "Monstrous Humanoid"
+ability_adjustments = { STR = 4, DEX = 6, CON = 2, WIS = 4, CHA = -4 }
+favored_class = "Ranger"
+vision = ["Darkvision (60 ft.)", "Low-Light Vision", "Scent"]
+playable = true
+level_adjustment = 1
+racial_hd = 2
+racial_hit_die = 8
+summary = "Medium Monstrous Humanoid (2d8 RHD, LA +1, ECL 3): 30 ft. land speed, +3 natural armor, +4 Str, +6 Dex, +2 Con, +4 Wis, -4 Cha, 2 claws (1d6) & bite (1d8), Pounce, Improved Grab, Rake (1d6), +4 Balance/Hide/Move Silently; Favored Class: Ranger."
+page = 216
+
+[[races]]
+id = "Anthropomorphic Toad"
+name = "Anthropomorphic Toad"
+species_family = "Toad"
+branch_axis = "prebaked_template"
+counts_as = ["Anthropomorphic Animal"]
+size = "S"
+speed_feet = 5
+creature_type = "Monstrous Humanoid"
+ability_adjustments = { STR = -4, DEX = -2, WIS = 6, CHA = -2 }
+favored_class = "Cleric"
+vision = ["Darkvision (60 ft.)", "Low-Light Vision"]
+playable = true
+level_adjustment = 0
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Hide", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "Savage Species p.216", reason = "Anthropomorphic Toad camouflage" } } }, source = { source = "Savage Species p.216", reason = "Anthropomorphic Toad" } },
+]
+summary = "Small Monstrous Humanoid (LA +0, ECL 1): 5 ft. land speed, -4 Str, -2 Dex, +6 Wis, -2 Cha, Amphibious, +4 racial Hide; Favored Class: Cleric."
+page = 216
+
+[[races]]
+id = "Anthropomorphic Weasel"
+name = "Anthropomorphic Weasel"
+species_family = "Weasel"
+branch_axis = "prebaked_template"
+counts_as = ["Anthropomorphic Animal"]
+size = "S"
+speed_feet = 20
+creature_type = "Monstrous Humanoid"
+ability_adjustments = { STR = -4, DEX = 2, WIS = 4, CHA = -4 }
+favored_class = "Rogue"
+vision = ["Darkvision (60 ft.)", "Low-Light Vision", "Scent"]
+playable = true
+level_adjustment = 0
+summary = "Small Monstrous Humanoid (LA +0, ECL 1): 20 ft. land / 20 ft. climb (+8 Climb, +4 Balance, +8 Move Silently), -4 Str, +2 Dex, +4 Wis, -4 Cha, bite (1d3) with Attach (Ex: latches onto hit foe automatically dealing bite damage each round), Weapon Finesse, Scent; Favored Class: Rogue."
+page = 216
+
+[[races]]
+id = "Anthropomorphic Wolf"
+name = "Anthropomorphic Wolf"
+species_family = "Wolf"
+branch_axis = "prebaked_template"
+counts_as = ["Anthropomorphic Animal"]
+size = "M"
+speed_feet = 30
+creature_type = "Monstrous Humanoid"
+ability_adjustments = { DEX = 4, CON = 4, WIS = 4, CHA = -4 }
+favored_class = "Ranger"
+vision = ["Darkvision (60 ft.)", "Low-Light Vision", "Scent"]
+playable = true
+level_adjustment = 1
+racial_hd = 2
+racial_hit_die = 8
+summary = "Medium Monstrous Humanoid (2d8 RHD, LA +1, ECL 3): 30 ft. land speed, +2 natural armor, +4 Dex, +4 Con, +4 Wis, -4 Cha, bite (1d6) with free Trip attempt, Scent (+4 Survival tracking by scent), bonus Track feat; Favored Class: Ranger."
+page = 216
+
+[[races]]
+id = "Anthropomorphic Wolverine"
+name = "Anthropomorphic Wolverine"
+species_family = "Wolverine"
+branch_axis = "prebaked_template"
+counts_as = ["Anthropomorphic Animal"]
+size = "M"
+speed_feet = 30
+creature_type = "Monstrous Humanoid"
+ability_adjustments = { STR = 4, DEX = 4, CON = 8, WIS = 4, CHA = -4 }
+favored_class = "Barbarian"
+vision = ["Darkvision (60 ft.)", "Low-Light Vision", "Scent"]
+playable = true
+level_adjustment = 2
+racial_hd = 2
+racial_hit_die = 8
+summary = "Medium Monstrous Humanoid (2d8 RHD, LA +2, ECL 4): 30 ft. land / 10 ft. burrow / 10 ft. climb (+8 Climb), +2 natural armor, +4 Str, +4 Dex, +8 Con, +4 Wis, -4 Cha, 2 claws (1d4) & bite (1d6), Scent, and Wolverine Rage (+4 Str, +4 Con, -2 AC when damaged); Favored Class: Barbarian."
+page = 216
+
+# ------------------------------------------------------------------------------
+# Section 2: Unique Savage Species Monsters & Legacy PC Races (pp. 48, 217, 222)
+# ------------------------------------------------------------------------------
+
+[[races]]
+id = "Animated Chain Strips"
+name = "Animated Chain Strips"
+branch_axis = "base"
+size = "S"
+speed_feet = 30
+creature_type = "Construct"
+ability_adjustments = { DEX = 2, WIS = -10, CHA = -10 }
+vision = ["Darkvision (60 ft.)", "Low-Light Vision"]
+playability = "non_playable"
+racial_hd = 1
+racial_hit_die = 10
+summary = "Small Construct (1d10 HD, CR 1, LA —): animated bundle of razor-barbed iron chain strips (+2 natural armor, Hardness 10, rake 1d6+1 piercing, Construct traits)."
+page = 48
+
+[[races]]
+id = "Half-Ogre (Savage Species)"
+name = "Half-Ogre"
+species_family = "Half-Ogre"
+branch_axis = "subrace"
+counts_as = ["Half-Ogre", "Ogre", "Human"]
+size = "L"
+speed_feet = 30
+creature_type = "Giant"
+ability_adjustments = { STR = 6, DEX = -2, CON = 2, INT = -2, CHA = -2 }
+favored_class = "Barbarian"
+vision = ["Darkvision (60 ft.)"]
+playable = true
+level_adjustment = 1
+summary = "Savage Species Large Giant PC race (10-ft. space/reach, 0 RHD, LA +1): +6 Str, -2 Dex, +2 Con, -2 Int, -2 Cha, +4 natural armor, Darkvision 60 ft., Giant Blood; Favored Class: Barbarian."
+page = 217
+
+[[races]]
+id = "Thri-Kreen (Savage Species)"
+name = "Thri-Kreen"
+species_family = "Thri-Kreen"
+branch_axis = "subrace"
+counts_as = ["Thri-Kreen"]
+size = "M"
+speed_feet = 40
+creature_type = "Monstrous Humanoid"
+ability_adjustments = { STR = 2, DEX = 4, INT = -2, WIS = 2, CHA = -4 }
+favored_class = "Ranger"
+vision = ["Darkvision (60 ft.)"]
+playable = true
+level_adjustment = 2
+racial_hd = 2
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Jump", operation = "add", value = { numerator = 30, denominator = 1 }, bonus_type = "Competence", source = { source = "Savage Species p.222", reason = "Thri-Kreen Leap" } } }, source = { source = "Savage Species p.222", reason = "Thri-Kreen (Savage Species)" } },
+]
+summary = "Medium 4-armed mantis warrior (2d8 Monstrous Humanoid RHD, LA +2 [or LA +1 non-psionic]): 40 ft. land speed, +3 natural armor, +2 Str, +4 Dex, -2 Int, +2 Wis, -4 Cha, 4 claws (1d4) & Poison bite (1d4 + paralysis 2d6 min, 1/day), +30 Jump, +4 Hide in sand, Immunity to sleep, Deflect Arrows, gythka/chatkcha proficiency; Favored Class: Ranger."
+page = 222

@@ -1,0 +1,67 @@
+format = "gladius.module"
+
+# ==============================================================================
+# D&D 3.5e Homebrew Requests (BahamutDragon Community Curated Requests)
+# Playable Subraces & Hybrid Heritage Options:
+#   - Surface Drow (Surface-Adapted Elf Subrace, LA +2)
+#   - Half-Drow (Homebrew Requests) (Scaling-SR Half-Drow Variant, LA +0)
+#
+# Semantic RAW & Curation Notes:
+#   - `Half-Drow (Homebrew Requests)` is disambiguated against `races_of_faerun`
+#     `Half-Drow` so `bahamut_inclusive.toml` loads without ID collisions.
+#   - `TomlRace` has no `spell_resistance` field; innate SR (`11 + character
+#     level` and `5 + character level`) is modeled via racial special abilities.
+#   - Internal PCGen sheet-option macros (`House Rule ~ Pathfinder Class Skill`
+#     and unreferenced `houserules.lst` fractional-progression `DEFINE` vars)
+#     are strictly omitted per `.lst` artifact hygiene rules.
+# ==============================================================================
+
+[[races]]
+id = "Surface Drow"
+name = "Surface Drow"
+species_family = "Elf"
+branch_axis = "subrace"
+counts_as = ["Elf", "Drow"]
+size = "M"
+speed_feet = 30
+creature_type = "Humanoid"
+subtypes = ["Elf"]
+ability_adjustments = { DEX = 2, CON = -2 }
+favored_class = "Wizard"
+vision = ["Darkvision (120 ft.)"]
+playable = true
+playability = "playable"
+level_adjustment = 2
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Listen,Search,Spot", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "homebrew_requests", reason = "Surface Drow keen senses" } } }, source = { source = "homebrew_requests", reason = "Surface Drow keen senses" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Spell Resistance (Ex: SR equal to 11 + character level), Immunity to Magical Sleep & +2 Racial Save Bonus vs. Enchantment Spells/Effects (+2 Will vs. Spells and Spell-Like Abilities)" }, source = { source = "homebrew_requests", reason = "Surface Drow magical resilience" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Surface Drow Spell-Like Abilities (Sp, CL = character level: 1/day—dancing lights, faerie fire, obscuring mist), Poison Use (Ex) & Drow Weapon Proficiency (hand crossbow, rapier, short sword)" }, source = { source = "homebrew_requests", reason = "Surface Drow training and SLAs" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Surface Adaptation (Ex: Acclimated to surface daylight without Underdark Light Blindness; automatic Search check within 5 ft. of secret or concealed doors)" }, source = { source = "homebrew_requests", reason = "Surface Drow surface adaptation" } },
+  { phase = "race", action = { action = "grant_tag", tag = "LANG|Common|Elven|Undercommon" }, source = { source = "homebrew_requests", reason = "Surface Drow automatic languages" } },
+]
+summary = "Medium Humanoid (Elf, Surface Drow); +2 Dex, -2 Con; speed 30 ft.; Darkvision 120 ft. (surface-adapted without Light Blindness); Spell Resistance 11 + character level; immunity to magic sleep, +2 racial save vs. enchantments, +2 Will vs. spells/SLAs; Poison Use; proficient with hand crossbow, rapier, and short sword; +2 racial Listen, Search, and Spot (automatic Search within 5 ft. of secret doors); 1/day surface-drow SLAs; Automatic Languages: Common, Elven, Undercommon; Favored Class: Wizard (male) or Cleric (female); LA +2."
+page = 1
+
+[[races]]
+id = "Half-Drow (Homebrew Requests)"
+name = "Half-Drow"
+species_family = "Half-Elf"
+branch_axis = "subrace"
+counts_as = ["Half-Elf", "Elf", "Human", "Drow"]
+size = "M"
+speed_feet = 30
+creature_type = "Humanoid"
+subtypes = ["Elf", "Human"]
+vision = ["Darkvision (60 ft.)"]
+playable = true
+playability = "playable"
+level_adjustment = 0
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Listen,Search,Spot", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Racial", source = { source = "homebrew_requests", reason = "Half-Drow perception bonus" } } }, source = { source = "homebrew_requests", reason = "Half-Drow perception bonus" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Gather Information,Intimidate", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "homebrew_requests", reason = "Half-Drow social bonus" } } }, source = { source = "homebrew_requests", reason = "Half-Drow social bonus" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Spell Resistance (Ex: SR equal to 5 + class levels), Immunity to Magical Sleep Effects & +1 Racial Will Save Bonus vs. Spells and Spell-Like Abilities" }, source = { source = "homebrew_requests", reason = "Half-Drow resistance traits" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Weapon Proficiency (Rapier and Short Sword), Elven Blood (counts as both elf and human) & Light Sensitivity (Ex: Dazzled in bright sunlight or within the radius of a daylight spell)" }, source = { source = "homebrew_requests", reason = "Half-Drow martial and heritage traits" } },
+  { phase = "race", action = { action = "grant_tag", tag = "LANG|Common|Elven|Undercommon" }, source = { source = "homebrew_requests", reason = "Half-Drow automatic languages" } },
+]
+summary = "Medium Humanoid (Elf, Human; Scaling-SR Half-Drow Variant); +0 all abilities; speed 30 ft.; Darkvision 60 ft. (replaces low-light vision); Light Sensitivity (dazzled in bright sunlight or daylight); Spell Resistance 5 + class levels; immunity to magical sleep; +1 Will save vs. spells/SLAs; Weapon Proficiency (rapier, short sword); +1 racial Listen, Search, and Spot; +2 racial Gather Information and Intimidate; Automatic Languages: Common, Elven, Undercommon (Bonus: Any); Favored Class: Any; LA +0."
+page = 1

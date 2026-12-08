@@ -1,0 +1,241 @@
+format = "gladius.module"
+
+# ==============================================================================
+# Expanded Psionics Handbook Base Classes (Chapter 2, pp. 19–32 + 2006-02 Errata)
+# ==============================================================================
+
+[[classes]]
+id = "Psion"
+name = "Psion"
+zh_name = "心灵术士"
+description = "20-level Intelligence-based scholarly psionic manifester specializing in one of six Disciplines (Egoist, Kineticist, Nomad, Seer, Shaper, Telepath), mastering up to 36 powers across 1st–9th level and gaining 5 bonus psionic feats."
+kind = "base"
+psionic = true
+hit_die = 4
+max_level = 20
+attack = "half"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = ["Concentration", "Craft", "Knowledge (Arcana)", "Knowledge (Architecture and Engineering)", "Knowledge (Dungeoneering)", "Knowledge (Geography)", "Knowledge (History)", "Knowledge (Local)", "Knowledge (Nature)", "Knowledge (Nobility and Royalty)", "Knowledge (Psionics)", "Knowledge (Religion)", "Knowledge (The Planes)", "Profession", "Psicraft", "TYPE.Craft", "TYPE.Knowledge", "TYPE.Profession"]
+page = 19
+effects = [
+  { phase = "class", action = { action = "define_variable", name = "PsiCrystalLVL", expression = "0" }, source = { source = "expanded_psionics_handbook", reason = "Psicrystal owner psionic class level" } },
+  { phase = "class", action = { action = "modify_variable", names = ["PsiCrystalLVL"], expression = "ClassLevel_psion", source = { source = "expanded_psionics_handbook", reason = "Psion levels stack for Psicrystal" } }, source = { source = "expanded_psionics_handbook", reason = "Psion Psicrystal progression" } },
+  { phase = "class", action = { action = "define_variable", name = "PsionPowersKnownMax", expression = "if(ClassLevel_psion>10,21+floor((3*(ClassLevel_psion-10))/2),if(ClassLevel_psion>=1,2*ClassLevel_psion+1,0))" }, source = { source = "xph_psionics", rule_id = "35e:xph_psionics:psion:psionpowersknownmax", reason = "Psion maximum powers known" } },
+  { phase = "class", action = { action = "define_variable", name = "PsionMaxPowerLevel", expression = "min(9,floor((ClassLevel_psion+1)/2))" }, source = { source = "xph_psionics", rule_id = "35e:xph_psionics:psion:psionmaxpowerlevel", reason = "Psion maximum power level" } },
+]
+feat_pools = [
+  { id = "PsionBonusFeat", name = "Psion Bonus Feat", levels = [1, 5, 10, 15, 20], allowed_types = ["Psionic", "Metapsionic", "ItemCreation", "PsionicItemCreation"] },
+  { id = "psion_bonus_feat", name = "Psion Bonus Feat", levels = [1, 5, 10, 15, 20], allowed_types = ["Psionic", "Metapsionic", "ItemCreation"] },
+]
+features = [
+  { level = 1, name = "Discipline, Bonus Feat, Power Points (2 base), 1st-Level Powers", summary = "Choose one primary psionic discipline (Egoist/Psychometabolism, Kineticist/Psychokinesis, Nomad/Psychoportation, Seer/Clairsentience, Shaper/Metacreation, or Telepath/Telepathy). Gains a bonus psionic/metapsionic/item-creation feat and manifests powers up to 1st level.", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 3, name = "2nd-Level Powers", summary = "Maximum power level known increases to 2nd (11 base power points, 7 powers known).", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 5, name = "Bonus Feat, 3rd-Level Powers", summary = "Gains a bonus feat; maximum power level increases to 3rd (25 base power points, 11 powers known).", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 7, name = "4th-Level Powers", summary = "Maximum power level known increases to 4th (46 base power points, 15 powers known).", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 9, name = "5th-Level Powers", summary = "Maximum power level known increases to 5th (72 base power points, 19 powers known).", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 10, name = "Bonus Feat", summary = "Gains a bonus psionic, metapsionic, or psionic item creation feat (88 base power points, 21 powers known).", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 11, name = "6th-Level Powers", summary = "Maximum power level known increases to 6th (106 base power points, 22 powers known).", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 13, name = "7th-Level Powers", summary = "Maximum power level known increases to 7th (147 base power points, 25 powers known).", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 15, name = "Bonus Feat, 8th-Level Powers", summary = "Gains a bonus feat; maximum power level increases to 8th (195 base power points, 28 powers known).", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 17, name = "9th-Level Powers", summary = "Maximum power level known increases to 9th (250 base power points, 31 powers known).", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 20, name = "Bonus Feat", summary = "Gains a bonus feat; reaches 343 base power points and 36 powers known.", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+]
+[classes.magic]
+proficiencies = [
+  { level = 1, weapon_groups = [], weapons = ["Club", "Dagger", "Heavy Crossbow", "Light Crossbow", "Quarterstaff", "Shortspear"], armor = [], shields = [] },
+]
+choices = [
+  { key = "Psion.Discipline", label = "Psionic Discipline", at_level = 1, options = [{ value = "Egoist", alignments = [], class_skills = ["Autohypnosis", "Balance", "Heal"] }, { value = "Kineticist", alignments = [], class_skills = ["Autohypnosis", "Disable Device", "Intimidate"] }, { value = "Nomad", alignments = [], class_skills = ["Climb", "Jump", "Ride", "Survival", "Swim"] }, { value = "Seer", alignments = [], class_skills = ["Gather Information", "Listen", "Spot"] }, { value = "Shaper", alignments = [], class_skills = ["Bluff", "Disguise", "Use Psionic Device"] }, { value = "Telepath", alignments = [], class_skills = ["Bluff", "Diplomacy", "Gather Information", "Sense Motive"] }] },
+]
+feature_values = [
+  { at_level = 1, name = "Psionic Manifesting", values = { powers_known = "if(CLASSLEVEL>10,21+floor((3*(CLASSLEVEL-10))/2),2*CLASSLEVEL+1)", max_power_level = "min(9,floor((CLASSLEVEL+1)/2))" } },
+]
+[classes.magic.psionic]
+ability = "INT"
+repertoire_mode = "known_list"
+power_points_by_level = { 1 = 2, 2 = 6, 3 = 11, 4 = 17, 5 = 25, 6 = 35, 7 = 46, 8 = 58, 9 = 72, 10 = 88, 11 = 106, 12 = 126, 13 = 147, 14 = 170, 15 = 195, 16 = 221, 17 = 250, 18 = 280, 19 = 311, 20 = 343 }
+powers_known_by_level = { 1 = 3, 2 = 5, 3 = 7, 4 = 9, 5 = 11, 6 = 13, 7 = 15, 8 = 17, 9 = 19, 10 = 21, 11 = 22, 12 = 24, 13 = 25, 14 = 27, 15 = 28, 16 = 30, 17 = 31, 18 = 33, 19 = 34, 20 = 36 }
+max_power_level_by_level = { 1 = 1, 2 = 1, 3 = 2, 4 = 2, 5 = 3, 6 = 3, 7 = 4, 8 = 4, 9 = 5, 10 = 5, 11 = 6, 12 = 6, 13 = 7, 14 = 7, 15 = 8, 16 = 8, 17 = 9, 18 = 9, 19 = 9, 20 = 9 }
+
+[[classes]]
+id = "Psychic Warrior"
+name = "Psychic Warrior"
+zh_name = "心灵武士"
+description = "20-level martial psionic combatant blending full weapon and armor proficiency, 8 bonus fighter/psionic feats, and Wisdom-based 1st–6th-level manifesting."
+kind = "base"
+psionic = true
+hit_die = 8
+max_level = 20
+attack = "three_quarter"
+fortitude = "good"
+reflex = "poor"
+will = "poor"
+skill_points = 2
+class_skills = ["Autohypnosis", "Climb", "Concentration", "Craft", "Jump", "Knowledge (Psionics)", "Profession", "Ride", "Search", "Swim", "TYPE.Craft", "TYPE.Profession"]
+page = 24
+effects = [
+  { phase = "class", action = { action = "define_variable", name = "PsiCrystalLVL", expression = "0" }, source = { source = "expanded_psionics_handbook", reason = "Psicrystal owner psionic class level" } },
+  { phase = "class", action = { action = "modify_variable", names = ["PsiCrystalLVL"], expression = "ClassLevel_psychic_warrior", source = { source = "expanded_psionics_handbook", reason = "Psychic Warrior levels stack for Psicrystal" } }, source = { source = "expanded_psionics_handbook", reason = "Psychic Warrior Psicrystal progression" } },
+  { phase = "class", action = { action = "define_variable", name = "PsychicWarriorPowersKnownMax", expression = "ClassLevel_psychic_20warrior" }, source = { source = "xph_psionics", rule_id = "35e:xph_psionics:psychic_warrior:psychicwarriorpowersknownmax", reason = "Psychic Warrior maximum powers known" } },
+  { phase = "class", action = { action = "define_variable", name = "PsychicWarriorMaxPowerLevel", expression = "min(6,1+floor((ClassLevel_psychic_20warrior-1)/3))" }, source = { source = "xph_psionics", rule_id = "35e:xph_psionics:psychic_warrior:psychicwarriormaxpowerlevel", reason = "Psychic Warrior maximum power level" } },
+]
+feat_pools = [
+  { id = "PsychicWarriorBonusFeat", name = "Psychic Warrior Bonus Feat", levels = [1, 2, 5, 8, 11, 14, 17, 20], allowed_types = ["Fighter", "Psionic", "Metapsionic"] },
+  { id = "psychic_warrior_bonus_feat", name = "Psychic Warrior Bonus Feat", levels = [1, 2, 5, 8, 11, 14, 17, 20], allowed_types = ["Fighter", "Psionic"] },
+]
+features = [
+  { level = 1, name = "Bonus Feat, 1st-Level Powers", summary = "Gains a Fighter or Psionic bonus feat and 1 known 1st-level Psychic Warrior power (0 base power points; bonus power points from high Wisdom enable 1st-level manifestation).", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 2, name = "Bonus Feat", summary = "Gains a Fighter or Psionic bonus feat (1 base power point, 2 powers known).", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 4, name = "2nd-Level Powers", summary = "Maximum power level increases to 2nd (5 base power points, 4 powers known).", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 5, name = "Bonus Feat", summary = "Gains a Fighter or Psionic bonus feat (7 base power points, 5 powers known).", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 7, name = "3rd-Level Powers", summary = "Maximum power level increases to 3rd (15 base power points, 7 powers known).", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 8, name = "Bonus Feat", summary = "Gains a Fighter or Psionic bonus feat (19 base power points, 8 powers known).", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 10, name = "4th-Level Powers", summary = "Maximum power level increases to 4th (27 base power points, 10 powers known).", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 11, name = "Bonus Feat", summary = "Gains a Fighter or Psionic bonus feat (35 base power points, 11 powers known).", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 13, name = "5th-Level Powers", summary = "Maximum power level increases to 5th (51 base power points, 13 powers known).", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 14, name = "Bonus Feat", summary = "Gains a Fighter or Psionic bonus feat (59 base power points, 14 powers known).", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 16, name = "6th-Level Powers", summary = "Maximum power level increases to 6th (79 base power points, 16 powers known).", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 17, name = "Bonus Feat", summary = "Gains a Fighter or Psionic bonus feat (91 base power points, 17 powers known).", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 20, name = "Bonus Feat", summary = "Gains a Fighter or Psionic bonus feat (127 base power points, 20 powers known).", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+]
+[classes.magic]
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple", "Martial"], weapons = [], armor = ["light", "medium", "heavy"], shields = ["buckler", "light", "heavy"] },
+]
+feature_values = [
+  { at_level = 1, name = "Psionic Manifesting", values = { powers_known = "CLASSLEVEL", max_power_level = "min(6,1+floor((CLASSLEVEL-1)/3))" } },
+]
+[classes.magic.psionic]
+ability = "WIS"
+repertoire_mode = "known_list"
+power_points_by_level = { 1 = 0, 2 = 1, 3 = 3, 4 = 5, 5 = 7, 6 = 11, 7 = 15, 8 = 19, 9 = 23, 10 = 27, 11 = 35, 12 = 43, 13 = 51, 14 = 59, 15 = 67, 16 = 79, 17 = 91, 18 = 103, 19 = 115, 20 = 127 }
+powers_known_by_level = { 1 = 1, 2 = 2, 3 = 3, 4 = 4, 5 = 5, 6 = 6, 7 = 7, 8 = 8, 9 = 9, 10 = 10, 11 = 11, 12 = 12, 13 = 13, 14 = 14, 15 = 15, 16 = 16, 17 = 17, 18 = 18, 19 = 19, 20 = 20 }
+max_power_level_by_level = { 1 = 1, 2 = 1, 3 = 1, 4 = 2, 5 = 2, 6 = 2, 7 = 3, 8 = 3, 9 = 3, 10 = 4, 11 = 4, 12 = 4, 13 = 5, 14 = 5, 15 = 5, 16 = 6, 17 = 6, 18 = 6, 19 = 6, 20 = 6 }
+
+[[classes]]
+id = "Soulknife"
+name = "Soulknife"
+zh_name = "魂刃武士"
+description = "20-level psionic blade warrior shaping semisolid psychic energy into a customizable Mind Blade (+1 to +5 enhancement plus +1 to +4 weapon special abilities), augmented by Psychic Strike (+1d8 to +5d8), Bladewind, and Knife to the Soul."
+kind = "base"
+psionic = true
+hit_die = 10
+max_level = 20
+attack = "three_quarter"
+fortitude = "poor"
+reflex = "good"
+will = "good"
+skill_points = 4
+class_skills = ["Autohypnosis", "Climb", "Concentration", "Craft", "Hide", "Jump", "Knowledge (Psionics)", "Listen", "Move Silently", "Profession", "Spot", "Tumble", "TYPE.Craft", "TYPE.Profession"]
+page = 26
+effects = [
+  { phase = "class", action = { action = "define_variable", name = "PsiCrystalLVL", expression = "0" }, source = { source = "expanded_psionics_handbook", reason = "Psicrystal owner psionic class level" } },
+  { phase = "class", action = { action = "modify_variable", names = ["PsiCrystalLVL"], expression = "ClassLevel_soulknife", source = { source = "expanded_psionics_handbook", reason = "Soulknife levels stack for Psicrystal" } }, source = { source = "expanded_psionics_handbook", reason = "Soulknife Psicrystal progression" } },
+  { phase = "class", action = { action = "grant_special_ability", name = "Mind Blade" }, source = { source = "expanded_psionics_handbook", reason = "Soulknife 1st-level Mind Blade" } },
+  { phase = "class", condition = { class_requirement = { specs = [{ kind = "class", value = { class_id = "Soulknife", min_level = 2 } }], min_count = 1 } }, action = { action = "grant_special_ability", name = "Throw Mind Blade" }, source = { source = "expanded_psionics_handbook", reason = "Soulknife 2nd-level Throw Mind Blade" } },
+  { phase = "class", condition = { class_requirement = { specs = [{ kind = "class", value = { class_id = "Soulknife", min_level = 3 } }], min_count = 1 } }, action = { action = "grant_special_ability", name = "Psychic Strike" }, source = { source = "expanded_psionics_handbook", reason = "Soulknife 3rd-level Psychic Strike" } },
+  { phase = "class", condition = { class_requirement = { specs = [{ kind = "class", value = { class_id = "Soulknife", min_level = 5 } }], min_count = 1 } }, action = { action = "grant_special_ability", name = "Shape Mind Blade" }, source = { source = "expanded_psionics_handbook", reason = "Soulknife 5th-level Shape Mind Blade" } },
+  { phase = "class", action = { action = "define_variable", name = "MindBladeEnhancement", expression = "floor(ClassLevel_soulknife/4)" }, source = { source = "xph_psionics", rule_id = "35e:xph_psionics:soulknife:mindbladeenhancement", reason = "Mind Blade enhancement bonus" } },
+  { phase = "class", action = { action = "define_variable", name = "MindBladeSpecialBonus", expression = "if(ClassLevel_soulknife>=18,4,if(ClassLevel_soulknife>=14,3,if(ClassLevel_soulknife>=10,2,if(ClassLevel_soulknife>=6,1,0))))" }, source = { source = "xph_psionics", rule_id = "35e:xph_psionics:soulknife:mindbladespecialbonus", reason = "Mind Blade special ability equivalent bonus" } },
+  { phase = "class", action = { action = "define_variable", name = "PsychicStrikeDice", expression = "if(ClassLevel_soulknife>=3,1+floor((ClassLevel_soulknife-3)/4),0)" }, source = { source = "xph_psionics", rule_id = "35e:xph_psionics:soulknife:psychicstrikedice", reason = "Psychic Strike d8 bonus dice" } },
+]
+features = [
+  { level = 1, name = "Mind Blade, Weapon Focus (Mind Blade), Wild Talent", summary = "Creates a semisolid mind blade (short sword, 1d6, 19-20/x2) as a move action. Gains Weapon Focus (Mind Blade) and Wild Talent (+2 power points for psionic focus).", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 2, name = "Throw Mind Blade", summary = "Can throw the mind blade with a 30-ft range increment.", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 3, name = "Psychic Strike +1d8", summary = "As a move action, imbues the mind blade with +1d8 damage against living, non-mindless targets.", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 4, name = "+1 Mind Blade", summary = "Mind blade gains a +1 enhancement bonus on attack and damage rolls.", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 5, name = "Free Draw, Shape Mind Blade", summary = "Materializes mind blade as a free action (1/round); can reshape it into a longsword (1d8), bastard sword (1d10), or two identical light mind blades.", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 6, name = "Mind Blade Enhancement +1, Speed of Thought", summary = "Gains +1 equivalent weapon special ability on the mind blade and the Speed of Thought bonus feat (+10 ft insight bonus to speed while psionically focused).", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 7, name = "Psychic Strike +2d8", summary = "Psychic Strike bonus damage increases to +2d8.", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 8, name = "+2 Mind Blade", summary = "Mind blade enhancement bonus increases to +2.", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 9, name = "Bladewind, Greater Weapon Focus (Mind Blade)", summary = "Can fragment the mind blade as a full attack to strike all adjacent opponents; gains Greater Weapon Focus (Mind Blade).", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 10, name = "Mind Blade Enhancement +2", summary = "Mind blade weapon special ability equivalent increases to +2.", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 11, name = "Psychic Strike +3d8", summary = "Psychic Strike bonus damage increases to +3d8.", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 12, name = "+3 Mind Blade", summary = "Mind blade enhancement bonus increases to +3.", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 13, name = "Knife to the Soul", summary = "Can trade Psychic Strike dice for 1 point of Intelligence, Wisdom, or Charisma damage per die traded.", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 14, name = "Mind Blade Enhancement +3", summary = "Mind blade weapon special ability equivalent increases to +3.", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 15, name = "Psychic Strike +4d8", summary = "Psychic Strike bonus damage increases to +4d8.", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 16, name = "+4 Mind Blade", summary = "Mind blade enhancement bonus increases to +4.", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 17, name = "Multiple Throw", summary = "Can throw a mind blade per iterative attack during a full attack action.", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 18, name = "Mind Blade Enhancement +4", summary = "Mind blade weapon special ability equivalent increases to +4.", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 19, name = "Psychic Strike +5d8", summary = "Psychic Strike bonus damage increases to +5d8.", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 20, name = "+5 Mind Blade", summary = "Mind blade enhancement bonus increases to +5.", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+]
+[classes.magic]
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple"], weapons = ["Mind Blade"], armor = ["light"], shields = ["buckler", "light", "heavy"] },
+]
+bonus_feats = [
+  { level = 1, feat = "Wild Talent" },
+  { level = 6, feat = "Speed of Thought" },
+]
+feature_values = [
+  { at_level = 1, name = "Mind Blade", values = { enhancement = "floor(CLASSLEVEL/4)", special_bonus = "if(CLASSLEVEL>=18,4,if(CLASSLEVEL>=14,3,if(CLASSLEVEL>=10,2,if(CLASSLEVEL>=6,1,0))))" }, classification = { kind = "supernatural", source = "XPH p.27" } },
+  { at_level = 3, name = "Psychic Strike", values = { dice_d8 = "floor((CLASSLEVEL+1)/4)", damage_d8 = "1+floor((CLASSLEVEL-3)/4)" }, classification = { kind = "supernatural", source = "XPH p.28" } },
+  { at_level = 6, name = "Mind Blade Enhancement", values = { special_ability_plus = "floor((CLASSLEVEL-2)/4)" }, classification = { kind = "supernatural", source = "XPH p.28" } },
+]
+
+[[classes]]
+id = "Wilder"
+name = "Wilder"
+zh_name = "狂野者"
+description = "20-level Charisma-based passionate psionic manifester channeling raw emotional Wild Surges (+1 to +6 ML) at risk of Psychic Enervation, backed by Elude Touch (+Cha to touch AC), Surging Euphoria, and Volatile Mind."
+kind = "base"
+psionic = true
+hit_die = 6
+max_level = 20
+attack = "three_quarter"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 4
+class_skills = ["Autohypnosis", "Balance", "Bluff", "Climb", "Concentration", "Craft", "Escape Artist", "Intimidate", "Jump", "Knowledge (Psionics)", "Listen", "Profession", "Psicraft", "Sense Motive", "Spot", "Swim", "Tumble", "TYPE.Craft", "TYPE.Profession"]
+page = 29
+effects = [
+  { phase = "class", action = { action = "define_variable", name = "PsiCrystalLVL", expression = "0" }, source = { source = "expanded_psionics_handbook", reason = "Psicrystal owner psionic class level" } },
+  { phase = "class", action = { action = "modify_variable", names = ["PsiCrystalLVL"], expression = "ClassLevel_wilder", source = { source = "expanded_psionics_handbook", reason = "Wilder levels stack for Psicrystal" } }, source = { source = "expanded_psionics_handbook", reason = "Wilder Psicrystal progression" } },
+  { phase = "class", action = { action = "grant_special_ability", name = "Wild Surge" }, source = { source = "expanded_psionics_handbook", reason = "Wilder 1st-level Wild Surge" } },
+  { phase = "class", action = { action = "grant_special_ability", name = "Psychic Enervation" }, source = { source = "expanded_psionics_handbook", reason = "Wilder 1st-level Psychic Enervation" } },
+  { phase = "class", condition = { class_requirement = { specs = [{ kind = "class", value = { class_id = "Wilder", min_level = 4 } }], min_count = 1 } }, action = { action = "grant_special_ability", name = "Surging Euphoria" }, source = { source = "expanded_psionics_handbook", reason = "Wilder 4th-level Surging Euphoria" } },
+  { phase = "class", condition = { class_requirement = { specs = [{ kind = "class", value = { class_id = "Wilder", min_level = 5 } }], min_count = 1 } }, action = { action = "grant_special_ability", name = "Volatile Mind" }, source = { source = "expanded_psionics_handbook", reason = "Wilder 5th-level Volatile Mind" } },
+  { phase = "class", action = { action = "define_variable", name = "WildSurgeBonus", expression = "if(ClassLevel_wilder>=1,1+floor((ClassLevel_wilder+1)/4),0)" }, source = { source = "xph_psionics", rule_id = "35e:xph_psionics:wilder:wildsurgebonus", reason = "Wild Surge manifester level boost" } },
+  { phase = "class", action = { action = "define_variable", name = "SurgingEuphoriaBonus", expression = "if(ClassLevel_wilder>=20,3,if(ClassLevel_wilder>=12,2,if(ClassLevel_wilder>=4,1,0)))" }, source = { source = "xph_psionics", rule_id = "35e:xph_psionics:wilder:surgingeuphoriabonus", reason = "Surging Euphoria morale bonus" } },
+  { phase = "class", action = { action = "define_variable", name = "VolatileMindCost", expression = "if(ClassLevel_wilder>=5,1+floor((ClassLevel_wilder-5)/4),0)" }, source = { source = "xph_psionics", rule_id = "35e:xph_psionics:wilder:volatilemindcost", reason = "Volatile Mind extra PP cost" } },
+  { phase = "class", action = { action = "modify_formula", target = "AC.Dodge", expression = "if(ClassLevel_wilder>=2,max(CHA,0),0)", bonus_type = "Dodge", source = { source = "xph_psionics", rule_id = "35e:xph_psionics:wilder:ac.dodge", reason = "Elude Touch CHA dodge bonus vs touch attacks" } }, source = { source = "xph_psionics", rule_id = "35e:xph_psionics:wilder:ac.dodge", reason = "Elude Touch CHA dodge bonus vs touch attacks" } },
+]
+features = [
+  { level = 1, name = "Wild Surge +1, Psychic Enervation", summary = "Wild Surge boosts manifester level by +1 and supplies 1 free power point for augmentation; carries a 5% per surge point chance of Psychic Enervation (dazed 1 round and lose Wilder level power points).", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 2, name = "Elude Touch", summary = "Gains a dodge bonus to touch AC equal to Charisma modifier (capped at normal AC).", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 3, name = "Wild Surge +2", summary = "Wild Surge bonus increases to +2.", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 4, name = "Surging Euphoria +1", summary = "After a successful Wild Surge, gains +1 morale bonus on attack rolls, damage rolls, and saving throws for rounds equal to the Wild Surge intensity.", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 5, name = "Volatile Mind (1 PP)", summary = "Telepathy powers manifested against the Wilder cost the attacker 1 additional power point.", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 7, name = "Wild Surge +3", summary = "Wild Surge bonus increases to +3.", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 9, name = "Volatile Mind (2 PP)", summary = "Volatile Mind extra cost increases to 2 power points.", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 11, name = "Wild Surge +4", summary = "Wild Surge bonus increases to +4.", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 12, name = "Surging Euphoria +2", summary = "Surging Euphoria morale bonus increases to +2.", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 13, name = "Volatile Mind (3 PP)", summary = "Volatile Mind extra cost increases to 3 power points.", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 15, name = "Wild Surge +5", summary = "Wild Surge bonus increases to +5.", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 17, name = "Volatile Mind (4 PP)", summary = "Volatile Mind extra cost increases to 4 power points.", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 19, name = "Wild Surge +6", summary = "Wild Surge bonus increases to +6.", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 20, name = "Surging Euphoria +3", summary = "Surging Euphoria morale bonus increases to +3.", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+]
+[classes.magic]
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple"], weapons = [], armor = ["light"], shields = ["buckler", "light", "heavy"] },
+]
+feature_values = [
+  { at_level = 1, name = "Wild Surge", values = { max_boost = "1 + floor((CLASSLEVEL+1)/4)", manifester_boost = "1+floor((CLASSLEVEL+1)/4)", psychic_enervation_percent = "5*(1+floor((CLASSLEVEL+1)/4))" }, classification = { kind = "supernatural", source = "XPH p.30" } },
+  { at_level = 2, name = "Elude Touch", values = { touch_ac_bonus = "max(CHA,0)" }, classification = { kind = "extraordinary", source = "XPH p.30" } },
+  { at_level = 4, name = "Surging Euphoria", values = { morale_bonus = "if(CLASSLEVEL>=20,3,if(CLASSLEVEL>=12,2,1))" }, classification = { kind = "extraordinary", source = "XPH p.31" } },
+  { at_level = 5, name = "Volatile Mind", values = { extra_pp_cost = "1+floor((CLASSLEVEL-5)/4)" }, classification = { kind = "extraordinary", source = "XPH p.31" } },
+]
+[classes.magic.psionic]
+ability = "CHA"
+repertoire_mode = "known_list"
+power_points_by_level = { 1 = 2, 2 = 6, 3 = 11, 4 = 17, 5 = 25, 6 = 35, 7 = 46, 8 = 58, 9 = 72, 10 = 88, 11 = 106, 12 = 126, 13 = 147, 14 = 170, 15 = 195, 16 = 221, 17 = 250, 18 = 280, 19 = 311, 20 = 343 }
+powers_known_by_level = { 1 = 1, 2 = 2, 3 = 2, 4 = 3, 5 = 3, 6 = 4, 7 = 4, 8 = 5, 9 = 5, 10 = 6, 11 = 6, 12 = 7, 13 = 7, 14 = 8, 15 = 8, 16 = 9, 17 = 9, 18 = 10, 19 = 10, 20 = 11 }
+max_power_level_by_level = { 1 = 1, 2 = 1, 3 = 1, 4 = 2, 5 = 2, 6 = 3, 7 = 3, 8 = 4, 9 = 4, 10 = 5, 11 = 5, 12 = 6, 13 = 6, 14 = 7, 15 = 7, 16 = 8, 17 = 8, 18 = 9, 19 = 9, 20 = 9 }
+

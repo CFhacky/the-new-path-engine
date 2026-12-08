@@ -1,0 +1,14 @@
+format = "gladius.book"
+id = "fiend_folio"
+title = "Fiend Folio"
+zh_title = "邪魔典籍"
+publisher = "Wizards of the Coast"
+edition = "3.5e"
+tier = "wotc_supplement"
+stage = "rewritten"
+bahamut_pcc = "data/35e/wizards_of_the_coast/supplement/fiend_folio/_fiend_folio.pcc"
+includes = [
+  "classes_feats_grafts.toml",
+  "monsters_a_m.toml",
+  "monsters_n_z.toml",
+]

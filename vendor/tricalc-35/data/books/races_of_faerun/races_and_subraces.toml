@@ -1,0 +1,947 @@
+format = "gladius.module"
+
+# ==============================================================================
+# D&D 3.5e Races of Faerûn — Ch. 1–7 & Player's Guide to Faerûn 3.5e Updates:
+# Playable Races, Subraces, Planetouched & Lesser Planetouched (35 Races)
+#
+# Cross-Book Canonical Deduplication & Disambiguation Notes:
+#   - Subraces already defined in core/MM are omitted: Duergar (Gray Dwarf),
+#     Aquatic Elf, Drow, Wild Elf, Wood Elf, Svirfneblin (Deep Gnome),
+#     Forest Gnome, Aasimar, Tiefling, Centaur, Bugbear, Goblin, Hobgoblin,
+#     Lizardfolk, Yuan-Ti (Pureblood).
+#   - Star Elf is omitted (owned by unapproachable_east).
+#   - Arctic Dwarf uses disambiguated id = "Arctic Dwarf (Inugaakalikurit)" to
+#     avoid colliding with unearthed_arcana's environmental Arctic Dwarf.
+#   - Avariel uses id = "Winged Elf (Avariel)".
+#   - Includes 3.5e Player's Guide to Faerûn stat/LA updates and the 6 Lesser
+#     Planetouched variants (Lesser Aasimar, Lesser Tiefling, Lesser Air/Earth/
+#     Fire/Water Genasi; PGtF p. 191).
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# Section 1: Dwarven Subraces (5) — Ch. 1, pp. 8–26
+# ------------------------------------------------------------------------------
+
+[[races]]
+id = "Arctic Dwarf (Inugaakalikurit)"
+name = "Arctic Dwarf (Inugaakalikurit)"
+species_family = "Dwarf"
+branch_axis = "environmental"
+counts_as = ["Dwarf"]
+size = "S"
+speed_feet = 20
+creature_type = "Humanoid"
+subtypes = ["Dwarf"]
+ability_adjustments = { STR = 4, DEX = -2, CON = 2, CHA = -2 }
+favored_class = "Ranger"
+vision = ["Darkvision (60 ft.)"]
+playable = true
+playability = "playable"
+level_adjustment = 2
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Craft (Armorsmithing),Craft (Blacksmithing),Craft (Stoneworking),Craft (Weaponsmithing)", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "races_of_faerun", reason = "Arctic Dwarf stone and metal craft" } } }, source = { source = "races_of_faerun", reason = "Arctic Dwarf craft bonus" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Immunity to Cold (Ex)" }, source = { source = "races_of_faerun", reason = "Arctic Dwarf racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Stonecunning, Stability (+4 vs. bull rush/trip), Unencumbered 20-ft. Speed & Weapon Familiarity (Dwarven Waraxe/Urgrosh)" }, source = { source = "races_of_faerun", reason = "Arctic Dwarf racial traits" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "+2 Racial Save vs. Poison and Spells/SLAs; +1 Attack vs. Aberrations; +4 Dodge AC vs. Giants" }, source = { source = "races_of_faerun", reason = "Arctic Dwarf combat and save bonuses" } },
+  { phase = "race", action = { action = "grant_tag", tag = "LANG|Common|Dwarven|Uluik" }, source = { source = "races_of_faerun", reason = "Arctic Dwarf automatic languages" } },
+]
+summary = "Small Humanoid (Dwarf, Inugaakalikurit); +4 Str, -2 Dex, +2 Con, -2 Cha; speed 20 ft. (never reduced by armor or load); Darkvision 60 ft.; Immunity to Cold; Stonecunning (+2 Search stonework, auto-Search 10 ft.); Stability (+4 vs. bull rush/trip); +2 racial save vs. poison and spells/SLAs; +1 racial attack vs. aberrations; +4 dodge AC vs. giants; +2 racial Appraise/Craft (stone or metal); Weapon Familiarity (dwarven waraxe, dwarven urgrosh); Automatic Languages: Common, Dwarven, Uluik; Favored Class: Ranger; LA +2."
+page = 9
+
+[[races]]
+id = "Gold Dwarf"
+name = "Gold Dwarf"
+species_family = "Dwarf"
+branch_axis = "subrace"
+counts_as = ["Dwarf"]
+size = "M"
+speed_feet = 20
+creature_type = "Humanoid"
+subtypes = ["Dwarf"]
+ability_adjustments = { DEX = -2, CON = 2 }
+favored_class = "Fighter"
+vision = ["Darkvision (60 ft.)"]
+playable = true
+playability = "playable"
+level_adjustment = 0
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Craft (Armorsmithing),Craft (Blacksmithing),Craft (Stoneworking),Craft (Weaponsmithing)", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "races_of_faerun", reason = "Gold Dwarf stone and metal craft" } } }, source = { source = "races_of_faerun", reason = "Gold Dwarf craft bonus" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Stonecunning, Stability (+4 vs. bull rush/trip), Unencumbered 20-ft. Speed & Weapon Familiarity (Dwarven Waraxe/Urgrosh)" }, source = { source = "races_of_faerun", reason = "Gold Dwarf racial traits" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "+2 Racial Save vs. Poison and Spells/SLAs; +1 Attack vs. Aberrations; +4 Dodge AC vs. Giants" }, source = { source = "races_of_faerun", reason = "Gold Dwarf combat and save bonuses" } },
+  { phase = "race", action = { action = "grant_tag", tag = "LANG|Common|Dwarven" }, source = { source = "races_of_faerun", reason = "Gold Dwarf automatic languages" } },
+]
+summary = "Medium Humanoid (Dwarf); +2 Con, -2 Dex; speed 20 ft. (never reduced by armor or load); Darkvision 60 ft.; Stonecunning (+2 Search stonework, auto-Search 10 ft.); Stability (+4 vs. bull rush/trip); +2 racial save vs. poison and spells/SLAs; +1 racial attack vs. aberrations (replaces bonus vs. orcs/goblinoids); +4 dodge AC vs. giants; +2 racial Appraise/Craft (stone or metal); Weapon Familiarity (dwarven waraxe, dwarven urgrosh); Automatic Languages: Common, Dwarven; Favored Class: Fighter; LA +0."
+page = 11
+
+[[races]]
+id = "Shield Dwarf"
+name = "Shield Dwarf"
+species_family = "Dwarf"
+branch_axis = "subrace"
+counts_as = ["Dwarf"]
+size = "M"
+speed_feet = 20
+creature_type = "Humanoid"
+subtypes = ["Dwarf"]
+ability_adjustments = { CON = 2, CHA = -2 }
+favored_class = "Fighter"
+vision = ["Darkvision (60 ft.)"]
+playable = true
+playability = "playable"
+level_adjustment = 0
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Craft (Armorsmithing),Craft (Blacksmithing),Craft (Stoneworking),Craft (Weaponsmithing)", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "races_of_faerun", reason = "Shield Dwarf stone and metal craft" } } }, source = { source = "races_of_faerun", reason = "Shield Dwarf craft bonus" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Stonecunning, Stability (+4 vs. bull rush/trip), Unencumbered 20-ft. Speed & Weapon Familiarity (Dwarven Waraxe/Urgrosh)" }, source = { source = "races_of_faerun", reason = "Shield Dwarf racial traits" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "+2 Racial Save vs. Poison and Spells/SLAs; +1 Attack vs. Orcs and Goblinoids; +4 Dodge AC vs. Giants" }, source = { source = "races_of_faerun", reason = "Shield Dwarf combat and save bonuses" } },
+  { phase = "race", action = { action = "grant_tag", tag = "LANG|Common|Dwarven" }, source = { source = "races_of_faerun", reason = "Shield Dwarf automatic languages" } },
+]
+summary = "Medium Humanoid (Dwarf); +2 Con, -2 Cha; speed 20 ft. (never reduced by armor or load); Darkvision 60 ft.; Stonecunning (+2 Search stonework, auto-Search 10 ft.); Stability (+4 vs. bull rush/trip); +2 racial save vs. poison and spells/SLAs; +1 racial attack vs. orcs and goblinoids; +4 dodge AC vs. giants; +2 racial Appraise/Craft (stone or metal); Weapon Familiarity (dwarven waraxe, dwarven urgrosh); Automatic Languages: Common, Dwarven; Favored Class: Fighter; LA +0."
+page = 17
+
+[[races]]
+id = "Urdunnir"
+name = "Urdunnir"
+species_family = "Dwarf"
+branch_axis = "subrace"
+counts_as = ["Dwarf"]
+size = "M"
+speed_feet = 20
+creature_type = "Humanoid"
+subtypes = ["Dwarf"]
+ability_adjustments = { CON = 2, CHA = -2 }
+favored_class = "Expert"
+vision = ["Darkvision (60 ft.)"]
+playable = true
+playability = "playable"
+level_adjustment = 4
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Craft (Armorsmithing),Craft (Blacksmithing),Craft (Stoneworking),Craft (Weaponsmithing)", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "races_of_faerun", reason = "Urdunnir stone and metal craft" } } }, source = { source = "races_of_faerun", reason = "Urdunnir craft bonus" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Stone Walk (Su: pass through stone and earth as air carrying up to 2x body weight; must hold breath inside earth/stone)" }, source = { source = "races_of_faerun", reason = "Urdunnir racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Urdunnir Spell-Like Abilities (at will stone shape and shape metal [max 5 cu. ft., full-round action], CL 8th)" }, source = { source = "races_of_faerun", reason = "Urdunnir SLAs" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Stonecunning, Stability (+4 vs. bull rush/trip), Unencumbered 20-ft. Speed & Weapon Familiarity (Dwarven Waraxe/Urgrosh)" }, source = { source = "races_of_faerun", reason = "Urdunnir racial traits" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "+4 Racial Save vs. Poison; +2 Save vs. Spells/SLAs; +1 Attack vs. Orcs and Goblinoids; +4 Dodge AC vs. Giants" }, source = { source = "races_of_faerun", reason = "Urdunnir save and combat bonuses" } },
+  { phase = "race", action = { action = "grant_tag", tag = "LANG|Dwarven|Undercommon" }, source = { source = "races_of_faerun", reason = "Urdunnir automatic languages" } },
+]
+summary = "Medium Humanoid (Dwarf, Orecutter); +2 Con, -2 Cha; speed 20 ft. (never reduced by armor or load); Darkvision 60 ft.; Stone Walk (Su: pass through earth and stone as if air carrying up to 2x body weight; must hold breath inside stone); SLAs (CL 8th): at will stone shape and shape metal (up to 5 cu. ft./round, full-round action); +4 racial save vs. poison; +2 save vs. spells/SLAs; Stonecunning, Stability (+4), +1 attack vs. orcs/goblinoids, +4 dodge AC vs. giants, +2 Appraise/Craft (stone/metal), Weapon Familiarity; Automatic Languages: Dwarven, Undercommon; Favored Class: Expert; LA +4."
+page = 20
+
+[[races]]
+id = "Wild Dwarf"
+name = "Wild Dwarf"
+species_family = "Dwarf"
+branch_axis = "subrace"
+counts_as = ["Dwarf"]
+size = "S"
+speed_feet = 20
+creature_type = "Humanoid"
+subtypes = ["Dwarf"]
+ability_adjustments = { CON = 2, CHA = -2 }
+favored_class = "Barbarian"
+vision = ["Darkvision (60 ft.)"]
+playable = true
+playability = "playable"
+level_adjustment = 0
+effects = [
+  { phase = "race", action = { action = "grant_special_ability", name = "Resistance to Fire 5 (Ex) & Poison Use (Ex)" }, source = { source = "races_of_faerun", reason = "Wild Dwarf jungle traits" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "+3 Racial Save vs. Poison (Immune to Wild Dwarf Knockout Poison), +4 Save vs. Disease & +2 Save vs. Spells/SLAs" }, source = { source = "races_of_faerun", reason = "Wild Dwarf save bonuses" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Stability (+4 vs. bull rush/trip), Unencumbered 20-ft. Speed, +1 Attack vs. Orcs/Goblinoids & +4 Dodge AC vs. Giants" }, source = { source = "races_of_faerun", reason = "Wild Dwarf combat traits" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Weapon Proficiency (handaxe, blowgun; replaces dwarven weapon familiarity, Stonecunning, and stone/metal Craft bonuses)" }, source = { source = "races_of_faerun", reason = "Wild Dwarf weapon proficiencies" } },
+  { phase = "race", action = { action = "grant_tag", tag = "LANG|Common|Chultan|Dwarven" }, source = { source = "races_of_faerun", reason = "Wild Dwarf automatic languages" } },
+]
+summary = "Small Humanoid (Dwarf, Dur Authalar); +2 Con, -2 Cha; speed 20 ft. (never reduced by armor or load); Darkvision 60 ft.; Fire Resistance 5; Poison Use (never risk accidental self-poisoning when applying poison); +3 racial save vs. poison (immune to wild dwarf knockout poison), +4 save vs. disease, +2 save vs. spells/SLAs; Stability (+4); +1 attack vs. orcs/goblinoids; +4 dodge AC vs. giants; proficient with handaxe and blowgun (no dwarven weapon familiarity, Stonecunning, or stone/metal Appraise/Craft bonuses); Automatic Languages: Common, Chultan, Dwarven; Favored Class: Barbarian; LA +0."
+page = 23
+
+# ------------------------------------------------------------------------------
+# Section 2: Elven Subraces & Lythari (4) — Ch. 2 & Ch. 7, pp. 27–48, 143–144
+# ------------------------------------------------------------------------------
+
+[[races]]
+id = "Winged Elf (Avariel)"
+name = "Winged Elf (Avariel)"
+species_family = "Elf"
+branch_axis = "subrace"
+counts_as = ["Elf"]
+size = "M"
+speed_feet = 30
+creature_type = "Humanoid"
+subtypes = ["Elf"]
+ability_adjustments = { DEX = 4, CON = -2, INT = 2, WIS = 2 }
+favored_class = "Cleric"
+vision = ["Low-Light"]
+playable = true
+playability = "playable"
+level_adjustment = 3
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Listen,Search", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "races_of_faerun", reason = "Avariel keen senses" } } }, source = { source = "races_of_faerun", reason = "Avariel keen senses" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Spot,Jump", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "races_of_faerun", reason = "Avariel Keen Sight and Jump" } } }, source = { source = "races_of_faerun", reason = "Avariel Spot and Jump bonuses" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Flight 50 ft. (Average; requires <=medium load, light/medium armor, 12-ft. wingspan clearance; Dive attack deals 2x piercing melee damage after >=30-ft. dive)" }, source = { source = "races_of_faerun", reason = "Avariel flight" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Elven Immunities (immune to magic sleep; +2 racial save vs. Enchantment; auto-Search secret doors within 5 ft.)" }, source = { source = "races_of_faerun", reason = "Avariel elven traits" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Weapon Proficiency (bolas, lasso, and choice of longsword or rapier)" }, source = { source = "races_of_faerun", reason = "Avariel weapon training" } },
+  { phase = "race", action = { action = "grant_tag", tag = "LANG|Common|Elven|Auran" }, source = { source = "races_of_faerun", reason = "Avariel automatic languages" } },
+]
+summary = "Medium Humanoid (Elf, Avariel); +4 Dex, -2 Con, +2 Int, +2 Wis; Walk 30 ft., Fly 50 ft. (average maneuverability; cannot fly in heavy armor, >medium load, or when fatigued/exhausted; Dive attack deals double piercing melee damage after >=30-ft. descent); Low-light vision; +4 racial Spot and Jump, +2 Listen and Search (auto-Search within 5 ft. of secret doors); immune to magic sleep and +2 save vs. Enchantment; proficient with bolas, lasso, and longsword or rapier; Automatic Languages: Common, Elven, Auran; Favored Class: Cleric; LA +3."
+page = 31
+
+[[races]]
+id = "Moon Elf"
+name = "Moon Elf"
+species_family = "Elf"
+branch_axis = "subrace"
+counts_as = ["Elf"]
+size = "M"
+speed_feet = 30
+creature_type = "Humanoid"
+subtypes = ["Elf"]
+ability_adjustments = { DEX = 2, CON = -2 }
+favored_class = "Wizard"
+vision = ["Low-Light"]
+playable = true
+playability = "playable"
+level_adjustment = 0
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Listen,Search,Spot", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "races_of_faerun", reason = "Moon Elf keen senses" } } }, source = { source = "races_of_faerun", reason = "Moon Elf keen senses" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Elven Immunities (immune to magic sleep; +2 racial save vs. Enchantment; auto-Search secret doors within 5 ft.)" }, source = { source = "races_of_faerun", reason = "Moon Elf racial traits" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Weapon Proficiency (longsword, rapier, longbow, composite longbow, shortbow, composite shortbow)" }, source = { source = "races_of_faerun", reason = "Moon Elf weapon proficiencies" } },
+  { phase = "race", action = { action = "grant_tag", tag = "LANG|Common|Elven" }, source = { source = "races_of_faerun", reason = "Moon Elf automatic languages" } },
+]
+summary = "Medium Humanoid (Elf, Teu-tel'quessir); +2 Dex, -2 Con; speed 30 ft.; Low-light vision; immune to magic sleep and +2 racial save vs. Enchantment; +2 racial Listen, Search, and Spot (automatic Search within 5 ft. of secret/concealed doors); proficient with longsword, rapier, longbow (and composite), and shortbow (and composite); Automatic Languages: Common, Elven; Favored Class: Wizard; LA +0."
+page = 38
+
+[[races]]
+id = "Sun Elf"
+name = "Sun Elf"
+species_family = "Elf"
+branch_axis = "subrace"
+counts_as = ["Elf"]
+size = "M"
+speed_feet = 30
+creature_type = "Humanoid"
+subtypes = ["Elf"]
+ability_adjustments = { CON = -2, INT = 2 }
+favored_class = "Wizard"
+vision = ["Low-Light"]
+playable = true
+playability = "playable"
+level_adjustment = 0
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Listen,Search,Spot", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "races_of_faerun", reason = "Sun Elf keen senses" } } }, source = { source = "races_of_faerun", reason = "Sun Elf keen senses" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Elven Immunities (immune to magic sleep; +2 racial save vs. Enchantment; auto-Search secret doors within 5 ft.)" }, source = { source = "races_of_faerun", reason = "Sun Elf racial traits" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Weapon Proficiency (longsword, rapier, longbow, composite longbow, shortbow, composite shortbow)" }, source = { source = "races_of_faerun", reason = "Sun Elf weapon proficiencies" } },
+  { phase = "race", action = { action = "grant_tag", tag = "LANG|Common|Elven" }, source = { source = "races_of_faerun", reason = "Sun Elf automatic languages" } },
+]
+summary = "Medium Humanoid (Elf, Ar-tel'quessir); +2 Int, -2 Con (3.5e PGtF update); speed 30 ft.; Low-light vision; immune to magic sleep and +2 racial save vs. Enchantment; +2 racial Listen, Search, and Spot (automatic Search within 5 ft. of secret/concealed doors); proficient with longsword, rapier, longbow (and composite), and shortbow (and composite); Automatic Languages: Common, Elven; Favored Class: Wizard; LA +0."
+page = 40
+
+[[races]]
+id = "Lythari"
+name = "Lythari"
+species_family = "Elf"
+branch_axis = "subrace"
+counts_as = ["Elf"]
+size = "M"
+speed_feet = 30
+creature_type = "Humanoid"
+subtypes = ["Elf", "Shapechanger"]
+ability_adjustments = { DEX = 2, CON = -2, WIS = 2 }
+favored_class = "Ranger"
+vision = ["Low-Light"]
+playable = true
+playability = "playable"
+racial_hd = 2
+racial_hit_die = 8
+level_adjustment = 2
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "races_of_faerun", reason = "Lythari base natural armor" } } }, source = { source = "races_of_faerun", reason = "Lythari natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Listen,Search,Spot", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "races_of_faerun", reason = "Lythari elven senses" } } }, source = { source = "races_of_faerun", reason = "Lythari elven senses" } },
+  { phase = "race", action = { action = "grant", entity = { ruleset = "dnd35", source = "phb", entity_type = "feat", key = "iron_will" }, ignore_prerequisites = true }, source = { source = "races_of_faerun", reason = "Lythari bonus feat" } },
+  { phase = "race", action = { action = "grant", entity = { ruleset = "dnd35", source = "phb", entity_type = "feat", key = "track" }, ignore_prerequisites = true }, source = { source = "races_of_faerun", reason = "Lythari wolf bonus feat" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Alternate Form (Su: transform between elf and silver wolf form; no hybrid form and no Curse of Lycanthropy; wolf form grants speed 50 ft., +2 Str/+4 Dex/+4 Con, +4 total NA, DR 10/silver, Bite 1d6 + Trip)" }, source = { source = "races_of_faerun", reason = "Lythari shapechanging" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Scent (Ex), Wolf Empathy (+4 Cha checks with wolves) & Elven Immunities (sleep immunity, +2 save vs. Enchantment)" }, source = { source = "races_of_faerun", reason = "Lythari racial traits" } },
+  { phase = "race", action = { action = "grant_tag", tag = "LANG|Common|Elven|Sylvan" }, source = { source = "races_of_faerun", reason = "Lythari automatic languages" } },
+]
+summary = "Medium Humanoid (Elf, Shapechanger; Chaotic Good elven werewolf); 2d8 wolf RHD + LA +2; +2 Dex, -2 Con, +2 Wis in elf form; speed 30 ft. (50 ft. in wolf form); Low-light vision, scent; +2 natural armor (+4 total in wolf form); Alternate Form (Su: shift between elf and silver wolf; no hybrid form, cannot transmit lycanthropy; wolf form adds +2 Str/+4 Dex/+4 Con, Bite 1d6 + Trip, Weapon Finesse [bite], DR 10/silver, +4 Survival tracking by scent); Wolf Empathy (+4); bonus Iron Will and Track; immune to magic sleep, +2 save vs. Enchantment, +2 Listen/Search/Spot; Favored Class: Ranger."
+page = 143
+
+# ------------------------------------------------------------------------------
+# Section 3: Gnome Subraces (1) — Ch. 3, p. 55
+# ------------------------------------------------------------------------------
+
+[[races]]
+id = "Rock Gnome"
+name = "Rock Gnome"
+species_family = "Gnome"
+branch_axis = "subrace"
+counts_as = ["Gnome"]
+size = "S"
+speed_feet = 20
+creature_type = "Humanoid"
+subtypes = ["Gnome"]
+ability_adjustments = { STR = -2, CON = 2 }
+favored_class = "Bard"
+vision = ["Low-Light"]
+playable = true
+playability = "playable"
+level_adjustment = 0
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Craft (Alchemy),Listen", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "races_of_faerun", reason = "Rock Gnome keen ears and alchemy" } } }, source = { source = "races_of_faerun", reason = "Rock Gnome skill bonuses" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "+2 Racial Save vs. Illusions & +1 DC on Illusion Spells Cast" }, source = { source = "races_of_faerun", reason = "Rock Gnome illusion mastery" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "+1 Attack vs. Kobolds/Goblinoids, +4 Dodge AC vs. Giants & Weapon Familiarity (Gnome Hooked Hammer)" }, source = { source = "races_of_faerun", reason = "Rock Gnome combat traits" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Gnome Spell-Like Abilities (1/day speak with animals [burrowing mammal]; if Cha 10+: 1/day dancing lights, ghost sound, prestidigitation; CL 1st)" }, source = { source = "races_of_faerun", reason = "Rock Gnome SLAs" } },
+  { phase = "race", action = { action = "grant_tag", tag = "LANG|Common|Gnome" }, source = { source = "races_of_faerun", reason = "Rock Gnome automatic languages" } },
+]
+summary = "Small Humanoid (Gnome); +2 Con, -2 Str; speed 20 ft.; Low-light vision; +2 racial save vs. illusions and +1 DC on Illusion spells cast; +1 racial attack vs. kobolds and goblinoids; +4 dodge AC vs. giants; +2 racial Listen and Craft (Alchemy); Weapon Familiarity (gnome hooked hammer); SLAs (CL 1st): 1/day speak with animals (burrowing mammal, 1 min), plus 1/day dancing lights, ghost sound, and prestidigitation if Cha >= 10; Automatic Languages: Common, Gnome; Favored Class: Bard (3.5e update; Illusionist in 3.0e); LA +0."
+page = 55
+
+# ------------------------------------------------------------------------------
+# Section 4: Half-Elf Subraces (2) — Ch. 4, pp. 60–63
+# ------------------------------------------------------------------------------
+
+[[races]]
+id = "Half-Aquatic Elf"
+name = "Half-Aquatic Elf"
+species_family = "Half-Elf"
+branch_axis = "subrace"
+counts_as = ["Half-Elf", "Elf", "Human"]
+size = "M"
+speed_feet = 30
+creature_type = "Humanoid"
+subtypes = ["Elf"]
+favored_class = "Any"
+vision = ["Low-Light"]
+playable = true
+playability = "playable"
+level_adjustment = 0
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Listen,Search,Spot", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Racial", source = { source = "races_of_faerun", reason = "Half-Aquatic Elf keen senses" } } }, source = { source = "races_of_faerun", reason = "Half-Aquatic Elf keen senses" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Diplomacy,Gather Information", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "races_of_faerun", reason = "Half-Aquatic Elf social grace" } } }, source = { source = "races_of_faerun", reason = "Half-Aquatic Elf social grace" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Swim", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "races_of_faerun", reason = "Half-Aquatic Elf swim speed" } } }, source = { source = "races_of_faerun", reason = "Half-Aquatic Elf Swim bonus" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Swim Speed 15 ft. (Ex: +8 racial Swim, always take 10, run in straight line)" }, source = { source = "races_of_faerun", reason = "Half-Aquatic Elf swim" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Sea Longing (Ex: -1 penalty on Wisdom-based checks after >10 consecutive days out of sight of the sea)" }, source = { source = "races_of_faerun", reason = "Half-Aquatic Elf sea longing" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Elven Blood & Immunities (immune to magic sleep; +2 racial save vs. Enchantment)" }, source = { source = "races_of_faerun", reason = "Half-Aquatic Elf elven blood" } },
+  { phase = "race", action = { action = "grant_tag", tag = "LANG|Common|Elven" }, source = { source = "races_of_faerun", reason = "Half-Aquatic Elf automatic languages" } },
+]
+summary = "Medium Humanoid (Elf); Walk 30 ft., Swim 15 ft. (+8 racial Swim, always take 10, run while swimming in a straight line); Low-light vision; Elven Blood (counts as elf); immune to magic sleep and +2 racial save vs. Enchantment; +1 racial Listen, Search, and Spot; +2 racial Diplomacy and Gather Information; Sea Longing (-1 penalty on Wisdom-based checks after more than a tenday out of sight of the sea); Automatic Languages: Common, Elven; Favored Class: Any; LA +0."
+page = 60
+
+[[races]]
+id = "Half-Drow"
+name = "Half-Drow"
+species_family = "Half-Elf"
+branch_axis = "subrace"
+counts_as = ["Half-Elf", "Elf", "Human", "Drow"]
+size = "M"
+speed_feet = 30
+creature_type = "Humanoid"
+subtypes = ["Elf"]
+favored_class = "Any"
+vision = ["Darkvision (60 ft.)"]
+playable = true
+playability = "playable"
+level_adjustment = 0
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Listen,Search,Spot", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Racial", source = { source = "races_of_faerun", reason = "Half-Drow senses" } } }, source = { source = "races_of_faerun", reason = "Half-Drow senses" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Diplomacy,Gather Information", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "races_of_faerun", reason = "Half-Drow social adaptability" } } }, source = { source = "races_of_faerun", reason = "Half-Drow social adaptability" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Drow Blood (counts as both drow and elf for racial effects, prerequisites, and items)" }, source = { source = "races_of_faerun", reason = "Half-Drow lineage" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Elven Immunities (immune to magic sleep; +2 racial save vs. Enchantment)" }, source = { source = "races_of_faerun", reason = "Half-Drow immunities" } },
+  { phase = "race", action = { action = "grant_tag", tag = "LANG|Common|Elven" }, source = { source = "races_of_faerun", reason = "Half-Drow automatic languages" } },
+]
+summary = "Medium Humanoid (Elf); speed 30 ft.; Darkvision 60 ft. (replaces low-light vision); Drow Blood (counts as drow and elf for all racial effects, prerequisites, and magic items); immune to magic sleep and +2 racial save vs. Enchantment; +1 racial Listen, Search, and Spot; +2 racial Diplomacy and Gather Information; Automatic Languages: Common, Elven (Bonus: Any); Favored Class: Any; LA +0."
+page = 62
+
+# ------------------------------------------------------------------------------
+# Section 5: Halfling Subraces (3) — Ch. 6, pp. 74–80
+# ------------------------------------------------------------------------------
+
+[[races]]
+id = "Ghostwise Halfling"
+name = "Ghostwise Halfling"
+species_family = "Halfling"
+branch_axis = "subrace"
+counts_as = ["Halfling"]
+size = "S"
+speed_feet = 20
+creature_type = "Humanoid"
+subtypes = ["Halfling"]
+ability_adjustments = { STR = -2, DEX = 2 }
+favored_class = "Barbarian"
+playable = true
+playability = "playable"
+level_adjustment = 0
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Climb,Jump,Listen,Move Silently", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "races_of_faerun", reason = "Ghostwise Halfling athleticism and stealth" } } }, source = { source = "races_of_faerun", reason = "Ghostwise Halfling skills" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Speak without Sound (Su: 20-ft. telepathy with one creature at a time sharing a known language)" }, source = { source = "races_of_faerun", reason = "Ghostwise Halfling telepathy" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "+2 Morale Save vs. Fear & +1 Racial Attack with Thrown Weapons and Slings (loses +1 racial bonus on all saves)" }, source = { source = "races_of_faerun", reason = "Ghostwise Halfling traits" } },
+  { phase = "race", action = { action = "grant_tag", tag = "LANG|Common|Halfling" }, source = { source = "races_of_faerun", reason = "Ghostwise Halfling automatic languages" } },
+]
+summary = "Small Humanoid (Halfling); +2 Dex, -2 Str; speed 20 ft.; Speak without Sound (Su: communicate telepathically within 20 ft. with one creature at a time sharing a common language; replaces standard halfling +1 racial bonus on all saves); +2 racial Climb, Jump, Listen, and Move Silently; +2 morale save vs. fear; +1 racial attack with thrown weapons and slings; Automatic Languages: Common, Halfling; Favored Class: Barbarian; LA +0."
+page = 74
+
+[[races]]
+id = "Lightfoot Halfling"
+name = "Lightfoot Halfling"
+species_family = "Halfling"
+branch_axis = "subrace"
+counts_as = ["Halfling"]
+size = "S"
+speed_feet = 20
+creature_type = "Humanoid"
+subtypes = ["Halfling"]
+ability_adjustments = { STR = -2, DEX = 2 }
+favored_class = "Rogue"
+playable = true
+playability = "playable"
+level_adjustment = 0
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "SAVE.ALL", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Racial", source = { source = "races_of_faerun", reason = "Lightfoot Halfling luck" } } }, source = { source = "races_of_faerun", reason = "Lightfoot Halfling save bonus" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Climb,Jump,Listen,Move Silently", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "races_of_faerun", reason = "Lightfoot Halfling skills" } } }, source = { source = "races_of_faerun", reason = "Lightfoot Halfling skills" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "+2 Morale Save vs. Fear (stacks with +1 racial save) & +1 Racial Attack with Thrown Weapons and Slings" }, source = { source = "races_of_faerun", reason = "Lightfoot Halfling traits" } },
+  { phase = "race", action = { action = "grant_tag", tag = "LANG|Common|Halfling" }, source = { source = "races_of_faerun", reason = "Lightfoot Halfling automatic languages" } },
+]
+summary = "Small Humanoid (Halfling); +2 Dex, -2 Str; speed 20 ft.; +1 racial bonus on all saving throws; +2 morale bonus on saves vs. fear (stacks); +1 racial attack with thrown weapons and slings; +2 racial Climb, Jump, Listen, and Move Silently; Automatic Languages: Common, Halfling; Favored Class: Rogue; LA +0."
+page = 77
+
+[[races]]
+id = "Strongheart Halfling"
+name = "Strongheart Halfling"
+species_family = "Halfling"
+branch_axis = "subrace"
+counts_as = ["Halfling"]
+size = "S"
+speed_feet = 20
+creature_type = "Humanoid"
+subtypes = ["Halfling"]
+ability_adjustments = { STR = -2, DEX = 2 }
+favored_class = "Rogue"
+bonus_first_level_feat = true
+playable = true
+playability = "playable"
+level_adjustment = 0
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "ABILITYPOOL.FEAT", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Untyped", source = { source = "races_of_faerun", reason = "Strongheart Halfling bonus feat at 1st level" } } }, source = { source = "races_of_faerun", reason = "Strongheart Halfling bonus feat at 1st level" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Climb,Jump,Listen,Move Silently", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "races_of_faerun", reason = "Strongheart Halfling skills" } } }, source = { source = "races_of_faerun", reason = "Strongheart Halfling skills" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Bonus Feat at 1st Level (replaces standard halfling +1 racial bonus on all saves)" }, source = { source = "races_of_faerun", reason = "Strongheart Halfling bonus feat" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "+2 Morale Save vs. Fear & +1 Racial Attack with Thrown Weapons and Slings" }, source = { source = "races_of_faerun", reason = "Strongheart Halfling traits" } },
+  { phase = "race", action = { action = "grant_tag", tag = "LANG|Common|Halfling" }, source = { source = "races_of_faerun", reason = "Strongheart Halfling automatic languages" } },
+]
+summary = "Small Humanoid (Halfling); +2 Dex, -2 Str; speed 20 ft.; 1 extra bonus feat at 1st level (replaces standard halfling +1 racial bonus on all saves); +2 morale bonus on saves vs. fear; +1 racial attack with thrown weapons and slings; +2 racial Climb, Jump, Listen, and Move Silently; Automatic Languages: Common, Halfling; Favored Class: Rogue; LA +0."
+page = 78
+
+# ------------------------------------------------------------------------------
+# Section 6: Orc Subraces (3) — Ch. 5, pp. 65–73
+# ------------------------------------------------------------------------------
+
+[[races]]
+id = "Gray Orc"
+name = "Gray Orc"
+species_family = "Orc"
+branch_axis = "subrace"
+counts_as = ["Orc"]
+size = "M"
+speed_feet = 40
+creature_type = "Humanoid"
+subtypes = ["Orc"]
+ability_adjustments = { STR = 2, INT = -2, WIS = 2, CHA = -2 }
+favored_class = "Cleric"
+vision = ["Darkvision (60 ft.)"]
+playable = true
+playability = "playable"
+level_adjustment = 1
+effects = [
+  { phase = "race", action = { action = "grant_special_ability", name = "Scent (Ex)" }, source = { source = "races_of_faerun", reason = "Gray Orc scent" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Light Sensitivity (Ex: dazzled / -1 attack in bright sunlight or daylight) & Illiteracy (unless non-Barbarian class)" }, source = { source = "races_of_faerun", reason = "Gray Orc traits" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Orc Blood & Weapon Proficiency (greataxe, longbow)" }, source = { source = "races_of_faerun", reason = "Gray Orc combat training" } },
+  { phase = "race", action = { action = "grant_tag", tag = "LANG|Common|Orc" }, source = { source = "races_of_faerun", reason = "Gray Orc automatic languages" } },
+]
+summary = "Medium Humanoid (Orc); +2 Str, -2 Int, +2 Wis, -2 Cha; speed 40 ft.; Darkvision 60 ft.; Scent (Ex); Light Sensitivity (dazzled / -1 attack in bright sunlight or daylight); Orc Blood (counts as orc for all racial effects and items); Illiteracy (unless possessing a level in a class other than Barbarian); proficient with greataxe and longbow; Automatic Languages: Common, Orc; Favored Class: Cleric; LA +1."
+page = 65
+
+[[races]]
+id = "Mountain Orc"
+name = "Mountain Orc"
+species_family = "Orc"
+branch_axis = "subrace"
+counts_as = ["Orc"]
+size = "M"
+speed_feet = 30
+creature_type = "Humanoid"
+subtypes = ["Orc"]
+ability_adjustments = { STR = 4, INT = -2, WIS = -2, CHA = -2 }
+favored_class = "Barbarian"
+vision = ["Darkvision (60 ft.)"]
+playable = true
+playability = "playable"
+level_adjustment = 0
+effects = [
+  { phase = "race", action = { action = "grant_special_ability", name = "Light Sensitivity (Ex: dazzled / -1 attack in bright sunlight or daylight) & Illiteracy (unless non-Barbarian class)" }, source = { source = "races_of_faerun", reason = "Mountain Orc traits" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Orc Blood & Weapon Proficiency (greataxe, javelin)" }, source = { source = "races_of_faerun", reason = "Mountain Orc combat training" } },
+  { phase = "race", action = { action = "grant_tag", tag = "LANG|Common|Orc" }, source = { source = "races_of_faerun", reason = "Mountain Orc automatic languages" } },
+]
+summary = "Medium Humanoid (Orc); +4 Str, -2 Int, -2 Wis, -2 Cha; speed 30 ft.; Darkvision 60 ft.; Light Sensitivity (dazzled / -1 attack in bright sunlight or daylight); Orc Blood (counts as orc for all racial effects and items); Illiteracy (unless possessing a level in a class other than Barbarian); proficient with greataxe and javelin; Automatic Languages: Common, Orc; Favored Class: Barbarian; LA +0."
+page = 68
+
+[[races]]
+id = "Orog"
+name = "Orog"
+species_family = "Orc"
+branch_axis = "subrace"
+counts_as = ["Orc"]
+size = "M"
+speed_feet = 30
+creature_type = "Humanoid"
+subtypes = ["Orc"]
+ability_adjustments = { STR = 6, DEX = -2, WIS = -2, CHA = 2 }
+favored_class = "Fighter"
+vision = ["Darkvision (120 ft.)"]
+playable = true
+playability = "playable"
+level_adjustment = 2
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "races_of_faerun", reason = "Orog natural armor" } } }, source = { source = "races_of_faerun", reason = "Orog natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Craft (Armorsmithing),Craft (Weaponsmithing)", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "races_of_faerun", reason = "Orog subterranean forgecraft" } } }, source = { source = "races_of_faerun", reason = "Orog craft bonus" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Resistance to Cold 5 and Fire 5 (Ex)" }, source = { source = "races_of_faerun", reason = "Orog resistances" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Light Blindness (Ex: blinded 1 round on abrupt bright light, dazzled thereafter)" }, source = { source = "races_of_faerun", reason = "Orog light blindness" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Orc Blood & Weapon Proficiency (greatsword, throwing axe)" }, source = { source = "races_of_faerun", reason = "Orog weapon training" } },
+  { phase = "race", action = { action = "grant_tag", tag = "LANG|Orc|Undercommon" }, source = { source = "races_of_faerun", reason = "Orog automatic languages" } },
+]
+summary = "Medium Humanoid (Orc, Deep Orc); +6 Str, -2 Dex, -2 Wis, +2 Cha; speed 30 ft.; Darkvision 120 ft.; +2 natural armor; Cold Resistance 5 and Fire Resistance 5; Light Blindness (blinded 1 round by abrupt bright light, dazzled thereafter); +2 racial Craft (Armorsmithing and Weaponsmithing); Orc Blood; proficient with greatsword and throwing axe; Automatic Languages: Orc, Undercommon; Favored Class: Fighter; LA +2."
+page = 71
+
+# ------------------------------------------------------------------------------
+# Section 7: Planetouched & Lesser Planetouched (12) — Ch. 7, pp. 111–129 & PGtF p. 191
+# ------------------------------------------------------------------------------
+
+[[races]]
+id = "Air Genasi"
+name = "Air Genasi"
+species_family = "Genasi"
+branch_axis = "heritage"
+counts_as = ["Genasi", "Planetouched"]
+size = "M"
+speed_feet = 30
+creature_type = "Outsider"
+subtypes = ["Native"]
+ability_adjustments = { DEX = 2, INT = 2, WIS = -2, CHA = -2 }
+favored_class = "Fighter"
+vision = ["Darkvision (60 ft.)"]
+playable = true
+playability = "playable"
+level_adjustment = 1
+effects = [
+  { phase = "race", action = { action = "grant_special_ability", name = "Breathless (Ex: does not breathe; immune to drowning, suffocation, and inhaled effects)" }, source = { source = "races_of_faerun", reason = "Air Genasi trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Levitate (Sp, 1/day as 5th-level sorcerer)" }, source = { source = "races_of_faerun", reason = "Air Genasi SLA" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "+1 Racial Save vs. [Air] Spells and Effects (+1 additional per 5 character levels) & Clerical Focus (Air Domain)" }, source = { source = "races_of_faerun", reason = "Air Genasi traits" } },
+  { phase = "race", action = { action = "grant_tag", tag = "LANG|Common" }, source = { source = "races_of_faerun", reason = "Air Genasi automatic language" } },
+]
+summary = "Medium Outsider (Native); +2 Dex, +2 Int, -2 Wis, -2 Cha; speed 30 ft.; Darkvision 60 ft.; Breathless (immune to drowning, suffocation, and inhalation attacks); levitate (Sp) 1/day (CL 5th); +1 racial save vs. [Air] spells and effects (+1 per 5 character levels); Clerical Focus (must worship a deity granting the Air domain); Automatic Language: Common (Bonus: Any); Favored Class: Fighter; LA +1."
+page = 114
+
+[[races]]
+id = "Earth Genasi"
+name = "Earth Genasi"
+species_family = "Genasi"
+branch_axis = "heritage"
+counts_as = ["Genasi", "Planetouched"]
+size = "M"
+speed_feet = 30
+creature_type = "Outsider"
+subtypes = ["Native"]
+ability_adjustments = { STR = 2, CON = 2, WIS = -2, CHA = -2 }
+favored_class = "Fighter"
+vision = ["Darkvision (60 ft.)"]
+playable = true
+playability = "playable"
+level_adjustment = 1
+effects = [
+  { phase = "race", action = { action = "grant_special_ability", name = "Pass without Trace (Sp, 1/day as 5th-level druid)" }, source = { source = "races_of_faerun", reason = "Earth Genasi SLA" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "+1 Racial Save vs. [Earth] Spells and Effects (+1 additional per 5 character levels) & Clerical Focus (Earth Domain)" }, source = { source = "races_of_faerun", reason = "Earth Genasi traits" } },
+  { phase = "race", action = { action = "grant_tag", tag = "LANG|Common" }, source = { source = "races_of_faerun", reason = "Earth Genasi automatic language" } },
+]
+summary = "Medium Outsider (Native); +2 Str, +2 Con, -2 Wis, -2 Cha; speed 30 ft.; Darkvision 60 ft.; pass without trace (Sp) 1/day (CL 5th); +1 racial save vs. [Earth] spells and effects (+1 per 5 character levels); Clerical Focus (must worship a deity granting the Earth domain); Automatic Language: Common (Bonus: Any); Favored Class: Fighter; LA +1."
+page = 116
+
+[[races]]
+id = "Fire Genasi"
+name = "Fire Genasi"
+species_family = "Genasi"
+branch_axis = "heritage"
+counts_as = ["Genasi", "Planetouched"]
+size = "M"
+speed_feet = 30
+creature_type = "Outsider"
+subtypes = ["Native"]
+ability_adjustments = { INT = 2, CHA = -2 }
+favored_class = "Fighter"
+vision = ["Darkvision (60 ft.)"]
+playable = true
+playability = "playable"
+level_adjustment = 1
+effects = [
+  { phase = "race", action = { action = "grant_special_ability", name = "Control Flame (Sp, 1/day cause nonmagical fire within 10 ft. to double or halve heat/brightness for 5 min)" }, source = { source = "races_of_faerun", reason = "Fire Genasi SLA" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "+1 Racial Save vs. [Fire] Spells and Effects (+1 additional per 5 character levels) & Clerical Focus (Fire Domain)" }, source = { source = "races_of_faerun", reason = "Fire Genasi traits" } },
+  { phase = "race", action = { action = "grant_tag", tag = "LANG|Common" }, source = { source = "races_of_faerun", reason = "Fire Genasi automatic language" } },
+]
+summary = "Medium Outsider (Native); +2 Int, -2 Cha; speed 30 ft.; Darkvision 60 ft.; Control Flame (Sp: 1/day cause nonmagical flames within 10 ft. to flare to 2x or dim to 1/2 brightness/heat for 5 min, CL 5th); +1 racial save vs. [Fire] spells and effects (+1 per 5 character levels); Clerical Focus (must worship a deity granting the Fire domain); Automatic Language: Common (Bonus: Any); Favored Class: Fighter; LA +1."
+page = 121
+
+[[races]]
+id = "Water Genasi"
+name = "Water Genasi"
+species_family = "Genasi"
+branch_axis = "heritage"
+counts_as = ["Genasi", "Planetouched"]
+size = "M"
+speed_feet = 30
+creature_type = "Outsider"
+subtypes = ["Native"]
+ability_adjustments = { CON = 2, CHA = -2 }
+favored_class = "Fighter"
+vision = ["Darkvision (60 ft.)"]
+playable = true
+playability = "playable"
+level_adjustment = 1
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Swim", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "races_of_faerun", reason = "Water Genasi swim speed" } } }, source = { source = "races_of_faerun", reason = "Water Genasi Swim bonus" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Swim Speed 30 ft. & Water Breathing (Ex: breathe water and air freely)" }, source = { source = "races_of_faerun", reason = "Water Genasi aquatic traits" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Create Water (Sp, 1/day as 5th-level druid)" }, source = { source = "races_of_faerun", reason = "Water Genasi SLA" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "+1 Racial Save vs. [Water] Spells and Effects (+1 additional per 5 character levels) & Clerical Focus (Water Domain)" }, source = { source = "races_of_faerun", reason = "Water Genasi traits" } },
+  { phase = "race", action = { action = "grant_tag", tag = "LANG|Common" }, source = { source = "races_of_faerun", reason = "Water Genasi automatic language" } },
+]
+summary = "Medium Outsider (Native); +2 Con, -2 Cha; Walk 30 ft., Swim 30 ft. (+8 racial Swim, always take 10, run in straight line); Darkvision 60 ft.; Water Breathing (breathe water and air freely); create water (Sp) 1/day (CL 5th); +1 racial save vs. [Water] spells and effects (+1 per 5 character levels); Clerical Focus (must worship a deity granting the Water domain); Automatic Language: Common (Bonus: Any); Favored Class: Fighter; LA +1."
+page = 127
+
+[[races]]
+id = "Fey'ri"
+name = "Fey'ri"
+species_family = "Elf"
+branch_axis = "heritage"
+counts_as = ["Elf", "Planetouched"]
+size = "M"
+speed_feet = 30
+creature_type = "Outsider"
+subtypes = ["Native"]
+ability_adjustments = { DEX = 2, CON = -2, INT = 2 }
+favored_class = "Sorcerer"
+vision = ["Darkvision (60 ft.)", "Low-Light"]
+playable = true
+playability = "playable"
+level_adjustment = 2
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Bluff,Hide,Listen,Search,Spot", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "races_of_faerun", reason = "Fey'ri senses and guile" } } }, source = { source = "races_of_faerun", reason = "Fey'ri skill bonuses" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Flight 40 ft. (Poor; light armor and light load only) & Change Shape / Alter Self (Su, at will humanoid forms)" }, source = { source = "races_of_faerun", reason = "Fey'ri wings and shapeshifting" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Elven Blood & Immunities (counts as elf; immune to magic sleep; +2 racial save vs. Enchantment)" }, source = { source = "races_of_faerun", reason = "Fey'ri elven heritage" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Demonic Abilities (choose 4 distinct abilities at creation: charm person 1/day, clairaudience/clairvoyance 1/day, darkness 1/day, detect thoughts 1/day, Fire Resistance 10, suggestion 1/day, +2 save vs. electricity, +2 save vs. poison; or 1 greater option at +1 LA [LA +3 total]: DR 10/magic, dimension door 1/day, or enervation 1/day; CL = character level)" }, source = { source = "races_of_faerun", reason = "Fey'ri demonic bloodline" } },
+  { phase = "race", action = { action = "grant_tag", tag = "LANG|Abyssal|Common|Elven" }, source = { source = "races_of_faerun", reason = "Fey'ri automatic languages" } },
+]
+summary = "Medium Outsider (Native; fiend-blooded sun elf); +2 Dex, -2 Con, +2 Int; Walk 30 ft., Fly 40 ft. (poor; light armor/load only); Darkvision 60 ft., Low-light vision; Change Shape / alter self at will; Elven Blood, sleep immunity, +2 save vs. Enchantment; +2 racial Bluff, Hide, Listen, Search, and Spot; choose 4 Demonic Abilities (charm person, clairaudience/clairvoyance, darkness, detect thoughts, suggestion 1/day, Fire Resistance 10, +2 save vs. electricity or poison; or 1 greater option for +1 LA [LA +3]: DR 10/magic, dimension door 1/day, or enervation 1/day); Favored Class: Sorcerer; LA +2 (+3 with greater ability)."
+page = 118
+
+[[races]]
+id = "Tanarukk"
+name = "Tanarukk"
+species_family = "Orc"
+branch_axis = "heritage"
+counts_as = ["Orc", "Planetouched"]
+size = "M"
+speed_feet = 20
+creature_type = "Outsider"
+subtypes = ["Native"]
+ability_adjustments = { STR = 4, DEX = 2, WIS = -2, CHA = -4 }
+favored_class = "Barbarian"
+vision = ["Darkvision (60 ft.)"]
+playable = true
+playability = "playable"
+racial_hd = 5
+racial_hit_die = 8
+level_adjustment = 3
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "races_of_faerun", reason = "Tanarukk natural armor" } } }, source = { source = "races_of_faerun", reason = "Tanarukk natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Bite (Natural melee attack, 1d6 + Str)" }, source = { source = "races_of_faerun", reason = "Tanarukk natural weapon" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Resistance to Fire 10 (Ex) & Spell Resistance (14 + class levels)" }, source = { source = "races_of_faerun", reason = "Tanarukk fiendish resilience" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Control Flame (Sp, 1/day, 5 min) & Orc Blood (counts as orc for racial effects and items)" }, source = { source = "races_of_faerun", reason = "Tanarukk traits" } },
+  { phase = "race", action = { action = "grant_tag", tag = "LANG|Abyssal|Common|Orc" }, source = { source = "races_of_faerun", reason = "Tanarukk automatic languages" } },
+]
+summary = "Medium Outsider (Native; demon-blooded orc); 5d8 Outsider RHD (BAB +5, Fort +4, Ref +4, Will +4; racial class skills: Hide, Intimidate, Listen, Search, Spot; simple & martial weapon proficiency) + LA +3 (ECL 8); +4 Str, +2 Dex, -2 Wis, -4 Cha; speed 20 ft.; Darkvision 60 ft.; +4 natural armor; Bite 1d6; Fire Resistance 10; SR 14 + class levels; Control Flame (Sp, 1/day); Orc Blood; Automatic Languages: Abyssal, Common, Orc; Favored Class: Barbarian."
+page = 123
+
+[[races]]
+id = "Lesser Aasimar"
+name = "Lesser Aasimar"
+species_family = "Aasimar"
+branch_axis = "lesser_variant"
+counts_as = ["Aasimar", "Planetouched"]
+size = "M"
+speed_feet = 30
+creature_type = "Humanoid"
+subtypes = ["Planetouched"]
+ability_adjustments = { WIS = 2, CHA = 2 }
+favored_class = "Paladin"
+vision = ["Darkvision (60 ft.)"]
+playable = true
+playability = "playable"
+level_adjustment = 0
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Listen,Spot", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "races_of_faerun", reason = "Lesser Aasimar keen senses" } } }, source = { source = "races_of_faerun", reason = "Lesser Aasimar skill bonuses" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Resistance to Acid 5, Cold 5, and Electricity 5 (Ex)" }, source = { source = "races_of_faerun", reason = "Lesser Aasimar resistances" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Daylight (Sp, 1/day, CL = character level)" }, source = { source = "races_of_faerun", reason = "Lesser Aasimar SLA" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Lesser Planetouched (Humanoid [Planetouched]; susceptible to spells/effects targeting either Humanoids or Outsiders)" }, source = { source = "races_of_faerun", reason = "PGtF p.191 Lesser Planetouched rule" } },
+  { phase = "race", action = { action = "grant_tag", tag = "LANG|Common|Celestial" }, source = { source = "races_of_faerun", reason = "Lesser Aasimar automatic languages" } },
+]
+summary = "Medium Humanoid (Planetouched; 3.5e PGtF p. 191 Lesser Planetouched); +2 Wis, +2 Cha; speed 30 ft.; Darkvision 60 ft.; Acid, Cold, and Electricity Resistance 5; daylight (Sp) 1/day (CL = character level); +2 racial Listen and Spot; affected by spells/effects targeting either Humanoids or Outsiders (no Outsider martial weapon proficiency); Automatic Languages: Common, Celestial; Favored Class: Paladin; LA +0."
+page = 112
+
+[[races]]
+id = "Lesser Tiefling"
+name = "Lesser Tiefling"
+species_family = "Tiefling"
+branch_axis = "lesser_variant"
+counts_as = ["Tiefling", "Planetouched"]
+size = "M"
+speed_feet = 30
+creature_type = "Humanoid"
+subtypes = ["Planetouched"]
+ability_adjustments = { DEX = 2, INT = 2, CHA = -2 }
+favored_class = "Rogue"
+vision = ["Darkvision (60 ft.)"]
+playable = true
+playability = "playable"
+level_adjustment = 0
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Bluff,Hide", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "races_of_faerun", reason = "Lesser Tiefling guile and stealth" } } }, source = { source = "races_of_faerun", reason = "Lesser Tiefling skill bonuses" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Resistance to Cold 5, Electricity 5, and Fire 5 (Ex)" }, source = { source = "races_of_faerun", reason = "Lesser Tiefling resistances" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Darkness (Sp, 1/day, CL = character level)" }, source = { source = "races_of_faerun", reason = "Lesser Tiefling SLA" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Lesser Planetouched (Humanoid [Planetouched]; susceptible to spells/effects targeting either Humanoids or Outsiders)" }, source = { source = "races_of_faerun", reason = "PGtF p.191 Lesser Planetouched rule" } },
+  { phase = "race", action = { action = "grant_tag", tag = "LANG|Common|Infernal" }, source = { source = "races_of_faerun", reason = "Lesser Tiefling automatic languages" } },
+]
+summary = "Medium Humanoid (Planetouched; 3.5e PGtF p. 191 Lesser Planetouched); +2 Dex, +2 Int, -2 Cha; speed 30 ft.; Darkvision 60 ft.; Cold, Electricity, and Fire Resistance 5; darkness (Sp) 1/day (CL = character level); +2 racial Bluff and Hide; affected by spells/effects targeting either Humanoids or Outsiders (no Outsider martial weapon proficiency); Automatic Languages: Common, Infernal; Favored Class: Rogue; LA +0."
+page = 125
+
+[[races]]
+id = "Lesser Air Genasi"
+name = "Lesser Air Genasi"
+species_family = "Genasi"
+branch_axis = "lesser_variant"
+counts_as = ["Air Genasi", "Genasi", "Planetouched"]
+size = "M"
+speed_feet = 30
+creature_type = "Humanoid"
+subtypes = ["Planetouched"]
+ability_adjustments = { DEX = 2, INT = 2, WIS = -2, CHA = -2 }
+favored_class = "Fighter"
+vision = ["Darkvision (60 ft.)"]
+playable = true
+playability = "playable"
+level_adjustment = 0
+effects = [
+  { phase = "race", action = { action = "grant_special_ability", name = "Breathless (Ex: does not breathe; immune to drowning, suffocation, and inhaled effects)" }, source = { source = "races_of_faerun", reason = "Lesser Air Genasi trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Levitate (Sp, 1/day as 5th-level sorcerer)" }, source = { source = "races_of_faerun", reason = "Lesser Air Genasi SLA" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "+1 Racial Save vs. [Air] Spells/Effects (+1 per 5 levels), Clerical Focus (Air) & Lesser Planetouched" }, source = { source = "races_of_faerun", reason = "Lesser Air Genasi traits" } },
+  { phase = "race", action = { action = "grant_tag", tag = "LANG|Common" }, source = { source = "races_of_faerun", reason = "Lesser Air Genasi automatic language" } },
+]
+summary = "Medium Humanoid (Planetouched; 3.5e PGtF p. 191 Lesser Planetouched); +2 Dex, +2 Int, -2 Wis, -2 Cha; speed 30 ft.; Darkvision 60 ft.; Breathless; levitate (Sp) 1/day (CL 5th); +1 racial save vs. [Air] spells/effects (+1 per 5 levels); Clerical Focus (Air domain); affected by spells/effects targeting either Humanoids or Outsiders; Automatic Language: Common; Favored Class: Fighter; LA +0."
+page = 114
+
+[[races]]
+id = "Lesser Earth Genasi"
+name = "Lesser Earth Genasi"
+species_family = "Genasi"
+branch_axis = "lesser_variant"
+counts_as = ["Earth Genasi", "Genasi", "Planetouched"]
+size = "M"
+speed_feet = 30
+creature_type = "Humanoid"
+subtypes = ["Planetouched"]
+ability_adjustments = { STR = 2, CON = 2, WIS = -2, CHA = -2 }
+favored_class = "Fighter"
+vision = ["Darkvision (60 ft.)"]
+playable = true
+playability = "playable"
+level_adjustment = 0
+effects = [
+  { phase = "race", action = { action = "grant_special_ability", name = "Pass without Trace (Sp, 1/day as 5th-level druid)" }, source = { source = "races_of_faerun", reason = "Lesser Earth Genasi SLA" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "+1 Racial Save vs. [Earth] Spells/Effects (+1 per 5 levels), Clerical Focus (Earth) & Lesser Planetouched" }, source = { source = "races_of_faerun", reason = "Lesser Earth Genasi traits" } },
+  { phase = "race", action = { action = "grant_tag", tag = "LANG|Common" }, source = { source = "races_of_faerun", reason = "Lesser Earth Genasi automatic language" } },
+]
+summary = "Medium Humanoid (Planetouched; 3.5e PGtF p. 191 Lesser Planetouched); +2 Str, +2 Con, -2 Wis, -2 Cha; speed 30 ft.; Darkvision 60 ft.; pass without trace (Sp) 1/day (CL 5th); +1 racial save vs. [Earth] spells/effects (+1 per 5 levels); Clerical Focus (Earth domain); affected by spells/effects targeting either Humanoids or Outsiders; Automatic Language: Common; Favored Class: Fighter; LA +0."
+page = 116
+
+[[races]]
+id = "Lesser Fire Genasi"
+name = "Lesser Fire Genasi"
+species_family = "Genasi"
+branch_axis = "lesser_variant"
+counts_as = ["Fire Genasi", "Genasi", "Planetouched"]
+size = "M"
+speed_feet = 30
+creature_type = "Humanoid"
+subtypes = ["Planetouched"]
+ability_adjustments = { INT = 2, CHA = -2 }
+favored_class = "Fighter"
+vision = ["Darkvision (60 ft.)"]
+playable = true
+playability = "playable"
+level_adjustment = 0
+effects = [
+  { phase = "race", action = { action = "grant_special_ability", name = "Control Flame (Sp, 1/day, 5 min)" }, source = { source = "races_of_faerun", reason = "Lesser Fire Genasi SLA" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "+1 Racial Save vs. [Fire] Spells/Effects (+1 per 5 levels), Clerical Focus (Fire) & Lesser Planetouched" }, source = { source = "races_of_faerun", reason = "Lesser Fire Genasi traits" } },
+  { phase = "race", action = { action = "grant_tag", tag = "LANG|Common" }, source = { source = "races_of_faerun", reason = "Lesser Fire Genasi automatic language" } },
+]
+summary = "Medium Humanoid (Planetouched; 3.5e PGtF p. 191 Lesser Planetouched); +2 Int, -2 Cha; speed 30 ft.; Darkvision 60 ft.; Control Flame (Sp, 1/day); +1 racial save vs. [Fire] spells/effects (+1 per 5 levels); Clerical Focus (Fire domain); affected by spells/effects targeting either Humanoids or Outsiders; Automatic Language: Common; Favored Class: Fighter; LA +0."
+page = 121
+
+[[races]]
+id = "Lesser Water Genasi"
+name = "Lesser Water Genasi"
+species_family = "Genasi"
+branch_axis = "lesser_variant"
+counts_as = ["Water Genasi", "Genasi", "Planetouched"]
+size = "M"
+speed_feet = 30
+creature_type = "Humanoid"
+subtypes = ["Planetouched"]
+ability_adjustments = { CON = 2, CHA = -2 }
+favored_class = "Fighter"
+vision = ["Darkvision (60 ft.)"]
+playable = true
+playability = "playable"
+level_adjustment = 0
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Swim", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "races_of_faerun", reason = "Lesser Water Genasi swim speed" } } }, source = { source = "races_of_faerun", reason = "Lesser Water Genasi Swim bonus" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Swim Speed 30 ft., Water Breathing (Ex) & Create Water (Sp, 1/day as 5th-level druid)" }, source = { source = "races_of_faerun", reason = "Lesser Water Genasi aquatic traits" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "+1 Racial Save vs. [Water] Spells/Effects (+1 per 5 levels), Clerical Focus (Water) & Lesser Planetouched" }, source = { source = "races_of_faerun", reason = "Lesser Water Genasi traits" } },
+  { phase = "race", action = { action = "grant_tag", tag = "LANG|Common" }, source = { source = "races_of_faerun", reason = "Lesser Water Genasi automatic language" } },
+]
+summary = "Medium Humanoid (Planetouched; 3.5e PGtF p. 191 Lesser Planetouched); +2 Con, -2 Cha; Walk 30 ft., Swim 30 ft. (+8 racial Swim, always take 10, run in straight line); Darkvision 60 ft.; Water Breathing; create water (Sp) 1/day (CL 5th); +1 racial save vs. [Water] spells/effects (+1 per 5 levels); Clerical Focus (Water domain); affected by spells/effects targeting either Humanoids or Outsiders; Automatic Language: Common; Favored Class: Fighter; LA +0."
+page = 127
+
+# ------------------------------------------------------------------------------
+# Section 8: Other Playable Races of Faerûn (5) — Ch. 7, pp. 130–152
+# ------------------------------------------------------------------------------
+
+[[races]]
+id = "Aarakocra"
+name = "Aarakocra"
+branch_axis = "base"
+size = "M"
+speed_feet = 20
+creature_type = "Monstrous Humanoid"
+ability_adjustments = { STR = -2, DEX = 4 }
+favored_class = "Fighter"
+vision = ["Darkvision (60 ft.)"]
+playable = true
+playability = "playable"
+level_adjustment = 2
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "races_of_faerun", reason = "Aarakocra natural armor" } } }, source = { source = "races_of_faerun", reason = "Aarakocra natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Knowledge (Nature),Listen,Spot", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "races_of_faerun", reason = "Aarakocra aerial keen senses" } } }, source = { source = "races_of_faerun", reason = "Aarakocra skill bonuses" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Flight 90 ft. (Average; light armor/load only; 2 Talons 1d4 in flight or Bite 1d3 on ground; Dive attack deals double damage)" }, source = { source = "races_of_faerun", reason = "Aarakocra flight and natural weapons" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Claustrophobic (Ex: -2 morale penalty on attack rolls and skill checks in enclosed spaces or underground)" }, source = { source = "races_of_faerun", reason = "Aarakocra claustrophobia" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "+2 Racial Bonus on One Craft Skill & Weapon Proficiency (simple weapons, javelin)" }, source = { source = "races_of_faerun", reason = "Aarakocra craft and weapon training" } },
+  { phase = "race", action = { action = "grant_tag", tag = "LANG|Common|Auran" }, source = { source = "races_of_faerun", reason = "Aarakocra automatic languages" } },
+]
+summary = "Medium Monstrous Humanoid; -2 Str, +4 Dex; Walk 20 ft., Fly 90 ft. (average maneuverability; light armor and light load only); Darkvision 60 ft.; +1 natural armor; 2 Talons (1d4 airborne) or Bite (1d3 grounded), Dive attack (2x damage); +2 racial Knowledge (Nature), Listen, Spot, and one Craft skill; Claustrophobic (-2 morale penalty on attacks and checks in enclosed/underground spaces); proficient with simple weapons and javelin; Automatic Languages: Common, Auran; Favored Class: Fighter; LA +2."
+page = 130
+
+[[races]]
+id = "Dekanter Goblin"
+name = "Dekanter Goblin"
+species_family = "Goblin"
+branch_axis = "subrace"
+counts_as = ["Goblin", "Goblinoid"]
+size = "M"
+speed_feet = 20
+creature_type = "Humanoid"
+subtypes = ["Goblinoid"]
+ability_adjustments = { STR = 6, DEX = 2, CON = 4, INT = 2, WIS = 2, CHA = -2 }
+favored_class = "Barbarian"
+vision = ["Darkvision (60 ft.)"]
+playable = true
+playability = "playable"
+racial_hd = 2
+racial_hit_die = 8
+level_adjustment = 3
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "races_of_faerun", reason = "Dekanter Goblin thick hide" } } }, source = { source = "races_of_faerun", reason = "Dekanter Goblin natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Natural Weapons: Gore Horn (1d6, x3 critical) and 2 Claws (1d4)" }, source = { source = "races_of_faerun", reason = "Dekanter Goblin natural weapons" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Fast Healing 3 (Ex) & Resistance to Cold 5 (Ex)" }, source = { source = "races_of_faerun", reason = "Dekanter Goblin regeneration and resistance" } },
+  { phase = "race", action = { action = "grant_tag", tag = "LANG|Common|Goblin|Undercommon" }, source = { source = "races_of_faerun", reason = "Dekanter Goblin automatic languages" } },
+]
+summary = "Medium Humanoid (Goblinoid); 2d8 Humanoid RHD (BAB +1, Fort +0, Ref +3, Will +3; racial class skills: Climb, Intimidate, Jump, Listen, Spot) + LA +3 (3.5e update; +4 in 3.0e); +6 Str, +2 Dex, +4 Con, +2 Int, +2 Wis, -2 Cha; speed 20 ft.; Darkvision 60 ft.; +4 natural armor; Gore horn (1d6, x3) and 2 Claws (1d4); Fast Healing 3; Cold Resistance 5; proficient with simple weapons; Automatic Languages: Common, Goblin, Undercommon; Favored Class: Barbarian."
+page = 137
+
+[[races]]
+id = "Kir-Lanan"
+name = "Kir-Lanan"
+branch_axis = "base"
+size = "M"
+speed_feet = 30
+creature_type = "Monstrous Humanoid"
+ability_adjustments = { STR = 4, DEX = 2, WIS = -2 }
+favored_class = "Fighter"
+vision = ["Darkvision (60 ft.)"]
+playable = true
+playability = "playable"
+racial_hd = 4
+racial_hit_die = 8
+level_adjustment = 4
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 3, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "races_of_faerun", reason = "Kir-Lanan stony hide" } } }, source = { source = "races_of_faerun", reason = "Kir-Lanan natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Hide", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "races_of_faerun", reason = "Kir-Lanan stealth" } } }, source = { source = "races_of_faerun", reason = "Kir-Lanan Hide bonus" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Flight 90 ft. (Good; light armor/load) & 2 Claws (1d4)" }, source = { source = "races_of_faerun", reason = "Kir-Lanan flight and claws" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Negative Energy Touch (Su: 1/day per HD melee touch dealing 1d6 negative energy, Will DC 10 + 1/2 HD + Cha mod half)" }, source = { source = "races_of_faerun", reason = "Kir-Lanan negative energy touch" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Ray of Enfeeblement (Sp, 1/day, CL = HD) & Rebuke Undead (Su, 3 + Cha mod/day)" }, source = { source = "races_of_faerun", reason = "Kir-Lanan SLAs and rebuke" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Harmed by Positive Energy / Healed by Negative Energy & Soulless (cannot take divine spellcasting classes or be raised save by wish/miracle)" }, source = { source = "races_of_faerun", reason = "Kir-Lanan soulless nature" } },
+  { phase = "race", action = { action = "grant_tag", tag = "LANG|Common|Kir-Lanan" }, source = { source = "races_of_faerun", reason = "Kir-Lanan automatic languages" } },
+]
+summary = "Medium Monstrous Humanoid; 4d8 Monstrous Humanoid RHD (BAB +4, Fort +1, Ref +4, Will +4; racial class skills: Escape Artist, Hide, Listen, Move Silently, Spot, Use Magic Device) + LA +4 (ECL 8); +4 Str, +2 Dex, -2 Wis; Walk 30 ft., Fly 90 ft. (good); Darkvision 60 ft.; +3 natural armor; 2 Claws (1d4); +4 racial Hide; Negative Energy Touch (1d6, 1/day/HD), ray of enfeeblement 1/day, Rebuke Undead; healed by negative energy and harmed by positive energy; Soulless (cannot cast divine spells or be raised without wish/miracle); proficient with simple weapons and light armor; Favored Class: Fighter."
+page = 137
+
+[[races]]
+id = "Wemic"
+name = "Wemic"
+branch_axis = "base"
+size = "L"
+speed_feet = 40
+creature_type = "Monstrous Humanoid"
+ability_adjustments = { STR = 8, DEX = 2, CON = 2, CHA = -2 }
+favored_class = "Barbarian"
+vision = ["Darkvision (60 ft.)"]
+playable = true
+playability = "playable"
+racial_hd = 5
+racial_hit_die = 8
+level_adjustment = 3
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "races_of_faerun", reason = "Wemic natural armor" } } }, source = { source = "races_of_faerun", reason = "Wemic natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Jump", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "races_of_faerun", reason = "Wemic leaping" } } }, source = { source = "races_of_faerun", reason = "Wemic Jump bonus" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Foreclaws (2 natural melee attacks, 1d6 + Str; Large quadruped Space 10 ft. / Reach 5 ft.)" }, source = { source = "races_of_faerun", reason = "Wemic natural weapons" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Weapon and Shield Proficiency (simple weapons and shields)" }, source = { source = "races_of_faerun", reason = "Wemic proficiencies" } },
+  { phase = "race", action = { action = "grant_tag", tag = "LANG|Common|Sylvan" }, source = { source = "races_of_faerun", reason = "Wemic automatic languages" } },
+]
+summary = "Large Monstrous Humanoid (lion-centaur quadruped, Space 10 ft. / Reach 5 ft.); 5d8 Monstrous Humanoid RHD (BAB +5, Fort +1, Ref +4, Will +4; racial class skills: Hide, Jump, Listen, Move Silently, Spot, Survival) + LA +3 (ECL 8); +8 Str, +2 Dex, +2 Con, -2 Cha; speed 40 ft.; Darkvision 60 ft.; +4 natural armor; 2 Foreclaws (1d6); +8 racial Jump; proficient with simple weapons and shields; Automatic Languages: Common, Sylvan; Favored Class: Barbarian."
+page = 149
+
+[[races]]
+id = "Hybsil"
+name = "Hybsil"
+branch_axis = "base"
+size = "S"
+speed_feet = 50
+creature_type = "Fey"
+ability_adjustments = { STR = -2, DEX = 6, CON = 2, INT = 2 }
+favored_class = "Ranger"
+vision = ["Low-Light"]
+playable = true
+playability = "playable"
+level_adjustment = 2
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "races_of_faerun", reason = "Hybsil natural armor" } } }, source = { source = "races_of_faerun", reason = "Hybsil natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Jump", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "races_of_faerun", reason = "Hybsil agility" } } }, source = { source = "races_of_faerun", reason = "Hybsil Jump bonus" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Survival", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "races_of_faerun", reason = "Hybsil woodcraft" } } }, source = { source = "races_of_faerun", reason = "Hybsil Survival bonus" } },
+  { phase = "race", action = { action = "grant", entity = { ruleset = "dnd35", source = "phb", entity_type = "feat", key = "dodge" }, ignore_prerequisites = true }, source = { source = "races_of_faerun", reason = "Hybsil bonus feat" } },
+  { phase = "race", action = { action = "grant", entity = { ruleset = "dnd35", source = "phb", entity_type = "feat", key = "mobility" }, ignore_prerequisites = true }, source = { source = "races_of_faerun", reason = "Hybsil bonus feat" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Immunity to Poison (Ex) & Continuous See Invisibility (Su)" }, source = { source = "races_of_faerun", reason = "Hybsil fey senses and immunity" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Hybsil Spell-Like Abilities (1/day dancing lights, jump, mirror image, pass without trace; CL 3rd) & Weapon Proficiency (simple weapons, shortbow)" }, source = { source = "races_of_faerun", reason = "Hybsil SLAs" } },
+  { phase = "race", action = { action = "grant_tag", tag = "LANG|Common|Hybsil|Sylvan" }, source = { source = "races_of_faerun", reason = "Hybsil automatic languages" } },
+]
+summary = "Small Fey (antelope-centaur quadruped); -2 Str, +6 Dex, +2 Con, +2 Int; speed 50 ft.; Low-light vision; +2 natural armor; Immunity to Poison; continuous see invisibility (Su); SLAs (CL 3rd): 1/day dancing lights, jump, mirror image, and pass without trace; +2 racial Jump, +4 racial Survival; bonus Dodge and Mobility feats; proficient with simple weapons and shortbow; Automatic Languages: Common, Hybsil, Sylvan; Favored Class: Ranger; LA +2."
+page = 133

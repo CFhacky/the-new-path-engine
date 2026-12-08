@@ -1,0 +1,96 @@
+format = "gladius.module"
+
+[[classes]]
+id = "Alchemist Savant"
+name = "Alchemist Savant"
+zh_name = "炼金学者"
+description = "5-level alchemical spellcaster prestige class (5/5 casting) crafting Spellvials, Universal Potions, and Brew Potions up to 5th level."
+kind = "prestige"
+hit_die = 4
+max_level = 5
+attack = "half"
+fortitude = "good"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = ["Appraise", "Concentration", "TYPE.Craft", "Disable Device", "Heal", "Knowledge (Arcana)", "Knowledge (Nature)", "TYPE.Profession", "Search", "Spellcraft", "Use Magic Device"]
+page = 52
+requirements = [
+  { skill_ranks = { specs = [{ name = "Craft (Alchemy)", is_type = false, min_ranks = 8 }, { name = "Spellcraft", is_type = false, min_ranks = 4 }], min_count = 2 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Brew Potion" }], excluded = [], min_count = 1 } },
+  { spellcasting_level = { level = 2, scope = "any" } },
+]
+effects = [
+  { phase = "class", action = { action = "define_variable", name = "AlchemistSavantEfficientAlchemyFactor", expression = "if(ClassLevel_alchemist_20savant>=4,3,if(ClassLevel_alchemist_20savant>=1,2,1))" }, source = { source = "moe_w13", rule_id = "35e:moe_w13:class:alchemist_savant:alchemistsavantefficientalchemyfactor", reason = "Magic of Eberron p. 53" } },
+  { phase = "class", action = { action = "define_variable", name = "AlchemistSavantBrewSpellvialMaxSpellLevel", expression = "if(ClassLevel_alchemist_20savant>=2,3,0)" }, source = { source = "moe_w13", rule_id = "35e:moe_w13:class:alchemist_savant:alchemistsavantbrewspellvialmaxspelllevel", reason = "Magic of Eberron p. 53" } },
+  { phase = "class", action = { action = "define_variable", name = "AlchemistSavantPoisonResistanceBonus", expression = "if(ClassLevel_alchemist_20savant>=3,4,0)" }, source = { source = "moe_w13", rule_id = "35e:moe_w13:class:alchemist_savant:alchemistsavantpoisonresistancebonus", reason = "Magic of Eberron p. 53" } },
+  { phase = "class", action = { action = "define_variable", name = "AlchemistSavantUniversalBrewMaxSpellLevel", expression = "if(ClassLevel_alchemist_20savant>=5,4,0)" }, source = { source = "moe_w13", rule_id = "35e:moe_w13:class:alchemist_savant:alchemistsavantuniversalbrewmaxspelllevel", reason = "Magic of Eberron p. 53" } },
+]
+advancement = [
+  { level = 1, scope = "any" },
+  { level = 2, scope = "any" },
+  { level = 3, scope = "any" },
+  { level = 4, scope = "any" },
+  { level = 5, scope = "any" },
+]
+features = [
+  { level = 1, name = "Alchemist Savant 1: Alchemist Savant Efficient Alchemy Factor, Alchemist Savant Brew Spellvial Max Spell Level, Alchemist Savant Poison Resistance Bonus, Alchemist Savant Universal Brew Max Spell Level / +1 any", summary = "Magic of Eberron p. 53, level 1: AlchemistSavantEfficientAlchemyFactor = if(1>=4,3,if(1>=1,2,1)); AlchemistSavantBrewSpellvialMaxSpellLevel = if(1>=2,3,0); AlchemistSavantPoisonResistanceBonus = if(1>=3,4,0); AlchemistSavantUniversalBrewMaxSpellLevel = if(1>=5,4,0).", qualification = "partial", execution = "partial", note = "Boundary: Alchemy production, ingredient and XP costs, spellvial or universal-brew selection and poison resistance require actual crafting, spell and encounter evidence." },
+  { level = 2, name = "Alchemist Savant 2: Alchemist Savant Efficient Alchemy Factor, Alchemist Savant Brew Spellvial Max Spell Level, Alchemist Savant Poison Resistance Bonus, Alchemist Savant Universal Brew Max Spell Level / +1 any", summary = "Magic of Eberron p. 53, level 2: AlchemistSavantEfficientAlchemyFactor = if(2>=4,3,if(2>=1,2,1)); AlchemistSavantBrewSpellvialMaxSpellLevel = if(2>=2,3,0); AlchemistSavantPoisonResistanceBonus = if(2>=3,4,0); AlchemistSavantUniversalBrewMaxSpellLevel = if(2>=5,4,0).", qualification = "partial", execution = "partial", note = "Boundary: Alchemy production, ingredient and XP costs, spellvial or universal-brew selection and poison resistance require actual crafting, spell and encounter evidence." },
+  { level = 3, name = "Alchemist Savant 3: Alchemist Savant Efficient Alchemy Factor, Alchemist Savant Brew Spellvial Max Spell Level, Alchemist Savant Poison Resistance Bonus, Alchemist Savant Universal Brew Max Spell Level / +1 any", summary = "Magic of Eberron p. 53, level 3: AlchemistSavantEfficientAlchemyFactor = if(3>=4,3,if(3>=1,2,1)); AlchemistSavantBrewSpellvialMaxSpellLevel = if(3>=2,3,0); AlchemistSavantPoisonResistanceBonus = if(3>=3,4,0); AlchemistSavantUniversalBrewMaxSpellLevel = if(3>=5,4,0).", qualification = "partial", execution = "partial", note = "Boundary: Alchemy production, ingredient and XP costs, spellvial or universal-brew selection and poison resistance require actual crafting, spell and encounter evidence." },
+  { level = 4, name = "Alchemist Savant 4: Alchemist Savant Efficient Alchemy Factor, Alchemist Savant Brew Spellvial Max Spell Level, Alchemist Savant Poison Resistance Bonus, Alchemist Savant Universal Brew Max Spell Level / +1 any", summary = "Magic of Eberron p. 53, level 4: AlchemistSavantEfficientAlchemyFactor = if(4>=4,3,if(4>=1,2,1)); AlchemistSavantBrewSpellvialMaxSpellLevel = if(4>=2,3,0); AlchemistSavantPoisonResistanceBonus = if(4>=3,4,0); AlchemistSavantUniversalBrewMaxSpellLevel = if(4>=5,4,0).", qualification = "partial", execution = "partial", note = "Boundary: Alchemy production, ingredient and XP costs, spellvial or universal-brew selection and poison resistance require actual crafting, spell and encounter evidence." },
+  { level = 5, name = "Alchemist Savant 5: Alchemist Savant Efficient Alchemy Factor, Alchemist Savant Brew Spellvial Max Spell Level, Alchemist Savant Poison Resistance Bonus, Alchemist Savant Universal Brew Max Spell Level / +1 any", summary = "Magic of Eberron p. 53, level 5: AlchemistSavantEfficientAlchemyFactor = if(5>=4,3,if(5>=1,2,1)); AlchemistSavantBrewSpellvialMaxSpellLevel = if(5>=2,3,0); AlchemistSavantPoisonResistanceBonus = if(5>=3,4,0); AlchemistSavantUniversalBrewMaxSpellLevel = if(5>=5,4,0).", qualification = "partial", execution = "partial", note = "Boundary: Alchemy production, ingredient and XP costs, spellvial or universal-brew selection and poison resistance require actual crafting, spell and encounter evidence." },
+]
+[classes.magic]
+feature_values = [
+  { at_level = 1, name = "AlchemistSavantEfficientAlchemyFactor", values = { value = "if(CLASSLEVEL>=4,3,if(CLASSLEVEL>=1,2,1))" } },
+  { at_level = 1, name = "AlchemistSavantBrewSpellvialMaxSpellLevel", values = { value = "if(CLASSLEVEL>=2,3,0)" } },
+  { at_level = 1, name = "AlchemistSavantPoisonResistanceBonus", values = { value = "if(CLASSLEVEL>=3,4,0)" } },
+  { at_level = 1, name = "AlchemistSavantUniversalBrewMaxSpellLevel", values = { value = "if(CLASSLEVEL>=5,4,0)" } },
+]
+
+[[classes]]
+id = "Quori Mindhunter"
+name = "Quori Mindhunter"
+zh_name = "梦魇猎手"
+description = "5-level Kalashtar prestige class (4/5 psionic or divine advancement) hunting possessing Quori with Detect Possession and Quori Bane."
+kind = "prestige"
+hit_die = 8
+max_level = 5
+attack = "three_quarter"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 4
+class_skills = ["Autohypnosis", "Concentration", "Diplomacy", "Gather Information", "Intimidate", "Knowledge (Psionics)", "Knowledge (The Planes)", "Listen", "Psicraft", "Search", "Sense Motive", "Spot"]
+page = 78
+requirements = [
+  { skill_ranks = { specs = [{ name = "Concentration", is_type = false, min_ranks = 8 }, { name = "Knowledge (The Planes)", is_type = false, min_ranks = 4 }, { name = "Psicraft", is_type = false, min_ranks = 4 }], min_count = 3 } },
+  { spellcasting_level = { level = 1, scope = "psionic" } },
+]
+effects = [
+  { phase = "class", action = { action = "define_variable", name = "QuoriMindhunterQuoriDreadBonus", expression = "floor((ClassLevel_quori_20mindhunter+1)/2)" }, source = { source = "moe_w13", rule_id = "35e:moe_w13:class:quori_mindhunter:quorimindhunterquoridreadbonus", reason = "Magic of Eberron p. 79" } },
+  { phase = "class", action = { action = "define_variable", name = "QuoriMindhunterNightmareTouchDice", expression = "if(ClassLevel_quori_20mindhunter>=2,1,0)" }, source = { source = "moe_w13", rule_id = "35e:moe_w13:class:quori_mindhunter:quorimindhunternightmaretouchdice", reason = "Magic of Eberron p. 79" } },
+  { phase = "class", action = { action = "define_variable", name = "QuoriMindhunterRebukeQuoriActive", expression = "if(ClassLevel_quori_20mindhunter>=4,1,0)" }, source = { source = "moe_w13", rule_id = "35e:moe_w13:class:quori_mindhunter:quorimindhunterrebukequoriactive", reason = "Magic of Eberron p. 79" } },
+  { phase = "class", action = { action = "define_variable", name = "QuoriMindhunterExorcismOfDreamActive", expression = "if(ClassLevel_quori_20mindhunter>=5,1,0)" }, source = { source = "moe_w13", rule_id = "35e:moe_w13:class:quori_mindhunter:quorimindhunterexorcismofdreamactive", reason = "Magic of Eberron p. 79" } },
+]
+advancement = [
+  { level = 1, scope = "psionic" },
+  { level = 2, scope = "psionic" },
+  { level = 3, scope = "psionic" },
+  { level = 4, scope = "psionic" },
+]
+features = [
+  { level = 1, name = "Quori Mindhunter 1: Quori Mindhunter Quori Dread Bonus, Quori Mindhunter Nightmare Touch Dice, Quori Mindhunter Rebuke Quori Active, Quori Mindhunter Exorcism Of Dream Active / +1 psionic", summary = "Magic of Eberron p. 79, level 1: QuoriMindhunterQuoriDreadBonus = floor((1+1)/2); QuoriMindhunterNightmareTouchDice = if(1>=2,1,0); QuoriMindhunterRebukeQuoriActive = if(1>=4,1,0); QuoriMindhunterExorcismOfDreamActive = if(1>=5,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Quori and dream target identity, nightmare touch, rebuking and exorcism require explicit racial or campaign evidence and encounter resolution." },
+  { level = 2, name = "Quori Mindhunter 2: Quori Mindhunter Quori Dread Bonus, Quori Mindhunter Nightmare Touch Dice, Quori Mindhunter Rebuke Quori Active, Quori Mindhunter Exorcism Of Dream Active / +1 psionic", summary = "Magic of Eberron p. 79, level 2: QuoriMindhunterQuoriDreadBonus = floor((2+1)/2); QuoriMindhunterNightmareTouchDice = if(2>=2,1,0); QuoriMindhunterRebukeQuoriActive = if(2>=4,1,0); QuoriMindhunterExorcismOfDreamActive = if(2>=5,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Quori and dream target identity, nightmare touch, rebuking and exorcism require explicit racial or campaign evidence and encounter resolution." },
+  { level = 3, name = "Quori Mindhunter 3: Quori Mindhunter Quori Dread Bonus, Quori Mindhunter Nightmare Touch Dice, Quori Mindhunter Rebuke Quori Active, Quori Mindhunter Exorcism Of Dream Active / +1 psionic", summary = "Magic of Eberron p. 79, level 3: QuoriMindhunterQuoriDreadBonus = floor((3+1)/2); QuoriMindhunterNightmareTouchDice = if(3>=2,1,0); QuoriMindhunterRebukeQuoriActive = if(3>=4,1,0); QuoriMindhunterExorcismOfDreamActive = if(3>=5,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Quori and dream target identity, nightmare touch, rebuking and exorcism require explicit racial or campaign evidence and encounter resolution." },
+  { level = 4, name = "Quori Mindhunter 4: Quori Mindhunter Quori Dread Bonus, Quori Mindhunter Nightmare Touch Dice, Quori Mindhunter Rebuke Quori Active, Quori Mindhunter Exorcism Of Dream Active / +1 psionic", summary = "Magic of Eberron p. 79, level 4: QuoriMindhunterQuoriDreadBonus = floor((4+1)/2); QuoriMindhunterNightmareTouchDice = if(4>=2,1,0); QuoriMindhunterRebukeQuoriActive = if(4>=4,1,0); QuoriMindhunterExorcismOfDreamActive = if(4>=5,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Quori and dream target identity, nightmare touch, rebuking and exorcism require explicit racial or campaign evidence and encounter resolution." },
+  { level = 5, name = "Quori Mindhunter 5: Quori Mindhunter Quori Dread Bonus, Quori Mindhunter Nightmare Touch Dice, Quori Mindhunter Rebuke Quori Active, Quori Mindhunter Exorcism Of Dream Active", summary = "Magic of Eberron p. 79, level 5: QuoriMindhunterQuoriDreadBonus = floor((5+1)/2); QuoriMindhunterNightmareTouchDice = if(5>=2,1,0); QuoriMindhunterRebukeQuoriActive = if(5>=4,1,0); QuoriMindhunterExorcismOfDreamActive = if(5>=5,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Quori and dream target identity, nightmare touch, rebuking and exorcism require explicit racial or campaign evidence and encounter resolution." },
+]
+[classes.magic]
+feature_values = [
+  { at_level = 1, name = "QuoriMindhunterQuoriDreadBonus", values = { value = "floor((CLASSLEVEL+1)/2)" } },
+  { at_level = 1, name = "QuoriMindhunterNightmareTouchDice", values = { value = "if(CLASSLEVEL>=2,1,0)" } },
+  { at_level = 1, name = "QuoriMindhunterRebukeQuoriActive", values = { value = "if(CLASSLEVEL>=4,1,0)" } },
+  { at_level = 1, name = "QuoriMindhunterExorcismOfDreamActive", values = { value = "if(CLASSLEVEL>=5,1,0)" } },
+]
+

@@ -1,0 +1,304 @@
+format = "gladius.module"
+
+# ==============================================================================
+# Weapons of Legacy — Chapter 2: Heroes of Legacy & Chapter 5: Epic Legacies
+# Prestige Class (1), Legacy Feats (11), Vancian Spells (5), Psionic Powers (3)
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# Section 1: Prestige Class — Legacy Champion (pp. 19–22)
+# ------------------------------------------------------------------------------
+
+[[classes]]
+id = "Legacy Champion"
+name = "Legacy Champion"
+zh_name = "传承冠军"
+description = "10-level 3/4-BAB d8 prestige class for wielders deeply bonded to an item of legacy, advancing all class features and spellcasting/manifesting of any prior class at 8 of 10 levels (all except 1st and 7th) while waiving lesser/greater ritual gp costs, swapping legacy abilities across Founding Legacies menus, adding extra daily legacy uses, and granting two bonus Legacy feats."
+kind = "prestige"
+hit_die = 8
+max_level = 10
+attack = "three_quarter"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 4
+class_skills = ["Concentration", "Decipher Script", "Gather Information", "Knowledge (History)", "Use Magic Device", "TYPE.Standard"]
+page = 19
+requirements = [
+  { skill_ranks = { specs = [{ name = "Knowledge (History)", is_type = false, min_ranks = 5 }], min_count = 1 } },
+]
+effects = [
+  { phase = "class", action = { action = "define_variable", name = "LegacyChampionEffectiveClassAdvance", expression = "floor(ClassLevel_legacy_20champion*4/5)" }, source = { source = "legacy_champion_w6", rule_id = "35e:legacy_champion_w6:class:legacy_champion:legacychampioneffectiveclassadvance", reason = "Legacy Champion p. 19: LegacyChampionEffectiveClassAdvance" } },
+  { phase = "class", action = { action = "define_variable", name = "LegacyChampionBonusLegacyUses", expression = "1+floor(ClassLevel_legacy_20champion/3)" }, source = { source = "legacy_champion_w6", rule_id = "35e:legacy_champion_w6:class:legacy_champion:legacychampionbonuslegacyuses", reason = "Legacy Champion p. 19: LegacyChampionBonusLegacyUses" } },
+]
+feat_pools = [
+  { id = "legacy_champion_bonus_feats", name = "Legacy Champion Bonus Legacy Feat", levels = [4, 8], allowed_types = ["Legacy"] },
+]
+advancement = [
+  { level = 2, scope = "any" },
+  { level = 3, scope = "any" },
+  { level = 4, scope = "any" },
+  { level = 5, scope = "any" },
+  { level = 6, scope = "any" },
+  { level = 8, scope = "any" },
+  { level = 9, scope = "any" },
+  { level = 10, scope = "any" },
+]
+features = [
+  { level = 1, name = "Legacy abilities; bonus legacy use", summary = "Weapons of Legacy p. 19, class level 1: Legacy abilities; bonus legacy use; LegacyChampionEffectiveClassAdvance = floor(1*4/5); LegacyChampionBonusLegacyUses = 1+floor(1/3).", qualification = "partial", execution = "partial", note = "Boundary: Legacy-item ownership and advancement of noncasting class features beyond their printed maximum require an explicit DM ruling." },
+  { level = 2, name = "Effective class advancement / +1 any", summary = "Weapons of Legacy p. 19, class level 2: Effective class advancement; LegacyChampionEffectiveClassAdvance = floor(2*4/5); LegacyChampionBonusLegacyUses = 1+floor(2/3) ; advances the selected any track(s).", qualification = "partial", execution = "partial", note = "Boundary: Legacy-item ownership and advancement of noncasting class features beyond their printed maximum require an explicit DM ruling." },
+  { level = 3, name = "Continuing Legacy Champion features / +1 any", summary = "Weapons of Legacy p. 19, class level 3: Continuing Legacy Champion features; LegacyChampionEffectiveClassAdvance = floor(3*4/5); LegacyChampionBonusLegacyUses = 1+floor(3/3) ; advances the selected any track(s).", qualification = "partial", execution = "partial", note = "Boundary: Legacy-item ownership and advancement of noncasting class features beyond their printed maximum require an explicit DM ruling." },
+  { level = 4, name = "Continuing Legacy Champion features / +1 any", summary = "Weapons of Legacy p. 19, class level 4: Continuing Legacy Champion features; LegacyChampionEffectiveClassAdvance = floor(4*4/5); LegacyChampionBonusLegacyUses = 1+floor(4/3) ; advances the selected any track(s).", qualification = "partial", execution = "partial", note = "Boundary: Legacy-item ownership and advancement of noncasting class features beyond their printed maximum require an explicit DM ruling." },
+  { level = 5, name = "Continuing Legacy Champion features / +1 any", summary = "Weapons of Legacy p. 19, class level 5: Continuing Legacy Champion features; LegacyChampionEffectiveClassAdvance = floor(5*4/5); LegacyChampionBonusLegacyUses = 1+floor(5/3) ; advances the selected any track(s).", qualification = "partial", execution = "partial", note = "Boundary: Legacy-item ownership and advancement of noncasting class features beyond their printed maximum require an explicit DM ruling." },
+  { level = 6, name = "Continuing Legacy Champion features / +1 any", summary = "Weapons of Legacy p. 19, class level 6: Continuing Legacy Champion features; LegacyChampionEffectiveClassAdvance = floor(6*4/5); LegacyChampionBonusLegacyUses = 1+floor(6/3) ; advances the selected any track(s).", qualification = "partial", execution = "partial", note = "Boundary: Legacy-item ownership and advancement of noncasting class features beyond their printed maximum require an explicit DM ruling." },
+  { level = 7, name = "Bonus legacy use", summary = "Weapons of Legacy p. 19, class level 7: Bonus legacy use; LegacyChampionEffectiveClassAdvance = floor(7*4/5); LegacyChampionBonusLegacyUses = 1+floor(7/3).", qualification = "partial", execution = "partial", note = "Boundary: Legacy-item ownership and advancement of noncasting class features beyond their printed maximum require an explicit DM ruling." },
+  { level = 8, name = "Continuing Legacy Champion features / +1 any", summary = "Weapons of Legacy p. 19, class level 8: Continuing Legacy Champion features; LegacyChampionEffectiveClassAdvance = floor(8*4/5); LegacyChampionBonusLegacyUses = 1+floor(8/3) ; advances the selected any track(s).", qualification = "partial", execution = "partial", note = "Boundary: Legacy-item ownership and advancement of noncasting class features beyond their printed maximum require an explicit DM ruling." },
+  { level = 9, name = "Continuing Legacy Champion features / +1 any", summary = "Weapons of Legacy p. 19, class level 9: Continuing Legacy Champion features; LegacyChampionEffectiveClassAdvance = floor(9*4/5); LegacyChampionBonusLegacyUses = 1+floor(9/3) ; advances the selected any track(s).", qualification = "partial", execution = "partial", note = "Boundary: Legacy-item ownership and advancement of noncasting class features beyond their printed maximum require an explicit DM ruling." },
+  { level = 10, name = "Continuing Legacy Champion features / +1 any", summary = "Weapons of Legacy p. 19, class level 10: Continuing Legacy Champion features; LegacyChampionEffectiveClassAdvance = floor(10*4/5); LegacyChampionBonusLegacyUses = 1+floor(10/3) ; advances the selected any track(s).", qualification = "partial", execution = "partial", note = "Boundary: Legacy-item ownership and advancement of noncasting class features beyond their printed maximum require an explicit DM ruling." },
+]
+[classes.magic]
+feature_values = [
+  { at_level = 1, name = "Bond of Lore", values = { insight_bonus = "CLASSLEVEL" }, classification = { kind = "extraordinary", source = "WL p.20" } },
+  { at_level = 3, name = "Extra Legacy Ability Use", values = { extra_abilities = "floor(CLASSLEVEL/3)" }, classification = { kind = "supernatural", source = "WL p.20" } },
+  { at_level = 1, name = "LegacyChampionEffectiveClassAdvance", values = { value = "floor(CLASSLEVEL*4/5)" } },
+  { at_level = 1, name = "LegacyChampionBonusLegacyUses", values = { value = "1+floor(CLASSLEVEL/3)" } },
+]
+
+[[feats]]
+id = "Channel Legacy"
+name = "Channel Legacy"
+feat_types = ["Legacy"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Least Legacy" }], excluded = [], min_count = 1 } },
+]
+summary = "Requires a legacy ability with a daily use limit. Immediate action: expend all full daily uses of one unexpended daily-limited legacy ability (without normal effect) to gain +2 (least), +4 (lesser), or +6 (greater) bonus on all attack rolls, saves, and checks until the start of your next turn."
+page = 13
+
+[[feats]]
+id = "Curative Legacy"
+name = "Curative Legacy"
+feat_types = ["Legacy"]
+repeatable = true
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Least Legacy" }], excluded = [], min_count = 1 } },
+  { any = [
+    { known_spell = { names = ["Cure Light Wounds"] } },
+    { spell_type = { specs = [{ spell_type = "Divine", min_level = 1 }], count = 1 } },
+  ] },
+]
+summary = "Requires ability to cast cure light wounds and a daily-use-limited legacy ability. Choose one daily-limited legacy ability: each activation heals you for 5 hp (least), 10 hp (lesser), or 25 hp (greater) up to max normal hp. Repeatable for distinct legacy abilities."
+page = 14
+
+[[feats]]
+id = "Empower Legacy"
+name = "Empower Legacy"
+feat_types = ["Legacy"]
+repeatable = true
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Least Legacy" }], excluded = [], min_count = 1 } },
+]
+summary = "Requires a spell-like or command-word legacy ability. Choose one eligible legacy ability of a specific item: 3/day increase all variable numeric effects of that ability by +50% (as Empower Spell). Repeatable for distinct legacy abilities."
+page = 14
+
+[[feats]]
+id = "Epic Legacy"
+name = "Epic Legacy"
+feat_types = ["Epic", "Legacy"]
+repeatable = true
+requirements = [
+  { character_level = { min = 21 } },
+  { ability_requirement = { category = "FEAT", wanted = [
+    { kind = "name", value = "Least Legacy" },
+    { kind = "name", value = "Lesser Legacy" },
+    { kind = "name", value = "Greater Legacy" },
+  ], excluded = [], min_count = 3 } },
+]
+summary = "Requires learning/designing (Knowledge [History] DC = 2 x character level) and performing an epic legacy ritual (150,000 gp for Menu Y or 500,000 gp for Menu Z; max 1 ritual per 3 epic levels; not granted as a bonus feat). Unlocks the chosen legacy item's epic legacy ability available to your character level. Repeatable."
+page = 219
+
+[[feats]]
+id = "Greater Legacy"
+name = "Greater Legacy"
+feat_types = ["Legacy"]
+repeatable = true
+requirements = [
+  { character_level = { min = 17 } },
+  { ability_requirement = { category = "FEAT", wanted = [
+    { kind = "name", value = "Least Legacy" },
+    { kind = "name", value = "Lesser Legacy" },
+  ], excluded = [], min_count = 2 } },
+]
+summary = "Granted as a bonus feat upon learning and completing a specific item's greater legacy ritual (or founding ritual). Unlocks all greater legacy abilities of that item available up to your character level while wielding prerequisites and personal costs are met."
+page = 14
+
+[[feats]]
+id = "Least Legacy"
+name = "Least Legacy"
+feat_types = ["Legacy"]
+repeatable = true
+requirements = [
+  { character_level = { min = 5 } },
+]
+summary = "Granted as a bonus feat upon learning and completing a specific item's least legacy ritual (or founding ritual). Unlocks all least legacy abilities of that item available up to your character level while wielding prerequisites and personal costs are met."
+page = 14
+
+[[feats]]
+id = "Legacy Focus"
+name = "Legacy Focus"
+feat_types = ["Legacy"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Least Legacy" }], excluded = [], min_count = 1 } },
+]
+summary = "+1 bonus to saving throw DCs against all abilities of your item of legacy."
+page = 15
+
+[[feats]]
+id = "Lesser Legacy"
+name = "Lesser Legacy"
+feat_types = ["Legacy"]
+repeatable = true
+requirements = [
+  { character_level = { min = 11 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Least Legacy" }], excluded = [], min_count = 1 } },
+]
+summary = "Granted as a bonus feat upon learning and completing a specific item's lesser legacy ritual (or founding ritual). Unlocks all lesser legacy abilities of that item available up to your character level while wielding prerequisites and personal costs are met."
+page = 15
+
+[[feats]]
+id = "Master Legacy"
+name = "Master Legacy"
+feat_types = ["Legacy"]
+requirements = [
+  { skill_ranks = { specs = [{ name = "Use Magic Device", is_type = false, min_ranks = 4 }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [
+    { kind = "name", value = "Channel Legacy" },
+    { kind = "name", value = "Least Legacy" },
+  ], excluded = [], min_count = 2 } },
+]
+summary = "1/day free action: treat your character level as +1 higher for 1 hour (or until you activate a daily-limited legacy ability, whichever comes first) to use higher-level abilities of your legacy item without paying new personal costs (cannot bypass missing Lesser/Greater Legacy feats)."
+page = 15
+
+[[feats]]
+id = "Quicken Legacy"
+name = "Quicken Legacy"
+feat_types = ["Legacy"]
+repeatable = true
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Least Legacy" }], excluded = [], min_count = 1 } },
+]
+summary = "Requires a spell-like or command-word legacy ability. Choose one eligible legacy ability of a specific item: 3/day activate that ability as a swift action (as Quicken Spell). Repeatable for distinct legacy abilities."
+page = 15
+
+[[feats]]
+id = "Transfer Legacy"
+name = "Transfer Legacy"
+feat_types = ["Legacy"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Least Legacy" }], excluded = [], min_count = 1 } },
+]
+summary = "Requires a daily-use-limited legacy ability. 1/day (2/day with Lesser Legacy, 3/day with Greater Legacy, distinct abilities) standard action touch your legacy item to another magic item: transfer one daily-limited ability (with >=1 use left) for 24 hours; recipient wielder can use remaining daily uses without meeting donor item prerequisites while you lose access to it."
+page = 16
+
+# ------------------------------------------------------------------------------
+# Section 3: Vancian Spells (5 Spells, pp. 17–18)
+# ------------------------------------------------------------------------------
+
+[[spells]]
+id = "Revitalize Legacy, Greater"
+name = "Revitalize Legacy, Greater"
+school = "Transmutation"
+class_levels = { Cleric = 9, Druid = 9, Shugenja = 9, Sorcerer = 9, Wizard = 9, "Wu Jen" = 9 }
+summary = "V, S, F (held/worn legacy item); 1 std; Touch (your legacy item); 1 hour/level or until expended; None, SR No. Regain 1 expended daily use of a chosen greater legacy ability (cannot exceed normal daily maximum; max 1/24 hours per item)."
+page = 17
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "touch", duration = "1 hour/level or until expended", instantaneous = false, affects_objects = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Revitalize Legacy, Least"
+name = "Revitalize Legacy, Least"
+school = "Transmutation"
+class_levels = { Bard = 3, Cleric = 3, Druid = 3, Paladin = 3, Ranger = 3, Shugenja = 3, Sorcerer = 3, Wizard = 3, "Wu Jen" = 3 }
+summary = "V, S, F (held/worn legacy item); 1 std; Touch (your legacy item); 1 hour/level or until expended; None, SR No. Regain 1 expended daily use of a chosen least legacy ability (cannot exceed normal daily maximum; max 1/24 hours per item)."
+page = 17
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "touch", duration = "1 hour/level or until expended", instantaneous = false, affects_objects = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Revitalize Legacy, Lesser"
+name = "Revitalize Legacy, Lesser"
+school = "Transmutation"
+class_levels = { Bard = 5, Cleric = 5, Druid = 5, Shugenja = 5, Sorcerer = 5, Wizard = 5, "Wu Jen" = 5 }
+summary = "V, S, F (held/worn legacy item); 1 std; Touch (your legacy item); 1 hour/level or until expended; None, SR No. Regain 1 expended daily use of a chosen lesser legacy ability (cannot exceed normal daily maximum; max 1/24 hours per item)."
+page = 17
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "touch", duration = "1 hour/level or until expended", instantaneous = false, affects_objects = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Sever Legacy"
+name = "Sever Legacy"
+school = "Necromancy"
+class_levels = { Sorcerer = 8, Wizard = 8, "Wu Jen" = 8 }
+summary = "V, S; 1 round; Close (1 creature); Permanent; Will negates (+[HD - CL] bonus if target HD > CL; 24-hr immunity on save), SR Yes. Permanently severs target's bond with all legacy items (target loses Least/Lesser/Greater Legacy feats without regaining personal costs; restorable only via miracle, wish, or re-performing rituals without re-paying personal costs)."
+page = 18
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "full_round", range = "close", duration = "Permanent", instantaneous = false, targets_creatures = true, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Suppress Legacy"
+name = "Suppress Legacy"
+school = "Necromancy"
+class_levels = { Hexblade = 4, Sorcerer = 5, Wizard = 5, "Wu Jen" = 5 }
+summary = "V, S; 1 round; Close (1 creature); 1 round/level; Will negates, SR Yes. Temporarily disrupts target's bond with one legacy item (random if multiple), suppressing all activated and continuous legacy abilities of that item; cannot be dispelled, negated by break enchantment or remove curse."
+page = 18
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "full_round", range = "close", duration = "1 round/level", instantaneous = false, targets_creatures = true, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+# ------------------------------------------------------------------------------
+# Section 4: Psionic Powers (3 Powers, pp. 18–19)
+# ------------------------------------------------------------------------------
+
+[[powers]]
+id = "Revitalize Legacy, Psionic"
+name = "Revitalize Legacy, Psionic"
+discipline = "Metacreativity"
+classes = { "Psion" = 3, "Psychic Warrior" = 3, "Wilder" = 3 }
+display = "Material and visual"
+manifesting_time = "1 standard action"
+range = "Touch"
+target_or_area = "Your held, worn, or wielded legacy item"
+duration = "1 hour/level or until expended"
+saving_throw = "None"
+power_resistance = false
+power_points = 5
+augment = "+4 PP (9 total): regain 1 daily use of a chosen lesser legacy ability instead. +12 PP (17 total): regain 1 daily use of a chosen greater legacy ability instead."
+summary = "Regain 1 expended daily use of a chosen least legacy ability of your held/worn legacy item (cannot exceed normal daily maximum; max 1/24 hours per item)."
+page = 18
+
+[[powers]]
+id = "Sever Legacy, Psionic"
+name = "Sever Legacy, Psionic"
+discipline = "Telepathy"
+classes = { "Psion" = 8, "Wilder" = 8 }
+display = "Mental"
+manifesting_time = "1 round"
+range = "Close (25 ft. + 5 ft./2 levels)"
+target_or_area = "One creature"
+duration = "Permanent"
+saving_throw = "Will negates"
+power_resistance = true
+power_points = 15
+augment = "+5 ft. range and +1 save DC per +2 PP."
+summary = "Permanently severs target's bond with all legacy items as Sever Legacy (target adds HD - ML to Will save if HD > ML; restorable via miracle, psychic chirurgery, reality revision, wish, or re-performing rituals without re-paying personal costs)."
+page = 19
+
+[[powers]]
+id = "Suppress Legacy, Psionic"
+name = "Suppress Legacy, Psionic"
+discipline = "Telepathy"
+classes = { "Psion" = 5, "Wilder" = 5 }
+display = "Mental"
+manifesting_time = "1 round"
+range = "Close (25 ft. + 5 ft./2 levels)"
+target_or_area = "One creature"
+duration = "1 round/level"
+saving_throw = "Will negates"
+power_resistance = true
+power_points = 9
+augment = "+5 ft. range and +1 save DC per +2 PP."
+summary = "Temporarily suppresses all activated and continuous legacy abilities of one of target's legacy items (random if multiple) for 1 round/level as Suppress Legacy; cannot be dispelled, negated by break enchantment or remove curse."
+page = 18
