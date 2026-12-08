@@ -3814,7 +3814,7 @@
   "sha256": "3348994cd8901a872bd90313a44dbdc87ac6996548be170115b0348a7cae28f4"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Duplicate": {
-  "gap": "needs primitive: multi-second casting (equal to the cost, in seconds)",
+  "gap": "needs primitive: multi-second casting (variable)",
   "sha256": "45492935d23cd6af43eb8b3e8b5f4df5c65b84deaacda0fa71325dc67856275f"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Earth to Water": {
@@ -3850,7 +3850,7 @@
   "sha256": "3f09b038f354538f92d56edf9b01efd11846aa407b13f489a27a552b43075c4b"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Enlarge": {
-  "gap": "needs primitive: multi-second casting (5 seconds. enlargement occurs in a few turns)",
+  "gap": "needs primitive: multi-second casting (5 seconds, scaled or conditional)",
   "sha256": "d3647134264be54ecef6d7fcbd129dfb5eda917efd4ecfc03655289ed7973873"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Enlarge Object": {
@@ -4170,7 +4170,7 @@
   "sha256": "1beac31314cefb28fd437a59ac2da6ff4f29c4b0e3134642446fa76d6dd22af0"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Maintain Spell": {
-  "gap": "needs primitive: multi-second casting (2 seconds, plus “programming time” if neces-)",
+  "gap": "needs primitive: multi-second casting (2 seconds, scaled or conditional)",
   "sha256": "c786eccaaa7cec39f9cfb73c3ae663ea21a4434cf1e740008b79da42e5042336"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Malefice": {
@@ -4614,7 +4614,7 @@
   }
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Shrink": {
-  "gap": "needs primitive: multi-second casting (5 seconds. shrinkage occurs in a few turns)",
+  "gap": "needs primitive: multi-second casting (5 seconds, scaled or conditional)",
   "sha256": "a51a11aed143ee86152a311961a9a02ab320492c482ad93d11faeba0f592d3c6"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Shrink Object": {
@@ -4710,7 +4710,7 @@
   "sha256": "bd669bf0b07fc0446866ce091ff2bbc723e66c4e3d818dda77be2ad01543f84e"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Steal Power/TL": {
-  "gap": "needs primitive: multi-second casting (2 seconds per point of regained st)",
+  "gap": "needs primitive: multi-second casting (2 seconds, scaled or conditional)",
   "sha256": "f073402927c5265809a6c9ae161e100dde682bb5d6227691c942b599bfa6fa7c"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Steal Skill": {
@@ -5122,7 +5122,7 @@
   "sha256": "e2bedd04f1228aca014b4f03a4c828a767d55972513dae8b7047fd6e988551eb"
  },
  "gurps3e_spell|GURPS Magic (3e)|Bless": {
-  "gap": "needs primitive: multi-second casting (1 minute for every point of energy in the spell)",
+  "gap": "needs primitive: multi-second casting (1 minute, scaled or conditional)",
   "sha256": "900b5427262432498fcfaa4c0bcf8dd098283574a3f34d9b9c1aa882471d2aff"
  },
  "gurps3e_spell|GURPS Magic (3e)|Bless Plants": {
@@ -5242,7 +5242,7 @@
   "sha256": "cca74bdad2b2ae2531c179b324b1959d9e9e49915d8b366ecb1579234928d161"
  },
  "gurps3e_spell|GURPS Magic (3e)|Create (Earth) Elemental": {
-  "gap": "needs primitive: multi-second casting (seconds equal to the total attributes of the elemental)",
+  "gap": "needs primitive: multi-second casting (variable)",
   "sha256": "2dc1f85a57ad9fa0723ce1b29eb11e1bf24269efce019ef0d7f89ce5b5824a49"
  },
  "gurps3e_spell|GURPS Magic (3e)|Create Air": {
@@ -5250,7 +5250,7 @@
   "sha256": "22d122fc375c95475a390d43b2794c89fe5be5ad034b1707a86133425d662a4a"
  },
  "gurps3e_spell|GURPS Magic (3e)|Create Animal": {
-  "gap": "needs primitive: multi-second casting (equal to cost, in seconds)",
+  "gap": "needs primitive: multi-second casting (variable)",
   "sha256": "9a08a8d7067a33fcfd811f1bed7f45c9fe59a31444a8c44161c24be21d508eb8"
  },
  "gurps3e_spell|GURPS Magic (3e)|Create Earth": {
@@ -5262,7 +5262,7 @@
   "sha256": "ed84406b731c85e97b08b480e453c6a77de2bd28fcf8c79eb9a92e71223728c7"
  },
  "gurps3e_spell|GURPS Magic (3e)|Create Object": {
-  "gap": "needs primitive: multi-second casting (equal to cost, in seconds)",
+  "gap": "needs primitive: multi-second casting (variable)",
   "sha256": "5125cca6099f8c290ecb978d6a9b1fe02a56d10c9ee37c7d42e7bbeda827001d"
  },
  "gurps3e_spell|GURPS Magic (3e)|Create Plant": {
@@ -5286,11 +5286,11 @@
   "sha256": "76e60c1108264b19c4fa00dd9b575f18b7b41f5837ceec7c0756d7d91e3623b8"
  },
  "gurps3e_spell|GURPS Magic (3e)|Cure Disease": {
-  "gap": "needs primitive: multi-second casting (10 minutes. one try)",
+  "gap": "needs primitive: multi-second casting (10 minutes, scaled or conditional)",
   "sha256": "3e10a8029a63d6e0b34b73a65d1ecae050a069c6d85f400adb5bd13a01366540"
  },
  "gurps3e_spell|GURPS Magic (3e)|Curse": {
-  "gap": "needs primitive: multi-second casting (2 seconds for a 1-point curse, 4 for a 2-point curse, 6 for)",
+  "gap": "needs primitive: multi-second casting (2 seconds, scaled or conditional)",
   "sha256": "8fcf0b359c6712ea9c0216a7714102a1859b1861dc9fad4536169e50f3196db3"
  },
  "gurps3e_spell|GURPS Magic (3e)|Curse-Missile": {
@@ -5665,7 +5665,7 @@
   "sha256": "0b659ce58f0068c775484584ad6584dc9a3215e6df97ac355212208f53a8e879"
  },
  "gurps3e_spell|GURPS Magic (3e)|Heat": {
-  "gap": "needs primitive: multi-second casting (1 minute. each minute raises the target’s temperature by)",
+  "gap": "needs primitive: multi-second casting (1 minute, scaled or conditional)",
   "sha256": "9fbfd31013eefc9bda0422350adc9ffb837a819b06abf1d4846394425593790e"
  },
  "gurps3e_spell|GURPS Magic (3e)|Hex": {
@@ -6072,7 +6072,7 @@
   "sha256": "82a582f9aec413ee04c02898fc669ae1120d7afb21e4ca72c8fb26bab4382945"
  },
  "gurps3e_spell|GURPS Magic (3e)|Neutralize Poison": {
-  "gap": "needs primitive: multi-second casting (30 seconds (beware fast-acting poisons!). one try)",
+  "gap": "needs primitive: multi-second casting (30 seconds, scaled or conditional)",
   "sha256": "10d7014221e59f7ab420599376458f4fe137bbaeeae6b85a6a9a0ec4043b9cbe"
  },
  "gurps3e_spell|GURPS Magic (3e)|Night Vision": {
@@ -6192,7 +6192,7 @@
   "sha256": "5bb8e8175e19b84f4a03cc9195fc322c4e9f5814e16dc36d277017949b6378e8"
  },
  "gurps3e_spell|GURPS Magic (3e)|Purify Water": {
-  "gap": "needs primitive: multi-second casting (usually 5 to 10 seconds per gallon, unless a large)",
+  "gap": "needs primitive: multi-second casting (variable)",
   "sha256": "dd969d848047d9c12ac42d2b210731448acc7b49a8c062469b19cd8a9a9eb398"
  },
  "gurps3e_spell|GURPS Magic (3e)|Quick March": {
@@ -6220,11 +6220,11 @@
   "sha256": "e3186436009d03b6419d34013e0eeb6c784083ca2a3129e2cb37e70f812d2665"
  },
  "gurps3e_spell|GURPS Magic (3e)|Regeneration": {
-  "gap": "needs primitive: multi-second casting (a minute to cast the spell; a month before the process of)",
+  "gap": "needs primitive: multi-second casting (1 minute, scaled or conditional)",
   "sha256": "a48d188948d7bb624eb8028853951c994bb9ef4c90813ed1fa8ddbc3c81acbdf"
  },
  "gurps3e_spell|GURPS Magic (3e)|Rejoin": {
-  "gap": "needs primitive: multi-second casting (4 seconds per 10 lbs. of subject’s weight)",
+  "gap": "needs primitive: multi-second casting (4 seconds, scaled or conditional)",
   "sha256": "bea3209ad6ee937f81d364d44d8331ed7c73c2649b0b609e49e480edb498ec96"
  },
  "gurps3e_spell|GURPS Magic (3e)|Remove Curse": {
@@ -6240,7 +6240,7 @@
   "sha256": "51933f0811d95830db09fc5cca35f8c6bb12588c4a91b8cce67a799d49049b97"
  },
  "gurps3e_spell|GURPS Magic (3e)|Repair Arrow": {
-  "gap": "needs primitive: multi-second casting (4 seconds per arrow)",
+  "gap": "needs primitive: multi-second casting (4 seconds, scaled or conditional)",
   "sha256": "e49ee721c095d97219e7b86526e63cc52fd4b24b670089c11b6263af1c31047e"
  },
  "gurps3e_spell|GURPS Magic (3e)|Reptile Control": {
@@ -6264,7 +6264,7 @@
   "sha256": "c01b31be8fe6c04dd68decfcd28316a78e8e3282b7b0bd944a27ee453721ad51"
  },
  "gurps3e_spell|GURPS Magic (3e)|Restoration": {
-  "gap": "needs primitive: multi-second casting (a minute to cast the spell: a month before the process of)",
+  "gap": "needs primitive: multi-second casting (1 minute, scaled or conditional)",
   "sha256": "2502115c98ce9a41f20041e14165996896a155c4bbb0758e5b0f93484e97d4e2"
  },
  "gurps3e_spell|GURPS Magic (3e)|Restore": {
@@ -6296,7 +6296,7 @@
   "sha256": "62eabe5e1bec73fe58145f92a133736f7f7adb9fab18246a77809c3fd1656044"
  },
  "gurps3e_spell|GURPS Magic (3e)|Ruin": {
-  "gap": "needs primitive: multi-second casting (5 seconds per pound of material ruined)",
+  "gap": "needs primitive: multi-second casting (5 seconds, scaled or conditional)",
   "sha256": "20fc636cf430832f37052dc6c3fef00f64e54ca92f38812d5912c80b153f862f"
  },
  "gurps3e_spell|GURPS Magic (3e)|Sand Jet": {
@@ -6508,11 +6508,11 @@
   "sha256": "2ed7f91ceeb3b61a7021c9648052ebc9c7212b61c2b382296b8a6b2dbf8e881a"
  },
  "gurps3e_spell|GURPS Magic (3e)|Steal Health": {
-  "gap": "needs primitive: multi-second casting (1 minute for every 3 ht drained from the subject)",
+  "gap": "needs primitive: multi-second casting (1 minute, scaled or conditional)",
   "sha256": "61b3a6b15faf7be388289590d25fbd308a8a576a182df123a2443a6a26c53999"
  },
  "gurps3e_spell|GURPS Magic (3e)|Steal Strength": {
-  "gap": "needs primitive: multi-second casting (1 minute for every 3 st drained from the subject)",
+  "gap": "needs primitive: multi-second casting (1 minute, scaled or conditional)",
   "sha256": "a864708f38275ac8741ff15903a574798d2b157bf7bb5dfa42c6eef921499de4"
  },
  "gurps3e_spell|GURPS Magic (3e)|Steal Youth": {
@@ -6586,7 +6586,7 @@
   "sha256": "338400b8c70fad20e9a99fa6a62c7e5e31ccd297307afd07f84a7a5b1237359f"
  },
  "gurps3e_spell|GURPS Magic (3e)|Summon (Earth) Elemental": {
-  "gap": "needs primitive: multi-second casting (30 seconds. gm rolls 2 dice to determine how many)",
+  "gap": "needs primitive: multi-second casting (30 seconds, scaled or conditional)",
   "sha256": "4b93fe14bc999b3e2d3e4cca13b29ed8804adbb3df04bf93471636a5f0539c27"
  },
  "gurps3e_spell|GURPS Magic (3e)|Summon Demon": {
@@ -6682,7 +6682,7 @@
   "sha256": "7c68802be51fb7c53f4c963c8f1b9e5bd07de136d0efcdceaee989b09b9b64ff"
  },
  "gurps3e_spell|GURPS Magic (3e)|Volcano": {
-  "gap": "needs primitive: multi-second casting (one hour until the first effects are visible. continued)",
+  "gap": "needs primitive: multi-second casting (1 hour, scaled or conditional)",
   "sha256": "124306350d60ec45893f15fe6d3250ef8dc56509c3673d5a6b74d2a825eff34c"
  },
  "gurps3e_spell|GURPS Magic (3e)|Walk Through Earth": {

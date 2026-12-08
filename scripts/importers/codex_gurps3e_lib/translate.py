@@ -25,6 +25,8 @@ Spell table fields:
   omitted   what the text states that the rule leaves out
 """
 
+import re
+
 SPELLS = {
     # Grimoire (3e). Touch spells: "Caster must touch the subject"; damage
     # per point of energy, cost 1 to 3, no casting time (1 second).
@@ -273,8 +275,18 @@ def spell_gap(name, fields):
         return "needs primitive: persistent area of effect"
     if any(w in time for w in ("minute", "hour")) or (
             "second" in time and not time.startswith("1 ")):
-        return "needs primitive: multi-second casting (" + time.rstrip(".") + ")"
+        return "needs primitive: multi-second casting (" + _casting_time(time) + ")"
     return "source: no combat rule in the text (utility spell)"
+
+
+def _casting_time(time):
+    """The casting time as a number and unit only; never the source's wording."""
+    time = time.strip().rstrip(".")
+    m = re.match(r"(\d+|one|a)\s+(second|minute|hour)s?\b", time)
+    if not m:
+        return "variable"
+    head = m.group(0).replace("one ", "1 ").replace("a ", "1 ")
+    return head if time == m.group(0) else head + ", scaled or conditional"
 
 
 def item_gap(name):

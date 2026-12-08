@@ -163,7 +163,7 @@ def parse(full, fields=None):
         ht = str(fields["HT"])
     out["ht"], hits = _ht(ht)
     if hits is None:
-        hits = _first_int(_grab(rf"b(?:HP|Hits):?\s*({RANGE})", head)) or _first_int(fields.get("HP"))
+        hits = _first_int(_grab(rf"\b(?:HP|Hits):?\s*({RANGE})", head)) or _first_int(fields.get("HP"))
     out["hp"] = hits if hits is not None else out["ht"]
     out["hp_from"] = "printed hit points" if hits is not None else "HT (3e: hit points equal HT)"
 
@@ -188,6 +188,8 @@ def parse(full, fields=None):
         out["damage_from"] = "description"
     out["attacks"] = [dict(dice=n, adds=a, type=k) for n, a, k in attacks]
     reach = _grab(r"Reach:?\s*([CR0-9][CR0-9 ,\-]*)", head) or fields.get("Reach") or ""
+    if str(reach).lower().startswith("habitat"):  # OCR ran the Habitats field into Reach
+        reach = ""
     out["reach"] = " ".join(str(reach).split())
     for k in ("st", "dx", "ht", "hp", "dodge", "pd", "dr"):
         if out.get(k) is None:
