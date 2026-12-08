@@ -2,6 +2,16 @@
 
 In the New Path GM Playtests projects, the game master can call the same `gm-scene` Rust binary from ChatGPT or Claude through the chat’s own sandbox. This route is for synthetic playtests. It has no connection to the live journal or session close. The `gm-scene` binary reads one JSON object per line from stdin and returns one JSON object per line.
 
+## When a hosted GM resumes a transaction
+
+In a cross-GM playtest, the public witness endpoint evaluates fictional testimony only. Use the configured private recorder for a played debit. A connected Notion workspace can provide evidence without giving the chat the recorder or its journal.
+
+- **When the receipt is pending**, preserve the original roll, event payload, `event_id`, each `effect_id`, and preview confirmation in the GM handoff. Route them back to the private recorder and retry that exact request. Leave the debit pending until the writer confirms it. Do not open a new Change Log row, post a debit, edit the balance, mark an effect applied, or assign a new ID while waiting.
+- **When another GM takes over**, fetch the recorder's returned URL. The Change title must be exactly `GM event · <event_id>`, its Summary must begin with the matching `GM receipt <digest>` line, and the expected effect ID must identify the consequence. A bare event-ID page created by a chat is an observation; it cannot prove a debit. If both are visible, cite the canonical receipt. If canonical evidence conflicts or is missing, flag it and keep the debit unconfirmed.
+- **For a four-seal opening and a one-seal charge**, four is the historical opening. Read the current target property, which may show three. That balance alone cannot establish which charge was applied. Once the writer supplies the canonical receipt and the matching effect in `writes` is `applied`, put a reference to that receipt in the existing handoff. The next GM reuses that reference without charging again or creating a second receipt.
+
+See [the private recorder's receipt and retry procedure](GM_TOOLS.md#recover-a-pending-debit-across-gm-chats) for the exact result fields, a URL-only retry response, and how to handle a busy writer.
+
 ## Call the public test service
 
 Use this route only for invented, non-sensitive playtest facts. Anyone who knows the address can submit a calculation. Keep live campaign records, personal details, credentials and project instructions out of requests. The running application has no campaign journal or Notion integration. The original reference run is preserved in the [deployment check](https://github.com/CFhacky/the-new-path-engine/actions/runs/48053064329).
