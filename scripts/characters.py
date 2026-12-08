@@ -5,6 +5,7 @@ import hashlib
 import json
 from pathlib import Path
 from collections import Counter
+from contextlib import nullcontext
 
 if __package__:
     from . import abilities as engine, sheets, rule_sources, codex_bindings
@@ -346,15 +347,154 @@ def check_pair(reports, scoped):
                 inspect(e)
 
 
-def dump(obj, path):
-    text = json.dumps(obj, indent=2, ensure_ascii=False) + "\n"
+# Owner ruling, 8 December 2026: no combat path stays on Python-only
+# orchestration. The two-actor loop (start, step, run) builds a two-actor
+# roster with roster.start and steps it on the kernel turn
+# (kernel_bridge), like every other roster entry point; --python is the
+# explicit rollback to the Python roster reference (roster.step). The duel
+# resolver (abilities.Turn) stays as a library and is no longer reached here.
+# Duel behaviour the roster lacks is refused, never approximated:
+DUEL_ONLY = {
+    "goal": "a score goal (--goal) ends the duel resolver's fight early; the roster "
+            "has no score goal",
+    "distance_ft": "a fixed duel distance (distance_ft) has no roster equivalent; "
+                   "the roster places the pair 5 ft apart",
+}
+PRE_RULING = ("checkpoint from the duel resolver (abilities.start): since the owner "
+              "ruling of 8 December 2026 the two-actor loop runs on the roster; "
+              "regenerate it with `characters.py start`")
+PYTHON_HELP = "rollback: run the Python roster resolver instead of the kernel turn"
+
+
+def _roster():
+    if __package__:
+        from . import kernel_bridge, roster
+    else:
+        import kernel_bridge, roster
+    return roster, kernel_bridge
+
+
+def pair_actors(reports):
+    """The two sheets as roster actors: card names as IDs, teams "0" and "1"
+    (so a winner keeps the duel's side numbering), 5 ft apart on one line.
+
+    5 ft is one square, the space and natural reach of a Medium creature
+    (PH 3.5 p.149, Table 8-4), the same placement as the control duel
+    (``combat_log.duel_state``). Nothing else is declared: no speed, so
+    nobody moves; reach, sight and opportunity keep the roster defaults."""
+    return [dict(id=r["card"]["name"], team=str(i), position=[5 * i, 0, 0])
+            for i, r in enumerate(reports)]
+
+
+def start_pair(reports, seed, scoped):
+    """The roster state for a two-sheet fight (owner ruling, 8 December 2026)."""
+    roster, _ = _roster()
+    if len(reports) != 2:
+        raise ValueError("duel requires two sheets")
+    names = [r["card"]["name"] for r in reports]
+    if len(set(names)) != 2:
+        raise ValueError("duplicate participant")
+    return roster.start(reports, pair_actors(reports), seed, scoped)
+
+
+def step_checkpoint(state, plan, python=False):
+    """One turn of a ``start`` checkpoint: on the kernel turn by default
+    (fails closed), on the Python roster with ``python``. The input's
+    ``last_event`` is output annotation and is not part of the state."""
+    roster, kernel_bridge = _roster()
+    if not isinstance(state, dict) or "actors" not in state:
+        raise ValueError(PRE_RULING)
+    for key, reason in DUEL_ONLY.items():
+        if key in state:
+            raise ValueError("unsupported on the roster: " + reason)
+    state = {k: v for k, v in state.items() if k != "last_event"}
+    if python:
+        return roster.step(state, plan)
+    return kernel_bridge.default_step(state, plan)
+
+
+def run_pair(reports, seed, count, rounds, goal=0, python=False):
+    """``count`` seeded fights of the pair, each up to ``rounds`` rounds: the
+    ``run`` summary. Every turn runs on the kernel turn in one kernel session
+    (fails closed with ``kernel_bridge.KernelMissing``, raises
+    ``kernel_bridge.Unsupported`` outside the kernel's slice); ``python`` is
+    the explicit rollback to the Python roster resolver."""
+    roster, kernel_bridge = _roster()
+    if min(rounds, count) < 1 or goal < 0:
+        raise ValueError("invalid limits")
+    if goal:
+        raise ValueError("unsupported on the roster: " + DUEL_ONLY["goal"])
+    counts = Counter()
+    transitions = Counter()
+    uses = Counter()
+    openings = Counter()
+    changed_wins = Counter()
+    log = []
+    with nullcontext() if python else kernel_bridge.session():
+        for each in range(seed, seed + count):
+            state = start_pair(reports, each, True)
+            changed = set()
+            for _ in range(rounds * 2):
+                if python:
+                    event = roster.Turn(state).run({})
+                else:
+                    state, event = kernel_bridge.turn(state, {}, shared_sheets=True)
+                for e in event["events"]:
+                    if "opening" in e:
+                        key = str(e["actor"]) + " " + e["opening"]
+                        openings[key + " observed"] += 1
+                        for flag in ("recognized", "slot_spent", "changed"):
+                            if e.get(flag):
+                                openings[key + " " + flag] += 1
+                        if "replacement" in e:
+                            openings[key + " rerolled"] += 1
+                        if e.get("changed"):
+                            changed.add(key)
+                    if "transition" in e:
+                        transitions[
+                            str(e["actor"]) + " " + e["previous"] + " -> " + e["transition"]
+                        ] += 1
+                    if "ability" in e:
+                        uses[str(e["actor"]) + " " + e["ability"]] += 1
+                if count == 1:
+                    log.append(event)
+                if state["winner"] is not None:
+                    break
+            for key in changed:
+                changed_wins[key + " winner " + str(state["winner"])] += 1
+            counts["draw" if state["winner"] is None else str(state["winner"])] += 1
+    result = dict(
+        names=[r["card"]["name"] for r in reports],
+        scope=[r["card"].get("scope") for r in reports],
+        excluded=[r["card"].get("omitted", []) for r in reports],
+        fingerprints=[
+            hashlib.sha256(json.dumps(r, sort_keys=True).encode()).hexdigest() for r in reports
+        ],
+        first_seed=seed,
+        count=count,
+        goal=goal,
+        round_limit=rounds,
+        results=counts,
+        uses=uses,
+    )
+    if transitions:
+        result["transitions"] = transitions
+    if openings:
+        result.update(openings=openings, outcomes_after_change=changed_wins)
+    if log:
+        result.update(events=log, final=state)
+    return result
+
+
+def dump(obj, path, sort_keys=False):
+    text = json.dumps(obj, indent=2, ensure_ascii=False, sort_keys=sort_keys) + "\n"
     if path:
         Path(path).write_text(text, encoding="utf8")
     else:
         print(text)
 
 
-def main():
+def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__)
     sub = p.add_subparsers(dest="cmd", required=True)
     c = sub.add_parser("compile")
@@ -380,16 +520,18 @@ def main():
     r.add_argument("--goal", type=int, default=0)
     r.add_argument("--rounds", type=int, default=60)
     r.add_argument("-o")
+    r.add_argument("--python", action="store_true", help=PYTHON_HELP)
     t = sub.add_parser("step")
     t.add_argument("checkpoint")
     t.add_argument("--plan", default="{}")
     t.add_argument("-o")
+    t.add_argument("--python", action="store_true", help=PYTHON_HELP)
     q = sub.add_parser("start")
     q.add_argument("pair", nargs=2)
     q.add_argument("--seed", type=int, default=0)
     q.add_argument("--scoped", action="store_true")
     q.add_argument("-o")
-    args = p.parse_args()
+    args = p.parse_args(argv)
     if args.cmd == "catalog":
         dump(engine.BUILTINS, None)
         return
@@ -437,74 +579,23 @@ def main():
         print("READY " + r["coverage"] if r["ready"] else "REVIEW " + str(r["errors"]))
         return 0 if r["ready"] else 2
     if args.cmd == "step":
+        if not args.python:
+            _roster()[1].executable()  # fail closed before writing anything
         state = sheets.decode(Path(args.checkpoint).read_text(encoding="utf8"))
-        new, event = engine.step(state, sheets.decode(args.plan))
+        new, event = step_checkpoint(state, sheets.decode(args.plan), python=args.python)
         new["last_event"] = event
-        dump(new, args.o)
+        dump(new, args.o, sort_keys=True)
         return
     reports = [load(x) for x in args.pair]
     check_pair(reports, args.scoped)
     if args.cmd == "start":
-        dump(engine.start(reports, args.seed), args.o)
+        dump(start_pair(reports, args.seed, args.scoped), args.o, sort_keys=True)
         return
-    if min(args.rounds, args.count) < 1 or args.goal < 0:
-        raise ValueError("invalid limits")
-    counts = Counter()
-    transitions = Counter()
-    uses = Counter()
-    openings = Counter()
-    changed_wins = Counter()
-    log = []
-    for seed in range(args.seed, args.seed + args.count):
-        state = engine.start(reports, seed)
-        changed = set()
-        for _ in range(args.rounds * 2):
-            event = engine.Turn(state, args.goal).run({})
-            for e in event["events"]:
-                if "opening" in e:
-                    key = str(e["actor"]) + " " + e["opening"]
-                    openings[key + " observed"] += 1
-                    for flag in ("recognized", "slot_spent", "changed"):
-                        if e.get(flag):
-                            openings[key + " " + flag] += 1
-                    if "replacement" in e:
-                        openings[key + " rerolled"] += 1
-                    if e.get("changed"):
-                        changed.add(key)
-                if "transition" in e:
-                    transitions[
-                        str(e["actor"]) + " " + e["previous"] + " -> " + e["transition"]
-                    ] += 1
-                if "ability" in e:
-                    uses[str(e["actor"]) + " " + e["ability"]] += 1
-            if args.count == 1:
-                log.append(event)
-            if state["winner"] is not None:
-                break
-        for key in changed:
-            changed_wins[key + " winner " + str(state["winner"])] += 1
-        counts["draw" if state["winner"] is None else str(state["winner"])] += 1
-    result = dict(
-        names=[r["card"]["name"] for r in reports],
-        scope=[r["card"].get("scope") for r in reports],
-        excluded=[r["card"].get("omitted", []) for r in reports],
-        fingerprints=[
-            hashlib.sha256(json.dumps(r, sort_keys=True).encode()).hexdigest() for r in reports
-        ],
-        first_seed=args.seed,
-        count=args.count,
-        goal=args.goal,
-        round_limit=args.rounds,
-        results=counts,
-        uses=uses,
-    )
-    if transitions:
-        result["transitions"] = transitions
-    if openings:
-        result.update(openings=openings, outcomes_after_change=changed_wins)
-    if log:
-        result.update(events=log, final=state)
-    dump(result, args.o)
+    if not args.python:
+        _roster()[1].executable()  # fail closed before running anything
+    # Sorted keys: the kernel and the Python rollback write the same bytes.
+    dump(run_pair(reports, args.seed, args.count, args.rounds, args.goal, python=args.python),
+         args.o, sort_keys=True)
 
 
 if __name__ == "__main__":

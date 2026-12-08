@@ -14,6 +14,17 @@ Still open, unchanged:
 
 These questions do not block scheduler work. Label affected runs provisional.
 
+## Ratified 8 December 2026
+
+### Older combat runners on the roster and kernel turn (8 December 2026)
+
+Owner ruling, 8 December 2026: the older combat runners must be routed through the shared roster and the kernel turn, so no combat path stays on Python-only orchestration. Implemented for the two-actor loop of `scripts/characters.py` (start, step, run): it builds the pair with `roster.start` and steps it on the kernel turn by default, with `--python` as the explicit rollback to the Python roster reference ([CHARACTERS.md](../CHARACTERS.md#first-run)). The pair is placed 5 ft apart, one square, the space and natural reach of a Medium creature (PH 3.5 p.149, Table 8-4), as in the control duel. No rule value changes. Duel-resolver behaviour the roster lacks is refused, not approximated: the score goal (`--goal`), a fixed duel distance (`distance_ft`) and checkpoints written by the duel resolver.
+
+Still with the owner:
+
+* **Mutual knockout.** The duel resolver gave a fight in which both sides went down in one turn to the second sheet; the roster records a draw. The roster rule now applies to `characters.py run`. Confirm, or rule otherwise for both.
+* **Score goal.** Should the roster gain the duel's score goal (a side concedes once the other has scored the goal), or does `--goal` stay refused?
+
 ## Ratified 7 December 2026
 
 The owner's words are quoted. No book text is involved, and no SHA-256 receipt changes.

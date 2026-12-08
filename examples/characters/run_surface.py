@@ -12,7 +12,7 @@ import surface
 ROOT = Path(__file__).resolve().parents[2]
 
 
-def run(source, output, modes, count, seed):
+def run(source, output, modes, count, seed, python=False):
     source = source.resolve()
     output = output.resolve()
     if count < 1 or len(set(modes)) != len(modes):
@@ -62,6 +62,8 @@ def run(source, output, modes, count, seed):
                     str(count),
                     "-o",
                     path,
+                    # characters.py runs on the kernel turn; --python is its rollback.
+                    *(["--python"] if python else []),
                 ],
                 check=True,
             )
@@ -89,5 +91,7 @@ if __name__ == "__main__":
     parser.add_argument("--modes", nargs="+", choices=surface.MODES, default=surface.MODES)
     parser.add_argument("--count", type=int, default=100)
     parser.add_argument("--seed", type=int, default=0)
+    parser.add_argument("--python", action="store_true",
+                        help="rollback: run the Python roster resolver instead of the kernel turn")
     args = parser.parse_args()
-    run(args.source, args.output, args.modes, args.count, args.seed)
+    run(args.source, args.output, args.modes, args.count, args.seed, args.python)
