@@ -2,10 +2,17 @@
   "name": "Adult force dragon",
   "system": "35",
   "status": "published monster (SRD 3.5 epic); fused active defenses from the archived translation",
-  "scope": "The adult force dragon of the archived F002 and Intervention runs. Full natural attack routine, AC, DR, SR and saves only.",
+  "scope": "The adult force dragon of the archived F002 and Intervention runs. Full natural attack routine, one breath weapon, AC, DR, SR and saves only.",
   "source": "SRD 3.5 Epic Monsters, sample adult force dragon, https://www.d20srd.org/srd/epic/monsters/dragonEpic.htm#sampleForceDragonAdult (Epic Level Handbook pp. 183-184; 3.0 differences superseded by the 3.5 SRD), as transcribed in CFhacky/campaign-development-vault projects/archived/combat-records/force-dragon/REFERENCE_DATA.json at 5bcfc168f75f965f471ebf293ea1d39f9fc4bd8d, file sha256 14f7b1aa0e6790500d25c569a00951fe8d196c0598a2bcec38cf4c15f75f84e6. Indexed in reference/epic_monster_index.json (Force Dragon (adult), p. 183). Active defenses Parry 17 and Dodge 13 are the archived run's native GURPS translation (force-dragon/GURPS_NATIVE.json, file sha256 4ca81f6f19aa9c97f22dc09f1a82043d9c41c01863a48f2ac48b851ac3f974af: Brawling 22, Enhanced Parry and Dodge 3, a HOUSE ledger line), not an owner ruling.",
   "reviewed": true,
-  "attributes": {"str": 51, "dex": 10, "con": 37, "int": 38, "wis": 39, "cha": 38},
+  "attributes": {
+    "str": 51,
+    "dex": 10,
+    "con": 37,
+    "int": 38,
+    "wis": 39,
+    "cha": 38
+  },
   "hp": 877,
   "ac": 64,
   "touch": 20,
@@ -15,19 +22,80 @@
   "dodge": 13,
   "initiative": 4,
   "bab": 45,
-  "saves": {"fort": 37, "ref": 24, "will": 38},
+  "saves": {
+    "fort": 37,
+    "ref": 24,
+    "will": 38
+  },
   "abilities": {
-    "Full attack": {"time": "main", "effects": [
-      {"op": "profile", "accuracy": 61, "dice": "4d6", "bonus": 20, "critical": 19},
-      {"op": "profile", "accuracy": 56, "dice": "2d6", "bonus": 10, "critical": 19},
-      {"op": "profile", "accuracy": 56, "dice": "2d6", "bonus": 10, "critical": 19},
-      {"op": "profile", "accuracy": 56, "dice": "2d6", "bonus": 10, "critical": 19},
-      {"op": "profile", "accuracy": 56, "dice": "2d6", "bonus": 10, "critical": 19},
-      {"op": "profile", "accuracy": 56, "dice": "2d8", "bonus": 30, "critical": 19}
-    ]}
+    "Breath weapon": {
+      "time": "main",
+      "cost": {
+        "breath": 1
+      },
+      "effects": [
+        {
+          "op": "energy",
+          "value": "30d12",
+          "kind": "force",
+          "cone": 60,
+          "target": "other",
+          "save": "ref",
+          "dc": 45,
+          "half": true
+        }
+      ]
+    },
+    "Full attack": {
+      "time": "main",
+      "effects": [
+        {
+          "op": "profile",
+          "accuracy": 61,
+          "dice": "4d6",
+          "bonus": 20,
+          "critical": 19
+        },
+        {
+          "op": "profile",
+          "accuracy": 56,
+          "dice": "2d6",
+          "bonus": 10,
+          "critical": 19
+        },
+        {
+          "op": "profile",
+          "accuracy": 56,
+          "dice": "2d6",
+          "bonus": 10,
+          "critical": 19
+        },
+        {
+          "op": "profile",
+          "accuracy": 56,
+          "dice": "2d6",
+          "bonus": 10,
+          "critical": 19
+        },
+        {
+          "op": "profile",
+          "accuracy": 56,
+          "dice": "2d6",
+          "bonus": 10,
+          "critical": 19
+        },
+        {
+          "op": "profile",
+          "accuracy": 56,
+          "dice": "2d8",
+          "bonus": 30,
+          "critical": 19
+        }
+      ]
+    }
   },
   "omitted": [
-    "Breath weapon: 60-ft cone of force, 30d12, Reflex DC 45, recharge 1d4 rounds",
+    "Breath weapon recharge: 1d4 rounds is not modelled, so the 60-ft cone of force (30d12, Reflex DC 45 half) is used at most once per encounter",
     "Crush 4d6+30 and tail sweep 2d6+30 (Reflex DC 45)",
     "Frightful presence (DC 46)",
     "Sorcerer spells at CL 18 (time stop, forcecage, spell turning, haste, mirror image, true seeing and the rest of the list) and their slots",
@@ -36,5 +104,11 @@
     "DR as 15/epic (epic bypass not modelled), immunities to sleep, paralysis and force, blur 20%, blindsense, keen senses",
     "Feats other than those folded into the listed attack totals (Power Attack, Cleave, Improved Sunder, metamagic)",
     "Equipment: crystal ball with true seeing, circlet of eyes, pearl of power"
-  ]
+  ],
+  "pools": {
+    "breath": {
+      "max": 1,
+      "reset": "encounter"
+    }
+  }
 }
