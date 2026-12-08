@@ -556,8 +556,10 @@ class Turn(a.Turn):
                    if v["by"] == self.ids[i] and v["state"] == "pending"]
         require(pending, "no declared creature to summon")
         record = self.s["summons"][pending[0]]
-        rule = next(n for n, r in self.rules[i].items()
-                    if any(x["op"] == "summon" for x in r["effects"]))
+        # The rule that fired (abilities.Turn.fire names it), else the
+        # sheet's first summoning rule.
+        rule = e.get("_rule") or next(n for n, r in self.rules[i].items()
+                                      if any(x["op"] == "summon" for x in r["effects"]))
         record.update(state="casting", rule=rule, **{"from": self.round + 1},
                       duration=e["duration"])
         self.d[i].watch = []

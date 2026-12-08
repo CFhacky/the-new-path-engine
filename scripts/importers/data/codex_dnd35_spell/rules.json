@@ -17410,6 +17410,9 @@
    "concentration",
    "cost"
   ],
+  "omitted": [
+   "summoned undead's Hit Dice cap (caster level + 1) is not checked"
+  ],
   "tags": [
    "conjuration",
    "summoning",
@@ -17442,7 +17445,8 @@
    "cost"
   ],
   "omitted": [
-   "two undead of one kind from the 1st-level list"
+   "two undead of one kind from the 1st-level list",
+   "summoned undead's Hit Dice cap (caster level + 1) is not checked"
   ],
   "tags": [
    "conjuration",
@@ -17476,7 +17480,8 @@
    "cost"
   ],
   "omitted": [
-   "two undead of one kind from the 2nd-level list, or four from the 1st-level list"
+   "two undead of one kind from the 2nd-level list, or four from the 1st-level list",
+   "summoned undead's Hit Dice cap (caster level + 1) is not checked"
   ],
   "tags": [
    "conjuration",
@@ -17510,7 +17515,8 @@
    "cost"
   ],
   "omitted": [
-   "two undead of one kind from the 4th-level list, or four from a lower-level list"
+   "two undead of one kind from the 4th-level list, or four from a lower-level list",
+   "summoned undead's Hit Dice cap (caster level + 1) is not checked"
   ],
   "tags": [
    "conjuration",
