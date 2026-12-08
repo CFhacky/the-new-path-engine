@@ -307,6 +307,23 @@ add("feat|Complete_Mage|FIENDISH POWER",
 add("feat|Complete_Psionic|ILLITHID COMPULSION",
     modifier("Illithid Compulsion", ("spell_dc.compulsion", 1), ("spell_penetration.compulsion", 1),
              scope="condition: psionic powers only (a manifester's sheet)", omits=CL_OMIT))
+# Spell Focus, Greater Spell Focus and Complete Arcane's Epic Spell Focus: +1
+# each to the save DCs of the chosen school's spells; each stacks with the
+# one before it ("spell_dc.<school>", untyped).
+def school_focus(name, prerequisite=None):
+    out = dict(kind="modifier",
+               rule=dict(time="initial", effects=[dict(
+                   op="mod", stat="$school_dc", value=1, group=f"codex.{_slug(name)}",
+                   until="encounter")]),
+               params=["school"], sample={"school": "evocation"})
+    if prerequisite:
+        out["omits"] = f"taken for a school that already has {prerequisite} (a sheet check)"
+    return out
+
+
+add("feat|SRD 3.5|Spell Focus", school_focus("Spell Focus"))
+add("feat|SRD 3.5|Greater Spell Focus", school_focus("Greater Spell Focus", "Spell Focus"))
+add("feat|Complete_Arcane|Epic Spell Focus", school_focus("Epic Spell Focus", "Greater Spell Focus"))
 for key in ("feat|Complete_Arcane|DRACONIC POWER", "feat|Races_of_the_Dragon|DRACONIC POWER"):
     add(key, dict(kind="modifier",
                   rule=dict(time="initial", effects=[
@@ -335,6 +352,7 @@ def meta(op, slots, cost=None, params=None, sample=None, pools=None, omits=None,
 
 
 SRD_META = {"Empower Spell": ("empower", 2), "Enlarge Spell": ("enlarge", 1),
+            "Quicken Spell": ("quicken", 4),
             "Extend Spell": ("extend", 1), "Maximize Spell": ("maximize", 3),
             "Silent Spell": ("silent", 1), "Widen Spell": ("widen", 3)}
 for name, (op, slots) in SRD_META.items():

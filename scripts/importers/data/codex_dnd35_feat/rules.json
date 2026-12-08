@@ -2056,9 +2056,28 @@
   "sha256": "88bd31ec230963d7fa6806030a5dd9929c0ffa2a4f381732d4c97d96cddaa4b4"
  },
  "feat|Complete_Arcane|Epic Spell Focus": {
-  "gap": "needs primitive: save bonus against a descriptor",
+  "kind": "modifier",
+  "omits": "taken for a school that already has Greater Spell Focus (a sheet check)",
+  "params": [
+   "school"
+  ],
   "prerequisites": {
    "review": 2
+  },
+  "rule": {
+   "effects": [
+    {
+     "group": "codex.epic_spell_focus",
+     "op": "mod",
+     "stat": "$school_dc",
+     "until": "encounter",
+     "value": 1
+    }
+   ],
+   "time": "initial"
+  },
+  "sample": {
+   "school": "evocation"
   },
   "sha256": "66d1243ae85c2fc87331b36943726ee9617c4069cb65f16d8a33594878782e1b"
  },
@@ -10348,7 +10367,26 @@
   "sha256": "e7861aa563d0b31f87831b7ccf5c951c98b140577cd2a13b8708c08e3b094765"
  },
  "feat|SRD 3.5|Greater Spell Focus": {
-  "gap": "needs primitive: save bonus against a descriptor",
+  "kind": "modifier",
+  "omits": "taken for a school that already has Spell Focus (a sheet check)",
+  "params": [
+   "school"
+  ],
+  "rule": {
+   "effects": [
+    {
+     "group": "codex.greater_spell_focus",
+     "op": "mod",
+     "stat": "$school_dc",
+     "until": "encounter",
+     "value": 1
+    }
+   ],
+   "time": "initial"
+  },
+  "sample": {
+   "school": "evocation"
+  },
   "sha256": "7590db871e695c761e906b0f4315abab4f24f0aab6d9521a2a35c342a96a7a65"
  },
  "feat|SRD 3.5|Greater Spell Penetration": {
@@ -10855,7 +10893,12 @@
   "sha256": "fbe850af64053f5a419413fca821f11b5b72cd08a82538eef8230403fb26492e"
  },
  "feat|SRD 3.5|Quicken Spell": {
-  "gap": "needs primitive: attack of opportunity trigger",
+  "kind": "metamagic",
+  "metamagic": {
+   "cost": {},
+   "op": "quicken",
+   "slots": 4
+  },
   "sha256": "40d22034bc4fcd3e873f1869537f25722f318162ffefd7ffa9e8a2f631d84977"
  },
  "feat|SRD 3.5|Rapid Reload": {
@@ -10991,7 +11034,25 @@
   "sha256": "940b6b4dd523ca4e5379b5f2c556661e7f13a9bc2809c2210c119bf0f097e130"
  },
  "feat|SRD 3.5|Spell Focus": {
-  "gap": "needs primitive: save bonus against a descriptor",
+  "kind": "modifier",
+  "params": [
+   "school"
+  ],
+  "rule": {
+   "effects": [
+    {
+     "group": "codex.spell_focus",
+     "op": "mod",
+     "stat": "$school_dc",
+     "until": "encounter",
+     "value": 1
+    }
+   ],
+   "time": "initial"
+  },
+  "sample": {
+   "school": "evocation"
+  },
   "sha256": "6c51435c84e9021cbf7c8d558257a8b77321904c9ae98f2971ac2abf3259d508"
  },
  "feat|SRD 3.5|Spell Mastery": {

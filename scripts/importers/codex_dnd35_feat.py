@@ -35,6 +35,8 @@ from pathlib import Path
 NAME = "codex_dnd35_feat"
 ENERGIES = ("acid", "cold", "electricity", "fire", "sonic")
 FOCUS = "psionic_focus"
+SCHOOLS = ("abjuration", "conjuration", "divination", "enchantment", "evocation", "illusion",
+           "necromancy", "transmutation")
 FAMILIES = ("feat", "epic_feat")
 SHEET_KEY = "codex_feat"
 TABLE = Path(__file__).resolve().parent / "data" / "codex_dnd35_feat" / "rules.json"
@@ -119,7 +121,7 @@ def bound_params(entry, params):
     if missing:
         raise KeyError("missing parameter " + ", ".join(missing))
     for p in entry.get("params", []):
-        if p in ("weapon", "save", "allocation", "energy", "skill"):
+        if p in ("weapon", "save", "allocation", "energy", "skill", "school"):
             continue
         if type(params[p]) is not int:
             raise ValueError(f"parameter {p} must be an integer")
@@ -134,6 +136,10 @@ def bound_params(entry, params):
         if params["energy"] not in choices:
             raise ValueError("energy must be one of " + ", ".join(choices))
         params["energy_dc"] = "spell_dc." + params["energy"]
+    if "school" in params:
+        if params["school"] not in SCHOOLS:
+            raise ValueError("school must be one of " + ", ".join(SCHOOLS))
+        params["school_dc"] = "spell_dc." + params["school"]
     if "allocation" in params and params["allocation"] not in ("accuracy", "ac"):
         raise ValueError("allocation must be accuracy or ac")
     for name, formula in entry.get("derive", {}).items():
@@ -217,7 +223,7 @@ def metamagic(name, book=None, **params):
 
 # A spell (or power) for each alteration to act on when a metamagic row is
 # checked or fought: the Codex 3.5 rows below carry the effect it alters.
-SAMPLE_SPELL = {"extend": "spell|SRD 3.5|Haste"}
+SAMPLE_SPELL = {"extend": "spell|SRD 3.5|Haste", "quicken": "spell|Spell Compendium|Acid Breath"}
 SAMPLE_DEFAULT = "spell|SRD 3.5|Delayed Blast Fireball"
 
 
