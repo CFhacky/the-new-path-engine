@@ -1,0 +1,9 @@
+**
+!native/
+!native/Cargo.toml
+!native/Cargo.lock
+!native/src/
+!native/src/**
+!hosted/
+!hosted/scene_service.py
+!hosted/engine.sha256

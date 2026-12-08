@@ -37,3 +37,12 @@ jobs:
           path: gm-scene-linux/
           retention-days: 14
           if-no-files-found: error
+      - name: Build the isolated witness container and exercise its HTTP route
+        shell: bash
+        run: |
+          set -euo pipefail
+          docker build -f hosted/Dockerfile -t gm-witness-test .
+          docker run -d --rm --read-only --cap-drop ALL --security-opt no-new-privileges --name gm-witness -p 127.0.0.1:18718:8000 -e GM_PUBLIC_SYNTHETIC_ONLY=yes gm-witness-test
+          trap 'docker stop gm-witness >/dev/null 2>&1 || true' EXIT
+          for attempt in {1..30}; do curl -fsS http://127.0.0.1:18718/health && break; sleep 1; done
+          curl --fail-with-body -H 'Content-Type: application/json' --data '{"synthetic":true,"packet":{"op":"witness_statement","subject":"test","at":0,"topics":["empty"],"draft":"","episodes":[]}}' http://127.0.0.1:18718/v1/witness | python -c 'import json,sys; r=json.load(sys.stdin); assert r["result"]["status"]=="evidence_incomplete" and r["receipt"]["exit"]==0 and r["receipt"]["stdout_bytes"]>0'
