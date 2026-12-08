@@ -4453,7 +4453,7 @@ impl Turn {
                     let score = self.s["score"][i].as_i64().unwrap_or(0);
                     self.s["score"][i] = json!(score + 1);
                 }
-                let crit_immune = self.nb(j, "critical_immune") || self.form(j).get("critical_immune") == Some(&json!(true));
+                let crit_immune = self.nb(j, "critical_immune") || truthy(&self.form(j)["critical_immune"]);
                 if self.ni(j, "hp") <= 0 && !crit_immune {
                     let table = self.critical_table(j, value)?;
                     self.event(json!({"location": table["location"], "severity": table["severity_d6"],
@@ -4846,7 +4846,7 @@ impl Turn {
     /// One slot of abilities.Turn.profile. False ends the profile.
     #[allow(clippy::too_many_arguments)]
     fn swing(&mut self, i: usize, j: usize, e: &Value, slot: usize, delta: i64, opportunity: bool, applied: &mut bool) -> R<bool> {
-        let truthy = |v: Option<&Value>| v.is_some_and(|v| !matches!(v, Value::Null | Value::Bool(false)) && v != &json!(0));
+        let truthy = |v: Option<&Value>| v.is_some_and(crate::turn::truthy);
         let ranged = e.get("ranged") == Some(&json!(true));
         let amount = match e.get("_cleave_exchange") {
             Some(x) => x.as_i64().unwrap_or(0),
@@ -5029,7 +5029,10 @@ impl Turn {
             return reject("deceptive must be a negative multiple of 4, e.g. -4, -8");
         }
         let deceptive_bonus = deceptive.abs() / 4 * 2;
-        let crit_immune = self.nb(j, "critical_immune") || form_j.get("critical_immune") == Some(&json!(true));
+        // abilities.Turn.profile keeps the defender's own immunity apart from
+        // its form's: the declared rider re-reads the form after the strike.
+        let old_immune = self.nb(j, "critical_immune");
+        let crit_immune = old_immune || truthy(form_j.get("critical_immune"));
         let all_out = self.nb(j, "all_out") || self.mod_sum(j, "skip") != 0;
         // resolve_strike sees the form's immunity and a skipped turn's
         // All-Out on the defender itself, restored once it survives.
@@ -5504,7 +5507,8 @@ impl Turn {
             }
             if let (Some(k), Some(d)) = (declared, &declaration) {
                 let immune = d.get("immunity") == Some(&json!("stun"))
-                    && (crit_immune
+                    && (old_immune
+                        || truthy(self.form(j).get("critical_immune"))
                         || self.sheets[j]["card"].get("effect_immunities").and_then(Value::as_array)
                             .is_some_and(|l| l.contains(&json!("stun"))));
                 let saved = if immune {
@@ -5897,7 +5901,7 @@ impl Turn {
         }
         if ["once", "contact", "on_hit", "ray_cl", "scale", "check_bonus", "touch", "nightmare"]
             .iter()
-            .any(|k| e.get(*k).is_some_and(|v| !(v.is_null() || v == &json!(false) || v == &json!(0))))
+            .any(|k| e.get(*k).is_some_and(truthy))
         {
             self.event(json!({"actor": i, "cleave_skipped": "special profile requires a separate ordinary attack"}));
             return Ok(false);
@@ -5928,7 +5932,14 @@ impl Turn {
             "actor": i, "cleave": feat, "source": feats[feat], "dropped": self.ids[j],
             "next_target": self.ids[k], "bonus": bonus,
         }));
+        // roster.after_drop: Cleave is one extra swing, never the routine.
         let mut extra = e.clone();
+        extra["offsets"] = json!([0]);
+        if let Some(m) = extra.as_object_mut() {
+            for key in ["_spent_slot", "paid_slot", "extra_slots", "flurry_slots"] {
+                m.remove(key);
+            }
+        }
         extra["_cleave_bonus"] = json!(bonus);
         extra["_cleave_exchange"] = json!(exchange);
         let prior = (self.pair, self.target);

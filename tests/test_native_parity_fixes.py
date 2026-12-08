@@ -118,6 +118,46 @@ class KernelParityFixes(unittest.TestCase):
                     self.assertIn("expected integer", str(python.exception))
                     self.assertEqual(str(python.exception), str(native.exception))
 
+    def cleave_state(self, seed, second_hp=1):
+        """test_qualification_tactics.cleave_fixture, with a tougher second victim."""
+        cards = copy.deepcopy(self.sheets)
+        actors = pit.actors(cards, 5)
+        victim = cards[1]
+        victim["card"].update(ac=1, dr=0, hp=1, max_hp=1, policy=[])
+        actors[1]["position"] = [5, 0, 0]
+        for name, pos, hp in [("second", [0, 5, 0], second_hp), ("third", [-5, 0, 0], 1)]:
+            card = copy.deepcopy(victim)
+            card["card"].update(hp=hp, max_hp=hp)
+            cards.append(card)
+            actors.append(dict(actors[1], id=name, position=pos))
+        state = r.start(cards, actors, seed, True)
+        state["order"] = [0, 1, 2, 3]
+        return state
+
+    def test_cleave_is_one_swing(self):
+        # Cleave from an iterative routine swings once at the next target.
+        plan = dict(target="Rilvyr", main="narrow routine", swift="pass")
+        cleaved = 0
+        for seed in range(12):
+            with self.subTest(seed=seed):
+                events = self.replay(self.cleave_state(seed, second_hp=500), [plan])[0]["events"]
+                marks = [k for k, e in enumerate(events) if e.get("cleave") == "cleave"]
+                if marks:
+                    cleaved += 1
+                    after = [e for e in events[marks[0]:] if e.get("attacker") == "Arik"]
+                    self.assertEqual(len(after), 1)
+        self.assertGreater(cleaved, 0)
+
+    def test_cleave_skip_reads_truthiness(self):
+        # An empty contact list is false in Python: the swing still cleaves.
+        state = self.cleave_state(9)
+        for effect in state["sheets"][0]["rules"]["narrow routine"]["effects"]:
+            if effect["op"] == "profile":
+                effect["contact"] = []
+        logs = self.replay(state, [dict(target="Rilvyr", main="narrow routine", swift="pass")])
+        self.assertFalse(any("cleave_skipped" in e for e in logs[0]["events"]))
+        self.assertTrue(any("cleave" in e for e in logs[0]["events"]))
+
 
 if __name__ == "__main__":
     unittest.main()
