@@ -10,6 +10,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT), str(ROOT / "scripts"), str(ROOT / "tests")]
 
+import abilities as a_  # noqa: E402
 import characters  # noqa: E402
 import kernel_bridge as bridge  # noqa: E402
 import roster as r  # noqa: E402
@@ -76,8 +77,11 @@ class Conversion(unittest.TestCase):
         self.assertEqual(oe.item_effects(record("COMBAT.TOHIT", 3), "g")[0],
                          dict(op="mod", stat="accuracy", value=3, until="encounter",
                               group="g.accuracy", bonus="resist"))
+        self.assertEqual(oe.item_effects(record("STAT.STR"), "g")[0],
+                         dict(op="mod", stat="str", value=2, until="encounter", group="g.str",
+                              bonus="resist"))
         cases = {
-            "STAT.STR": "ability score modifier",
+            "STAT.LUCK": "ability score modifier",
             "SKILL.Perform (Sing)": "unknown skill Perform (Sing)",
             "SKILL.TYPE=Knowledge": "skill group by PCGen type",
             "COMBAT.INITIATIVE": "initiative modifier",
@@ -199,6 +203,14 @@ class KernelParity(unittest.TestCase):
                 reports = [characters.compile_files([p]) for p in tmp]
                 for report in reports:
                     self.assertTrue(report["ready"], (name, report["errors"]))
+                if any(e["stat"].removesuffix("_set") in a_.ABILITIES for e in rule["effects"]):
+                    # The control sheets carry no base scores: refused, never defaulted
+                    # (tests/test_ability_scores.py plays scores on bestiary cards).
+                    with self.subTest(item=label), self.assertRaisesRegex(ValueError, "missing base score"):
+                        r.start(copy.deepcopy(reports), [dict(id="Evoker", team="a", position=[0, 0, 0]),
+                                                         dict(id="Hob", team="b", position=[5, 0, 0])], 0)
+                    count += 1
+                    continue
                 for seed in range(3):
                     with self.subTest(item=label, seed=seed):
                         state = r.start(

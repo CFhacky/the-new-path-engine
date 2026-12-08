@@ -195,12 +195,15 @@ UNTYPED = {"DAMAGE_TYPE_MAGICAL": "untyped", "DAMAGE_TYPE_UNTYPED": "untyped"}
 PHYSICAL = {"DAMAGE_TYPE_BLUDGEONING", "DAMAGE_TYPE_PIERCING", "DAMAGE_TYPE_SLASHING"}
 SAVES = {"SAVING_THROW_FORT": "fort", "SAVING_THROW_REFLEX": "ref", "SAVING_THROW_WILL": "will"}
 BUFF_STATS = {"ACIncrease": "ac", "AttackIncrease": "accuracy", "DamageIncrease": "bonus"}
+# nwscript.nss EffectAbilityIncrease(nAbility, nModifyBy): one score's
+# ability modifier (abilities.py ABILITIES).
+ABILITY_STATS = {"ABILITY_STRENGTH": "str", "ABILITY_DEXTERITY": "dex", "ABILITY_CONSTITUTION": "con",
+                 "ABILITY_INTELLIGENCE": "int", "ABILITY_WISDOM": "wis", "ABILITY_CHARISMA": "cha"}
 DAMAGE_BONUS = re.compile(r"DAMAGE_BONUS_(\d+)$")
 # Effect constructors with no engine operation: the gap names the primitive.
 PRIMITIVE = {
     "Immunity": "condition immunity", "DamageImmunityIncrease": "damage immunity percentage",
     "DamageResistance": "energy resistance buff", "DamageReduction": "damage reduction buff",
-    "AbilityIncrease": "ability score modifier", "AbilityDecrease": "ability score modifier",
     "TemporaryHitpoints": "temporary hit points", "Stunned": "stun condition",
     "Dazed": "daze condition", "Knockdown": "knockdown (prone) on a failed save",
     "Paralyze": "paralysis condition", "CutsceneParalyze": "paralysis condition",
@@ -434,7 +437,8 @@ def compile_effects(record, variant, setup, attack, rule_name):
     names = [e.name for a in applied for e in a["effects"]]
     for a in applied:
         for e in a["effects"]:
-            if e.name not in ("Damage", "Heal", "SavingThrowIncrease", "SkillIncrease", "SkillDecrease")                     and e.name not in BUFF_STATS:
+            if e.name not in ("Damage", "Heal", "SavingThrowIncrease", "SkillIncrease", "SkillDecrease",
+                              "AbilityIncrease", "AbilityDecrease") and e.name not in BUFF_STATS:
                 raise Unsupported(_primitive(e))
     save, pr = path["save"], path["pr"]
     if path["condition"] and not set(names) <= {"Damage"}:
@@ -563,6 +567,12 @@ def compile_effects(record, variant, setup, attack, rule_name):
                 value = e.args[1] if len(e.args) > 1 else None
                 if isinstance(value, int) and e.name == "SkillDecrease":
                     value = -value
+            elif e.name in ("AbilityIncrease", "AbilityDecrease"):
+                stats = [ABILITY_STATS.get(_sym(e.args[0]))]
+                if None in stats:
+                    raise Unsupported("idiom: ability selector " + str(_sym(e.args[0])))
+                value = e.args[1] if e.name == "AbilityIncrease" else (
+                    -e.args[1] if isinstance(e.args[1], int) else e.args[1])
             elif e.name == "DamageIncrease":
                 m = DAMAGE_BONUS.match(_sym(e.args[0]))
                 if not m:

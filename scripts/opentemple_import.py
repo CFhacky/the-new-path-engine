@@ -999,7 +999,32 @@ DISPATCH_STAT = {"ToHitBonus2": "attack", "GetAC": "ac", "SaveThrowLevel": "save
                  "DealingDamage": "damage"}
 ENGINE_STATS = {"attack": ["accuracy"], "damage": ["bonus"], "ac": ["ac"],
                 "save": ["fort", "ref", "will"], "fort": ["fort"], "ref": ["ref"],
-                "will": ["will"]}
+                "will": ["will"], **{k: [k] for k in ("str", "dex", "con", "int", "wis", "cha")}}
+# AbilityScoreLevel callbacks whose bonus is a plain term on one score
+# (abilities.py ability modifiers), read from their bodies:
+# StatLevel_callback_SpellModifier SpellEffectCallbacks.cs:400-441 (type 12,
+# condArg3; line 198 Ray of Enfeeblement keeps the score at 1 or more, and
+# lines 292/549/550 skip one kind of query); ReduceAbilityModifier :942-962
+# and EnlargeStatLevelGet SpellEffectCallbacks2.cs:4214-4240 (size type 20);
+# EntangleAttributeMalus SpellEffectCallbacks.cs:2086 (-4 untyped);
+# sub_100C9760 :1787 (type 13, data1); sub_100D2AC0 :4377 (type 12, condArg2).
+ABILITY_STATS = {"Stat.strength": "str", "Stat.dexterity": "dex", "Stat.constitution": "con",
+                 "Stat.intelligence": "int", "Stat.wisdom": "wis", "Stat.charisma": "cha",
+                 "D20DispatcherKey.STAT_STRENGTH": "str", "D20DispatcherKey.STAT_DEXTERITY": "dex",
+                 "D20DispatcherKey.STAT_CONSTITUTION": "con",
+                 "D20DispatcherKey.STAT_INTELLIGENCE": "int",
+                 "D20DispatcherKey.STAT_WISDOM": "wis", "D20DispatcherKey.STAT_CHARISMA": "cha"}
+ABILITY_CALLBACKS = {
+    "StatLevel_callback_SpellModifier": dict(
+        type=12, source="arg3",
+        gates={198: "ability score floor of 1", 292: "skipped for some ability queries",
+               549: "skipped for some ability queries", 550: "skipped for some ability queries"}),
+    "ReduceAbilityModifier": dict(type=20, constant={"str": -2, "dex": 2}),
+    "EnlargeStatLevelGet": dict(type=20, constant={"str": 2, "dex": -2}),
+    "EntangleAttributeMalus": dict(type=0, constant=-4),
+    "sub_100C9760": dict(type=13, source="data1"),
+    "sub_100D2AC0": dict(type=12, source="arg2"),
+}
 # Skill and ability-check callbacks, read from their bodies like
 # BONUS_CALLBACKS. A SkillLevel handler with no key is every skill
 # (ConditionSpec.cs:209-228; skill_ids), AddSkillLevelHandler(SkillId.x, ...)
@@ -1252,6 +1277,22 @@ def spec_analysis(name):
                               value=d1 if source == "data1" else None,
                               sign=-1 if d2 in table.get("negate", ()) else 1,
                               gate=gate, callback=short, line=d2))
+            continue
+        if dtype == "AbilityScoreLevel" and short in ABILITY_CALLBACKS:
+            table = ABILITY_CALLBACKS[short]
+            stat = ABILITY_STATS.get(key) if key else ABILITY_STATS.get((data or [""])[0].strip())
+            line = data_int(data[-1]) if data else None
+            constant = table.get("constant")
+            if isinstance(constant, dict):
+                constant = constant.get(stat)
+            if stat is None or ("constant" in table and constant is None):
+                gaps.append(("ability score modifier", short))
+                continue
+            source = "data1" if "constant" in table else table["source"]
+            value = constant if "constant" in table else (
+                data_int(data[0]) if source == "data1" and data else None)
+            terms.append(dict(stat=stat, type=table["type"], source=source, value=value, sign=1,
+                              gate=table.get("gates", {}).get(line), callback=short, line=line))
             continue
         tag = DISPATCH_GAPS.get(dtype, "dispatcher " + dtype)
         if tag and not cosmetic_callback(short):
@@ -1878,7 +1919,7 @@ def cond_value(term, action, level, env_args=None):
         if value is None:
             raise Unsupported("bonus value not a constant")
         return value
-    index = {"arg3": 3, "arg4": 4}[term["source"]]
+    index = {"arg2": 2, "arg3": 3, "arg4": 4}[term["source"]]
     args = action["args"]
     if index >= len(args):
         raise Unsupported("condition argument missing", term["source"])
@@ -1926,8 +1967,9 @@ def mod_terms(spec_name, action, level):
 
 
 def engine_order(stats):
-    """Engine stats in effect order: the combat stats, then skills and checks."""
-    fixed = ("accuracy", "bonus", "ac", "fort", "ref", "will")
+    """Engine stats in effect order: the combat stats, the ability scores,
+    then skills and checks."""
+    fixed = ("accuracy", "bonus", "ac", "fort", "ref", "will", "str", "dex", "con", "int", "wis", "cha")
     return [s for s in fixed if s in stats] + sorted(s for s in stats if s.startswith(("skill.", "check.")))
 
 

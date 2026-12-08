@@ -184,16 +184,16 @@ A **source gap** is an entry whose effect exists only in the description. D35E c
 | class-abilities | 136 | 1 | 105 | 30 |
 | classes | 33 | 0 | 31 | 2 |
 | commonauras | 11 | 4 | 5 | 2 |
-| commonbuffs | 263 | 45 | 160 | 58 |
-| conditions | 38 | 10 | 6 | 22 |
+| commonbuffs | 263 | 70 | 160 | 33 |
+| conditions | 38 | 10 | 7 | 21 |
 | damage-types | 22 | 0 | 22 | 0 |
 | documentation | 3 | 0 | 3 | 0 |
 | enhancements | 88 | 0 | 74 | 14 |
-| feats | 388 | 26 | 299 | 63 |
+| feats | 388 | 32 | 299 | 57 |
 | item-roll-tables | 4 | 0 | 4 | 0 |
-| itembuffs | 2 | 1 | 0 | 1 |
+| itembuffs | 2 | 2 | 0 | 0 |
 | items | 133 | 2 | 131 | 0 |
-| magic-items | 637 | 33 | 518 | 86 |
+| magic-items | 637 | 34 | 518 | 85 |
 | materials | 17 | 0 | 17 | 0 |
 | minion-classes | 4 | 0 | 0 | 4 |
 | minions | 12 | 0 | 12 | 0 |
@@ -201,7 +201,7 @@ A **source gap** is an entry whose effect exists only in the description. D35E c
 | powers | 441 | 8 | 406 | 27 |
 | racial-abilities | 43 | 1 | 31 | 11 |
 | racial-hd | 15 | 0 | 10 | 5 |
-| racialfeatures | 32 | 1 | 1 | 30 |
+| racialfeatures | 32 | 11 | 1 | 20 |
 | roll-tables | 47 | 0 | 47 | 0 |
 | sample-chars | 11 | 0 | 11 | 0 |
 | sample-macros | 18 | 0 | 18 | 0 |
@@ -209,7 +209,7 @@ A **source gap** is an entry whose effect exists only in the description. D35E c
 | spell-like-abilities | 62 | 3 | 50 | 9 |
 | spell-school-domain | 43 | 2 | 41 | 0 |
 | spellItems | 7 | 0 | 2 | 5 |
-| spells | 674 | 32 | 398 | 244 |
+| spells | 674 | 40 | 398 | 236 |
 | srd-rules | 4 | 0 | 4 | 0 |
 | summon | 224 | 198 | 26 | 0 |
 | summoning-roll-tables | 46 | 0 | 46 | 0 |
@@ -220,33 +220,33 @@ A **source gap** is an entry whose effect exists only in the description. D35E c
 | Rank | Missing primitive | Entries blocked | Examples |
 |---:|---|---:|---|
 | 1 | buff on an ally at range | 103 | Animal Growth; Animate Rope; Bane; Bear's Endurance, Mass |
-| 2 | ability score modifier | 89 | Aasimar; Ability Bonus (Cha); Ability Bonus (Con); Ability Bonus (Dex) |
-| 3 | armor item (max Dex and check penalty) | 48 | Absorbing Shield; Adamantine Breastplate; Antimagic Armor; Armor of Arrow Attraction |
+| 2 | armor item (max Dex and check penalty) | 48 | Absorbing Shield; Adamantine Breastplate; Antimagic Armor; Armor of Arrow Attraction |
+| 3 | speed modifier | 44 | Boots of Striding and Springing; Burst; Dwarf, Deep; Dwarf, Hill |
 | 4 | ranged weapon attack | 42 | Acorns; Adamantine Dagger; Assassin's Dagger; Blowgun |
-| 5 | speed modifier | 40 | Boots of Striding and Springing; Burst; Dwarf, Deep; Dwarf, Hill |
-| 6 | weapon enhancement or extra damage | 34 | Chaosbringer; Everwhirling Chain; Finaldeath; Flame Tongue |
-| 7 | buff without changes | 30 | Blink; Comprehend Languages; Delay Poison; Disrupting Weapon |
+| 5 | weapon enhancement or extra damage | 34 | Chaosbringer; Everwhirling Chain; Finaldeath; Flame Tongue |
+| 6 | buff without changes | 33 | Blink; Comprehend Languages; Delay Poison; Disrupting Weapon |
+| 7 | hit point or miscellaneous modifier | 23 | Backstabber; Desecrate (Enemy, Alter); Desecrate (Enemy, No Alter); Displacement |
 | 8 | PCGen variable bonus | 21 | Automatic Quicken Spell; Automatic Silent Spell; Automatic Still Spell; Blinding Speed |
-| 9 | hit point or miscellaneous modifier | 21 | Backstabber; Desecrate (Enemy, Alter); Desecrate (Enemy, No Alter); Displacement |
-| 10 | spell resistance modifier | 15 | Celestial Creature; Diamond Soul; Familiar Spell Resistance; Fiendish Creature |
-| 11 | casting time 10 minute | 13 | Fire Trap; Heroes' Feast; Mark of Justice; Mnemonic Enhancer |
-| 12 | damage over a duration | 13 | Acid Arrow; Acid Fog; Call Lightning; Chaos Hammer |
-| 13 | physical damage from a spell | 11 | Blight; Crystal Shard; Destruction; Disintegrate |
-| 14 | save-based special attack | 11 | Breath Weapon (Cone); Breath Weapon (Ray); Centipede Swarm; Corrupting Gaze |
-| 15 | PCGen formula variable | 9 | Immovability; Jump; Precognition, Defensive; Precognition, Defensive |
-| 16 | damage type negative energy | 9 | Chill Touch; Harm; Inflict Critical Wounds; Inflict Critical Wounds, Mass |
-| 17 | attack damage type Touch | 8 | Caller in Darkness; Dread Wraith; Phane; Shadow of the Void |
-| 18 | attack action special | 7 | Bardic Music; Burst; Defensive Stance; Mind Blade |
-| 19 | duration ending on first use | 7 | False Life; Guidance; Magic Stone; Moment of Prescience |
-| 20 | formula variable @enhancement | 6 | Armor Class (Deflection); Armor Class (Other); Natural Armor Bonus; Shadow |
-| 21 | hit point modifier | 6 | Construct*; Epic Toughness; Toad Familiar; Toughness |
-| 22 | power points | 6 | Maenad; Phrenic; Ring of Epic Psionics IX; Ring of Epic Psionics V |
+| 9 | spell resistance modifier | 16 | Celestial Creature; Diamond Soul; Elf, Drow; Familiar Spell Resistance |
+| 10 | casting time 10 minute | 13 | Fire Trap; Heroes' Feast; Mark of Justice; Mnemonic Enhancer |
+| 11 | damage over a duration | 13 | Acid Arrow; Acid Fog; Call Lightning; Chaos Hammer |
+| 12 | formula variable @enhancement | 12 | Ability Bonus (Cha); Ability Bonus (Con); Ability Bonus (Dex); Ability Bonus (Int) |
+| 13 | power points | 12 | Dromite; Duergar; Elan; Goblin, Blue |
+| 14 | physical damage from a spell | 11 | Blight; Crystal Shard; Destruction; Disintegrate |
+| 15 | save-based special attack | 11 | Breath Weapon (Cone); Breath Weapon (Ray); Centipede Swarm; Corrupting Gaze |
+| 16 | PCGen formula variable | 10 | Immovability; Jump; Precognition, Defensive; Precognition, Defensive |
+| 17 | damage type negative energy | 9 | Chill Touch; Harm; Inflict Critical Wounds; Inflict Critical Wounds, Mass |
+| 18 | attack damage type Touch | 8 | Caller in Darkness; Dread Wraith; Phane; Shadow of the Void |
+| 19 | attack action special | 7 | Bardic Music; Burst; Defensive Stance; Mind Blade |
+| 20 | duration ending on first use | 7 | False Life; Guidance; Magic Stone; Moment of Prescience |
+| 21 | formula syntax | 6 | Holy Smite; Incorporeal Touch; Paladin Mount; Shadow |
+| 22 | hit point modifier | 6 | Construct*; Epic Toughness; Toad Familiar; Toughness |
 | 23 | attack action other | 5 | Detect Evil; Detect Good; Psychic Strike; Remove Disease |
-| 24 | formula syntax | 5 | Holy Smite; Incorporeal Touch; Shadow; Surging Euhporia |
-| 25 | area healing of allies | 4 | Cure Critical Wounds, Mass; Cure Light Wounds, Mass; Cure Moderate Wounds, Mass; Cure Serious Wounds, Mass |
-| 26 | casting time 1 immediate | 4 | Empty Mind; Empty Mind; Grip of Iron; Mental Barrier |
-| 27 | casting time 1 minute | 4 | Dweomer of Transference; Minor Creation; Prying Eyes; Prying Eyes, Greater |
-| 28 | conditional bonus | 4 | Epic Speed; Float; Form of Doom; Two-Weapon Defense |
+| 24 | area healing of allies | 4 | Cure Critical Wounds, Mass; Cure Light Wounds, Mass; Cure Moderate Wounds, Mass; Cure Serious Wounds, Mass |
+| 25 | casting time 1 immediate | 4 | Empty Mind; Empty Mind; Grip of Iron; Mental Barrier |
+| 26 | casting time 1 minute | 4 | Dweomer of Transference; Minor Creation; Prying Eyes; Prying Eyes, Greater |
+| 27 | conditional bonus | 4 | Epic Speed; Float; Form of Doom; Two-Weapon Defense |
+| 28 | modifier attack.babattack | 4 | Divine Power; Divine Power; Transformation; Transformation |
 | 29 | swarm damage | 4 | Bat Swarm; Locust Swarm; Rat Swarm; Ruin Swarm |
 | 30 | untyped damage | 4 | Horrid Wilting; Horrid Wilting; Inflict Moderate Wounds, Mass; Inflict Serious Wounds, Mass |
 | 31 | action restriction | 3 | Dazed; Disabled; Petrified |
@@ -264,73 +264,80 @@ A **source gap** is an entry whose effect exists only in the description. D35E c
 | 43 | duration 1d4+1 rounds | 2 | Irresistible Dance; Maddening Scream |
 | 44 | formula variable @abilities.cha.mod | 2 | Dark Blessing; Divine Grace |
 | 45 | grapple modifier | 2 | Improved Grapple; Legendary Wrestler |
-| 46 | initiative modifier | 2 | Improved Initiative; Superior Initiative |
-| 47 | modifier PCGen COMBAT.TOHIT-PRIMARY | 2 | Multiweapon Fighting; Two-Weapon Fighting |
-| 48 | modifier spells.spells.spellbooks.primary.spells.spell6.bonus | 2 | Ring of Epic Wizardry VI; Ring of Epic Wizardry VII |
-| 49 | multiple damage parts | 2 | Ice Storm; Storm of Vengeance |
-| 50 | partial save | 2 | Shout; Shout, Greater |
-| 51 | area buff of allies | 1 | Invisibility Sphere |
-| 52 | area template cube | 1 | Fire Storm |
-| 53 | area template ray | 1 | Lightning Bolt |
-| 54 | attack action rsak | 1 | Produce Flame (Ranged) |
-| 55 | attack action spellsave | 1 | Sunbeam |
-| 56 | attack damage type Ability Damage | 1 | Draining Touch |
-| 57 | attack damage type fire | 1 | Flame Blade |
-| 58 | attack roll with an area | 1 | Polar Ray |
-| 59 | buff level formula | 1 | Aid |
-| 60 | casting time 1  | 1 | Energy Ray |
-| 61 | casting time 1 full | 1 | Crown Of Glory |
-| 62 | casting time 1 hour | 1 | Antipathy |
-| 63 | casting time 3 full | 1 | Regenerate |
-| 64 | casting time free | 1 | Feather Fall |
-| 65 | condition flag ability_damaged | 1 | Ability Damaged |
-| 66 | condition flag combat.attack | 1 | Nauseated |
-| 67 | condition flag combat.checked | 1 | Checked |
-| 68 | condition flag combat.dying | 1 | Stable |
-| 69 | condition flag combat.grappled | 1 | Pinned |
-| 70 | condition flag combat.immune_nonmagical_attack | 1 | Incorporeal |
-| 71 | condition flag prone | 1 | Knocked Down |
-| 72 | condition flag state.turned | 1 | Turned |
-| 73 | damage type fire/divine | 1 | Flame Strike |
-| 74 | duration 1 round./level (D) | 1 | Expansion |
-| 75 | duration 10 min./level or until used | 1 | Fire Seeds |
-| 76 | duration 1d4+1 rounds (apparent time); see text | 1 | Time Stop |
-| 77 | duration Concentration +1 hour/ level (D) | 1 | Mirage Arcana |
-| 78 | duration Instantaneous and 1 hour; see text | 1 | Assimilate |
-| 79 | duration Instantaneous/10 minutes per HD of subject; see text | 1 | Death Knell |
-| 80 | duration One day/level | 1 | Gentle Repose |
-| 81 | duration Permanent | 1 | Temporal Stasis |
-| 82 | fast healing | 1 | Fast Healing |
-| 83 | flat attack damage | 1 | Gibbering Mouther |
-| 84 | formula variable @classes.dwarvenDefender.level | 1 | Dwarven Defender |
-| 85 | formula variable @classes.monk.level | 1 | Monk |
-| 86 | formula variable @item.levels | 1 | Animal Companion |
-| 87 | missing common buff | 1 | Hide from Undead |
-| 88 | modifier PCGen COMBAT.TOHIT-SECONDARY | 1 | Multiattack |
-| 89 | modifier PCGen COMBAT.TOHIT-SHORTRANGE | 1 | Point Blank Shot |
-| 90 | modifier PCGen COMBAT.TOHIT.Finesseable | 1 | Weapon Finesse |
-| 91 | modifier PCGen DC.FEATBONUS | 1 | Heighten Spell |
-| 92 | modifier PCGen DOMAIN.NUMBER | 1 | Bonus Domain |
-| 93 | modifier PCGen DR.- | 1 | Damage Reduction |
-| 94 | modifier PCGen RANGEMULT.PROJECTILE | 1 | Far Shot |
-| 95 | modifier PCGen SITUATION.Concentration=Cast defensively | 1 | Combat Casting |
-| 96 | modifier PCGen SITUATION.Swim=Avoid taking nonlethal fatigue damage | 1 | Endurance |
-| 97 | modifier PCGen SLOTS.LIST | 1 | Additional Magic Item Space |
-| 98 | modifier PCGen SPELLKNOWN.%LIST | 1 | Spell Knowledge |
-| 99 | modifier PCGen VISION.Darkvision | 1 | Improved Darkvision |
-| 100 | modifier PCGen WEAPONPROF=%LIST.DAMAGE | 1 | Epic Weapon Specialization |
-| 101 | modifier attack. | 1 | Frightened (Scare) |
-| 102 | modifier prestigeCl.arcaneCl | 1 | Bonus Arcane Spellcaster Level |
-| 103 | modifier prestigeCl.divineCl | 1 | Bonus Divine Spellcaster Level |
-| 104 | modifier spells.spells.spellbooks.primary.spells.spell5.bonus | 1 | Ring of Epic Wizardry V |
-| 105 | modifier spells.spells.spellbooks.primary.spells.spell8.bonus | 1 | Ring of Epic Wizardry VIII |
-| 106 | modifier spells.spells.spellbooks.primary.spells.spell9.bonus | 1 | Ring of Epic Wizardry IX |
-| 107 | ranged healing of allies | 1 | Heal, Mass |
-| 108 | set of combat.ac | 1 | Dying |
-| 109 | skill group by PCGen type | 1 | Epic Reputation |
-| 110 | spell resistance on a melee touch attack | 1 | Shocking Grasp |
-| 111 | spell slot modifier | 1 | Improved Spell Capacity |
-| 112 | turn undead | 1 | Extra Turning |
+| 46 | helpless state | 2 | Helpless; Paralyzed |
+| 47 | initiative modifier | 2 | Improved Initiative; Superior Initiative |
+| 48 | modifier PCGen COMBAT.TOHIT-PRIMARY | 2 | Multiweapon Fighting; Two-Weapon Fighting |
+| 49 | modifier spells.spells.spellbooks.primary.spells.spell6.bonus | 2 | Ring of Epic Wizardry VI; Ring of Epic Wizardry VII |
+| 50 | multiple damage parts | 2 | Ice Storm; Storm of Vengeance |
+| 51 | negative ability score replacement | 2 | Skeleton; Zombie |
+| 52 | partial save | 2 | Shout; Shout, Greater |
+| 53 | ability score modifier | 1 | Shaken |
+| 54 | area buff of allies | 1 | Invisibility Sphere |
+| 55 | area template cube | 1 | Fire Storm |
+| 56 | area template ray | 1 | Lightning Bolt |
+| 57 | attack action rsak | 1 | Produce Flame (Ranged) |
+| 58 | attack action spellsave | 1 | Sunbeam |
+| 59 | attack damage type Ability Damage | 1 | Draining Touch |
+| 60 | attack damage type fire | 1 | Flame Blade |
+| 61 | attack roll with an area | 1 | Polar Ray |
+| 62 | buff level formula | 1 | Aid |
+| 63 | casting time 1  | 1 | Energy Ray |
+| 64 | casting time 1 full | 1 | Crown Of Glory |
+| 65 | casting time 1 hour | 1 | Antipathy |
+| 66 | casting time 3 full | 1 | Regenerate |
+| 67 | casting time free | 1 | Feather Fall |
+| 68 | condition flag ability_damaged | 1 | Ability Damaged |
+| 69 | condition flag combat.attack | 1 | Nauseated |
+| 70 | condition flag combat.checked | 1 | Checked |
+| 71 | condition flag combat.dying | 1 | Stable |
+| 72 | condition flag combat.grappled | 1 | Pinned |
+| 73 | condition flag combat.immune_nonmagical_attack | 1 | Incorporeal |
+| 74 | condition flag prone | 1 | Knocked Down |
+| 75 | condition flag state.turned | 1 | Turned |
+| 76 | damage type fire/divine | 1 | Flame Strike |
+| 77 | dead state | 1 | Dead |
+| 78 | dice modifier | 1 | Ray of Enfeeblement |
+| 79 | duration 1 round./level (D) | 1 | Expansion |
+| 80 | duration 10 min./level or until used | 1 | Fire Seeds |
+| 81 | duration 1d4+1 rounds (apparent time); see text | 1 | Time Stop |
+| 82 | duration Concentration +1 hour/ level (D) | 1 | Mirage Arcana |
+| 83 | duration Instantaneous and 1 hour; see text | 1 | Assimilate |
+| 84 | duration Instantaneous/10 minutes per HD of subject; see text | 1 | Death Knell |
+| 85 | duration One day/level | 1 | Gentle Repose |
+| 86 | duration Permanent | 1 | Temporal Stasis |
+| 87 | fast healing | 1 | Fast Healing |
+| 88 | flat attack damage | 1 | Gibbering Mouther |
+| 89 | formula variable @classes.dwarvenDefender.level | 1 | Dwarven Defender |
+| 90 | formula variable @classes.monk.level | 1 | Monk |
+| 91 | formula variable @classes.psicrystal.level | 1 | Psicrystal |
+| 92 | formula variable @classes.wizardFamiliar.level | 1 | Wizard Familiar |
+| 93 | formula variable @item.levels | 1 | Animal Companion |
+| 94 | missing common buff | 1 | Hide from Undead |
+| 95 | modifier PCGen COMBAT.TOHIT-SECONDARY | 1 | Multiattack |
+| 96 | modifier PCGen COMBAT.TOHIT-SHORTRANGE | 1 | Point Blank Shot |
+| 97 | modifier PCGen COMBAT.TOHIT.Finesseable | 1 | Weapon Finesse |
+| 98 | modifier PCGen DC.FEATBONUS | 1 | Heighten Spell |
+| 99 | modifier PCGen DOMAIN.NUMBER | 1 | Bonus Domain |
+| 100 | modifier PCGen DR.- | 1 | Damage Reduction |
+| 101 | modifier PCGen RANGEMULT.PROJECTILE | 1 | Far Shot |
+| 102 | modifier PCGen SITUATION.Concentration=Cast defensively | 1 | Combat Casting |
+| 103 | modifier PCGen SITUATION.Swim=Avoid taking nonlethal fatigue damage | 1 | Endurance |
+| 104 | modifier PCGen SLOTS.LIST | 1 | Additional Magic Item Space |
+| 105 | modifier PCGen SPELLKNOWN.%LIST | 1 | Spell Knowledge |
+| 106 | modifier PCGen VISION.Darkvision | 1 | Improved Darkvision |
+| 107 | modifier PCGen WEAPONPROF=%LIST.DAMAGE | 1 | Epic Weapon Specialization |
+| 108 | modifier attack. | 1 | Frightened (Scare) |
+| 109 | modifier prestigeCl.arcaneCl | 1 | Bonus Arcane Spellcaster Level |
+| 110 | modifier prestigeCl.divineCl | 1 | Bonus Divine Spellcaster Level |
+| 111 | modifier spells.spells.spellbooks.primary.spells.spell5.bonus | 1 | Ring of Epic Wizardry V |
+| 112 | modifier spells.spells.spellbooks.primary.spells.spell8.bonus | 1 | Ring of Epic Wizardry VIII |
+| 113 | modifier spells.spells.spellbooks.primary.spells.spell9.bonus | 1 | Ring of Epic Wizardry IX |
+| 114 | ranged healing of allies | 1 | Heal, Mass |
+| 115 | set of combat.ac | 1 | Dying |
+| 116 | skill group by PCGen type | 1 | Epic Reputation |
+| 117 | spell resistance on a melee touch attack | 1 | Shocking Grasp |
+| 118 | spell slot modifier | 1 | Improved Spell Capacity |
+| 119 | turn undead | 1 | Extra Turning |
 
 Features left out of converted creatures (each creature counted once per feature, listed in its card's `omitted`):
 
@@ -375,13 +382,13 @@ Converted classes: none.
 
 Converted commonauras: Desecrate (Ally, Alter), Desecrate (Ally, No Alter), Prayer - Allies, Prayer - Enemies.
 
-Converted commonbuffs: Aid, Alertness (Familiar), Alertness (Psicrystal), Bane, Barkskin, Bat Familiar, Bless, Cat Familiar, Cloak of Chaos, Dazzled, Disguise Self, Divine Favor, Doom, Frightened (Cause Fear), Guidance - Attack Bonus, Guidance - Save Bonus, Guidance - Skill Bonus, Heroes' Feast, Heroism, Heroism, Greater, Inertial Armor, Inspire Courage, Inspire Greatness, Inspire Heroics, Lizard Familiar, Lullaby, Mage Armor, Magic Vestment, Mind Fog - Effect, Pain, Panicked (Eyebite), Panicked (Fear), Prayer (Negative), Prayer (Positive), Rat Familiar, Raven Familiar, Resistance, Shaken (Fear), Shaken (Scare), Shield, Shield Other, Shield of Faith, Sickened (Eyebite), Snake Familiar, Weasel Familiar.
+Converted commonbuffs: Aid, Alertness (Familiar), Alertness (Psicrystal), Animal Growth, Animal Growth (Gargantuan to Colossal), Animal Growth (Huge to Gargantuan), Animal Growth (Large to Huge), Animal Growth (Medium to Large), Animal Growth (Small to Medium), Animal Growth (Tiny to Small), Augmented Summon, Bane, Barkskin, Bat Familiar, Bear's Endurance, Bless, Bull's Strength, Cat Familiar, Cat's Grace, Cloak of Chaos, Dazzled, Death Knell, Defensive Stance, Defensive Stance Winded, Disguise Self, Divine Favor, Doom, Eagle's Splendor, Enlarge Person, Enraged, Fatigue, Fox's Cunning, Frightened (Cause Fear), Guidance - Attack Bonus, Guidance - Save Bonus, Guidance - Skill Bonus, Heroes' Feast, Heroism, Heroism, Greater, Inertial Armor, Inspire Courage, Inspire Greatness, Inspire Heroics, Lizard Familiar, Lullaby, Mage Armor, Magic Vestment, Mind Fog - Effect, Outburst, Owl's Wisdom, Pain, Panicked (Eyebite), Panicked (Fear), Prayer (Negative), Prayer (Positive), Rat Familiar, Raven Familiar, Reduce Animal, Reduce Person, Resistance, Righteous Might (Negative), Righteous Might (Positive), Shaken (Fear), Shaken (Scare), Shield, Shield Other, Shield of Faith, Sickened (Eyebite), Snake Familiar, Weasel Familiar.
 
 Conditions bound to engine state: Flat-Footed, Grappling, Invisible, Prone, Staggered, Stunned, Unconscious.
 
 Conditions converted to encounter modifiers: Dazzled, Energy Drained, Frightened.
 
-Conditions not executable, with the first arcanum operation the engine lacks: Ability Damaged (condition flag ability_damaged); Ability Drained (ability score modifier); Blinded (loses Dexterity bonus to AC); Blown Away (source: arcanum condition without operations); Checked (condition flag combat.checked); Confused (source: arcanum condition without operations); Cowering (loses Dexterity bonus to AC); Dazed (action restriction); Dead (ability score modifier); Deafened (source: arcanum disagrees with SRD text); Disabled (action restriction); Dying (set of combat.ac); Entangled (speed modifier); Exhausted (speed modifier); Fascinated (source: arcanum disagrees with SRD text); Fatigued (speed modifier); Helpless (ability score modifier); Incorporeal (condition flag combat.immune_nonmagical_attack); Knocked Down (condition flag prone); Nauseated (condition flag combat.attack); Panicked (source: arcanum disagrees with SRD text); Paralyzed (ability score modifier); Petrified (action restriction); Pinned (condition flag combat.grappled); Shaken (ability score modifier); Sickened (source: arcanum disagrees with SRD text); Stable (condition flag combat.dying); Turned (condition flag state.turned).
+Conditions not executable, with the first arcanum operation the engine lacks: Ability Damaged (condition flag ability_damaged); Ability Drained (source: arcanum disagrees with SRD text); Blinded (loses Dexterity bonus to AC); Blown Away (source: arcanum condition without operations); Checked (condition flag combat.checked); Confused (source: arcanum condition without operations); Cowering (loses Dexterity bonus to AC); Dazed (action restriction); Dead (dead state); Deafened (source: arcanum disagrees with SRD text); Disabled (action restriction); Dying (set of combat.ac); Entangled (speed modifier); Exhausted (speed modifier); Fascinated (source: arcanum disagrees with SRD text); Fatigued (speed modifier); Helpless (helpless state); Incorporeal (condition flag combat.immune_nonmagical_attack); Knocked Down (condition flag prone); Nauseated (condition flag combat.attack); Panicked (source: arcanum disagrees with SRD text); Paralyzed (helpless state); Petrified (action restriction); Pinned (condition flag combat.grappled); Shaken (ability score modifier); Sickened (source: arcanum disagrees with SRD text); Stable (condition flag combat.dying); Turned (condition flag state.turned).
 
 Converted damage-types: none.
 
@@ -389,15 +396,15 @@ Converted documentation: none.
 
 Converted enhancements: none.
 
-Converted feats: Acrobatic, Agile, Alertness, Animal Affinity, Armor Skin, Athletic, Autonomous, Deceitful, Deft Hands, Diligent, Epic Fortitude, Epic Prowess, Epic Reflexes, Epic Will, Great Fortitude, Improved Natural Armor, Investigator, Iron Will, Lightning Reflexes, Magical Aptitude, Negotiator, Nimble Fingers, Persuasive, Psionic Affinity, Self-Sufficient, Stealthy.
+Converted feats: Acrobatic, Agile, Alertness, Animal Affinity, Armor Skin, Athletic, Autonomous, Deceitful, Deft Hands, Diligent, Epic Fortitude, Epic Prowess, Epic Reflexes, Epic Will, Great Charisma, Great Constitution, Great Dexterity, Great Fortitude, Great Intelligence, Great Strength, Great Wisdom, Improved Natural Armor, Investigator, Iron Will, Lightning Reflexes, Magical Aptitude, Negotiator, Nimble Fingers, Persuasive, Psionic Affinity, Self-Sufficient, Stealthy.
 
 Converted item-roll-tables: none.
 
-Converted itembuffs: Rod of Viper (Viper's Head).
+Converted itembuffs: Rod of Viper (Viper's Head), Tome of Undestanding Bonus.
 
 Converted items: Climber’s kit, Thieves’ tools masterworked.
 
-Converted magic-items: Adamantine Battleaxe, Axe of the Dwarvish Lords, Boots of Elvenkind, Bracers of Armor +1, Bracers of Armor +2, Bracers of Armor +3, Bracers of Armor +4, Bracers of Armor +5, Bracers of Armor +6, Bracers of Armor +7, Bracers of Armor +8, Bracers of Defenselessness, Bracers of Epic Armor +11, Bracers of Epic Armor +12, Bracers of Epic Armor +13, Bracers of Epic Armor +14, Bracers of Epic Armor +15, Cloak of Elvenkind, Cloak of Epic Resistance +10, Cloak of Epic Resistance +6, Cloak of Epic Resistance +7, Cloak of Epic Resistance +8, Cloak of Epic Resistance +9, Cloak of Resistance +1, Cloak of Resistance +2, Cloak of Resistance +3, Cloak of Resistance +4, Cloak of Resistance +5, Luck Blade, Masterwork Cold Iron Longsword, Quarterstaff of Alacrity, Robe of Eyes, Stone of Good Luck (Luckstone).
+Converted magic-items: Adamantine Battleaxe, Axe of the Dwarvish Lords, Boots of Elvenkind, Bracers of Armor +1, Bracers of Armor +2, Bracers of Armor +3, Bracers of Armor +4, Bracers of Armor +5, Bracers of Armor +6, Bracers of Armor +7, Bracers of Armor +8, Bracers of Defenselessness, Bracers of Epic Armor +11, Bracers of Epic Armor +12, Bracers of Epic Armor +13, Bracers of Epic Armor +14, Bracers of Epic Armor +15, Cloak of Elvenkind, Cloak of Epic Resistance +10, Cloak of Epic Resistance +6, Cloak of Epic Resistance +7, Cloak of Epic Resistance +8, Cloak of Epic Resistance +9, Cloak of Resistance +1, Cloak of Resistance +2, Cloak of Resistance +3, Cloak of Resistance +4, Cloak of Resistance +5, Gauntlets of Fumbling, Luck Blade, Masterwork Cold Iron Longsword, Quarterstaff of Alacrity, Robe of Eyes, Stone of Good Luck (Luckstone).
 
 Converted materials: none.
 
@@ -413,7 +420,7 @@ Converted racial-abilities: Chitin (No Type).
 
 Converted racial-hd: none.
 
-Converted racialfeatures: Half-Elf.
+Converted racialfeatures: Aasimar, Elf, Grey, Elf, High, Elf, Wild, Elf, Wood, Goblin, Half-Elf, Half-Orc, Kobold, Orc, Tiefling.
 
 Converted roll-tables: none.
 
@@ -429,7 +436,7 @@ Converted spell-school-domain: Artifice Domain, Community Domain.
 
 Converted spellItems: none.
 
-Converted spells: Acid Splash, Aid, Alter Self, Armor Of Darkness, Barkskin, Burning Hands, Cone of Cold, Cure Critical Wounds, Cure Light Wounds, Cure Minor Wounds, Cure Moderate Wounds, Cure Serious Wounds, Disguise Self, Divine Favor, Epic Mage Armor, Find Traps, Fireball, Foresight, Heal, Heroism, Heroism, Greater, Mage Armor, Magic Vestment, Polymorph, Ray of Frost, Resistance, Scorching Ray, Shapechange, Shatter, Shield, Shield of Faith, Sound Burst.
+Converted spells: Acid Splash, Aid, Alter Self, Armor Of Darkness, Barkskin, Bear's Endurance, Bull's Strength, Burning Hands, Cat's Grace, Cone of Cold, Cure Critical Wounds, Cure Light Wounds, Cure Minor Wounds, Cure Moderate Wounds, Cure Serious Wounds, Disguise Self, Divine Favor, Eagle's Splendor, Epic Mage Armor, Find Traps, Fireball, Foresight, Fox's Cunning, Heal, Heroism, Heroism, Greater, Mage Armor, Magic Vestment, Owl's Wisdom, Polymorph, Ray of Frost, Reduce Animal, Resistance, Righteous Might, Scorching Ray, Shapechange, Shatter, Shield, Shield of Faith, Sound Burst.
 
 Converted srd-rules: none.
 

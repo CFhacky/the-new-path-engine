@@ -1477,10 +1477,10 @@
    "status": "unmatched"
   },
   "spell|blood frenzy": {
-   "gap": "needs primitive: EffectAbilityIncrease",
-   "kind": null,
+   "gap": null,
+   "kind": "buff",
    "row": 422,
-   "status": "unsupported"
+   "status": "converted"
   },
   "spell|blood sirocco": {
    "gap": "source: no PRC8 spells.2da row of this name",
@@ -1681,7 +1681,7 @@
    "status": "unmatched"
   },
   "spell|bull's strength": {
-   "gap": "needs primitive: EffectAbilityIncrease",
+   "gap": "source: modifier value not resolved",
    "kind": null,
    "row": 9,
    "status": "unsupported"
@@ -1837,7 +1837,7 @@
    "status": "unmatched"
   },
   "spell|cat's grace": {
-   "gap": "needs primitive: EffectAbilityIncrease",
+   "gap": "source: modifier value not resolved",
    "kind": null,
    "row": 13,
    "status": "unsupported"
@@ -3433,7 +3433,7 @@
    "status": "unmatched"
   },
   "spell|draconic might": {
-   "gap": "needs primitive: EffectAbilityIncrease",
+   "gap": "needs primitive: EffectImmunity",
    "kind": null,
    "row": 3664,
    "status": "unsupported"
@@ -3535,7 +3535,7 @@
    "status": "unmatched"
   },
   "spell|eagle's splendor": {
-   "gap": "needs primitive: EffectAbilityIncrease",
+   "gap": "source: ability not resolved",
    "kind": null,
    "row": 354,
    "status": "unsupported"
@@ -4279,10 +4279,10 @@
    "status": "unmatched"
   },
   "spell|fist of stone": {
-   "gap": "needs primitive: EffectAbilityIncrease",
-   "kind": null,
+   "gap": null,
+   "kind": "buff",
    "row": 3677,
-   "status": "unsupported"
+   "status": "converted"
   },
   "spell|flame arrow": {
    "gap": "source: amount not resolved",
@@ -4519,7 +4519,7 @@
    "status": "unmatched"
   },
   "spell|fox's cunning": {
-   "gap": "needs primitive: EffectAbilityIncrease",
+   "gap": "source: ability not resolved",
    "kind": null,
    "row": 356,
    "status": "unsupported"
@@ -5809,7 +5809,7 @@
    "status": "unmatched"
   },
   "spell|iron body": {
-   "gap": "needs primitive: EffectAbilityDecrease",
+   "gap": "needs primitive: EffectDamageReduction",
    "kind": null,
    "row": 2071,
    "status": "unsupported"
@@ -7243,7 +7243,7 @@
    "status": "unmatched"
   },
   "spell|owl's wisdom": {
-   "gap": "needs primitive: EffectAbilityIncrease",
+   "gap": "source: ability not resolved",
    "kind": null,
    "row": 355,
    "status": "unsupported"
@@ -7255,10 +7255,10 @@
    "status": "unsupported"
   },
   "spell|owl\u2019s insight": {
-   "gap": "needs primitive: EffectAbilityIncrease",
-   "kind": null,
+   "gap": null,
+   "kind": "buff",
    "row": 438,
-   "status": "unsupported"
+   "status": "converted"
   },
   "spell|painful echoes": {
    "gap": "source: no PRC8 spells.2da row of this name",
@@ -8527,7 +8527,7 @@
    "status": "unmatched"
   },
   "spell|righteous might": {
-   "gap": "needs primitive: EffectAbilityIncrease",
+   "gap": "needs primitive: EffectDamageReduction",
    "kind": null,
    "row": 3139,
    "status": "unsupported"
@@ -10561,7 +10561,7 @@
    "status": "unsupported"
   },
   "spell|touch of fatigue": {
-   "gap": "needs primitive: EffectAbilityDecrease",
+   "gap": "needs primitive: EffectMovementSpeedDecrease",
    "kind": null,
    "row": 3803,
    "status": "unsupported"
@@ -10603,10 +10603,10 @@
    "status": "unmatched"
   },
   "spell|towering oak": {
-   "gap": "needs primitive: EffectAbilityIncrease",
-   "kind": null,
+   "gap": null,
+   "kind": "buff",
    "row": 3669,
-   "status": "unsupported"
+   "status": "converted"
   },
   "spell|towering thunderhead": {
    "gap": "source: no PRC8 spells.2da row of this name",
@@ -11293,13 +11293,13 @@
    "status": "unmatched"
   },
   "spell|waves of exhaustion": {
-   "gap": "needs primitive: EffectAbilityDecrease",
+   "gap": "needs primitive: EffectMovementSpeedDecrease",
    "kind": null,
    "row": 3692,
    "status": "unsupported"
   },
   "spell|waves of fatigue": {
-   "gap": "needs primitive: EffectAbilityDecrease",
+   "gap": "needs primitive: EffectMovementSpeedDecrease",
    "kind": null,
    "row": 3058,
    "status": "unsupported"

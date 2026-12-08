@@ -175,6 +175,8 @@ const CARD_KEYS: &[&str] = &[
     "name", "system", "status", "scope", "source", "reviewed", "hp", "max_hp", "ac", "touch",
     "dr", "sr", "defense", "initiative", "bab", "saves", "skills", "abilities", "omitted", "pools",
     "policy", "forms", "initial_form",
+    // abilities.dex_ac_term: a cap on Dexterity's AC bonus (D35E maxDexBonus).
+    "max_dex",
     // Copied into the native record by roster.start (abilities.unit).
     "traits",
     // abilities.validate_creature_type; read by the only/except/by_type gate.
@@ -217,6 +219,8 @@ const UNIT_KEYS: &[&str] = &[
     "assessed",
     "dodge_override",
     "ongoing",
+    // abilities.sync_con_hp: the HP offset an active Constitution change applied.
+    "con_hp",
 ];
 const NATIVE_KEYS: [&str; 25] = [
     "name",
@@ -269,6 +273,7 @@ const PROFILE_KEYS: &[&str] = &[
     "precise_shot",
     "ray_cl",
     "nonlethal_packets",
+    "ability_terms",
 ];
 /// abilities.KEYS the kernel turn reads. `requires` is a sheet-time
 /// dependency that no turn reads.
@@ -295,7 +300,8 @@ const RULE_TIMES: &[&str] = &[
 const MOD_STATS: &[&str] = &[
     "skip", "forgo_turn", "accuracy", "bonus", "ac", "defense", "fort", "ref", "will", "extra", "flight",
     "phase", "sovereignty", "dodge", "confirm", "silence_reactions", "evasion", "improved_evasion",
-    "trackless", "invisible",
+    "trackless", "invisible", "str", "dex", "con", "int", "wis", "cha", "str_set", "dex_set", "con_set",
+    "int_set", "wis_set", "cha_set",
 ];
 /// abilities.SKILL_NAMES: the skills a "skill.<name>" modifier may name (D35E's
 /// skill labels, casefolded with spaces and parentheses as "_", plus PRC8's
@@ -328,6 +334,117 @@ fn mod_stat(stat: &str) -> R<()> {
         || stat.strip_prefix("skill.").is_some_and(|n| n == "*" || SKILL_NAMES.contains(&n))
         || stat.strip_prefix("check.").is_some_and(|a| a == "*" || CHECK_ABILITIES.contains(&a));
     if known { Ok(()) } else { unsupported(format!("modifier stat {stat}")) }
+}
+/// abilities.ABILITIES: scores an ability modifier changes.
+const ABILITIES: [&str; 6] = ["str", "dex", "con", "int", "wis", "cha"];
+/// abilities.MISSING_SCORE.
+const MISSING_SCORE: &str = "missing base score";
+
+/// abilities.score_modifier (D35E entity.js:2999-3002).
+fn score_modifier(score: i64) -> i64 {
+    (score - 10).div_euclid(2).max(-5)
+}
+/// abilities.ability_rows: the add and replace records of one score.
+fn ability_rows<'a>(mods: &'a Value, k: &str) -> Vec<&'a Value> {
+    let set = format!("{k}_set");
+    mods.as_array()
+        .into_iter()
+        .flatten()
+        .filter(|m| m["stat"].as_str().is_some_and(|s| s == k || s == set))
+        .collect()
+}
+/// abilities.base_score: never a default of 10.
+fn base_score(card: &Value, k: &str) -> R<i64> {
+    match card.get("attributes").and_then(|a| a.get(k)) {
+        Some(v) if is_int(v) => Ok(v.as_i64().unwrap_or(0)),
+        _ => reject(MISSING_SCORE),
+    }
+}
+/// abilities.effective_score: the highest replacement, else the base, plus
+/// the added changes consolidated by bonus type (mod_total).
+fn effective_score(card: &Value, mods: &Value, k: &str) -> R<i64> {
+    let rows = ability_rows(mods, k);
+    let base = base_score(card, k)?;
+    let set = format!("{k}_set");
+    let sets = rows.iter().filter(|m| m["stat"] == json!(set)).filter_map(|m| m["value"].as_i64()).max();
+    let added = mod_total(rows.into_iter().filter(|m| m["stat"] == json!(k)));
+    Ok(sets.unwrap_or(base) + added)
+}
+/// abilities.mod_total: active modifiers to one stat, consolidated by
+/// bonus type the way D35E's _parseChange does (entity.js:338-346):
+/// untyped, dodge and penalty add; any other type ("<type>" or
+/// "<type>/<pool>") keeps its highest bonus and its lowest penalty.
+fn mod_total<'a>(mods: impl Iterator<Item = &'a Value>) -> i64 {
+    let mut plain = 0;
+    let mut typed: Vec<(&str, i64, i64)> = Vec::new();
+    for m in mods {
+        let value = m["value"].as_i64().unwrap_or(0);
+        let kind = m.get("bonus").and_then(Value::as_str).unwrap_or("untyped");
+        if STACKING_BONUSES.contains(&kind.split('/').next().unwrap_or("")) {
+            plain += value;
+        } else if let Some(t) = typed.iter_mut().find(|t| t.0 == kind) {
+            t.1 = t.1.max(value);
+            t.2 = t.2.min(value);
+        } else {
+            typed.push((kind, value.max(0), value.min(0)));
+        }
+    }
+    plain + typed.iter().map(|t| t.1 + t.2).sum::<i64>()
+}
+/// abilities.ability_delta (D35E entity.js:3004 modDiffs).
+fn ability_delta(card: &Value, mods: &Value, k: &str) -> R<i64> {
+    if ability_rows(mods, k).is_empty() {
+        return Ok(0);
+    }
+    Ok(score_modifier(effective_score(card, mods, k)?) - score_modifier(base_score(card, k)?))
+}
+fn card_hd(card: &Value) -> R<i64> {
+    match card.get("hd") {
+        Some(v) if is_int(v) && v.as_i64().is_some_and(|h| h >= 0) => Ok(v.as_i64().unwrap_or(0)),
+        _ => reject(MISSING_SCORE),
+    }
+}
+/// abilities.con_hp (D35E entity.js:776-779).
+fn con_hp(card: &Value, mods: &Value) -> R<i64> {
+    if ability_rows(mods, "con").is_empty() {
+        return Ok(0);
+    }
+    let hd = card_hd(card)?;
+    Ok(ability_delta(card, mods, "con")? * hd)
+}
+/// abilities.check_ability_mod.
+fn check_ability_mod(card: &Value, stat: &str) -> R<()> {
+    let k = stat.strip_suffix("_set").unwrap_or(stat);
+    if ABILITIES.contains(&k) {
+        base_score(card, k)?;
+        if k == "con" {
+            card_hd(card)?;
+        }
+    }
+    Ok(())
+}
+/// abilities.dex_ac_term (D35E entity.js:1991-2003).
+fn dex_ac_term(card: &Value, modifier: i64, denied: bool) -> i64 {
+    if denied {
+        return modifier.min(0);
+    }
+    match card.get("max_dex").and_then(Value::as_i64) {
+        Some(cap) => modifier.min(cap),
+        None => modifier,
+    }
+}
+/// abilities.dex_ac_delta.
+fn dex_ac_delta(card: &Value, mods: &Value, denied: bool) -> R<i64> {
+    if ability_rows(mods, "dex").is_empty() {
+        return Ok(0);
+    }
+    let base = score_modifier(base_score(card, "dex")?);
+    let now = score_modifier(effective_score(card, mods, "dex")?);
+    Ok(dex_ac_term(card, now, denied) - dex_ac_term(card, base, denied))
+}
+/// abilities.ability_damage (D35E module/item/entity.js:2616-2619).
+fn ability_damage(modifier: i64, halves: i64) -> i64 {
+    if modifier < 0 { modifier } else { (modifier * halves).div_euclid(2) }
 }
 /// Keys of an active form the slice reads (abilities.Turn.form).
 const FORM_KEYS: &[&str] = &[
@@ -1628,6 +1745,14 @@ impl Turn {
         }
         for (k, unit) in state["units"].as_array().into_iter().flatten().enumerate() {
             Self::check_unit(unit)?;
+            // abilities.unit and Turn.effect refuse an ability modifier
+            // without its base score (and HD for Constitution).
+            for m in unit["mods"].as_array().into_iter().flatten() {
+                check_ability_mod(&sh[k]["card"], m["stat"].as_str().unwrap_or(""))?;
+            }
+            if !unit.get("con_hp").map_or(true, Value::is_i64) {
+                return unsupported("Constitution HP offset");
+            }
             // roster.Turn.begin_effects: each sustained spell still running,
             // in the order it is resumed at the caster's turn start.
             if let Some(ongoing) = unit.get("ongoing") {
@@ -1984,6 +2109,7 @@ impl Turn {
             && card.get("repeat").map_or(true, is_int)
             && card.get("dex_denial_loss").map_or(true, int_or_null)
             && card.get("stunned_dex_loss").map_or(true, is_int)
+            && card.get("max_dex").map_or(true, is_int)
             && card.get("reactions").map_or(true, is_int)
             && card.get("per_swing_power_cap").map_or(true, int_or_null)
             && card.get("survival_pool").map_or(true, |p| p.as_str().is_some_and(|p| card["pools"].get(p).is_some()))
@@ -2249,6 +2375,19 @@ impl Turn {
                 || !e.get("multiplier").map_or(true, |m| m.as_i64().is_some_and(|m| m >= 1))
             {
                 return unsupported(format!("profile numbers on {name}"));
+            }
+            // abilities.validate_effect: ability_terms names the attack and
+            // damage abilities, with whole damage halves.
+            if let Some(t) = e.get("ability_terms") {
+                let ability = |k: &str| t.get(k).map_or(true, |a| a.is_null() || a.as_str().is_some_and(|a| ABILITIES.contains(&a)));
+                let ok = t.as_object().is_some_and(|o| o.keys().all(|k| ["attack", "damage", "halves"].contains(&k.as_str())))
+                    && ability("attack")
+                    && ability("damage")
+                    && (t.get("damage").map_or(true, Value::is_null)
+                        || t.get("halves").and_then(Value::as_i64).is_some_and(|h| (-20..=20).contains(&h)));
+                if !ok {
+                    return unsupported(format!("ability terms on {name}"));
+                }
             }
             }
         Ok(())
@@ -2658,26 +2797,10 @@ impl Turn {
     fn present(&self, k: usize) -> bool {
         self.alive(k) && self.s["actors"][k].get("arrival").and_then(Value::as_i64).unwrap_or(1) <= self.round
     }
-    /// abilities.Turn.mod over abilities.mod_total: one stat's active modifiers, consolidated by
-    /// bonus type the way D35E's _parseChange does (entity.js:338-346):
-    /// untyped, dodge and penalty add; any other type ("<type>" or
-    /// "<type>/<pool>") keeps its highest bonus and its lowest penalty.
+    /// abilities.Turn.mod over abilities.mod_total: one stat's active
+    /// modifiers, consolidated by bonus type.
     fn mod_sum(&self, k: usize, stat: &str) -> i64 {
-        let mut plain = 0;
-        let mut typed: Vec<(&str, i64, i64)> = Vec::new();
-        for m in self.s["units"][k]["mods"].as_array().into_iter().flatten().filter(|m| m["stat"] == stat) {
-            let value = m["value"].as_i64().unwrap_or(0);
-            let kind = m.get("bonus").and_then(Value::as_str).unwrap_or("untyped");
-            if STACKING_BONUSES.contains(&kind.split('/').next().unwrap_or("")) {
-                plain += value;
-            } else if let Some(t) = typed.iter_mut().find(|t| t.0 == kind) {
-                t.1 = t.1.max(value);
-                t.2 = t.2.min(value);
-            } else {
-                typed.push((kind, value.max(0), value.min(0)));
-            }
-        }
-        plain + typed.iter().map(|t| t.1 + t.2).sum::<i64>()
+        mod_total(self.s["units"][k]["mods"].as_array().into_iter().flatten().filter(|m| m["stat"] == stat))
     }
     /// abilities.Turn.skill_mod: modifiers to one skill and to every skill.
     fn skill_mod(&self, k: usize, name: &str) -> i64 {
@@ -2686,6 +2809,63 @@ impl Turn {
     /// abilities.Turn.check_mod: modifiers to one ability check and to every check.
     fn check_mod(&self, k: usize, ability: &str) -> i64 {
         self.mod_sum(k, &format!("check.{ability}")) + self.mod_sum(k, "check.*")
+    }
+    /// abilities.Turn.ability: the change in k's ability modifier.
+    fn ability(&self, k: usize, a: &str) -> R<i64> {
+        ability_delta(&self.sheets[k]["card"], &self.s["units"][k]["mods"], a)
+    }
+    /// abilities.Turn.ability_attack: the recorded attack ability, else
+    /// Strength in melee and Dexterity at range.
+    fn ability_attack(&self, i: usize, e: &Value) -> R<i64> {
+        let k = match e.get("ability_terms") {
+            Some(t) => t.get("attack").and_then(Value::as_str),
+            None => Some(if e.get("ranged").is_some_and(truthy) { "dex" } else { "str" }),
+        };
+        match k {
+            Some(k) => self.ability(i, k),
+            None => Ok(0),
+        }
+    }
+    /// abilities.Turn.ability_damage.
+    fn ability_damage(&self, i: usize, e: &Value) -> R<i64> {
+        let terms = e.get("ability_terms");
+        let k = match terms {
+            Some(t) => t.get("damage").and_then(Value::as_str),
+            None => Some("str"),
+        };
+        let card = &self.sheets[i]["card"];
+        let mods = &self.s["units"][i]["mods"];
+        let Some(k) = k.filter(|k| !ability_rows(mods, k).is_empty()) else {
+            return Ok(0);
+        };
+        let Some(terms) = terms else {
+            return reject("missing damage ability");
+        };
+        let halves = terms["halves"].as_i64().unwrap_or(0);
+        let base = score_modifier(base_score(card, k)?);
+        let now = score_modifier(effective_score(card, mods, k)?);
+        Ok(ability_damage(now, halves) - ability_damage(base, halves))
+    }
+    /// abilities.sync_con_hp (D35E entity.js:2008-2014).
+    fn sync_scores(&mut self, k: usize) -> R<()> {
+        let want = con_hp(&self.sheets[k]["card"], &self.s["units"][k]["mods"])?;
+        let have = self.s["units"][k].get("con_hp").and_then(Value::as_i64).unwrap_or(0);
+        let diff = want - have;
+        if diff == 0 {
+            return Ok(());
+        }
+        let max = self.ni(k, "max_hp") + diff;
+        self.set_nat(k, "max_hp", json!(max));
+        let hp = (self.ni(k, "hp") + diff).min(max);
+        self.set_nat(k, "hp", json!(hp));
+        if let Some(u) = self.s["units"][k].as_object_mut() {
+            if want != 0 {
+                u.insert("con_hp".into(), json!(want));
+            } else {
+                u.remove("con_hp");
+            }
+        }
+        Ok(())
     }
     /// abilities.Turn.form: the active form's record, or {}.
     fn form(&self, k: usize) -> FormRef {
@@ -2741,6 +2921,7 @@ impl Turn {
             })
             .collect();
         self.s["units"][k]["mods"] = Value::Array(kept);
+        self.sync_scores(k)?;
         self.check_landing(k, flying)
     }
     /// roster.Turn.done. Records the winner once one side is left; an
@@ -6194,7 +6375,7 @@ impl Turn {
                 };
                 // A Strength check: check.str and check.* apply.
                 let check_mod = self.check_mod(j, "str");
-                let total = self.die(20)? + self.ability_mod(j, "str") + check_mod;
+                let total = self.die(20)? + self.ability_mod(j, "str") + self.ability(j, "str")? + check_mod;
                 let mut event = json!({"escape": total, "dc": dc});
                 if check_mod != 0 {
                     event["check_mod"] = json!(check_mod);
@@ -6214,7 +6395,7 @@ impl Turn {
                 {
                     return Ok(());
                 }
-                let strength = self.ability_mod(j, "str");
+                let strength = self.ability_mod(j, "str") + self.ability(j, "str")?;
                 let mut plain = 0;
                 let defense = if op == "trip" {
                     let immune = self.sheets[j]["card"].get("effect_immunities").and_then(Value::as_array)
@@ -6224,12 +6405,14 @@ impl Turn {
                     }
                     // SRD Trip: the defender's better opposed Strength or
                     // Dexterity check, each with its own check modifiers.
-                    plain = strength.max(self.ability_mod(j, "dex"));
-                    (strength + self.check_mod(j, "str")).max(self.ability_mod(j, "dex") + self.check_mod(j, "dex"))
+                    let dexterity = self.ability_mod(j, "dex") + self.ability(j, "dex")?;
+                    plain = strength.max(dexterity);
+                    (strength + self.check_mod(j, "str")).max(dexterity + self.check_mod(j, "dex"))
                 } else {
                     let card = &self.sheets[j]["card"];
                     let defense = match card.get("grapple") {
-                        Some(g) => g.as_i64().ok_or_else(|| Stop::Unsupported("grapple bonus".into()))?,
+                        Some(g) => g.as_i64().ok_or_else(|| Stop::Unsupported("grapple bonus".into()))?
+                            + self.ability(j, "str")?,
                         None => card["bab"].as_i64().unwrap_or(0) + strength,
                     };
                     let recharge = e["recharge"].as_str().ok_or_else(|| Stop::Unsupported("hold recharge".into()))?.to_string();
@@ -6448,6 +6631,7 @@ impl Turn {
                 };
                 let kept: Vec<Value> = mods.into_iter().filter(|m| m["group"] != group).collect();
                 self.s["units"][j]["mods"] = Value::Array(kept);
+                self.sync_scores(j)?;
                 self.event(json!({"actor": i, "removed": group}));
             }
             "recover" => self.pending_recovery = true,
@@ -6543,6 +6727,9 @@ impl Turn {
                 if op == "mod" && e.get("bonus").is_some_and(|b| !b.is_string()) {
                     return unsupported("modifier bonus type");
                 }
+                if op == "mod" {
+                    check_ability_mod(&self.sheets[j]["card"], stat)?;
+                }
                 if !e.get("stack").is_some_and(truthy) {
                     let mods = self.s["units"][j]["mods"].as_array().cloned().unwrap_or_default();
                     let kept: Vec<Value> = mods.into_iter().filter(|m| m["group"] != group).collect();
@@ -6564,6 +6751,7 @@ impl Turn {
                         mods.push(record);
                     }
                 }
+                self.sync_scores(j)?;
             }
         }
         self.event(json!({"actor": i, "target": j, "effect": op, "value": value}));
@@ -6625,7 +6813,7 @@ impl Turn {
             return 0;
         }
         let int = c["attributes"]["int"].as_i64().unwrap_or(10);
-        let intelligence = 0.max((int - 10).div_euclid(2));
+        let intelligence = 0.max((int - 10).div_euclid(2) + self.ability(i, "int").unwrap_or(0));
         if feature == "Battle Clarity" {
             if self.s["units"][i].get("flat_footed") == Some(&json!(true)) {
                 return 0;
@@ -6665,7 +6853,12 @@ impl Turn {
     fn save(&mut self, j: usize, k: &str, dc: i64, contexts: &[Value]) -> R<bool> {
         let sheets = Rc::clone(&self.sheets);
         let card = &sheets[j]["card"];
-        let mut bonus = card["saves"][k].as_i64().unwrap_or(0) + self.mod_sum(j, k);
+        let ability = match k {
+            "fort" => "con",
+            "ref" => "dex",
+            _ => "wis",
+        };
+        let mut bonus = card["saves"][k].as_i64().unwrap_or(0) + self.mod_sum(j, k) + self.ability(j, ability)?;
         if k == "ref" {
             bonus += self.warblade_bonus(j, "Battle Clarity");
         }
@@ -7101,7 +7294,8 @@ impl Turn {
         } else {
             0
         };
-        let ac = base + self.mod_sum(j, "ac") + dodge_bonus - denied + prone;
+        let dex_ac = dex_ac_delta(card, &json!(mods), loses_dodge)?;
+        let ac = base + self.mod_sum(j, "ac") + dex_ac + dodge_bonus - denied + prone;
         let old_window = std::mem::replace(&mut self.window, Map::new());
         let dex_denied = self.dex_denied(j, loses_dodge);
         self.window.insert("ac".into(), json!(ac));
@@ -7147,8 +7341,10 @@ impl Turn {
         };
         let expertise = self.s["units"][i].get("expertise").and_then(Value::as_i64).unwrap_or(0);
         let accuracy = e["accuracy"].as_i64().unwrap_or(0);
+        let strength_damage = if substituted { 0 } else { self.ability_damage(i, e)? };
+        let ability_attack = self.ability_attack(i, e)?;
         let bonus = e.get("_cleave_bonus").and_then(Value::as_i64).unwrap_or(
-            close + accuracy - exchange - expertise + delta + self.mod_sum(i, "accuracy") - penalty
+            close + accuracy - exchange - expertise + delta + self.mod_sum(i, "accuracy") + ability_attack - penalty
                 - beyond_close as i64 - melee_penalty,
         );
         let punishing = !ranged && !substituted && self.s["units"][i]["mods"].as_array()
@@ -7193,7 +7389,8 @@ impl Turn {
         let weapon_bonus = if substituted {
             0
         } else {
-            close + e.get("bonus").and_then(Value::as_i64).unwrap_or(0) + self.mod_sum(i, "bonus") + extra_damage + cunning
+            close + e.get("bonus").and_then(Value::as_i64).unwrap_or(0) + self.mod_sum(i, "bonus") + strength_damage
+                + extra_damage + cunning
         };
         let to_hit = bonus + deceptive;
 
@@ -7453,7 +7650,8 @@ impl Turn {
                         faces.push(self.die(sides)?);
                     }
                     let alt = faces.iter().sum::<i64>() + dice_mod
-                        + e.get("bonus").and_then(Value::as_i64).unwrap_or(0) + self.mod_sum(i, "bonus") + extra_damage + cunning;
+                        + e.get("bonus").and_then(Value::as_i64).unwrap_or(0) + self.mod_sum(i, "bonus") + strength_damage
+                        + extra_damage + cunning;
                     let extra = match sneak {
                         Some(p) => self.roll_value(p)?,
                         None => 0,
@@ -7897,7 +8095,10 @@ impl Turn {
             return unsupported("disarm profile");
         };
         let expertise = |t: &Self, k: usize| t.s["units"][k].get("expertise").and_then(Value::as_i64).unwrap_or(0);
-        let accuracy = [self.mod_sum(a, "accuracy") - expertise(self, a), self.mod_sum(d, "accuracy") - expertise(self, d)];
+        let accuracy = [
+            self.mod_sum(a, "accuracy") - expertise(self, a) + self.ability(a, "str")?,
+            self.mod_sum(d, "accuracy") - expertise(self, d) + self.ability(d, "str")?,
+        ];
         let faces = [self.die(20)?, self.die(20)?];
         let out = self.op(
             "disarm_contest",

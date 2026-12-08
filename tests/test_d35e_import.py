@@ -11,6 +11,7 @@ sys.path[:0] = [str(ROOT / "scripts"), str(ROOT / "tests")]
 
 import characters  # noqa: E402
 import combat_spells  # noqa: E402
+import abilities as a  # noqa: E402
 import d35e_import as d  # noqa: E402
 import kernel_bridge as bridge  # noqa: E402
 import roster as r  # noqa: E402
@@ -175,6 +176,14 @@ class KernelParity(unittest.TestCase):
                 if item["status"] == "converted" and item.get("kind") == kind:
                     yield pack_name, item
 
+    @staticmethod
+    def scores(item):
+        """Whether the entry changes an ability score: the hand control
+        sheets carry no base scores, so both engines refuse it
+        (tests/test_ability_scores.py plays them on bestiary cards)."""
+        return any(e.get("stat") in a.MODS and e["stat"].removesuffix("_set") in a.ABILITIES
+                   for e in item["rule"]["effects"])
+
     def same_turn(self, state, plan):
         _, live = r.step(copy.deepcopy(state), plan)
         state["tape"], state["cursor"] = [list(f) for f in live["dice"]], 0
@@ -197,6 +206,10 @@ class KernelParity(unittest.TestCase):
                 sheet["abilities"][label] = {"d35e": item["name"], "pack": pack_name,
                                              "params": item["params"]}
                 tmp.write_text(json.dumps(sheet), encoding="utf8")
+                if self.scores(item):
+                    with self.subTest(pack=pack_name, spell=item["name"]),                             self.assertRaisesRegex(ValueError, "missing base score"):
+                        r.step(duel(tmp, 0), {"main": label})
+                    continue
                 for seed in range(3):
                     with self.subTest(pack=pack_name, spell=item["name"], seed=seed):
                         log = self.same_turn(duel(tmp, seed), {"main": label})
@@ -224,6 +237,10 @@ class KernelParity(unittest.TestCase):
                 reports = [characters.compile_files([p]) for p in tmp]
                 for report in reports:
                     self.assertTrue(report["ready"], report["errors"])
+                if self.scores(item):
+                    with self.subTest(pack=pack_name, entry=item["name"]),                             self.assertRaisesRegex(ValueError, "missing base score"):
+                        a.unit(reports[0])
+                    continue
                 for seed in range(3):
                     with self.subTest(pack=pack_name, entry=item["name"], seed=seed):
                         state = r.start(
@@ -344,9 +361,8 @@ class Modifiers(unittest.TestCase):
         self.assertEqual(merged["Bless II"][-1], ("DESC", "copy"))
         self.assertNotIn("Gone", merged)
         self.assertEqual(pcgen_lst.spell_changes("Bless"), [["1", "attack", "attack", "morale"]])
-        with self.assertRaises(pcgen_lst.Gap) as ctx:
-            pcgen_lst.spell_changes("Bull's Strength")
-        self.assertEqual(ctx.exception.tag, "ability score modifier")
+        self.assertEqual(pcgen_lst.spell_changes("Bull's Strength"),
+                         [["4", "ability", "str", "enhancement"]])
 
     def test_arcanum_vendor_is_pinned(self):
         import hashlib

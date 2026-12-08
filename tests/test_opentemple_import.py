@@ -11,6 +11,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / "scripts"), str(ROOT / "tests")]
 
+import abilities as a_  # noqa: E402
 import characters  # noqa: E402
 import combat_spells  # noqa: E402
 import d35e_import  # noqa: E402
@@ -18,6 +19,7 @@ import kernel_bridge as bridge  # noqa: E402
 import opentemple_import as ot  # noqa: E402
 import roster as r  # noqa: E402
 from native_gate import NATIVE, kernel  # noqa: E402
+from test_native_turn import refusal  # noqa: E402
 
 CONTROLS = ROOT / "examples" / "characters" / "controls"
 
@@ -318,6 +320,21 @@ class KernelParity(unittest.TestCase):
                 sheet = copy.deepcopy(base)
                 sheet["abilities"][label] = {"opentemple": item["name"], "params": item["params"]}
                 tmp.write_text(json.dumps(sheet), encoding="utf8")
+                if any(e.get("op") == "mod" and e["stat"].removesuffix("_set") in a_.ABILITIES
+                       for e in item["rule"]["effects"]):
+                    # The control sheets carry no base scores: both engines refuse,
+                    # never default (tests/test_ability_scores.py plays scores on
+                    # bestiary cards).
+                    with self.subTest(spell=item["name"]):
+                        state = duel(tmp, 0)
+                        state["tape"], state["cursor"] = [], 0
+                        ref = refusal(r.step, copy.deepcopy(state), {"main": label})
+                        with bridge.native(self.exe, "replay"):
+                            kern = refusal(bridge.turn, copy.deepcopy(state), {"main": label})
+                        self.assertEqual(ref, ("missing base score", True))
+                        self.assertEqual(kern, ref)
+                    count += 1
+                    continue
                 for seed in range(3):
                     with self.subTest(spell=item["name"], seed=seed):
                         log = self.same_turn(duel(tmp, seed), {"main": label})
@@ -346,6 +363,15 @@ class KernelParity(unittest.TestCase):
                 reports = [characters.compile_files([p]) for p in tmp]
                 for report in reports:
                     self.assertTrue(report["ready"], report["errors"])
+                if any(e.get("op") == "mod" and e["stat"].removesuffix("_set") in a_.ABILITIES
+                       for e in item["rule"]["effects"]):
+                    # No base scores on the control sheets: refused, never defaulted.
+                    with self.subTest(condition=item["name"]),                             self.assertRaisesRegex(ValueError, "missing base score"):
+                        r.start(copy.deepcopy(reports),
+                                [dict(id="Evoker", team="a", position=[0, 0, 0]),
+                                 dict(id="Hob", team="b", position=[5, 0, 0])], 0, scoped=True)
+                    count += 1
+                    continue
                 for seed in range(3):
                     with self.subTest(condition=item["name"], seed=seed):
                         state = r.start(

@@ -102,6 +102,8 @@ TARGETS = {
     ("SAVE", "REFLEX"): ("savingThrows", "ref"),
     ("SAVE", "WILL"): ("savingThrows", "will"),
     ("HP", "CURRENTMAX"): ("misc", "mhp"),
+    # Ability scores: D35E's ability changes (d35e_import.ability_change).
+    **{("STAT", k.upper()): ("ability", k) for k in ("str", "dex", "con", "int", "wis", "cha")},
 }
 CATEGORY_GAPS = {
     "STAT": "ability score modifier",

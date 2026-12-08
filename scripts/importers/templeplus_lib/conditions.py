@@ -41,6 +41,11 @@ BONUS_EVENTS = {
     ("ET_OnSaveThrowLevel", "EK_SAVE_WILL"): ("will",),
     ("ET_OnDealingDamage", "EK_NONE"): ("bonus",),
     ("ET_OnDealingDamage2", "EK_NONE"): ("bonus",),
+    # Ability scores: abilities.py's ability modifiers, one key per score
+    # (spell_utils.py:813-822 hooks EK_STAT_<score> = stat + 1).
+    **{("ET_OnAbilityScoreLevel", "EK_STAT_" + name.upper()): (key,)
+       for key, name in (("str", "strength"), ("dex", "dexterity"), ("con", "constitution"),
+                         ("int", "intelligence"), ("wis", "wisdom"), ("cha", "charisma"))},
 }
 # Ability-check hook keys (EK_STAT_*, ability + 1) -> engine ability.
 STAT_KEYS = {"EK_STAT_STRENGTH": "str", "EK_STAT_DEXTERITY": "dex", "EK_STAT_CONSTITUTION": "con",
@@ -379,10 +384,19 @@ def _python_specs():
                         flag = kw.get("flagRequirement", values[2] if len(values) > 2 else 0)
                         if flag not in (None, 0):
                             spec["extra"].append("attack bonus for one attack type")
+                    if method in ("AddAbilityBonus", "AddAbilityPenalty"):
+                        # spell_utils.py:813-822: one hook per listed score;
+                        # a "soft" penalty keeps the score at 1 or more.
+                        first = 2 if method == "AddAbilityBonus" else 3
+                        if method == "AddAbilityPenalty" and (len(values) < 3 or values[2]):
+                            spec["extra"].append("ability score floor of 1")
+                        for stat in values[first:]:
+                            name = str(stat).removeprefix("stat_").upper()
+                            spec["hooks"].append((event, "EK_STAT_" + name, ("helper", helper),
+                                                  tuple(values[:2])))
+                        continue
                     if method == "AddSkillBonus" and len(values) > 2:
                         key = ("skills", tuple(values[2:]))
-                    elif method in ("AddAbilityBonus", "AddAbilityPenalty") and len(values) > 2:
-                        key = "subset"
                     spec["hooks"].append((event, key, ("helper", helper),
                                           tuple(values[:2]) if values else ()))
             elif method in BOOKKEEPING_METHODS:
@@ -409,8 +423,10 @@ def _python_mods(spec):
                 value = params[0] if params and params[0] else ("arg", 2)
                 if not isinstance(value, (int, tuple)):
                     raise Gap("idiom: bonus from " + str(value))
-                if HELPER_BONUS[fname] < 0:
-                    value = -value if isinstance(value, int) else ("neg", value)
+                if HELPER_BONUS[fname] < 0 and not isinstance(value, int):
+                    # applyPenalty (spell_utils.py:685-692) adds a nonzero
+                    # param as given and negates only condition arg 2.
+                    value = ("neg", value)
                 mods += [(s, value) for s in stats]
                 continue
             if event in BOOKKEEPING_EVENTS:

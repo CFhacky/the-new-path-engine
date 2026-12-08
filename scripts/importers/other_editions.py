@@ -162,6 +162,8 @@ SAVES = {"fortitude": "fort", "reflex": "ref", "will": "will"}
 TARGETS = {"COMBAT.AC": ["ac"], "COMBAT.TOHIT": ["accuracy"], "COMBAT.DAMAGE": ["bonus"]}
 # Target prefixes with no engine modifier, named like the D35E gaps so the
 # two converters' ranked tables add up.
+# tricalc score targets -> the engine's ability modifiers (abilities.ABILITIES).
+STATS = {k.upper(): k for k in ("str", "dex", "con", "int", "wis", "cha")}
 TARGET_GAPS = (
     ("STAT.", "ability score modifier"),
     ("MOVEADD.", "speed modifier"),
@@ -213,6 +215,10 @@ def bonus_type(label):
 def _stats(target):
     if target in TARGETS:
         return TARGETS[target]
+    if target.startswith("STAT."):
+        stats = [STATS.get(n.strip().upper()) for n in target[5:].split(",")]
+        if all(stats):
+            return stats
     if target.startswith("SAVE."):
         names = target[5:].split(",")
         if names == ["ALL"]:

@@ -46,6 +46,7 @@ These mappings are code that applies to every script. None of them is written fo
 | `EffectAttackIncrease/Decrease`, `EffectACIncrease/Decrease` | `mod` `accuracy`, `ac` |
 | `EffectSavingThrowIncrease/Decrease` (ALL, FORT, REFLEX, WILL; untyped) | `mod` `fort`, `ref`, `will` |
 | `EffectDamageIncrease(DAMAGE_BONUS_n)`, physical or untyped | `mod` `bonus` n |
+| `EffectAbilityIncrease/Decrease(ABILITY_*, n)`, `EffectCurse(...)` | `mod` `str` ... `cha` (ability-score modifier, migration/D35E_IMPORT.md "Ability scores") |
 | `EffectStunned` | `mod` `skip` 1 and `ac` −2, the engine's Stunning Fist stun |
 | `EffectDazed` | `mod` `skip` 1 |
 | `EffectConcealment(n)` | `mod` `phase` n (the engine's percent miss chance against the unit) |

@@ -546,7 +546,8 @@ def duration_rounds_or_none(text, level):
         return None
 
 
-# D35E change targets -> engine modifier stats. Ability scores, speed and hit
+# D35E change targets -> engine modifier stats. Ability scores map to the
+# ability modifiers (abilities.ABILITIES, see ability_change); speed and hit
 # points have no engine modifier: they are reported. Skills and ability checks
 # are resolved by change_stats.
 CHANGE_STATS = {
@@ -609,9 +610,12 @@ def change_bonus(category, sub, kind):
     for a type that adds."""
     if kind in STACKING:
         return None
+    if category == "ability" and kind == "replace":
+        # A score replacement keeps the highest (abilities.effective_score).
+        return None
     if not re.fullmatch(r"[a-z][a-zA-Z_]*", kind):
         raise Unsupported("bonus type", kind)
-    whole = (sub in WHOLE_SUBTARGETS or sub.startswith("skill.")
+    whole = (sub in WHOLE_SUBTARGETS or sub.startswith("skill.") or category == "ability"
              or (category == "abilityChecks" and sub.endswith("Checks")))
     return kind if whole else f"{kind}/{sub}"
 
@@ -642,6 +646,20 @@ def change_stats(category, sub):
             return ["check." + sub[: -len("Checks")]]
     raise Unsupported(CHANGE_GAPS.get((category, sub))
                       or CHANGE_GAPS.get(category, "modifier " + category + "." + sub))
+ABILITY_KEYS = ("str", "dex", "con", "int", "wis", "cha")
+
+
+def ability_change(kind, value):
+    """One D35E ability change as an ability-modifier value. A penalty goes
+    to abilities.X.penalty and lowers the modifier by its absolute value
+    (module/actor/entity.js:389-409, 2989); a replace sets the score
+    (:2990-2992; abilities.py ``<ability>_set``); every other type adds to
+    the total."""
+    if kind == "penalty":
+        return -abs(value)
+    if kind == "replace" and value < 0:
+        raise Unsupported("negative ability score replacement")
+    return value
 
 
 @lru_cache(maxsize=1)
@@ -678,10 +696,15 @@ def buff_effects(name, level, rounds, *, target, level_formula=None, row=None):
     for change in row["data"].get("changes") or []:
         formula, category, sub = change[0], change[1], change[2]
         kind = change[3] if len(change) > 3 and change[3] else "untyped"
-        stats = change_stats(category, sub)
+        if category == "ability" and sub in ABILITY_KEYS:
+            stats = [sub + "_set" if kind == "replace" else sub]
+        else:
+            stats = change_stats(category, sub)
         value = evaluate(formula, env)
         if not isinstance(value, int):
             raise Unsupported("dice modifier")
+        if category == "ability":
+            value = ability_change(kind, value)
         pos, neg = consolidated.setdefault((category, sub, kind), [stats, 0, 0])[1:]
         if kind in STACKING:
             pos, neg = pos + max(value, 0), neg + min(value, 0)
@@ -1120,6 +1143,15 @@ ARCANUM_STATS = {
     "skills.*.dex_based.check": (
         ["skill." + n for n, a in skills.SKILL_ABILITY.items() if a == "dex"], r"Dexterity-based"),
 }
+# arcanum ability paths -> the engine's ability modifier and the SRD word.
+ARCANUM_ABILITIES = {
+    "abilities." + name.casefold() + ".score": (key, name)
+    for key, name in (("str", "Strength"), ("dex", "Dexterity"), ("con", "Constitution"),
+                      ("int", "Intelligence"), ("wis", "Wisdom"), ("cha", "Charisma"))
+}
+# A score set to 0 means a state the engine does not have (SRD Ability
+# Scores: Strength or Dexterity 0 is helpless, Constitution 0 is dead).
+ARCANUM_ZERO_STATES = {"str": "helpless state", "dex": "helpless state", "con": "dead state"}
 ARCANUM_GAPS = (
     ("abilities.", "ability score modifier"),
     ("movement.", "speed modifier"),
@@ -1181,6 +1213,23 @@ def compile_condition(name):
     effects = []
     group = "arcanum." + rule_key(name)
     for op in ops:
+        ability = ARCANUM_ABILITIES.get(op["path"])
+        if ability and op["op"] in ("Add", "Set") and type(op.get("value")) is int:
+            key, word = ability
+            value = op["value"]
+            if op["op"] == "Set" and value == 0 and key in ARCANUM_ZERO_STATES:
+                # The score change maps (``<ability>_set``); the state it
+                # implies does not, so the condition is refused.
+                raise Unsupported(ARCANUM_ZERO_STATES[key], f"{op['op']} {op['path']} {value}")
+            # The signed value and the score in one SRD sentence ("a -6
+            # penalty to Strength"); a bare number elsewhere is not enough.
+            sign = "-" if value < 0 else r"\+"
+            if not re.search(rf"{sign}\s?{abs(value)}\b[^.]*\b{word}\b", text):
+                raise Unsupported("source: arcanum disagrees with SRD text", f"{op['path']} {value}")
+            stat = key + "_set" if op["op"] == "Set" else key
+            effects.append(dict(op="mod", stat=stat, value=value, group=f"{group}.{stat}",
+                                until="encounter"))
+            continue
         mapped = arcanum_stats(op["path"]) if op["op"] == "Add" else None
         if mapped is None or type(op.get("value")) is not int:
             raise Unsupported(_arcanum_gap(op), f"{op['op']} {op['path']} {op.get('value')}")
@@ -1308,6 +1357,12 @@ def attack_profile(creature, item, *, primary=None, offsets=None):
     effect = dict(op="profile", accuracy=accuracy, dice=dice, bonus=bonus,
                   critical=int(ability.get("critRange") or 20),
                   multiplier=int(ability.get("critMult") or 2))
+    # The abilities and multiplier the totals above fused, so an ability
+    # modifier moves them by its delta (abilities.Turn.ability_attack and
+    # ability_damage; module/item/entity.js:2445-2450, 2616-2619).
+    effect["ability_terms"] = dict(attack=ability.get("attack") or None,
+                                   damage=ability.get("damage") or None,
+                                   halves=int(mult * 2))
     label = (parts[0][2] if len(parts[0]) > 2 and parts[0][2] else "") or (parts[0][1] or "")
     if label in ENERGY_IDS:
         effect["damage_kind"] = ENERGY_IDS[label]
@@ -1487,6 +1542,8 @@ def creature_card(name, *, defense, pack_name="bestiary"):
         "attributes": {k: int(v["total"]) for k, v in sorted(creature["data"]["abilities"].items())
                        if int(v["total"])},
         "hd": int(attrs["hd"]["total"]),
+        **({"max_dex": int(attrs["maxDexBonus"])}
+           if isinstance(attrs.get("maxDexBonus"), (int, float)) and attrs["maxDexBonus"] < 999 else {}),
         "abilities": abilities,
         "omitted": omitted,
     }

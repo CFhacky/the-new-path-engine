@@ -161,7 +161,6 @@ PURE = {"IntToString", "FloatToString", "GetName", "DebugObject2Str", "GetString
 # Effect constructors with an engine mapping. Each returns a list of
 # (stat, value) modifier atoms, or a typed atom handled at application.
 GAP_EFFECTS = {
-    "EffectAbilityIncrease": "ability score modifier", "EffectAbilityDecrease": "ability score modifier",
     "EffectMovementSpeedIncrease": "speed modifier", "EffectMovementSpeedDecrease": "speed modifier",
     "EffectImmunity": "immunity grant", "EffectSpellImmunity": "immunity grant",
     "EffectDamageImmunityIncrease": "energy immunity grant",
@@ -186,7 +185,6 @@ GAP_EFFECTS = {
     "EffectDisease": "disease", "EffectPoison": "poison", "EffectAttackIncreaseVsAlignment": "conditional effect",
     "EffectConcealmentVs": "conditional effect", "EffectMissChance": "miss chance on own attacks",
     "EffectPolymorph": "polymorph", "EffectDispelMagicAll": "dispel", "EffectHitPointChangeWhenDying": "dying rules",
-    "EffectCurse": "ability score modifier",
 }
 
 
@@ -1213,6 +1211,21 @@ class Interpreter:
             except skill_ids.UnknownSkill as exc:
                 raise Unsupported(exc.tag) from None
             return [self.mod(stat, n if name.endswith("Increase") else -n, target, seconds, mode)]
+        if name in ("EffectAbilityIncrease", "EffectAbilityDecrease"):
+            # nwscript.nss EffectAbilityIncrease(nAbility, nModifyBy): one
+            # score's ability modifier (abilities.py ABILITIES).
+            which = args[0].name if isinstance(args[0], Const) else None
+            if which not in ABILITIES:
+                raise Unsupported("source: ability", str(which))
+            n = _int(args[1], "ability modifier")
+            return [self.mod(ABILITIES[which], n if name.endswith("Increase") else -n,
+                             target, seconds, mode)]
+        if name == "EffectCurse":
+            # nwscript.nss EffectCurse(nStr=1, nDex=1, nCon=1, nInt=1, nWis=1,
+            # nCha=1): a decrease of each score.
+            values = [_int(v, "curse") for v in args] + [1] * (6 - len(args))
+            return [self.mod(k, -n, target, seconds, mode)
+                    for k, n in zip(("str", "dex", "con", "int", "wis", "cha"), values) if n]
         if name in ("EffectAttackIncrease", "EffectAttackDecrease"):
             n = _int(args[0], "attack modifier")
             if len(args) > 1 and not (isinstance(args[1], Const) and args[1].name == "ATTACK_BONUS_MISC"):

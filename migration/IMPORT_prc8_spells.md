@@ -36,7 +36,7 @@
 
 Damage types: fire, cold, acid, electrical, sonic and PRC's `DAMAGE_TYPE_FORCE` map to the engine energies. `DAMAGE_TYPE_POSITIVE` and `DAMAGE_TYPE_NEGATIVE` map to the engine energies `positive` and `negative`. Magical (untyped), divine and physical damage are gaps. `RADIUS_SIZE_*` constants map to 5/10/15/20/25/30 ft. Other sizes in metres convert at 0.3048 m per foot and round to 5 ft. The 2DA range letters S/M/L are close/medium/long by caster level, and T/P are touch/personal. Casting is a standard action that provokes. It is verbal when the 2DA `VS` column has `v`. This is the same cast contract as D35E: explicit `level`, `spell_level`, `concentration`, `cost`, and `attack`/`dc` when the rule uses them.
 
-Anything else raises `Unsupported` with the exact idiom or engine primitive it lacks. Examples: `needs primitive: EffectAbilityIncrease`, `needs primitive: persistent area of effect`, `condition: target creature type`. A test `MyPRCGetRacialType(oTarget) == RACIAL_TYPE_X` converts to `only`, `except` or `by_type` ([CREATURE_TYPES.md](CREATURE_TYPES.md)) when X is both a racialtypes.2da label and an OpenTemple category. Humanoid race rows keep the gap.
+Anything else raises `Unsupported` with the exact idiom or engine primitive it lacks. Examples: `needs primitive: persistent area of effect`, `condition: target creature type`. A test `MyPRCGetRacialType(oTarget) == RACIAL_TYPE_X` converts to `only`, `except` or `by_type` ([CREATURE_TYPES.md](CREATURE_TYPES.md)) when X is both a racialtypes.2da label and an OpenTemple category. Humanoid race rows keep the gap.
 
 ## Codex binding
 
@@ -70,12 +70,12 @@ The tables between the markers come from `python scripts/importers/prc8_spells.p
 <!-- generated: python scripts/importers/prc8_spells.py --markdown -->
 | Family | Distinct Codex names | Matched to a PRC8 row | Converted | Gap named | No PRC8 row |
 |---|---:|---:|---:|---:|---:|
-| spell | 1868 | 514 | 49 | 465 | 1354 |
+| spell | 1868 | 514 | 53 | 461 | 1354 |
 | epic_spell | 70 | 24 | 6 | 18 | 46 |
 
 | Converted rule kind | Names |
 |---|---:|
-| buff | 17 |
+| buff | 21 |
 | energy burst save | 10 |
 | heal | 10 |
 | ranged touch | 7 |
@@ -96,12 +96,12 @@ The tables between the markers come from `python scripts/importers/prc8_spells.p
 | 7 | needs primitive: EffectAreaOfEffect | 15 | Antimagic Field; Blacklight; Daylight; Hallow |
 | 8 | condition: target hit dice | 13 | Animal Shapes; Cause Fear; Color Spray; Control Undead |
 | 9 | effects on several target groups | 12 | Animal Trance; Avascular Mass; Chain Lightning; Circle of Death |
-| 10 | needs primitive: EffectAbilityIncrease | 11 | Blood Frenzy; Bull's Strength; Cat's Grace; Draconic Might |
-| 11 | needs primitive: EffectImmunity | 10 | Death Ward; Foresight; Freedom of Movement; Heroism, Greater |
-| 12 | source: effect in another script | 8 | Darkvision; Dimensional Lock; Distract; Glyph of Warding |
-| 13 | condition: comparison of a conditional value | 7 | Ball Lightning; Firebrand; Force Missiles; Hellball |
-| 14 | source: casts another spell | 7 | Charm Animal; Ethereal Jaunt; Fire Shield; Languor |
-| 15 | source: interactive conversation | 7 | Discern Location; Epic Repulsion; Gate; Limited Wish |
+| 10 | needs primitive: EffectImmunity | 11 | Death Ward; Draconic Might; Foresight; Freedom of Movement |
+| 11 | source: effect in another script | 8 | Darkvision; Dimensional Lock; Distract; Glyph of Warding |
+| 12 | condition: comparison of a conditional value | 7 | Ball Lightning; Firebrand; Force Missiles; Hellball |
+| 13 | source: casts another spell | 7 | Charm Animal; Ethereal Jaunt; Fire Shield; Languor |
+| 14 | source: interactive conversation | 7 | Discern Location; Epic Repulsion; Gate; Limited Wish |
+| 15 | source: target object not resolved | 7 | Arcane Eye; Dancing Lights; Deep Slumber; Mirror Image |
 <!-- end generated -->
 
 Reading the gaps:

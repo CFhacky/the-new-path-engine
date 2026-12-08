@@ -387,6 +387,17 @@ Perception runs on the kernel against unseen creatures since the invisibility po
 | `senses_in_order` | `sense order` | 1 | no |
 | `sheet_skill` | `card skills` | 1 | no |
 
+### ability-scores
+
+Scope: **input guard**.
+
+abilities.unit/sync_con_hp write con_hp as an integer and abilities.validate_effect checks a profile's ability_terms when the sheet compiles (tests/test_ability_scores.py); the kernel refuses a state the reference never produces.
+
+| Function | Reason | Sites | Reached by the grid |
+| --- | --- | --- | --- |
+| `new` | `Constitution HP offset` | 1 | no |
+| `check_effects` | `ability terms on {name}` | 1 | no |
+
 ### state-shape
 
 Scope: **input guard**.
@@ -605,10 +616,10 @@ abilities.py:637 rejects by_type on a cone ('by_type cannot ride a cone: one rol
 
 ## Totals
 
-Sites: 258.
+Sites: 260.
 
 - M2 port: 1
 - M2 explicit refusal: 16
-- input guard: 229
+- input guard: 231
 - per value: 5
 - reference failure: 7

@@ -53,41 +53,41 @@ and a condition as an encounter-long modifier:
 <!-- generated: python scripts/opentemple_import.py --markdown -->
 | Source | Entries | Converted | Partial | Source gap | Engine gap |
 |---|---:|---:|---:|---:|---:|
-| conditions | 261 | 11 | 23 | 21 | 206 |
-| spells | 397 | 14 | 17 | 73 | 293 |
+| conditions | 261 | 15 | 29 | 21 | 196 |
+| spells | 397 | 19 | 17 | 73 | 288 |
 
 | Rank | Missing primitive | Entries blocked | Examples |
 |---:|---|---:|---|
-| 1 | status query | 75 | Chill Touch; Command; Confusion; Dispel Chaos |
+| 1 | status query | 73 | Chill Touch; Command; Confusion; Dispel Chaos |
 | 2 | persistent area | 61 | Acid Fog; Bless Water; Cloudkill; Consecrate |
 | 3 | script branch | 58 | Analyze Dweomer; Antidote; Bestow Curse; Blindness Deafness |
 | 4 | summon | 44 | Flaming Sphere; Giant Vermin; Greater Planar Ally; Lesser Planar Ally |
-| 5 | on-add side effect | 39 | Endure Elements; Guidance; Heal; Neutralize Poison |
-| 6 | ability score modifier | 23 | Bulls Strength; Cats Grace; Eagles Splendor; Endurance |
-| 7 | death effect | 20 | Ahobm; Banishment; Blasphemy; Circle Of Death |
+| 5 | on-add side effect | 38 | Endure Elements; Guidance; Heal; Neutralize Poison |
+| 6 | death effect | 20 | Ahobm; Banishment; Blasphemy; Circle Of Death |
+| 7 | buff on an ally at range | 13 | Animal Growth; Bless; Enlarge; Fear |
 | 8 | damage reduction or absorption | 12 | Protection From Arrows; Protection From Chaos; Protection From Evil; Protection From Good |
-| 9 | speed modifier | 10 | Expeditious Retreat; Longstrider; sp-Expeditious Retreat; sp-Frog Tongue Swallowing |
-| 10 | status: invisible | 10 | Improved Invisibility; Invisibility; sp-Dust of Disappearance; sp-Improved Invisibility |
-| 11 | concealment | 8 | Blur; Displacement; Entropic Shield; sp-Blur |
-| 12 | size change | 8 | Enlarge; Reduce; Reduce Animal; Righteous Might |
-| 13 | temporary hit points | 8 | Divine Power; False Life; Virtue; sp-Death Knell |
-| 14 | unmapped bonus callback | 8 | Greater Magic Fang; Magic Fang; Prayer; sp-Bestow Curse Rolls |
-| 15 | action limit | 7 | sp-Bestow Curse Actions; sp-Calm Animals; sp-Gust of Wind; sp-Heat Metal |
-| 16 | missing condition | 7 | Contagion; Elixir Of Hiding; Elixir Of Sneaking; Elixir Of Vision |
-| 17 | modifier on an enemy | 7 | Bane; Crushing Despair; Dimensional Anchor; Doom |
-| 18 | spell immunity | 7 | Magic Circle Against Chaos; Magic Circle Against Evil; Magic Circle Against Good; Magic Circle Against Law |
-| 19 | buff on an ally at range | 6 | Animal Growth; Bless; Fear; Good Hope |
-| 20 | per-round effect | 6 | sp-Chill Metal; sp-Cloudkill-Damage; sp-Control Plants Entangle Pre; sp-Entangle Off |
-| 21 | status: charmed | 6 | Charm Monster; Charm Person; Charm Person Or Animal; Control Undead |
-| 22 | concentration duration | 5 | Animal Trance; Calm Emotions; sp-Animal Trance; sp-Calm Emotions |
-| 23 | script loop | 5 | Fire Storm; Frozen Breath; Goodberry; Ice Breath Weapon |
-| 24 | touch attack with a saving throw | 5 | Inflict Critical Wounds; Inflict Light Wounds; Inflict Moderate Wounds; Inflict Serious Wounds |
-| 25 | area healing of allies | 4 | Healing Circle; Mass Cure Critical Wounds; Mass Cure Moderate Wounds; Mass Cure Serious Wounds |
-| 26 | damage on add | 4 | sp-Harm; sp-Ice Storm Hit; sp-Magic Missile; sp-Repel Vermin Hit |
-| 27 | held touch charge | 4 | Shocking Grasp; sp-Hold Touch Spell; sp-Magic Circle Inward; sp-Shocking Grasp |
-| 28 | applies outside combat only | 3 | Glibness; Wall Of Fire; sp-Glibness |
-| 29 | healing outside the spell damage system | 3 | Greater Vigor; Lesser Vigor; Vigor |
-| 30 | item condition | 3 | sp-Greater Magic Weapon; sp-Keen Edge; sp-Magic Weapon |
+| 9 | modifier on an enemy | 11 | Bane; Crushing Despair; Dimensional Anchor; Doom |
+| 10 | speed modifier | 10 | Expeditious Retreat; Longstrider; sp-Expeditious Retreat; sp-Frog Tongue Swallowing |
+| 11 | status: invisible | 10 | Improved Invisibility; Invisibility; sp-Dust of Disappearance; sp-Improved Invisibility |
+| 12 | concealment | 8 | Blur; Displacement; Entropic Shield; sp-Blur |
+| 13 | unmapped bonus callback | 8 | Greater Magic Fang; Magic Fang; Prayer; sp-Bestow Curse Rolls |
+| 14 | action limit | 7 | sp-Bestow Curse Actions; sp-Calm Animals; sp-Gust of Wind; sp-Heat Metal |
+| 15 | missing condition | 7 | Contagion; Elixir Of Hiding; Elixir Of Sneaking; Elixir Of Vision |
+| 16 | spell immunity | 7 | Magic Circle Against Chaos; Magic Circle Against Evil; Magic Circle Against Good; Magic Circle Against Law |
+| 17 | temporary hit points | 7 | Divine Power; False Life; Virtue; sp-Desecrate Hit Undead |
+| 18 | per-round effect | 6 | sp-Chill Metal; sp-Cloudkill-Damage; sp-Control Plants Entangle Pre; sp-Entangle Off |
+| 19 | status: charmed | 6 | Charm Monster; Charm Person; Charm Person Or Animal; Control Undead |
+| 20 | concentration duration | 5 | Animal Trance; Calm Emotions; sp-Animal Trance; sp-Calm Emotions |
+| 21 | script loop | 5 | Fire Storm; Frozen Breath; Goodberry; Ice Breath Weapon |
+| 22 | touch attack with a saving throw | 5 | Inflict Critical Wounds; Inflict Light Wounds; Inflict Moderate Wounds; Inflict Serious Wounds |
+| 23 | area healing of allies | 4 | Healing Circle; Mass Cure Critical Wounds; Mass Cure Moderate Wounds; Mass Cure Serious Wounds |
+| 24 | damage on add | 4 | sp-Harm; sp-Ice Storm Hit; sp-Magic Missile; sp-Repel Vermin Hit |
+| 25 | held touch charge | 4 | Shocking Grasp; sp-Hold Touch Spell; sp-Magic Circle Inward; sp-Shocking Grasp |
+| 26 | applies outside combat only | 3 | Glibness; Wall Of Fire; sp-Glibness |
+| 27 | bonus of zero | 3 | Eyebite; sp-Endurance; sp-Owls Wisdom |
+| 28 | healing outside the spell damage system | 3 | Greater Vigor; Lesser Vigor; Vigor |
+| 29 | item condition | 3 | sp-Greater Magic Weapon; sp-Keen Edge; sp-Magic Weapon |
+| 30 | skipped for some ability queries | 3 | Eagles Splendor; Mass Eagles Splendor; sp-Eagles Splendor |
 | 31 | spell resistance modifier | 3 | Spell Resistance; sp-Protection From Magic; sp-Spell Resistance |
 | 32 | status: fleeing | 3 | sp-Emotion Fear; sp-Emotion Friendship; sp-Emotion Hate |
 | 33 | unmapped skill callback | 3 | Find Traps; sp-Control Plants Tracking; sp-Find Traps |
@@ -96,9 +96,9 @@ and a condition as an encounter-long modifier:
 | 36 | casting time 10 minute | 2 | Clairaudience Clairvoyance; Heroes Feast |
 | 37 | dispatcher ReflexThrow | 2 | Fire Shield; sp-Fire Shield |
 | 38 | signal handler | 2 | Sanctuary; sp-Sanctuary |
-| 39 | area template ray | 1 | Lightning Bolt |
-| 40 | attack roll with an area | 1 | Polar Ray |
-| 41 | bonus of zero | 1 | Eyebite |
+| 39 | size change | 2 | Righteous Might; sp-Righteous Might |
+| 40 | area template ray | 1 | Lightning Bolt |
+| 41 | attack roll with an area | 1 | Polar Ray |
 | 42 | branch-dependent value | 1 | Sunburst |
 | 43 | buff duration not traced | 1 | Mass Heal |
 | 44 | casting time 3 round | 1 | Restoration |
@@ -108,39 +108,42 @@ and a condition as an encounter-long modifier:
 | 48 | dice count | 1 | Avasculate |
 | 49 | dice not traced | 1 | Searing Light |
 | 50 | multiple damage effects | 1 | Inflict Minor Wounds |
-| 51 | spell resistance on a melee touch attack | 1 | Magic Stone |
-| 52 | untyped damage | 1 | Horrid Wilting |
+| 51 | script-side roll | 1 | sp-Potion of charisma |
+| 52 | several effects under a creature type branch | 1 | Reduce Animal |
+| 53 | spell resistance on a melee touch attack | 1 | Magic Stone |
+| 54 | untyped damage | 1 | Horrid Wilting |
 
 Parts left out of partial conversions (each entry counted once per part, listed in its receipt's `omitted`):
 
 | Rank | Omitted part | Entries | Examples |
 |---:|---|---:|---|
-| 1 | suppressed by Calm Emotions: not modelled | 11 | Aid; Greater Heroism; Heroism; sp-Aid |
-| 2 | unmapped bonus callback | 11 | sp-Animal Growth; sp-Chaos Hammer; sp-Ghoul Touch Stench Hit; sp-Magic Stone |
+| 1 | unmapped bonus callback | 13 | sp-Animal Growth; sp-Chaos Hammer; sp-Control Plants Entangle; sp-Entangle On |
+| 2 | suppressed by Calm Emotions: not modelled | 11 | Aid; Greater Heroism; Heroism; sp-Aid |
 | 3 | creature type branches not joined | 9 | Circle Of Doom; Cure Critical Wounds; Cure Light Wounds; Cure Minor Wounds |
 | 4 | undead branch | 9 | Circle Of Doom; Cure Critical Wounds; Cure Light Wounds; Cure Minor Wounds |
 | 5 | fear saves only | 6 | Aid; sp-Aid; sp-Bane; sp-Bless |
-| 6 | ability score modifier | 4 | Tree Shape; sp-Animal Growth; sp-Rage; sp-Tree Shape |
-| 7 | speed modifier | 4 | sp-Haste; sp-Potion of Haste; sp-Slow; sp-Solid Fog Hit |
-| 8 | temporary hit points | 4 | Aid; Greater Heroism; sp-Aid; sp-Greater Heroism |
-| 9 | action limit | 3 | sp-Chaos Hammer; sp-Slow; sp-Solid Fog Hit |
-| 10 | concentration duration | 3 | Tree Shape; sp-Rage; sp-Tree Shape |
-| 11 | persistent area | 3 | sp-Ghoul Touch Stench Hit; sp-Mind Fog Hit; sp-Solid Fog Hit |
-| 12 | status query | 3 | sp-Cause Fear; sp-Fear; sp-Rage |
-| 13 | damage reduction or absorption | 2 | sp-Animal Growth; sp-Solid Fog Hit |
-| 14 | extra attack | 2 | sp-Haste; sp-Potion of Haste |
-| 15 | outdoor arm | 2 | Call Lightning; Call Lightning Storm |
-| 16 | signal handler | 2 | Aid; sp-Aid |
-| 17 | spell immunity | 2 | Greater Heroism; sp-Greater Heroism |
-| 18 | status: fleeing | 2 | sp-Emotion Despair; sp-Emotion Hope |
-| 19 | concealment | 1 | sp-Solid Fog Hit |
-| 20 | dispatcher GetAttackDice | 1 | sp-Animal Growth |
-| 21 | rider condition sp-Call Lightning | 1 | Call Lightning |
-| 22 | rider condition sp-Call Lightning Storm | 1 | Call Lightning Storm |
-| 23 | rider condition sp-Shout | 1 | Shout |
-| 24 | rider condition sp-Sound Burst | 1 | Sound Burst |
-| 25 | size change | 1 | sp-Animal Growth |
-| 26 | unless the bearer has Freedom of Movement | 1 | sp-Slow |
+| 6 | speed modifier | 6 | sp-Control Plants Entangle; sp-Entangle On; sp-Haste; sp-Potion of Haste |
+| 7 | action limit | 5 | sp-Chaos Hammer; sp-Control Plants Entangle; sp-Entangle On; sp-Slow |
+| 8 | persistent area | 5 | sp-Control Plants Entangle; sp-Entangle On; sp-Ghoul Touch Stench Hit; sp-Mind Fog Hit |
+| 9 | signal handler | 5 | Aid; sp-Aid; sp-Control Plants Entangle; sp-Death Knell |
+| 10 | status query | 5 | sp-Cause Fear; sp-Control Plants Entangle; sp-Entangle On; sp-Fear |
+| 11 | temporary hit points | 5 | Aid; Greater Heroism; sp-Aid; sp-Death Knell |
+| 12 | dispatcher GetAttackDice | 4 | sp-Animal Growth; sp-Enlarge; sp-Reduce; sp-Reduce Animal |
+| 13 | size change | 4 | sp-Animal Growth; sp-Enlarge; sp-Reduce; sp-Reduce Animal |
+| 14 | ability score modifier | 3 | Tree Shape; sp-Animal Growth; sp-Tree Shape |
+| 15 | concentration duration | 3 | Tree Shape; sp-Rage; sp-Tree Shape |
+| 16 | damage reduction or absorption | 2 | sp-Animal Growth; sp-Solid Fog Hit |
+| 17 | extra attack | 2 | sp-Haste; sp-Potion of Haste |
+| 18 | outdoor arm | 2 | Call Lightning; Call Lightning Storm |
+| 19 | spell immunity | 2 | Greater Heroism; sp-Greater Heroism |
+| 20 | status: fleeing | 2 | sp-Emotion Despair; sp-Emotion Hope |
+| 21 | concealment | 1 | sp-Solid Fog Hit |
+| 22 | dispatcher BaseCasterLevelMod | 1 | sp-Death Knell |
+| 23 | rider condition sp-Call Lightning | 1 | Call Lightning |
+| 24 | rider condition sp-Call Lightning Storm | 1 | Call Lightning Storm |
+| 25 | rider condition sp-Shout | 1 | Shout |
+| 26 | rider condition sp-Sound Burst | 1 | Sound Burst |
+| 27 | unless the bearer has Freedom of Movement | 1 | sp-Slow |
 
 | Source gap | Entries |
 |---|---:|
@@ -158,11 +161,11 @@ Cross-check with the D35E conversion and scripts/combat_spells (caster levels 3,
 - Magic Missile CL9: D35E refuses (source: delivery only in description); OpenTemple converts
 - Magic Missile CL17: D35E refuses (source: delivery only in description); OpenTemple converts
 
-Converted conditions: sp-Barkskin, sp-Divine Favor, sp-Doom, sp-Flare, sp-Mage Armor, sp-Potion of glibness, sp-Potion of hiding, sp-Potion of sneaking, sp-Resistance, sp-Shield, sp-Shield of Faith.
+Converted conditions: sp-Barkskin, sp-Bulls Strength, sp-Cats Grace, sp-Divine Favor, sp-Doom, sp-Flare, sp-Foxs Cunning, sp-Mage Armor, sp-Potion of Enlarge, sp-Potion of glibness, sp-Potion of hiding, sp-Potion of sneaking, sp-Resistance, sp-Shield, sp-Shield of Faith.
 
-Partial conditions: sp-Aid, sp-Animal Growth, sp-Bane, sp-Bless, sp-Cause Fear, sp-Chaos Hammer, sp-Emotion Despair, sp-Emotion Hope, sp-Fear, sp-Ghoul Touch Stench Hit, sp-Greater Heroism, sp-Haste, sp-Heroism, sp-Magic Stone, sp-Mind Fog Hit, sp-Potion of Haste, sp-Potion of heroism, sp-Potion of super-heroism, sp-Rage, sp-Slow, sp-Solid Fog Hit, sp-Tree Shape, sp-Unholy Blight.
+Partial conditions: sp-Aid, sp-Animal Growth, sp-Bane, sp-Bless, sp-Cause Fear, sp-Chaos Hammer, sp-Control Plants Entangle, sp-Death Knell, sp-Emotion Despair, sp-Emotion Hope, sp-Enlarge, sp-Entangle On, sp-Fear, sp-Ghoul Touch Stench Hit, sp-Greater Heroism, sp-Haste, sp-Heroism, sp-Magic Stone, sp-Mind Fog Hit, sp-Potion of Haste, sp-Potion of heroism, sp-Potion of super-heroism, sp-Rage, sp-Reduce, sp-Reduce Animal, sp-Slow, sp-Solid Fog Hit, sp-Tree Shape, sp-Unholy Blight.
 
-Converted spells: Acid Splash, Barkskin, Burning Hands, Cone Of Cold, Delayed Blast Fireball, Disrupt Undead, Divine Favor, Fireball, Mage Armor, Magic Missile, Ray Of Frost, Resistance, Shield, Shield Of Faith.
+Converted spells: Acid Splash, Barkskin, Bulls Strength, Burning Hands, Cats Grace, Cone Of Cold, Delayed Blast Fireball, Disrupt Undead, Divine Favor, Endurance, Fireball, Foxs Cunning, Mage Armor, Magic Missile, Owls Wisdom, Ray Of Frost, Resistance, Shield, Shield Of Faith.
 
 Partial spells: Aid, Call Lightning, Call Lightning Storm, Circle Of Doom, Cure Critical Wounds, Cure Light Wounds, Cure Minor Wounds, Cure Moderate Wounds, Cure Serious Wounds, Greater Heroism, Heroism, Mass Inflict Critical Wounds, Mass Inflict Moderate Wounds, Mass Inflict Serious Wounds, Shout, Sound Burst, Tree Shape.
 <!-- end generated -->

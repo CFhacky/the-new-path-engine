@@ -80,8 +80,8 @@ An item is refused, not converted, when its typed modifiers are only part of wha
 
 | Family | Rows | Executable before | Executable after | Rows matched to a vendored record |
 |---|---:|---:|---:|---:|
-| 35 magic_item | 1,454 | 0 | 10 | 1,106 |
-| 35 epic_item | 153 | 0 | 3 | 73 |
+| 35 magic_item | 1,454 | 0 | 26 | 1,106 |
+| 35 epic_item | 153 | 0 | 10 | 73 |
 | 35 creature (not D35E) | 1,208 | 0 | 0 | 428 |
 | 35 epic_monster (not D35E) | 31 | 0 | 0 | 21 |
 | wh40krp_talent | 840 | 0 | 0 | 527 |
@@ -100,7 +100,7 @@ An item is refused, not converted, when its typed modifiers are only part of wha
 | gurps3e_creature / item / spell | 853 / 783 / 766 | 0 | 0 | 0 |
 | dnd4e_creature | 64 | 0 | 0 | 0 |
 
-Total executable Codex rows rise by 13. In corpus_coverage, magic_item reads `missing_full_text 1444, other_editions_converted 10`, and epic_item reads `missing_full_text 150, other_editions_converted 3`. Every other family keeps its counts and now carries a per-row `gap`.
+Total executable Codex rows rise by 36 (13 before ability-score modifiers). In corpus_coverage, magic_item reads `missing_full_text 1428, other_editions_converted 26`, and epic_item reads `missing_full_text 143, other_editions_converted 10`. Every other family keeps its counts and now carries a per-row `gap`.
 
 ## Gap reasons
 
@@ -108,39 +108,37 @@ Each row is tagged with the first gap it hits (`python scripts/importers/other_e
 
 | Rank | Gap | Rows | Examples |
 |---:|---|---:|---|
-| 1 | source: no structured public record (GitHub searched 2026-12-08), for AD&D 2e and GURPS 3e | 2,720 | Aasimar; Abrian; Eladrin, Bralani (Lesser) |
-| 2 | source: no structured public record (Foundry deathwatch, dark-heresy, rogue-trader systems searched) | 2,478 | Archimedes Noxt; Hullghast; The Transfigured |
-| 3 | source: no structured record (tricalc 3.5 books, D35E, PCGen rsrd) | 1,199 | Ancient Blue Dracolich; Draconic Fire Giant; Felldrake, Spiked |
-| 4 | source: no structured public record (Foundry WFRP 2e systems searched) | 826 | Johann Schmidt; Banshee; Bestigor |
+| 1 | source: no structured public record (Foundry deathwatch, dark-heresy, rogue-trader systems searched 2026-12-08) | 2,409 | Archimedes Noxt; Hullghast; The Transfigured |
+| 2 | source: no structured public record (GitHub searched 2026-12-08) | 1,984 | Eladrin, Shiere (Lesser); Fhorge; Incantifer |
+| 3 | source: no structured public record (Foundry WFRP 2e systems searched 2026-12-08) | 816 | Johann Schmidt; Banshee; Bestigor |
+| 4 | source: no structured record (tricalc 3.5 books, D35E, PCGen rsrd) | 657 | Ghostly Adult Green Dragon; Dragons; Escapes Through Water-Filled Passages The City Authorities |
 | 5 | needs primitive: d100 characteristic test modifier | 618 | Charm; Chrono; De-Tox |
-| 6 | source: effect only in summary prose | 602 | Staff of spheres; Staff of mighty force; Staff of walls |
-| 7 | source: natural attacks only in summary prose (tricalc race record) | 449 | Abyssal Drake; Dragonkin; Dragonnel |
-| 8 | source: no structured public record (BSData has no public repositories) | 438 | Lord Dante; Brother-Captain Tycho; Mephiston |
-| 9 | source: specific weapon (enhancement and powers only in summary prose) | 211 | Stormbrand; Souldrinker; Backstabber |
-| 10 | source: weapon or armor special ability (effect only in summary prose) | 196 | Negating; Acid warding; Cold warding |
-| 11 | needs primitive: Focus Power test and Psy Rating | 125 | Precognition; Blood Boil; Glimpse |
-| 12 | source: no structured public record (Foundry dnd4e has no monster pack) | 64 | Dagult Neverember; Soman Galt; Aboleth Opener |
-| 13 | needs primitive: d100 characteristic profile (Toughness Bonus soak, wounds) | 49 | Lictor; Ork Boy; Broadside Battlesuit |
-| 14 | needs primitive: d100 WS/BS test with damage, Penetration and rate of fire | 46 | Laspistol; Lasgun; Autopistol |
-| 15 | needs primitive: d100 WS/BS test with Strength Bonus damage | 35 | Buckler; Dagger; Demilance (Cavalry Spear) |
-| 16 | armor item (max Dex and check penalty) | 30 | Shapeshifter's armor; Armor of the celestial battalion; Armor of the abyssal horde |
-| 17 | ability score modifier | 22 | Warlord's breastplate; Boots of swiftness; Bracers of relentless might |
-| 18 | source: no structured record in this book's tricalc folder | 19 | Chwidencha; Lizardfolk; Mongrelfolk |
-| 19 | needs primitive: per-location armour points | 19 | Leather Skullcap; Leather Jerkin; Leather Jack |
-| 20 | damage reduction | 14 | Exoskeleton Armor; Zombie Hide Armor; Shirt Of Angels |
-| 21 | conditional modifier | 11 | Amulet Of Wordtwisting; Belt Of The Champion; Boots Of The Unending Journey |
-| 22 | unknown skill Perform (String Instruments) | 7 | Anstruth Harp; Canaith Mandolin; Cli Lyre |
-| 23 | specific weapon (enhancement and weapon powers not emitted) | 6 | Quarterstaff of alacrity; Runestaff Of Power; Luck Blade |
-| 24 | speed modifier | 6 | Quickness; Boots Of Skating; Finned Gauntlets |
-| 25 | initiative modifier | 5 | Roaring; Eager; Warning |
-| 26 | source: granted feature without modifiers | 4 | Mobility; Precise; Sundering |
-| 27 | source: special ability named only (effect in summary prose) | 3 | Vampire Hide Armor; Dagger Of Defiance; Rod Of Freedom |
-| 28 | attack modifier limited to melee or ranged | 2 | Wrapped Tower; Goggles Of The Ebon Hunter |
-| 29 | source: structured effects omit the AC bonus its summary states | 2 | Parrying; Mantle Of The Predator |
-| 30 | unknown skill Perform (Sing) | 1 | Harmonizing |
-| 31 | source: structured effects omit the ability-check modifier its summary states | 1 | Armbands Of Might |
-| 32 | modifier target WEAPONPROF=Unarmed Strike | 1 | Amulet of Mighty Fists |
-| 33 | hit point or miscellaneous modifier | 1 | Sword of the Mammoth |
+| 6 | source: effect only in summary prose | 569 | Staff of spheres; Staff of mighty force; Staff of walls |
+| 7 | source: no structured public record (BSData shows no public repositories on 2026-12-08; mirrors are empty) | 376 | Lord Dante; Brother-Captain Tycho; Mephiston |
+| 8 | source: weapon or armor special ability (effect only in summary prose) | 182 | Negating; Acid warding; Cold warding |
+| 9 | source: natural attacks only in summary prose (tricalc race record) | 161 | Dragonnel; Hoard Scarab Swarm; Phane |
+| 10 | needs primitive: Focus Power test and Psy Rating | 125 | Precognition; Blood Boil; Glimpse |
+| 11 | source: no structured public record (Foundry dnd4e has no monster pack, searched 2026-12-08) | 64 | Dagult Neverember; Soman Galt; Aboleth Opener |
+| 12 | needs primitive: d100 characteristic profile (Toughness Bonus soak, wounds) | 49 | Lictor; Ork Boy; Broadside Battlesuit |
+| 13 | source: specific weapon (enhancement and powers only in summary prose) | 47 | Stormbrand; Souldrinker; Backstabber |
+| 14 | needs primitive: d100 WS/BS test with Strength Bonus damage | 31 | Buckler; Demilance (Cavalry Spear); Flail |
+| 15 | needs primitive: d100 WS/BS test with damage, Penetration and rate of fire | 31 | Chain Axe; Chain Axe; Shock Glove |
+| 16 | armor item (max Dex and check penalty) | 29 | Shapeshifter's armor; Warlord's breastplate; Armor of the celestial battalion |
+| 17 | needs primitive: per-location armour points | 15 | Leather Skullcap; Leather Jerkin; Leather Jack |
+| 18 | damage reduction | 14 | Exoskeleton Armor; Zombie Hide Armor; Shirt Of Angels |
+| 19 | conditional modifier | 13 | Amulet Of Wordtwisting; Belt Of The Champion; Boots Of The Unending Journey |
+| 20 | source: no structured record in this book's tricalc folder | 8 | Ghostly Visage; Gibbering Mouther; Legendary Bear |
+| 21 | unknown skill Perform (String Instruments) | 7 | Anstruth Harp; Canaith Mandolin; Cli Lyre |
+| 22 | speed modifier | 6 | Quickness; Boots Of Skating; Finned Gauntlets |
+| 23 | initiative modifier | 5 | Roaring; Eager; Warning |
+| 24 | source: granted feature without modifiers | 4 | Mobility; Precise; Sundering |
+| 25 | specific weapon (enhancement and weapon powers not emitted) | 2 | Quarterstaff of alacrity; Runestaff Of Power |
+| 26 | attack modifier limited to melee or ranged | 2 | Wrapped Tower; Goggles Of The Ebon Hunter |
+| 27 | source: special ability named only (effect in summary prose) | 1 | Vampire Hide Armor |
+| 28 | unknown skill Perform (Sing) | 1 | Harmonizing |
+| 29 | source: structured effects omit the ability-check modifier its summary states | 1 | Armbands Of Might |
+| 30 | source: structured effects omit the AC bonus its summary states | 1 | Mantle Of The Predator |
+| 31 | modifier target WEAPONPROF=Unarmed Strike | 1 | Amulet of Mighty Fists |
 
 Many of the "no structured record" rows are Codex names damaged by OCR, such as "Back, Soit Cannot Bea" or "Ects, Immune To", which no source can match.
 
@@ -158,7 +156,7 @@ Executing any of these needs a d100 roll-under characteristic test (WS/BS, degre
 
 **3.5 creatures (`vendor/tricalc-35/`, `[[races]]`).** Monster Manual II, III and IV, Fiend Folio, Libris Mortis, Draconomicon, Lords of Madness, the Books of Exalted Deeds and Vile Darkness and others carry structured size, type, subtypes, racial HD and hit die, ability adjustments, natural armor (`COMBAT.AC` NaturalArmor), DR and speed. They match 449 Codex creature and epic monster rows. A creature card like D35E's could derive BAB, hit points and saves from type and HD with 3.5 type tables. But it needs attack profiles, and those exist only in each record's `summary` prose. Only 44 tricalc records carry a structured `natural_attacks` list, and none of them is a Codex row. A converter that read the summaries would be translating prose. No public structured source for non-SRD 3.5 monster attacks was found.
 
-**3.5 items left in tricalc.** The typed effects cover few items. 602 matched items have no typed effect at all. 211 specific magic weapons carry structured damage dice, critical range and handedness, but their enhancement bonus and powers are only in the summary. Compiling the base weapon would drop the magic, so they are tagged rather than compiled. 196 weapon and armor special abilities (`[[equipment_modifiers]]`, such as Flaming) carry only their price-equivalent `plus`. 33 matched items stop first at an ability score, speed or initiative modifier (table rows 17, 24 and 25). When the engine gains those modifiers, the same mapping will re-test them. Some will then stop at a later gap, because each row is tagged only with its first. Skill modifiers are now an engine stat (`skill.<name>`, see D35E_IMPORT.md), so the 62 rows that stopped at a skill modifier were re-tested: 41 more rows convert (magic_item 10 to 50, epic_item 3 to 4 executable). Eight are refused because PCGen names a Perform specialty the engine has no skill for (rows 22 and 30). An effect entry carrying its own `condition` (the Amulet of Wordtwisting's orc-only bonus, a race match) is refused as `conditional modifier` (row 21) instead of being applied to every wearer; the rest stop at a later gap. A skill modifier the source limits to a situation is refused as `conditional modifier` too: the words after the skill's checks in the summary or in the modifier's source reason name it ("Climb checks on ice walls", "Ride checks made while riding that griffon", "Search checks to locate secret doors", "Diplomacy checks vs. good/neutral creatures"; "while worn" is not a situation). A summary that states an ability-check bonus the typed effects leave out ("+2 untyped bonus on Strength checks", Armbands of Might; Stability Weights' Strength checks against bull rush and trip) is refused, like the AC rule above, because the turn reads `check.str` and `check.dex` for escape and trip. Each modifier carries its tricalc `bonus_type` as the engine bonus type (D35E's key where D35E has the label, `D35E.bonusModifiers`, config.js:607-628), so two items of one type do not stack.
+**3.5 items left in tricalc.** The typed effects cover few items. 602 matched items have no typed effect at all. 211 specific magic weapons carry structured damage dice, critical range and handedness, but their enhancement bonus and powers are only in the summary. Compiling the base weapon would drop the magic, so they are tagged rather than compiled. 196 weapon and armor special abilities (`[[equipment_modifiers]]`, such as Flaming) carry only their price-equivalent `plus`. 11 matched items stop first at a speed or initiative modifier (table rows 22 and 23). `STAT.STR` ... `STAT.CHA` map to the engine's ability-score `mod` (migration/D35E_IMPORT.md "Ability scores"); `STAT.LUCK` and other non-score stats keep the tag `ability score modifier`. When the engine gains the remaining modifiers, the same mapping will re-test them. Some will then stop at a later gap, because each row is tagged only with its first. Skill modifiers are now an engine stat (`skill.<name>`, see D35E_IMPORT.md), so the 62 rows that stopped at a skill modifier were re-tested: 41 more rows convert (magic_item 10 to 50, epic_item 3 to 4 executable). Eight are refused because PCGen names a Perform specialty the engine has no skill for (rows 21 and 28). An effect entry carrying its own `condition` (the Amulet of Wordtwisting's orc-only bonus, a race match) is refused as `conditional modifier` (row 19) instead of being applied to every wearer; the rest stop at a later gap. A skill modifier the source limits to a situation is refused as `conditional modifier` too: the words after the skill's checks in the summary or in the modifier's source reason name it ("Climb checks on ice walls", "Ride checks made while riding that griffon", "Search checks to locate secret doors", "Diplomacy checks vs. good/neutral creatures"; "while worn" is not a situation). A summary that states an ability-check bonus the typed effects leave out ("+2 untyped bonus on Strength checks", Armbands of Might; Stability Weights' Strength checks against bull rush and trip) is refused, like the AC rule above, because the turn reads `check.str` and `check.dex` for escape and trip. Each modifier carries its tricalc `bonus_type` as the engine bonus type (D35E's key where D35E has the label, `D35E.bonusModifiers`, config.js:607-628), so two items of one type do not stack.
 
 ## For other converters
 

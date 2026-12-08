@@ -442,13 +442,14 @@ def start(reports, actors, seed=0, scoped=False, zones=None, opening="declared")
         for j, y in enumerate(actors):
             if y["team"] != x["team"]:
                 cli.check_pair([reports[i], reports[j]], scoped)
+    bonus = [a.initiative(x, u) for x, u in zip(reports, units)]
     rng = random.Random(f"{seed}/initiative")
     rolls = [rng.randint(1, 20) for _ in actors]
     order = sorted(
         range(n),
         key=lambda i: (
-            rolls[i] + reports[i]["card"]["initiative"],
-            reports[i]["card"]["initiative"],
+            rolls[i] + bonus[i],
+            bonus[i],
             rng.random(),
         ),
         reverse=True,
@@ -2024,7 +2025,8 @@ class Turn(a.Turn):
         grip = {"light": -4, "one_hand": 0, "two_hand": 4}
         attack = self.held_disarm_profile(attacker)
         defense = self.held_disarm_profile(defender)
-        accuracy = [self.mod(i, "accuracy") - self.u[i].get("expertise", 0)
+        # A disarm is a melee attack roll: Strength's delta (SRD Disarm).
+        accuracy = [self.mod(i, "accuracy") - self.u[i].get("expertise", 0) + self.ability(i, "str")
                     for i in (attacker, defender)]
         faces = [self.die(20), self.die(20)]
         backend = a.f._transition_backend.get()

@@ -241,6 +241,10 @@ def rounds_of(app):
 # --- modifiers --------------------------------------------------------------
 
 
+ABILITY_STATS = {"ABILITY_STRENGTH": "str", "ABILITY_DEXTERITY": "dex", "ABILITY_CONSTITUTION": "con",
+                 "ABILITY_INTELLIGENCE": "int", "ABILITY_WISDOM": "wis", "ABILITY_CHARISMA": "cha"}
+
+
 def mod_effects(prim, rounds, *, group, target):
     stat = prim["stat"]
     if prim.get("versus"):
@@ -276,6 +280,12 @@ def mod_effects(prim, rounds, *, group, target):
         except skill_ids.UnknownSkill as exc:
             raise Unsupported(exc.tag) from None
         stats = (skill_ids.stat(name),)
+    elif stat == "ability":
+        which = prim.get("which")
+        wname = which.name if isinstance(which, Sym) else None
+        if wname not in ABILITY_STATS:
+            raise Unsupported("source: ability not resolved", interp._why(which))
+        stats = (ABILITY_STATS[wname],)
     else:
         stats = (stat,)
     if isinstance(value, bool) or not isinstance(value, int):

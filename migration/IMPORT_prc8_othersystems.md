@@ -72,7 +72,7 @@ The tables below come from `python -m scripts.importers.prc8_othersystems --mark
 <!-- generated: python -m scripts.importers.prc8_othersystems --markdown -->
 | Codex family | Rows | Executable before | Executable now | PRC8 entries | PRC8 entries converted |
 |---|---:|---:|---:|---:|---:|
-| mystery | 69 | 0 | 2 | 68 | 2 |
+| mystery | 69 | 0 | 3 | 68 | 3 |
 | soulmeld | 89 | 0 | 24 | 93 | 25 |
 | utterance | 65 | 0 | 7 | 62 | 7 |
 | vestige | 32 | 0 | 3 | 40 | 3 |
@@ -92,7 +92,6 @@ First gap of each Codex row that does not convert:
 | fast healing | 6 |
 | immunity | 5 |
 | senses | 5 |
-| ability score modifier | 4 |
 | modifier against one creature type | 4 |
 | unmodelled call DestroyObject | 4 |
 | unmodelled call RemoveItemProperty | 4 |
@@ -113,7 +112,7 @@ First gap of each Codex row that does not convert:
 | source: no PRC8 script for this entry | 2 |
 | unresolved condition | 2 |
 | untyped damage on a touch attack | 2 |
-| other (23 reasons, one row each) | 23 |
+| other (26 reasons, one row each) | 26 |
 
 Rows whose only gap is this one (adding it would make them executable):
 
@@ -126,7 +125,6 @@ Rows whose only gap is this one (adding it would make them executable):
 | energy resistance | 8 |
 | fast healing | 6 |
 | senses | 5 |
-| ability score modifier | 4 |
 | effect placed at a location | 3 |
 | immunity | 3 |
 | modifier against one creature type | 3 |
@@ -142,7 +140,7 @@ Rows whose only gap is this one (adding it would make them executable):
 | unmodelled call ExecuteScript | 2 |
 | unmodelled call RemoveItemProperty | 2 |
 | unresolved condition | 2 |
-| other (18 reasons, one row each) | 18 |
+| other (21 reasons, one row each) | 21 |
 <!-- end generated -->
 
 What this says for engine work:

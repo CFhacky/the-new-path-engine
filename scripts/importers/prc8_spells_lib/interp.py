@@ -1519,6 +1519,16 @@ def _skill_mod(sign):
 
 BUILTINS["EffectSkillIncrease"] = _skill_mod(1)
 BUILTINS["EffectSkillDecrease"] = _skill_mod(-1)
+def _ability(sign):
+    # nwscript.nss EffectAbilityIncrease(nAbility, nModifyBy): one score's
+    # ability modifier (abilities.py ABILITIES); emit.mod_effects maps it.
+    def fn(run, a):
+        return Eff([dict(k="mod", stat="ability", sign=sign, value=_arg(a, 1), which=_arg(a, 0))])
+    return fn
+
+
+BUILTINS["EffectAbilityIncrease"] = _ability(1)
+BUILTINS["EffectAbilityDecrease"] = _ability(-1)
 
 
 @builtin(*APPLY)
