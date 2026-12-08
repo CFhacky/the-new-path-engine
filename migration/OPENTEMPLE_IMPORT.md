@@ -14,9 +14,10 @@ Every read goes through `opentemple_import.read`, which refuses a file whose byt
 
 - **Lexer and statement parser.** C# is tokenised (strings, verbatim and interpolated strings, comments) and each script's `OnSpellEffect` and `OnEndProjectile` bodies are parsed into blocks, `if`/`else` chains, loops and statements.
 - **Dice.** Dice are tracked through local variables and reassignment: `Dice.D6`, `Dice.Parse("2d6")`, `new Dice(c, s, b)`, `Dice.Constant`, `.WithCount`, `.WithSides`, `.WithModifier`, and `Math.Min`/`Math.Max`, `+ - * /` and C# integer division over `spell.casterLevel`. The result is evaluated at the cast's caster level. A roll made in the script (`.Roll()`, `RandomRange`) or scaling on anything but caster level is a gap.
-- **Branches.** Co8 module hacks (map ids, name ids, global flags, `Co8Settings`, party-leader checks, metamagic-rod lookups) take their default arm. The NPC-AI branch (`npc.type != ObjectType.pc && npc.GetLeader() == null`) is false: the caster is a party member. `IsFriendly` splits an ally view from an enemy view. `IsMonsterCategory(undead)` arms are left out of the conversion and listed as omitted. `SavingThrowSpell` arms give the save type and what a success does, `PerformTouchAttack ... D20CAF.HIT` arms give a touch attack. Any other branch around an effect is a gap.
-- **Effects.** `ReflexSaveAndDamage` is Reflex against the DC with its `D20SavingThrowReduction` (Half becomes `half`, None a negating save, Quarter a gap). A `SavingThrowSpell` whose failed arm deals full damage and whose saved arm deals `DAMAGE_REDUCTION_HALF` becomes a save for half; with nothing on a success the save negates. A touch-gated `DealSpellDamage` is a touch attack profile. `HealFromSpell` on a living ally is a heal (`HealSubdual` of the same dice is nonlethal, which the engine does not track).
-- **Conditions.** `AddCondition("sp-...", spellId, duration, arg3, ...)` on an ally resolves through the ConditionSpec: its `AddHandler` calls are parsed and each bonus handler is read through `BONUS_CALLBACKS`, a table of the callbacks' own semantics (engine stat, bonus type, value from the handler constant or from condition argument 3 or 4, the `bonus.mes` lines that negate it, the lines that gate it). A test checks every tabled bonus type against the vendored callback body. Same-type bonuses keep the best and stacking types (untyped, dodge, circumstance) add, as `BonusList.cs` does. The duration is the script's `spell.duration` expression.
+- **Branches.** Co8 module hacks (map ids, name ids, global flags, `Co8Settings`, party-leader checks, metamagic-rod lookups) take their default arm. The NPC-AI branch (`npc.type != ObjectType.pc && npc.GetLeader() == null`, the NPC-charms-a-party-member branch) is false: the caster is a party member. `&&` and `||` short-circuit on a decided operand, so Greater Heroism's NPC potion fallback (`... && spell.duration <= 0`) is skipped and its duration stays `10 * CL`. `GameSystems.Map.IsCurrentMapOutdoors()` takes the indoor arm, since the engine has no map or weather state, and the receipt lists the dropped outdoor arm (Call Lightning: 3d6, not 3d10 outdoors). `IsFriendly` splits an ally view from an enemy view. An arm gated on a creature type list that includes undead (`IsMonsterCategory(undead) || ...plant || ...ooze`) is left out of the conversion and listed as omitted under all of its types. `SavingThrowSpell` arms give the save type and what a success does, `PerformTouchAttack ... D20CAF.HIT` arms give a touch attack. Any other branch around an effect is a gap.
+- **Values set in branches.** Both arms of an undecided `if` run on their own copy of the local variables. A variable the arms leave different is a caster-level ladder when the condition compares the caster level (`if (CL >= 12) bonus = 5; else if (CL >= 9) bonus = 4; ...`, also `CL >= 3 && CL <= 4`), evaluated at the cast's caster level; otherwise it is a gap (`branch-dependent value`, or `creature type condition` when the condition is on a creature type). No arm's value is taken by source order.
+- **Effects.** `ReflexSaveAndDamage` (not behind a touch attack: Sunbeam and Meteor Swarm, which gate it on `PerformTouchAttack`, are a `touch attack with a saving throw` gap) is Reflex against the DC with its `D20SavingThrowReduction` (Half becomes `half`, None a negating save, Quarter a gap). A `SavingThrowSpell` whose failed arm deals full damage and whose saved arm deals `DAMAGE_REDUCTION_HALF` becomes a save for half; with nothing on a success the save negates. A touch-gated `DealSpellDamage` is a touch attack profile. `HealFromSpell` on a living ally is a heal (`HealSubdual` of the same dice is nonlethal, which the engine does not track).
+- **Conditions.** `AddCondition("sp-...", spellId, duration, arg3, ...)` on an ally resolves through the ConditionSpec: its `AddHandler` calls are parsed and each bonus handler is read through `BONUS_CALLBACKS`, a table of the callbacks' own semantics (engine stat, bonus type, value from the handler constant or from condition argument 3 or 4, the `bonus.mes` lines that negate it, the lines that gate it). A test checks every tabled bonus type against the vendored callback body. A handler of a type the engine lacks (damage absorption, concealment, ...) is a gap only when its callback does something: one that only floats text or plays particles (sp-Shield's `TakingDamage` callback `sub_100CA4A0` spawns `sp-Shield-hit`) is skipped. Same-type bonuses keep the best and stacking types (untyped, dodge, circumstance) add, as `BonusList.cs` does. The duration is the script's `spell.duration` expression.
 - **Condition damage.** A ConditionSpec whose only effect is damage on add (Magic Missile: `new Dice(1, 4, 1)` Force in `MagicMissileOnAdd`) is that damage, and the missile count is `SpellSystem.PickerArgsFromSpellEntry`'s decoding of the vendored `max_Target: -511`.
 - **ConditionSpecs as modifiers.** Each `sp-*` spec whose handlers include an engine bonus also converts alone into an encounter-long modifier, its condition arguments taken from the first spell script that adds it.
 
@@ -35,7 +36,7 @@ and a condition as an encounter-long modifier:
 
     "Shield of Faith": {"opentemple": "sp-Shield of Faith", "params": {"level": 6}}
 
-`scripts/abilities.py` resolves the binding next to the D35E one. Any sheet carrying it fights through `fight.py` on the Python reference or the Rust kernel.
+`scripts/abilities.py` resolves the binding next to the D35E one, and the compiled ability runs on the Python reference and the Rust kernel alike. A converted spell compiles as a manual cast (`d35e_import.casting_rule`, the same rule the D35E spells and the transcription spells on the stock evoker use): it fires when a plan names it, as the parity test below does with `{"main": "OT Fireball"}`. `fight.py`'s own approach and adaptive policy do not choose manual casts, and its fixed roster has no sheet that binds OpenTemple spells, so a stock `python fight.py` fight does not cast them yet. A condition binding compiles as an initial (`"time": "initial"`) encounter-long modifier, applied without a plan.
 
 ## Verification
 
@@ -52,15 +53,15 @@ and a condition as an encounter-long modifier:
 <!-- generated: python scripts/opentemple_import.py --markdown -->
 | Source | Entries | Converted | Partial | Source gap | Engine gap |
 |---|---:|---:|---:|---:|---:|
-| conditions | 261 | 6 | 22 | 21 | 212 |
-| spells | 397 | 12 | 15 | 74 | 296 |
+| conditions | 261 | 7 | 21 | 21 | 212 |
+| spells | 397 | 13 | 13 | 72 | 299 |
 
 | Rank | Missing primitive | Entries blocked | Examples |
 |---:|---|---:|---|
 | 1 | status query | 71 | Chill Touch; Confusion; Dispel Chaos; Dispel Evil |
 | 2 | persistent area | 62 | Acid Fog; Bless Water; Cloudkill; Consecrate |
 | 3 | script branch | 51 | Analyze Dweomer; Antidote; Bestow Curse; Blindness Deafness |
-| 4 | summon | 48 | Charm Person Or Animal; Control Undead; Flaming Sphere; Giant Vermin |
+| 4 | summon | 44 | Flaming Sphere; Giant Vermin; Greater Planar Ally; Lesser Planar Ally |
 | 5 | on-add side effect | 39 | Endure Elements; Guidance; Heal; Neutralize Poison |
 | 6 | ability score modifier | 23 | Bulls Strength; Cats Grace; Eagles Splendor; Endurance |
 | 7 | creature type condition | 20 | Animal Growth; Animal Trance; Blight; Bolt Of Glory |
@@ -73,39 +74,41 @@ and a condition as an encounter-long modifier:
 | 14 | concealment | 8 | Blur; Displacement; Entropic Shield; sp-Blur |
 | 15 | temporary hit points | 8 | Divine Power; False Life; Virtue; sp-Death Knell |
 | 16 | unmapped bonus callback | 8 | Greater Magic Fang; Magic Fang; Prayer; sp-Bestow Curse Rolls |
-| 17 | spell immunity | 7 | Magic Circle Against Chaos; Magic Circle Against Evil; Magic Circle Against Good; Magic Circle Against Law |
-| 18 | missing condition | 6 | Elixir Of Hiding; Elixir Of Sneaking; Elixir Of Vision; Harpy Song |
+| 17 | missing condition | 7 | Contagion; Elixir Of Hiding; Elixir Of Sneaking; Elixir Of Vision |
+| 18 | spell immunity | 7 | Magic Circle Against Chaos; Magic Circle Against Evil; Magic Circle Against Good; Magic Circle Against Law |
 | 19 | modifier on an enemy | 6 | Bane; Crushing Despair; Dimensional Anchor; Doom |
 | 20 | per-round effect | 6 | sp-Chill Metal; sp-Cloudkill-Damage; sp-Control Plants Entangle Pre; sp-Entangle Off |
-| 21 | buff on an ally at range | 5 | Bless; Fear; Good Hope; Haste |
-| 22 | script loop | 5 | Fire Storm; Frozen Breath; Goodberry; Ice Breath Weapon |
-| 23 | size change | 5 | Righteous Might; sp-Enlarge; sp-Reduce; sp-Reduce Animal |
-| 24 | touch attack with a saving throw | 5 | Inflict Critical Wounds; Inflict Light Wounds; Inflict Minor Wounds; Inflict Moderate Wounds |
-| 25 | area healing of allies | 4 | Healing Circle; Mass Cure Critical Wounds; Mass Cure Moderate Wounds; Mass Cure Serious Wounds |
-| 26 | concentration duration | 4 | Calm Emotions; sp-Animal Trance; sp-Calm Emotions; sp-Summon Swarm |
-| 27 | damage on add | 4 | sp-Harm; sp-Ice Storm Hit; sp-Magic Missile; sp-Repel Vermin Hit |
-| 28 | damage type negative energy | 4 | Circle Of Doom; Mass Inflict Critical Wounds; Mass Inflict Moderate Wounds; Mass Inflict Serious Wounds |
-| 29 | held touch charge | 4 | Shocking Grasp; sp-Hold Touch Spell; sp-Magic Circle Inward; sp-Shocking Grasp |
-| 30 | healing outside the spell damage system | 3 | Greater Vigor; Lesser Vigor; Vigor |
-| 31 | item condition | 3 | sp-Greater Magic Weapon; sp-Keen Edge; sp-Magic Weapon |
-| 32 | spell resistance modifier | 3 | Spell Resistance; sp-Protection From Magic; sp-Spell Resistance |
-| 33 | status: fleeing | 3 | sp-Emotion Fear; sp-Emotion Friendship; sp-Emotion Hate |
-| 34 | bonus spent on one attack | 2 | True Strike; sp-True Strike |
-| 35 | casting time 1 minute | 2 | Break Enchantment; Raise Dead |
-| 36 | casting time 10 minute | 2 | Clairaudience Clairvoyance; Heroes Feast |
-| 37 | dice count | 2 | Avasculate; Sunburst |
+| 21 | status: charmed | 6 | Charm Monster; Charm Person; Charm Person Or Animal; Control Undead |
+| 22 | buff on an ally at range | 5 | Bless; Fear; Good Hope; Haste |
+| 23 | script loop | 5 | Fire Storm; Frozen Breath; Goodberry; Ice Breath Weapon |
+| 24 | size change | 5 | Righteous Might; sp-Enlarge; sp-Reduce; sp-Reduce Animal |
+| 25 | touch attack with a saving throw | 5 | Inflict Critical Wounds; Inflict Light Wounds; Inflict Moderate Wounds; Inflict Serious Wounds |
+| 26 | area healing of allies | 4 | Healing Circle; Mass Cure Critical Wounds; Mass Cure Moderate Wounds; Mass Cure Serious Wounds |
+| 27 | concentration duration | 4 | Calm Emotions; sp-Animal Trance; sp-Calm Emotions; sp-Summon Swarm |
+| 28 | damage on add | 4 | sp-Harm; sp-Ice Storm Hit; sp-Magic Missile; sp-Repel Vermin Hit |
+| 29 | damage type negative energy | 4 | Circle Of Doom; Mass Inflict Critical Wounds; Mass Inflict Moderate Wounds; Mass Inflict Serious Wounds |
+| 30 | held touch charge | 4 | Shocking Grasp; sp-Hold Touch Spell; sp-Magic Circle Inward; sp-Shocking Grasp |
+| 31 | healing outside the spell damage system | 3 | Greater Vigor; Lesser Vigor; Vigor |
+| 32 | item condition | 3 | sp-Greater Magic Weapon; sp-Keen Edge; sp-Magic Weapon |
+| 33 | spell resistance modifier | 3 | Spell Resistance; sp-Protection From Magic; sp-Spell Resistance |
+| 34 | status: fleeing | 3 | sp-Emotion Fear; sp-Emotion Friendship; sp-Emotion Hate |
+| 35 | bonus spent on one attack | 2 | True Strike; sp-True Strike |
+| 36 | casting time 1 minute | 2 | Break Enchantment; Raise Dead |
+| 37 | casting time 10 minute | 2 | Clairaudience Clairvoyance; Heroes Feast |
 | 38 | dispatcher ReflexThrow | 2 | Fire Shield; sp-Fire Shield |
 | 39 | signal handler | 2 | Sanctuary; sp-Sanctuary |
 | 40 | area template ray | 1 | Lightning Bolt |
 | 41 | attack roll with an area | 1 | Polar Ray |
 | 42 | bonus of zero | 1 | Eyebite |
-| 43 | buff duration not traced | 1 | Mass Heal |
-| 44 | casting time 3 round | 1 | Restoration |
-| 45 | condition argument missing | 1 | sp-Magic Vestment |
-| 46 | damage type positive energy | 1 | Searing Light |
-| 47 | script action AddCondition | 1 | Halt Undead |
-| 48 | script action DealSpellDamage | 1 | Disrupt Undead |
-| 49 | spell resistance on a melee touch attack | 1 | Magic Stone |
+| 43 | branch-dependent value | 1 | Sunburst |
+| 44 | buff duration not traced | 1 | Mass Heal |
+| 45 | casting time 3 round | 1 | Restoration |
+| 46 | condition argument missing | 1 | sp-Magic Vestment |
+| 47 | dice count | 1 | Avasculate |
+| 48 | multiple damage effects | 1 | Inflict Minor Wounds |
+| 49 | script action AddCondition | 1 | Halt Undead |
+| 50 | script action DealSpellDamage | 1 | Disrupt Undead |
+| 51 | spell resistance on a melee touch attack | 1 | Magic Stone |
 
 Parts left out of partial conversions (each entry counted once per part, listed in its receipt's `omitted`):
 
@@ -116,35 +119,34 @@ Parts left out of partial conversions (each entry counted once per part, listed 
 | 3 | unmapped bonus callback | 8 | sp-Animal Growth; sp-Chaos Hammer; sp-Ghoul Touch Stench Hit; sp-Magic Stone |
 | 4 | ability check modifier | 7 | sp-Cause Fear; sp-Doom; sp-Emotion Despair; sp-Emotion Hope |
 | 5 | fear saves only | 6 | Aid; sp-Aid; sp-Bane; sp-Bless |
-| 6 | undead branch | 6 | Cure Critical Wounds; Cure Light Wounds; Cure Minor Wounds; Cure Moderate Wounds |
+| 6 | undead branch | 5 | Cure Critical Wounds; Cure Light Wounds; Cure Minor Wounds; Cure Moderate Wounds |
 | 7 | ability score modifier | 4 | Tree Shape; sp-Animal Growth; sp-Rage; sp-Tree Shape |
-| 8 | damage reduction or absorption | 4 | Shield; sp-Animal Growth; sp-Shield; sp-Solid Fog Hit |
-| 9 | speed modifier | 4 | sp-Haste; sp-Potion of Haste; sp-Slow; sp-Solid Fog Hit |
-| 10 | temporary hit points | 4 | Aid; Greater Heroism; sp-Aid; sp-Greater Heroism |
-| 11 | action limit | 3 | sp-Chaos Hammer; sp-Slow; sp-Solid Fog Hit |
-| 12 | concentration duration | 3 | Tree Shape; sp-Rage; sp-Tree Shape |
-| 13 | status query | 3 | sp-Cause Fear; sp-Fear; sp-Rage |
+| 8 | speed modifier | 4 | sp-Haste; sp-Potion of Haste; sp-Slow; sp-Solid Fog Hit |
+| 9 | temporary hit points | 4 | Aid; Greater Heroism; sp-Aid; sp-Greater Heroism |
+| 10 | action limit | 3 | sp-Chaos Hammer; sp-Slow; sp-Solid Fog Hit |
+| 11 | concentration duration | 3 | Tree Shape; sp-Rage; sp-Tree Shape |
+| 12 | status query | 3 | sp-Cause Fear; sp-Fear; sp-Rage |
+| 13 | damage reduction or absorption | 2 | sp-Animal Growth; sp-Solid Fog Hit |
 | 14 | extra attack | 2 | sp-Haste; sp-Potion of Haste |
-| 15 | persistent area | 2 | sp-Ghoul Touch Stench Hit; sp-Solid Fog Hit |
-| 16 | signal handler | 2 | Aid; sp-Aid |
-| 17 | spell immunity | 2 | Greater Heroism; sp-Greater Heroism |
-| 18 | status: fleeing | 2 | sp-Emotion Despair; sp-Emotion Hope |
-| 19 | concealment | 1 | sp-Solid Fog Hit |
-| 20 | dispatcher GetAttackDice | 1 | sp-Animal Growth |
-| 21 | rider condition sp-Blindness | 1 | Sunbeam |
+| 15 | outdoor arm | 2 | Call Lightning; Call Lightning Storm |
+| 16 | persistent area | 2 | sp-Ghoul Touch Stench Hit; sp-Solid Fog Hit |
+| 17 | signal handler | 2 | Aid; sp-Aid |
+| 18 | spell immunity | 2 | Greater Heroism; sp-Greater Heroism |
+| 19 | status: fleeing | 2 | sp-Emotion Despair; sp-Emotion Hope |
+| 20 | concealment | 1 | sp-Solid Fog Hit |
+| 21 | dispatcher GetAttackDice | 1 | sp-Animal Growth |
 | 22 | rider condition sp-Call Lightning | 1 | Call Lightning |
 | 23 | rider condition sp-Call Lightning Storm | 1 | Call Lightning Storm |
-| 24 | rider condition sp-Produce Flame | 1 | Sunbeam |
-| 25 | rider condition sp-Shout | 1 | Shout |
-| 26 | rider condition sp-Sound Burst | 1 | Sound Burst |
-| 27 | size change | 1 | sp-Animal Growth |
-| 28 | unless the bearer has Freedom of Movement | 1 | sp-Slow |
+| 24 | rider condition sp-Shout | 1 | Shout |
+| 25 | rider condition sp-Sound Burst | 1 | Sound Burst |
+| 26 | size change | 1 | sp-Animal Growth |
+| 27 | unless the bearer has Freedom of Movement | 1 | sp-Slow |
 
 | Source gap | Entries |
 |---|---:|
 | no rules metadata | 36 |
 | no combat handler | 34 |
-| no effect in the spell script | 24 |
+| no effect in the spell script | 22 |
 | no script supplies the condition arguments | 1 |
 
 Spell scripts joined by name to a D35E rules record: 302 of 397; 95 have none.
@@ -156,11 +158,11 @@ Cross-check with the D35E conversion and scripts/combat_spells (caster levels 3,
 - Magic Missile CL9: D35E refuses (source: delivery only in description); OpenTemple converts
 - Magic Missile CL17: D35E refuses (source: delivery only in description); OpenTemple converts
 
-Converted conditions: sp-Barkskin, sp-Divine Favor, sp-Flare, sp-Mage Armor, sp-Resistance, sp-Shield of Faith.
+Converted conditions: sp-Barkskin, sp-Divine Favor, sp-Flare, sp-Mage Armor, sp-Resistance, sp-Shield, sp-Shield of Faith.
 
-Partial conditions: sp-Aid, sp-Animal Growth, sp-Bane, sp-Bless, sp-Cause Fear, sp-Chaos Hammer, sp-Doom, sp-Emotion Despair, sp-Emotion Hope, sp-Fear, sp-Ghoul Touch Stench Hit, sp-Greater Heroism, sp-Haste, sp-Heroism, sp-Magic Stone, sp-Potion of Haste, sp-Rage, sp-Shield, sp-Slow, sp-Solid Fog Hit, sp-Tree Shape, sp-Unholy Blight.
+Partial conditions: sp-Aid, sp-Animal Growth, sp-Bane, sp-Bless, sp-Cause Fear, sp-Chaos Hammer, sp-Doom, sp-Emotion Despair, sp-Emotion Hope, sp-Fear, sp-Ghoul Touch Stench Hit, sp-Greater Heroism, sp-Haste, sp-Heroism, sp-Magic Stone, sp-Potion of Haste, sp-Rage, sp-Slow, sp-Solid Fog Hit, sp-Tree Shape, sp-Unholy Blight.
 
-Converted spells: Acid Splash, Barkskin, Burning Hands, Cone Of Cold, Delayed Blast Fireball, Divine Favor, Fireball, Mage Armor, Magic Missile, Ray Of Frost, Resistance, Shield Of Faith.
+Converted spells: Acid Splash, Barkskin, Burning Hands, Cone Of Cold, Delayed Blast Fireball, Divine Favor, Fireball, Mage Armor, Magic Missile, Ray Of Frost, Resistance, Shield, Shield Of Faith.
 
-Partial spells: Aid, Call Lightning, Call Lightning Storm, Cure Critical Wounds, Cure Light Wounds, Cure Minor Wounds, Cure Moderate Wounds, Cure Serious Wounds, Greater Heroism, Heroism, Shield, Shout, Sound Burst, Sunbeam, Tree Shape.
+Partial spells: Aid, Call Lightning, Call Lightning Storm, Cure Critical Wounds, Cure Light Wounds, Cure Minor Wounds, Cure Moderate Wounds, Cure Serious Wounds, Greater Heroism, Heroism, Shout, Sound Burst, Tree Shape.
 <!-- end generated -->

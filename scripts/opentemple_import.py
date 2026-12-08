@@ -237,7 +237,15 @@ def k(n):
 
 def is_int(v):
     return isinstance(v, tuple) and v[0] in ("k", "cl", "min", "max", "add", "sub", "mul", "div",
-                                             "neg")
+                                             "neg", "sel")
+
+
+COMPARE = {">=": lambda a, b: a >= b, ">": lambda a, b: a > b, "<=": lambda a, b: a <= b,
+           "<": lambda a, b: a < b, "==": lambda a, b: a == b, "!=": lambda a, b: a != b}
+
+
+def uses_level(ast):
+    return isinstance(ast, tuple) and (ast == ("cl",) or any(uses_level(x) for x in ast[1:]))
 
 
 def ival(ast, cl):
@@ -248,6 +256,11 @@ def ival(ast, cl):
         return cl
     if op == "neg":
         return -ival(ast[1], cl)
+    if op == "sel":
+        # ("sel", ((cmp, lhs, rhs), ...), then, else): one rung of a caster
+        # level ladder; the comparisons are joined by &&
+        hold = all(COMPARE[cmp](ival(lhs, cl), ival(rhs, cl)) for cmp, lhs, rhs in ast[1])
+        return ival(ast[2] if hold else ast[3], cl)
     a, b = ival(ast[1], cl), ival(ast[2], cl)
     if op == "min":
         return min(a, b)
@@ -274,6 +287,9 @@ def text_of(ast):
         return "CL"
     if op == "neg":
         return "-" + text_of(ast[1])
+    if op == "sel":
+        test = " && ".join(f"{text_of(lhs)} {cmp} {text_of(rhs)}" for cmp, lhs, rhs in ast[1])
+        return f"({test} ? {text_of(ast[2])} : {text_of(ast[3])})"
     if op in ("min", "max"):
         return f"{op}({text_of(ast[1])}, {text_of(ast[2])})"
     sym = {"add": "+", "sub": "-", "mul": "*", "div": "/"}[op]
@@ -509,6 +525,7 @@ HACKS = {
     "GetPartyMembers", "IsInParty", "ProtoId", "GetLocation", "Location", "aoeCenter",
     "FindItemByName",
 }
+CASTER_IN_PARTY = r"\( GameSystems \. Party \. PartyMembers \) \. Contains \( spell \. caster \)"
 # The caster is a party member in combat: the NPC-AI and out-of-combat
 # branches are false.
 CASTER_ATOMS = [
@@ -519,6 +536,8 @@ CASTER_ATOMS = [
     (re.compile(r"^! GameSystems \. Combat \. IsCombatActive \( \)$"), False),
     (re.compile(r"^GameSystems \. Combat \. IsCombatActive \( \)$"), True),
     (re.compile(r"^spell \. casterLevel <= 0$"), False),
+    (re.compile(rf"^! \( {CASTER_IN_PARTY} \)$"), False),
+    (re.compile(rf"^{CASTER_IN_PARTY}$"), True),
 ]
 
 
@@ -538,8 +557,39 @@ def split_top(tokens, op):
     return out
 
 
+# Game-world state the engine has no counterpart for. The condition takes the
+# stated arm and the receipt lists what the other arm would have done.
+ENVIRONMENT_ATOMS = [
+    (re.compile(r"^GameSystems \. Map \. IsCurrentMapOutdoors \( \)$"), False,
+     "outdoor arm (engine has no map or weather state; indoor arm used)"),
+]
+
+
+def environment_truth(tokens):
+    """(value, note) for a condition on game-world state, else None."""
+    negated = tokens[:1] == ["!"]
+    if negated:
+        tokens = tokens[1:]
+    while tokens and tokens[0] == "(" and close(tokens, 0) == len(tokens):
+        tokens = tokens[1:-1]
+    text = " ".join(tokens)
+    for pattern, value, note in ENVIRONMENT_ATOMS:
+        if pattern.match(text):
+            return (not value if negated else value), note
+    return None
+
+
+MISSING = ("missing",)
+
+
 TARGET_IS_CREATURE = re.compile(
     r"^\(? ?([\w .]+?) \. type == ObjectType \. pc \)? \|\| \(? ?\1 \. type == ObjectType \. npc \)?$")
+
+
+def unwrap(tokens):
+    while tokens and tokens[0] == "(" and close(tokens, 0) == len(tokens):
+        tokens = tokens[1:-1]
+    return tokens
 
 
 def caster_truth(tokens):
@@ -551,11 +601,15 @@ def caster_truth(tokens):
     ors = split_top(tokens, "||")
     if len(ors) > 1:
         vals = [caster_truth(x) for x in ors]
-        return None if None in vals else any(vals)
+        if True in vals:
+            return True
+        return None if None in vals else False
     ands = split_top(tokens, "&&")
     if len(ands) > 1:
         vals = [caster_truth(x) for x in ands]
-        return None if None in vals else all(vals)
+        if False in vals:
+            return False
+        return None if None in vals else True
     text = " ".join(tokens)
     for pattern, value in CASTER_ATOMS:
         if pattern.match(text):
@@ -570,6 +624,7 @@ class Walk:
         self.env = {}
         self.actions = []
         self.opaque = []
+        self.notes = []
 
     def run(self, stmts, path=()):
         for s in stmts:
@@ -638,6 +693,11 @@ class Walk:
         text = " ".join(cond)
         self.actions_in(cond, path)
         truth = caster_truth(cond)
+        if truth is None:
+            world = environment_truth(cond)
+            if world:
+                truth = world[0]
+                self.notes.append(world[1])
         if truth is None and any(t in HACKS or self.env.get(t) == ("hack",) for t in cond):
             truth = False
         if truth is not None:
@@ -646,9 +706,51 @@ class Walk:
                 self.node(arm, path)
             return
         label = self.classify(cond, text)
+        selector = self.level_test(cond)
+        # Each arm runs on its own copy of the variables; afterwards a variable
+        # the arms disagree on is a caster-level ladder when the condition
+        # compares the caster level, else a gap. Never the last arm's value.
+        base, ends = self.env, []
         for arm, value in ((then, True), (other, False)):
+            self.env = dict(base)
             if arm:
                 self.node(arm, path + ((label, value if label[0] != "neg" else not value),))
+            ends.append(self.env)
+        self.env = dict(base)
+        for name in set(ends[0]) | set(ends[1]):
+            a, b = ends[0].get(name, MISSING), ends[1].get(name, MISSING)
+            self.env[name] = a if a == b else self.join(a, b, selector, label, text)
+
+    def level_test(self, cond):
+        """The comparisons of a caster-level condition (``CL >= 9``, or
+        several joined by ``&&``), else None."""
+        tests = []
+        for part in split_top(unwrap(list(cond)), "&&"):
+            tokens = unwrap(part)
+            if any(t in ("||", "?", "!") for t in tokens):
+                return None
+            ops = [(i, t) for i, t in enumerate(tokens) if t in COMPARE]
+            if len(ops) != 1:
+                return None
+            i, op = ops[0]
+            lhs = Expr(tokens[:i], self.env).parse()
+            rhs = Expr(tokens[i + 1:], self.env).parse()
+            if not (is_int(lhs) and is_int(rhs) and (uses_level(lhs) or uses_level(rhs))):
+                return None
+            tests.append((op, lhs, rhs))
+        return tuple(tests) or None
+
+    def join(self, a, b, selector, label, text):
+        if selector and is_int(a) and is_int(b):
+            return ("sel", selector, a, b)
+        if selector and a[0] == "dice" and b[0] == "dice":
+            parts = [x if x == y else self.join(x, y, selector, label, text)
+                     for x, y in zip(a[1:], b[1:])]
+            if all(is_int(x) for x in parts):
+                return ("dice", *parts)
+        tag = "creature type condition" if norm_label(label)[0] == "category" else (
+            "branch-dependent value")
+        return ("gap", tag, text[:80])
 
     def classify(self, cond, text):
         negated = cond[:1] == ["!"]
@@ -657,8 +759,8 @@ class Walk:
         if "IsFriendly" in cond:
             return ("friendly",) if not negated else ("neg", "friendly")
         if "IsMonsterCategory" in cond:
-            m = re.search(r"MonsterCategory \. (\w+)", text)
-            label = ("category", m[1] if m else text)
+            found = re.findall(r"MonsterCategory \. (\w+)", text)
+            label = ("category", "/".join(dict.fromkeys(found)) if found else text)
             return label if not negated else ("neg",) + label
         if "SavingThrowSpell" in cond or "SavingThrow" in cond:
             m = re.search(r"SavingThrowType \. (\w+)", text)
@@ -686,6 +788,7 @@ def walk_script(rel):
         w.run(body)
     for a in w.actions:
         a["path"] = tuple((norm_label(lab), v) for lab, v in a["path"])
+    w.notes = sorted(set(w.notes))
     return w
 
 
@@ -982,6 +1085,23 @@ def on_add_side_effect(name):
     return tag, ",".join(sorted(calls))
 
 
+ASSIGN = {"=", "+=", "-=", "*=", "/=", "|=", "&=", "++", "--"}
+
+
+def cosmetic_callback(name):
+    """True when a handler's callback body only floats text, logs or plays
+    particles (sp-Shield's TakingDamage sub_100CA4A0 spawns 'sp-Shield-hit'):
+    no call outside COSMETIC_CALLS and no assignment."""
+    cb = callback(name)
+    if cb is None:
+        return False
+    tokens = cb["tokens"]
+    calls = {tokens[i] for i in range(1, len(tokens) - 1)
+             if tokens[i + 1] == "(" and re.fullmatch(r"\w+", tokens[i])}
+    calls -= {"if", "while", "for", "foreach", "switch", "return"}
+    return not (calls - COSMETIC_CALLS) and not any(t in ASSIGN for t in tokens)
+
+
 def handler_parts(kind, args):
     """(dispatcher type, key, callback, data args) of an AddHandler."""
     dtype = args[0].removeprefix("DispatcherType.")
@@ -1072,7 +1192,7 @@ def spec_analysis(name):
                               gate=gate, callback=short, line=d2))
             continue
         tag = DISPATCH_GAPS.get(dtype, "dispatcher " + dtype)
-        if tag:
+        if tag and not cosmetic_callback(short):
             gaps.append((tag, short))
     return dict(terms=terms, gaps=gaps, spec=spec)
 
@@ -1144,25 +1264,29 @@ def analyse(key):
     if info["base"] == "SummonMonsterBase":
         raise Unsupported("summon")
     w = walk_script(info["file"])
-    omitted = []
+    omitted = list(w.notes)
     acts = [a for a in w.actions if not (
         a["name"] == "Damage" and any("1d1" in r for r in a["raw"]))]
     if w.opaque:
         raise Unsupported("script branch", w.opaque[0][0])
     names = {a["name"] for a in acts}
-    if names & {"SummonMonsters", "AddAIFollower"}:
+    if "SummonMonsters" in names or {"AddAIFollower", "CreateObject"} <= names:
         raise Unsupported("summon")
+    if "AddAIFollower" in names:
+        raise Unsupported("status: charmed")
     if names & {"Kill", "KillWithDeathEffect"}:
         raise Unsupported("death effect")
     if not acts:
         raise Unsupported(NO_EFFECT)
-    undead = [a for a in acts if (("category", "undead"), True) in a["path"]]
-    if undead:
-        omitted.append("undead branch")
+    undead = [a for a in acts if any(lab[0] == "category" and "undead" in lab[1].split("/")
+                                     and v for lab, v in a["path"])]
+    for a in undead:
+        cats = next(lab[1] for lab, v in a["path"] if lab[0] == "category" and v)
+        omitted.append(cats.replace("/", " or ") + " branch")
     acts = [a for a in acts if a not in undead]
     for a in acts:
         for lab, _ in a["path"]:
-            if lab[0] == "category" and lab[1] != "undead":
+            if lab[0] == "category" and "undead" not in lab[1].split("/"):
                 raise Unsupported("creature type condition", lab[1])
             if lab[0] in ("cond", "loop", "touch-other"):
                 raise Unsupported("script loop" if lab[0] == "loop" else "script branch",
@@ -1237,6 +1361,9 @@ def debuff(conds):
 
 def damage_analysis(damage):
     rsad = [a for a in damage if a["name"] == "ReflexSaveAndDamage"]
+    if rsad and any(path_has(a["path"], "touch") for a in damage):
+        # Sunbeam, Meteor Swarm: the save-for-half damage only on a touch hit
+        raise Unsupported("touch attack with a saving throw")
     if rsad:
         forms = set()
         for a in rsad:

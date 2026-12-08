@@ -85,6 +85,60 @@ class Parsing(unittest.TestCase):
         self.assertEqual(ot.dice_text(p["dice"], 20), "10d6")
         self.assertEqual(p["damage_type"], ("sym", "DamageType.Fire"))
 
+    def test_caster_level_ladders_scale(self):
+        """Barkskin and Divine Favor set their bonus in an if/else-if ladder on
+        the caster level; every rung is kept, not the last arm."""
+        c = dict(spell_level=2, concentration=5, cost={"slot1": 1})
+        for level, ac in ((3, 2), (6, 3), (9, 4), (12, 5), (20, 5)):
+            rule, _ = ot.compile_spell("Barkskin", level, **c)
+            self.assertEqual(rule["effects"][0]["value"], ac, level)
+            rule, _ = ot.compile_condition("sp-Barkskin", level=level)
+            self.assertEqual(rule["effects"][0]["value"], ac, level)
+        for level, luck in ((1, 1), (6, 2), (9, 3), (12, 3)):
+            rule, _ = ot.compile_spell("Divine Favor", level, **c)
+            self.assertEqual([e["value"] for e in rule["effects"]], [luck, luck], level)
+            rule, _ = ot.compile_condition("sp-Divine Favor", level=level)
+            self.assertEqual([e["value"] for e in rule["effects"]], [luck, luck], level)
+
+    def test_undecided_branch_values_are_never_picked_by_source_order(self):
+        w = ot.Walk()
+        w.run(ot.parse_block(ot.lex(
+            "{ var x = 1; if (target.IsMonsterSubtype(MonsterSubtype.orc)) x = 2; else x = 3;"
+            " var y = 1; if (spell.casterLevel >= 3 && spell.casterLevel <= 4) y = 2; }"), 0)[0])
+        self.assertEqual(w.env["x"][:2], ("gap", "branch-dependent value"))
+        self.assertEqual([ot.ival(w.env["y"], cl) for cl in (2, 3, 4, 5)], [1, 2, 2, 1])
+
+    def test_decided_conjunct_short_circuits(self):
+        """Greater Heroism's NPC potion fallback is false for a party caster
+        even though ``spell.duration <= 0`` is unknown."""
+        self.assertIs(ot.caster_truth(ot.lex(
+            "npc.type != ObjectType.pc && npc.GetLeader() == null && spell.duration <= 0")), False)
+        c = dict(spell_level=6, concentration=5, cost={"slot1": 1})
+        for level in (11, 20):
+            self.assertEqual(ot.compile_spell("Greater Heroism", level, **c)[1]["rounds"],
+                             10 * level)
+
+    def test_outdoor_arm_is_reported(self):
+        for name, dice in (("Call Lightning", "3d6"), ("Call Lightning Storm", "5d6")):
+            rule, receipt = ot.compile_spell(name, 15, spell_level=3, concentration=5,
+                                             cost={"slot1": 1}, dc=15)
+            self.assertEqual(rule["effects"][0]["value"], dice)
+            self.assertTrue(any(o.startswith("outdoor arm") for o in receipt["omitted"]))
+
+    def test_touch_gated_reflex_damage_is_refused(self):
+        """Sunbeam's 4d6 Reflex half lands only on a touch hit."""
+        with self.assertRaises(ot.Unsupported) as cm:
+            ot.analyse(ot.rule_key("Sunbeam"))
+        self.assertEqual(cm.exception.tag, "touch attack with a saving throw")
+
+    def test_cosmetic_handlers_are_not_gaps(self):
+        """sp-Shield's TakingDamage callback only spawns a particle effect."""
+        self.assertTrue(ot.cosmetic_callback("sub_100CA4A0"))
+        self.assertEqual(ot.spec_analysis("sp-Shield")["gaps"], [])
+        _, receipt = ot.compile_spell("Shield", 3, spell_level=1, concentration=5,
+                                      cost={"slot1": 1})
+        self.assertNotIn("omitted", receipt)
+
     def test_magic_missile_count_decodes_the_rules_override(self):
         self.assertEqual(ot.rules_override(288)["max_Target"], "-511")
         self.assertEqual([ot.max_targets(-511, cl) for cl in (1, 2, 3, 9, 20)], [1, 1, 2, 5, 5])
