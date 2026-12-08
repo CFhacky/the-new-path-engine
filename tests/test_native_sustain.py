@@ -238,6 +238,20 @@ class KernelSustain(unittest.TestCase):
         self.assertFalse(log.get("absent"))
         self.assertEqual(list(after["units"][0])[-1], "ongoing")
 
+    def test_solid_or_barrier_line_suppresses_ongoing_round(self):
+        # roster's sustained round needs terrain.clear(..., {"solid",
+        # "barrier"}) from the caster to the target; other tags do not block.
+        # The zone rises after the cast (start=2) between the caster at the
+        # origin and the target at [0, 0, 5].
+        plans = [{"main": "pulse"}, PASS, PASS, PASS]
+        for tag in ("solid", "barrier", "rough"):
+            with self.subTest(tag=tag):
+                s = sustained()
+                s["zones"] = [dict(min=[-1, -1, 2], max=[1, 1, 3], tags=[tag], start=2)]
+                logs, _ = self.replay(s, plans)
+                self.assertEqual(len(self.events(logs, "spell")), 1)
+                self.assertEqual(len(self.events(logs, "ongoing")), 1 if tag == "rough" else 0)
+
     def test_carried_ongoing_resumes(self):
         s = sustained(rounds=3)
         s["units"][0]["ongoing"] = [dict(name="pulse", target=2, left=2)]

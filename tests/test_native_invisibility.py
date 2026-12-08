@@ -307,6 +307,31 @@ class Invisibility(unittest.TestCase):
         self.assertIn("scent", {e.get("sense") for e in events if "sensed" in e})
         self.assertEqual(bridge._key_order(build(0))["senses"], [["scent", "zeta", "alpha", "echo"], []])
 
+    def test_several_senses_keep_their_order_unordered(self):
+        # bridge.turn(ordered=False) hands back the kernel's sorted maps; the
+        # actor's senses order is data (roster.Turn.notice walks it), so the
+        # bridge keeps the caller's order and the next turn sends it again.
+        rat = dict(senses=dict(zeta=dict(range=40, source="z", determines="direction"),
+                               alpha=dict(range=40, source="a", determines="presence"),
+                               echo=dict(range=40, source="e", determines="direction")))
+        plans = [dict(move=[10, 5, 0], main="pass"), dict(main="pass"), dict(main="pass"), dict(main="pass"),
+                 dict(main="pass"), dict(main="pass")]
+        for hearing in (False, True):
+            for seed in range(4):
+                a = SN.scene(seed, [dict(id="Rat", team="a", position=[0, 0, 0], speed=40, **copy.deepcopy(rat)),
+                                    dict(id="Hob", team="b", position=[20, 0, 0], speed=30, invisible=True)],
+                             [RAT, H], [1, 0], hearing=hearing)
+                b = copy.deepcopy(a)
+                with self.subTest(hearing=hearing, seed=seed), bridge.native(self.exe, "simulation"):
+                    for t, plan in enumerate(plans):
+                        if a["winner"] is not None:
+                            break
+                        a, la = r.step(a, dict(plan))
+                        b, lb = bridge.turn(b, dict(plan), shared_sheets=True, ordered=False)
+                        self.assertEqual(dumps(la), dumps(lb), t)
+                        self.assertEqual(dumps(a), dumps(b), t)
+                        self.assertEqual(list(b["actors"][0]["senses"]), ["zeta", "alpha", "echo"])
+
     # ------------------------------------------------------------ sight
 
     def test_sight_limits_perceived_lists_true_sight_and_outlining(self):

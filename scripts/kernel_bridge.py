@@ -535,6 +535,18 @@ def turn(state, plan=None, counts=None, *, shared_sheets=False, ordered=True):
             echoed = after["summons"]
             after["summons"] = {k: echoed[k] for k in state["summons"] if k in echoed}
             after["summons"].update((k, v) for k, v in echoed.items() if k not in after["summons"])
+        # Each actor's senses order is data too (roster.Turn.notice walks
+        # them in order) and _sense_order sends it back on the next turn.
+        if (isinstance(state, dict) and isinstance(state.get("actors"), list)
+                and isinstance(after.get("actors"), list)):
+            for mine, theirs in zip(state["actors"], after["actors"]):
+                if not (isinstance(mine, dict) and isinstance(theirs, dict)):
+                    continue
+                before, echoed = mine.get("senses"), theirs.get("senses")
+                if isinstance(before, dict) and isinstance(echoed, dict):
+                    kept = {k: echoed[k] for k in before if k in echoed}
+                    kept.update((k, v) for k, v in echoed.items() if k not in kept)
+                    theirs["senses"] = kept
         for event in reply["log"].get("events") or ():
             if isinstance(event, dict):
                 _defense_like(event)
