@@ -53,7 +53,7 @@ class Table(unittest.TestCase):
 
     def test_every_converted_entry_validates(self):
         rows = converted()
-        self.assertEqual(Counter(x["kind"] for x in rows), {"creature": 12, "spell": 6})
+        self.assertEqual(Counter(x["kind"] for x in rows), {"creature": 14, "spell": 6})
         for x in rows:
             for rule in x["rules"].values():
                 for e in rule["effects"]:

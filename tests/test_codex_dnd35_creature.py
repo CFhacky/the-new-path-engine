@@ -211,7 +211,10 @@ class Parser(unittest.TestCase):
         self.assertEqual(breath["effects"], [dict(op="energy", value="6d6", kind="fire",
                                                   target="other", save="ref", dc=16, half=True,
                                                   cone=30)])
-        self.assertEqual(card["pools"], {"breath": {"max": 1, "reset": "encounter"}})
+        # "once every 1d4 rounds": the rolled lock, not a once-per-encounter pool.
+        self.assertEqual(breath["recharge"], {"rounds": "1d4"})
+        self.assertNotIn("cost", breath)
+        self.assertNotIn("pools", card)
         self.assertTrue(any("improved grab" in x for x in card["omitted"]))
 
     def test_new_layout(self):

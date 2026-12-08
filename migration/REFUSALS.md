@@ -154,7 +154,18 @@ Field abilities run on the kernel (roster.Turn.begin_effects, roster.py:1659-167
 | --- | --- | --- | --- |
 | `new` | `field record` | 1 | no |
 | `new` | `fields name an unknown rule` | 1 | no |
-| `field` | `field zone` | 2 | no |
+| `lay_zone` | `field zone` | 2 | no |
+
+### area-records
+
+Scope: **input guard**.
+
+Persistent area abilities run on the kernel (roster.Turn.area and area_tick, roster.py:1720-1760). abilities.validate_area rejects an area record with keys or values the engine never runs (abilities.py:835), and terrain.validate rejects a zone without radius or with a malformed owner, effects or pulse; the kernel refuses the same records, and a zone without bounds or radius when it ticks.
+
+| Function | Reason | Sites | Reached by the grid |
+| --- | --- | --- | --- |
+| `check_effects` | `area record on {name}` | 1 | no |
+| `area_tick` | `area zone` | 1 | no |
 
 ### field-without-target
 
@@ -246,6 +257,7 @@ An area whose secondary target needs a value it lacks: the reference reads e['va
 
 | Function | Reason | Sites | Reached by the grid |
 | --- | --- | --- | --- |
+| `area` | `area without a target` | 1 | no |
 | `burst` | `area without a target` | 1 | no |
 | `burst` | `area without a value` | 1 | no |
 
@@ -296,7 +308,7 @@ State records the merged zones, perception, relocate/plane, sustain and roster p
 
 | Function | Reason | Sites | Reached by the grid |
 | --- | --- | --- | --- |
-| `new` | `zone record` | 1 | no |
+| `new` | `zone record` | 2 | no |
 | `new` | `fixes` | 1 | no |
 | `new` | `preserve_concealment actors` | 1 | no |
 | `new` | `roster shape` | 1 | no |
@@ -387,6 +399,19 @@ Perception runs on the kernel against unseen creatures since the invisibility po
 | `senses_in_order` | `sense order` | 1 | no |
 | `sheet_skill` | `card skills` | 1 | no |
 
+### damage-over-time
+
+Scope: **input guard**.
+
+Damage over time runs on the kernel (abilities.py Turn.afflict and Turn.dot_tick, roster.py Turn.paired). abilities.validate_dot admits only an amount, a type, rounds of 0 or more, a boolean now, saved_rounds with a save, and an ending save {save, dc}; a unit's dots record (source, group, value, kind, left > 0 or null, optional ends) or an effect of any other shape, or a source index outside the scene, is refused.
+
+| Function | Reason | Sites | Reached by the grid |
+| --- | --- | --- | --- |
+| `check_unit` | `damage over time record` | 1 | no |
+| `afflict` | `damage over time rounds` | 1 | no |
+| `afflict` | `damage over time effect` | 1 | no |
+| `dot_tick` | `damage over time source` | 1 | no |
+
 ### ability-scores
 
 Scope: **input guard**.
@@ -397,6 +422,17 @@ abilities.unit/sync_con_hp write con_hp as an integer and abilities.validate_eff
 | --- | --- | --- | --- |
 | `new` | `Constitution HP offset` | 1 | no |
 | `check_effects` | `ability terms on {name}` | 1 | no |
+
+### wfrp-characteristics
+
+Scope: **input guard**.
+
+abilities.unit/sync_tb_dr write tb_dr as an integer and abilities.validate_effect requires a profile's sb_damage to be a boolean when the sheet compiles (tests/test_wfrp_characteristics.py); the kernel refuses a state the reference never produces.
+
+| Function | Reason | Sites | Reached by the grid |
+| --- | --- | --- | --- |
+| `new` | `Toughness Bonus DR offset` | 1 | no |
+| `check_effects` | `sb_damage on {name}` | 1 | no |
 
 ### state-shape
 
@@ -483,6 +519,7 @@ The compiled sheet's shape: card keys, pools, forms, rules and effect records as
 | `check_sheet` | `provoking action on {name}` | 1 | no |
 | `check_sheet` | `cost on {name}` | 1 | no |
 | `check_sheet` | `cooldown on {name}` | 1 | no |
+| `check_sheet` | `recharge on {name}` | 1 | no |
 | `check_sheet` | `prepared on {name}` | 1 | no |
 | `check_sheet` | `rule timing on {name}` | 1 | no |
 | `check_sheet` | `rule numbers on {name}` | 1 | no |
@@ -523,6 +560,7 @@ The unit and opportunity records' shape as abilities.unit and roster.start write
 | `check_unit` | `prone flag` | 1 | no |
 | `check_unit` | `spent abilities` | 1 | no |
 | `check_unit` | `cooldowns` | 1 | no |
+| `check_unit` | `recharging abilities` | 1 | no |
 | `check_unit` | `pool balances` | 1 | no |
 | `check_unit` | `flat-footed flag` | 1 | no |
 | `check_unit` | `Power Attack amount` | 1 | no |
@@ -544,7 +582,10 @@ The unit and opportunity records' shape as abilities.unit and roster.start write
 | `check_unit` | `crippled limbs` | 1 | no |
 | `check_unit` | `critical turn state` | 1 | no |
 | `turn` | `unit record` | 1 | no |
+| `turn` | `recharging abilities` | 1 | no |
 | `turn` | `grapple hold` | 1 | no |
+| `fire` | `unit record` | 1 | no |
+| `fire` | `recharging abilities` | 1 | no |
 | `base_effect` | `grapple hold` | 1 | no |
 
 ### turn-shape
@@ -614,12 +655,23 @@ abilities.py:637 rejects by_type on a cone ('by_type cannot ride a cone: one rol
 | --- | --- | --- | --- |
 | `cone` | `by_type on a cone` | 1 | no |
 
+### quick-contest-shapes
+
+Scope: **input guard**.
+
+Shapes abilities.py validation rejects before a fight: validate_quick_contest (abilities.py:838-843: only op, target other, an integer skill, modifier and resist_modifier, a resisting attribute from RESIST, and an effect list). A subject without the resisting attribute is a rule outcome, not this class: both engines reject 'quick contest needs the subject's <attribute>'.
+
+| Function | Reason | Sites | Reached by the grid |
+| --- | --- | --- | --- |
+| `check_effects` | `quick_contest record on {name}` | 1 | no |
+| `quick_contest` | `quick_contest record` | 1 | no |
+
 ## Totals
 
-Sites: 260.
+Sites: 277.
 
 - M2 port: 1
 - M2 explicit refusal: 16
-- input guard: 231
+- input guard: 247
 - per value: 5
-- reference failure: 7
+- reference failure: 8

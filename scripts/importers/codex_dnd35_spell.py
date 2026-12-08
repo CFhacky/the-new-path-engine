@@ -10,6 +10,10 @@ table (data/codex_dnd35_spell/rules.json):
                                 "spell_level": <lowest listed level>,
                                 "rule": <rule template>, "params": [...]}}
 
+A translated row may list under "omitted" what its text offers that the rule
+leaves out (a summoning spell's lower-level options: its rule summons one
+creature the encounter declares); the receipt carries it.
+
 A row whose text needs a mechanic the engine lacks carries "gap" instead of
 "rule" (for example "needs primitive: one save for several effects"). The
 table holds engine rules and a digest of each source text, never the text.
@@ -194,7 +198,9 @@ def scope_of(rule):
     parts = []
     for e in rule["effects"]:
         who = "enemy" if e.get("target") == "other" else "caster"
-        if e["op"] == "profile":
+        if e["op"] == "summon":
+            parts.append("one creature the encounter declares")
+        elif e["op"] == "profile":
             n = len(e.get("offsets", [0]))
             kind = "ranged touch" if e.get("ranged") else "melee touch"
             parts.append(f"{kind} attack" + (f" x{n}" if n > 1 else ""))
@@ -302,6 +308,8 @@ def compile_entry(name, level, *, spell_level, concentration, cost, attack=None,
         scope=scope_of(rule),
         converter="codex_spell",
     )
+    if entry.get("omitted"):
+        receipt["omitted"] = list(entry["omitted"])
     return rule, receipt
 
 

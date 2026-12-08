@@ -7,7 +7,7 @@ ranged attack bonus (ranged). A value is either a rule, a Gap, or a
 (rule, [what the rule leaves out]) pair.
 """
 
-from .dsl import (boost, check, counter_ac, counter_replace_ac, dazed, dazzled, energy, gap,
+from .dsl import (boost, check, counter_ac, counter_replace_ac, dazed, dazzled, dot, energy, gap,
                   heal, hit, mod, ray, stance, strike, stunned, trip)
 
 G_ABILITY = "needs primitive: ability damage or drain"
@@ -156,8 +156,8 @@ M = {
     "Lightning Recovery": gap(G_REROLL),
     "Lightning Throw": (strike(hit(extra="12d6")),
                         ["30 ft. line on other creatures", "Reflex save for half"]),
-    "Lingering Inferno": (strike(hit(extra="2d6", kind="fire")),
-                          ["2d6 fire at the start of its turn for 3 rounds"]),
+    "Lingering Inferno": strike(hit(extra="2d6", kind="fire", on_hit=[
+        dot("2d6", "fire", rounds=3, group="lingering inferno")])),
     "Lion’s Roar": gap(G_TRIGGER),
     "Manticore Parry": gap(G_REDIRECT),
     "Martial Spirit": gap(G_TRIGGER),

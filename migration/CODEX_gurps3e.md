@@ -26,6 +26,8 @@ Spells and magic items compile from code:
     g3.compile_spell("Fireball", skill=14, energy=3)        # 3d burning missile
     g3.compile_spell("Major Healing", skill=13, energy=4)   # heals 8
     g3.compile_spell("Shield", skill=12, level=3)           # +3 defense, 6 fatigue
+    g3.compile_spell("Agonize", skill=14)                   # resisted by HT: helpless
+    g3.compile_spell("Hinder", skill=13, energy=3)          # resisted by HT: Dodge -3
     g3.compile_item("Smiter", st=12)                        # base weapon + Puissance/Accuracy
     g3.compile_item("Sun Staff")                            # casts Fireball at skill 16
 
@@ -34,18 +36,17 @@ Spells and magic items compile from code:
 | Codex family | Rows with text | Converted |
 |---|---:|---:|
 | gurps3e_creature | 853 | 632 |
-| gurps3e_item | 752 | 32 |
-| gurps3e_spell | 766 | 16 |
+| gurps3e_item | 752 | 45 |
+| gurps3e_spell | 766 | 18 |
 
 Run `python scripts/importers/codex_gurps3e.py --markdown` for the full gap
 table. The largest gaps:
 
 | Gap | Rows |
 |---|---:|
-| source: no combat rule in the text (utility or plot item) | 681 |
-| needs primitive: quick contest against the subject's attribute (resisted spell) | 194 |
-| source: no combat rule in the text (utility spell) | 139 |
-| needs primitive: persistent area of effect | 96 |
+| source: no combat rule in the text (utility or plot item) | 628 |
+| source: no combat rule in the text (utility spell) | 134 |
+| needs primitive: persistent area of effect | 113 |
 | source: damage not legible in the stat block (OCR) | 79 |
 | source: information spell (no combat effect) | 51 |
 | needs primitive: enchantment (item creation) | 49 |
@@ -75,10 +76,35 @@ table. The largest gaps:
     Ice Sphere and Ice Dagger.
   - Healing: Minor Healing and Major Healing.
   - Defense: Shield and Reflexes.
+  - Resisted, each a `quick_contest` of the spell skill against the subject's
+    HT: Agonize (Grimoire; overcome, the subject is helpless, `skip`, for the
+    encounter) and Hinder (Magic; Dodge -1 per point of energy, 1 to 4, for the
+    encounter; the Move reduction is omitted, the engine has no Move modifier).
 
   Damage and healing scale with the energy spent, and fatigue equals the
-  energy cost. Every other spell is classified into a named gap: resisted,
-  area, enchantment, information, blocking, multi-second casting, or utility.
+  energy cost. Every other spell is classified into a named gap: area,
+  enchantment, information, blocking, multi-second casting, or utility.
+
+- **Resisted spells.** The `quick_contest` effect (scripts/abilities.py and
+  native/src/turn.rs, tests/test_quick_contest.py) is the Resisted Spells rule
+  of GURPS Basic Set 3e (revised) p. 150-151: the caster's 3d6 roll against
+  the spell skill (a critical success works outright; over 16 the caster rolls
+  against 16 or the subject's resistance, whichever is higher; the rule names
+  a living subject, but the turn has no living flag, so the cap applies to
+  every subject), then the
+  subject's roll against its resisting attribute from the card's
+  `native_attributes` (Will falls back to IQ, as GCS derives it). The subject
+  resists when it makes the roll by at least the caster's margin: ties go to
+  the subject (Quick Contest, p. 87). 17 and 18 always fail (p. 45); critical
+  successes as p. 86. Converted 3e and GCS creature cards carry their
+  attributes as `native_attributes`. Not modelled: the -1 per hex range
+  penalty of a regular spell (p. 149; the caller folds it into `skill`), Magic
+  Resistance and Strong or Weak Will, and critical failure. A resisted row that
+  still does not convert names what it needs beyond the contest
+  (`translate.resisted_gap`): a GURPS stun, control of the subject, an
+  attribute modifier, multi-second casting, an area, a duration in seconds (no
+  GURPS second to engine turn mapping is ruled), or a resistance that is not
+  an attribute.
 - **Items.** 31 magic weapons map to a GURPS Basic Set weapon (resolved
   through GCS with `strict_book`). Accuracy adds to skill and Puissance adds
   to damage, and Might adds ST. The Sun Staff casts Fireball. Other items get

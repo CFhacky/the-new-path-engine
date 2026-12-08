@@ -608,7 +608,7 @@
  "spell|Complete Champion|Phantom Charge": {
   "sha256": "62c85c5439e1a13aeeca24237b86d8aead97803236f8bf9f2257444dfa47a051",
   "spell_level": 4,
-  "gap": "needs primitive: summoned creature card",
+  "gap": "needs primitive: teleport",
   "tags": [
    "conjuration",
    "teleportation"
@@ -626,7 +626,7 @@
  "spell|Complete Champion|Ravenous Darkness": {
   "sha256": "12a59a92918722b561a85cfbcde240c035cef1bf6024665963a353bc230b6ce1",
   "spell_level": 7,
-  "gap": "needs primitive: persistent area of effect",
+  "gap": "needs primitive: negative energy damage (heals undead)",
   "tags": [
    "necromancy",
    "darkness"
@@ -729,7 +729,7 @@
  "spell|Complete Champion|Summon Holy Symbol": {
   "sha256": "c98022a4ec100e6c51600a938c5009a8fb5fce41a8c0f6c625ba65762479bc15",
   "spell_level": 0,
-  "gap": "needs primitive: summoned creature card",
+  "gap": "no combat effect: utility",
   "tags": [
    "conjuration",
    "summoning"
@@ -1007,7 +1007,7 @@
  "spell|Complete Mage|Bloodletting": {
   "sha256": "9b589ab634f241768968ae0862f9eb6be4f10e6fcb2432f44b5522299778d908",
   "spell_level": 1,
-  "gap": "needs primitive: damage on later rounds",
+  "gap": "needs primitive: weapon charged until its next damaging hit",
   "tags": [
    "necromancy"
   ]
@@ -1015,7 +1015,7 @@
  "spell|Complete Mage|Boiling Blood": {
   "sha256": "e2ac71ac629f0845030980b556dbdf1df7c28d8e846b532acc25dbdd5a3033ef",
   "spell_level": 2,
-  "gap": "needs primitive: damage on later rounds",
+  "gap": "needs primitive: immunity of creatures immune to critical hits",
   "tags": [
    "transmutation",
    "fire"
@@ -1060,7 +1060,7 @@
  "spell|Complete Mage|Caustic Mire": {
   "sha256": "95a77e4c7acdd406f41c56d86a901548278b1abf1bedf086c3c3f5b70518e2db",
   "spell_level": 4,
-  "gap": "needs primitive: persistent area of effect",
+  "gap": "needs primitive: damage per square entered",
   "tags": [
    "conjuration",
    "creation"
@@ -1069,7 +1069,7 @@
  "spell|Complete Mage|Caustic Smoke": {
   "sha256": "04275c89b06ccc9066be3ccb1f03787ed7ffaf932e6310f2a593cfeea8b86467",
   "spell_level": 3,
-  "gap": "needs primitive: persistent area of effect",
+  "gap": "needs primitive: concealment inside an area",
   "tags": [
    "conjuration",
    "creation"
@@ -1130,7 +1130,7 @@
  "spell|Complete Mage|Choking Cobwebs": {
   "sha256": "31494d0f7c9b3223d6273d87eb3501d3000fbcca0b5c9d0ef5af8bc650e80155",
   "spell_level": 7,
-  "gap": "needs primitive: persistent area of effect",
+  "gap": "needs primitive: concealment inside an area",
   "tags": [
    "conjuration",
    "creation"
@@ -1200,7 +1200,7 @@
  "spell|Complete Mage|Deadly Lahar": {
   "sha256": "53e90b384007263cf7fa0439c51b8e7a90713183b61f4d49f4dd93dc06fd0e11",
   "spell_level": 8,
-  "gap": "needs primitive: damage on later rounds",
+  "gap": "needs primitive: damage over time on every creature in an area",
   "tags": [
    "conjuration",
    "earth",
@@ -1503,7 +1503,7 @@
  "spell|Complete Mage|Incendiary Slime": {
   "sha256": "d3dbd66c790eaf5fd76b89a1fb6131cf7ed6e1c1c086b4166a1bdaec8f0606db",
   "spell_level": 2,
-  "gap": "needs primitive: persistent area of effect",
+  "gap": "needs primitive: area that bursts when fire damage is dealt in it",
   "tags": [
    "conjuration",
    "creation"
@@ -1557,7 +1557,7 @@
  "spell|Complete Mage|Interminable Echo": {
   "sha256": "5310fce1b7d23456076a07872f5073cb27287630d1823908da8912ebfc62fa25",
   "spell_level": 4,
-  "gap": "needs primitive: damage on later rounds",
+  "gap": "needs primitive: one save or SR roll for several effects",
   "tags": [
    "illusion",
    "phantasm",
@@ -1628,7 +1628,7 @@
  "spell|Complete Mage|Lingering Flames": {
   "sha256": "6adb5406cc666ad810dcbf8b095edcc736a9db452b6144b9bde314303ad91ba7",
   "spell_level": 6,
-  "gap": "needs primitive: persistent area of effect",
+  "gap": "needs primitive: area effect on entering creatures",
   "tags": [
    "evocation",
    "fire"
@@ -1734,7 +1734,7 @@
  "spell|Complete Mage|Painful Echoes": {
   "sha256": "c0c44130109a76cd9374b4ccd23aa4c1597edd87cf469f789229d9ff60583286",
   "spell_level": 2,
-  "gap": "needs primitive: damage on later rounds",
+  "gap": "needs primitive: save each round against that round's damage",
   "tags": [
    "evocation",
    "sonic"
@@ -1754,7 +1754,7 @@
  "spell|Complete Mage|Phantasmal Strangler": {
   "sha256": "bda0627bb62916f9a56556cd47c4e6026fe526f823e1a8c583846c945e5f0052",
   "spell_level": 3,
-  "gap": "needs primitive: damage on later rounds",
+  "gap": "needs primitive: phantasm grappling its subject",
   "tags": [
    "illusion",
    "phantasm",
@@ -1789,7 +1789,7 @@
  "spell|Complete Mage|Prismatic Deluge": {
   "sha256": "4c5acc35be90af2b1cd803df8f02b18ba3cac160fc089936b4794599ca3136b7",
   "spell_level": 9,
-  "gap": "needs primitive: summoned creature card",
+  "gap": "needs primitive: random effect table",
   "tags": [
    "evocation"
   ]
@@ -1859,7 +1859,7 @@
  "spell|Complete Mage|Resounding Thunder": {
   "sha256": "5e8438e192296d9dbe1d39d91d15336bf3f55006e28a2641446430526b0c4a6f",
   "spell_level": 4,
-  "gap": "needs primitive: persistent area of effect",
+  "gap": "needs primitive: deafened condition",
   "tags": [
    "evocation",
    "sonic"
@@ -1996,7 +1996,7 @@
  "spell|Complete Mage|Summon Component": {
   "sha256": "1a93d6653f26e8a0d0878491323a70ef22ade1d6de5c22b7251942f1c4d474f2",
   "spell_level": 1,
-  "gap": "needs primitive: summoned creature card",
+  "gap": "no combat effect: utility",
   "tags": [
    "conjuration",
    "summoning"
@@ -2005,7 +2005,7 @@
  "spell|Complete Mage|Summon Weapon": {
   "sha256": "4a128548d55d9dead3808fd6857c9bed08a27d45b32417213c911b490c5b245d",
   "spell_level": 2,
-  "gap": "needs primitive: summoned creature card",
+  "gap": "needs primitive: granted weapon for a duration",
   "tags": [
    "conjuration",
    "summoning"
@@ -2059,7 +2059,7 @@
  "spell|Complete Mage|Towering Thunderhead": {
   "sha256": "ac3acf98221b3f0a6299b0d9f935cc85ed22aeb1a412024be4183543abbf6d04",
   "spell_level": 9,
-  "gap": "needs primitive: persistent area of effect",
+  "gap": "needs primitive: concealment inside an area",
   "tags": [
    "conjuration",
    "creation",
@@ -2189,7 +2189,7 @@
  "spell|Complete Scoundrel|Assassin’s Darkness": {
   "sha256": "ad6ea14468982a575be555ef4235b73e12322bd1e9750093ba5af48cbf6109a9",
   "spell_level": 4,
-  "gap": "needs primitive: persistent area of effect (concealment)",
+  "gap": "needs primitive: blinded condition",
   "tags": [
    "evocation",
    "darkness"
@@ -2198,7 +2198,7 @@
  "spell|Complete Scoundrel|Blockade": {
   "sha256": "8e4e182bf4828380dd641bddc40867b5ec0e0d7f8e6bba28315e87bd081a0c10",
   "spell_level": 1,
-  "gap": "needs primitive: summoned creature card",
+  "gap": "needs primitive: wall (persistent area of effect)",
   "tags": [
    "conjuration",
    "creation"
@@ -2447,7 +2447,7 @@
  "spell|Dragon Magic|Call Of The Twilight Defender": {
   "sha256": "ae2d360203d70645ff2d89ed494533449cf7ae7b1ce07452338e0c1586afb653",
   "spell_level": 6,
-  "gap": "needs primitive: summoned creature card",
+  "gap": "summon: the creature's sacrifice-to-heal action",
   "tags": [
    "conjuration",
    "summoning"
@@ -2869,7 +2869,7 @@
  "spell|Races of the Dragon|Gnome Blight": {
   "sha256": "91ebf1c44bef773f0e573d3e31cd1c0d0c6409c199c5fa78308991b8923e5834",
   "spell_level": 2,
-  "gap": "needs primitive: persistent area of effect",
+  "gap": "needs primitive: concealment inside an area",
   "tags": [
    "conjuration",
    "creation"
@@ -2905,7 +2905,7 @@
  "spell|Races of the Dragon|Manifest Dragon Heritage": {
   "sha256": "b48b3a169b930cd8d2f6997e44374647cad5dbb949ea379a9eed4c3a502004f2",
   "spell_level": 5,
-  "gap": "needs primitive: summoned creature card",
+  "gap": "summon: spell-granted bonuses on the created creature",
   "tags": [
    "conjuration",
    "creation"
@@ -3001,7 +3001,7 @@
  "spell|Races of the Dragon|Power Word Pain": {
   "sha256": "ca28995323095416b44a566aa253d46c8a8d1538250973af42633df60216a292",
   "spell_level": 1,
-  "gap": "needs primitive: damage on later rounds",
+  "gap": "needs primitive: duration set by the target's current hit points",
   "tags": [
    "enchantment",
    "compulsion"
@@ -3063,7 +3063,7 @@
  "spell|Races of the Dragon|Summon Aspect Of Bahamut": {
   "sha256": "9bcf6b536935c05fe608adbe58be1462e3b49fd7c25e688e4851c5848a23ba65",
   "spell_level": 7,
-  "gap": "needs primitive: summoned creature card",
+  "gap": "summon: duration is concentration",
   "tags": [
    "conjuration",
    "summoning",
@@ -3180,7 +3180,49 @@
  "spell|SRD 3.5|Acid Arrow": {
   "sha256": "403ac86daeda418195b0a4164a9b78e822772a8c3cf2ccd38fca1b9e60291456",
   "spell_level": 2,
-  "gap": "needs primitive: damage on later rounds",
+  "rule": {
+   "time": "main",
+   "verbal": true,
+   "effects": [
+    {
+     "op": "profile",
+     "accuracy": "$attack",
+     "dice": "2d4",
+     "fury": false,
+     "touch": true,
+     "damage_kind": "acid",
+     "ranged": true,
+     "max_range": {
+      "$range": "long"
+     },
+     "shoot_into_melee": true,
+     "on_hit": [
+      {
+       "op": "dot",
+       "target": "other",
+       "value": "2d4",
+       "kind": "acid",
+       "rounds": {
+        "$per": {
+         "per": 1,
+         "every": 3,
+         "max": 6,
+         "min": 0
+        }
+       },
+       "group": "codex.acid_arrow"
+      }
+     ]
+    }
+   ]
+  },
+  "params": [
+   "level",
+   "spell_level",
+   "concentration",
+   "cost",
+   "attack"
+  ],
   "tags": [
    "conjuration",
    "creation",
@@ -3190,7 +3232,7 @@
  "spell|SRD 3.5|Acid Fog": {
   "sha256": "5e4ae634fbb8bf8a06f1e0b36274b9b1ca1f896cd9697676bff857c3a7fc71f7",
   "spell_level": 6,
-  "gap": "needs primitive: persistent area of effect",
+  "gap": "needs primitive: solid fog (5-ft. speed and concealment)",
   "tags": [
    "conjuration",
    "creation",
@@ -3494,7 +3536,7 @@
  "spell|SRD 3.5|Black Tentacles": {
   "sha256": "d39c56350b5347d7bc06fe9a99917de1161d5de70855fd7b16145b3174596702",
   "spell_level": 4,
-  "gap": "needs primitive: persistent area of effect (grappling tentacles)",
+  "gap": "needs primitive: entangled or grappled condition",
   "tags": [
    "conjuration",
    "creation"
@@ -3927,7 +3969,7 @@
  "spell|SRD 3.5|Cloudkill": {
   "sha256": "5a1c77ceb6c8fc9a62415628d410801f774ee3a24b13ce580a78f71e2f198a7e",
   "spell_level": 5,
-  "gap": "needs primitive: persistent area of effect",
+  "gap": "needs primitive: moving area (drifts 10 ft. a round)",
   "tags": [
    "conjuration",
    "creation"
@@ -4028,7 +4070,7 @@
  "spell|SRD 3.5|Consecrate": {
   "sha256": "08645ae4465263a7ffa6b2b10448a030fa3a91668491aae3272f4f6ca0c9d573",
   "spell_level": 2,
-  "gap": "needs primitive: persistent area of effect",
+  "gap": "needs primitive: modifiers for undead inside an area",
   "tags": [
    "evocation",
    "good"
@@ -4150,7 +4192,7 @@
  "spell|SRD 3.5|Creeping Doom": {
   "sha256": "82a720474b695fd11235065145375ae6bc633c06103017aed178d94540d0cdb0",
   "spell_level": 7,
-  "gap": "needs primitive: summoned creature card",
+  "gap": "summon: several creatures per casting",
   "tags": [
    "conjuration",
    "summoning"
@@ -4490,7 +4532,7 @@
  "spell|SRD 3.5|Desecrate": {
   "sha256": "45cbe442022deab170fc3aa4e3ecce6522df0721089e888f8f9dadd2f3974b1c",
   "spell_level": 2,
-  "gap": "needs primitive: persistent area of effect",
+  "gap": "needs primitive: modifiers for undead inside an area",
   "tags": [
    "evocation",
    "evil"
@@ -4548,7 +4590,7 @@
  "spell|SRD 3.5|Detect Magic": {
   "sha256": "f1905df4d06b7931673bcfc4f771223473764fc8a14a62fcfed73223093d94cf",
   "spell_level": 0,
-  "gap": "needs primitive: summoned creature card",
+  "gap": "no combat effect: divination",
   "tags": [
    "divination"
   ]
@@ -4624,7 +4666,7 @@
  "spell|SRD 3.5|Dimensional Anchor": {
   "sha256": "9ae8945ceed9b2d850be0b3501fde43f1f72950a1138a58e171a3fbd3b2b3fcb",
   "spell_level": 4,
-  "gap": "needs primitive: summoned creature card",
+  "gap": "needs primitive: teleport",
   "tags": [
    "abjuration"
   ]
@@ -4632,7 +4674,7 @@
  "spell|SRD 3.5|Dimensional Lock": {
   "sha256": "98d2bbcbd8bbfafb89cfff82302aebd59cfeccd921ddf86bc25bfadc2d2569b1",
   "spell_level": 8,
-  "gap": "needs primitive: summoned creature card",
+  "gap": "needs primitive: area that blocks extradimensional travel",
   "tags": [
    "abjuration"
   ]
@@ -4716,7 +4758,7 @@
  "spell|SRD 3.5|Dispel Magic": {
   "sha256": "13a2fc919a019bd07fafb7fb6e935a64754e2b038181b358519420b0ec86f2bf",
   "spell_level": 3,
-  "gap": "needs primitive: summoned creature card",
+  "gap": "needs primitive: dispel magic",
   "tags": [
    "abjuration"
   ]
@@ -4845,7 +4887,7 @@
  "spell|SRD 3.5|Earthquake": {
   "sha256": "b83e5813e1ebbf6a8b3f9f44a1d62b2d6f504fc99799169fab6818a74d604d83",
   "spell_level": 7,
-  "gap": "needs primitive: persistent area of effect",
+  "gap": "needs primitive: terrain change",
   "tags": [
    "evocation",
    "earth"
@@ -5212,7 +5254,7 @@
  "spell|SRD 3.5|Fog Cloud": {
   "sha256": "c5d6134801e037143213f4f49895607d177765dbe0a2401e3cbec2392a32ebb4",
   "spell_level": 2,
-  "gap": "needs primitive: persistent area of effect (concealment)",
+  "gap": "needs primitive: concealment inside an area",
   "tags": [
    "conjuration",
    "creation"
@@ -5328,7 +5370,7 @@
  "spell|SRD 3.5|Gate": {
   "sha256": "cf2e86df53643d983b232f88da043668114b8d527402b619965366cb5c447906",
   "spell_level": 9,
-  "gap": "needs primitive: summoned creature card",
+  "gap": "summon: calling through a gate (instantaneous or concentration)",
   "tags": [
    "conjuration",
    "calling",
@@ -5542,7 +5584,7 @@
  "spell|SRD 3.5|Grease": {
   "sha256": "88afb5a798152ff5962931ac9fb99e07899917f905168e59c6e21cfdc4b8b9cd",
   "spell_level": 1,
-  "gap": "needs primitive: persistent area of effect",
+  "gap": "needs primitive: prone rider on a failed save",
   "tags": [
    "conjuration",
    "creation"
@@ -6074,7 +6116,7 @@
  "spell|SRD 3.5|Incendiary Cloud": {
   "sha256": "8f649aa2674d2a1c3f680a0735565dab4eef45fc360eda715efef2e373e8a28d",
   "spell_level": 8,
-  "gap": "needs primitive: persistent area of effect",
+  "gap": "needs primitive: moving area (drifts 10 ft. a round)",
   "tags": [
    "conjuration",
    "creation",
@@ -6166,7 +6208,7 @@
  "spell|SRD 3.5|Insect Plague": {
   "sha256": "0b2ce78a7839f22e42b3ebd6bc8014a8803deef58e45b1edb394e2582b15342e",
   "spell_level": 5,
-  "gap": "needs primitive: summoned creature card",
+  "gap": "summon: several creatures per casting",
   "tags": [
    "conjuration",
    "summoning"
@@ -6418,7 +6460,7 @@
  "spell|SRD 3.5|Mage's Lucubration": {
   "sha256": "a10088caf84128e63d32c6fde689285c21ab65fe92e8a56aee85372ba3f4f96a",
   "spell_level": 6,
-  "gap": "needs primitive: summoned creature card",
+  "gap": "no combat effect: utility",
   "tags": [
    "transmutation"
   ]
@@ -6470,7 +6512,7 @@
  "spell|SRD 3.5|Magic Circle against Evil": {
   "sha256": "8d4183716d29c90ad1fefef41dace3e7707aa2680403fda57589672e09644543",
   "spell_level": 3,
-  "gap": "needs primitive: summoned creature card",
+  "gap": "needs primitive: protection against an alignment",
   "tags": [
    "abjuration",
    "good"
@@ -6919,7 +6961,7 @@
  "spell|SRD 3.5|Mount": {
   "sha256": "b77d9b6445aeec10a4bfa3734925a6ee8d75437039c4a788cf27d8c2a8fbfbe9",
   "spell_level": 1,
-  "gap": "needs primitive: summoned creature card",
+  "gap": "needs primitive: mount",
   "tags": [
    "conjuration",
    "summoning"
@@ -6957,7 +6999,7 @@
  "spell|SRD 3.5|Obscuring Mist": {
   "sha256": "3252ea69835057e1adcadf1645a297c19802b9c17e70dead713c2bd606c29386",
   "spell_level": 1,
-  "gap": "needs primitive: persistent area of effect (concealment)",
+  "gap": "needs primitive: concealment inside an area",
   "tags": [
    "conjuration",
    "creation"
@@ -7266,7 +7308,7 @@
  "spell|SRD 3.5|Protection from Chaos": {
   "sha256": "c245666f91147d81118b1afdcbde632f08ed4b591feb1b617ab543b78e570ce6",
   "spell_level": 1,
-  "gap": "needs primitive: summoned creature card",
+  "gap": "needs primitive: protection against an alignment",
   "tags": [
    "abjuration",
    "lawful"
@@ -7292,7 +7334,7 @@
  "spell|SRD 3.5|Protection from Good": {
   "sha256": "22669291684b9e847615624bbc2cfbac859a1e7256d47fcfc86636862c6c7092",
   "spell_level": 1,
-  "gap": "needs primitive: summoned creature card",
+  "gap": "needs primitive: protection against an alignment",
   "tags": [
    "abjuration",
    "evil"
@@ -7301,7 +7343,7 @@
  "spell|SRD 3.5|Protection from Law": {
   "sha256": "71d90850dbea60b9e5b735cd624f587db1f839d5b4c8e52bd63edf4342e71a7d",
   "spell_level": 1,
-  "gap": "needs primitive: summoned creature card",
+  "gap": "needs primitive: protection against an alignment",
   "tags": [
    "abjuration",
    "chaotic"
@@ -7505,7 +7547,7 @@
  "spell|SRD 3.5|Repel Vermin": {
   "sha256": "06762e0ab7456fb5f87beaa4538883f350db45cb092347d8009f9facb77564a9",
   "spell_level": 3,
-  "gap": "needs primitive: persistent area of effect",
+  "gap": "needs primitive: barrier against a creature type",
   "tags": [
    "abjuration"
   ]
@@ -7737,7 +7779,7 @@
  "spell|SRD 3.5|Shadow Conjuration": {
   "sha256": "1761bc3c19ab6511f943b785de27d1d3b0b960d466e3b283d29fd8accbb71e68",
   "spell_level": 4,
-  "gap": "needs primitive: summoned creature card",
+  "gap": "needs primitive: illusion with disbelief",
   "tags": [
    "illusion",
    "shadow"
@@ -7746,7 +7788,7 @@
  "spell|SRD 3.5|Shadow Conjuration, Greater": {
   "sha256": "a14c266ff90f092653eba6522ffe10cf60792de0692ac5a0b0e1c1c7edfff01f",
   "spell_level": 7,
-  "gap": "needs primitive: summoned creature card",
+  "gap": "needs primitive: illusion with disbelief",
   "tags": [
    "illusion",
    "shadow"
@@ -7782,7 +7824,7 @@
  "spell|SRD 3.5|Shambler": {
   "sha256": "60d4ea3b3174aff0bf75a7d6d9c5cd20b4b87b1f321cb2c22776e561944d4908",
   "spell_level": 9,
-  "gap": "needs primitive: summoned creature card",
+  "gap": "summon: several creatures per casting",
   "tags": [
    "conjuration",
    "creation"
@@ -8099,7 +8141,7 @@
  "spell|SRD 3.5|Spike Growth": {
   "sha256": "4175fc284847fac6d7983f96d81feb4ab924311fce4b366fc82746707fd40d1e",
   "spell_level": 2,
-  "gap": "needs primitive: persistent area of effect",
+  "gap": "needs primitive: damage per 5 ft. moved through an area",
   "tags": [
    "transmutation"
   ]
@@ -8107,7 +8149,7 @@
  "spell|SRD 3.5|Spike Stones": {
   "sha256": "2cc57a55cf7f25f94b2a201938330a206dc2657832f61494481115243f59c062",
   "spell_level": 4,
-  "gap": "needs primitive: persistent area of effect",
+  "gap": "needs primitive: damage per 5 ft. moved through an area",
   "tags": [
    "transmutation",
    "earth"
@@ -8183,7 +8225,7 @@
  "spell|SRD 3.5|Storm of Vengeance": {
   "sha256": "48ac5572b7cdcf31ed9e9b741853fa1832f6fe9339893a72205d8e6ebc526759",
   "spell_level": 9,
-  "gap": "needs primitive: persistent area of effect",
+  "gap": "needs primitive: area whose effect changes each round",
   "tags": [
    "conjuration",
    "summoning"
@@ -8214,160 +8256,7 @@
  "spell|SRD 3.5|Summon Instrument": {
   "sha256": "4573bff06a509f62b1e7c04fa3681c8dcee836a7fd617754484879416868a5d2",
   "spell_level": 0,
-  "gap": "needs primitive: summoned creature card",
-  "tags": [
-   "conjuration",
-   "summoning"
-  ]
- },
- "spell|SRD 3.5|Summon Monster II": {
-  "sha256": "b887059564706a5f9ff3f55a2ae6b63b7f69cea79ac05ec558129b90a45b1d63",
-  "spell_level": 2,
-  "gap": "needs primitive: summoned creature card",
-  "tags": [
-   "conjuration",
-   "summoning"
-  ]
- },
- "spell|SRD 3.5|Summon Monster III": {
-  "sha256": "6d1d4c7eef677f599305d1dd331a6b201aaab18bb3042d03d021eabe9ae20da7",
-  "spell_level": 3,
-  "gap": "needs primitive: summoned creature card",
-  "tags": [
-   "conjuration",
-   "summoning"
-  ]
- },
- "spell|SRD 3.5|Summon Monster IV": {
-  "sha256": "5cf8976ae8ac0b7cd2dd1b96763c93893a98d164ebfcb4393713bf1cfa8a62fe",
-  "spell_level": 4,
-  "gap": "needs primitive: summoned creature card",
-  "tags": [
-   "conjuration",
-   "summoning"
-  ]
- },
- "spell|SRD 3.5|Summon Monster IX": {
-  "sha256": "c4230d92c4e1929d57d39df728d2988d4d45c83f19a80978f8393937635b9ac3",
-  "spell_level": 9,
-  "gap": "needs primitive: summoned creature card",
-  "tags": [
-   "conjuration",
-   "summoning"
-  ]
- },
- "spell|SRD 3.5|Summon Monster V": {
-  "sha256": "65e6626f856830c9790dd18b4abe65f832b59218fbf0ebd22e41819ee9ac06b8",
-  "spell_level": 5,
-  "gap": "needs primitive: summoned creature card",
-  "tags": [
-   "conjuration",
-   "summoning"
-  ]
- },
- "spell|SRD 3.5|Summon Monster VI": {
-  "sha256": "dd2c5ca5f137e778342301c10cf4d3846793e18a6278fa4fdd0eece62132cfef",
-  "spell_level": 6,
-  "gap": "needs primitive: summoned creature card",
-  "tags": [
-   "conjuration",
-   "summoning"
-  ]
- },
- "spell|SRD 3.5|Summon Monster VII": {
-  "sha256": "d2022801a869845edf4bd84e29c39b624283233d8407d50f2dfa44f2c1348f2c",
-  "spell_level": 7,
-  "gap": "needs primitive: summoned creature card",
-  "tags": [
-   "conjuration",
-   "summoning"
-  ]
- },
- "spell|SRD 3.5|Summon Monster VIII": {
-  "sha256": "4230375b991c49846fc8ad74526cf04da3f912d040596dfccd432c3cd1bfccd2",
-  "spell_level": 8,
-  "gap": "needs primitive: summoned creature card",
-  "tags": [
-   "conjuration",
-   "summoning"
-  ]
- },
- "spell|SRD 3.5|Summon Nature's Ally I": {
-  "sha256": "e3684481e1668ee5a6e33586d912221589476d21d7aa463ed435fcf69e590cd5",
-  "spell_level": 1,
-  "gap": "needs primitive: summoned creature card",
-  "tags": [
-   "conjuration",
-   "summoning"
-  ]
- },
- "spell|SRD 3.5|Summon Nature's Ally II": {
-  "sha256": "b82dc0f6530569ae6c4111b67431c3f73737e161a68c127856f7661f065fc6e3",
-  "spell_level": 2,
-  "gap": "needs primitive: summoned creature card",
-  "tags": [
-   "conjuration",
-   "summoning"
-  ]
- },
- "spell|SRD 3.5|Summon Nature's Ally III": {
-  "sha256": "43f30518bc2cee342ce09e5d4cd96c24756972c4e70d57494a9e7fe5bbfd8f98",
-  "spell_level": 3,
-  "gap": "needs primitive: summoned creature card",
-  "tags": [
-   "conjuration",
-   "summoning"
-  ]
- },
- "spell|SRD 3.5|Summon Nature's Ally IV": {
-  "sha256": "68202d66bb3871608b3777a8ff332e9561e301abdeeb2c99f6a40fbc7d10784e",
-  "spell_level": 4,
-  "gap": "needs primitive: summoned creature card",
-  "tags": [
-   "conjuration",
-   "summoning"
-  ]
- },
- "spell|SRD 3.5|Summon Nature's Ally IX": {
-  "sha256": "46e8d59662977b11e95773d8b4cb7caba6d2225a87b072984927c15b0e429d04",
-  "spell_level": 9,
-  "gap": "needs primitive: summoned creature card",
-  "tags": [
-   "conjuration",
-   "summoning"
-  ]
- },
- "spell|SRD 3.5|Summon Nature's Ally V": {
-  "sha256": "b313980d8ae11bb0116f170990077a51dd57b986daffc5bb5cd4af172165d8d8",
-  "spell_level": 5,
-  "gap": "needs primitive: summoned creature card",
-  "tags": [
-   "conjuration",
-   "summoning"
-  ]
- },
- "spell|SRD 3.5|Summon Nature's Ally VI": {
-  "sha256": "56dac0707ff302e618d9651a56427be0f09e253d35bb847b7e4c1fdacfaf4435",
-  "spell_level": 6,
-  "gap": "needs primitive: summoned creature card",
-  "tags": [
-   "conjuration",
-   "summoning"
-  ]
- },
- "spell|SRD 3.5|Summon Nature's Ally VII": {
-  "sha256": "d4e5c1c780b625cff689982f8cc6fed9654fd5a9e1e8652d034f191103ef0371",
-  "spell_level": 7,
-  "gap": "needs primitive: summoned creature card",
-  "tags": [
-   "conjuration",
-   "summoning"
-  ]
- },
- "spell|SRD 3.5|Summon Nature's Ally VIII": {
-  "sha256": "ab3176e18901b746de2dfc5506e381c37e4a1587a6a076eca953c63d43ecb12c",
-  "spell_level": 8,
-  "gap": "needs primitive: summoned creature card",
+  "gap": "no combat effect: utility",
   "tags": [
    "conjuration",
    "summoning"
@@ -8376,7 +8265,7 @@
  "spell|SRD 3.5|Summon Swarm": {
   "sha256": "e7b2d9cf85d89072155e641fd85b0de32047099c7817d41717ab787fd833d665",
   "spell_level": 2,
-  "gap": "needs primitive: summoned creature card",
+  "gap": "summon: duration is concentration + 2 rounds",
   "tags": [
    "conjuration",
    "summoning"
@@ -8566,7 +8455,7 @@
  "spell|SRD 3.5|Time Stop": {
   "sha256": "dfa6a797d95a7c987bcd5a3cd3b97e25e38a694f3b2c49966f1881406320b75a",
   "spell_level": 9,
-  "gap": "needs primitive: summoned creature card",
+  "gap": "needs primitive: extra rounds for the caster (time stop)",
   "tags": [
    "transmutation"
   ]
@@ -8954,7 +8843,7 @@
  "spell|SRD 3.5|Web": {
   "sha256": "6cd09c309c0a468607a366b0d37dccc7bc17e9579c681d2f6c1d2e4e3d42d935",
   "spell_level": 2,
-  "gap": "needs primitive: persistent area of effect",
+  "gap": "needs primitive: entangled or grappled condition",
   "tags": [
    "conjuration",
    "creation"
@@ -9245,7 +9134,7 @@
  "spell|Spell Compendium|Anarchic Storm": {
   "sha256": "25c38906ef7d039b2a552956bf8a58bad14e410393b42e91b0620363550b8516",
   "spell_level": 3,
-  "gap": "needs primitive: persistent area of effect",
+  "gap": "needs primitive: damage by alignment",
   "tags": [
    "conjuration",
    "creation",
@@ -9517,7 +9406,7 @@
  "spell|Spell Compendium|Aura Of Evasion": {
   "sha256": "0be57d1f38a2a2e5f57ff00d8f5cea3311e69e2ee7ee287f389e76a0aaf3fd87",
   "spell_level": 5,
-  "gap": "needs primitive: persistent area of effect",
+  "gap": "needs primitive: evasion for allies against breath weapons",
   "tags": [
    "abjuration"
   ]
@@ -9599,7 +9488,7 @@
  "spell|Spell Compendium|Awaken Undead": {
   "sha256": "af24e2496034e123967cd9079206088e9b636a8a0ad8123c1c79bebdb289a54e",
   "spell_level": 6,
-  "gap": "needs primitive: summoned creature card",
+  "gap": "no combat effect: utility",
   "tags": [
    "necromancy",
    "evil"
@@ -9616,7 +9505,7 @@
  "spell|Spell Compendium|Axiomatic Storm": {
   "sha256": "a8acc07845f0ea165b0a9fcc210822f48f550074a5dce05e15cdca31579badf5",
   "spell_level": 3,
-  "gap": "needs primitive: persistent area of effect",
+  "gap": "needs primitive: damage by alignment",
   "tags": [
    "conjuration",
    "creation",
@@ -9758,7 +9647,7 @@
  "spell|Spell Compendium|Belker Claws": {
   "sha256": "cf2f6e7cc3fcfd5ca3d93df3d7d13173f89389349471581e664192693b0bdfb0",
   "spell_level": 2,
-  "gap": "needs primitive: summoned creature card",
+  "gap": "source: text belongs to another entry",
   "tags": [
    "transmutation",
    "air"
@@ -9850,7 +9739,7 @@
  "spell|Spell Compendium|Blackfire": {
   "sha256": "e02d06fcd29ec0ace8257e2a063514ac7840ef83f6a276e495fec04de48c715c",
   "spell_level": 8,
-  "gap": "needs primitive: damage on later rounds",
+  "gap": "needs primitive: ability damage",
   "tags": [
    "necromancy",
    "evil"
@@ -9978,7 +9867,7 @@
  "spell|Spell Compendium|Blistering Radiance": {
   "sha256": "d8ac488ff347a7823b3e9ee591f9659c5264e3ede00ea570efc27f17a9df950e",
   "spell_level": 4,
-  "gap": "needs primitive: persistent area of effect",
+  "gap": "needs primitive: one SR roll for several effects (dazzled and fire)",
   "tags": [
    "evocation",
    "fire",
@@ -9988,7 +9877,7 @@
  "spell|Spell Compendium|Blood Sirocco": {
   "sha256": "73c99932f25322be19c117caf97323b04afbe503fe07068ede649cc278d23f1a",
   "spell_level": 6,
-  "gap": "needs primitive: persistent area of effect",
+  "gap": "needs primitive: forced movement",
   "tags": [
    "evocation"
   ]
@@ -10196,7 +10085,7 @@
  "spell|Spell Compendium|Breath Of The Jungle": {
   "sha256": "3886cc333ac808f8fbbfbc871810a1e3e0cdbd36233e6e7180c77326cb88589b",
   "spell_level": 1,
-  "gap": "needs primitive: persistent area of effect",
+  "gap": "needs primitive: poison and disease",
   "tags": [
    "transmutation"
   ]
@@ -10546,7 +10435,7 @@
  "spell|Spell Compendium|Cloak Of Bravery": {
   "sha256": "e6107c777ed6f8a1799ae3559cc182c9e12f78872dd1d21fcbe3d5560a01deef",
   "spell_level": 2,
-  "gap": "needs primitive: summoned creature card",
+  "gap": "needs primitive: save bonus against a descriptor",
   "tags": [
    "abjuration",
    "mind_affecting"
@@ -10614,7 +10503,7 @@
  "spell|Spell Compendium|Cloud Of Bewilderment": {
   "sha256": "8584af94a9e5101867241032abf8c0b73b05e80a81f696ca591a909e52f0de8a",
   "spell_level": 2,
-  "gap": "needs primitive: persistent area of effect",
+  "gap": "needs primitive: nauseated condition",
   "tags": [
    "conjuration"
   ]
@@ -10887,7 +10776,7 @@
  "spell|Spell Compendium|Creeping Cold, Greater": {
   "sha256": "cfe5c060ab0cbe8ead5cb04a90a0051ce10775f1924224e1a52462656fdd79c9",
   "spell_level": 4,
-  "gap": "needs primitive: damage on later rounds",
+  "gap": "needs primitive: damage that changes each round",
   "tags": [
    "transmutation",
    "cold"
@@ -10979,7 +10868,7 @@
  "spell|Spell Compendium|Dance Of The Unicorn": {
   "sha256": "683fed49efd64985ebd9e79e551b95b14f4e4c959ce5df36fb158959ebce5745",
   "spell_level": 5,
-  "gap": "needs primitive: persistent area of effect",
+  "gap": "needs primitive: save bonus for allies against gas effects",
   "tags": [
    "abjuration"
   ]
@@ -11355,7 +11244,7 @@
  "spell|Spell Compendium|Dispelling Breath": {
   "sha256": "d1019c68fe202e96817bd11c70a653501ca23f6e54667ddc54f043996b2c5355",
   "spell_level": 5,
-  "gap": "needs primitive: summoned creature card",
+  "gap": "needs primitive: breath weapon modification",
   "tags": [
    "abjuration"
   ]
@@ -11568,7 +11457,7 @@
  "spell|Spell Compendium|Doomtide": {
   "sha256": "215acb97856a351bb131316c9b5185c1ea9b08457ab9069db026751a71d60d63",
   "spell_level": 5,
-  "gap": "needs primitive: persistent area of effect",
+  "gap": "needs primitive: dazed condition",
   "tags": [
    "illusion",
    "pattern"
@@ -11817,7 +11706,7 @@
  "spell|Spell Compendium|Emerald Flame Fist": {
   "sha256": "9b2974eb4cc574290c1582d7e8723bc64a84e21a0d6e3354d31811fe7ead8418",
   "spell_level": 7,
-  "gap": "needs primitive: damage on later rounds",
+  "gap": "needs primitive: full-round action that ends an ongoing effect",
   "tags": [
    "evocation",
    "fire"
@@ -12154,7 +12043,7 @@
  "spell|Spell Compendium|Eye Of The Hurricane": {
   "sha256": "37c3393ebb8d62337da5895b32ad7499a4f6744bdecc56fb3bacce3a2ffc9fc9",
   "spell_level": 4,
-  "gap": "needs primitive: persistent area of effect",
+  "gap": "needs primitive: forced movement",
   "tags": [
    "abjuration",
    "air"
@@ -12330,7 +12219,7 @@
  "spell|Spell Compendium|Fire Spiders": {
   "sha256": "08beb17c5eb7f10bc42a8bb1b8db8886058e22dcf98a2e5d8650ae45bc470df4",
   "spell_level": 6,
-  "gap": "needs primitive: persistent area of effect",
+  "gap": "needs primitive: moving area (directed 30 ft. a round)",
   "tags": [
    "conjuration",
    "summoning",
@@ -12762,7 +12651,7 @@
  "spell|Spell Compendium|Ghoul Gauntlet": {
   "sha256": "1074a75055f50afa00277f6ebf9f951538a67b1ad7a3d741b8ee8d3f919d0980",
   "spell_level": 5,
-  "gap": "needs primitive: damage on later rounds",
+  "gap": "needs primitive: transformation at 0 hit points",
   "tags": [
    "necromancy",
    "death",
@@ -13090,7 +12979,7 @@
  "spell|Spell Compendium|Heartfire": {
   "sha256": "920e6f575ffe31b486516efeab6ff8cf0a08e76c0137c8f40bad99a02cd5a855",
   "spell_level": 2,
-  "gap": "needs primitive: damage on later rounds",
+  "gap": "needs primitive: damage over time on every creature in an area",
   "tags": [
    "evocation",
    "fire",
@@ -13244,7 +13133,7 @@
  "spell|Spell Compendium|Holy Storm": {
   "sha256": "d18bfeda55334f692a133e54e6b60f3b7b982ddcc91a8a9978441a33e5fcc3cf",
   "spell_level": 3,
-  "gap": "needs primitive: persistent area of effect",
+  "gap": "needs primitive: damage by alignment",
   "tags": [
    "conjuration",
    "creation",
@@ -13436,7 +13325,7 @@
  "spell|Spell Compendium|Illusory Feast": {
   "sha256": "b1d2f9fdf9f8d9a4a32ec7e947f50fa2580b9ff70dd35f5931bcc6d1680702c3",
   "spell_level": 5,
-  "gap": "needs primitive: persistent area of effect",
+  "gap": "needs primitive: dazed condition",
   "tags": [
    "illusion",
    "pattern",
@@ -13562,7 +13451,7 @@
  "spell|Spell Compendium|Inferno": {
   "sha256": "54803dc57b8ccfd1f11fef1f00ea58f4f37cab07c74bbb38983520682558ef51",
   "spell_level": 5,
-  "gap": "needs primitive: damage on later rounds",
+  "gap": "needs primitive: damage that changes each round",
   "tags": [
    "transmutation",
    "fire"
@@ -14091,7 +13980,7 @@
  "spell|Spell Compendium|Maelstrom": {
   "sha256": "a87cd3e58a321f54ebaf36f88f3dc5774dc81304985e0c194ca4c7c1ecbbc9e2",
   "spell_level": 8,
-  "gap": "needs primitive: persistent area of effect",
+  "gap": "needs primitive: water terrain",
   "tags": [
    "conjuration",
    "creation",
@@ -14397,7 +14286,7 @@
  "spell|Spell Compendium|Maw Of Chaos": {
   "sha256": "f49314996b6e5628c65012e2915eb9167bf09683893d532a1e4d455cf85e815e",
   "spell_level": 9,
-  "gap": "needs primitive: persistent area of effect",
+  "gap": "needs primitive: dazed condition",
   "tags": [
    "abjuration",
    "chaotic"
@@ -14538,7 +14427,7 @@
  "spell|Spell Compendium|Moon Lust": {
   "sha256": "4b92f9a3a83fcbbd597cdbc694bb70752ab87febbe37e76a122e56def303f23d",
   "spell_level": 1,
-  "gap": "needs primitive: summoned creature card",
+  "gap": "needs primitive: fascination",
   "tags": [
    "illusion",
    "pattern",
@@ -14908,7 +14797,7 @@
  "spell|Spell Compendium|Otyugh Swarm": {
   "sha256": "32ee9ade33c6915a61e29c5ea40594e8732901b39ad13dac4c0dba8f68bbd148",
   "spell_level": 9,
-  "gap": "needs primitive: summoned creature card",
+  "gap": "summon: several creatures per casting",
   "tags": [
    "conjuration",
    "creation"
@@ -14926,7 +14815,7 @@
  "spell|Spell Compendium|Perinarch": {
   "sha256": "5ed0de64b7d8dff2e651f0b2c8a3cbe2441a9c881151c724a66167878b7ca63b",
   "spell_level": 4,
-  "gap": "needs primitive: persistent area of effect",
+  "gap": "needs primitive: terrain change",
   "tags": [
    "transmutation"
   ]
@@ -14991,7 +14880,7 @@
  "spell|Spell Compendium|Phantom Bear": {
   "sha256": "4f5e4159a465e3122dc33f16a3e755df412348afc1be2d24c216132ecc0a3bcf",
   "spell_level": 9,
-  "gap": "needs primitive: summoned creature card",
+  "gap": "summon: duration is concentration",
   "tags": [
    "conjuration",
    "summoning"
@@ -15029,7 +14918,7 @@
  "spell|Spell Compendium|Phantom Wolf": {
   "sha256": "5cb7de4da7890271ea399c85b651930669da604e791240190bb58b00fac50eb6",
   "spell_level": 8,
-  "gap": "needs primitive: summoned creature card",
+  "gap": "summon: duration is concentration",
   "tags": [
    "conjuration",
    "summoning"
@@ -15038,7 +14927,7 @@
  "spell|Spell Compendium|Plague Of Rats": {
   "sha256": "dfcee8b5ceed2be938d116192387a461e6748f5495561ff988c0b62bf833c0b4",
   "spell_level": 5,
-  "gap": "needs primitive: summoned creature card",
+  "gap": "summon: several creatures per casting",
   "tags": [
    "conjuration",
    "summoning"
@@ -15056,7 +14945,7 @@
  "spell|Spell Compendium|Planar Exchange": {
   "sha256": "c528baedb727cfdc11b989a6b25d3602db8de4479567d016ff7a88fbabe2f68a",
   "spell_level": 6,
-  "gap": "needs primitive: summoned creature card",
+  "gap": "summon: exchanging places with a called creature",
   "tags": [
    "conjuration",
    "calling"
@@ -15065,7 +14954,7 @@
  "spell|Spell Compendium|Planar Exchange, Greater": {
   "sha256": "bfb9bace8b4d60f25043a1b0772bf680976b4770c8eb8057178052957cfbc454",
   "spell_level": 8,
-  "gap": "needs primitive: summoned creature card",
+  "gap": "summon: exchanging places with a called creature",
   "tags": [
    "conjuration",
    "calling"
@@ -15074,7 +14963,7 @@
  "spell|Spell Compendium|Planar Exchange, Lesser": {
   "sha256": "c5924c1882e8a15cdab966f2193bdaca1727841fa7deb9314b879ea20298ffbf",
   "spell_level": 4,
-  "gap": "needs primitive: summoned creature card",
+  "gap": "summon: exchanging places with a called creature",
   "tags": [
    "conjuration",
    "calling"
@@ -15355,7 +15244,61 @@
  "spell|Spell Compendium|Ray Of Flame": {
   "sha256": "46e33f187e00889a11c01b36736a3633f5b9599ab09bb00a38f60dbbc7873fd9",
   "spell_level": 1,
-  "gap": "needs primitive: damage on later rounds",
+  "rule": {
+   "time": "main",
+   "verbal": true,
+   "effects": [
+    {
+     "op": "profile",
+     "accuracy": "$attack",
+     "dice": {
+      "$dice": {
+       "n": {
+        "$per": {
+         "per": 1,
+         "every": 2,
+         "max": 5
+        }
+       },
+       "d": 6
+      }
+     },
+     "fury": false,
+     "touch": true,
+     "damage_kind": "fire",
+     "ranged": true,
+     "max_range": {
+      "$range": "close"
+     },
+     "shoot_into_melee": true,
+     "ray_cl": "$level",
+     "on_hit": [
+      {
+       "op": "dot",
+       "target": "other",
+       "value": "1d6",
+       "kind": "fire",
+       "now": true,
+       "save": "ref",
+       "dc": "$dc",
+       "ends": {
+        "save": "ref",
+        "dc": 15
+       },
+       "group": "codex.ray_of_flame"
+      }
+     ]
+    }
+   ]
+  },
+  "params": [
+   "level",
+   "spell_level",
+   "concentration",
+   "cost",
+   "attack",
+   "dc"
+  ],
   "tags": [
    "evocation",
    "fire"
@@ -15364,7 +15307,7 @@
  "spell|Spell Compendium|Ray Of Ice": {
   "sha256": "07b890c7535190f49f6724e92671a7bca4bb6c24ade07eadcff6d242bb9752a0",
   "spell_level": 2,
-  "gap": "needs primitive: damage on later rounds",
+  "gap": "needs primitive: held in place on a failed save",
   "tags": [
    "evocation",
    "cold"
@@ -15835,7 +15778,7 @@
  "spell|Spell Compendium|Righteous Fury": {
   "sha256": "d61344a0f88feb3d872e38f360b19fcf3377c88b9af3e5cc43fd0d9086df7ce5",
   "spell_level": 3,
-  "gap": "needs primitive: summoned creature card",
+  "gap": "needs primitive: temporary hit points",
   "tags": [
    "transmutation"
   ]
@@ -16284,7 +16227,7 @@
  "spell|Spell Compendium|Shard Storm": {
   "sha256": "4534c17849646534843b4ba5588f5bf63e1957eabfdbb0663265c93f94a63394",
   "spell_level": 5,
-  "gap": "needs primitive: damage on later rounds",
+  "gap": "needs primitive: area of continuing damage (walls, zones)",
   "tags": [
    "evocation",
    "force"
@@ -16462,7 +16405,37 @@
  "spell|Spell Compendium|Shroud Of Flame": {
   "sha256": "882e35d1339cac5ce79913cf02f8e39cedc3e5c298f36f25dd2fe6d5ab01de16",
   "spell_level": 5,
-  "gap": "needs primitive: damage on later rounds",
+  "rule": {
+   "time": "main",
+   "verbal": true,
+   "needs_sight": true,
+   "effects": [
+    {
+     "op": "dot",
+     "target": "other",
+     "value": "2d6",
+     "kind": "fire",
+     "now": true,
+     "rounds": {
+      "$per": {
+       "per": 1,
+       "every": 1,
+       "shift": 1,
+       "min": 0
+      }
+     },
+     "sr": true,
+     "cl": "$level",
+     "group": "codex.shroud_of_flame"
+    }
+   ]
+  },
+  "params": [
+   "level",
+   "spell_level",
+   "concentration",
+   "cost"
+  ],
   "tags": [
    "evocation",
    "fire"
@@ -16800,7 +16773,7 @@
  "spell|Spell Compendium|Spectral Weapon": {
   "sha256": "6ba3cb010bc214c69cb9675f49a807b6185a41c8a2c70a647deda7e6c9ddcfa5",
   "spell_level": 3,
-  "gap": "needs primitive: summoned creature card",
+  "gap": "needs primitive: granted weapon for a duration",
   "tags": [
    "illusion",
    "shadow"
@@ -16908,7 +16881,7 @@
  "spell|Spell Compendium|Spider Plague": {
   "sha256": "b1e5b80a7e0f40f80725979f323addc57492cf6309c4dce35ba6ca4d6d343bf5",
   "spell_level": 6,
-  "gap": "needs primitive: summoned creature card",
+  "gap": "summon: several creatures per casting",
   "tags": [
    "conjuration",
    "summoning"
@@ -17219,7 +17192,7 @@
  "spell|Spell Compendium|Stonehold": {
   "sha256": "3d4132c49332d47855eb40baf4d8c2ea32fdd2a4b8f4b9ecdb03c53dc07e5730",
   "spell_level": 6,
-  "gap": "needs primitive: persistent area of effect",
+  "gap": "needs primitive: area effect on entering creatures",
   "tags": [
    "conjuration",
    "creation",
@@ -17238,7 +17211,7 @@
  "spell|Spell Compendium|Storm Of Elemental Fury": {
   "sha256": "a015504fc0ce839f7e579c22744d276e25777b58bab2b06ad605b64557baac96",
   "spell_level": 7,
-  "gap": "needs primitive: persistent area of effect",
+  "gap": "needs primitive: area whose effect changes each round",
   "tags": [
    "conjuration",
    "summoning"
@@ -17247,7 +17220,7 @@
  "spell|Spell Compendium|Storm Tower": {
   "sha256": "543b6a81b1617676ef6dba7187397f99ccda7f48e87ccb54a15b413ae0f82e6a",
   "spell_level": 7,
-  "gap": "needs primitive: persistent area of effect",
+  "gap": "needs primitive: wind barrier",
   "tags": [
    "abjuration",
    "air"
@@ -17334,7 +17307,7 @@
  "spell|Spell Compendium|Summon Babau Demon": {
   "sha256": "42e04f6d608a08a7bdb402206c6c03416ecf5ea6fae84a69319598f85e3b3b56",
   "spell_level": 6,
-  "gap": "needs primitive: summoned creature card",
+  "gap": "summon: duration is concentration",
   "tags": [
    "conjuration",
    "summoning",
@@ -17345,7 +17318,7 @@
  "spell|Spell Compendium|Summon Bearded Devil": {
   "sha256": "d55e936718ed5118a180831d4268d016c0cb2edc6b263bde1dd787b0ba9c774a",
   "spell_level": 5,
-  "gap": "needs primitive: summoned creature card",
+  "gap": "summon: duration is concentration",
   "tags": [
    "conjuration",
    "summoning",
@@ -17356,7 +17329,7 @@
  "spell|Spell Compendium|Summon Bralani Eladrin": {
   "sha256": "81fb9da3b6a8e3ded1b8d7dddbd869402ba88d5b6f2048a64dd4ec4c8657861b",
   "spell_level": 5,
-  "gap": "needs primitive: summoned creature card",
+  "gap": "summon: duration is concentration",
   "tags": [
    "conjuration",
    "summoning",
@@ -17367,7 +17340,7 @@
  "spell|Spell Compendium|Summon Elemental Monolith": {
   "sha256": "6dd8720541189eec43296b785bc085caad487042404fbf9578b87f21d5096ab5",
   "spell_level": 9,
-  "gap": "needs primitive: summoned creature card",
+  "gap": "summon: duration is concentration",
   "tags": [
    "conjuration",
    "summoning"
@@ -17376,7 +17349,7 @@
  "spell|Spell Compendium|Summon Elementite Swarm": {
   "sha256": "9f4e8c01e26b18dc19b3b6a65c1878541f582faa0d402a1078225a93e1647c06",
   "spell_level": 4,
-  "gap": "needs primitive: summoned creature card",
+  "gap": "summon: duration is concentration",
   "tags": [
    "conjuration",
    "summoning"
@@ -17395,7 +17368,7 @@
  "spell|Spell Compendium|Summon Greater Elemental": {
   "sha256": "3e8608c87f1c24b90d37b5f7f2052761d590a28b025f62cd31209a3aa87028a4",
   "spell_level": 6,
-  "gap": "needs primitive: summoned creature card",
+  "gap": "summon: duration is concentration",
   "tags": [
    "conjuration",
    "summoning"
@@ -17404,7 +17377,7 @@
  "spell|Spell Compendium|Summon Hound Archon": {
   "sha256": "7b32e967d4c888c930311272536044562c8d00c28141ffc4f7f3f244c3046170",
   "spell_level": 4,
-  "gap": "needs primitive: summoned creature card",
+  "gap": "summon: duration is concentration",
   "tags": [
    "conjuration",
    "summoning",
@@ -17415,7 +17388,28 @@
  "spell|Spell Compendium|Summon Undead I": {
   "sha256": "8b64d09823d989a9187b580f78860f2b84d83cfa8b55a1ca527460a087a2fbb6",
   "spell_level": 1,
-  "gap": "needs primitive: summoned creature card",
+  "rule": {
+   "time": "main",
+   "verbal": true,
+   "full_round": true,
+   "effects": [
+    {
+     "op": "summon",
+     "duration": {
+      "$per": {
+       "per": 1,
+       "every": 1
+      }
+     }
+    }
+   ]
+  },
+  "params": [
+   "level",
+   "spell_level",
+   "concentration",
+   "cost"
+  ],
   "tags": [
    "conjuration",
    "summoning",
@@ -17425,7 +17419,31 @@
  "spell|Spell Compendium|Summon Undead Ii": {
   "sha256": "7d77e5311ce8464fda16a86e15793439a7b717d96c17947c2c575f4704819ee6",
   "spell_level": 2,
-  "gap": "needs primitive: summoned creature card",
+  "rule": {
+   "time": "main",
+   "verbal": true,
+   "full_round": true,
+   "effects": [
+    {
+     "op": "summon",
+     "duration": {
+      "$per": {
+       "per": 1,
+       "every": 1
+      }
+     }
+    }
+   ]
+  },
+  "params": [
+   "level",
+   "spell_level",
+   "concentration",
+   "cost"
+  ],
+  "omitted": [
+   "two undead of one kind from the 1st-level list"
+  ],
   "tags": [
    "conjuration",
    "summoning",
@@ -17435,7 +17453,31 @@
  "spell|Spell Compendium|Summon Undead Iii": {
   "sha256": "5ed1d3feb76d8c1ebadd75817a5c63628225d6e5b041818c133f64ceeff5868c",
   "spell_level": 3,
-  "gap": "needs primitive: summoned creature card",
+  "rule": {
+   "time": "main",
+   "verbal": true,
+   "full_round": true,
+   "effects": [
+    {
+     "op": "summon",
+     "duration": {
+      "$per": {
+       "per": 1,
+       "every": 1
+      }
+     }
+    }
+   ]
+  },
+  "params": [
+   "level",
+   "spell_level",
+   "concentration",
+   "cost"
+  ],
+  "omitted": [
+   "two undead of one kind from the 2nd-level list, or four from the 1st-level list"
+  ],
   "tags": [
    "conjuration",
    "summoning",
@@ -17445,7 +17487,31 @@
  "spell|Spell Compendium|Summon Undead V": {
   "sha256": "7237ed14947f8a07ed91c0fbd749acaeaf1c4340d75e945d46c6423da148c24d",
   "spell_level": 5,
-  "gap": "needs primitive: summoned creature card",
+  "rule": {
+   "time": "main",
+   "verbal": true,
+   "full_round": true,
+   "effects": [
+    {
+     "op": "summon",
+     "duration": {
+      "$per": {
+       "per": 1,
+       "every": 1
+      }
+     }
+    }
+   ]
+  },
+  "params": [
+   "level",
+   "spell_level",
+   "concentration",
+   "cost"
+  ],
+  "omitted": [
+   "two undead of one kind from the 4th-level list, or four from a lower-level list"
+  ],
   "tags": [
    "conjuration",
    "summoning",
@@ -17732,7 +17798,7 @@
  "spell|Spell Compendium|Transfix": {
   "sha256": "84248be6c7fadccef2a671c1536d1ebdff8fca18fc77fb5b321f78086d9350d8",
   "spell_level": 7,
-  "gap": "needs primitive: persistent area of effect",
+  "gap": "needs primitive: paralyzed condition",
   "tags": [
    "enchantment",
    "compulsion",
@@ -17751,7 +17817,7 @@
  "spell|Spell Compendium|Transmute Rock To Lava": {
   "sha256": "c92d10eb68aa5fb20129e85d9e0c320873007a23a3394cbeaab562611f521099",
   "spell_level": 9,
-  "gap": "needs primitive: persistent area of effect",
+  "gap": "needs primitive: lingering damage after leaving an area",
   "tags": [
    "transmutation",
    "earth",
@@ -17899,7 +17965,7 @@
  "spell|Spell Compendium|Unholy Storm": {
   "sha256": "e66aa8230e9c52d1a62ae184da5891b2f5a580f7829a55f813b43e255748a11b",
   "spell_level": 3,
-  "gap": "needs primitive: persistent area of effect",
+  "gap": "needs primitive: damage by alignment",
   "tags": [
    "conjuration",
    "creation",
@@ -18015,7 +18081,7 @@
  "spell|Spell Compendium|Vipergout": {
   "sha256": "6333e652c9f64c4850657eb8fa2293de98b5c14e8a16be9af76ff2c474531f26",
   "spell_level": 3,
-  "gap": "needs primitive: summoned creature card",
+  "gap": "summon: several creatures per casting",
   "tags": [
    "conjuration",
    "summoning"
@@ -18070,7 +18136,7 @@
  "spell|Spell Compendium|Vitriolic Sphere": {
   "sha256": "506235ed3977785e0085ed4322f3d10d17c376c304aaa2675a043c80cc7584a6",
   "spell_level": 5,
-  "gap": "needs primitive: damage on later rounds",
+  "gap": "needs primitive: damage over time on every creature in an area",
   "tags": [
    "conjuration",
    "creation",
@@ -18088,7 +18154,7 @@
  "spell|Spell Compendium|Vortex Of Teeth": {
   "sha256": "1ae593d17d2d470d6fb2fd2499a55d212ebef47074c192fe427994b9f16431ab",
   "spell_level": 4,
-  "gap": "needs primitive: persistent area of effect",
+  "gap": "needs primitive: hollow cylinder area",
   "tags": [
    "evocation",
    "force"
@@ -18360,7 +18426,7 @@
  "spell|Spell Compendium|Whirlwind, Greater": {
   "sha256": "8cd4446b218288b8121ea745d1636474556f48a975a78d92a3cab88ec50081c3",
   "spell_level": 9,
-  "gap": "needs primitive: persistent area of effect",
+  "gap": "needs primitive: moving area (directed 60 ft. a round)",
   "tags": [
    "evocation",
    "air"
@@ -18443,7 +18509,7 @@
  "spell|Spell Compendium|Winter’S Embrace": {
   "sha256": "a75df39483eee76ff9e8e00d4ab44f41d0b207ee584b9bfa12ad29e84928d108",
   "spell_level": 2,
-  "gap": "needs primitive: damage on later rounds",
+  "gap": "needs primitive: save each round against that round's damage",
   "tags": [
    "evocation",
    "cold"
@@ -18572,7 +18638,7 @@
  "spell|Spell Compendium|Zone Of Revelation": {
   "sha256": "11a35ced7f59afb418a411c88fe52e876895f4cf7a36a9e730ede8fb0a0c3ec1",
   "spell_level": 5,
-  "gap": "needs primitive: persistent area of effect",
+  "gap": "needs primitive: invisibility purge area",
   "tags": [
    "divination"
   ]
