@@ -236,6 +236,33 @@ class KernelTurn(unittest.TestCase):
                     self.assertIn("illegal main action Magic Missile (insufficient resources)",
                                   reasons)
 
+    def test_carried_anatomy_replays_on_the_kernel(self):
+        """The injury fields no_brain, no_head and no_neck, as a record of
+        creatures with those traits exports them, reach the next opening and
+        replay with no Unsupported."""
+        import kernel_bridge as bridge
+        from test_native_combat import kernel
+
+        exe = kernel()
+
+        def planner(state, history):
+            done = sum(1 for e in history if e["kind"] == "turn")
+            return [dict(main="Magic Missile"), {}] if done < 6 else None
+
+        for stem in ("opportunity-7", "interrupt-7"):
+            with self.subTest(stem=stem):
+                rec, t, _ = record(stem)
+                for entry in rec["actors"]:
+                    entry["injury"].update(no_brain=True, no_head=True, no_neck=True)
+                opening = h.load(rec, fresh(t), authority="simulation")
+                for unit in opening["units"]:
+                    self.assertEqual([unit["native"][k] for k in ("no_brain", "no_head", "no_neck")],
+                                     [True, True, True])
+                after, _, initial = cl.record(opening, planner, setup=dict(handoff=stem))
+                with bridge.native(exe, "replay"):
+                    check = cl.replay(after, initial, bridge.turn)
+                self.assertFalse(check["diverged"], check)
+
 
 class ReportAndJournal(unittest.TestCase):
     def test_report_and_journal_come_from_the_same_events(self):
