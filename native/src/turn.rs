@@ -1486,7 +1486,7 @@ impl Turn {
                     match st {
                         "pending" => {}
                         "casting" | "failed" if !r.contains_key("until") => want.extend(["rule", "from", "duration"]),
-                        "failed" | "active" => want.extend(["rule", "from", "duration", "until"]),
+                        "failed" | "active" | "dismissed" => want.extend(["rule", "from", "duration", "until"]),
                         _ => return unsupported("summons record"),
                     }
                     let ints_ok = ["from", "duration", "until"].iter().all(|k| r.get(*k).map_or(true, is_int));
@@ -3782,6 +3782,42 @@ impl Turn {
         Ok(())
     }
 
+    /// roster.Turn.dismiss: end the caster's active creature from rule
+    /// `e["rule"]`, the first in the encounter's summons order that is
+    /// present and within range. It draws no dice.
+    fn dismiss(&mut self, i: usize, e: &Value) -> R<()> {
+        let shape = e.as_object().is_some_and(|m| {
+            m.len() == 3 && m["rule"].is_string() && (m["range"].is_i64() || m["range"].is_u64())
+        });
+        if !shape {
+            return unsupported("dismiss effect");
+        }
+        let me = json!(self.ids[i]);
+        let active: Vec<(String, usize)> = self
+            .summon_keys
+            .iter()
+            .filter_map(|key| {
+                let r = &self.s["summons"][key.as_str()];
+                let k = self.ids.iter().position(|x| x == key)?;
+                (r["by"] == me && r["rule"] == e["rule"] && self.summoned(k) && r["state"] == json!("active"))
+                    .then(|| (key.clone(), k))
+            })
+            .collect();
+        if active.is_empty() {
+            return reject("no active summons to dismiss");
+        }
+        let range = e["range"].as_f64().unwrap_or(0.0);
+        let Some((key, _)) = active.into_iter().find(|&(_, k)| self.same_plane(i, k) && self.dist(i, k) <= range) else {
+            return reject("dismissal out of range");
+        };
+        let round = self.round;
+        let r = &mut self.s["summons"][key.as_str()];
+        r["state"] = json!("dismissed");
+        r["until"] = json!(round);
+        self.event(json!({"actor": i, "dismissed": key}));
+        Ok(())
+    }
+
     /// roster.Turn.complete_summons, at the caster's turn.
     fn complete_summons(&mut self, i: usize) {
         let me = json!(self.ids[i]);
@@ -5731,6 +5767,7 @@ impl Turn {
         // roster.Turn.effect: summons, disarms and areas first.
         match op.as_str() {
             "summon" => return self.summon(i, e),
+            "dismiss" => return self.dismiss(i, e),
             "disarm" => {
                 if e.as_object().is_some_and(|m| m.len() != 2) || e["target"] != json!("other") {
                     return unsupported("disarm effect");

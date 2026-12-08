@@ -103,6 +103,16 @@ fused_round.Defender flags all_out, is_mob, leader_down, no_head, no_neck, no_br
 | --- | --- | --- | --- |
 | `check_unit` | `defender {k}` | 1 | no |
 
+### dismiss-effect
+
+Scope: **input guard**.
+
+The dismiss effect runs on the kernel (roster.py Turn.dismiss: the caster's first active, present creature from the named rule on the same plane within range ends at the current round). combat_spells.compile_dismissal writes exactly op, rule and an integer range; any other shape is refused.
+
+| Function | Reason | Sites | Reached by the grid |
+| --- | --- | --- | --- |
+| `dismiss` | `dismiss effect` | 1 | no |
+
 ### stance
 
 Scope: **input guard**.
@@ -560,10 +570,10 @@ Records the turn reads while resolving (effects, profiles, holds, Ready triggers
 
 ## Totals
 
-Sites: 247.
+Sites: 248.
 
 - M2 port: 1
 - M2 explicit refusal: 15
-- input guard: 218
+- input guard: 219
 - per value: 6
 - reference failure: 7
