@@ -1,0 +1,273 @@
+format = "gladius.module"
+
+# Pathfinder 1e Core Rulebook Table 4-1: 35 Consolidated Skills
+
+[[skills]]
+id = "Acrobatics"
+name = "Acrobatics"
+key_stat = "DEX"
+armor_check = true
+page = 87
+
+[[skills]]
+id = "Appraise"
+name = "Appraise"
+key_stat = "INT"
+page = 90
+
+[[skills]]
+id = "Bluff"
+name = "Bluff"
+key_stat = "CHA"
+page = 90
+
+[[skills]]
+id = "Climb"
+name = "Climb"
+key_stat = "STR"
+armor_check = true
+page = 90
+
+[[skills]]
+id = "Craft (Alchemy)"
+name = "Craft (Alchemy)"
+key_stat = "INT"
+type_tags = ["Craft"]
+page = 91
+
+[[skills]]
+id = "Craft (Armorsmithing)"
+name = "Craft (Armorsmithing)"
+key_stat = "INT"
+type_tags = ["Craft"]
+page = 91
+
+[[skills]]
+id = "Craft (Weaponsmithing)"
+name = "Craft (Weaponsmithing)"
+key_stat = "INT"
+type_tags = ["Craft"]
+page = 91
+
+[[skills]]
+id = "Diplomacy"
+name = "Diplomacy"
+key_stat = "CHA"
+page = 93
+
+[[skills]]
+id = "Disable Device"
+name = "Disable Device"
+key_stat = "DEX"
+trained_only = true
+armor_check = true
+page = 94
+
+[[skills]]
+id = "Disguise"
+name = "Disguise"
+key_stat = "CHA"
+page = 95
+
+[[skills]]
+id = "Escape Artist"
+name = "Escape Artist"
+key_stat = "DEX"
+armor_check = true
+page = 95
+
+[[skills]]
+id = "Fly"
+name = "Fly"
+key_stat = "DEX"
+armor_check = true
+page = 96
+
+[[skills]]
+id = "Handle Animal"
+name = "Handle Animal"
+key_stat = "CHA"
+trained_only = true
+page = 97
+
+[[skills]]
+id = "Heal"
+name = "Heal"
+key_stat = "WIS"
+page = 98
+
+[[skills]]
+id = "Intimidate"
+name = "Intimidate"
+key_stat = "CHA"
+page = 99
+
+[[skills]]
+id = "Knowledge (Arcana)"
+name = "Knowledge (Arcana)"
+key_stat = "INT"
+trained_only = true
+type_tags = ["Knowledge"]
+page = 100
+
+[[skills]]
+id = "Knowledge (Dungeoneering)"
+name = "Knowledge (Dungeoneering)"
+key_stat = "INT"
+trained_only = true
+type_tags = ["Knowledge"]
+page = 100
+
+[[skills]]
+id = "Knowledge (Engineering)"
+name = "Knowledge (Engineering)"
+key_stat = "INT"
+trained_only = true
+type_tags = ["Knowledge"]
+page = 100
+
+[[skills]]
+id = "Knowledge (Geography)"
+name = "Knowledge (Geography)"
+key_stat = "INT"
+trained_only = true
+type_tags = ["Knowledge"]
+page = 100
+
+[[skills]]
+id = "Knowledge (History)"
+name = "Knowledge (History)"
+key_stat = "INT"
+trained_only = true
+type_tags = ["Knowledge"]
+page = 100
+
+[[skills]]
+id = "Knowledge (Local)"
+name = "Knowledge (Local)"
+key_stat = "INT"
+trained_only = true
+type_tags = ["Knowledge"]
+page = 100
+
+[[skills]]
+id = "Knowledge (Nature)"
+name = "Knowledge (Nature)"
+key_stat = "INT"
+trained_only = true
+type_tags = ["Knowledge"]
+page = 100
+
+[[skills]]
+id = "Knowledge (Nobility)"
+name = "Knowledge (Nobility)"
+key_stat = "INT"
+trained_only = true
+type_tags = ["Knowledge"]
+page = 100
+
+[[skills]]
+id = "Knowledge (Planes)"
+name = "Knowledge (Planes)"
+key_stat = "INT"
+trained_only = true
+type_tags = ["Knowledge"]
+page = 100
+
+[[skills]]
+id = "Knowledge (Religion)"
+name = "Knowledge (Religion)"
+key_stat = "INT"
+trained_only = true
+type_tags = ["Knowledge"]
+page = 100
+
+[[skills]]
+id = "Linguistics"
+name = "Linguistics"
+key_stat = "INT"
+trained_only = true
+page = 100
+
+[[skills]]
+id = "Perception"
+name = "Perception"
+key_stat = "WIS"
+page = 102
+
+[[skills]]
+id = "Perform (Oratory)"
+name = "Perform (Oratory)"
+key_stat = "CHA"
+type_tags = ["Perform"]
+page = 102
+
+[[skills]]
+id = "Perform (String Instruments)"
+name = "Perform (String Instruments)"
+key_stat = "CHA"
+type_tags = ["Perform"]
+page = 102
+
+[[skills]]
+id = "Profession"
+name = "Profession"
+key_stat = "WIS"
+trained_only = true
+type_tags = ["Profession"]
+page = 103
+
+[[skills]]
+id = "Ride"
+name = "Ride"
+key_stat = "DEX"
+armor_check = true
+page = 103
+
+[[skills]]
+id = "Sense Motive"
+name = "Sense Motive"
+key_stat = "WIS"
+page = 104
+
+[[skills]]
+id = "Sleight of Hand"
+name = "Sleight of Hand"
+key_stat = "DEX"
+trained_only = true
+armor_check = true
+page = 104
+
+[[skills]]
+id = "Spellcraft"
+name = "Spellcraft"
+key_stat = "INT"
+trained_only = true
+page = 106
+
+[[skills]]
+id = "Stealth"
+name = "Stealth"
+key_stat = "DEX"
+armor_check = true
+page = 106
+
+[[skills]]
+id = "Survival"
+name = "Survival"
+key_stat = "WIS"
+page = 107
+
+[[skills]]
+id = "Swim"
+name = "Swim"
+key_stat = "STR"
+armor_check = true
+page = 108
+
+[[skills]]
+id = "Use Magic Device"
+name = "Use Magic Device"
+key_stat = "CHA"
+trained_only = true
+page = 108

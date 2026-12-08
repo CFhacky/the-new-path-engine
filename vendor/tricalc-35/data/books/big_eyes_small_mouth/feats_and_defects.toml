@@ -1,0 +1,488 @@
+format = "gladius.module"
+
+# ==============================================================================
+# D&D 3.5e OGL — Big Eyes, Small Mouth d20 Revised (Guardians of Order, 2004)
+# Module 6: Chapter 8 New Anime Feats (13 Feats, pp. 81–86) &
+#           Chapter 9 Character and Attribute Defects (40 Defects, pp. 87–95)
+#
+# Semantic RAW & Disambiguation Notes:
+#   - Chapter 8 introduces 13 anime-specific feats costing 2 Character Points
+#     (or 1 standard feat slot) each, referenced across Gun Bunny, Hot Rod,
+#     Martial Artist, Ninja, and Samurai progressions in `besm_classes.lst`.
+#   - Chapter 9 Defects grant 1–3+ Bonus Character Points (BP) in exchange for
+#     role-playing, physical, or power-limiting drawbacks (`feat_types = ["Defect"]`).
+#   - Homonyms (`Accuracy`, `Leap Attack`, `Backlash`, `Bane`, `Concentration`,
+#     `Gluttony`, `Nemesis`, `Vulnerability`) carry ` (BESM d20)`.
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# Section 1: Chapter 8 New BESM d20 Feats (13 Feats, pp. 81–86)
+# ------------------------------------------------------------------------------
+
+[[feats]]
+id = "Accuracy (BESM d20)"
+name = "Accuracy (BESM d20)"
+feat_types = ["General", "Combat"]
+requirements = [
+  { total_bab = { min = 8 } },
+]
+summary = "Pinpoint anime marksmanship: ignore up to half/three-quarters cover modifiers and halve range-increment penalties on ranged and Special Attack rolls."
+page = 82
+
+[[feats]]
+id = "Blind-Shoot"
+name = "Blind-Shoot"
+feat_types = ["General", "Combat"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Blind-Fight" }], excluded = [], min_count = 1 } },
+]
+summary = "Reroll failed concealment miss chances once on ranged attacks against invisible or obscured foes, and suffer no extra penalty for firing ranged weapons while blinded or in total darkness."
+page = 82
+
+[[feats]]
+id = "Block Ranged Attacks"
+name = "Block Ranged Attacks"
+feat_types = ["General", "Combat"]
+requirements = [
+  { total_bab = { min = 3 } },
+]
+summary = "Use a melee weapon, shield, or armored bracer to make active Melee/Unarmed Defence parry checks against incoming arrows, thrown weapons, bullets, and ranged Special Attacks."
+page = 82
+
+[[feats]]
+id = "Concealment"
+name = "Concealment"
+feat_types = ["General"]
+requirements = [
+  { stat = { stat = "DEX", min = 13 } },
+]
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "SKILL.Sleight of Hand", operation = "add", value = { numerator = 4, denominator = 1 }, source = { source = "big_eyes_small_mouth", reason = "Concealment feat weapon-hiding bonus" } } }, source = { source = "big_eyes_small_mouth", reason = "Concealment" } },
+]
+summary = "Gain +4 bonus on Sleight of Hand / Disguise checks to conceal weapons or gadgets on your person, and stash items one size category larger than normally concealable."
+page = 83
+
+[[feats]]
+id = "Deflection"
+name = "Deflection"
+feat_types = ["General", "Combat"]
+requirements = [
+  { total_bab = { min = 6 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Block Ranged Attacks" }], excluded = [], min_count = 1 } },
+]
+summary = "Whenever you successfully block a ranged projectile or energy blast using Block Ranged Attacks, cleanly bat or slice it aside without your weapon or shield taking object damage."
+page = 83
+
+[[feats]]
+id = "Judge Opponent"
+name = "Judge Opponent"
+feat_types = ["General", "Combat"]
+requirements = [
+  { stat = { stat = "WIS", min = 13 } },
+  { skill_ranks = { specs = [{ name = "Spot", min_ranks = 5 }], min_count = 1 } },
+]
+summary = "Spend a move action sizing up a visible adversary (Sense Motive or Spot check) to gauge their relative Base Attack Bonus, Hit Point tier, Defence, and strongest combat Attribute."
+page = 83
+
+[[feats]]
+id = "Leap Attack (BESM d20)"
+name = "Leap Attack (BESM d20)"
+feat_types = ["General", "Combat"]
+requirements = [
+  { stat = { stat = "STR", min = 13 } },
+  { skill_ranks = { specs = [{ name = "Jump", min_ranks = 5 }], min_count = 1 } },
+]
+summary = "Combine a dramatic vertical or horizontal Jump check of at least 10 ft. with a melee charge attack to gain +2 on the attack roll and +1d6 bonus momentum damage (or double Power Attack bonus)."
+page = 84
+
+[[feats]]
+id = "One Shot Left"
+name = "One Shot Left"
+feat_types = ["General", "Combat"]
+requirements = [
+  { skill_ranks = { specs = [{ name = "Gun Combat", min_ranks = 1 }], min_count = 1 } },
+]
+summary = "Once per combat encounter when a firearm or Limited-Shots weapon runs out of ammunition, dramatically chamber and fire one final emergency round."
+page = 84
+
+[[feats]]
+id = "Portable Armoury"
+name = "Portable Armoury"
+feat_types = ["General", "Combat"]
+requirements = [
+  { stat = { stat = "DEX", min = 13 } },
+]
+summary = "Carry and quick-draw an improbable anime arsenal of concealed firearms, blades, grenades, and spare magazines from beneath ordinary clothing as a free action without encumbrance penalties."
+page = 84
+
+[[feats]]
+id = "Reflection"
+name = "Reflection"
+feat_types = ["General", "Combat"]
+requirements = [
+  { total_bab = { min = 9 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Deflection" }], excluded = [], min_count = 1 } },
+]
+summary = "When you beat an incoming ranged projectile or energy beam's attack roll by 5 or more using Deflection, redirect the attack straight back at the original shooter using your own attack bonus."
+page = 85
+
+[[feats]]
+id = "Sneak Attack"
+name = "Sneak Attack"
+feat_types = ["General", "Combat"]
+repeatable = true
+requirements = [
+  { stat = { stat = "DEX", min = 13 } },
+]
+summary = "Deal +1d6 extra precision damage per time this feat is taken whenever you strike a flat-footed, flanked, or unaware opponent (ranged sneak attacks apply within 30 ft.)."
+page = 85
+
+[[feats]]
+id = "Steady Hand"
+name = "Steady Hand"
+feat_types = ["General", "Combat"]
+requirements = [
+  { stat = { stat = "DEX", min = 13 } },
+]
+summary = "Ignore ranged attack penalties for firing from a moving vehicle, mount, or unstable platform, and reduce auto-fire / heavy-recoil firearm penalties by 2."
+page = 85
+
+[[feats]]
+id = "Weapons Encyclopaedia"
+name = "Weapons Encyclopaedia"
+feat_types = ["General"]
+requirements = [
+  { stat = { stat = "INT", min = 13 } },
+]
+summary = "Instantly identify the make, caliber, range, modifications, and quirks of any mundane, modern, or futuristic weapon on sight (+4 on Knowledge and Repair checks involving weaponry; operate unfamiliar firearms without penalty)."
+page = 86
+
+# ------------------------------------------------------------------------------
+# Section 2: Chapter 9 BESM d20 Character & Attribute Defects (40 Defects, pp. 87–95)
+# ------------------------------------------------------------------------------
+
+[[feats]]
+id = "Achilles Heel"
+name = "Achilles Heel"
+feat_types = ["Defect"]
+repeatable = true
+summary = "BESM Defect (+1 to +3 BP): Take double damage (ignoring Armour/Force Field) from a rare (+1 BP), uncommon (+2 BP), or common (+3 BP) attack form, element, or material."
+page = 88
+
+[[feats]]
+id = "Activation Time"
+name = "Activation Time"
+feat_types = ["Defect", "AttributeRestriction"]
+repeatable = true
+summary = "BESM Attribute Defect (+1 to +3 BP): Linked Attribute cannot be used instantaneously, requiring several combat rounds (+1 BP), a full minute (+2 BP), or an hour+ (+3 BP) of warm-up/chanting."
+page = 88
+
+[[feats]]
+id = "A Matter of Form"
+name = "A Matter of Form"
+feat_types = ["Defect"]
+repeatable = true
+summary = "BESM Defect (+1 to +3 BP): Awkward non-humanoid or monstrous/mecha chassis lacks fine manipulators or cannot fit human corridors/vehicles (-2 to -6 on fine-manipulation or social tasks)."
+page = 88
+
+[[feats]]
+id = "Backlash (BESM d20)"
+name = "Backlash (BESM d20)"
+feat_types = ["Defect", "AttributeRestriction"]
+repeatable = true
+summary = "BESM Attribute Defect (+1 to +3 BP): Linked Attribute inflicts painful feedback, stunning, or HP/Energy damage on the user whenever a check fails or each time it is invoked."
+page = 89
+
+[[feats]]
+id = "Bane (BESM d20)"
+name = "Bane (BESM d20)"
+feat_types = ["Defect"]
+repeatable = true
+summary = "BESM Defect (+1 to +3 BP): Proximity to a specific substance, talisman, or environment sickens and drains Hit Points/Energy Points every round (+1 BP rare, +2 BP common, +3 BP ubiquitous)."
+page = 89
+
+[[feats]]
+id = "Blind Fury"
+name = "Blind Fury"
+feat_types = ["Defect"]
+summary = "BESM Defect (+2 BP): When injured or triggered by a specific provocation, fail a Will save (DC 15) and fly into an indiscriminate berserk frenzy attacking friend and foe alike."
+page = 89
+
+[[feats]]
+id = "Concentration (BESM d20)"
+name = "Concentration (BESM d20)"
+feat_types = ["Defect", "AttributeRestriction"]
+repeatable = true
+summary = "BESM Attribute Defect (+1 to +3 BP): Maintaining the linked Attribute requires active Concentration each round; taking damage forces a Concentration check or the power immediately collapses."
+page = 89
+
+[[feats]]
+id = "Conditional Ownership"
+name = "Conditional Ownership"
+feat_types = ["Defect"]
+repeatable = true
+summary = "BESM Defect (+1 to +3 BP): Signature mecha, Item of Power, or Personal Gear actually belongs to a government, patron, or syndicate that restricts unauthorized deployment."
+page = 90
+
+[[feats]]
+id = "Confined Movement"
+name = "Confined Movement"
+feat_types = ["Defect"]
+repeatable = true
+summary = "BESM Defect (+1 to +3 BP): Movement is restricted to a specific medium or track (water-only, rails, roads, or tethered power cables)."
+page = 90
+
+[[feats]]
+id = "Cursed"
+name = "Cursed"
+feat_types = ["Defect"]
+repeatable = true
+summary = "BESM Defect (+1 to +3 BP): Afflicted by an anime/folkloric supernatural curse (e.g., involuntary gender/animal transformation on cold water contact, spirit magnet, or karmic taboo)."
+page = 90
+
+[[feats]]
+id = "Dependent"
+name = "Dependent"
+feat_types = ["Defect"]
+repeatable = true
+summary = "BESM Defect (+1 to +3 BP): Responsible for protecting a younger sibling, ward, or civilian love interest who regularly gets kidnapped or caught in danger."
+page = 90
+
+[[feats]]
+id = "Detectable"
+name = "Detectable"
+feat_types = ["Defect", "AttributeRestriction"]
+repeatable = true
+summary = "BESM Attribute Defect (+1 to +3 BP): Linked Attribute emits an unmistakable glowing aura, battle cry, radar spike, or energy signature that pinpoints the user's location."
+page = 90
+
+[[feats]]
+id = "Easily Distracted"
+name = "Easily Distracted"
+feat_types = ["Defect"]
+repeatable = true
+summary = "BESM Defect (+1 or +2 BP): Compulsively sidetracked by a specific obsession (pretty faces, rare sweets, dueling challenges, shiny loot), requiring a Will save to stay on mission."
+page = 91
+
+[[feats]]
+id = "Famous"
+name = "Famous"
+feat_types = ["Defect"]
+repeatable = true
+summary = "BESM Defect (+1 to +3 BP): Instantly recognized celebrity, idol, or notorious outlaw who cannot travel incognito without paparazzi, fans, or authorities swarming (+1 local, +2 national, +3 global)."
+page = 91
+
+[[feats]]
+id = "Gluttony (BESM d20)"
+name = "Gluttony (BESM d20)"
+feat_types = ["Defect"]
+repeatable = true
+summary = "BESM Defect (+1 or +2 BP): Shonen-protagonist metabolism requiring massive quantities of food daily; missing meals imposes fatigue and -2 penalties on physical and Concentration checks."
+page = 91
+
+[[feats]]
+id = "Greater Deficiency"
+name = "Greater Deficiency"
+feat_types = ["Defect"]
+repeatable = true
+summary = "BESM Defect (+1 to +3 BP): Severe weakness in physical, mental, or spiritual resilience imposing penalties on saving throws or ability checks under stress."
+page = 91
+
+[[feats]]
+id = "Handicapped"
+name = "Handicapped"
+feat_types = ["Defect"]
+repeatable = true
+summary = "BESM Defect (+1 to +3 BP): Permanent physical disability (missing limb, lame leg, chronic illness, or prosthetic dependency) hindering mobility or manual tasks."
+page = 91
+
+[[feats]]
+id = "Hunted"
+name = "Hunted"
+feat_types = ["Defect"]
+repeatable = true
+summary = "BESM Defect (+1 to +3 BP): Relentlessly pursued by bounty hunters, law enforcement, demon clans, or an evil syndicate (+1 occasional, +2 active manhunt, +3 Shoot-on-Sight priority)."
+page = 92
+
+[[feats]]
+id = "Ignorant"
+name = "Ignorant"
+feat_types = ["Defect"]
+repeatable = true
+summary = "BESM Defect (+1 to +3 BP): Fish-out-of-water background (alien, time-traveler, sheltered royal, or feral youth) imposing -4 penalties on modern cultural, technological, and streetwise checks."
+page = 92
+
+[[feats]]
+id = "Impaired Sense"
+name = "Impaired Sense"
+feat_types = ["Defect"]
+repeatable = true
+summary = "BESM Defect (+1 to +3 BP): Degraded or absent sensory modality (nearsighted without glasses, hard of hearing/deaf, color-blind, or anosmic; -4 penalty to total loss)."
+page = 92
+
+[[feats]]
+id = "Incompetent"
+name = "Incompetent"
+feat_types = ["Defect"]
+repeatable = true
+summary = "BESM Defect (+1 BP): Utterly hopeless at one non-combat skill group (e.g., Domestic Arts/Cooking or Driving), suffering a -4 penalty and unable to purchase ranks."
+page = 92
+
+[[feats]]
+id = "Intolerance"
+name = "Intolerance"
+feat_types = ["Defect"]
+repeatable = true
+summary = "BESM Defect (+1 to +3 BP): Deep-seated hostility or prejudice toward a specific faction, species, or rival school (-4 Diplomacy with that group; must pass Will save to cooperate)."
+page = 92
+
+[[feats]]
+id = "Limited Use"
+name = "Limited Use"
+feat_types = ["Defect", "AttributeRestriction"]
+repeatable = true
+summary = "BESM Attribute Defect (+1 to +9 BP): Linked Attribute is usable only a restricted number of times per day (e.g., 3/day, 1/day) or requires rare charges/ammunition."
+page = 93
+
+[[feats]]
+id = "Magical Restriction"
+name = "Magical Restriction"
+feat_types = ["Defect", "AttributeRestriction"]
+repeatable = true
+summary = "BESM Attribute Defect (+1 to +3 BP): Dynamic Sorcery or Magic requires loud incantations, two-handed somatic seals, ritual circles, or fragile paper talismans to cast."
+page = 93
+
+[[feats]]
+id = "Maximum Force"
+name = "Maximum Force"
+feat_types = ["Defect", "AttributeRestriction"]
+repeatable = true
+summary = "BESM Attribute Defect (+1 to +3 BP): Linked Special Attack or power cannot be pulled or dialed down—every activation fires at full destructive power and maximum collateral damage."
+page = 93
+
+[[feats]]
+id = "Nemesis (BESM d20)"
+name = "Nemesis (BESM d20)"
+feat_types = ["Defect"]
+repeatable = true
+summary = "BESM Defect (+1 to +3 BP): Stalked by a recurring personal rival or arch-villain dedicated to defeating or humiliating you (+1 equal peer, +2 superior foe, +3 overwhelming mastermind)."
+page = 93
+
+[[feats]]
+id = "Not So Tough"
+name = "Not So Tough"
+feat_types = ["Defect"]
+repeatable = true
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "HP", operation = "add", value = { numerator = -5, denominator = 1 }, source = { source = "big_eyes_small_mouth", reason = "Not So Tough defect" } } }, source = { source = "big_eyes_small_mouth", reason = "Not So Tough" } },
+]
+summary = "BESM Defect (+1 BP/rank, up to 3 ranks): Fragile 'glass jaw' constitution reducing maximum Hit Points by -5 HP per rank (minimum 1 HP)."
+page = 94
+
+[[feats]]
+id = "One-Way Transformation"
+name = "One-Way Transformation"
+feat_types = ["Defect", "AttributeRestriction"]
+repeatable = true
+summary = "BESM Attribute Defect (+1 to +3 BP): Linked Alternate Form or Size Change triggers easily in one direction, but reverting requires specific external conditions or extended rest."
+page = 94
+
+[[feats]]
+id = "Owned"
+name = "Owned"
+feat_types = ["Defect"]
+repeatable = true
+summary = "BESM Defect (+1 to +3 BP): Legally, contractually, or supernaturally bound to obey a master, summoner, military command, or megacorporate creator."
+page = 94
+
+[[feats]]
+id = "Part of Body"
+name = "Part of Body"
+feat_types = ["Defect", "AttributeRestriction"]
+repeatable = true
+summary = "BESM Attribute Defect (+1 to +3 BP): Linked Attribute resides in a specific limb, eye, crystal, or antenna that can be grappled, bound, covered, or targeted separately."
+page = 94
+
+[[feats]]
+id = "Phobia"
+name = "Phobia"
+feat_types = ["Defect"]
+repeatable = true
+summary = "BESM Defect (+1 to +3 BP): Irrational terror of a specific trigger (ghosts, heights, tight cockpits, thunder, insects), forcing Will saves against shaken/panicked conditions."
+page = 94
+
+[[feats]]
+id = "Poverty"
+name = "Poverty"
+feat_types = ["Defect"]
+repeatable = true
+summary = "BESM Defect (+1 to +3 BP): Perpetually broke drifter, starving student, or debt-ridden bounty hunter with minimal starting funds and recurring living-expense crises."
+page = 94
+
+[[feats]]
+id = "Recurring Nightmares"
+name = "Recurring Nightmares"
+feat_types = ["Defect"]
+repeatable = true
+summary = "BESM Defect (+1 or +2 BP): Haunted by traumatic memories or prophetic visions; failed nightly Will saves leave the character fatigued with halved natural/Energy recovery."
+page = 95
+
+[[feats]]
+id = "Red Tape"
+name = "Red Tape"
+feat_types = ["Defect"]
+repeatable = true
+summary = "BESM Defect (+1 to +3 BP): Bound by strict police rules of engagement, military chain of command, collateral-damage hearings, and bureaucratic paperwork."
+page = 95
+
+[[feats]]
+id = "Secret"
+name = "Secret"
+feat_types = ["Defect"]
+repeatable = true
+summary = "BESM Defect (+1 to +3 BP): Concealing a double identity (masked vigilante, Magical Girl, alien, or fugitive) whose exposure would endanger loved ones or ruin your life."
+page = 95
+
+[[feats]]
+id = "Shy"
+name = "Shy"
+feat_types = ["Defect"]
+repeatable = true
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "SKILL.Bluff", operation = "add", value = { numerator = -2, denominator = 1 }, source = { source = "big_eyes_small_mouth", reason = "Shy defect" } } }, source = { source = "big_eyes_small_mouth", reason = "Shy" } },
+  { phase = "feat", action = { action = "modify", modifier = { target = "SKILL.Diplomacy", operation = "add", value = { numerator = -2, denominator = 1 }, source = { source = "big_eyes_small_mouth", reason = "Shy defect" } } }, source = { source = "big_eyes_small_mouth", reason = "Shy" } },
+  { phase = "feat", action = { action = "modify", modifier = { target = "SKILL.Intimidate", operation = "add", value = { numerator = -2, denominator = 1 }, source = { source = "big_eyes_small_mouth", reason = "Shy defect" } } }, source = { source = "big_eyes_small_mouth", reason = "Shy" } },
+]
+summary = "BESM Defect (+1 or +2 BP): Acute bashfulness or social anxiety imposing -2 penalty per rank on Bluff, Diplomacy, Intimidate, Perform, and Seduction checks around strangers or crushes."
+page = 95
+
+[[feats]]
+id = "Softhearted"
+name = "Softhearted"
+feat_types = ["Defect"]
+repeatable = true
+summary = "BESM Defect (+1 or +2 BP): Compassionate anime hero code prohibiting killing helpless/sentient foes or ignoring pleas for help (Will save required to strike a lethal blow)."
+page = 95
+
+[[feats]]
+id = "Speech Impediment"
+name = "Speech Impediment"
+feat_types = ["Defect"]
+summary = "BESM Defect (+1 BP): Severe stammer, mute condition, or broken speech imposing penalties on fast-talk social checks and complicating verbal spell incantations."
+page = 95
+
+[[feats]]
+id = "Unlucky"
+name = "Unlucky"
+feat_types = ["Defect"]
+repeatable = true
+summary = "BESM Defect (+1 to +3 BP): Comedic or dramatic misfortune magnet; once per session per BP rank, the GM may force an untimely jam, pratfall, or reroll of a successful d20 roll."
+page = 95
+
+[[feats]]
+id = "Vulnerability (BESM d20)"
+name = "Vulnerability (BESM d20)"
+feat_types = ["Defect"]
+repeatable = true
+summary = "BESM Defect (+1 to +3 BP): Take +50% to +100% extra damage and suffer -4 save penalties against a broad damage category (e.g., Fire, Cold, Electricity, Sonic, or Magic)."
+page = 95

@@ -1,0 +1,701 @@
+format = "gladius.module"
+
+# ==============================================================================
+# Complete Warrior — Chapter 4: Exotic Weapons, Magic Items & Special Materials
+# (pp. 133–137, 154–158) + 2004-09 Errata
+# ==============================================================================
+
+# --- Exotic Melee Weapons — Light (3) ---
+
+[[equipment]]
+id = "Dwarven Buckler-Axe"
+name = "Dwarven Buckler-Axe"
+cost_gp = 20.0
+weight_lb = 4.0
+type_tags = ["Weapon", "Melee", "Exotic", "Slashing", "Axe", "Dwarven", "Finesseable"]
+damage = "1d6"
+crit_mult = "x3"
+crit_range = 1
+wield = "Light"
+slot = "weapon"
+proficiency = "WEAPON|Dwarven Buckler-Axe"
+material = "Steel"
+summary = "Bladed buckler-axe (+1 shield AC when not attacking with it; -1 ACP; 5% ASF). Dwarves treat as martial via weapon familiarity; can be enhanced separately as a weapon and/or shield."
+page = 156
+
+[[equipment]]
+id = "Elven Lightblade"
+name = "Elven Lightblade"
+cost_gp = 50.0
+weight_lb = 1.0
+type_tags = ["Weapon", "Melee", "Exotic", "Piercing", "Sword", "Elven", "Finesseable"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 3
+wield = "Light"
+slot = "weapon"
+proficiency = "WEAPON|Elven Lightblade"
+material = "Steel"
+summary = "Lightweight 18–20/x2 piercing short blade (1 lb.); finesseable."
+page = 157
+
+[[equipment]]
+id = "Gnome Tortoise Blade"
+name = "Gnome Tortoise Blade"
+cost_gp = 10.0
+weight_lb = 3.0
+type_tags = ["Weapon", "Melee", "Exotic", "Piercing", "Dagger", "Gnome", "Finesseable"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 2
+wield = "Light"
+slot = "weapon"
+proficiency = "WEAPON|Gnome Tortoise Blade"
+material = "Steel"
+summary = "Wrist-mounted shell blade (+1 shield AC when not attacking with it; -1 ACP; 5% ASF; 19–20/x2). Gnomes treat as martial via weapon familiarity; can be enhanced separately as a weapon and/or shield."
+page = 158
+
+# --- Exotic Melee Weapons — One-Handed (5) ---
+
+[[equipment]]
+id = "Dire Pick"
+name = "Dire Pick"
+cost_gp = 30.0
+weight_lb = 12.0
+type_tags = ["Weapon", "Melee", "Exotic", "Piercing", "Pick"]
+damage = "1d8"
+crit_mult = "x4"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "WEAPON|Dire Pick"
+material = "Steel"
+summary = "Heavy x4 piercing pick; exotic when wielded one-handed, or usable two-handed as a martial weapon."
+page = 157
+
+[[equipment]]
+id = "Elven Thinblade"
+name = "Elven Thinblade"
+cost_gp = 100.0
+weight_lb = 3.0
+type_tags = ["Weapon", "Melee", "Exotic", "Piercing", "Sword", "Elven", "Finesseable"]
+damage = "1d8"
+crit_mult = "x2"
+crit_range = 3
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "WEAPON|Elven Thinblade"
+material = "Steel"
+summary = "Slender 18–20/x2 one-handed piercing blade; eligible for Weapon Finesse despite being one-handed."
+page = 158
+
+[[equipment]]
+id = "Maul"
+name = "Maul"
+cost_gp = 15.0
+weight_lb = 20.0
+type_tags = ["Weapon", "Melee", "Exotic", "Bludgeoning", "Hammer"]
+damage = "1d10"
+crit_mult = "x3"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "WEAPON|Maul"
+material = "Steel"
+summary = "Massive 1d10/x3 warhammer; exotic when wielded one-handed, or usable two-handed as a martial weapon."
+page = 157
+
+[[equipment]]
+id = "Scourge"
+name = "Scourge"
+cost_gp = 20.0
+weight_lb = 2.0
+type_tags = ["Weapon", "Melee", "Exotic", "Slashing", "Whip", "Disarm"]
+damage = "1d8"
+crit_mult = "x2"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "WEAPON|Scourge"
+material = "Steel"
+summary = "Multitailed barbed whip dealing 1d8 lethal slashing damage; +2 bonus on opposed disarm rolls (including avoiding counter-disarm)."
+page = 158
+
+[[equipment]]
+id = "Warmace"
+name = "Warmace"
+cost_gp = 25.0
+weight_lb = 10.0
+type_tags = ["Weapon", "Melee", "Exotic", "Bludgeoning", "Mace"]
+damage = "1d12"
+crit_mult = "x2"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "WEAPON|Warmace"
+material = "Steel"
+summary = "Top-heavy 1d12 bludgeoning mace imposing -1 AC penalty while wielded; exotic one-handed, or usable two-handed as a martial weapon."
+page = 158
+
+# --- Exotic Melee Weapons — Two-Handed (5) ---
+
+[[equipment]]
+id = "Double Hammer"
+name = "Double Hammer"
+cost_gp = 70.0
+weight_lb = 18.0
+type_tags = ["Weapon", "Melee", "Exotic", "Double", "Bludgeoning", "Hammer"]
+damage = "1d8"
+crit_mult = "x3"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+proficiency = "WEAPON|Double Hammer"
+material = "Steel"
+summary = "Double weapon: primary and off-hand heads each deal 1d8 bludgeoning (x3); off-hand end treated as a light weapon when two-weapon fighting."
+page = 156
+
+[[equipment]]
+id = "Greatspear"
+name = "Greatspear"
+cost_gp = 25.0
+weight_lb = 9.0
+type_tags = ["Weapon", "Melee", "Ranged", "Thrown", "Exotic", "Reach", "Piercing", "Spear"]
+damage = "2d6"
+crit_mult = "x3"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+proficiency = "WEAPON|Greatspear"
+material = "Wood"
+summary = "Two-handed reach spear (10-ft. reach, cannot strike adjacent foes; 2d6, x3); can also be thrown with a 10-ft. range increment."
+page = 156
+
+[[equipment]]
+id = "Heavy Poleaxe"
+name = "Heavy Poleaxe"
+cost_gp = 20.0
+weight_lb = 15.0
+type_tags = ["Weapon", "Melee", "Exotic", "Reach", "Piercing", "Slashing", "Polearm"]
+damage = "2d6"
+crit_mult = "x3"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+proficiency = "WEAPON|Heavy Poleaxe"
+material = "Steel"
+summary = "Two-handed reach polearm (10-ft. reach, cannot strike adjacent foes; 2d6, x3); deals double damage when readied against a charge."
+page = 157
+
+[[equipment]]
+id = "Lajatang"
+name = "Lajatang"
+cost_gp = 90.0
+weight_lb = 7.0
+type_tags = ["Weapon", "Melee", "Exotic", "Double", "Monk", "Slashing", "Quarterstaff"]
+damage = "1d8"
+crit_mult = "x2"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+proficiency = "WEAPON|Lajatang"
+material = "Wood"
+summary = "Crescent-bladed double staff (1d8/1d8 slashing, x2); proficient Monks treat as a special monk weapon with each end usable in Flurry of Blows."
+page = 157
+
+[[equipment]]
+id = "Mancatcher"
+name = "Mancatcher"
+cost_gp = 20.0
+weight_lb = 8.0
+type_tags = ["Weapon", "Melee", "Exotic", "Reach", "Bludgeoning", "Nonlethal"]
+damage = "1d4"
+crit_mult = "x2"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+proficiency = "WEAPON|Mancatcher"
+material = "Steel"
+summary = "10-ft. reach capture pole (1d4 nonlethal, cannot strike adjacent foes); hitting a target of same size or 1 size smaller grants a free grapple check (no AoO, adding weapon attack/enhancement bonuses), can trip grappled target, and releases as a standard action."
+page = 157
+
+# --- Exotic Ranged Weapons & Ammunition (6) ---
+
+[[equipment]]
+id = "Barbed Bolas"
+name = "Barbed Bolas"
+cost_gp = 10.0
+weight_lb = 3.0
+type_tags = ["Weapon", "Ranged", "Thrown", "Exotic", "Bludgeoning", "Piercing", "Trip"]
+damage = "1d4"
+crit_mult = "x2"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "WEAPON|Bolas"
+material = "Leather"
+summary = "Thrown weapon (10-ft. range increment) dealing 1d4 lethal damage and enabling ranged trip attacks without counter-trip risk; shares Bolas proficiency and weapon feats."
+page = 155
+
+[[equipment]]
+id = "Boomerang"
+name = "Boomerang"
+cost_gp = 10.0
+weight_lb = 2.0
+type_tags = ["Weapon", "Ranged", "Thrown", "Exotic", "Bludgeoning"]
+damage = "1d4"
+crit_mult = "x2"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "WEAPON|Boomerang"
+material = "Wood"
+summary = "Curved throwing stick (20-ft. range increment); returns to thrower on a miss (attack roll vs. AC 10 to catch)."
+page = 155
+
+[[equipment]]
+id = "Greater Blowgun"
+name = "Greater Blowgun"
+cost_gp = 15.0
+weight_lb = 2.0
+type_tags = ["Weapon", "Ranged", "Exotic", "Projectile", "Piercing"]
+damage = "1d3"
+crit_mult = "x2"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+proficiency = "WEAPON|Greater Blowgun"
+material = "Wood"
+summary = "Two-handed dart blowgun (10-ft. range increment, max 5 increments; 1d3 piercing, no Str modifier to damage); reloading is a move action that provokes AoO."
+page = 155
+
+[[equipment]]
+id = "Blowgun Darts (10)"
+name = "Blowgun Darts (10)"
+cost_gp = 1.0
+weight_lb = 0.0
+type_tags = ["Ammunition", "Dart", "Package"]
+slot = "none"
+material = "Wood"
+summary = "Leather pouch of 10 greater blowgun darts (negligible weight; destroyed on hit, 50% lost/destroyed on miss; unusable in melee)."
+page = 156
+
+[[equipment]]
+id = "Greatbow"
+name = "Greatbow"
+cost_gp = 150.0
+weight_lb = 6.0
+type_tags = ["Weapon", "Ranged", "Exotic", "Projectile", "Bow", "Piercing"]
+damage = "1d10"
+crit_mult = "x3"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+proficiency = "WEAPON|Greatbow"
+material = "Wood"
+summary = "6-ft. exotic bow (120-ft. range increment; 1d10, x3; fires arrows); too unwieldy to fire while mounted; Strength penalty applies to damage."
+page = 156
+
+[[equipment]]
+id = "Composite Greatbow"
+name = "Composite Greatbow"
+cost_gp = 200.0
+weight_lb = 6.0
+type_tags = ["Weapon", "Ranged", "Exotic", "Projectile", "Bow", "Composite", "Piercing"]
+damage = "1d10"
+crit_mult = "x3"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+proficiency = "WEAPON|Greatbow"
+material = "Wood"
+summary = "6-ft. composite exotic bow (130-ft. range increment; 1d10, x3; shares Greatbow proficiency/feats); unusable while mounted; +200 gp per +1 Strength rating."
+page = 156
+
+# --- Specific Magic Armor, Weapons & Ammunition (4) ---
+
+[[equipment]]
+id = "Armor of the Unending Hunt"
+name = "Armor of the Unending Hunt"
+cost_gp = 21500.0
+weight_lb = 20.0
+armor_bonus = 7
+max_dex_bonus = 4
+armor_check_penalty = -2
+arcane_failure_percent = 20
+type_tags = ["Armor", "Light", "Mithral", "Magic", "Specific"]
+slot = "body"
+base_item = "Chainmail"
+material = "Mithral"
+summary = "+2 mithral chainmail (treated as light armor; +7 AC, max Dex +4, ACP -2, 20% ASF) granting immunity to fatigue and exhaustion. Moderate abjuration; CL 8th."
+page = 134
+
+[[equipment]]
+id = "Burrowing Arrow"
+name = "Burrowing Arrow"
+cost_gp = 167.0
+weight_lb = 0.15
+type_tags = ["Ammunition", "Arrow", "Magic", "Specific"]
+slot = "none"
+base_item = "Arrow"
+material = "Wood"
+summary = "Single +1 arrow that embeds in the wound on hit, blocking natural healing until extracted (dealing 1d8 damage) or dealing 1d8 damage immediately if magical healing forces it out. Faint necromancy; CL 4th."
+page = 135
+
+[[equipment]]
+id = "Lance of the Last Rider"
+name = "Lance of the Last Rider"
+cost_gp = 8306.0
+weight_lb = 10.0
+type_tags = ["Weapon", "Melee", "Martial", "Reach", "Piercing", "Magic", "Specific"]
+damage = "1d8"
+crit_mult = "x3"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+base_item = "Lance"
+proficiency = "WEAPON|Lance"
+material = "Wood"
+summary = "+1 lance; hitting an enemy rider on a mounted charge grants a free bull rush attempt that pushes the rider back while leaving the mount in place. Faint transmutation; CL 5th."
+page = 135
+
+[[equipment]]
+id = "Oglien's Final Answer"
+name = "Oglien's Final Answer"
+cost_gp = 26325.0
+weight_lb = 10.0
+type_tags = ["Weapon", "Melee", "Exotic", "Reach", "Piercing", "Trip", "Disarm", "Finesseable", "Magic", "Specific"]
+damage = "2d4"
+crit_mult = "x2"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+base_item = "Spiked Chain"
+proficiency = "WEAPON|Spiked Chain"
+material = "Steel"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Perform (Weapon Drill)", operation = "add", value = { numerator = 5, denominator = 1 }, source = { source = "complete_warrior", reason = "Oglien's Final Answer" } } }, source = { source = "complete_warrior", reason = "Oglien's Final Answer" } },
+]
+summary = "+2 spiked chain veiled by continuous Nondetection (DC 25 check to detect magic) granting +5 bonus on Perform (Weapon Drill) checks. Moderate transmutation and abjuration; CL 10th."
+page = 135
+
+# --- Wondrous Items (8) ---
+
+[[equipment]]
+id = "Bracers of Dawn"
+name = "Bracers of Dawn"
+cost_gp = 26000.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous", "Bracers"]
+slot = "arms"
+summary = "Paired bracers with 3-position lens dial: move action projects bullseye-lantern beam; 4/day standard action fires Searing Light (3d8 damage, 6d6 vs. undead, 6d8 vs. light-vulnerable undead). Moderate evocation; CL 6th."
+page = 135
+
+[[equipment]]
+id = "Gauntlet of the Dwarven Forge"
+name = "Gauntlet of the Dwarven Forge"
+cost_gp = 24000.0
+weight_lb = 3.0
+type_tags = ["Magic", "Wondrous", "Gauntlet"]
+slot = "hands"
+summary = "Command-activated iron gauntlet glows red-hot for 10 rounds (10-ft. torchlight): touch deals 1d6+10 fire damage, and wearer takes half fire damage (zero on successful Reflex-half save). Moderate evocation; CL 10th."
+page = 135
+
+[[equipment]]
+id = "Gauntlet of Lassitude"
+name = "Gauntlet of Lassitude"
+cost_gp = 27000.0
+weight_lb = 2.0
+type_tags = ["Magic", "Wondrous", "Gauntlet"]
+slot = "hands"
+summary = "Brass-bound leather glove: melee touch attack slows target for 5 rounds (Will DC 14 negates). Faint transmutation; CL 5th."
+page = 135
+
+[[equipment]]
+id = "Gauntlet of Utterdeath"
+name = "Gauntlet of Utterdeath"
+cost_gp = 96000.0
+weight_lb = 2.0
+type_tags = ["Magic", "Wondrous", "Gauntlet"]
+slot = "hands"
+summary = "3/day melee touch attack reduces target to cinders (Fortitude DC 20 partial; 10d6 damage on save). Strong necromancy; CL 13th."
+page = 136
+
+[[equipment]]
+id = "Sacred Scabbard"
+name = "Sacred Scabbard"
+cost_gp = 4400.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous", "Scabbard"]
+slot = "none"
+summary = "Resizes to fit any dagger, axe, or sword (including double weapons) and 3/day on command casts Bless Weapon on the sheathed weapon. Faint transmutation; CL 4th."
+page = 136
+
+[[equipment]]
+id = "Standard of Courage"
+name = "Standard of Courage"
+cost_gp = 15000.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous", "Standard"]
+slot = "none"
+summary = "When affixed to a two-handed hafted weapon (such as a halberd or lance), grants bearer and allies within 30 ft. a +4 morale bonus on saves against fear. Faint abjuration; CL 5th."
+page = 136
+
+[[equipment]]
+id = "Standard of Heroism"
+name = "Standard of Heroism"
+cost_gp = 40000.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous", "Standard"]
+slot = "none"
+summary = "As Standard of Courage (+4 morale vs. fear in 30 ft.), plus bearer and allies within 30 ft. gain +2 morale bonus on attack rolls, saves, and skill checks. Faint enchantment and abjuration; CL 5th."
+page = 136
+
+[[equipment]]
+id = "Standard of No Retreat"
+name = "Standard of No Retreat"
+cost_gp = 145000.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous", "Standard"]
+slot = "none"
+summary = "As Standard of Courage (+4 morale vs. fear in 30 ft.), plus blocks outward extradimensional travel within 30 ft. (as Dimensional Anchor) and forces creatures attempting to flee the 30-ft. area to pass a DC 19 Will save. Moderate abjuration; CL 11th."
+page = 136
+
+# ==============================================================================
+# Magic Armor/Shield & Weapon Special Abilities + Special Materials (pp. 133–137)
+# ==============================================================================
+
+# --- Armor & Shield Special Abilities (4) ---
+
+[[equipment_modifiers]]
+id = "Anti-Impact"
+name = "Anti-Impact"
+cost_gp = 2000.0
+type_tags = ["Magic", "Armor"]
+item_types = ["Enhancement", "Armor"]
+summary = "Halves whole-body bludgeoning damage (such as constriction and falling damage); no extra reduction against normal weapon hits. Faint abjuration; CL 4th (+2,000 gp)."
+page = 133
+
+[[equipment_modifiers]]
+id = "Axeblock"
+name = "Axeblock"
+plus = 2
+type_tags = ["Magic", "Armor", "Shield"]
+item_types = ["Enhancement"]
+damage_reduction = ["5/bludgeoning or piercing"]
+summary = "Grants DR 5/bludgeoning or piercing (against slashing weapons). Combining two of Axeblock/Hammerblock/Spearblock on one item leaves DR 5 bypassed only by the damage type shared by both. Moderate abjuration; CL 11th (+2 bonus)."
+page = 133
+
+[[equipment_modifiers]]
+id = "Hammerblock"
+name = "Hammerblock"
+plus = 2
+type_tags = ["Magic", "Armor", "Shield"]
+item_types = ["Enhancement"]
+damage_reduction = ["5/piercing or slashing"]
+summary = "Grants DR 5/piercing or slashing (against bludgeoning weapons). Moderate abjuration; CL 11th (+2 bonus)."
+page = 134
+
+[[equipment_modifiers]]
+id = "Spearblock"
+name = "Spearblock"
+plus = 2
+type_tags = ["Magic", "Armor", "Shield"]
+item_types = ["Enhancement"]
+damage_reduction = ["5/bludgeoning or slashing"]
+summary = "Grants DR 5/bludgeoning or slashing (against piercing weapons). Moderate abjuration; CL 11th (+2 bonus)."
+page = 134
+
+# --- Weapon Special Abilities (8) ---
+
+[[equipment_modifiers]]
+id = "Blood Seeking"
+name = "Blood Seeking"
+plus = 1
+type_tags = ["Magic", "Weapon", "Ranged", "Ammunition"]
+item_types = ["Enhancement"]
+summary = "Projectile ammunition curves around barriers to negate AC cover bonuses against known living targets with an unobstructed path (concealment miss chance still applies; ineffective vs. constructs, oozes, plants, and undead). Moderate divination; CL 9th (+1 bonus)."
+page = 134
+
+[[equipment_modifiers]]
+id = "Deflecting"
+name = "Deflecting"
+plus = 1
+type_tags = ["Magic", "Weapon", "Melee"]
+item_types = ["Enhancement", "Melee"]
+summary = "While wielding a melee weapon of your size or larger (aware and not flat-footed), 1/round make a Reflex save (DC 20 + ranged weapon enhancement bonus) to deflect one ranged weapon hit. Faint transmutation; CL 5th (+1 bonus)."
+page = 134
+
+[[equipment_modifiers]]
+id = "Disarming"
+name = "Disarming"
+plus = 2
+type_tags = ["Magic", "Weapon"]
+item_types = ["Enhancement", "Weapon"]
+summary = "On a melee weapon, negates defender's weapon-size and two-handed disarm bonuses; on a non-thrown ranged weapon, allows ranged disarm attacks (ignoring weapon size, though defender keeps +4 two-handed bonus). Moderate transmutation; CL 11th (+2 bonus)."
+page = 134
+
+[[equipment_modifiers]]
+id = "Exit Wound"
+name = "Exit Wound"
+plus = 2
+type_tags = ["Magic", "Weapon", "Ranged", "Ammunition"]
+item_types = ["Enhancement"]
+summary = "Deals +1d6 damage to living targets and propels projectile along a straight line beyond the target, attacking subsequent creatures with the same roll (+4 cumulative AC per prior target; stops on objects). Moderate transmutation; CL 8th (+2 bonus)."
+page = 134
+
+[[equipment_modifiers]]
+id = "Explosive (Melee)"
+name = "Explosive (Melee)"
+plus = 2
+type_tags = ["Magic", "Weapon", "Melee"]
+item_types = ["Enhancement", "Melee"]
+summary = "Each hit deals 2d4 damage to all creatures in a 5-ft. burst including target and adjacent creatures (Reflex DC 15 half). Moderate transmutation; CL 10th (+2 bonus)."
+page = 134
+
+[[equipment_modifiers]]
+id = "Explosive (Ranged)"
+name = "Explosive (Ranged)"
+plus = 3
+type_tags = ["Magic", "Weapon", "Ranged", "Ammunition"]
+item_types = ["Enhancement", "Ranged"]
+summary = "Each ranged hit deals 2d4 damage to all creatures in a 5-ft. burst including target (Reflex DC 15 half; bestowed on projectile ammunition). Moderate transmutation; CL 10th (+3 bonus)."
+page = 134
+
+[[equipment_modifiers]]
+id = "Knockback"
+name = "Knockback"
+plus = 3
+type_tags = ["Magic", "Weapon", "Ranged", "Ammunition"]
+item_types = ["Enhancement", "Ranged"]
+summary = "Each ranged hit initiates a free bull rush (no AoO) treated as a Medium creature with +8 Str modifier pushing the target as far back as possible. Moderate evocation; CL 11th (+3 bonus)."
+page = 135
+
+[[equipment_modifiers]]
+id = "Last Resort"
+name = "Last Resort"
+plus = 1
+type_tags = ["Magic", "Weapon", "Melee", "Light"]
+item_types = ["Enhancement", "Melee"]
+summary = "Light melee weapon incurs no -4 attack penalty in a grapple and deals +1d6 damage in a grapple per size category the foe exceeds the wielder. Moderate transmutation; CL 7th (+1 bonus)."
+page = 135
+
+# --- Special Materials (9) ---
+
+[[equipment_modifiers]]
+id = "Pandemonic Silver (Light Weapon)"
+name = "Pandemonic Silver (Light Weapon)"
+cost_gp = 9000.0
+type_tags = ["BaseMaterial", "MasterworkQuality", "Weapon", "Light"]
+item_types = ["Metal", "Silver", "Masterwork"]
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "COMBAT.TOHIT", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Enhancement", source = { source = "complete_warrior", reason = "Pandemonic Silver masterwork" } } }, source = { source = "complete_warrior", reason = "Pandemonic Silver masterwork" } },
+  { phase = "equipment", action = { action = "modify", modifier = { target = "COMBAT.DAMAGE", operation = "add", value = { numerator = -1, denominator = 1 }, source = { source = "complete_warrior", reason = "Pandemonic Silver damage penalty" } } }, source = { source = "complete_warrior", reason = "Pandemonic Silver damage penalty" } },
+]
+summary = "Hardness 8, 10 hp/in.; bypasses DR/silver (-1 damage, min 1; masterwork included). Drawing weapon emits a 30-ft. mind-affecting scream forcing Will save to avoid cowering for 1d4 rounds (DC 10 in calm/light wind up to DC 28 in tornado)."
+page = 136
+
+[[equipment_modifiers]]
+id = "Pandemonic Silver (One-Handed Weapon)"
+name = "Pandemonic Silver (One-Handed Weapon)"
+cost_gp = 11000.0
+type_tags = ["BaseMaterial", "MasterworkQuality", "Weapon", "OneHanded"]
+item_types = ["Metal", "Silver", "Masterwork"]
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "COMBAT.TOHIT", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Enhancement", source = { source = "complete_warrior", reason = "Pandemonic Silver masterwork" } } }, source = { source = "complete_warrior", reason = "Pandemonic Silver masterwork" } },
+  { phase = "equipment", action = { action = "modify", modifier = { target = "COMBAT.DAMAGE", operation = "add", value = { numerator = -1, denominator = 1 }, source = { source = "complete_warrior", reason = "Pandemonic Silver damage penalty" } } }, source = { source = "complete_warrior", reason = "Pandemonic Silver damage penalty" } },
+]
+summary = "One-handed slashing/piercing pandemonic silver weapon (+11,000 gp, masterwork included): bypasses DR/silver (-1 damage) and unleashes 30-ft. wind-scaled cowering scream (Will DC 10–28) when drawn."
+page = 136
+
+[[equipment_modifiers]]
+id = "Pandemonic Silver (Two-Handed Weapon)"
+name = "Pandemonic Silver (Two-Handed Weapon)"
+cost_gp = 13000.0
+type_tags = ["BaseMaterial", "MasterworkQuality", "Weapon", "TwoHanded"]
+item_types = ["Metal", "Silver", "Masterwork"]
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "COMBAT.TOHIT", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Enhancement", source = { source = "complete_warrior", reason = "Pandemonic Silver masterwork" } } }, source = { source = "complete_warrior", reason = "Pandemonic Silver masterwork" } },
+  { phase = "equipment", action = { action = "modify", modifier = { target = "COMBAT.DAMAGE", operation = "add", value = { numerator = -1, denominator = 1 }, source = { source = "complete_warrior", reason = "Pandemonic Silver damage penalty" } } }, source = { source = "complete_warrior", reason = "Pandemonic Silver damage penalty" } },
+]
+summary = "Two-handed slashing/piercing pandemonic silver weapon (+13,000 gp, masterwork included): bypasses DR/silver (-1 damage) and unleashes 30-ft. wind-scaled cowering scream (Will DC 10–28) when drawn."
+page = 136
+
+[[equipment_modifiers]]
+id = "Susalian Chainweave (Light Armor)"
+name = "Susalian Chainweave (Light Armor)"
+cost_gp = 28000.0
+type_tags = ["BaseMaterial", "MasterworkQuality", "Armor", "Light"]
+item_types = ["Metal", "Masterwork"]
+armor_check_penalty_delta = 1
+damage_reduction = ["3/piercing"]
+summary = "Triple-linked metal armor (+28,000 gp, masterwork included) granting DR 3/piercing."
+page = 136
+
+[[equipment_modifiers]]
+id = "Susalian Chainweave (Medium Armor)"
+name = "Susalian Chainweave (Medium Armor)"
+cost_gp = 35000.0
+type_tags = ["BaseMaterial", "MasterworkQuality", "Armor", "Medium"]
+item_types = ["Metal", "Masterwork"]
+armor_check_penalty_delta = 1
+damage_reduction = ["3/piercing"]
+summary = "Triple-linked metal medium armor (+35,000 gp, masterwork included) granting DR 3/piercing."
+page = 136
+
+[[equipment_modifiers]]
+id = "Susalian Chainweave (Heavy Armor)"
+name = "Susalian Chainweave (Heavy Armor)"
+cost_gp = 42000.0
+type_tags = ["BaseMaterial", "MasterworkQuality", "Armor", "Heavy"]
+item_types = ["Metal", "Masterwork"]
+armor_check_penalty_delta = 1
+damage_reduction = ["3/piercing"]
+summary = "Triple-linked metal heavy armor (+42,000 gp, masterwork included) granting DR 3/piercing."
+page = 136
+
+[[equipment_modifiers]]
+id = "Thinaun (Light Weapon)"
+name = "Thinaun (Light Weapon)"
+cost_gp = 10000.0
+type_tags = ["BaseMaterial", "MasterworkQuality", "Weapon", "Light"]
+item_types = ["Metal", "Masterwork"]
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "COMBAT.TOHIT", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Enhancement", source = { source = "complete_warrior", reason = "Thinaun masterwork" } } }, source = { source = "complete_warrior", reason = "Thinaun masterwork" } },
+]
+summary = "Dark soul-trapping steel (+10,000 gp, hardness 12, 10 hp/in., masterwork included): absorbs the soul of any creature that dies while touching the weapon (max 1 soul; blocks Raise Dead/Resurrection unless caster holds the weapon)."
+page = 136
+
+[[equipment_modifiers]]
+id = "Thinaun (One-Handed Weapon)"
+name = "Thinaun (One-Handed Weapon)"
+cost_gp = 15000.0
+type_tags = ["BaseMaterial", "MasterworkQuality", "Weapon", "OneHanded"]
+item_types = ["Metal", "Masterwork"]
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "COMBAT.TOHIT", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Enhancement", source = { source = "complete_warrior", reason = "Thinaun masterwork" } } }, source = { source = "complete_warrior", reason = "Thinaun masterwork" } },
+]
+summary = "One-handed melee thinaun weapon (+15,000 gp, hardness 12, 10 hp/in., masterwork included): traps the soul of a creature slain while in contact with the blade (max 1 soul)."
+page = 136
+
+[[equipment_modifiers]]
+id = "Thinaun (Two-Handed Weapon)"
+name = "Thinaun (Two-Handed Weapon)"
+cost_gp = 20000.0
+type_tags = ["BaseMaterial", "MasterworkQuality", "Weapon", "TwoHanded"]
+item_types = ["Metal", "Masterwork"]
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "COMBAT.TOHIT", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Enhancement", source = { source = "complete_warrior", reason = "Thinaun masterwork" } } }, source = { source = "complete_warrior", reason = "Thinaun masterwork" } },
+]
+summary = "Two-handed melee thinaun weapon (+20,000 gp, hardness 12, 10 hp/in., masterwork included): traps the soul of a creature slain while in contact with the blade (max 1 soul)."
+page = 136

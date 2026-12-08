@@ -1,0 +1,1840 @@
+format = "gladius.module"
+
+# ==============================================================================
+# Tome of Magic — Chapter 3: Truename Magic (pp. 191–272)
+# Skill (Truespeak), Base Class (Truenamer), 5 Prestige Classes,
+# 65 Utterances (43 Evolving Mind, 10 Crafted Tool, 12 Perfected Map),
+# 20 Truename & Recitation Feats, 20 Truename Vancian Spells,
+# 4 Truename Magic Items (deduplicated vs. MIC), and 5 Truename Monsters
+# ==============================================================================
+
+# ==============================================================================
+# Skill (1 — p. 195)
+# ==============================================================================
+
+[[skills]]
+id = "Truespeak"
+name = "Truespeak"
+key_stat = "INT"
+trained_only = true
+armor_check = false
+page = 195
+
+# ==============================================================================
+# Base & Prestige Classes (6)
+# ==============================================================================
+
+[[classes]]
+id = "Truenamer"
+name = "Truenamer"
+zh_name = "真名师"
+description = "Scholar of the cosmic lexicon who speaks reversible creature utterances (Evolving Mind), item utterances (Crafted Tool), and terrain utterances (Perfected Map) via Intelligence-based Truespeak checks governed by the Laws of Resistance and Sequence."
+kind = "base"
+hit_die = 6
+max_level = 20
+attack = "three_quarter"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 4
+class_skills = ["Concentration", "TYPE.Craft", "TYPE.Knowledge", "Perform (Oratory)", "Truespeak", "Use Magic Device"]
+page = 198
+effects = [
+  { phase = "class", action = { action = "define_variable", name = "TruenamerEvolvingMindKnown", expression = "ClassLevel_truenamer" }, source = { source = "truenamer_w5", rule_id = "35e:truenamer_w5:truenamer:truenamerevolvingmindknown", reason = "Truenamer: TruenamerEvolvingMindKnown (p. 198)" } },
+  { phase = "class", action = { action = "define_variable", name = "TruenamerCraftedToolKnown", expression = "if(ClassLevel_truenamer>=4,1+floor((ClassLevel_truenamer-4)/3),0)" }, source = { source = "truenamer_w5", rule_id = "35e:truenamer_w5:truenamer:truenamercraftedtoolknown", reason = "Truenamer: TruenamerCraftedToolKnown (p. 198)" } },
+  { phase = "class", action = { action = "define_variable", name = "TruenamerPerfectedMapKnown", expression = "if(ClassLevel_truenamer>=8,1+floor((ClassLevel_truenamer-8)/3),0)" }, source = { source = "truenamer_w5", rule_id = "35e:truenamer_w5:truenamer:truenamerperfectedmapknown", reason = "Truenamer: TruenamerPerfectedMapKnown (p. 198)" } },
+  { phase = "class", action = { action = "define_variable", name = "TruenamerKnowledgeFocusBonus", expression = "3*floor((ClassLevel_truenamer+1)/3)" }, source = { source = "truenamer_w5", rule_id = "35e:truenamer_w5:truenamer:truenamerknowledgefocusbonus", reason = "Truenamer: TruenamerKnowledgeFocusBonus (p. 198)" } },
+]
+feat_pools = [
+  { id = "truenamer_bonus_recitation", name = "Truenamer Bonus Recitation Feat", levels = [8, 15], allowed_types = ["Recitation"] },
+]
+features = [
+  { level = 1, name = "Known personal truename; evolving mind utterances; knowledge focus", summary = "Tome of Magic p. 198: TruenamerEvolvingMindKnown = 1; TruenamerCraftedToolKnown = if(1>=4,1+floor((1-4)/3),0); TruenamerPerfectedMapKnown = if(1>=8,1+floor((1-8)/3),0); TruenamerKnowledgeFocusBonus = 3*floor((1+1)/3).", qualification = "implemented", execution = "partial", note = "Boundary: Utterance selection, Truespeak checks and repeated-use resistance require target and encounter context.", anchor = "known_personal_truename" },
+  { level = 2, name = "Core feature progression", summary = "Tome of Magic p. 198: TruenamerEvolvingMindKnown = 2; TruenamerCraftedToolKnown = if(2>=4,1+floor((2-4)/3),0); TruenamerPerfectedMapKnown = if(2>=8,1+floor((2-8)/3),0); TruenamerKnowledgeFocusBonus = 3*floor((2+1)/3).", qualification = "implemented", execution = "partial", note = "Boundary: Utterance selection, Truespeak checks and repeated-use resistance require target and encounter context." },
+  { level = 3, name = "Core feature progression", summary = "Tome of Magic p. 198: TruenamerEvolvingMindKnown = 3; TruenamerCraftedToolKnown = if(3>=4,1+floor((3-4)/3),0); TruenamerPerfectedMapKnown = if(3>=8,1+floor((3-8)/3),0); TruenamerKnowledgeFocusBonus = 3*floor((3+1)/3).", qualification = "implemented", execution = "partial", note = "Boundary: Utterance selection, Truespeak checks and repeated-use resistance require target and encounter context." },
+  { level = 4, name = "Crafted tool utterances", summary = "Tome of Magic p. 198: TruenamerEvolvingMindKnown = 4; TruenamerCraftedToolKnown = if(4>=4,1+floor((4-4)/3),0); TruenamerPerfectedMapKnown = if(4>=8,1+floor((4-8)/3),0); TruenamerKnowledgeFocusBonus = 3*floor((4+1)/3).", qualification = "implemented", execution = "partial", note = "Boundary: Utterance selection, Truespeak checks and repeated-use resistance require target and encounter context." },
+  { level = 5, name = "Core feature progression", summary = "Tome of Magic p. 198: TruenamerEvolvingMindKnown = 5; TruenamerCraftedToolKnown = if(5>=4,1+floor((5-4)/3),0); TruenamerPerfectedMapKnown = if(5>=8,1+floor((5-8)/3),0); TruenamerKnowledgeFocusBonus = 3*floor((5+1)/3).", qualification = "implemented", execution = "partial", note = "Boundary: Utterance selection, Truespeak checks and repeated-use resistance require target and encounter context." },
+  { level = 6, name = "Truename research", summary = "Tome of Magic p. 198: TruenamerEvolvingMindKnown = 6; TruenamerCraftedToolKnown = if(6>=4,1+floor((6-4)/3),0); TruenamerPerfectedMapKnown = if(6>=8,1+floor((6-8)/3),0); TruenamerKnowledgeFocusBonus = 3*floor((6+1)/3).", qualification = "implemented", execution = "partial", note = "Boundary: Utterance selection, Truespeak checks and repeated-use resistance require target and encounter context." },
+  { level = 7, name = "Core feature progression", summary = "Tome of Magic p. 198: TruenamerEvolvingMindKnown = 7; TruenamerCraftedToolKnown = if(7>=4,1+floor((7-4)/3),0); TruenamerPerfectedMapKnown = if(7>=8,1+floor((7-8)/3),0); TruenamerKnowledgeFocusBonus = 3*floor((7+1)/3).", qualification = "implemented", execution = "partial", note = "Boundary: Utterance selection, Truespeak checks and repeated-use resistance require target and encounter context." },
+  { level = 8, name = "Perfected map utterances", summary = "Tome of Magic p. 198: TruenamerEvolvingMindKnown = 8; TruenamerCraftedToolKnown = if(8>=4,1+floor((8-4)/3),0); TruenamerPerfectedMapKnown = if(8>=8,1+floor((8-8)/3),0); TruenamerKnowledgeFocusBonus = 3*floor((8+1)/3).", qualification = "implemented", execution = "partial", note = "Boundary: Utterance selection, Truespeak checks and repeated-use resistance require target and encounter context.", anchor = "bonus_recitation_8" },
+  { level = 9, name = "See the named", summary = "Tome of Magic p. 198: TruenamerEvolvingMindKnown = 9; TruenamerCraftedToolKnown = if(9>=4,1+floor((9-4)/3),0); TruenamerPerfectedMapKnown = if(9>=8,1+floor((9-8)/3),0); TruenamerKnowledgeFocusBonus = 3*floor((9+1)/3).", qualification = "implemented", execution = "partial", note = "Boundary: Utterance selection, Truespeak checks and repeated-use resistance require target and encounter context." },
+  { level = 10, name = "Core feature progression", summary = "Tome of Magic p. 198: TruenamerEvolvingMindKnown = 10; TruenamerCraftedToolKnown = if(10>=4,1+floor((10-4)/3),0); TruenamerPerfectedMapKnown = if(10>=8,1+floor((10-8)/3),0); TruenamerKnowledgeFocusBonus = 3*floor((10+1)/3).", qualification = "implemented", execution = "partial", note = "Boundary: Utterance selection, Truespeak checks and repeated-use resistance require target and encounter context." },
+  { level = 11, name = "Core feature progression", summary = "Tome of Magic p. 198: TruenamerEvolvingMindKnown = 11; TruenamerCraftedToolKnown = if(11>=4,1+floor((11-4)/3),0); TruenamerPerfectedMapKnown = if(11>=8,1+floor((11-8)/3),0); TruenamerKnowledgeFocusBonus = 3*floor((11+1)/3).", qualification = "implemented", execution = "partial", note = "Boundary: Utterance selection, Truespeak checks and repeated-use resistance require target and encounter context." },
+  { level = 12, name = "Core feature progression", summary = "Tome of Magic p. 198: TruenamerEvolvingMindKnown = 12; TruenamerCraftedToolKnown = if(12>=4,1+floor((12-4)/3),0); TruenamerPerfectedMapKnown = if(12>=8,1+floor((12-8)/3),0); TruenamerKnowledgeFocusBonus = 3*floor((12+1)/3).", qualification = "implemented", execution = "partial", note = "Boundary: Utterance selection, Truespeak checks and repeated-use resistance require target and encounter context." },
+  { level = 13, name = "Sending", summary = "Tome of Magic p. 198: TruenamerEvolvingMindKnown = 13; TruenamerCraftedToolKnown = if(13>=4,1+floor((13-4)/3),0); TruenamerPerfectedMapKnown = if(13>=8,1+floor((13-8)/3),0); TruenamerKnowledgeFocusBonus = 3*floor((13+1)/3).", qualification = "implemented", execution = "partial", note = "Boundary: Utterance selection, Truespeak checks and repeated-use resistance require target and encounter context." },
+  { level = 14, name = "Core feature progression", summary = "Tome of Magic p. 198: TruenamerEvolvingMindKnown = 14; TruenamerCraftedToolKnown = if(14>=4,1+floor((14-4)/3),0); TruenamerPerfectedMapKnown = if(14>=8,1+floor((14-8)/3),0); TruenamerKnowledgeFocusBonus = 3*floor((14+1)/3).", qualification = "implemented", execution = "partial", note = "Boundary: Utterance selection, Truespeak checks and repeated-use resistance require target and encounter context." },
+  { level = 15, name = "Core feature progression", summary = "Tome of Magic p. 198: TruenamerEvolvingMindKnown = 15; TruenamerCraftedToolKnown = if(15>=4,1+floor((15-4)/3),0); TruenamerPerfectedMapKnown = if(15>=8,1+floor((15-8)/3),0); TruenamerKnowledgeFocusBonus = 3*floor((15+1)/3).", qualification = "implemented", execution = "partial", note = "Boundary: Utterance selection, Truespeak checks and repeated-use resistance require target and encounter context.", anchor = "bonus_recitation_15" },
+  { level = 16, name = "Core feature progression", summary = "Tome of Magic p. 198: TruenamerEvolvingMindKnown = 16; TruenamerCraftedToolKnown = if(16>=4,1+floor((16-4)/3),0); TruenamerPerfectedMapKnown = if(16>=8,1+floor((16-8)/3),0); TruenamerKnowledgeFocusBonus = 3*floor((16+1)/3).", qualification = "implemented", execution = "partial", note = "Boundary: Utterance selection, Truespeak checks and repeated-use resistance require target and encounter context." },
+  { level = 17, name = "Speak unto the masses", summary = "Tome of Magic p. 198: TruenamerEvolvingMindKnown = 17; TruenamerCraftedToolKnown = if(17>=4,1+floor((17-4)/3),0); TruenamerPerfectedMapKnown = if(17>=8,1+floor((17-8)/3),0); TruenamerKnowledgeFocusBonus = 3*floor((17+1)/3).", qualification = "implemented", execution = "partial", note = "Boundary: Utterance selection, Truespeak checks and repeated-use resistance require target and encounter context." },
+  { level = 18, name = "Core feature progression", summary = "Tome of Magic p. 198: TruenamerEvolvingMindKnown = 18; TruenamerCraftedToolKnown = if(18>=4,1+floor((18-4)/3),0); TruenamerPerfectedMapKnown = if(18>=8,1+floor((18-8)/3),0); TruenamerKnowledgeFocusBonus = 3*floor((18+1)/3).", qualification = "implemented", execution = "partial", note = "Boundary: Utterance selection, Truespeak checks and repeated-use resistance require target and encounter context." },
+  { level = 19, name = "Core feature progression", summary = "Tome of Magic p. 198: TruenamerEvolvingMindKnown = 19; TruenamerCraftedToolKnown = if(19>=4,1+floor((19-4)/3),0); TruenamerPerfectedMapKnown = if(19>=8,1+floor((19-8)/3),0); TruenamerKnowledgeFocusBonus = 3*floor((19+1)/3).", qualification = "implemented", execution = "partial", note = "Boundary: Utterance selection, Truespeak checks and repeated-use resistance require target and encounter context." },
+  { level = 20, name = "Say my name and I am there", summary = "Tome of Magic p. 198: TruenamerEvolvingMindKnown = 20; TruenamerCraftedToolKnown = if(20>=4,1+floor((20-4)/3),0); TruenamerPerfectedMapKnown = if(20>=8,1+floor((20-8)/3),0); TruenamerKnowledgeFocusBonus = 3*floor((20+1)/3).", qualification = "implemented", execution = "partial", note = "Boundary: Utterance selection, Truespeak checks and repeated-use resistance require target and encounter context." },
+]
+[classes.magic]
+save_dc_ability = "CHA"
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple"], weapons = [], armor = ["light"], shields = [] },
+]
+bonus_feats = [
+  { level = 6, feat = "Truename Research" },
+]
+feature_values = [
+  { at_level = 1, name = "TruenamerEvolvingMindKnown", values = { value = "CLASSLEVEL" } },
+  { at_level = 1, name = "TruenamerCraftedToolKnown", values = { value = "if(CLASSLEVEL>=4,1+floor((CLASSLEVEL-4)/3),0)" } },
+  { at_level = 1, name = "TruenamerPerfectedMapKnown", values = { value = "if(CLASSLEVEL>=8,1+floor((CLASSLEVEL-8)/3),0)" } },
+  { at_level = 1, name = "TruenamerKnowledgeFocusBonus", values = { value = "3*floor((CLASSLEVEL+1)/3)" } },
+]
+[classes.magic.truenaming]
+ability = "INT"
+evolving_mind_known_by_level = { 1 = 1, 2 = 2, 3 = 3, 4 = 4, 5 = 5, 6 = 6, 7 = 7, 8 = 8, 9 = 9, 10 = 10, 11 = 11, 12 = 12, 13 = 13, 14 = 14, 15 = 15, 16 = 16, 17 = 17, 18 = 18, 19 = 19, 20 = 20 }
+crafted_tool_known_by_level = { 1 = 0, 2 = 0, 3 = 0, 4 = 1, 5 = 1, 6 = 1, 7 = 2, 8 = 2, 9 = 2, 10 = 3, 11 = 3, 12 = 3, 13 = 4, 14 = 4, 15 = 4, 16 = 5, 17 = 5, 18 = 5, 19 = 6, 20 = 6 }
+perfected_map_known_by_level = { 1 = 0, 2 = 0, 3 = 0, 4 = 0, 5 = 0, 6 = 0, 7 = 0, 8 = 1, 9 = 1, 10 = 1, 11 = 2, 12 = 2, 13 = 2, 14 = 3, 15 = 3, 16 = 3, 17 = 4, 18 = 4, 19 = 4, 20 = 5 }
+max_level_by_lexicon_and_level = { evolving_mind = { 1 = 1, 2 = 1, 3 = 1, 4 = 2, 5 = 2, 6 = 2, 7 = 3, 8 = 3, 9 = 3, 10 = 4, 11 = 4, 12 = 4, 13 = 5, 14 = 5, 15 = 5, 16 = 6, 17 = 6, 18 = 6, 19 = 6, 20 = 6 }, crafted_tool = { 1 = 0, 2 = 0, 3 = 0, 4 = 1, 5 = 1, 6 = 1, 7 = 2, 8 = 2, 9 = 2, 10 = 2, 11 = 3, 12 = 3, 13 = 3, 14 = 3, 15 = 4, 16 = 4, 17 = 4, 18 = 4, 19 = 5, 20 = 5 }, perfected_map = { 1 = 0, 2 = 0, 3 = 0, 4 = 0, 5 = 0, 6 = 0, 7 = 0, 8 = 1, 9 = 1, 10 = 1, 11 = 1, 12 = 2, 13 = 2, 14 = 2, 15 = 2, 16 = 3, 17 = 3, 18 = 3, 19 = 3, 20 = 4 } }
+law_of_resistance = true
+law_of_sequence = true
+
+[[classes]]
+id = "Acolyte of the Ego"
+name = "Acolyte of the Ego"
+zh_name = "自我侍僧"
+description = "Self-sculpting truename specialist who masters five scaling Morphic Cadences (iron skin, distant step, swallowed spell, thunder drake, frightful mind, living fortress) through personal truename recitation."
+kind = "prestige"
+hit_die = 8
+max_level = 10
+attack = "three_quarter"
+fortitude = "good"
+reflex = "poor"
+will = "good"
+skill_points = 4
+class_skills = [
+  "Autohypnosis",
+  "Climb",
+  "Concentration",
+  "TYPE.Craft",
+  "Disguise",
+  "Escape Artist",
+  "Heal",
+  "Intimidate",
+  "Jump",
+  "TYPE.Knowledge",
+  "Swim",
+  "Truespeak",
+]
+requirements = [
+  { race_type = { type_tag = "Humanoid" } },
+  { skill_ranks = { specs = [{ name = "Truespeak", is_type = false, min_ranks = 9 }], min_count = 1 } },
+]
+feat_pools = [
+  { id = "acolyte_of_the_ego_recitation", name = "Acolyte of the Ego Bonus Recitation Feat", levels = [7], allowed_types = ["Recitation"] },
+]
+page = 204
+features = [
+  { level = 1, name = "Known Personal Truename", summary = "Learn your own personal truename (+4 bonus on Truespeak checks to speak it; if already known, gain +2 additional bonus on checks to speak your own personal truename)." },
+  { level = 2, name = "Morphic Cadence (1st)", summary = "Learn 1 morphic cadence (activated via personal Truespeak check for 5 rounds, scaling with total cadences known: Distant Step, Frightful Mind, Iron Skin, Living Fortress, Planar Form, Swallowed Spell, or Thunder Drake) (Su)." },
+  { level = 4, name = "Morphic Cadence (2nd)", summary = "Learn a 2nd morphic cadence and scale all known cadences (Su)." },
+  { level = 6, name = "Morphic Cadence (3rd)", summary = "Learn a 3rd morphic cadence and scale all known cadences (Su)." },
+  { level = 7, name = "Bonus Recitation Feat", summary = "Gain one Recitation bonus feat for which you meet prerequisites." },
+  { level = 8, name = "Morphic Cadence (4th)", summary = "Learn a 4th morphic cadence and scale all known cadences (Su)." },
+  { level = 10, name = "Cadence Mastery", summary = "Activate two known morphic cadences simultaneously with a single standard action (+5 to the Truespeak DC) (Su)." },
+  { level = 10, name = "Morphic Cadence (5th)", summary = "Learn a 5th morphic cadence and reach maximum cadence scaling (Su)." },
+]
+
+[[classes]]
+id = "Bereft"
+name = "Bereft"
+zh_name = "寂灭语者"
+description = "Nihilistic truenamer dedicated to piecing together the five Syllables of Unmaking — imposing penalties, stripping senses, banishing foes to pocket mazes, unmaking flesh, and inflicting negative levels."
+kind = "prestige"
+hit_die = 6
+max_level = 5
+attack = "half"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = [
+  "Concentration",
+  "TYPE.Craft",
+  "Intimidate",
+  "TYPE.Knowledge",
+  "Perform (Oratory)",
+  "Truespeak",
+]
+requirements = [
+  { alignment = { allowed = ["NG", "LN", "TN", "CN", "NE"] } },
+  { skill_ranks = { specs = [{ name = "Concentration", is_type = false, min_ranks = 9 }, { name = "Truespeak", is_type = false, min_ranks = 9 }], min_count = 2 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Obscure Personal Truename" }], excluded = [], min_count = 1 } },
+]
+page = 208
+features = [
+  { level = 1, name = "Syllable of Detachment", summary = "Standard action Truespeak check within 60 ft.: target takes -2 penalty (or -1 per Bereft level, max -5) on attack rolls, saving throws, and skill checks for rounds equal to Bereft level (Su)." },
+  { level = 2, name = "Syllable of Affliction", summary = "Standard action Truespeak check within 60 ft.: strip target of sight, hearing, or speech/scent for rounds equal to Bereft level (Fort DC 10 + class level + Int/Cha mod negates speech loss) (Su)." },
+  { level = 3, name = "Syllable of Exile", summary = "Standard action Truespeak check within 60 ft.: banish target to an extradimensional maze for 1 round (as maze, no save) (Su)." },
+  { level = 4, name = "Syllable of Dissolution", summary = "Standard action Truespeak check within 60 ft.: unmake target's form for 10d6 untyped damage (Fort save halves); slaying a target prevents raise dead (Su)." },
+  { level = 5, name = "Syllable of Enervation", summary = "Standard action Truespeak check within 60 ft.: inflict 1d4 negative levels on target (no save; subject to Law of Resistance) (Su)." },
+]
+
+[[classes]]
+id = "Brimstone Speaker"
+name = "Brimstone Speaker"
+zh_name = "硫火宣谕者"
+description = "Righteous truename champion of celestial flame who advances Evolving Mind utterances 8/10 while wielding Tongue of Flame fire bursts, Brimstone Blast rays/cones, and planar archon allies."
+kind = "prestige"
+hit_die = 8
+max_level = 10
+attack = "three_quarter"
+fortitude = "good"
+reflex = "poor"
+will = "good"
+skill_points = 4
+class_skills = ["Concentration", "TYPE.Craft", "Diplomacy", "Heal", "Intimidate", "Knowledge (Arcana)", "Knowledge (History)", "Knowledge (Religion)", "Knowledge (The Planes)", "Perform (Oratory)", "Sense Motive", "Truespeak", "Jump", "TYPE.Perform", "Ride", "Speak Language", "Spellcraft"]
+page = 212
+requirements = [
+  { total_bab = { min = 3 } },
+  { skill_ranks = { specs = [{ name = "Knowledge (Religion)", is_type = false, min_ranks = 8 }, { name = "Knowledge (The Planes)", is_type = false, min_ranks = 8 }], min_count = 2 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Skill Focus (Knowledge (Religion))" }], excluded = [], min_count = 1 } },
+]
+effects = [
+  { phase = "class", action = { action = "modify_variable", names = ["TruenamerEvolvingMindKnown"], expression = "floor((ClassLevel_brimstone_20speaker*4)/5)", source = { source = "Tome of Magic, p.213", reason = "Brimstone Speaker advances Evolving Mind utterances (8/10)" } }, source = { source = "Tome of Magic, p.213", reason = "Brimstone Speaker advances Evolving Mind utterances (8/10)" } },
+  { phase = "class", action = { action = "define_variable", name = "BrimstoneSpeakerDelightOfBrimstoneFireDice", expression = "floor((ClassLevel_brimstone_20speaker+2)/3)" }, source = { source = "tom_w12", rule_id = "35e:tom_w12:class:brimstone_speaker:brimstonespeakerdelightofbrimstonefiredice", reason = "Tome of Magic p. 221" } },
+  { phase = "class", action = { action = "define_variable", name = "BrimstoneSpeakerTongueOfFireUses", expression = "floor((ClassLevel_brimstone_20speaker+1)/3)" }, source = { source = "tom_w12", rule_id = "35e:tom_w12:class:brimstone_speaker:brimstonespeakertongueoffireuses", reason = "Tome of Magic p. 221" } },
+  { phase = "class", action = { action = "define_variable", name = "BrimstoneSpeakerHeavenlyFireFlightActive", expression = "if(ClassLevel_brimstone_20speaker>=6,1,0)" }, source = { source = "tom_w12", rule_id = "35e:tom_w12:class:brimstone_speaker:brimstonespeakerheavenlyfireflightactive", reason = "Tome of Magic p. 221" } },
+  { phase = "class", action = { action = "define_variable", name = "BrimstoneSpeakerSummonCriosphinxActive", expression = "if(ClassLevel_brimstone_20speaker>=10,1,0)" }, source = { source = "tom_w12", rule_id = "35e:tom_w12:class:brimstone_speaker:brimstonespeakersummoncriosphinxactive", reason = "Tome of Magic p. 221" } },
+]
+features = [
+  { level = 1, name = "Brimstone Speaker 1: Brimstone Speaker Delight Of Brimstone Fire Dice, Brimstone Speaker Tongue Of Fire Uses, Brimstone Speaker Heavenly Fire Flight Active, Brimstone Speaker Summon Criosphinx Active", summary = "Tome of Magic p. 221, level 1: BrimstoneSpeakerDelightOfBrimstoneFireDice = floor((1+2)/3); BrimstoneSpeakerTongueOfFireUses = floor((1+1)/3); BrimstoneSpeakerHeavenlyFireFlightActive = if(1>=6,1,0); BrimstoneSpeakerSummonCriosphinxActive = if(1>=10,1,0). Add floor((1*4)/5) to TruenamerEvolvingMindKnown.", qualification = "partial", execution = "partial", note = "Boundary: The requested additive utterance count does not choose utterances; fire use expenditure, flight, summon identity and religious training require explicit choices and encounter resolution." },
+  { level = 2, name = "Brimstone Speaker 2: Brimstone Speaker Delight Of Brimstone Fire Dice, Brimstone Speaker Tongue Of Fire Uses, Brimstone Speaker Heavenly Fire Flight Active, Brimstone Speaker Summon Criosphinx Active", summary = "Tome of Magic p. 221, level 2: BrimstoneSpeakerDelightOfBrimstoneFireDice = floor((2+2)/3); BrimstoneSpeakerTongueOfFireUses = floor((2+1)/3); BrimstoneSpeakerHeavenlyFireFlightActive = if(2>=6,1,0); BrimstoneSpeakerSummonCriosphinxActive = if(2>=10,1,0). Add floor((2*4)/5) to TruenamerEvolvingMindKnown.", qualification = "partial", execution = "partial", note = "Boundary: The requested additive utterance count does not choose utterances; fire use expenditure, flight, summon identity and religious training require explicit choices and encounter resolution." },
+  { level = 3, name = "Brimstone Speaker 3: Brimstone Speaker Delight Of Brimstone Fire Dice, Brimstone Speaker Tongue Of Fire Uses, Brimstone Speaker Heavenly Fire Flight Active, Brimstone Speaker Summon Criosphinx Active", summary = "Tome of Magic p. 221, level 3: BrimstoneSpeakerDelightOfBrimstoneFireDice = floor((3+2)/3); BrimstoneSpeakerTongueOfFireUses = floor((3+1)/3); BrimstoneSpeakerHeavenlyFireFlightActive = if(3>=6,1,0); BrimstoneSpeakerSummonCriosphinxActive = if(3>=10,1,0). Add floor((3*4)/5) to TruenamerEvolvingMindKnown.", qualification = "partial", execution = "partial", note = "Boundary: The requested additive utterance count does not choose utterances; fire use expenditure, flight, summon identity and religious training require explicit choices and encounter resolution." },
+  { level = 4, name = "Brimstone Speaker 4: Brimstone Speaker Delight Of Brimstone Fire Dice, Brimstone Speaker Tongue Of Fire Uses, Brimstone Speaker Heavenly Fire Flight Active, Brimstone Speaker Summon Criosphinx Active", summary = "Tome of Magic p. 221, level 4: BrimstoneSpeakerDelightOfBrimstoneFireDice = floor((4+2)/3); BrimstoneSpeakerTongueOfFireUses = floor((4+1)/3); BrimstoneSpeakerHeavenlyFireFlightActive = if(4>=6,1,0); BrimstoneSpeakerSummonCriosphinxActive = if(4>=10,1,0). Add floor((4*4)/5) to TruenamerEvolvingMindKnown.", qualification = "partial", execution = "partial", note = "Boundary: The requested additive utterance count does not choose utterances; fire use expenditure, flight, summon identity and religious training require explicit choices and encounter resolution." },
+  { level = 5, name = "Brimstone Speaker 5: Brimstone Speaker Delight Of Brimstone Fire Dice, Brimstone Speaker Tongue Of Fire Uses, Brimstone Speaker Heavenly Fire Flight Active, Brimstone Speaker Summon Criosphinx Active", summary = "Tome of Magic p. 221, level 5: BrimstoneSpeakerDelightOfBrimstoneFireDice = floor((5+2)/3); BrimstoneSpeakerTongueOfFireUses = floor((5+1)/3); BrimstoneSpeakerHeavenlyFireFlightActive = if(5>=6,1,0); BrimstoneSpeakerSummonCriosphinxActive = if(5>=10,1,0). Add floor((5*4)/5) to TruenamerEvolvingMindKnown.", qualification = "partial", execution = "partial", note = "Boundary: The requested additive utterance count does not choose utterances; fire use expenditure, flight, summon identity and religious training require explicit choices and encounter resolution." },
+  { level = 6, name = "Brimstone Speaker 6: Brimstone Speaker Delight Of Brimstone Fire Dice, Brimstone Speaker Tongue Of Fire Uses, Brimstone Speaker Heavenly Fire Flight Active, Brimstone Speaker Summon Criosphinx Active", summary = "Tome of Magic p. 221, level 6: BrimstoneSpeakerDelightOfBrimstoneFireDice = floor((6+2)/3); BrimstoneSpeakerTongueOfFireUses = floor((6+1)/3); BrimstoneSpeakerHeavenlyFireFlightActive = if(6>=6,1,0); BrimstoneSpeakerSummonCriosphinxActive = if(6>=10,1,0). Add floor((6*4)/5) to TruenamerEvolvingMindKnown.", qualification = "partial", execution = "partial", note = "Boundary: The requested additive utterance count does not choose utterances; fire use expenditure, flight, summon identity and religious training require explicit choices and encounter resolution." },
+  { level = 7, name = "Brimstone Speaker 7: Brimstone Speaker Delight Of Brimstone Fire Dice, Brimstone Speaker Tongue Of Fire Uses, Brimstone Speaker Heavenly Fire Flight Active, Brimstone Speaker Summon Criosphinx Active", summary = "Tome of Magic p. 221, level 7: BrimstoneSpeakerDelightOfBrimstoneFireDice = floor((7+2)/3); BrimstoneSpeakerTongueOfFireUses = floor((7+1)/3); BrimstoneSpeakerHeavenlyFireFlightActive = if(7>=6,1,0); BrimstoneSpeakerSummonCriosphinxActive = if(7>=10,1,0). Add floor((7*4)/5) to TruenamerEvolvingMindKnown.", qualification = "partial", execution = "partial", note = "Boundary: The requested additive utterance count does not choose utterances; fire use expenditure, flight, summon identity and religious training require explicit choices and encounter resolution." },
+  { level = 8, name = "Brimstone Speaker 8: Brimstone Speaker Delight Of Brimstone Fire Dice, Brimstone Speaker Tongue Of Fire Uses, Brimstone Speaker Heavenly Fire Flight Active, Brimstone Speaker Summon Criosphinx Active", summary = "Tome of Magic p. 221, level 8: BrimstoneSpeakerDelightOfBrimstoneFireDice = floor((8+2)/3); BrimstoneSpeakerTongueOfFireUses = floor((8+1)/3); BrimstoneSpeakerHeavenlyFireFlightActive = if(8>=6,1,0); BrimstoneSpeakerSummonCriosphinxActive = if(8>=10,1,0). Add floor((8*4)/5) to TruenamerEvolvingMindKnown.", qualification = "partial", execution = "partial", note = "Boundary: The requested additive utterance count does not choose utterances; fire use expenditure, flight, summon identity and religious training require explicit choices and encounter resolution." },
+  { level = 9, name = "Brimstone Speaker 9: Brimstone Speaker Delight Of Brimstone Fire Dice, Brimstone Speaker Tongue Of Fire Uses, Brimstone Speaker Heavenly Fire Flight Active, Brimstone Speaker Summon Criosphinx Active", summary = "Tome of Magic p. 221, level 9: BrimstoneSpeakerDelightOfBrimstoneFireDice = floor((9+2)/3); BrimstoneSpeakerTongueOfFireUses = floor((9+1)/3); BrimstoneSpeakerHeavenlyFireFlightActive = if(9>=6,1,0); BrimstoneSpeakerSummonCriosphinxActive = if(9>=10,1,0). Add floor((9*4)/5) to TruenamerEvolvingMindKnown.", qualification = "partial", execution = "partial", note = "Boundary: The requested additive utterance count does not choose utterances; fire use expenditure, flight, summon identity and religious training require explicit choices and encounter resolution." },
+  { level = 10, name = "Brimstone Speaker 10: Brimstone Speaker Delight Of Brimstone Fire Dice, Brimstone Speaker Tongue Of Fire Uses, Brimstone Speaker Heavenly Fire Flight Active, Brimstone Speaker Summon Criosphinx Active", summary = "Tome of Magic p. 221, level 10: BrimstoneSpeakerDelightOfBrimstoneFireDice = floor((10+2)/3); BrimstoneSpeakerTongueOfFireUses = floor((10+1)/3); BrimstoneSpeakerHeavenlyFireFlightActive = if(10>=6,1,0); BrimstoneSpeakerSummonCriosphinxActive = if(10>=10,1,0). Add floor((10*4)/5) to TruenamerEvolvingMindKnown.", qualification = "partial", execution = "partial", note = "Boundary: The requested additive utterance count does not choose utterances; fire use expenditure, flight, summon identity and religious training require explicit choices and encounter resolution." },
+]
+[classes.magic]
+feature_values = [
+  { at_level = 1, name = "TruenamerEvolvingMindKnown", values = { added = "floor((CLASSLEVEL*4)/5)" } },
+  { at_level = 1, name = "BrimstoneSpeakerDelightOfBrimstoneFireDice", values = { value = "floor((CLASSLEVEL+2)/3)" } },
+  { at_level = 1, name = "BrimstoneSpeakerTongueOfFireUses", values = { value = "floor((CLASSLEVEL+1)/3)" } },
+  { at_level = 1, name = "BrimstoneSpeakerHeavenlyFireFlightActive", values = { value = "if(CLASSLEVEL>=6,1,0)" } },
+  { at_level = 1, name = "BrimstoneSpeakerSummonCriosphinxActive", values = { value = "if(CLASSLEVEL>=10,1,0)" } },
+]
+
+[[classes]]
+id = "Disciple of the Word"
+name = "Disciple of the Word"
+zh_name = "真言武僧"
+description = "Ascetic martial artist who stacks levels with Monk for unarmed damage, AC, speed, and Stunning Fist while spending Stunning Fist uses to channel reality-warping Truespeak strikes."
+kind = "prestige"
+hit_die = 8
+max_level = 10
+attack = "three_quarter"
+fortitude = "good"
+reflex = "good"
+will = "good"
+skill_points = 4
+class_skills = [
+  "Balance",
+  "Climb",
+  "Concentration",
+  "TYPE.Craft",
+  "Escape Artist",
+  "Hide",
+  "Jump",
+  "Knowledge (Arcana)",
+  "Knowledge (History)",
+  "Knowledge (Religion)",
+  "Listen",
+  "Move Silently",
+  "Perform (Oratory)",
+  "Sense Motive",
+  "Spot",
+  "Swim",
+  "Truespeak",
+  "Tumble",
+]
+requirements = [
+  { alignment = { allowed = ["LG", "LN", "LE"] } },
+  { total_bab = { min = 4 } },
+  { skill_ranks = { specs = [{ name = "Truespeak", is_type = false, min_ranks = 4 }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Improved Unarmed Strike" }, { kind = "name", value = "Stunning Fist" }], excluded = [], min_count = 2 } },
+]
+page = 216
+features = [
+  { level = 1, name = "Known Personal Truename", summary = "Learn your own personal truename (+4 bonus on Truespeak checks to speak it)." },
+  { level = 1, name = "Monk Abilities", summary = "Stack Disciple of the Word levels with Monk levels for unarmed strike damage, unarmored AC bonus, unarmored speed bonus, flurry of blows, and daily Stunning Fist uses." },
+  { level = 2, name = "Word of Movement Sublime", summary = "Swift action + 1 Stunning Fist use: substitute a Truespeak check for a Balance, Jump, or Tumble check this round (Su)." },
+  { level = 3, name = "Word of Nurturing", summary = "Swift action + 1 Stunning Fist use + personal Truespeak check: gain fast healing equal to Disciple level for 5 rounds (Su)." },
+  { level = 4, name = "Word of Binding", summary = "Swift action + 1 Stunning Fist use on unarmed hit + Truespeak check: anchor/immobilize foe for 1d4 rounds (Su)." },
+  { level = 5, name = "Word of Retribution", summary = "Immediate action + 1 Stunning Fist use when struck in melee: make an immediate counter-unarmed strike (Su)." },
+  { level = 6, name = "Word of Pursuit", summary = "Swift action + 1 Stunning Fist use + personal Truespeak check: teleport adjacent to a visible foe within 50 ft. as dimension door without ending turn (Su)." },
+  { level = 7, name = "Word of the Fist Unraveling", summary = "Swift action + 1 Stunning Fist use on unarmed hit + Truespeak check: dispel highest-level active spell on struck target (Su)." },
+  { level = 8, name = "Word of Temporal Stasis", summary = "Swift action + 2 Stunning Fist uses on unarmed hit + Truespeak check: daze/freeze target in temporal stasis for 1 round (Fort negates) (Su)." },
+  { level = 9, name = "Word of Attack", summary = "Swift action + 1 Stunning Fist use + personal Truespeak check: make 1 extra unarmed attack at highest bonus during a full attack (Su)." },
+  { level = 10, name = "Word Given Form", summary = "Gain Outsider (Native) traits and DR 10/magic and chaotic, and gain +2 bonus on all Truespeak checks (Su)." },
+]
+
+[[classes]]
+id = "Fiendbinder"
+name = "Fiendbinder"
+zh_name = "缚魔语者"
+description = "Dark truename summoner who researches fiendish personal truenames to compel service, borrow fiendish immunities, summon tormented souls, call bound fiends instantly, and advance Evolving Mind utterances 8/10."
+kind = "prestige"
+hit_die = 6
+max_level = 10
+attack = "half"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 4
+class_skills = ["Bluff", "Concentration", "TYPE.Craft", "Diplomacy", "Intimidate", "Knowledge (Arcana)", "Knowledge (History)", "Knowledge (Religion)", "Knowledge (The Planes)", "Sense Motive", "Speak Language", "Spellcraft", "Truespeak", "Use Magic Device"]
+page = 222
+requirements = [
+  { skill_ranks = { specs = [{ name = "Concentration", is_type = false, min_ranks = 4 }, { name = "Knowledge (Arcana)", is_type = false, min_ranks = 8 }, { name = "Knowledge (The Planes)", is_type = false, min_ranks = 8 }], min_count = 3 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Utterance Focus" }], excluded = [], min_count = 1 } },
+]
+effects = [
+  { phase = "class", action = { action = "modify_variable", names = ["TruenamerEvolvingMindKnown"], expression = "floor((ClassLevel_fiendbinder*4)/5)", source = { source = "Tome of Magic, p.222", reason = "Fiendbinder advances Evolving Mind utterances (8/10)" } }, source = { source = "Tome of Magic, p.222", reason = "Fiendbinder advances Evolving Mind utterances (8/10)" } },
+  { phase = "class", action = { action = "define_variable", name = "FiendbinderBindFiendMaxCR", expression = "4+ClassLevel_fiendbinder" }, source = { source = "tom_w12", rule_id = "35e:tom_w12:class:fiendbinder:fiendbinderbindfiendmaxcr", reason = "Tome of Magic p. 226" } },
+  { phase = "class", action = { action = "define_variable", name = "FiendbinderGiftOfTheFiendCount", expression = "floor((ClassLevel_fiendbinder+1)/3)" }, source = { source = "tom_w12", rule_id = "35e:tom_w12:class:fiendbinder:fiendbindergiftofthefiendcount", reason = "Tome of Magic p. 226" } },
+  { phase = "class", action = { action = "define_variable", name = "FiendbinderCallForthFiendActive", expression = "if(ClassLevel_fiendbinder>=4,1,0)" }, source = { source = "tom_w12", rule_id = "35e:tom_w12:class:fiendbinder:fiendbindercallforthfiendactive", reason = "Tome of Magic p. 226" } },
+  { phase = "class", action = { action = "define_variable", name = "FiendbinderSummonTormentedSoulUses", expression = "if(ClassLevel_fiendbinder>=9,2,if(ClassLevel_fiendbinder>=3,1,0))" }, source = { source = "tom_w12", rule_id = "35e:tom_w12:class:fiendbinder:fiendbindersummontormentedsouluses", reason = "Tome of Magic p. 226" } },
+  { phase = "class", action = { action = "define_variable", name = "FiendbinderDoubleFiendBindActive", expression = "if(ClassLevel_fiendbinder>=10,1,0)" }, source = { source = "tom_w12", rule_id = "35e:tom_w12:class:fiendbinder:fiendbinderdoublefiendbindactive", reason = "Tome of Magic p. 226" } },
+]
+features = [
+  { level = 1, name = "Fiendbinder 1: Fiendbinder Bind Fiend Max CR, Fiendbinder Gift Of The Fiend Count, Fiendbinder Call Forth Fiend Active, Fiendbinder Summon Tormented Soul Uses, Fiendbinder Double Fiend Bind Active", summary = "Tome of Magic p. 226, level 1: FiendbinderBindFiendMaxCR = 4+1; FiendbinderGiftOfTheFiendCount = floor((1+1)/3); FiendbinderCallForthFiendActive = if(1>=4,1,0); FiendbinderSummonTormentedSoulUses = if(1>=9,2,if(1>=3,1,0)); FiendbinderDoubleFiendBindActive = if(1>=10,1,0). Add floor((1*4)/5) to TruenamerEvolvingMindKnown.", qualification = "partial", execution = "partial", note = "Boundary: The requested additive utterance count does not select utterances; fiend identity and CR, binding contracts, gifts, calls and tormented-soul uses require explicit choices and encounter context." },
+  { level = 2, name = "Fiendbinder 2: Fiendbinder Bind Fiend Max CR, Fiendbinder Gift Of The Fiend Count, Fiendbinder Call Forth Fiend Active, Fiendbinder Summon Tormented Soul Uses, Fiendbinder Double Fiend Bind Active", summary = "Tome of Magic p. 226, level 2: FiendbinderBindFiendMaxCR = 4+2; FiendbinderGiftOfTheFiendCount = floor((2+1)/3); FiendbinderCallForthFiendActive = if(2>=4,1,0); FiendbinderSummonTormentedSoulUses = if(2>=9,2,if(2>=3,1,0)); FiendbinderDoubleFiendBindActive = if(2>=10,1,0). Add floor((2*4)/5) to TruenamerEvolvingMindKnown.", qualification = "partial", execution = "partial", note = "Boundary: The requested additive utterance count does not select utterances; fiend identity and CR, binding contracts, gifts, calls and tormented-soul uses require explicit choices and encounter context." },
+  { level = 3, name = "Fiendbinder 3: Fiendbinder Bind Fiend Max CR, Fiendbinder Gift Of The Fiend Count, Fiendbinder Call Forth Fiend Active, Fiendbinder Summon Tormented Soul Uses, Fiendbinder Double Fiend Bind Active", summary = "Tome of Magic p. 226, level 3: FiendbinderBindFiendMaxCR = 4+3; FiendbinderGiftOfTheFiendCount = floor((3+1)/3); FiendbinderCallForthFiendActive = if(3>=4,1,0); FiendbinderSummonTormentedSoulUses = if(3>=9,2,if(3>=3,1,0)); FiendbinderDoubleFiendBindActive = if(3>=10,1,0). Add floor((3*4)/5) to TruenamerEvolvingMindKnown.", qualification = "partial", execution = "partial", note = "Boundary: The requested additive utterance count does not select utterances; fiend identity and CR, binding contracts, gifts, calls and tormented-soul uses require explicit choices and encounter context." },
+  { level = 4, name = "Fiendbinder 4: Fiendbinder Bind Fiend Max CR, Fiendbinder Gift Of The Fiend Count, Fiendbinder Call Forth Fiend Active, Fiendbinder Summon Tormented Soul Uses, Fiendbinder Double Fiend Bind Active", summary = "Tome of Magic p. 226, level 4: FiendbinderBindFiendMaxCR = 4+4; FiendbinderGiftOfTheFiendCount = floor((4+1)/3); FiendbinderCallForthFiendActive = if(4>=4,1,0); FiendbinderSummonTormentedSoulUses = if(4>=9,2,if(4>=3,1,0)); FiendbinderDoubleFiendBindActive = if(4>=10,1,0). Add floor((4*4)/5) to TruenamerEvolvingMindKnown.", qualification = "partial", execution = "partial", note = "Boundary: The requested additive utterance count does not select utterances; fiend identity and CR, binding contracts, gifts, calls and tormented-soul uses require explicit choices and encounter context." },
+  { level = 5, name = "Fiendbinder 5: Fiendbinder Bind Fiend Max CR, Fiendbinder Gift Of The Fiend Count, Fiendbinder Call Forth Fiend Active, Fiendbinder Summon Tormented Soul Uses, Fiendbinder Double Fiend Bind Active", summary = "Tome of Magic p. 226, level 5: FiendbinderBindFiendMaxCR = 4+5; FiendbinderGiftOfTheFiendCount = floor((5+1)/3); FiendbinderCallForthFiendActive = if(5>=4,1,0); FiendbinderSummonTormentedSoulUses = if(5>=9,2,if(5>=3,1,0)); FiendbinderDoubleFiendBindActive = if(5>=10,1,0). Add floor((5*4)/5) to TruenamerEvolvingMindKnown.", qualification = "partial", execution = "partial", note = "Boundary: The requested additive utterance count does not select utterances; fiend identity and CR, binding contracts, gifts, calls and tormented-soul uses require explicit choices and encounter context." },
+  { level = 6, name = "Fiendbinder 6: Fiendbinder Bind Fiend Max CR, Fiendbinder Gift Of The Fiend Count, Fiendbinder Call Forth Fiend Active, Fiendbinder Summon Tormented Soul Uses, Fiendbinder Double Fiend Bind Active", summary = "Tome of Magic p. 226, level 6: FiendbinderBindFiendMaxCR = 4+6; FiendbinderGiftOfTheFiendCount = floor((6+1)/3); FiendbinderCallForthFiendActive = if(6>=4,1,0); FiendbinderSummonTormentedSoulUses = if(6>=9,2,if(6>=3,1,0)); FiendbinderDoubleFiendBindActive = if(6>=10,1,0). Add floor((6*4)/5) to TruenamerEvolvingMindKnown.", qualification = "partial", execution = "partial", note = "Boundary: The requested additive utterance count does not select utterances; fiend identity and CR, binding contracts, gifts, calls and tormented-soul uses require explicit choices and encounter context." },
+  { level = 7, name = "Fiendbinder 7: Fiendbinder Bind Fiend Max CR, Fiendbinder Gift Of The Fiend Count, Fiendbinder Call Forth Fiend Active, Fiendbinder Summon Tormented Soul Uses, Fiendbinder Double Fiend Bind Active", summary = "Tome of Magic p. 226, level 7: FiendbinderBindFiendMaxCR = 4+7; FiendbinderGiftOfTheFiendCount = floor((7+1)/3); FiendbinderCallForthFiendActive = if(7>=4,1,0); FiendbinderSummonTormentedSoulUses = if(7>=9,2,if(7>=3,1,0)); FiendbinderDoubleFiendBindActive = if(7>=10,1,0). Add floor((7*4)/5) to TruenamerEvolvingMindKnown.", qualification = "partial", execution = "partial", note = "Boundary: The requested additive utterance count does not select utterances; fiend identity and CR, binding contracts, gifts, calls and tormented-soul uses require explicit choices and encounter context." },
+  { level = 8, name = "Fiendbinder 8: Fiendbinder Bind Fiend Max CR, Fiendbinder Gift Of The Fiend Count, Fiendbinder Call Forth Fiend Active, Fiendbinder Summon Tormented Soul Uses, Fiendbinder Double Fiend Bind Active", summary = "Tome of Magic p. 226, level 8: FiendbinderBindFiendMaxCR = 4+8; FiendbinderGiftOfTheFiendCount = floor((8+1)/3); FiendbinderCallForthFiendActive = if(8>=4,1,0); FiendbinderSummonTormentedSoulUses = if(8>=9,2,if(8>=3,1,0)); FiendbinderDoubleFiendBindActive = if(8>=10,1,0). Add floor((8*4)/5) to TruenamerEvolvingMindKnown.", qualification = "partial", execution = "partial", note = "Boundary: The requested additive utterance count does not select utterances; fiend identity and CR, binding contracts, gifts, calls and tormented-soul uses require explicit choices and encounter context." },
+  { level = 9, name = "Fiendbinder 9: Fiendbinder Bind Fiend Max CR, Fiendbinder Gift Of The Fiend Count, Fiendbinder Call Forth Fiend Active, Fiendbinder Summon Tormented Soul Uses, Fiendbinder Double Fiend Bind Active", summary = "Tome of Magic p. 226, level 9: FiendbinderBindFiendMaxCR = 4+9; FiendbinderGiftOfTheFiendCount = floor((9+1)/3); FiendbinderCallForthFiendActive = if(9>=4,1,0); FiendbinderSummonTormentedSoulUses = if(9>=9,2,if(9>=3,1,0)); FiendbinderDoubleFiendBindActive = if(9>=10,1,0). Add floor((9*4)/5) to TruenamerEvolvingMindKnown.", qualification = "partial", execution = "partial", note = "Boundary: The requested additive utterance count does not select utterances; fiend identity and CR, binding contracts, gifts, calls and tormented-soul uses require explicit choices and encounter context." },
+  { level = 10, name = "Fiendbinder 10: Fiendbinder Bind Fiend Max CR, Fiendbinder Gift Of The Fiend Count, Fiendbinder Call Forth Fiend Active, Fiendbinder Summon Tormented Soul Uses, Fiendbinder Double Fiend Bind Active", summary = "Tome of Magic p. 226, level 10: FiendbinderBindFiendMaxCR = 4+10; FiendbinderGiftOfTheFiendCount = floor((10+1)/3); FiendbinderCallForthFiendActive = if(10>=4,1,0); FiendbinderSummonTormentedSoulUses = if(10>=9,2,if(10>=3,1,0)); FiendbinderDoubleFiendBindActive = if(10>=10,1,0). Add floor((10*4)/5) to TruenamerEvolvingMindKnown.", qualification = "partial", execution = "partial", note = "Boundary: The requested additive utterance count does not select utterances; fiend identity and CR, binding contracts, gifts, calls and tormented-soul uses require explicit choices and encounter context." },
+]
+[classes.magic]
+feature_values = [
+  { at_level = 1, name = "FiendbinderBindFiendMaxCR", values = { value = "4+CLASSLEVEL" } },
+  { at_level = 1, name = "FiendbinderGiftOfTheFiendCount", values = { value = "floor((CLASSLEVEL+1)/3)" } },
+  { at_level = 1, name = "FiendbinderCallForthFiendActive", values = { value = "if(CLASSLEVEL>=4,1,0)" } },
+  { at_level = 1, name = "FiendbinderSummonTormentedSoulUses", values = { value = "if(CLASSLEVEL>=9,2,if(CLASSLEVEL>=3,1,0))" } },
+  { at_level = 1, name = "FiendbinderDoubleFiendBindActive", values = { value = "if(CLASSLEVEL>=10,1,0)" } },
+  { at_level = 1, name = "TruenamerEvolvingMindKnown", values = { added = "floor((CLASSLEVEL*4)/5)" } },
+]
+
+[[utterances]]
+id = "Defensive Edge"
+name = "Defensive Edge"
+lexicon = "evolving_mind"
+level = 1
+classes = ["Truenamer"]
+range = "60 ft."
+duration = "5 rounds"
+saving_throw = "None"
+spell_resistance = true
+normal_effect = "Target gains a +1 insight bonus to AC."
+reversed_effect = "Target takes a -1 penalty to AC."
+summary = "60 ft., 5 rounds, SR Yes: +1 insight bonus to AC (Normal) or -1 penalty to AC (Reverse)."
+page = 237
+
+[[utterances]]
+id = "Inertia Surge"
+name = "Inertia Surge"
+lexicon = "evolving_mind"
+level = 1
+classes = ["Truenamer"]
+range = "60 ft."
+duration = "1 round"
+saving_throw = "None"
+spell_resistance = true
+normal_effect = "Frees target from effects that impede movement (as freedom of movement against magic/terrain, excluding grapples) for 1 round."
+reversed_effect = "Bands of air/earth root target to its current square, preventing movement from its space for 1 round (no save!)."
+summary = "60 ft., 1 round, Save None, SR Yes: ignore movement-impeding effects (Normal) or prevent target from moving out of its square (Reverse)."
+page = 239
+
+[[utterances]]
+id = "Knight's Puissance"
+name = "Knight's Puissance"
+lexicon = "evolving_mind"
+level = 1
+classes = ["Truenamer"]
+range = "60 ft."
+duration = "5 rounds"
+saving_throw = "None"
+spell_resistance = true
+normal_effect = "Target gains a +2 insight bonus on attack rolls."
+reversed_effect = "Target takes a -2 penalty on attack rolls."
+summary = "60 ft., 5 rounds, SR Yes: +2 insight on attack rolls (Normal) or -2 penalty on attack rolls (Reverse)."
+page = 239
+
+[[utterances]]
+id = "Speed of the Zephyr"
+name = "Speed of the Zephyr"
+lexicon = "evolving_mind"
+level = 1
+classes = ["Truenamer"]
+range = "60 ft."
+duration = "5 rounds"
+saving_throw = "None (Normal) or Will negates (Reverse)"
+spell_resistance = true
+normal_effect = "Increases target's base land speed by +20 ft. and allows walking up steep slopes or vertical surfaces if ending movement on horizontal ground."
+reversed_effect = "Reduces target's base land speed by 10 ft. (min 5 ft.; Will negates)."
+summary = "60 ft., 5 rounds, SR Yes: +20 ft. speed and wall-running (Normal) or -10 ft. speed, Will negates (Reverse)."
+page = 243
+
+[[utterances]]
+id = "Universal Aptitude"
+name = "Universal Aptitude"
+lexicon = "evolving_mind"
+level = 1
+classes = ["Truenamer"]
+range = "60 ft."
+duration = "5 rounds"
+saving_throw = "None"
+spell_resistance = true
+normal_effect = "Target gains a +5 competence bonus on all skill checks."
+reversed_effect = "Target takes a -5 penalty on all skill checks."
+summary = "60 ft., 5 rounds, SR Yes: +5 competence bonus on all skill checks (Normal) or -5 penalty on all skill checks (Reverse)."
+page = 245
+
+[[utterances]]
+id = "Word of Nurturing, Minor"
+name = "Word of Nurturing, Minor"
+lexicon = "evolving_mind"
+level = 1
+classes = ["Truenamer"]
+range = "60 ft."
+duration = "5 rounds (Normal) or 2 rounds (Reverse)"
+saving_throw = "None"
+spell_resistance = true
+normal_effect = "Target gains fast healing 1 for 5 rounds (5 hp total)."
+reversed_effect = "Target takes 1d6 untyped damage each round for 2 rounds."
+summary = "60 ft., SR Yes: fast healing 1 for 5 rounds (Normal) or 1d6 damage/round for 2 rounds (Reverse)."
+page = 246
+
+# --- Lexicon of the Evolving Mind: 2nd-Level Utterances (7) ---
+
+[[utterances]]
+id = "Archer's Eye"
+name = "Archer's Eye"
+lexicon = "evolving_mind"
+level = 2
+classes = ["Truenamer"]
+range = "60 ft."
+duration = "5 rounds"
+saving_throw = "None"
+spell_resistance = true
+normal_effect = "Target's ranged attacks ignore concealment (though not total concealment)."
+reversed_effect = "Target gains DR 10/magic against ranged weapons (as protection from arrows)."
+summary = "60 ft., 5 rounds, SR Yes: ranged attacks ignore concealment (Normal) or target gains DR 10/magic vs. ranged weapons (Reverse)."
+page = 236
+
+[[utterances]]
+id = "Hidden Truth"
+name = "Hidden Truth"
+lexicon = "evolving_mind"
+level = 2
+classes = ["Truenamer"]
+range = "60 ft."
+duration = "1 round"
+saving_throw = "None"
+spell_resistance = true
+normal_effect = "Target gains a +10 insight bonus on one Knowledge check."
+reversed_effect = "Target gains a +10 insight bonus on one Bluff check."
+summary = "60 ft., 1 round, SR Yes: +10 insight bonus on a Knowledge check (Normal) or +10 insight bonus on a Bluff check (Reverse)."
+page = 239
+
+[[utterances]]
+id = "Perceive the Unseen"
+name = "Perceive the Unseen"
+lexicon = "evolving_mind"
+level = 2
+classes = ["Truenamer"]
+range = "60 ft."
+duration = "5 rounds"
+saving_throw = "None"
+spell_resistance = true
+normal_effect = "Target gains the benefit of the Blind-Fight feat."
+reversed_effect = "Target gains concealment (20% miss chance), enabling Hide checks."
+summary = "60 ft., 5 rounds, SR Yes: grants Blind-Fight (Normal) or grants 20% concealment (Reverse)."
+page = 240
+
+[[utterances]]
+id = "Silent Caster"
+name = "Silent Caster"
+lexicon = "evolving_mind"
+level = 2
+classes = ["Truenamer"]
+range = "60 ft."
+duration = "1 round (Normal) or 5 rounds (Reverse)"
+saving_throw = "None (Normal) or Will negates (Reverse)"
+spell_resistance = true
+normal_effect = "Target casts spells and activates magic items on its next turn as if modified by Silent Spell with no slot/time increase."
+reversed_effect = "Target is rendered unable to speak or cast verbal spells for 5 rounds (Will negates; cannot prevent Truespeak!)."
+summary = "60 ft., SR Yes: free Silent Spell for 1 round (Normal) or mute target for 5 rounds, Will negates (Reverse)."
+page = 242
+
+[[utterances]]
+id = "Strike of Might"
+name = "Strike of Might"
+lexicon = "evolving_mind"
+level = 2
+classes = ["Truenamer"]
+range = "60 ft."
+duration = "1 round"
+saving_throw = "None"
+spell_resistance = true
+normal_effect = "Target gains a +10 bonus on its next single melee weapon damage roll within 1 round."
+reversed_effect = "Target takes a -5 penalty on melee weapon damage rolls (minimum 1 damage) for 1 round."
+summary = "60 ft., 1 round, SR Yes: +10 damage on next melee hit (Normal) or -5 melee damage rolls for 1 round (Reverse)."
+page = 244
+
+[[utterances]]
+id = "Temporal Twist"
+name = "Temporal Twist"
+lexicon = "evolving_mind"
+level = 2
+classes = ["Truenamer"]
+range = "60 ft."
+duration = "Instantaneous (Normal) or 1 round (Reverse)"
+saving_throw = "None (Normal) or Will negates (Reverse)"
+spell_resistance = true
+normal_effect = "Target immediately makes one melee or ranged basic attack at its highest attack bonus."
+reversed_effect = "Target is dazed for 1 round (Will negates)."
+summary = "60 ft., SR Yes: grant ally 1 immediate extra attack (Normal) or daze foe for 1 round, Will negates (Reverse)."
+page = 244
+
+[[utterances]]
+id = "Word of Nurturing, Lesser"
+name = "Word of Nurturing, Lesser"
+lexicon = "evolving_mind"
+level = 2
+classes = ["Truenamer"]
+range = "60 ft."
+duration = "5 rounds (Normal) or 2 rounds (Reverse)"
+saving_throw = "None"
+spell_resistance = true
+normal_effect = "Target gains fast healing 3 for 5 rounds (15 hp total)."
+reversed_effect = "Target takes 2d6 untyped damage each round for 2 rounds."
+summary = "60 ft., SR Yes: fast healing 3 for 5 rounds (Normal) or 2d6 damage/round for 2 rounds (Reverse)."
+page = 246
+
+# --- Lexicon of the Evolving Mind: 3rd-Level Utterances (8) ---
+
+[[utterances]]
+id = "Accelerated Attack"
+name = "Accelerated Attack"
+lexicon = "evolving_mind"
+level = 3
+classes = ["Truenamer"]
+range = "60 ft."
+duration = "1 round"
+saving_throw = "None"
+spell_resistance = true
+normal_effect = "Target gains Spring Attack for 1 round, and may also move before and after casting a spell."
+reversed_effect = "Target must succeed on a Concentration check (DC 15 + spell level) while moving and casting or take -4 on attack rolls after moving."
+summary = "60 ft., 1 round, SR Yes: grants Spring Attack and mobile spellcasting (Normal) or penalizes mobile combat/casting (Reverse)."
+page = 236
+
+[[utterances]]
+id = "Energy Negation"
+name = "Energy Negation"
+lexicon = "evolving_mind"
+level = 3
+classes = ["Truenamer"]
+range = "60 ft."
+duration = "5 rounds"
+saving_throw = "None"
+spell_resistance = true
+normal_effect = "Target gains resistance 10 to one chosen energy type (acid, cold, electricity, fire, or sonic)."
+reversed_effect = "Target takes 2d6 points of acid, cold, electricity, or fire damage per round for 5 rounds."
+summary = "60 ft., 5 rounds, SR Yes: energy resistance 10 (Normal) or 2d6 chosen energy damage/round for 5 rounds (Reverse)."
+page = 238
+
+[[utterances]]
+id = "Incarnation of Angels"
+name = "Incarnation of Angels"
+lexicon = "evolving_mind"
+level = 3
+classes = ["Truenamer"]
+range = "60 ft."
+duration = "5 rounds"
+saving_throw = "None"
+spell_resistance = true
+normal_effect = "Applies the Celestial Creature template to the target for 5 rounds."
+reversed_effect = "Applies the Fiendish Creature template to the target for 5 rounds."
+summary = "60 ft., 5 rounds, SR Yes: grants Celestial template (Normal) or Fiendish template (Reverse) for 5 rounds."
+page = 239
+
+[[utterances]]
+id = "Seek the Sky"
+name = "Seek the Sky"
+lexicon = "evolving_mind"
+level = 3
+classes = ["Truenamer"]
+range = "60 ft."
+duration = "5 rounds"
+saving_throw = "None (Normal) or Will negates (Reverse)"
+spell_resistance = true
+normal_effect = "Target gains a fly speed of 60 ft. (good maneuverability), descending safely as feather fall when duration ends."
+reversed_effect = "Target loses flight capability, descending safely at 60 ft./round and unable to fly for 5 rounds (Will negates)."
+summary = "60 ft., 5 rounds, SR Yes: fly 60 ft. good (Normal) or safely ground a flying foe for 5 rounds, Will negates (Reverse)."
+page = 241
+
+[[utterances]]
+id = "Speed of the Zephyr, Greater"
+name = "Speed of the Zephyr, Greater"
+lexicon = "evolving_mind"
+level = 3
+classes = ["Truenamer"]
+range = "60 ft."
+duration = "5 rounds"
+saving_throw = "None (Normal) or Will negates (Reverse)"
+spell_resistance = true
+normal_effect = "Target gains the benefit of haste for 5 rounds."
+reversed_effect = "Target is affected by slow for 5 rounds (Will negates)."
+summary = "60 ft., 5 rounds, SR Yes: haste on one creature (Normal) or slow on one creature, Will negates (Reverse)."
+page = 243
+
+[[utterances]]
+id = "Temporal Spiral"
+name = "Temporal Spiral"
+lexicon = "evolving_mind"
+level = 3
+classes = ["Truenamer"]
+range = "60 ft."
+duration = "1 round (Normal) or 1d3 rounds (Reverse)"
+saving_throw = "None (Normal) or Will negates (Reverse)"
+spell_resistance = true
+normal_effect = "Target gains 1 extra move action on its next turn."
+reversed_effect = "Target is dazed for 1d3 rounds (Will negates)."
+summary = "60 ft., SR Yes: grant ally 1 extra move action next turn (Normal) or daze foe for 1d3 rounds, Will negates (Reverse)."
+page = 244
+
+[[utterances]]
+id = "Vision Sharpened"
+name = "Vision Sharpened"
+lexicon = "evolving_mind"
+level = 3
+classes = ["Truenamer"]
+range = "60 ft."
+duration = "5 rounds"
+saving_throw = "None"
+spell_resistance = true
+normal_effect = "Target gains see invisibility for 5 rounds."
+reversed_effect = "Target becomes invisible (as invisibility spell, ending if target attacks) for up to 5 rounds."
+summary = "60 ft., 5 rounds, SR Yes: grants see invisibility (Normal) or turns target invisible as invisibility (Reverse)."
+page = 245
+
+[[utterances]]
+id = "Word of Nurturing, Moderate"
+name = "Word of Nurturing, Moderate"
+lexicon = "evolving_mind"
+level = 3
+classes = ["Truenamer"]
+range = "60 ft."
+duration = "5 rounds (Normal) or 2 rounds (Reverse)"
+saving_throw = "None"
+spell_resistance = true
+normal_effect = "Target gains fast healing 5 for 5 rounds (25 hp total)."
+reversed_effect = "Target takes 4d6 untyped damage each round for 2 rounds."
+summary = "60 ft., SR Yes: fast healing 5 for 5 rounds (Normal) or 4d6 damage/round for 2 rounds (Reverse)."
+page = 246
+
+# --- Lexicon of the Evolving Mind: 4th-Level Utterances (8) ---
+
+[[utterances]]
+id = "Breath of Cleansing"
+name = "Breath of Cleansing"
+lexicon = "evolving_mind"
+level = 4
+classes = ["Truenamer"]
+range = "60 ft."
+duration = "Instantaneous (Normal) or 1 round (Reverse)"
+saving_throw = "None (Normal) or Fortitude negates (Reverse)"
+spell_resistance = true
+normal_effect = "Target immediately attempts a new saving throw with a +4 bonus to end one ongoing condition or spell that originally allowed a save."
+reversed_effect = "Target is nauseated for 1 round (Fortitude negates)."
+summary = "60 ft., SR Yes: immediate extra save at +4 vs. ongoing effect (Normal) or nauseate foe 1 round, Fort negates (Reverse)."
+page = 236
+
+[[utterances]]
+id = "Caster Lens"
+name = "Caster Lens"
+lexicon = "evolving_mind"
+level = 4
+classes = ["Truenamer"]
+range = "60 ft."
+duration = "3 rounds"
+saving_throw = "None"
+spell_resistance = true
+normal_effect = "Increases target's caster level (or manifester/mystery level) by +2."
+reversed_effect = "Reduces target's caster level (or manifester/mystery level) by -2."
+summary = "60 ft., 3 rounds, SR Yes: +2 caster/manifester level (Normal) or -2 caster/manifester level (Reverse)."
+page = 237
+
+[[utterances]]
+id = "Confounding Resistance"
+name = "Confounding Resistance"
+lexicon = "evolving_mind"
+level = 4
+classes = ["Truenamer"]
+range = "60 ft."
+duration = "3 rounds"
+saving_throw = "None"
+spell_resistance = true
+normal_effect = "Target gains both Evasion and Mettle for 3 rounds."
+reversed_effect = "Target loses Evasion, Improved Evasion, and Mettle for 3 rounds (no save)."
+summary = "60 ft., 3 rounds, SR Yes: grants Evasion and Mettle (Normal) or suppresses Evasion, Improved Evasion, and Mettle (Reverse)."
+page = 237
+
+[[utterances]]
+id = "Magical Contraction"
+name = "Magical Contraction"
+lexicon = "evolving_mind"
+level = 4
+classes = ["Truenamer"]
+range = "60 ft."
+duration = "5 rounds"
+saving_throw = "None"
+spell_resistance = true
+normal_effect = "Target gains spell resistance equal to 11 + your Truenamer level."
+reversed_effect = "All spells and spell-like abilities cast against the target are automatically Empowered (+50% variable numeric effects)."
+summary = "60 ft., 5 rounds, SR Yes: grants SR 11 + Truenamer level (Normal) or Empowers all spells/SLAs hitting target (Reverse)."
+page = 240
+
+[[utterances]]
+id = "Morale Boost"
+name = "Morale Boost"
+lexicon = "evolving_mind"
+level = 4
+classes = ["Truenamer"]
+range = "60 ft."
+duration = "5 rounds"
+saving_throw = "None (Normal) or Will negates (Reverse)"
+spell_resistance = true
+normal_effect = "Removes fear effects from target and grants +2 morale bonus on saving throws."
+reversed_effect = "Target becomes frightened for 5 rounds (Will negates)."
+summary = "60 ft., 5 rounds, SR Yes: cure fear and +2 morale saves (Normal) or frighten foe 5 rounds, Will negates (Reverse)."
+page = 240
+
+[[utterances]]
+id = "Spell Rebirth"
+name = "Spell Rebirth"
+lexicon = "evolving_mind"
+level = 4
+classes = ["Truenamer"]
+range = "60 ft."
+duration = "Instantaneous"
+saving_throw = "None"
+spell_resistance = true
+normal_effect = "Restores one spell on the target that was dispelled within the last round back to its remaining duration."
+reversed_effect = "Automatically dispels the single highest-level active spell effect on the target (no dispel check required!)."
+summary = "60 ft., Instantaneous, SR Yes: restore a spell dispelled last round (Normal) or automatically strip highest-level active spell on target (Reverse)."
+page = 243
+
+[[utterances]]
+id = "Word of Bolstering"
+name = "Word of Bolstering"
+lexicon = "evolving_mind"
+level = 4
+classes = ["Truenamer"]
+range = "60 ft."
+duration = "Instantaneous (Normal) or 5 rounds (Reverse)"
+saving_throw = "None"
+spell_resistance = true
+normal_effect = "Eliminates 1d6 points of ability damage or ability drain from one chosen ability score of the target."
+reversed_effect = "Imposes a -1d6 penalty to target's Strength, Dexterity, or Constitution (minimum 1; no save) for 5 rounds."
+summary = "60 ft., SR Yes: cure 1d6 ability damage/drain (Normal) or inflict -1d6 Str/Dex/Con penalty for 5 rounds, no save (Reverse)."
+page = 245
+
+[[utterances]]
+id = "Word of Nurturing, Potent"
+name = "Word of Nurturing, Potent"
+lexicon = "evolving_mind"
+level = 4
+classes = ["Truenamer"]
+range = "60 ft."
+duration = "5 rounds (Normal) or 2 rounds (Reverse)"
+saving_throw = "None"
+spell_resistance = true
+normal_effect = "Target gains fast healing 10 for 5 rounds (50 hp total)."
+reversed_effect = "Target takes 6d6 untyped damage each round for 2 rounds."
+summary = "60 ft., SR Yes: fast healing 10 for 5 rounds (Normal) or 6d6 damage/round for 2 rounds (Reverse)."
+page = 246
+
+# --- Lexicon of the Evolving Mind: 5th-Level Utterances (8) ---
+
+[[utterances]]
+id = "Eldritch Attraction"
+name = "Eldritch Attraction"
+lexicon = "evolving_mind"
+level = 5
+classes = ["Truenamer"]
+range = "60 ft."
+duration = "Instantaneous"
+saving_throw = "Will negates"
+spell_resistance = true
+normal_effect = "Pulls target up to 20 ft. closer to you without provoking attacks of opportunity (Will negates if unwilling)."
+reversed_effect = "Pushes target up to 20 ft. away from you without provoking attacks of opportunity (Will negates)."
+summary = "60 ft., Instantaneous, Will negates, SR Yes: pull target 20 ft. closer (Normal) or push target 20 ft. away (Reverse)."
+page = 238
+
+[[utterances]]
+id = "Energy Negation, Greater"
+name = "Energy Negation, Greater"
+lexicon = "evolving_mind"
+level = 5
+classes = ["Truenamer"]
+range = "60 ft."
+duration = "5 rounds"
+saving_throw = "None"
+spell_resistance = true
+normal_effect = "Target gains complete immunity to one chosen energy type (acid, cold, electricity, fire, or sonic) for 5 rounds."
+reversed_effect = "Sheathes ally in an energy aura dealing 5d6 acid, cold, electricity, or fire damage to any creature striking the target in melee."
+summary = "60 ft., 5 rounds, SR Yes: immunity to 1 energy type (Normal) or 5d6 retaliatory melee energy shield (Reverse)."
+page = 238
+
+[[utterances]]
+id = "Essence of Lifespark"
+name = "Essence of Lifespark"
+lexicon = "evolving_mind"
+level = 5
+classes = ["Truenamer"]
+range = "60 ft."
+duration = "Instantaneous"
+saving_throw = "None"
+spell_resistance = true
+normal_effect = "Removes 1 negative level from the target (or restores 1 recently drained level)."
+reversed_effect = "Inflicts 1 negative level on the target (no saving throw)."
+summary = "60 ft., Instantaneous, Save None, SR Yes: remove 1 negative level (Normal) or inflict 1 negative level (Reverse)."
+page = 238
+
+[[utterances]]
+id = "Preternatural Clarity"
+name = "Preternatural Clarity"
+lexicon = "evolving_mind"
+level = 5
+classes = ["Truenamer"]
+range = "60 ft."
+duration = "5 rounds"
+saving_throw = "None (Normal) or Will negates (Reverse)"
+spell_resistance = true
+normal_effect = "Each round as a free action, target adds a +5 insight bonus to either attack rolls, AC, or saving throws."
+reversed_effect = "Target is confused for 5 rounds (Will negates)."
+summary = "60 ft., 5 rounds, SR Yes: flexible +5 insight to attack, AC, or saves each round (Normal) or confuse foe 5 rounds, Will negates (Reverse)."
+page = 241
+
+[[utterances]]
+id = "Seek the Sky, Greater"
+name = "Seek the Sky, Greater"
+lexicon = "evolving_mind"
+level = 5
+classes = ["Truenamer"]
+range = "60 ft."
+duration = "5 rounds (Normal) or Instantaneous (Reverse)"
+saving_throw = "None (Normal) or Fortitude negates (Reverse)"
+spell_resistance = true
+normal_effect = "Target gains a fly speed of 120 ft. with perfect maneuverability for 5 rounds."
+reversed_effect = "Immediately strips flight from an airborne foe, causing it to plummet and take full falling damage (Fortitude negates) and preventing flight for 5 rounds."
+summary = "60 ft., SR Yes: fly 120 ft. perfect for 5 rounds (Normal) or crash flying foe to ground with falling damage, Fort negates (Reverse)."
+page = 242
+
+[[utterances]]
+id = "Sensory Focus"
+name = "Sensory Focus"
+lexicon = "evolving_mind"
+level = 5
+classes = ["Truenamer"]
+range = "60 ft."
+duration = "3 rounds (Normal) or 5 rounds (Reverse)"
+saving_throw = "None (Normal) or Fortitude negates (Reverse)"
+spell_resistance = true
+normal_effect = "Target gains blindsight out to 30 ft. for 3 rounds."
+reversed_effect = "Target is blinded and deafened for 5 rounds (Fortitude negates)."
+summary = "60 ft., SR Yes: blindsight 30 ft. for 3 rounds (Normal) or blind and deafen foe for 5 rounds, Fort negates (Reverse)."
+page = 242
+
+[[utterances]]
+id = "Ward of Peace"
+name = "Ward of Peace"
+lexicon = "evolving_mind"
+level = 5
+classes = ["Truenamer"]
+range = "60 ft."
+duration = "5 rounds (Normal) or 1d4 rounds (Reverse)"
+saving_throw = "None (Normal) or Will negates (Reverse)"
+spell_resistance = true
+normal_effect = "No creature can attack the target (and the target cannot attack others without breaking the ward) for 5 rounds."
+reversed_effect = "Banishes target into a harmless extradimensional pocket for 1d4 rounds (Will negates)."
+summary = "60 ft., SR Yes: absolute mutual non-aggression ward for 5 rounds (Normal) or banish target 1d4 rounds, Will negates (Reverse)."
+page = 245
+
+[[utterances]]
+id = "Word of Nurturing, Critical"
+name = "Word of Nurturing, Critical"
+lexicon = "evolving_mind"
+level = 5
+classes = ["Truenamer"]
+range = "60 ft."
+duration = "5 rounds (Normal) or 2 rounds (Reverse)"
+saving_throw = "None"
+spell_resistance = true
+normal_effect = "Target gains fast healing 15 for 5 rounds (75 hp total)."
+reversed_effect = "Target takes 8d6 untyped damage each round for 2 rounds."
+summary = "60 ft., SR Yes: fast healing 15 for 5 rounds (Normal) or 8d6 damage/round for 2 rounds (Reverse)."
+page = 246
+
+# --- Lexicon of the Evolving Mind: 6th-Level Utterances (6) ---
+
+[[utterances]]
+id = "Breath of Recovery"
+name = "Breath of Recovery"
+lexicon = "evolving_mind"
+level = 6
+classes = ["Truenamer"]
+range = "60 ft."
+duration = "Instantaneous (Normal) or 1 round (Reverse)"
+saving_throw = "None (Normal) or Will negates (Reverse)"
+spell_resistance = true
+normal_effect = "Cures all adverse conditions removed by heal (ability damage, blinded, confused, dazed, dazzled, deafened, diseased, exhausted, fatigued, feebleminded, insanity, nauseated, poisoned, sickened, stunned)."
+reversed_effect = "Paralyzes target for 1 round (Will negates)."
+summary = "60 ft., SR Yes: cleanse all heal conditions (Normal) or paralyze foe 1 round, Will negates (Reverse)."
+page = 237
+
+[[utterances]]
+id = "Ether Reforged"
+name = "Ether Reforged"
+lexicon = "evolving_mind"
+level = 6
+classes = ["Truenamer"]
+range = "60 ft."
+duration = "5 rounds"
+saving_throw = "None (Normal) or Will negates (Reverse)"
+spell_resistance = true
+normal_effect = "Target's weapons, spells, and abilities affect ethereal and incorporeal creatures normally with zero miss chance."
+reversed_effect = "Forces target onto the Ethereal Plane for 5 rounds (Will negates)."
+summary = "60 ft., 5 rounds, SR Yes: strike ethereal/incorporeal foes at full effect (Normal) or force foe ethereal 5 rounds, Will negates (Reverse)."
+page = 238
+
+[[utterances]]
+id = "Knight's Puissance, Greater"
+name = "Knight's Puissance, Greater"
+lexicon = "evolving_mind"
+level = 6
+classes = ["Truenamer"]
+range = "60 ft."
+duration = "5 rounds"
+saving_throw = "None"
+spell_resistance = true
+normal_effect = "Target gains +5 insight bonus on attack rolls and weapon damage rolls."
+reversed_effect = "Target takes -5 penalty on attack rolls and weapon damage rolls (minimum 1 damage)."
+summary = "60 ft., 5 rounds, SR Yes: +5 insight on attack and damage rolls (Normal) or -5 on attack and damage rolls (Reverse)."
+page = 240
+
+[[utterances]]
+id = "Mystic Rampart"
+name = "Mystic Rampart"
+lexicon = "evolving_mind"
+level = 6
+classes = ["Truenamer"]
+range = "60 ft."
+duration = "5 rounds"
+saving_throw = "None"
+spell_resistance = true
+normal_effect = "Target gains DR 5/- and a +5 bonus on all saving throws."
+reversed_effect = "Target takes a -5 penalty to AC and a -5 penalty on all saving throws."
+summary = "60 ft., 5 rounds, SR Yes: DR 5/- and +5 saves (Normal) or -5 AC and -5 saves (Reverse)."
+page = 240
+
+[[utterances]]
+id = "Singular Mind"
+name = "Singular Mind"
+lexicon = "evolving_mind"
+level = 6
+classes = ["Truenamer"]
+range = "60 ft."
+duration = "Instantaneous (Normal) or 5 rounds (Reverse)"
+saving_throw = "None (Normal) or Will negates (Reverse)"
+spell_resistance = true
+normal_effect = "Instantly frees target from all enchantments, charms, compulsions, curses, and possession."
+reversed_effect = "Dominates target as dominate monster for 5 rounds (Will negates)."
+summary = "60 ft., SR Yes: break all mental control/enchantments/possession (Normal) or dominate monster for 5 rounds, Will negates (Reverse)."
+page = 243
+
+[[utterances]]
+id = "Word of Nurturing, Greater"
+name = "Word of Nurturing, Greater"
+lexicon = "evolving_mind"
+level = 6
+classes = ["Truenamer"]
+range = "60 ft."
+duration = "5 rounds (Normal) or 2 rounds (Reverse)"
+saving_throw = "None"
+spell_resistance = true
+normal_effect = "Target gains fast healing 20 for 5 rounds (100 hp total)."
+reversed_effect = "Target takes 10d6 untyped damage each round for 2 rounds."
+summary = "60 ft., SR Yes: fast healing 20 for 5 rounds (Normal) or 10d6 damage/round for 2 rounds (Reverse)."
+page = 246
+
+# --- Lexicon of the Crafted Tool: 1st–5th Level Utterances (10 — pp. 247–251) ---
+
+[[utterances]]
+id = "Fortify Armor"
+name = "Fortify Armor"
+lexicon = "crafted_tool"
+level = 1
+classes = ["Truenamer"]
+range = "60 ft."
+duration = "5 rounds"
+saving_throw = "None (harmless, object)"
+spell_resistance = false
+normal_effect = "Grants targeted suit of armor light fortification (25% chance to negate sneak attack and critical hit bonus damage; 50% at +5 Truespeak DC, 100% at +20 DC)."
+summary = "60 ft., 5 rounds: targeted suit of armor grants 25% light fortification (or 50%/100% with increased Truespeak DC)."
+page = 248
+
+[[utterances]]
+id = "Keen Weapon"
+name = "Keen Weapon"
+lexicon = "crafted_tool"
+level = 1
+classes = ["Truenamer"]
+range = "60 ft."
+duration = "5 rounds"
+saving_throw = "None (harmless, object)"
+spell_resistance = false
+normal_effect = "Doubles the critical threat range of one targeted piercing, slashing, or bludgeoning weapon (does not stack with keen or Improved Critical)."
+summary = "60 ft., 5 rounds: doubles critical threat range of one targeted weapon."
+page = 248
+
+[[utterances]]
+id = "Agitate Metal"
+name = "Agitate Metal"
+lexicon = "crafted_tool"
+level = 2
+classes = ["Truenamer"]
+range = "60 ft."
+duration = "7 rounds"
+saving_throw = "Will negates (object)"
+spell_resistance = true
+normal_effect = "Heats or chills one targeted metal object or suit of armor as heat metal or chill metal (chosen upon speaking)."
+summary = "60 ft., 7 rounds, Will negates (object): heats or chills 1 metal item/armor as heat metal or chill metal."
+page = 247
+
+[[utterances]]
+id = "Analyze Item"
+name = "Analyze Item"
+lexicon = "crafted_tool"
+level = 2
+classes = ["Truenamer"]
+range = "60 ft."
+duration = "Instantaneous"
+saving_throw = "None"
+spell_resistance = false
+normal_effect = "Identifies all magical properties, charges, and command words of one targeted object as identify with zero material component cost."
+summary = "60 ft., Instantaneous: identifies all magical properties of 1 item as identify without material components."
+page = 247
+
+[[utterances]]
+id = "Rebuild Item"
+name = "Rebuild Item"
+lexicon = "crafted_tool"
+level = 3
+classes = ["Truenamer"]
+range = "60 ft."
+duration = "Instantaneous"
+saving_throw = "None"
+spell_resistance = false
+normal_effect = "Instantly restores an object (including a magic item!) destroyed or sundered within the last round back to full hit points and full magical function."
+summary = "60 ft., Instantaneous: completely reconstructs any mundane or magic item destroyed within the previous round."
+page = 248
+
+[[utterances]]
+id = "Suppress Weapon"
+name = "Suppress Weapon"
+lexicon = "crafted_tool"
+level = 3
+classes = ["Truenamer"]
+range = "60 ft."
+duration = "1 round (or Concentration up to 5 rounds)"
+saving_throw = "Will negates (object)"
+spell_resistance = true
+normal_effect = "Suppresses one energy-generating weapon property (flaming, frost, shock, corrosive, screaming, etc.) on a targeted magic weapon."
+summary = "60 ft., Concentration up to 5 rounds, Will negates (object): suppresses energy special abilities on a targeted weapon."
+page = 249
+
+[[utterances]]
+id = "Suppress Item"
+name = "Suppress Item"
+lexicon = "crafted_tool"
+level = 4
+classes = ["Truenamer"]
+range = "60 ft."
+duration = "1 round (or Concentration up to 5 rounds)"
+saving_throw = "Will negates (object)"
+spell_resistance = true
+normal_effect = "Suppresses all magical properties of one targeted magic item while you maintain concentration (up to 5 rounds)."
+summary = "60 ft., Concentration up to 5 rounds, Will negates (object): suppresses all magical properties of a targeted magic item."
+page = 249
+
+[[utterances]]
+id = "Transmute Weapon"
+name = "Transmute Weapon"
+lexicon = "crafted_tool"
+level = 4
+classes = ["Truenamer"]
+range = "60 ft."
+duration = "5 rounds"
+saving_throw = "Will negates (object)"
+spell_resistance = true
+normal_effect = "Transforms a targeted weapon's material into adamantine, cold iron, or alchemical silver (without the silver -1 damage penalty) for 5 rounds."
+summary = "60 ft., 5 rounds: transmutes a weapon into adamantine, cold iron, or penalty-free alchemical silver."
+page = 250
+
+[[utterances]]
+id = "Metamagic Catalyst"
+name = "Metamagic Catalyst"
+lexicon = "crafted_tool"
+level = 5
+classes = ["Truenamer"]
+range = "60 ft."
+duration = "1 round"
+saving_throw = "None (object)"
+spell_resistance = false
+normal_effect = "Imbues a targeted scroll or potion activated within 1 round with Empower Spell, Enlarge Spell, Extend Spell, or Maximize Spell (+10 Truespeak DC for Maximize) at no extra cost."
+summary = "60 ft., 1 round: applies Empower, Enlarge, Extend, or Maximize Spell to a potion or scroll used within 1 round."
+page = 248
+
+[[utterances]]
+id = "Seize Item"
+name = "Seize Item"
+lexicon = "crafted_tool"
+level = 5
+classes = ["Truenamer"]
+range = "60 ft."
+duration = "Instantaneous"
+saving_throw = "None"
+spell_resistance = false
+normal_effect = "Telekinetically yanks an unattended object (or a held item if you beat the holder's disarm check using your Truespeak modifier in place of BAB+Str) into your open hand."
+summary = "60 ft., Instantaneous: pulls an unattended item or Truespeak-disarmed held item directly into your hand."
+page = 249
+
+# --- Lexicon of the Perfected Map: 1st–4th Level Utterances (12 — pp. 251–253) ---
+
+[[utterances]]
+id = "Fog from the Void"
+name = "Fog from the Void"
+lexicon = "perfected_map"
+level = 1
+classes = ["Truenamer"]
+range = "100 ft."
+duration = "1 minute"
+saving_throw = "None"
+spell_resistance = false
+normal_effect = "Conjures a 20-ft.-radius cloud of mist as fog cloud (base DC 25; +10 Truespeak DC upgrades the cloud to solid fog)."
+summary = "100 ft., 1 minute (base DC 25): creates a 20-ft.-radius fog cloud, or solid fog at +10 Truespeak DC."
+page = 251
+
+[[utterances]]
+id = "Shield of the Landscape"
+name = "Shield of the Landscape"
+lexicon = "perfected_map"
+level = 1
+classes = ["Truenamer"]
+range = "100 ft."
+duration = "5 rounds"
+saving_throw = "None"
+spell_resistance = false
+normal_effect = "Raises or flattens natural cover in a 20-ft.-radius spread, either granting cover (+4 AC, +2 Ref) to chosen creatures or stripping terrain cover from foes (base DC 25)."
+summary = "100 ft., 5 rounds (base DC 25): reshapes terrain in 20-ft. radius to grant cover to allies or remove cover from foes."
+page = 252
+
+[[utterances]]
+id = "Shockwave"
+name = "Shockwave"
+lexicon = "perfected_map"
+level = 1
+classes = ["Truenamer"]
+range = "100 ft."
+duration = "Instantaneous"
+saving_throw = "Fortitude negates"
+spell_resistance = false
+normal_effect = "Ripples ground in a 20-ft.-radius burst, knocking creatures prone and dealing 1d4 nonlethal damage (base DC 25; Fort negates)."
+summary = "100 ft., Instantaneous (base DC 25): 20-ft.-radius tremor knocks creatures prone and deals 1d4 nonlethal damage (Fort negates)."
+page = 252
+
+[[utterances]]
+id = "Energy Vortex"
+name = "Energy Vortex"
+lexicon = "perfected_map"
+level = 2
+classes = ["Truenamer"]
+range = "100 ft."
+duration = "5 rounds"
+saving_throw = "None"
+spell_resistance = false
+normal_effect = "Fills a 20-ft.-radius spread with whirling acid, cold, electricity, or fire dealing 2d6 damage/round to creatures inside (base DC 30; +10 DC adds windstorm penalties)."
+summary = "100 ft., 5 rounds (base DC 30): 20-ft.-radius vortex deals 2d6 acid/cold/electricity/fire damage per round."
+page = 251
+
+[[utterances]]
+id = "Speak Rock to Mud"
+name = "Speak Rock to Mud"
+lexicon = "perfected_map"
+level = 2
+classes = ["Truenamer"]
+range = "100 ft."
+duration = "1 minute"
+saving_throw = "See text"
+spell_resistance = false
+normal_effect = "Transmutes natural stone into boggy mud (or mud to rock) across a 20-ft.-radius area as transmute rock to mud for 1 minute (base DC 30)."
+summary = "100 ft., 1 minute (base DC 30): transforms stone to mud (or mud to stone) in a 20-ft. radius."
+page = 252
+
+[[utterances]]
+id = "Transform the Landscape"
+name = "Transform the Landscape"
+lexicon = "perfected_map"
+level = 2
+classes = ["Truenamer"]
+range = "100 ft."
+duration = "5 rounds"
+saving_throw = "None"
+spell_resistance = false
+normal_effect = "Either creates difficult terrain or clears all difficult terrain across a 20-ft.-radius spread for 5 rounds (base DC 30)."
+summary = "100 ft., 5 rounds (base DC 30): adds or removes difficult terrain in a 20-ft.-radius spread."
+page = 253
+
+[[utterances]]
+id = "Lore of the World"
+name = "Lore of the World"
+lexicon = "perfected_map"
+level = 3
+classes = ["Truenamer"]
+range = "Personal"
+duration = "Instantaneous"
+saving_throw = "None"
+spell_resistance = false
+normal_effect = "Questions the surrounding landscape within 1 mile to answer 3 factual questions about creatures, structures, or terrain as commune with nature (base DC 35)."
+summary = "Personal, Instantaneous (base DC 35): asks the land 3 questions about local terrain, creatures, and portals within 1 mile."
+page = 252
+
+[[utterances]]
+id = "Master of the Four Winds"
+name = "Master of the Four Winds"
+lexicon = "perfected_map"
+level = 3
+classes = ["Truenamer"]
+range = "100 ft."
+duration = "10 minutes"
+saving_throw = "Fortitude negates"
+spell_resistance = false
+normal_effect = "Controls wind direction and alters wind strength by up to two categories across a 40-ft./level radius as control winds (base DC 35)."
+summary = "100 ft., 10 minutes (base DC 35): controls wind direction and force as control winds."
+page = 252
+
+[[utterances]]
+id = "Thwart the Traveler"
+name = "Thwart the Traveler"
+lexicon = "perfected_map"
+level = 3
+classes = ["Truenamer"]
+range = "100 ft."
+duration = "5 rounds"
+saving_throw = "None"
+spell_resistance = true
+normal_effect = "Bars all extradimensional travel (astral projection, blink, dimension door, etherealness, gate, plane shift, teleport) within a 20-ft.-radius emanation as dimensional lock (base DC 35)."
+summary = "100 ft., 5 rounds (base DC 35), SR Yes: blocks all teleportation and planar travel in a 20-ft. radius as dimensional lock."
+page = 253
+
+[[utterances]]
+id = "Anger the Sleeping Earth"
+name = "Anger the Sleeping Earth"
+lexicon = "perfected_map"
+level = 4
+classes = ["Truenamer"]
+range = "100 ft."
+duration = "1 round"
+saving_throw = "See text"
+spell_resistance = false
+normal_effect = "Unleashes an intense localized tremor across a 20-ft.-radius spread functioning as earthquake (base DC 40)."
+summary = "100 ft., 1 round (base DC 40): triggers an earthquake in a 20-ft.-radius spread."
+page = 251
+
+[[utterances]]
+id = "Conjunctive Gate"
+name = "Conjunctive Gate"
+lexicon = "perfected_map"
+level = 4
+classes = ["Truenamer"]
+range = "100 ft."
+duration = "1 round (or Concentration up to 5 rounds)"
+saving_throw = "None"
+spell_resistance = false
+normal_effect = "Opens a planar portal for planar travel (not creature calling) as gate for up to 5 rounds (base DC 40)."
+summary = "100 ft., Concentration up to 5 rounds (base DC 40): opens an interplanar travel portal as gate."
+page = 251
+
+[[utterances]]
+id = "Deny Passage"
+name = "Deny Passage"
+lexicon = "perfected_map"
+level = 4
+classes = ["Truenamer"]
+range = "100 ft."
+duration = "1 minute"
+saving_throw = "Will negates"
+spell_resistance = true
+normal_effect = "Wards a 20-ft.-radius area so creatures cannot enter or exit unless you permit them as an immediate action (base DC 40; Will negates)."
+summary = "100 ft., 1 minute (base DC 40), Will negates, SR Yes: prevents creatures from entering or leaving a 20-ft.-radius zone."
+page = 251
+
+# ==============================================================================
+# Truename & Recitation Feats (20 — pp. 228–232)
+# 15 Truename Feats + 5 Recitation Feats
+# ==============================================================================
+
+[[feats]]
+id = "Empower Utterance"
+name = "Empower Utterance"
+feat_types = ["General"]
+summary = "Increase an utterance's Truespeak DC by +10 to increase all variable numeric effects of that utterance by +50%."
+page = 228
+effects = [
+  { phase = "feat", action = { action = "define_variable", name = "EmpowerUtteranceActive", expression = "1" }, source = { source = "tom_w12", rule_id = "35e:tom_w12:feat:empower_utterance:empowerutteranceactive", reason = "Tome of Magic p. 214" } },
+]
+
+[[feats]]
+id = "Enlarge Utterance"
+name = "Enlarge Utterance"
+feat_types = ["General"]
+summary = "Increase an utterance's Truespeak DC by +5 to double the utterance's range."
+page = 228
+
+[[feats]]
+id = "Extend Utterance"
+name = "Extend Utterance"
+feat_types = ["General"]
+summary = "Increase an utterance's Truespeak DC by +5 to double its non-instantaneous duration."
+page = 228
+effects = [
+  { phase = "feat", action = { action = "define_variable", name = "ExtendUtteranceActive", expression = "1" }, source = { source = "tom_w12", rule_id = "35e:tom_w12:feat:extend_utterance:extendutteranceactive", reason = "Tome of Magic p. 214" } },
+]
+
+[[feats]]
+id = "Focused Lexicon"
+name = "Focused Lexicon"
+feat_types = ["General"]
+repeatable = true
+requirements = [
+  { skill_ranks = { specs = [{ name = "Truespeak", is_type = false, min_ranks = 6 }], min_count = 1 } },
+]
+summary = "Choose one creature type (such as Dragon, Outsider, or Undead): gain +1 bonus on Truespeak checks and +1 save DC when targeting creatures of that type with utterances."
+page = 229
+
+[[feats]]
+id = "Minor Utterance of the Evolving Mind"
+name = "Minor Utterance of the Evolving Mind"
+feat_types = ["General"]
+repeatable = true
+requirements = [
+  { skill_ranks = { specs = [{ name = "Truespeak", is_type = false, min_ranks = 3 }], min_count = 1 } },
+]
+summary = "Learn one 1st-level utterance from the Lexicon of the Evolving Mind."
+page = 229
+
+[[feats]]
+id = "Obscure Personal Truename"
+name = "Obscure Personal Truename"
+feat_types = ["General"]
+summary = "Increases the Truespeak DC to speak your personal truename by +4, and increases Knowledge/Truename Research DCs to discover your personal truename by +8."
+page = 229
+
+[[feats]]
+id = "Personal Truename Backlash"
+name = "Personal Truename Backlash"
+feat_types = ["General"]
+requirements = [
+  { character_level = { min = 9 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Obscure Personal Truename" }], excluded = [], min_count = 1 } },
+]
+summary = "Whenever another creature attempts to speak your personal truename and fails its Truespeak check, that creature immediately takes 5d6 untyped backlash damage."
+page = 229
+
+[[feats]]
+id = "Quicken Utterance"
+name = "Quicken Utterance"
+feat_types = ["General"]
+summary = "Increase an utterance's Truespeak DC by +20 to speak that utterance as a swift action without provoking attacks of opportunity."
+page = 229
+effects = [
+  { phase = "feat", action = { action = "define_variable", name = "QuickenUtteranceActive", expression = "1" }, source = { source = "tom_w12", rule_id = "35e:tom_w12:feat:quicken_utterance:quickenutteranceactive", reason = "Tome of Magic p. 215" } },
+]
+
+[[feats]]
+id = "Truename Rebuttal"
+name = "Truename Rebuttal"
+feat_types = ["General"]
+requirements = [
+  { skill_ranks = { specs = [{ name = "Truespeak", is_type = false, min_ranks = 6 }], min_count = 1 } },
+]
+summary = "Gain a +4 bonus on opposed Truespeak checks made to counterspell another speaker's utterance."
+page = 229
+
+[[feats]]
+id = "Truename Research"
+name = "Truename Research"
+feat_types = ["General"]
+requirements = [
+  { skill_ranks = { specs = [{ name = "Truespeak", is_type = false, min_ranks = 9 }], min_count = 1 } },
+]
+summary = "Conduct weekly library/field research (1,000 gp/week, Knowledge check vs. DC 15 + 2 x target CR) to discover an individual creature's personal truename, plus gain +2 bonus on Knowledge checks made for truename research."
+page = 229
+
+[[feats]]
+id = "Truename Training"
+name = "Truename Training"
+feat_types = ["General"]
+summary = "Truespeak becomes a permanent class skill for all your current and future classes."
+page = 230
+
+[[feats]]
+id = "Utterance Focus"
+name = "Utterance Focus"
+feat_types = ["General"]
+repeatable = true
+summary = "Choose one known utterance that allows a saving throw: add +1 to the saving throw DC of that utterance."
+page = 230
+effects = [
+  { phase = "feat", action = { action = "define_variable", name = "UtteranceFocusDCBonus", expression = "1" }, source = { source = "tom_w12", rule_id = "35e:tom_w12:feat:utterance_focus:utterancefocusdcbonus", reason = "Tome of Magic p. 216" } },
+]
+
+[[feats]]
+id = "Utterance of the Crafted Tool"
+name = "Utterance of the Crafted Tool"
+feat_types = ["General"]
+repeatable = true
+requirements = [
+  { skill_ranks = { specs = [{ name = "Truespeak", is_type = false, min_ranks = 9 }], min_count = 1 } },
+]
+summary = "Learn one 1st-level utterance from the Lexicon of the Crafted Tool."
+page = 230
+
+[[feats]]
+id = "Utterance of the Evolving Mind"
+name = "Utterance of the Evolving Mind"
+feat_types = ["General"]
+repeatable = true
+requirements = [
+  { skill_ranks = { specs = [{ name = "Truespeak", is_type = false, min_ranks = 6 }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Minor Utterance of the Evolving Mind" }], excluded = [], min_count = 1 } },
+]
+summary = "Learn one 2nd-level utterance from the Lexicon of the Evolving Mind."
+page = 230
+
+[[feats]]
+id = "Utterance of the Perfected Map"
+name = "Utterance of the Perfected Map"
+feat_types = ["General"]
+repeatable = true
+requirements = [
+  { skill_ranks = { specs = [{ name = "Truespeak", is_type = false, min_ranks = 12 }], min_count = 1 } },
+]
+summary = "Learn one 1st-level utterance from the Lexicon of the Perfected Map."
+page = 230
+
+# --- Recitation Feats (5 — pp. 231–232) ---
+
+[[feats]]
+id = "Recitation of the Fortified State"
+name = "Recitation of the Fortified State"
+feat_types = ["General", "Recitation"]
+requirements = [
+  { skill_ranks = { specs = [{ name = "Truespeak", is_type = false, min_ranks = 6 }], min_count = 1 } },
+]
+summary = "Full-round action speaking your personal truename (DC 15 + 2 x HD + 2): gain a natural armor bonus (or stackable enhancement to natural armor) equal to +1 + 1 per 4 HD for 3 rounds."
+page = 231
+
+[[feats]]
+id = "Recitation of the Meditative State"
+name = "Recitation of the Meditative State"
+feat_types = ["General", "Recitation"]
+requirements = [
+  { skill_ranks = { specs = [{ name = "Truespeak", is_type = false, min_ranks = 9 }], min_count = 1 } },
+]
+summary = "Full-round action speaking your personal truename: purge fear, rage, despair, and confusion effects from yourself (or grant +2 bonus on Will saves for 5 rounds)."
+page = 231
+
+[[feats]]
+id = "Recitation of the Mindful State"
+name = "Recitation of the Mindful State"
+feat_types = ["General", "Recitation"]
+requirements = [
+  { skill_ranks = { specs = [{ name = "Truespeak", is_type = false, min_ranks = 4 }], min_count = 1 } },
+]
+summary = "Full-round action speaking your personal truename: gain a +1 competence bonus per 3 HD on Craft, Disable Device, Open Lock, and Search checks for 1 minute."
+page = 232
+
+[[feats]]
+id = "Recitation of the Sanguine State"
+name = "Recitation of the Sanguine State"
+feat_types = ["General", "Recitation"]
+requirements = [
+  { skill_ranks = { specs = [{ name = "Truespeak", is_type = false, min_ranks = 9 }], min_count = 1 } },
+]
+summary = "Full-round action speaking your personal truename: neutralize all poisons currently affecting your body as neutralize poison."
+page = 232
+
+[[feats]]
+id = "Recitation of the Vital State"
+name = "Recitation of the Vital State"
+feat_types = ["General", "Recitation"]
+requirements = [
+  { skill_ranks = { specs = [{ name = "Truespeak", is_type = false, min_ranks = 6 }], min_count = 1 } },
+]
+summary = "Full-round action speaking your personal truename: cure all diseases and sickened/nauseated conditions affecting your body as remove disease."
+page = 232
+
+# ==============================================================================
+# Genuine Chapter 3 Truename Vancian Spells (20 — pp. 255–261)
+# ==============================================================================
+
+[[spells]]
+id = "Augment Truefriend"
+name = "Augment Truefriend"
+school = "Transmutation"
+class_levels = { Bard = 2, Cleric = 2, Druid = 2, Sorcerer = 2, Wizard = 2 }
+summary = "V, S, T; 1 std; Touch; 1 min/level; Will negates (harmless), SR Yes (harmless). Speaking target's personal truename grants +2 enhancement bonus to Str, Dex, and Con."
+page = 255
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "touch", duration = "1 min/level", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = false, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Bane of the Archrival"
+name = "Bane of the Archrival"
+school = "Abjuration"
+class_levels = { Bard = 3, Cleric = 3, Druid = 3, Paladin = 3, Sorcerer = 3, Wizard = 3 }
+summary = "V, S, T; 1 std; Touch (20-ft.-radius emanation); 10 min/level; Will negates (harmless), SR No (see text). Wards area against one specific creature named by personal truename (granting +4 deflection AC and +4 resistance saves vs. that foe and hedging it out as magic circle)."
+page = 255
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "touch", duration = "10 min/level", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = false, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Beckon Monster"
+name = "Beckon Monster"
+school = "Enchantment"
+subschool = "Compulsion"
+descriptors = ["Language-Dependent", "Mind-Affecting"]
+class_levels = { Bard = 5, Cleric = 5, Druid = 5, Sorcerer = 5, Wizard = 5 }
+summary = "V, S, T; 1 std; Medium; 1 round/level; Will negates, SR Yes. Speaking a creature's truename compels any living creature to approach you and stand adjacent without attacking (breaks if attacked)."
+page = 256
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "medium", duration = "1 round/level", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = false, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Beckon Person"
+name = "Beckon Person"
+school = "Enchantment"
+subschool = "Compulsion"
+descriptors = ["Language-Dependent", "Mind-Affecting"]
+class_levels = { Bard = 1, Sorcerer = 1, Wizard = 1 }
+summary = "V, S, T; 1 std; Close; 1 round; Will negates, SR Yes. Compels one humanoid via Truespeak check to move toward you on its next turn."
+page = 256
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "close", duration = "1 round", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = false, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Bulwark of Reality"
+name = "Bulwark of Reality"
+school = "Abjuration"
+class_levels = { Sorcerer = 6, Wizard = 6 }
+summary = "V, S, T; 1 std; Personal (20-ft.-radius emanation); 1 round/level (D); None, SR No. Imposes -10 penalty on all Truespeak checks made by other creatures within the emanation and grants +4 resistance saves against truename spells."
+page = 256
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "personal", duration = "1 round/level (D)", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Expunge the Supernatural"
+name = "Expunge the Supernatural"
+school = "Abjuration"
+class_levels = { Bard = 6, Cleric = 8, Druid = 8, Sorcerer = 8, Wizard = 8 }
+summary = "V, S, T, XP (500 XP); 1 std; Close; Permanent; Fortitude negates, SR Yes. Speaking target's personal truename permanently strips away one chosen supernatural ability (restorable only by wish, miracle, or ritual of renaming)."
+page = 256
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 500, casting_time = "standard", range = "close", duration = "Permanent", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = false, defense = { save = "fortitude", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Hidden Truename"
+name = "Hidden Truename"
+school = "Abjuration"
+class_levels = { Bard = 6, Cleric = 6, Sorcerer = 6, Wizard = 6 }
+summary = "V, S, T; 10 min; Personal; 24 hours; None, SR No. Wards your personal truename for 24 hours (+12 to Truespeak DCs targeting your personal truename and blocks Truename Research)."
+page = 257
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "longer", range = "personal", duration = "24 hours", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Horror of the Spoken Name"
+name = "Horror of the Spoken Name"
+school = "Necromancy"
+descriptors = ["Fear", "Mind-Affecting"]
+class_levels = { Sorcerer = 4, Wizard = 4 }
+summary = "V, S, T; 1 std; Close; Instantaneous / 1d4 rounds; Will partial, SR Yes. Speaking target's personal truename deals 6d6 damage, panics target for 1d4 rounds, and deals 1d4 Wisdom drain (Will halves damage, reduces panic to shaken 1 round, and negates Wis drain)."
+page = 257
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "close", duration = "Instantaneous", instantaneous = true, discharged = false, ranged_touch = false, hit_point_damage = true, defense = { save = "will", on_save = "partial", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Ritual of Renaming"
+name = "Ritual of Renaming"
+school = "Transmutation"
+class_levels = { Bard = 6, Cleric = 7, Druid = 7, Sorcerer = 7, Wizard = 7 }
+summary = "V, S, M (2,500 gp), T, XP (1,000 XP); 1 hour; Touch (1 willing creature); Instantaneous; None, SR No. Permanently replaces a willing creature's personal truename with an entirely new cosmic truename."
+page = 257
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 2500, xp_cost = 1000, casting_time = "longer", range = "touch", duration = "Instantaneous", instantaneous = true, discharged = false, ranged_touch = false, hit_point_damage = false, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Scramble True Position"
+name = "Scramble True Position"
+school = "Conjuration"
+subschool = "Teleportation"
+class_levels = { Bard = 1, Sorcerer = 1, Wizard = 1 }
+summary = "V, S, T; 1 std; Close (up to 1 creature/3 levels); Instantaneous; Will negates, SR Yes. Teleports affected targets 10 ft. in random valid directions without provoking AoOs."
+page = 258
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "close", duration = "Instantaneous", instantaneous = true, discharged = false, ranged_touch = false, hit_point_damage = false, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Spurn the Supernatural"
+name = "Spurn the Supernatural"
+school = "Abjuration"
+class_levels = { Bard = 4, Cleric = 5, Druid = 5, Sorcerer = 5, Wizard = 5 }
+summary = "V, S, T; 1 std; Close; 1 round/level; Will negates, SR Yes. Speaking target's personal truename suppresses one chosen supernatural ability of the target for 1 round/level (higher Truespeak check suppresses multiple abilities)."
+page = 258
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "close", duration = "1 round/level", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = false, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "True Banishment"
+name = "True Banishment"
+school = "Abjuration"
+class_levels = { Cleric = 8, Druid = 8, Sorcerer = 8, Wizard = 8 }
+summary = "V, S, T; 1 std; Close; Instantaneous; Will negates, SR Yes. Speaking an extraplanar creature's personal truename banishes it to its home plane (+4 DC over standard banishment) and bars its return for 1 year."
+page = 259
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "close", duration = "Instantaneous", instantaneous = true, discharged = false, ranged_touch = false, hit_point_damage = false, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "True Prayer of the Chosen"
+name = "True Prayer of the Chosen"
+school = "Evocation"
+class_levels = { Cleric = 6 }
+summary = "V, S, DF, T; 1 std; 40-ft.-radius burst centered on you; 1 round/level; None, SR Yes. Speaking allies' personal truenames grants +3 luck bonus on attacks, weapon damage, saves, and skill checks plus fast healing 3."
+page = 259
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "fixed", fixed_range_feet = 40, duration = "1 round/level", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = false, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "True Prayer of the Faithful"
+name = "True Prayer of the Faithful"
+school = "Evocation"
+class_levels = { Cleric = 4 }
+summary = "V, S, DF, T; 1 std; 40-ft.-radius burst centered on you; 1 round/level; None, SR Yes. Speaking your deity's truename epithet grants allies within 40 ft. a +2 luck bonus on attack rolls, weapon damage rolls, saves, and skill checks."
+page = 259
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "fixed", fixed_range_feet = 40, duration = "1 round/level", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = false, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Truename Binding"
+name = "Truename Binding"
+school = "Conjuration"
+subschool = "Calling"
+class_levels = { Sorcerer = 7, Wizard = 7 }
+summary = "V, S, T, XP (250 XP); 10 min; Close; Instantaneous; Will negates, SR No. Calls a specific extraplanar or mortal creature of up to 14 HD (or CR 14) whose personal truename you speak into a magic circle diagram as planar binding."
+page = 260
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 250, casting_time = "longer", range = "close", duration = "Instantaneous", instantaneous = true, discharged = false, ranged_touch = false, hit_point_damage = false, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Truename Binding (Greater)"
+name = "Truename Binding, Greater"
+school = "Conjuration"
+subschool = "Calling"
+class_levels = { Sorcerer = 8, Wizard = 8 }
+summary = "V, S, T, XP (500 XP); 10 min; Close; Instantaneous; Will negates, SR No. Calls a specific creature of up to 20 HD (or CR 20) whose personal truename you speak as greater planar binding."
+page = 260
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 500, casting_time = "longer", range = "close", duration = "Instantaneous", instantaneous = true, discharged = false, ranged_touch = false, hit_point_damage = false, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Truename Binding (Lesser)"
+name = "Truename Binding, Lesser"
+school = "Conjuration"
+subschool = "Calling"
+class_levels = { Bard = 5, Sorcerer = 5, Wizard = 5 }
+summary = "V, S, T, XP (100 XP); 10 min; Close; Instantaneous; Will negates, SR No. Calls a specific creature of up to 8 HD (or CR 8) whose personal truename you speak as lesser planar binding."
+page = 260
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 100, casting_time = "longer", range = "close", duration = "Instantaneous", instantaneous = true, discharged = false, ranged_touch = false, hit_point_damage = false, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Truename Dispel"
+name = "Truename Dispel"
+school = "Abjuration"
+class_levels = { Bard = 6, Cleric = 8, Druid = 8, Sorcerer = 8, Wizard = 8 }
+summary = "V, S, T; 1 std; Medium; Instantaneous; None, SR No. Speaking target's personal truename reveals all active spells on the target and automatically dispels whichever ongoing spells you choose with no caster level check."
+page = 260
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "medium", duration = "Instantaneous", instantaneous = true, discharged = false, ranged_touch = false, hit_point_damage = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Unname"
+name = "Unname"
+school = "Necromancy"
+descriptors = ["Death"]
+class_levels = { Sorcerer = 9, Wizard = 9 }
+summary = "V, S, T, XP (1,000 XP); 1 std; Close; Instantaneous; Fortitude partial, SR Yes. Erases target's personal truename from reality, slaying the creature and preventing resurrection short of wish + true resurrection (Fort save deals 10d6 damage instead)."
+page = 261
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 1000, casting_time = "standard", range = "close", duration = "Instantaneous", instantaneous = true, discharged = false, ranged_touch = false, hit_point_damage = true, defense = { save = "fortitude", on_save = "partial", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Warp Truename"
+name = "Warp Truename"
+school = "Transmutation"
+class_levels = { Bard = 4, Sorcerer = 4, Wizard = 4 }
+summary = "V, S, T; 1 std; Close; 1 round/level; Fortitude partial, SR Yes. Deliberately mispronounces target's personal truename, melting target into an amorphous, mindless ooze-like aberration unable to cast spells or wield items (Fort save slows/penalizes 1 round)."
+page = 261
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "close", duration = "1 round/level", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = false, defense = { save = "fortitude", on_save = "partial", harmless = false, spell_resistance = true } }
+
+# ==============================================================================
+# Truename Magic Items (4 — pp. 263–264)
+# Note: Amulet of Wordtwisting and Farspeaking Amulet are canonical in
+# magic_item_compendium and omitted here for zero cross-book duplicate IDs.
+# ==============================================================================
+
+[[equipment]]
+id = "Amulet of the Silver Tongue (Lesser)"
+name = "Amulet of the Silver Tongue (Lesser)"
+cost_gp = 2500.0
+weight_lb = 0.0
+slot = "neck"
+type_tags = ["Magic", "Wondrous", "Amulet", "Truename"]
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Truespeak", operation = "add", value = { numerator = 5, denominator = 1 }, bonus_type = "Competence", source = { source = "Tome of Magic, p.263", reason = "Amulet of the Silver Tongue (Lesser)" } } }, source = { source = "Tome of Magic, p.263", reason = "Amulet of the Silver Tongue (Lesser)" } },
+]
+page = 263
+summary = "Silver throat amulet granting a +5 competence bonus on Truespeak checks. Moderate transmutation; CL 10th."
+
+[[equipment]]
+id = "Amulet of the Silver Tongue (Greater)"
+name = "Amulet of the Silver Tongue (Greater)"
+cost_gp = 10000.0
+weight_lb = 0.0
+slot = "neck"
+type_tags = ["Magic", "Wondrous", "Amulet", "Truename"]
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Truespeak", operation = "add", value = { numerator = 10, denominator = 1 }, bonus_type = "Competence", source = { source = "Tome of Magic, p.263", reason = "Amulet of the Silver Tongue (Greater)" } } }, source = { source = "Tome of Magic, p.263", reason = "Amulet of the Silver Tongue (Greater)" } },
+]
+page = 263
+summary = "Silver throat amulet granting a +10 competence bonus on Truespeak checks. Strong transmutation; CL 15th."
+
+[[equipment]]
+id = "Book of True Binds"
+name = "Book of True Binds"
+cost_gp = 0.0
+weight_lb = 25.0
+slot = "none"
+type_tags = ["Magic", "Artifact", "Major", "Truename"]
+page = 263
+summary = "Major artifact tome inlaid with silver, cold iron, and adamantine truename runes: grants +10 insight on Truespeak checks to bind outsiders, reveals personal truenames of planar entities, and empowers truename binding spells. Strong conjuration/divination; CL 20th."
+
+[[equipment]]
+id = "Tome of Truenaming"
+name = "Tome of Truenaming"
+cost_gp = 0.0
+weight_lb = 2.0
+slot = "none"
+type_tags = ["Magic", "Artifact", "Minor", "Truename"]
+page = 264
+summary = "Minor artifact azure-bound volume: after 1 week of uninterrupted reading, reveals the reader's own personal truename (granting Known Personal Truename) and +4 insight bonus on Truespeak checks for 1 year before vanishing. Strong divination/universal; CL 18th."
+
+# ==============================================================================
+# Truename Monsters (5 — pp. 265–272)
+# ==============================================================================
+
+[[races]]
+id = "Archon, Word"
+name = "Word Archon"
+size = "M"
+speed_feet = 40
+creature_type = "Outsider"
+subtypes = ["Archon", "Extraplanar", "Good", "Lawful"]
+ability_adjustments = { STR = 8, DEX = 6, CON = 8, INT = 8, WIS = 6, CHA = 8 }
+vision = ["Darkvision (60 ft.)", "Low-light"]
+playability = "non_playable"
+racial_hd = 10
+racial_hit_die = 8
+damage_reduction = ["10/evil"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 9, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Tome of Magic, p.265", reason = "Natural armor" } } }, source = { source = "Tome of Magic, p.265", reason = "Natural armor" } },
+]
+summary = "Medium Lawful Good Extraplanar Archon Outsider (CR 9; fly 60 ft. good). Celestial guardian of Truespeech armed with rune-carved warhammer, Truenamer utterances, Word of Banishment/Sanctity, Aura of Menace, teleport, electricity/petrification immunity, SR 20, DR 10/evil."
+page = 265
+
+[[races]]
+id = "Garbler"
+name = "Garbler"
+size = "S"
+speed_feet = 30
+creature_type = "Aberration"
+subtypes = ["Chaotic", "Extraplanar"]
+ability_adjustments = { DEX = 6, CON = 4, INT = -2, WIS = 2, CHA = 6 }
+vision = ["Blindsight (60 ft.)", "Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 6
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 5, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Tome of Magic, p.267", reason = "Natural armor" } } }, source = { source = "Tome of Magic, p.267", reason = "Natural armor" } },
+]
+summary = "Small Chaotic Extraplanar Aberration of Pandemonium (CR 4). Many-mouthed orb-like aberration whose constant incoherent babble imposes 20% verbal spell failure and -10 penalty on Truespeak checks within 60 ft., while randomly firing scrambled Evolving Mind utterances."
+page = 267
+
+[[races]]
+id = "Logokron Devil"
+name = "Logokron Devil"
+size = "L"
+speed_feet = 30
+creature_type = "Outsider"
+subtypes = ["Baatezu", "Evil", "Extraplanar", "Lawful"]
+ability_adjustments = { STR = 12, DEX = 4, CON = 10, INT = 12, WIS = 8, CHA = 10 }
+vision = ["Darkvision (60 ft.)", "See in Darkness"]
+playability = "non_playable"
+racial_hd = 15
+racial_hit_die = 8
+damage_reduction = ["10/good and silver"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 12, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Tome of Magic, p.268", reason = "Natural armor" } } }, source = { source = "Tome of Magic, p.268", reason = "Natural armor" } },
+]
+summary = "Large Baatezu Devil (CR 14; Space/Reach 10 ft./10 ft.). Four-armed infernal truename collector wielding rune-etched glaive, Steal Name melee touch, Truenamer utterances, baatezu immunities (fire/poison), acid/cold resistance 10, SR 26, DR 10/good and silver, telepathy 100 ft."
+page = 268
+
+[[races]]
+id = "Loquasphinx"
+name = "Loquasphinx"
+size = "L"
+speed_feet = 40
+creature_type = "Magical Beast"
+ability_adjustments = { STR = 10, DEX = 2, CON = 6, INT = 10, WIS = 8, CHA = 8 }
+vision = ["Darkvision (60 ft.)", "Low-light"]
+playability = "non_playable"
+racial_hd = 10
+racial_hit_die = 10
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Tome of Magic, p.270", reason = "Natural armor" } } }, source = { source = "Tome of Magic, p.270", reason = "Natural armor" } },
+]
+summary = "Large Magical Beast sphinx of riddles and truenames (CR 8; fly 60 ft. poor; Space/Reach 10 ft./5 ft.). Pounce, 2 claws and rake, Truename Riddle (mental stun/truename revelation on failed riddle/Will save), and innate Evolving Mind utterances."
+page = 270
+
+[[races]]
+id = "Painspeaker"
+name = "Painspeaker"
+size = "M"
+speed_feet = 30
+creature_type = "Undead"
+ability_adjustments = { STR = 6, DEX = 4, INT = 4, WIS = 4, CHA = 8 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 8
+racial_hit_die = 12
+damage_reduction = ["5/slashing"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 5, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Tome of Magic, p.271", reason = "Natural armor" } } }, source = { source = "Tome of Magic, p.271", reason = "Natural armor" } },
+]
+summary = "Medium Undead (CR 6). Jawless corpse born from an unspoken dying message: unleashes reversed agonizing Truespeak utterances, Crushing Syllable sonic cone, and paralyzing claws; DR 5/slashing, undead traits."
+page = 271

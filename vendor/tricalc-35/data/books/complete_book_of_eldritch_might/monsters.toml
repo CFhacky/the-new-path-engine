@@ -1,0 +1,254 @@
+format = "gladius.module"
+
+# ==============================================================================
+# Chapter Nine: Creatures (14)
+# ==============================================================================
+
+[[races]]
+id = "Arcane Angel (Valiance)"
+name = "Valiance (Arcane Angel)"
+size = "M"
+speed_feet = 40
+creature_type = "Outsider"
+subtypes = ["Angel", "Extraplanar", "Good"]
+ability_adjustments = { STR = 8, DEX = 6, CON = 8, INT = 10, WIS = 6, CHA = 10 }
+vision = ["Darkvision (60 ft.)", "Low-light"]
+playability = "non_playable"
+racial_hd = 10
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 10, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "CBoEM p.189", reason = "Natural armor" } } }, source = { source = "CBoEM p.189", reason = "Natural armor" } },
+]
+summary = "Medium good extraplanar outsider (CR 10; fly 90 ft. good). Astral angel devoted to pure arcane magic; casts spells as a 9th-level Sorcerer, DR 10/evil, SR 22, protective aura, tongues."
+page = 189
+
+[[races]]
+id = "Arcane Angel (Thaerestian)"
+name = "Thaerestian (Arcane Angel)"
+size = "L"
+speed_feet = 40
+creature_type = "Outsider"
+subtypes = ["Angel", "Extraplanar", "Good", "Lawful"]
+ability_adjustments = { STR = 14, DEX = 8, CON = 12, INT = 14, WIS = 10, CHA = 12 }
+vision = ["Darkvision (60 ft.)", "Low-light"]
+playability = "non_playable"
+racial_hd = 14
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 13, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "CBoEM p.191", reason = "Natural armor" } } }, source = { source = "CBoEM p.191", reason = "Natural armor" } },
+]
+summary = "Large lawful good extraplanar outsider (CR 15; fly 100 ft. good). High astral archon-angel of arcane lore; casts spells as a 14th-level Wizard, DR 10/evil and chaotic, SR 27, arcane spell reflection."
+page = 191
+
+[[races]]
+id = "Creature of the Mist"
+name = "Creature of the Mist (Sample)"
+size = "M"
+speed_feet = 30
+creature_type = "Elemental"
+subtypes = ["Air", "Water"]
+ability_adjustments = { STR = 4, DEX = 8, CON = 4, INT = -2, CHA = -2 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 6
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "CBoEM p.193", reason = "Natural armor" } } }, source = { source = "CBoEM p.193", reason = "Natural armor" } },
+]
+summary = "Medium air/water elemental (CR 5; fly 40 ft. perfect). Vaporous entity with gaseous form at will, DR 5/magic, engulfing mist attack, and 20% concealment in vapor."
+page = 193
+
+[[races]]
+id = "D'Stradi Abductor"
+name = "D'Stradi Abductor"
+size = "M"
+speed_feet = 40
+creature_type = "Outsider"
+subtypes = ["Chaotic", "Evil", "Extraplanar"]
+ability_adjustments = { STR = 8, DEX = 8, CON = 6, INT = 4, WIS = 2, CHA = 4 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 8
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "CBoEM p.195", reason = "Natural armor" } } }, source = { source = "CBoEM p.195", reason = "Natural armor" } },
+]
+summary = "Medium chaotic evil extraplanar outsider (CR 7). Four-armed fiendish stalker with improved grab, dimension door while grappling a victim, DR 10/cold iron or good, and SR 18."
+page = 195
+
+[[races]]
+id = "D'Stradi Dancer"
+name = "D'Stradi Dancer"
+size = "M"
+speed_feet = 50
+creature_type = "Outsider"
+subtypes = ["Chaotic", "Evil", "Extraplanar"]
+ability_adjustments = { STR = 6, DEX = 12, CON = 6, INT = 4, WIS = 4, CHA = 8 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 10
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 9, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "CBoEM p.196", reason = "Natural armor" } } }, source = { source = "CBoEM p.196", reason = "Natural armor" } },
+]
+summary = "Medium chaotic evil extraplanar outsider (CR 9). Whirling bladed demon whose hypnotic war-dance fascinates/staggers onlookers; DR 10/cold iron or good, SR 20, electricity immunity."
+page = 196
+
+[[races]]
+id = "D'Stradi Annihilator"
+name = "D'Stradi Annihilator"
+size = "L"
+speed_feet = 40
+creature_type = "Outsider"
+subtypes = ["Chaotic", "Evil", "Extraplanar"]
+ability_adjustments = { STR = 16, DEX = 6, CON = 14, INT = 6, WIS = 6, CHA = 8 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 15
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 14, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "CBoEM p.197", reason = "Natural armor" } } }, source = { source = "CBoEM p.197", reason = "Natural armor" } },
+]
+summary = "Large chaotic evil extraplanar outsider (CR 14; space/reach 10 ft./10 ft.). Towering war-demon unleashing disintegrating arcane blasts, rending claws, DR 15/cold iron and good, and SR 25."
+page = 197
+
+[[races]]
+id = "Eye Golem"
+name = "Eye Golem"
+size = "M"
+speed_feet = 30
+creature_type = "Construct"
+subtypes = ["Mindless"]
+ability_adjustments = { STR = 10, DEX = 2, CHA = -10 }
+vision = ["Darkvision (120 ft.)", "Low-light"]
+playability = "non_playable"
+racial_hd = 9
+racial_hit_die = 10
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 10, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "CBoEM p.198", reason = "Natural armor" } } }, source = { source = "CBoEM p.198", reason = "Natural armor" } },
+]
+summary = "Medium mindless construct (CR 8). Sentinel construct studded with preserved eyes: all-around vision (cannot be flanked), see invisibility, paralyzing/scorching eye rays, DR 10/adamantine, magic immunity."
+page = 198
+
+[[races]]
+id = "Kallendine"
+name = "Kallendine"
+size = "L"
+speed_feet = 40
+creature_type = "Magical Beast"
+subtypes = ["Extraplanar"]
+ability_adjustments = { STR = 14, DEX = 4, CON = 12, INT = -4, WIS = 4, CHA = -2 }
+vision = ["Darkvision (60 ft.)", "Low-light"]
+playability = "non_playable"
+racial_hd = 14
+racial_hit_die = 10
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 13, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "CBoEM p.199", reason = "Natural armor" } } }, source = { source = "CBoEM p.199", reason = "Natural armor" } },
+]
+summary = "Large extraplanar magical beast (CR 13; space/reach 10 ft./10 ft.). Hulking chitinous Nexus predator whose carapace absorbs and reflects arcane spells; 2 claws, bite, and rend."
+page = 199
+
+[[races]]
+id = "Magical Construct (Stone)"
+name = "Magical Construct (Stone Sample)"
+size = "M"
+speed_feet = 20
+creature_type = "Construct"
+subtypes = ["Mindless"]
+ability_adjustments = { STR = 8, DEX = -2, CHA = -10 }
+vision = ["Darkvision (60 ft.)", "Low-light"]
+playability = "non_playable"
+racial_hd = 6
+racial_hit_die = 10
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "CBoEM p.201", reason = "Natural armor" } } }, source = { source = "CBoEM p.201", reason = "Natural armor" } },
+]
+summary = "Medium mindless construct (CR 5). Modular stone construct crafted via Life to the Inanimate; +8 natural armor, 2 slams (1d8+4), DR 5/adamantine, and one embedded arcane power."
+page = 201
+
+[[races]]
+id = "Magical Construct (Metal)"
+name = "Magical Construct (Metal Sample)"
+size = "L"
+speed_feet = 20
+creature_type = "Construct"
+subtypes = ["Mindless"]
+ability_adjustments = { STR = 14, DEX = -2, CHA = -10 }
+vision = ["Darkvision (60 ft.)", "Low-light"]
+playability = "non_playable"
+racial_hd = 10
+racial_hit_die = 10
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 12, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "CBoEM p.201", reason = "Natural armor" } } }, source = { source = "CBoEM p.201", reason = "Natural armor" } },
+]
+summary = "Large mindless construct (CR 9; space/reach 10 ft./10 ft.). Modular iron construct crafted via Life to the Inanimate; +12 natural armor, 2 slams (2d8+7), DR 10/adamantine, and embedded spell engine."
+page = 201
+
+[[races]]
+id = "Sohr"
+name = "Sohr"
+size = "L"
+speed_feet = 50
+creature_type = "Magical Beast"
+ability_adjustments = { STR = 10, DEX = 6, CON = 8, INT = 2, WIS = 4, CHA = 4 }
+vision = ["Darkvision (60 ft.)", "Low-light"]
+playability = "non_playable"
+racial_hd = 9
+racial_hit_die = 10
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "CBoEM p.202", reason = "Natural armor" } } }, source = { source = "CBoEM p.202", reason = "Natural armor" } },
+]
+summary = "Large magical beast (CR 8). Sleek arcane-attuned feline-draconic beast with innate dispelling roar, SR 19, pounce, rake, and 2 claws plus bite."
+page = 202
+
+[[races]]
+id = "Battle Sohr"
+name = "Battle Sohr"
+size = "L"
+speed_feet = 50
+creature_type = "Magical Beast"
+ability_adjustments = { STR = 12, DEX = 4, CON = 10, INT = -2, WIS = 2, CHA = 2 }
+vision = ["Darkvision (60 ft.)", "Low-light"]
+playability = "non_playable"
+racial_hd = 8
+racial_hit_die = 10
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 9, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "CBoEM p.202", reason = "Natural armor" } } }, source = { source = "CBoEM p.202", reason = "Natural armor" } },
+]
+summary = "Large magical beast (CR 7). War-bred Sohr mount armored with heavy plates; pounce, trample, 2 claws plus bite, and spell resistance 17."
+page = 202
+
+[[races]]
+id = "T'kraam"
+name = "T'kraam, the Thunderkin"
+size = "M"
+speed_feet = 30
+creature_type = "Magical Beast"
+subtypes = ["Sonic"]
+ability_adjustments = { STR = 6, DEX = 6, CON = 6, INT = 2, WIS = 4, CHA = 6 }
+vision = ["Darkvision (60 ft.)", "Low-light"]
+playability = "non_playable"
+racial_hd = 8
+racial_hit_die = 10
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 7, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "CBoEM p.203", reason = "Natural armor" } } }, source = { source = "CBoEM p.203", reason = "Natural armor" } },
+]
+summary = "Medium sonic magical beast (CR 7; fly 50 ft. average). Thunder-born avian predator immune to sonic damage; unleashes 30-ft. thunderclap cones (6d6 sonic plus stun/deafen)."
+page = 203
+
+[[races]]
+id = "Unholy Riven"
+name = "Unholy Riven"
+size = "M"
+speed_feet = 40
+creature_type = "Monstrous Humanoid"
+ability_adjustments = { STR = 12, DEX = 8, CON = 10, INT = 6, WIS = 6, CHA = 8 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 14
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 11, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "CBoEM p.204", reason = "Natural armor" } } }, source = { source = "CBoEM p.204", reason = "Natural armor" } },
+]
+summary = "Medium monstrous humanoid (CR 13). Soul-torn arcanist twisted by dark soul magic; casts profane spells, drains spell slots on claw hits, SR 24, DR 10/good."
+page = 204

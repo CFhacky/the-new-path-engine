@@ -1,0 +1,299 @@
+format = "gladius.module"
+
+# ==============================================================================
+# Arms and Equipment Guide — Chapter 5: Specific Magic Weapons I–L (16)
+# (pp. 104, 110–112)
+# ==============================================================================
+
+[[equipment]]
+id = "Ice Talon"
+name = "Ice Talon"
+cost_gp = 24320.0
+weight_lb = 12.0
+type_tags = ["Weapon", "Melee", "Martial", "Slashing", "Magic", "Specific"]
+damage = "1d12"
+crit_mult = "x3"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+base_item = "Greataxe"
+proficiency = "WEAPON|Greataxe"
+material = "Bone"
+summary = "Ivory +2 frost greataxe chilling air within 5 ft. by 10 degrees F, granting endure elements (cold), and letting the wielder move across ice and snow without speed penalties or Balance checks."
+page = 110
+
+[[equipment]]
+id = "Incandescent Sword"
+name = "Incandescent Sword"
+cost_gp = 72400.0
+weight_lb = 8.0
+type_tags = ["Weapon", "Melee", "Martial", "Slashing", "Magic", "Specific"]
+damage = "2d6"
+crit_mult = "x2"
+crit_range = 2
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+base_item = "Greatsword"
+proficiency = "WEAPON|Greatsword"
+material = "Steel"
+summary = "+4 holy greatsword that shines bright light in a 30-ft. radius (as a sunrod) when wielded by a chaotic good character."
+page = 110
+
+[[equipment]]
+id = "Inevitable Crossbow"
+name = "Inevitable Crossbow"
+cost_gp = 16335.0
+weight_lb = 4.0
+type_tags = ["Weapon", "Ranged", "Simple", "Projectile", "Crossbow", "Piercing", "Magic", "Specific"]
+damage = "1d8"
+crit_mult = "x2"
+crit_range = 2
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+base_item = "Light Crossbow"
+proficiency = "WEAPON|Light Crossbow"
+material = "Wood"
+summary = "+1 light crossbow that gains a cumulative +1 attack bonus (up to +5 total) for each consecutive missed shot against the same target, resetting on a hit or target switch."
+page = 104
+
+[[equipment]]
+id = "Ioun Blade"
+name = "Ioun Blade"
+cost_gp = 6302.0
+weight_lb = 1.0
+type_tags = ["Weapon", "Melee", "Ranged", "Thrown", "Simple", "Light", "Piercing", "Slashing", "Magic", "Specific"]
+damage = "1d4"
+crit_mult = "x2"
+crit_range = 2
+wield = "Light"
+slot = "weapon"
+base_item = "Dagger"
+proficiency = "WEAPON|Dagger"
+material = "Steel"
+summary = "+1 dagger with a pommel socket that holds 1 ioun stone, granting the wielder that stone's full benefit safely without it orbiting their head."
+page = 111
+
+[[equipment]]
+id = "Javelin of Chain Lightning"
+name = "Javelin of Chain Lightning"
+cost_gp = 3301.0
+weight_lb = 2.0
+type_tags = ["Weapon", "Ranged", "Thrown", "Simple", "Piercing", "Magic", "Consumable", "Specific"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+base_item = "Javelin"
+proficiency = "WEAPON|Javelin"
+material = "Wood"
+summary = "Single-use javelin that transforms when thrown into a chain lightning bolt (11d6 electricity to primary target, 5d6 to up to 11 secondary targets within 30 ft., Reflex DC 19 half)."
+page = 111
+
+[[equipment]]
+id = "Javelin of Greater Lightning"
+name = "Javelin of Greater Lightning"
+cost_gp = 1501.0
+weight_lb = 2.0
+type_tags = ["Weapon", "Ranged", "Thrown", "Simple", "Piercing", "Magic", "Consumable", "Specific"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+base_item = "Javelin"
+proficiency = "WEAPON|Javelin"
+material = "Wood"
+summary = "Single-use javelin that transforms when thrown into a 10d6 lightning bolt (Reflex DC 15 half)."
+page = 111
+
+[[equipment]]
+id = "Javelin of Obliteration"
+name = "Javelin of Obliteration"
+cost_gp = 4801.0
+weight_lb = 2.0
+type_tags = ["Weapon", "Ranged", "Thrown", "Simple", "Piercing", "Magic", "Consumable", "Specific"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+base_item = "Javelin"
+proficiency = "WEAPON|Javelin"
+material = "Wood"
+summary = "Single-use javelin that transforms when thrown into a disintegrate ray (ranged touch attack, CL 15th)."
+page = 111
+
+[[equipment]]
+id = "Javelin of Precision"
+name = "Javelin of Precision"
+cost_gp = 50301.0
+weight_lb = 2.0
+type_tags = ["Weapon", "Ranged", "Thrown", "Simple", "Piercing", "Magic", "Specific"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+base_item = "Javelin"
+proficiency = "WEAPON|Javelin"
+material = "Wood"
+summary = "+3 javelin that ignores non-total cover AC bonuses and eliminates the -4 penalty for throwing into melee."
+page = 111
+
+[[equipment]]
+id = "Kama of Pure Aim"
+name = "Kama of Pure Aim"
+cost_gp = 32302.0
+weight_lb = 2.0
+type_tags = ["Weapon", "Melee", "Exotic", "Light", "Monk", "Slashing", "Magic", "Specific"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 1
+wield = "Light"
+slot = "weapon"
+base_item = "Kama"
+proficiency = "WEAPON|Kama"
+material = "Steel"
+summary = "+2 kama: once per round pass a DC 20 Wisdom check to ignore concealment miss chances (including blur and invisibility, excluding blink and incorporeality)."
+page = 111
+
+[[equipment]]
+id = "Khopesh of the Loyal Minion"
+name = "Khopesh of the Loyal Minion"
+cost_gp = 6320.0
+weight_lb = 12.0
+type_tags = ["Weapon", "Melee", "Exotic", "Slashing", "Trip", "Magic", "Specific"]
+damage = "1d8"
+crit_mult = "x2"
+crit_range = 2
+wield = "OneHanded"
+slot = "weapon"
+base_item = "Khopesh"
+proficiency = "WEAPON|Khopesh"
+material = "Steel"
+summary = "+1 khopesh whose +1 enhancement bonus transfers to one natural weapon whenever the wielder assumes an alternate form."
+page = 111
+
+[[equipment]]
+id = "Knight's Sword"
+name = "Knight's Sword"
+cost_gp = 18335.0
+weight_lb = 6.0
+type_tags = ["Weapon", "Melee", "Exotic", "Martial", "Slashing", "Magic", "Specific"]
+damage = "1d10"
+crit_mult = "x2"
+crit_range = 2
+wield = "OneHanded"
+slot = "weapon"
+base_item = "Bastard Sword"
+proficiency = "WEAPON|Bastard Sword"
+material = "Steel"
+summary = "+2 bastard sword that deals double damage when used on a mounted charge."
+page = 111
+
+[[equipment]]
+id = "Kukri of Crippling"
+name = "Kukri of Crippling"
+cost_gp = 18308.0
+weight_lb = 2.0
+type_tags = ["Weapon", "Melee", "Martial", "Light", "Slashing", "Finesseable", "Magic", "Specific"]
+damage = "1d4"
+crit_mult = "x2"
+crit_range = 3
+wield = "Light"
+slot = "weapon"
+base_item = "Kukri"
+proficiency = "WEAPON|Kukri"
+material = "Steel"
+summary = "+2 kukri: on a critical hit, halves the target's land speed until cured by a DC 15 Heal check or magical healing."
+page = 111
+
+[[equipment]]
+id = "Lance of Bravery"
+name = "Lance of Bravery"
+cost_gp = 30310.0
+weight_lb = 10.0
+type_tags = ["Weapon", "Melee", "Martial", "Reach", "Piercing", "Magic", "Specific"]
+damage = "1d8"
+crit_mult = "x3"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+base_item = "Lance"
+proficiency = "WEAPON|Lance"
+material = "Wood"
+summary = "+2 lance rendering both the wielder and their mount immune to fear while held."
+page = 111
+
+[[equipment]]
+id = "Lance of Jousting"
+name = "Lance of Jousting"
+cost_gp = 32306.0
+weight_lb = 5.0
+type_tags = ["Weapon", "Melee", "Martial", "Reach", "Piercing", "Magic", "Specific"]
+damage = "1d6"
+crit_mult = "x3"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+base_item = "Lance"
+proficiency = "WEAPON|Lance"
+material = "Wood"
+summary = "Small-sized +3 lance engineered for Small riders that retains full 10-ft. reach."
+page = 112
+
+[[equipment]]
+id = "Lance of Mangling"
+name = "Lance of Mangling"
+cost_gp = 18310.0
+weight_lb = 10.0
+type_tags = ["Weapon", "Melee", "Martial", "Reach", "Piercing", "Magic", "Specific"]
+damage = "1d8"
+crit_mult = "x3"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+base_item = "Lance"
+proficiency = "WEAPON|Lance"
+material = "Wood"
+summary = "+2 lance: on a confirmed critical hit, shatters and destroys the target's non-artifact shield (Fort save negates if magic)."
+page = 112
+
+[[equipment]]
+id = "Lance of the Unending Charge"
+name = "Lance of the Unending Charge"
+cost_gp = 50310.0
+weight_lb = 10.0
+type_tags = ["Weapon", "Melee", "Martial", "Reach", "Piercing", "Magic", "Specific"]
+damage = "1d8"
+crit_mult = "x3"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+base_item = "Lance"
+proficiency = "WEAPON|Lance"
+material = "Wood"
+summary = "+2 mighty cleaving lance allowing a mounted wielder to continue moving along the charge line between cleave attacks up to the mount's remaining charge distance."
+page = 112
+
+[[equipment]]
+id = "Living Net"
+name = "Living Net"
+cost_gp = 18320.0
+weight_lb = 1.0
+type_tags = ["Weapon", "Ranged", "Thrown", "Exotic", "Magic", "Specific"]
+wield = "OneHanded"
+slot = "weapon"
+base_item = "Net"
+proficiency = "WEAPON|Net"
+material = "Rope"
+summary = "+2 net with double maximum range (20 ft.) that allows a free-action trip attempt whenever it entangles a foe."
+page = 112

@@ -1,0 +1,10 @@
+format = "gladius.book"
+id = "five_nations"
+title = "Five Nations"
+zh_title = "五国志"
+publisher = "Wizards of the Coast"
+edition = "3.5e"
+tier = "wotc_setting"
+setting = "Eberron"
+stage = "rewritten"
+includes = ["classes_prestige.toml", "feats.toml"]

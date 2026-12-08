@@ -1,0 +1,523 @@
+format = "gladius.module"
+
+# ==============================================================================
+# Chapter Four: Soul Magic Spells — Imperative & Extemporaneous (11)
+# ==============================================================================
+
+[[spells]]
+id = "Knoshka Fam"
+name = "Knoshka Fam"
+school = "Conjuration"
+subschool = "Summoning"
+class_levels = { Sorcerer = 3, "Sorcerer (Eldritch Might)" = 3, Wizard = 3 }
+summary = "V, S; 1 std; Close; 1 round/level; None, SR No. Imperative soul magic rune compels nearby arcanists to cast it, summoning an extraplanar guardian bound to the rune's site."
+page = 45
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "close", duration = "1 round/level", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Therrad Tonash-Ka"
+name = "Therrad Tonash-Ka"
+school = "Evocation"
+descriptors = ["Fire"]
+class_levels = { Sorcerer = 5, "Sorcerer (Eldritch Might)" = 5, Wizard = 5 }
+summary = "V, S; 1 std; Medium (20-ft.-radius spread); Instantaneous; Reflex half, SR Yes. Imperative soul magic rune unleashes a 12d6 searing soul-fire detonation when cast."
+page = 45
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "medium", duration = "Instantaneous", instantaneous = true, discharged = false, ranged_touch = false, hit_point_damage = true, energy = "fire", defense = { save = "reflex", on_save = "half", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Naram al Yalanarak"
+name = "Naram al Yalanarak"
+school = "Abjuration"
+class_levels = { Sorcerer = 7, "Sorcerer (Eldritch Might)" = 7, Wizard = 7 }
+summary = "V, S; 1 std; Close (30-ft.-radius emanation); 1 hour/level; Will negates, SR Yes. Imperative soul magic ward seals planar travel and binds intruders' spellcasting within the chamber."
+page = 45
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "close", duration = "1 hour/level", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = false, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Ungen Fam"
+name = "Ungen Fam"
+school = "Conjuration"
+subschool = "Calling"
+class_levels = { Sorcerer = 7, "Sorcerer (Eldritch Might)" = 7, Wizard = 7 }
+summary = "V, S; 1 full round; Close; Instantaneous; Will negates, SR No. Imperative soul magic rune calls a powerful extraplanar entity into physical service at the inscribed locus."
+page = 46
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "full_round", range = "close", duration = "Instantaneous", instantaneous = true, discharged = false, ranged_touch = false, hit_point_damage = false, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Ynal"
+name = "Ynal"
+school = "Necromancy"
+class_levels = { Sorcerer = 9, "Sorcerer (Eldritch Might)" = 9, Wizard = 9 }
+summary = "V, S; 1 std; Close (30-ft.-radius burst); Instantaneous; Fortitude partial, SR Yes. Declamatory/Imperative soul magic apex spell draining life force for 20d6 negative energy damage (deals temporary Con damage to caster)."
+page = 46
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "close", duration = "Instantaneous", instantaneous = true, discharged = false, ranged_touch = false, hit_point_damage = true, defense = { save = "fortitude", on_save = "partial", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Nul-Ar"
+name = "Nul-Ar"
+school = "Universal"
+class_levels = { Sorcerer = 1, "Sorcerer (Eldritch Might)" = 1, Wizard = 1 }
+summary = "V, S; 1 std; See text; See text; See text, SR See text. Extemporaneous 1st-level soul magic rune holding raw arcane potential to duplicate any 1st-level Sorcerer/Wizard spell chosen at casting."
+page = 46
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "unknown", duration = "See text", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Nul-On"
+name = "Nul-On"
+school = "Universal"
+class_levels = { Sorcerer = 2, "Sorcerer (Eldritch Might)" = 2, Wizard = 2 }
+summary = "V, S; 1 std; See text; See text; See text, SR See text. Extemporaneous 2nd-level soul magic rune duplicating any 2nd-level or lower Sorcerer/Wizard spell chosen at casting."
+page = 46
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "unknown", duration = "See text", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Nul-Set"
+name = "Nul-Set"
+school = "Universal"
+class_levels = { Sorcerer = 3, "Sorcerer (Eldritch Might)" = 3, Wizard = 3 }
+summary = "V, S; 1 std; See text; See text; See text, SR See text. Extemporaneous 3rd-level soul magic rune duplicating any 3rd-level or lower Sorcerer/Wizard spell chosen at casting."
+page = 46
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "unknown", duration = "See text", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Nul-Gir"
+name = "Nul-Gir"
+school = "Universal"
+class_levels = { Sorcerer = 4, "Sorcerer (Eldritch Might)" = 4, Wizard = 4 }
+summary = "V, S; 1 std; See text; See text; See text, SR See text. Extemporaneous 4th-level soul magic rune duplicating any 4th-level or lower Sorcerer/Wizard spell chosen at casting."
+page = 46
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "unknown", duration = "See text", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Nul-Yid"
+name = "Nul-Yid"
+school = "Universal"
+class_levels = { Sorcerer = 5, "Sorcerer (Eldritch Might)" = 5, Wizard = 5 }
+summary = "V, S; 1 std; See text; See text; See text, SR See text. Extemporaneous 5th-level soul magic rune duplicating any 5th-level or lower Sorcerer/Wizard spell chosen at casting."
+page = 46
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "unknown", duration = "See text", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Nul-Fir"
+name = "Nul-Fir"
+school = "Universal"
+class_levels = { Sorcerer = 6, "Sorcerer (Eldritch Might)" = 6, Wizard = 6 }
+summary = "V, S; 1 std; See text; See text; See text, SR See text. Extemporaneous 6th-level soul magic rune duplicating any 6th-level or lower Sorcerer/Wizard spell chosen at casting."
+page = 46
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "unknown", duration = "See text", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+# ==============================================================================
+# Chapter Seven: Spells (A–G)
+# ==============================================================================
+
+[[spells]]
+id = "Acidic Curse"
+name = "Acidic Curse"
+school = "Evocation"
+descriptors = ["Acid"]
+class_levels = { Sorcerer = 1, "Sorcerer (Eldritch Might)" = 1, Wizard = 1 }
+summary = "V, S, M; 1 std; Close (1 creature with eyes); Instantaneous; Fortitude negates, SR Yes. Bursts acidic droplets in target's eyes for 1d6 acid damage plus 1d4 rounds of blindness."
+page = 105
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "close", duration = "Instantaneous", instantaneous = true, discharged = false, ranged_touch = false, hit_point_damage = true, energy = "acid", defense = { save = "fortitude", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Anavar's Anticipated Attack"
+name = "Anavar's Anticipated Attack"
+school = "Divination"
+class_levels = { Sorcerer = 1, "Sorcerer (Eldritch Might)" = 1, Wizard = 1 }
+summary = "V, S; 1 std; Personal; 1 round/level or until discharged; None, SR No. Foresees the next attack against you, imposing a -20 insight penalty on that single attack roll."
+page = 106
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "personal", duration = "1 round/level or until discharged", instantaneous = false, discharged = true, ranged_touch = false, hit_point_damage = false, spellguard_defensive = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Apocalypse"
+name = "Apocalypse"
+school = "Conjuration"
+subschool = "Creation"
+class_levels = { Cleric = 9, Sorcerer = 9, "Sorcerer (Eldritch Might)" = 9, Wizard = 9 }
+summary = "V, S, M (1,000 gp); 1 full round; Long (100-ft./level radius); Instantaneous; Reflex half, SR Yes. Rains burning debris and blood across a vast area dealing 10d6 bludgeoning/fire damage and entangling survivors."
+page = 106
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 1000, xp_cost = 0, casting_time = "full_round", range = "long", duration = "Instantaneous", instantaneous = true, discharged = false, ranged_touch = false, hit_point_damage = true, affects_objects = true, energy = "fire", defense = { save = "reflex", on_save = "half", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Arcana Form"
+name = "Arcana Form"
+school = "Transmutation"
+class_levels = { Sorcerer = 9, "Sorcerer (Eldritch Might)" = 9, Wizard = 9 }
+summary = "V, S; 1 std; Personal; 10 min/level (D); None, SR No. Transform into incorporeal pure magical energy (fly 100 ft. good, critical immunity) and fuel spells by spending 5 hp per spell level instead of slots."
+page = 107
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "personal", duration = "10 min/level (D)", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = false, spellguard_defensive = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Arrow Deflection (Eldritch Might)"
+name = "Arrow Deflection"
+school = "Abjuration"
+class_levels = { Ranger = 3, Sorcerer = 3, "Sorcerer (Eldritch Might)" = 4, Wizard = 3 }
+summary = "V, S, F; 1 std; Personal; 1 min/level; None, SR No. Make a Reflex save (DC 20 + magic bonus) once per round to deflect incoming ranged weapon attacks (or redirect them on high rolls)."
+page = 107
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "personal", duration = "1 min/level", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = false, spellguard_defensive = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Bestow Malady"
+name = "Bestow Malady"
+school = "Necromancy"
+class_levels = { Adept = 3, Cleric = 3, Sorcerer = 3, "Sorcerer (Eldritch Might)" = 3, Wizard = 3 }
+summary = "V, S; 1 std; Touch; 1 min/level; Fortitude negates, SR Yes. Inflicts wracking illness imposing a -4 penalty on attack rolls, saving throws, skill checks, and ability checks."
+page = 108
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "touch", duration = "1 min/level", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = false, defense = { save = "fortitude", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Bind Item"
+name = "Bind Item"
+school = "Evocation"
+descriptors = ["Force"]
+class_levels = { Sorcerer = 4, "Sorcerer (Eldritch Might)" = 4, Wizard = 4 }
+summary = "V, S; 1 std; Close (1 object up to 3-ft. cube); 10 min/level (D); Reflex negates (attended), SR Yes (object). Encases an object in an impenetrable sphere of force so it cannot be used, drawn, or activated."
+page = 108
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "close", duration = "10 min/level (D)", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = false, affects_objects = true, defense = { save = "reflex", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Black Mulching"
+name = "Black Mulching"
+school = "Necromancy"
+class_levels = { Druid = 4, Sorcerer = 4, "Sorcerer (Eldritch Might)" = 4, Wizard = 4 }
+summary = "V, S, M; 1 std; Medium (20-ft.-radius spread); Instantaneous; Fortitude partial, SR Yes. Rots normal vegetation into black sludge; plant creatures of 5 HD or fewer die (6+ HD take 1d6/level damage, max 10d6)."
+page = 109
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "medium", duration = "Instantaneous", instantaneous = true, discharged = false, ranged_touch = false, hit_point_damage = true, defense = { save = "fortitude", on_save = "partial", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Blissful Sleep"
+name = "Blissful Sleep"
+school = "Enchantment"
+subschool = "Compulsion"
+descriptors = ["Mind-Affecting"]
+class_levels = { Bard = 2, Cleric = 2, Sorcerer = 2, Wizard = 2 }
+summary = "V, S; 1 std; Touch (1 willing or helpless living creature); 8 hours; Will negates (harmless), SR Yes (harmless). Subject sleeps peacefully and recovers double normal hit points and ability damage."
+page = 109
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "touch", duration = "8 hours", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = false, spellguard_defensive = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Blood Spikes"
+name = "Blood Spikes"
+school = "Transmutation"
+class_levels = { Assassin = 2, Blackguard = 2, Sorcerer = 2, "Sorcerer (Eldritch Might)" = 2, Wizard = 2 }
+summary = "V, S; 1 std; Touch (1 creature with blood); 1 round/level; Fortitude partial, SR Yes. Hardens target's blood into jagged spikes dealing 3d6 damage initially and +1d6 bleeding damage on unarmed/grapple attacks."
+page = 110
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "touch", duration = "1 round/level", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = true, defense = { save = "fortitude", on_save = "partial", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Blue Bolt"
+name = "Blue Bolt"
+school = "Evocation"
+descriptors = ["Electricity"]
+class_levels = { Sorcerer = 2, "Sorcerer (Eldritch Might)" = 2, Wizard = 2 }
+summary = "V, S; 1 std; Close (1 living creature); Instantaneous; Fortitude half, SR Yes. Azure arc deals 1d6 nonlethal electricity damage per caster level (max 10d6)."
+page = 110
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "close", duration = "Instantaneous", instantaneous = true, discharged = false, ranged_touch = true, hit_point_damage = true, energy = "electricity", defense = { save = "fortitude", on_save = "half", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Bolt of Conjuring"
+name = "Bolt of Conjuring"
+school = "Conjuration"
+subschool = "Summoning"
+class_levels = { Sorcerer = 3, "Sorcerer (Eldritch Might)" = 3, Wizard = 3 }
+summary = "V, S; 1 std; Medium (1 creature); Instantaneous and 1 round/level; None, SR Yes. Unerring bolt deals 1d4 damage per 2 caster levels (max 5d4) and summons a summon monster I creature adjacent to the target."
+page = 111
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "medium", duration = "Instantaneous and 1 round/level", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Brother's Revenge"
+name = "Brother's Revenge"
+school = "Necromancy"
+class_levels = { Sorcerer = 4, "Sorcerer (Eldritch Might)" = 4, Wizard = 4 }
+summary = "V, S, M; 1 std; Medium (1 creature that harmed your blood relative); 1 round/level; Fortitude half, SR Yes. Inflicts 2d6 internal damage per round on a foe who injured your kin."
+page = 111
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "medium", duration = "1 round/level", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = true, defense = { save = "fortitude", on_save = "half", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Brutal Seething Surge"
+name = "Brutal Seething Surge"
+school = "Evocation"
+descriptors = ["Acid"]
+class_levels = { Sorcerer = 3, "Sorcerer (Eldritch Might)" = 3, Wizard = 3 }
+summary = "V, S; 1 std; Touch; Permanent until discharged (1 touch/level); Fortitude partial, SR Yes. Melee touch attacks deal 1d8 + 1/level acid damage and daze on a failed Fortitude save."
+page = 112
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "touch", duration = "Permanent until discharged", instantaneous = false, discharged = true, ranged_touch = false, hit_point_damage = true, affects_objects = true, energy = "acid", defense = { save = "fortitude", on_save = "partial", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Chains of Antimagic"
+name = "Chains of Antimagic"
+school = "Abjuration"
+class_levels = { Sorcerer = 8, "Sorcerer (Eldritch Might)" = 8, Wizard = 8 }
+summary = "V, S, F; 1 std; Close (1 creature); 1 round/level; Reflex partial, SR No. Binds target in chains that entangle it and completely suppress all spells, spell-like, and supernatural abilities on it."
+page = 113
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "close", duration = "1 round/level", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = false, defense = { save = "reflex", on_save = "partial", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Chains of Vengeance"
+name = "Chains of Vengeance"
+school = "Evocation"
+descriptors = ["Fire"]
+class_levels = { Sorcerer = 4, "Sorcerer (Eldritch Might)" = 4, Wizard = 4 }
+summary = "V, S; 1 std; Medium (1 creature); 1 round/level; Reflex negates, SR Yes. Wraps target in white-hot chains rendering it helpless (Break DC 25, Escape Artist DC 30) and dealing 2d6 fire damage/round."
+page = 113
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "medium", duration = "1 round/level", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = true, energy = "fire", defense = { save = "reflex", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Coldscream"
+name = "Coldscream"
+school = "Evocation"
+descriptors = ["Cold", "Sonic"]
+class_levels = { Sorcerer = 4, "Sorcerer (Eldritch Might)" = 4, Wizard = 4 }
+summary = "V, S; 1 std; 30 ft. (cone-shaped burst); Instantaneous; Reflex half, SR Yes. Shrieking blast of freezing sound deals 1d6/level damage (half cold, half sonic; max 10d6)."
+page = 114
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "fixed", duration = "Instantaneous", instantaneous = true, discharged = false, ranged_touch = false, hit_point_damage = true, energy = "cold", defense = { save = "reflex", on_save = "half", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Coma"
+name = "Coma"
+school = "Enchantment"
+subschool = "Compulsion"
+descriptors = ["Mind-Affecting"]
+class_levels = { Cleric = 6, Sorcerer = 6, "Sorcerer (Eldritch Might)" = 6, Wizard = 6 }
+summary = "V, S, M; 1 std; Close (1 living creature); 1 hour/level; Fortitude negates, SR Yes. Plunges target into a deep unresponsive coma (helpless; damage does not awaken it)."
+page = 114
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "close", duration = "1 hour/level", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = false, defense = { save = "fortitude", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Conditional Spell"
+name = "Conditional Spell"
+school = "Evocation"
+class_levels = { Sorcerer = 6, "Sorcerer (Eldritch Might)" = 6, Wizard = 6 }
+summary = "V, S; 10 min; Close (1 creature or object); 1 day/level or until discharged; Will negates, SR Yes. Stores a companion spell of up to 1 level per 3 caster levels (max 5th) on a target until a specified trigger occurs."
+page = 115
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "longer", range = "close", duration = "1 day/level or until discharged", instantaneous = false, discharged = true, ranged_touch = false, hit_point_damage = false, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Consume Likeness (Eldritch Might)"
+name = "Consume Likeness"
+school = "Necromancy"
+class_levels = { Assassin = 2, Sorcerer = 3, Wizard = 3 }
+summary = "V, S, M; 1 full round; Personal; Permanent (D); None, SR No. Eat a piece of flesh from a freshly slain humanoid corpse to assume its exact physical appearance."
+page = 115
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "full_round", range = "personal", duration = "Permanent (D)", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Corpse Armor"
+name = "Corpse Armor"
+school = "Necromancy"
+descriptors = ["Evil"]
+class_levels = { Blackguard = 3, Cleric = 3, Sorcerer = 3, Wizard = 3 }
+summary = "V, S, F; 1 std; Personal; 10 min/level; None, SR No. Animates a worn humanoid corpse harness granting +6 armor bonus to AC and absorbing up to 20 points of physical damage."
+page = 116
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "personal", duration = "10 min/level", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = false, spellguard_defensive = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Create Creature of the Mist"
+name = "Create Creature of the Mist"
+school = "Conjuration"
+subschool = "Creation"
+class_levels = { Sorcerer = 7, "Sorcerer (Eldritch Might)" = 7, Wizard = 7 }
+summary = "V, S; 1 full round; Medium; 10 min/level (D); None, SR No. Shapes fog or vapor into an obedient Creature of the Mist of up to CR 8."
+page = 116
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "full_round", range = "medium", duration = "10 min/level (D)", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Create Greater Creature of the Mist"
+name = "Create Greater Creature of the Mist"
+school = "Conjuration"
+subschool = "Creation"
+class_levels = { Sorcerer = 9, "Sorcerer (Eldritch Might)" = 9, Wizard = 9 }
+summary = "V, S; 1 full round; Medium; 10 min/level (D); None, SR No. Shapes vapor into a powerful obedient Creature of the Mist of up to CR 12."
+page = 117
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "full_round", range = "medium", duration = "10 min/level (D)", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Cross of Lightning"
+name = "Cross of Lightning"
+school = "Evocation"
+descriptors = ["Electricity"]
+class_levels = { Sorcerer = 5, "Sorcerer (Eldritch Might)" = 5, Wizard = 5 }
+summary = "V, S, M; 1 std; Medium (four perpendicular 30-ft. bolts from intersection); Instantaneous; Reflex half, SR Yes. Four intersecting lightning bolts deal 1d6/level electricity damage (max 15d6)."
+page = 117
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "medium", duration = "Instantaneous", instantaneous = true, discharged = false, ranged_touch = false, hit_point_damage = true, affects_objects = true, energy = "electricity", defense = { save = "reflex", on_save = "half", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Curse of Warts"
+name = "Curse of Warts"
+school = "Transmutation"
+class_levels = { Adept = 1, Sorcerer = 1, Wizard = 1 }
+summary = "V, S; 1 std; Close (1 humanoid); Permanent; Fortitude negates, SR Yes. Covers target in disfiguring warts imposing a -4 penalty to Charisma until removed by remove curse."
+page = 117
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "close", duration = "Permanent", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = false, defense = { save = "fortitude", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Devlin's Barb"
+name = "Devlin's Barb"
+school = "Conjuration"
+subschool = "Creation"
+class_levels = { Assassin = 1, Ranger = 1, Sorcerer = 0, "Sorcerer (Eldritch Might)" = 0, Wizard = 0 }
+summary = "V, S; 1 std; Personal; 1 min/level; None, SR No. Conjures one masterwork arrow, bolt, or sling bullet (+1 enhancement at 5th, +2 at 10th, +3 at 15th, +4 at 20th when cast as 1st-level)."
+page = 118
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "personal", duration = "1 min/level", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = false, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Devlin's Venomblade"
+name = "Devlin's Venomblade"
+school = "Conjuration"
+subschool = "Creation"
+class_levels = { Assassin = 3, Sorcerer = 3, "Sorcerer (Eldritch Might)" = 3, Wizard = 3 }
+summary = "V, S; 1 std; Personal; 1 min/level (D); Fortitude negates (poison), SR No. Conjures a +1 short sword or dagger coated in magical venom (1d6 Con initial and secondary damage on first hit)."
+page = 119
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "personal", duration = "1 min/level (D)", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = true, defense = { save = "fortitude", on_save = "negates", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Disdain the Divine"
+name = "Disdain the Divine"
+school = "Abjuration"
+class_levels = { Sorcerer = 1, "Sorcerer (Eldritch Might)" = 1, Wizard = 1 }
+summary = "V, S, M; 1 std; Touch; 1 min/level; Will negates (harmless), SR Yes (harmless). Grants +1 resistance bonus per 4 caster levels (min +1, max +5) on saves exclusively against divine spells."
+page = 119
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "touch", duration = "1 min/level", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = false, spellguard_defensive = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Dominate Item"
+name = "Dominate Item"
+school = "Transmutation"
+class_levels = { Bard = 4, Sorcerer = 4, Wizard = 4 }
+summary = "V, S; 1 std; Close (1 intelligent magic item); 10 min/level; Will negates, SR Yes. Overrides an intelligent magic item's Ego and compels it to serve you loyally."
+page = 119
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "close", duration = "10 min/level", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = false, affects_objects = true, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Dragonskin (Eldritch Might)"
+name = "Dragonskin"
+school = "Conjuration"
+subschool = "Creation"
+class_levels = { Sorcerer = 3, "Sorcerer (Eldritch Might)" = 3, Wizard = 3 }
+summary = "V, S, M; 1 std; Personal; 10 min/level; None, SR No. Sheathes you in colored dragon scales granting +4 natural armor (+1/2 levels above 5th, max +5) and resistance 10 (up to 20) to the matching dragon's energy."
+page = 120
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "personal", duration = "10 min/level", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = false, spellguard_defensive = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Duplicate"
+name = "Duplicate"
+school = "Necromancy"
+class_levels = { Sorcerer = 9, "Sorcerer (Eldritch Might)" = 9, Wizard = 9 }
+summary = "V, S, XP (1,000 XP); 1 full round; Personal; 1 round/level; None, SR No. Splits you and your non-artifact gear into two identical, fully functional versions of yourself sharing one mind."
+page = 120
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 1000, casting_time = "full_round", range = "personal", duration = "1 round/level", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = false, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Electrical Deluge"
+name = "Electrical Deluge"
+school = "Evocation"
+descriptors = ["Electricity"]
+class_levels = { Sorcerer = 6, "Sorcerer (Eldritch Might)" = 6, Wizard = 6 }
+summary = "V, S, M; 1 std; 100 ft. (5-ft.-wide spreading wave up to 50 ft. wide); Instantaneous; Reflex half, SR Yes. Cascading sheet of lightning deals 1d6/level electricity damage (max 15d6)."
+page = 121
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "fixed", duration = "Instantaneous", instantaneous = true, discharged = false, ranged_touch = false, hit_point_damage = true, affects_objects = true, energy = "electricity", defense = { save = "reflex", on_save = "half", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Elemental Shroud"
+name = "Elemental Shroud"
+school = "Necromancy"
+class_levels = { Sorcerer = 5, "Sorcerer (Eldritch Might)" = 5, Wizard = 5 }
+summary = "V, S; 1 std; Medium (up to 1 HD/level of undead within 30 ft.); Instantaneous; None, SR No. Infuses undead with chosen energy (acid, cold, electricity, fire, or sonic), granting immunity to that energy and +1d6 energy damage on slams."
+page = 121
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "medium", duration = "Instantaneous", instantaneous = true, discharged = false, ranged_touch = false, hit_point_damage = false, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Enchanting Flavor"
+name = "Enchanting Flavor"
+school = "Transmutation"
+class_levels = { Bard = 0, Sorcerer = 0, "Sorcerer (Eldritch Might)" = 0, Wizard = 0 }
+summary = "V, S, M; 1 std; Touch (1 meal); Instantaneous; None, SR No. Enhances food's flavor so exquisitely that diners take a -1 penalty on Will saves against your charms for 1 hour."
+page = 122
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "touch", duration = "Instantaneous", instantaneous = true, discharged = false, ranged_touch = false, hit_point_damage = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Enhance Magical Flow"
+name = "Enhance Magical Flow"
+school = "Universal"
+class_levels = { Cleric = 2, Sorcerer = 2, "Sorcerer (Eldritch Might)" = 2, Wizard = 2 }
+summary = "V, S, M; 1 std; Personal; 10 min/level; None, SR No. Grants a +1 enhancement bonus to the saving throw DCs of all spells you cast for the duration."
+page = 122
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "personal", duration = "10 min/level", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = false, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Enhance Magical Flow (Greater)"
+name = "Enhance Magical Flow, Greater"
+school = "Universal"
+class_levels = { Cleric = 4, Sorcerer = 4, "Sorcerer (Eldritch Might)" = 4, Wizard = 4 }
+summary = "V, S, M; 1 std; Personal; 10 min/level; None, SR No. Grants a +2 enhancement bonus to the saving throw DCs of all spells you cast for the duration."
+page = 122
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "personal", duration = "10 min/level", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = false, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Eye of the Dragon"
+name = "Eye of the Dragon"
+school = "Transmutation"
+class_levels = { Sorcerer = 4, "Sorcerer (Eldritch Might)" = 4, Wizard = 4 }
+summary = "V, S; 1 std; Personal; 1 min/level; None, SR No. Grants draconic senses: blindsense 60 ft., darkvision 120 ft., and 4x low-light vision."
+page = 123
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "personal", duration = "1 min/level", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = false, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Flaming Corrosion"
+name = "Flaming Corrosion"
+school = "Evocation"
+descriptors = ["Acid", "Fire"]
+class_levels = { Sorcerer = 4, "Sorcerer (Eldritch Might)" = 4, Wizard = 4 }
+summary = "V, S; 1 std; Close (cone-shaped burst); Instantaneous; Reflex half, SR Yes. Caustic fire cone deals 1d6/level damage (half acid, half fire; max 10d6)."
+page = 123
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "close", duration = "Instantaneous", instantaneous = true, discharged = false, ranged_touch = false, hit_point_damage = true, affects_objects = true, energy = "fire", defense = { save = "reflex", on_save = "half", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Foil Tracer"
+name = "Foil Tracer"
+school = "Abjuration"
+class_levels = { Sorcerer = 3, "Sorcerer (Eldritch Might)" = 3, Wizard = 3 }
+summary = "V, S; 1 std; Close (1 creature); 1 min/level; None, SR No. Blocks teleport tracer and similar divinations from tracking the subject's teleportation destination."
+page = 124
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "close", duration = "1 min/level", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = false, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Gestalt"
+name = "Gestalt"
+school = "Transmutation"
+class_levels = { Sorcerer = 6, "Sorcerer (Eldritch Might)" = 6, Wizard = 6 }
+summary = "V, S; 1 full round; Close (2 willing living creatures within 10 ft.); 1 min/level (D); None, SR Yes (harmless). Merges two willing creatures into a single composite warrior combining their best physical stats, attacks, saves, and pooled hit points."
+page = 125
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "full_round", range = "close", duration = "1 min/level (D)", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = false, spellguard_defensive = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Grant Quarter"
+name = "Grant Quarter"
+school = "Abjuration"
+class_levels = { Cleric = 4, Paladin = 3, Sorcerer = 4, Wizard = 4 }
+summary = "V, S, M; 1 std; Close (1 helpless or surrendering creature); 1 day/level (D); Will negates, SR Yes. Seals a prisoner safely in an extradimensional pocket; target emerges unharmed when dismissed or if you are slain."
+page = 126
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "close", duration = "1 day/level (D)", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = false, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Green Friend"
+name = "Green Friend"
+school = "Enchantment"
+subschool = "Charm"
+descriptors = ["Mind-Affecting"]
+class_levels = { Druid = 3, Ranger = 2 }
+summary = "V, S; 1 std; Close (1 plant creature); 1 day/level; Will negates, SR Yes. Charms a plant creature (even normally mindless plants) into treating you as a trusted protector."
+page = 127
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "close", duration = "1 day/level", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = false, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Guilt"
+name = "Guilt"
+school = "Enchantment"
+subschool = "Compulsion"
+descriptors = ["Mind-Affecting"]
+class_levels = { Bard = 1, Cleric = 1, Paladin = 1, Sorcerer = 1, "Sorcerer (Eldritch Might)" = 1, Wizard = 1 }
+summary = "V, S; 1 std; Close (1 nongood living creature); 1d4 rounds; Will negates, SR Yes. Floods an evil or neutral creature with paralyzing remorse, denying it actions for 1 round."
+page = 127
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "close", duration = "1 round", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = false, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }

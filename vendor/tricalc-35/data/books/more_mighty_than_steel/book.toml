@@ -1,0 +1,12 @@
+format = "gladius.book"
+id = "more_mighty_than_steel"
+title = "More Mighty Than Steel"
+zh_title = "胜于百炼精钢"
+publisher = "Skortched Urf Studios"
+edition = "3.5e"
+tier = "third_party"
+stage = "rewritten"
+bahamut_pcc = "data/35e/skortched_urf_studios/more_mighty_than_steal/_more_mighty_than_steel.pcc"
+includes = [
+  "equipment.toml",
+]

@@ -1,0 +1,668 @@
+format = "gladius.module"
+
+# ==============================================================================
+# D&D 3.5e The Mind's Eye Web Series (2004–2005) — Prestige Classes (9 Classes)
+#
+# Covers all 9 official 3.5e XPH-era Mind's Eye Prestige Classes:
+#   1. Constructor (10 levels; "Constructor v.3.5", 2004-06-25b)
+#   2. Crystal Master (10 levels; "Crystal Master v.3.5", 2004-06-25d)
+#   3. Meditant (10 levels; "Meditant v.3.5: Chance Favors the Prepared Mind", 2004-06-25c)
+#   4. Psychic Weapon Master (10 levels; "Psychic Weapon Master v.3.5", 2004-08-27)
+#   5. Sangehirn (10 levels; "Sangehirn v.3.5", 2004-06-25e)
+#   6. Psychic Assassin (10 levels; "Psychic Assassin v.3.5", 2004-07-23d)
+#   7. Psychic Theurge (10 levels; "Psychic Theurge", 2004-09)
+#   8. Body Leech (5 levels; "The Body Leech", 2004-09-25)
+#   9. Subverted Psion (13 levels; "Heroes of Horror, Part 1: The Mind's Eye", 2005-11-23)
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# 1. Constructor (10 Levels)
+# ------------------------------------------------------------------------------
+
+[[classes]]
+id = "Constructor"
+name = "Constructor"
+zh_name = "星质构装师"
+description = "10-level Astral Construct master advancing psionic manifesting (9/10) while unlocking Menu D and Advanced Construction, +1 to +5 Ecto Protection, +1 to +3 extra Boost Construct menu abilities, Enhanced/Extended/Combat/Quickened Construction, and 1-hour/level Utility Constructs."
+kind = "prestige"
+psionic = true
+hit_die = 4
+max_level = 10
+attack = "half"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = ["Bluff", "Concentration", "Craft", "Disguise", "Knowledge (Psionics)", "Knowledge (The Planes)", "Profession", "Psicraft", "Use Psionic Device", "Appraise", "TYPE.Craft", "TYPE.Knowledge", "Spot"]
+requirements = [
+  { skill_ranks = { specs = [{ name = "Knowledge (Psionics)", is_type = false, min_ranks = 8 }, { name = "Psicraft", is_type = false, min_ranks = 8 }], min_count = 2 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Boost Construct" }], excluded = [], min_count = 1 } },
+  { spellcasting_level = { level = 2, scope = "psionic" } },
+]
+effects = [
+  { phase = "class", action = { action = "modify_variable", names = ["PsiCrystalLVL"], expression = "ClassLevel_constructor", source = { source = "the_minds_eye", reason = "Constructor levels stack for Psicrystal" } }, source = { source = "the_minds_eye", reason = "Constructor Psicrystal progression" } },
+  { phase = "class", action = { action = "define_variable", name = "ConstructorAdvancedConstructionMenuBChoices", expression = "if(ClassLevel_constructor>=7,3,if(ClassLevel_constructor>=3,2,1))" }, source = { source = "me_w8", rule_id = "35e:me_w8:class:constructor:constructoradvancedconstructionmenubchoices", reason = "Mind's Eye Web Enhancement Constructor prestige class" } },
+  { phase = "class", action = { action = "define_variable", name = "ConstructorExtendedConstructionRoundsPerLevel", expression = "if(ClassLevel_constructor>=2,10,1)" }, source = { source = "me_w8", rule_id = "35e:me_w8:class:constructor:constructorextendedconstructionroundsperlevel", reason = "Mind's Eye Web Enhancement Constructor prestige class" } },
+  { phase = "class", action = { action = "define_variable", name = "ConstructorEctoplasmicProtectionBonus", expression = "if(ClassLevel_constructor>=8,4,if(ClassLevel_constructor>=4,2,0))" }, source = { source = "me_w8", rule_id = "35e:me_w8:class:constructor:constructorectoplasmicprotectionbonus", reason = "Mind's Eye Web Enhancement Constructor prestige class" } },
+  { phase = "class", action = { action = "define_variable", name = "ConstructorEnhancedConstructionExtraConstructs", expression = "if(ClassLevel_constructor>=9,3,if(ClassLevel_constructor>=5,1,0))" }, source = { source = "me_w8", rule_id = "35e:me_w8:class:constructor:constructorenhancedconstructionextraconstructs", reason = "Mind's Eye Web Enhancement Constructor prestige class" } },
+  { phase = "class", action = { action = "define_variable", name = "ConstructorQuickenedConstructionSwift", expression = "if(ClassLevel_constructor>=10,1,0)" }, source = { source = "me_w8", rule_id = "35e:me_w8:class:constructor:constructorquickenedconstructionswift", reason = "Mind's Eye Web Enhancement Constructor prestige class" } },
+]
+advancement = [
+  { level = 2, scope = "psionic" },
+  { level = 3, scope = "psionic" },
+  { level = 4, scope = "psionic" },
+  { level = 5, scope = "psionic" },
+  { level = 6, scope = "psionic" },
+  { level = 7, scope = "psionic" },
+  { level = 8, scope = "psionic" },
+  { level = 9, scope = "psionic" },
+  { level = 10, scope = "psionic" },
+]
+features = [
+  { level = 1, name = "Constructor 1: Constructor Advanced Construction Menu BChoices, Constructor Extended Construction Rounds Per Level, Constructor Ectoplasmic Protection Bonus, Constructor Enhanced Construction Extra Constructs, Constructor Quickened Construction Swift", summary = "Mind's Eye Web Enhancement Constructor prestige class, level 1: ConstructorAdvancedConstructionMenuBChoices = if(1>=7,3,if(1>=3,2,1)); ConstructorExtendedConstructionRoundsPerLevel = if(1>=2,10,1); ConstructorEctoplasmicProtectionBonus = if(1>=8,4,if(1>=4,2,0)); ConstructorEnhancedConstructionExtraConstructs = if(1>=9,3,if(1>=5,1,0)); ConstructorQuickenedConstructionSwift = if(1>=10,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Astral construct menu choices, protection, extra construct timing and swift construction require selected powers and encounter context." },
+  { level = 2, name = "Constructor 2: Constructor Advanced Construction Menu BChoices, Constructor Extended Construction Rounds Per Level, Constructor Ectoplasmic Protection Bonus, Constructor Enhanced Construction Extra Constructs, Constructor Quickened Construction Swift / +1 psionic", summary = "Mind's Eye Web Enhancement Constructor prestige class, level 2: ConstructorAdvancedConstructionMenuBChoices = if(2>=7,3,if(2>=3,2,1)); ConstructorExtendedConstructionRoundsPerLevel = if(2>=2,10,1); ConstructorEctoplasmicProtectionBonus = if(2>=8,4,if(2>=4,2,0)); ConstructorEnhancedConstructionExtraConstructs = if(2>=9,3,if(2>=5,1,0)); ConstructorQuickenedConstructionSwift = if(2>=10,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Astral construct menu choices, protection, extra construct timing and swift construction require selected powers and encounter context." },
+  { level = 3, name = "Constructor 3: Constructor Advanced Construction Menu BChoices, Constructor Extended Construction Rounds Per Level, Constructor Ectoplasmic Protection Bonus, Constructor Enhanced Construction Extra Constructs, Constructor Quickened Construction Swift / +1 psionic", summary = "Mind's Eye Web Enhancement Constructor prestige class, level 3: ConstructorAdvancedConstructionMenuBChoices = if(3>=7,3,if(3>=3,2,1)); ConstructorExtendedConstructionRoundsPerLevel = if(3>=2,10,1); ConstructorEctoplasmicProtectionBonus = if(3>=8,4,if(3>=4,2,0)); ConstructorEnhancedConstructionExtraConstructs = if(3>=9,3,if(3>=5,1,0)); ConstructorQuickenedConstructionSwift = if(3>=10,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Astral construct menu choices, protection, extra construct timing and swift construction require selected powers and encounter context." },
+  { level = 4, name = "Constructor 4: Constructor Advanced Construction Menu BChoices, Constructor Extended Construction Rounds Per Level, Constructor Ectoplasmic Protection Bonus, Constructor Enhanced Construction Extra Constructs, Constructor Quickened Construction Swift / +1 psionic", summary = "Mind's Eye Web Enhancement Constructor prestige class, level 4: ConstructorAdvancedConstructionMenuBChoices = if(4>=7,3,if(4>=3,2,1)); ConstructorExtendedConstructionRoundsPerLevel = if(4>=2,10,1); ConstructorEctoplasmicProtectionBonus = if(4>=8,4,if(4>=4,2,0)); ConstructorEnhancedConstructionExtraConstructs = if(4>=9,3,if(4>=5,1,0)); ConstructorQuickenedConstructionSwift = if(4>=10,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Astral construct menu choices, protection, extra construct timing and swift construction require selected powers and encounter context." },
+  { level = 5, name = "Constructor 5: Constructor Advanced Construction Menu BChoices, Constructor Extended Construction Rounds Per Level, Constructor Ectoplasmic Protection Bonus, Constructor Enhanced Construction Extra Constructs, Constructor Quickened Construction Swift / +1 psionic", summary = "Mind's Eye Web Enhancement Constructor prestige class, level 5: ConstructorAdvancedConstructionMenuBChoices = if(5>=7,3,if(5>=3,2,1)); ConstructorExtendedConstructionRoundsPerLevel = if(5>=2,10,1); ConstructorEctoplasmicProtectionBonus = if(5>=8,4,if(5>=4,2,0)); ConstructorEnhancedConstructionExtraConstructs = if(5>=9,3,if(5>=5,1,0)); ConstructorQuickenedConstructionSwift = if(5>=10,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Astral construct menu choices, protection, extra construct timing and swift construction require selected powers and encounter context." },
+  { level = 6, name = "Constructor 6: Constructor Advanced Construction Menu BChoices, Constructor Extended Construction Rounds Per Level, Constructor Ectoplasmic Protection Bonus, Constructor Enhanced Construction Extra Constructs, Constructor Quickened Construction Swift / +1 psionic", summary = "Mind's Eye Web Enhancement Constructor prestige class, level 6: ConstructorAdvancedConstructionMenuBChoices = if(6>=7,3,if(6>=3,2,1)); ConstructorExtendedConstructionRoundsPerLevel = if(6>=2,10,1); ConstructorEctoplasmicProtectionBonus = if(6>=8,4,if(6>=4,2,0)); ConstructorEnhancedConstructionExtraConstructs = if(6>=9,3,if(6>=5,1,0)); ConstructorQuickenedConstructionSwift = if(6>=10,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Astral construct menu choices, protection, extra construct timing and swift construction require selected powers and encounter context." },
+  { level = 7, name = "Constructor 7: Constructor Advanced Construction Menu BChoices, Constructor Extended Construction Rounds Per Level, Constructor Ectoplasmic Protection Bonus, Constructor Enhanced Construction Extra Constructs, Constructor Quickened Construction Swift / +1 psionic", summary = "Mind's Eye Web Enhancement Constructor prestige class, level 7: ConstructorAdvancedConstructionMenuBChoices = if(7>=7,3,if(7>=3,2,1)); ConstructorExtendedConstructionRoundsPerLevel = if(7>=2,10,1); ConstructorEctoplasmicProtectionBonus = if(7>=8,4,if(7>=4,2,0)); ConstructorEnhancedConstructionExtraConstructs = if(7>=9,3,if(7>=5,1,0)); ConstructorQuickenedConstructionSwift = if(7>=10,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Astral construct menu choices, protection, extra construct timing and swift construction require selected powers and encounter context." },
+  { level = 8, name = "Constructor 8: Constructor Advanced Construction Menu BChoices, Constructor Extended Construction Rounds Per Level, Constructor Ectoplasmic Protection Bonus, Constructor Enhanced Construction Extra Constructs, Constructor Quickened Construction Swift / +1 psionic", summary = "Mind's Eye Web Enhancement Constructor prestige class, level 8: ConstructorAdvancedConstructionMenuBChoices = if(8>=7,3,if(8>=3,2,1)); ConstructorExtendedConstructionRoundsPerLevel = if(8>=2,10,1); ConstructorEctoplasmicProtectionBonus = if(8>=8,4,if(8>=4,2,0)); ConstructorEnhancedConstructionExtraConstructs = if(8>=9,3,if(8>=5,1,0)); ConstructorQuickenedConstructionSwift = if(8>=10,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Astral construct menu choices, protection, extra construct timing and swift construction require selected powers and encounter context." },
+  { level = 9, name = "Constructor 9: Constructor Advanced Construction Menu BChoices, Constructor Extended Construction Rounds Per Level, Constructor Ectoplasmic Protection Bonus, Constructor Enhanced Construction Extra Constructs, Constructor Quickened Construction Swift / +1 psionic", summary = "Mind's Eye Web Enhancement Constructor prestige class, level 9: ConstructorAdvancedConstructionMenuBChoices = if(9>=7,3,if(9>=3,2,1)); ConstructorExtendedConstructionRoundsPerLevel = if(9>=2,10,1); ConstructorEctoplasmicProtectionBonus = if(9>=8,4,if(9>=4,2,0)); ConstructorEnhancedConstructionExtraConstructs = if(9>=9,3,if(9>=5,1,0)); ConstructorQuickenedConstructionSwift = if(9>=10,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Astral construct menu choices, protection, extra construct timing and swift construction require selected powers and encounter context." },
+  { level = 10, name = "Constructor 10: Constructor Advanced Construction Menu BChoices, Constructor Extended Construction Rounds Per Level, Constructor Ectoplasmic Protection Bonus, Constructor Enhanced Construction Extra Constructs, Constructor Quickened Construction Swift / +1 psionic", summary = "Mind's Eye Web Enhancement Constructor prestige class, level 10: ConstructorAdvancedConstructionMenuBChoices = if(10>=7,3,if(10>=3,2,1)); ConstructorExtendedConstructionRoundsPerLevel = if(10>=2,10,1); ConstructorEctoplasmicProtectionBonus = if(10>=8,4,if(10>=4,2,0)); ConstructorEnhancedConstructionExtraConstructs = if(10>=9,3,if(10>=5,1,0)); ConstructorQuickenedConstructionSwift = if(10>=10,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Astral construct menu choices, protection, extra construct timing and swift construction require selected powers and encounter context." },
+]
+[classes.magic]
+feature_values = [
+  { at_level = 2, name = "Ecto Protection", values = { bonus = "floor(CLASSLEVEL/2)" }, classification = { kind = "supernatural", source = "The Mind's Eye: Constructor v.3.5" } },
+  { at_level = 3, name = "Boost Construct", values = { extra_abilities = "floor(CLASSLEVEL/3)" }, classification = { kind = "extraordinary", source = "The Mind's Eye: Constructor v.3.5" } },
+  { at_level = 1, name = "ConstructorAdvancedConstructionMenuBChoices", values = { value = "if(CLASSLEVEL>=7,3,if(CLASSLEVEL>=3,2,1))" } },
+  { at_level = 1, name = "ConstructorExtendedConstructionRoundsPerLevel", values = { value = "if(CLASSLEVEL>=2,10,1)" } },
+  { at_level = 1, name = "ConstructorEctoplasmicProtectionBonus", values = { value = "if(CLASSLEVEL>=8,4,if(CLASSLEVEL>=4,2,0))" } },
+  { at_level = 1, name = "ConstructorEnhancedConstructionExtraConstructs", values = { value = "if(CLASSLEVEL>=9,3,if(CLASSLEVEL>=5,1,0))" } },
+  { at_level = 1, name = "ConstructorQuickenedConstructionSwift", values = { value = "if(CLASSLEVEL>=10,1,0)" } },
+]
+
+[[classes]]
+id = "Crystal Master"
+name = "Crystal Master"
+zh_name = "晶石大师"
+description = "10-level crystalline savant advancing psionic manifesting (8/10) and psicrystal levels (10/10), embedding up to 5 resonant gems into her body across 27 crystal types and counting her psicrystal as a 6th gem via Psicrystal Synergy."
+kind = "prestige"
+psionic = true
+hit_die = 4
+max_level = 10
+attack = "half"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 4
+class_skills = [
+  "Appraise",
+  "Concentration",
+  "Craft (Gemcutting)",
+  "Knowledge (Arcana)",
+  "Knowledge (Architecture and Engineering)",
+  "Knowledge (Dungeoneering)",
+  "Knowledge (Gemology)",
+  "Knowledge (Geography)",
+  "Knowledge (History)",
+  "Knowledge (Local)",
+  "Knowledge (Nature)",
+  "Knowledge (Nobility and Royalty)",
+  "Knowledge (Psionics)",
+  "Knowledge (Religion)",
+  "Knowledge (The Planes)",
+  "Psicraft",
+  "Search",
+  "Survival",
+]
+effects = [
+  { phase = "class", action = { action = "modify_variable", names = ["PsiCrystalLVL"], expression = "ClassLevel_crystal_master", source = { source = "the_minds_eye", reason = "Crystal Master levels explicitly stack for Psicrystal abilities" } }, source = { source = "the_minds_eye", reason = "Crystal Master Psicrystal progression" } },
+]
+requirements = [
+  { skill_ranks = { specs = [
+    { name = "Craft (Gemcutting)", is_type = false, min_ranks = 4 },
+    { name = "Knowledge (Gemology)", is_type = false, min_ranks = 4 },
+  ], min_count = 2 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Psicrystal Affinity" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Psicrystal Containment" }], excluded = [], min_count = 1 } },
+  { spell_type = { specs = [{ spell_type = "Psionic", min_level = 2 }], count = 1 } },
+]
+advancement = [
+  { level = 2, scope = "psionic" },
+  { level = 3, scope = "psionic" },
+  { level = 4, scope = "psionic" },
+  { level = 5, scope = "psionic" },
+  { level = 6, scope = "psionic" },
+  { level = 7, scope = "psionic" },
+  { level = 8, scope = "psionic" },
+  { level = 9, scope = "psionic" },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Gains no new weapon, armor, or shield proficiencies (entry requires ML 5th)." },
+  { level = 1, name = "Improved Psicrystal", summary = "Gain Improved Psicrystal as a bonus feat even if lacking its normal prerequisites; all Crystal Master levels stack with base psionic levels for psicrystal special abilities." },
+  { level = 2, name = "Manifesting (+1 Existing Class) & Embed Gem (1st)", summary = "Advances manifesting in an existing psionic class at levels 2–9 (8/10). Embed 1 nonmagical gem (>= 100 gp uncut, Craft [Gemcutting] DC 15) into left arm, right arm, left leg, right leg, or chest (max 1 per location, max 1 of each gem type; N = total embedded gems, stat bonus = 1 + floor(N/2)). Lv 1+ gems: Amethyst (poison immunity), Aquamarine (+Int focused), Bloodstone (+Str focused), Bull's Eye Agate (fear immunity), Calcite (+Wis focused), Deep Crystal (2 PP -> +2d6 unarmed/natural dmg), Emerald (PR 11 + 3*N), Malachite (telepathy 30 + 10*N ft.), Moonstone (+(1+N) insight AC/saves), Onyx (gaze Will DC 10 + 2*N + key mod shaken 2d6 rds), Peridot (DR N/—), Red Garnet (self-heal 4*N hp/day), Red Jasper (ignore ability drain N/day focused), Ruby (+Con focused), Sapphire (Touchsight 10 + 10*N ft., max 60 ft., focused), Smoky Quartz (+Cha focused), Tiger Eye (+Dex focused), Tourmaline (+N insight Appraise/Craft [Gemcutting]/Knowledge [Gemology]/Search) (Su)." },
+  { level = 4, name = "Embed Gem (2nd)", summary = "Embed a 2nd gem; unlocks Lv 4+ gems: Blue Zircon (disease immunity), Diamond (+4*N bonus PP/day), Jade (immune to aging attacks and physical age penalties), Jet (Psionic Fly 2 min/level, 2*N/day), Opal (Psionic Divination N/day), Sugilite (immune to Psionic Hole)." },
+  { level = 6, name = "Embed Gem (3rd)", summary = "Embed a 3rd gem; unlocks Lv 6+ gem: Chrysocolla (Astral Caravan as the power)." },
+  { level = 8, name = "Embed Gem (4th)", summary = "Embed a 4th gem; unlocks Lv 8+ gem: Obsidian (continuous Escape Detection; expend focus to toggle)." },
+  { level = 10, name = "Embed Gem (5th) & Psicrystal Synergy", summary = "Embed a 5th gem; unlocks Lv 10 gem: Azurite (no need to eat, drink, or sleep). Psicrystal Synergy: while maintaining psionic focus and in physical contact with your psicrystal, treat your psicrystal as +1 additional embedded gem (up to N = 6) for all embedded gem scaling (Su)." },
+]
+[classes.magic]
+bonus_feats = [
+  { level = 1, feat = "Improved Psicrystal" },
+]
+feature_values = [
+  { at_level = 2, name = "Embed Gem", values = { max_gems = "min(floor(CLASSLEVEL/2), 5)" }, classification = { kind = "supernatural", source = "The Mind's Eye: Crystal Master v.3.5" } },
+]
+
+# ------------------------------------------------------------------------------
+# 3. Meditant (10 Levels)
+# ------------------------------------------------------------------------------
+
+[[classes]]
+id = "Meditant"
+name = "Meditant"
+zh_name = "冥想禅师"
+description = "10-level lawful contemplative advancing psionic manifesting (9/10) while awakening psychic energy centers through 4 bonus Psychic Meditation feats, accelerating meditation down to 1 minute, reflecting mind-affecting effects via Prepared Mind, and assuming Ethereal Form."
+kind = "prestige"
+psionic = true
+hit_die = 4
+max_level = 10
+attack = "half"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = [
+  "Autohypnosis",
+  "Concentration",
+  "Craft",
+  "Diplomacy",
+  "Knowledge (Arcana)",
+  "Knowledge (Architecture and Engineering)",
+  "Knowledge (Dungeoneering)",
+  "Knowledge (Geography)",
+  "Knowledge (History)",
+  "Knowledge (Local)",
+  "Knowledge (Nature)",
+  "Knowledge (Nobility and Royalty)",
+  "Knowledge (Psionics)",
+  "Knowledge (Religion)",
+  "Knowledge (The Planes)",
+  "Profession",
+  "Psicraft",
+  "Sense Motive",
+]
+effects = [
+  { phase = "class", action = { action = "modify_variable", names = ["PsiCrystalLVL"], expression = "ClassLevel_meditant", source = { source = "the_minds_eye", reason = "Meditant levels stack for Psicrystal" } }, source = { source = "the_minds_eye", reason = "Meditant Psicrystal progression" } },
+]
+requirements = [
+  { alignment = { allowed = ["LG", "LN", "LE"] } },
+  { skill_ranks = { specs = [{ name = "Concentration", is_type = false, min_ranks = 9 }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Psychic Meditation" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Deep Psychic Meditation" }], excluded = [], min_count = 1 } },
+  { spell_type = { specs = [{ spell_type = "Psionic", min_level = 3 }], count = 1 } },
+]
+feat_pools = [
+  { id = "MeditantBonusFeat", name = "Meditant Bonus Feat", levels = [1, 4, 7, 10], allowed_types = ["Psionic"], allowed_feats = ["Psychic Meditation", "Intense Psychic Meditation", "Psionic Meditation"] },
+]
+advancement = [
+  { level = 2, scope = "psionic" },
+  { level = 3, scope = "psionic" },
+  { level = 4, scope = "psionic" },
+  { level = 5, scope = "psionic" },
+  { level = 6, scope = "psionic" },
+  { level = 7, scope = "psionic" },
+  { level = 8, scope = "psionic" },
+  { level = 9, scope = "psionic" },
+  { level = 10, scope = "psionic" },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Gains no new weapon, armor, or shield proficiencies." },
+  { level = 1, name = "Inner Peace (-5 min) & Bonus Meditation Feat (1st)", summary = "Reduces meditation time required to invoke/switch Psychic Meditation energy centers by 5 minutes (-10 min at 3rd, -15 min at 5th, -20 min at 7th, minimum 1 minute) (Ex); select a bonus Psychic Meditation feat at 1st, 4th, 7th, and 10th level." },
+  { level = 2, name = "Manifesting (+1 Existing Class)", summary = "Advances manifesting in an existing psionic class at levels 2–10 (9/10)." },
+  { level = 3, name = "Inner Peace (-10 min)", summary = "Meditation time reduction increases to 10 minutes." },
+  { level = 4, name = "Bonus Meditation Feat (2nd)", summary = "Select a 2nd bonus Psychic Meditation feat." },
+  { level = 5, name = "Inner Peace (-15 min) & Prepared Mind", summary = "Meditation reduction rises to 15 minutes; Prepared Mind: whenever you succeed on a Will save against a targeted mind-affecting spell or power, expend psionic focus as an immediate action to reflect the effect back onto its originator at the same save DC (Su)." },
+  { level = 7, name = "Inner Peace (-20 min) & Bonus Meditation Feat (3rd)", summary = "Meditation reduction reaches 20 minutes (minimum 1 minute); select a 3rd bonus Psychic Meditation feat." },
+  { level = 9, name = "Ethereal Form 3/day", summary = "Standard action up to 3/day: shift self and gear into Etherealness (as Psionic Etherealness, ML = character level; standard action to return to material form) (Su)." },
+  { level = 10, name = "Bonus Meditation Feat (4th) & Inner Harmony", summary = "Select a 4th bonus Psychic Meditation feat; if all 7 psychic energy centers are awakened, activate 2 additional centers simultaneously and gain +2 insight bonus on all saving throws while psionically focused (Su)." },
+]
+[classes.magic]
+feature_values = [
+  { at_level = 1, name = "Inner Peace", values = { minutes_reduced = "min(20, 5 * ceil(CLASSLEVEL/2))" }, classification = { kind = "extraordinary", source = "The Mind's Eye: Meditant v.3.5" } },
+  { at_level = 9, name = "Ethereal Form", values = {}, daily_uses = "3", classification = { kind = "supernatural", source = "The Mind's Eye: Meditant v.3.5" } },
+]
+
+# ------------------------------------------------------------------------------
+# 4. Psychic Weapon Master (10 Levels)
+# ------------------------------------------------------------------------------
+
+[[classes]]
+id = "Psychic Weapon Master"
+name = "Psychic Weapon Master"
+zh_name = "心灵武器大师"
+description = "10-level full-BAB crystal blade master advancing psionic manifesting (7/10) while forging a supernatural Bonded Weapon (upgradable via meditation and XP), Psionic Weapon Focus, stacking Improved Critical (+2 threat range), and Superior Weapon Mastery."
+kind = "prestige"
+psionic = true
+hit_die = 8
+max_level = 10
+attack = "full"
+fortitude = "poor"
+reflex = "good"
+will = "poor"
+skill_points = 4
+class_skills = [
+  "Autohypnosis",
+  "Balance",
+  "Climb",
+  "Concentration",
+  "Craft",
+  "Intimidate",
+  "Jump",
+  "Knowledge (Psionics)",
+  "Listen",
+  "Psicraft",
+  "Sense Motive",
+  "Spot",
+  "Swim",
+  "Tumble",
+]
+effects = [
+  { phase = "class", action = { action = "modify_variable", names = ["PsiCrystalLVL"], expression = "ClassLevel_psychic_weapon_master", source = { source = "the_minds_eye", reason = "Psychic Weapon Master levels stack for Psicrystal" } }, source = { source = "the_minds_eye", reason = "Psychic Weapon Master Psicrystal progression" } },
+]
+requirements = [
+  { total_bab = { min = 5 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Dodge" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Mobility" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Power Attack" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Psionic Dodge" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Psionic Weapon" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Weapon Focus" }], excluded = [], min_count = 1 } },
+  { spell_type = { specs = [{ spell_type = "Psionic", min_level = 3 }], count = 1 } },
+]
+feat_pools = [
+  { id = "PsychicWeaponMasterBonusFeat", name = "Psychic Weapon Master Bonus Feat", levels = [5, 9], allowed_types = ["Fighter", "Psionic"] },
+]
+advancement = [
+  { level = 2, scope = "psionic" },
+  { level = 3, scope = "psionic" },
+  { level = 4, scope = "psionic" },
+  { level = 6, scope = "psionic" },
+  { level = 7, scope = "psionic" },
+  { level = 8, scope = "psionic" },
+  { level = 10, scope = "psionic" },
+]
+features = [
+  { level = 1, name = "Bonded Weapon", summary = "Attune to one chosen crystal melee weapon type (must own a crystal melee weapon to enter); through 8 hr/day meditation and XP sacrifice (100 x bonus^2 XP, 1 x bonus^2 days), imbue your bonded crystal weapon with +1 to +5 enhancement and psionic weapon properties (Power Storing, Psychokinetic, Collision, etc., up to effective bonus = class level) (Su)." },
+  { level = 2, name = "Manifesting (+1 Existing Class)", summary = "Advances manifesting in an existing psionic class at every level except 1st, 5th, and 9th (7/10)." },
+  { level = 3, name = "Psionic Weapon Focus", summary = "Gain an untyped +1 bonus on attack rolls with your bonded crystal weapon (stacks with Weapon Focus and Greater Weapon Focus) (Ex)." },
+  { level = 5, name = "Bonus Feat (1st)", summary = "Select a Fighter or Psionic bonus feat for which you meet prerequisites." },
+  { level = 6, name = "Psionic Damage (+2)", summary = "While maintaining psionic focus, deal +2 bonus damage on melee attacks with your bonded crystal weapon (+4 at 10th level) (Su)." },
+  { level = 7, name = "Improved Critical (Bonded Weapon)", summary = "Gain Improved Critical with your bonded crystal weapon; if you already possess Improved Critical for that weapon, increase its critical threat range by an additional flat +2 after doubling (Ex)." },
+  { level = 8, name = "Ki Power / Maximized Weapon Strike 1/day", summary = "1/day (+1/day at 10th) expend psionic focus on a hit with your bonded weapon to deal maximum base weapon and Psionic Weapon damage without rolling (Su)." },
+  { level = 9, name = "Bonus Feat (2nd)", summary = "Select a 2nd Fighter or Psionic bonus feat." },
+  { level = 10, name = "Whirlwind Crystal Strike & Psionic Damage (+4)", summary = "Focused bonded weapon bonus damage rises to +4; execute a full-attack Whirlwind Strike against all foes within reach using your bonded crystal weapon while maintaining psionic focus (Ex)." },
+]
+[classes.magic]
+feature_values = [
+  { at_level = 3, name = "Psionic Weapon Focus", values = { attack_bonus = "1" }, classification = { kind = "extraordinary", source = "The Mind's Eye: Psychic Weapon Master v.3.5" } },
+  { at_level = 6, name = "Psionic Damage", values = { damage_bonus = "2 * (1 + if(CLASSLEVEL>=10,1,0))" }, classification = { kind = "supernatural", source = "The Mind's Eye: Psychic Weapon Master v.3.5" } },
+]
+
+# ------------------------------------------------------------------------------
+# 5. Sangehirn (10 Levels)
+# ------------------------------------------------------------------------------
+
+[[classes]]
+id = "Sangehirn"
+name = "Sangehirn"
+zh_name = "心灵医者"
+description = "10-level psionic chirurgeon advancing psionic manifesting (9/10) with Healing Focus, Healing Touch (converting Personal healing/buff powers into Touch and 30-ft. Close range), Fast Healing 1–3, and Damage Reduction 1/— to 5/—."
+kind = "prestige"
+psionic = true
+hit_die = 6
+max_level = 10
+attack = "three_quarter"
+fortitude = "good"
+reflex = "poor"
+will = "good"
+skill_points = 4
+class_skills = [
+  "Autohypnosis",
+  "Balance",
+  "Concentration",
+  "Heal",
+  "Knowledge (Psionics)",
+  "Profession",
+  "Psicraft",
+  "Swim",
+]
+effects = [
+  { phase = "class", action = { action = "modify_variable", names = ["PsiCrystalLVL"], expression = "ClassLevel_sangehirn", source = { source = "the_minds_eye", reason = "Sangehirn levels stack for Psicrystal" } }, source = { source = "the_minds_eye", reason = "Sangehirn Psicrystal progression" } },
+]
+requirements = [
+  { skill_ranks = { specs = [
+    { name = "Autohypnosis", is_type = false, min_ranks = 5 },
+    { name = "Heal", is_type = false, min_ranks = 3 },
+  ], min_count = 2 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Rapid Metabolism" }], excluded = [], min_count = 1 } },
+  { spell_type = { specs = [{ spell_type = "Psionic", min_level = 3 }], count = 1 } },
+]
+advancement = [
+  { level = 2, scope = "psionic" },
+  { level = 3, scope = "psionic" },
+  { level = 4, scope = "psionic" },
+  { level = 5, scope = "psionic" },
+  { level = 6, scope = "psionic" },
+  { level = 7, scope = "psionic" },
+  { level = 8, scope = "psionic" },
+  { level = 9, scope = "psionic" },
+  { level = 10, scope = "psionic" },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Gains no new weapon, armor, or shield proficiencies." },
+  { level = 1, name = "Healing Focus", summary = "Expend psionic focus to gain an insight bonus equal to Sangehirn class level on a single Heal or Autohypnosis check (Su)." },
+  { level = 2, name = "Manifesting (+1 Existing Class) & Damage Reduction 1/—", summary = "Advances manifesting in an existing psionic class at levels 2–10 (9/10; new powers chosen from Sangehirn healing/metabolic list: Vigor*, Thick Skin*, Biofeedback*, Body Equilibrium*, Sustenance*, Empathic Transfer, Body Adjustment*, Body Purification*, Mental Barrier*, Share Pain, Hostile Empathic Transfer, Energy Adaptation*, Inertial Barrier*, Adapt Body*, Psionic Revivify, Restore Extremity, Suspend Life*, Aura Alteration, Psionic Restoration, Mind Blank [Personal]*, Psychic Chirurgery, Assimilate, Timeless Body*); gain DR 1/— (+1 every even level to DR 5/— at 10th) (Ex)." },
+  { level = 3, name = "Healing Touch", summary = "Expend psionic focus and pay +3 PP to activate Healing Touch for rounds = Sangehirn level, changing the range of Personal-only Sangehirn powers (marked with *) to Touch so you can manifest them on willing allies (Su)." },
+  { level = 4, name = "Damage Reduction 2/—", summary = "Damage reduction increases to 2/—." },
+  { level = 5, name = "Fast Healing 1", summary = "Gain fast healing 1 while conscious and at >= 1 hp (increases to 2 at 7th and 3 at 9th) (Su)." },
+  { level = 6, name = "Damage Reduction 3/—", summary = "Damage reduction increases to 3/—." },
+  { level = 7, name = "Ranged Healing Touch (30 ft.) & Fast Healing 2", summary = "Healing Touch and Touch-range Sangehirn healing powers can target willing allies within 30 ft. (ranged touch / Close link); fast healing rises to 2 (Su)." },
+  { level = 8, name = "Damage Reduction 4/—", summary = "Damage reduction increases to 4/—." },
+  { level = 9, name = "Fast Healing 3", summary = "Fast healing increases to 3." },
+  { level = 10, name = "Damage Reduction 5/— & Mass Healing Touch", summary = "Damage reduction rises to 5/—; expend psionic focus and +6 PP during Healing Touch to share a Personal/Touch Sangehirn healing power across up to 1 willing ally per 2 Sangehirn levels within 30 ft. (Su)." },
+]
+[classes.magic]
+feature_values = [
+  { at_level = 2, name = "Damage Reduction", values = { dr_amount = "floor(CLASSLEVEL/2)" }, classification = { kind = "extraordinary", source = "The Mind's Eye: Sangehirn v.3.5" } },
+  { at_level = 5, name = "Fast Healing", values = { fast_healing = "floor((CLASSLEVEL-3)/2)" }, classification = { kind = "supernatural", source = "The Mind's Eye: Sangehirn v.3.5" } },
+]
+
+# ------------------------------------------------------------------------------
+# 6. Psychic Assassin (10 Levels)
+# ------------------------------------------------------------------------------
+
+[[classes]]
+id = "Psychic Assassin"
+name = "Psychic Assassin"
+zh_name = "心灵刺客"
+description = "10-level evil psionic assassin advancing existing psionic manifesting (6/10) alongside +1d6 to +5d6 Sneak Attack, Death Attack, Poison Use, Uncanny Dodge, a 5th-level Psychic Rogue Special Ability (including Mind Cripple), and Hide in Plain Sight."
+kind = "prestige"
+psionic = true
+hit_die = 6
+max_level = 10
+attack = "three_quarter"
+fortitude = "poor"
+reflex = "good"
+will = "poor"
+skill_points = 4
+class_skills = [
+  "Autohypnosis",
+  "Balance",
+  "Bluff",
+  "Climb",
+  "Concentration",
+  "Craft",
+  "Decipher Script",
+  "Diplomacy",
+  "Disable Device",
+  "Disguise",
+  "Escape Artist",
+  "Forgery",
+  "Gather Information",
+  "Hide",
+  "Intimidate",
+  "Jump",
+  "Knowledge (Psionics)",
+  "Listen",
+  "Move Silently",
+  "Open Lock",
+  "Psicraft",
+  "Search",
+  "Sense Motive",
+  "Sleight of Hand",
+  "Spot",
+  "Swim",
+  "Tumble",
+  "Use Psionic Device",
+  "Use Rope",
+]
+effects = [
+  { phase = "class", action = { action = "modify_variable", names = ["PsiCrystalLVL"], expression = "ClassLevel_psychic_assassin", source = { source = "the_minds_eye", reason = "Psychic Assassin levels stack for Psicrystal" } }, source = { source = "the_minds_eye", reason = "Psychic Assassin Psicrystal progression" } },
+  { phase = "class", action = { action = "modify_variable", names = ["SneakAttackDice"], expression = "ceil(ClassLevel_psychic_assassin / 2)", source = { source = "the_minds_eye", reason = "Psychic Assassin Sneak Attack (+1d6 odd levels)" } }, source = { source = "the_minds_eye", reason = "Psychic Assassin Sneak Attack" } },
+]
+requirements = [
+  { alignment = { allowed = ["LE", "NE", "CE"] } },
+  { skill_ranks = { specs = [
+    { name = "Disguise", is_type = false, min_ranks = 4 },
+    { name = "Hide", is_type = false, min_ranks = 8 },
+    { name = "Move Silently", is_type = false, min_ranks = 8 },
+  ], min_count = 3 } },
+  { spell_type = { specs = [{ spell_type = "Psionic", min_level = 1 }], count = 1 } },
+]
+advancement = [
+  { level = 2, scope = "psionic" },
+  { level = 3, scope = "psionic" },
+  { level = 5, scope = "psionic" },
+  { level = 6, scope = "psionic" },
+  { level = 8, scope = "psionic" },
+  { level = 9, scope = "psionic" },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Proficient with crossbow (hand, light, or heavy), dagger, dart, rapier, sap, shortbow, short sword, and light armor; no shield proficiency (entry requires ML 5th and killing a victim solely to join the assassins)." },
+  { level = 1, name = "Sneak Attack +1d6, Death Attack & Poison Use", summary = "Gain +1d6 Sneak Attack (+1d6 every odd level to +5d6 at 9th; stacks with other sources), Death Attack (study victim 3 rounds then melee sneak attack: Fort DC 10 + class level + Int mod or die/paralyzed 1d6 + class level rounds), and Poison Use (never risk accidental self-poisoning when applying poison to a blade) (Ex)." },
+  { level = 2, name = "Manifesting (+1 Existing Class), +1 Save vs. Poison & Uncanny Dodge", summary = "Advances manifesting in an existing psionic class at every level except 1st, 4th, 7th, and 10th (6/10); gain +1 bonus on saves vs. poison (+1 every even level to +5 at 10th) and Uncanny Dodge (Ex)." },
+  { level = 3, name = "Sneak Attack +2d6", summary = "Sneak Attack increases to +2d6." },
+  { level = 4, name = "+2 Save vs. Poison", summary = "Bonus on saves against poison increases to +2." },
+  { level = 5, name = "Sneak Attack +3d6, Improved Uncanny Dodge & Special Ability", summary = "Sneak Attack rises to +3d6; gain Improved Uncanny Dodge; select 1 Psychic Rogue Special Ability (Blind Spot, Decoy, Enhanced Sneak Attack, Improved Evasion, Mind Cripple [2 Int damage per sneak attack, no save], Shadow Jump, Skill Mastery, Slippery Mind, or Bonus Feat)." },
+  { level = 6, name = "+3 Save vs. Poison", summary = "Bonus on saves against poison increases to +3." },
+  { level = 7, name = "Sneak Attack +4d6", summary = "Sneak Attack increases to +4d6." },
+  { level = 8, name = "+4 Save vs. Poison & Hide in Plain Sight", summary = "Poison save bonus rises to +4; Hide in Plain Sight: use Hide even while being observed whenever within 10 ft. of any shadow other than your own (Su)." },
+  { level = 9, name = "Sneak Attack +5d6", summary = "Sneak Attack increases to +5d6." },
+  { level = 10, name = "+5 Save vs. Poison", summary = "Bonus on saves against poison increases to +5." },
+]
+[classes.magic]
+proficiencies = [
+  { level = 1, weapon_groups = [], weapons = ["Dagger", "Dart", "Hand Crossbow", "Heavy Crossbow", "Light Crossbow", "Rapier", "Sap", "Short Sword", "Shortbow"], armor = ["light"], shields = [] },
+]
+feature_values = [
+  { at_level = 1, name = "Sneak Attack", values = { dice_d6 = "ceil(CLASSLEVEL/2)" }, classification = { kind = "extraordinary", source = "The Mind's Eye: Psychic Assassin v.3.5" } },
+  { at_level = 2, name = "Poison Save Bonus", values = { save_bonus = "floor(CLASSLEVEL/2)" }, classification = { kind = "extraordinary", source = "The Mind's Eye: Psychic Assassin v.3.5" } },
+]
+
+# ------------------------------------------------------------------------------
+# 7. Psychic Theurge (10 Levels)
+# ------------------------------------------------------------------------------
+
+[[classes]]
+id = "Psychic Theurge"
+name = "Psychic Theurge"
+zh_name = "神能双修者"
+description = "10-level dual-progression divine/psionic theurge advancing both divine spellcasting (10/10) and psionic manifesting (10/10) at every class level."
+kind = "prestige"
+psionic = true
+hit_die = 4
+max_level = 10
+attack = "half"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = [
+  "Concentration",
+  "Craft",
+  "Decipher Script",
+  "Knowledge (Psionics)",
+  "Knowledge (Religion)",
+  "Knowledge (The Planes)",
+  "Profession",
+  "Psicraft",
+  "Spellcraft",
+]
+effects = [
+  { phase = "class", action = { action = "modify_variable", names = ["PsiCrystalLVL"], expression = "ClassLevel_psychic_theurge", source = { source = "the_minds_eye", reason = "Psychic Theurge levels stack for Psicrystal" } }, source = { source = "the_minds_eye", reason = "Psychic Theurge Psicrystal progression" } },
+]
+requirements = [
+  { skill_ranks = { specs = [
+    { name = "Knowledge (Psionics)", is_type = false, min_ranks = 6 },
+    { name = "Knowledge (Religion)", is_type = false, min_ranks = 6 },
+  ], min_count = 2 } },
+  { spell_type = { specs = [{ spell_type = "Divine", min_level = 2 }], count = 1 } },
+  { spell_type = { specs = [{ spell_type = "Psionic", min_level = 2 }], count = 1 } },
+]
+advancement = [
+  { level = 1, scope = "divine" },
+  { level = 1, scope = "psionic" },
+  { level = 2, scope = "divine" },
+  { level = 2, scope = "psionic" },
+  { level = 3, scope = "divine" },
+  { level = 3, scope = "psionic" },
+  { level = 4, scope = "divine" },
+  { level = 4, scope = "psionic" },
+  { level = 5, scope = "divine" },
+  { level = 5, scope = "psionic" },
+  { level = 6, scope = "divine" },
+  { level = 6, scope = "psionic" },
+  { level = 7, scope = "divine" },
+  { level = 7, scope = "psionic" },
+  { level = 8, scope = "divine" },
+  { level = 8, scope = "psionic" },
+  { level = 9, scope = "divine" },
+  { level = 9, scope = "psionic" },
+  { level = 10, scope = "divine" },
+  { level = 10, scope = "psionic" },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Gains no new weapon, armor, or shield proficiencies." },
+  { level = 1, name = "Spells per Day / Powers Known (+1 Divine & +1 Psionic)", summary = "At every level (1st–10th), gain +1 level of an existing divine spellcasting class (spells/day, spells known if spontaneous, and caster level) and +1 level of an existing psionic manifesting class (power points/day, powers known, and manifester level)." },
+]
+
+# ------------------------------------------------------------------------------
+# 8. Body Leech (5 Levels)
+# ------------------------------------------------------------------------------
+
+[[classes]]
+id = "Body Leech"
+name = "Body Leech"
+zh_name = "躯体寄生者"
+description = "5-level evil psionic parasite advancing manifesting (3/5) while encasing sentient victims in Stasis Cocoons guarded by Tether Hounds, siphoning their physical attributes and power points, and achieving parasitic immortality via Cocoon Mind Switch."
+kind = "prestige"
+psionic = true
+hit_die = 4
+max_level = 5
+attack = "half"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = [
+  "Autohypnosis",
+  "Bluff",
+  "Concentration",
+  "Craft",
+  "Diplomacy",
+  "Disguise",
+  "Gather Information",
+  "Hide",
+  "Intimidate",
+  "Knowledge (Psionics)",
+  "Move Silently",
+  "Psicraft",
+  "Sense Motive",
+  "Spot",
+]
+effects = [
+  { phase = "class", action = { action = "modify_variable", names = ["PsiCrystalLVL"], expression = "ClassLevel_body_leech", source = { source = "the_minds_eye", reason = "Body Leech levels stack for Psicrystal" } }, source = { source = "the_minds_eye", reason = "Body Leech Psicrystal progression" } },
+]
+requirements = [
+  { alignment = { allowed = ["LE", "NE", "CE"] } },
+  { skill_ranks = { specs = [
+    { name = "Bluff", is_type = false, min_ranks = 8 },
+    { name = "Diplomacy", is_type = false, min_ranks = 8 },
+  ], min_count = 2 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Body Fuel" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Inquisitor" }], excluded = [], min_count = 1 } },
+  { spell_type = { specs = [{ spell_type = "Psionic", min_level = 6 }], count = 1 } },
+]
+advancement = [
+  { level = 2, scope = "psionic" },
+  { level = 3, scope = "psionic" },
+  { level = 5, scope = "psionic" },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Gains no new weapon, armor, or shield proficiencies (entry requires knowing Ectoplasmic Cocoon and Mind Switch)." },
+  { level = 1, name = "Stasis Cocoon & Drain Cocoon", summary = "Automatically add Stasis Cocoon to powers known; inflict Body Fuel ability burn onto a creature trapped in one of your Stasis Cocoons within 100 ft. per class level instead of burning your own Str/Dex/Con, treating the victim as a living power-point battery (max cocoons = class level + key ability mod) (Su)." },
+  { level = 2, name = "Manifesting (+1 Existing Class) & Create Tether Hound", summary = "Advances manifesting in an existing psionic class at 2nd, 3rd, and 5th level (3/5); automatically add Create Tether Hound to powers known." },
+  { level = 3, name = "Attribute Leech", summary = "Standard action: deal 2 points of Str, Dex, or Con burn to a Stasis Cocoon prisoner within tether range to gain a +2 enhancement bonus (+4 at 5th for 4 burn) to that same ability score for 10 minutes per class level (Su)." },
+  { level = 4, name = "Extended Conduit & Lifelink", summary = "Draw power points and Attribute Leech across any distance on the same plane from your Stasis Cocoons; redirect half of any hit point damage taken to an attuned cocooned prisoner (Su)." },
+  { level = 5, name = "Parasitic Immortality (Cocoon Switch)", summary = "If slain while at least one sentient prisoner remains alive in a Stasis Cocoon on the same plane, your psyche automatically executes a permanent True Mind Switch into the prisoner's body (destroying the prisoner's mind inside your slain corpse) with no XP cost or level loss (Su)." },
+]
+
+# ------------------------------------------------------------------------------
+# 9. Subverted Psion (13 Levels)
+# ------------------------------------------------------------------------------
+
+[[classes]]
+id = "Subverted Psion"
+name = "Subverted Psion"
+zh_name = "堕化心灵术士"
+description = "13-level horror-tainted psionic antihero advancing existing manifesting (13/13) while channeling Depravity and Corruption into Tainted Power, Taint Immunity, Fearsome Shroud, and psionically subverted Minions."
+kind = "prestige"
+psionic = true
+hit_die = 4
+max_level = 13
+attack = "half"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = [
+  "Bluff",
+  "Concentration",
+  "Craft",
+  "Disguise",
+  "Intimidate",
+  "Knowledge (Arcana)",
+  "Knowledge (Dungeoneering)",
+  "Knowledge (Psionics)",
+  "Knowledge (The Planes)",
+  "Profession",
+  "Psicraft",
+  "Sense Motive",
+]
+effects = [
+  { phase = "class", action = { action = "modify_variable", names = ["PsiCrystalLVL"], expression = "ClassLevel_subverted_psion", source = { source = "the_minds_eye", reason = "Subverted Psion levels stack for Psicrystal" } }, source = { source = "the_minds_eye", reason = "Subverted Psion Psicrystal progression" } },
+]
+requirements = [
+  { alignment = { allowed = ["LN", "TN", "CN", "LE", "NE", "CE"] } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Lunatic Insight" }], excluded = [], min_count = 1 } },
+  { spell_type = { specs = [{ spell_type = "Psionic", min_level = 4 }], count = 1 } },
+]
+advancement = [
+  { level = 1, scope = "psionic" },
+  { level = 2, scope = "psionic" },
+  { level = 3, scope = "psionic" },
+  { level = 4, scope = "psionic" },
+  { level = 5, scope = "psionic" },
+  { level = 6, scope = "psionic" },
+  { level = 7, scope = "psionic" },
+  { level = 8, scope = "psionic" },
+  { level = 9, scope = "psionic" },
+  { level = 10, scope = "psionic" },
+  { level = 11, scope = "psionic" },
+  { level = 12, scope = "psionic" },
+  { level = 13, scope = "psionic" },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Gains no new weapon, armor, or shield proficiencies (entry also requires Mild Depravity taint)." },
+  { level = 1, name = "Manifesting (+1 Existing Class), Lust for Power, Taint Immunity & Tainted Power", summary = "Advances manifesting in an existing psionic class at every level (1st–13th); Lust for Power: bonus PP scale off Depravity score in addition to key ability; Taint Immunity: ignore severe/deadly madness/insanity incapacitation from rising taint; Tainted Power: take +1 Depravity when manifesting to boost save DC by +1 and ML by +1 (Ex/Su)." },
+  { level = 2, name = "Mild Depravity", summary = "Minimum Depravity floor increases by +2, unlocking deeper taint thresholds without debilitating mental collapse (Ex)." },
+  { level = 3, name = "Create Minions (1st Tier)", summary = "Psychically corrupt helpless or willing living humanoids over 24 hours into fanatically loyal tainted minions (total HD of controlled minions <= 2 x class level; upgrades minion templates/HD cap at 6th, 9th, and 12th) (Su)." },
+  { level = 5, name = "Fearsome Shroud", summary = "Spend 7 PP and expend psionic focus (1 round/level): cloak self in shifting nightmarish ectoplasm granting +4 deflection bonus to AC and forcing foes within 20 ft. to pass Will DC 10 + class level + key mod or be shaken (-2 attacks, saves, checks) (Ps)." },
+  { level = 6, name = "Create Minions (2nd Tier)", summary = "Controlled tainted minion pool rises to 3 x class level HD and unlocks monstrous humanoids/animals." },
+  { level = 7, name = "Moderate Depravity & Contagious Mind", summary = "Creatures failing a Will save against your Telepathy powers also gain 1 point of Depravity (or take -2 Will saves for 1 min in non-taint play) (Su)." },
+  { level = 9, name = "Create Minions (3rd Tier)", summary = "Controlled tainted minion pool rises to 4 x class level HD and grants minions +2 profane bonus to Str and Will." },
+  { level = 11, name = "Severe Depravity", summary = "Embrace Severe Depravity without going NPC-insane, adding +2 profane bonus to Telepathy and Metacreativity save DCs (Ex)." },
+  { level = 12, name = "Create Minions (4th Tier)", summary = "Controlled tainted minion pool rises to 5 x class level HD; telepathically command all minions within 1 mile." },
+  { level = 13, name = "Avatar of Subversion", summary = "Gain type change to Aberration (Augmented, Psionic), immunity to mind-affecting effects from non-tainted sources, and 1/day free Tainted Power (+2 ML, +2 save DC) without gaining Depravity (Su)." },
+]

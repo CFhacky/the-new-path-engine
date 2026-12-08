@@ -1,0 +1,1277 @@
+format = "gladius.module"
+
+# ==============================================================================
+# Metamagic Feats (9)
+# ==============================================================================
+
+[[feats]]
+id = "Empower Spell"
+name = "Empower Spell"
+feat_types = ["Metamagic", "Wizard"]
+summary = "All variable, numeric effects of an empowered spell are increased by one-half (+2 spell slot levels). Saving throws and opposed rolls are unaffected."
+page = 93
+spell_rule = "empower"
+metamagic_cost = { slot_increase = 2, casting_only = false }
+
+[[feats]]
+id = "Enlarge Spell"
+name = "Enlarge Spell"
+feat_types = ["Metamagic", "Wizard"]
+summary = "Double the range of a spell with Close, Medium, or Long range (+1 spell slot level). Spells whose ranges are not defined by distance are unaffected."
+page = 94
+spell_rule = "enlarge"
+metamagic_cost = { slot_increase = 1, casting_only = false }
+
+[[feats]]
+id = "Extend Spell"
+name = "Extend Spell"
+feat_types = ["Metamagic", "Wizard"]
+summary = "An extended spell lasts twice as long as normal (+1 spell slot level). Spells with concentration, instantaneous, or permanent duration are unaffected."
+page = 94
+spell_rule = "extend"
+metamagic_cost = { slot_increase = 1, casting_only = false }
+
+[[feats]]
+id = "Heighten Spell"
+name = "Heighten Spell"
+feat_types = ["Metamagic", "Wizard"]
+summary = "Cast a spell at a higher effective spell level (up to 9th), increasing save DCs and level-dependent effects; uses a spell slot of the heightened level."
+page = 95
+spell_rule = "heighten"
+metamagic_cost = { slot_increase = 0, casting_only = false }
+
+[[feats]]
+id = "Maximize Spell"
+name = "Maximize Spell"
+feat_types = ["Metamagic", "Wizard"]
+summary = "All variable, numeric effects of a maximized spell are maximized (+3 spell slot levels). If also empowered, gain maximum result plus half the normally rolled result."
+page = 97
+spell_rule = "maximize"
+metamagic_cost = { slot_increase = 3, casting_only = false }
+
+[[feats]]
+id = "Quicken Spell"
+name = "Quicken Spell"
+feat_types = ["Metamagic", "Wizard"]
+summary = "Cast a quickened spell as a swift action without provoking AoO (+4 spell slot levels; max 1/round; cannot apply to spontaneous spells or spells with casting time >1 full round)."
+page = 98
+spell_rule = "quicken"
+metamagic_cost = { slot_increase = 4, casting_only = true }
+
+[[feats]]
+id = "Silent Spell"
+name = "Silent Spell"
+feat_types = ["Metamagic", "Wizard"]
+summary = "Cast a spell without verbal components (+1 spell slot level; Bard spells cannot be enhanced by Silent Spell)."
+page = 100
+spell_rule = "silent"
+metamagic_cost = { slot_increase = 1, casting_only = true }
+
+[[feats]]
+id = "Still Spell"
+name = "Still Spell"
+feat_types = ["Metamagic", "Wizard"]
+summary = "Cast a spell without somatic components (+1 spell slot level)."
+page = 101
+spell_rule = "still"
+metamagic_cost = { slot_increase = 1, casting_only = true }
+
+[[feats]]
+id = "Widen Spell"
+name = "Widen Spell"
+feat_types = ["Metamagic", "Wizard"]
+summary = "Double all numeric area measurements of a burst, emanation, line, or spread spell (+3 spell slot levels)."
+page = 102
+spell_rule = "widen"
+metamagic_cost = { slot_increase = 3, casting_only = false }
+
+[[feats]]
+id = "Brew Potion"
+name = "Brew Potion"
+feat_types = ["ItemCreation", "Wizard"]
+requirements = [
+  { class_requirement = { specs = [{ kind = "spellcaster", value = { min_level = 3 } }], min_count = 1 } },
+]
+summary = "Create a potion of any 3rd-level or lower spell you know that targets one or more creatures (CL 3rd+; base price: spell level x CL x 50 gp)."
+page = 89
+
+[[feats]]
+id = "Craft Magic Arms and Armor"
+name = "Craft Magic Arms and Armor"
+feat_types = ["ItemCreation", "Wizard"]
+requirements = [
+  { class_requirement = { specs = [{ kind = "spellcaster", value = { min_level = 5 } }], min_count = 1 } },
+]
+summary = "Create or mend any magic weapon, suit of armor, or shield whose prerequisites you meet (masterwork base item required; CL 5th+)."
+page = 92
+
+[[feats]]
+id = "Craft Rod"
+name = "Craft Rod"
+feat_types = ["ItemCreation", "Wizard"]
+requirements = [
+  { class_requirement = { specs = [{ kind = "spellcaster", value = { min_level = 9 } }], min_count = 1 } },
+]
+summary = "Create any magic rod whose prerequisites you meet (CL 9th+)."
+page = 92
+
+[[feats]]
+id = "Craft Staff"
+name = "Craft Staff"
+feat_types = ["ItemCreation", "Wizard"]
+requirements = [
+  { class_requirement = { specs = [{ kind = "spellcaster", value = { min_level = 12 } }], min_count = 1 } },
+]
+summary = "Create any magic staff whose prerequisites you meet (50 charges; CL 12th+)."
+page = 92
+
+[[feats]]
+id = "Craft Wand"
+name = "Craft Wand"
+feat_types = ["ItemCreation", "Wizard"]
+requirements = [
+  { class_requirement = { specs = [{ kind = "spellcaster", value = { min_level = 5 } }], min_count = 1 } },
+]
+summary = "Create a wand of any 4th-level or lower spell you know (50 charges; CL 5th+; base price: spell level x CL x 750 gp)."
+page = 92
+
+[[feats]]
+id = "Craft Wondrous Item"
+name = "Craft Wondrous Item"
+feat_types = ["ItemCreation", "Wizard"]
+requirements = [
+  { class_requirement = { specs = [{ kind = "spellcaster", value = { min_level = 3 } }], min_count = 1 } },
+]
+summary = "Create or mend any wondrous item whose prerequisites you meet (CL 3rd+)."
+page = 92
+
+[[feats]]
+id = "Forge Ring"
+name = "Forge Ring"
+feat_types = ["ItemCreation", "Wizard"]
+requirements = [
+  { class_requirement = { specs = [{ kind = "spellcaster", value = { min_level = 12 } }], min_count = 1 } },
+]
+summary = "Create any magic ring whose prerequisites you meet (CL 12th+)."
+page = 94
+
+[[feats]]
+id = "Scribe Scroll"
+name = "Scribe Scroll"
+feat_types = ["ItemCreation", "Wizard"]
+requirements = [
+  { class_requirement = { specs = [{ kind = "spellcaster", value = { min_level = 1 } }], min_count = 1 } },
+]
+summary = "Create a scroll of any spell you know (CL 1st+; base price: spell level x CL x 25 gp; Wizard bonus feat at 1st level)."
+page = 99
+
+# ==============================================================================
+# Fighter Bonus Feats (48)
+# ==============================================================================
+
+[[feats]]
+id = "Blind-Fight"
+name = "Blind-Fight"
+feat_types = ["General", "Fighter"]
+summary = "Reroll melee concealment miss chance once per miss; invisible melee attackers gain no +2 attack bonus and do not deny Dexterity to AC; move at 3/4 speed in darkness."
+page = 89
+
+[[feats]]
+id = "Cleave"
+name = "Cleave"
+feat_types = ["General", "Fighter"]
+requirements = [
+  { stat = { stat = "STR", min = 13 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Power Attack" }], excluded = [], min_count = 1 } },
+]
+summary = "Immediate extra melee attack at the same bonus when dropping an adjacent foe (1/round; cannot take a 5-foot step between attacks)."
+page = 92
+
+[[feats]]
+id = "Combat Expertise"
+name = "Combat Expertise"
+feat_types = ["General", "Fighter"]
+requirements = [
+  { stat = { stat = "INT", min = 13 } },
+]
+summary = "Trade up to -5 attack penalty (not exceeding BAB) for an equal dodge bonus to AC until your next turn."
+page = 92
+
+[[feats]]
+id = "Combat Reflexes"
+name = "Combat Reflexes"
+feat_types = ["General", "Fighter"]
+summary = "Make additional attacks of opportunity equal to Dexterity bonus and while flat-footed."
+page = 92
+
+[[feats]]
+id = "Deflect Arrows"
+name = "Deflect Arrows"
+feat_types = ["General", "Fighter"]
+requirements = [
+  { stat = { stat = "DEX", min = 13 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Improved Unarmed Strike" }], excluded = [], min_count = 1 } },
+]
+summary = "Once per round with at least one free hand, deflect one ranged weapon attack that would hit (Monk bonus feat at 2nd level without prerequisites)."
+page = 93
+
+[[feats]]
+id = "Dodge"
+name = "Dodge"
+feat_types = ["General", "Fighter"]
+requirements = [
+  { stat = { stat = "DEX", min = 13 } },
+]
+summary = "+1 dodge bonus to AC against attacks from one designated opponent."
+page = 93
+
+[[feats]]
+id = "Exotic Weapon Proficiency"
+name = "Exotic Weapon Proficiency"
+feat_types = ["General", "Fighter"]
+repeatable = true
+choice = { category = "WEAPONPROF", types = ["Exotic"] }
+requirements = [
+  { total_bab = { min = 1 } },
+]
+summary = "Proficient with one chosen exotic weapon (repeatable for additional exotic weapons; Bastard Sword and Dwarven Waraxe also require Str 13)."
+page = 94
+
+[[feats]]
+id = "Far Shot"
+name = "Far Shot"
+feat_types = ["General", "Fighter"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Point Blank Shot" }], excluded = [], min_count = 1 } },
+]
+summary = "Increase range increment by one-half (x1.5) for projectile weapons and double (x2) for thrown weapons."
+page = 94
+
+[[feats]]
+id = "Great Cleave"
+name = "Great Cleave"
+feat_types = ["General", "Fighter"]
+requirements = [
+  { stat = { stat = "STR", min = 13 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Power Attack" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Cleave" }], excluded = [], min_count = 1 } },
+  { total_bab = { min = 4 } },
+]
+summary = "Works like Cleave, except there is no limit to the number of extra melee attacks per round."
+page = 94
+
+[[feats]]
+id = "Greater Two-Weapon Fighting"
+name = "Greater Two-Weapon Fighting"
+feat_types = ["General", "Fighter"]
+requirements = [
+  { stat = { stat = "DEX", min = 19 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Improved Two-Weapon Fighting" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Two-Weapon Fighting" }], excluded = [], min_count = 1 } },
+  { total_bab = { min = 11 } },
+]
+summary = "Gain a third attack with your off-hand weapon at a -10 penalty during a full attack (Ranger Combat Style Mastery at 11th level)."
+page = 95
+
+[[feats]]
+id = "Greater Weapon Focus"
+name = "Greater Weapon Focus"
+feat_types = ["General", "Fighter"]
+repeatable = true
+choice = { category = "WEAPONPROF", types = ["WeaponFocus"] }
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Weapon Focus" }], excluded = [], min_count = 1 } },
+  { class_requirement = { specs = [{ kind = "class", value = { class_id = "Fighter", min_level = 8 } }], min_count = 1 } },
+]
+summary = "+1 bonus on all attack rolls with one chosen proficient weapon for which you already have Weapon Focus (stacks with Weapon Focus; Fighter 8+; repeatable for different weapons)."
+page = 95
+
+[[feats]]
+id = "Greater Weapon Specialization"
+name = "Greater Weapon Specialization"
+feat_types = ["General", "Fighter"]
+repeatable = true
+choice = { category = "WEAPONPROF", types = ["GreaterWeaponFocus"] }
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Greater Weapon Focus" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Weapon Specialization" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Weapon Focus" }], excluded = [], min_count = 1 } },
+  { class_requirement = { specs = [{ kind = "class", value = { class_id = "Fighter", min_level = 12 } }], min_count = 1 } },
+]
+summary = "+2 bonus on all damage rolls with one chosen proficient weapon for which you have Greater Weapon Focus and Weapon Specialization (stacks with Weapon Specialization; Fighter 12+; repeatable)."
+page = 95
+
+[[feats]]
+id = "Improved Bull Rush"
+name = "Improved Bull Rush"
+feat_types = ["General", "Fighter"]
+requirements = [
+  { stat = { stat = "STR", min = 13 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Power Attack" }], excluded = [], min_count = 1 } },
+]
+summary = "Do not provoke an AoO when performing a bull rush, and gain a +4 bonus on the opposed Strength check to push a defender back."
+page = 95
+
+[[feats]]
+id = "Improved Critical"
+name = "Improved Critical"
+feat_types = ["General", "Fighter"]
+repeatable = true
+choice = { category = "WEAPONPROF", types = ["PC"] }
+requirements = [
+  { total_bab = { min = 8 } },
+]
+summary = "Double the critical threat range of one chosen proficient weapon (does not stack with keen or similar effects; repeatable for different weapons)."
+page = 95
+
+[[feats]]
+id = "Improved Disarm"
+name = "Improved Disarm"
+feat_types = ["General", "Fighter"]
+requirements = [
+  { stat = { stat = "INT", min = 13 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Combat Expertise" }], excluded = [], min_count = 1 } },
+]
+summary = "Do not provoke an AoO on disarm attempts, foe cannot counter-disarm on failure, and gain a +4 bonus on opposed disarm attack rolls (Monk bonus feat at 6th level)."
+page = 95
+
+[[feats]]
+id = "Improved Feint"
+name = "Improved Feint"
+feat_types = ["General", "Fighter"]
+requirements = [
+  { stat = { stat = "INT", min = 13 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Combat Expertise" }], excluded = [], min_count = 1 } },
+]
+summary = "Make a Bluff check to feint in combat as a move action instead of a standard action."
+page = 95
+
+[[feats]]
+id = "Improved Grapple"
+name = "Improved Grapple"
+feat_types = ["General", "Fighter"]
+requirements = [
+  { stat = { stat = "DEX", min = 13 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Improved Unarmed Strike" }], excluded = [], min_count = 1 } },
+]
+summary = "Do not provoke an AoO when initiating a grapple; +4 bonus on all grapple checks (Monk bonus feat at 1st level without prerequisites)."
+page = 95
+
+[[feats]]
+id = "Improved Initiative"
+name = "Improved Initiative"
+feat_types = ["General", "Fighter"]
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "INITIATIVE", operation = "add", value = { numerator = 4, denominator = 1 }, source = { source = "PHB", reason = "Improved Initiative" } } }, source = { source = "PHB", reason = "Improved Initiative" } },
+]
+summary = "+4 bonus on initiative checks."
+page = 96
+
+[[feats]]
+id = "Improved Overrun"
+name = "Improved Overrun"
+feat_types = ["General", "Fighter"]
+requirements = [
+  { stat = { stat = "STR", min = 13 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Power Attack" }], excluded = [], min_count = 1 } },
+]
+summary = "Target of your overrun cannot choose to avoid you, and gain a +4 bonus on Strength checks to knock down your opponent."
+page = 96
+
+[[feats]]
+id = "Improved Precise Shot"
+name = "Improved Precise Shot"
+feat_types = ["General", "Fighter"]
+requirements = [
+  { stat = { stat = "DEX", min = 19 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Point Blank Shot" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Precise Shot" }], excluded = [], min_count = 1 } },
+  { total_bab = { min = 11 } },
+]
+summary = "Ranged attacks ignore the AC bonus from anything less than total cover and the miss chance from anything less than total concealment (Ranger Combat Style Mastery at 11th level)."
+page = 96
+
+[[feats]]
+id = "Improved Shield Bash"
+name = "Improved Shield Bash"
+feat_types = ["General", "Fighter"]
+requirements = [
+  { any = [
+    { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Shield Proficiency" }], excluded = [], min_count = 1 } },
+    { shield_prof = { categories = ["buckler", "light", "heavy"] } },
+    { class_requirement = { specs = [
+      { kind = "class", value = { class_id = "Barbarian", min_level = 1 } },
+      { kind = "class", value = { class_id = "Bard", min_level = 1 } },
+      { kind = "class", value = { class_id = "Cleric", min_level = 1 } },
+      { kind = "class", value = { class_id = "Druid", min_level = 1 } },
+      { kind = "class", value = { class_id = "Fighter", min_level = 1 } },
+      { kind = "class", value = { class_id = "Paladin", min_level = 1 } },
+      { kind = "class", value = { class_id = "Ranger", min_level = 1 } },
+    ], min_count = 1 } },
+  ] },
+]
+summary = "Keep your shield's shield bonus to AC when performing a shield bash attack."
+page = 96
+
+[[feats]]
+id = "Improved Sunder"
+name = "Improved Sunder"
+feat_types = ["General", "Fighter"]
+requirements = [
+  { stat = { stat = "STR", min = 13 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Power Attack" }], excluded = [], min_count = 1 } },
+]
+summary = "Do not provoke an AoO when attacking a held or carried object; +4 bonus on sunder attack rolls."
+page = 96
+
+[[feats]]
+id = "Improved Trip"
+name = "Improved Trip"
+feat_types = ["General", "Fighter"]
+requirements = [
+  { stat = { stat = "INT", min = 13 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Combat Expertise" }], excluded = [], min_count = 1 } },
+]
+summary = "Do not provoke an AoO on unarmed trip attempts, +4 bonus on trip Strength checks, and gain an immediate melee attack upon tripping a foe (Monk bonus feat at 6th level)."
+page = 96
+
+[[feats]]
+id = "Improved Two-Weapon Fighting"
+name = "Improved Two-Weapon Fighting"
+feat_types = ["General", "Fighter"]
+requirements = [
+  { stat = { stat = "DEX", min = 17 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Two-Weapon Fighting" }], excluded = [], min_count = 1 } },
+  { total_bab = { min = 6 } },
+]
+summary = "Gain a second attack with your off-hand weapon at a -5 penalty during a full attack (Ranger Improved Combat Style at 6th level)."
+page = 96
+
+[[feats]]
+id = "Improved Unarmed Strike"
+name = "Improved Unarmed Strike"
+feat_types = ["General", "Fighter"]
+summary = "Considered armed even when unarmed (threaten squares and no AoO when attacking unarmed); unarmed strikes can deal lethal or nonlethal damage at your option."
+page = 96
+
+[[feats]]
+id = "Manyshot"
+name = "Manyshot"
+feat_types = ["General", "Fighter"]
+requirements = [
+  { stat = { stat = "DEX", min = 17 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Point Blank Shot" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Rapid Shot" }], excluded = [], min_count = 1 } },
+  { total_bab = { min = 6 } },
+]
+summary = "As a standard action, fire two arrows at a single target within 30 ft. at -4 (three at BAB +11 at -6; four at BAB +16 at -8; precision/crit on first arrow only)."
+page = 97
+
+[[feats]]
+id = "Mobility"
+name = "Mobility"
+feat_types = ["General", "Fighter"]
+requirements = [
+  { stat = { stat = "DEX", min = 13 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Dodge" }], excluded = [], min_count = 1 } },
+]
+summary = "+4 dodge bonus to AC against attacks of opportunity provoked by moving out of or within threatened squares."
+page = 98
+
+[[feats]]
+id = "Mounted Archery"
+name = "Mounted Archery"
+feat_types = ["General", "Fighter"]
+requirements = [
+  { skill_ranks = { specs = [{ name = "Ride", min_ranks = 1 }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Mounted Combat" }], excluded = [], min_count = 1 } },
+]
+summary = "Halve ranged attack penalties while mounted (-2 instead of -4 while mount double-moves; -4 instead of -8 while mount runs)."
+page = 98
+
+[[feats]]
+id = "Mounted Combat"
+name = "Mounted Combat"
+feat_types = ["General", "Fighter"]
+requirements = [
+  { skill_ranks = { specs = [{ name = "Ride", min_ranks = 1 }], min_count = 1 } },
+]
+summary = "Once per round when your mount is hit, make a Ride check as a reaction to negate the hit if your result exceeds the attack roll."
+page = 98
+
+[[feats]]
+id = "Point Blank Shot"
+name = "Point Blank Shot"
+feat_types = ["General", "Fighter"]
+summary = "+1 bonus on ranged attack and damage rolls within 30 feet."
+page = 98
+
+[[feats]]
+id = "Power Attack"
+name = "Power Attack"
+feat_types = ["General", "Fighter"]
+requirements = [
+  { stat = { stat = "STR", min = 13 } },
+]
+effects = [
+  { phase = "feat", action = { action = "define_variable", name = "PowerAttackMax", expression = "BAB" }, source = { source = "PHB p.98", reason = "Power Attack maximum attack penalty" } },
+]
+summary = "Subtract up to BAB from melee attack rolls for +1 damage per -1 (+2 damage per -1 with two-handed weapons; +0 with light weapons)."
+page = 98
+supersedes = ["phb_30e:feat:Power Attack"]
+
+[[feats]]
+id = "Precise Shot"
+name = "Precise Shot"
+feat_types = ["General", "Fighter"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Point Blank Shot" }], excluded = [], min_count = 1 } },
+]
+summary = "Shoot or throw ranged weapons at an opponent engaged in melee without the -4 penalty."
+page = 98
+
+[[feats]]
+id = "Quick Draw"
+name = "Quick Draw"
+feat_types = ["General", "Fighter"]
+requirements = [
+  { total_bab = { min = 1 } },
+]
+summary = "Draw a weapon as a free action (hidden weapon as a move action) and throw weapons at your full iterative attack rate."
+page = 98
+
+[[feats]]
+id = "Rapid Reload"
+name = "Rapid Reload"
+feat_types = ["General", "Fighter"]
+repeatable = true
+choice = { category = "WEAPONPROF", types = ["Crossbow"] }
+summary = "Reduce reload time for one chosen proficient crossbow type (hand or light crossbow as a free action, heavy crossbow as a move action; repeatable for each crossbow type)."
+page = 99
+
+[[feats]]
+id = "Rapid Shot"
+name = "Rapid Shot"
+feat_types = ["General", "Fighter"]
+requirements = [
+  { stat = { stat = "DEX", min = 13 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Point Blank Shot" }], excluded = [], min_count = 1 } },
+]
+summary = "One extra ranged attack per full attack at highest bonus; all attacks that round take -2 (Ranger Combat Style at 2nd level)."
+page = 99
+
+[[feats]]
+id = "Ride-By Attack"
+name = "Ride-By Attack"
+feat_types = ["General", "Fighter"]
+requirements = [
+  { skill_ranks = { specs = [{ name = "Ride", min_ranks = 1 }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Mounted Combat" }], excluded = [], min_count = 1 } },
+]
+summary = "When mounted and charging, move and attack as a standard charge, then continue moving without provoking an AoO from the target."
+page = 99
+
+[[feats]]
+id = "Shot on the Run"
+name = "Shot on the Run"
+feat_types = ["General", "Fighter"]
+requirements = [
+  { stat = { stat = "DEX", min = 13 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Dodge" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Mobility" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Point Blank Shot" }], excluded = [], min_count = 1 } },
+  { total_bab = { min = 4 } },
+]
+summary = "When using the attack action with a ranged weapon, move both before and after the attack up to your total speed."
+page = 100
+
+[[feats]]
+id = "Snatch Arrows"
+name = "Snatch Arrows"
+feat_types = ["General", "Fighter"]
+requirements = [
+  { stat = { stat = "DEX", min = 15 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Deflect Arrows" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Improved Unarmed Strike" }], excluded = [], min_count = 1 } },
+]
+summary = "Catch ranged weapons deflected with Deflect Arrows instead of knocking them away; thrown weapons can be immediately thrown back at the original attacker."
+page = 100
+
+[[feats]]
+id = "Spirited Charge"
+name = "Spirited Charge"
+feat_types = ["General", "Fighter"]
+requirements = [
+  { skill_ranks = { specs = [{ name = "Ride", min_ranks = 1 }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Mounted Combat" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Ride-By Attack" }], excluded = [], min_count = 1 } },
+]
+summary = "When mounted and charging, deal double damage with a melee weapon (or triple damage with a lance)."
+page = 100
+
+[[feats]]
+id = "Spring Attack"
+name = "Spring Attack"
+feat_types = ["General", "Fighter"]
+requirements = [
+  { stat = { stat = "DEX", min = 13 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Dodge" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Mobility" }], excluded = [], min_count = 1 } },
+  { total_bab = { min = 4 } },
+]
+summary = "Move both before and after a single melee attack up to total speed without provoking AoO from the target."
+page = 100
+
+[[feats]]
+id = "Stunning Fist"
+name = "Stunning Fist"
+feat_types = ["General", "Fighter"]
+requirements = [
+  { stat = { stat = "DEX", min = 13 } },
+  { stat = { stat = "WIS", min = 13 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Improved Unarmed Strike" }], excluded = [], min_count = 1 } },
+  { total_bab = { min = 8 } },
+]
+summary = "Force foe struck by unarmed attack to make Fort save (DC 10 + 1/2 char level + Wis) or be stunned 1 round (Monk bonus feat at 1st level without prerequisites)."
+page = 101
+
+[[feats]]
+id = "Trample"
+name = "Trample"
+feat_types = ["General", "Fighter"]
+requirements = [
+  { skill_ranks = { specs = [{ name = "Ride", min_ranks = 1 }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Mounted Combat" }], excluded = [], min_count = 1 } },
+]
+summary = "Target of a mounted overrun cannot choose to avoid you; your mount gains one hoof attack (+4 vs. prone) against any target you knock down."
+page = 101
+
+[[feats]]
+id = "Two-Weapon Defense"
+name = "Two-Weapon Defense"
+feat_types = ["General", "Fighter"]
+requirements = [
+  { stat = { stat = "DEX", min = 15 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Two-Weapon Fighting" }], excluded = [], min_count = 1 } },
+]
+summary = "Gain a +1 shield bonus to AC when wielding a double weapon or two weapons (+2 when fighting defensively or using total defense)."
+page = 102
+
+[[feats]]
+id = "Two-Weapon Fighting"
+name = "Two-Weapon Fighting"
+feat_types = ["General", "Fighter"]
+requirements = [
+  { stat = { stat = "DEX", min = 15 } },
+]
+summary = "Reduce two-weapon penalties by 2 primary and 6 off-hand (-2/-2 with light off-hand; Ranger Combat Style at 2nd level)."
+page = 102
+
+[[feats]]
+id = "Weapon Finesse"
+name = "Weapon Finesse"
+feat_types = ["General", "Fighter"]
+requirements = [
+  { total_bab = { min = 1 } },
+]
+summary = "Use Dexterity modifier instead of Strength modifier on attack rolls with light weapons, rapier, whip, spiked chain, or natural weapons (shield ACP applies to attack rolls)."
+page = 102
+
+[[feats]]
+id = "Weapon Focus"
+name = "Weapon Focus"
+feat_types = ["General", "Fighter"]
+repeatable = true
+choice = { category = "WEAPONPROF", types = ["PC"] }
+requirements = [
+  { total_bab = { min = 1 } },
+]
+summary = "+1 bonus on all attack rolls with one chosen proficient weapon (including unarmed strike, grapple, or ray; repeatable for different weapons)."
+page = 102
+
+[[feats]]
+id = "Weapon Specialization"
+name = "Weapon Specialization"
+feat_types = ["General", "Fighter"]
+repeatable = true
+choice = { category = "WEAPONPROF", types = ["WeaponFocus"] }
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Weapon Focus" }], excluded = [], min_count = 1 } },
+  { class_requirement = { specs = [{ kind = "class", value = { class_id = "Fighter", min_level = 4 } }], min_count = 1 } },
+]
+summary = "+2 bonus on all damage rolls with one chosen proficient weapon for which you have Weapon Focus (Fighter 4+; repeatable for different weapons)."
+page = 102
+
+[[feats]]
+id = "Whirlwind Attack"
+name = "Whirlwind Attack"
+feat_types = ["General", "Fighter"]
+requirements = [
+  { stat = { stat = "DEX", min = 13 } },
+  { stat = { stat = "INT", min = 13 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Combat Expertise" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Dodge" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Mobility" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Spring Attack" }], excluded = [], min_count = 1 } },
+  { total_bab = { min = 4 } },
+]
+summary = "Give up regular and extra attacks on a full attack to make one melee attack at full BAB against each opponent within reach."
+page = 102
+
+# ==============================================================================
+# General & Special (Non-Fighter) Feats (44: 43 General + 1 Special/Wizard)
+# ==============================================================================
+
+[[feats]]
+id = "Acrobatic"
+name = "Acrobatic"
+feat_types = ["General"]
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "SKILL.Jump", operation = "add", value = { numerator = 2, denominator = 1 }, source = { source = "PHB", reason = "Acrobatic" } } }, source = { source = "PHB", reason = "Acrobatic" } },
+  { phase = "feat", action = { action = "modify", modifier = { target = "SKILL.Tumble", operation = "add", value = { numerator = 2, denominator = 1 }, source = { source = "PHB", reason = "Acrobatic" } } }, source = { source = "PHB", reason = "Acrobatic" } },
+]
+summary = "+2 bonus on all Jump checks and Tumble checks."
+page = 89
+
+[[feats]]
+id = "Agile"
+name = "Agile"
+feat_types = ["General"]
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "SKILL.Balance", operation = "add", value = { numerator = 2, denominator = 1 }, source = { source = "PHB", reason = "Agile" } } }, source = { source = "PHB", reason = "Agile" } },
+  { phase = "feat", action = { action = "modify", modifier = { target = "SKILL.Escape Artist", operation = "add", value = { numerator = 2, denominator = 1 }, source = { source = "PHB", reason = "Agile" } } }, source = { source = "PHB", reason = "Agile" } },
+]
+summary = "+2 bonus on all Balance checks and Escape Artist checks."
+page = 89
+
+[[feats]]
+id = "Alertness"
+name = "Alertness"
+feat_types = ["General"]
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "SKILL.Listen", operation = "add", value = { numerator = 2, denominator = 1 }, source = { source = "PHB", reason = "Alertness" } } }, source = { source = "PHB", reason = "Alertness" } },
+  { phase = "feat", action = { action = "modify", modifier = { target = "SKILL.Spot", operation = "add", value = { numerator = 2, denominator = 1 }, source = { source = "PHB", reason = "Alertness" } } }, source = { source = "PHB", reason = "Alertness" } },
+]
+summary = "+2 bonus on all Listen checks and Spot checks (also granted to familiar masters within arm's reach)."
+page = 89
+
+[[feats]]
+id = "Animal Affinity"
+name = "Animal Affinity"
+feat_types = ["General"]
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "SKILL.Handle Animal", operation = "add", value = { numerator = 2, denominator = 1 }, source = { source = "PHB", reason = "Animal Affinity" } } }, source = { source = "PHB", reason = "Animal Affinity" } },
+  { phase = "feat", action = { action = "modify", modifier = { target = "SKILL.Ride", operation = "add", value = { numerator = 2, denominator = 1 }, source = { source = "PHB", reason = "Animal Affinity" } } }, source = { source = "PHB", reason = "Animal Affinity" } },
+]
+summary = "+2 bonus on all Handle Animal checks and Ride checks."
+page = 89
+
+[[feats]]
+id = "Armor Proficiency (Heavy)"
+name = "Armor Proficiency (Heavy)"
+feat_types = ["General"]
+requirements = [
+  { any = [
+    { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Armor Proficiency (Light)" }], excluded = [], min_count = 1 } },
+    { armor_prof = { categories = ["light"] } },
+    { class_requirement = { specs = [
+      { kind = "class", value = { class_id = "Barbarian", min_level = 1 } },
+      { kind = "class", value = { class_id = "Bard", min_level = 1 } },
+      { kind = "class", value = { class_id = "Cleric", min_level = 1 } },
+      { kind = "class", value = { class_id = "Druid", min_level = 1 } },
+      { kind = "class", value = { class_id = "Fighter", min_level = 1 } },
+      { kind = "class", value = { class_id = "Paladin", min_level = 1 } },
+      { kind = "class", value = { class_id = "Ranger", min_level = 1 } },
+      { kind = "class", value = { class_id = "Rogue", min_level = 1 } },
+    ], min_count = 1 } },
+  ] },
+  { any = [
+    { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Armor Proficiency (Medium)" }], excluded = [], min_count = 1 } },
+    { armor_prof = { categories = ["medium"] } },
+    { class_requirement = { specs = [
+      { kind = "class", value = { class_id = "Barbarian", min_level = 1 } },
+      { kind = "class", value = { class_id = "Cleric", min_level = 1 } },
+      { kind = "class", value = { class_id = "Druid", min_level = 1 } },
+      { kind = "class", value = { class_id = "Fighter", min_level = 1 } },
+      { kind = "class", value = { class_id = "Paladin", min_level = 1 } },
+      { kind = "class", value = { class_id = "Ranger", min_level = 1 } },
+    ], min_count = 1 } },
+  ] },
+]
+summary = "Proficient with heavy armor; armor check penalty applies normally to Balance, Climb, Escape Artist, Hide, Jump, Move Silently, Sleight of Hand, Swim, and Tumble (Fighter, Paladin, and Cleric receive automatically at 1st level)."
+page = 89
+
+[[feats]]
+id = "Armor Proficiency (Light)"
+name = "Armor Proficiency (Light)"
+feat_types = ["General"]
+summary = "Proficient with light armor; armor check penalty applies normally to Balance, Climb, Escape Artist, Hide, Jump, Move Silently, Sleight of Hand, Swim, and Tumble (all PHB classes except Wizard, Sorcerer, and Monk receive automatically)."
+page = 89
+
+[[feats]]
+id = "Armor Proficiency (Medium)"
+name = "Armor Proficiency (Medium)"
+feat_types = ["General"]
+requirements = [
+  { any = [
+    { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Armor Proficiency (Light)" }], excluded = [], min_count = 1 } },
+    { armor_prof = { categories = ["light"] } },
+    { class_requirement = { specs = [
+      { kind = "class", value = { class_id = "Barbarian", min_level = 1 } },
+      { kind = "class", value = { class_id = "Bard", min_level = 1 } },
+      { kind = "class", value = { class_id = "Cleric", min_level = 1 } },
+      { kind = "class", value = { class_id = "Druid", min_level = 1 } },
+      { kind = "class", value = { class_id = "Fighter", min_level = 1 } },
+      { kind = "class", value = { class_id = "Paladin", min_level = 1 } },
+      { kind = "class", value = { class_id = "Ranger", min_level = 1 } },
+      { kind = "class", value = { class_id = "Rogue", min_level = 1 } },
+    ], min_count = 1 } },
+  ] },
+]
+summary = "Proficient with medium armor; armor check penalty applies normally to Balance, Climb, Escape Artist, Hide, Jump, Move Silently, Sleight of Hand, Swim, and Tumble (Barbarian, Cleric, Druid, Fighter, Paladin, and Ranger receive automatically)."
+page = 89
+
+[[feats]]
+id = "Athletic"
+name = "Athletic"
+feat_types = ["General"]
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "SKILL.Climb", operation = "add", value = { numerator = 2, denominator = 1 }, source = { source = "PHB", reason = "Athletic" } } }, source = { source = "PHB", reason = "Athletic" } },
+  { phase = "feat", action = { action = "modify", modifier = { target = "SKILL.Swim", operation = "add", value = { numerator = 2, denominator = 1 }, source = { source = "PHB", reason = "Athletic" } } }, source = { source = "PHB", reason = "Athletic" } },
+]
+summary = "+2 bonus on all Climb checks and Swim checks."
+page = 89
+
+[[feats]]
+id = "Augment Summoning"
+name = "Augment Summoning"
+feat_types = ["General"]
+summary = "Each creature you conjure with any summon spell gains a +4 enhancement bonus to Strength and Constitution for the spell's duration (requires Spell Focus (Conjuration))."
+page = 89
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Spell Focus" }], excluded = [], min_count = 1 } },
+]
+
+[[feats]]
+id = "Combat Casting"
+name = "Combat Casting"
+feat_types = ["General"]
+summary = "+4 bonus on Concentration checks made to cast a spell or use a spell-like ability while on the defensive or while grappling or pinned."
+page = 92
+
+[[feats]]
+id = "Deceitful"
+name = "Deceitful"
+feat_types = ["General"]
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "SKILL.Disguise", operation = "add", value = { numerator = 2, denominator = 1 }, source = { source = "PHB", reason = "Deceitful" } } }, source = { source = "PHB", reason = "Deceitful" } },
+  { phase = "feat", action = { action = "modify", modifier = { target = "SKILL.Forgery", operation = "add", value = { numerator = 2, denominator = 1 }, source = { source = "PHB", reason = "Deceitful" } } }, source = { source = "PHB", reason = "Deceitful" } },
+]
+summary = "+2 bonus on all Disguise checks and Forgery checks."
+page = 93
+
+[[feats]]
+id = "Deft Hands"
+name = "Deft Hands"
+feat_types = ["General"]
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "SKILL.Sleight of Hand", operation = "add", value = { numerator = 2, denominator = 1 }, source = { source = "PHB", reason = "Deft Hands" } } }, source = { source = "PHB", reason = "Deft Hands" } },
+  { phase = "feat", action = { action = "modify", modifier = { target = "SKILL.Use Rope", operation = "add", value = { numerator = 2, denominator = 1 }, source = { source = "PHB", reason = "Deft Hands" } } }, source = { source = "PHB", reason = "Deft Hands" } },
+]
+summary = "+2 bonus on all Sleight of Hand checks and Use Rope checks."
+page = 93
+
+[[feats]]
+id = "Diehard"
+name = "Diehard"
+feat_types = ["General"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Endurance" }], excluded = [], min_count = 1 } },
+]
+summary = "Automatically become stable at -1 to -9 HP and may choose to act as disabled (taking 1 damage per strenuous action) rather than falling unconscious."
+page = 93
+
+[[feats]]
+id = "Diligent"
+name = "Diligent"
+feat_types = ["General"]
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "SKILL.Appraise", operation = "add", value = { numerator = 2, denominator = 1 }, source = { source = "PHB", reason = "Diligent" } } }, source = { source = "PHB", reason = "Diligent" } },
+  { phase = "feat", action = { action = "modify", modifier = { target = "SKILL.Decipher Script", operation = "add", value = { numerator = 2, denominator = 1 }, source = { source = "PHB", reason = "Diligent" } } }, source = { source = "PHB", reason = "Diligent" } },
+]
+summary = "+2 bonus on all Appraise checks and Decipher Script checks."
+page = 93
+
+[[feats]]
+id = "Endurance"
+name = "Endurance"
+feat_types = ["General"]
+summary = "+4 bonus on checks and saves against nonlethal fatigue, starvation, suffocation, hot/cold environments, and forced marches; sleep in light or medium armor without becoming fatigued (Ranger bonus feat at 3rd level)."
+page = 93
+
+[[feats]]
+id = "Eschew Materials"
+name = "Eschew Materials"
+feat_types = ["General"]
+summary = "Cast any spell that has a material component costing 1 gp or less without needing that component."
+page = 94
+
+[[feats]]
+id = "Extra Turning"
+name = "Extra Turning"
+feat_types = ["General"]
+repeatable = true
+summary = "Gain four additional daily uses of each turning or rebuking ability (stacks if taken multiple times; TurnTimesBase modifier omitted pending Cleric/Paladin TurnTimesBase definition in classes)."
+page = 94
+requirements = [
+  { any = [{ special_ability = { prefixes = ["Turn undead", "Rebuke undead", "Turn or rebuke"], min_count = 1 } }, { class_requirement = { specs = [{ kind = "class", value = { class_id = "Cleric", min_level = 1 } }, { kind = "class", value = { class_id = "Paladin", min_level = 4 } }], min_count = 1 } }] },
+]
+
+[[feats]]
+id = "Great Fortitude"
+name = "Great Fortitude"
+feat_types = ["General"]
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "SAVE.Fortitude", operation = "add", value = { numerator = 2, denominator = 1 }, source = { source = "PHB", reason = "Great Fortitude" } } }, source = { source = "PHB", reason = "Great Fortitude" } },
+]
+summary = "+2 bonus on all Fortitude saving throws."
+page = 94
+
+[[feats]]
+id = "Greater Spell Focus"
+name = "Greater Spell Focus"
+feat_types = ["General"]
+repeatable = true
+choice = { category = "SCHOOLS", types = ["SpellFocus"] }
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Spell Focus" }], excluded = [], min_count = 1 } },
+]
+effects = [
+  { phase = "feat", action = { action = "modify_formula", target = "DC.SCHOOL.%LIST", expression = "1", source = { source = "PHB p.94", reason = "Greater Spell Focus +1 DC for chosen school" } }, source = { source = "PHB p.94", reason = "Greater Spell Focus" } },
+]
+summary = "+1 bonus to Difficulty Class for all saving throws against spells from one chosen school for which you have Spell Focus (stacks with Spell Focus for +2 total; repeatable for different schools)."
+page = 94
+
+[[feats]]
+id = "Greater Spell Penetration"
+name = "Greater Spell Penetration"
+feat_types = ["General"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Spell Penetration" }], excluded = [], min_count = 1 } },
+]
+summary = "+2 bonus on caster level checks made to overcome a creature's spell resistance (stacks with Spell Penetration for +4 total)."
+page = 94
+
+[[feats]]
+id = "Improved Counterspell"
+name = "Improved Counterspell"
+feat_types = ["General"]
+summary = "Counterspell using any spell of the same school that is one or more spell levels higher than the target spell."
+page = 95
+
+[[feats]]
+id = "Improved Turning"
+name = "Improved Turning"
+feat_types = ["General"]
+requirements = [
+  { any = [
+    { special_ability = { prefixes = ["Turn undead", "Rebuke undead", "Turn or rebuke"], min_count = 1 } },
+    { class_requirement = { specs = [
+      { kind = "class", value = { class_id = "Cleric", min_level = 1 } },
+      { kind = "class", value = { class_id = "Paladin", min_level = 4 } },
+    ], min_count = 1 } },
+  ] },
+]
+effects = [
+  { phase = "feat", action = { action = "modify_variable", names = ["TurnLevelBase"], expression = "1", source = { source = "PHB", reason = "Improved Turning" } }, source = { source = "PHB", reason = "Improved Turning" } },
+]
+summary = "Turn or rebuke creatures as if you were one level higher than you are in the class that grants the ability."
+page = 96
+
+[[feats]]
+id = "Investigator"
+name = "Investigator"
+feat_types = ["General"]
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "SKILL.Gather Information", operation = "add", value = { numerator = 2, denominator = 1 }, source = { source = "PHB", reason = "Investigator" } } }, source = { source = "PHB", reason = "Investigator" } },
+  { phase = "feat", action = { action = "modify", modifier = { target = "SKILL.Search", operation = "add", value = { numerator = 2, denominator = 1 }, source = { source = "PHB", reason = "Investigator" } } }, source = { source = "PHB", reason = "Investigator" } },
+]
+summary = "+2 bonus on all Gather Information checks and Search checks."
+page = 96
+
+[[feats]]
+id = "Iron Will"
+name = "Iron Will"
+feat_types = ["General"]
+summary = "+2 bonus on all Will saving throws."
+page = 97
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "SAVE.Will", operation = "add", value = { numerator = 2, denominator = 1 }, source = { source = "PHB", reason = "Iron Will" } } }, source = { source = "PHB", reason = "Iron Will" } },
+  { phase = "feat", source = { source = "Revised SRD, Iron Will", line = 74, rule_id = "35e:rsrd:feat:iron_will", reason = "Will save bonus" }, action = { action = "modify_formula", target = "SAVE.Will", expression = "2", source = { source = "Revised SRD, Iron Will", line = 74, rule_id = "35e:rsrd:feat:iron_will", reason = "Will save bonus" } } },
+]
+
+[[feats]]
+id = "Leadership"
+name = "Leadership"
+feat_types = ["General"]
+requirements = [
+  { character_level = { min = 6 } },
+]
+summary = "Attract a loyal cohort and devoted followers once you reach 6th character level (Leadership Score = character level + Charisma modifier + modifiers)."
+page = 97
+
+[[feats]]
+id = "Lightning Reflexes"
+name = "Lightning Reflexes"
+feat_types = ["General"]
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "SAVE.Reflex", operation = "add", value = { numerator = 2, denominator = 1 }, source = { source = "PHB", reason = "Lightning Reflexes" } } }, source = { source = "PHB", reason = "Lightning Reflexes" } },
+]
+summary = "+2 bonus on all Reflex saving throws."
+page = 97
+
+[[feats]]
+id = "Magical Aptitude"
+name = "Magical Aptitude"
+feat_types = ["General"]
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "SKILL.Spellcraft", operation = "add", value = { numerator = 2, denominator = 1 }, source = { source = "PHB", reason = "Magical Aptitude" } } }, source = { source = "PHB", reason = "Magical Aptitude" } },
+  { phase = "feat", action = { action = "modify", modifier = { target = "SKILL.Use Magic Device", operation = "add", value = { numerator = 2, denominator = 1 }, source = { source = "PHB", reason = "Magical Aptitude" } } }, source = { source = "PHB", reason = "Magical Aptitude" } },
+]
+summary = "+2 bonus on all Spellcraft checks and Use Magic Device checks."
+page = 97
+
+[[feats]]
+id = "Martial Weapon Proficiency"
+name = "Martial Weapon Proficiency"
+feat_types = ["General"]
+repeatable = true
+choice = { category = "WEAPONPROF", types = ["Martial"] }
+summary = "Proficient with one chosen martial weapon (Barbarian, Fighter, Paladin, and Ranger are proficient with all martial weapons automatically; repeatable for additional martial weapons)."
+page = 97
+
+[[feats]]
+id = "Natural Spell"
+name = "Natural Spell"
+feat_types = ["General"]
+summary = "Complete verbal and somatic components and use material/focus items melded into Wild Shape form."
+page = 98
+requirements = [
+  { stat = { stat = "WIS", min = 13 } },
+]
+
+[[feats]]
+id = "Negotiator"
+name = "Negotiator"
+feat_types = ["General"]
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "SKILL.Diplomacy", operation = "add", value = { numerator = 2, denominator = 1 }, source = { source = "PHB", reason = "Negotiator" } } }, source = { source = "PHB", reason = "Negotiator" } },
+  { phase = "feat", action = { action = "modify", modifier = { target = "SKILL.Sense Motive", operation = "add", value = { numerator = 2, denominator = 1 }, source = { source = "PHB", reason = "Negotiator" } } }, source = { source = "PHB", reason = "Negotiator" } },
+]
+summary = "+2 bonus on all Diplomacy checks and Sense Motive checks."
+page = 98
+
+[[feats]]
+id = "Nimble Fingers"
+name = "Nimble Fingers"
+feat_types = ["General"]
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "SKILL.Disable Device", operation = "add", value = { numerator = 2, denominator = 1 }, source = { source = "PHB", reason = "Nimble Fingers" } } }, source = { source = "PHB", reason = "Nimble Fingers" } },
+  { phase = "feat", action = { action = "modify", modifier = { target = "SKILL.Open Lock", operation = "add", value = { numerator = 2, denominator = 1 }, source = { source = "PHB", reason = "Nimble Fingers" } } }, source = { source = "PHB", reason = "Nimble Fingers" } },
+]
+summary = "+2 bonus on all Disable Device checks and Open Lock checks."
+page = 98
+
+[[feats]]
+id = "Persuasive"
+name = "Persuasive"
+feat_types = ["General"]
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "SKILL.Bluff", operation = "add", value = { numerator = 2, denominator = 1 }, source = { source = "PHB", reason = "Persuasive" } } }, source = { source = "PHB", reason = "Persuasive" } },
+  { phase = "feat", action = { action = "modify", modifier = { target = "SKILL.Intimidate", operation = "add", value = { numerator = 2, denominator = 1 }, source = { source = "PHB", reason = "Persuasive" } } }, source = { source = "PHB", reason = "Persuasive" } },
+]
+summary = "+2 bonus on all Bluff checks and Intimidate checks."
+page = 98
+
+[[feats]]
+id = "Run"
+name = "Run"
+feat_types = ["General"]
+summary = "Move at 5x normal speed when running in light, medium, or no armor and carrying no more than a medium load (4x in heavy armor or heavy load per 2006-02 Errata); +4 on Jump checks after a running start; retain Dexterity bonus to AC while running."
+page = 99
+
+[[feats]]
+id = "Self-Sufficient"
+name = "Self-Sufficient"
+feat_types = ["General"]
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "SKILL.Heal", operation = "add", value = { numerator = 2, denominator = 1 }, source = { source = "PHB", reason = "Self-Sufficient" } } }, source = { source = "PHB", reason = "Self-Sufficient" } },
+  { phase = "feat", action = { action = "modify", modifier = { target = "SKILL.Survival", operation = "add", value = { numerator = 2, denominator = 1 }, source = { source = "PHB", reason = "Self-Sufficient" } } }, source = { source = "PHB", reason = "Self-Sufficient" } },
+]
+summary = "+2 bonus on all Heal checks and Survival checks."
+page = 100
+
+[[feats]]
+id = "Shield Proficiency"
+name = "Shield Proficiency"
+feat_types = ["General"]
+summary = "Proficient with bucklers, light shields, and heavy shields, applying no shield nonproficiency penalty to attack rolls or skills (Barbarian, Bard, Cleric, Druid, Fighter, Paladin, and Ranger receive automatically)."
+page = 100
+
+[[feats]]
+id = "Simple Weapon Proficiency"
+name = "Simple Weapon Proficiency"
+feat_types = ["General"]
+effects = [
+  { phase = "feat", action = { action = "grant_tag", tag = "WEAPONPROF|TYPE=Simple" }, source = { source = "PHB", reason = "Simple Weapon Proficiency" } },
+]
+summary = "Make attack rolls with all simple weapons normally without the -4 nonproficiency penalty (all PHB classes except Druid, Monk, Rogue, and Wizard receive automatically)."
+page = 100
+
+[[feats]]
+id = "Skill Focus"
+name = "Skill Focus"
+feat_types = ["General"]
+repeatable = true
+choice = { category = "SKILL", types = ["Charisma", "Constitution", "Dexterity", "Intelligence", "Strength", "Wisdom"] }
+summary = "+3 bonus on all checks involving one chosen skill (repeatable for different skills; bonuses do not stack on the same skill)."
+page = 100
+
+[[feats]]
+id = "Spell Focus"
+name = "Spell Focus"
+feat_types = ["General"]
+repeatable = true
+choice = { category = "SCHOOLS", types = ["ALL"] }
+effects = [
+  { phase = "feat", action = { action = "modify_formula", target = "DC.SCHOOL.%LIST", expression = "1", source = { source = "PHB p.100", reason = "Spell Focus +1 DC for chosen school" } }, source = { source = "PHB p.100", reason = "Spell Focus" } },
+]
+summary = "+1 to Difficulty Class for all saving throws against spells from one chosen school of magic (repeatable for different schools)."
+page = 100
+
+[[feats]]
+id = "Spell Mastery"
+name = "Spell Mastery"
+feat_types = ["Special", "Wizard"]
+repeatable = true
+choice = { category = "SPELLS", types = ["Wizard"] }
+requirements = [
+  { class_requirement = { specs = [{ kind = "class", value = { class_id = "Wizard", min_level = 1 } }], min_count = 1 } },
+]
+summary = "Choose a number of known Wizard spells equal to your Intelligence modifier; you can prepare those spells without referring to a spellbook (Wizard bonus feat eligible; repeatable)."
+page = 100
+
+[[feats]]
+id = "Spell Penetration"
+name = "Spell Penetration"
+feat_types = ["General"]
+summary = "+2 bonus on caster level checks made to overcome a creature's spell resistance."
+page = 100
+
+[[feats]]
+id = "Stealthy"
+name = "Stealthy"
+feat_types = ["General"]
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "SKILL.Hide", operation = "add", value = { numerator = 2, denominator = 1 }, source = { source = "PHB", reason = "Stealthy" } } }, source = { source = "PHB", reason = "Stealthy" } },
+  { phase = "feat", action = { action = "modify", modifier = { target = "SKILL.Move Silently", operation = "add", value = { numerator = 2, denominator = 1 }, source = { source = "PHB", reason = "Stealthy" } } }, source = { source = "PHB", reason = "Stealthy" } },
+]
+summary = "+2 bonus on all Hide checks and Move Silently checks."
+page = 101
+
+[[feats]]
+id = "Toughness"
+name = "Toughness"
+feat_types = ["General"]
+repeatable = true
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "HP", operation = "add", value = { numerator = 3, denominator = 1 }, source = { source = "PHB", reason = "Toughness" } } }, source = { source = "PHB", reason = "Toughness" } },
+]
+summary = "Gain +3 hit points (repeatable; effects stack)."
+page = 101
+
+[[feats]]
+id = "Tower Shield Proficiency"
+name = "Tower Shield Proficiency"
+feat_types = ["General"]
+requirements = [
+  { any = [
+    { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Shield Proficiency" }], excluded = [], min_count = 1 } },
+    { shield_prof = { categories = ["buckler", "light", "heavy"] } },
+    { class_requirement = { specs = [
+      { kind = "class", value = { class_id = "Barbarian", min_level = 1 } },
+      { kind = "class", value = { class_id = "Bard", min_level = 1 } },
+      { kind = "class", value = { class_id = "Cleric", min_level = 1 } },
+      { kind = "class", value = { class_id = "Druid", min_level = 1 } },
+      { kind = "class", value = { class_id = "Fighter", min_level = 1 } },
+      { kind = "class", value = { class_id = "Paladin", min_level = 1 } },
+      { kind = "class", value = { class_id = "Ranger", min_level = 1 } },
+    ], min_count = 1 } },
+  ] },
+]
+summary = "Proficient with tower shields (standard -2 attack penalty for tower shield encumbrance still applies; Fighter receives automatically at 1st level)."
+page = 101
+
+[[feats]]
+id = "Track"
+name = "Track"
+feat_types = ["General"]
+summary = "Use Survival checks to find and follow tracks across terrain (Ranger bonus feat at 1st level)."
+page = 101
+
+[[feats]]
+id = "Archery Combat Style"
+name = "Archery Combat Style"
+feat_types = ["SpecialAbility"]
+summary = "Ranger Combat Style (Archery): grants Rapid Shot (L2), Manyshot (L6), and Improved Precise Shot (L11) in light or no armor."
+page = 48
+
+[[feats]]
+id = "Two-Weapon Fighting Combat Style"
+name = "Two-Weapon Fighting Combat Style"
+feat_types = ["SpecialAbility"]
+summary = "Ranger Combat Style (Two-Weapon Combat): grants Two-Weapon Fighting (L2), Improved Two-Weapon Fighting (L6), and Greater Two-Weapon Fighting (L11) in light or no armor."
+page = 48
+
+[[feats]]
+id = "rogue_special_ability_~_improved_evasion"
+name = "Rogue Special Ability ~ Improved Evasion"
+feat_types = ["RogueSpecialAbility"]
+summary = "Rogue Special Ability: on a failed Reflex save against half-damage effects, take only half damage (no damage on a successful save)."
+page = 50
+
+[[feats]]
+id = "rogue_special_ability_~_skill_mastery"
+name = "Rogue Special Ability ~ Skill Mastery"
+feat_types = ["RogueSpecialAbility"]
+repeatable = true
+summary = "Rogue Special Ability: choose 3 + Intelligence modifier skills; you may take 10 on them even when stress and distractions would normally prevent it (repeatable)."
+page = 51
+
+[[feats]]
+id = "rogue_special_ability_~_slippery_mind"
+name = "Rogue Special Ability ~ Slippery Mind"
+feat_types = ["RogueSpecialAbility"]
+summary = "Rogue Special Ability: if affected by an enchantment spell or effect and fail your save, attempt it again 1 round later at the same DC."
+page = 51
+
+[[feats]]
+id = "rogue_special_ability_~_crippling_strike"
+name = "Rogue Special Ability ~ Crippling Strike"
+feat_types = ["RogueSpecialAbility"]
+summary = "Rogue Special Ability: opponents damaged by your sneak attack also take 2 points of Strength damage."
+page = 50
+
+[[feats]]
+id = "rogue_special_ability_~_defensive_roll"
+name = "Rogue Special Ability ~ Defensive Roll"
+feat_types = ["RogueSpecialAbility"]
+summary = "Rogue Special Ability (1/day): make a Reflex save (DC = damage dealt) to take half damage from an attack that would reduce you to 0 or fewer HP."
+page = 50
+
+[[feats]]
+id = "rogue_special_ability_~_opportunist"
+name = "Rogue Special Ability ~ Opportunist"
+feat_types = ["RogueSpecialAbility"]
+summary = "Rogue Special Ability (1/round): make an attack of opportunity against an opponent who has just been struck for damage in melee by another character."
+page = 50

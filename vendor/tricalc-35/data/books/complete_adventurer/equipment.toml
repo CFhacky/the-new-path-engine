@@ -1,0 +1,1300 @@
+format = "gladius.module"
+
+# ==============================================================================
+# Complete Adventurer — Chapter 3 & Chapter 4: Skills, Equipment, Alchemical
+# Items, Masterwork Instruments, Modifiers & Magic Items (pp. 97, 115–136)
+# ==============================================================================
+
+# --- Skill (p. 97) ---
+
+[[skills]]
+id = "Craft (Poisonmaking)"
+name = "Craft (Poisonmaking)"
+key_stat = "INT"
+trained_only = true
+type_tags = ["Craft"]
+page = 97
+
+# --- Exotic Melee Weapons (pp. 115–117, 5 weapons) ---
+
+[[equipment]]
+id = "Barbed Dagger"
+name = "Barbed Dagger"
+cost_gp = 35.0
+weight_lb = 1.0
+type_tags = ["Weapon", "Melee", "Exotic", "Piercing", "Finesseable", "Dagger"]
+damage = "1d4"
+crit_mult = "x2"
+crit_range = 2
+wield = "Light"
+slot = "weapon"
+proficiency = "WEAPON|Barbed Dagger"
+material = "Steel"
+summary = "Exotic light blade; with >= 5 Sleight of Hand ranks, deals +2 damage on Sneak Attacks (also doubled on critical hits). Proficient wielders treat it as a dagger for Weapon Focus/Specialization and Improved Critical."
+page = 115
+
+[[equipment]]
+id = "Broadblade Short Sword"
+name = "Broadblade Short Sword"
+cost_gp = 75.0
+weight_lb = 3.0
+type_tags = ["Weapon", "Melee", "Exotic", "Piercing", "Finesseable", "Sword"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 2
+wield = "Light"
+slot = "weapon"
+proficiency = "WEAPON|Broadblade Short Sword"
+material = "Steel"
+summary = "Exotic light sword granting proficient wielder an extra +2 dodge bonus to AC when fighting defensively, using total defense, or shifting >= 2 attack via Combat Expertise. Counts as short sword for Weapon Focus/Specialization and Improved Critical."
+page = 117
+
+[[equipment]]
+id = "Quickblade Rapier"
+name = "Quickblade Rapier"
+cost_gp = 75.0
+weight_lb = 3.0
+type_tags = ["Weapon", "Melee", "Exotic", "Piercing", "Finesseable", "Sword"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 3
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "WEAPON|Quickblade Rapier"
+material = "Steel"
+summary = "Exotic finesseable rapier granting proficient wielder +2 on disarm checks (including resisting disarm) and +2 circumstance on Bluff checks to feint; cannot apply 1.5x Str two-handed. Counts as rapier for Weapon Focus/Specialization and Improved Critical."
+page = 116
+
+[[equipment]]
+id = "Longaxe"
+name = "Longaxe"
+cost_gp = 35.0
+weight_lb = 15.0
+type_tags = ["Weapon", "Melee", "Exotic", "Slashing", "Axe"]
+damage = "1d12"
+crit_mult = "x3"
+crit_range = 1
+wield = "TwoHanded"
+slot = "weapon"
+proficiency = "WEAPON|Longaxe"
+material = "Steel"
+summary = "Elongated two-handed slashing axe; when shifting >= 3 attack via Power Attack for the turn, proficient wielder may treat it as a 10-ft. reach weapon (cannot strike adjacent foes that turn). Counts as greataxe for Weapon Focus/Specialization and Improved Critical."
+page = 115
+
+[[equipment]]
+id = "Longstaff"
+name = "Longstaff"
+cost_gp = 15.0
+weight_lb = 6.0
+type_tags = ["Weapon", "Melee", "Exotic", "Double", "Monk", "Bludgeoning"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 1
+wield = "TwoHanded"
+slot = "weapon"
+proficiency = "WEAPON|Longstaff"
+material = "Wood"
+summary = "1d6/1d6 exotic double weapon and special Monk weapon; proficient wielder cannot be flanked for the round when fighting defensively, using total defense, or shifting >= 2 attack via Combat Expertise. Counts as quarterstaff for Weapon Focus/Specialization and Improved Critical."
+page = 116
+
+# --- Alchemical Items (pp. 118–119, 13 items) ---
+
+[[equipment]]
+id = "Blend Cream"
+name = "Blend Cream"
+cost_gp = 50.0
+weight_lb = 1.0
+type_tags = ["Alchemical", "Consumable"]
+slot = "none"
+summary = "1 std (provokes AoO): dulls skin/hair tone to grant +1 alchemical bonus on Hide checks for 1 hour (Craft [alchemy] DC 20)."
+page = 118
+
+[[equipment]]
+id = "Focusing Candle"
+name = "Focusing Candle"
+cost_gp = 100.0
+weight_lb = 1.0
+type_tags = ["Alchemical", "Consumable"]
+slot = "none"
+summary = "Burns for 1 hour, granting characters within 20 ft. for the entire check duration a +1 circumstance bonus on Appraise, Decipher Script, Forgery, and Search checks (Craft [alchemy] DC 25)."
+page = 118
+
+[[equipment]]
+id = "Catstink"
+name = "Catstink"
+cost_gp = 50.0
+weight_lb = 0.0
+type_tags = ["Alchemical", "Consumable"]
+slot = "none"
+summary = "1 std (provokes AoO): sprinkled on trail for 10 min.; creatures tracking by Scent must pass DC 15 Survival or lose trail (+2 Track DC to relocate; Craft [alchemy] DC 20)."
+page = 118
+
+[[equipment]]
+id = "Fareye Oil"
+name = "Fareye Oil"
+cost_gp = 25.0
+weight_lb = 0.0
+type_tags = ["Alchemical", "Consumable"]
+slot = "none"
+summary = "1 std (provokes AoO): applied to eyes for +1 alchemical bonus on Spot checks for 1 minute (Craft [alchemy] DC 20)."
+page = 118
+
+[[equipment]]
+id = "Flash Pellet"
+name = "Flash Pellet"
+cost_gp = 50.0
+weight_lb = 0.0
+type_tags = ["Alchemical", "Thrown", "Consumable"]
+slot = "none"
+summary = "Thrown splash item (5-ft. range increment): bursts in a 5-ft. radius; creatures pass DC 15 Fortitude save or are blinded 1 round and dazzled 1 round thereafter (Craft [alchemy] DC 25)."
+page = 118
+
+[[equipment]]
+id = "Freeglide"
+name = "Freeglide"
+cost_gp = 20.0
+weight_lb = 0.0
+type_tags = ["Alchemical", "Consumable"]
+slot = "none"
+summary = "1 std (provokes AoO): coats 1 Medium creature for +1 alchemical bonus on Escape Artist checks for 1 hour (Craft [alchemy] DC 20)."
+page = 118
+
+[[equipment]]
+id = "Hawk's Ointment"
+name = "Hawk's Ointment"
+cost_gp = 50.0
+weight_lb = 0.0
+type_tags = ["Alchemical", "Consumable"]
+slot = "none"
+summary = "1 full round (provokes AoO): grants +1 bonus on Search and Spot checks for 2 minutes, followed by -2 penalty on Search and Spot for 10 minutes (halved by 1-round water rinse; Craft [alchemy] DC 25)."
+page = 118
+
+[[equipment]]
+id = "Healer's Balm"
+name = "Healer's Balm"
+cost_gp = 10.0
+weight_lb = 0.0
+type_tags = ["Alchemical", "Consumable"]
+slot = "none"
+summary = "Applied as 1 std (or as part of first aid/wound/poison treatment): grants +1 alchemical bonus on Heal checks on 1 Medium patient for 1 minute (Craft [alchemy] DC 20)."
+page = 118
+
+[[equipment]]
+id = "Keenear Powder"
+name = "Keenear Powder"
+cost_gp = 20.0
+weight_lb = 0.0
+type_tags = ["Alchemical", "Consumable"]
+slot = "none"
+summary = "1 std (provokes AoO): applied to ears for +1 alchemical bonus on Listen checks for 1 minute (Craft [alchemy] DC 20)."
+page = 118
+
+[[equipment]]
+id = "Lockslip Grease"
+name = "Lockslip Grease"
+cost_gp = 50.0
+weight_lb = 0.0
+type_tags = ["Alchemical", "Consumable"]
+slot = "none"
+summary = "1 std (provokes AoO): lubricates one nonmagical lock for +1 alchemical bonus on Open Lock checks for 1 minute (Craft [alchemy] DC 20)."
+page = 119
+
+[[equipment]]
+id = "Nature's Draught"
+name = "Nature's Draught"
+cost_gp = 50.0
+weight_lb = 0.0
+type_tags = ["Alchemical", "Consumable"]
+slot = "none"
+summary = "Imbibed vial grants +1 alchemical bonus on Handle Animal and Wild Empathy checks for 12 hours (Craft [alchemy] DC 25)."
+page = 119
+
+[[equipment]]
+id = "Softfoot"
+name = "Softfoot"
+cost_gp = 50.0
+weight_lb = 1.0
+type_tags = ["Alchemical", "Consumable"]
+slot = "none"
+summary = "1 std (provokes AoO): muffles 1 pair of boots/feet for +1 alchemical bonus on Move Silently checks for 1 hour (Craft [alchemy] DC 25)."
+page = 119
+
+[[equipment]]
+id = "Suregrip"
+name = "Suregrip"
+cost_gp = 20.0
+weight_lb = 0.0
+type_tags = ["Alchemical", "Consumable"]
+slot = "none"
+summary = "1 std (provokes AoO): coats hands and feet for +1 alchemical bonus on Climb checks for 1 minute (Craft [alchemy] DC 20)."
+page = 119
+
+# --- Alchemical Capsules & Retainers (pp. 120–122, 15 items) ---
+
+[[equipment]]
+id = "Capsule Retainer"
+name = "Capsule Retainer"
+cost_gp = 100.0
+weight_lb = 0.0
+type_tags = ["Alchemical", "Tools"]
+slot = "none"
+summary = "Mouth strap holding 1 oral alchemical capsule, allowing activation as a swift action without provoking AoOs."
+page = 120
+
+[[equipment]]
+id = "Alchemical Tooth"
+name = "Alchemical Tooth"
+cost_gp = 300.0
+weight_lb = 0.0
+type_tags = ["Alchemical", "Tools"]
+slot = "none"
+summary = "Concealed false-tooth capsule retainer (Search DC 30 to detect); activates 1 oral alchemical capsule or self-dose poison as a swift action."
+page = 120
+
+[[equipment]]
+id = "Antitoxin Capsule"
+name = "Antitoxin Capsule"
+cost_gp = 15.0
+weight_lb = 0.0
+type_tags = ["Alchemical", "Capsule", "Consumable"]
+slot = "none"
+summary = "Oral capsule (swift action in retainer): +1 alchemical bonus on Fortitude saves against poison for 1 minute (Craft [alchemy] DC 20)."
+page = 121
+
+[[equipment]]
+id = "Ironman Capsule"
+name = "Ironman Capsule"
+cost_gp = 15.0
+weight_lb = 0.0
+type_tags = ["Alchemical", "Capsule", "Consumable"]
+slot = "none"
+summary = "Oral capsule (swift action in retainer): ignore staggered single-action restriction for the remainder of the current turn (Craft [alchemy] DC 25)."
+page = 121
+
+[[equipment]]
+id = "Leap Capsule"
+name = "Leap Capsule"
+cost_gp = 15.0
+weight_lb = 0.0
+type_tags = ["Alchemical", "Capsule", "Consumable"]
+slot = "none"
+summary = "Oral capsule (swift action in retainer): +4 alchemical bonus on Jump checks until end of current turn (Craft [alchemy] DC 20)."
+page = 121
+
+[[equipment]]
+id = "Stability Capsule"
+name = "Stability Capsule"
+cost_gp = 15.0
+weight_lb = 0.0
+type_tags = ["Alchemical", "Capsule", "Consumable"]
+slot = "none"
+summary = "Oral capsule (swift action in retainer): +4 alchemical bonus on Balance checks until end of current turn (Craft [alchemy] DC 20)."
+page = 121
+
+[[equipment]]
+id = "Strongarm Capsule"
+name = "Strongarm Capsule"
+cost_gp = 125.0
+weight_lb = 0.0
+type_tags = ["Alchemical", "Capsule", "Consumable"]
+slot = "none"
+summary = "Oral capsule (swift action in retainer): +1 alchemical bonus on Strength checks and melee weapon damage for 2 rounds; fatigued afterward (exhausted if already fatigued; Craft [alchemy] DC 30)."
+page = 121
+
+[[equipment]]
+id = "Swiftstride Capsule"
+name = "Swiftstride Capsule"
+cost_gp = 15.0
+weight_lb = 0.0
+type_tags = ["Alchemical", "Capsule", "Consumable"]
+slot = "none"
+summary = "Oral capsule (swift action in retainer): +5 ft. base land speed for 2 rounds; fatigued afterward (exhausted if already fatigued; Craft [alchemy] DC 25)."
+page = 121
+
+[[equipment]]
+id = "Weapon Capsule Retainer"
+name = "Weapon Capsule Retainer"
+cost_gp = 100.0
+weight_lb = 0.0
+type_tags = ["Alchemical", "Tools"]
+slot = "none"
+summary = "Leather hilt strap for a melee or thrown weapon holding 1 weapon capsule (or 1 dose injury poison); swift action to trigger, 1 full round to reload."
+page = 121
+
+[[equipment]]
+id = "Triple Weapon Capsule Retainer"
+name = "Triple Weapon Capsule Retainer"
+cost_gp = 450.0
+weight_lb = 0.0
+type_tags = ["Alchemical", "Tools"]
+slot = "none"
+summary = "Hilt strap holding up to 3 weapon capsules on one melee or thrown weapon; trigger 1, 2, or all 3 capsules simultaneously as a single swift action (1 full round per capsule to reload)."
+page = 121
+
+[[equipment]]
+id = "Ghostblight"
+name = "Ghostblight"
+cost_gp = 100.0
+weight_lb = 0.0
+type_tags = ["Alchemical", "WeaponCapsule", "Consumable"]
+slot = "none"
+summary = "Weapon capsule (swift action via retainer): coats melee or thrown weapon to ignore incorporeal miss chance (as ghost touch) for 3 rounds (Craft [alchemy] DC 30)."
+page = 122
+
+[[equipment]]
+id = "Quickflame"
+name = "Quickflame"
+cost_gp = 25.0
+weight_lb = 0.0
+type_tags = ["Alchemical", "WeaponCapsule", "Consumable"]
+slot = "none"
+summary = "Weapon capsule (swift action via retainer): weapon deals +1d6 fire damage for 1 round (does not stack with other weapon fire damage; Craft [alchemy] DC 25)."
+page = 122
+
+[[equipment]]
+id = "Quickfrost"
+name = "Quickfrost"
+cost_gp = 25.0
+weight_lb = 0.0
+type_tags = ["Alchemical", "WeaponCapsule", "Consumable"]
+slot = "none"
+summary = "Weapon capsule (swift action via retainer): weapon deals +1d6 cold damage for 1 round (does not stack with other weapon cold damage; Craft [alchemy] DC 25)."
+page = 122
+
+[[equipment]]
+id = "Quickspark"
+name = "Quickspark"
+cost_gp = 25.0
+weight_lb = 0.0
+type_tags = ["Alchemical", "WeaponCapsule", "Consumable"]
+slot = "none"
+summary = "Weapon capsule (swift action via retainer): weapon deals +1d6 electricity damage for 1 round (does not stack with other weapon electricity damage; Craft [alchemy] DC 25)."
+page = 122
+
+[[equipment]]
+id = "Quicksilver"
+name = "Quicksilver"
+cost_gp = 50.0
+weight_lb = 0.0
+type_tags = ["Alchemical", "WeaponCapsule", "Consumable"]
+slot = "none"
+summary = "Weapon capsule (swift action via retainer): coats weapon to bypass DR/silver (-1 weapon damage) for 3 rounds, overriding other special material properties (Craft [alchemy] DC 25)."
+page = 122
+
+# --- Tools and Skill Kits (pp. 122–123, 9 items) ---
+
+[[equipment]]
+id = "Animal Training Kit"
+name = "Animal Training Kit"
+cost_gp = 75.0
+weight_lb = 15.0
+type_tags = ["Goods", "Tools"]
+slot = "none"
+summary = "+2 circumstance bonus on Handle Animal checks made to teach tricks, train for a purpose, or rear a wild animal."
+page = 122
+
+[[equipment]]
+id = "Balance Pole"
+name = "Balance Pole"
+cost_gp = 5.0
+weight_lb = 5.0
+type_tags = ["Goods", "Tools"]
+slot = "none"
+summary = "10-ft. flexible pole granting +2 circumstance bonus on Balance checks where >= 5 ft. lateral clearance exists on both sides."
+page = 122
+
+[[equipment]]
+id = "Camouflage Kit"
+name = "Camouflage Kit"
+cost_gp = 40.0
+weight_lb = 5.0
+type_tags = ["Goods", "Tools", "Consumable"]
+slot = "none"
+summary = "1 minute application grants +2 circumstance bonus on Hide checks (10 uses per kit)."
+page = 122
+
+[[equipment]]
+id = "Forgery Kit"
+name = "Forgery Kit"
+cost_gp = 40.0
+weight_lb = 5.0
+type_tags = ["Goods", "Tools", "Consumable"]
+slot = "none"
+summary = "Grants +2 circumstance bonus on Forgery checks (10 uses per kit)."
+page = 122
+
+[[equipment]]
+id = "Listening Cone"
+name = "Listening Cone"
+cost_gp = 20.0
+weight_lb = 1.0
+type_tags = ["Goods", "Tools"]
+slot = "none"
+summary = "Grants +2 circumstance bonus on Listen checks made through doors or thin solid barriers."
+page = 123
+
+[[equipment]]
+id = "Longspoon Thieves' Tools"
+name = "Longspoon Thieves' Tools"
+cost_gp = 70.0
+weight_lb = 3.0
+type_tags = ["Goods", "Tools"]
+slot = "none"
+summary = "Extended thieves' tools with mirror allowing Disable Device and Open Lock checks from 5 ft. away (+2 rounds check time, -2 check penalty)."
+page = 123
+
+[[equipment]]
+id = "Masterwork Longspoon Thieves' Tools"
+name = "Masterwork Longspoon Thieves' Tools"
+cost_gp = 150.0
+weight_lb = 3.0
+type_tags = ["Goods", "Tools", "Masterwork"]
+slot = "none"
+summary = "Masterwork extended thieves' tools allowing Disable Device and Open Lock from 5 ft. away (+2 masterwork bonus offsets the -2 longspoon penalty; still adds +2 rounds to check time)."
+page = 123
+
+[[equipment]]
+id = "Masterwork Riding Saddle"
+name = "Masterwork Riding Saddle"
+cost_gp = 180.0
+weight_lb = 30.0
+type_tags = ["Goods", "MountGear", "Saddle", "Masterwork"]
+slot = "none"
+summary = "Tailored to one mount species: grants rider +1 circumstance bonus on Ride checks."
+page = 123
+
+[[equipment]]
+id = "Masterwork Military Saddle"
+name = "Masterwork Military Saddle"
+cost_gp = 210.0
+weight_lb = 40.0
+type_tags = ["Goods", "MountGear", "Saddle", "Masterwork"]
+slot = "none"
+summary = "Tailored to one mount species: grants rider +1 circumstance bonus on Ride checks (stacking with military saddle's +2 to stay in saddle)."
+page = 123
+
+# --- Masterwork Musical Instruments (pp. 123–127, 9 instruments) ---
+
+[[equipment]]
+id = "Masterwork Drum"
+name = "Masterwork Drum"
+cost_gp = 100.0
+weight_lb = 3.0
+type_tags = ["Goods", "Tools", "Instrument", "Masterwork"]
+slot = "none"
+summary = "+2 circumstance on Perform (percussion instruments); Bardic Inspire Courage grants +1 extra weapon damage but -1 on charm/fear save bonus."
+page = 124
+
+[[equipment]]
+id = "Masterwork Fiddle"
+name = "Masterwork Fiddle"
+cost_gp = 100.0
+weight_lb = 3.0
+type_tags = ["Goods", "Tools", "Instrument", "Masterwork"]
+slot = "none"
+summary = "+2 circumstance on Perform (string instruments); Bardic Inspire Courage grants +1 extra charm/fear save bonus (+2 with >= 5 Perform [dance] ranks) and allows full movement while playing, at -1 Inspire Greatness bonus HD."
+page = 124
+
+[[equipment]]
+id = "Masterwork Flute"
+name = "Masterwork Flute"
+cost_gp = 100.0
+weight_lb = 3.0
+type_tags = ["Goods", "Tools", "Instrument", "Masterwork"]
+slot = "none"
+summary = "+2 circumstance on Perform (wind instruments); grants an additional +2 on Perform checks for Countersong, at -2 Suggestion save DC."
+page = 125
+
+[[equipment]]
+id = "Masterwork Harp"
+name = "Masterwork Harp"
+cost_gp = 100.0
+weight_lb = 3.0
+type_tags = ["Goods", "Tools", "Instrument", "Masterwork"]
+slot = "none"
+summary = "+2 circumstance on Perform (string instruments); Fascinate and Inspire Greatness each affect +1 additional target, but you cannot move while playing."
+page = 125
+
+[[equipment]]
+id = "Masterwork Horn"
+name = "Masterwork Horn"
+cost_gp = 100.0
+weight_lb = 3.0
+type_tags = ["Goods", "Tools", "Instrument", "Masterwork"]
+slot = "none"
+summary = "+2 circumstance on Perform (wind instruments); Inspire Courage grants +1 extra weapon damage and +1 extra charm/fear save, but lingers only 1 round (instead of 5) after stopping."
+page = 126
+
+[[equipment]]
+id = "Masterwork Lute"
+name = "Masterwork Lute"
+cost_gp = 100.0
+weight_lb = 3.0
+type_tags = ["Goods", "Tools", "Instrument", "Masterwork"]
+slot = "none"
+summary = "+2 circumstance on Perform (string instruments); effective Bard level is +1 higher for Bardic Music unlocks and Inspire Courage scaling."
+page = 126
+
+[[equipment]]
+id = "Masterwork Lyre"
+name = "Masterwork Lyre"
+cost_gp = 100.0
+weight_lb = 3.0
+type_tags = ["Goods", "Tools", "Instrument", "Masterwork"]
+slot = "none"
+summary = "+2 circumstance on Perform (string instruments); 1/day continue maintaining an active Bardic Music effect for up to 10 rounds via hands-free concentration if disrupted."
+page = 126
+
+[[equipment]]
+id = "Masterwork Mandolin"
+name = "Masterwork Mandolin"
+cost_gp = 100.0
+weight_lb = 3.0
+type_tags = ["Goods", "Tools", "Instrument", "Masterwork"]
+slot = "none"
+summary = "+2 circumstance on Perform (string instruments); Inspire Courage grants +1 extra attack bonus, at -1 weapon damage and -1 charm/fear save bonus."
+page = 126
+
+[[equipment]]
+id = "Masterwork Pan Pipes"
+name = "Masterwork Pan Pipes"
+cost_gp = 100.0
+weight_lb = 3.0
+type_tags = ["Goods", "Tools", "Instrument", "Masterwork"]
+slot = "none"
+summary = "+2 circumstance on Perform (wind instruments); +1 on Fascinate Perform checks and +1 Suggestion Will save DC, at -2 Countersong Perform checks."
+page = 127
+
+# --- Magic Armor, Shield, and Weapon Special Abilities (p. 127, 4 modifiers) ---
+
+[[equipment_modifiers]]
+id = "Beastskin"
+name = "Beastskin"
+plus = 2
+type_tags = ["SpecialAbility", "Magic", "Armor"]
+item_types = ["Enhancement", "Armor"]
+summary = "+2 armor bonus equivalent: spend 1 additional daily Wild Shape use when transforming so armor resizes to fit the new Wild Shape form instead of merging. Moderate transmutation; CL 10th."
+page = 127
+
+[[equipment_modifiers]]
+id = "Focused"
+name = "Focused"
+plus = 1
+type_tags = ["SpecialAbility", "Magic", "Shield"]
+item_types = ["Enhancement", "Shield"]
+summary = "+1 shield bonus equivalent: +10 circumstance bonus on Sense Motive checks opposing Bluff feints, and +1 extra shield AC whenever threatened by only one creature. Faint divination; CL 5th."
+page = 127
+
+[[equipment_modifiers]]
+id = "Sizing"
+name = "Sizing"
+plus = 1
+type_tags = ["SpecialAbility", "Magic", "Weapon"]
+item_types = ["Enhancement", "Weapon"]
+summary = "+1 weapon bonus equivalent: standard action changes weapon's size category to any desired size. Moderate transmutation; CL 9th."
+page = 127
+
+[[equipment_modifiers]]
+id = "Deadly Precision"
+name = "Deadly Precision"
+plus = 2
+type_tags = ["SpecialAbility", "Magic", "Weapon"]
+item_types = ["Enhancement", "Weapon"]
+summary = "+2 weapon bonus equivalent: deals +2d6 bonus damage on successful Sneak Attacks (requires existing Sneak Attack ability). Faint keen/necromancy; CL 5th."
+page = 127
+
+# --- Specific Magic Weapons (pp. 129–130, 7 weapons) ---
+
+[[equipment]]
+id = "Blade of Deception"
+name = "Blade of Deception"
+cost_gp = 19820.0
+weight_lb = 2.0
+type_tags = ["Magic", "Weapon", "Melee", "Martial", "Piercing", "Finesseable", "Specific"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 3
+wield = "OneHanded"
+base_item = "Rapier"
+slot = "weapon"
+proficiency = "WEAPON|Rapier"
+material = "Steel"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "COMBAT.TOHIT", operation = "add", value = { numerator = 3, denominator = 1 }, bonus_type = "Enhancement", source = { source = "complete_adventurer", reason = "Blade of Deception" } } }, source = { source = "complete_adventurer", reason = "Blade of Deception" } },
+  { phase = "equipment", action = { action = "modify", modifier = { target = "COMBAT.DAMAGE", operation = "add", value = { numerator = 3, denominator = 1 }, bonus_type = "Enhancement", source = { source = "complete_adventurer", reason = "Blade of Deception" } } }, source = { source = "complete_adventurer", reason = "Blade of Deception" } },
+]
+summary = "+3 rapier granting +2 enhancement on Bluff checks to feint; successfully feinted foes cannot make AoOs against wielder until start of their next turn. Moderate illusion; CL 9th."
+page = 129
+
+[[equipment]]
+id = "Bow of Songs"
+name = "Bow of Songs"
+cost_gp = 32330.0
+weight_lb = 2.0
+type_tags = ["Magic", "Weapon", "Ranged", "Martial", "Projectile", "Bow", "Piercing", "Specific"]
+damage = "1d6"
+crit_mult = "x3"
+crit_range = 1
+wield = "TwoHanded"
+base_item = "Shortbow"
+slots = 2
+slot = "weapon"
+proficiency = "WEAPON|Shortbow"
+material = "Wood"
+summary = "+2 shortbow (60-ft. range increment); move action (no AoO), spend 1 Bardic Music use: add +Cha bonus on attack and damage rolls for next single shot. Moderate transmutation; CL 7th."
+page = 129
+
+[[equipment]]
+id = "Bowstaff"
+name = "Bowstaff"
+cost_gp = 10975.0
+weight_lb = 4.0
+type_tags = ["Magic", "Weapon", "Melee", "Simple", "Double", "Bludgeoning", "Specific"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 1
+wield = "TwoHanded"
+base_item = "Quarterstaff"
+slot = "weapon"
+proficiency = "WEAPON|Quarterstaff"
+material = "Wood"
+summary = "+2 quarterstaff that transforms as a move action into a +2 longbow or back again. Strong transmutation; CL 15th."
+page = 129
+
+[[equipment]]
+id = "Claws of the Leopard"
+name = "Claws of the Leopard"
+cost_gp = 38305.0
+weight_lb = 1.0
+type_tags = ["Magic", "Weapon", "Melee", "Simple", "Unarmed", "Piercing", "Finesseable", "Specific"]
+damage = "1d4"
+crit_mult = "x2"
+crit_range = 1
+wield = "Light"
+base_item = "Spiked Gauntlet"
+slot = "weapon"
+proficiency = "WEAPON|Spiked Gauntlet"
+material = "Steel"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Climb", operation = "add", value = { numerator = 10, denominator = 1 }, bonus_type = "Enhancement", source = { source = "complete_adventurer", reason = "Claws of the Leopard" } } }, source = { source = "complete_adventurer", reason = "Claws of the Leopard" } },
+]
+summary = "Pair of +2 spiked gauntlets granting low-light vision, +10 enhancement on Climb checks, and Pounce (full attack with the claws at end of a charge). Moderate transmutation; CL 6th."
+page = 129
+
+[[equipment]]
+id = "Dagger of Defense"
+name = "Dagger of Defense"
+cost_gp = 58302.0
+weight_lb = 1.0
+type_tags = ["Magic", "Weapon", "Melee", "Ranged", "Thrown", "Simple", "Piercing", "Slashing", "Finesseable", "Specific"]
+damage = "1d4"
+crit_mult = "x2"
+crit_range = 2
+wield = "Light"
+base_item = "Dagger"
+slot = "weapon"
+proficiency = "WEAPON|Dagger"
+material = "Steel"
+summary = "+4 defending dagger; while held in the off hand, wielder cannot be flanked. Moderate abjuration; CL 12th."
+page = 129
+
+[[equipment]]
+id = "Guerrilla Spear"
+name = "Guerrilla Spear"
+cost_gp = 32301.0
+weight_lb = 3.0
+type_tags = ["Magic", "Weapon", "Melee", "Ranged", "Thrown", "Simple", "Piercing", "Specific"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 1
+wield = "OneHanded"
+base_item = "Shortspear"
+slot = "weapon"
+proficiency = "WEAPON|Shortspear"
+material = "Wood"
+summary = "+2 shortspear (20-ft. thrown range increment) dealing +2d6 bonus damage against any target denied its Dexterity bonus to AC. Moderate illusion; CL 7th."
+page = 129
+
+[[equipment]]
+id = "Songblade"
+name = "Songblade"
+cost_gp = 6400.0
+weight_lb = 2.0
+type_tags = ["Magic", "Weapon", "Melee", "Martial", "Piercing", "Finesseable", "Specific"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 3
+wield = "OneHanded"
+base_item = "Rapier"
+slot = "weapon"
+proficiency = "WEAPON|Rapier"
+material = "Steel"
+summary = "+1 rapier granting +2 enhancement on Perform checks while unsheathed in air, plus +1 daily use of Bardic Music. Moderate transmutation; CL 8th."
+page = 130
+
+# --- Magic Rings (p. 130, 2 rings) ---
+
+[[equipment]]
+id = "Ring of Filcher's Friend"
+name = "Ring of Filcher's Friend"
+cost_gp = 2500.0
+weight_lb = 0.0
+type_tags = ["Magic", "Ring"]
+slot = "special"
+summary = "Draws unattended loose metal objects <= 1 oz. within 1 ft. on command, and grants +5 bonus on Sleight of Hand checks involving metal objects. Faint transmutation; CL 12th."
+page = 130
+
+[[equipment]]
+id = "Ring of Lockpicking"
+name = "Ring of Lockpicking"
+cost_gp = 4500.0
+weight_lb = 0.0
+type_tags = ["Magic", "Ring"]
+slot = "special"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Open Lock", operation = "add", value = { numerator = 5, denominator = 1 }, bonus_type = "Competence", source = { source = "complete_adventurer", reason = "Ring of Lockpicking" } } }, source = { source = "complete_adventurer", reason = "Ring of Lockpicking" } },
+]
+summary = "+5 competence bonus on Open Lock checks, and cast knock 1/day on a touched portal. Faint transmutation; CL 3rd."
+page = 130
+
+# --- Wondrous Items (pp. 132–136, 30 items) ---
+
+[[equipment]]
+id = "Amulet of Aberrant Empathy"
+name = "Amulet of Aberrant Empathy"
+cost_gp = 1400.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous", "Amulet"]
+slot = "neck"
+summary = "Make Handle Animal checks in place of Diplomacy checks to influence the attitude of aberrations with Int <= 9. Moderate enchantment; CL 11th."
+page = 132
+
+[[equipment]]
+id = "Armbands of Might"
+name = "Armbands of Might"
+cost_gp = 4100.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous", "Bracer"]
+slot = "arms"
+summary = "+2 bonus on Strength checks and Str-based skill checks; grants +2 melee damage whenever taking >= -2 attack penalty with Power Attack. Faint transmutation; CL 3rd."
+page = 132
+
+[[equipment]]
+id = "Badge of Valor"
+name = "Badge of Valor"
+cost_gp = 1000.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous", "Amulet"]
+slot = "neck"
+summary = "+2 morale bonus on saves against fear (+4 on level checks vs. Intimidate); stacks with Paladin Aura of Courage and Bard Inspire Courage. Faint enchantment; CL 4th."
+page = 132
+
+[[equipment]]
+id = "Choker of Eloquence (Lesser)"
+name = "Choker of Eloquence (Lesser)"
+cost_gp = 6000.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous", "Amulet"]
+slot = "neck"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Bluff,Diplomacy", operation = "add", value = { numerator = 5, denominator = 1 }, bonus_type = "Competence", source = { source = "complete_adventurer", reason = "Choker of Eloquence (Lesser)" } } }, source = { source = "complete_adventurer", reason = "Choker of Eloquence (Lesser)" } },
+]
+summary = "+5 competence bonus on Bluff, Diplomacy, and Perform (sing) checks. Moderate transmutation; CL 6th."
+page = 132
+
+[[equipment]]
+id = "Choker of Eloquence (Greater)"
+name = "Choker of Eloquence (Greater)"
+cost_gp = 24000.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous", "Amulet"]
+slot = "neck"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Bluff,Diplomacy", operation = "add", value = { numerator = 10, denominator = 1 }, bonus_type = "Competence", source = { source = "complete_adventurer", reason = "Choker of Eloquence (Greater)" } } }, source = { source = "complete_adventurer", reason = "Choker of Eloquence (Greater)" } },
+]
+summary = "+10 competence bonus on Bluff, Diplomacy, and Perform (sing) checks. Moderate transmutation; CL 6th."
+page = 132
+
+[[equipment]]
+id = "Collar of Obedience"
+name = "Collar of Obedience"
+cost_gp = 1500.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous", "Amulet"]
+slot = "neck"
+summary = "Worn by an animal or magical beast: reduces Handle Animal DCs to handle, push, teach, train, or rear the creature by 5. Faint enchantment; CL 3rd."
+page = 132
+
+[[equipment]]
+id = "Crown of Steady Rulership"
+name = "Crown of Steady Rulership"
+cost_gp = 4500.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous", "Headgear"]
+slot = "head"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Sense Motive", operation = "add", value = { numerator = 5, denominator = 1 }, bonus_type = "Competence", source = { source = "complete_adventurer", reason = "Crown of Steady Rulership" } } }, source = { source = "complete_adventurer", reason = "Crown of Steady Rulership" } },
+]
+summary = "+5 competence bonus on Sense Motive checks and on Spot checks made to penetrate disguises. Faint divination; CL 3rd."
+page = 132
+
+[[equipment]]
+id = "Flute of the Snake"
+name = "Flute of the Snake"
+cost_gp = 15400.0
+weight_lb = 3.0
+type_tags = ["Magic", "Wondrous", "Instrument"]
+slot = "none"
+summary = "3/day (DC 15 Perform [wind instruments]): charm animal on snakes; 1/day (1 full round, DC 20 Perform [wind instruments]): summon 1d4+1 Medium vipers within 30 ft. for 7 rounds. Moderate conjuration and enchantment; CL 7th."
+page = 132
+
+[[equipment]]
+id = "Harp of the Immortal Maestro"
+name = "Harp of the Immortal Maestro"
+cost_gp = 51000.0
+weight_lb = 3.0
+type_tags = ["Magic", "Wondrous", "Instrument"]
+slot = "none"
+summary = "Masterwork harp; with >= 1 Perform (string instruments) rank: levitate and magic circle against evil 1/day each; with >= 15 ranks: cure critical wounds, displacement, and summon monster V 1/day each. Moderate abjuration/conjuration/illusion/transmutation; CL 9th."
+page = 132
+
+[[equipment]]
+id = "Headband of Conscious Effort"
+name = "Headband of Conscious Effort"
+cost_gp = 4000.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous", "Headgear"]
+slot = "head"
+summary = "1/day immediate action (no AoO): roll a Concentration check in place of a required Fortitude saving throw. Moderate transmutation; CL 6th."
+page = 133
+
+[[equipment]]
+id = "Jumping Caltrops"
+name = "Jumping Caltrops"
+cost_gp = 150.0
+weight_lb = 2.0
+type_tags = ["Magic", "Wondrous", "Consumable"]
+slot = "none"
+summary = "Single-use animated caltrops active for 11 rounds in one 5-ft. square (making 4 attacks at 1x speed, 2 at 1/2 speed, 0 at <= 1/4 speed; halves target speed on hit; becomes mundane caltrops afterward). Moderate transmutation; CL 11th."
+page = 133
+
+[[equipment]]
+id = "Lute of the Wandering Minstrel"
+name = "Lute of the Wandering Minstrel"
+cost_gp = 29500.0
+weight_lb = 3.0
+type_tags = ["Magic", "Wondrous", "Instrument"]
+slot = "none"
+summary = "Masterwork lute; with >= 1 Perform (string instruments) rank: levitate and magic circle against evil 1/day each; with >= 5 ranks: expeditious retreat, haste, and phantom steed 1/day each. Faint abjuration/conjuration/transmutation; CL 5th."
+page = 133
+
+[[equipment]]
+id = "Mandolin of the Inspiring Muse"
+name = "Mandolin of the Inspiring Muse"
+cost_gp = 42000.0
+weight_lb = 3.0
+type_tags = ["Magic", "Wondrous", "Instrument"]
+slot = "none"
+summary = "Masterwork mandolin; with >= 1 Perform (string instruments) rank: levitate and magic circle against evil 1/day each; with >= 15 ranks: crushing despair, dominate person, and good hope 1/day each. Moderate abjuration/enchantment/transmutation; CL 9th."
+page = 134
+
+[[equipment]]
+id = "Mask of Lies"
+name = "Mask of Lies"
+cost_gp = 17000.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous", "Eyegear"]
+slot = "special"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Bluff", operation = "add", value = { numerator = 5, denominator = 1 }, bonus_type = "Competence", source = { source = "complete_adventurer", reason = "Mask of Lies" } } }, source = { source = "complete_adventurer", reason = "Mask of Lies" } },
+]
+summary = "Face/eye-slot mask granting +5 competence on Bluff checks, continuous undetectable alignment, and at-will disguise self. Faint abjuration and illusion; CL 5th."
+page = 134
+
+[[equipment]]
+id = "Medal of Gallantry"
+name = "Medal of Gallantry"
+cost_gp = 1100.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous", "Amulet"]
+slot = "neck"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Diplomacy", operation = "add", value = { numerator = 2, denominator = 1 }, source = { source = "complete_adventurer", reason = "Medal of Gallantry" } } }, source = { source = "complete_adventurer", reason = "Medal of Gallantry" } },
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Bluff", operation = "add", value = { numerator = -2, denominator = 1 }, source = { source = "complete_adventurer", reason = "Medal of Gallantry" } } }, source = { source = "complete_adventurer", reason = "Medal of Gallantry" } },
+]
+summary = "+2 Diplomacy, -2 Bluff (lingers 24 hours after removal); 3/day swift action sanctuary on self (attacking while warded inflicts -1 morale on attacks for 1 hour). Faint abjuration; CL 3rd."
+page = 134
+
+[[equipment]]
+id = "Monocle of Perusal"
+name = "Monocle of Perusal"
+cost_gp = 6500.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous", "Eyegear"]
+slot = "special"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Appraise", operation = "add", value = { numerator = 5, denominator = 1 }, bonus_type = "Competence", source = { source = "complete_adventurer", reason = "Monocle of Perusal" } } }, source = { source = "complete_adventurer", reason = "Monocle of Perusal" } },
+]
+summary = "Eye-slot crystal lens granting +5 competence on Appraise checks and identify 1/day. Faint divination; CL 3rd."
+page = 134
+
+[[equipment]]
+id = "Papyrus of Deception"
+name = "Papyrus of Deception"
+cost_gp = 2000.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous"]
+slot = "none"
+summary = "Reusable enchanted sheet (3 to 12 inches per side) granting +5 enhancement bonus on Forgery checks made using it. Faint divination; CL 5th."
+page = 134
+
+[[equipment]]
+id = "Pendant of Draconic Empathy"
+name = "Pendant of Draconic Empathy"
+cost_gp = 3300.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous", "Amulet"]
+slot = "neck"
+summary = "Make Handle Animal checks in place of Diplomacy checks to influence the attitude of dragons with Int <= 11. Moderate enchantment; CL 11th."
+page = 134
+
+[[equipment]]
+id = "Possum Pouch"
+name = "Possum Pouch"
+cost_gp = 1800.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous", "Container"]
+slot = "none"
+summary = "Skin-blending abdomen pouch (10–12 in. diameter, 2 in. thick) requiring a DC 30 Search check to detect when sealed via command word. Faint illusion; CL 3rd."
+page = 134
+
+[[equipment]]
+id = "Rope of Stone"
+name = "Rope of Stone"
+cost_gp = 2800.0
+weight_lb = 5.0
+type_tags = ["Magic", "Wondrous"]
+slot = "none"
+summary = "50-ft. silk rope hardening on command into rigid stone in its current shape (hardness 8, 15 hp, +5 Escape Artist DC) and reverting on second command. Faint transmutation; CL 5th."
+page = 135
+
+[[equipment]]
+id = "Sandals of Harmonious Balance"
+name = "Sandals of Harmonious Balance"
+cost_gp = 14000.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous", "Boot"]
+slot = "feet"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Balance", operation = "add", value = { numerator = 10, denominator = 1 }, bonus_type = "Insight", source = { source = "complete_adventurer", reason = "Sandals of Harmonious Balance" } } }, source = { source = "complete_adventurer", reason = "Sandals of Harmonious Balance" } },
+]
+summary = "+10 insight bonus on Balance checks, ignore sloped/angled DC modifiers, and balance up/down vertical surfaces; with >= 10 Balance ranks, balance on liquids or mud/snow (+5 DC per consecutive round). Moderate transmutation; CL 8th."
+page = 135
+
+[[equipment]]
+id = "Scarf of Warmth"
+name = "Scarf of Warmth"
+cost_gp = 250.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous", "Amulet"]
+slot = "neck"
+summary = "+4 bonus on Fortitude saves made to resist cold weather dangers. Faint abjuration; CL 3rd."
+page = 135
+
+[[equipment]]
+id = "Shawl of Bewitching"
+name = "Shawl of Bewitching"
+cost_gp = 3500.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous", "Cloak"]
+slot = "special"
+summary = "Cloak-slot shawl granting +5 competence on Bluff checks to conceal the truth (not feinting/diversions) and +1 caster level on Enchantment (Charm) spells. Faint enchantment; CL 3rd."
+page = 135
+
+[[equipment]]
+id = "Spellsight Spectacles"
+name = "Spellsight Spectacles"
+cost_gp = 2500.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous", "Eyegear"]
+slot = "special"
+summary = "Eye-slot spectacles granting +5 competence on Spellcraft checks to decipher scrolls and +5 competence on Use Magic Device checks to activate scrolls. Faint divination; CL 3rd."
+page = 135
+
+[[equipment]]
+id = "Spool of Endless Rope"
+name = "Spool of Endless Rope"
+cost_gp = 2000.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous"]
+slot = "none"
+summary = "1-lb. belt spool dispensing up to 500 ft. of silk rope at a time (1 round per 50 ft. to feed or rewind; severed lengths vanish and replenish inside spool). Moderate conjuration; CL 9th."
+page = 135
+
+[[equipment]]
+id = "Strings of Spell Storing"
+name = "Strings of Spell Storing"
+cost_gp = 45000.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous"]
+slot = "none"
+summary = "Instrument strings storing up to 5 spell levels (cast in via Perform [string instruments] DC 10 + spell level); unleash stored spell on DC 15 Perform (string instruments) check with 0% ASF and no material/XP cost at minimum CL. Moderate evocation; CL 9th."
+page = 136
+
+[[equipment]]
+id = "Stylus of the Masterful Hand"
+name = "Stylus of the Masterful Hand"
+cost_gp = 3000.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous"]
+slot = "none"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Forgery", operation = "add", value = { numerator = 5, denominator = 1 }, bonus_type = "Competence", source = { source = "complete_adventurer", reason = "Stylus of the Masterful Hand" } } }, source = { source = "complete_adventurer", reason = "Stylus of the Masterful Hand" } },
+]
+summary = "+5 competence bonus on Forgery checks, and stores up to 3 handwriting samples on command for later sample-free reproduction. Faint divination; CL 3rd."
+page = 136
+
+[[equipment]]
+id = "Trumpeter's Gift"
+name = "Trumpeter's Gift"
+cost_gp = 12700.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous"]
+slot = "none"
+summary = "Horn mouthpiece granting +5 competence on Perform (wind instruments) checks and 1/day shout (destroys non-masterwork horn on shout). Moderate evocation; CL 7th."
+page = 136
+
+[[equipment]]
+id = "Tunic of Steady Spellcasting"
+name = "Tunic of Steady Spellcasting"
+cost_gp = 2500.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous", "Vest"]
+slot = "special"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Concentration", operation = "add", value = { numerator = 5, denominator = 1 }, bonus_type = "Competence", source = { source = "complete_adventurer", reason = "Tunic of Steady Spellcasting" } } }, source = { source = "complete_adventurer", reason = "Tunic of Steady Spellcasting" } },
+]
+summary = "Torso-slot tunic granting +5 competence bonus on all Concentration checks. Faint transmutation; CL 3rd."
+page = 136
+
+[[equipment]]
+id = "Vial of the Last Gasp"
+name = "Vial of the Last Gasp"
+cost_gp = 2200.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous", "Consumable"]
+slot = "none"
+summary = "Single-use inhaled vial granting 1d8 temporary hp, +2 enhancement Str, +4 insight on one fixed Craft/Knowledge/Profession skill, and +1 effective caster level for 10 minutes. Faint necromancy; CL 4th."
+page = 136
+
+# --- Potions, Oils & Wands (pp. 130, 132, 21 items) ---
+
+[[equipment]]
+id = "Potion of Healthful Rest"
+name = "Potion of Healthful Rest"
+cost_gp = 50.0
+weight_lb = 0.0
+type_tags = ["Magic", "Potion", "Consumable"]
+slot = "none"
+summary = "Potion of healthful rest (CL 1st): doubles natural HP and ability damage healing for 24 hours."
+page = 130
+
+[[equipment]]
+id = "Oil of Exacting Shot"
+name = "Oil of Exacting Shot"
+cost_gp = 100.0
+weight_lb = 0.0
+type_tags = ["Magic", "Potion", "Oil", "Consumable"]
+slot = "none"
+summary = "Oil of exacting shot (CL 2nd): ranged weapon ignores non-total concealment and auto-confirms crits vs. favored enemies for 2 minutes."
+page = 130
+
+[[equipment]]
+id = "Oil of Iron Silence"
+name = "Oil of Iron Silence"
+cost_gp = 300.0
+weight_lb = 0.0
+type_tags = ["Magic", "Potion", "Oil", "Consumable"]
+slot = "none"
+summary = "Oil of iron silence (CL 3rd): negates armor check penalty on Hide and Move Silently for 3 hours."
+page = 130
+
+[[equipment]]
+id = "Potion of Nature's Favor"
+name = "Potion of Nature's Favor"
+cost_gp = 300.0
+weight_lb = 0.0
+type_tags = ["Magic", "Potion", "Consumable"]
+slot = "none"
+summary = "Potion of nature's favor (CL 3rd): grants an animal +1 luck bonus on attack and damage rolls for 1 minute."
+page = 130
+
+[[equipment]]
+id = "Oil of Sonic Weapon"
+name = "Oil of Sonic Weapon"
+cost_gp = 300.0
+weight_lb = 0.0
+type_tags = ["Magic", "Potion", "Oil", "Consumable"]
+slot = "none"
+summary = "Oil of sonic weapon (CL 3rd): weapon deals +1d6 sonic damage for 3 minutes."
+page = 130
+
+[[equipment]]
+id = "Potion of Train Animal"
+name = "Potion of Train Animal"
+cost_gp = 300.0
+weight_lb = 0.0
+type_tags = ["Magic", "Potion", "Consumable"]
+slot = "none"
+summary = "Potion of train animal (CL 3rd): animal gains +1 temporary trick for 3 hours."
+page = 130
+
+[[equipment]]
+id = "Oil of Absorb Weapon"
+name = "Oil of Absorb Weapon"
+cost_gp = 750.0
+weight_lb = 0.0
+type_tags = ["Magic", "Potion", "Oil", "Consumable"]
+slot = "none"
+summary = "Oil of absorb weapon (CL 5th): hides a light weapon inside your arm for up to 5 hours."
+page = 130
+
+[[equipment]]
+id = "Oil of Entangling Staff"
+name = "Oil of Entangling Staff"
+cost_gp = 750.0
+weight_lb = 0.0
+type_tags = ["Magic", "Potion", "Oil", "Consumable"]
+slot = "none"
+summary = "Oil of entangling staff (CL 5th): quarterstaff grapples/constricts (+8 grapple, 2d6 damage) or entangles for 5 rounds."
+page = 130
+
+[[equipment]]
+id = "Wand of Golem Strike"
+name = "Wand of Golem Strike"
+cost_gp = 750.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wand"]
+slot = "none"
+summary = "50-charge wand of golem strike (1st-level spell, CL 1st)."
+page = 132
+
+[[equipment]]
+id = "Wand of Grave Strike"
+name = "Wand of Grave Strike"
+cost_gp = 750.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wand"]
+slot = "none"
+summary = "50-charge wand of grave strike (1st-level spell, CL 1st)."
+page = 132
+
+[[equipment]]
+id = "Wand of Hawkeye"
+name = "Wand of Hawkeye"
+cost_gp = 750.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wand"]
+slot = "none"
+summary = "50-charge wand of hawkeye (1st-level spell, CL 1st)."
+page = 132
+
+[[equipment]]
+id = "Wand of Healthful Rest"
+name = "Wand of Healthful Rest"
+cost_gp = 750.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wand"]
+slot = "none"
+summary = "50-charge wand of healthful rest (1st-level spell, CL 1st)."
+page = 132
+
+[[equipment]]
+id = "Wand of Vine Strike"
+name = "Wand of Vine Strike"
+cost_gp = 750.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wand"]
+slot = "none"
+summary = "50-charge wand of vine strike (1st-level spell, CL 1st)."
+page = 132
+
+[[equipment]]
+id = "Wand of Divine Insight"
+name = "Wand of Divine Insight"
+cost_gp = 4500.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wand"]
+slot = "none"
+summary = "50-charge wand of divine insight (2nd-level spell, CL 3rd)."
+page = 132
+
+[[equipment]]
+id = "Wand of Iron Silence"
+name = "Wand of Iron Silence"
+cost_gp = 4500.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wand"]
+slot = "none"
+summary = "50-charge wand of iron silence (2nd-level spell, CL 3rd)."
+page = 132
+
+[[equipment]]
+id = "Wand of Mindless Rage"
+name = "Wand of Mindless Rage"
+cost_gp = 4500.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wand"]
+slot = "none"
+summary = "50-charge wand of mindless rage (2nd-level spell, CL 3rd)."
+page = 132
+
+[[equipment]]
+id = "Wand of Nature's Favor"
+name = "Wand of Nature's Favor"
+cost_gp = 4500.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wand"]
+slot = "none"
+summary = "50-charge wand of nature's favor (2nd-level spell, CL 3rd)."
+page = 132
+
+[[equipment]]
+id = "Wand of Sonic Weapon"
+name = "Wand of Sonic Weapon"
+cost_gp = 4500.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wand"]
+slot = "none"
+summary = "50-charge wand of sonic weapon (2nd-level spell, CL 3rd)."
+page = 132
+
+[[equipment]]
+id = "Wand of Train Animal"
+name = "Wand of Train Animal"
+cost_gp = 4500.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wand"]
+slot = "none"
+summary = "50-charge wand of train animal (2nd-level spell, CL 3rd)."
+page = 132
+
+[[equipment]]
+id = "Wand of Wracking Touch"
+name = "Wand of Wracking Touch"
+cost_gp = 4500.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wand"]
+slot = "none"
+summary = "50-charge wand of wracking touch (2nd-level spell, CL 3rd)."
+page = 132
+
+[[equipment]]
+id = "Wand of Wraithstrike"
+name = "Wand of Wraithstrike"
+cost_gp = 4500.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wand"]
+slot = "none"
+summary = "50-charge wand of wraithstrike (2nd-level spell, CL 3rd)."
+page = 132

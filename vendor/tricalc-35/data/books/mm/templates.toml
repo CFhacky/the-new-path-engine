@@ -1,0 +1,840 @@
+format = "gladius.module"
+
+# D&D 3.5e Monster Manual I (Core Rulebook III) — Templates
+# Verified against Monster Manual v.3.5 RAW and Official Monster Manual Errata.
+
+[[templates]]
+id = "Celestial"
+name = "Celestial"
+kind = "inherited"
+playability = "playable"
+level_adjustment = 2
+stat_minimums = { INT = 3 }
+requires_living = true
+ability_rules = { INT = { floor = 3 } }
+cr_formula_hint = "HD<=3:+0, HD<=7:+1, HD>=8:+2"
+subtypes = ["Extraplanar"]
+vision = ["Darkvision (60 ft.)"]
+damage_reduction = [
+  { value = "5/magic", condition = { hit_dice = { min = 4, max = 11 } } },
+  { value = "10/magic", condition = { hit_dice = { min = 12 } } },
+]
+spell_resistance = "min(25,HD+5)"
+type_tags = ["Template", "Inherited"]
+effects = [
+  { phase = "template", action = { action = "grant_special_ability", name = "Smite Evil (Su)" }, source = { source = "Monster Manual, p.31", reason = "Celestial special attack" } },
+  { phase = "template", condition = { hit_dice = { max = 7 } }, action = { action = "grant_special_ability", name = "Resistance to Acid 5" }, source = { source = "Monster Manual, p.31", reason = "Celestial energy resistance (1-7 HD)" } },
+  { phase = "template", condition = { hit_dice = { max = 7 } }, action = { action = "grant_special_ability", name = "Resistance to Cold 5" }, source = { source = "Monster Manual, p.31", reason = "Celestial energy resistance (1-7 HD)" } },
+  { phase = "template", condition = { hit_dice = { max = 7 } }, action = { action = "grant_special_ability", name = "Resistance to Electricity 5" }, source = { source = "Monster Manual, p.31", reason = "Celestial energy resistance (1-7 HD)" } },
+  { phase = "template", condition = { hit_dice = { min = 8 } }, action = { action = "grant_special_ability", name = "Resistance to Acid 10" }, source = { source = "Monster Manual, p.31", reason = "Celestial energy resistance (8+ HD)" } },
+  { phase = "template", condition = { hit_dice = { min = 8 } }, action = { action = "grant_special_ability", name = "Resistance to Cold 10" }, source = { source = "Monster Manual, p.31", reason = "Celestial energy resistance (8+ HD)" } },
+  { phase = "template", condition = { hit_dice = { min = 8 } }, action = { action = "grant_special_ability", name = "Resistance to Electricity 10" }, source = { source = "Monster Manual, p.31", reason = "Celestial energy resistance (8+ HD)" } },
+]
+summary = "Inherited template for corporeal non-outsider good or neutral creatures (animals and vermin become magical beasts; extraplanar on the Material Plane). Gains darkvision 60 ft., resistance to acid/cold/electricity 5 (10 at 8+ HD), DR 5/magic (4-11 HD) or 10/magic (12+ HD), SR equal to HD + 5 (max 25), Smite Evil 1/day (+HD damage, max +20), and minimum Intelligence 3. CR +0 (1-3 HD), +1 (4-7 HD), or +2 (8+ HD); Level Adjustment +2."
+page = 31
+
+[[templates]]
+id = "Fiendish"
+name = "Fiendish"
+kind = "inherited"
+playability = "playable"
+level_adjustment = 2
+stat_minimums = { INT = 3 }
+requires_living = true
+ability_rules = { INT = { floor = 3 } }
+cr_formula_hint = "HD<=3:+0, HD<=7:+1, HD>=8:+2"
+subtypes = ["Extraplanar"]
+vision = ["Darkvision (60 ft.)"]
+damage_reduction = [
+  { value = "5/magic", condition = { hit_dice = { min = 4, max = 11 } } },
+  { value = "10/magic", condition = { hit_dice = { min = 12 } } },
+]
+spell_resistance = "min(25,HD+5)"
+type_tags = ["Template", "Inherited"]
+effects = [
+  { phase = "template", action = { action = "grant_special_ability", name = "Smite Good (Su)" }, source = { source = "Monster Manual, p.107", reason = "Fiendish special attack" } },
+  { phase = "template", condition = { hit_dice = { max = 7 } }, action = { action = "grant_special_ability", name = "Resistance to Cold 5" }, source = { source = "Monster Manual, p.107", reason = "Fiendish energy resistance (1-7 HD)" } },
+  { phase = "template", condition = { hit_dice = { max = 7 } }, action = { action = "grant_special_ability", name = "Resistance to Fire 5" }, source = { source = "Monster Manual, p.107", reason = "Fiendish energy resistance (1-7 HD)" } },
+  { phase = "template", condition = { hit_dice = { min = 8 } }, action = { action = "grant_special_ability", name = "Resistance to Cold 10" }, source = { source = "Monster Manual, p.107", reason = "Fiendish energy resistance (8+ HD)" } },
+  { phase = "template", condition = { hit_dice = { min = 8 } }, action = { action = "grant_special_ability", name = "Resistance to Fire 10" }, source = { source = "Monster Manual, p.107", reason = "Fiendish energy resistance (8+ HD)" } },
+]
+summary = "Inherited template for corporeal non-outsider evil or neutral creatures (animals and vermin become magical beasts; extraplanar on the Material Plane). Gains darkvision 60 ft., resistance to cold/fire 5 (10 at 8+ HD), DR 5/magic (4-11 HD) or 10/magic (12+ HD), SR equal to HD + 5 (max 25), Smite Good 1/day (+HD damage, max +20), and minimum Intelligence 3. CR +0 (1-3 HD), +1 (4-7 HD), or +2 (8+ HD); Level Adjustment +2."
+page = 107
+
+[[templates]]
+id = "Ghost"
+name = "Ghost"
+kind = "acquired"
+playability = "playable"
+level_adjustment = 5
+cr_adjustment = 2
+ability_adjustments = { CHA = 4 }
+hit_die_override = "d12"
+type_override = "Undead"
+type_rewrite = "Undead"
+requires_living = true
+ability_rules = { CON = "nonability", CHA = { delta = 4 } }
+hit_die_transform = { override_all = 12 }
+movement_transforms = [
+  { add_mode = { mode = "fly", feet = 30 } },
+]
+cr_formula_hint = "+2"
+subtypes = ["Incorporeal"]
+vision = ["Darkvision (60 ft.)"]
+type_tags = ["Template", "Acquired"]
+requirements = [
+  { stat = { stat = "CHA", min = 6 } },
+]
+effects = [
+  { phase = "template", action = { action = "modify_formula", target = "COMBAT.AC", expression = "max(CHA,1)", bonus_type = "Deflection", source = { source = "Monster Manual, p.118", reason = "Ghost deflection bonus to AC" } }, source = { source = "Monster Manual, p.118", reason = "Ghost deflection bonus to AC" } },
+  { phase = "template", action = { action = "modify", modifier = { target = "SKILL.Hide", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.118", reason = "Ghost racial skill bonus" } } }, source = { source = "Monster Manual, p.118", reason = "Ghost racial skill bonus" } },
+  { phase = "template", action = { action = "modify", modifier = { target = "SKILL.Listen", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.118", reason = "Ghost racial skill bonus" } } }, source = { source = "Monster Manual, p.118", reason = "Ghost racial skill bonus" } },
+  { phase = "template", action = { action = "modify", modifier = { target = "SKILL.Search", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.118", reason = "Ghost racial skill bonus" } } }, source = { source = "Monster Manual, p.118", reason = "Ghost racial skill bonus" } },
+  { phase = "template", action = { action = "modify", modifier = { target = "SKILL.Spot", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.118", reason = "Ghost racial skill bonus" } } }, source = { source = "Monster Manual, p.118", reason = "Ghost racial skill bonus" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Manifestation (Su)" }, source = { source = "Monster Manual, p.118", reason = "Ghost special quality" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Rejuvenation (Su)" }, source = { source = "Monster Manual, p.118", reason = "Ghost special quality" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Turn Resistance +4 (Ex)" }, source = { source = "Monster Manual, p.118", reason = "Ghost special quality" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "1d3 Ghost Special Attacks (Su)" }, source = { source = "Monster Manual, p.116", reason = "Ghost special attacks" } },
+]
+summary = "Acquired undead template (requires Charisma 6+). Type becomes Undead (Incorporeal), all Hit Dice become d12, no Constitution score, gains Fly 30 ft. (perfect), deflection AC equal to Charisma bonus (minimum +1), Cha +4, +8 racial bonus on Hide/Listen/Search/Spot, Turn Resistance +4, Manifestation, Rejuvenation, and 1d3 ghost special attacks. CR +2; Level Adjustment +5."
+page = 116
+
+[[templates]]
+id = "Half-Celestial"
+name = "Half-Celestial"
+kind = "inherited"
+playability = "playable"
+level_adjustment = 4
+ability_adjustments = { STR = 4, DEX = 2, CON = 4, INT = 2, WIS = 4, CHA = 4 }
+stat_minimums = { INT = 4 }
+type_override = "Outsider"
+type_rewrite = "Outsider"
+requires_living = true
+ability_rules = { STR = { delta = 4 }, DEX = { delta = 2 }, CON = { delta = 4 }, INT = { delta = 2 }, WIS = { delta = 4 }, CHA = { delta = 4 } }
+movement_transforms = [
+  { scale_from_land = { mode = "fly", numerator = 2, denominator = 1, maneuverability = "good" } },
+]
+cr_formula_hint = "HD<=5:+1, HD<=10:+2, HD>=11:+3"
+subtypes = ["Native"]
+vision = ["Darkvision (60 ft.)"]
+damage_reduction = [
+  { value = "5/magic", condition = { hit_dice = { max = 11 } } },
+  { value = "10/magic", condition = { hit_dice = { min = 12 } } },
+]
+spell_resistance = "min(35,HD+10)"
+type_tags = ["Template", "Inherited"]
+effects = [
+  { phase = "template", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual, p.144", reason = "Half-Celestial natural armor" } } }, source = { source = "Monster Manual, p.144", reason = "Half-Celestial natural armor" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Wings (Fly 2x Base Land Speed, Good)" }, source = { source = "Monster Manual, p.144", reason = "Half-Celestial flight" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Daylight (Su)" }, source = { source = "Monster Manual, p.144", reason = "Half-Celestial special quality" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Smite Evil (Su)" }, source = { source = "Monster Manual, p.144", reason = "Half-Celestial special attack" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Immunity to Disease" }, source = { source = "Monster Manual, p.144", reason = "Half-Celestial immunity" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "+4 Racial Bonus on Saves vs. Poison" }, source = { source = "Monster Manual, p.144", reason = "Half-Celestial poison resistance" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Resistance to Acid 10" }, source = { source = "Monster Manual, p.144", reason = "Half-Celestial energy resistance" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Resistance to Cold 10" }, source = { source = "Monster Manual, p.144", reason = "Half-Celestial energy resistance" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Resistance to Electricity 10" }, source = { source = "Monster Manual, p.144", reason = "Half-Celestial energy resistance" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Spell-Like Abilities (Half-Celestial)" }, source = { source = "Monster Manual, p.144", reason = "Half-Celestial SLAs by HD (Int/Wis 8+)" } },
+]
+summary = "Inherited outsider (native) template for living corporeal creatures (Int 4+). Str +4, Dex +2, Con +4, Int +2, Wis +4, Cha +4; +1 natural armor; feathered wings (fly 2x base land speed, good); darkvision 60 ft.; Daylight at will; Smite Evil 1/day; immunity to disease; +4 racial bonus on saves vs. poison; resistance to acid/cold/electricity 10; DR 5/magic (1-11 HD) or 10/magic (12+ HD); SR HD + 10 (max 35); HD-scaled SLAs (Protection from Evil, Bless, Aid, Detect Evil, Cure Serious Wounds, Neutralize Poison, Holy Smite, Remove Disease, Dispel Evil, Holy Word, Holy Aura, Hallow, Mass Charm Monster, Summon Monster IX, Resurrection). CR +1 (1-5 HD), +2 (6-10 HD), +3 (11+ HD); LA +4."
+page = 144
+
+[[templates]]
+id = "Half-Dragon (Black)"
+name = "Half-Dragon (Black)"
+kind = "inherited"
+playability = "playable"
+level_adjustment = 3
+cr_adjustment = 2
+ability_adjustments = { STR = 8, CON = 2, INT = 2, CHA = 2 }
+type_override = "Dragon"
+type_rewrite = "Dragon"
+requires_living = true
+ability_rules = { STR = { delta = 8 }, CON = { delta = 2 }, INT = { delta = 2 }, CHA = { delta = 2 } }
+hit_die_transform = { step_racial_only = 1 }
+cr_formula_hint = "+2 (min CR 3)"
+vision = ["Darkvision (60 ft.)", "Low-Light"]
+natural_attacks = [
+  { name = "Claw", count = 2, damage = "1d4", types = ["Weapon", "Natural", "Melee", "Piercing", "Slashing"] },
+  { name = "Bite", count = 1, damage = "1d6", types = ["Weapon", "Natural", "Melee", "Bludgeoning", "Piercing", "Slashing"] },
+]
+type_tags = ["Template", "Inherited"]
+effects = [
+  { phase = "template", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual, p.146", reason = "Half-Dragon natural armor" } } }, source = { source = "Monster Manual, p.146", reason = "Half-Dragon natural armor" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Breath Weapon (Su): 60-ft. Line of Acid (6d8, 1/day)" }, source = { source = "Monster Manual, p.146", reason = "Black Half-Dragon breath weapon" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Immunity to Acid" }, source = { source = "Monster Manual, p.146", reason = "Black Half-Dragon energy immunity" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Immunity to Sleep and Paralysis" }, source = { source = "Monster Manual, p.146", reason = "Half-Dragon immunities" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Wings (Fly 2x Land Speed max 120 ft., Average; Large+)" }, source = { source = "Monster Manual, p.146", reason = "Half-Dragon flight" } },
+]
+summary = "Inherited dragon template (usually Chaotic Evil). Type becomes Dragon; racial Hit Dice increase by one die size (max d12) with 6 + Int skill points per RHD. Str +8, Con +2, Int +2, Cha +2; +4 natural armor; darkvision 60 ft. and low-light vision; two claws and bite (scales by size; Medium 1d4/1d6); Large+ creatures gain wings (fly 2x land speed, max 120 ft., average); 1/day 60-ft. line of acid (6d8, Reflex DC 10 + 1/2 RHD + Con half); immunity to acid, sleep, and paralysis. CR +2; LA +3."
+page = 146
+
+[[templates]]
+id = "Half-Dragon (Blue)"
+name = "Half-Dragon (Blue)"
+kind = "inherited"
+playability = "playable"
+level_adjustment = 3
+cr_adjustment = 2
+ability_adjustments = { STR = 8, CON = 2, INT = 2, CHA = 2 }
+type_override = "Dragon"
+type_rewrite = "Dragon"
+requires_living = true
+ability_rules = { STR = { delta = 8 }, CON = { delta = 2 }, INT = { delta = 2 }, CHA = { delta = 2 } }
+hit_die_transform = { step_racial_only = 1 }
+cr_formula_hint = "+2 (min CR 3)"
+vision = ["Darkvision (60 ft.)", "Low-Light"]
+natural_attacks = [
+  { name = "Claw", count = 2, damage = "1d4", types = ["Weapon", "Natural", "Melee", "Piercing", "Slashing"] },
+  { name = "Bite", count = 1, damage = "1d6", types = ["Weapon", "Natural", "Melee", "Bludgeoning", "Piercing", "Slashing"] },
+]
+type_tags = ["Template", "Inherited"]
+effects = [
+  { phase = "template", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual, p.146", reason = "Half-Dragon natural armor" } } }, source = { source = "Monster Manual, p.146", reason = "Half-Dragon natural armor" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Breath Weapon (Su): 60-ft. Line of Lightning (6d8, 1/day)" }, source = { source = "Monster Manual, p.146", reason = "Blue Half-Dragon breath weapon" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Immunity to Electricity" }, source = { source = "Monster Manual, p.146", reason = "Blue Half-Dragon energy immunity" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Immunity to Sleep and Paralysis" }, source = { source = "Monster Manual, p.146", reason = "Half-Dragon immunities" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Wings (Fly 2x Land Speed max 120 ft., Average; Large+)" }, source = { source = "Monster Manual, p.146", reason = "Half-Dragon flight" } },
+]
+summary = "Inherited dragon template (usually Lawful Evil). Type becomes Dragon; racial Hit Dice increase by one die size (max d12) with 6 + Int skill points per RHD. Str +8, Con +2, Int +2, Cha +2; +4 natural armor; darkvision 60 ft. and low-light vision; two claws and bite (scales by size; Medium 1d4/1d6); Large+ creatures gain wings (fly 2x land speed, max 120 ft., average); 1/day 60-ft. line of lightning (6d8, Reflex DC 10 + 1/2 RHD + Con half); immunity to electricity, sleep, and paralysis. CR +2; LA +3."
+page = 146
+
+[[templates]]
+id = "Half-Dragon (Green)"
+name = "Half-Dragon (Green)"
+kind = "inherited"
+playability = "playable"
+level_adjustment = 3
+cr_adjustment = 2
+ability_adjustments = { STR = 8, CON = 2, INT = 2, CHA = 2 }
+type_override = "Dragon"
+type_rewrite = "Dragon"
+requires_living = true
+ability_rules = { STR = { delta = 8 }, CON = { delta = 2 }, INT = { delta = 2 }, CHA = { delta = 2 } }
+hit_die_transform = { step_racial_only = 1 }
+cr_formula_hint = "+2 (min CR 3)"
+vision = ["Darkvision (60 ft.)", "Low-Light"]
+natural_attacks = [
+  { name = "Claw", count = 2, damage = "1d4", types = ["Weapon", "Natural", "Melee", "Piercing", "Slashing"] },
+  { name = "Bite", count = 1, damage = "1d6", types = ["Weapon", "Natural", "Melee", "Bludgeoning", "Piercing", "Slashing"] },
+]
+type_tags = ["Template", "Inherited"]
+effects = [
+  { phase = "template", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual, p.146", reason = "Half-Dragon natural armor" } } }, source = { source = "Monster Manual, p.146", reason = "Half-Dragon natural armor" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Breath Weapon (Su): 30-ft. Cone of Acid Gas (6d8, 1/day)" }, source = { source = "Monster Manual, p.146", reason = "Green Half-Dragon breath weapon" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Immunity to Acid" }, source = { source = "Monster Manual, p.146", reason = "Green Half-Dragon energy immunity" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Immunity to Sleep and Paralysis" }, source = { source = "Monster Manual, p.146", reason = "Half-Dragon immunities" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Wings (Fly 2x Land Speed max 120 ft., Average; Large+)" }, source = { source = "Monster Manual, p.146", reason = "Half-Dragon flight" } },
+]
+summary = "Inherited dragon template (usually Lawful Evil). Type becomes Dragon; racial Hit Dice increase by one die size (max d12) with 6 + Int skill points per RHD. Str +8, Con +2, Int +2, Cha +2; +4 natural armor; darkvision 60 ft. and low-light vision; two claws and bite (scales by size; Medium 1d4/1d6); Large+ creatures gain wings (fly 2x land speed, max 120 ft., average); 1/day 30-ft. cone of corrosive acid gas (6d8, Reflex DC 10 + 1/2 RHD + Con half); immunity to acid, sleep, and paralysis. CR +2; LA +3."
+page = 146
+
+[[templates]]
+id = "Half-Dragon (Red)"
+name = "Half-Dragon (Red)"
+kind = "inherited"
+playability = "playable"
+level_adjustment = 3
+cr_adjustment = 2
+ability_adjustments = { STR = 8, CON = 2, INT = 2, CHA = 2 }
+type_override = "Dragon"
+type_rewrite = "Dragon"
+requires_living = true
+ability_rules = { STR = { delta = 8 }, CON = { delta = 2 }, INT = { delta = 2 }, CHA = { delta = 2 } }
+hit_die_transform = { step_racial_only = 1 }
+cr_formula_hint = "+2 (min CR 3)"
+vision = ["Darkvision (60 ft.)", "Low-Light"]
+natural_attacks = [
+  { name = "Claw", count = 2, damage = "1d4", types = ["Weapon", "Natural", "Melee", "Piercing", "Slashing"] },
+  { name = "Bite", count = 1, damage = "1d6", types = ["Weapon", "Natural", "Melee", "Bludgeoning", "Piercing", "Slashing"] },
+]
+type_tags = ["Template", "Inherited"]
+effects = [
+  { phase = "template", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual, p.146", reason = "Half-Dragon natural armor" } } }, source = { source = "Monster Manual, p.146", reason = "Half-Dragon natural armor" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Breath Weapon (Su): 30-ft. Cone of Fire (6d8, 1/day)" }, source = { source = "Monster Manual, p.146", reason = "Red Half-Dragon breath weapon" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Immunity to Fire" }, source = { source = "Monster Manual, p.146", reason = "Red Half-Dragon energy immunity" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Immunity to Sleep and Paralysis" }, source = { source = "Monster Manual, p.146", reason = "Half-Dragon immunities" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Wings (Fly 2x Land Speed max 120 ft., Average; Large+)" }, source = { source = "Monster Manual, p.146", reason = "Half-Dragon flight" } },
+]
+summary = "Inherited dragon template (usually Chaotic Evil). Type becomes Dragon; racial Hit Dice increase by one die size (max d12) with 6 + Int skill points per RHD. Str +8, Con +2, Int +2, Cha +2; +4 natural armor; darkvision 60 ft. and low-light vision; two claws and bite (scales by size; Medium 1d4/1d6); Large+ creatures gain wings (fly 2x land speed, max 120 ft., average); 1/day 30-ft. cone of fire (6d8, Reflex DC 10 + 1/2 RHD + Con half); immunity to fire, sleep, and paralysis. CR +2; LA +3."
+page = 146
+
+[[templates]]
+id = "Half-Dragon (White)"
+name = "Half-Dragon (White)"
+kind = "inherited"
+playability = "playable"
+level_adjustment = 3
+cr_adjustment = 2
+ability_adjustments = { STR = 8, CON = 2, INT = 2, CHA = 2 }
+type_override = "Dragon"
+type_rewrite = "Dragon"
+requires_living = true
+ability_rules = { STR = { delta = 8 }, CON = { delta = 2 }, INT = { delta = 2 }, CHA = { delta = 2 } }
+hit_die_transform = { step_racial_only = 1 }
+cr_formula_hint = "+2 (min CR 3)"
+vision = ["Darkvision (60 ft.)", "Low-Light"]
+natural_attacks = [
+  { name = "Claw", count = 2, damage = "1d4", types = ["Weapon", "Natural", "Melee", "Piercing", "Slashing"] },
+  { name = "Bite", count = 1, damage = "1d6", types = ["Weapon", "Natural", "Melee", "Bludgeoning", "Piercing", "Slashing"] },
+]
+type_tags = ["Template", "Inherited"]
+effects = [
+  { phase = "template", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual, p.146", reason = "Half-Dragon natural armor" } } }, source = { source = "Monster Manual, p.146", reason = "Half-Dragon natural armor" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Breath Weapon (Su): 30-ft. Cone of Cold (6d8, 1/day)" }, source = { source = "Monster Manual, p.146", reason = "White Half-Dragon breath weapon" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Immunity to Cold" }, source = { source = "Monster Manual, p.146", reason = "White Half-Dragon energy immunity" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Immunity to Sleep and Paralysis" }, source = { source = "Monster Manual, p.146", reason = "Half-Dragon immunities" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Wings (Fly 2x Land Speed max 120 ft., Average; Large+)" }, source = { source = "Monster Manual, p.146", reason = "Half-Dragon flight" } },
+]
+summary = "Inherited dragon template (usually Chaotic Evil). Type becomes Dragon; racial Hit Dice increase by one die size (max d12) with 6 + Int skill points per RHD. Str +8, Con +2, Int +2, Cha +2; +4 natural armor; darkvision 60 ft. and low-light vision; two claws and bite (scales by size; Medium 1d4/1d6); Large+ creatures gain wings (fly 2x land speed, max 120 ft., average); 1/day 30-ft. cone of cold (6d8, Reflex DC 10 + 1/2 RHD + Con half); immunity to cold, sleep, and paralysis. CR +2; LA +3."
+page = 146
+
+[[templates]]
+id = "Half-Dragon (Brass)"
+name = "Half-Dragon (Brass)"
+kind = "inherited"
+playability = "playable"
+level_adjustment = 3
+cr_adjustment = 2
+ability_adjustments = { STR = 8, CON = 2, INT = 2, CHA = 2 }
+type_override = "Dragon"
+type_rewrite = "Dragon"
+requires_living = true
+ability_rules = { STR = { delta = 8 }, CON = { delta = 2 }, INT = { delta = 2 }, CHA = { delta = 2 } }
+hit_die_transform = { step_racial_only = 1 }
+cr_formula_hint = "+2 (min CR 3)"
+vision = ["Darkvision (60 ft.)", "Low-Light"]
+natural_attacks = [
+  { name = "Claw", count = 2, damage = "1d4", types = ["Weapon", "Natural", "Melee", "Piercing", "Slashing"] },
+  { name = "Bite", count = 1, damage = "1d6", types = ["Weapon", "Natural", "Melee", "Bludgeoning", "Piercing", "Slashing"] },
+]
+type_tags = ["Template", "Inherited"]
+effects = [
+  { phase = "template", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual, p.146", reason = "Half-Dragon natural armor" } } }, source = { source = "Monster Manual, p.146", reason = "Half-Dragon natural armor" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Breath Weapon (Su): 60-ft. Line of Fire (6d8, 1/day)" }, source = { source = "Monster Manual, p.146", reason = "Brass Half-Dragon breath weapon" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Immunity to Fire" }, source = { source = "Monster Manual, p.146", reason = "Brass Half-Dragon energy immunity" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Immunity to Sleep and Paralysis" }, source = { source = "Monster Manual, p.146", reason = "Half-Dragon immunities" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Wings (Fly 2x Land Speed max 120 ft., Average; Large+)" }, source = { source = "Monster Manual, p.146", reason = "Half-Dragon flight" } },
+]
+summary = "Inherited dragon template (usually Chaotic Good). Type becomes Dragon; racial Hit Dice increase by one die size (max d12) with 6 + Int skill points per RHD. Str +8, Con +2, Int +2, Cha +2; +4 natural armor; darkvision 60 ft. and low-light vision; two claws and bite (scales by size; Medium 1d4/1d6); Large+ creatures gain wings (fly 2x land speed, max 120 ft., average); 1/day 60-ft. line of fire (6d8, Reflex DC 10 + 1/2 RHD + Con half); immunity to fire, sleep, and paralysis. CR +2; LA +3."
+page = 146
+
+[[templates]]
+id = "Half-Dragon (Bronze)"
+name = "Half-Dragon (Bronze)"
+kind = "inherited"
+playability = "playable"
+level_adjustment = 3
+cr_adjustment = 2
+ability_adjustments = { STR = 8, CON = 2, INT = 2, CHA = 2 }
+type_override = "Dragon"
+type_rewrite = "Dragon"
+requires_living = true
+ability_rules = { STR = { delta = 8 }, CON = { delta = 2 }, INT = { delta = 2 }, CHA = { delta = 2 } }
+hit_die_transform = { step_racial_only = 1 }
+cr_formula_hint = "+2 (min CR 3)"
+vision = ["Darkvision (60 ft.)", "Low-Light"]
+natural_attacks = [
+  { name = "Claw", count = 2, damage = "1d4", types = ["Weapon", "Natural", "Melee", "Piercing", "Slashing"] },
+  { name = "Bite", count = 1, damage = "1d6", types = ["Weapon", "Natural", "Melee", "Bludgeoning", "Piercing", "Slashing"] },
+]
+type_tags = ["Template", "Inherited"]
+effects = [
+  { phase = "template", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual, p.146", reason = "Half-Dragon natural armor" } } }, source = { source = "Monster Manual, p.146", reason = "Half-Dragon natural armor" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Breath Weapon (Su): 60-ft. Line of Lightning (6d8, 1/day)" }, source = { source = "Monster Manual, p.146", reason = "Bronze Half-Dragon breath weapon" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Immunity to Electricity" }, source = { source = "Monster Manual, p.146", reason = "Bronze Half-Dragon energy immunity" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Immunity to Sleep and Paralysis" }, source = { source = "Monster Manual, p.146", reason = "Half-Dragon immunities" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Wings (Fly 2x Land Speed max 120 ft., Average; Large+)" }, source = { source = "Monster Manual, p.146", reason = "Half-Dragon flight" } },
+]
+summary = "Inherited dragon template (usually Lawful Good). Type becomes Dragon; racial Hit Dice increase by one die size (max d12) with 6 + Int skill points per RHD. Str +8, Con +2, Int +2, Cha +2; +4 natural armor; darkvision 60 ft. and low-light vision; two claws and bite (scales by size; Medium 1d4/1d6); Large+ creatures gain wings (fly 2x land speed, max 120 ft., average); 1/day 60-ft. line of lightning (6d8, Reflex DC 10 + 1/2 RHD + Con half); immunity to electricity, sleep, and paralysis. CR +2; LA +3."
+page = 146
+
+[[templates]]
+id = "Half-Dragon (Copper)"
+name = "Half-Dragon (Copper)"
+kind = "inherited"
+playability = "playable"
+level_adjustment = 3
+cr_adjustment = 2
+ability_adjustments = { STR = 8, CON = 2, INT = 2, CHA = 2 }
+type_override = "Dragon"
+type_rewrite = "Dragon"
+requires_living = true
+ability_rules = { STR = { delta = 8 }, CON = { delta = 2 }, INT = { delta = 2 }, CHA = { delta = 2 } }
+hit_die_transform = { step_racial_only = 1 }
+cr_formula_hint = "+2 (min CR 3)"
+vision = ["Darkvision (60 ft.)", "Low-Light"]
+natural_attacks = [
+  { name = "Claw", count = 2, damage = "1d4", types = ["Weapon", "Natural", "Melee", "Piercing", "Slashing"] },
+  { name = "Bite", count = 1, damage = "1d6", types = ["Weapon", "Natural", "Melee", "Bludgeoning", "Piercing", "Slashing"] },
+]
+type_tags = ["Template", "Inherited"]
+effects = [
+  { phase = "template", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual, p.146", reason = "Half-Dragon natural armor" } } }, source = { source = "Monster Manual, p.146", reason = "Half-Dragon natural armor" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Breath Weapon (Su): 60-ft. Line of Acid (6d8, 1/day)" }, source = { source = "Monster Manual, p.146", reason = "Copper Half-Dragon breath weapon" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Immunity to Acid" }, source = { source = "Monster Manual, p.146", reason = "Copper Half-Dragon energy immunity" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Immunity to Sleep and Paralysis" }, source = { source = "Monster Manual, p.146", reason = "Half-Dragon immunities" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Wings (Fly 2x Land Speed max 120 ft., Average; Large+)" }, source = { source = "Monster Manual, p.146", reason = "Half-Dragon flight" } },
+]
+summary = "Inherited dragon template (usually Chaotic Good). Type becomes Dragon; racial Hit Dice increase by one die size (max d12) with 6 + Int skill points per RHD. Str +8, Con +2, Int +2, Cha +2; +4 natural armor; darkvision 60 ft. and low-light vision; two claws and bite (scales by size; Medium 1d4/1d6); Large+ creatures gain wings (fly 2x land speed, max 120 ft., average); 1/day 60-ft. line of acid (6d8, Reflex DC 10 + 1/2 RHD + Con half); immunity to acid, sleep, and paralysis. CR +2; LA +3."
+page = 146
+
+[[templates]]
+id = "Half-Dragon (Gold)"
+name = "Half-Dragon (Gold)"
+kind = "inherited"
+playability = "playable"
+level_adjustment = 3
+cr_adjustment = 2
+ability_adjustments = { STR = 8, CON = 2, INT = 2, CHA = 2 }
+type_override = "Dragon"
+type_rewrite = "Dragon"
+requires_living = true
+ability_rules = { STR = { delta = 8 }, CON = { delta = 2 }, INT = { delta = 2 }, CHA = { delta = 2 } }
+hit_die_transform = { step_racial_only = 1 }
+cr_formula_hint = "+2 (min CR 3)"
+vision = ["Darkvision (60 ft.)", "Low-Light"]
+natural_attacks = [
+  { name = "Claw", count = 2, damage = "1d4", types = ["Weapon", "Natural", "Melee", "Piercing", "Slashing"] },
+  { name = "Bite", count = 1, damage = "1d6", types = ["Weapon", "Natural", "Melee", "Bludgeoning", "Piercing", "Slashing"] },
+]
+type_tags = ["Template", "Inherited"]
+effects = [
+  { phase = "template", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual, p.146", reason = "Half-Dragon natural armor" } } }, source = { source = "Monster Manual, p.146", reason = "Half-Dragon natural armor" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Breath Weapon (Su): 30-ft. Cone of Fire (6d8, 1/day)" }, source = { source = "Monster Manual, p.146", reason = "Gold Half-Dragon breath weapon" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Immunity to Fire" }, source = { source = "Monster Manual, p.146", reason = "Gold Half-Dragon energy immunity" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Immunity to Sleep and Paralysis" }, source = { source = "Monster Manual, p.146", reason = "Half-Dragon immunities" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Wings (Fly 2x Land Speed max 120 ft., Average; Large+)" }, source = { source = "Monster Manual, p.146", reason = "Half-Dragon flight" } },
+]
+summary = "Inherited dragon template (usually Lawful Good). Type becomes Dragon; racial Hit Dice increase by one die size (max d12) with 6 + Int skill points per RHD. Str +8, Con +2, Int +2, Cha +2; +4 natural armor; darkvision 60 ft. and low-light vision; two claws and bite (scales by size; Medium 1d4/1d6); Large+ creatures gain wings (fly 2x land speed, max 120 ft., average); 1/day 30-ft. cone of fire (6d8, Reflex DC 10 + 1/2 RHD + Con half); immunity to fire, sleep, and paralysis. CR +2; LA +3."
+page = 146
+
+[[templates]]
+id = "Half-Dragon (Silver)"
+name = "Half-Dragon (Silver)"
+kind = "inherited"
+playability = "playable"
+level_adjustment = 3
+cr_adjustment = 2
+ability_adjustments = { STR = 8, CON = 2, INT = 2, CHA = 2 }
+type_override = "Dragon"
+type_rewrite = "Dragon"
+requires_living = true
+ability_rules = { STR = { delta = 8 }, CON = { delta = 2 }, INT = { delta = 2 }, CHA = { delta = 2 } }
+hit_die_transform = { step_racial_only = 1 }
+cr_formula_hint = "+2 (min CR 3)"
+vision = ["Darkvision (60 ft.)", "Low-Light"]
+natural_attacks = [
+  { name = "Claw", count = 2, damage = "1d4", types = ["Weapon", "Natural", "Melee", "Piercing", "Slashing"] },
+  { name = "Bite", count = 1, damage = "1d6", types = ["Weapon", "Natural", "Melee", "Bludgeoning", "Piercing", "Slashing"] },
+]
+type_tags = ["Template", "Inherited"]
+effects = [
+  { phase = "template", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual, p.146", reason = "Half-Dragon natural armor" } } }, source = { source = "Monster Manual, p.146", reason = "Half-Dragon natural armor" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Breath Weapon (Su): 30-ft. Cone of Cold (6d8, 1/day)" }, source = { source = "Monster Manual, p.146", reason = "Silver Half-Dragon breath weapon" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Immunity to Cold" }, source = { source = "Monster Manual, p.146", reason = "Silver Half-Dragon energy immunity" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Immunity to Sleep and Paralysis" }, source = { source = "Monster Manual, p.146", reason = "Half-Dragon immunities" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Wings (Fly 2x Land Speed max 120 ft., Average; Large+)" }, source = { source = "Monster Manual, p.146", reason = "Half-Dragon flight" } },
+]
+summary = "Inherited dragon template (usually Lawful Good). Type becomes Dragon; racial Hit Dice increase by one die size (max d12) with 6 + Int skill points per RHD. Str +8, Con +2, Int +2, Cha +2; +4 natural armor; darkvision 60 ft. and low-light vision; two claws and bite (scales by size; Medium 1d4/1d6); Large+ creatures gain wings (fly 2x land speed, max 120 ft., average); 1/day 30-ft. cone of cold (6d8, Reflex DC 10 + 1/2 RHD + Con half); immunity to cold, sleep, and paralysis. CR +2; LA +3."
+page = 146
+
+[[templates]]
+id = "Half-Fiend"
+name = "Half-Fiend"
+kind = "inherited"
+playability = "playable"
+level_adjustment = 4
+ability_adjustments = { STR = 4, DEX = 4, CON = 2, INT = 4, CHA = 2 }
+stat_minimums = { INT = 4 }
+type_override = "Outsider"
+type_rewrite = "Outsider"
+requires_living = true
+ability_rules = { STR = { delta = 4 }, DEX = { delta = 4 }, CON = { delta = 2 }, INT = { delta = 4 }, CHA = { delta = 2 } }
+movement_transforms = [
+  { scale_from_land = { mode = "fly", numerator = 1, denominator = 1, maneuverability = "average" } },
+]
+cr_formula_hint = "HD<=4:+1, HD<=10:+2, HD>=11:+3"
+subtypes = ["Native"]
+vision = ["Darkvision (60 ft.)"]
+damage_reduction = [
+  { value = "5/magic", condition = { hit_dice = { max = 11 } } },
+  { value = "10/magic", condition = { hit_dice = { min = 12 } } },
+]
+spell_resistance = "min(35,HD+10)"
+natural_attacks = [
+  { name = "Claw", count = 2, damage = "1d4", types = ["Weapon", "Natural", "Melee", "Piercing", "Slashing"] },
+  { name = "Bite", count = 1, damage = "1d6", types = ["Weapon", "Natural", "Melee", "Bludgeoning", "Piercing", "Slashing"] },
+]
+type_tags = ["Template", "Inherited"]
+effects = [
+  { phase = "template", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual, p.147", reason = "Half-Fiend natural armor" } } }, source = { source = "Monster Manual, p.147", reason = "Half-Fiend natural armor" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Bat-Like Wings (Fly = Base Land Speed, Average)" }, source = { source = "Monster Manual, p.147", reason = "Half-Fiend flight" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Smite Good (Su)" }, source = { source = "Monster Manual, p.147", reason = "Half-Fiend special attack" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Immunity to Poison" }, source = { source = "Monster Manual, p.147", reason = "Half-Fiend immunity" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Resistance to Acid 10" }, source = { source = "Monster Manual, p.147", reason = "Half-Fiend energy resistance" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Resistance to Cold 10" }, source = { source = "Monster Manual, p.147", reason = "Half-Fiend energy resistance" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Resistance to Electricity 10" }, source = { source = "Monster Manual, p.147", reason = "Half-Fiend energy resistance" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Resistance to Fire 10" }, source = { source = "Monster Manual, p.147", reason = "Half-Fiend energy resistance" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Spell-Like Abilities (Half-Fiend)" }, source = { source = "Monster Manual, p.147", reason = "Half-Fiend SLAs by HD (Int/Wis 8+)" } },
+]
+summary = "Inherited outsider (native) template for living corporeal creatures (Int 4+). Str +4, Dex +4, Con +2, Int +4, Cha +2; +1 natural armor; two claws and bite (scales by size; Medium 1d4/1d6); bat-like wings (fly equal to base land speed, average); darkvision 60 ft.; Smite Good 1/day; immunity to poison; resistance to acid/cold/electricity/fire 10; DR 5/magic (1-11 HD) or 10/magic (12+ HD); SR HD + 10 (max 35); HD-scaled SLAs (Darkness, Desecrate, Unholy Blight, Poison, Contagion, Blasphemy, Unholy Aura, Unhallow, Horrid Wilting, Summon Monster IX, Destruction). CR +1 (1-4 HD), +2 (5-10 HD), +3 (11+ HD); LA +4."
+page = 147
+
+[[templates]]
+id = "Lich"
+name = "Lich"
+kind = "acquired"
+playability = "playable"
+level_adjustment = 4
+cr_adjustment = 2
+ability_adjustments = { INT = 2, WIS = 2, CHA = 2 }
+hit_die_override = "d12"
+type_override = "Undead"
+type_rewrite = "Undead"
+requires_living = true
+ability_rules = { CON = "nonability", INT = { delta = 2 }, WIS = { delta = 2 }, CHA = { delta = 2 } }
+hit_die_transform = { override_all = 12 }
+cr_formula_hint = "+2"
+vision = ["Darkvision (60 ft.)"]
+damage_reduction = ["15/bludgeoning and magic"]
+type_tags = ["Template", "Acquired"]
+effects = [
+  { phase = "template", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 5, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual, p.166", reason = "Lich natural armor" } } }, source = { source = "Monster Manual, p.166", reason = "Lich natural armor" } },
+  { phase = "template", action = { action = "modify", modifier = { target = "SKILL.Hide", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.167", reason = "Lich racial skill bonus" } } }, source = { source = "Monster Manual, p.167", reason = "Lich racial skill bonus" } },
+  { phase = "template", action = { action = "modify", modifier = { target = "SKILL.Listen", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.167", reason = "Lich racial skill bonus" } } }, source = { source = "Monster Manual, p.167", reason = "Lich racial skill bonus" } },
+  { phase = "template", action = { action = "modify", modifier = { target = "SKILL.Move Silently", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.167", reason = "Lich racial skill bonus" } } }, source = { source = "Monster Manual, p.167", reason = "Lich racial skill bonus" } },
+  { phase = "template", action = { action = "modify", modifier = { target = "SKILL.Search", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.167", reason = "Lich racial skill bonus" } } }, source = { source = "Monster Manual, p.167", reason = "Lich racial skill bonus" } },
+  { phase = "template", action = { action = "modify", modifier = { target = "SKILL.Sense Motive", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.167", reason = "Lich racial skill bonus" } } }, source = { source = "Monster Manual, p.167", reason = "Lich racial skill bonus" } },
+  { phase = "template", action = { action = "modify", modifier = { target = "SKILL.Spot", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.167", reason = "Lich racial skill bonus" } } }, source = { source = "Monster Manual, p.167", reason = "Lich racial skill bonus" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Fear Aura (Su)" }, source = { source = "Monster Manual, p.166", reason = "Lich special attack" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Paralyzing Touch (Su)" }, source = { source = "Monster Manual, p.166", reason = "Lich special attack" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Turn Resistance +4 (Ex)" }, source = { source = "Monster Manual, p.167", reason = "Lich special quality" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Immunity to Cold, Electricity, Polymorph, and Mind-Affecting Attacks" }, source = { source = "Monster Manual, p.167", reason = "Lich immunities" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Phylactery" }, source = { source = "Monster Manual, p.168", reason = "Lich rejuvenation vessel" } },
+]
+summary = "Acquired undead template for evil spellcasters (CL 11th+ with Craft Wondrous Item). Type becomes Undead, all Hit Dice become d12, no Constitution score. Int +2, Wis +2, Cha +2; +5 natural armor; DR 15/bludgeoning and magic; Turn Resistance +4; Fear Aura (60-ft. radius, Will save); Paralyzing Touch (1d8+5 negative energy + permanent paralysis); immunity to cold, electricity, polymorph, and mind-affecting attacks; +8 racial bonus on Hide, Listen, Move Silently, Search, Sense Motive, and Spot; Phylactery. CR +2; LA +4."
+page = 166
+
+[[templates]]
+id = "Lycanthrope (Natural)"
+name = "Lycanthrope (Natural)"
+kind = "inherited"
+playability = "playable"
+level_adjustment = 3
+ability_adjustments = { WIS = 2 }
+subtypes = ["Shapechanger"]
+vision = ["Low-Light", "Scent"]
+damage_reduction = ["10/silver"]
+type_tags = ["Template", "Inherited"]
+effects = [
+  { phase = "template", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual, p.175", reason = "Lycanthrope base natural armor" } } }, source = { source = "Monster Manual, p.175", reason = "Lycanthrope base natural armor" } },
+  { phase = "template", action = { action = "grant", entity = { ruleset = "dnd35", source = "phb", entity_type = "feat", key = "iron_will" }, ignore_prerequisites = true }, source = { source = "Monster Manual, p.175", reason = "Lycanthrope bonus feat" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Alternate Form (Su)" }, source = { source = "Monster Manual, p.175", reason = "Lycanthrope shapechanging" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Curse of Lycanthropy (Su)" }, source = { source = "Monster Manual, p.175", reason = "Natural lycanthrope bite disease/curse" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Lycanthropic Empathy (Ex)" }, source = { source = "Monster Manual, p.175", reason = "Lycanthrope animal communication" } },
+]
+summary = "Inherited lycanthrope template (pair with an animal-form Lycanthrope template). Adds Shapechanger subtype, Wis +2 in all forms, +2 natural armor in all forms, low-light vision, scent, Iron Will bonus feat, Alternate Form, Lycanthropic Empathy (+4 Cha checks with matching animals), Curse of Lycanthropy (Fort DC 15), and DR 10/silver in animal or hybrid form. CR scales by animal HD (+2 to +5); LA +3."
+page = 175
+
+[[templates]]
+id = "Lycanthrope (Afflicted)"
+name = "Lycanthrope (Afflicted)"
+kind = "acquired"
+playability = "playable"
+level_adjustment = 2
+ability_adjustments = { WIS = 2 }
+subtypes = ["Shapechanger"]
+vision = ["Low-Light", "Scent"]
+damage_reduction = ["5/silver"]
+type_tags = ["Template", "Acquired"]
+effects = [
+  { phase = "template", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual, p.175", reason = "Lycanthrope base natural armor" } } }, source = { source = "Monster Manual, p.175", reason = "Lycanthrope base natural armor" } },
+  { phase = "template", action = { action = "grant", entity = { ruleset = "dnd35", source = "phb", entity_type = "feat", key = "iron_will" }, ignore_prerequisites = true }, source = { source = "Monster Manual, p.175", reason = "Lycanthrope bonus feat" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Alternate Form (Su)" }, source = { source = "Monster Manual, p.175", reason = "Lycanthrope shapechanging" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Lycanthropic Empathy (Ex)" }, source = { source = "Monster Manual, p.175", reason = "Lycanthrope animal communication" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Control Shape (Class Skill)" }, source = { source = "Monster Manual, p.176", reason = "Afflicted lycanthrope involuntary change check" } },
+]
+summary = "Acquired lycanthrope template (pair with an animal-form Lycanthrope template). Adds Shapechanger subtype, Wis +2 in all forms, +2 natural armor in all forms, low-light vision, scent, Iron Will bonus feat, Alternate Form, Lycanthropic Empathy (+4 Cha checks with matching animals), Control Shape as class skill when aware, and DR 5/silver in animal or hybrid form (no Curse of Lycanthropy). CR scales by animal HD (+2 to +5); LA +2."
+page = 175
+
+[[templates]]
+id = "Lycanthrope (Werebear)"
+name = "Lycanthrope (Werebear)"
+kind = "inherited"
+playability = "playable"
+cr_adjustment = 4
+racial_hd = 6
+requires_living = true
+hit_die_transform = { add_racial_hd = { count = 6, die = 8 } }
+ability_adjustments = { STR = 16, DEX = 2, CON = 8 }
+natural_attacks = [
+  { name = "Claw", count = 2, damage = "1d8", types = ["Weapon", "Natural", "Melee", "Piercing", "Slashing"] },
+  { name = "Bite", count = 1, damage = "2d6", types = ["Weapon", "Natural", "Melee", "Bludgeoning", "Piercing", "Slashing"], special_property = "Improved Grab" },
+]
+type_tags = ["Template", "Lycanthrope"]
+effects = [
+  { phase = "template", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 5, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual, p.170", reason = "Brown bear animal/hybrid natural armor" } } }, source = { source = "Monster Manual, p.170", reason = "Brown bear animal/hybrid natural armor" } },
+  { phase = "template", action = { action = "grant", entity = { ruleset = "dnd35", source = "phb", entity_type = "feat", key = "track" }, ignore_prerequisites = true }, source = { source = "Monster Manual, p.171", reason = "Brown bear bonus feat" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Bear Empathy (Ex)" }, source = { source = "Monster Manual, p.171", reason = "Werebear animal empathy" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Improved Grab (Ex)" }, source = { source = "Monster Manual, p.171", reason = "Werebear claw grab" } },
+]
+summary = "Brown bear animal/hybrid form layer for Lycanthrope (combine with Lycanthrope (Natural) LA +3 or Lycanthrope (Afflicted) LA +2). Adds 6d8 Animal Hit Dice (CR +4); in bear (Large, 40 ft.) or hybrid form grants Str +16, Dex +2, Con +8, +5 animal natural armor (+7 total), 2 claws (1d8 bear / 1d6 Large hybrid / 1d4 Medium hybrid) and bite (2d6 bear / 1d8 Large hybrid / 1d6 Medium hybrid), Improved Grab, Bear Empathy, and Brown Bear feats (Endurance, Run, Track)."
+page = 170
+
+[[templates]]
+id = "Lycanthrope (Wereboar)"
+name = "Lycanthrope (Wereboar)"
+kind = "inherited"
+playability = "playable"
+cr_adjustment = 3
+racial_hd = 3
+requires_living = true
+hit_die_transform = { add_racial_hd = { count = 3, die = 8 } }
+ability_adjustments = { STR = 4, CON = 6 }
+natural_attacks = [
+  { name = "Gore", count = 1, damage = "1d8", types = ["Weapon", "Natural", "Melee", "Piercing"] },
+]
+type_tags = ["Template", "Lycanthrope"]
+effects = [
+  { phase = "template", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 6, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual, p.171", reason = "Boar animal/hybrid natural armor" } } }, source = { source = "Monster Manual, p.171", reason = "Boar animal/hybrid natural armor" } },
+  { phase = "template", action = { action = "grant", entity = { ruleset = "dnd35", source = "phb", entity_type = "feat", key = "alertness" }, ignore_prerequisites = true }, source = { source = "Monster Manual, p.171", reason = "Boar bonus feat" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Boar Empathy (Ex)" }, source = { source = "Monster Manual, p.172", reason = "Wereboar animal empathy" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Ferocity (Ex)" }, source = { source = "Monster Manual, p.172", reason = "Wereboar special quality" } },
+]
+summary = "Boar animal/hybrid form layer for Lycanthrope (combine with Lycanthrope (Natural) LA +3 or Lycanthrope (Afflicted) LA +2). Adds 3d8 Animal Hit Dice (CR +3); in boar (Medium, 40 ft.) or hybrid form grants Str +4, Con +6, +6 animal natural armor (+8 total), gore 1d8 (hybrid Medium: 2 claws 1d4 and gore 1d6), Ferocity, Boar Empathy, and Boar feats (Alertness, Toughness)."
+page = 171
+
+[[templates]]
+id = "Lycanthrope (Wererat)"
+name = "Lycanthrope (Wererat)"
+kind = "inherited"
+playability = "playable"
+cr_adjustment = 2
+racial_hd = 1
+requires_living = true
+hit_die_transform = { add_racial_hd = { count = 1, die = 8 } }
+ability_adjustments = { DEX = 6, CON = 2 }
+natural_attacks = [
+  { name = "Bite", count = 1, damage = "1d4", types = ["Weapon", "Natural", "Melee", "Bludgeoning", "Piercing", "Slashing"], special_property = "Disease (Filth Fever)" },
+]
+type_tags = ["Template", "Lycanthrope"]
+effects = [
+  { phase = "template", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual, p.172", reason = "Dire rat animal/hybrid natural armor" } } }, source = { source = "Monster Manual, p.172", reason = "Dire rat animal/hybrid natural armor" } },
+  { phase = "template", action = { action = "modify", modifier = { target = "SKILL.Swim", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.173", reason = "Dire rat Swim bonus" } } }, source = { source = "Monster Manual, p.173", reason = "Dire rat Swim bonus" } },
+  { phase = "template", action = { action = "grant", entity = { ruleset = "dnd35", source = "phb", entity_type = "feat", key = "weapon_finesse" }, ignore_prerequisites = true }, source = { source = "Monster Manual, p.173", reason = "Dire rat bonus feat" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Rat Empathy (Ex)" }, source = { source = "Monster Manual, p.173", reason = "Wererat animal empathy" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Disease (Filth Fever) (Ex)" }, source = { source = "Monster Manual, p.173", reason = "Wererat bite disease" } },
+]
+summary = "Dire rat animal/hybrid form layer for Lycanthrope (combine with Lycanthrope (Natural) LA +3 or Lycanthrope (Afflicted) LA +2). Adds 1d8 Animal Hit Die with Good Will save (CR +2); in dire rat (Small, 40 ft., climb 20 ft.) or hybrid form grants Dex +6, Con +2, +1 animal natural armor (+3 total), bite 1d4 (plus Filth Fever; Medium hybrid: 2 claws 1d4 and bite 1d6), +8 racial bonus on Swim, Dex modifier to Climb/Swim in animal or hybrid form, Rat Empathy, and Weapon Finesse."
+page = 172
+
+[[templates]]
+id = "Lycanthrope (Weretiger)"
+name = "Lycanthrope (Weretiger)"
+kind = "inherited"
+playability = "playable"
+cr_adjustment = 4
+racial_hd = 6
+requires_living = true
+hit_die_transform = { add_racial_hd = { count = 6, die = 8 } }
+ability_adjustments = { STR = 12, DEX = 4, CON = 6 }
+natural_attacks = [
+  { name = "Claw", count = 2, damage = "1d8", types = ["Weapon", "Natural", "Melee", "Piercing", "Slashing"] },
+  { name = "Bite", count = 1, damage = "2d6", types = ["Weapon", "Natural", "Melee", "Bludgeoning", "Piercing", "Slashing"], special_property = "Improved Grab, Pounce, Rake 1d8" },
+]
+type_tags = ["Template", "Lycanthrope"]
+effects = [
+  { phase = "template", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 3, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual, p.173", reason = "Tiger animal/hybrid natural armor" } } }, source = { source = "Monster Manual, p.173", reason = "Tiger animal/hybrid natural armor" } },
+  { phase = "template", action = { action = "modify", modifier = { target = "SKILL.Balance", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.174", reason = "Tiger racial Balance bonus" } } }, source = { source = "Monster Manual, p.174", reason = "Tiger racial Balance bonus" } },
+  { phase = "template", action = { action = "modify", modifier = { target = "SKILL.Hide", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.174", reason = "Tiger racial Hide bonus" } } }, source = { source = "Monster Manual, p.174", reason = "Tiger racial Hide bonus" } },
+  { phase = "template", action = { action = "modify", modifier = { target = "SKILL.Move Silently", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.174", reason = "Tiger racial Move Silently bonus" } } }, source = { source = "Monster Manual, p.174", reason = "Tiger racial Move Silently bonus" } },
+  { phase = "template", action = { action = "grant", entity = { ruleset = "dnd35", source = "phb", entity_type = "feat", key = "alertness" }, ignore_prerequisites = true }, source = { source = "Monster Manual, p.174", reason = "Tiger bonus feat" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Tiger Empathy (Ex)" }, source = { source = "Monster Manual, p.174", reason = "Weretiger animal empathy" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Pounce (Ex)" }, source = { source = "Monster Manual, p.174", reason = "Weretiger tiger-form special attack" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Improved Grab (Ex)" }, source = { source = "Monster Manual, p.174", reason = "Weretiger tiger-form special attack" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Rake (Ex)" }, source = { source = "Monster Manual, p.174", reason = "Weretiger tiger-form special attack" } },
+]
+summary = "Tiger animal/hybrid form layer for Lycanthrope (combine with Lycanthrope (Natural) LA +3 or Lycanthrope (Afflicted) LA +2). Adds 6d8 Animal Hit Dice (CR +4); in tiger (Large, 40 ft.) or hybrid form grants Str +12, Dex +4, Con +6 per MM p.176 table and Tiger stats (note: the MM p.174 sample statblock calculates Con +4), +3 animal natural armor (+5 total), 2 claws (1d8 tiger / 1d6 Large hybrid) and bite (2d6 tiger / 1d8 Large hybrid), Pounce, Improved Grab, Rake (1d8), +4 racial Balance/Hide/Move Silently (+8 Hide in tall grass), Tiger Empathy, and Tiger feats (Alertness, Improved Natural Attack [bite, claw])."
+page = 173
+
+[[templates]]
+id = "Lycanthrope (Werewolf)"
+name = "Lycanthrope (Werewolf)"
+kind = "inherited"
+playability = "playable"
+cr_adjustment = 2
+racial_hd = 2
+requires_living = true
+hit_die_transform = { add_racial_hd = { count = 2, die = 8 } }
+ability_adjustments = { STR = 2, DEX = 4, CON = 4 }
+natural_attacks = [
+  { name = "Bite", count = 1, damage = "1d6", types = ["Weapon", "Natural", "Melee", "Bludgeoning", "Piercing", "Slashing"], special_property = "Trip" },
+]
+type_tags = ["Template", "Lycanthrope"]
+effects = [
+  { phase = "template", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual, p.174", reason = "Wolf animal/hybrid natural armor" } } }, source = { source = "Monster Manual, p.174", reason = "Wolf animal/hybrid natural armor" } },
+  { phase = "template", action = { action = "grant", entity = { ruleset = "dnd35", source = "phb", entity_type = "feat", key = "track" }, ignore_prerequisites = true }, source = { source = "Monster Manual, p.174", reason = "Wolf bonus feat" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Wolf Empathy (Ex)" }, source = { source = "Monster Manual, p.174", reason = "Werewolf animal empathy" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Trip (Ex)" }, source = { source = "Monster Manual, p.174", reason = "Werewolf wolf-form bite trip" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "+4 Survival When Tracking by Scent" }, source = { source = "Monster Manual, p.174", reason = "Wolf tracking bonus" } },
+]
+summary = "Wolf animal/hybrid form layer for Lycanthrope (combine with Lycanthrope (Natural) LA +3 or Lycanthrope (Afflicted) LA +2). Adds 2d8 Animal Hit Dice (CR +2); in wolf (Medium, 50 ft.) or hybrid form grants Str +2, Dex +4, Con +4, +2 animal natural armor (+4 total), bite 1d6 with Trip (Medium hybrid: 2 claws 1d4 and bite 1d6), +4 Survival when tracking by scent, Wolf Empathy, and Wolf feats (Track, Weapon Focus [bite])."
+page = 174
+
+[[templates]]
+id = "Lycanthrope (Dire Wereboar)"
+name = "Lycanthrope (Dire Wereboar)"
+kind = "inherited"
+playability = "playable"
+cr_adjustment = 4
+racial_hd = 7
+requires_living = true
+hit_die_transform = { add_racial_hd = { count = 7, die = 8 } }
+ability_adjustments = { STR = 16, CON = 6 }
+natural_attacks = [
+  { name = "Gore", count = 1, damage = "1d8", types = ["Weapon", "Natural", "Melee", "Piercing"] },
+]
+type_tags = ["Template", "Lycanthrope"]
+effects = [
+  { phase = "template", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 6, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual, p.172", reason = "Dire boar animal/hybrid natural armor" } } }, source = { source = "Monster Manual, p.172", reason = "Dire boar animal/hybrid natural armor" } },
+  { phase = "template", action = { action = "grant", entity = { ruleset = "dnd35", source = "phb", entity_type = "feat", key = "alertness" }, ignore_prerequisites = true }, source = { source = "Monster Manual, p.63", reason = "Dire boar bonus feat" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Boar Empathy (Ex)" }, source = { source = "Monster Manual, p.172", reason = "Dire wereboar animal empathy" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Ferocity (Ex)" }, source = { source = "Monster Manual, p.172", reason = "Dire wereboar special quality" } },
+]
+summary = "Dire boar animal/hybrid form layer for Lycanthrope (combine with Lycanthrope (Natural) LA +3 or Lycanthrope (Afflicted) LA +2). Adds 7d8 Animal Hit Dice with Good Will save (CR +4); in dire boar (Large, 40 ft.) or hybrid form grants Str +16, Con +6, +6 animal natural armor (+8 total), gore 1d8 (Large hybrid: 2 claws 1d6 and gore 1d8), Ferocity, Boar Empathy, and Dire Boar feats (Alertness, Endurance, Iron Will)."
+page = 172
+
+[[templates]]
+id = "Lycanthrope (Dire Werewolf)"
+name = "Lycanthrope (Dire Werewolf)"
+kind = "inherited"
+playability = "playable"
+cr_adjustment = 4
+racial_hd = 6
+requires_living = true
+hit_die_transform = { add_racial_hd = { count = 6, die = 8 } }
+ability_adjustments = { STR = 14, DEX = 4, CON = 6 }
+natural_attacks = [
+  { name = "Bite", count = 1, damage = "1d8", types = ["Weapon", "Natural", "Melee", "Bludgeoning", "Piercing", "Slashing"], special_property = "Trip" },
+]
+type_tags = ["Template", "Lycanthrope"]
+effects = [
+  { phase = "template", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 3, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual, p.175", reason = "Dire wolf animal/hybrid natural armor" } } }, source = { source = "Monster Manual, p.175", reason = "Dire wolf animal/hybrid natural armor" } },
+  { phase = "template", action = { action = "modify", modifier = { target = "SKILL.Hide", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.65", reason = "Dire wolf racial Hide bonus" } } }, source = { source = "Monster Manual, p.65", reason = "Dire wolf racial Hide bonus" } },
+  { phase = "template", action = { action = "modify", modifier = { target = "SKILL.Listen", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.65", reason = "Dire wolf racial Listen bonus" } } }, source = { source = "Monster Manual, p.65", reason = "Dire wolf racial Listen bonus" } },
+  { phase = "template", action = { action = "modify", modifier = { target = "SKILL.Move Silently", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.65", reason = "Dire wolf racial Move Silently bonus" } } }, source = { source = "Monster Manual, p.65", reason = "Dire wolf racial Move Silently bonus" } },
+  { phase = "template", action = { action = "modify", modifier = { target = "SKILL.Spot", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.65", reason = "Dire wolf racial Spot bonus" } } }, source = { source = "Monster Manual, p.65", reason = "Dire wolf racial Spot bonus" } },
+  { phase = "template", action = { action = "grant", entity = { ruleset = "dnd35", source = "phb", entity_type = "feat", key = "track" }, ignore_prerequisites = true }, source = { source = "Monster Manual, p.65", reason = "Dire wolf bonus feat" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Wolf Empathy (Ex)" }, source = { source = "Monster Manual, p.175", reason = "Dire werewolf animal empathy" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Trip (Ex)" }, source = { source = "Monster Manual, p.65", reason = "Dire wolf bite trip" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "+4 Survival When Tracking by Scent" }, source = { source = "Monster Manual, p.65", reason = "Dire wolf tracking bonus" } },
+]
+summary = "Dire wolf animal/hybrid form layer for Lycanthrope (combine with Lycanthrope (Natural) LA +3 or Lycanthrope (Afflicted) LA +2). Adds 6d8 Animal Hit Dice with Good Will save (CR +4); in dire wolf (Large, 50 ft.) or hybrid form grants Str +14, Dex +4, Con +6, +3 animal natural armor (+5 total), bite 1d8 with Trip (Large hybrid: 2 claws 1d6 and bite 1d8), +2 racial Hide/Listen/Move Silently/Spot, +4 Survival when tracking by scent, Wolf Empathy, and Dire Wolf feats (Alertness, Run, Track, Weapon Focus [bite])."
+page = 175
+
+[[templates]]
+id = "Skeleton"
+name = "Skeleton"
+kind = "acquired"
+playability = "non_playable"
+ability_adjustments = { DEX = 2 }
+hit_die_override = "d12"
+type_override = "Undead"
+type_rewrite = "Undead"
+requires_living = true
+ability_rules = { DEX = { delta = 2 }, CON = "nonability", INT = "nonability" }
+hit_die_transform = { override_all = 12 }
+cr_formula_hint = "HD-scaled (1/3 to 8)"
+vision = ["Darkvision (60 ft.)"]
+damage_reduction = ["5/bludgeoning"]
+natural_attacks = [
+  { name = "Claw", count = 2, damage = "1d4", types = ["Weapon", "Natural", "Melee", "Piercing", "Slashing"] },
+]
+type_tags = ["Template", "Acquired"]
+effects = [
+  { phase = "template", action = { action = "grant", entity = { ruleset = "dnd35", source = "phb", entity_type = "feat", key = "improved_initiative" }, ignore_prerequisites = true }, source = { source = "Monster Manual, p.226", reason = "Skeleton bonus feat" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Immunity to Cold" }, source = { source = "Monster Manual, p.226", reason = "Skeleton cold immunity" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Undead Traits" }, source = { source = "Monster Manual, p.226", reason = "Skeleton undead traits" } },
+]
+summary = "Acquired mindless undead template for corporeal creatures with skeletal systems (unsuited as a player character). Drops class Hit Dice, converts racial Hit Dice to d12, loses Constitution and Intelligence scores, Wisdom becomes 10, Charisma becomes 1. Gains Dex +2, Improved Initiative bonus feat, DR 5/bludgeoning, immunity to cold, darkvision 60 ft., size-based natural armor (+0 Tiny or smaller, +1 Small, +2 Medium/Large, +3 Huge, +6 Gargantuan, +10 Colossal), and claws (Medium 1d4). CR scales by HD (1/3 to 8)."
+page = 225
+
+[[templates]]
+id = "Vampire"
+name = "Vampire"
+kind = "acquired"
+playability = "playable"
+level_adjustment = 8
+cr_adjustment = 2
+ability_adjustments = { STR = 6, DEX = 4, INT = 2, WIS = 2, CHA = 4 }
+hit_die_override = "d12"
+type_override = "Undead"
+type_rewrite = "Undead"
+requires_living = true
+allowed_base_types = ["Humanoid", "Monstrous Humanoid"]
+ability_rules = { STR = { delta = 6 }, DEX = { delta = 4 }, CON = "nonability", INT = { delta = 2 }, WIS = { delta = 2 }, CHA = { delta = 4 } }
+hit_die_transform = { override_all = 12 }
+cr_formula_hint = "+2"
+vision = ["Darkvision (60 ft.)"]
+damage_reduction = ["10/silver and magic"]
+natural_attacks = [
+  { name = "Slam", count = 1, damage = "1d6", types = ["Weapon", "Natural", "Melee", "Bludgeoning"], special_property = "Energy Drain (2 negative levels)" },
+]
+type_tags = ["Template", "Acquired"]
+effects = [
+  { phase = "template", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 6, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual, p.251", reason = "Vampire natural armor" } } }, source = { source = "Monster Manual, p.251", reason = "Vampire natural armor" } },
+  { phase = "template", action = { action = "modify", modifier = { target = "SKILL.Bluff", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.253", reason = "Vampire racial skill bonus" } } }, source = { source = "Monster Manual, p.253", reason = "Vampire racial skill bonus" } },
+  { phase = "template", action = { action = "modify", modifier = { target = "SKILL.Hide", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.253", reason = "Vampire racial skill bonus" } } }, source = { source = "Monster Manual, p.253", reason = "Vampire racial skill bonus" } },
+  { phase = "template", action = { action = "modify", modifier = { target = "SKILL.Listen", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.253", reason = "Vampire racial skill bonus" } } }, source = { source = "Monster Manual, p.253", reason = "Vampire racial skill bonus" } },
+  { phase = "template", action = { action = "modify", modifier = { target = "SKILL.Move Silently", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.253", reason = "Vampire racial skill bonus" } } }, source = { source = "Monster Manual, p.253", reason = "Vampire racial skill bonus" } },
+  { phase = "template", action = { action = "modify", modifier = { target = "SKILL.Search", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.253", reason = "Vampire racial skill bonus" } } }, source = { source = "Monster Manual, p.253", reason = "Vampire racial skill bonus" } },
+  { phase = "template", action = { action = "modify", modifier = { target = "SKILL.Sense Motive", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.253", reason = "Vampire racial skill bonus" } } }, source = { source = "Monster Manual, p.253", reason = "Vampire racial skill bonus" } },
+  { phase = "template", action = { action = "modify", modifier = { target = "SKILL.Spot", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.253", reason = "Vampire racial skill bonus" } } }, source = { source = "Monster Manual, p.253", reason = "Vampire racial skill bonus" } },
+  { phase = "template", action = { action = "grant", entity = { ruleset = "dnd35", source = "phb", entity_type = "feat", key = "alertness" }, ignore_prerequisites = true }, source = { source = "Monster Manual, p.253", reason = "Vampire bonus feat" } },
+  { phase = "template", action = { action = "grant", entity = { ruleset = "dnd35", source = "phb", entity_type = "feat", key = "combat_reflexes" }, ignore_prerequisites = true }, source = { source = "Monster Manual, p.253", reason = "Vampire bonus feat" } },
+  { phase = "template", action = { action = "grant", entity = { ruleset = "dnd35", source = "phb", entity_type = "feat", key = "dodge" }, ignore_prerequisites = true }, source = { source = "Monster Manual, p.253", reason = "Vampire bonus feat" } },
+  { phase = "template", action = { action = "grant", entity = { ruleset = "dnd35", source = "phb", entity_type = "feat", key = "improved_initiative" }, ignore_prerequisites = true }, source = { source = "Monster Manual, p.253", reason = "Vampire bonus feat" } },
+  { phase = "template", action = { action = "grant", entity = { ruleset = "dnd35", source = "phb", entity_type = "feat", key = "lightning_reflexes" }, ignore_prerequisites = true }, source = { source = "Monster Manual, p.253", reason = "Vampire bonus feat" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Blood Drain (Ex)" }, source = { source = "Monster Manual, p.251", reason = "Vampire special attack" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Children of the Night (Su)" }, source = { source = "Monster Manual, p.251", reason = "Vampire special attack" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Create Spawn (Su)" }, source = { source = "Monster Manual, p.251", reason = "Vampire special attack" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Dominate (Su)" }, source = { source = "Monster Manual, p.251", reason = "Vampire special attack" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Energy Drain (Su)" }, source = { source = "Monster Manual, p.251", reason = "Vampire special attack" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Alternate Form (Su)" }, source = { source = "Monster Manual, p.252", reason = "Vampire special quality" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Fast Healing 5 (Ex)" }, source = { source = "Monster Manual, p.252", reason = "Vampire special quality" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Gaseous Form (Su)" }, source = { source = "Monster Manual, p.252", reason = "Vampire special quality" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Resistance to Cold 10" }, source = { source = "Monster Manual, p.252", reason = "Vampire energy resistance" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Resistance to Electricity 10" }, source = { source = "Monster Manual, p.252", reason = "Vampire energy resistance" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Spider Climb (Ex)" }, source = { source = "Monster Manual, p.252", reason = "Vampire special quality" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Turn Resistance +4 (Ex)" }, source = { source = "Monster Manual, p.252", reason = "Vampire special quality" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Vampire Weaknesses" }, source = { source = "Monster Manual, p.253", reason = "Vampire weaknesses" } },
+]
+summary = "Acquired undead template for humanoids or monstrous humanoids. Type becomes Undead, all Hit Dice become d12, no Constitution score. Str +6, Dex +4, Int +2, Wis +2, Cha +4; +6 natural armor; slam (Medium 1d6 + 2 negative levels); Blood Drain, Children of the Night, Create Spawn, Dominate; DR 10/silver and magic, Fast Healing 5, resistance to cold/electricity 10, Turn Resistance +4, Alternate Form, Gaseous Form, Spider Climb; +8 racial Bluff/Hide/Listen/Move Silently/Search/Sense Motive/Spot; bonus feats Alertness, Combat Reflexes, Dodge, Improved Initiative, Lightning Reflexes. CR +2; LA +8."
+page = 250
+
+[[templates]]
+id = "Zombie"
+name = "Zombie"
+kind = "acquired"
+playability = "non_playable"
+ability_adjustments = { STR = 2, DEX = -2 }
+hit_die_override = "d12"
+type_override = "Undead"
+type_rewrite = "Undead"
+requires_living = true
+ability_rules = { STR = { delta = 2 }, DEX = { delta = -2 }, CON = "nonability", INT = "nonability" }
+hit_die_transform = { override_all = 12 }
+cr_formula_hint = "HD-scaled (1/4 to 6)"
+vision = ["Darkvision (60 ft.)"]
+damage_reduction = ["5/slashing"]
+natural_attacks = [
+  { name = "Slam", count = 1, damage = "1d6", types = ["Weapon", "Natural", "Melee", "Bludgeoning"] },
+]
+type_tags = ["Template", "Acquired"]
+effects = [
+  { phase = "template", action = { action = "grant", entity = { ruleset = "dnd35", source = "phb", entity_type = "feat", key = "toughness" }, ignore_prerequisites = true }, source = { source = "Monster Manual, p.267", reason = "Zombie bonus feat" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Single Actions Only (Ex)" }, source = { source = "Monster Manual, p.267", reason = "Zombie special quality" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Undead Traits" }, source = { source = "Monster Manual, p.267", reason = "Zombie undead traits" } },
+]
+summary = "Acquired mindless undead template for corporeal creatures (unsuited as a player character). Drops class Hit Dice, doubles racial Hit Dice and converts them to d12, loses Constitution and Intelligence scores, Wisdom becomes 10, Charisma becomes 1. Gains Str +2, Dex -2, Toughness bonus feat, DR 5/slashing, darkvision 60 ft., size-based natural armor (+0 Tiny or smaller, +1 Small, +2 Medium, +3 Large, +4 Huge, +7 Gargantuan, +11 Colossal), slam (Medium 1d6), and Single Actions Only. CR scales by HD (1/4 to 6)."
+page = 265

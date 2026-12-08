@@ -1,0 +1,153 @@
+format = "gladius.module"
+
+# ==============================================================================
+# D&D 3.5e The Mind's Eye Web Series (2004–2007) — Psionic Skills & Feats
+#
+# Cross-Book Deduplication Notes:
+#   - Skills (1): `Knowledge (Gemology)` (from `tme_skills.lst` and "Crystal
+#     Master v.3.5"). `Craft (Gemcutting)` is already owned by
+#     `epic_level_handbook` and omitted here.
+#   - Feats (12): Covers `Craft Drilbu`, `Powergrace`, `Psychic Sight`,
+#     `Hidden Talent` (supporting the Mind's Eye Hidden Talent ACFs), the
+#     5-feat Astral Construct / Constructor feat suite (`Augment Construction`,
+#     `Advanced Construction`, `Extended Construction`, `Enhanced Construction`,
+#     `Combat Construction`), and the 3-feat Psychic Meditation / Meditant tree
+#     (`Psychic Meditation`, `Deep Psychic Meditation`,
+#     `Intense Psychic Meditation`).
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# Section 1: Skills (1 Skill)
+# ------------------------------------------------------------------------------
+
+[[skills]]
+id = "Knowledge (Gemology)"
+name = "Knowledge (Gemology)"
+key_stat = "INT"
+trained_only = true
+type_tags = ["Knowledge"]
+
+# ------------------------------------------------------------------------------
+# Section 2: Feats (12 Feats)
+# ------------------------------------------------------------------------------
+
+[[feats]]
+id = "Advanced Construction"
+name = "Advanced Construction"
+feat_types = ["Psionic"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Boost Construct" }], excluded = [], min_count = 1 } },
+  { spell_type = { specs = [{ spell_type = "Psionic", min_level = 1 }], count = 1 } },
+]
+summary = "Requires Astral Construct known: unlocks expanded Menu A/B/C construct abilities (extra natural armor, speed, reach, energy bolts,rending claws), allows trading 2 lower-menu abilities for 1 next-tier menu ability, and unlocks Menu D abilities for 9th-level astral constructs."
+
+[[feats]]
+id = "Augment Construction"
+name = "Augment Construction"
+feat_types = ["Psionic"]
+requirements = [
+  { spell_type = { specs = [{ spell_type = "Psionic", min_level = 1 }], count = 1 } },
+]
+summary = "Requires Astral Construct known: each astral construct you manifest gains a +4 enhancement bonus to Strength and +2 hit points per Hit Die for its duration."
+
+[[feats]]
+id = "Combat Construction"
+name = "Combat Construction"
+feat_types = ["Psionic"]
+requirements = [
+  { skill_ranks = { specs = [{ name = "Concentration", is_type = false, min_ranks = 8 }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Boost Construct" }], excluded = [], min_count = 1 } },
+  { spell_type = { specs = [{ spell_type = "Psionic", min_level = 2 }], count = 1 } },
+]
+summary = "Requires Astral Construct known: expend psionic focus when manifesting Astral Construct to reduce its manifesting time from 1 round to 1 standard action."
+
+[[feats]]
+id = "Craft Drilbu"
+name = "Craft Drilbu"
+feat_types = ["ItemCreation", "PsionicItemCreation"]
+requirements = [
+  { spell_type = { specs = [{ spell_type = "Psionic", min_level = 3 }], count = 1 } },
+]
+summary = "Requires ML 5th: craft a drilbu (50-charge psionic crystal scepter/staff holding up to 6 powers of a single discipline of 9th level or lower, max 18 total power levels; powers costing 2 charges reduce creation cost by half)."
+
+[[feats]]
+id = "Deep Psychic Meditation"
+name = "Deep Psychic Meditation"
+feat_types = ["Psionic"]
+requirements = [
+  { stat = { stat = "WIS", min = 13 } },
+  { skill_ranks = { specs = [{ name = "Concentration", is_type = false, min_ranks = 9 }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Psychic Meditation" }], excluded = [], min_count = 1 } },
+]
+summary = "Reduces meditation time needed to invoke Psychic Meditation energy centers by 5 minutes (to 20 minutes) and increases the active psychic energy center's numerical bonus by +50% (or +1)."
+
+[[feats]]
+id = "Enhanced Construction"
+name = "Enhanced Construction"
+feat_types = ["Psionic"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Boost Construct" }], excluded = [], min_count = 1 } },
+  { spell_type = { specs = [{ spell_type = "Psionic", min_level = 3 }], count = 1 } },
+]
+summary = "Requires Astral Construct known and ML 5th: expend psionic focus when manifesting Astral Construct to shape two constructs simultaneously whose combined PP cost does not exceed your manifester level."
+
+[[feats]]
+id = "Extended Construction"
+name = "Extended Construction"
+feat_types = ["Psionic"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Boost Construct" }], excluded = [], min_count = 1 } },
+  { spell_type = { specs = [{ spell_type = "Psionic", min_level = 1 }], count = 1 } },
+]
+summary = "Requires Astral Construct known: while you maintain psionic focus, any Astral Construct you manifest lasts 1 minute per manifester level instead of 1 round per level."
+
+[[feats]]
+id = "Hidden Talent"
+name = "Hidden Talent"
+feat_types = ["Psionic", "General"]
+requirements = [
+  { character_level = { max = 1 } },
+]
+summary = "1st-level only: gain the Psionic subtype, +2 bonus power points, and learn one 1st-level power from any psionic class list (manifested at ML 1st using Charisma [min Cha 11] unless you possess levels in a psionic manifesting class)."
+
+[[feats]]
+id = "Intense Psychic Meditation"
+name = "Intense Psychic Meditation"
+feat_types = ["Psionic"]
+requirements = [
+  { stat = { stat = "WIS", min = 15 } },
+  { skill_ranks = { specs = [{ name = "Concentration", is_type = false, min_ranks = 13 }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Psychic Meditation" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Deep Psychic Meditation" }], excluded = [], min_count = 1 } },
+]
+summary = "Requires >= 2 awakened psychic energy centers: invoke and maintain two awakened Psychic Meditation energy centers simultaneously for 24 hours when meditating."
+
+[[feats]]
+id = "Powergrace"
+name = "Powergrace"
+feat_types = ["Psionic"]
+repeatable = true
+requirements = [
+  { spell_type = { specs = [{ spell_type = "Psionic", min_level = 1 }], count = 1 } },
+]
+summary = "Requires a repertoire of psionic powers: gain a +1 bonus on all saving throws against psionic powers and psi-like abilities (repeatable; bonuses stack)."
+
+[[feats]]
+id = "Psychic Meditation"
+name = "Psychic Meditation"
+feat_types = ["Psionic"]
+repeatable = true
+requirements = [
+  { stat = { stat = "WIS", min = 13 } },
+  { skill_ranks = { specs = [{ name = "Concentration", is_type = false, min_ranks = 7 }], min_count = 1 } },
+]
+summary = "Permanently awaken 1 of the 7 psychic energy centers; spend 25 minutes meditating to activate 1 awakened center for 24 hours — Base (+1 natural armor), Sacral (+2 Fort vs. poison/disease & +2 Str checks), Solar Plexus (+5 temp hp), Heart (+2 saves vs. fear/emotion & stabilize automatically), Throat (+2 competence Bluff/Diplomacy/Intimidate), Third Eye (+1 insight on melee/ranged attack or +2 Spot/Search), or Crown (+3 temporary PP). Repeatable to awaken additional centers."
+
+[[feats]]
+id = "Psychic Sight"
+name = "Psychic Sight"
+feat_types = ["Psionic"]
+requirements = [
+  { spell_type = { specs = [{ spell_type = "Psionic", min_level = 1 }], count = 1 } },
+]
+summary = "Requires Detect Psionics known: 1/day expend psionic focus while manifesting Detect Psionics to upgrade its effect to the psionic equivalent of Arcane Sight (1 min./level; discern psionic/magical auras within 120 ft. automatically)."

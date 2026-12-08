@@ -1,0 +1,881 @@
+format = "gladius.module"
+
+# ==============================================================================
+# D&D 3.0e (3.5e-Adapted) Book of Vile Darkness — Chapter 6: Magic Armor,
+# Shield & Weapon Properties, Specific Magic Arms & Armor, Rings, Rods, Staffs,
+# Wondrous Items, and Minor & Major Vile Artifacts (pp. 111–119)
+#
+# Cross-Book Deduplication & .LST Bug Fixes:
+#   - Modifiers omitted (canonically in `magic_item_compendium`):
+#     Weapon ~ Bloodfeeding, Weapon ~ Cursespewing, Weapon ~ Fleshgrinding,
+#     Weapon ~ Souldrinking.
+#   - Items omitted (canonically in `magic_item_compendium` / `fiendish_codex_ii`):
+#     Harrow Rod, Flesheater, Flesh Ring of Scorn, Ruby Rod of Asmodeus.
+#   - Fixed severe `.lst` market price bugs where specific magic weapons/armors
+#     only listed mundane base prices (e.g. `Angelkiller` 50 gp -> 50,350 gp,
+#     `Armor of the Dread Emperor` 1,500 gp -> 14,650 gp, `Sacrificial Knife`
+#     2 gp -> 3,302 gp) and fixed `.lst` typos (`Angel Rears` -> `Angel Tears`,
+#     `Regalia of Good (Scepter/Orb of Evil)` -> `Scepter of Evil` / `Orb of Evil`).
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# Section 1: Magic Armor, Shield & Weapon Special Abilities (10, pp. 112–113)
+# ------------------------------------------------------------------------------
+
+[[equipment_modifiers]]
+id = "Armor ~ Darksoul Protection"
+name = "Darksoul Protection"
+plus = 1
+type_tags = ["Magic", "Armor"]
+item_types = ["Enhancement", "Armor"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Armor"] }], min_count = 1 } }]
+summary = "+1 armor property (evil wearers only): halves extra damage dealt specifically because of your evil alignment (such as holy weapons, holy smite, or smite evil)."
+page = 112
+
+[[equipment_modifiers]]
+id = "Shield ~ Darksoul Protection"
+name = "Darksoul Protection"
+plus = 1
+type_tags = ["Magic", "Shield"]
+item_types = ["Enhancement", "Shield"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Shield"] }], min_count = 1 } }]
+summary = "+1 shield property (evil wearers only): halves extra damage dealt specifically because of your evil alignment."
+page = 112
+
+[[equipment_modifiers]]
+id = "Armor ~ Demonmight Ward"
+name = "Demonmight Ward"
+plus = 2
+type_tags = ["Magic", "Armor"]
+item_types = ["Enhancement", "Armor"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Armor"] }], min_count = 1 } }]
+summary = "+2 armor property: grants +1 profane AC vs. good creatures (+2 profane AC vs. good outsiders) and +1 profane bonus on saves vs. spells/SLAs of good creatures."
+page = 112
+
+[[equipment_modifiers]]
+id = "Shield ~ Demonmight Ward"
+name = "Demonmight Ward"
+plus = 2
+type_tags = ["Magic", "Shield"]
+item_types = ["Enhancement", "Shield"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Shield"] }], min_count = 1 } }]
+summary = "+2 shield property: grants +1 profane AC vs. good creatures (+2 profane AC vs. good outsiders) and +1 profane bonus on saves vs. spells/SLAs of good creatures."
+page = 112
+
+[[equipment_modifiers]]
+id = "Armor ~ Poison Spike"
+name = "Poison Spike"
+plus = 1
+type_tags = ["Magic", "Armor"]
+item_types = ["Enhancement", "Armor", "Spiked"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Armor"] }], min_count = 1 } }]
+summary = "+1 armor property: sprouts venomous spikes on command delivering injury poison on spike/grapple hits (Fort DC 16, primary/secondary 1d3 Str)."
+page = 112
+
+[[equipment_modifiers]]
+id = "Shield ~ Poison Spike"
+name = "Poison Spike"
+plus = 1
+type_tags = ["Magic", "Shield"]
+item_types = ["Enhancement", "Shield", "Spiked"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Shield"] }], min_count = 1 } }]
+summary = "+1 shield property: sprouts venomous spikes on command delivering injury poison on shield bash hits (Fort DC 16, primary/secondary 1d3 Str)."
+page = 112
+
+[[equipment_modifiers]]
+id = "Weapon ~ Marrowcrushing"
+name = "Marrowcrushing"
+plus = 3
+type_tags = ["Magic", "Weapon"]
+item_types = ["Enhancement", "Weapon"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Weapon"] }], min_count = 1 } }]
+summary = "+3 weapon/ammunition property: every successful hit against a living vertebrate deals 1 point of Constitution damage (no save; creatures immune to crits are immune)."
+page = 112
+
+[[equipment_modifiers]]
+id = "Weapon ~ Masterslaying"
+name = "Masterslaying"
+plus = 1
+type_tags = ["Magic", "Weapon"]
+item_types = ["Enhancement", "Weapon"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Weapon"] }], min_count = 1 } }]
+summary = "+1 melee/thrown weapon property: after striking a summoned, dominated, or familiar minion, your next hit within 1 hour against its master (or vice versa) automatically threatens and confirms a critical hit."
+page = 112
+
+[[equipment_modifiers]]
+id = "Weapon ~ Strength Sapping"
+name = "Strength Sapping"
+plus = 2
+type_tags = ["Magic", "Weapon"]
+item_types = ["Enhancement", "Weapon"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Weapon"] }], min_count = 1 } }]
+summary = "+2 weapon/ammunition property: living creature struck must pass Fortitude DC 15 or become exhausted."
+page = 113
+
+[[equipment_modifiers]]
+id = "Weapon ~ Vile"
+name = "Vile"
+plus = 1
+type_tags = ["Magic", "Weapon"]
+item_types = ["Enhancement", "Weapon"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Weapon"] }], min_count = 1 } }]
+summary = "+1 weapon/ammunition property: deals +1 point of vile damage on every hit (+2 vile damage on x3 critical hit, +3 on x4)."
+page = 113
+
+# ------------------------------------------------------------------------------
+# Section 2: Specific Magic Armor, Weapons & Ammunition (12, pp. 112–113)
+# ------------------------------------------------------------------------------
+
+[[equipment]]
+id = "Armor of the Dread Emperor"
+name = "Armor of the Dread Emperor"
+cost_gp = 14650.0
+weight_lb = 50.0
+armor_bonus = 9
+max_dex_bonus = 1
+armor_check_penalty = -6
+arcane_failure_percent = 35
+type_tags = ["Magic", "Armor", "Heavy", "Specific"]
+slot = "body"
+proficiency = "Full Plate"
+summary = "+1 black full plate with four 10-ft. neck chains attaching up to four captives: half of all HP damage dealt to the wearer is split evenly among chained captives."
+page = 112
+
+[[equipment]]
+id = "Fleshshifter Armor"
+name = "Fleshshifter Armor"
+cost_gp = 13160.0
+weight_lb = 15.0
+armor_bonus = 3
+max_dex_bonus = 6
+armor_check_penalty = 0
+arcane_failure_percent = 10
+type_tags = ["Magic", "Armor", "Light", "Specific"]
+slot = "body"
+proficiency = "Leather"
+summary = "+1 stitched-skin leather armor allowing the wearer to use alter self at will (CL 3rd)."
+page = 112
+
+[[equipment]]
+id = "Grim Defender"
+name = "Grim Defender"
+cost_gp = 20350.0
+weight_lb = 30.0
+armor_bonus = 7
+max_dex_bonus = 3
+armor_check_penalty = -4
+arcane_failure_percent = 25
+type_tags = ["Magic", "Armor", "Medium", "Specific"]
+slot = "body"
+proficiency = "Breastplate"
+summary = "+2 spiked-visage breastplate: when struck in combat, transfer half of the damage taken to an adjacent creature of your choice (Fort DC 16 negates transfer)."
+page = 112
+
+[[equipment]]
+id = "Angelkiller"
+name = "Angelkiller"
+cost_gp = 50350.0
+weight_lb = 8.0
+type_tags = ["Magic", "Weapon", "Melee", "Martial", "Slashing", "Specific"]
+damage = "2d6"
+crit_mult = "x2"
+crit_range = 2
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+proficiency = "Greatsword"
+summary = "+1 unholy greatsword: any good-aligned outsider damaged by the blade must pass Fortitude DC 20 or be utterly destroyed."
+page = 113
+
+[[equipment]]
+id = "Blackguard's Blade"
+name = "Blackguard's Blade"
+cost_gp = 15315.0
+weight_lb = 4.0
+type_tags = ["Magic", "Weapon", "Melee", "Martial", "Slashing", "Specific"]
+damage = "1d8"
+crit_mult = "x2"
+crit_range = 2
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "Longsword"
+summary = "+2 longsword: whenever a Blackguard wielder uses Smite Good with this sword, it deals +10 extra damage on top of normal smite damage."
+page = 113
+
+[[equipment]]
+id = "Chain of Barriers"
+name = "Chain of Barriers"
+cost_gp = 25325.0
+weight_lb = 10.0
+type_tags = ["Magic", "Weapon", "Melee", "Exotic", "Piercing", "Reach", "Specific"]
+damage = "2d4"
+crit_mult = "x2"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+proficiency = "Chain (Spiked)"
+summary = "+1 spiked chain: 1/day spin and hurl to transform into a blade barrier (CL 11th, Ref DC 19) for 11 minutes before reforming."
+page = 113
+
+[[equipment]]
+id = "Charnel Reaver"
+name = "Charnel Reaver"
+cost_gp = 30330.0
+weight_lb = 8.0
+type_tags = ["Magic", "Weapon", "Melee", "Exotic", "Slashing", "Specific"]
+damage = "1d10"
+crit_mult = "x3"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "Waraxe (Dwarven)"
+summary = "+3 dwarven waraxe carved of blackened bone: deals +1d6 negative energy damage to living targets (healing undead struck by 1d6 instead if desired)."
+page = 113
+
+[[equipment]]
+id = "Harrowheart"
+name = "Harrowheart"
+cost_gp = 20320.0
+weight_lb = 2.0
+type_tags = ["Magic", "Weapon", "Melee", "Martial", "Piercing", "Specific"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 3
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "Rapier"
+summary = "+2 rapier: critical multiplier increases to x3 when striking good-aligned creatures."
+page = 113
+
+[[equipment]]
+id = "Hell's Heart"
+name = "Hell's Heart Arrow"
+cost_gp = 60.0
+weight_lb = 0.15
+type_tags = ["Magic", "Ammunition", "Arrow", "Specific"]
+summary = "+1 arrow (60 gp each): passes harmlessly through evil-aligned creatures without losing momentum to strike non-evil targets behind them (ignoring cover provided by evil allies)."
+page = 113
+
+[[equipment]]
+id = "Sacrificial Knife"
+name = "Sacrificial Knife"
+cost_gp = 3302.0
+weight_lb = 1.0
+type_tags = ["Magic", "Weapon", "Melee", "Simple", "Piercing", "Slashing", "Specific"]
+damage = "1d4"
+crit_mult = "x2"
+crit_range = 2
+wield = "Light"
+slot = "weapon"
+proficiency = "Dagger"
+summary = "+1 curved ceremonial dagger: grants a +3 competence bonus on Knowledge (Religion) checks made during evil sacrifices."
+page = 113
+
+[[equipment]]
+id = "Spectral Arrow"
+name = "Spectral Arrow"
+cost_gp = 2560.0
+weight_lb = 0.15
+type_tags = ["Magic", "Ammunition", "Arrow", "Specific"]
+summary = "+1 ghost-white arrow (2,560 gp each): resolves as a ranged touch attack dealing no HP damage, instead bestowing 1 negative level on a living target (Fort DC 16 removes after 24 hr)."
+page = 113
+
+[[equipment]]
+id = "Warpsword"
+name = "Warpsword"
+cost_gp = 50350.0
+weight_lb = 8.0
+type_tags = ["Magic", "Weapon", "Melee", "Martial", "Slashing", "Specific"]
+damage = "2d6"
+crit_mult = "x2"
+crit_range = 2
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+proficiency = "Greatsword"
+summary = "+2 greatsword of writhing Abyssal steel: living creature struck must pass Fortitude DC 14 or contract warp touch chaotic mutation disease."
+page = 113
+
+# ------------------------------------------------------------------------------
+# Section 3: Rings, Rods & Staffs (10, pp. 113–115)
+# ------------------------------------------------------------------------------
+
+[[equipment]]
+id = "Master Ring"
+name = "Master Ring"
+cost_gp = 40600.0
+weight_lb = 0.0
+type_tags = ["Magic", "Ring"]
+summary = "Paired with one or more Slave Rings: at will by command, deal 3d6 agony damage (no save) to any linked Slave Ring wearer within 100 ft."
+page = 113
+
+[[equipment]]
+id = "Slave Ring"
+name = "Slave Ring"
+cost_gp = 500.0
+weight_lb = 0.0
+type_tags = ["Magic", "Ring", "Cursed"]
+summary = "Locks onto finger until remove curse or Master Ring command, subjecting wearer to the linked Master Ring's punishment."
+page = 113
+
+[[equipment]]
+id = "Ring of Vile Spells"
+name = "Ring of Vile Spells"
+cost_gp = 15000.0
+weight_lb = 0.0
+type_tags = ["Magic", "Ring"]
+summary = "Up to 3/day when casting a damaging [Evil] spell, convert 1 point of damage per spell level into vile damage."
+page = 114
+
+[[equipment]]
+id = "Ring of Vile Weapons"
+name = "Ring of Vile Weapons"
+cost_gp = 20000.0
+weight_lb = 0.0
+type_tags = ["Magic", "Ring"]
+summary = "All melee weapons wielded by the wearer deal +1 point of vile damage on every hit."
+page = 114
+
+[[equipment]]
+id = "Ring of Weeping"
+name = "Ring of Weeping"
+cost_gp = 3000.0
+weight_lb = 0.0
+type_tags = ["Magic", "Ring"]
+summary = "At-will melee touch inflicts sorrow (Will DC 11 negates: -3 morale penalty on attacks, saves, and checks for 3 rounds)."
+page = 114
+
+[[equipment]]
+id = "Celestial Bane Rod"
+name = "Celestial Bane Rod"
+cost_gp = 56000.0
+weight_lb = 3.0
+type_tags = ["Magic", "Rod"]
+slot = "weapon"
+summary = "Radiates 60-ft. unholy aura forcing good outsiders to pass Will DC 19 or take -4 penalty on attacks, saves, and checks, and deals 2d6 damage on touch to celestials."
+page = 114
+
+[[equipment]]
+id = "Rod of Possession"
+name = "Rod of Possession"
+cost_gp = 20000.0
+weight_lb = 3.0
+type_tags = ["Magic", "Rod"]
+slot = "weapon"
+summary = "50-charge rod allowing non-fiends to project their spirit to possess a touched helpless mortal as a fiend (Will DC 17, 1 charge/hour)."
+page = 114
+
+[[equipment]]
+id = "Staff of Corruption"
+name = "Staff of Corruption"
+cost_gp = 192000.0
+weight_lb = 5.0
+type_tags = ["Magic", "Staff"]
+slot = "weapon"
+summary = "50-charge staff casting Corrupt spells while halving their Corruption ability damage/drain to the wielder: seething eyebane (1 ch), red fester (1 ch), absorb strength (2 ch), power leech (2 ch), rapture of rupture (3 ch)."
+page = 115
+
+[[equipment]]
+id = "Staff of Darkness"
+name = "Staff of Darkness"
+cost_gp = 24000.0
+weight_lb = 5.0
+type_tags = ["Magic", "Staff"]
+slot = "weapon"
+summary = "50-charge staff: no light (1 ch), darklight (1 ch), darkbolt (1 ch), deeper darkness (2 ch), damning darkness (2 ch)."
+page = 115
+
+[[equipment]]
+id = "Staff of Pestilence"
+name = "Staff of Pestilence"
+cost_gp = 70000.0
+weight_lb = 5.0
+type_tags = ["Magic", "Staff"]
+slot = "weapon"
+summary = "50-charge gnarled staff: suspend disease (1 ch), contagion (1 ch), pox (2 ch), insect plague (2 ch), pestilence (3 ch)."
+page = 115
+
+# ------------------------------------------------------------------------------
+# Section 4: Wondrous Items (26, pp. 115–117)
+# ------------------------------------------------------------------------------
+
+[[equipment]]
+id = "Belt of the Dread Emperor"
+name = "Belt of the Dread Emperor"
+cost_gp = 120000.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous"]
+slot = "waist"
+summary = "Iron belt with 10-ft. prisoner chain: recall cast spells by draining 5 HP per spell level from the chained living captive."
+page = 115
+
+[[equipment]]
+id = "Collar of Venom"
+name = "Collar of Venom"
+cost_gp = 50000.0
+weight_lb = 3.0
+type_tags = ["Magic", "Wondrous"]
+slot = "neck"
+summary = "Grants wearer complete poison immunity and coats all of wearer's natural weapons in venom (Fort DC 14, primary/secondary 1d10 Con)."
+page = 115
+
+[[equipment]]
+id = "Collar of Virulent Venom"
+name = "Collar of Virulent Venom"
+cost_gp = 95000.0
+weight_lb = 3.0
+type_tags = ["Magic", "Wondrous"]
+slot = "neck"
+summary = "Greater Collar of Venom: grants poison immunity and coats all natural weapons in virulent venom (Fort DC 20, primary/secondary 1d10 Con)."
+page = 115
+
+[[equipment]]
+id = "Dark Altar Stone"
+name = "Dark Altar Stone"
+cost_gp = 150000.0
+weight_lb = 100.0
+type_tags = ["Magic", "Wondrous"]
+summary = "Unholy sacrificial slab radiating continuous unhallow (CL 15th) and granting +5 profane bonus on Knowledge (Religion) sacrifice checks."
+page = 115
+
+[[equipment]]
+id = "Elixir of Dark Speech"
+name = "Elixir of Dark Speech"
+cost_gp = 150.0
+weight_lb = 0.1
+type_tags = ["Magic", "Wondrous", "Potion", "Consumable"]
+summary = "Single-use draught granting temporary mastery of the Dark Speech feat for 1 hour (normal ability damage still applies)."
+page = 115
+
+[[equipment]]
+id = "Fanatic's Collar"
+name = "Fanatic's Collar"
+cost_gp = 30000.0
+weight_lb = 2.0
+type_tags = ["Magic", "Wondrous"]
+slot = "neck"
+summary = "Spiked collar locking onto a victim (Will DC 17): compels fanatical obedience to the person who clasped it on."
+page = 116
+
+[[equipment]]
+id = "Gem of Psychic Poison"
+name = "Gem of Psychic Poison"
+cost_gp = 28000.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous"]
+summary = "Carried black jewel continuously warding bearer with psychic poison (diviners/mind-readers take Fort DC 16 or 1d6 Int/1d6 Int)."
+page = 116
+
+[[equipment]]
+id = "Heaven's Thorn"
+name = "Heaven's Thorn"
+cost_gp = 4550.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous"]
+summary = "Barbed spike: melee touch attack against a good outsider stuns it for 1d4 rounds (Fort DC 15 negates; breaks after 1 use)."
+page = 116
+
+[[equipment]]
+id = "Hook of Dissolution"
+name = "Hook of Dissolution"
+cost_gp = 14400.0
+weight_lb = 2.0
+type_tags = ["Magic", "Wondrous"]
+summary = "Prosthetic iron hand-hook: 3/day melee touch disintegrate against objects or creatures (CL 11th, Fort DC 22)."
+page = 116
+
+[[equipment]]
+id = "Iron Maiden of Preservation"
+name = "Iron Maiden of Preservation"
+cost_gp = 7000.0
+weight_lb = 550.0
+type_tags = ["Magic", "Wondrous"]
+summary = "Spiked iron maiden keeping an impaled victim alive indefinitely without food, water, or aging in perpetual agony."
+page = 116
+
+[[equipment]]
+id = "Maggot Harvester"
+name = "Maggot Harvester"
+cost_gp = 10000.0
+weight_lb = 5.0
+type_tags = ["Magic", "Wondrous"]
+summary = "Bronze corpse-scoop breeding necrotic maggots from fresh dead to brew 1/week potion of inflict serious wounds / healing for undead."
+page = 116
+
+[[equipment]]
+id = "Necklace of Demons"
+name = "Necklace of Demons"
+cost_gp = 28500.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous"]
+slot = "neck"
+summary = "Detachable iron-skull beads hurled up to 50 ft. to summon bound demons (dretches, rutterkins, babau, or vrock)."
+page = 116
+
+[[equipment]]
+id = "Nipple Clamp of Exquisite Pain"
+name = "Nipple Clamp of Exquisite Pain"
+cost_gp = 8000.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous"]
+summary = "Converts all pain effects and pain-based penalties affecting the wearer into +2 morale bonus on saves and skill checks."
+page = 116
+
+[[equipment]]
+id = "Oil of the Lamia"
+name = "Oil of the Lamia"
+cost_gp = 2000.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous", "Consumable"]
+summary = "Anointing oil granting wearer's melee touch 1 point of Wisdom drain per hit for 10 rounds."
+page = 116
+
+[[equipment]]
+id = "Pain Extractor"
+name = "Pain Extractor"
+cost_gp = 64000.0
+weight_lb = 3.0
+type_tags = ["Magic", "Wondrous"]
+summary = "Spidery brass harness automatically distilling 1 dose of Liquid Pain (Agony) per 24 hours from a restrained torture victim."
+page = 116
+
+[[equipment]]
+id = "Piercing Needles of Pain"
+name = "Piercing Needles of Pain"
+cost_gp = 35000.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous"]
+summary = "Set of silver body-piercings granting continuous sadism and masochism benefits (+1 luck per 10 HP dealt or taken)."
+page = 116
+
+[[equipment]]
+id = "Pipe of Grief"
+name = "Pipe of Grief"
+cost_gp = 3000.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous"]
+summary = "Bone smoking pipe: exhaled devilweed smoke fills a 15-ft. cone with wave of grief (Will DC 13, 3/day)."
+page = 116
+
+[[equipment]]
+id = "Quiver of Lies"
+name = "Quiver of Lies"
+cost_gp = 12000.0
+weight_lb = 2.0
+type_tags = ["Magic", "Wondrous"]
+summary = "Holds 20 arrows/bolts disguised by glamer as harmless scrolls, flowers, or tools, and masks magic auras on ammunition inside."
+page = 117
+
+[[equipment]]
+id = "Rack of Irresistible Torture"
+name = "Rack of Irresistible Torture"
+cost_gp = 3000.0
+weight_lb = 275.0
+type_tags = ["Magic", "Wondrous"]
+summary = "Enchanted torture rack granting the torturer a +10 competence bonus on Intimidate checks and imposing -4 Will against truth questioning."
+page = 117
+
+[[equipment]]
+id = "Skull of Fear"
+name = "Skull of Fear"
+cost_gp = 70000.0
+weight_lb = 2.0
+type_tags = ["Magic", "Wondrous"]
+summary = "Floating horned skull orbiting owner and projecting a 10-ft.-radius fear aura on command (Will DC 16)."
+page = 117
+
+[[equipment]]
+id = "Slime Pot"
+name = "Slime Pot"
+cost_gp = 11200.0
+weight_lb = 5.0
+type_tags = ["Magic", "Wondrous"]
+summary = "1/day pours forth a patch of green slime or 1 gray ooze obeying basic directions."
+page = 117
+
+[[equipment]]
+id = "Spiralburst Bottle"
+name = "Spiralburst Bottle"
+cost_gp = 19000.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous", "Consumable"]
+summary = "Shattering glass bottle releasing a howling vortex of negative energy and dretches (8d6 negative energy in 20-ft. burst, Ref DC 17 half)."
+page = 117
+
+[[equipment]]
+id = "Symbol of Demogorgon"
+name = "Symbol of Demogorgon"
+cost_gp = 10000.0
+weight_lb = 0.5
+type_tags = ["Magic", "Wondrous", "DivineFocus"]
+slot = "neck"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "STAT.WIS", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Enhancement", source = { source = "book_of_vile_darkness", reason = "Symbol of Demogorgon" } } }, source = { source = "book_of_vile_darkness", reason = "Symbol of Demogorgon" } },
+]
+summary = "Forked-tail bronze unholy symbol: grants +2 enhancement bonus to Wisdom and lets evil clerics of Demogorgon cast rotting curse of Urfestra with zero Corruption cost."
+page = 117
+
+[[equipment]]
+id = "Tongue Studs of Hell Breath"
+name = "Tongue Studs of Hell Breath"
+cost_gp = 35000.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous"]
+summary = "3/day exhale a 50-ft. line of Baatorian hellfire dealing 3d6 unholy/hellfire damage (Ref DC 16 half, ignores fire resistance)."
+page = 117
+
+[[equipment]]
+id = "Vasharan Offal Bag"
+name = "Vasharan Offal Bag"
+cost_gp = 3000.0
+weight_lb = 10.0
+type_tags = ["Magic", "Wondrous"]
+summary = "Extradimensional viscera pouch preserving harvested organs indefinitely as under preserve organ."
+page = 117
+
+[[equipment]]
+id = "Vasharan Worm Pod"
+name = "Vasharan Worm Pod"
+cost_gp = 35000.0
+weight_lb = 5.0
+type_tags = ["Magic", "Wondrous"]
+summary = "Thrown organic pod bursting into flesh-burrowing worms that deal 2d6 damage/round for 5 rounds unless burned or cured."
+page = 117
+
+# ------------------------------------------------------------------------------
+# Section 5: Minor & Major Vile Artifacts (21, pp. 117–119, 136)
+# ------------------------------------------------------------------------------
+
+[[equipment]]
+id = "Angel Blood"
+name = "Angel Blood"
+cost_gp = 0.0
+weight_lb = 1.0
+type_tags = ["Artifact", "Minor", "Consumable"]
+summary = "Minor artifact vial of solar blood: evil drinker gains +2 inherent Con or fuels unhallow/vile rituals while suffering 4d6 holy damage."
+page = 117
+
+[[equipment]]
+id = "Angel Tears"
+name = "Angel Tears"
+cost_gp = 0.0
+weight_lb = 0.5
+type_tags = ["Artifact", "Minor", "Consumable"]
+summary = "Minor artifact vial of celestial tears wept in despair: restores youth or fuels supreme corruptions."
+page = 117
+
+[[equipment]]
+id = "Cauldron of Zombie Spewing"
+name = "Cauldron of Zombie Spewing"
+cost_gp = 0.0
+weight_lb = 5000.0
+type_tags = ["Artifact", "Minor"]
+summary = "Minor artifact iron cauldron animating corpses cast within and disgorging relentless zombie hordes."
+page = 118
+
+[[equipment]]
+id = "Demon Blood"
+name = "Demon Blood"
+cost_gp = 0.0
+weight_lb = 1.0
+type_tags = ["Artifact", "Minor", "Consumable"]
+summary = "Minor artifact vial of balor/demon-prince ichor granting temporary Abyssal fury and mutation."
+page = 118
+
+[[equipment]]
+id = "Demonic Graft Machine"
+name = "Demonic Graft Machine"
+cost_gp = 0.0
+weight_lb = 2500.0
+type_tags = ["Artifact", "Minor"]
+summary = "Minor artifact surgical cage fusing fiendish limbs and organs onto living captives."
+page = 118
+
+[[equipment]]
+id = "Demonstone"
+name = "Demonstone"
+cost_gp = 0.0
+weight_lb = 0.5
+type_tags = ["Artifact", "Minor"]
+summary = "Minor artifact Abyssal shard amplifying demon-calling rituals and binding tanar'ri."
+page = 118
+
+[[equipment]]
+id = "Devil Blood"
+name = "Devil Blood"
+cost_gp = 0.0
+weight_lb = 1.0
+type_tags = ["Artifact", "Minor", "Consumable"]
+summary = "Minor artifact flask of pit-fiend blood granting fire immunity and infernal insight for 24 hours."
+page = 118
+
+[[equipment]]
+id = "Kython Armor"
+name = "Kython Armor"
+cost_gp = 0.0
+weight_lb = 50.0
+armor_bonus = 11
+max_dex_bonus = 1
+armor_check_penalty = -6
+arcane_failure_percent = 35
+type_tags = ["Artifact", "Minor", "Armor", "Heavy"]
+slot = "body"
+proficiency = "Full Plate"
+summary = "Minor artifact +3 full plate crafted from slaughterking carapace: grants 1d8 claw attacks, blindsight 30 ft., and ability to mount and fire organic kython weapons."
+page = 118
+
+[[equipment]]
+id = "Midnight Blade"
+name = "Midnight Blade"
+cost_gp = 0.0
+weight_lb = 6.0
+type_tags = ["Artifact", "Minor", "Weapon", "Melee", "Exotic", "Slashing"]
+damage = "1d10"
+crit_mult = "x2"
+crit_range = 2
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "Sword (Bastard)"
+summary = "Minor artifact +5 fleshgrinding marrowcrushing unholy bastard sword (becomes a cursed -4 sword if exposed to direct daylight)."
+page = 118
+
+[[equipment]]
+id = "Pain Pit"
+name = "Pain Pit"
+cost_gp = 0.0
+weight_lb = 8000.0
+type_tags = ["Artifact", "Minor"]
+summary = "Minor artifact sunken torture cistern converting collective prisoner torment into mass spell slot restoration and Liquid Pain."
+page = 118
+
+[[equipment]]
+id = "Rhapsody of Pain"
+name = "Rhapsody of Pain"
+cost_gp = 0.0
+weight_lb = 2.0
+type_tags = ["Artifact", "Minor"]
+summary = "Minor artifact barbed scourge/viol driving listeners into ecstatic self-mutilating frenzy."
+page = 118
+
+[[equipment]]
+id = "Ring of the Dread Emperor"
+name = "Ring of the Dread Emperor"
+cost_gp = 0.0
+weight_lb = 0.0
+type_tags = ["Artifact", "Minor", "Ring"]
+summary = "Minor artifact signet linking to the Armor and Belt of the Dread Emperor so chained captives also absorb negative levels, ability drain, and mind-affecting spells."
+page = 118
+
+[[equipment]]
+id = "Staff of Malice"
+name = "Staff of Malice"
+cost_gp = 0.0
+weight_lb = 5.0
+type_tags = ["Artifact", "Minor", "Staff", "Weapon", "Simple", "Melee", "Bludgeoning"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+proficiency = "Quarterstaff"
+summary = "Minor artifact +3/+3 quarterstaff storing 50 regenerating charges of high-level Necromancy and [Evil] devastation."
+page = 118
+
+[[equipment]]
+id = "Angelwing Razor"
+name = "Angelwing Razor"
+cost_gp = 0.0
+weight_lb = 4.0
+type_tags = ["Artifact", "Major", "Weapon", "Melee", "Martial", "Slashing"]
+damage = "1d8"
+crit_mult = "x2"
+crit_range = 2
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "Longsword"
+summary = "Major artifact +4 vorpal longsword forged from severed solar pinions: ignores all object hardness and bypasses all material/alignment DR."
+page = 118
+
+[[equipment]]
+id = "Death Rock"
+name = "Death Rock"
+cost_gp = 0.0
+weight_lb = 500.0
+type_tags = ["Artifact", "Major"]
+summary = "Major artifact Negative Energy Plane monolith radiating miles of desecrate/unhallow and spontaneously animating all slain creatures as undead."
+page = 119
+
+[[equipment]]
+id = "Despoiler of Flesh"
+name = "Despoiler of Flesh"
+cost_gp = 0.0
+weight_lb = 3.0
+type_tags = ["Artifact", "Major", "Rod"]
+slot = "weapon"
+summary = "Major artifact rod mutating, fusing, or liquefying any living creature struck or targeted at will."
+page = 119
+
+[[equipment]]
+id = "Iron Flask of Tuerny the Merciless"
+name = "Iron Flask of Tuerny the Merciless"
+cost_gp = 0.0
+weight_lb = 1.0
+type_tags = ["Artifact", "Major"]
+summary = "Major artifact iron flask capable of trapping and enslaving even demon princes and archdevils."
+page = 119
+
+[[equipment]]
+id = "Crown of Evil"
+name = "Crown of Evil (Regalia of Evil)"
+cost_gp = 0.0
+weight_lb = 2.0
+type_tags = ["Artifact", "Major"]
+slot = "head"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Deflection", source = { source = "book_of_vile_darkness", reason = "Crown of Evil" } } }, source = { source = "book_of_vile_darkness", reason = "Crown of Evil" } },
+  { phase = "equipment", action = { action = "modify", modifier = { target = "STAT.STR", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Enhancement", source = { source = "book_of_vile_darkness", reason = "Crown of Evil" } } }, source = { source = "book_of_vile_darkness", reason = "Crown of Evil" } },
+]
+summary = "Major artifact of the Regalia of Evil: +4 deflection AC, +4 enhancement Str, SR 20, fire immunity, at-will unnerving gaze, and 3/day create undead, hellfire, and wall of fire (CL 20th; stacks regalia set powers)."
+page = 119
+
+[[equipment]]
+id = "Scepter of Evil"
+name = "Scepter of Evil (Regalia of Evil)"
+cost_gp = 0.0
+weight_lb = 3.0
+type_tags = ["Artifact", "Major", "Rod"]
+slot = "weapon"
+summary = "Major artifact of the Regalia of Evil: +4 unholy light mace casting 3/day fear, Corrupt fireball, power leech, and red fester (CL 20th)."
+page = 119
+
+[[equipment]]
+id = "Orb of Evil"
+name = "Orb of Evil (Regalia of Evil)"
+cost_gp = 0.0
+weight_lb = 3.0
+type_tags = ["Artifact", "Major"]
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "STAT.WIS", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Enhancement", source = { source = "book_of_vile_darkness", reason = "Orb of Evil" } } }, source = { source = "book_of_vile_darkness", reason = "Orb of Evil" } },
+]
+summary = "Major artifact of the Regalia of Evil: +4 enhancement Wis, rebuke undead as 15th-level Cleric, and absorbs spells as a rod of absorption."
+page = 119
+
+[[equipment]]
+id = "Wand of Orcus"
+name = "The Wand of Orcus"
+cost_gp = 0.0
+weight_lb = 5.0
+type_tags = ["Artifact", "Major", "Rod", "Weapon", "Simple", "Melee", "Bludgeoning"]
+damage = "1d8"
+crit_mult = "x2"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "Mace (Heavy)"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 5, denominator = 1 }, bonus_type = "Deflection", source = { source = "book_of_vile_darkness", reason = "Wand of Orcus" } } }, source = { source = "book_of_vile_darkness", reason = "Wand of Orcus" } },
+]
+summary = "Major artifact skull-topped +6 chaotic unholy heavy mace: instantly slays any non-Orcus living creature touched (Fort DC 23), grants +5 deflection AC, and casts animate dead at will plus 3/day abyssal might, bodak birth, call nightmare, clutch of Orcus, wrack, and wretched blight (CL 20th)."
+page = 136

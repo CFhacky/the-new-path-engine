@@ -1,0 +1,465 @@
+format = "gladius.module"
+
+# ==============================================================================
+# D&D 3.5e OGL — Big Eyes, Small Mouth d20 Revised (Guardians of Order, 2004)
+# Module 1: Chapter 4 Races & Templates (pp. 13–14) and Chapter 7 Skills (pp. 72–80)
+#
+# Semantic RAW & Disambiguation Notes:
+#   - Chapter 4 converts d20 races onto a 6 Character Point (CP) Human baseline
+#     (Human 0 CP, Half-Elf 0 CP, Elf +2 CP, Halfling +3 CP, Dwarf +4 CP,
+#     Gnome +5 CP, Half-Orc -5 CP, Artificial Construct -4/-5 CP) and introduces
+#     the playable Artificial Construct chassis required by the Giant Robot class.
+#   - PCGen .lst stat-split skill workarounds (`Drive (INT)`, `Pilot (INT)`,
+#     `Sports (DEX)`, `Sports (CON)`, `Wilderness Tracking (WIS)`) are omitted in
+#     favor of single canonical skills per BESM d20 Chapter 7 RAW.
+#   - Homonym skills (`Investigate`, `Knowledge (Law)`, `Knowledge (Streetwise)`,
+#     `Pick Pocket`, `Read Lips`, `Research`, `Wilderness Lore`) are disambiguated
+#     with ` (BESM d20)` for zero-collision loading in `bahamut_inclusive.toml`.
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# Section 1: Chapter 4 Playable Races & Construct Template (2 Races, 1 Template)
+# ------------------------------------------------------------------------------
+
+[[races]]
+id = "Artificial Construct"
+name = "Artificial Construct"
+branch_axis = "base"
+size = "M"
+speed_feet = 30
+creature_type = "Construct"
+subtypes = ["Construct"]
+favored_class = "Giant Robot"
+vision = ["Darkvision (60 ft.)", "Low-Light Vision"]
+playable = true
+playability = "playable"
+level_adjustment = 0
+effects = [
+  { phase = "race", action = { action = "grant_special_ability", name = "Artificial Construct Traits (Ex: BESM Race Cost -4 to -5 CP [refunds 4–5 Character Points vs. Human 6-CP baseline]; lacks a Constitution score; immune to poison, sleep, paralysis, stunning, disease, death effects, necromancy, critical hits, nonlethal damage, ability damage/drain, fatigue, exhaustion, and energy drain; automatically succeeds on Fortitude saves unless effect also works on objects; cannot heal naturally and must be restored via Repair skill or Rejuvenation)" }, source = { source = "big_eyes_small_mouth", reason = "Chapter 4 Artificial Construct racial package" } },
+  { phase = "race", action = { action = "grant_tag", tag = "LANG|Common" }, source = { source = "big_eyes_small_mouth", reason = "Artificial Construct automatic language" } },
+]
+summary = "Medium Construct (Construct; Chapter 4 Table 4-1 Race Costs); speed 30 ft.; Darkvision 60 ft. and Low-Light Vision; BESM Race Cost -4/-5 CP (grants bonus Character Points due to repair-only healing); full Construct immunities (poison, sleep, paralysis, stunning, disease, death, necromancy, critical hits, nonlethal damage, ability damage/drain, energy drain, and non-object Fortitude effects); prerequisite race for the Giant Robot class; Favored Class: Giant Robot; LA +0."
+page = 14
+
+[[races]]
+id = "Custom Race (BESM d20)"
+name = "Custom Race (BESM d20)"
+branch_axis = "base"
+size = "M"
+speed_feet = 30
+creature_type = "Humanoid"
+playable = true
+playability = "playable"
+level_adjustment = 0
+effects = [
+  { phase = "race", action = { action = "grant_special_ability", name = "BESM d20 Race-Point Chassis (Chapter 4, Table 4-1, p. 13: Human 6-CP baseline = 0 CP net cost; custom anime/fantasy/alien/half-demon/cat-person races pay Total Trait CP minus 6 CP from starting Character Points, or refund CP if Total Trait Value < 6 CP [e.g., Half-Orc -5 CP, Elf +2 CP, Halfling +3 CP, Dwarf +4 CP, Gnome +5 CP])" }, source = { source = "big_eyes_small_mouth", reason = "Chapter 4 point-buy race creation rules" } },
+  { phase = "race", action = { action = "grant_tag", tag = "LANG|Common" }, source = { source = "big_eyes_small_mouth", reason = "Custom Race automatic language" } },
+]
+summary = "Medium Humanoid (Chapter 4 BESM d20 Point-Buy Race Chassis); speed 30 ft.; evaluates racial ability adjustments (+1 CP per +2 stat, -1 CP per -2 stat), size, movement, vision, Attributes, and Defects against the 6-CP Human baseline (Net Cost = Trait Value - 6 CP); Automatic Language: Common; Favored Class: Any; LA +0."
+page = 13
+
+[[templates]]
+id = "Construct (BESM d20)"
+name = "Construct (BESM d20)"
+kind = "inherited"
+playable = true
+playability = "playable"
+level_adjustment = 0
+type_override = "Construct"
+subtypes = ["Construct"]
+vision = ["Darkvision (60 ft.)", "Low-Light Vision"]
+type_tags = ["Construct", "Mecha", "Robot"]
+effects = [
+  { phase = "template", action = { action = "grant_special_ability", name = "Inherent Construct Nature (Ex: changes creature type to Construct; immune to poison, sleep, paralysis, stunning, disease, death, necromancy, critical hits, nonlethal damage, and ability/energy drain; cannot heal damage naturally and requires Repair checks; qualifies for Giant Robot class)" }, source = { source = "big_eyes_small_mouth", reason = "Construct inherent template" } },
+]
+summary = "Inherent Construct template (Chapter 4, p. 14) representing autonomous androids, gynoids, cyborgs, and sentient Giant Robots; sets creature type to Construct with full Construct immunities and repair-based recovery; LA +0."
+page = 14
+
+# ------------------------------------------------------------------------------
+# Section 2: Chapter 7 Non-Combat Skills (35 Skills, pp. 72–78)
+# ------------------------------------------------------------------------------
+
+[[skills]]
+id = "Computer Use"
+name = "Computer Use"
+key_stat = "INT"
+trained_only = true
+type_tags = ["Non-Combat", "Technical"]
+page = 74
+
+[[skills]]
+id = "Controlled Breathing"
+name = "Controlled Breathing"
+key_stat = "CON"
+trained_only = true
+type_tags = ["Non-Combat"]
+page = 74
+
+[[skills]]
+id = "Demolitions"
+name = "Demolitions"
+key_stat = "INT"
+trained_only = true
+type_tags = ["Non-Combat", "Technical"]
+page = 74
+
+[[skills]]
+id = "Drive"
+name = "Drive"
+key_stat = "DEX"
+trained_only = true
+armor_check = true
+type_tags = ["Non-Combat", "Vehicle"]
+page = 74
+
+[[skills]]
+id = "Gamble"
+name = "Gamble"
+key_stat = "WIS"
+trained_only = true
+type_tags = ["Non-Combat"]
+page = 75
+
+[[skills]]
+id = "Investigate (BESM d20)"
+name = "Investigate (BESM d20)"
+key_stat = "INT"
+trained_only = true
+type_tags = ["Non-Combat"]
+page = 75
+
+[[skills]]
+id = "Knowledge (Arcane)"
+name = "Knowledge (Arcane)"
+key_stat = "INT"
+trained_only = true
+type_tags = ["Knowledge", "Non-Combat"]
+page = 75
+
+[[skills]]
+id = "Knowledge (Architecture)"
+name = "Knowledge (Architecture)"
+key_stat = "INT"
+trained_only = true
+type_tags = ["Knowledge", "Non-Combat"]
+page = 75
+
+[[skills]]
+id = "Knowledge (Area)"
+name = "Knowledge (Area)"
+key_stat = "INT"
+trained_only = true
+type_tags = ["Knowledge", "Non-Combat"]
+page = 75
+
+[[skills]]
+id = "Knowledge (Biological Sciences)"
+name = "Knowledge (Biological Sciences)"
+key_stat = "INT"
+trained_only = true
+type_tags = ["Knowledge", "Non-Combat"]
+page = 75
+
+[[skills]]
+id = "Knowledge (Business)"
+name = "Knowledge (Business)"
+key_stat = "INT"
+trained_only = true
+type_tags = ["Knowledge", "Non-Combat"]
+page = 75
+
+[[skills]]
+id = "Knowledge (Cultural Arts)"
+name = "Knowledge (Cultural Arts)"
+key_stat = "INT"
+trained_only = true
+type_tags = ["Knowledge", "Non-Combat"]
+page = 75
+
+[[skills]]
+id = "Knowledge (Domestic Arts)"
+name = "Knowledge (Domestic Arts)"
+key_stat = "INT"
+trained_only = true
+type_tags = ["Knowledge", "Non-Combat"]
+page = 75
+
+[[skills]]
+id = "Knowledge (Electronics)"
+name = "Knowledge (Electronics)"
+key_stat = "INT"
+trained_only = true
+type_tags = ["Knowledge", "Non-Combat", "Technical"]
+page = 75
+
+[[skills]]
+id = "Knowledge (Foreign Culture)"
+name = "Knowledge (Foreign Culture)"
+key_stat = "INT"
+trained_only = true
+type_tags = ["Knowledge", "Non-Combat"]
+page = 75
+
+[[skills]]
+id = "Knowledge (Law) (BESM d20)"
+name = "Knowledge (Law) (BESM d20)"
+key_stat = "INT"
+trained_only = true
+type_tags = ["Knowledge", "Non-Combat"]
+page = 76
+
+[[skills]]
+id = "Knowledge (Mechanics)"
+name = "Knowledge (Mechanics)"
+key_stat = "INT"
+trained_only = true
+type_tags = ["Knowledge", "Non-Combat", "Technical"]
+page = 76
+
+[[skills]]
+id = "Knowledge (Military Sciences)"
+name = "Knowledge (Military Sciences)"
+key_stat = "INT"
+trained_only = true
+type_tags = ["Knowledge", "Non-Combat"]
+page = 76
+
+[[skills]]
+id = "Knowledge (Occult)"
+name = "Knowledge (Occult)"
+key_stat = "INT"
+trained_only = true
+type_tags = ["Knowledge", "Non-Combat"]
+page = 76
+
+[[skills]]
+id = "Knowledge (Physical Sciences)"
+name = "Knowledge (Physical Sciences)"
+key_stat = "INT"
+trained_only = true
+type_tags = ["Knowledge", "Non-Combat"]
+page = 76
+
+[[skills]]
+id = "Knowledge (Police Sciences)"
+name = "Knowledge (Police Sciences)"
+key_stat = "INT"
+trained_only = true
+type_tags = ["Knowledge", "Non-Combat"]
+page = 76
+
+[[skills]]
+id = "Knowledge (Social Sciences)"
+name = "Knowledge (Social Sciences)"
+key_stat = "INT"
+trained_only = true
+type_tags = ["Knowledge", "Non-Combat"]
+page = 76
+
+[[skills]]
+id = "Knowledge (Streetwise) (BESM d20)"
+name = "Knowledge (Streetwise) (BESM d20)"
+key_stat = "INT"
+trained_only = true
+type_tags = ["Knowledge", "Non-Combat"]
+page = 76
+
+[[skills]]
+id = "Medical"
+name = "Medical"
+key_stat = "WIS"
+trained_only = true
+type_tags = ["Non-Combat"]
+page = 76
+
+[[skills]]
+id = "Navigate"
+name = "Navigate"
+key_stat = "INT"
+trained_only = true
+type_tags = ["Non-Combat", "Vehicle"]
+page = 76
+
+[[skills]]
+id = "Pick Pocket (BESM d20)"
+name = "Pick Pocket (BESM d20)"
+key_stat = "DEX"
+trained_only = true
+armor_check = true
+type_tags = ["Non-Combat"]
+page = 76
+
+[[skills]]
+id = "Pilot"
+name = "Pilot"
+key_stat = "DEX"
+trained_only = true
+armor_check = true
+type_tags = ["Non-Combat", "Vehicle"]
+page = 76
+
+[[skills]]
+id = "Poisons"
+name = "Poisons"
+key_stat = "INT"
+trained_only = true
+type_tags = ["Non-Combat"]
+page = 77
+
+[[skills]]
+id = "Power Usage"
+name = "Power Usage"
+key_stat = "WIS"
+trained_only = true
+type_tags = ["Non-Combat"]
+page = 77
+
+[[skills]]
+id = "Powerlifting"
+name = "Powerlifting"
+key_stat = "STR"
+trained_only = true
+armor_check = true
+type_tags = ["Non-Combat"]
+page = 77
+
+[[skills]]
+id = "Read Lips (BESM d20)"
+name = "Read Lips (BESM d20)"
+key_stat = "INT"
+trained_only = true
+type_tags = ["Non-Combat"]
+page = 77
+
+[[skills]]
+id = "Repair"
+name = "Repair"
+key_stat = "INT"
+trained_only = true
+type_tags = ["Non-Combat", "Technical"]
+page = 77
+
+[[skills]]
+id = "Research (BESM d20)"
+name = "Research (BESM d20)"
+key_stat = "INT"
+trained_only = true
+type_tags = ["Non-Combat"]
+page = 77
+
+[[skills]]
+id = "Seduction"
+name = "Seduction"
+key_stat = "CHA"
+trained_only = true
+type_tags = ["Non-Combat"]
+page = 77
+
+[[skills]]
+id = "Sports"
+name = "Sports"
+key_stat = "STR"
+trained_only = true
+armor_check = true
+type_tags = ["Non-Combat"]
+page = 78
+
+[[skills]]
+id = "Wilderness Lore (BESM d20)"
+name = "Wilderness Lore (BESM d20)"
+key_stat = "WIS"
+trained_only = true
+type_tags = ["Non-Combat"]
+page = 78
+
+[[skills]]
+id = "Wilderness Tracking"
+name = "Wilderness Tracking"
+key_stat = "INT"
+trained_only = true
+type_tags = ["Non-Combat"]
+page = 78
+
+# ------------------------------------------------------------------------------
+# Section 3: Chapter 7 BESM Combat Skills (10 Skills, pp. 78–80)
+# ------------------------------------------------------------------------------
+
+[[skills]]
+id = "Archery"
+name = "Archery"
+key_stat = "DEX"
+trained_only = true
+type_tags = ["Combat", "OffensiveCombatSkill"]
+page = 79
+
+[[skills]]
+id = "Gun Combat"
+name = "Gun Combat"
+key_stat = "DEX"
+trained_only = true
+type_tags = ["Combat", "OffensiveCombatSkill"]
+page = 79
+
+[[skills]]
+id = "Heavy Weapons"
+name = "Heavy Weapons"
+key_stat = "DEX"
+trained_only = true
+type_tags = ["Combat", "OffensiveCombatSkill"]
+page = 79
+
+[[skills]]
+id = "Melee Attack"
+name = "Melee Attack"
+key_stat = "STR"
+trained_only = true
+type_tags = ["Combat", "OffensiveCombatSkill"]
+page = 79
+
+[[skills]]
+id = "Melee Defence"
+name = "Melee Defence"
+key_stat = "DEX"
+trained_only = true
+type_tags = ["Combat", "DefensiveCombatSkill"]
+page = 79
+
+[[skills]]
+id = "Ranged Defence"
+name = "Ranged Defence"
+key_stat = "DEX"
+trained_only = true
+type_tags = ["Combat", "DefensiveCombatSkill"]
+page = 79
+
+[[skills]]
+id = "Special Ranged Attack"
+name = "Special Ranged Attack"
+key_stat = "DEX"
+trained_only = true
+type_tags = ["Combat", "OffensiveCombatSkill"]
+page = 80
+
+[[skills]]
+id = "Thrown Weapons"
+name = "Thrown Weapons"
+key_stat = "DEX"
+trained_only = true
+type_tags = ["Combat", "OffensiveCombatSkill"]
+page = 80
+
+[[skills]]
+id = "Unarmed Attack"
+name = "Unarmed Attack"
+key_stat = "STR"
+trained_only = true
+type_tags = ["Combat", "OffensiveCombatSkill"]
+page = 80
+
+[[skills]]
+id = "Unarmed Defence"
+name = "Unarmed Defence"
+key_stat = "DEX"
+trained_only = true
+type_tags = ["Combat", "DefensiveCombatSkill"]
+page = 80

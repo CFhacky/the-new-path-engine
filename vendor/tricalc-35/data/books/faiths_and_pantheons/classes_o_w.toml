@@ -1,0 +1,580 @@
+format = "gladius.module"
+
+# ==============================================================================
+# Faiths and Pantheons — Chapter 4: Champions of Faith (Prestige Classes O–W)
+#   - 8 Faiths and Pantheons-Exclusive Prestige Classes (pp. 200–213):
+#     Ocular Adept, Silverstar, Strifeleader, Sword Dancer, Techsmith,
+#     Waveservant, Wearer of Purple, Windwalker
+#
+# Cross-Book Canonical Deduplication Notes:
+#   - Nightcloak (F&P p. 199) and Stormlord (F&P p. 202) were updated to D&D
+#     3.5e in Complete Divine / Complete Divine Web Enhancement and are
+#     canonically authored in `complete_divine`.
+# ==============================================================================
+
+[[classes]]
+id = "Ocular Adept"
+name = "Ocular Adept"
+zh_name = "魔眼祭司"
+description = "10-level Lawful Evil or Neutral Evil mortal cultist of the Great Mother surgically implanted with a beholderkin eye in the forehead, gaining 0th–5th-level prepared Cleric spellcasting with two beholder domains and ten escalating Beholder Eye Rays culminating in Disintegrate and Finger of Death."
+kind = "prestige"
+hit_die = 6
+max_level = 10
+attack = "three_quarter"
+fortitude = "good"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = [
+  "Concentration",
+  "TYPE.Craft",
+  "Diplomacy",
+  "Disguise",
+  "Gather Information",
+  "Heal",
+  "Knowledge (Religion)",
+  "TYPE.Profession",
+  "Spellcraft",
+  "Spot",
+]
+page = 200
+requirements = [
+  { alignment = { allowed = ["LE", "NE"] } },
+  { base_save = { save = "Fortitude", min = 4 } },
+  { skill_ranks = { specs = [{ name = "Concentration", is_type = false, min_ranks = 8 }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Endurance" }], excluded = [], min_count = 1 } },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Gains no new weapon, armor, or shield proficiencies (requires humanoid or monstrous humanoid race, forswearing prior deities for the Great Mother, and surgical beholderkin eye implantation)." },
+  { level = 1, name = "Spells per Day & Domains", summary = "Prepares 0th–5th-level divine spells from the Cleric spell list (Wisdom-based; no spontaneous Cure/Inflict) and selects two domains from Evil, Hatred, Law, Strength, and Tyranny (+1 domain slot per spell level)." },
+  { level = 1, name = "Implanted Eyeball & Charm Person Ray", summary = "Forehead beholderkin eye grants +2 racial Spot bonus; fire charm person eye ray 3/day (Sp, ranged touch 60 ft., Will DC 11 + Wis mod)." },
+  { level = 2, name = "Sleep Ray", summary = "Sp: Fire sleep eye ray 3/day (60 ft., Will DC 11 + Wis mod)." },
+  { level = 3, name = "Inflict Moderate Wounds Ray", summary = "Sp: Fire inflict moderate wounds eye ray 3/day (60 ft., Will DC 12 + Wis mod half)." },
+  { level = 4, name = "Slow Ray", summary = "Sp: Fire slow eye ray 3/day (60 ft., single target, Will DC 13 + Wis mod)." },
+  { level = 5, name = "Fear Ray", summary = "Sp: Fire fear eye ray 3/day (60 ft., single target, Will DC 14 + Wis mod partial)." },
+  { level = 6, name = "Charm Monster Ray", summary = "Sp: Fire charm monster eye ray 3/day (60 ft., Will DC 14 + Wis mod)." },
+  { level = 7, name = "Telekinesis Ray", summary = "Sp: Fire telekinesis eye ray 3/day (60 ft., up to 250 lb., Will DC 15 + Wis mod)." },
+  { level = 8, name = "Flesh to Stone Ray", summary = "Sp: Fire flesh to stone eye ray 2/day (60 ft., Fort DC 16 + Wis mod)." },
+  { level = 9, name = "Disintegrate Ray", summary = "Sp: Fire disintegrate eye ray 2/day (60 ft., Fort DC 16 + Wis mod)." },
+  { level = 10, name = "Finger of Death Ray", summary = "Sp: Fire finger of death eye ray 1/day (60 ft., Fort DC 17 + Wis mod)." },
+]
+[classes.casting]
+ability = "WIS"
+mode = "prepared"
+power = "divine"
+slots = [
+  { level = 1, slots = [3, 1] },
+  { level = 2, slots = [4, 2] },
+  { level = 3, slots = [4, 2, 1] },
+  { level = 4, slots = [5, 3, 2] },
+  { level = 5, slots = [5, 3, 2, 1] },
+  { level = 6, slots = [5, 3, 3, 2] },
+  { level = 7, slots = [6, 4, 3, 2, 1] },
+  { level = 8, slots = [6, 4, 3, 3, 2] },
+  { level = 9, slots = [6, 4, 4, 3, 2, 1] },
+  { level = 10, slots = [6, 4, 4, 3, 3, 2] },
+]
+[classes.magic]
+prepared_entire_list = true
+
+[[classes]]
+id = "Silverstar"
+name = "Silverstar"
+zh_name = "银星祭司"
+description = "10-level Chaotic Good lunar wanderer of Selune advancing divine spellcasting at all 10 levels while preparing Moon domain spells, wielding a shock Moon's Hand heavy mace, seeing truth via Prophet's Sight, embracing benign Selunite Lycanthropy, and calling down Moonfire."
+kind = "prestige"
+hit_die = 8
+max_level = 10
+attack = "three_quarter"
+fortitude = "good"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = [
+  "Concentration",
+  "TYPE.Craft",
+  "Diplomacy",
+  "Heal",
+  "Knowledge (Arcana)",
+  "Knowledge (Geography)",
+  "Knowledge (Local)",
+  "Knowledge (Nature)",
+  "Knowledge (Religion)",
+  "Knowledge (The Planes)",
+  "TYPE.Profession",
+  "Sense Motive",
+  "Spellcraft",
+  "Survival",
+]
+page = 201
+requirements = [
+  { alignment = { allowed = ["CG"] } },
+  { total_bab = { min = 4 } },
+  { skill_ranks = { specs = [
+    { name = "Sense Motive", is_type = false, min_ranks = 2 },
+    { name = "Survival", is_type = false, min_ranks = 2 },
+  ], min_count = 2 } },
+  { ability_requirement = { category = "FEAT", wanted = [
+    { kind = "name", value = "Blind-Fight" },
+    { kind = "name", value = "Dodge" },
+    { kind = "name", value = "Mobility" },
+    { kind = "name", value = "Spring Attack" },
+  ], excluded = [], min_count = 4 } },
+  { spell_type = { specs = [{ spell_type = "Divine", min_level = 2 }], count = 1 } },
+]
+advancement = [
+  { level = 1, scope = "divine" },
+  { level = 2, scope = "divine" },
+  { level = 3, scope = "divine" },
+  { level = 4, scope = "divine" },
+  { level = 5, scope = "divine" },
+  { level = 6, scope = "divine" },
+  { level = 7, scope = "divine" },
+  { level = 8, scope = "divine" },
+  { level = 9, scope = "divine" },
+  { level = 10, scope = "divine" },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Gains no new weapon, armor, or shield proficiencies (requires patron Selune, and Moon domain if Cleric)." },
+  { level = 1, name = "Moon Spells & +1 Divine Spellcasting", summary = "Add all Moon domain spells to your regular divine class spell list; +1 level of existing divine spellcasting class." },
+  { level = 2, name = "Lunar Sight & +1 Divine Spellcasting", summary = "Ex: Gain Low-Light Vision (or double existing Low-Light Vision range); +1 divine spellcasting." },
+  { level = 3, name = "Moon's Hand (+1 Shock) & +1 Divine Spellcasting", summary = "Su: Any heavy mace wielded by the Silverstar functions as a +1 shock heavy mace (+2 shock at 9th); +1 divine spellcasting." },
+  { level = 4, name = "Tears of Selune & +1 Divine Spellcasting", summary = "Sp: Project silvery lunar motes from your eyes as dancing lights at will (and moonbeam 1/day, rising to 2/day at 9th); +1 divine spellcasting." },
+  { level = 5, name = "Prophet's Sight 1/day & +1 Divine Spellcasting", summary = "Sp: Cast true seeing 1/day (2/day at 8th, CL = divine CL); +1 divine spellcasting." },
+  { level = 6, name = "Selunite Lycanthrope & +1 Divine Spellcasting", summary = "Ex: Any contracted good/Selunite lycanthropy is treated as natural lycanthropy under your conscious control, unlocking Improved Control Shape; +1 divine spellcasting." },
+  { level = 7, name = "Moonshield & +1 Divine Spellcasting", summary = "Sp: Cast moonweb 1/day (CL = divine CL); +1 divine spellcasting." },
+  { level = 8, name = "Prophet's Sight 2/day & +1 Divine Spellcasting", summary = "Use Prophet's Sight (true seeing) 2/day; +1 divine spellcasting." },
+  { level = 9, name = "Greater Moon's Hand (+2 Shock) & +1 Divine Spellcasting", summary = "Wielded heavy mace upgrades to +2 shock, and moonbeam rises to 2/day; +1 divine spellcasting." },
+  { level = 10, name = "Moonfire & +1 Divine Spellcasting", summary = "Sp: Cast moonfire 1/day (CL = divine CL); +1 divine spellcasting." },
+]
+
+[[classes]]
+id = "Strifeleader"
+name = "Strifeleader"
+zh_name = "纷争统领"
+description = "10-level scheming inquisitor-assassin of Cyric advancing spellcasting at all 10 levels while combining Dominating Aura, Poison Use, Skilled Prevarication, +3d6 Sneak Attack, Illusion domain magic, Death Attack, and Frightful Presence."
+kind = "prestige"
+hit_die = 6
+max_level = 10
+attack = "three_quarter"
+fortitude = "good"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = [
+  "Bluff",
+  "Concentration",
+  "TYPE.Craft",
+  "Diplomacy",
+  "Disguise",
+  "Hide",
+  "Intimidate",
+  "Knowledge (Religion)",
+  "Listen",
+  "Move Silently",
+  "TYPE.Profession",
+  "Search",
+  "Sense Motive",
+  "Spellcraft",
+  "Spot",
+]
+page = 202
+requirements = [
+  { alignment = { allowed = ["NE", "CE", "CN"] } },
+  { skill_ranks = { specs = [
+    { name = "Bluff", is_type = false, min_ranks = 4 },
+    { name = "Disguise", is_type = false, min_ranks = 8 },
+    { name = "Intimidate", is_type = false, min_ranks = 4 },
+    { name = "Speak Language", is_type = false, min_ranks = 1 },
+  ], min_count = 4 } },
+  { ability_requirement = { category = "FEAT", wanted = [
+    { kind = "name", value = "Iron Will" },
+    { kind = "name", value = "Spell Focus" },
+    { kind = "name", value = "Weapon Focus" },
+  ], excluded = [], min_count = 3 } },
+  { spell_type = { specs = [{ spell_type = "Divine", min_level = 3 }], count = 1 } },
+]
+advancement = [
+  { level = 1, scope = "any" },
+  { level = 2, scope = "any" },
+  { level = 3, scope = "any" },
+  { level = 4, scope = "any" },
+  { level = 5, scope = "any" },
+  { level = 6, scope = "any" },
+  { level = 7, scope = "any" },
+  { level = 8, scope = "any" },
+  { level = 9, scope = "any" },
+  { level = 10, scope = "any" },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Gains no new weapon, armor, or shield proficiencies (requires patron Cyric, Abyssal language, Spell Focus [Illusion], Weapon Focus [Longsword], and having single-handedly slain an illusionist or rival Cyricist)." },
+  { level = 1, name = "Dominating Aura (20 ft.), Poison Use & +1 Spellcasting", summary = "Immune to all fear while foes within 20 ft. take -2 morale save vs. fear (30 ft. at 4th, Su); never risk self-poisoning when applying poison; +1 level of existing spellcasting class." },
+  { level = 2, name = "Skilled Prevarication & +1 Spellcasting", summary = "Ex: +4 competence bonus on Bluff and Disguise checks, and +4 resistance bonus vs. discern lies, zone of truth, and thought detection; +1 spellcasting." },
+  { level = 3, name = "Sneak Attack +1d6 & +1 Spellcasting", summary = "Gain +1d6 Sneak Attack (stacks with other sources; rises to +2d6 at 6th and +3d6 at 9th); +1 spellcasting." },
+  { level = 4, name = "Dominating Aura (30 ft.) & +1 Spellcasting", summary = "Dominating Aura radius increases to 30 ft.; +1 spellcasting." },
+  { level = 5, name = "Illusions & +1 Spellcasting", summary = "Add all Illusion domain spells to your divine class spell list (or gain +1 save DC on Illusion spells if already possessing the Illusion domain); +1 spellcasting." },
+  { level = 6, name = "Sneak Attack +2d6 & +1 Spellcasting", summary = "Sneak Attack increases to +2d6; +1 spellcasting." },
+  { level = 7, name = "+1 Spellcasting", summary = "Gain +1 level of existing spellcasting class." },
+  { level = 8, name = "Death Attack & +1 Spellcasting", summary = "Ex: Study a victim for 3 rounds to deliver a melee Sneak Attack that paralyzes or kills (Fort DC 10 + class lvl + Int mod negates; stacks with Assassin); +1 spellcasting." },
+  { level = 9, name = "Sneak Attack +3d6 & +1 Spellcasting", summary = "Sneak Attack increases to +3d6; +1 spellcasting." },
+  { level = 10, name = "Dominating Aura (Frightful Presence) & +1 Spellcasting", summary = "Su: Attacking or casting an offensive spell triggers 30-ft. Frightful Presence (Will DC 10 + class lvl + Cha mod or shaken/frightened 2d6 rounds); +1 spellcasting." },
+]
+
+[[classes]]
+id = "Sword Dancer"
+name = "Sword Dancer"
+zh_name = "剑舞祭司"
+description = "10-level Chaotic Good acrobat-priestess of Eilistraee advancing spellcasting at all 10 levels while weaving Sword Song, Moonlights, Sword Dance animated blades, Maiden's Sword enchantments, Mobility, Spring Attack, Whirlwind Attack, Combat Dancing, Sword Shield, and Maiden's Swiftness."
+kind = "prestige"
+hit_die = 8
+max_level = 10
+attack = "three_quarter"
+fortitude = "poor"
+reflex = "good"
+will = "poor"
+skill_points = 2
+class_skills = [
+  "Balance",
+  "Bluff",
+  "Concentration",
+  "TYPE.Craft",
+  "Diplomacy",
+  "Escape Artist",
+  "Jump",
+  "Knowledge (Religion)",
+  "TYPE.Perform",
+  "TYPE.Profession",
+  "Sense Motive",
+  "Spellcraft",
+  "Tumble",
+]
+page = 203
+requirements = [
+  { alignment = { allowed = ["CG"] } },
+  { total_bab = { min = 5 } },
+  { skill_ranks = { specs = [
+    { name = "Diplomacy", is_type = false, min_ranks = 4 },
+    { name = "Perform (Dance)", is_type = false, min_ranks = 8 },
+    { name = "Perform (Sing)", is_type = false, min_ranks = 4 },
+  ], min_count = 3 } },
+  { ability_requirement = { category = "FEAT", wanted = [
+    { kind = "name", value = "Combat Expertise" },
+    { kind = "name", value = "Dodge" },
+    { kind = "name", value = "Skill Focus" },
+    { kind = "name", value = "Weapon Focus" },
+  ], excluded = [], min_count = 4 } },
+  { spell_type = { specs = [{ spell_type = "Divine", min_level = 2 }], count = 1 } },
+]
+effects = [
+  { phase = "class", condition = { class_requirement = { specs = [{ kind = "class", value = { class_id = "Sword Dancer", min_level = 4 } }], min_count = 1 } }, action = { action = "grant", entity = { ruleset = "dnd35", source = "phb", entity_type = "feat", key = "mobility" }, ignore_prerequisites = true }, source = { source = "F&P p.205", reason = "Sword Dancer 4th-level Mobility" } },
+  { phase = "class", condition = { class_requirement = { specs = [{ kind = "class", value = { class_id = "Sword Dancer", min_level = 6 } }], min_count = 1 } }, action = { action = "grant", entity = { ruleset = "dnd35", source = "phb", entity_type = "feat", key = "spring_attack" }, ignore_prerequisites = true }, source = { source = "F&P p.205", reason = "Sword Dancer 6th-level Spring Attack" } },
+  { phase = "class", condition = { class_requirement = { specs = [{ kind = "class", value = { class_id = "Sword Dancer", min_level = 9 } }], min_count = 1 } }, action = { action = "grant", entity = { ruleset = "dnd35", source = "phb", entity_type = "feat", key = "whirlwind_attack" }, ignore_prerequisites = true }, source = { source = "F&P p.205", reason = "Sword Dancer 9th-level Whirlwind Attack" } },
+]
+advancement = [
+  { level = 1, scope = "any" },
+  { level = 2, scope = "any" },
+  { level = 3, scope = "any" },
+  { level = 4, scope = "any" },
+  { level = 5, scope = "any" },
+  { level = 6, scope = "any" },
+  { level = 7, scope = "any" },
+  { level = 8, scope = "any" },
+  { level = 9, scope = "any" },
+  { level = 10, scope = "any" },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Proficient with bastard sword, longsword, and light armor (requires female patroning Eilistraee, Skill Focus [Perform], Weapon Focus [any sword], and dancing sword-ritual under moonlight)." },
+  { level = 1, name = "Low-Light Vision, Sword Song & +1 Spellcasting", summary = "Gain Low-Light Vision; sing while wielding a sword in light/no armor to gain +2 competence on Perform and +1 sacred attack/damage with swords; +1 level of existing spellcasting class." },
+  { level = 2, name = "Moonlights & +1 Spellcasting", summary = "Sp: Conjure silvery dancing lights at will (including faerie fire outline on 1 target/3 levels); +1 spellcasting." },
+  { level = 3, name = "Sword Dance & +1 Spellcasting", summary = "Su: 1/day per 3 class levels imbue a held sword with the dancing property for 4 rounds; +1 spellcasting." },
+  { level = 4, name = "Mobility & +1 Spellcasting", summary = "Gain Mobility as a bonus feat (in light or no armor); +1 spellcasting." },
+  { level = 5, name = "Maiden's Sword & +1 Spellcasting", summary = "Su: Craft/imbue swords as if possessing Craft Magic Arms and Armor, and temporarily add defending, ghost touch, keen, merciful, or returning (+1/3 levels) while singing; +1 spellcasting." },
+  { level = 6, name = "Spring Attack & +1 Spellcasting", summary = "Gain Spring Attack as a bonus feat (in light or no armor); +1 spellcasting." },
+  { level = 7, name = "Combat Dancing & +1 Spellcasting", summary = "Ex: Substitute Perform (Dance) for Concentration when casting defensively and add +2 dodge bonus to AC when moving at least 10 ft.; +1 spellcasting." },
+  { level = 8, name = "Sword Shield & +1 Spellcasting", summary = "Ex: Gain +2 shield bonus to AC while wielding a bastard sword or longsword in light/no armor; +1 spellcasting." },
+  { level = 9, name = "Whirlwind Attack & +1 Spellcasting", summary = "Gain Whirlwind Attack as a bonus feat (in light or no armor); +1 spellcasting." },
+  { level = 10, name = "Maiden's Swiftness & +1 Spellcasting", summary = "Su: Act as if hasted for up to 1 round/class level per day while wielding a sword in light or no armor; +1 spellcasting." },
+]
+[classes.magic]
+proficiencies = [
+  { level = 1, weapon_groups = [], weapons = ["Bastard Sword", "Longsword"], armor = ["light"], shields = [] },
+]
+
+[[classes]]
+id = "Techsmith"
+name = "Techsmith"
+zh_name = "神工技师"
+description = "10-level Lantan-trained master engineer-priest of Gond advancing spellcasting at all 10 levels while building a loyal Gondsman construct companion, unlocking firearm proficiency, Technical Knack (+2/+4/+6), an extra Gond domain, Explosive Obsession smokepowder bombs, and Golemsmite."
+kind = "prestige"
+hit_die = 6
+max_level = 10
+attack = "half"
+fortitude = "good"
+reflex = "poor"
+will = "good"
+skill_points = 4
+class_skills = [
+  "Appraise",
+  "Concentration",
+  "TYPE.Craft",
+  "Disable Device",
+  "Knowledge (Arcana)",
+  "Knowledge (Architecture and Engineering)",
+  "Knowledge (Religion)",
+  "Open Lock",
+  "Spellcraft",
+]
+page = 205
+requirements = [
+  { skill_ranks = { specs = [
+    { name = "Craft (Armorsmithing)", is_type = false, min_ranks = 9 },
+    { name = "Craft (Metalworking)", is_type = false, min_ranks = 9 },
+    { name = "Craft (Weaponsmithing)", is_type = false, min_ranks = 9 },
+  ], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [
+    { kind = "name", value = "Craft Wondrous Item" },
+    { kind = "name", value = "Skill Focus" },
+  ], excluded = [], min_count = 2 } },
+  { any = [
+    { spell_type = { specs = [{ spell_type = "Arcane", min_level = 4 }], count = 1 } },
+    { spell_type = { specs = [{ spell_type = "Divine", min_level = 4 }], count = 1 } },
+  ] },
+]
+effects = [
+  { phase = "class", action = { action = "define_variable", name = "GondsmanLVL", expression = "ClassLevel_techsmith" }, source = { source = "F&P p.206", reason = "Techsmith Gondsman companion scaling" } },
+  { phase = "class", action = { action = "grant", entity = { ruleset = "dnd35", source = "dmg", entity_type = "feat", key = "exotic_weapon_proficiency_firearms" }, ignore_prerequisites = true }, source = { source = "F&P p.205", reason = "Techsmith Exotic Weapon Proficiency (Firearms)" } },
+]
+advancement = [
+  { level = 1, scope = "any" },
+  { level = 2, scope = "any" },
+  { level = 3, scope = "any" },
+  { level = 4, scope = "any" },
+  { level = 5, scope = "any" },
+  { level = 6, scope = "any" },
+  { level = 7, scope = "any" },
+  { level = 8, scope = "any" },
+  { level = 9, scope = "any" },
+  { level = 10, scope = "any" },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Proficient with all simple weapons and gains Exotic Weapon Proficiency (Firearms) (requires patron Gond, ability to cast minor creation, and pilgrimage to the High Holy Crafthouse of Inspiration in Lantan)." },
+  { level = 1, name = "Gondsman & +1 Spellcasting", summary = "Assemble and command a loyal Small or Medium Gondsman mechanical construct bodyguard/assistant (HD = Techsmith level + 3; see Gondsman); +1 level of existing spellcasting class." },
+  { level = 2, name = "Technical Knack +2 & +1 Spellcasting", summary = "Ex: +2 competence bonus on Appraise, Craft, Disable Device, Knowledge (Architecture and Engineering), and Open Lock checks (+4 at 5th, +6 at 8th); +1 spellcasting." },
+  { level = 3, name = "New Domain & +1 Spellcasting", summary = "Gain 1 additional Cleric domain offered by Gond (Craft, Earth, Fire, Knowledge, Metal, or Planning); +1 spellcasting." },
+  { level = 4, name = "Construct Sense & +1 Spellcasting", summary = "Su: Detect constructs within 60 ft. on concentration and communicate telepathically with your Gondsman up to 1 mile; +1 spellcasting." },
+  { level = 5, name = "Technical Knack +4 & +1 Spellcasting", summary = "Technical Knack bonus increases to +4; +1 spellcasting." },
+  { level = 6, name = "Golembane & +1 Spellcasting", summary = "Ex: Melee and firearm attacks bypass the damage reduction and hardness of constructs, and score critical hits against constructs; +1 spellcasting." },
+  { level = 7, name = "Improved Critical & +1 Spellcasting", summary = "Gain Improved Critical as a bonus feat with one chosen weapon (including firearms or warhammer); +1 spellcasting." },
+  { level = 8, name = "Technical Knack +6 & +1 Spellcasting", summary = "Technical Knack bonus increases to +6; +1 spellcasting." },
+  { level = 9, name = "Explosive Obsession & +1 Spellcasting", summary = "Ex: Craft unstable alchemical/smokepowder bombs (1/day per Int bonus) dealing 1d6 fire/bludgeoning damage per class level in a 10-ft. burst (Ref DC 10 + class lvl + Int mod half); +1 spellcasting." },
+  { level = 10, name = "Golemsmite & +1 Spellcasting", summary = "Su: Critical hits against constructs force Fort DC (10 + class lvl + Int mod) or instantly destroy the construct; +1 spellcasting." },
+]
+[classes.magic]
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple"], weapons = [], armor = [], shields = [] },
+]
+
+[[classes]]
+id = "Waveservant"
+name = "Waveservant"
+zh_name = "怒涛仆从"
+description = "10-level abyssal sea-priest of Umberlee advancing divine spellcasting at all 10 levels while mutating with Water Breathing, Tentacle Arms, Sahuagin Rage, Deep Sight, Nose of the Shark, Jellyfish Poison, Tremorsense, Water Body, and Jellyfish Body."
+kind = "prestige"
+hit_die = 8
+max_level = 10
+attack = "half"
+fortitude = "good"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = [
+  "Concentration",
+  "TYPE.Craft",
+  "Heal",
+  "Jump",
+  "Knowledge (Nature)",
+  "Knowledge (Religion)",
+  "TYPE.Profession",
+  "Survival",
+  "Swim",
+]
+page = 208
+requirements = [
+  { alignment = { allowed = ["CN", "NE", "CE"] } },
+  { total_bab = { min = 5 } },
+  { skill_ranks = { specs = [
+    { name = "Intimidate", is_type = false, min_ranks = 4 },
+    { name = "Knowledge (Nature)", is_type = false, min_ranks = 4 },
+    { name = "Speak Language", is_type = false, min_ranks = 1 },
+    { name = "Survival", is_type = false, min_ranks = 3 },
+    { name = "Swim", is_type = false, min_ranks = 4 },
+  ], min_count = 5 } },
+  { ability_requirement = { category = "FEAT", wanted = [
+    { kind = "name", value = "Endurance" },
+    { kind = "name", value = "Weapon Focus" },
+  ], excluded = [], min_count = 2 } },
+  { spell_type = { specs = [{ spell_type = "Divine", min_level = 2 }], count = 1 } },
+]
+advancement = [
+  { level = 1, scope = "divine" },
+  { level = 2, scope = "divine" },
+  { level = 3, scope = "divine" },
+  { level = 4, scope = "divine" },
+  { level = 5, scope = "divine" },
+  { level = 6, scope = "divine" },
+  { level = 7, scope = "divine" },
+  { level = 8, scope = "divine" },
+  { level = 9, scope = "divine" },
+  { level = 10, scope = "divine" },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Gains no new weapon, armor, or shield proficiencies (requires patron Umberlee, Aquan language, Weapon Focus [Trident], Ocean domain if Cleric, and peaceful contact with a 6+ HD water elemental or evil aquatic creature)." },
+  { level = 1, name = "Drowned Legion, Ocean Spells, Water Breathing & +1 Divine Spellcasting", summary = "Add Ocean domain spells to divine list, breathe water freely (Su), and rebuke/command aquatic and [Water] creatures (3 + Cha mod)/day (Su); +1 level of existing divine spellcasting." },
+  { level = 2, name = "Tentacle Arms & +1 Divine Spellcasting", summary = "Su: Transform arms into rubbery tentacles at will (+5 ft. reach, +4 grapple, 1d6 slam); +1 divine spellcasting." },
+  { level = 3, name = "Aquatic Servants, Sahuagin Rage & +1 Divine Spellcasting", summary = "Summon fiendish/aquatic sea predators via summon nature's ally, and enter blood-frenzy Sahuagin Rage (+4 Str, +4 Con, -2 AC) 1/day when wounded underwater (Ex); +1 divine spellcasting." },
+  { level = 4, name = "Deep Sight, Nose of the Shark & +1 Divine Spellcasting", summary = "Ex: Gain Darkvision 120 ft. underwater, ignore depth pressure, and gain Keen Scent (detect blood in water up to 1 mile); +1 divine spellcasting." },
+  { level = 5, name = "Jellyfish Poison & +1 Divine Spellcasting", summary = "Su: Tentacle touches deliver paralytic jellyfish venom 3/day (Fort DC 10 + class lvl + Con mod or 1d6 Dex primary/secondary); +1 divine spellcasting." },
+  { level = 6, name = "Tremorsense & +1 Divine Spellcasting", summary = "Ex: Gain Blindsense/Tremorsense 60 ft. in water; +1 divine spellcasting." },
+  { level = 7, name = "Summon Shark & +1 Divine Spellcasting", summary = "Sp: Summon a Huge/dire shark 1/day for 10 min/level; +1 divine spellcasting." },
+  { level = 8, name = "Water Body & +1 Divine Spellcasting", summary = "Su: Gain DR 10/magic and immunity to poison and stunning while immersed in water; +1 divine spellcasting." },
+  { level = 9, name = "Lightning Resistance & +1 Divine Spellcasting", summary = "Ex: Gain electricity resistance 20 and cold resistance 20; +1 divine spellcasting." },
+  { level = 10, name = "Jellyfish Body & +1 Divine Spellcasting", summary = "Su: Become translucent, boneless oceanic horror: immune to critical hits and flanking, Swim speed 60 ft., and squeeze through 2-inch gaps; +1 divine spellcasting." },
+]
+
+[[classes]]
+id = "Wearer of Purple"
+name = "Wearer of Purple"
+zh_name = "紫袍教主"
+description = "10-level Evil inner-circle Cell Leader of the Cult of the Dragon advancing spellcasting at all 10 levels while gaining Energy Resistance 15, a draconic/necromantic New Domain, Dracoride mastery, three bonus Item Creation feats, Frightful Presence, and Dracolich-inspired Paralyzing Touch."
+kind = "prestige"
+hit_die = 6
+max_level = 10
+attack = "half"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = [
+  "Concentration",
+  "TYPE.Craft",
+  "Diplomacy",
+  "Knowledge (Arcana)",
+  "Knowledge (Local)",
+  "Knowledge (Religion)",
+  "TYPE.Profession",
+  "Sense Motive",
+  "Speak Language",
+  "Spellcraft",
+]
+page = 210
+requirements = [
+  { alignment = { allowed = ["LE", "NE", "CE"] } },
+  { skill_ranks = { specs = [
+    { name = "Craft (Alchemy)", is_type = false, min_ranks = 5 },
+    { name = "Diplomacy", is_type = false, min_ranks = 4 },
+    { name = "Knowledge (Arcana)", is_type = false, min_ranks = 8 },
+    { name = "Knowledge (Local)", is_type = false, min_ranks = 3 },
+    { name = "Speak Language", is_type = false, min_ranks = 1 },
+  ], min_count = 5 } },
+  { ability_requirement = { category = "FEAT", wanted = [
+    { kind = "name", value = "Iron Will" },
+    { kind = "name", value = "Spell Focus" },
+  ], excluded = [], min_count = 2 } },
+  { any = [
+    { spell_type = { specs = [{ spell_type = "Arcane", min_level = 1 }], count = 1 } },
+    { spell_type = { specs = [{ spell_type = "Divine", min_level = 1 }], count = 1 } },
+  ] },
+]
+feat_pools = [
+  { id = "wearer_of_purple_item_creation", name = "Wearer of Purple Item Creation Feat", levels = [4, 6, 10], allowed_types = ["ItemCreation"], allowed_feats = [] },
+]
+advancement = [
+  { level = 1, scope = "any" },
+  { level = 2, scope = "any" },
+  { level = 3, scope = "any" },
+  { level = 4, scope = "any" },
+  { level = 5, scope = "any" },
+  { level = 6, scope = "any" },
+  { level = 7, scope = "any" },
+  { level = 8, scope = "any" },
+  { level = 9, scope = "any" },
+  { level = 10, scope = "any" },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Gains no new weapon, armor, or shield proficiencies (requires Draconic language, Spell Focus [Necromancy], at least 1 Necromancy spell known/castable, Cult of the Dragon membership, and peaceful contact with an evil dragon or dracolich)." },
+  { level = 1, name = "Energy Resistance 5, New Domain & +1 Spellcasting", summary = "Choose acid, cold, electricity, fire, or sonic and gain resistance 5 to it (10 at 3rd, 15 at 5th, Ex); gain Death, Evil, or Scalykind domain; +1 level of existing spellcasting class." },
+  { level = 2, name = "Dracoride & +1 Spellcasting", summary = "Ex: +4 competence bonus on Ride and Diplomacy checks with dragons and dracoliches (no exotic saddle penalty); +1 spellcasting." },
+  { level = 3, name = "Energy Resistance 10 & +1 Spellcasting", summary = "Chosen energy resistance increases to 10; +1 spellcasting." },
+  { level = 4, name = "Bonus Item Creation Feat (4th) & +1 Spellcasting", summary = "Select any Item Creation feat for which you meet prerequisites (especially Brew Potion, Craft Wondrous Item, or Forge Ring for Cult dracolich potions/rings); +1 spellcasting." },
+  { level = 5, name = "Energy Resistance 15 & +1 Spellcasting", summary = "Chosen energy resistance increases to 15; +1 spellcasting." },
+  { level = 6, name = "Bonus Item Creation Feat (6th) & +1 Spellcasting", summary = "Select a second bonus Item Creation feat; +1 spellcasting." },
+  { level = 7, name = "Frightful Presence & +1 Spellcasting", summary = "Ex: Attacking or casting an offensive spell triggers 30-ft. draconic Frightful Presence (Will DC 10 + class lvl + Cha mod or shaken 4d6 rounds); +1 spellcasting." },
+  { level = 8, name = "Paralyzing Touch & +1 Spellcasting", summary = "Su: 3/day melee touch attack deals 1d6 cold damage and paralyzes living target for 2d6 rounds as a dracolich (Fort DC 10 + class lvl + Cha mod negates); +1 spellcasting." },
+  { level = 9, name = "+1 Spellcasting", summary = "Gain +1 level of existing spellcasting class." },
+  { level = 10, name = "Bonus Item Creation Feat (10th) & +1 Spellcasting", summary = "Select a third bonus Item Creation feat; +1 spellcasting." },
+]
+
+[[classes]]
+id = "Windwalker"
+name = "Windwalker"
+zh_name = "御风行者"
+description = "10-level full-BAB sky-ranger priest of Shaundakul advancing divine spellcasting at all 10 levels simultaneously, unlocking Air and Travel domain spells, Soft Fall, Cold Resistance 20, Portalsense, Air Walk, Smite Fiend, Windsong, and 100-ft. Ride the Winds flight."
+kind = "prestige"
+hit_die = 8
+max_level = 10
+attack = "full"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 4
+class_skills = ["Climb", "Concentration", "Diplomacy", "Heal", "Hide", "Jump", "Knowledge (Nature)", "Knowledge (Religion)", "Move Silently", "Ride", "Search", "Spot", "Survival", "Swim", "TYPE.Craft", "Handle Animal", "Knowledge (Geography)", "Listen", "TYPE.Profession", "Spellcraft"]
+page = 211
+requirements = [
+  { total_bab = { min = 5 } },
+  { skill_ranks = { specs = [{ name = "Hide", is_type = false, min_ranks = 5 }, { name = "Move Silently", is_type = false, min_ranks = 5 }, { name = "Survival", is_type = false, min_ranks = 5 }], min_count = 3 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Lightning Reflexes" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Track" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Weapon Focus" }], excluded = [], min_count = 1 } },
+  { spellcasting_level = { level = 1, scope = "divine" } },
+]
+effects = [
+  { phase = "class", action = { action = "define_variable", name = "WindwalkerAirAndColdResistance", expression = "if(ClassLevel_windwalker>=7,15,if(ClassLevel_windwalker>=3,10,if(ClassLevel_windwalker>=1,5,0)))" }, source = { source = "fap_w13", rule_id = "35e:fap_w13:class:windwalker:windwalkerairandcoldresistance", reason = "Faiths and Pantheons p. 210" } },
+  { phase = "class", action = { action = "define_variable", name = "WindwalkerWindsongBonus", expression = "floor((ClassLevel_windwalker+1)/3)" }, source = { source = "fap_w13", rule_id = "35e:fap_w13:class:windwalker:windwalkerwindsongbonus", reason = "Faiths and Pantheons p. 210" } },
+  { phase = "class", action = { action = "define_variable", name = "WindwalkerFlightSpeedFeet", expression = "if(ClassLevel_windwalker>=10,100,if(ClassLevel_windwalker>=4,60,0))" }, source = { source = "fap_w13", rule_id = "35e:fap_w13:class:windwalker:windwalkerflightspeedfeet", reason = "Faiths and Pantheons p. 210" } },
+  { phase = "class", action = { action = "define_variable", name = "WindwalkerAirMasteryActive", expression = "if(ClassLevel_windwalker>=2,1,0)" }, source = { source = "fap_w13", rule_id = "35e:fap_w13:class:windwalker:windwalkerairmasteryactive", reason = "Faiths and Pantheons p. 210" } },
+]
+advancement = [
+  { level = 1, scope = "divine" },
+  { level = 2, scope = "divine" },
+  { level = 3, scope = "divine" },
+  { level = 4, scope = "divine" },
+  { level = 5, scope = "divine" },
+  { level = 6, scope = "divine" },
+  { level = 7, scope = "divine" },
+  { level = 8, scope = "divine" },
+  { level = 9, scope = "divine" },
+  { level = 10, scope = "divine" },
+]
+features = [
+  { level = 1, name = "Windwalker 1: Windwalker Air And Cold Resistance, Windwalker Windsong Bonus, Windwalker Flight Speed Feet, Windwalker Air Mastery Active / +1 divine", summary = "Faiths and Pantheons p. 210, level 1: WindwalkerAirAndColdResistance = if(1>=7,15,if(1>=3,10,if(1>=1,5,0))); WindwalkerWindsongBonus = floor((1+1)/3); WindwalkerFlightSpeedFeet = if(1>=10,100,if(1>=4,60,0)); WindwalkerAirMasteryActive = if(1>=2,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Shaundakul membership, windsong recipients, flight conditions, air mastery and resistance applicability require explicit campaign and environmental evidence." },
+  { level = 2, name = "Windwalker 2: Windwalker Air And Cold Resistance, Windwalker Windsong Bonus, Windwalker Flight Speed Feet, Windwalker Air Mastery Active / +1 divine", summary = "Faiths and Pantheons p. 210, level 2: WindwalkerAirAndColdResistance = if(2>=7,15,if(2>=3,10,if(2>=1,5,0))); WindwalkerWindsongBonus = floor((2+1)/3); WindwalkerFlightSpeedFeet = if(2>=10,100,if(2>=4,60,0)); WindwalkerAirMasteryActive = if(2>=2,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Shaundakul membership, windsong recipients, flight conditions, air mastery and resistance applicability require explicit campaign and environmental evidence." },
+  { level = 3, name = "Windwalker 3: Windwalker Air And Cold Resistance, Windwalker Windsong Bonus, Windwalker Flight Speed Feet, Windwalker Air Mastery Active / +1 divine", summary = "Faiths and Pantheons p. 210, level 3: WindwalkerAirAndColdResistance = if(3>=7,15,if(3>=3,10,if(3>=1,5,0))); WindwalkerWindsongBonus = floor((3+1)/3); WindwalkerFlightSpeedFeet = if(3>=10,100,if(3>=4,60,0)); WindwalkerAirMasteryActive = if(3>=2,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Shaundakul membership, windsong recipients, flight conditions, air mastery and resistance applicability require explicit campaign and environmental evidence." },
+  { level = 4, name = "Windwalker 4: Windwalker Air And Cold Resistance, Windwalker Windsong Bonus, Windwalker Flight Speed Feet, Windwalker Air Mastery Active / +1 divine", summary = "Faiths and Pantheons p. 210, level 4: WindwalkerAirAndColdResistance = if(4>=7,15,if(4>=3,10,if(4>=1,5,0))); WindwalkerWindsongBonus = floor((4+1)/3); WindwalkerFlightSpeedFeet = if(4>=10,100,if(4>=4,60,0)); WindwalkerAirMasteryActive = if(4>=2,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Shaundakul membership, windsong recipients, flight conditions, air mastery and resistance applicability require explicit campaign and environmental evidence." },
+  { level = 5, name = "Windwalker 5: Windwalker Air And Cold Resistance, Windwalker Windsong Bonus, Windwalker Flight Speed Feet, Windwalker Air Mastery Active / +1 divine", summary = "Faiths and Pantheons p. 210, level 5: WindwalkerAirAndColdResistance = if(5>=7,15,if(5>=3,10,if(5>=1,5,0))); WindwalkerWindsongBonus = floor((5+1)/3); WindwalkerFlightSpeedFeet = if(5>=10,100,if(5>=4,60,0)); WindwalkerAirMasteryActive = if(5>=2,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Shaundakul membership, windsong recipients, flight conditions, air mastery and resistance applicability require explicit campaign and environmental evidence." },
+  { level = 6, name = "Windwalker 6: Windwalker Air And Cold Resistance, Windwalker Windsong Bonus, Windwalker Flight Speed Feet, Windwalker Air Mastery Active / +1 divine", summary = "Faiths and Pantheons p. 210, level 6: WindwalkerAirAndColdResistance = if(6>=7,15,if(6>=3,10,if(6>=1,5,0))); WindwalkerWindsongBonus = floor((6+1)/3); WindwalkerFlightSpeedFeet = if(6>=10,100,if(6>=4,60,0)); WindwalkerAirMasteryActive = if(6>=2,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Shaundakul membership, windsong recipients, flight conditions, air mastery and resistance applicability require explicit campaign and environmental evidence." },
+  { level = 7, name = "Windwalker 7: Windwalker Air And Cold Resistance, Windwalker Windsong Bonus, Windwalker Flight Speed Feet, Windwalker Air Mastery Active / +1 divine", summary = "Faiths and Pantheons p. 210, level 7: WindwalkerAirAndColdResistance = if(7>=7,15,if(7>=3,10,if(7>=1,5,0))); WindwalkerWindsongBonus = floor((7+1)/3); WindwalkerFlightSpeedFeet = if(7>=10,100,if(7>=4,60,0)); WindwalkerAirMasteryActive = if(7>=2,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Shaundakul membership, windsong recipients, flight conditions, air mastery and resistance applicability require explicit campaign and environmental evidence." },
+  { level = 8, name = "Windwalker 8: Windwalker Air And Cold Resistance, Windwalker Windsong Bonus, Windwalker Flight Speed Feet, Windwalker Air Mastery Active / +1 divine", summary = "Faiths and Pantheons p. 210, level 8: WindwalkerAirAndColdResistance = if(8>=7,15,if(8>=3,10,if(8>=1,5,0))); WindwalkerWindsongBonus = floor((8+1)/3); WindwalkerFlightSpeedFeet = if(8>=10,100,if(8>=4,60,0)); WindwalkerAirMasteryActive = if(8>=2,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Shaundakul membership, windsong recipients, flight conditions, air mastery and resistance applicability require explicit campaign and environmental evidence." },
+  { level = 9, name = "Windwalker 9: Windwalker Air And Cold Resistance, Windwalker Windsong Bonus, Windwalker Flight Speed Feet, Windwalker Air Mastery Active / +1 divine", summary = "Faiths and Pantheons p. 210, level 9: WindwalkerAirAndColdResistance = if(9>=7,15,if(9>=3,10,if(9>=1,5,0))); WindwalkerWindsongBonus = floor((9+1)/3); WindwalkerFlightSpeedFeet = if(9>=10,100,if(9>=4,60,0)); WindwalkerAirMasteryActive = if(9>=2,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Shaundakul membership, windsong recipients, flight conditions, air mastery and resistance applicability require explicit campaign and environmental evidence." },
+  { level = 10, name = "Windwalker 10: Windwalker Air And Cold Resistance, Windwalker Windsong Bonus, Windwalker Flight Speed Feet, Windwalker Air Mastery Active / +1 divine", summary = "Faiths and Pantheons p. 210, level 10: WindwalkerAirAndColdResistance = if(10>=7,15,if(10>=3,10,if(10>=1,5,0))); WindwalkerWindsongBonus = floor((10+1)/3); WindwalkerFlightSpeedFeet = if(10>=10,100,if(10>=4,60,0)); WindwalkerAirMasteryActive = if(10>=2,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Shaundakul membership, windsong recipients, flight conditions, air mastery and resistance applicability require explicit campaign and environmental evidence." },
+]
+[classes.magic]
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple", "Martial"], weapons = [], armor = ["light", "medium"], shields = ["buckler", "light", "heavy"] },
+]
+feature_values = [
+  { at_level = 1, name = "WindwalkerAirAndColdResistance", values = { value = "if(CLASSLEVEL>=7,15,if(CLASSLEVEL>=3,10,if(CLASSLEVEL>=1,5,0)))" } },
+  { at_level = 1, name = "WindwalkerWindsongBonus", values = { value = "floor((CLASSLEVEL+1)/3)" } },
+  { at_level = 1, name = "WindwalkerFlightSpeedFeet", values = { value = "if(CLASSLEVEL>=10,100,if(CLASSLEVEL>=4,60,0))" } },
+  { at_level = 1, name = "WindwalkerAirMasteryActive", values = { value = "if(CLASSLEVEL>=2,1,0)" } },
+]
+

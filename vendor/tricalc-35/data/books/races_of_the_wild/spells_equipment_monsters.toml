@@ -1,0 +1,954 @@
+format = "gladius.module"
+
+# ==============================================================================
+# D&D 3.5e Races of the Wild — Domains, Deities, Spells, Exotic Weapons, Armors,
+# Special Materials, Adventuring Gear, Companions & Monsters
+# (Ch. 1–3, Ch. 7 & Ch. 8, pp. 22, 49, 74, 164–175, 186–190)
+#
+# Cross-Book Canonical Deduplication Note:
+#   - Deities omitted (canonically in phb / complete_divine):
+#     Corellon Larethian (phb), Yondalla (phb), Deep Sashelas (complete_divine).
+#   - Exotic weapons omitted (canonically in complete_warrior):
+#     Elven Lightblade, Elven Thinblade.
+#   - Magic items & magic weapon/armor properties omitted (all 15 canonically
+#     owned by magic_item_compendium):
+#     Blurstrike, Hideaway, Woodwalk, Swordbow, Swordbow (Light), Swordbow (Great),
+#     Bearskin Armor, Foxhide Armor, Hawkfeather Armor, Owlfeather Armor,
+#     Serpent Armor, Tigerskin Armor, Belt of Hidden Pouches, Safewing Emblem,
+#     Survival Pouch.
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# Section 1: Cleric Domain (1 Domain, p. 174)
+# ------------------------------------------------------------------------------
+
+[[domains]]
+id = "Sky"
+name = "Sky"
+granted_power = "Ex: Your fly speed (or glide speed) improves by +5 ft.; Spot is a Cleric class skill."
+spells = { "1" = "Raptor's Sight", "2" = "Summon Dire Hawk", "3" = "Enduring Flight", "4" = "Aerial Alacrity", "5" = "Control Winds", "6" = "Wind Walk", "7" = "Reverse Gravity", "8" = "Mastery of the Sky", "9" = "Summon Devoted Roc" }
+page = 174
+
+# ------------------------------------------------------------------------------
+# Section 2: Racial Pantheon Deities (18 Deities, pp. 22, 49, 74)
+# ------------------------------------------------------------------------------
+
+# --- Elven Pantheon (Seldarine, Table 1-2, p. 22) ---
+
+[[deities]]
+id = "Aerdrie Faenya"
+name = "Aerdrie Faenya"
+alignment = "CG"
+domains = ["Air", "Animal", "Chaos", "Elf", "Good", "Sky"]
+favored_weapon = "Quarterstaff"
+pantheon = "Elven"
+page = 22
+
+[[deities]]
+id = "Erevan Ilesere"
+name = "Erevan Ilesere"
+alignment = "CN"
+domains = ["Chaos", "Elf", "Luck", "Trickery"]
+favored_weapon = "Shortsword"
+pantheon = "Elven"
+page = 22
+
+[[deities]]
+id = "Fenmarel Mestarine"
+name = "Fenmarel Mestarine"
+alignment = "CN"
+domains = ["Animal", "Chaos", "Elf", "Plant", "Travel"]
+favored_weapon = "Dagger"
+pantheon = "Elven"
+page = 22
+
+[[deities]]
+id = "Hanali Celanil"
+name = "Hanali Celanil"
+alignment = "CG"
+domains = ["Chaos", "Charm", "Elf", "Good", "Magic", "Protection"]
+favored_weapon = "Dagger"
+pantheon = "Elven"
+page = 22
+
+[[deities]]
+id = "Labelas Enoreth"
+name = "Labelas Enoreth"
+alignment = "CG"
+domains = ["Chaos", "Elf", "Good", "Knowledge", "Time"]
+favored_weapon = "Quarterstaff"
+pantheon = "Elven"
+page = 22
+
+[[deities]]
+id = "Rillifane Rallathil"
+name = "Rillifane Rallathil"
+alignment = "CG"
+domains = ["Chaos", "Elf", "Good", "Plant", "Protection", "Sky"]
+favored_weapon = "Quarterstaff"
+pantheon = "Elven"
+page = 22
+
+[[deities]]
+id = "Sehanine Moonbow"
+name = "Sehanine Moonbow"
+alignment = "CG"
+domains = ["Chaos", "Elf", "Good", "Illusion", "Knowledge", "Moon", "Travel"]
+favored_weapon = "Quarterstaff"
+pantheon = "Elven"
+page = 22
+
+[[deities]]
+id = "Solonor Thelandira"
+name = "Solonor Thelandira"
+alignment = "CG"
+domains = ["Chaos", "Elf", "Good", "Plant", "War"]
+favored_weapon = "Longbow"
+pantheon = "Elven"
+page = 22
+
+# --- Halfling Pantheon (Yondalla's Children, Table 2-2, p. 49) ---
+
+[[deities]]
+id = "Arvoreen"
+name = "Arvoreen"
+alignment = "LG"
+domains = ["Good", "Halfling", "Law", "Protection", "War"]
+favored_weapon = "Shortsword"
+pantheon = "Halfling"
+page = 49
+
+[[deities]]
+id = "Brandobaris"
+name = "Brandobaris"
+alignment = "TN"
+domains = ["Halfling", "Luck", "Travel", "Trickery"]
+favored_weapon = "Dagger"
+pantheon = "Halfling"
+page = 49
+
+[[deities]]
+id = "Cyrrollalee"
+name = "Cyrrollalee"
+alignment = "LG"
+domains = ["Community", "Family", "Good", "Halfling", "Law", "Protection"]
+favored_weapon = "Quarterstaff"
+pantheon = "Halfling"
+page = 49
+
+[[deities]]
+id = "Dallah Thaun"
+name = "Dallah Thaun"
+alignment = "CN"
+domains = ["Chaos", "Halfling", "Knowledge", "Luck", "Trickery"]
+favored_weapon = "Dagger"
+pantheon = "Halfling"
+page = 49
+
+[[deities]]
+id = "Sheela Peryroyl"
+name = "Sheela Peryroyl"
+alignment = "TN"
+domains = ["Air", "Charm", "Halfling", "Plant", "Weather"]
+favored_weapon = "Sickle"
+pantheon = "Halfling"
+page = 49
+
+[[deities]]
+id = "Urogalan"
+name = "Urogalan"
+alignment = "LN"
+domains = ["Death", "Earth", "Halfling", "Law", "Protection"]
+favored_weapon = "Flail"
+pantheon = "Halfling"
+page = 49
+
+# --- Raptoran Pantheon (Table 3-2, p. 74) ---
+
+[[deities]]
+id = "Tuilviel Glithien"
+name = "Tuilviel Glithien"
+alignment = "CG"
+domains = ["Air", "Chaos", "Good", "Protection", "Sky"]
+favored_weapon = "Heavy Mace"
+pantheon = "Raptoran"
+page = 74
+
+[[deities]]
+id = "Duthila"
+name = "Duthila"
+alignment = "TN"
+domains = ["Animal", "Plant", "Sky", "Travel"]
+favored_weapon = "Scythe"
+pantheon = "Raptoran"
+page = 74
+
+[[deities]]
+id = "Kithin"
+name = "Kithin"
+alignment = "TN"
+domains = ["Death", "Plant", "Sky", "Travel"]
+favored_weapon = "Spear"
+pantheon = "Raptoran"
+page = 74
+
+[[deities]]
+id = "Lliendil"
+name = "Lliendil"
+alignment = "CN"
+domains = ["Air", "Chaos", "Sky", "Trickery"]
+favored_weapon = "Heavy Flail"
+pantheon = "Raptoran"
+page = 74
+
+# ------------------------------------------------------------------------------
+# Section 3: Vancian Spells & Domain Extensions (9 Spells + 3 Extensions, pp. 173–175)
+# ------------------------------------------------------------------------------
+
+[[spells]]
+id = "Aerial Alacrity"
+name = "Aerial Alacrity"
+school = "Transmutation"
+class_levels = { Sorcerer = 4, Wizard = 4 }
+domains = ["Sky"]
+summary = "V; 1 swift; Personal; 1 min/level; None, SR No. Existing fly speed gains +30-ft. enhancement bonus, maneuverability improves by 1 category (max perfect), and you gain +1 dodge bonus to AC and +1 bonus on Reflex saves while flying."
+page = 173
+profile = { verbal = true, somatic = false, material_or_focus = false, casting_time = "swift", range = "personal", duration = "1 minute/level", instantaneous = false, spellguard_defensive = true, targets_creatures = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Dust to Dust"
+name = "Dust to Dust"
+school = "Transmutation"
+class_levels = { Cleric = 4, Druid = 3, Ranger = 3 }
+summary = "V, S, DF; 1 std; Close (1 nonmagical object <=10 lb./CL or 1 construct); Instantaneous; Fortitude negates (object) or Fortitude half (construct), SR Yes. Crumbles target nonmagical object into fine dust, or deals 1d6 damage/CL (max 15d6) to a construct."
+page = 174
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "close", duration = "Instantaneous", instantaneous = true, hit_point_damage = true, variable_numeric_effect = true, targets_creatures = true, affects_objects = true, defense = { save = "fortitude", on_save = "partial", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Enduring Flight"
+name = "Enduring Flight"
+school = "Transmutation"
+class_levels = { Sorcerer = 3, Wizard = 3 }
+domains = ["Sky"]
+summary = "V; 1 std; Touch (1 flying creature); 1 hour/level; Will negates (harmless), SR Yes (harmless). Subject flies or glides at full speed even while carrying a medium load and doubles the duration it can fly before becoming fatigued."
+page = 174
+profile = { verbal = true, somatic = false, material_or_focus = false, casting_time = "standard", range = "touch", duration = "1 hour/level", instantaneous = false, harmless_or_willing = true, targets_creatures = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Mastery of the Sky"
+name = "Mastery of the Sky"
+school = "Transmutation"
+descriptors = ["Air"]
+class_levels = { Cleric = 8, Druid = 8, Sorcerer = 8, Wizard = 8 }
+domains = ["Sky"]
+summary = "V; 1 std; Personal; 1 min/level (D); None, SR No. Gain fly 60 ft. (perfect; 40 ft. good in medium/heavy armor or load), +1 insight on attack and damage rolls against airborne foes, and impose -1 penalty on airborne foes' attack and damage rolls against you."
+page = 174
+profile = { verbal = true, somatic = false, material_or_focus = false, casting_time = "standard", range = "personal", duration = "1 minute/level (D)", instantaneous = false, spellguard_defensive = true, targets_creatures = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Raptor's Sight"
+name = "Raptor's Sight"
+school = "Transmutation"
+class_levels = { Druid = 1, Ranger = 1, Sorcerer = 1, Wizard = 1 }
+domains = ["Sky"]
+summary = "V, S, F (hawk feather); 1 std; Personal; 1 hour/level; None, SR No. Gain +5 competence bonus on Spot checks, and if you have >=5 ranks in Spot, halve ranged weapon range-increment penalties (-1 per increment instead of -2)."
+page = 175
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "personal", duration = "1 hour/level", instantaneous = false, targets_creatures = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Returning Weapon"
+name = "Returning Weapon"
+school = "Transmutation"
+class_levels = { Assassin = 2, Bard = 2, Sorcerer = 2, Wizard = 2 }
+summary = "V; 1 std; Close (1 weapon that can be thrown); 1 round/level (D); Will negates (harmless, object), SR Yes (harmless, object). Grants target weapon the returning special ability, flying back to the thrower's hand just before their next turn."
+page = 175
+profile = { verbal = true, somatic = false, material_or_focus = false, casting_time = "standard", range = "close", duration = "1 round/level (D)", instantaneous = false, harmless_or_willing = true, affects_objects = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Summon Devoted Roc"
+name = "Summon Devoted Roc"
+school = "Conjuration"
+subschool = "Summoning"
+class_levels = { Druid = 9 }
+domains = ["Sky"]
+summary = "V, S, DF; 1 full round; Close; 1 hour/level (D); None, SR No. Summons a loyal Gargantuan celestial Devoted Roc (18 HD, fly 80 ft. average, DR 10/magic, SR 23) to fight for you or carry riders."
+page = 175
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "full_round", range = "close", duration = "1 hour/level (D)", instantaneous = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Summon Dire Hawk"
+name = "Summon Dire Hawk"
+school = "Conjuration"
+subschool = "Summoning"
+class_levels = { Druid = 2, Ranger = 2 }
+domains = ["Sky"]
+summary = "V, S, DF; 1 full round; Close; 10 min/level (D); None, SR No. Summons a loyal Medium Dire Hawk (5 HD, fly 80 ft. average) that obeys your telepathic/verbal directions."
+page = 175
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "full_round", range = "close", duration = "10 minutes/level (D)", instantaneous = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Woodland Veil"
+name = "Woodland Veil"
+school = "Illusion"
+subschool = "Glamer"
+class_levels = { Druid = 2, Ranger = 2 }
+summary = "V, S; 1 std; Close (up to 1 creature/level within 30 ft.); 10 min/level (D); Will negates (harmless), SR Yes (harmless). Subjects blend into natural vegetated surroundings, gaining a +10 competence bonus on Hide checks while in natural foliage."
+page = 175
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "close", duration = "10 minutes/level (D)", instantaneous = false, harmless_or_willing = true, targets_creatures = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spell_list_extensions]]
+spell = "Control Winds"
+source_book = "phb"
+domains = ["Sky"]
+page = 174
+
+[[spell_list_extensions]]
+spell = "Wind Walk"
+source_book = "phb"
+domains = ["Sky"]
+page = 174
+
+[[spell_list_extensions]]
+spell = "Reverse Gravity"
+source_book = "phb"
+domains = ["Sky"]
+page = 174
+
+# ------------------------------------------------------------------------------
+# Section 4: Exotic Weapons, Special Arrows, Armors & Adventuring Gear (28 Items, pp. 164–170)
+# ------------------------------------------------------------------------------
+
+# --- Exotic Weapons (6 Items, pp. 165–166) ---
+
+[[equipment]]
+id = "Elven Courtblade"
+name = "Elven Courtblade"
+cost_gp = 150.0
+weight_lb = 6.0
+type_tags = ["Weapon", "Melee", "Exotic", "Piercing", "Slashing", "Finesseable", "Elven", "Sword"]
+damage = "1d10"
+crit_mult = "x2"
+crit_range = 3
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+proficiency = "WEAPON|Elven Courtblade"
+material = "Steel"
+summary = "Exotic two-handed elven blade (1d10 piercing or slashing, 18–20/x2); compatible with Weapon Finesse despite being two-handed. Proficient wielders treat it as a greatsword for Weapon Focus, Weapon Specialization, Greater Weapon Focus/Specialization, and Improved Critical."
+page = 165
+
+[[equipment]]
+id = "Footbow"
+name = "Footbow"
+cost_gp = 150.0
+weight_lb = 3.0
+type_tags = ["Weapon", "Ranged", "Exotic", "Projectile", "Bow", "Piercing"]
+damage = "1d8"
+crit_mult = "x3"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+proficiency = "WEAPON|Footbow"
+material = "Wood"
+summary = "Exotic projectile bow (martial weapon for Raptorans; 110-ft. range increment, uses arrows). While flying or prone, may brace with feet and draw with both hands to apply 1.5x Strength bonus (up to bow's rating) to damage."
+page = 165
+
+[[equipment]]
+id = "Composite Footbow"
+name = "Composite Footbow"
+cost_gp = 150.0
+weight_lb = 3.0
+type_tags = ["Weapon", "Ranged", "Exotic", "Projectile", "Bow", "Composite", "Footbow", "Piercing"]
+damage = "1d8"
+crit_mult = "x3"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+proficiency = "WEAPON|Footbow"
+material = "Wood"
+summary = "Mighty composite footbow (+0 base rating; +100 gp per +1 Strength rating; -2 attack if Str mod is below rating). Shares Footbow proficiency and feats; two-handed foot-braced draw while flying/prone applies up to 1.5x Strength bonus to damage."
+page = 165
+
+[[equipment]]
+id = "Halfling Skiprock"
+name = "Halfling Skiprock"
+cost_gp = 3.0
+weight_lb = 0.25
+type_tags = ["Weapon", "Ranged", "Exotic", "Thrown", "Ammunition", "Bludgeoning"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 1
+wield = "Light"
+slot = "weapon"
+proficiency = "WEAPON|Halfling Skiprock"
+material = "Stone"
+summary = "Exotic thrown/war-sling stone (15-ft. thrown range increment; treated as ammunition for drawing, crafting, and breakage). On a hit, ricochets to 1 adjacent secondary target within 5 ft. for an immediate bonus attack roll at -2."
+page = 165
+
+[[equipment]]
+id = "War Sling"
+name = "War Sling"
+cost_gp = 5.0
+weight_lb = 1.0
+type_tags = ["Weapon", "Ranged", "Exotic", "Projectile", "Sling", "Bludgeoning"]
+damage = "1d8"
+crit_mult = "x4"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "WEAPON|War Sling"
+material = "Leather"
+summary = "Exotic heavy sling (50-ft. range increment, adds Strength modifier to damage) dealing 1d8 (x4 crit) when hurling Halfling Skiprocks (ricochets if proficient with both); functions as a standard sling with ordinary bullets or stones."
+page = 166
+
+[[equipment]]
+id = "Lynxpaw"
+name = "Lynxpaw"
+cost_gp = 30.0
+weight_lb = 4.0
+type_tags = ["Weapon", "Melee", "Exotic", "Double", "Finesseable", "Piercing", "Slashing", "Sword"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 3
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+proficiency = "WEAPON|Lynxpaw"
+material = "Steel"
+summary = "Exotic catfolk double chain-weapon (primary rapier blade 1d6 piercing 18–20/x2; off-hand clawed weight 1d4 slashing x3). Compatible with Weapon Finesse; chain allows trip attacks (drop to avoid counter-trip) and grants +2 bonus on disarm checks."
+page = 165
+
+# --- Special Arrows (4 Ammunition Types, p. 166) ---
+
+[[equipment]]
+id = "Arrow (Blunt) (20)"
+name = "Arrow (Blunt) (20)"
+cost_gp = 2.0
+weight_lb = 3.0
+type_tags = ["Ammunition", "Arrow", "Bludgeoning"]
+slot = "none"
+material = "Wood"
+summary = "Quiver of 20 wooden-knobbed arrows: deals bludgeoning nonlethal damage instead of lethal piercing damage, at half the bow's normal range increment."
+page = 166
+
+[[equipment]]
+id = "Arrow (Dragonsbreath) (20)"
+name = "Arrow (Dragonsbreath) (20)"
+cost_gp = 40.0
+weight_lb = 3.0
+type_tags = ["Ammunition", "Arrow", "Alchemical", "Fire"]
+slot = "none"
+material = "Wood"
+summary = "Quiver of 20 pitch-and-alchemist's-fire arrows: ignites in flight with a shriek, dealing +1 fire damage on hit and forcing a DC 15 Reflex save or catching the target on fire."
+page = 166
+
+[[equipment]]
+id = "Arrow (Serpentstongue) (20)"
+name = "Arrow (Serpentstongue) (20)"
+cost_gp = 3.0
+weight_lb = 3.0
+type_tags = ["Ammunition", "Arrow", "Piercing", "Slashing"]
+slot = "none"
+material = "Wood"
+summary = "Quiver of 20 forked-tip elven arrows: deals both piercing and slashing damage, and deals full damage (instead of half) against ropes, leather, and other objects with hardness 5 or less."
+page = 166
+
+[[equipment]]
+id = "Arrow (Swiftwing) (20)"
+name = "Arrow (Swiftwing) (20)"
+cost_gp = 40.0
+weight_lb = 2.0
+type_tags = ["Ammunition", "Arrow", "Piercing"]
+slot = "none"
+material = "Wood"
+summary = "Quiver of 20 long-flight arrows: reduces range-increment attack penalty to -1 per increment (instead of -2), but deals base weapon damage as 1 size category smaller."
+page = 166
+
+# --- Special Material Armors (5 Suits, p. 168) ---
+
+[[equipment]]
+id = "Leafweave Padded Armor"
+name = "Leafweave Padded Armor"
+cost_gp = 745.0
+weight_lb = 8.0
+armor_bonus = 1
+max_dex_bonus = 9
+armor_check_penalty = 0
+arcane_failure_percent = 0
+slot = "body"
+proficiency = "ARMOR|Padded"
+material = "Leafweave"
+type_tags = ["Armor", "Light", "Suit", "Masterwork", "Nonmetal"]
+summary = "Alchemically treated masterwork nonmetal padded armor (+1 AC, max Dex +9, ACP 0, 0% ASF; hardness 2, 5 hp/inch)."
+page = 168
+
+[[equipment]]
+id = "Leafweave Leather Armor"
+name = "Leafweave Leather Armor"
+cost_gp = 750.0
+weight_lb = 9.0
+armor_bonus = 2
+max_dex_bonus = 7
+armor_check_penalty = 0
+arcane_failure_percent = 5
+slot = "body"
+proficiency = "ARMOR|Leather"
+material = "Leafweave"
+type_tags = ["Armor", "Light", "Suit", "Masterwork", "Nonmetal"]
+summary = "Alchemically treated masterwork nonmetal leather-equivalent armor (+2 AC, max Dex +7, ACP 0, 5% ASF; hardness 2, 5 hp/inch)."
+page = 168
+
+[[equipment]]
+id = "Leafweave Studded Leather Armor"
+name = "Leafweave Studded Leather Armor"
+cost_gp = 765.0
+weight_lb = 15.0
+armor_bonus = 3
+max_dex_bonus = 6
+armor_check_penalty = 0
+arcane_failure_percent = 10
+slot = "body"
+proficiency = "ARMOR|Studded Leather"
+material = "Leafweave"
+type_tags = ["Armor", "Light", "Suit", "Masterwork", "Nonmetal"]
+summary = "Alchemically treated leafweave armor reinforced with darkwood studs (+3 AC, max Dex +6, ACP 0, 10% ASF; druid-safe nonmetal masterwork)."
+page = 168
+
+[[equipment]]
+id = "Leafweave Hide Armor"
+name = "Leafweave Hide Armor"
+cost_gp = 755.0
+weight_lb = 20.0
+armor_bonus = 3
+max_dex_bonus = 5
+armor_check_penalty = -1
+arcane_failure_percent = 15
+slot = "body"
+proficiency = "ARMOR|Hide"
+material = "Leafweave"
+type_tags = ["Armor", "Medium", "Suit", "Masterwork", "Nonmetal"]
+summary = "Thick layered masterwork leafweave medium armor (+3 AC, max Dex +5, ACP -1, 15% ASF; druid-safe nonmetal)."
+page = 168
+
+[[equipment]]
+id = "Thistledown Padded Armor"
+name = "Thistledown Padded Armor"
+cost_gp = 255.0
+weight_lb = 5.0
+armor_bonus = 1
+max_dex_bonus = 10
+armor_check_penalty = 0
+arcane_failure_percent = 0
+slot = "body"
+proficiency = "ARMOR|Padded"
+material = "Cloth"
+type_tags = ["Armor", "Light", "Suit", "Masterwork", "Nonmetal"]
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Hide", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Circumstance", source = { source = "races_of_the_wild", reason = "Thistledown Padded shadowy camouflage" } } }, source = { source = "races_of_the_wild", reason = "Thistledown Padded shadowy camouflage" } },
+]
+summary = "Silky masterwork thistledown-quilted padded armor (+1 AC, max Dex +10, ACP 0, 0% ASF) granting +2 circumstance bonus on Hide checks in shadowy illumination."
+page = 168
+
+# --- Adventuring Gear, Musical Instruments & Shelters (13 Items, Table 7-3, pp. 168–170) ---
+
+[[equipment]]
+id = "Carry Net"
+name = "Carry Net"
+cost_gp = 10.0
+weight_lb = 5.0
+type_tags = ["Goods", "Container"]
+slot = "none"
+summary = "Raptoran aerial cargo harness worn beneath wings in place of a backpack, distributing up to 100 lb. of gear safely during flight or shared two-flyer carries."
+page = 168
+
+[[equipment]]
+id = "Cargo Kite"
+name = "Cargo Kite"
+cost_gp = 150.0
+weight_lb = 50.0
+type_tags = ["Goods", "Transport"]
+slot = "none"
+summary = "Towable rigid-frame glider kite allowing 1 or 2 flying creatures (maintaining >=30 ft. forward speed) to haul up to 250 lb. of cargo aloft."
+page = 169
+
+[[equipment]]
+id = "Elven Harp"
+name = "Elven Harp"
+cost_gp = 350.0
+weight_lb = 2.0
+type_tags = ["Goods", "Instrument", "Masterwork"]
+slot = "none"
+summary = "Lightweight twin-course masterwork elven harp granting +2 circumstance bonus on Perform (String Instruments) checks."
+page = 169
+
+[[equipment]]
+id = "Hand Harp"
+name = "Hand Harp"
+cost_gp = 15.0
+weight_lb = 3.0
+type_tags = ["Goods", "Instrument"]
+slot = "none"
+summary = "Compact portable harp playable while walking or perched."
+page = 169
+
+[[equipment]]
+id = "Lap Harp"
+name = "Lap Harp"
+cost_gp = 40.0
+weight_lb = 4.0
+type_tags = ["Goods", "Instrument"]
+slot = "none"
+summary = "Mid-sized seated harp favored by traveling elven and halfling minstrels."
+page = 169
+
+[[equipment]]
+id = "Great Harp"
+name = "Great Harp"
+cost_gp = 1500.0
+weight_lb = 150.0
+type_tags = ["Goods", "Instrument", "Masterwork"]
+slot = "none"
+summary = "Resonant concert floor harp granting +2 circumstance bonus on Perform (String Instruments) checks."
+page = 169
+
+[[equipment]]
+id = "Honey Leather"
+name = "Honey Leather"
+cost_gp = 30.0
+weight_lb = 0.25
+type_tags = ["Goods", "Alchemical"]
+slot = "none"
+summary = "1-sq.-yd. supple hide treated with beeswax, honey, and plant oils to be completely waterproof and rot-resistant."
+page = 169
+
+[[equipment]]
+id = "Tarpaulin (Small)"
+name = "Tarpaulin (Small)"
+cost_gp = 15.0
+weight_lb = 0.25
+type_tags = ["Goods", "Camping"]
+slot = "none"
+summary = "Waterproof honey-leather groundcloth/cover sheet (approx. 5 ft. x 8 ft.)."
+page = 169
+
+[[equipment]]
+id = "Tarpaulin (Big)"
+name = "Tarpaulin (Big)"
+cost_gp = 60.0
+weight_lb = 1.0
+type_tags = ["Goods", "Camping"]
+slot = "none"
+summary = "Large waterproof honey-leather shelter tarp (approx. 10 ft. x 16 ft.)."
+page = 169
+
+[[equipment]]
+id = "Pup Tent (Small)"
+name = "Pup Tent (Small)"
+cost_gp = 120.0
+weight_lb = 10.0
+type_tags = ["Goods", "Camping"]
+slot = "none"
+summary = "Ultralight honey-leather 1-person tent granting +2 circumstance bonus on Survival checks against severe weather."
+page = 170
+
+[[equipment]]
+id = "Pup Tent (Medium)"
+name = "Pup Tent (Medium)"
+cost_gp = 240.0
+weight_lb = 20.0
+type_tags = ["Goods", "Camping"]
+slot = "none"
+summary = "Ultralight honey-leather 2-person tent granting +2 circumstance bonus on Survival checks against severe weather."
+page = 170
+
+[[equipment]]
+id = "Square Tent (10-ft.)"
+name = "Square Tent (10-ft.)"
+cost_gp = 10.0
+weight_lb = 5.0
+type_tags = ["Goods", "Camping"]
+slot = "none"
+summary = "Nomadic 10-ft.-square canvas pavilion sheltering up to 4 Medium or 8 Small creatures."
+page = 170
+
+[[equipment]]
+id = "Square Tent (20-ft.)"
+name = "Square Tent (20-ft.)"
+cost_gp = 50.0
+weight_lb = 30.0
+type_tags = ["Goods", "Camping"]
+slot = "none"
+summary = "Large nomadic 20-ft.-square canvas pavilion sheltering up to 10 Medium or 20 Small creatures."
+page = 170
+
+# ------------------------------------------------------------------------------
+# Section 5: Special Materials & Weapon/Armor Modifications (11 Modifiers, pp. 165–168)
+# ------------------------------------------------------------------------------
+
+[[equipment_modifiers]]
+id = "Leafweave"
+name = "Leafweave"
+cost_gp = 740.0
+weight_lb = -4.0
+max_dex_bonus_delta = 1
+armor_check_penalty_delta = 2
+arcane_failure_delta = -5
+type_tags = ["BaseMaterial", "MasterworkQuality", "Armor"]
+item_types = ["Armor"]
+armor_types = ["Light", "Medium"]
+replaces = ["Masterwork (Armor)"]
+summary = "Alchemically preserved leaf-fiber armor material (+740 gp, includes masterwork; Craft [alchemy] DC 25; padded/leather/studded leather/hide): nonmetal, +1 max Dex, reduces ACP by 2 (min 0), -5% ASF, lighter weight, hardness 2, 5 hp/inch."
+page = 168
+
+[[equipment_modifiers]]
+id = "Wildwood"
+name = "Wildwood"
+cost_gp = 300.0
+armor_bonus = -1
+max_dex_bonus_delta = 1
+armor_check_penalty_delta = 1
+arcane_failure_delta = 5
+type_tags = ["BaseMaterial", "MasterworkQuality", "Armor"]
+item_types = ["Armor"]
+replaces = ["Masterwork (Armor)"]
+summary = "Living flexible wood replacing metal armor (2x base cost + 300 gp, includes masterwork): druid-safe nonmetal, -1 armor AC, 0.75x weight, +1 max Dex, 1 less ACP, +5% ASF, zero ACP to Hide in undergrowth, hardness 6, 10 hp/inch, heals 1 hp/day with 1 hr soaked sunlight."
+page = 168
+
+[[equipment_modifiers]]
+id = "Forestwarden Shroud"
+name = "Forestwarden Shroud"
+cost_gp = 100.0
+weight_lb = 2.0
+type_tags = ["Armor"]
+item_types = ["Armor"]
+summary = "Slick treated tunic-and-leggings worn over armor (+100 gp, +2 lb.): negates undergrowth and heavy undergrowth penalties on Move Silently and Tumble checks."
+page = 167
+
+[[equipment_modifiers]]
+id = "Thistledown Suit"
+name = "Thistledown Suit"
+cost_gp = 250.0
+weight_lb = 1.0
+armor_check_penalty_delta = -1
+arcane_failure_delta = -5
+type_tags = ["Armor"]
+item_types = ["Armor"]
+summary = "Thistledown-quilted armor lining (+250 gp): reduces arcane spell failure by 5% and grants +2 circumstance bonus on Hide checks in shadowy illumination, while worsening armor check penalty by 1."
+page = 168
+
+[[equipment_modifiers]]
+id = "Close-Fighting Blade"
+name = "Close-Fighting Blade"
+cost_gp = 100.0
+weight_lb = 1.0
+type_tags = ["Weapon"]
+item_types = ["Weapon", "Melee"]
+summary = "Secondary haft blade fitted to a one-handed axe, heavy mace, or warhammer (+100 gp, +1 lb.): allows 1d4 piercing light-weapon attacks while grappling."
+page = 166
+
+[[equipment_modifiers]]
+id = "Netcutter Spikes"
+name = "Netcutter Spikes"
+cost_gp = 200.0
+weight_lb = 5.0
+type_tags = ["Armor"]
+item_types = ["Armor"]
+summary = "Razor-edged armor/harness blades (+200 gp, +5 lb.): allow slicing free from a net, web, or entangling rope as a move action with a DC 15 Escape Artist check."
+page = 167
+
+[[equipment_modifiers]]
+id = "Composite Footbow Strength (+1)"
+name = "Composite Footbow Strength (+1)"
+cost_gp = 100.0
+weight_lb = 0.0
+type_tags = ["Composite", "BowStrength"]
+item_types = ["Footbow", "Composite"]
+replaces = ["Composite Footbow Strength (+2)", "Composite Footbow Strength (+3)", "Composite Footbow Strength (+4)", "Composite Footbow Strength (+5)"]
+summary = "Builds Composite Footbow with +1 Strength rating (+100 gp; up to +1.5x Str damage on two-handed foot-braced draw)."
+page = 165
+
+[[equipment_modifiers]]
+id = "Composite Footbow Strength (+2)"
+name = "Composite Footbow Strength (+2)"
+cost_gp = 200.0
+weight_lb = 0.0
+type_tags = ["Composite", "BowStrength"]
+item_types = ["Footbow", "Composite"]
+replaces = ["Composite Footbow Strength (+1)", "Composite Footbow Strength (+3)", "Composite Footbow Strength (+4)", "Composite Footbow Strength (+5)"]
+summary = "Builds Composite Footbow with +2 Strength rating (+200 gp; up to +3 damage on two-handed foot-braced draw)."
+page = 165
+
+[[equipment_modifiers]]
+id = "Composite Footbow Strength (+3)"
+name = "Composite Footbow Strength (+3)"
+cost_gp = 300.0
+weight_lb = 0.0
+type_tags = ["Composite", "BowStrength"]
+item_types = ["Footbow", "Composite"]
+replaces = ["Composite Footbow Strength (+1)", "Composite Footbow Strength (+2)", "Composite Footbow Strength (+4)", "Composite Footbow Strength (+5)"]
+summary = "Builds Composite Footbow with +3 Strength rating (+300 gp; up to +4 damage on two-handed foot-braced draw)."
+page = 165
+
+[[equipment_modifiers]]
+id = "Composite Footbow Strength (+4)"
+name = "Composite Footbow Strength (+4)"
+cost_gp = 400.0
+weight_lb = 0.0
+type_tags = ["Composite", "BowStrength"]
+item_types = ["Footbow", "Composite"]
+replaces = ["Composite Footbow Strength (+1)", "Composite Footbow Strength (+2)", "Composite Footbow Strength (+3)", "Composite Footbow Strength (+5)"]
+summary = "Builds Composite Footbow with +4 Strength rating (+400 gp; up to +6 damage on two-handed foot-braced draw)."
+page = 165
+
+[[equipment_modifiers]]
+id = "Composite Footbow Strength (+5)"
+name = "Composite Footbow Strength (+5)"
+cost_gp = 500.0
+weight_lb = 0.0
+type_tags = ["Composite", "BowStrength"]
+item_types = ["Footbow", "Composite"]
+replaces = ["Composite Footbow Strength (+1)", "Composite Footbow Strength (+2)", "Composite Footbow Strength (+3)", "Composite Footbow Strength (+4)"]
+summary = "Builds Composite Footbow with +5 Strength rating (+500 gp; up to +7 damage on two-handed foot-braced draw)."
+page = 165
+
+# ------------------------------------------------------------------------------
+# Section 6: Monsters & Companions ("Friends of the Wild", 5 Creatures + 5 Companion Mods, pp. 175, 186–190)
+# ------------------------------------------------------------------------------
+
+[[races]]
+id = "Brixashulty"
+name = "Brixashulty"
+size = "M"
+speed_feet = 40
+creature_type = "Animal"
+ability_adjustments = { STR = 2, DEX = 6, CON = 6, INT = -8, WIS = 2, CHA = -6 }
+vision = ["Low-light"]
+playability = "non_playable"
+racial_hd = 2
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 3, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "races_of_the_wild", reason = "Brixashulty natural armor" } } }, source = { source = "races_of_the_wild", reason = "Brixashulty natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Balance,Jump,Listen", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "races_of_the_wild", reason = "Brixashulty racial skills" } } }, source = { source = "races_of_the_wild", reason = "Brixashulty racial skills" } },
+]
+summary = "Medium TN animal mount ('riding ram'; CR 1; 2d8 HD; speed 40 ft.; +3 NA). Gore 1d6+3 (+2 racial attack on gore); Knockback (Ex: free AoO-free bull rush on charging gore hit); +2 racial Balance, Jump (uses Dex), and Listen. Eligible as 1st-level Halfling Druid companion (4th-level non-Halfling)."
+page = 186
+
+[[races]]
+id = "Chordevoc"
+name = "Chordevoc"
+size = "T"
+speed_feet = 10
+creature_type = "Animal"
+ability_adjustments = { STR = -2, DEX = 8, CON = 2, INT = -8, WIS = 4, CHA = -6 }
+vision = ["Darkvision (60 ft.)", "Low-light"]
+playability = "non_playable"
+racial_hd = 1
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "races_of_the_wild", reason = "Chordevoc natural armor" } } }, source = { source = "races_of_the_wild", reason = "Chordevoc natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Hide", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "races_of_the_wild", reason = "Chordevoc camouflage" } } }, source = { source = "races_of_the_wild", reason = "Chordevoc camouflage" } },
+]
+summary = "Tiny TN nocturnal avian predator (CR 1/2; 1d8 HD; speed 10 ft., fly 60 ft. good; +2 NA; Darkvision 60 ft., Low-light vision). Talons 1d3-1 (Weapon Finesse bonus feat); +4 racial Hide. Eligible as 1st-level Halfling Druid companion (4th-level non-Halfling)."
+page = 188
+
+[[races]]
+id = "Dire Hawk"
+name = "Dire Hawk"
+size = "M"
+speed_feet = 10
+creature_type = "Animal"
+ability_adjustments = { STR = 2, DEX = 12, CON = 4, INT = -8, WIS = 4 }
+vision = ["Low-light"]
+playability = "non_playable"
+racial_hd = 5
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 3, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "races_of_the_wild", reason = "Dire Hawk natural armor" } } }, source = { source = "races_of_the_wild", reason = "Dire Hawk natural armor" } },
+]
+summary = "Medium TN dire raptor (CR 2; 5d8 HD, good Will save; speed 10 ft., fly 80 ft. average; +3 NA). Attacks: 2 talons 1d4+1 and bite 1d6 (Weapon Finesse); +8 racial Spot in daylight. Eligible as 4th-level Raptoran Druid companion (-3 effective Druid level; 7th-level/-6 for non-Raptorans)."
+page = 189
+
+[[races]]
+id = "Elven Hound"
+name = "Elven Hound"
+size = "M"
+speed_feet = 50
+creature_type = "Magical Beast"
+ability_adjustments = { STR = 6, DEX = 6, CON = 2, INT = -8, WIS = 2, CHA = -2 }
+vision = ["Darkvision (60 ft.)", "Low-light"]
+playability = "non_playable"
+racial_hd = 2
+racial_hit_die = 10
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "races_of_the_wild", reason = "Elven Hound natural armor" } } }, source = { source = "races_of_the_wild", reason = "Elven Hound natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Balance,Hide,Jump,Swim", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "races_of_the_wild", reason = "Elven Hound agility" } } }, source = { source = "races_of_the_wild", reason = "Elven Hound agility" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Listen,Spot", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "races_of_the_wild", reason = "Elven Hound senses" } } }, source = { source = "races_of_the_wild", reason = "Elven Hound senses" } },
+]
+summary = "Medium NG woodland canine magical beast ('cooshee'; CR 1; 2d10 HD; speed 50 ft.; +4 NA). Bite 1d8+4 + free trip; immune to magic sleep, +2 racial saves vs. enchantment, Scent, Track, Sprint (1/hour 5x speed = 250-ft. charge), +4 Balance/Hide/Jump/Swim (+4 Survival by scent), +2 Listen/Spot. Eligible for Elf Ranger 4th-level substitution companion."
+page = 189
+
+[[races]]
+id = "Devoted Roc"
+name = "Devoted Roc"
+size = "G"
+speed_feet = 20
+creature_type = "Magical Beast"
+subtypes = ["Augmented Animal", "Extraplanar", "Good"]
+ability_adjustments = { STR = 24, DEX = 4, CON = 14, INT = -7, WIS = 2 }
+vision = ["Darkvision (60 ft.)", "Low-light"]
+playability = "non_playable"
+racial_hd = 18
+racial_hit_die = 8
+damage_reduction = ["10/magic"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 9, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "races_of_the_wild", reason = "Devoted Roc natural armor" } } }, source = { source = "races_of_the_wild", reason = "Devoted Roc natural armor" } },
+]
+summary = "Gargantuan NG celestial roc (CR 11; 18d8 HD; speed 20 ft., fly 80 ft. average; +9 NA; DR 10/magic; SR 23; acid/cold/electricity resistance 10). Attacks: 2 talons 2d6+12 (Snatch) and bite 2d8+6; Smite Evil 1/day (+18 damage). Summoned by Summon Devoted Roc."
+page = 175
+
+[[companion_mods]]
+id = "BrixashultyCompanionLVL=1"
+companion_type = "Animal Companion"
+master_variable = "CompLevel"
+master_level = 1
+abilities = ["Link", "Share Spells"]
+races = ["Brixashulty"]
+page = 186
+
+[[companion_mods]]
+id = "ChordevocCompanionLVL=1"
+companion_type = "Animal Companion"
+master_variable = "CompLevel"
+master_level = 1
+abilities = ["Link", "Share Spells"]
+races = ["Chordevoc"]
+page = 188
+
+[[companion_mods]]
+id = "DireHawkRaptoranCompanionLVL=4"
+companion_type = "Animal Companion"
+master_variable = "CompLevel"
+master_level = 4
+abilities = ["Link", "Share Spells"]
+races = ["Dire Hawk"]
+page = 189
+
+[[companion_mods]]
+id = "DireHawkCompanionLVL=7"
+companion_type = "Animal Companion"
+master_variable = "CompLevel"
+master_level = 7
+abilities = ["Link", "Share Spells"]
+races = ["Dire Hawk"]
+page = 189
+
+[[companion_mods]]
+id = "ElvenHoundCompanionLVL=4"
+companion_type = "Animal Companion"
+master_variable = "CompLevel"
+master_level = 4
+abilities = ["Link", "Share Spells", "Scent", "Sprint"]
+races = ["Elven Hound"]
+page = 156

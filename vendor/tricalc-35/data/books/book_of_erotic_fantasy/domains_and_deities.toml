@@ -1,0 +1,105 @@
+format = "gladius.module"
+
+# ==============================================================================
+# Chapter Four: Cleric & Prestige Domains (6, pp. 93–94)
+# ==============================================================================
+
+[[domains]]
+id = "Body"
+name = "Body"
+granted_power = "Add Climb, Escape Artist, Jump, Swim, and Tumble to your list of Cleric class skills."
+spells = { "1" = "Block the Seed", "2" = "Alter Self", "3" = "Engorged Strike", "4" = "Polymorph", "5" = "Hedonist's Delight", "6" = "Body to Body", "7" = "Ethereal Jaunt", "8" = "True Form", "9" = "Shapechange" }
+page = 93
+
+[[domains]]
+id = "Denial"
+name = "Denial"
+granted_power = "Su: 1/day designate one opponent who cannot add its relevant ability modifier to a single attack roll, skill check, spell, or spell-like ability."
+spells = { "1" = "Sanctuary", "2" = "Touch Me Not", "3" = "Dispel Magic", "4" = "Globe of Invulnerability", "5" = "Mass Sanctuary (BoEF)", "6" = "Repulsion", "7" = "Sequester", "8" = "Mind Blank", "9" = "Peace Aura" }
+page = 93
+
+[[domains]]
+id = "Joining"
+name = "Joining"
+granted_power = "Sp: Cast mending 1/day as a spell-like ability."
+spells = { "1" = "Find a Soulmate", "2" = "Mantle of Love", "3" = "Lifebond (BoEF)", "4" = "Imbue with Spell Ability", "5" = "Mind to Mind", "6" = "Body to Body", "7" = "Permanency", "8" = "Spell Meld", "9" = "Foresight" }
+page = 94
+
+[[domains]]
+id = "Perversion"
+name = "Perversion"
+granted_power = "Su: Smite 1/day, making a single melee attack with a +4 attack bonus and a damage bonus equal to your Cleric level."
+spells = { "1" = "Reverse Gender", "2" = "Cursed Orgasm", "3" = "Impotency", "4" = "Fiendish Seed", "5" = "Baleful Polymorph", "6" = "Symbol of Fear", "7" = "Insanity", "8" = "Symbol of Insanity", "9" = "Energy Drain" }
+page = 94
+
+[[domains]]
+id = "Pleasure (BoEF)"
+name = "Pleasure (BoEF)"
+granted_power = "Su: Soothing Touch 1/day removes fatigue and heals hit point damage equal to your Cleric level."
+spells = { "1" = "Vision of Exquisite Pleasure", "2" = "Suggestion", "3" = "Orgasmic Vibrations", "4" = "Mass Vision of Exquisite Pleasure", "5" = "Symbol of Persuasion", "6" = "Mass Orgasmic Vibrations", "7" = "Limited Wish", "8" = "Mass Charm Monster", "9" = "Wish" }
+page = 94
+
+[[domains]]
+id = "Voyeur"
+name = "Voyeur"
+granted_power = "Cast any Voyeur domain spell through an active scrying sensor or scrying device."
+spells = { "1" = "Share Sensation", "2" = "See Invisibility", "3" = "Clairaudience/Clairvoyance", "4" = "Limited Telepathy", "5" = "Prying Eyes", "6" = "Hedonist's Delight", "7" = "Greater Scrying", "8" = "Find the Path", "9" = "Greater Prying Eyes" }
+page = 94
+
+# ==============================================================================
+# Chapter Six: Deities (6, pp. 142–147)
+# ==============================================================================
+
+[[deities]]
+id = "Aaluran"
+name = "Aaluran"
+alignment = "CG"
+domains = ["Chaos", "Joining", "Pleasure (BoEF)"]
+favored_weapon = "Light Mace"
+pantheon = "Book of Erotic Fantasy"
+page = 142
+
+[[deities]]
+id = "Alilial"
+name = "Alilial"
+alignment = "TN"
+domains = ["Body", "Knowledge", "Protection"]
+favored_weapon = "Dagger"
+pantheon = "Book of Erotic Fantasy"
+page = 143
+
+[[deities]]
+id = "Celelis"
+name = "Celelis"
+alignment = "LN"
+domains = ["Denial", "Law", "War"]
+favored_weapon = "Whip"
+pantheon = "Book of Erotic Fantasy"
+page = 144
+
+[[deities]]
+id = "Kaladis"
+name = "Kaladis"
+alignment = "LN"
+domains = ["Knowledge", "Law", "Protection"]
+favored_weapon = "Longsword"
+pantheon = "Book of Erotic Fantasy"
+page = 145
+
+[[deities]]
+id = "Vershnat"
+name = "Vershnat"
+alignment = "NE"
+domains = ["Evil", "Perversion", "Protection"]
+favored_weapon = "Club"
+pantheon = "Book of Erotic Fantasy"
+page = 146
+
+[[deities]]
+id = "Zanbos"
+name = "Zanbos"
+alignment = "CE"
+domains = ["Chaos", "Evil", "Perversion"]
+favored_weapon = "Two-Bladed Sword"
+pantheon = "Book of Erotic Fantasy"
+page = 147

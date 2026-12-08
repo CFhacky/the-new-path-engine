@@ -1,0 +1,12 @@
+format = "gladius.book"
+id = "lightbringer_cleric"
+title = "Lightbringer Cleric (Curated)"
+zh_title = "光耀牧师替换等级 (Lightbringer Cleric)"
+publisher = "Community / Designer Homebrew"
+edition = "3.5e"
+tier = "homebrew"
+stage = "rewritten"
+bahamut_pcc = "data/35e/custom/lightbringer_cleric/_lightbringer_cleric.pcc"
+includes = [
+  "variants.toml",
+]

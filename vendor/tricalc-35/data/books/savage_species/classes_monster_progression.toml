@@ -1,0 +1,594 @@
+format = "gladius.module"
+
+# ==============================================================================
+# Savage Species (WotC, Feb 2003) — Chapter 2 & Chapter 9: Monster Classes
+# Representative Monster Progression Classes (`kind = "monster_progression"`)
+# allowing characters to advance from 1st-level ECL 1 fledglings into full HD +
+# Level Adjustment monsters across integrated class levels.
+# ==============================================================================
+
+[[classes]]
+id = "Minotaur Progression"
+name = "Minotaur Monster Class"
+zh_name = "牛头人怪物职业"
+kind = "monster_progression"
+hit_die = 8
+max_level = 8
+attack = "three_quarter"
+fortitude = "poor"
+reflex = "good"
+will = "good"
+skill_points = 2
+class_skills = ["TYPE.Craft", "Intimidate", "Jump", "Listen", "Search", "Spot"]
+description = "8-level monster class progression integrating 6 Monstrous Humanoid RHD and LA +2 from Medium fledgling minotaur to full Large Minotaur (Savage Species pp. 27–28)."
+page = 27
+features = [
+  { level = 1, name = "Minotaur Base Body", summary = "1st Monstrous Humanoid HD (d8), Medium size, +2 Str, +2 Dex, -4 Int, -2 Cha, Darkvision 60 ft., +2 natural armor, gore 1d6 (charge 2d6), simple/martial weapons, light/medium armor & shields." },
+  { level = 2, name = "Natural Cunning I", summary = "2nd HD, +2 Str, +1 racial Listen/Search/Spot, immunity to getting lost." },
+  { level = 3, name = "Thickening Hide I", summary = "+2 Con, +3 natural armor, gore increases to 1d8 / charge 2d8 (no HD gained)." },
+  { level = 4, name = "Scent & Tracking", summary = "3rd HD, +2 Str, Scent (10 ft.), track enemies by scent, +2 racial Listen/Search/Spot." },
+  { level = 5, name = "Thickening Hide II", summary = "+2 Con, +4 natural armor (no HD gained)." },
+  { level = 6, name = "Large Size", summary = "4th HD, size increases to Large (10-ft. space/reach, +2 Str, -2 Dex), Scent (20 ft.), +3 racial Listen/Search/Spot." },
+  { level = 7, name = "True Natural Cunning", summary = "5th HD, +5 natural armor, gore 1d8 / Powerful Charge 4d6, never caught flat-footed, immunity to maze." },
+  { level = 8, name = "True Minotaur", summary = "6th HD, full Scent (30 ft.), +4 racial Listen/Search/Spot." },
+]
+
+[[classes]]
+id = "Astral Deva Progression"
+name = "Astral Deva Monster Class"
+zh_name = "星界使徒怪物职业"
+kind = "monster_progression"
+hit_die = 8
+max_level = 20
+attack = "three_quarter"
+fortitude = "good"
+reflex = "good"
+will = "good"
+skill_points = 8
+class_skills = ["Concentration", "TYPE.Craft", "Diplomacy", "Escape Artist", "Hide", "TYPE.Knowledge", "Listen", "Move Silently", "TYPE.Profession", "Sense Motive", "Spot"]
+description = "20-level monster class progression integrating 12 Outsider RHD and LA +8 for an Astral Deva angel (Savage Species p. 155)."
+page = 155
+features = [
+  { level = 1, name = "Angel Fledgling", summary = "1st Outsider HD (Good), Medium size, 50 ft. speed, Darkvision 60 ft., Low-Light Vision, +2 Cha, +3 natural armor, +4 racial Listen/Spot, +4 saves vs. poison, simple/martial weapons." },
+  { level = 2, name = "Uncanny Dodge", summary = "2nd HD, Uncanny Dodge (retains Dex to AC), lesser angel SLAs (aid, detect evil, discern lies)." },
+  { level = 3, name = "Celestial Immunities I", summary = "3rd HD, immunity to electricity and petrification." },
+  { level = 4, name = "Tongues & Grace", summary = "4th HD, +2 Str, +2 Cha, +5 natural armor, continuous Tongues (Su)." },
+  { level = 5, name = "Celestial Vitality", summary = "5th HD, +2 Con, continual flame and dispel magic SLAs." },
+  { level = 6, name = "Damage Reduction 5/evil", summary = "+2 Str, +2 Wis, DR 5/evil or magic (no HD gained)." },
+  { level = 7, name = "Protective Aura & Wings", summary = "6th HD, +7 natural armor, Improved Uncanny Dodge, Fly 50 ft. (good), Protective Aura." },
+  { level = 8, name = "Spell Resistance", summary = "+2 Con, +2 Int, +2 Cha, Fly 75 ft., SR = 10 + class level (no HD gained)." },
+  { level = 9, name = "Holy Power", summary = "7th HD, +2 Str, holy smite and remove curse/disease/fear SLAs." },
+  { level = 10, name = "Celestial Hide", summary = "+9 natural armor, cure light wounds and polymorph SLAs (no HD gained)." },
+  { level = 11, name = "Damage Reduction 10/evil", summary = "8th HD, +2 Con, +2 Int, +2 Wis, DR 10/evil." },
+  { level = 12, name = "Stunning Mace", summary = "+2 Str, +2 Cha, Stun (Su: hitting a foe twice in 1 round with a mace forces Fort save or dazed/stunned) (no HD gained)." },
+  { level = 13, name = "Blade Barrier", summary = "9th HD, +11 natural armor, blade barrier 1/day." },
+  { level = 14, name = "Swift Pinions", summary = "+2 Con, +2 Int, Fly 100 ft. (good), heal 1/day (no HD gained)." },
+  { level = 15, name = "Celestial Might", summary = "10th HD, +2 Str, +2 Wis, holy aura." },
+  { level = 16, name = "Resplendent Presence", summary = "+2 Cha, +13 natural armor (no HD gained)." },
+  { level = 17, name = "Full Elemental Immunities", summary = "11th HD, +2 Int, immunity to acid and cold, fire resistance 10, sonic resistance 10." },
+  { level = 18, name = "Titan Strength", summary = "+2 Str (no HD gained)." },
+  { level = 19, name = "Archangelic Bulwark", summary = "12th HD, +2 Wis, +15 natural armor." },
+  { level = 20, name = "True Astral Deva", summary = "+2 Cha, full at-will/daily Astral Deva SLA suite and SR 30 (no HD gained)." },
+]
+
+[[classes]]
+id = "Azer Progression"
+name = "Azer Monster Class"
+zh_name = "火矮人怪物职业"
+kind = "monster_progression"
+hit_die = 8
+max_level = 6
+attack = "three_quarter"
+fortitude = "good"
+reflex = "good"
+will = "good"
+skill_points = 8
+class_skills = ["Appraise", "Climb", "TYPE.Craft", "Hide", "Jump", "Listen", "TYPE.Profession", "Search", "Spot"]
+description = "6-level monster class progression integrating 2 Outsider (Fire) RHD and LA +4 for a dwarf-like elemental Azer (Savage Species p. 158)."
+page = 158
+features = [
+  { level = 1, name = "Azer Base Body", summary = "1st Outsider HD (Fire, Extraplanar), Medium size, +2 Con, -2 Cha, Darkvision 60 ft., +2 natural armor, Heat (+1 fire damage on melee/unarmed hits), immunity to fire, vulnerability to cold, simple/martial weapons, light/medium armor & shields." },
+  { level = 2, name = "Forged Sinew", summary = "+2 Str (no HD gained)." },
+  { level = 3, name = "Bronze Skin", summary = "2nd Outsider HD, +4 natural armor." },
+  { level = 4, name = "Spell Resistance", summary = "+2 Dex, SR 13 (scaling with character level) (no HD gained)." },
+  { level = 5, name = "Tempered Intellect", summary = "+2 Int, +6 natural armor (no HD gained)." },
+  { level = 6, name = "True Azer", summary = "+2 Wis, Heat increases to full 1d6 bonus fire damage (no HD gained)." },
+]
+
+[[classes]]
+id = "Centaur Progression"
+name = "Centaur Monster Class"
+zh_name = "半人马怪物职业"
+kind = "monster_progression"
+hit_die = 8
+max_level = 6
+attack = "three_quarter"
+fortitude = "poor"
+reflex = "good"
+will = "good"
+skill_points = 2
+class_skills = ["TYPE.Craft", "Hide", "Listen", "Move Silently", "TYPE.Profession", "Spot", "Survival"]
+description = "6-level monster class progression integrating 4 Monstrous Humanoid RHD and LA +2 for a woodland Centaur (Savage Species p. 161)."
+page = 161
+features = [
+  { level = 1, name = "Centaur Foal", summary = "1st Monstrous Humanoid HD, Medium quadruped, 40 ft. land speed, Darkvision 60 ft., +2 Dex, -2 Int, +2 natural armor, 2 hooves (1d4), simple weapons + longbow & lance." },
+  { level = 2, name = "Stallion Stride", summary = "2nd HD, +2 Str, +2 Wis." },
+  { level = 3, name = "Deep Chest", summary = "+2 Str, +2 Con (no HD gained)." },
+  { level = 4, name = "Large Quadruped", summary = "3rd HD, size increases to Large (10-ft. space, 5-ft. reach, hooves 1d6), +2 Str, +2 Dex." },
+  { level = 5, name = "Galloping Speed", summary = "+2 Str, +2 Con, base land speed increases to 50 ft. (no HD gained)." },
+  { level = 6, name = "True Centaur", summary = "4th HD, +3 natural armor, full +8 Str / +4 Dex / +4 Con / -2 Int / +2 Wis racial profile." },
+]
+
+[[classes]]
+id = "Djinni Progression"
+name = "Djinni Monster Class"
+zh_name = "风巨灵怪物职业"
+kind = "monster_progression"
+hit_die = 8
+max_level = 13
+attack = "three_quarter"
+fortitude = "good"
+reflex = "good"
+will = "good"
+skill_points = 8
+class_skills = ["Appraise", "Concentration", "TYPE.Craft", "Diplomacy", "Escape Artist", "TYPE.Knowledge", "Listen", "Move Silently", "TYPE.Profession", "Sense Motive", "Spellcraft", "Spot", "Use Rope"]
+description = "13-level monster class progression integrating 7 Outsider (Air) RHD and LA +6 for a noble wind-riding Djinni (Savage Species p. 161)."
+page = 161
+features = [
+  { level = 1, name = "Djinni Breeze-Born", summary = "1st Outsider HD (Air), Medium size, 20 ft. land / Fly 30 ft. (perfect), Darkvision 60 ft., +2 Dex, +2 Int, Telepathy 100 ft., simple/martial weapons." },
+  { level = 2, name = "Air Mastery", summary = "+2 Wis, +1 natural armor, Acid Resistance 5, Air Mastery (-1 attack/damage on airborne foes) (no HD gained)." },
+  { level = 3, name = "Unseen Zephyr", summary = "2nd HD, +2 Str, bonus Dodge feat, invisibility (self only) at will." },
+  { level = 4, name = "Whirlwind (1/day)", summary = "+2 Dex, slam 1d4, bonus Improved Initiative feat, Whirlwind 1/day (Su) (no HD gained)." },
+  { level = 5, name = "Planar Wind", summary = "3rd HD, +2 Str, Acid Resistance 10, Plane Shift (self) 2/day." },
+  { level = 6, name = "Vaporous Banquet", summary = "+2 Con, +2 natural armor, create food and water, create wine, and gaseous form 1/day (no HD gained)." },
+  { level = 7, name = "Gale Flight", summary = "4th HD, +2 Str, +2 Dex, Fly 60 ft. (perfect), Plane Shift (+1 passenger)." },
+  { level = 8, name = "Whirlwind (3/day)", summary = "+2 Wis, Acid Resistance 15, Whirlwind 3/day (no HD gained)." },
+  { level = 9, name = "Large Genie", summary = "5th HD, size increases to Large (10-ft. space/reach), +2 Str, major creation, persistent image, and wind walk 1/day." },
+  { level = 10, name = "Cyclone Fist", summary = "+2 Con, slam increases to 1d6 (no HD gained)." },
+  { level = 11, name = "Tempest Hide", summary = "6th HD, +3 natural armor, Acid Resistance 20." },
+  { level = 12, name = "Master of Winds", summary = "+2 Dex, +2 Cha, Whirlwind every 10 minutes, Plane Shift at will (up to 6 passengers) (no HD gained)." },
+  { level = 13, name = "True Djinni", summary = "7th HD, +2 Int, +2 Cha, 2 slams (1d8), complete Immunity to Acid." },
+]
+
+[[classes]]
+id = "Drider Progression"
+name = "Drider Monster Class"
+zh_name = "蛛化卓尔怪物职业"
+kind = "monster_progression"
+hit_die = 8
+max_level = 10
+attack = "half"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = ["Climb", "Concentration", "TYPE.Craft", "Hide", "Intimidate", "Listen", "Move Silently", "TYPE.Profession", "Spellcraft", "Spot"]
+description = "10-level monster class progression integrating 6 Aberration RHD, 6 levels of Cleric/Sorcerer/Wizard spellcasting, and LA +4 for a Lolth-warped Drider (Savage Species p. 163)."
+page = 163
+features = [
+  { level = 1, name = "Drider Base Body", summary = "1st Aberration HD, Medium octopod, 30 ft. land / 15 ft. climb (+8 Climb), Darkvision 120 ft., +2 Dex, +2 Int, +2 Cha, +2 natural armor, bite 1d4, 1st-level Cleric/Sorcerer/Wizard casting." },
+  { level = 2, name = "Venomous Fangs", summary = "2nd HD, +2 Str, bite Poison (1d6 Str/1d6 Str), +1 caster level (2nd)." },
+  { level = 3, name = "Drow-Spider SLAs", summary = "+2 Wis, 1/day dancing lights, darkness, detect chaos/evil/good/law/magic, faerie fire, levitate (no HD gained)." },
+  { level = 4, name = "Chitinous Carapace", summary = "3rd HD, +2 Dex, +4 natural armor, +1 caster level (3rd)." },
+  { level = 5, name = "Large Arachnid", summary = "4th HD, size increases to Large (10-ft. space, 5-ft. reach), +2 Con." },
+  { level = 6, name = "Spell Resistance", summary = "5th HD, +2 Int, +2 Wis, SR = 11 + class level, +1 caster level (4th)." },
+  { level = 7, name = "Greater SLAs", summary = "+2 Con, +2 Cha, +6 natural armor, 1/day clairaudience/clairvoyance, discern lies, dispel magic, suggestion (no HD gained)." },
+  { level = 8, name = "Predatory Bulk", summary = "+2 Str, +1 caster level (5th) (no HD gained)." },
+  { level = 9, name = "Spider Senses", summary = "+2 Wis, +4 Hide (no HD gained)." },
+  { level = 10, name = "True Drider", summary = "6th HD, +2 Con, +2 Cha, +1 caster level (6th)." },
+]
+
+[[classes]]
+id = "Ghaele Progression"
+name = "Ghaele Monster Class"
+zh_name = "盖勒天界使怪物职业"
+kind = "monster_progression"
+hit_die = 8
+max_level = 20
+attack = "three_quarter"
+fortitude = "good"
+reflex = "good"
+will = "good"
+skill_points = 8
+class_skills = ["Concentration", "TYPE.Craft", "Diplomacy", "Escape Artist", "Handle Animal", "Hide", "TYPE.Knowledge", "Listen", "Move Silently", "Ride", "Sense Motive", "Spellcraft", "Spot", "Use Rope"]
+description = "20-level monster class progression integrating 10 Outsider (Chaotic, Good) RHD, 14th-level Cleric spellcasting, and LA +10 for a knight-errant Ghaele Eladrin (Savage Species p. 171)."
+page = 171
+features = [
+  { level = 1, name = "Eladrin Initiate", summary = "1st Outsider HD (Chaotic, Good), Medium size, 50 ft. speed, Darkvision 60 ft., Low-Light Vision, +4 saves vs. poison, simple/martial weapons, Cleric 1st spellcasting." },
+  { level = 2, name = "Lesser Eladrin Powers", summary = "2nd HD, +2 Dex, aid, detect evil, see invisibility SLAs, Cleric 2nd." },
+  { level = 3, name = "Spell Resistance", summary = "3rd HD, +2 Int, SR = 8 + class level, Cleric 3rd." },
+  { level = 4, name = "Celestial Plate", summary = "4th HD, +2 Str, +2 natural armor, Cleric 4th." },
+  { level = 5, name = "Elemental Resistance", summary = "5th HD, +2 Wis, Acid/Cold/Electricity/Fire Resistance 5, Cleric 5th." },
+  { level = 6, name = "Protective Aura", summary = "+2 Cha, Protective Aura (double-strength magic circle against evil), Cleric 6th (no HD gained)." },
+  { level = 7, name = "Globe Form & Gaze", summary = "6th HD, +2 Str, Alternate Form (incorporeal globe of light, Fly 150 ft. perfect + light rays), Fear/Slaying Gaze (Su), Cleric 7th." },
+  { level = 8, name = "Celestial Immunities", summary = "+2 Int, Immunity to electricity and petrification, Tongues (Su), Cleric 8th (no HD gained)." },
+  { level = 9, name = "Radiant Ward", summary = "7th HD, +4 natural armor, dispel magic and hold monster SLAs, Cleric 9th." },
+  { level = 10, name = "Damage Reduction 5/evil", summary = "+2 Wis, DR 5/evil and cold iron, Cleric 10th (no HD gained)." },
+  { level = 11, name = "Valiant Strength", summary = "+2 Str, +6 natural armor, Cleric 11th (no HD gained)." },
+  { level = 12, name = "Greater Teleport", summary = "8th HD, +2 Int, greater teleport at will, Cleric 12th." },
+  { level = 13, name = "Acid & Cold Resistance 10", summary = "+2 Str, +8 natural armor, Acid/Cold Resistance 10, Cleric 13th (no HD gained)." },
+  { level = 14, name = "Prismatic Power", summary = "+2 Cha, chain lightning, prismatic spray, wall of force 1/day, Cleric 14th (no HD gained)." },
+  { level = 15, name = "Knightly Paragon", summary = "9th HD, +2 Str, +2 Wis, +10 natural armor." },
+  { level = 16, name = "Incandescent Vitality", summary = "+2 Con, light rays reach full 2d12 damage (no HD gained)." },
+  { level = 17, name = "Mythic Carapace", summary = "+12 natural armor (no HD gained)." },
+  { level = 18, name = "High Eladrin", summary = "10th HD, +2 Str, +2 Cha." },
+  { level = 19, name = "Damage Reduction 10/evil and cold iron", summary = "+2 Con, +14 natural armor, DR 10/evil and cold iron (no HD gained)." },
+  { level = 20, name = "True Ghaele", summary = "+2 Str, SR 28, full Ghaele Eladrin capabilities (no HD gained)." },
+]
+
+[[classes]]
+id = "Hound Archon Progression"
+name = "Hound Archon Monster Class"
+zh_name = "猎犬亚空怪物职业"
+kind = "monster_progression"
+hit_die = 8
+max_level = 11
+attack = "three_quarter"
+fortitude = "good"
+reflex = "good"
+will = "good"
+skill_points = 8
+class_skills = ["Concentration", "TYPE.Craft", "Hide", "Jump", "Listen", "Move Silently", "TYPE.Profession", "Sense Motive", "Spot", "Survival"]
+description = "11-level monster class progression integrating 6 Outsider (Good, Lawful) RHD and LA +5 for a lupine celestial Hound Archon (Savage Species p. 178)."
+page = 178
+features = [
+  { level = 1, name = "Archon Base Body", summary = "1st Outsider HD (Good, Lawful), Medium size, 40 ft. speed, Darkvision 60 ft., Low-Light Vision, +2 Str, +2 Wis, +2 natural armor, bite 1d6, Change Shape (canine), Electricity Resistance 5, +4 saves vs. poison." },
+  { level = 2, name = "Scent", summary = "2nd HD, +2 Con, Scent (Ex), slam 1d4." },
+  { level = 3, name = "Archon SLAs", summary = "3rd HD, +4 natural armor, at-will aid, continual flame, detect evil, message." },
+  { level = 4, name = "Tongues", summary = "Electricity Resistance 10, continuous Tongues (Su) (no HD gained)." },
+  { level = 5, name = "Damage Reduction 5/evil", summary = "4th HD, +6 natural armor, DR 5/evil." },
+  { level = 6, name = "Dire Wolf Form", summary = "Change Shape includes Small to Large canine forms (wolf/dire wolf) (no HD gained)." },
+  { level = 7, name = "Aura of Menace", summary = "5th HD, Electricity Resistance 15, Aura of Menace (Su, 20-ft. Will save or -2 attacks/AC/saves)." },
+  { level = 8, name = "Celestial Hide", summary = "+8 natural armor (no HD gained)." },
+  { level = 9, name = "Damage Reduction 10/evil", summary = "6th HD, +2 Cha, DR 10/evil, SR = 11 + class level." },
+  { level = 10, name = "Archon Immunities", summary = "+9 natural armor, Immunity to electricity and petrification (no HD gained)." },
+  { level = 11, name = "True Hound Archon", summary = "+2 Str, Magic Circle against Evil (Su) and Greater Teleport at will (self + 50 lb.) (no HD gained)." },
+]
+
+[[classes]]
+id = "Medusa Progression"
+name = "Medusa Monster Class"
+zh_name = "美杜莎怪物职业"
+kind = "monster_progression"
+hit_die = 8
+max_level = 10
+attack = "three_quarter"
+fortitude = "poor"
+reflex = "good"
+will = "good"
+skill_points = 2
+class_skills = ["Bluff", "TYPE.Craft", "Disguise", "Intimidate", "Move Silently", "TYPE.Profession", "Spot"]
+description = "10-level monster class progression integrating 6 Monstrous Humanoid RHD and LA +4 for a snake-haired petrifying Medusa (Savage Species p. 184)."
+page = 184
+features = [
+  { level = 1, name = "Medusa Base Body", summary = "1st Monstrous Humanoid HD, Medium size, 30 ft. speed, Darkvision 60 ft., +2 Dex, +2 Cha, snakes bite 1d4 + lesser poison (1d4 Str/1d4 Str), simple weapons + shortbow." },
+  { level = 2, name = "Serpentine Guile", summary = "2nd HD, +2 Int, +1 natural armor." },
+  { level = 3, name = "Viper Fortitude", summary = "+2 Con (no HD gained)." },
+  { level = 4, name = "Potent Venom", summary = "3rd HD, snakes poison increases to 1d6 Str / 1d6 Str." },
+  { level = 5, name = "Coiling Reflexes", summary = "+2 Dex, +2 natural armor, shortbow/longbow proficiency (no HD gained)." },
+  { level = 6, name = "Petrifying Gaze (1/day)", summary = "4th HD, Petrifying Gaze 1/day as standard action (30 ft., Fort DC 10 + 1/2 HD + Cha mod or flesh to stone)." },
+  { level = 7, name = "Gorgon Scales", summary = "+2 Wis, +3 natural armor, Petrifying Gaze 3/day (no HD gained)." },
+  { level = 8, name = "Lethal Venom", summary = "5th HD, snakes poison increases to 1d6 Str / 2d6 Str." },
+  { level = 9, name = "Alluring Dread", summary = "+2 Cha, Narrowed/Active Gaze control (no HD gained)." },
+  { level = 10, name = "True Medusa", summary = "6th HD, continuous 30-ft. Petrifying Gaze (Su)." },
+]
+
+[[classes]]
+id = "Mind Flayer Progression"
+name = "Mind Flayer Monster Class"
+zh_name = "夺心魔怪物职业"
+kind = "monster_progression"
+hit_die = 8
+max_level = 15
+attack = "half"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = ["Bluff", "Concentration", "TYPE.Craft", "Hide", "Intimidate", "TYPE.Knowledge", "Listen", "Move Silently", "Sense Motive", "Spellcraft", "Spot"]
+description = "15-level monster class progression integrating 8 Aberration RHD and LA +7 for a psionic brain-devouring Illithid (Savage Species p. 185)."
+page = 185
+features = [
+  { level = 1, name = "Illithid Neonate", summary = "1st Aberration HD, Medium size, 30 ft. speed, Darkvision 60 ft., +2 Int, +1 natural armor, 2 tentacles (1d4)." },
+  { level = 2, name = "Telepathy", summary = "+2 Str, Telepathy 100 ft. (Su) (no HD gained)." },
+  { level = 3, name = "Psionic Awakening", summary = "2nd HD, +2 Wis, detect thoughts and levitate at will (Sp)." },
+  { level = 4, name = "Mind Blast (1/day)", summary = "+2 Con, 60-ft. cone Mind Blast 1/day (Will DC 10 + 1/2 HD + Cha mod or stunned 1d4 rounds) (no HD gained)." },
+  { level = 5, name = "Suggestion & Four Tentacles", summary = "3rd HD, +2 Int, 4 tentacles (1d4), suggestion at will (Sp)." },
+  { level = 6, name = "Spell Resistance", summary = "+2 Dex, +2 natural armor, SR = 10 + class level (no HD gained)." },
+  { level = 7, name = "Charm Monster", summary = "4th HD, +2 Cha, charm monster at will (Sp), Mind Blast 3/day." },
+  { level = 8, name = "Improved Grab", summary = "Improved Grab with tentacle attacks (Ex) (no HD gained)." },
+  { level = 9, name = "Elder Intellect", summary = "5th HD, +2 Int." },
+  { level = 10, name = "Mucous Hide", summary = "+2 Wis, +3 natural armor (no HD gained)." },
+  { level = 11, name = "Mind Blast (5/day)", summary = "6th HD, +2 Cha, Mind Blast stun duration increases to 3d4 rounds." },
+  { level = 12, name = "Extract", summary = "Extract (Ex: grapple check with all 4 attached tentacles instantly extracts opponent's brain), plane shift 1/day (no HD gained)." },
+  { level = 13, name = "Cerebral Mastery", summary = "7th HD, +2 Dex, +2 Int." },
+  { level = 14, name = "Psionic Resilience", summary = "+2 Wis (no HD gained)." },
+  { level = 15, name = "True Mind Flayer", summary = "8th HD, +2 Cha, Mind Blast at will, plane shift and astral projection at will, SR 25." },
+]
+
+[[classes]]
+id = "Ogre Progression"
+name = "Ogre Monster Class"
+zh_name = "食人魔怪物职业"
+kind = "monster_progression"
+hit_die = 8
+max_level = 6
+attack = "three_quarter"
+fortitude = "good"
+reflex = "poor"
+will = "poor"
+skill_points = 2
+class_skills = ["Climb", "TYPE.Craft", "Listen", "TYPE.Profession", "Spot"]
+description = "6-level monster class progression integrating 4 Giant RHD and LA +2 for a hulking Ogre or aquatic Merrow (Savage Species p. 187)."
+page = 187
+features = [
+  { level = 1, name = "Ogre Whelp", summary = "1st Giant HD, Medium size, 40 ft. speed (or Swim 40 ft. for Merrow), Darkvision 60 ft., Low-Light Vision, +2 Str, -4 Int, -4 Cha, +3 natural armor, simple/martial weapons, light/medium armor & shields." },
+  { level = 2, name = "Brutish Growth", summary = "2nd HD, +2 Str, +2 Con." },
+  { level = 3, name = "Thick Hide", summary = "3rd HD, +4 natural armor." },
+  { level = 4, name = "Brawny Frame", summary = "+2 Str, +2 Con (no HD gained)." },
+  { level = 5, name = "Large Giant", summary = "4th HD, size increases to Large (10-ft. space/reach), +2 Str, -2 Dex." },
+  { level = 6, name = "True Ogre", summary = "+2 Str, +5 natural armor (total +10 Str, -2 Dex, +4 Con, -4 Int, -4 Cha) (no HD gained)." },
+]
+
+[[classes]]
+id = "Ogre Mage Progression"
+name = "Ogre Mage Monster Class"
+zh_name = "食人魔法师怪物职业"
+kind = "monster_progression"
+hit_die = 8
+max_level = 12
+attack = "three_quarter"
+fortitude = "good"
+reflex = "poor"
+will = "poor"
+skill_points = 2
+class_skills = ["Concentration", "TYPE.Craft", "Listen", "TYPE.Profession", "Spellcraft", "Spot"]
+description = "12-level monster class progression integrating 5 Giant RHD and LA +7 for a shapeshifting, regenerating Oni / Ogre Mage (Savage Species p. 189)."
+page = 189
+features = [
+  { level = 1, name = "Ogre Mage Initiate", summary = "1st Giant HD, Medium size, 40 ft. speed, Darkvision 60 ft., Low-Light Vision, +2 Str, +2 Cha, +1 natural armor, simple/martial weapons, light armor & shields." },
+  { level = 2, name = "Stout Frame", summary = "2nd HD, +2 Con, +2 natural armor." },
+  { level = 3, name = "Shadow & Trickery", summary = "+2 Wis, darkness and invisibility at will (Sp), Change Shape (Small/Medium humanoid) (no HD gained)." },
+  { level = 4, name = "Magical Flight", summary = "3rd HD, +2 Str, +2 Cha, Fly 40 ft. (good)." },
+  { level = 5, name = "Oni Cunning", summary = "+2 Int, +3 natural armor, charm person and sleep 1/day (no HD gained)." },
+  { level = 6, name = "Regeneration 2", summary = "Regeneration 2 (overcome by fire and acid), gaseous form 1/day (no HD gained)." },
+  { level = 7, name = "Large Giant", summary = "4th HD, size increases to Large (10-ft. space/reach), +2 Str, +4 natural armor, Change Shape includes Large giant." },
+  { level = 8, name = "Vitality & Will", summary = "+2 Con, +2 Wis, Regeneration 3 (no HD gained)." },
+  { level = 9, name = "Cone of Cold", summary = "cone of cold 1/day (CL 9th) and SR = 12 + class level (no HD gained)." },
+  { level = 10, name = "Iron Sinews", summary = "+2 Str, +2 Int, +5 natural armor, Regeneration 4 (no HD gained)." },
+  { level = 11, name = "Resilient Titan", summary = "+2 Con (no HD gained)." },
+  { level = 12, name = "True Ogre Mage", summary = "5th HD, +2 Str, +2 Cha, Regeneration 5, SR 19." },
+]
+
+[[classes]]
+id = "Pixie Progression"
+name = "Pixie Monster Class"
+zh_name = "皮克精怪物职业"
+kind = "monster_progression"
+hit_die = 6
+max_level = 5
+attack = "half"
+fortitude = "poor"
+reflex = "good"
+will = "good"
+skill_points = 6
+class_skills = ["Bluff", "Concentration", "TYPE.Craft", "Escape Artist", "Heal", "Hide", "Listen", "Move Silently", "TYPE.Profession", "Ride", "Search", "Sense Motive", "Spot"]
+description = "5-level monster class progression integrating 1 Fey RHD and LA +4 for a Small invisible woodland Pixie (Savage Species p. 190)."
+page = 190
+features = [
+  { level = 1, name = "Pixie Base Body", summary = "1st Fey HD (d6), Small size, 20 ft. land speed, Low-Light Vision, -4 Str, +4 Dex, +2 Int, +2 Cha, +1 natural armor, 1/day dancing lights, detect chaos/evil/good/law, entangle, simple weapons + short sword & longbow." },
+  { level = 2, name = "Gossamer Wings", summary = "+2 Int, +2 Cha, Fly 20 ft. (good), bonus Dodge & Weapon Finesse feats (no HD gained)." },
+  { level = 3, name = "Fey Magic", summary = "+2 Dex, +2 Wis, Fly 40 ft. (good), DR 5/cold iron, 1/day detect thoughts, dispel magic, lesser confusion (no HD gained)." },
+  { level = 4, name = "Greater Invisibility & Special Arrows", summary = "+2 Int, +2 Cha, Fly 60 ft. (good), continuous Greater Invisibility (Su, suppressible), Special Arrows (sleep and memory-loss arrows) (no HD gained)." },
+  { level = 5, name = "True Pixie", summary = "+2 Dex, +2 Wis, DR 10/cold iron, SR 15 + character level, 1/day permanent image and polymorph (self) (no HD gained)." },
+]
+
+[[classes]]
+id = "Rakshasa Progression"
+name = "Rakshasa Monster Class"
+zh_name = "罗刹怪物职业"
+kind = "monster_progression"
+hit_die = 8
+max_level = 14
+attack = "three_quarter"
+fortitude = "good"
+reflex = "good"
+will = "good"
+skill_points = 8
+class_skills = ["Bluff", "Concentration", "TYPE.Craft", "Diplomacy", "Disguise", "Intimidate", "Knowledge (Arcana)", "Listen", "Move Silently", "TYPE.Perform", "TYPE.Profession", "Sense Motive", "Spellcraft", "Spot"]
+description = "14-level monster class progression integrating 7 Outsider (Native) RHD, 7th-level Sorcerer spellcasting, and LA +7 for a tiger-headed Rakshasa fiend (Savage Species p. 190)."
+page = 190
+features = [
+  { level = 1, name = "Rakshasa Base Body", summary = "1st Outsider HD (Lawful, Evil, Native), Medium size, 40 ft. speed, Darkvision 60 ft., +2 Con, +2 Cha, +1 natural armor, 2 claws (1d4) & bite (1d6), Change Shape (humanoid), +4 Bluff / +8 Disguise." },
+  { level = 2, name = "Sorcerous Blood I", summary = "+2 Int, +3 natural armor, Sorcerer 1st spellcasting (no HD gained)." },
+  { level = 3, name = "Detect Thoughts", summary = "2nd HD, +2 Str, continuous Detect Thoughts (Su), Sorcerer 2nd." },
+  { level = 4, name = "Spell Resistance I", summary = "DR 5/good and piercing, SR = 15 + class level (no HD gained)." },
+  { level = 5, name = "Sorcerous Blood II", summary = "3rd HD, +2 Dex, +5 natural armor, Sorcerer 3rd." },
+  { level = 6, name = "Fiendish Guile", summary = "DR 10/good and piercing (no HD gained)." },
+  { level = 7, name = "Sorcerous Blood III", summary = "4th HD, +2 Con, +2 Wis, Sorcerer 4th." },
+  { level = 8, name = "Tiger Hide", summary = "+7 natural armor (no HD gained)." },
+  { level = 9, name = "Sorcerous Blood IV", summary = "5th HD, +2 Cha, Sorcerer 5th." },
+  { level = 10, name = "Graceful Prowler", summary = "+2 Dex (no HD gained)." },
+  { level = 11, name = "Sorcerous Blood V", summary = "6th HD, Sorcerer 6th." },
+  { level = 12, name = "Immortal Flesh", summary = "+2 Con, +9 natural armor (no HD gained)." },
+  { level = 13, name = "Sorcerous Blood VI", summary = "7th HD, +2 Cha, Sorcerer 7th." },
+  { level = 14, name = "True Rakshasa", summary = "DR 15/good and piercing, SR 27 + class levels (no HD gained)." },
+]
+
+[[classes]]
+id = "Satyr Progression"
+name = "Satyr Monster Class"
+zh_name = "萨特怪物职业"
+kind = "monster_progression"
+hit_die = 6
+max_level = 7
+attack = "half"
+fortitude = "poor"
+reflex = "good"
+will = "good"
+skill_points = 6
+class_skills = ["Bluff", "TYPE.Craft", "Diplomacy", "Hide", "Intimidate", "TYPE.Knowledge", "Listen", "Move Silently", "TYPE.Perform", "TYPE.Profession", "Spot", "Survival"]
+description = "7-level monster class progression integrating 5 Fey RHD and LA +2 for a reveling woodland Satyr with enchanting Pipes (Savage Species p. 192)."
+page = 192
+features = [
+  { level = 1, name = "Satyr Base Body", summary = "1st Fey HD, Medium size, 40 ft. speed, Low-Light Vision, +2 Dex, +2 Cha, +2 natural armor, headbutt 1d6, bonus Alertness feat, +4 Listen/Spot, simple weapons + shortbow." },
+  { level = 2, name = "Woodland Reveler", summary = "2nd HD, +4 racial Perform." },
+  { level = 3, name = "Sylvan Stealth", summary = "3rd HD, +2 Int, +4 racial Hide." },
+  { level = 4, name = "Light Hooves", summary = "4th HD, +4 racial Move Silently, DR 5/cold iron." },
+  { level = 5, name = "Pipes (Charm Person)", summary = "Attune Pipes (Su: 60-ft. panpipes inflict charm person; Will DC 10 + 1/2 HD + Cha mod) (no HD gained)." },
+  { level = 6, name = "Pipes (Sleep & Fear)", summary = "+4 natural armor, Pipes add sleep and fear melodies (no HD gained)." },
+  { level = 7, name = "True Satyr", summary = "5th HD, +2 Con, +2 Wis." },
+]
+
+[[classes]]
+id = "Succubus Progression"
+name = "Succubus Monster Class"
+zh_name = "魅魔怪物职业"
+kind = "monster_progression"
+hit_die = 8
+max_level = 12
+attack = "three_quarter"
+fortitude = "good"
+reflex = "good"
+will = "good"
+skill_points = 8
+class_skills = ["Bluff", "Concentration", "TYPE.Craft", "Diplomacy", "Disguise", "Escape Artist", "Hide", "Intimidate", "TYPE.Knowledge", "Listen", "Move Silently", "TYPE.Profession", "Ride", "Search", "Sense Motive", "Spot"]
+description = "12-level monster class progression integrating 6 Outsider (Chaotic, Evil) RHD and LA +6 for a tempter Succubus demon (Savage Species p. 195)."
+page = 195
+features = [
+  { level = 1, name = "Succubus Base Body", summary = "1st Outsider HD (Chaotic, Evil, Tanar'ri), Medium size, 30 ft. speed, Darkvision 60 ft., +2 Dex, +6 Cha, +1 natural armor, 2 claws (1d6), Change Shape (Small/Medium humanoid), Acid/Cold/Electricity/Fire Resistance 5, Poison Immunity, Tongues (Su)." },
+  { level = 2, name = "Telepathy & Charm", summary = "2nd HD, +2 Int, Telepathy 100 ft., charm monster and detect good/thoughts at will." },
+  { level = 3, name = "Bat Wings", summary = "+2 Cha, +3 natural armor, Fly 50 ft. (average) (no HD gained)." },
+  { level = 4, name = "Suggestion & Drain Kiss I", summary = "3rd HD, +2 Con, suggestion at will, Energy Drain (1 negative level on kiss/grapple of willing/charmed victim)." },
+  { level = 5, name = "Abyssal Guile", summary = "+2 Int, +5 natural armor (no HD gained)." },
+  { level = 6, name = "Teleport", summary = "4th HD, +2 Cha, greater teleport at will (self + 50 lb.)." },
+  { level = 7, name = "Abyssal Resistances", summary = "+2 Wis, +7 natural armor, Acid/Cold/Fire Resistance 10 (no HD gained)." },
+  { level = 8, name = "Ethereal Jaunt", summary = "5th HD, +2 Int, ethereal jaunt 1/day." },
+  { level = 9, name = "Spell Resistance", summary = "+2 Cha, +9 natural armor, SR = 6 + class level (no HD gained)." },
+  { level = 10, name = "Electricity Immunity", summary = "6th HD, +2 Wis, Immunity to electricity." },
+  { level = 11, name = "Damage Reduction 10/cold iron or good", summary = "+2 Str, DR 10/cold iron or good (no HD gained)." },
+  { level = 12, name = "True Succubus", summary = "+4 Cha (total +16 Cha), Summon Tanar'ri (1 vrock 30%) 1/day, SR 18 (no HD gained)." },
+]
+
+[[classes]]
+id = "Treant Progression"
+name = "Treant Monster Class"
+zh_name = "树人怪物职业"
+kind = "monster_progression"
+hit_die = 8
+max_level = 12
+attack = "three_quarter"
+fortitude = "good"
+reflex = "poor"
+will = "poor"
+skill_points = 2
+class_skills = ["TYPE.Craft", "Diplomacy", "Hide", "Intimidate", "TYPE.Knowledge", "Listen", "TYPE.Profession", "Sense Motive", "Spot", "Survival"]
+description = "12-level monster class progression integrating 7 Plant RHD and LA +5 advancing a sapling into a Huge forest-awakening Treant (Savage Species p. 198)."
+page = 198
+features = [
+  { level = 1, name = "Sapling Body", summary = "1st Plant HD (Plant immunities), Medium size, 30 ft. speed, Low-Light Vision, +2 Dex, +2 Int, +4 natural armor, 2 slams (1d6), +16 Hide in forests." },
+  { level = 2, name = "Heartwood Growth", summary = "2nd HD, +2 Str, +2 Con, double damage against objects." },
+  { level = 3, name = "Deep Roots", summary = "+2 Str, +2 Con (no HD gained)." },
+  { level = 4, name = "Ancient Bark", summary = "3rd HD, +2 Str, +2 Wis, +6 natural armor." },
+  { level = 5, name = "Oaken Limbs", summary = "+2 Str, +2 Con, +8 natural armor (no HD gained)." },
+  { level = 6, name = "Large Tree", summary = "4th HD, size increases to Large (10-ft. space/reach, slams 1d8), +2 Str, -2 Dex, Vulnerability to Fire." },
+  { level = 7, name = "Trample", summary = "5th HD, Trample (Ex)." },
+  { level = 8, name = "Animate Trees (1 tree)", summary = "+2 Str, +2 Cha, DR 5/slashing, Animate Trees (Su, 1 tree within 180 ft.) (no HD gained)." },
+  { level = 9, name = "Ironbark", summary = "+2 Str, +2 Wis, +10 natural armor (no HD gained)." },
+  { level = 10, name = "Elder Boughs", summary = "6th HD, +2 Str, +2 Con, +11 natural armor." },
+  { level = 11, name = "Forest Bastion", summary = "+2 Con, +12 natural armor (no HD gained)." },
+  { level = 12, name = "True Huge Treant", summary = "7th HD, size increases to Huge (15-ft. space/reach, slams 2d6), +2 Str, -2 Dex, +13 natural armor, DR 10/slashing, Animate Trees (up to 2 trees)." },
+]
+
+[[classes]]
+id = "Troll Progression"
+name = "Troll Monster Class"
+zh_name = "巨魔怪物职业"
+kind = "monster_progression"
+hit_die = 8
+max_level = 11
+attack = "three_quarter"
+fortitude = "good"
+reflex = "poor"
+will = "poor"
+skill_points = 2
+class_skills = ["TYPE.Craft", "Listen", "TYPE.Profession", "Spot"]
+description = "11-level monster class progression integrating 6 Giant RHD and LA +5 for a regenerating Troll or aquatic Scrag (Savage Species p. 199)."
+page = 199
+features = [
+  { level = 1, name = "Troll Whelp", summary = "1st Giant HD, Medium size, 30 ft. speed (plus Swim 20 ft. for Scrag), Darkvision 90 ft., Low-Light Vision, +4 Str, -4 Int, -2 Wis, -4 Cha, +2 natural armor, 2 claws (1d4) & bite (1d4), Scent." },
+  { level = 2, name = "Sinewy Resilience", summary = "2nd HD, +2 Dex, +2 Con." },
+  { level = 3, name = "Warty Hide", summary = "+2 Str, +3 natural armor (no HD gained)." },
+  { level = 4, name = "Regeneration 1", summary = "3rd HD, +2 Con, Regeneration 1 (overcome by fire and acid; Scrag regenerates only in water)." },
+  { level = 5, name = "Ravenous Growth", summary = "+2 Str, +4 natural armor, Regeneration 2 (no HD gained)." },
+  { level = 6, name = "Large Giant", summary = "4th HD, size increases to Large (10-ft. space/reach, claws 1d6, bite 1d6), +2 Con, Regeneration 3." },
+  { level = 7, name = "Gnarled Flesh", summary = "5th HD, +2 Str, +5 natural armor." },
+  { level = 8, name = "Rend", summary = "+2 Dex, +2 Con, Rend (Ex: hitting with both claws deals +2d6 + 1-1/2 Str), Regeneration 4 (no HD gained)." },
+  { level = 9, name = "Brutal Reach", summary = "+2 Str (no HD gained)." },
+  { level = 10, name = "Relentless Vitality", summary = "6th HD, +2 Con." },
+  { level = 11, name = "True Troll", summary = "+2 Con, Regeneration 5 (total +12 Str, +4 Dex, +12 Con, -4 Int, -2 Wis, -4 Cha) (no HD gained)." },
+]
+
+[[classes]]
+id = "Trumpet Archon Progression"
+name = "Trumpet Archon Monster Class"
+zh_name = "号角亚空怪物职业"
+kind = "monster_progression"
+hit_die = 8
+max_level = 20
+attack = "three_quarter"
+fortitude = "good"
+reflex = "good"
+will = "good"
+skill_points = 8
+class_skills = ["Concentration", "TYPE.Craft", "Diplomacy", "Escape Artist", "Handle Animal", "Hide", "TYPE.Knowledge", "Listen", "Move Silently", "TYPE.Perform", "TYPE.Profession", "Ride", "Sense Motive", "Spellcraft", "Spot"]
+description = "20-level monster class progression integrating 12 Outsider (Good, Lawful) RHD, 14th-level Cleric spellcasting, and LA +8 for a celestial Trumpet Archon (Savage Species p. 200)."
+page = 200
+features = [
+  { level = 1, name = "Archon Messenger", summary = "1st Outsider HD (Good, Lawful), Medium size, 40 ft. speed, Darkvision 60 ft., Low-Light Vision, +2 Str, +2 Int, +2 natural armor, Electricity Resistance 5, +4 saves vs. poison, simple/martial weapons." },
+  { level = 2, name = "Pinions & Cleric Casting", summary = "2nd HD, +2 Wis, Fly 40 ft. (good), Cleric 1st spellcasting." },
+  { level = 3, name = "Tongues & SLAs", summary = "3rd HD, +2 Dex, Tongues (Su), detect evil, continual flame, message at will, Cleric 2nd." },
+  { level = 4, name = "Silver Trumpet", summary = "+4 natural armor, Electricity Resistance 10, Trumpet (Su: 100-ft. blast paralyzes foes or transforms into +4 greatsword), Cleric 3rd (no HD gained)." },
+  { level = 5, name = "Heavenly Majesty", summary = "4th HD, +2 Str, +2 Cha, Aura of Menace (Su), Cleric 4th." },
+  { level = 6, name = "Damage Reduction 5/evil", summary = "5th HD, +2 Int, Fly 90 ft. (good), DR 5/evil, Cleric 5th." },
+  { level = 7, name = "Radiant Ward", summary = "+6 natural armor, Electricity Resistance 15, Cleric 6th (no HD gained)." },
+  { level = 8, name = "Celestial Grace", summary = "6th HD, +2 Dex, +2 Wis, Cleric 7th." },
+  { level = 9, name = "Spell Resistance & Teleport", summary = "SR = 9 + class level, teleport 1/day, Cleric 8th (no HD gained)." },
+  { level = 10, name = "Archon Immunities", summary = "7th HD, +8 natural armor, Immunity to electricity and petrification, Cleric 9th." },
+  { level = 11, name = "Magic Circle & DR 10/evil", summary = "+2 Cha, Magic Circle against Evil (Su), DR 10/evil, Cleric 10th (no HD gained)." },
+  { level = 12, name = "Archangelic Wings", summary = "8th HD, Fly 120 ft. (good), teleport 3/day, Cleric 11th." },
+  { level = 13, name = "Golden Panoply", summary = "+10 natural armor, Cleric 12th (no HD gained)." },
+  { level = 14, name = "Divine Chorus", summary = "9th HD, +2 Str, +2 Wis, Cleric 13th." },
+  { level = 15, name = "Immortal Vigor", summary = "+2 Con, +2 Cha (no HD gained)." },
+  { level = 16, name = "Greater Teleport at Will", summary = "10th HD, +12 natural armor, greater teleport at will, Cleric 14th." },
+  { level = 17, name = "Exalted Mind", summary = "+2 Str, +2 Int (no HD gained)." },
+  { level = 18, name = "Seraphic Agility", summary = "11th HD, +2 Dex, +14 natural armor." },
+  { level = 19, name = "Aegis of Heaven", summary = "+16 natural armor (no HD gained)." },
+  { level = 20, name = "True Trumpet Archon", summary = "12th HD, +2 Str, +17 natural armor, SR 29." },
+]
+
+[[classes]]
+id = "Vampire Progression"
+name = "Vampire Template Class"
+zh_name = "吸血鬼模板职业"
+kind = "monster_progression"
+hit_die = 12
+max_level = 8
+attack = "three_quarter"
+fortitude = "poor"
+reflex = "good"
+will = "poor"
+skill_points = 0
+class_skills = ["Bluff", "Hide", "Listen", "Move Silently", "Search", "Sense Motive", "Spot"]
+description = "8-level template progression class breaking down the LA +8 Vampire acquired template into level-by-level undead powers without adding extra Racial Hit Dice (Savage Species Web Enhancement)."
+page = 143
+features = [
+  { level = 1, name = "Fledgling Spawn", summary = "-2 Con, Lesser Blood Drain (1 Con dmg/round on pin), Cold/Electricity Resistance 5, Spider Climb, bonus Alertness & Dodge feats (0 RHD)." },
+  { level = 2, name = "Night Stalker", summary = "+2 Str, Moderate Blood Drain (1 Con drain/round), 25% Fortification, +2 vampire skills, bonus Improved Initiative & Lightning Reflexes feats." },
+  { level = 3, name = "Coffin & Mist", summary = "+2 Dex, +2 Cha, Cold/Electricity Resistance 10, slam 1d6, Lesser Coffin Sanctuary (fast healing 1 in coffin), Lesser Dominate (5 ft., 1/day), Lesser Gaseous Form (1/day)." },
+  { level = 4, name = "Beast of the Night", summary = "+2 Str, +2 natural armor, +4 vampire skills, Greater Blood Drain (1d4 Con drain), Lesser Alternate Form (bat/wolf), Moderate Dominate (10 ft., 3/day), Vampire Aversions." },
+  { level = 5, name = "Lord of Shadows", summary = "+2 Wis, DR 5/silver and magic, 50% Fortification, Lesser Children of the Night, Greater Coffin Sanctuary, Greater Dominate (30 ft., 3/day), Moderate Gaseous Form (3/day), Lesser Sunlight/Water Vulnerability." },
+  { level = 6, name = "Undying Aristocrat", summary = "+2 Str, +2 Int, +4 natural armor, +6 vampire skills, Fast Healing 1." },
+  { level = 7, name = "True Undeath", summary = "Creature type becomes Undead (Con —, d12 all HD), +2 Dex, bonus Combat Reflexes feat, Lesser Energy Drain (1 negative level/round), Superior Dominate (at will), Greater Gaseous Form (at will), Lesser Create Spawn." },
+  { level = 8, name = "Master Vampire", summary = "+2 Cha, +6 natural armor, +8 vampire skills, DR 10/silver and magic, Fast Healing 5, Turn Resistance +4, Greater Energy Drain (2 negative levels), Greater Alternate Form (dire bat/wolf), Greater Create Spawn." },
+]

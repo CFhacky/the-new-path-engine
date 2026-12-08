@@ -1,0 +1,393 @@
+format = "gladius.module"
+
+# ==============================================================================
+# D&D 3.0e (3.5e-Adapted) Magic of Faerun — Chapter 6 Special Materials, Armor &
+# Weapon Special Abilities, Natural Magical Substances, and Specific Arms
+#
+# Cross-Book Canonical Deduplication Notes:
+#   - Special materials canonically defined in `frcs` (Arandur, Darksteel,
+#     Dlarun, Duskwood, Fever Iron, Hizagkuur [Armor]) and
+#     `players_guide_to_faerun` (Heavy Weapon [Alchemical Gold/Platinum],
+#     Alchemical Gold/Platinum [Armor]) are omitted here.
+#   - Armor/weapon properties updated in `complete_arcane`, `complete_warrior`,
+#     and `magic_item_compendium` (Blueshine, Death Ward, Weapon ~ Everbright,
+#     Magic-Eating, Nimbleness, Proof against Transmutation, Acid Burst,
+#     Corrosive, Disarming, Dispelling, Domineering, Impact, Precise, Quick
+#     Loading, Screaming, Sweeping, Vampiric, Venomous, Warning) are omitted.
+#   - Specific arms reprinted in `city_of_splendors_waterdeep` (Laeral's Spell
+#     Shield, Laeral's Storm Armor) and `magic_item_compendium` (Arrow of
+#     Biting, Dagger of Defiance, Quarterstaff of Battle, Spectral Dagger,
+#     Spider Fang, The Fist) are omitted.
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# Section 1: MoF-Exclusive Special Materials & Item Properties (26)
+# ------------------------------------------------------------------------------
+
+[[equipment_modifiers]]
+id = "Alchemical Copper (Armor)"
+name = "Alchemical Copper (Armor)"
+cost_gp = 2000.0
+armor_check_penalty_delta = 1
+type_tags = ["BaseMaterial", "MasterworkQuality", "Armor", "Shield"]
+item_types = ["Metal", "Masterwork"]
+summary = "Hardness 10, 30 hp/in (masterwork included, ACP lessened by 1). Alchemically treated copper armor or shield granting the wearer Cold Resistance 2."
+page = 178
+
+[[equipment_modifiers]]
+id = "Alchemical Silver (Armor)"
+name = "Alchemical Silver (Armor)"
+cost_gp = 2000.0
+armor_check_penalty_delta = 1
+type_tags = ["BaseMaterial", "MasterworkQuality", "Armor", "Shield"]
+item_types = ["Metal", "Masterwork"]
+summary = "Hardness 10, 30 hp/in (masterwork included, ACP lessened by 1). Alchemically hardened silver armor or shield granting the wearer Electricity Resistance 2."
+page = 179
+
+[[equipment_modifiers]]
+id = "Treated Silver (Weapon)"
+name = "Treated Silver (Weapon)"
+cost_gp = 1000.0
+type_tags = ["BaseMaterial", "MasterworkQuality", "Weapon"]
+item_types = ["Metal", "Silver", "Masterwork"]
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "COMBAT.TOHIT", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Enhancement", source = { source = "MoF p.179", reason = "Treated Silver masterwork weapon" } } }, source = { source = "MoF p.179", reason = "Treated Silver (Weapon)" } },
+]
+summary = "Hardness 10, 30 hp/in (masterwork +1 attack included, +1,000 gp). Alchemically hardened Faerunian silver weapon overcoming DR/silver with no -1 damage penalty (+1 damage vs. silver-vulnerable foes)."
+page = 179
+
+[[equipment_modifiers]]
+id = "Hizagkuur (Weapon)"
+name = "Hizagkuur (Weapon)"
+cost_gp = 1500.0
+type_tags = ["BaseMaterial", "MasterworkQuality", "Weapon"]
+item_types = ["Metal", "Hizagkuur", "Masterwork"]
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "COMBAT.TOHIT", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Enhancement", source = { source = "MoF p.179", reason = "Hizagkuur masterwork weapon" } } }, source = { source = "MoF p.179", reason = "Hizagkuur (Weapon)" } },
+]
+summary = "Hardness 10, 30 hp/in (masterwork +1 attack included, +1,500 gp). Underdark clay-metal weapon dealing +1 electricity damage and +1 fire damage on every hit (stacks with shock/flaming)."
+page = 179
+
+[[equipment_modifiers]]
+id = "Living Metal (Light Armor)"
+name = "Living Metal (Light Armor)"
+cost_gp = 700.0
+max_dex_bonus_delta = 1
+armor_check_penalty_delta = 2
+arcane_failure_delta = -5
+type_tags = ["BaseMaterial", "MasterworkQuality", "Armor", "Shield"]
+item_types = ["Metal", "Masterwork"]
+summary = "Hardness 12, 30 hp/in (masterwork included; +1 max Dex, ACP lessened by 2, -5% ASF). Self-healing green-sheened alloy that repairs 1 hp of damage per minute."
+page = 179
+
+[[equipment_modifiers]]
+id = "Living Metal (Medium Armor)"
+name = "Living Metal (Medium Armor)"
+cost_gp = 2000.0
+max_dex_bonus_delta = 1
+armor_check_penalty_delta = 2
+arcane_failure_delta = -5
+type_tags = ["BaseMaterial", "MasterworkQuality", "Armor", "Shield"]
+item_types = ["Metal", "Masterwork"]
+summary = "Hardness 12, 30 hp/in (masterwork included; +1 max Dex, ACP lessened by 2, -5% ASF). Self-healing alloy for medium metal armor that repairs 1 hp of damage per minute."
+page = 179
+
+[[equipment_modifiers]]
+id = "Living Metal (Heavy Armor)"
+name = "Living Metal (Heavy Armor)"
+cost_gp = 4500.0
+max_dex_bonus_delta = 1
+armor_check_penalty_delta = 2
+arcane_failure_delta = -5
+type_tags = ["BaseMaterial", "MasterworkQuality", "Armor", "Shield"]
+item_types = ["Metal", "Masterwork"]
+summary = "Hardness 12, 30 hp/in (masterwork included; +1 max Dex, ACP lessened by 2, -5% ASF). Self-healing alloy for heavy metal armor that repairs 1 hp of damage per minute."
+page = 179
+
+[[equipment_modifiers]]
+id = "Living Metal (Weapon)"
+name = "Living Metal (Weapon)"
+cost_gp = 500.0
+type_tags = ["BaseMaterial", "MasterworkQuality", "Weapon"]
+item_types = ["Metal", "Masterwork"]
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "COMBAT.TOHIT", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Enhancement", source = { source = "MoF p.179", reason = "Living Metal masterwork weapon" } } }, source = { source = "MoF p.179", reason = "Living Metal (Weapon)" } },
+]
+summary = "Hardness 10, 30 hp/in (+100 gp/lb., masterwork +1 attack included). Self-repairing metal weapon that regenerates 1 hp of sunder/wear damage per minute."
+page = 179
+
+[[equipment_modifiers]]
+id = "Weirwood"
+name = "Weirwood"
+cost_gp = 150.0
+type_tags = ["BaseMaterial", "MasterworkQuality", "Instruments", "Tools"]
+item_types = ["Wooden", "Weirwood", "Masterwork"]
+summary = "Luminous, warm, fire-resistant silver-sheened oak substitute (+50 gp/lb.; ignores normal fire and halves magical fire damage) prized for harps, instruments, and magic wands."
+page = 180
+
+[[equipment_modifiers]]
+id = "Zalantar"
+name = "Zalantar"
+cost_gp = 300.0
+armor_check_penalty_delta = 2
+type_tags = ["BaseMaterial", "MasterworkQuality", "Weapon", "Shield"]
+item_types = ["Wooden", "Zalantar", "Masterwork"]
+summary = "Hardness 5, 10 hp/in (half normal weight; +10 gp/lb. over masterwork; shield ACP lessened by 2). Southern Shaar/Chultan blackwood used for light shields, staffs, bows, and arrows."
+page = 180
+
+[[equipment_modifiers]]
+id = "Armor ~ Everbright"
+name = "Everbright (Armor)"
+plus = 1
+type_tags = ["Magic", "Armor"]
+item_types = ["Armor"]
+summary = "Moderate abjuration/evocation, CL 10th (+1 bonus). Gleaming tarnish-free metal armor is immune to acid and rust attacks and grants the wearer Acid Resistance 5."
+page = 137
+
+[[equipment_modifiers]]
+id = "Armor ~ Negative Energy Protection"
+name = "Negative Energy Protection"
+plus = 1
+type_tags = ["Magic", "Armor"]
+item_types = ["Armor", "Shield"]
+summary = "Moderate abjuration, CL 5th (+1 bonus). 1/day on command (or automatically when struck by energy drain), wards the wearer against negative energy and level drain for 5 rounds."
+page = 138
+
+[[equipment_modifiers]]
+id = "Armor ~ Strength (+2)"
+name = "Strength (+2)"
+cost_gp = 8000.0
+type_tags = ["Magic", "Armor"]
+item_types = ["Armor"]
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "STAT.STR", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Enhancement", source = { source = "MoF p.138", reason = "Armor of Strength (+2)" } } }, source = { source = "MoF p.138", reason = "Armor ~ Strength (+2)" } },
+]
+summary = "Faint transmutation, CL 5th (+8,000 gp). Grants the wearer a +2 enhancement bonus to Strength while worn."
+page = 138
+
+[[equipment_modifiers]]
+id = "Armor ~ Strength (+4)"
+name = "Strength (+4)"
+cost_gp = 32000.0
+type_tags = ["Magic", "Armor"]
+item_types = ["Armor"]
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "STAT.STR", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Enhancement", source = { source = "MoF p.138", reason = "Armor of Strength (+4)" } } }, source = { source = "MoF p.138", reason = "Armor ~ Strength (+4)" } },
+]
+summary = "Moderate transmutation, CL 10th (+32,000 gp). Grants the wearer a +4 enhancement bonus to Strength while worn."
+page = 138
+
+[[equipment_modifiers]]
+id = "Weapon ~ Doomwarding"
+name = "Doomwarding"
+plus = 3
+type_tags = ["Magic", "Weapon"]
+item_types = ["Weapon"]
+summary = "Strong necromancy/transmutation, CL 15th (+3 bonus, 7 non-rechargeable charges). Spend 1 charge to make 1 extra attack at highest BAB during a full attack or reroll any just-rolled d20."
+page = 138
+
+[[equipment_modifiers]]
+id = "Weapon ~ Elemental Aura"
+name = "Elemental Aura"
+plus = 3
+type_tags = ["Magic", "Weapon"]
+item_types = ["Weapon"]
+summary = "Moderate evocation, CL 12th (+3 bonus). Each round as a free action, wreathe the weapon in your choice of acid, cold, electricity, fire, or sonic energy for +1d6 damage."
+page = 140
+
+[[equipment_modifiers]]
+id = "Weapon ~ Flying"
+name = "Flying"
+plus = 1
+type_tags = ["Magic", "Weapon"]
+item_types = ["Weapon"]
+summary = "Faint transmutation, CL 5th (+1 bonus). On command, the melee/thrown weapon gains a 30-ft. fly speed and fights or carries out simple tasks as an animated object within 100 ft."
+page = 140
+
+[[equipment_modifiers]]
+id = "Weapon ~ Jumping"
+name = "Jumping"
+cost_gp = 13750.0
+type_tags = ["Magic", "Weapon"]
+item_types = ["Weapon"]
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Jump", operation = "add", value = { numerator = 30, denominator = 1 }, bonus_type = "Competence", source = { source = "MoF p.141", reason = "Jumping weapon" } } }, source = { source = "MoF p.141", reason = "Weapon ~ Jumping" } },
+]
+summary = "Faint transmutation, CL 3rd (+13,750 gp). Grants the wielder a +30 competence bonus on Jump checks while held."
+page = 141
+
+[[equipment_modifiers]]
+id = "Weapon ~ Radiant Holding"
+name = "Radiant Holding"
+plus = 3
+type_tags = ["Magic", "Weapon"]
+item_types = ["Weapon"]
+summary = "Moderate enchantment/evocation, CL 10th (+3 bonus). Deals 1 point of radiant energy damage instead of normal physical weapon damage and forces struck target to pass Will DC 17 or suffer hold monster."
+page = 141
+
+[[equipment_modifiers]]
+id = "Weapon ~ Rune (Alhalbrin)"
+name = "Rune (Alhalbrin)"
+cost_gp = 8400.0
+type_tags = ["Magic", "Weapon", "Rune"]
+item_types = ["Weapon"]
+summary = "Moderate transmutation, CL 7th (+8,400 gp). Dwarven weapon rune discharging heat metal (Will DC 13) 1/day upon a struck foe wearing metal armor."
+page = 142
+
+[[equipment_modifiers]]
+id = "Weapon ~ Rune (Faerindyl)"
+name = "Rune (Faerindyl)"
+cost_gp = 8200.0
+type_tags = ["Magic", "Weapon", "Rune"]
+item_types = ["Weapon"]
+summary = "Faint evocation, CL 5th (+8,200 gp). Dwarven weapon rune discharging burning hands (5d4 fire, Ref DC 11 half) 1/day into the struck foe."
+page = 142
+
+[[equipment_modifiers]]
+id = "Weapon ~ Rune (Thundaril)"
+name = "Rune (Thundaril)"
+cost_gp = 14400.0
+type_tags = ["Magic", "Weapon", "Rune"]
+item_types = ["Weapon"]
+summary = "Moderate transmutation, CL 9th (+14,400 gp). Dwarven weapon rune discharging baleful polymorph / polymorph other (Fort DC 16) 1/day upon a struck target."
+page = 142
+
+[[equipment_modifiers]]
+id = "Self-Identifying"
+name = "Self-Identifying"
+cost_gp = 0.0
+type_tags = ["Magic", "SelfIdentifying"]
+item_types = ["Magic"]
+summary = "Ancient Faerunian item trait (+0 gp): reveals its exact powers, charges, and command words mentally or via glowing runes when grasped by a wielder."
+page = 136
+
+[[equipment_modifiers]]
+id = "Attuned Gem (Single Use)"
+name = "Attuned Gem (Single Use)"
+cost_gp = 50.0
+type_tags = ["Magic", "Consumable", "AttunedGem"]
+item_types = ["Gem"]
+summary = "Single-use spell-storing gemstone imbued via Attune Gem (base price = 50 gp x spell level x CL + gem value), releasing its stored spell on touch or trigger condition."
+page = 10
+
+[[equipment_modifiers]]
+id = "Artificer Device"
+name = "Artificer Device"
+cost_gp = 30.0
+type_tags = ["ArtificerItem"]
+item_types = ["ArtificerDevice"]
+summary = "Clockwork/alchemical charged Gnome Artificer device (1–50 charges; base cost = power level x CL x 30 gp per charge, +2 lb./power) operating nonmagically unless built with Shadow Effect."
+page = 26
+
+[[equipment_modifiers]]
+id = "Gemstone Wand Tip"
+name = "Gemstone Wand Tip"
+cost_gp = 1000.0
+type_tags = ["Magic", "Wand", "Gemstone"]
+item_types = ["Wand"]
+summary = "Faerunian gemstone wand focus (+1,000 gp or +5,000 gp gem, MoF p. 146: Amaratha, Beljuril, Fire Opal, Jasmal, King's Tear, Moonbar, Orblen, Orl, Ravenar, Red Tear, Rogue Stone, Tomb Jade, Water Opal, Zendalure) boosting wand save DC by +1/+2 or CL by +1/+2 for resonant spells."
+page = 146
+
+# ------------------------------------------------------------------------------
+# Section 2: Natural Magical Herbs, Minerals & Woods (10, p. 180)
+# ------------------------------------------------------------------------------
+
+[[equipment]]
+id = "Darkberry"
+name = "Darkberry"
+cost_gp = 5.0
+weight_lb = 0.0
+type_tags = ["Goods", "Consumable", "Herb"]
+slot = "none"
+summary = "Underdark/shaded forest berry: crushing one berry extinguishes a nonmagical torch/lantern or grants +1 saves vs. [Light] effects for 10 minutes (5 berries brew darkness ink)."
+page = 180
+
+[[equipment]]
+id = "Fairy Dust (1 ounce)"
+name = "Fairy Dust (1 ounce)"
+cost_gp = 100.0
+weight_lb = 0.0
+type_tags = ["Goods", "Consumable", "MagicalComponent"]
+slot = "none"
+summary = "Sparkling sprite/pixie dust pinch used as an optional power component reducing metamagic or boosting Enchantment/Transmutation save DCs by +1."
+page = 180
+
+[[equipment]]
+id = "Felsul Flower Oil (Flask)"
+name = "Felsul Flower Oil (1 oz. Flask)"
+cost_gp = 100.0
+weight_lb = 0.1
+type_tags = ["Goods", "Alchemical", "Consumable"]
+slot = "none"
+summary = "Crushed felsul blossom oil protecting exposed skin from cold weather (+2 circumstantial Fortitude bonus vs. cold exposure for 4 hours) or serving as a cold-spell component."
+page = 180
+
+[[equipment]]
+id = "Fog Rock"
+name = "Fog Rock"
+cost_gp = 5.0
+weight_lb = 0.5
+type_tags = ["Goods", "Consumable"]
+slot = "none"
+summary = "Porous coastal stone that hisses out a 5-ft. cloud of natural mist (concealment for 1 round) when splashed with a pint of water."
+page = 180
+
+[[equipment]]
+id = "Mule Pollen"
+name = "Mule Pollen"
+cost_gp = 50.0
+weight_lb = 0.0
+type_tags = ["Goods", "Consumable", "Herb"]
+slot = "none"
+summary = "Golden stimulant pollen: inhaling a pinch grants +2 alchemical bonus to Strength for carrying capacity and forces a DC 12 Will save or mild stubbornness for 1 hour."
+page = 180
+
+[[equipment]]
+id = "Red Helmthorn Berry"
+name = "Red Helmthorn Berry"
+cost_gp = 0.1
+weight_lb = 0.0
+type_tags = ["Goods", "Consumable", "Herb"]
+slot = "none"
+summary = "Tart crimson berry native to the Western Heartlands that sustains a traveler as half a day's trail ration when fresh (up to 1 week after picking)."
+page = 180
+
+[[equipment]]
+id = "Shadowtop Torch"
+name = "Shadowtop Torch"
+cost_gp = 0.1
+weight_lb = 1.0
+type_tags = ["Goods", "Consumable", "LightSource"]
+slot = "none"
+summary = "Resinous shadowtop heartwood torch burning cleanly for 2 hours (20-ft. bright light, 40-ft. shadowy illumination) with minimal smoke and wind resistance."
+page = 180
+
+[[equipment]]
+id = "Silverbark Sap (1 ounce)"
+name = "Silverbark Sap (1 ounce)"
+cost_gp = 20.0
+weight_lb = 0.1
+type_tags = ["Goods", "Alchemical", "Consumable"]
+slot = "none"
+summary = "Acrid silverbark tree resin (inhaled or ingested injury/contact): heals 1 hp on a DC 13 Fortitude save or nauseates for 1d4 rounds on failure; prized alchemical base."
+page = 180
+
+[[equipment]]
+id = "Sleepweed Pod"
+name = "Sleepweed Pod"
+cost_gp = 50.0
+weight_lb = 0.1
+type_tags = ["Goods", "Consumable", "Herb"]
+slot = "none"
+summary = "Dried seedpod that bursts when thrown (10-ft. range increment), forcing struck/adjacent target to pass Fort DC 12 or fall into natural sleep for 1 minute."
+page = 180
+
+[[equipment]]
+id = "Weirwood (Plank)"
+name = "Weirwood (1 lb.)"
+cost_gp = 50.0
+weight_lb = 1.0
+type_tags = ["Goods", "SpecialMaterial"]
+slot = "none"
+summary = "Rare sacred silver-barked weirwood timber harvested from fallen branches (50 gp/lb.), radiating faint warmth and resisting mundane fire."
+page = 180

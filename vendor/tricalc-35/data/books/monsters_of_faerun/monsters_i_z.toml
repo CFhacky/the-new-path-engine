@@ -1,0 +1,267 @@
+format = "gladius.module"
+
+# ==============================================================================
+# Monster Compendium: Monsters of Faerun (WotC 2001 + Official v.3.5 Player's
+# Guide to Faerun Web Enhancement "Monster Update") — Monsters I–Z (12 Entries)
+# ==============================================================================
+
+[[races]]
+id = "Ice Serpent"
+name = "Ice Serpent"
+size = "L"
+speed_feet = 80
+creature_type = "Elemental"
+subtypes = ["Air", "Cold", "Extraplanar"]
+ability_adjustments = { STR = 10, DEX = 14, CON = 6, INT = -6, WIS = 2 }
+vision = ["Darkvision (60 ft.)"]
+playable = true
+playability = "playable"
+racial_hd = 6
+racial_hit_die = 8
+level_adjustment = 4
+damage_reduction = ["5/magic"]
+effects = [
+  { phase = "race", action = { action = "grant_tag", tag = "LANG|Auran|Giant" }, source = { source = "Monsters of Faerun, p.62", reason = "Automatic languages" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Slam/Body Crush (1d6+7 Cold), Improved Grab & Cold Constrict (2d4 Cold/Nonlethal per Round)" }, source = { source = "Monsters of Faerun, p.62", reason = "Ice Serpent attacks" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Snow Camouflage (+8 Hide in Ice/Snow), Immunity to Cold, Vulnerability to Fire & Elemental Traits" }, source = { source = "Monsters of Faerun, p.62", reason = "Ice Serpent qualities" } },
+]
+summary = "CR 3. Always N (or CE when serving Auril). Large Elemental (Air, Cold, Extraplanar); Walk 80 ft.; Space/Reach 10 ft./5 ft.; Darkvision 60 ft.; 6d8 RHD + LA +4 (ECL 10); DR 5/magic. Crystalline serpentine elemental of the Frostfell/Great Glacier with Improved Grab, Cold Constrict (2d4 cold), Cold Immunity, Fire Vulnerability, and Elemental traits."
+page = 62
+
+[[races]]
+id = "Meazel"
+name = "Meazel"
+size = "M"
+speed_feet = 30
+creature_type = "Monstrous Humanoid"
+ability_adjustments = { DEX = 4, INT = -4, CHA = -4 }
+favored_class = "Rogue"
+vision = ["Darkvision (60 ft.)"]
+playable = true
+playability = "playable"
+racial_hd = 4
+racial_hit_die = 8
+level_adjustment = 3
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Swim", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "Monsters of Faerun, p.65", reason = "Swamp dweller" } } }, source = { source = "Monsters of Faerun, p.65", reason = "Racial Swim bonus" } },
+  { phase = "race", action = { action = "grant_tag", tag = "LANG|Common" }, source = { source = "Monsters of Faerun, p.65", reason = "Automatic language" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Sneak Attack +3d6, Garrote Strangle, 2 Diseased Claws (1d4 + Red Ache Fort DC 12) & Evasion (Ex)" }, source = { source = "Monsters of Faerun, p.65", reason = "Meazel traits" } },
+]
+summary = "CR 4. Usually NE. Medium Monstrous Humanoid; Walk 30 ft.; Darkvision 60 ft.; 4d8 RHD + LA +3 (ECL 7). Diseased bog-stalking strangler with +3d6 Sneak Attack, wire/vine garrote strangulation, 2 filthy claws 1d4 inflicting Red Ache (Fort DC 12), Evasion, and +4 Swim. Favored Class: Rogue."
+page = 65
+
+[[races]]
+id = "Myrlochar"
+name = "Myrlochar (Soul Spider)"
+size = "M"
+speed_feet = 20
+creature_type = "Outsider"
+subtypes = ["Chaotic", "Evil", "Extraplanar"]
+ability_adjustments = { STR = 2, CON = 2, INT = 2, WIS = 2 }
+vision = ["Blindsight (60 ft.)"]
+playable = true
+playability = "playable"
+racial_hd = 6
+racial_hit_die = 8
+level_adjustment = 5
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 6, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monsters of Faerun, p.66", reason = "Myrlochar chitin" } } }, source = { source = "Monsters of Faerun, p.66", reason = "Natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Hide", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "Monsters of Faerun, p.66", reason = "Myrlochar stealth" } } }, source = { source = "Monsters of Faerun, p.66", reason = "Racial Hide bonus" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Jump", operation = "add", value = { numerator = 6, denominator = 1 }, bonus_type = "Racial", source = { source = "Monsters of Faerun, p.66", reason = "Myrlochar leaping" } } }, source = { source = "Monsters of Faerun, p.66", reason = "Racial Jump bonus" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Spot", operation = "add", value = { numerator = 12, denominator = 1 }, bonus_type = "Racial", source = { source = "Monsters of Faerun, p.66", reason = "Eight eyes" } } }, source = { source = "Monsters of Faerun, p.66", reason = "Racial Spot bonus" } },
+  { phase = "race", action = { action = "grant_tag", tag = "LANG|Abyssal|Undercommon" }, source = { source = "Monsters of Faerun, p.66", reason = "Automatic languages" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Bite (1d6+1 + 1-in-6 Permanent Hit Point Drain, Su) & 2 Forelegs (1d6)" }, source = { source = "Monsters of Faerun, p.66", reason = "Myrlochar attacks" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Climb 40 ft., Levitate & Feather Fall at Will (Su), Silence (Ex) & Immunity to Charm, Compulsion, Morale, Phantasms, Poison, Sleep, and Webs" }, source = { source = "Monsters of Faerun, p.66", reason = "Myrlochar qualities" } },
+]
+summary = "CR 4. Always CE. Medium Outsider (Chaotic, Evil, Extraplanar); Walk 20 ft., Climb 40 ft.; Blindsight 60 ft.; +6 NA; 6d8 RHD + LA +5 (ECL 11). Eight-eyed Demonweb soul spider of Lolth moving in total silence, levitating at will, immune to mind-affecting charms/compulsions/phantasms/poison/webs, with bite 1d6+1 (1-in-6 permanent HP drain) and 2 foreleg slashes 1d6."
+page = 66
+
+[[races]]
+id = "Nyth"
+name = "Nyth"
+size = "S"
+speed_feet = 0
+creature_type = "Aberration"
+ability_adjustments = { STR = -4, DEX = 18, INT = 2, WIS = 6, CHA = 2 }
+vision = ["Darkvision (60 ft.)"]
+playable = true
+playability = "playable"
+racial_hd = 7
+racial_hit_die = 8
+level_adjustment = 10
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Deflection", source = { source = "Monsters of Faerun, p.68", reason = "Nyth energy aura" } } }, source = { source = "Monsters of Faerun, p.68", reason = "Deflection AC" } },
+  { phase = "race", action = { action = "grant_tag", tag = "LANG|Common" }, source = { source = "Monsters of Faerun, p.68", reason = "Automatic language" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Fly 50 ft. (Perfect), Magic Missile Bolt (Su: 1d4+1 Every 2 Rds, 110 ft.), Reflect Magic Missile & Invisibility (Su)" }, source = { source = "Monsters of Faerun, p.68", reason = "Nyth magic" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Absorb Fire & Electricity (Su: Heals HP; Splits into Two Nyths Above 60 HP), Silence (Ex), Immunity to Charm/Compulsion/Morale/Phantasms & SR 15" }, source = { source = "Monsters of Faerun, p.68", reason = "Nyth qualities" } },
+]
+summary = "CR 5. Usually CN/NE. Small Aberration; Fly 50 ft. (perfect); Darkvision 60 ft.; +4 deflection AC; 7d8 RHD + LA +10 (ECL 17); SR 15. Intelligent floating marsh-light sphere firing magic missile every other round, reflecting magic missiles back at casters, turning invisible, absorbing fire and electricity as healing (fissioning above 60 HP), and immune to mind-affecting charms/compulsions/phantasms."
+page = 68
+
+[[races]]
+id = "Peryton"
+name = "Peryton"
+size = "M"
+speed_feet = 20
+creature_type = "Magical Beast"
+ability_adjustments = { STR = 6, DEX = 6, CON = 2, WIS = 2 }
+vision = ["Darkvision (60 ft.)", "Low-Light"]
+playable = true
+playability = "playable"
+racial_hd = 5
+racial_hit_die = 10
+level_adjustment = 3
+damage_reduction = ["10/magic"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 3, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monsters of Faerun, p.69", reason = "Peryton plumage" } } }, source = { source = "Monsters of Faerun, p.69", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_tag", tag = "LANG|Common" }, source = { source = "Monsters of Faerun, p.69", reason = "Understands Common" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Fly 60 ft. (Good), Antler Gore/Bite (1d6+3) & 2 Claws (1d4+1), Shadow Mark (+2 Attack vs. Marked Prey), Heart Rip (Prevents Raise Dead) & Scent" }, source = { source = "Monsters of Faerun, p.69", reason = "Peryton traits" } },
+]
+summary = "CR 4. Always CE. Medium Magical Beast; Walk 20 ft., Fly 60 ft. (good); Darkvision 60 ft., Low-Light, Scent; +3 NA; 5d10 RHD + LA +3 (ECL 8); DR 10/magic. Stag-headed, eagle-bodied predator casting a human shadow: marks a humanoid quarry (+2 attack) and rips out its slain victim's heart (blocking raise dead)."
+page = 69
+
+[[races]]
+id = "Pterafolk"
+name = "Pterafolk"
+size = "L"
+speed_feet = 30
+creature_type = "Monstrous Humanoid"
+subtypes = ["Reptilian", "Shapechanger"]
+ability_adjustments = { STR = 10, CON = 6, WIS = 4, CHA = -2 }
+vision = ["Darkvision (60 ft.)"]
+playable = true
+playability = "playable"
+racial_hd = 4
+racial_hit_die = 8
+level_adjustment = 4
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 7, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monsters of Faerun, p.73", reason = "Pterafolk leathery hide" } } }, source = { source = "Monsters of Faerun, p.73", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_tag", tag = "LANG|Draconic" }, source = { source = "Monsters of Faerun, p.73", reason = "Automatic language" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Fly 30 ft. (Average; 50 ft. in Pteranodon Form), Alternate Form (Ex: Winged Humanoid / Wingless / Pteranodon), 2 Claws (1d6+5) & Bite (1d8+2), Bonus Flyby Attack" }, source = { source = "Monsters of Faerun, p.73", reason = "Pterafolk traits" } },
+]
+summary = "CR 3. Usually NE. Large Monstrous Humanoid (Reptilian, Shapechanger); Walk 30 ft., Fly 30 ft. (average); Space/Reach 10 ft./10 ft.; Darkvision 60 ft.; +7 NA; 4d8 RHD + LA +4 (ECL 8). Winged Chultan jungle reptilian ('terror folk') able to shift between 10-ft.-tall saurian humanoid and true pteranodon form, with 2 claws 1d6+5, bite 1d8+2, and Flyby Attack."
+page = 73
+
+[[races]]
+id = "Shalarin"
+name = "Shalarin"
+size = "M"
+speed_feet = 0
+creature_type = "Humanoid"
+subtypes = ["Aquatic"]
+ability_adjustments = { STR = 4, DEX = 4 }
+favored_class = "Fighter"
+vision = ["Darkvision (60 ft.)", "Low-Light"]
+playable = true
+playability = "playable"
+level_adjustment = 0
+effects = [
+  { phase = "race", action = { action = "grant_tag", tag = "LANG|Aquan|Shalarin" }, source = { source = "Monsters of Faerun, p.75", reason = "Automatic languages" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Swim 40 ft. (+8 Racial Swim), Water-Breathing Only (No Land Speed; Cannot Breathe Air Naturally) & Proficiency with Trident and Silverweave/Pearl Armor" }, source = { source = "Monsters of Faerun, p.75", reason = "Shalarin aquatic traits" } },
+]
+summary = "CR 1/2 (1st-lvl Warrior). Usually N/NG. Medium Humanoid (Aquatic); Swim 40 ft. (no land speed; water-breathing gills only); +4 Str, +4 Dex; Darkvision 60 ft., Low-Light; LA +0. Dorsal-finned, gill-slitted Sea of Fallen Stars (Seros) civilization builders proficient with tridents, light armor, and shalarin silverweave/pearl armors. Favored Class: Fighter."
+page = 75
+
+[[races]]
+id = "Subterranean Spider (Hairy)"
+name = "Subterranean Spider, Hairy"
+size = "F"
+speed_feet = 20
+creature_type = "Vermin"
+subtypes = ["Mindless"]
+ability_adjustments = { STR = -10, DEX = 4, CHA = -8 }
+vision = ["Darkvision (60 ft.)", "Tremorsense (60 ft.)"]
+playability = "non_playable"
+racial_hd = 1
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Hide", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "Monsters of Faerun, p.79", reason = "Spider stealth" } } }, source = { source = "Monsters of Faerun, p.79", reason = "Racial Hide bonus" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Jump", operation = "add", value = { numerator = 6, denominator = 1 }, bonus_type = "Racial", source = { source = "Monsters of Faerun, p.79", reason = "Spider leaping" } } }, source = { source = "Monsters of Faerun, p.79", reason = "Racial Jump bonus" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Spot", operation = "add", value = { numerator = 12, denominator = 1 }, bonus_type = "Racial", source = { source = "Monsters of Faerun, p.79", reason = "Spider eyes" } } }, source = { source = "Monsters of Faerun, p.79", reason = "Racial Spot bonus" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Climb 10 ft., Bite (1d2-5 + Poison Fort DC 10: 1d2 Dex / 1d2 Dex), Immunity to Poison & Vermin Traits" }, source = { source = "Monsters of Faerun, p.79", reason = "Hairy Spider traits" } },
+]
+summary = "CR 1/2. Always N. Fine Vermin (Mindless); Walk 20 ft., Climb 10 ft.; Space/Reach 1/2 ft./0 ft.; Darkvision 60 ft., Tremorsense 60 ft.; 1/2 d8 RHD, LA —. Palm-sized Underdark spider prized by drow as a guard/familiar: venomous bite (Fort DC 10, 1d2 Dex/1d2 Dex), immune to all spider venoms, vermin traits."
+page = 79
+
+[[races]]
+id = "Subterranean Spider (Sword)"
+name = "Subterranean Spider, Sword"
+size = "L"
+speed_feet = 30
+creature_type = "Vermin"
+subtypes = ["Mindless"]
+ability_adjustments = { STR = 8, CON = 4, CHA = -8 }
+vision = ["Darkvision (60 ft.)", "Tremorsense (60 ft.)"]
+playability = "non_playable"
+racial_hd = 5
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monsters of Faerun, p.79", reason = "Sword Spider plates" } } }, source = { source = "Monsters of Faerun, p.79", reason = "Natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Hide", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "Monsters of Faerun, p.79", reason = "Spider stealth" } } }, source = { source = "Monsters of Faerun, p.79", reason = "Racial Hide bonus" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Jump", operation = "add", value = { numerator = 6, denominator = 1 }, bonus_type = "Racial", source = { source = "Monsters of Faerun, p.79", reason = "Spider leaping" } } }, source = { source = "Monsters of Faerun, p.79", reason = "Racial Jump bonus" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Spot", operation = "add", value = { numerator = 12, denominator = 1 }, bonus_type = "Racial", source = { source = "Monsters of Faerun, p.79", reason = "Spider eyes" } } }, source = { source = "Monsters of Faerun, p.79", reason = "Racial Spot bonus" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "8 Razor Leg Slashes (1d6+2), Venomous Bite (1d8+4 + Poison Fort DC 16: 1d6 Str / 1d6 Str), Leaping Impalement & Vermin Traits" }, source = { source = "Monsters of Faerun, p.79", reason = "Sword Spider traits" } },
+]
+summary = "CR 4. Always N. Large Vermin (Mindless); Walk 30 ft., Climb 20 ft.; Space/Reach 10 ft./5 ft.; Darkvision 60 ft., Tremorsense 60 ft.; +8 NA; 5d8 RHD, LA —. Blade-legged Underdark predator hunting around Waterdeep/Undermountain with bite 1d8+4 (poison Fort DC 16, 1d6 Str/1d6 Str), 8 razor legs 1d6+2, and Leaping Impalement."
+page = 79
+
+[[races]]
+id = "Stinger"
+name = "Stinger"
+size = "L"
+speed_feet = 30
+creature_type = "Monstrous Humanoid"
+ability_adjustments = { STR = 6, DEX = 4, CON = 4, CHA = 2 }
+vision = ["Darkvision (60 ft.)", "Tremorsense (60 ft.)"]
+playable = true
+playability = "playable"
+racial_hd = 4
+racial_hit_die = 8
+level_adjustment = 3
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monsters of Faerun, p.80", reason = "Stinger scorpion carapace" } } }, source = { source = "Monsters of Faerun, p.80", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_tag", tag = "LANG|Stinger" }, source = { source = "Monsters of Faerun, p.80", reason = "Automatic language" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Tail Sting (1d6+1 + Poison Fort DC 14: 1d6 Con / 1d6 Con), 2 Pincer Claws (1d6+3) with Improved Grab, Bolthole Magic (Sp: Phase 20 ft. Vertically Through Stone) & Spiked Chain Proficiency" }, source = { source = "Monsters of Faerun, p.80", reason = "Stinger traits" } },
+]
+summary = "CR 4. Usually LE. Large Monstrous Humanoid; Walk 30 ft.; Space/Reach 10 ft./5 ft.; Darkvision 60 ft., Tremorsense 60 ft.; +4 NA; 4d8 RHD + LA +3 (ECL 7). Scorpion-centaur zealot of subterranean scorpion gods armed with spiked chain, 2 pincers 1d6+3 (Improved Grab), venomous tail sting 1d6+1 (Fort DC 14, 1d6 Con/1d6 Con), and Bolthole Magic."
+page = 80
+
+[[races]]
+id = "Unicorn (Black)"
+name = "Black Unicorn"
+size = "L"
+speed_feet = 60
+creature_type = "Magical Beast"
+ability_adjustments = { STR = 10, DEX = 6, CON = 10, INT = 0, WIS = 10, CHA = 14 }
+vision = ["Darkvision (60 ft.)", "Low-Light"]
+playability = "cohort_only"
+racial_hd = 4
+racial_hit_die = 10
+level_adjustment = 4
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 6, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monsters of Faerun, p.83", reason = "Black Unicorn coat" } } }, source = { source = "Monsters of Faerun, p.83", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_tag", tag = "LANG|Abyssal|Common|Sylvan" }, source = { source = "Monsters of Faerun, p.83", reason = "Automatic languages" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Serrated Horn (+3 Magic Piercing 1d8+8 + Poison Fort DC 17: 1d4 Str / 1d6 Str), Bite (1d8+2) & 2 Hooves (1d4+2)" }, source = { source = "Monsters of Faerun, p.83", reason = "Black Unicorn attacks" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Magic Circle against Good (Su), Inflict Light Wounds 3/day & Inflict Moderate Wounds 1/day, Greater Teleport (Within Forest) 1/day, Immunity to Poison/Charm/Compulsion" }, source = { source = "Monsters of Faerun, p.83", reason = "Black Unicorn qualities" } },
+]
+summary = "CR 3. Always CE. Large Magical Beast; Walk 60 ft.; Space/Reach 10 ft./5 ft.; Darkvision 60 ft., Low-Light; +6 NA; 4d10 RHD + LA +4 (cohort). Red Wizards' corrupted obsidian unicorn mount serving only evil human or drow females: +3 venomous horn 1d8+8 (Fort DC 17), continuous magic circle against good, inflict SLAs, forest teleport, and poison/charm/compulsion immunity."
+page = 83
+
+[[races]]
+id = "Zombie (Tyrantfog)"
+name = "Tyrantfog Zombie"
+size = "M"
+speed_feet = 30
+creature_type = "Undead"
+ability_adjustments = { STR = 2, INT = -4, WIS = 2, CHA = 2 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 4
+racial_hit_die = 12
+damage_reduction = ["5/magic"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 5, denominator = 1 }, bonus_type = "Deflection", source = { source = "Monsters of Faerun, p.85", reason = "Unholy green mist" } } }, source = { source = "Monsters of Faerun, p.85", reason = "Deflection AC" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Sickening Cloud (Su: 5-ft. Aura, Fort DC 13 or 1 Con Damage), 2 Infective Claws (1d6+1 + Tyrantfog Contagion Fort DC 13) & Turn Resistance +2" }, source = { source = "Monsters of Faerun, p.85", reason = "Tyrantfog Zombie traits" } },
+]
+summary = "CR 3. Always LE/NE/CE. Medium Undead; Walk 30 ft.; Darkvision 60 ft.; +5 deflection AC; 4d12 RHD, LA —; DR 5/magic, Turn Resistance +2. Green-shrouded plague zombie risen from Iyachtu Xvim's Tyrantfog: 5-ft. Sickening Cloud (1 Con, Fort DC 13) and 2 claws 1d6+1 spreading wasting Tyrantfog sickness that raises slain victims as new Tyrantfog zombies."
+page = 85

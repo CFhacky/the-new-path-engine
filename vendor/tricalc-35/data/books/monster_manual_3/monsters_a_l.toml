@@ -1,0 +1,1421 @@
+format = "gladius.module"
+
+# ==============================================================================
+# D&D 3.5e Monster Manual III — Monsters & Playable Races A–L (pp. 8–100)
+# Verified against Monster Manual III RAW & Official WotC Errata.
+#
+# Cross-Book Canonical Deduplication Note (A–L):
+#   - Changeling (pp. 24–25) is omitted because it is canonically authored in
+#     eberron_campaign_setting.
+#   - Chelicera (p. 27) is omitted because it is canonically defined in
+#     sandstorm.
+#   - Cinder Swarm (p. 29) is omitted because it is canonically defined in
+#     miniatures.
+#   - Living Spell (pp. 91–94) is authored as a template in
+#     templates_and_extras.toml.
+# ==============================================================================
+
+[[races]]
+id = "Ambush Drake"
+name = "Ambush Drake"
+size = "M"
+speed_feet = 40
+creature_type = "Dragon"
+ability_adjustments = { STR = 6, DEX = 2, CON = 6, INT = -4, WIS = 2 }
+vision = ["Darkvision (60 ft.)", "Low-Light", "Scent"]
+playability = "non_playable"
+racial_hd = 7
+racial_hit_die = 12
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual III p.8", reason = "Ambush Drake natural armor" } } }, source = { source = "Monster Manual III p.8", reason = "Ambush Drake natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Hide", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual III p.8", reason = "Ambush Drake racial skill" } } }, source = { source = "Monster Manual III p.8", reason = "Ambush Drake racial skill" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Breath Weapon (Su): 30-ft. Cone of Slow" }, source = { source = "Monster Manual III p.8", reason = "Ambush Drake breath weapon" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Poison Bite & Telepathic Link (30 ft.)" }, source = { source = "Monster Manual III p.8", reason = "Ambush Drake pack traits" } },
+]
+summary = "Medium Dragon (CR 5; 7d12 RHD; fly 30 ft. poor). Pack hunter with bite (1d8+3 plus poison: Fort DC 17, 1d6 Dex/1d6 Dex) and 2 claws (1d6+1), Slow Breath Weapon (30-ft. cone every 1d4 rds, slowed 7 rds, Will DC 17), Telepathic Link 30 ft. (shared awareness, immune to flat-footed/flanking unless whole pack is), SR 16, Immunity to Sleep & Paralysis, and +4 Hide."
+page = 8
+
+[[races]]
+id = "Arcane Ooze"
+name = "Arcane Ooze"
+size = "H"
+speed_feet = 20
+creature_type = "Ooze"
+ability_adjustments = { STR = 16, DEX = -4, CON = 18, WIS = -8, CHA = -8 }
+vision = ["Blindsight (60 ft.)"]
+playability = "non_playable"
+racial_hd = 15
+racial_hit_die = 10
+damage_reduction = ["15/magic"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Climb", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual III p.9", reason = "Climb speed racial bonus" } } }, source = { source = "Monster Manual III p.9", reason = "Climb speed racial bonus" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Spell Siphon (Su) & Immunity to Magic (Ex)" }, source = { source = "Monster Manual III p.9", reason = "Arcane Ooze magic absorption" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Acid, Improved Grab, & Constrict" }, source = { source = "Monster Manual III p.9", reason = "Arcane Ooze melee traits" } },
+]
+summary = "Huge Ooze (CR 9; 15d10 RHD; climb 10 ft.; Space/Reach 15 ft./10 ft.). Magic-devouring protoplasm with slam (2d6+12 plus 2d6 acid), Improved Grab, Constrict (2d6+12 plus 2d6 acid), Spell Siphon (60-ft. aura draws arcane spells to itself and drains 1 spell/round from grappled arcane casters), Immunity to Magic (arcane spells heal 5 HP/spell level), and DR 15/magic."
+page = 9
+
+[[races]]
+id = "Armand"
+name = "Armand"
+size = "S"
+speed_feet = 20
+creature_type = "Monstrous Humanoid"
+ability_adjustments = { DEX = 6, CON = 8, WIS = 4 }
+vision = ["Darkvision (60 ft.)"]
+favored_class = "Monk"
+playability = "playable"
+racial_hd = 5
+racial_hit_die = 8
+level_adjustment = 3
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 5, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual III p.10", reason = "Armand natural armor" } } }, source = { source = "Monster Manual III p.10", reason = "Armand natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Defensive Stance (Ex)" }, source = { source = "Monster Manual III p.10", reason = "Armand defensive stance" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Stability (+4 vs. Bull Rush and Trip)" }, source = { source = "Monster Manual III p.10", reason = "Armand stability" } },
+]
+summary = "Small Monstrous Humanoid (CR 4; 5d8 RHD + LA +3; burrow 10 ft.). Armadillo-folk nomad with +5 natural armor, 2 claws (1d6), Stability (+4 vs. bull rush/trip), and Defensive Stance 1/encounter (+2 Str, +4 Con, +2 resistance on all saves, +4 dodge AC while stationary for 3 + Con mod rounds; winded -2 Str after). Favored Class: Monk."
+page = 10
+
+[[races]]
+id = "Astral Stalker"
+name = "Astral Stalker"
+size = "L"
+speed_feet = 40
+creature_type = "Outsider"
+subtypes = ["Evil", "Extraplanar"]
+ability_adjustments = { STR = 14, DEX = 8, CON = 12, INT = 4, WIS = 8, CHA = 8 }
+vision = ["Darkvision (60 ft.)", "Scent"]
+playability = "non_playable"
+racial_hd = 12
+racial_hit_die = 8
+damage_reduction = ["10/good"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 12, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual III p.12", reason = "Astral Stalker natural armor" } } }, source = { source = "Monster Manual III p.12", reason = "Astral Stalker natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Throat Dart (Ex), Psychic Scent (Su), & Unearthly Grace (Su)" }, source = { source = "Monster Manual III p.12", reason = "Astral Stalker hunting traits" } },
+]
+summary = "Large Outsider (Evil, Extraplanar [MM3 Errata]) (CR 11; 12d8 RHD; Space/Reach 10 ft./10 ft.). Relentless planar trophy-hunter with 2 claws + bite, Throat Dart (30-ft. ranged poisonous dart: Fort DC 22, 1d6 Con + 1d4 rds paralysis), Psychic Scent, Unearthly Grace (+Cha deflection AC & profane/grace bonus on saves), Invisibility & Plane Shift SLAs, Fast Healing 5, DR 10/good, and SR 23."
+page = 12
+
+[[races]]
+id = "Avalancher"
+name = "Avalancher"
+size = "L"
+speed_feet = 30
+creature_type = "Magical Beast"
+subtypes = ["Earth"]
+ability_adjustments = { STR = 10, CON = 8, INT = -6, WIS = 2, CHA = -2 }
+vision = ["Darkvision (60 ft.)", "Low-Light", "Tremorsense (60 ft.)"]
+playability = "non_playable"
+racial_hd = 6
+racial_hit_die = 10
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual III p.13", reason = "Avalancher natural armor" } } }, source = { source = "Monster Manual III p.13", reason = "Avalancher natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Climb", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual III p.13", reason = "Climb speed racial bonus" } } }, source = { source = "Monster Manual III p.13", reason = "Climb speed racial bonus" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Cause Avalanche (Su) & Crumbling Touch (Su)" }, source = { source = "Monster Manual III p.13", reason = "Avalancher rockslide attacks" } },
+]
+summary = "Large Magical Beast (Earth) (CR 5; 6d10 RHD; climb 30 ft.). Crag ambusher with Cause Avalanche (1/day 40-ft. rockslide deals 4d6 bludgeoning and buries targets, Reflex DC 17), Crumbling Touch (corrodes metal/stone armor or weapons for 2d8+5 ignoring hardness, Reflex DC 18), Passwall & Soften Earth and Stone SLAs, and +4 Hide in rocky terrain."
+page = 13
+
+[[races]]
+id = "Battlebriar"
+name = "Battlebriar"
+size = "G"
+speed_feet = 30
+creature_type = "Plant"
+ability_adjustments = { STR = 24, CON = 14, INT = -4, WIS = 4, CHA = -2 }
+vision = ["Low-Light"]
+playability = "non_playable"
+racial_hd = 24
+racial_hit_die = 8
+damage_reduction = ["10/slashing"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 18, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual III p.14", reason = "Battlebriar natural armor" } } }, source = { source = "Monster Manual III p.14", reason = "Battlebriar natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Impale (Ex), Thorn Volley (Ex), Thorn Field (Ex), & Trample" }, source = { source = "Monster Manual III p.14", reason = "Battlebriar siege traits" } },
+]
+summary = "Gargantuan Plant (CR 15; 24d8 RHD; Space/Reach 20 ft./15 ft.). Living siege-thicket with 2 claw-vines (2d8+12), Improved Grab, Impale (3d8+18 piercing per round), Trample (3d8+18, Ref DC 34), Thorn Volley (40-ft. cone 8d6 piercing, Ref DC 29), Thorn Field, DR 10/slashing, Fire Resistance 10, and +4 Hide in undergrowth."
+page = 14
+
+[[races]]
+id = "Battlebriar (Lesser)"
+name = "Warbound Impaler (Lesser Battlebriar)"
+size = "L"
+speed_feet = 30
+creature_type = "Plant"
+ability_adjustments = { STR = 12, DEX = 2, CON = 8, INT = -6, WIS = 2, CHA = -2 }
+vision = ["Low-Light"]
+playability = "non_playable"
+racial_hd = 8
+racial_hit_die = 8
+damage_reduction = ["5/slashing"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual III p.15", reason = "Warbound Impaler natural armor" } } }, source = { source = "Monster Manual III p.15", reason = "Warbound Impaler natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Impale (Ex), Thorn Volley (Ex), & Trample" }, source = { source = "Monster Manual III p.15", reason = "Warbound Impaler combat traits" } },
+]
+summary = "Large Plant (CR 6; 8d8 RHD; Space/Reach 10 ft./10 ft.). Bred skirmisher battlebriar with 2 claw-vines (1d8+6), Improved Grab, Impale (2d6+9), Trample (2d6+9, Ref DC 20), Thorn Volley (30-ft. cone 4d6 piercing, Ref DC 18), DR 5/slashing, and Fire Resistance 10."
+page = 15
+
+[[races]]
+id = "Bearhound"
+name = "Bearhound"
+size = "L"
+speed_feet = 40
+creature_type = "Magical Beast"
+ability_adjustments = { STR = 12, DEX = 2, CON = 8, INT = -6, WIS = 4, CHA = -2 }
+vision = ["Darkvision (60 ft.)", "Low-Light", "Scent"]
+playability = "non_playable"
+racial_hd = 10
+racial_hit_die = 10
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 7, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual III p.16", reason = "Bearhound natural armor" } } }, source = { source = "Monster Manual III p.16", reason = "Bearhound natural armor" } },
+  { phase = "race", action = { action = "grant", entity = { ruleset = "dnd35", source = "phb", entity_type = "feat", key = "track" }, ignore_prerequisites = true }, source = { source = "Monster Manual III p.16", reason = "Bearhound bonus feat" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Improved Grab (Ex) & Trip (Ex)" }, source = { source = "Monster Manual III p.16", reason = "Bearhound melee traits" } },
+]
+summary = "Large Magical Beast (CR 7; 10d10 RHD; Space/Reach 10 ft./5 ft.). Ursine-mastiff tracker with bite (2d6+6 plus Trip) and 2 claws (1d8+3 plus Improved Grab), Track bonus feat, +4 Survival when tracking by scent, and Trainable."
+page = 16
+
+[[races]]
+id = "Boneclaw"
+name = "Boneclaw"
+size = "L"
+speed_feet = 40
+creature_type = "Undead"
+ability_adjustments = { STR = 8, DEX = 6, INT = 4, WIS = 4, CHA = 4 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 10
+racial_hit_die = 12
+damage_reduction = ["5/bludgeoning"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 6, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual III p.17", reason = "Boneclaw natural armor" } } }, source = { source = "Monster Manual III p.17", reason = "Boneclaw natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Reaching Claws (Ex): Telescoping 20-ft. Reach" }, source = { source = "Monster Manual III p.17", reason = "Boneclaw reaching claws" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Unholy Toughness (Ex), Turn Resistance +2, & Immunity to Cold" }, source = { source = "Monster Manual III p.17", reason = "Boneclaw undead traits" } },
+]
+summary = "Large Undead (CR 5; 10d12 RHD; Space/Reach 10 ft./10 ft., 20 ft. with Reaching Claws). Skeletal horror with telescoping Reaching Claws (2d6+4 piercing/slashing up to 20 ft. including AoOs), Unholy Toughness (+Cha x HD bonus HP), Turn Resistance +2, Immunity to Cold, and DR 5/bludgeoning."
+page = 17
+
+[[races]]
+id = "Bonedrinker"
+name = "Bonedrinker"
+size = "M"
+speed_feet = 30
+creature_type = "Undead"
+ability_adjustments = { STR = 8, DEX = 4, INT = 2, WIS = 4, CHA = 6 }
+vision = ["Darkvision (60 ft.)", "Scent"]
+playability = "non_playable"
+racial_hd = 11
+racial_hit_die = 12
+damage_reduction = ["5/bludgeoning and magic"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 7, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual III p.18", reason = "Bonedrinker natural armor" } } }, source = { source = "Monster Manual III p.18", reason = "Bonedrinker natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Bonedrink (Ex), Improved Grab, Pounce, & Unholy Toughness" }, source = { source = "Monster Manual III p.18", reason = "Bonedrinker marrow-draining attacks" } },
+]
+summary = "Medium Undead (CR 6; 11d12 RHD; 10-ft. tentacle reach). Marrow-liquefying goblinoid undead with 2 tentacles (1d8+4, Improved Grab) and 2 claws (1d6+2), Pounce, Bonedrink (fangs inject enzyme dealing 1d6 Con damage/round to grappled foes), Unholy Toughness, Turn Resistance +4, DR 5/bludgeoning and magic, and SR 17."
+page = 18
+
+[[races]]
+id = "Bonedrinker (Lesser)"
+name = "Lesser Bonedrinker"
+size = "M"
+speed_feet = 30
+creature_type = "Undead"
+ability_adjustments = { STR = 6, DEX = 2, WIS = 2, CHA = 4 }
+vision = ["Darkvision (60 ft.)", "Scent"]
+playability = "non_playable"
+racial_hd = 6
+racial_hit_die = 12
+damage_reduction = ["5/bludgeoning"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual III p.19", reason = "Lesser Bonedrinker natural armor" } } }, source = { source = "Monster Manual III p.19", reason = "Lesser Bonedrinker natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Bonedrink (Ex), Improved Grab, & Unholy Toughness" }, source = { source = "Monster Manual III p.19", reason = "Lesser Bonedrinker traits" } },
+]
+summary = "Medium Undead (CR 3; 6d12 RHD). Tentacleless lesser bonedrinker with 2 claws (1d6+3, Improved Grab) and bite, Bonedrink (1d4 Con damage/round in grapple), Unholy Toughness, Turn Resistance +2, and DR 5/bludgeoning."
+page = 19
+
+[[races]]
+id = "Broodkeeper"
+name = "Broodkeeper"
+size = "H"
+speed_feet = 40
+creature_type = "Magical Beast"
+ability_adjustments = { STR = 18, DEX = 4, CON = 12, INT = -6, WIS = 4 }
+vision = ["Darkvision (60 ft.)", "Low-Light", "Tremorsense (60 ft.)"]
+playability = "non_playable"
+racial_hd = 22
+racial_hit_die = 10
+damage_reduction = ["10/magic"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 14, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual III p.20", reason = "Broodkeeper natural armor" } } }, source = { source = "Monster Manual III p.20", reason = "Broodkeeper natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Climb", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual III p.20", reason = "Climb speed racial bonus" } } }, source = { source = "Monster Manual III p.20", reason = "Climb speed racial bonus" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Larva Swarm (Ex), Command Vermin (Su), Improved Grab, & Swallow Whole" }, source = { source = "Monster Manual III p.20", reason = "Broodkeeper hive traits" } },
+]
+summary = "Huge Magical Beast (CR 13; 22d10 RHD; climb 20 ft., fly 60 ft. poor; Space/Reach 15 ft./10 ft.). Living arthropod hive-mother with bite + 2 claws, Improved Grab, Swallow Whole (2d8+9 bludgeoning + 2d6 swarm), Larva Swarm (sheds Broodkeeper Larva Swarms when injured), Command Vermin, Immunity to Acid & Poison, and DR 10/magic."
+page = 20
+
+[[races]]
+id = "Broodkeeper Larva Swarm"
+name = "Broodkeeper Larva Swarm"
+size = "F"
+speed_feet = 30
+creature_type = "Vermin"
+subtypes = ["Swarm"]
+ability_adjustments = { STR = -9, DEX = 6, CON = 4, WIS = 2, CHA = -8 }
+vision = ["Darkvision (60 ft.)", "Tremorsense (30 ft.)"]
+playability = "non_playable"
+racial_hd = 10
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Climb", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual III p.21", reason = "Climb speed racial bonus" } } }, source = { source = "Monster Manual III p.21", reason = "Climb speed racial bonus" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Wound Rot (Ex), Distraction (Fort DC 17), & Swarm Traits" }, source = { source = "Monster Manual III p.21", reason = "Broodkeeper Larva Swarm traits" } },
+]
+summary = "Fine Vermin (Swarm) (CR 6; 10d8 RHD; climb 30 ft.). Ravenous broodling swarm dealing 2d6 swarm damage plus Wound Rot (festering bites prevent natural healing and require DC 20 caster level check for Conjuration [Healing] spells), Distraction (Fort DC 17), and Immunity to Weapon Damage."
+page = 21
+
+[[races]]
+id = "Cadaver Collector"
+name = "Cadaver Collector"
+size = "L"
+speed_feet = 30
+creature_type = "Construct"
+ability_adjustments = { STR = 18, INT = -4, WIS = 2, CHA = 2 }
+vision = ["Darkvision (60 ft.)", "Low-Light"]
+playability = "non_playable"
+racial_hd = 17
+racial_hit_die = 10
+damage_reduction = ["10/adamantine"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 16, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual III p.22", reason = "Cadaver Collector natural/plated armor" } } }, source = { source = "Monster Manual III p.22", reason = "Cadaver Collector natural/plated armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Breath Weapon (Su): 30-ft. Cone of Paralyzing Gas" }, source = { source = "Monster Manual III p.22", reason = "Cadaver Collector paralyzing gas" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Impale (Ex), Trample, & Greater Magic Immunity" }, source = { source = "Monster Manual III p.22", reason = "Cadaver Collector battlefield traits" } },
+]
+summary = "Large Construct (CR 12; 17d10 RHD; Space/Reach 10 ft./10 ft.). Spiked battlefield corpse-harvester with 2 slams (2d6+9), Improved Grab, Impale (skewers grappled foes onto back spikes for 2d6+13/round), Trample (2d6+13, Ref DC 27), Paralyzing Breath Weapon (30-ft. cone 3/day, paralyzed 1 min, Fort DC 19), Greater Magic Immunity, and DR 10/adamantine."
+page = 22
+
+[[races]]
+id = "Cadaver Collector (Greater)"
+name = "Greater Cadaver Collector"
+size = "H"
+speed_feet = 30
+creature_type = "Construct"
+ability_adjustments = { STR = 26, INT = -2, WIS = 4, CHA = 4 }
+vision = ["Darkvision (60 ft.)", "Low-Light"]
+playability = "non_playable"
+racial_hd = 35
+racial_hit_die = 10
+damage_reduction = ["15/adamantine"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 22, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual III p.23", reason = "Greater Cadaver Collector armor" } } }, source = { source = "Monster Manual III p.23", reason = "Greater Cadaver Collector armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Paralyzing Breath Weapon (Su), Impale (Ex), Trample, & Greater Magic Immunity" }, source = { source = "Monster Manual III p.23", reason = "Greater Cadaver Collector traits" } },
+]
+summary = "Huge Construct (CR 19; 35d10 RHD; Space/Reach 15 ft./15 ft.). Towering siege cadaver collector with 2 slams (3d6+13), Improved Grab, Impale, Trample (3d6+19), Paralyzing Breath Weapon (Fort DC 29), Greater Magic Immunity, and DR 15/adamantine."
+page = 23
+
+[[races]]
+id = "Charnel Hound"
+name = "Charnel Hound"
+size = "H"
+speed_feet = 40
+creature_type = "Undead"
+ability_adjustments = { STR = 20, DEX = 2, INT = -4, WIS = 4, CHA = 8 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 21
+racial_hit_die = 12
+damage_reduction = ["10/silver and magic"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 15, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual III p.26", reason = "Charnel Hound natural armor" } } }, source = { source = "Monster Manual III p.26", reason = "Charnel Hound natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Body Integration (Su), Death's Grace (Su), & Frightful Presence (Ex)" }, source = { source = "Monster Manual III p.26", reason = "Charnel Hound corpse-amalgam traits" } },
+]
+summary = "Huge Undead (CR 13; 21d12 RHD; Space/Reach 15 ft./10 ft.). Amalgamated corpse-mastiff with bite (2d8+10) + 2 claws (2d6+5), Body Integration (absorbs slain creatures into its frame to heal 2 HP/victim HD), Death's Grace (+Cha profane bonus to AC), Frightful Presence (60 ft., Will DC 24), Unholy Toughness, and DR 10/silver and magic."
+page = 26
+
+[[races]]
+id = "Chraal"
+name = "Chraal"
+size = "L"
+speed_feet = 40
+creature_type = "Elemental"
+subtypes = ["Cold", "Extraplanar"]
+ability_adjustments = { STR = 10, DEX = 4, CON = 8, INT = -4, WIS = 2, CHA = -2 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 9
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual III p.28", reason = "Chraal ice-shell natural armor" } } }, source = { source = "Monster Manual III p.28", reason = "Chraal ice-shell natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Cone of Cold Breath Weapon (Su), Cold Touch, & Healing Cold (Ex)" }, source = { source = "Monster Manual III p.28", reason = "Chraal elemental ice traits" } },
+]
+summary = "Large Elemental (Cold, Extraplanar) (CR 6; 9d8 RHD; Space/Reach 10 ft./10 ft.). Ice-encased frost spirit with 2 claws (1d8+5 plus 1d6 cold) and bite (2d6+2 plus 1d6 cold), Breath Weapon (30-ft. cone 6d6 cold every 1d4 rds, Ref DC 18), Deflecting Cold (+4 deflection AC), Healing Cold (cold effects heal 1 HP per 3 damage), Immunity to Cold, and Vulnerability to Fire."
+page = 28
+
+[[races]]
+id = "Conflagration Ooze"
+name = "Conflagration Ooze"
+size = "L"
+speed_feet = 20
+creature_type = "Ooze"
+subtypes = ["Fire"]
+ability_adjustments = { STR = 12, DEX = 2, CON = 14, WIS = -8, CHA = -8 }
+vision = ["Blindsight (60 ft.)"]
+playability = "non_playable"
+racial_hd = 10
+racial_hit_die = 10
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Climb", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual III p.30", reason = "Climb speed racial bonus" } } }, source = { source = "Monster Manual III p.30", reason = "Climb speed racial bonus" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Flammable Spray (Ex), Ignite (Ex), Improved Grab, & Constrict" }, source = { source = "Monster Manual III p.30", reason = "Conflagration Ooze fiery slime traits" } },
+]
+summary = "Large Ooze (Fire) (CR 7; 10d10 RHD; climb 10 ft.; Space/Reach 10 ft./5 ft.). Blazing naphtha ooze with slam (2d6+9 plus 1d6 acid and 2d6 fire), Ignite (Ref DC 22), Flammable Spray (30-ft. line every 1d4 rds, 4d6 fire + Ignite, Ref DC 22), Improved Grab, Constrict, Immunity to Acid & Fire, and Vulnerability to Cold."
+page = 30
+
+[[races]]
+id = "Conflagration Ooze (Infernal)"
+name = "Infernal Conflagration Ooze"
+size = "H"
+speed_feet = 20
+creature_type = "Ooze"
+subtypes = ["Evil", "Extraplanar", "Fire"]
+ability_adjustments = { STR = 20, CON = 18, INT = -4, WIS = 2, CHA = 2 }
+vision = ["Blindsight (60 ft.)", "Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 20
+racial_hit_die = 10
+damage_reduction = ["10/magic"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual III p.31", reason = "Infernal Conflagration Ooze natural armor (MM3 Errata)" } } }, source = { source = "Monster Manual III p.31", reason = "Infernal Conflagration Ooze natural armor (MM3 Errata)" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Climb", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual III p.31", reason = "Climb speed racial bonus" } } }, source = { source = "Monster Manual III p.31", reason = "Climb speed racial bonus" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Smite Good (Su), Flammable Spray, Constrict, & Cold Resistance 10" }, source = { source = "Monster Manual III p.31", reason = "Infernal Conflagration Ooze fiendish traits" } },
+]
+summary = "Huge Ooze (Evil, Extraplanar, Fire) (CR 12; 20d10 RHD; climb 10 ft.; Space/Reach 15 ft./10 ft.). Intelligent fiendish conflagration ooze (Int 6) with +4 natural armor (MM3 Errata), Smite Good 1/day (+20 damage), Flammable Spray (6d6 fire), Improved Grab, Constrict, Cold Resistance 10, DR 10/magic, and SR 25."
+page = 31
+
+[[races]]
+id = "Deathshrieker"
+name = "Deathshrieker"
+size = "M"
+speed_feet = 0
+creature_type = "Undead"
+subtypes = ["Incorporeal"]
+ability_adjustments = { DEX = 8, INT = 4, WIS = 6, CHA = 12 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 18
+racial_hit_die = 12
+effects = [
+  { phase = "race", action = { action = "grant_special_ability", name = "Scream of the Dying (Su), Despair Song (Su), & Shattering Shriek (Su)" }, source = { source = "Monster Manual III p.32", reason = "Deathshrieker sonic death wails" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Charisma Drain Touch (2d6 Cha), Immunity to Sonic & Silence, Turn Resistance +4" }, source = { source = "Monster Manual III p.32", reason = "Deathshrieker incorporeal traits" } },
+]
+summary = "Medium Undead (Incorporeal) (CR 15; 18d12 RHD; fly 60 ft. good). Keening mass-slaughter wraith with +6 deflection AC, Unholy Toughness, incorporeal touch (2d6 Cha drain), Scream of the Dying 1/day (60-ft. spread: insanity/cower + 1d4 Cha drain, Will DC 25), Despair Song, Shattering Shriek, Immunity to Sonic and Silence spells, and Turn Resistance +4."
+page = 32
+
+[[races]]
+id = "Demon (Arrow)"
+name = "Arrow Demon"
+size = "M"
+speed_feet = 40
+creature_type = "Outsider"
+subtypes = ["Chaotic", "Demon", "Evil", "Extraplanar"]
+ability_adjustments = { STR = 8, DEX = 8, CON = 12, INT = 2, WIS = 4, CHA = 4 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 10
+racial_hit_die = 8
+damage_reduction = ["5/cold iron or good"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual III p.35", reason = "Arrow Demon natural armor" } } }, source = { source = "Monster Manual III p.35", reason = "Arrow Demon natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Symmetrical Archery (Ex), Close Combat Shot (Ex), & Oversized Weapons (Ex)" }, source = { source = "Monster Manual III p.35", reason = "Arrow Demon four-armed bow mastery" } },
+]
+summary = "Medium Outsider (Chaotic, Demon, Evil, Extraplanar) (CR 7; 10d8 RHD). Four-armed Abyssal archer with Symmetrical Archery (fires two Large composite longbows simultaneously in one full attack at -2), Oversized Weapons, Close Combat Shot (fires bows in melee without provoking AoOs), Dimension Door at will, Summon Tanar'ri, Telepathy 100 ft., DR 5/cold iron or good, and SR 18."
+page = 35
+
+[[races]]
+id = "Demon (Sorrowsworn)"
+name = "Sorrowsworn Demon"
+size = "L"
+speed_feet = 40
+creature_type = "Outsider"
+subtypes = ["Chaotic", "Demon", "Evil", "Extraplanar"]
+ability_adjustments = { STR = 16, DEX = 8, CON = 16, INT = 8, WIS = 8, CHA = 12 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 20
+racial_hit_die = 8
+damage_reduction = ["15/cold iron and good"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 16, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual III p.36", reason = "Sorrowsworn Demon natural armor" } } }, source = { source = "Monster Manual III p.36", reason = "Sorrowsworn Demon natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Aura of Loss (Su) & Whisper of Loss (Su)" }, source = { source = "Monster Manual III p.36", reason = "Sorrowsworn Demon grief attacks" } },
+]
+summary = "Large Outsider (Chaotic, Demon, Evil, Extraplanar) (CR 17; 20d8 RHD; fly 60 ft. good; Space/Reach 10 ft./10 ft.). Grief-feeding tanar'ri wielding a +2 glaive + bite, Aura of Loss (30 ft. daze & -2 morale penalty, Will DC 26), Whisper of Loss (1d4 Wis drain), Greater Teleport, Mind Blank, Unholy Aura, & Weird SLAs, Telepathy 100 ft., DR 15/cold iron and good, and SR 28."
+page = 36
+
+[[races]]
+id = "Dinosaur (Battletitan)"
+name = "Battletitan"
+size = "H"
+speed_feet = 40
+creature_type = "Animal"
+ability_adjustments = { STR = 26, DEX = 2, CON = 20, INT = -8, WIS = 4, CHA = 4 }
+vision = ["Low-Light", "Scent"]
+playability = "non_playable"
+racial_hd = 36
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 20, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual III p.38", reason = "Battletitan natural armor" } } }, source = { source = "Monster Manual III p.38", reason = "Battletitan natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Improved Grab, Swallow Whole, Tail Sweep, & Trainable (DC 28)" }, source = { source = "Monster Manual III p.38", reason = "Battletitan combat traits" } },
+]
+summary = "Huge Animal (CR 16; 36d8 RHD; Space/Reach 15 ft./10 ft.). Bred apex war-dinosaur with bite (4d6+13, Improved Grab & Swallow Whole), 2 claws (2d6+6), and tail slap (2d8+6), Awesome Blow, Improved Bull Rush, and Trainable as a war mount (Handle Animal DC 28)."
+page = 38
+
+[[races]]
+id = "Dinosaur (Bloodstriker)"
+name = "Bloodstriker"
+size = "L"
+speed_feet = 40
+creature_type = "Animal"
+ability_adjustments = { STR = 14, CON = 10, INT = -8, WIS = 2, CHA = -2 }
+vision = ["Low-Light", "Scent"]
+playability = "non_playable"
+racial_hd = 10
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 10, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual III p.39", reason = "Bloodstriker natural armor" } } }, source = { source = "Monster Manual III p.39", reason = "Bloodstriker natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Exploding Nodules (Ex), Spines (Ex), & Powerful Charge" }, source = { source = "Monster Manual III p.39", reason = "Bloodstriker spine traits" } },
+]
+summary = "Large Animal (CR 6; 10d8 RHD; Space/Reach 10 ft./5 ft.). Horned spike-plated dinosaur with gore (2d6+10, Powerful Charge +2d6), Spines (+1d6 piercing vs. grapplers/unarmed attackers), and Exploding Nodules (detonates spine clusters in 10-ft. burst for 4d6 piercing + sickened, Ref/Fort DC 20). Eligible 10th-level Druid animal companion."
+page = 39
+
+[[races]]
+id = "Dinosaur (Fleshraker)"
+name = "Fleshraker"
+size = "M"
+speed_feet = 50
+creature_type = "Animal"
+ability_adjustments = { STR = 6, DEX = 8, CON = 4, INT = -8, WIS = 4, CHA = 2 }
+vision = ["Low-Light", "Scent"]
+playability = "non_playable"
+racial_hd = 4
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 6, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual III p.40", reason = "Fleshraker natural armor" } } }, source = { source = "Monster Manual III p.40", reason = "Fleshraker natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Jump", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual III p.40", reason = "Fleshraker speed/leaping bonus" } } }, source = { source = "Monster Manual III p.40", reason = "Fleshraker speed/leaping bonus" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Leaping Pounce (Ex), Poison Claws/Tail (1d6 Dex), & Rake" }, source = { source = "Monster Manual III p.40", reason = "Fleshraker pounce and venom" } },
+]
+summary = "Medium Animal (CR 2; 4d8 RHD). Venomous dromaeosaur with 2 claws (1d6+3 plus poison), bite (1d6+1), tail (1d6+1 plus poison), and rake (1d6+2); Poison (Fort DC 14, 1d6 Dex/1d6 Dex); Leaping Pounce (charge Jump triggers full attack, free trip, free grapple/pin on prone target, and rake); +8 Jump, +6 Hide (+10 in forests). Eligible 4th-level Druid animal companion."
+page = 40
+
+[[races]]
+id = "Dinosaur (Swindlespitter)"
+name = "Swindlespitter"
+size = "S"
+speed_feet = 40
+creature_type = "Animal"
+ability_adjustments = { STR = -2, DEX = 6, CON = 2, INT = -8, WIS = 2, CHA = -2 }
+vision = ["Low-Light", "Scent"]
+playability = "non_playable"
+racial_hd = 2
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual III p.41", reason = "Swindlespitter natural armor (MM3 Errata)" } } }, source = { source = "Monster Manual III p.41", reason = "Swindlespitter natural armor (MM3 Errata)" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Poison Spray (Ex) & Uncanny Dodge (Ex)" }, source = { source = "Monster Manual III p.41", reason = "Swindlespitter venom spray" } },
+]
+summary = "Small Animal (CR 1; 2d8 RHD). Cunning pack dinosaur with +2 natural armor (MM3 Errata), bite (1d4-1), Uncanny Dodge, Poison Spray (15-ft. cone every 1d4 rds: blinded 1d4 min and 1d4 Con/1d4 Con poison, Fort DC 12), and +2 Hide/Move Silently in forests. Eligible 1st-level Druid animal companion."
+page = 41
+
+[[races]]
+id = "Dracotaur"
+name = "Dracotaur"
+size = "L"
+speed_feet = 50
+creature_type = "Dragon"
+ability_adjustments = { STR = 8, DEX = 2, CON = 6, INT = 2, CHA = 2 }
+vision = ["Darkvision (60 ft.)", "Low-Light"]
+favored_class = "Sorcerer"
+playability = "playable"
+racial_hd = 3
+racial_hit_die = 12
+level_adjustment = 5
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 5, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual III p.42", reason = "Dracotaur natural armor" } } }, source = { source = "Monster Manual III p.42", reason = "Dracotaur natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Balance", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual III p.42", reason = "Dracotaur tail balance" } } }, source = { source = "Monster Manual III p.42", reason = "Dracotaur tail balance" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Jump", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual III p.42", reason = "Dracotaur racial skill" } } }, source = { source = "Monster Manual III p.42", reason = "Dracotaur racial skill" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Swim", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual III p.42", reason = "Dracotaur racial skill" } } }, source = { source = "Monster Manual III p.42", reason = "Dracotaur racial skill" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Spit Fire (Su) & Immunity to Magic Sleep and Paralysis" }, source = { source = "Monster Manual III p.42", reason = "Dracotaur draconic traits" } },
+]
+summary = "Large Dragon (CR 3; 3d12 RHD + LA +5; Space/Reach 10 ft./5 ft.). Tauric reptile-dragon (+8 Str, +2 Dex, +6 Con [MM3 Errata], +2 Int, +2 Cha) with +5 natural armor, bite (1d8) + tail slap (1d8), Spit Fire (Su: 30-ft. glob deals 2d6 fire + 2d6 fire next round, Ref DC 14 half), Immunity to Sleep & Paralysis, and +4 Balance/Jump/Swim. Favored Class: Sorcerer."
+page = 42
+
+[[races]]
+id = "Dragon Eel"
+name = "Dragon Eel"
+size = "L"
+speed_feet = 10
+creature_type = "Dragon"
+subtypes = ["Aquatic"]
+ability_adjustments = { STR = 16, DEX = 4, CON = 10, INT = -2, WIS = 4, CHA = 2 }
+vision = ["Darkvision (60 ft.)", "Low-Light", "Scent"]
+playability = "non_playable"
+racial_hd = 14
+racial_hit_die = 12
+damage_reduction = ["5/magic"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 12, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual III p.44", reason = "Dragon Eel natural armor" } } }, source = { source = "Monster Manual III p.44", reason = "Dragon Eel natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Swim", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual III p.44", reason = "Swim speed racial bonus" } } }, source = { source = "Monster Manual III p.44", reason = "Swim speed racial bonus" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Shocking Bite (+2d6 Electricity), Amphibious, & Immunity to Electricity" }, source = { source = "Monster Manual III p.44", reason = "Dragon Eel traits" } },
+]
+summary = "Large Dragon (Aquatic) (CR 9; 14d12 RHD; swim 60 ft.; Space/Reach 10 ft./10 ft.). Marine dragon-serpent with bite (2d6+8 plus 2d6 electricity), tail slap (1d8+4), Powerful Charge, Amphibious, Immunity to Electricity, Sleep, & Paralysis, and DR 5/magic."
+page = 44
+
+[[races]]
+id = "Dread Blossom Swarm"
+name = "Dread Blossom Swarm"
+size = "T"
+speed_feet = 5
+creature_type = "Plant"
+subtypes = ["Swarm"]
+ability_adjustments = { STR = -9, DEX = 8, CON = 4, WIS = 2, CHA = -8 }
+vision = ["Blindsight (30 ft.)", "Low-Light"]
+playability = "non_playable"
+racial_hd = 7
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "grant_special_ability", name = "Poison Pollen (Ex), Blood Drain (1d6 Con), Distraction, & Regeneration 5" }, source = { source = "Monster Manual III p.45", reason = "Dread Blossom Swarm traits" } },
+]
+summary = "Tiny Plant (Swarm) (CR 6; 7d8 RHD; fly 60 ft. average). Blood-drinking orchid swarm dealing 2d6 swarm damage, Poison Pollen (15-ft. spread: paralyzed 1 min, Fort DC 15), Blood Drain (1d6 Con/round to paralyzed/dying victims in space), Distraction (Fort DC 15), Half Damage from Slashing/Piercing, and Regeneration 5 (bypassed by cold or fire)."
+page = 45
+
+[[races]]
+id = "Drowned"
+name = "Drowned"
+size = "M"
+speed_feet = 30
+creature_type = "Undead"
+subtypes = ["Aquatic"]
+ability_adjustments = { STR = 12, DEX = 2, INT = -2, WIS = 4, CHA = 4 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 20
+racial_hit_die = 12
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual III p.46", reason = "Drowned natural armor" } } }, source = { source = "Monster Manual III p.46", reason = "Drowned natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Swim", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual III p.46", reason = "Swim speed racial bonus" } } }, source = { source = "Monster Manual III p.46", reason = "Swim speed racial bonus" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Drowning Aura (Su): 30-ft. Immediate Suffocation" }, source = { source = "Monster Manual III p.46", reason = "Drowned suffocation aura" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Fast Healing 5 (Ex) & Unholy Toughness (Ex)" }, source = { source = "Monster Manual III p.46", reason = "Drowned resilience" } },
+]
+summary = "Medium Undead (Aquatic) (CR 8; 20d12 RHD; swim 30 ft.). Waterlogged revenant with 2 slams (1d8+6), Drowning Aura (Su: breathing creatures within 30 ft. cannot hold breath and immediately make Constitution suffocation checks every round as if drowning), Unholy Toughness, and Fast Healing 5."
+page = 46
+
+[[races]]
+id = "Dust Wight"
+name = "Dust Wight"
+size = "M"
+speed_feet = 30
+creature_type = "Undead"
+subtypes = ["Earth"]
+ability_adjustments = { STR = 12, INT = -2, WIS = 2, CHA = 4 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 16
+racial_hit_die = 12
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 9, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual III p.47", reason = "Dust Wight natural armor" } } }, source = { source = "Monster Manual III p.47", reason = "Dust Wight natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Crumbling Touch (Su), Petrifying Cloud (Su), & Water Weakness" }, source = { source = "Monster Manual III p.47", reason = "Dust Wight petrifying traits" } },
+]
+summary = "Medium Undead (Earth) (CR 7; 16d12 RHD). Calcified tomb-wight with 2 slams (1d8+6), Crumbling Touch (deals 2d8+6 to worn armor/weapons ignoring hardness, Reflex DC 20), Petrifying Cloud (slam or death releases dust forcing Fort DC 20 or permanent petrification after 1 round), Immunity to Petrification/Polymorph, and Vulnerability to Water."
+page = 47
+
+[[races]]
+id = "Elemental (Storm Small)"
+name = "Storm Elemental, Small"
+size = "S"
+speed_feet = 20
+creature_type = "Elemental"
+subtypes = ["Air", "Extraplanar"]
+ability_adjustments = { DEX = 2, CON = 2, INT = -6 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 2
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 3, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual III p.48", reason = "Small Storm Elemental natural armor" } } }, source = { source = "Monster Manual III p.48", reason = "Small Storm Elemental natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Shock (+1d4 Electricity), Thunder and Lightning (Su), & Electrical/Sonic Healing" }, source = { source = "Monster Manual III p.48", reason = "Storm Elemental traits" } },
+]
+summary = "Small Elemental (Air, Extraplanar) (CR 1; 2d8 RHD; fly 60 ft. average). Tempest elemental with slam (1d4 plus 1d4 electricity), Thunder and Lightning 1/min (30-ft. line lightning + 15-ft. thunder burst), Air Mastery, and Electrical and Sonic Healing (electricity and sonic damage heal 1 HP per 3 points)."
+page = 48
+
+[[races]]
+id = "Elemental (Storm Medium)"
+name = "Storm Elemental, Medium"
+size = "M"
+speed_feet = 20
+creature_type = "Elemental"
+subtypes = ["Air", "Extraplanar"]
+ability_adjustments = { STR = 4, DEX = 4, CON = 4, INT = -6 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 4
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 5, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual III p.48", reason = "Medium Storm Elemental natural armor" } } }, source = { source = "Monster Manual III p.48", reason = "Medium Storm Elemental natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Shock (+1d6 Electricity), Thunder and Lightning (Su), & Electrical/Sonic Healing" }, source = { source = "Monster Manual III p.48", reason = "Storm Elemental traits" } },
+]
+summary = "Medium Elemental (Air, Extraplanar) (CR 3; 4d8 RHD; fly 60 ft. average). Tempest elemental with slam (1d6+3 plus 1d6 electricity), Thunder and Lightning 1/min, Air Mastery, and Electrical and Sonic Healing."
+page = 48
+
+[[races]]
+id = "Elemental (Storm Large)"
+name = "Storm Elemental, Large"
+size = "L"
+speed_feet = 20
+creature_type = "Elemental"
+subtypes = ["Air", "Extraplanar"]
+ability_adjustments = { STR = 8, DEX = 6, CON = 6, INT = -4 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 8
+racial_hit_die = 8
+damage_reduction = ["5/-"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 6, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual III p.48", reason = "Large Storm Elemental natural armor" } } }, source = { source = "Monster Manual III p.48", reason = "Large Storm Elemental natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Shock (+1d8 Electricity), Thunder and Lightning (Su), & Electrical/Sonic Healing" }, source = { source = "Monster Manual III p.48", reason = "Storm Elemental traits" } },
+]
+summary = "Large Elemental (Air, Extraplanar) (CR 5; 8d8 RHD; fly 60 ft. average; Space/Reach 10 ft./10 ft.). Tempest elemental with 2 slams (2d6+4 plus 1d8 electricity), Thunder and Lightning 1/min, Air Mastery, Electrical and Sonic Healing, and DR 5/-."
+page = 48
+
+[[races]]
+id = "Elemental (Storm Huge)"
+name = "Storm Elemental, Huge"
+size = "H"
+speed_feet = 30
+creature_type = "Elemental"
+subtypes = ["Air", "Extraplanar"]
+ability_adjustments = { STR = 12, DEX = 8, CON = 8, INT = -4 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 16
+racial_hit_die = 8
+damage_reduction = ["5/-"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 7, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual III p.48", reason = "Huge Storm Elemental natural armor" } } }, source = { source = "Monster Manual III p.48", reason = "Huge Storm Elemental natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Shock (+2d6 Electricity), Thunder and Lightning (Su), & Electrical/Sonic Healing" }, source = { source = "Monster Manual III p.48", reason = "Storm Elemental traits" } },
+]
+summary = "Huge Elemental (Air, Extraplanar) (CR 7; 16d8 RHD; fly 80 ft. average; Space/Reach 15 ft./15 ft.). Tempest elemental with 2 slams (2d8+6 plus 2d6 electricity), Thunder and Lightning 1/min, Air Mastery, Electrical and Sonic Healing, and DR 5/-."
+page = 48
+
+[[races]]
+id = "Elemental (Storm Greater)"
+name = "Storm Elemental, Greater"
+size = "H"
+speed_feet = 30
+creature_type = "Elemental"
+subtypes = ["Air", "Extraplanar"]
+ability_adjustments = { STR = 14, DEX = 10, CON = 8, INT = -2 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 21
+racial_hit_die = 8
+damage_reduction = ["10/-"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 9, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual III p.48", reason = "Greater Storm Elemental natural armor" } } }, source = { source = "Monster Manual III p.48", reason = "Greater Storm Elemental natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Shock (+2d6 Electricity), Thunder and Lightning (Su), & Electrical/Sonic Healing" }, source = { source = "Monster Manual III p.48", reason = "Storm Elemental traits" } },
+]
+summary = "Huge Elemental (Air, Extraplanar) (CR 9; 21d8 RHD; fly 80 ft. average; Space/Reach 15 ft./15 ft.). Greater tempest elemental with 2 slams (2d8+7 plus 2d6 electricity), Thunder and Lightning 1/min, Air Mastery, Electrical and Sonic Healing, and DR 10/-."
+page = 48
+
+[[races]]
+id = "Elemental (Storm Elder)"
+name = "Storm Elemental, Elder"
+size = "H"
+speed_feet = 30
+creature_type = "Elemental"
+subtypes = ["Air", "Extraplanar"]
+ability_adjustments = { STR = 16, DEX = 12, CON = 8, INT = -2 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 24
+racial_hit_die = 8
+damage_reduction = ["10/-"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 10, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual III p.48", reason = "Elder Storm Elemental natural armor" } } }, source = { source = "Monster Manual III p.48", reason = "Elder Storm Elemental natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Shock (+2d8 Electricity), Thunder and Lightning (Su), & Electrical/Sonic Healing" }, source = { source = "Monster Manual III p.48", reason = "Storm Elemental traits" } },
+]
+summary = "Huge Elemental (Air, Extraplanar) (CR 11; 24d8 RHD; fly 100 ft. good; Space/Reach 15 ft./15 ft.). Elder tempest elemental with 2 slams (2d8+8 plus 2d8 electricity), Thunder and Lightning 1/min, Air Mastery, Electrical and Sonic Healing, and DR 10/-."
+page = 48
+
+[[races]]
+id = "Ephemeral Swarm"
+name = "Ephemeral Swarm"
+size = "D"
+speed_feet = 0
+creature_type = "Undead"
+subtypes = ["Incorporeal", "Swarm"]
+ability_adjustments = { DEX = 8, INT = -6, WIS = 2, CHA = 4 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 9
+racial_hit_die = 12
+effects = [
+  { phase = "race", action = { action = "grant_special_ability", name = "Strength Damage (1d6 Str), Distraction (Fort DC 16), & Ghost Touch Swarm" }, source = { source = "Monster Manual III p.50", reason = "Ephemeral Swarm traits" } },
+]
+summary = "Diminutive Undead (Incorporeal, Swarm) (CR 5; 9d12 RHD; fly 40 ft. perfect). Ghostly swarm of perished vermin/critters with +2 deflection AC, incorporeal swarm attack dealing 1d6 Strength damage (Fort DC 16 half), Distraction (Fort DC 16), and Turn Resistance +2."
+page = 50
+
+[[races]]
+id = "Feral Yowler"
+name = "Feral Yowler"
+size = "M"
+speed_feet = 40
+creature_type = "Magical Beast"
+ability_adjustments = { STR = 6, DEX = 6, CON = 6, INT = -6, WIS = 2, CHA = 4 }
+vision = ["Darkvision (60 ft.)", "Low-Light", "Scent"]
+playability = "non_playable"
+racial_hd = 6
+racial_hit_die = 10
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual III p.51", reason = "Feral Yowler natural armor" } } }, source = { source = "Monster Manual III p.51", reason = "Feral Yowler natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Yowl of Fear (Su) & Minor Displacement (Su)" }, source = { source = "Monster Manual III p.51", reason = "Feral Yowler sonic fear and blur" } },
+]
+summary = "Medium Magical Beast (CR 4; 6d10 RHD). Shadow-warped pack predator with bite (1d8+3) and 2 claws (1d4+1), Minor Displacement (20% miss chance), and Yowl of Fear (30-ft. sonic cone: panicked 2d4 rds on failed Will DC 15, shaken 1 rd on save)."
+page = 51
+
+[[races]]
+id = "Geriviar"
+name = "Geriviar"
+size = "G"
+speed_feet = 50
+creature_type = "Giant"
+ability_adjustments = { STR = 26, DEX = 2, CON = 18, INT = 2, WIS = 4, CHA = 4 }
+vision = ["Low-Light"]
+playability = "non_playable"
+racial_hd = 26
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 18, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual III p.52", reason = "Geriviar natural armor" } } }, source = { source = "Monster Manual III p.52", reason = "Geriviar natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Exploding Nodules (Ex), Batter (Ex), Immunity to Fire, & Fast Healing 10" }, source = { source = "Monster Manual III p.52", reason = "Geriviar siege-giant traits" } },
+]
+summary = "Gargantuan Giant (CR 19; 26d8 RHD; Space/Reach 20 ft./20 ft.). Eight-armed fortress-leveling giant with 8 slams, Exploding Nodules (detonates volatile growths in melee or hurls them up to 180 ft. for 6d6 fire + 2d6 piercing), Batter (ignores 10 hardness on objects/structures), Immunity to Fire, and Fast Healing 10."
+page = 52
+
+[[races]]
+id = "Giant (Death)"
+name = "Death Giant"
+size = "L"
+speed_feet = 40
+creature_type = "Giant"
+ability_adjustments = { STR = 22, DEX = 4, CON = 14, INT = 4, WIS = 6, CHA = 8 }
+vision = ["Low-Light", "Blindsight (60 ft.)"]
+playability = "non_playable"
+racial_hd = 23
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 12, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual III p.54", reason = "Death Giant natural armor" } } }, source = { source = "Monster Manual III p.54", reason = "Death Giant natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Guardian Souls (Su), Frightful Keening (Su), & Steal Soul (Su)" }, source = { source = "Monster Manual III p.54", reason = "Death Giant soul-shroud abilities" } },
+]
+summary = "Large Giant (CR 16; 23d8 RHD; Space/Reach 10 ft./10 ft.). Soul-harvesting titan shrouded in Guardian Souls (Uncanny Blindsight 60 ft., +Cha insight bonus on saves/AC, Frightful Keening 60 ft. panicked), Steal Soul (captures souls of creatures dying within 15 ft. to heal itself), Necromancy SLAs, Immunity to Death Effects & Negative Energy, and SR 27."
+page = 54
+
+[[races]]
+id = "Giant (Eldritch)"
+name = "Eldritch Giant"
+size = "H"
+speed_feet = 50
+creature_type = "Giant"
+ability_adjustments = { STR = 24, DEX = 2, CON = 14, INT = 8, WIS = 8, CHA = 8 }
+vision = ["Darkvision (60 ft.)", "Low-Light"]
+playability = "non_playable"
+racial_hd = 25
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 14, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual III p.56", reason = "Eldritch Giant natural armor" } } }, source = { source = "Monster Manual III p.56", reason = "Eldritch Giant natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Eldritch Mastery (Ex), Spell-Strengthened Hide (SR 26), & Arcane SLAs" }, source = { source = "Monster Manual III p.56", reason = "Eldritch Giant lore-master traits" } },
+]
+summary = "Huge Giant (CR 15; 25d8 RHD; Space/Reach 15 ft./15 ft.). Arcane scholar-giant with Eldritch Mastery (uses spell trigger/completion items as a 17th-level Sorcerer/Wizard), Spell-Strengthened Hide (SR 26), SLAs (at will Detect Magic, Read Magic, Dispel Magic, Dimension Door; 3/day Lesser Globe of Invulnerability, Greater Dispel Magic), and Rock Throwing/Catching."
+page = 56
+
+[[races]]
+id = "Giant (Sand)"
+name = "Sand Giant"
+size = "L"
+speed_feet = 40
+creature_type = "Giant"
+subtypes = ["Earth", "Fire"]
+ability_adjustments = { STR = 16, DEX = 10, CON = 12, INT = 2, WIS = 4, CHA = 2 }
+vision = ["Low-Light"]
+favored_class = "Fighter"
+playability = "playable"
+racial_hd = 15
+racial_hit_die = 8
+level_adjustment = 4
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 11, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual III p.58", reason = "Sand Giant natural armor" } } }, source = { source = "Monster Manual III p.58", reason = "Sand Giant natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Heat Shimmer (Su), Earth/Sand SLAs, Immunity to Fire, & Vulnerability to Cold" }, source = { source = "Monster Manual III p.58", reason = "Sand Giant desert traits" } },
+]
+summary = "Large Giant (Earth, Fire) (CR 10; 15d8 RHD + LA +4; burrow 20 ft.; Space/Reach 10 ft./10 ft.). Desert-empire giant with +11 natural armor, Heat Shimmer (20% blur concealment), SLAs (Meld into Stone, Statue, Soften Earth and Stone, Transmute Rock to Mud), Sandblaster proficiency, Immunity to Fire, Vulnerability to Cold, and +8 Hide/Survival in deserts. Favored Class: Fighter."
+page = 58
+
+[[races]]
+id = "Glaistig"
+name = "Glaistig"
+size = "M"
+speed_feet = 30
+creature_type = "Fey"
+subtypes = ["Water"]
+ability_adjustments = { DEX = 6, CON = 4, INT = 2, WIS = 4, CHA = 8 }
+vision = ["Low-Light"]
+favored_class = "Sorcerer"
+playability = "playable"
+racial_hd = 6
+racial_hit_die = 6
+level_adjustment = 4
+damage_reduction = ["10/cold iron"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Swim", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual III p.60", reason = "Swim speed racial bonus" } } }, source = { source = "Monster Manual III p.60", reason = "Swim speed racial bonus" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Blood Drain (Ex), Beguiling Song/SLAs, Deflection AC (+Cha), & Water Dependency" }, source = { source = "Monster Manual III p.60", reason = "Glaistig fey traits" } },
+]
+summary = "Medium Fey (Water) (CR 5; 6d6 RHD + LA +4; swim 30 ft.). Goat-hooved pool siren with +Cha deflection AC, Blood Drain (bite deals 1d4 Con to charmed/grappled victims), Charm Person/Suggestion/Mirror Image/Fog Cloud SLAs, Water Dependency (bound within 300 yd. of home pool), DR 10/cold iron, and SR 16. Favored Class: Sorcerer."
+page = 60
+
+[[races]]
+id = "Gnoll (Flind)"
+name = "Flind"
+size = "M"
+speed_feet = 30
+creature_type = "Humanoid"
+subtypes = ["Gnoll"]
+ability_adjustments = { STR = 6, DEX = 2, CON = 4, CHA = 2 }
+vision = ["Darkvision (60 ft.)"]
+favored_class = "Ranger"
+playability = "playable"
+racial_hd = 2
+racial_hit_die = 8
+level_adjustment = 2
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual III p.62", reason = "Flind natural armor" } } }, source = { source = "Monster Manual III p.62", reason = "Flind natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Weapon Familiarity: Flindbar Treated as Martial Weapon" }, source = { source = "Monster Manual III p.62", reason = "Flind weapon familiarity" } },
+]
+summary = "Medium Humanoid (Gnoll) (CR 2; 2d8 RHD + LA +2). Stockier, charismatic gnoll chieftain breed (+6 Str, +2 Dex, +4 Con, +2 Cha) with +2 natural armor, Darkvision 60 ft., and Weapon Familiarity (treats Flindbar as a martial weapon). Favored Class: Ranger."
+page = 62
+
+[[races]]
+id = "Goatfolk (Ibixian)"
+name = "Goatfolk (Ibixian)"
+size = "M"
+speed_feet = 30
+creature_type = "Monstrous Humanoid"
+ability_adjustments = { STR = 4, CON = 2, INT = -2, CHA = -2 }
+vision = ["Darkvision (60 ft.)"]
+favored_class = "Barbarian"
+playability = "playable"
+racial_hd = 3
+racial_hit_die = 8
+level_adjustment = 1
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual III p.63", reason = "Ibixian natural armor" } } }, source = { source = "Monster Manual III p.63", reason = "Ibixian natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Headbutt (1d6 Gore) & Pack Fervor (Ex)" }, source = { source = "Monster Manual III p.63", reason = "Ibixian herd combat traits" } },
+]
+summary = "Medium Monstrous Humanoid (CR 2; 3d8 RHD + LA +1). Horned mountain goatfolk with +2 natural armor, Headbutt gore (1d6), and Pack Fervor (+2 morale bonus on attack/damage rolls and +2 unnamed Strength bonus while within 30 ft. of at least two other ibixians). Favored Class: Barbarian."
+page = 63
+
+[[races]]
+id = "Goblin (Forestkith)"
+name = "Forestkith Goblin"
+size = "S"
+speed_feet = 30
+creature_type = "Humanoid"
+subtypes = ["Goblinoid"]
+ability_adjustments = { STR = -2, DEX = 4, INT = -2 }
+vision = ["Darkvision (60 ft.)"]
+favored_class = "Barbarian"
+playability = "playable"
+level_adjustment = 1
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual III p.64", reason = "Forestkith Goblin natural armor" } } }, source = { source = "Monster Manual III p.64", reason = "Forestkith Goblin natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Climb", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual III p.64", reason = "Climb speed racial bonus" } } }, source = { source = "Monster Manual III p.64", reason = "Climb speed racial bonus" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Move Silently", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual III p.64", reason = "Forestkith Goblin stealth" } } }, source = { source = "Monster Manual III p.64", reason = "Forestkith Goblin stealth" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Tree Shape (Su), Discordant Frenzy (Ex), Bite (1d4), & Light Sensitivity" }, source = { source = "Monster Manual III p.64", reason = "Forestkith Goblin traits" } },
+]
+summary = "Small Humanoid (Goblinoid) (CR 1; LA +1; climb 20 ft.). Arboreal feral goblin (-2 Str, +4 Dex, -2 Int) with +1 natural armor, bite (1d4), Tree Shape (assume tree/shrub form in forests during daylight), Discordant Frenzy (3+ forestkith screech shakes foes in 30 ft.), Light Sensitivity, +8 Climb, +4 Move Silently (+4 Hide in forests, +4 Craft [weaving] with spider silk). Favored Class: Barbarian."
+page = 64
+
+[[races]]
+id = "Golem (Alchemical)"
+name = "Alchemical Golem"
+size = "L"
+speed_feet = 30
+creature_type = "Construct"
+ability_adjustments = { STR = 16, DEX = 4 }
+vision = ["Darkvision (60 ft.)", "Low-Light"]
+playability = "non_playable"
+racial_hd = 22
+racial_hit_die = 10
+damage_reduction = ["15/adamantine and bludgeoning"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 16, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual III p.67", reason = "Alchemical Golem natural armor" } } }, source = { source = "Monster Manual III p.67", reason = "Alchemical Golem natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Acidic Touch, Breath Weapon, Rupture (Ex), Alchemical Healing, & Immunity to Magic" }, source = { source = "Monster Manual III p.67", reason = "Alchemical Golem traits" } },
+]
+summary = "Large Construct (CR 13; 22d10 RHD; Space/Reach 10 ft./10 ft.). Bladder-bound chemical construct with 2 slams (2d8+8 plus 2d6 acid), Toxic Breath Weapon (20-ft. cone every 1d4 rds: 1d4 Con/1d4 Str/1d4 Dex/1d4 Wis random chemical), Rupture (piercing/slashing hits splash acid/toxins), Alchemical/Acid Healing, Immunity to Magic, and DR 15/adamantine and bludgeoning."
+page = 67
+
+[[races]]
+id = "Golem (Gloom)"
+name = "Gloom Golem"
+size = "L"
+speed_feet = 30
+creature_type = "Construct"
+subtypes = ["Evil", "Extraplanar"]
+ability_adjustments = { STR = 10, DEX = -2, CHA = 2 }
+vision = ["Darkvision (60 ft.)", "Low-Light"]
+playability = "non_playable"
+racial_hd = 9
+racial_hit_die = 10
+damage_reduction = ["10/adamantine"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 10, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual III p.68", reason = "Gloom Golem natural armor" } } }, source = { source = "Monster Manual III p.68", reason = "Gloom Golem natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Crushing Despair (Su), Touch of Woe (Su), & Immunity to Magic" }, source = { source = "Monster Manual III p.68", reason = "Gloom Golem Hades traits" } },
+]
+summary = "Large Construct (Evil, Extraplanar) (CR 7; 9d10 RHD; Space/Reach 10 ft./10 ft.). Sculpted Hades-misery construct with 2 slams (2d6+5), Crushing Despair Aura (30 ft. -2 morale on attacks/saves/skills/damage, Will DC 15), Touch of Woe (paralyzes despairing victims with hopelessness), Immunity to Magic (Good Hope slows; Crushing Despair heals), and DR 10/adamantine."
+page = 68
+
+[[races]]
+id = "Golem (Hangman)"
+name = "Hangman Golem"
+size = "L"
+speed_feet = 30
+creature_type = "Construct"
+ability_adjustments = { STR = 16, DEX = 2 }
+vision = ["Darkvision (60 ft.)", "Low-Light"]
+playability = "non_playable"
+racial_hd = 18
+racial_hit_die = 10
+damage_reduction = ["10/adamantine and slashing"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 14, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual III p.69", reason = "Hangman Golem natural armor" } } }, source = { source = "Monster Manual III p.69", reason = "Hangman Golem natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Improved Grab, Strangle (Ex), Rope Whirlwind (Ex), Fast Healing 5, & Immunity to Magic" }, source = { source = "Monster Manual III p.69", reason = "Hangman Golem gallows-rope traits" } },
+]
+summary = "Large Construct (CR 11; 18d10 RHD; Space/Reach 10 ft./10 ft.). Braided gallows-rope construct with 2 slams (2d8+8), Improved Grab, Strangle (2d8+8 + blocks speech/verbal casting), Rope Whirlwind, Fast Healing 5, Immunity to Magic (Animate Rope deals damage/staggers; Rope Trick heals), and DR 10/adamantine and slashing."
+page = 69
+
+[[races]]
+id = "Golem (Mud)"
+name = "Mud Golem"
+size = "L"
+speed_feet = 20
+creature_type = "Construct"
+ability_adjustments = { STR = 12, DEX = -2 }
+vision = ["Darkvision (60 ft.)", "Low-Light"]
+playability = "non_playable"
+racial_hd = 11
+racial_hit_die = 10
+damage_reduction = ["10/adamantine and bludgeoning"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 11, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual III p.70", reason = "Mud Golem natural armor" } } }, source = { source = "Monster Manual III p.70", reason = "Mud Golem natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Swim", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual III p.70", reason = "Swim speed racial bonus" } } }, source = { source = "Monster Manual III p.70", reason = "Swim speed racial bonus" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Mud Breath/Glob, Improved Grab, Engulf/Suffocate, & Immunity to Magic" }, source = { source = "Monster Manual III p.70", reason = "Mud Golem traits" } },
+]
+summary = "Large Construct (CR 8; 11d10 RHD; swim 20 ft.; Space/Reach 10 ft./10 ft.). Oily bog-silt golem with 2 slams (2d8+6), Improved Grab, Engulf/Suffocate, Breath Weapon (blinding/entangling mud glob), Immunity to Magic (Transmute Mud to Rock slows; Transmute Rock to Mud heals all HP), +15 Hide submerged in mud, and DR 10/adamantine and bludgeoning."
+page = 70
+
+[[races]]
+id = "Golem (Prismatic)"
+name = "Prismatic Golem"
+size = "L"
+speed_feet = 0
+creature_type = "Construct"
+subtypes = ["Good", "Incorporeal"]
+ability_adjustments = { DEX = 14 }
+vision = ["Darkvision (60 ft.)", "Low-Light"]
+playability = "non_playable"
+racial_hd = 20
+racial_hit_die = 10
+effects = [
+  { phase = "race", action = { action = "grant_special_ability", name = "Prismatic Touch (Su), Prismatic Body (Su), Dazzling Illumination, & Immunity to Magic" }, source = { source = "Monster Manual III p.71", reason = "Prismatic Golem rainbow-light traits" } },
+]
+summary = "Large Construct (Good, Incorporeal) (CR 18; 20d10 RHD; fly 50 ft. perfect; Space/Reach 10 ft./10 ft.). Living Prismatic Sphere guardian with +7 deflection AC, 2 incorporeal Prismatic Touches (each inflicts a random Prismatic Spray beam effect, DC 20), Prismatic Body (blinds creatures <=8 HD; melee attackers suffer random prismatic effect), and Immunity to Magic."
+page = 71
+
+[[races]]
+id = "Golem (Shadesteel)"
+name = "Shadesteel Golem"
+size = "M"
+speed_feet = 30
+creature_type = "Construct"
+ability_adjustments = { STR = 12, DEX = 4 }
+vision = ["Darkvision (60 ft.)", "Low-Light"]
+playability = "non_playable"
+racial_hd = 12
+racial_hit_die = 10
+damage_reduction = ["10/adamantine and magic"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 13, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual III p.72", reason = "Shadesteel Golem natural armor" } } }, source = { source = "Monster Manual III p.72", reason = "Shadesteel Golem natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Hide", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual III p.72", reason = "Shadesteel Golem stealth" } } }, source = { source = "Monster Manual III p.72", reason = "Shadesteel Golem stealth" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Move Silently", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual III p.72", reason = "Shadesteel Golem stealth" } } }, source = { source = "Monster Manual III p.72", reason = "Shadesteel Golem stealth" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Negative Pulse Wave (Su), Shadow Blend, & Immunity to Magic" }, source = { source = "Monster Manual III p.72", reason = "Shadesteel Golem shadow-metal traits" } },
+]
+summary = "Medium Construct (CR 11; 12d10 RHD; fly 40 ft. perfect). Plane-of-Shadow metal sentinel with 2 slams (2d6+6), Negative Pulse Wave (every 1d4 rds 30-ft. burst deals 8d6 negative energy to living and heals undead, Fort DC 16 half), Shadow Blend, +8 Hide/Move Silently, Immunity to Magic ([Light] slows; [Darkness]/[Shadow] hastes & heals), and DR 10/adamantine and magic."
+page = 72
+
+[[races]]
+id = "Golem (Greater Shadesteel)"
+name = "Greater Shadesteel Golem"
+size = "L"
+speed_feet = 30
+creature_type = "Construct"
+ability_adjustments = { STR = 20, DEX = 2 }
+vision = ["Darkvision (60 ft.)", "Low-Light"]
+playability = "non_playable"
+racial_hd = 24
+racial_hit_die = 10
+damage_reduction = ["15/adamantine and magic"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 17, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual III p.73", reason = "Greater Shadesteel Golem natural armor" } } }, source = { source = "Monster Manual III p.73", reason = "Greater Shadesteel Golem natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Hide", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual III p.73", reason = "Greater Shadesteel Golem stealth" } } }, source = { source = "Monster Manual III p.73", reason = "Greater Shadesteel Golem stealth" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Move Silently", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual III p.73", reason = "Greater Shadesteel Golem stealth" } } }, source = { source = "Monster Manual III p.73", reason = "Greater Shadesteel Golem stealth" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Negative Pulse Wave (12d6), Shadow Blend, & Immunity to Magic" }, source = { source = "Monster Manual III p.73", reason = "Greater Shadesteel Golem traits" } },
+]
+summary = "Large Construct (CR 15; 24d10 RHD; fly 40 ft. perfect; Space/Reach 10 ft./10 ft.). Advanced shadesteel sentinel with 2 slams (2d10+10), Negative Pulse Wave (12d6 negative energy, Fort DC 22 half), Shadow Blend, +8 Hide/Move Silently, Immunity to Magic, and DR 15/adamantine and magic."
+page = 73
+
+[[races]]
+id = "Golem (Web)"
+name = "Web Golem"
+size = "L"
+speed_feet = 30
+creature_type = "Construct"
+ability_adjustments = { STR = 10, DEX = 4 }
+vision = ["Darkvision (60 ft.)", "Low-Light", "Tremorsense (60 ft.)"]
+playability = "non_playable"
+racial_hd = 11
+racial_hit_die = 10
+damage_reduction = ["10/adamantine"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 9, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual III p.74", reason = "Web Golem natural armor" } } }, source = { source = "Monster Manual III p.74", reason = "Web Golem natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Climb", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual III p.74", reason = "Climb speed racial bonus" } } }, source = { source = "Monster Manual III p.74", reason = "Climb speed racial bonus" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Poison Bite (1d6/2d6 Str), Sticky Body, Web (Sp), Fast Healing 5, & Immunity to Magic" }, source = { source = "Monster Manual III p.74", reason = "Web Golem spiderweb traits" } },
+]
+summary = "Large Construct (CR 7; 11d10 RHD; climb 20 ft.; Space/Reach 10 ft./10 ft.). Spun-silk drow golem with 2 slams + venomous bite (Fort DC 15, 1d6 Str/2d6 Str), Sticky Body (melee weapons stick on Ref DC 15), Web at will, Fast Healing 5, Immunity to Magic (fire bypasses immunity & slows; acid heals), and DR 10/adamantine."
+page = 74
+
+[[races]]
+id = "Grimweird"
+name = "Grimweird"
+size = "M"
+speed_feet = 30
+creature_type = "Undead"
+ability_adjustments = { STR = 2, DEX = 6, INT = 6, WIS = 6, CHA = 8 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 12
+racial_hit_die = 12
+damage_reduction = ["10/bludgeoning and magic"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 6, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual III p.75", reason = "Grimweird natural armor" } } }, source = { source = "Monster Manual III p.75", reason = "Grimweird natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Damaging Touch, Necromancy SLAs, Unholy Toughness, & Turn Resistance +4" }, source = { source = "Monster Manual III p.75", reason = "Grimweird undead arcanist traits" } },
+]
+summary = "Medium Undead (CR 11; 12d12 RHD). Negative-energy-withered arcanist with Negative Energy Touch + Energy Drain, Necromancy SLAs (Animate Dead, Enervation, Horrid Wilting, Summon Undead), Unholy Toughness, Turn Resistance +4, DR 10/bludgeoning and magic, and SR 21."
+page = 75
+
+[[races]]
+id = "Grisgol"
+name = "Grisgol"
+size = "M"
+speed_feet = 30
+creature_type = "Construct"
+ability_adjustments = { STR = 12, DEX = 2 }
+vision = ["Darkvision (60 ft.)", "Low-Light"]
+playability = "non_playable"
+racial_hd = 16
+racial_hit_die = 10
+damage_reduction = ["10/adamantine and bludgeoning"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 12, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual III p.76", reason = "Grisgol scroll-shell natural armor" } } }, source = { source = "Monster Manual III p.76", reason = "Grisgol scroll-shell natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Paralyzing Touch (Su), Choking Dust (Ex), 10 Bound Scroll SLAs (0th–9th), & Immunity to Magic" }, source = { source = "Monster Manual III p.76", reason = "Grisgol lich-phylactery golem traits" } },
+]
+summary = "Medium Construct (CR 15; 16d10 RHD). Golem built from spent scrolls/tomes powered by a bound lich's phylactery: slam (1d8+9 plus permanent Lich Paralyzing Touch, Fort DC 18), Choking Dust (piercing/slashing hits release nauseating ink-dust), 1/day each of ten bound spells (one per spell level 0th–9th at CL 20th), Immunity to Magic, and DR 10/adamantine and bludgeoning."
+page = 76
+
+[[races]]
+id = "Gulgar"
+name = "Gulgar"
+size = "L"
+speed_feet = 30
+creature_type = "Monstrous Humanoid"
+subtypes = ["Earth", "Extraplanar"]
+ability_adjustments = { STR = 12, CON = 10, WIS = 4, CHA = -2 }
+vision = ["Darkvision (60 ft.)", "Tremorsense (60 ft.)"]
+favored_class = "Fighter"
+playability = "playable"
+racial_hd = 10
+racial_hit_die = 8
+level_adjustment = 5
+damage_reduction = ["10/adamantine"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 12, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual III p.78", reason = "Gulgar crystal-hide natural armor" } } }, source = { source = "Monster Manual III p.78", reason = "Gulgar crystal-hide natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Sonic Pulse (Su), Sonic Healing (Ex), Adamantine Natural Weapons, & Subsonic Speech" }, source = { source = "Monster Manual III p.78", reason = "Gulgar crystalline sonic traits" } },
+]
+summary = "Large Monstrous Humanoid (Earth, Extraplanar) (CR 9; 10d8 RHD + LA +5; Space/Reach 10 ft./10 ft.). Crystalline-plated Elemental Earth brute with +12 natural armor, Crystalline Bone (slams count as adamantine), Sonic Pulse (30-ft. cone 4d6 sonic + stun, Fort DC 20), Subsonic Speech, Sonic Healing (sonic heals 1 HP per 3 damage), and DR 10/adamantine. Favored Class: Fighter."
+page = 78
+
+[[races]]
+id = "Harpoon Spider"
+name = "Harpoon Spider"
+size = "L"
+speed_feet = 40
+creature_type = "Aberration"
+ability_adjustments = { STR = 6, DEX = 6, CON = 6, INT = 2, WIS = 2 }
+vision = ["Darkvision (60 ft.)", "Tremorsense (60 ft.)"]
+playability = "non_playable"
+racial_hd = 5
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 5, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual III p.80", reason = "Harpoon Spider natural armor" } } }, source = { source = "Monster Manual III p.80", reason = "Harpoon Spider natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Climb", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual III p.80", reason = "Climb speed racial bonus" } } }, source = { source = "Monster Manual III p.80", reason = "Climb speed racial bonus" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Harpooning (Ex), Poison Bite (1d4/1d6 Dex), Spines, Evasion, & Web Movement" }, source = { source = "Monster Manual III p.80", reason = "Harpoon Spider fang-tether traits" } },
+]
+summary = "Large Aberration (CR 4; 5d8 RHD; climb 20 ft.; Space/Reach 10 ft./5 ft.). Intelligent fang-shooting spider with Harpooning (2 ranged tethered fangs up to 20 ft. deal 1d6+3 and reel in tripped prey into free bite), Poison Bite (Fort DC 15, 1d4 Dex/1d6 Dex), Spines (+1d6 piercing), Evasion, and Web Movement."
+page = 80
+
+[[races]]
+id = "Harpoon Spider (Dread)"
+name = "Dread Harpoon Spider"
+size = "H"
+speed_feet = 40
+creature_type = "Aberration"
+ability_adjustments = { STR = 14, DEX = 4, CON = 10, INT = 4, WIS = 4 }
+vision = ["Darkvision (60 ft.)", "Tremorsense (60 ft.)"]
+playability = "non_playable"
+racial_hd = 9
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual III p.81", reason = "Dread Harpoon Spider natural armor" } } }, source = { source = "Monster Manual III p.81", reason = "Dread Harpoon Spider natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Climb", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual III p.81", reason = "Climb speed racial bonus" } } }, source = { source = "Monster Manual III p.81", reason = "Climb speed racial bonus" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Harpooning (30 ft.), Poison Bite (1d6/2d6 Dex), Spines, & Improved Evasion" }, source = { source = "Monster Manual III p.81", reason = "Dread Harpoon Spider traits" } },
+]
+summary = "Huge Aberration (CR 7; 9d8 RHD; climb 20 ft.; Space/Reach 15 ft./10 ft.). Elder harpoon spider firing 30-ft. fang-harpoons (1d8+7 plus trip/reel-in), Poison Bite (Fort DC 19, 1d6 Dex/2d6 Dex), Spines, Improved Evasion, and Web Movement."
+page = 81
+
+[[races]]
+id = "Harssaf"
+name = "Harssaf"
+size = "M"
+speed_feet = 30
+creature_type = "Monstrous Humanoid"
+subtypes = ["Fire"]
+ability_adjustments = { STR = 6, DEX = 6, CON = 6, WIS = 4, CHA = 2 }
+vision = ["Blindsight (30 ft.)", "Darkvision (60 ft.)"]
+favored_class = "Monk"
+playability = "playable"
+racial_hd = 6
+racial_hit_die = 8
+level_adjustment = 4
+damage_reduction = ["5/bludgeoning"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 5, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual III p.82", reason = "Harssaf natural armor" } } }, source = { source = "Monster Manual III p.82", reason = "Harssaf natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Flaming Aura/Touch (+1d6 Fire), Sand Form (Su), Sand Pulse (Su), & Fast Healing 3" }, source = { source = "Monster Manual III p.82", reason = "Harssaf desert-fire traits" } },
+]
+summary = "Medium Monstrous Humanoid (Fire) (CR 5; 6d8 RHD + LA +4). Desert-sand zealot with +5 natural armor, Blindsight 30 ft., Flaming Aura (+1d6 fire on melee weapons/unarmed strikes), Sand Form (transform into flying sand cloud), Sand Pulse (1/day blinding burst), Fast Healing 3, Immunity to Blindness & Fire, Vulnerability to Cold, DR 5/bludgeoning, and SR 16. Favored Class: Monk."
+page = 82
+
+[[races]]
+id = "Ironclad Mauler"
+name = "Ironclad Mauler"
+size = "L"
+speed_feet = 40
+creature_type = "Magical Beast"
+ability_adjustments = { STR = 18, DEX = 2, CON = 12, INT = -8, WIS = 2, CHA = -2 }
+vision = ["Darkvision (60 ft.)", "Low-Light", "Scent"]
+playability = "non_playable"
+racial_hd = 14
+racial_hit_die = 10
+damage_reduction = ["5/adamantine"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 12, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual III p.84", reason = "Ironclad Mauler natural and grafted armor" } } }, source = { source = "Monster Manual III p.84", reason = "Ironclad Mauler natural and grafted armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Grafted Armor, Sickening Aura (Ex), Improved Grab, & Trample" }, source = { source = "Monster Manual III p.84", reason = "Ironclad Mauler surgical war-beast traits" } },
+]
+summary = "Large Magical Beast (CR 10; 14d10 RHD; Space/Reach 10 ft./5 ft.). Surgically steel-grafted dire bear war-beast with 2 claws (2d6+9, Improved Grab) and bite (2d8+4), Trample (2d8+13), Sickening Aura (20-ft. festering graft stench, Fort DC 23), DR 5/adamantine, and SR 19."
+page = 84
+
+[[races]]
+id = "Justicator"
+name = "Justicator"
+size = "L"
+speed_feet = 30
+creature_type = "Outsider"
+subtypes = ["Extraplanar", "Lawful"]
+ability_adjustments = { STR = 10, DEX = 4, CON = 8, INT = 4, WIS = 6, CHA = 6 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 14
+racial_hit_die = 8
+damage_reduction = ["10/chaotic"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 10, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual III p.85", reason = "Justicator natural armor" } } }, source = { source = "Monster Manual III p.85", reason = "Justicator natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Smite Chaos 3/day (Su) & Cosmic Law SLAs" }, source = { source = "Monster Manual III p.85", reason = "Justicator planar enforcer traits" } },
+]
+summary = "Large Outsider (Extraplanar, Lawful) (CR 10; 14d8 RHD; fly 60 ft. good; Space/Reach 10 ft./10 ft.). Winged planar magistrate wielding an axiomatic greatsword, Smite Chaos 3/day (+3 attack, +14 damage), SLAs (Dimensional Anchor, Discern Lies, Mark of Justice, Order's Wrath, Plane Shift), DR 10/chaotic, and SR 21."
+page = 85
+
+[[races]]
+id = "Kenku"
+name = "Kenku"
+size = "M"
+speed_feet = 30
+creature_type = "Humanoid"
+subtypes = ["Kenku"]
+ability_adjustments = { STR = -2, DEX = 2 }
+vision = ["Low-Light"]
+favored_class = "Rogue"
+playability = "playable"
+level_adjustment = 0
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Hide", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual III p.86", reason = "Kenku racial skill" } } }, source = { source = "Monster Manual III p.86", reason = "Kenku racial skill" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Move Silently", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual III p.86", reason = "Kenku racial skill" } } }, source = { source = "Monster Manual III p.86", reason = "Kenku racial skill" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Great Ally (Ex): +3 Aid Another & +4 Flanking Bonus" }, source = { source = "Monster Manual III p.86", reason = "Kenku Great Ally" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Mimicry (Ex) & Natural Claws (2 Claws 1d3)" }, source = { source = "Monster Manual III p.86", reason = "Kenku mimicry and claws" } },
+]
+summary = "Medium Humanoid (Kenku) (CR 1/2; LA +0). Raven-folk urban operative (-2 Str, +2 Dex; Low-Light Vision) with 2 claws (1d3), Great Ally (+3 bonus when aiding/aided via Aid Another, and +4 attack bonus when flanking instead of +2), Mimicry (duplicate voices/sounds, Bluff opposed by Listen), and +2 Hide/Move Silently. Favored Class: Rogue."
+page = 86
+
+[[races]]
+id = "Knell Beetle"
+name = "Knell Beetle"
+size = "L"
+speed_feet = 30
+creature_type = "Vermin"
+ability_adjustments = { STR = 16, CON = 10, WIS = 2, CHA = -4 }
+vision = ["Darkvision (60 ft.)", "Tremorsense (60 ft.)"]
+playability = "non_playable"
+racial_hd = 12
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 13, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual III p.88", reason = "Knell Beetle carapace" } } }, source = { source = "Monster Manual III p.88", reason = "Knell Beetle carapace" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Sonic Chime (Ex), Shake the Earth (Ex), Trample, & Immunity to Sonic" }, source = { source = "Monster Manual III p.88", reason = "Knell Beetle resonance traits" } },
+]
+summary = "Large Vermin (CR 8; 12d8 RHD; Space/Reach 10 ft./5 ft.). Bell-horned subterranean beetle with bite (2d8+8) + claw, Trample (2d8+12, Ref DC 24), Sonic Chime (1/day 30-ft. burst deals 6d6 sonic, Ref DC 21 half; boosted by nearby knell beetles), Shake the Earth (10-ft. knockdown Ref DC 24), and Immunity to Sonic."
+page = 88
+
+[[races]]
+id = "Knell Beetle (Lesser)"
+name = "Lesser Knell Beetle"
+size = "M"
+speed_feet = 40
+creature_type = "Vermin"
+ability_adjustments = { STR = 8, DEX = 2, CON = 6, WIS = 2, CHA = -4 }
+vision = ["Darkvision (60 ft.)", "Tremorsense (60 ft.)"]
+playability = "non_playable"
+racial_hd = 6
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 7, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual III p.89", reason = "Lesser Knell Beetle carapace" } } }, source = { source = "Monster Manual III p.89", reason = "Lesser Knell Beetle carapace" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Screech (15-ft. Cone 3d6 Sonic) & Immunity to Sonic" }, source = { source = "Monster Manual III p.89", reason = "Lesser Knell Beetle sonic traits" } },
+]
+summary = "Medium Vermin (CR 4; 6d8 RHD). Colony worker knell beetle with bite (1d8+6), Screech (every 1d4 rds 15-ft. cone deals 3d6 sonic, Fort DC 16 half), and Immunity to Sonic."
+page = 89
+
+[[races]]
+id = "Lhosk"
+name = "Lhosk"
+size = "L"
+speed_feet = 40
+creature_type = "Monstrous Humanoid"
+ability_adjustments = { STR = 10, DEX = 4, CON = 6, WIS = 4, CHA = -2 }
+vision = ["Darkvision (60 ft.)", "Scent"]
+favored_class = "Ranger"
+playability = "playable"
+racial_hd = 8
+racial_hit_die = 8
+level_adjustment = 3
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 6, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual III p.90", reason = "Lhosk natural armor" } } }, source = { source = "Monster Manual III p.90", reason = "Lhosk natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Climb", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual III p.90", reason = "Climb speed racial bonus" } } }, source = { source = "Monster Manual III p.90", reason = "Climb speed racial bonus" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Web (Ex) 8/day & Eight-Legged Stability" }, source = { source = "Monster Manual III p.90", reason = "Lhosk spider-ape traits" } },
+]
+summary = "Large Monstrous Humanoid (CR 6; 8d8 RHD + LA +3; climb 30 ft.; Space/Reach 10 ft./10 ft.). Tauric gorilla-spider hunter with +6 natural armor, 2 slams (1d6+5) + bite (1d8+2), thrown Web 8/day (50-ft. range, Escape Artist DC 17), Stability, and +8 Climb. Favored Class: Ranger."
+page = 90
+
+[[races]]
+id = "Lizardfolk (Blackscale)"
+name = "Blackscale Lizardfolk"
+size = "L"
+speed_feet = 40
+creature_type = "Humanoid"
+subtypes = ["Reptilian"]
+ability_adjustments = { STR = 8, CON = 4, INT = -2, CHA = -2 }
+vision = ["Darkvision (60 ft.)"]
+favored_class = "Barbarian"
+playability = "playable"
+racial_hd = 4
+racial_hit_die = 8
+level_adjustment = 3
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 7, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual III p.95", reason = "Blackscale Lizardfolk natural armor" } } }, source = { source = "Monster Manual III p.95", reason = "Blackscale Lizardfolk natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Balance", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual III p.95", reason = "Lizardfolk tail balance" } } }, source = { source = "Monster Manual III p.95", reason = "Lizardfolk tail balance" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Jump", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual III p.95", reason = "Lizardfolk racial skill" } } }, source = { source = "Monster Manual III p.95", reason = "Lizardfolk racial skill" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Swim", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual III p.95", reason = "Lizardfolk racial skill" } } }, source = { source = "Monster Manual III p.95", reason = "Lizardfolk racial skill" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Resistance to Acid 5 & Hold Breath (4x Con)" }, source = { source = "Monster Manual III p.95", reason = "Blackscale Lizardfolk traits" } },
+]
+summary = "Large Humanoid (Reptilian) (CR 3; 4d8 RHD + LA +3; Space/Reach 10 ft./10 ft.). Hulking black-dragon-blooded lizardfolk (+8 Str, +4 Con, -2 Int, -2 Cha) with +7 natural armor, 2 claws (1d6) + bite (1d6), Acid Resistance 5, Hold Breath (4x Con), and +4 Balance/Jump/Swim. Favored Class: Barbarian."
+page = 95
+
+[[races]]
+id = "Lizardfolk (Poison Dusk)"
+name = "Poison Dusk Lizardfolk"
+size = "S"
+speed_feet = 30
+creature_type = "Humanoid"
+subtypes = ["Reptilian"]
+ability_adjustments = { DEX = 2, CON = 2, CHA = -2 }
+vision = ["Low-Light"]
+favored_class = "Ranger"
+playability = "playable"
+level_adjustment = 1
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 3, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual III p.96", reason = "Poison Dusk Lizardfolk natural armor" } } }, source = { source = "Monster Manual III p.96", reason = "Poison Dusk Lizardfolk natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Balance", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual III p.96", reason = "Lizardfolk tail balance" } } }, source = { source = "Monster Manual III p.96", reason = "Lizardfolk tail balance" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Jump", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual III p.96", reason = "Lizardfolk racial skill" } } }, source = { source = "Monster Manual III p.96", reason = "Lizardfolk racial skill" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Swim", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual III p.96", reason = "Lizardfolk racial skill" } } }, source = { source = "Monster Manual III p.96", reason = "Lizardfolk racial skill" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Chameleon Skin (+5 Racial Hide Unarmored), Poison Use, & Hold Breath" }, source = { source = "Monster Manual III p.96", reason = "Poison Dusk Lizardfolk traits" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Weapon Familiarity (Bolas, Longbow, Net) & Claws/Bite" }, source = { source = "Monster Manual III p.96", reason = "Poison Dusk Lizardfolk weapons" } },
+]
+summary = "Small Humanoid (Reptilian) (CR 1; LA +1). Stealthy jungle lizardfolk (+2 Dex, +2 Con, -2 Cha; Low-Light Vision) with +3 natural armor, 2 claws (1d3) + bite (1d3), Chameleon Skin (+5 Hide when ~75% skin uncovered), Poison Use, Hold Breath (4x Con), Weapon Familiarity (bolas, longbow, net), and +4 Balance/Jump/Swim. Favored Class: Ranger."
+page = 96
+
+[[races]]
+id = "Lumi"
+name = "Lumi"
+size = "M"
+speed_feet = 30
+creature_type = "Outsider"
+subtypes = ["Extraplanar"]
+ability_adjustments = { STR = 2, CON = 2, WIS = 4 }
+vision = ["Darkvision (60 ft.)", "All-Around Vision"]
+favored_class = "Cleric"
+playability = "playable"
+racial_hd = 2
+racial_hit_die = 8
+level_adjustment = 2
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Search", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual III p.98", reason = "Lumi Floating Head all-around vision" } } }, source = { source = "Monster Manual III p.98", reason = "Lumi Floating Head all-around vision" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Spot", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual III p.98", reason = "Lumi Floating Head all-around vision" } } }, source = { source = "Monster Manual III p.98", reason = "Lumi Floating Head all-around vision" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Body of Light (Ex), Clear Vision (Ex), & Floating Head (Ex)" }, source = { source = "Monster Manual III p.98", reason = "Lumi Positive Energy Plane traits" } },
+]
+summary = "Medium Outsider (Extraplanar [MM3 Errata]) (CR 2; 2d8 RHD + LA +2). Positive-Energy crusader (+2 Str, +2 Con, +4 Wis) with Body of Light (sheds light, cannot become invisible, immune to light/blindness/dazzle), Clear Vision (sees through Magical Darkness), Floating Head (+4 Search/Spot, cannot be flanked, immune to vorpal/strangulation), and Disrupt Undead/Light/Glitterdust/Cure Light Wounds SLAs. Favored Class: Cleric."
+page = 98
+
+[[races]]
+id = "Lurking Strangler"
+name = "Lurking Strangler"
+size = "T"
+speed_feet = 10
+creature_type = "Aberration"
+ability_adjustments = { STR = -4, DEX = 6, CON = 2, INT = -4, WIS = 4, CHA = 2 }
+vision = ["Darkvision (60 ft.)", "All-Around Vision"]
+playability = "non_playable"
+racial_hd = 3
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual III p.100", reason = "Lurking Strangler natural armor" } } }, source = { source = "Monster Manual III p.100", reason = "Lurking Strangler natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Hide", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual III p.100", reason = "Lurking Strangler stealth" } } }, source = { source = "Monster Manual III p.100", reason = "Lurking Strangler stealth" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Move Silently", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual III p.100", reason = "Lurking Strangler stealth" } } }, source = { source = "Monster Manual III p.100", reason = "Lurking Strangler stealth" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Search", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual III p.100", reason = "All-around vision" } } }, source = { source = "Monster Manual III p.100", reason = "All-around vision" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Spot", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual III p.100", reason = "All-around vision" } } }, source = { source = "Monster Manual III p.100", reason = "All-around vision" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Eye Rays (Cause Fear & Sleep), Improved Grab, & Strangle" }, source = { source = "Monster Manual III p.100", reason = "Lurking Strangler attacks" } },
+]
+summary = "Tiny Aberration (CR 2; 3d8 RHD; fly 30 ft. good). Twin-eyeball cord aberration with All-Around Vision (cannot be flanked), Eye Rays (30-ft. ranged touch Cause Fear & Sleep, Will DC 12), Improved Grab & Strangle (suffocates sleeping/panicked prey), and +4 Hide/Move Silently/Search/Spot."
+page = 100

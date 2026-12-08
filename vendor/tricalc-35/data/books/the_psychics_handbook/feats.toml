@@ -1,0 +1,545 @@
+format = "gladius.module"
+
+# ==============================================================================
+# Psychic, Psychic Talent, Metapsychic, and General Feats (Chapter Three, pp. 43–49)
+# ==============================================================================
+
+[[feats]]
+id = "Apport Arrows"
+name = "Apport Arrows"
+feat_types = ["Psychic"]
+requirements = [
+  { stat = { stat = "WIS", min = 13 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Psychic Ability" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Psychoportation" }], excluded = [], min_count = 1 } },
+  { skill_ranks = { specs = [{ name = "Psychic (Apport)", is_type = false, min_ranks = 5 }], min_count = 1 } },
+]
+summary = "1/round non-action when aware, able to see the projectile, and not flat-footed: make a Reflex save (DC 20 + weapon enhancement bonus) to reflexively apport an incoming physical ranged weapon away so it misses (Strain 1, +mass modifier for massive projectiles)."
+page = 43
+
+[[feats]]
+id = "Clairsentience"
+name = "Clairsentience"
+feat_types = ["Psychic", "PsychicTalent"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Psychic Ability" }], excluded = [], min_count = 1 } },
+]
+summary = "Psychic Talent feat: unlocks the ability to learn and use Clairsentience psychic skills (Combat Sense, Cyberkinesis, Enhance Senses, Precognition, Psychometry, and Remote Viewing)."
+page = 43
+
+[[feats]]
+id = "Combat Concentration"
+name = "Combat Concentration"
+feat_types = ["General"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Psychic Ability" }], excluded = [], min_count = 1 } },
+]
+summary = "+4 bonus on Concentration checks made to use a psychic skill on the defensive or while grappled (equivalent to Combat Casting for psychic skills)."
+page = 44
+
+[[feats]]
+id = "Craft Psychic Construct"
+name = "Craft Psychic Construct"
+feat_types = ["ItemCreation", "Psychic"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Psychic Ability" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [
+    { kind = "name", value = "Clairsentience" },
+    { kind = "name", value = "Psychokinesis" },
+    { kind = "name", value = "Psychometabolism" },
+    { kind = "name", value = "Psychoportation" },
+    { kind = "name", value = "Telepathy" },
+  ], excluded = [], min_count = 1 } },
+]
+summary = "Create and empower autonomous invisible Psychic Constructs imbued with psychic talents and skills by investing XP and time."
+page = 44
+
+[[feats]]
+id = "Cure Blindness/Deafness"
+name = "Cure Blindness/Deafness"
+feat_types = ["Psychic"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Psychic Ability" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Psychometabolism" }], excluded = [], min_count = 1 } },
+  { skill_ranks = { specs = [{ name = "Psychic (Psychic Healing)", is_type = false, min_ranks = 5 }], min_count = 1 } },
+]
+summary = "Use a DC 15 Psychic (Psychic Healing) check to restore sight or hearing to a creature with damaged (not missing) eyes or ears (Strain 5)."
+page = 44
+
+[[feats]]
+id = "Cure Disease"
+name = "Cure Disease"
+feat_types = ["Psychic"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Psychic Ability" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Psychometabolism" }], excluded = [], min_count = 1 } },
+  { skill_ranks = { specs = [{ name = "Psychic (Psychic Healing)", is_type = false, min_ranks = 5 }], min_count = 1 } },
+]
+summary = "Eliminate a disease affecting a living creature (including yourself) with a Psychic (Psychic Healing) check against the disease's save DC (Strain 5)."
+page = 44
+
+[[feats]]
+id = "Cure Poison"
+name = "Cure Poison"
+feat_types = ["Psychic"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Psychic Ability" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Psychometabolism" }], excluded = [], min_count = 1 } },
+  { skill_ranks = { specs = [{ name = "Psychic (Psychic Healing)", is_type = false, min_ranks = 5 }], min_count = 1 } },
+]
+summary = "Neutralize and remove poison affecting a living creature (including yourself) with a Psychic (Psychic Healing) check against the poison's save DC (Strain 5)."
+page = 44
+
+[[feats]]
+id = "Dimensional Shift"
+name = "Dimensional Shift"
+feat_types = ["Psychic", "PsychicTalent"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Psychic Ability" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Psychoportation" }], excluded = [], min_count = 1 } },
+]
+summary = "Psychic Talent feat: unlocks the ability to learn the Psychic (Dimensional Shift) skill for planar travel."
+page = 44
+
+[[feats]]
+id = "Direct Talent"
+name = "Direct Talent"
+feat_types = ["Psychic", "Metapsychic"]
+repeatable = true
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Psychic Ability" }], excluded = [], min_count = 1 } },
+]
+summary = "Choose one psychic skill you possess that normally requires mental contact; you can use it with line of sight alone without establishing mental contact (target's Psychic Shield still applies; Strain: 2x normal)."
+page = 44
+
+[[feats]]
+id = "Divert Teleport (Psychic's Handbook)"
+name = "Divert Teleport (Psychic's Handbook)"
+feat_types = ["Psychic"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Psychic Ability" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Psychoportation" }], excluded = [], min_count = 1 } },
+  { skill_ranks = { specs = [
+    { name = "Psychic (Psychic Sense)", is_type = false, min_ranks = 5 },
+    { name = "Psychic (Apport)", is_type = false, min_ranks = 10 },
+  ], min_count = 2 } },
+]
+summary = "1/round reaction when sensing incoming or outgoing teleportation/apportation: win an opposed Psychic (Apport) check vs. the teleporter's check, then roll an Apport check to redirect the destination (creatures get a Will save; Strain: Apport cost + 2)."
+page = 45
+
+[[feats]]
+id = "Empower Talent"
+name = "Empower Talent"
+feat_types = ["Psychic", "Metapsychic"]
+requirements = [
+  { stat = { stat = "WIS", min = 13 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Psychic Ability" }], excluded = [], min_count = 1 } },
+]
+summary = "Increase all variable numeric effects of a psychic skill to 150% of normal (Strain: 2x normal, or 1 if base strain is 0)."
+page = 45
+
+[[feats]]
+id = "Energy Shield"
+name = "Energy Shield"
+feat_types = ["Psychic"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Psychic Ability" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Psychokinesis" }], excluded = [], min_count = 1 } },
+  { skill_ranks = { specs = [{ name = "Psychic (Telekinesis)", is_type = false, min_ranks = 7 }], min_count = 1 } },
+]
+summary = "Reaction when dealt energy damage: make a Fortitude save (DC 10 + damage dealt) to harmlessly dissipate the energy and take no damage (Strain 0)."
+page = 45
+
+[[feats]]
+id = "Erase Signature"
+name = "Erase Signature"
+feat_types = ["Psychic"]
+requirements = [
+  { stat = { stat = "WIS", min = 13 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Psychic Ability" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [
+    { kind = "name", value = "Clairsentience" },
+    { kind = "name", value = "Telepathy" },
+  ], excluded = [], min_count = 1 } },
+  { skill_ranks = { specs = [{ name = "Psychic (Psychic Sense)", is_type = false, min_ranks = 1 }], min_count = 1 } },
+]
+summary = "Full-round action: permanently erase any lingering psychic signature you can detect with Psychic (Psychic Sense) (Strain 1)."
+page = 45
+
+[[feats]]
+id = "Extend Talent"
+name = "Extend Talent"
+feat_types = ["Psychic", "Metapsychic"]
+repeatable = true
+requirements = [
+  { stat = { stat = "WIS", min = 13 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Psychic Ability" }], excluded = [], min_count = 1 } },
+]
+summary = "Reduce the DC and strain penalties for affecting multiple targets with a psychic skill by 2, allowing one additional target at no extra DC or strain (repeatable; stacks)."
+page = 45
+
+[[feats]]
+id = "Flight"
+name = "Flight"
+feat_types = ["Psychic"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Psychic Ability" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Psychokinesis" }], excluded = [], min_count = 1 } },
+  { skill_ranks = { specs = [{ name = "Psychic (Telekinesis)", is_type = false, min_ranks = 1 }], min_count = 1 } },
+]
+summary = "Using Psychic (Telekinesis) to lift and fly yourself is DC 20 instead of DC 30 and costs only 2 strain instead of 8."
+page = 45
+
+[[feats]]
+id = "Greater Psychic Focus"
+name = "Greater Psychic Focus"
+feat_types = ["Psychic"]
+repeatable = true
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Psychic Ability" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Psychic Focus" }], excluded = [], min_count = 1 } },
+]
+summary = "Choose a Psychic Talent you already selected for Psychic Focus: increase the save DC of all skills in that talent by +4 total (replaces Psychic Focus's +2; repeatable for different talents)."
+page = 45
+
+[[feats]]
+id = "Imbue Item"
+name = "Imbue Item"
+feat_types = ["ItemCreation", "Psychic"]
+requirements = [
+  { class_requirement = { specs = [{ kind = "class", value = { class_id = "Psychic", min_level = 3 } }], min_count = 1 } },
+]
+summary = "Imbue psychic impressions, crystals, and elixirs into objects and locations by expending XP, gold, and psychic skill checks."
+page = 45
+
+[[feats]]
+id = "Imbue Weapon"
+name = "Imbue Weapon"
+feat_types = ["Psychic"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Psychic Ability" }], excluded = [], min_count = 1 } },
+]
+summary = "Full-round action: imbue a melee weapon (or Psychic Weapon) for 1 round/character level so it deals +1d8 damage per 6 character levels (min +1d8), counts as magic for DR, and can parry psychic weapons (Strain 3)."
+page = 45
+
+[[feats]]
+id = "Maximize Talent"
+name = "Maximize Talent"
+feat_types = ["Psychic", "Metapsychic"]
+requirements = [
+  { stat = { stat = "WIS", min = 13 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Psychic Ability" }], excluded = [], min_count = 1 } },
+]
+summary = "Maximize all variable numeric die effects of a psychic skill (other than the skill check itself; Strain: 2x normal, or 1 if base strain is 0)."
+page = 46
+
+[[feats]]
+id = "Mental Fortitude"
+name = "Mental Fortitude"
+feat_types = ["General"]
+repeatable = true
+requirements = [
+  { stat = { stat = "WIS", min = 13 } },
+]
+summary = "Gain Mental Damage Reduction 1 against direct psychic attacks (lethal, nonlethal, and ability damage, but not self-inflicted strain). Repeatable and stacks up to your Wisdom modifier."
+page = 46
+
+[[feats]]
+id = "Mental Recovery"
+name = "Mental Recovery"
+feat_types = ["Psychic"]
+requirements = [
+  { stat = { stat = "WIS", min = 13 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Psychic Ability" }], excluded = [], min_count = 1 } },
+]
+summary = "Add your Wisdom bonus to your natural hourly recovery rate of nonlethal damage caused by psychic strain."
+page = 46
+
+[[feats]]
+id = "Mind Over Matter"
+name = "Mind Over Matter"
+feat_types = ["Psychic"]
+requirements = [
+  { stat = { stat = "WIS", min = 13 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Psychic Ability" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Psychometabolism" }], excluded = [], min_count = 1 } },
+]
+summary = "Add your Wisdom bonus to the hit points you recover per day of natural rest."
+page = 46
+
+[[feats]]
+id = "Mind Switch (Psychic's Handbook)"
+name = "Mind Switch (Psychic's Handbook)"
+feat_types = ["Psychic", "PsychicTalent"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Psychic Ability" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Telepathy" }], excluded = [], min_count = 1 } },
+]
+summary = "Psychic Talent feat: unlocks the ability to learn the Psychic (Mind Switch) skill to exchange minds with another creature."
+page = 46
+
+[[feats]]
+id = "Mind Trap (Psychic's Handbook)"
+name = "Mind Trap (Psychic's Handbook)"
+feat_types = ["Psychic"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Psychic Ability" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Telepathy" }], excluded = [], min_count = 1 } },
+  { skill_ranks = { specs = [{ name = "Psychic (Psychic Shield)", is_type = false, min_ranks = 7 }], min_count = 1 } },
+]
+summary = "1/round reaction when an attacker fails to overcome your Psychic Shield: immediately use any standard- or move-action psychic skill against that attacker at normal DC and strain, treating mental contact as established."
+page = 46
+
+[[feats]]
+id = "Multitasking (Psychic's Handbook)"
+name = "Multitasking (Psychic's Handbook)"
+feat_types = ["Psychic"]
+repeatable = true
+requirements = [
+  { stat = { stat = "WIS", min = 13 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Psychic Ability" }], excluded = [], min_count = 1 } },
+]
+summary = "Reduce the DC penalty on Concentration and psychic skill checks for maintaining active psychic skills by 2, allowing one maintained skill at no penalty (repeatable; stacks)."
+page = 46
+
+[[feats]]
+id = "Psychic Ability"
+name = "Psychic Ability"
+feat_types = ["General", "Psychic"]
+summary = "Unlocks psychic potential, allowing you to acquire Psychic and Metapsychic feats and to learn and use Psychic (Psychic Sense) and Psychic (Psychic Shield) (Green Ronin OGL subsystem)."
+page = 46
+
+[[feats]]
+id = "Psychic Channeling"
+name = "Psychic Channeling"
+feat_types = ["Psychic"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Psychic Ability" }], excluded = [], min_count = 1 } },
+]
+summary = "Expend a prepared spell or unused spell slot when invoking a psychic skill to reduce the skill's strain cost by (spell level squared), to a minimum of 0."
+page = 46
+
+[[feats]]
+id = "Psychic Companion"
+name = "Psychic Companion"
+feat_types = ["Psychic"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Psychic Ability" }], excluded = [], min_count = 1 } },
+]
+summary = "Apply the Psychic Creature template to your animal companion or familiar; you may spend your own skill points and feat slots to purchase psychic skill ranks and psychic feats for it."
+page = 47
+
+[[feats]]
+id = "Psychic Focus"
+name = "Psychic Focus"
+feat_types = ["Psychic"]
+repeatable = true
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Psychic Ability" }], excluded = [], min_count = 1 } },
+]
+summary = "Choose a Psychic Talent (Clairsentience, Psychokinesis, Psychometabolism, Psychoportation, or Telepathy): add +2 to the saving throw DCs of all skills from that talent (repeatable for different talents)."
+page = 47
+
+[[feats]]
+id = "Psychic Invisibility"
+name = "Psychic Invisibility"
+feat_types = ["Psychic"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Psychic Ability" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Telepathy" }], excluded = [], min_count = 1 } },
+  { skill_ranks = { specs = [{ name = "Psychic (Mental Contact)", is_type = false, min_ranks = 6 }], min_count = 1 } },
+]
+summary = "Move action: block your presence from minds with Int 1+, becoming invisible to them for 10 rounds (1 minute) or until you attack (maintainable for +3 strain; Strain 3)."
+page = 47
+
+[[feats]]
+id = "Psychic Link"
+name = "Psychic Link"
+feat_types = ["Psychic"]
+repeatable = true
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Psychic Ability" }], excluded = [], min_count = 1 } },
+]
+summary = "Maintain continuous automatic Mental Contact with another willing character who also has Psychic Link; if both have ranks in Psychic (Mental Contact), deepen it to full rapport as a full-round action."
+page = 47
+
+[[feats]]
+id = "Psychic Reflection"
+name = "Psychic Reflection"
+feat_types = ["Psychic"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Psychic Ability" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Telepathy" }], excluded = [], min_count = 1 } },
+  { skill_ranks = { specs = [{ name = "Psychic (Psychic Shield)", is_type = false, min_ranks = 8 }], min_count = 1 } },
+]
+summary = "Reaction when your Psychic Shield blocks a psychic effect: win a second opposed Psychic Shield check vs. the attacker's skill check to reflect the effect back onto the attacker under your control (Strain 4)."
+page = 47
+
+[[feats]]
+id = "Psychic Severance"
+name = "Psychic Severance"
+feat_types = ["Psychic"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Psychic Ability" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Telepathy" }], excluded = [], min_count = 1 } },
+  { skill_ranks = { specs = [{ name = "Psychic (Psychic Surgery)", is_type = false, min_ranks = 10 }], min_count = 1 } },
+]
+summary = "Full-round action while in mental contact: make a DC 30 Psychic (Psychic Surgery) check (Will negates) to suppress all psychic talents and skills of the target (daily Will save to recover, or permanent if 3,000 XP is spent; Strain 15)."
+page = 48
+
+[[feats]]
+id = "Psychic Stamina"
+name = "Psychic Stamina"
+feat_types = ["Psychic"]
+requirements = [
+  { stat = { stat = "WIS", min = 13 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Psychic Ability" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Psychometabolism" }], excluded = [], min_count = 1 } },
+]
+summary = "Use your Wisdom modifier instead of your Constitution modifier to determine bonus hit points per level (including retroactively for prior levels) whenever your Wisdom modifier is higher."
+page = 48
+
+[[feats]]
+id = "Psychic Weapon"
+name = "Psychic Weapon"
+feat_types = ["Psychic", "PsychicTalent"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Psychic Ability" }], excluded = [], min_count = 1 } },
+]
+summary = "Psychic Talent feat: unlocks the ability to learn the Psychic (Psychic Weapon) skill to manifest a blade of pure mental force."
+page = 48
+
+[[feats]]
+id = "Psychokinesis"
+name = "Psychokinesis"
+feat_types = ["Psychic", "PsychicTalent"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Psychic Ability" }], excluded = [], min_count = 1 } },
+]
+summary = "Psychic Talent feat: unlocks the ability to learn and use Psychokinesis skills (Cryokinesis, Electrokinesis, Photokinesis, Pyrokinesis, Telekinesis, Telekinetic Blast, Telekinetic Grip, and Telekinetic Shield)."
+page = 48
+
+[[feats]]
+id = "Psychometabolism"
+name = "Psychometabolism"
+feat_types = ["Psychic", "PsychicTalent"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Psychic Ability" }], excluded = [], min_count = 1 } },
+]
+summary = "Psychic Talent feat: unlocks the ability to learn and use Psychometabolism skills (Adaptation, Body Control, Drain Ability, Drain Power, Drain Vitality, Enhance Ability, Enhance Senses, Life Drain, Life Extension, and Psychic Healing)."
+page = 48
+
+[[feats]]
+id = "Psychoportation"
+name = "Psychoportation"
+feat_types = ["Psychic", "PsychicTalent"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Psychic Ability" }], excluded = [], min_count = 1 } },
+]
+summary = "Psychic Talent feat: unlocks the ability to learn and use Psychoportation skills (Apport, Blink Teleport, Dimensional Phase, and Teleport)."
+page = 48
+
+[[feats]]
+id = "Quicken Talent"
+name = "Quicken Talent"
+feat_types = ["Psychic", "Metapsychic"]
+requirements = [
+  { stat = { stat = "WIS", min = 15 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Psychic Ability" }], excluded = [], min_count = 1 } },
+]
+summary = "1/round: use a full-round psychic skill as a standard action, or a standard-action psychic skill as a move action (Strain: 2x normal, or 1 if base strain is 0)."
+page = 48
+
+[[feats]]
+id = "Reduced Strain"
+name = "Reduced Strain"
+feat_types = ["Psychic", "Metapsychic"]
+repeatable = true
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Psychic Ability" }], excluded = [], min_count = 1 } },
+  { skill_ranks = { specs = [{ name = "Psychic", is_type = true, min_ranks = 5 }], min_count = 1 } },
+]
+summary = "Choose one psychic skill in which you have at least 5 ranks: halve its total strain cost (rounded down, minimum 0) after all other modifiers (repeatable for different psychic skills)."
+page = 48
+
+[[feats]]
+id = "Sensitive"
+name = "Sensitive"
+feat_types = ["Psychic"]
+requirements = [
+  { stat = { stat = "WIS", min = 13 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Psychic Ability" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Telepathy" }], excluded = [], min_count = 1 } },
+]
+summary = "+2 bonus on Bluff, Diplomacy, Intimidate, and Sense Motive checks against creatures with Int 4+ that lack ranks in Psychic (Psychic Shield) (stacks with Empathy)."
+page = 48
+
+[[feats]]
+id = "Shield Penetration"
+name = "Shield Penetration"
+feat_types = ["Psychic"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Psychic Ability" }], excluded = [], min_count = 1 } },
+]
+summary = "+2 bonus on psychic skill checks made to overcome a target's Psychic (Psychic Shield)."
+page = 49
+
+[[feats]]
+id = "Skill Aptitude"
+name = "Skill Aptitude"
+feat_types = ["General"]
+repeatable = true
+summary = "Choose two cross-class skills; those two skills permanently become class skills for you."
+page = 49
+
+[[feats]]
+id = "Subtle Talent"
+name = "Subtle Talent"
+feat_types = ["Psychic", "Metapsychic"]
+requirements = [
+  { stat = { stat = "WIS", min = 13 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Psychic Ability" }], excluded = [], min_count = 1 } },
+]
+summary = "Mute the psychic signature of a psychic skill so it cannot be detected while in use or traced afterward via Psychic (Psychic Sense) (Strain: 2x normal, or 1 if base strain is 0)."
+page = 49
+
+[[feats]]
+id = "Telepathy"
+name = "Telepathy"
+feat_types = ["Psychic", "PsychicTalent"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Psychic Ability" }], excluded = [], min_count = 1 } },
+]
+summary = "Psychic Talent feat: unlocks the ability to learn and use Telepathy skills (Domination, Drain Emotion, Dreamwalk, Empathic Projection, Empathy, Illusion, Mental Contact, Mind Reading, Psychic Blast, Psychic Static, Psychic Surgery, Sense Minds, Sleep, and Suggestion)."
+page = 49
+
+[[feats]]
+id = "Truth Reading"
+name = "Truth Reading"
+feat_types = ["Psychic"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Psychic Ability" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Telepathy" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Sensitive" }], excluded = [], min_count = 1 } },
+]
+summary = "Automatically detect deliberate falsehoods spoken by an Int 4+ creature up to [Wis bonus] times per conversation for free, and for 1 strain per additional statement checked."
+page = 49
+
+[[feats]]
+id = "Widen Talent"
+name = "Widen Talent"
+feat_types = ["Psychic", "Metapsychic"]
+requirements = [
+  { stat = { stat = "WIS", min = 13 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Psychic Ability" }], excluded = [], min_count = 1 } },
+]
+summary = "Expand a single-target psychic skill into a burst of radius up to (2 x skill ranks) feet, rolling one skill check against all targets in the burst (Strain: 2x normal, or 1 if base strain is 0)."
+page = 49
+
+[[feats]]
+id = "Wild Talent (Psychic's Handbook)"
+name = "Wild Talent (Psychic's Handbook)"
+feat_types = ["General"]
+repeatable = true
+summary = "Unlock one specific basic psychic skill without needing Psychic Ability or its Psychic Talent feat (does not grant untrained Psychic Sense/Shield or make the chosen skill a class skill; repeatable for different skills)."
+page = 49

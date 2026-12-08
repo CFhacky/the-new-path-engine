@@ -1,0 +1,606 @@
+format = "gladius.module"
+
+# ==============================================================================
+# D&D 3.0e (3.5e-Adapted) Deities and Demigods — Chapter 2: Salient Divine
+# Abilities A–D (51 [Salient Divine] Feats, pp. 32–42, + 3.5e Divine SRD)
+#
+# Cross-Book Homonym Disambiguation:
+#   - `Arcane Mastery (Salient Divine)` (disambiguated from Complete Arcane's
+#     mortal `Arcane Mastery` feat).
+#   - `Divine Shield (Salient Divine)` (disambiguated from Complete Warrior's
+#     mortal `Divine Shield` feat).
+# ==============================================================================
+
+[[feats]]
+id = "Alter Form"
+name = "Alter Form"
+feat_types = ["Salient Divine"]
+requirements = [
+  { variable = { name = "DivineRank", min = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Alter Size" }], excluded = [], min_count = 1 } },
+]
+summary = "Move action at will: assume the form of any humanoid (any size via Alter Size), retaining all your own hit points, saves, attacks, ability scores, and divine abilities while gaining the assumed form's physical movement modes and natural weapons."
+page = 32
+
+[[feats]]
+id = "Alter Reality"
+name = "Alter Reality"
+feat_types = ["Salient Divine"]
+requirements = [
+  { variable = { name = "DivineRank", min = 1 } },
+  { stat = { stat = "CHA", min = 29 } },
+]
+summary = "Duplicate any spell of 9th level or lower (standard action, DC 20 + rank + Cha mod), render nonmagical effects permanent, reshape landscapes, or create temporary nonmagical objects (up to 100 lb./rank, 20 cu. ft./rank for 1 day/rank) or temporary magic items (1 min/rank); requires 10 minutes of rest after non-spell uses."
+page = 34
+
+[[feats]]
+id = "Alter Size"
+name = "Alter Size"
+feat_types = ["Salient Divine"]
+requirements = [
+  { variable = { name = "DivineRank", min = 1 } },
+]
+summary = "Free action at will: assume any size from Fine to Colossal (size modifiers to AC, attack rolls, grapple, and Hide apply, with up to +16 divine bonus to Strength when enlarging, without changing base ability scores)."
+page = 34
+
+[[feats]]
+id = "Annihilating Strike"
+name = "Annihilating Strike"
+feat_types = ["Salient Divine"]
+requirements = [
+  { variable = { name = "DivineRank", min = 11 } },
+  { stat = { stat = "STR", min = 25 } },
+  { total_bab = { min = 20 } },
+]
+summary = "Any creature or object struck by your physical melee or natural attack must succeed on a Fortitude save (DC 10 + 1/2 HD + Str mod + Divine Rank) or be utterly obliterated into dust (up to 1,000 cu. ft. of nonliving matter destroyed; deities of equal or higher rank are immune)."
+page = 34
+
+[[feats]]
+id = "Arcane Mastery (Salient Divine)"
+name = "Arcane Mastery (Salient Divine)"
+feat_types = ["Salient Divine"]
+requirements = [
+  { variable = { name = "DivineRank", min = 1 } },
+  { stat = { stat = "INT", min = 29 } },
+  { spell_type = { specs = [{ spell_type = "Arcane", min_level = 1 }], count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Spell Mastery" }], excluded = [], min_count = 1 } },
+]
+summary = "Prepare any Wizard spell without a spellbook as if you had Spell Mastery for every spell in existence, and invent new arcane spells instantaneously without research time or gold."
+page = 34
+
+[[feats]]
+id = "Area Divine Shield"
+name = "Area Divine Shield"
+feat_types = ["Salient Divine"]
+requirements = [
+  { variable = { name = "DivineRank", min = 6 } },
+  { stat = { stat = "CHA", min = 29 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Divine Shield (Salient Divine)" }], excluded = [], min_count = 1 } },
+]
+summary = "Extend your Salient Divine Shield over any chosen targets within (10 x Divine Rank) feet (or a 10-ft./rank radius), absorbing 10 damage per Divine Rank across all protected allies."
+page = 35
+
+[[feats]]
+id = "Automatic Metamagic"
+name = "Automatic Metamagic"
+feat_types = ["Salient Divine"]
+repeatable = true
+requirements = [
+  { variable = { name = "DivineRank", min = 1 } },
+  { any = [
+    { spell_type = { specs = [{ spell_type = "Arcane", min_level = 1 }], count = 1 } },
+    { spell_type = { specs = [{ spell_type = "Divine", min_level = 1 }], count = 1 } },
+  ] },
+]
+summary = "Choose one metamagic feat and one spellcasting class; apply that metamagic feat spontaneously to that class's spells without increasing casting time or spell slot level (subject to effective slot limits by rank). Repeatable for other metamagic feats or classes."
+page = 35
+
+[[feats]]
+id = "Avatar"
+name = "Avatar"
+feat_types = ["Salient Divine"]
+requirements = [
+  { variable = { name = "DivineRank", min = 6 } },
+  { stat = { stat = "CHA", min = 29 } },
+]
+summary = "Create and simultaneously control up to 5 (Lesser), 10 (Intermediate), or 20 (Greater) avatars on any plane (1 year to create or replace; each avatar has half your Divine Rank and matching Salient Divine Abilities)."
+page = 35
+
+[[feats]]
+id = "Banestrike"
+name = "Banestrike"
+feat_types = ["Salient Divine"]
+repeatable = true
+requirements = [
+  { variable = { name = "DivineRank", min = 1 } },
+  { total_bab = { min = 20 } },
+]
+summary = "Designate one creature type (or outsider/humanoid subtype); every weapon or natural attack you make against that type gains +4 attack bonus and +4d6 bonus damage. Repeatable for additional creature types."
+page = 36
+
+[[feats]]
+id = "Battlesense"
+name = "Battlesense"
+feat_types = ["Salient Divine"]
+requirements = [
+  { variable = { name = "DivineRank", min = 1 } },
+]
+summary = "You can never be surprised or flat-footed, always retain your Dexterity bonus to AC, and cannot be flanked except by a Rogue of higher Divine Rank."
+page = 36
+
+[[feats]]
+id = "Call Creatures"
+name = "Call Creatures"
+feat_types = ["Salient Divine"]
+repeatable = true
+requirements = [
+  { variable = { name = "DivineRank", min = 1 } },
+]
+summary = "Choose one portfolio-linked creature kind; call up to Divine Rank such creatures per day (each with base CR <= Divine Rank) from anywhere across the planes to serve willingly."
+page = 36
+
+[[feats]]
+id = "Clearsight"
+name = "Clearsight"
+feat_types = ["Salient Divine"]
+requirements = [
+  { variable = { name = "DivineRank", min = 6 } },
+  { stat = { stat = "WIS", min = 29 } },
+]
+summary = "Continuous True Seeing out to (10 x Divine Rank) feet around your body (not through remote sensing), piercing all darkness, blur, displacement, invisibility, illusions, polymorphed forms, and Ethereal creatures (contested vs. divine illusions by Divine Rank)."
+page = 36
+
+[[feats]]
+id = "Command Plants"
+name = "Command Plants"
+feat_types = ["Salient Divine"]
+requirements = [
+  { variable = { name = "DivineRank", min = 1 } },
+]
+summary = "Charm up to (10 x Divine Rank) HD of plant creatures within (10 x Divine Rank) feet (Will DC 10 + Cha mod + rank), or continuously animate/entangle/accelerate ordinary vegetation across a 1-mile/rank radius."
+page = 36
+
+[[feats]]
+id = "Control Creatures"
+name = "Control Creatures"
+feat_types = ["Salient Divine"]
+repeatable = true
+requirements = [
+  { variable = { name = "DivineRank", min = 1 } },
+]
+summary = "Choose one portfolio-linked creature kind; command or dominate up to Divine Rank creatures of that kind per day within line of sight or remote sensing (Will DC 10 + Cha mod + Divine Rank negates)."
+page = 37
+
+[[feats]]
+id = "Craft Artifact"
+name = "Craft Artifact"
+feat_types = ["Salient Divine"]
+requirements = [
+  { variable = { name = "DivineRank", min = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Craft Magic Arms and Armor" }, { kind = "name", value = "Craft Rod" }, { kind = "name", value = "Craft Staff" }, { kind = "name", value = "Craft Wand" }, { kind = "name", value = "Craft Wondrous Item" }, { kind = "name", value = "Forge Ring" }, { kind = "name", value = "Scribe Scroll" }], excluded = [], min_count = 7 } },
+]
+summary = "Allows a Demigod, Lesser Deity, or Intermediate Deity to craft minor and major artifacts (normally restricted to Greater Deities), including weapons/armor exceeding +5/+10 limits."
+page = 37
+
+[[feats]]
+id = "Create Object"
+name = "Create Object"
+feat_types = ["Salient Divine"]
+requirements = [
+  { variable = { name = "DivineRank", min = 6 } },
+  { stat = { stat = "INT", min = 29 } },
+]
+summary = "Full-round action at will: permanently conjure one or more simple nonmagical objects totaling up to (100 x Divine Rank) lb. or (20 x Divine Rank) cu. ft. out of nothing."
+page = 37
+
+[[feats]]
+id = "Create Greater Object"
+name = "Create Greater Object"
+feat_types = ["Salient Divine"]
+requirements = [
+  { variable = { name = "DivineRank", min = 11 } },
+  { stat = { stat = "INT", min = 29 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Create Object" }], excluded = [], min_count = 1 } },
+]
+summary = "Increases Create Object capacity to (1,000 x Divine Rank) lb. or (200 x Divine Rank) cu. ft. and allows creating complex mechanical items, precious metals/gems, and masterwork weapons/armor."
+page = 37
+
+[[feats]]
+id = "Divine Air Mastery"
+name = "Divine Air Mastery"
+feat_types = ["Salient Divine"]
+requirements = [
+  { variable = { name = "DivineRank", min = 1 } },
+  { domain = { names = ["Air"] } },
+]
+summary = "Gain +Divine Rank competence bonus on attack and damage rolls when both you and your foe are airborne, gain a fly speed equal to your land speed (perfect maneuverability), and control wind speed within (10 x Divine Rank) feet as a free action."
+page = 37
+
+[[feats]]
+id = "Divine Archery"
+name = "Divine Archery"
+feat_types = ["Salient Divine"]
+requirements = [
+  { variable = { name = "DivineRank", min = 1 } },
+  { stat = { stat = "DEX", min = 29 } },
+  { total_bab = { min = 20 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Far Shot" }, { kind = "name", value = "Point Blank Shot" }], excluded = [], min_count = 2 } },
+]
+summary = "Fire ranged weapons at any target within line of sight (even via remote sensing on the same plane!) with no range-increment penalties, ignoring all cover and concealment bonuses."
+page = 38
+
+[[feats]]
+id = "Divine Armor Mastery"
+name = "Divine Armor Mastery"
+feat_types = ["Salient Divine"]
+requirements = [
+  { variable = { name = "DivineRank", min = 1 } },
+  { armor_prof = { categories = ["light", "medium"] } },
+]
+summary = "Ignore maximum Dexterity limits, armor check penalties, arcane spell failure, and speed reductions for all armor you wear, and increase your worn armor's AC bonus by one-half your Divine Rank."
+page = 38
+
+[[feats]]
+id = "Divine Bard"
+name = "Divine Bard"
+feat_types = ["Salient Divine"]
+requirements = [
+  { variable = { name = "DivineRank", min = 1 } },
+  { class_requirement = { specs = [{ kind = "class", value = { class_id = "Bard", min_level = 20 } }], min_count = 1 } },
+]
+summary = "Activate bardic music as a free action (unlimited uses/day), double all numerical bonuses of Inspire Courage/Competence/Greatness, add Divine Rank to Bardic Knowledge checks, and affect even creatures immune to mind-affecting effects of lower rank."
+page = 38
+
+[[feats]]
+id = "Divine Battle Mastery"
+name = "Divine Battle Mastery"
+feat_types = ["Salient Divine"]
+requirements = [
+  { variable = { name = "DivineRank", min = 1 } },
+  { stat = { stat = "DEX", min = 13 } },
+  { stat = { stat = "INT", min = 13 } },
+  { class_requirement = { specs = [{ kind = "class", value = { class_id = "Fighter", min_level = 20 } }], min_count = 1 } },
+  { domain = { names = ["War"] } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Combat Expertise" }, { kind = "name", value = "Combat Reflexes" }, { kind = "name", value = "Dodge" }, { kind = "name", value = "Mobility" }, { kind = "name", value = "Spring Attack" }, { kind = "name", value = "Whirlwind Attack" }], excluded = [], min_count = 6 } },
+]
+summary = "Make unlimited attacks of opportunity per round, never provoke AoOs for movement or combat maneuvers, and deliver a full Whirlwind Attack against all foes within reach as a standard Attack action (or combine it with Spring Attack)."
+page = 38
+
+[[feats]]
+id = "Divine Blast"
+name = "Divine Blast"
+feat_types = ["Salient Divine"]
+requirements = [
+  { variable = { name = "DivineRank", min = 1 } },
+  { stat = { stat = "CHA", min = 29 } },
+]
+summary = "Fire a ray of pure divine power up to 1 mile/Divine Rank (3 + Cha mod/day, ranged touch, no save, ignores SR and energy immunities; shatters Prismatic Sphere/Wall of Force) dealing up to (1d12 x [Divine Rank + Cha mod]) damage."
+page = 38
+
+[[feats]]
+id = "Divine Blessing"
+name = "Divine Blessing"
+feat_types = ["Salient Divine"]
+repeatable = true
+requirements = [
+  { variable = { name = "DivineRank", min = 1 } },
+]
+summary = "Choose one ability score in which you have 40+; grant up to Divine Rank mortal creatures at a time a sacred/profane bonus (+2 to +12 based on rank) to that ability score for 1 day."
+page = 38
+
+[[feats]]
+id = "Divine Celerity"
+name = "Divine Celerity"
+feat_types = ["Salient Divine"]
+requirements = [
+  { variable = { name = "DivineRank", min = 1 } },
+  { stat = { stat = "DEX", min = 29 } },
+]
+summary = "Act as if continuously Hasted (+1 extra attack on full attack, +4 haste AC in 3.0e / +1 attack & dodge AC in 3.5e, doubled base speeds) without limit."
+page = 39
+
+[[feats]]
+id = "Divine Creation"
+name = "Divine Creation"
+feat_types = ["Salient Divine"]
+requirements = [
+  { variable = { name = "DivineRank", min = 16 } },
+  { stat = { stat = "INT", min = 29 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Create Greater Object" }, { kind = "name", value = "Create Object" }], excluded = [], min_count = 2 } },
+]
+summary = "Create vast permanent structures, fortresses, islands, demiplanes, or entire ecosystems (requiring 10 minutes to several days of rest depending on cosmic scale)."
+page = 39
+
+[[feats]]
+id = "Divine Dodge"
+name = "Divine Dodge"
+feat_types = ["Salient Divine"]
+requirements = [
+  { variable = { name = "DivineRank", min = 1 } },
+  { stat = { stat = "DEX", min = 29 } },
+]
+summary = "Any physical weapon, touch attack, or targeted spell/ray directed at you suffers a (50 + Divine Rank)% miss chance (does not stack with Blink/Displacement; overcome only by a deity of equal or higher Divine Rank)."
+page = 39
+
+[[feats]]
+id = "Divine Druid"
+name = "Divine Druid"
+feat_types = ["Salient Divine"]
+requirements = [
+  { variable = { name = "DivineRank", min = 1 } },
+  { class_requirement = { specs = [{ kind = "class", value = { class_id = "Druid", min_level = 20 } }], min_count = 1 } },
+]
+summary = "Assume any Animal, Plant, or Elemental Wild Shape of any size as a move action unlimited times per day (retaining divine abilities and casting spells freely while wild shaped) and gain Wild Empathy +Divine Rank."
+page = 39
+
+[[feats]]
+id = "Divine Earth Mastery"
+name = "Divine Earth Mastery"
+feat_types = ["Salient Divine"]
+requirements = [
+  { variable = { name = "DivineRank", min = 1 } },
+  { domain = { names = ["Earth"] } },
+]
+summary = "Gain +Divine Rank insight bonus on attack and damage rolls when both you and your foe touch the ground, gain Earth Glide through solid stone/metal at full land speed, and reshape stone within (10 x Divine Rank) feet at will."
+page = 39
+
+[[feats]]
+id = "Divine Fast Healing"
+name = "Divine Fast Healing"
+feat_types = ["Salient Divine"]
+repeatable = true
+requirements = [
+  { variable = { name = "DivineRank", min = 1 } },
+  { any = [
+    { stat = { stat = "CON", min = 29 } },
+    { special_ability = { prefixes = ["Fast Healing"], min_count = 1 } },
+  ] },
+]
+summary = "Gain Fast Healing (20 + Divine Rank), or increase existing Fast Healing by +(20 + Divine Rank); lost limbs reattach instantly or regrow in 1 round. Repeatable; stacks."
+page = 39
+
+[[feats]]
+id = "Divine Fire Mastery"
+name = "Divine Fire Mastery"
+feat_types = ["Salient Divine"]
+requirements = [
+  { variable = { name = "DivineRank", min = 1 } },
+  { domain = { names = ["Fire"] } },
+]
+summary = "Gain immunity to fire (even divine fire from lower-rank deities), add +Divine Rank fire damage to all melee attacks, and surround yourself with a (10 x Divine Rank)-ft. aura dealing (2d6 + Divine Rank) fire damage per round."
+page = 40
+
+[[feats]]
+id = "Divine Glibness"
+name = "Divine Glibness"
+feat_types = ["Salient Divine"]
+requirements = [
+  { variable = { name = "DivineRank", min = 1 } },
+  { stat = { stat = "CHA", min = 29 } },
+  { domain = { names = ["Trickery"] } },
+  { skill_ranks = { specs = [{ name = "Bluff", is_type = false, min_ranks = 40 }], min_count = 1 } },
+]
+summary = "Speak persuasive commands duplicating Suggestion at will (Will DC 10 + Cha mod + Divine Rank; bypasses lower-rank mind-affecting immunities) and gain +Divine Rank competence bonus on Bluff checks against truth magic."
+page = 40
+
+[[feats]]
+id = "Divine Inspiration"
+name = "Divine Inspiration"
+feat_types = ["Salient Divine"]
+requirements = [
+  { variable = { name = "DivineRank", min = 1 } },
+]
+summary = "Project portfolio-appropriate emotions (hope, rage, love, despair, courage, or awe) onto up to Divine Rank creatures/day even through remote sensing (Will DC 10 + Cha mod + Divine Rank negates)."
+page = 40
+
+[[feats]]
+id = "Divine Monk"
+name = "Divine Monk"
+feat_types = ["Salient Divine"]
+requirements = [
+  { variable = { name = "DivineRank", min = 1 } },
+  { class_requirement = { specs = [{ kind = "class", value = { class_id = "Monk", min_level = 20 } }], min_count = 1 } },
+]
+summary = "Unarmed strikes count as adamantine, lawful, epic, and +5 magical weapons with base damage increased to 2d20 (Medium), add +Divine Rank Wis AC bonus, and deflect any ranged attack/spell automatically via Exceptional Deflection."
+page = 40
+
+[[feats]]
+id = "Divine Paladin"
+name = "Divine Paladin"
+feat_types = ["Salient Divine"]
+requirements = [
+  { variable = { name = "DivineRank", min = 1 } },
+  { class_requirement = { specs = [{ kind = "class", value = { class_id = "Paladin", min_level = 20 } }], min_count = 1 } },
+]
+summary = "Aura of Courage expands to (100 x Divine Rank) feet (+4 + rank morale vs. fear), Lay on Hands pool doubles, Smite Evil becomes usable (Divine Rank)/day (+2 x Cha attack, +2 x level damage), and Special Mount gains Celestial + Divine Rank 0 traits."
+page = 40
+
+[[feats]]
+id = "Divine Radiance"
+name = "Divine Radiance"
+feat_types = ["Salient Divine"]
+requirements = [
+  { variable = { name = "DivineRank", min = 1 } },
+  { alignment = { allowed = ["LG", "NG", "CG"] } },
+  { domain = { names = ["Sun"] } },
+]
+summary = "Radiate brilliant celestial light out to (10 x Divine Rank) feet at will, dispelling all magical darkness and dealing (1d6 x Divine Rank) searing damage per round to undead and evil outsiders (double to light-vulnerable undead)."
+page = 41
+
+[[feats]]
+id = "Divine Rage"
+name = "Divine Rage"
+feat_types = ["Salient Divine"]
+requirements = [
+  { variable = { name = "DivineRank", min = 1 } },
+  { class_requirement = { specs = [{ kind = "class", value = { class_id = "Barbarian", min_level = 20 } }], min_count = 1 } },
+]
+summary = "Enter Divine Rage (1 + Con mod/day, no fatigue): gain +10 Str, +10 Con, +5 morale Will, +10 SR, energy resistance +20, and extra full attack action (-2 AC; can cast spells while raging)."
+page = 41
+
+[[feats]]
+id = "Divine Ranger"
+name = "Divine Ranger"
+feat_types = ["Salient Divine"]
+requirements = [
+  { variable = { name = "DivineRank", min = 1 } },
+  { stat = { stat = "WIS", min = 25 } },
+  { class_requirement = { specs = [{ kind = "class", value = { class_id = "Ranger", min_level = 20 } }], min_count = 1 } },
+  { skill_ranks = { specs = [{ name = "Knowledge (Nature)", is_type = false, min_ranks = 30 }, { name = "Survival", is_type = false, min_ranks = 40 }], min_count = 2 } },
+]
+summary = "Track creatures across water, air, or planar boundaries at double speed with no penalty, treat all weapons as Bane against every Favored Enemy, and double all Favored Enemy bonuses."
+page = 41
+
+[[feats]]
+id = "Divine Recall"
+name = "Divine Recall"
+feat_types = ["Salient Divine"]
+repeatable = true
+requirements = [
+  { variable = { name = "DivineRank", min = 1 } },
+]
+summary = "Remember every single event of your chosen portfolio domain that has ever occurred anywhere in time and space, viewing the exact historical scene as if scrying upon the past."
+page = 41
+
+[[feats]]
+id = "Divine Rogue"
+name = "Divine Rogue"
+feat_types = ["Salient Divine"]
+requirements = [
+  { variable = { name = "DivineRank", min = 1 } },
+  { class_requirement = { specs = [{ kind = "class", value = { class_id = "Rogue", min_level = 20 } }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Dodge" }], excluded = [], min_count = 1 } },
+]
+summary = "Gain Improved Evasion on Fortitude and Will saves as well as Reflex saves (half effect on failed saves!), use Defensive Roll unlimited times/day, and Sneak Attack bypasses undead/construct/ooze/plant precision immunities."
+page = 41
+
+[[feats]]
+id = "Divine Shield (Salient Divine)"
+name = "Divine Shield (Salient Divine)"
+feat_types = ["Salient Divine"]
+repeatable = true
+requirements = [
+  { variable = { name = "DivineRank", min = 1 } },
+  { stat = { stat = "CHA", min = 29 } },
+]
+summary = "Free action (1 + Cha mod/day, or refresh): surround your body with a shimmering ward that absorbs (10 x Divine Rank) points of damage of any type (physical, energy, or force) before dissipating."
+page = 41
+
+[[feats]]
+id = "Divine Skill Focus"
+name = "Divine Skill Focus"
+feat_types = ["Salient Divine"]
+repeatable = true
+requirements = [
+  { variable = { name = "DivineRank", min = 1 } },
+]
+summary = "Choose one skill in which you have 20+ ranks; gain a +(10 + Divine Rank) bonus on all checks with that skill. Repeatable for different skills."
+page = 41
+
+[[feats]]
+id = "Divine Sneak Attack"
+name = "Divine Sneak Attack"
+feat_types = ["Salient Divine"]
+repeatable = true
+requirements = [
+  { variable = { name = "DivineRank", min = 1 } },
+  { variable = { name = "SneakAttackDice", min = 10 } },
+]
+summary = "Increase your Sneak Attack damage by +3d6 and treat any foe you strike more than once in a round as flanked for the remainder of the turn. Repeatable; stacks."
+page = 41
+
+[[feats]]
+id = "Divine Spell Focus"
+name = "Divine Spell Focus"
+feat_types = ["Salient Divine"]
+repeatable = true
+requirements = [
+  { variable = { name = "DivineRank", min = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Greater Spell Focus" }, { kind = "name", value = "Spell Focus" }], excluded = [], min_count = 2 } },
+]
+summary = "Choose one school of magic in which you have Greater Spell Focus; add floor(Divine Rank / 2) to the saving throw DCs of all your spells of that school (stacks with Spell Focus and Greater Spell Focus)."
+page = 41
+
+[[feats]]
+id = "Divine Spellcasting"
+name = "Divine Spellcasting"
+feat_types = ["Salient Divine"]
+requirements = [
+  { variable = { name = "DivineRank", min = 1 } },
+  { any = [
+    { spell_type = { specs = [{ spell_type = "Arcane", min_level = 9 }], count = 1 } },
+    { spell_type = { specs = [{ spell_type = "Divine", min_level = 9 }], count = 1 } },
+  ] },
+]
+summary = "Expand spell slot tables beyond 9th level (up to 25th-level slots based on casting ability score 30–60) for metamagic-enhanced spells in all spellcasting classes in which you have 20+ effective levels."
+page = 41
+
+[[feats]]
+id = "Divine Splendor"
+name = "Divine Splendor"
+feat_types = ["Salient Divine"]
+requirements = [
+  { variable = { name = "DivineRank", min = 16 } },
+  { stat = { stat = "CHA", min = 26 } },
+]
+summary = "Your unveiled presence instantly slays any mortal creature within (10 x Divine Rank) feet — no saving throw, no spell resistance, and bypasses Death Ward (suppressible or restorable at will; does not function via avatars or remote sensing)."
+page = 42
+
+[[feats]]
+id = "Divine Storm"
+name = "Divine Storm"
+feat_types = ["Salient Divine"]
+requirements = [
+  { variable = { name = "DivineRank", min = 11 } },
+]
+summary = "Surround yourself with a (10 x Divine Rank)-ft. vortex of divine force deflecting all ranged attacks, forcing Fort DC (10 + Cha mod + rank) against being blown away, and dealing Divine Rank force/wind damage per round."
+page = 42
+
+[[feats]]
+id = "Divine Water Mastery"
+name = "Divine Water Mastery"
+feat_types = ["Salient Divine"]
+requirements = [
+  { variable = { name = "DivineRank", min = 1 } },
+  { domain = { names = ["Water"] } },
+]
+summary = "Gain +Divine Rank insight bonus on attack and damage rolls when both you and your foe touch water, gain a swim speed equal to your land speed, breathe water freely, and control currents/waves within (100 x Divine Rank) feet."
+page = 42
+
+[[feats]]
+id = "Divine Weapon Focus"
+name = "Divine Weapon Focus"
+feat_types = ["Salient Divine"]
+repeatable = true
+choice = { category = "WEAPONPROF", types = [] }
+requirements = [
+  { variable = { name = "DivineRank", min = 1 } },
+]
+summary = "Choose one weapon (commonly your favored weapon); gain a +4 bonus on all attack rolls with that weapon (stacks with Weapon Focus, Greater Weapon Focus, and Epic Weapon Focus)."
+page = 42
+
+[[feats]]
+id = "Divine Weapon Mastery"
+name = "Divine Weapon Mastery"
+feat_types = ["Salient Divine"]
+requirements = [
+  { variable = { name = "DivineRank", min = 1 } },
+  { class_requirement = { specs = [{ kind = "class", value = { class_id = "Fighter", min_level = 20 } }], min_count = 1 } },
+  { domain = { names = ["War"] } },
+]
+summary = "Automatically gain the benefits of Weapon Focus, Weapon Specialization, and Improved Critical with every simple, martial, and exotic weapon you wield."
+page = 42
+
+[[feats]]
+id = "Divine Weapon Specialization"
+name = "Divine Weapon Specialization"
+feat_types = ["Salient Divine"]
+repeatable = true
+choice = { category = "WEAPONPROF", types = [] }
+requirements = [
+  { variable = { name = "DivineRank", min = 1 } },
+  { total_bab = { min = 20 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Divine Weapon Focus" }], excluded = [], min_count = 1 } },
+]
+summary = "Choose one weapon in which you have Divine Weapon Focus; add +Divine Rank bonus damage on all rolls with that weapon (for ranged weapons, within 30 ft.; stacks with Weapon Specialization and Epic Weapon Specialization)."
+page = 42

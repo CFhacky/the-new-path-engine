@@ -1,0 +1,742 @@
+format = "gladius.module"
+
+# ==============================================================================
+# Dungeon Master's Guide II — Feats, Teamwork Benefits & Creature/NPC Templates
+#   - Section 1: Apprenticeship & Mentorship Feats (16, Ch. 6, pp. 176–180)
+#   - Section 2: Business, Guild & Item-Bonding Feats (4, Ch. 6–7, pp. 184, 227–232)
+#   - Section 3: Teamwork Benefits (10, Ch. 6, pp. 190–194)
+#   - Section 4: Mob Template (1, Ch. 2, pp. 59–61)
+#   - Section 5: Unique NPC Ability Templates (20, Ch. 5 Table 5-5, pp. 157–160)
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# Section 1: Apprenticeship & Mentorship Feats (16, Ch. 6, pp. 176–180)
+# ------------------------------------------------------------------------------
+
+[[feats]]
+id = "Apprentice (Craftsman)"
+name = "Apprentice (Craftsman)"
+feat_types = ["General", "FirstLevel", "Apprentice"]
+requirements = [
+  { character_level = { max = 1 } },
+]
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "SKILL.Appraise", operation = "add", value = { numerator = 0, denominator = 1 }, source = { source = "DMG2 p.177", reason = "Apprentice (Craftsman) associated skill" } } }, source = { source = "DMG2 p.177", reason = "Apprentice (Craftsman)" } },
+  { phase = "feat", action = { action = "grant_special_ability", name = "Apprentice (Craftsman): +2 Competence on Craft & 10% Raw Material Discount" }, source = { source = "DMG2 p.177", reason = "Apprentice (Craftsman)" } },
+]
+summary = "1st level only. Appraise and Knowledge (architecture and engineering) become permanent class skills (+2 bonus skill points split between them at 1st level). Gain +2 competence bonus on all Craft checks and a 10% discount on raw materials for mundane Craft and item creation feats (graduation at 5th level with 8 ranks in 2 mentor skills)."
+page = 177
+
+[[feats]]
+id = "Apprentice (Criminal)"
+name = "Apprentice (Criminal)"
+feat_types = ["General", "FirstLevel", "Apprentice"]
+requirements = [
+  { character_level = { max = 1 } },
+]
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "SKILL.Intimidate", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Competence", source = { source = "DMG2 p.177", reason = "Apprentice (Criminal)" } } }, source = { source = "DMG2 p.177", reason = "Apprentice (Criminal)" } },
+]
+summary = "1st level only. Bluff and Gather Information become permanent class skills (+2 bonus skill points split between them at 1st level). Gain +2 competence bonus on Intimidate checks, +100 gp starting equipment funds at 1st level, and waived apprenticeship tithes while performing minor criminal favors for your mentor."
+page = 177
+
+[[feats]]
+id = "Apprentice (Entertainer)"
+name = "Apprentice (Entertainer)"
+feat_types = ["General", "FirstLevel", "Apprentice"]
+requirements = [
+  { character_level = { max = 1 } },
+]
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "SKILL.Diplomacy", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Competence", source = { source = "DMG2 p.177", reason = "Apprentice (Entertainer)" } } }, source = { source = "DMG2 p.177", reason = "Apprentice (Entertainer)" } },
+]
+summary = "1st level only. Diplomacy and one Perform skill become permanent class skills (+2 bonus skill points split between them at 1st level). Gain +2 competence bonus on Diplomacy checks, and 1/character level spend your level's apprenticeship tithe to enlist an admirer ally (level = 1/2 your level, min 1st, within 1 alignment step) as a temporary cohort for Cha modifier days (min 1)."
+page = 177
+
+[[feats]]
+id = "Apprentice (Martial Artist)"
+name = "Apprentice (Martial Artist)"
+feat_types = ["General", "FirstLevel", "Apprentice"]
+requirements = [
+  { character_level = { max = 1 } },
+]
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "SKILL.Intimidate", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Competence", source = { source = "DMG2 p.177", reason = "Apprentice (Martial Artist)" } } }, source = { source = "DMG2 p.177", reason = "Apprentice (Martial Artist)" } },
+  { phase = "feat", action = { action = "modify", modifier = { target = "SAVE.Reflex", operation = "add", value = { numerator = 2, denominator = 1 }, source = { source = "DMG2 p.177", reason = "Apprentice (Martial Artist)" } } }, source = { source = "DMG2 p.177", reason = "Apprentice (Martial Artist)" } },
+]
+summary = "1st level only. Concentration and Tumble become permanent class skills (+2 bonus skill points split between them at 1st level). Gain +2 competence bonus on Intimidate checks and +2 untyped bonus on Reflex saving throws."
+page = 177
+
+[[feats]]
+id = "Apprentice (Philosopher)"
+name = "Apprentice (Philosopher)"
+feat_types = ["General", "FirstLevel", "Apprentice"]
+requirements = [
+  { character_level = { max = 1 } },
+]
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "SKILL.Concentration", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Competence", source = { source = "DMG2 p.177", reason = "Apprentice (Philosopher)" } } }, source = { source = "DMG2 p.177", reason = "Apprentice (Philosopher)" } },
+  { phase = "feat", action = { action = "modify", modifier = { target = "SAVE.Will", operation = "add", value = { numerator = 2, denominator = 1 }, source = { source = "DMG2 p.177", reason = "Apprentice (Philosopher)" } } }, source = { source = "DMG2 p.177", reason = "Apprentice (Philosopher)" } },
+]
+summary = "1st level only. Sense Motive and one chosen Knowledge skill become permanent class skills (+2 bonus skill points split between them at 1st level). Gain +2 competence bonus on Concentration checks and +2 untyped bonus on Will saving throws."
+page = 177
+
+[[feats]]
+id = "Apprentice (Soldier)"
+name = "Apprentice (Soldier)"
+feat_types = ["General", "FirstLevel", "Apprentice"]
+requirements = [
+  { character_level = { max = 1 } },
+]
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "SKILL.Intimidate", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Competence", source = { source = "DMG2 p.178", reason = "Apprentice (Soldier)" } } }, source = { source = "DMG2 p.178", reason = "Apprentice (Soldier)" } },
+  { phase = "feat", action = { action = "modify", modifier = { target = "SAVE.Fortitude", operation = "add", value = { numerator = 2, denominator = 1 }, source = { source = "DMG2 p.178", reason = "Apprentice (Soldier)" } } }, source = { source = "DMG2 p.178", reason = "Apprentice (Soldier)" } },
+]
+summary = "1st level only. Intimidate and Knowledge (local) become permanent class skills (+2 bonus skill points split between them at 1st level). Gain +2 competence bonus on Intimidate checks and +2 untyped bonus on Fortitude saving throws."
+page = 178
+
+[[feats]]
+id = "Apprentice (Spellcaster)"
+name = "Apprentice (Spellcaster)"
+feat_types = ["General", "FirstLevel", "Apprentice"]
+requirements = [
+  { character_level = { max = 1 } },
+]
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "SKILL.Spellcraft", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Competence", source = { source = "DMG2 p.178", reason = "Apprentice (Spellcaster)" } } }, source = { source = "DMG2 p.178", reason = "Apprentice (Spellcaster)" } },
+]
+summary = "1st level only. Use Magic Device and one chosen Knowledge skill become permanent class skills (+2 bonus skill points split between them at 1st level). Gain +2 competence bonus on Spellcraft checks. When taking levels in your mentor's casting class: arcane casters gain +1 1st-level spell known (plus free copying from mentor's spellbook for wizards, or 1 same-level spell swap per level for spontaneous casters); prepared divine casters designate 1 known spell to cast spontaneously 1/day."
+page = 178
+
+[[feats]]
+id = "Apprentice (Woodsman)"
+name = "Apprentice (Woodsman)"
+feat_types = ["General", "FirstLevel", "Apprentice"]
+requirements = [
+  { character_level = { max = 1 } },
+]
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "SKILL.Survival", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Competence", source = { source = "DMG2 p.178", reason = "Apprentice (Woodsman)" } } }, source = { source = "DMG2 p.178", reason = "Apprentice (Woodsman)" } },
+  { phase = "feat", action = { action = "grant_special_ability", name = "Follow Tracks (DC <= 20)" }, source = { source = "DMG2 p.178", reason = "Apprentice (Woodsman)" } },
+]
+summary = "1st level only. Knowledge (nature) and Survival become permanent class skills (+2 bonus skill points split between them at 1st level). Gain +2 competence bonus on Survival checks and follow tracks as if possessing the Track feat whenever the Survival DC is 20 or lower."
+page = 178
+
+[[feats]]
+id = "Mentor (Craftsman)"
+name = "Mentor (Craftsman)"
+feat_types = ["General", "Mentor"]
+requirements = [
+  { character_level = { min = 5 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Apprentice (Craftsman)" }], excluded = [], min_count = 1 } },
+  { skill_ranks = { specs = [
+    { name = "Appraise", is_type = false, min_ranks = 8 },
+    { name = "Craft", is_type = true, min_ranks = 8 },
+    { name = "Knowledge (Architecture and Engineering)", is_type = false, min_ranks = 8 },
+    { name = "Profession", is_type = true, min_ranks = 8 },
+  ], min_count = 2 } },
+]
+summary = "Requires graduated Craftsman apprenticeship (5th+ level, 8+ ranks in >= 2 of Appraise, Craft, Knowledge [architecture and engineering], Profession). Gain +2 competence bonus on two of those associated skills, and attract a 1st-level NPC apprentice (advances up to Mentor level - 2, min 1st; can assist in mundane Craft and magic item creation)."
+page = 176
+
+[[feats]]
+id = "Mentor (Criminal)"
+name = "Mentor (Criminal)"
+feat_types = ["General", "Mentor"]
+requirements = [
+  { character_level = { min = 5 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Apprentice (Criminal)" }], excluded = [], min_count = 1 } },
+  { skill_ranks = { specs = [
+    { name = "Bluff", is_type = false, min_ranks = 8 },
+    { name = "Gather Information", is_type = false, min_ranks = 8 },
+    { name = "Open Lock", is_type = false, min_ranks = 8 },
+    { name = "Sleight of Hand", is_type = false, min_ranks = 8 },
+  ], min_count = 2 } },
+]
+summary = "Requires graduated Criminal apprenticeship (5th+ level, 8+ ranks in >= 2 of Bluff, Gather Information, Open Lock, Sleight of Hand). Gain +2 competence bonus on two of those associated skills, and attract a 1st-level NPC criminal apprentice (advances up to Mentor level - 2)."
+page = 176
+
+[[feats]]
+id = "Mentor (Entertainer)"
+name = "Mentor (Entertainer)"
+feat_types = ["General", "Mentor"]
+requirements = [
+  { character_level = { min = 5 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Apprentice (Entertainer)" }], excluded = [], min_count = 1 } },
+  { skill_ranks = { specs = [
+    { name = "Diplomacy", is_type = false, min_ranks = 8 },
+    { name = "Gather Information", is_type = false, min_ranks = 8 },
+    { name = "Perform", is_type = true, min_ranks = 8 },
+    { name = "Profession", is_type = true, min_ranks = 8 },
+  ], min_count = 2 } },
+]
+summary = "Requires graduated Entertainer apprenticeship (5th+ level, 8+ ranks in >= 2 of Diplomacy, Gather Information, Perform, Profession). Gain +2 competence bonus on two of those associated skills, and attract a 1st-level NPC entertainer apprentice (advances up to Mentor level - 2)."
+page = 176
+
+[[feats]]
+id = "Mentor (Martial Artist)"
+name = "Mentor (Martial Artist)"
+feat_types = ["General", "Mentor"]
+requirements = [
+  { character_level = { min = 5 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Apprentice (Martial Artist)" }], excluded = [], min_count = 1 } },
+  { skill_ranks = { specs = [
+    { name = "Balance", is_type = false, min_ranks = 8 },
+    { name = "Concentration", is_type = false, min_ranks = 8 },
+    { name = "Jump", is_type = false, min_ranks = 8 },
+    { name = "Tumble", is_type = false, min_ranks = 8 },
+  ], min_count = 2 } },
+]
+summary = "Requires graduated Martial Artist apprenticeship (5th+ level, 8+ ranks in >= 2 of Balance, Concentration, Jump, Tumble). Gain +2 competence bonus on two of those associated skills, and attract a 1st-level NPC martial artist apprentice (advances up to Mentor level - 2)."
+page = 176
+
+[[feats]]
+id = "Mentor (Philosopher)"
+name = "Mentor (Philosopher)"
+feat_types = ["General", "Mentor"]
+requirements = [
+  { character_level = { min = 5 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Apprentice (Philosopher)" }], excluded = [], min_count = 1 } },
+  { skill_ranks = { specs = [
+    { name = "Concentration", is_type = false, min_ranks = 8 },
+    { name = "Knowledge", is_type = true, min_ranks = 8 },
+    { name = "Sense Motive", is_type = false, min_ranks = 8 },
+  ], min_count = 2 } },
+]
+summary = "Requires graduated Philosopher apprenticeship (5th+ level, 8+ ranks in >= 2 of Concentration, Knowledge [religion], one other Knowledge, Sense Motive). Gain +2 competence bonus on two of those associated skills, and attract a 1st-level NPC philosopher apprentice (advances up to Mentor level - 2)."
+page = 176
+
+[[feats]]
+id = "Mentor (Soldier)"
+name = "Mentor (Soldier)"
+feat_types = ["General", "Mentor"]
+requirements = [
+  { character_level = { min = 5 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Apprentice (Soldier)" }], excluded = [], min_count = 1 } },
+  { skill_ranks = { specs = [
+    { name = "Climb", is_type = false, min_ranks = 8 },
+    { name = "Handle Animal", is_type = false, min_ranks = 8 },
+    { name = "Intimidate", is_type = false, min_ranks = 8 },
+    { name = "Ride", is_type = false, min_ranks = 8 },
+  ], min_count = 2 } },
+]
+summary = "Requires graduated Soldier apprenticeship (5th+ level, 8+ ranks in >= 2 of Climb, Handle Animal, Intimidate, Ride). Gain +2 competence bonus on two of those associated skills, and attract a 1st-level NPC soldier apprentice (advances up to Mentor level - 2)."
+page = 176
+
+[[feats]]
+id = "Mentor (Spellcaster)"
+name = "Mentor (Spellcaster)"
+feat_types = ["General", "Mentor"]
+requirements = [
+  { character_level = { min = 5 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Apprentice (Spellcaster)" }], excluded = [], min_count = 1 } },
+  { skill_ranks = { specs = [
+    { name = "Concentration", is_type = false, min_ranks = 8 },
+    { name = "Knowledge (Arcana)", is_type = false, min_ranks = 8 },
+    { name = "Spellcraft", is_type = false, min_ranks = 8 },
+    { name = "Use Magic Device", is_type = false, min_ranks = 8 },
+  ], min_count = 2 } },
+]
+summary = "Requires graduated Spellcaster apprenticeship (5th+ level, 8+ ranks in >= 2 of Concentration, Knowledge [arcana], Spellcraft, Use Magic Device). Gain +2 competence bonus on two of those associated skills, and attract a 1st-level NPC spellcaster apprentice (advances up to Mentor level - 2; can aid in spell research and item crafting)."
+page = 176
+
+[[feats]]
+id = "Mentor (Woodsman)"
+name = "Mentor (Woodsman)"
+feat_types = ["General", "Mentor"]
+requirements = [
+  { character_level = { min = 5 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Apprentice (Woodsman)" }], excluded = [], min_count = 1 } },
+  { skill_ranks = { specs = [
+    { name = "Climb", is_type = false, min_ranks = 8 },
+    { name = "Handle Animal", is_type = false, min_ranks = 8 },
+    { name = "Knowledge (Nature)", is_type = false, min_ranks = 8 },
+    { name = "Survival", is_type = false, min_ranks = 8 },
+  ], min_count = 2 } },
+]
+summary = "Requires graduated Woodsman apprenticeship (5th+ level, 8+ ranks in >= 2 of Climb, Handle Animal, Knowledge [nature], Survival). Gain +2 competence bonus on two of those associated skills, and attract a 1st-level NPC woodsman apprentice (advances up to Mentor level - 2)."
+page = 176
+
+# ------------------------------------------------------------------------------
+# Section 2: Business, Guild & Item-Bonding Feats (4, Ch. 6–7, pp. 184, 227–232)
+# ------------------------------------------------------------------------------
+
+[[feats]]
+id = "Business Savvy"
+name = "Business Savvy"
+feat_types = ["General"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Negotiator" }], excluded = [], min_count = 1 } },
+]
+summary = "Gain a +2 bonus on all monthly/periodic business profit checks, plus a +1 luck bonus on all attack rolls, saving throws, and checks made to resolve business-related events."
+page = 184
+
+[[feats]]
+id = "Favored in Guild"
+name = "Favored in Guild"
+feat_types = ["General"]
+repeatable = true
+summary = "Requires active membership in a guild. Select one of your guild's associated skills for a +2 competence bonus on checks while in good standing, and gain the special fringe benefit corresponding to your guild's category (Arcane, Craft/Mercantile, Criminal, Fighting, Government, Performance, Planar/Psionic, Religious, Scholastic, or Wilderness)."
+page = 227
+
+[[feats]]
+id = "Guildmaster"
+name = "Guildmaster"
+feat_types = ["General"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [
+    { kind = "name", value = "Favored in Guild" },
+    { kind = "name", value = "Leadership" },
+  ], excluded = [], min_count = 2 } },
+]
+summary = "Requires Favored in Guild, Leadership, >= 1 guildmaster-associated feat, qualifying guild followers/cohort, and maximum ranks in >= 1 guild-associated class skill (plus 8 consecutive hr/week administration). Gain +2 competence bonus on all guild-associated skills, waived guild dues, free guildhouse lodging/board/office/workshop, and 1/day exchange your Leadership cohort for another qualifying guild cohort."
+page = 228
+
+[[feats]]
+id = "Truebond"
+name = "Truebond"
+feat_types = ["General"]
+requirements = [
+  { character_class_level = { min = 6 } },
+]
+effects = [
+  { phase = "feat", action = { action = "grant_special_ability", name = "Locate Bonded Item (Locate Object at Will, Sp)" }, source = { source = "DMG2 p.232", reason = "Truebond" } },
+]
+summary = "Requires character level 6th and completion of an item-bonding ritual. Unlocks the Truebond special ability of your completed bonding ritual while the bonded item is held or carried on your body, and grants at-will locate object (Sp, CL = character level) solely to locate your bonded item."
+page = 232
+
+# ------------------------------------------------------------------------------
+# Section 3: Teamwork Benefits (10, Ch. 6, pp. 190–194)
+#   Party-trained tactical benefits (max 1 benefit per 4 HD of lowest-HD member,
+#   min 1; max 8 roster members; requires 2 weeks of joint training).
+# ------------------------------------------------------------------------------
+
+[[feats]]
+id = "Door Procedures"
+name = "Door Procedures"
+feat_types = ["TeamworkBenefit"]
+requirements = [
+  { skill_ranks = { specs = [
+    { name = "Listen", is_type = false, min_ranks = 1 },
+    { name = "Search", is_type = false, min_ranks = 1 },
+  ], min_count = 1 } },
+]
+summary = "Teamwork Benefit (Task Leader: Listen 8 ranks, Search 8 ranks; Member: Listen 1 rank or Search 1 rank). When listening at or searching a door or portal, the task leader gains +1 circumstance bonus on Listen and Search checks per team member within 10 ft., and can take 20 on door Listen/Search checks in half the normal time."
+page = 190
+
+[[feats]]
+id = "Friendly Fire Evasion"
+name = "Friendly Fire Evasion"
+feat_types = ["TeamworkBenefit"]
+requirements = [
+  { base_save = { save = "Reflex", min = 2 } },
+]
+summary = "Teamwork Benefit (Task Leader: Evasion class feature, Spellcraft 4 ranks; Member: base Reflex +2). Team members take no damage instead of half damage on a successful Reflex save against any area spell cast by a fellow team member (as Evasion, wearing light or no armor)."
+page = 191
+
+[[feats]]
+id = "Gaze Aversion"
+name = "Gaze Aversion"
+feat_types = ["TeamworkBenefit"]
+requirements = [
+  { skill_ranks = { specs = [{ name = "Spot", is_type = false, min_ranks = 1 }], min_count = 1 } },
+]
+summary = "Teamwork Benefit (Task Leader: Spot 8 ranks; Member: Spot 1 rank). While at least one team member looks directly at a creature with a gaze attack without averting their eyes, all other team members who avert their eyes need not make saving throws against passive exposure to that gaze (retained miss chance still applies)."
+page = 192
+
+[[feats]]
+id = "Infiltration"
+name = "Infiltration"
+feat_types = ["TeamworkBenefit"]
+requirements = [
+  { skill_ranks = { specs = [
+    { name = "Hide", is_type = false, min_ranks = 1 },
+    { name = "Move Silently", is_type = false, min_ranks = 1 },
+  ], min_count = 1 } },
+]
+summary = "Teamwork Benefit (Task Leader: Hide 8 ranks, Move Silently 8 ranks; Member: Hide 1 rank or Move Silently 1 rank). Team members move at full normal speed while using Hide and Move Silently without taking the standard -5 penalty, and automatically remain aware of one another's positions unless separated by total cover."
+page = 192
+
+[[feats]]
+id = "Invisibility Sweep"
+name = "Invisibility Sweep"
+feat_types = ["TeamworkBenefit"]
+requirements = [
+  { total_bab = { min = 1 } },
+]
+summary = "Teamwork Benefit (Task Leader: Blind-Fight; Member: BAB +1). Standard action: probe up to four contiguous 5-ft. squares within reach via melee touch attacks to detect invisible creatures; whenever any team member pinpoints an invisible foe, all team members within earshot also pinpoint that square until the foe moves."
+page = 192
+
+[[feats]]
+id = "Joint Bull Rush"
+name = "Joint Bull Rush"
+feat_types = ["TeamworkBenefit"]
+requirements = [
+  { stat = { stat = "STR", min = 13 } },
+]
+summary = "Teamwork Benefit (Task Leader: Improved Bull Rush; Member: Str 13). Participating team members ready a simultaneous bull rush on the lowest participant's initiative, moving adjacent to one another and making a single combined Strength check using the strongest member's modifier plus each assisting team member's Str bonus (min +1 each)."
+page = 192
+
+[[feats]]
+id = "Joint Grapple Escape"
+name = "Joint Grapple Escape"
+feat_types = ["TeamworkBenefit"]
+requirements = [
+  { total_bab = { min = 2 } },
+  { any = [
+    { skill_ranks = { specs = [{ name = "Escape Artist", is_type = false, min_ranks = 2 }], min_count = 1 } },
+    { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Improved Unarmed Strike" }], excluded = [], min_count = 1 } },
+  ] },
+]
+summary = "Teamwork Benefit (Task Leader: Improved Unarmed Strike, BAB +4; Member: BAB +2, Escape Artist 2 ranks or Improved Unarmed Strike). Using aid another to help an adjacent grappled teammate escape a grapple grants +4 (instead of +2) on their opposed grapple or Escape Artist check, plus +1 per 5 points by which your aid check exceeds DC 10."
+page = 193
+
+[[feats]]
+id = "Spell Barrage"
+name = "Spell Barrage"
+feat_types = ["TeamworkBenefit"]
+requirements = [
+  { skill_ranks = { specs = [{ name = "Spellcraft", is_type = false, min_ranks = 4 }], min_count = 1 } },
+  { spellcasting_level = { level = 1, scope = "ANY" } },
+]
+summary = "Teamwork Benefit (Task Leader: Spellcraft 8 ranks; Member: Spellcraft 4 ranks, ability to cast 1st-level spells). Whenever a team member casts a spell requiring a Reflex save, targets inside its area or targeted by it take a cumulative -2 penalty on Reflex saves against spells cast by other team members before the first caster's next turn."
+page = 193
+
+[[feats]]
+id = "Spellcaster Guardian"
+name = "Spellcaster Guardian"
+feat_types = ["TeamworkBenefit"]
+requirements = [
+  { total_bab = { min = 2 } },
+]
+summary = "Teamwork Benefit (Task Leader: BAB +4; Member: BAB +2). When an adjacent teammate casts a spell that provokes attacks of opportunity, you may redirect up to 1 + Dex modifier (min 1) of those AoOs onto yourself (resolved against your AC), and you do not provide soft cover against ranged spells fired past you by teammates."
+page = 193
+
+[[feats]]
+id = "Superior Flank"
+name = "Superior Flank"
+feat_types = ["TeamworkBenefit"]
+requirements = [
+  { total_bab = { min = 3 } },
+]
+summary = "Teamwork Benefit (Task Leader: Sneak Attack +4d6; Member: BAB +3). Whenever any two team members flank an opponent, every member of the team treats that opponent as flanked for all melee attacks (granting +2 flanking attack bonus and enabling Sneak Attack regardless of individual melee positioning)."
+page = 194
+
+# ------------------------------------------------------------------------------
+# Section 4: Creature Template — Mob (1, Ch. 2, pp. 59–61)
+# ------------------------------------------------------------------------------
+
+[[templates]]
+id = "Mob"
+name = "Mob"
+kind = "acquired"
+playability = "non_playable"
+racial_hd = 30
+subtypes = ["Mob"]
+type_tags = ["Template", "Acquired", "Mob"]
+effects = [
+  { phase = "template", action = { action = "grant_special_ability", name = "Mob Anatomy (Immune to Flanking, Critical Hits, Sneak Attack, Trip, Grapple, Bull Rush & Single-Target Spells; +50% Area Damage) (Ex)" }, source = { source = "DMG2 p.59", reason = "Mob anatomy" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Mob Attack (5d6 Automatic Damage in Occupied Space) & Expert Grappler (+10 Grapple) (Ex)" }, source = { source = "DMG2 p.60", reason = "Mob attack" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Trample (2d6 + 1.5x Str Mod, Reflex DC 25 + Str Mod Half) (Ex)" }, source = { source = "DMG2 p.60", reason = "Mob trample" } },
+]
+summary = "Acquired crowd-unit template aggregating 48 Small/Medium or 12 Large creatures of the same kind into a single Gargantuan 30-HD entity (20-ft. space, 0-ft. reach; base CR 8 or constituent CR + 3; LA: —). Gains Mob Anatomy (immune to crits, flanking, sneak attacks, combat maneuvers, and single-target spells; takes +50% damage from area effects), automatic 5d6 space bludgeoning/weapon attack, Expert Grappler (+10 racial grapple), and Trample."
+page = 59
+
+# ------------------------------------------------------------------------------
+# Section 5: Unique NPC Ability Templates (20, Ch. 5 Table 5-5, pp. 157–160)
+#   NPC/Cohort-only customization templates with explicit CR Adjustments and
+#   Table 5-5 Level Adjustments for Cohort/Leadership ECL calculation.
+# ------------------------------------------------------------------------------
+
+[[templates]]
+id = "Unique NPC Ability ~ Aberrant Limbs"
+name = "Aberrant Limbs"
+kind = "inherited"
+playability = "cohort_only"
+level_adjustment = 2
+cr_adjustment = 1
+type_tags = ["Template", "Inherited", "UniqueNPCAbility"]
+effects = [
+  { phase = "template", action = { action = "grant_special_ability", name = "Aberrant Limbs (Extra Pair of Arms [Bonus Multiweapon Fighting] or Extra Pair of Legs [+20 ft. Land Speed, +4 Stability]) (Ex)" }, source = { source = "DMG2 p.157", reason = "Aberrant Limbs" } },
+]
+summary = "Unique NPC Ability (CR +1, Cohort LA +2). Born with either an extra pair of functional arms (granting Multiweapon Fighting as a bonus feat; retractable/concealable at +10 Disguise if humanoid) or an extra pair of legs (+20 ft. base land speed and +4 stability vs. bull rush/trip)."
+page = 157
+
+[[templates]]
+id = "Unique NPC Ability ~ Abysmally Wretched"
+name = "Abysmally Wretched"
+kind = "acquired"
+playability = "cohort_only"
+level_adjustment = 5
+cr_adjustment = 2
+damage_reduction = ["5/good"]
+type_tags = ["Template", "Acquired", "UniqueNPCAbility"]
+effects = [
+  { phase = "template", action = { action = "grant_special_ability", name = "Abysmally Wretched (DR 5/Good, Acid/Electricity/Fire Resistance 5, Cause Fear 3/Day [Sp], Aura of Despair -2 Saves) (Su)" }, source = { source = "DMG2 p.158", reason = "Abysmally Wretched" } },
+]
+summary = "Unique NPC Ability (CR +2, Cohort LA +5). Abyssal corruption grants DR 5/good, resistance to acid, electricity, and fire 5, 10-ft. aura imposing -2 morale penalty on enemy saves, and cause fear 3/day (Sp, DC 11 + Cha mod, CL = character level)."
+page = 158
+
+[[templates]]
+id = "Unique NPC Ability ~ Arcane Adept"
+name = "Arcane Adept"
+kind = "inherited"
+playability = "cohort_only"
+level_adjustment = 4
+cr_adjustment = 2
+type_tags = ["Template", "Inherited", "UniqueNPCAbility"]
+effects = [
+  { phase = "template", action = { action = "grant_special_ability", name = "Arcane Adept (Innate Sor/Wiz SLA: 1st-lvl 3/Day, 2nd-lvl 2/Day, or 3rd-lvl 1/Day; CL = Character Level) (Sp)" }, source = { source = "DMG2 p.158", reason = "Arcane Adept" } },
+]
+summary = "Unique NPC Ability (CR +2, Cohort LA +4). Permanently select one non-XP/non-costly Sorcerer/Wizard spell usable as an innate SLA (CL = character level, Cha-based DC): either a 1st-level spell 3/day, a 2nd-level spell 2/day, or a 3rd-level spell 1/day."
+page = 158
+
+[[templates]]
+id = "Unique NPC Ability ~ Divinity"
+name = "Divinity"
+kind = "inherited"
+playability = "cohort_only"
+level_adjustment = 2
+cr_adjustment = 1
+type_tags = ["Template", "Inherited", "UniqueNPCAbility"]
+effects = [
+  { phase = "template", action = { action = "grant_special_ability", name = "Divinity (1 Domain Granted Power, +2 Sacred/Profane Bonus to Chosen Roll Type, +1 Divine Spell Save DCs) (Su)" }, source = { source = "DMG2 p.158", reason = "Divinity" } },
+]
+summary = "Unique NPC Ability (CR +1, Cohort LA +2). Spark of divine heritage grants 1 chosen Cleric domain's granted power (effective Cleric level = character level), +2 sacred (or profane) bonus to one chosen category (attack/initiative, skill checks, or saves), and +1 to save DCs of all divine spells cast."
+page = 158
+
+[[templates]]
+id = "Unique NPC Ability ~ Doomwatcher"
+name = "Doomwatcher"
+kind = "acquired"
+playability = "cohort_only"
+level_adjustment = 4
+cr_adjustment = 2
+type_tags = ["Template", "Acquired", "UniqueNPCAbility"]
+effects = [
+  { phase = "template", action = { action = "grant_special_ability", name = "Doomwatcher (Deathwatch Continuous, Doom/Augury 1/Day [Sp], Uncanny Dodge, +2 Insight AC) (Su)" }, source = { source = "DMG2 p.158", reason = "Doomwatcher" } },
+  { phase = "template", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Insight", source = { source = "DMG2 p.158", reason = "Doomwatcher insight AC" } } }, source = { source = "DMG2 p.158", reason = "Doomwatcher" } },
+]
+summary = "Unique NPC Ability (CR +2, Cohort LA +4). Grim omen-seer gains continuous deathwatch, +2 insight bonus to AC, Uncanny Dodge, and 1/day doom or augury (Sp, CL = character level)."
+page = 158
+
+[[templates]]
+id = "Unique NPC Ability ~ Dragon-Touched"
+name = "Dragon-Touched"
+kind = "inherited"
+playability = "cohort_only"
+level_adjustment = 2
+cr_adjustment = 1
+vision = ["Low-Light", "Darkvision (60 ft.)"]
+type_tags = ["Template", "Inherited", "UniqueNPCAbility"]
+effects = [
+  { phase = "template", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "NaturalArmor", stack_key = "DragonTouchedNA", source = { source = "DMG2 p.158", reason = "Dragon-Touched natural armor" } } }, source = { source = "DMG2 p.158", reason = "Dragon-Touched" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Dragon-Touched (Energy Resistance 5, +4 Saves vs. Sleep/Paralysis, Resistance 3/Day [Sp]) (Ex/Sp)" }, source = { source = "DMG2 p.158", reason = "Dragon-Touched" } },
+]
+summary = "Unique NPC Ability (CR +1, Cohort LA +2). Distant draconic bloodline grants +1 natural armor, darkvision 60 ft., low-light vision, resistance 5 to ancestor dragon's energy type, +4 racial bonus on saves vs. magic sleep and paralysis, and resistance 3/day (Sp)."
+page = 158
+
+[[templates]]
+id = "Unique NPC Ability ~ Fey Spirit"
+name = "Fey Spirit"
+kind = "inherited"
+playability = "cohort_only"
+level_adjustment = 3
+cr_adjustment = 1
+damage_reduction = ["5/cold iron"]
+vision = ["Low-Light"]
+type_tags = ["Template", "Inherited", "UniqueNPCAbility"]
+effects = [
+  { phase = "template", action = { action = "grant_special_ability", name = "Fey Spirit (DR 5/Cold Iron, +4 Saves vs. Enchantment, Charm Person & Silent Image 1/Day [Sp]) (Su/Sp)" }, source = { source = "DMG2 p.158", reason = "Fey Spirit" } },
+]
+summary = "Unique NPC Ability (CR +1, Cohort LA +3). Touched by the Feywild: gains low-light vision, DR 5/cold iron, +4 bonus on saves against enchantment spells/effects, and 1/day charm person and silent image (Sp, DC 11 + Cha mod, CL = character level)."
+page = 158
+
+[[templates]]
+id = "Unique NPC Ability ~ Graced from Outside"
+name = "Graced from Outside"
+kind = "inherited"
+playability = "cohort_only"
+level_adjustment = 1
+cr_adjustment = 0
+vision = ["Darkvision (60 ft.)"]
+type_tags = ["Template", "Inherited", "UniqueNPCAbility"]
+effects = [
+  { phase = "template", action = { action = "grant_special_ability", name = "Graced from Outside (Planar Energy Resistance 5 & 1/Week 2nd-Level Ancestral SLA) (Ex/Sp)" }, source = { source = "DMG2 p.158", reason = "Graced from Outside" } },
+]
+summary = "Unique NPC Ability (CR +0, Cohort LA +1). Diluted celestial or fiendish planar mark grants darkvision 60 ft., resistance 5 to one planar energy type (acid, cold, electricity, or fire), and 1/week use of an ancestral 2nd-level spell (such as aid/resist energy or darkness/desecrate; CL = character level)."
+page = 158
+
+[[templates]]
+id = "Unique NPC Ability ~ Gravetouched"
+name = "Gravetouched"
+kind = "acquired"
+playability = "cohort_only"
+level_adjustment = 5
+cr_adjustment = 2
+damage_reduction = ["5/bludgeoning or silver"]
+type_tags = ["Template", "Acquired", "UniqueNPCAbility"]
+effects = [
+  { phase = "template", action = { action = "grant_special_ability", name = "Gravetouched (Cold Resistance 10, Negative Energy Affinity, Immune to Disease/Sleep/Paralysis, Chill Touch 3/Day [Sp]) (Ex/Su/Sp)" }, source = { source = "DMG2 p.159", reason = "Gravetouched" } },
+]
+summary = "Unique NPC Ability (CR +2, Cohort LA +5). Necrotic brush with death grants DR 5/bludgeoning or silver, cold resistance 10, immunity to disease, sleep, and paralysis, negative energy affinity (healed by inflict, harmed by cure), and chill touch 3/day (Sp, DC 11 + Cha mod, CL = character level)."
+page = 159
+
+[[templates]]
+id = "Unique NPC Ability ~ Guardian Spirit"
+name = "Guardian Spirit"
+kind = "acquired"
+playability = "cohort_only"
+level_adjustment = 1
+cr_adjustment = 0
+type_tags = ["Template", "Acquired", "UniqueNPCAbility"]
+effects = [
+  { phase = "template", action = { action = "modify", modifier = { target = "INITIATIVE", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Insight", source = { source = "DMG2 p.159", reason = "Guardian Spirit" } } }, source = { source = "DMG2 p.159", reason = "Guardian Spirit" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Guardian Spirit (+2 Insight Initiative, 1/Day Reroll Failed Save or Deflect Blow / Protection from Energy [Sp]) (Su/Sp)" }, source = { source = "DMG2 p.159", reason = "Guardian Spirit" } },
+]
+summary = "Unique NPC Ability (CR +0, Cohort LA +1). Bound ancestral spirit watches over the NPC, granting +2 insight bonus on initiative checks, Alertness-like warning while sleeping, and 1/day protective intervention (protection from energy or reroll 1 failed saving throw)."
+page = 159
+
+[[templates]]
+id = "Unique NPC Ability ~ Lifemate"
+name = "Lifemate"
+kind = "acquired"
+playability = "cohort_only"
+level_adjustment = 1
+cr_adjustment = 0
+type_tags = ["Template", "Acquired", "UniqueNPCAbility"]
+effects = [
+  { phase = "template", action = { action = "grant_special_ability", name = "Lifemate (Continuous Status Bond, +2 Morale Saves/Attacks Within 30 ft., Sending 1/Week [Sp]) (Su/Sp)" }, source = { source = "DMG2 p.159", reason = "Lifemate" } },
+]
+summary = "Unique NPC Ability (CR +0, Cohort LA +1). Mystical soul-bond with a specific partner grants continuous status awareness across any distance on the same plane, sending 1/week to the lifemate (Sp), and +2 morale bonus on saving throws and attack rolls while within 30 ft. of the lifemate (if lifemate dies, suffer -2 penalty until atoned/mourned)."
+page = 159
+
+[[templates]]
+id = "Unique NPC Ability ~ Naturebond"
+name = "Naturebond"
+kind = "inherited"
+playability = "cohort_only"
+level_adjustment = 5
+cr_adjustment = 2
+type_tags = ["Template", "Inherited", "UniqueNPCAbility"]
+effects = [
+  { phase = "template", action = { action = "grant_special_ability", name = "Naturebond (Speak with Animals/Plants at Will, Woodland Stride, Entangle & Plant Growth & Commune with Nature [Sp]) (Ex/Sp)" }, source = { source = "DMG2 p.159", reason = "Naturebond" } },
+]
+summary = "Unique NPC Ability (CR +2, Cohort LA +5). Primal sylvan bond grants Woodland Stride, Wild Empathy, at-will speak with animals and speak with plants (Sp), entangle (1/day per 3 levels), plant growth (1/day per 6 levels), and commune with nature (1/week; CL = character level), but imposes -2 on checks inside cities."
+page = 159
+
+[[templates]]
+id = "Unique NPC Ability ~ Past Life"
+name = "Past Life"
+kind = "inherited"
+playability = "cohort_only"
+level_adjustment = 5
+cr_adjustment = 2
+type_tags = ["Template", "Inherited", "UniqueNPCAbility"]
+effects = [
+  { phase = "template", action = { action = "modify", modifier = { target = "COMBAT.TOHIT", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Insight", source = { source = "DMG2 p.159", reason = "Past Life insight attack" } } }, source = { source = "DMG2 p.159", reason = "Past Life" } },
+  { phase = "template", action = { action = "modify", modifier = { target = "SAVE.Fortitude,Reflex,Will", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Insight", source = { source = "DMG2 p.159", reason = "Past Life insight saves" } } }, source = { source = "DMG2 p.159", reason = "Past Life" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Past Life (+2 Insight Attacks/Saves/Skills & 1 Past-Incarnation Class Echo) (Ex/Su)" }, source = { source = "DMG2 p.159", reason = "Past Life" } },
+]
+summary = "Unique NPC Ability (CR +2, Cohort LA +5). Awakened memories of a prior heroic incarnation grant +2 insight bonus on attack rolls, saving throws, and skill checks, plus one echoed class capability from a past PHB class (such as Rage 1/day, Evasion, Smite 1/day, or bonus martial weapon proficiencies)."
+page = 159
+
+[[templates]]
+id = "Unique NPC Ability ~ Poisonlaced"
+name = "Poisonlaced"
+kind = "inherited"
+playability = "cohort_only"
+level_adjustment = 1
+cr_adjustment = 0
+type_tags = ["Template", "Inherited", "UniqueNPCAbility"]
+effects = [
+  { phase = "template", action = { action = "grant_special_ability", name = "Poisonlaced (Immunity to Poison [Ex], Continuous Detect Poison [Sp], Toxic Blood/Venom 1/Day) (Ex/Sp)" }, source = { source = "DMG2 p.159", reason = "Poisonlaced" } },
+]
+summary = "Unique NPC Ability (CR +0, Cohort LA +1). Toxic physiology grants complete immunity to poison (Ex), continuous detect poison (Sp, CL = character level), and venomous blood/saliva usable 1/day to coat a weapon or poison a biting foe (Fort DC 10 + 1/2 HD + Con mod, 1d4 Con/1d4 Con)."
+page = 159
+
+[[templates]]
+id = "Unique NPC Ability ~ Prodigy"
+name = "Prodigy"
+kind = "inherited"
+playability = "cohort_only"
+level_adjustment = 2
+cr_adjustment = 0
+type_tags = ["Template", "Inherited", "UniqueNPCAbility"]
+effects = [
+  { phase = "template", action = { action = "grant_special_ability", name = "Prodigy (+2 to One Chosen Ability Score & +4 Competence on All Checks Based on That Ability) (Ex)" }, source = { source = "DMG2 p.159", reason = "Prodigy" } },
+]
+summary = "Unique NPC Ability (CR +0, Cohort LA +2). Extraordinary natural savant in one chosen ability score: gain +2 racial/inherent bonus to that ability score and a +4 competence bonus on all skill checks and ability checks governed by that ability score."
+page = 159
+
+[[templates]]
+id = "Unique NPC Ability ~ Prophet"
+name = "Prophet"
+kind = "acquired"
+playability = "cohort_only"
+level_adjustment = 5
+cr_adjustment = 1
+type_tags = ["Template", "Acquired", "UniqueNPCAbility"]
+effects = [
+  { phase = "template", action = { action = "grant_special_ability", name = "Prophet (Never Surprised, Augury 3/Day, Divination 1/Day, Commune/Vision 1/Week [Sp]) (Ex/Sp)" }, source = { source = "DMG2 p.159", reason = "Prophet" } },
+]
+summary = "Unique NPC Ability (CR +1, Cohort LA +5). Conduit of cosmic foresight can never be surprised or caught flat-footed in the surprise round, and gains augury 3/day, divination 1/day, and commune 1/week (Sp, CL = character level)."
+page = 159
+
+[[templates]]
+id = "Unique NPC Ability ~ Spore Carrier"
+name = "Spore Carrier"
+kind = "acquired"
+playability = "cohort_only"
+level_adjustment = 4
+cr_adjustment = 2
+type_tags = ["Template", "Acquired", "UniqueNPCAbility"]
+effects = [
+  { phase = "template", action = { action = "grant_special_ability", name = "Spore Carrier (Plant Symbiosis, Immune to Poison/Paralysis/Sleep, 15-ft. Nauseating/Hallucinogenic Spore Cloud 3/Day) (Ex)" }, source = { source = "DMG2 p.160", reason = "Spore Carrier" } },
+]
+summary = "Unique NPC Ability (CR +2, Cohort LA +4). Symbiotic fungal infestation grants immunity to poison, sleep, paralysis, and stunning, fast healing 2 in damp/underground environments, and 3/day release of a 15-ft.-radius spore cloud (Fort DC 10 + 1/2 HD + Con mod or nauseated/confused for 1d4 rounds)."
+page = 160
+
+[[templates]]
+id = "Unique NPC Ability ~ Stormtouched"
+name = "Stormtouched"
+kind = "acquired"
+playability = "cohort_only"
+level_adjustment = 7
+cr_adjustment = 3
+type_tags = ["Template", "Acquired", "UniqueNPCAbility"]
+effects = [
+  { phase = "template", action = { action = "grant_special_ability", name = "Stormtouched (Immunity to Electricity, Sonic Resistance 10, Shocking Grasp at Will, Call Lightning & Gust of Wind 3/Day [Sp]) (Ex/Sp)" }, source = { source = "DMG2 p.160", reason = "Stormtouched" } },
+]
+summary = "Unique NPC Ability (CR +3, Cohort LA +7). Living conduit of tempests gains immunity to electricity, sonic resistance 10, +1d6 electricity damage on melee strikes, at-will shocking grasp, and 3/day gust of wind and call lightning (Sp, DC 10 + spell level + Cha mod, CL = character level)."
+page = 160
+
+[[templates]]
+id = "Unique NPC Ability ~ Unearthly Beauty"
+name = "Unearthly Beauty"
+kind = "inherited"
+playability = "cohort_only"
+level_adjustment = 12
+cr_adjustment = 4
+ability_adjustments = { CHA = 6 }
+type_tags = ["Template", "Inherited", "UniqueNPCAbility"]
+effects = [
+  { phase = "template", action = { action = "modify_formula", target = "COMBAT.AC", expression = "max(CHA,0)", bonus_type = "Deflection", source = { source = "DMG2 p.160", reason = "Unearthly Beauty deflection AC" } }, source = { source = "DMG2 p.160", reason = "Unearthly Beauty" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Blinding Beauty (30-ft. Gaze: Permanent Blindness, Fort DC 10 + 1/2 HD + Cha Mod) & Stunning Glance (Su)" }, source = { source = "DMG2 p.160", reason = "Unearthly Beauty" } },
+]
+summary = "Unique NPC Ability (CR +4, Cohort LA +12). Nymph-like transcendent radiance grants Cha +6, deflection bonus to AC equal to Charisma bonus, Blinding Beauty (30-ft. gaze permanently blinds humanoids on failed Fort DC 10 + 1/2 HD + Cha mod), and Stunning Glance (standard action stuns 1 creature for 2d4 rounds, Fort negates)."
+page = 160
+
+[[templates]]
+id = "Unique NPC Ability ~ Vestigial Twin"
+name = "Vestigial Twin"
+kind = "inherited"
+playability = "cohort_only"
+level_adjustment = 5
+cr_adjustment = 2
+type_tags = ["Template", "Inherited", "UniqueNPCAbility"]
+effects = [
+  { phase = "template", action = { action = "grant_special_ability", name = "Vestigial Twin (All-Around Awareness, Roll Twice vs. Mind-Affecting, +1 Mental/Wand/Scroll Standard Action per Round) (Ex)" }, source = { source = "DMG2 p.160", reason = "Vestigial Twin" } },
+]
+summary = "Unique NPC Ability (CR +2, Cohort LA +5). Conjoined sentient twin grants +4 racial bonus on Spot and Listen checks, reroll failed saves against mind-affecting effects (second mind), and 1 extra purely mental action (or light-limb wand/scroll/potion activation if twin has arms) each round."
+page = 160

@@ -1,0 +1,524 @@
+format = "gladius.module"
+
+# ==============================================================================
+# D&D 3.0e (3.5e-Adapted) Book of Vile Darkness — Ch. 1, Ch. 4, Ch. 6 & Ch. 7:
+# Vile/General/Metamagic Feats, Cleric Domains, Vile Deities & Archfiends,
+# and Core/Reprint Spell List Extensions
+#
+# Cross-Book Canonical Deduplication Notes:
+#   - Feats omitted (canonically defined in 3.5e update books):
+#     * Corrupt Spell -> `complete_divine/feats.toml`
+#     * Disciple of Darkness, Evil Brand, Malign Spell Focus, Poison Immunity,
+#       Thrall to Demon -> `champions_of_ruin/classes_and_feats.toml`
+#     * Empower Spell-Like Ability, Quicken Spell-Like Ability -> `mm/rules_and_feats.toml`
+#     * Verminfriend -> `drow_of_the_underdark/feats.toml`
+#     * Willing Deformity -> `heroes_of_horror/feats.toml`
+#   - Domains omitted (canonically defined in 3.5e update books):
+#     * Corruption, Vile Darkness (3.0e Darkness) -> `lords_of_madness`
+#     * Diabolic -> `fiendish_codex_ii`
+#     * Greed -> `spell_compendium`
+#   - Deities/Archfiends omitted (canonically defined in 3.5e update books):
+#     * The Patient One -> `lords_of_madness`; Yeathan -> `stormwrack`;
+#       Orcus -> `libris_mortis`; Levistus -> `frostburn`;
+#       Asmodeus, Baalzebul, Bel, Belial, Dispater, Fierna, Mammon,
+#       Mephistopheles -> `fiendish_codex_ii`.
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# Section 1: General, Monster SLA, Metamagic & Vile Feats (17, pp. 48–51)
+# ------------------------------------------------------------------------------
+
+[[feats]]
+id = "Boost Spell Resistance"
+name = "Boost Spell Resistance"
+feat_types = ["General"]
+requirements = [
+  { alignment = { allowed = ["LE", "NE", "CE"] } },
+]
+summary = "Any innate, spell-granted, or item-granted spell resistance you possess increases by a +2 profane bonus."
+page = 48
+
+[[feats]]
+id = "Boost Spell-Like Ability"
+name = "Boost Spell-Like Ability"
+feat_types = ["General"]
+repeatable = true
+summary = "Up to 3/day for each of your spell-like abilities (within normal daily usage limits), increase its saving throw DC by +2 (repeatable for +3 daily uses per SLA)."
+page = 48
+
+[[feats]]
+id = "Corrupt Spell-Like Ability"
+name = "Corrupt Spell-Like Ability"
+feat_types = ["General"]
+repeatable = true
+requirements = [
+  { alignment = { allowed = ["LE", "NE", "CE"] } },
+]
+summary = "Up to 3/day for each of your spell-like abilities (within normal daily limits), add the [Evil] descriptor and convert half of its damage into unholy divine damage unaffected by energy resistance/immunity (repeatable for +3/day)."
+page = 48
+
+[[feats]]
+id = "Dark Speech"
+name = "Dark Speech"
+feat_types = ["Vile"]
+requirements = [
+  { alignment = { allowed = ["LE", "NE", "CE"] } },
+  { base_save = { save = "Will", min = 5 } },
+  { stat = { stat = "INT", min = 15 } },
+  { stat = { stat = "CHA", min = 15 } },
+]
+summary = "Speak the profane language of utter evil (dealing 1d4 Cha or Con damage to yourself per utterance): Dread (30-ft. shaken/frightened/cowering/charmed by HD), Power (+1 caster level on [Evil] spells or -10 hardness on objects), Corruption (halve consecrate/hallow area), or Dark Unity (create a vermin/animal Hivemind)."
+page = 48
+
+[[feats]]
+id = "Deformity (Clawed Hands)"
+name = "Deformity (Clawed Hands)"
+feat_types = ["Vile"]
+requirements = [
+  { alignment = { allowed = ["LE", "NE", "CE"] } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Willing Deformity" }], excluded = [], min_count = 1 } },
+]
+summary = "Scarred, sharpened hands grant a natural claw attack dealing 1d6 slashing/piercing damage (Medium; scales by size) without provoking unarmed attacks of opportunity."
+page = 48
+
+[[feats]]
+id = "Deformity (Eyes)"
+name = "Deformity (Eyes)"
+feat_types = ["Vile"]
+requirements = [
+  { alignment = { allowed = ["LE", "NE", "CE"] } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Willing Deformity" }], excluded = [], min_count = 1 } },
+]
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "SKILL.Search,Spot", operation = "add", value = { numerator = -2, denominator = 1 }, bonus_type = "Penalty", source = { source = "book_of_vile_darkness", reason = "Deformity (Eyes)" } } }, source = { source = "book_of_vile_darkness", reason = "Deformity (Eyes)" } },
+]
+summary = "Boring a supernatural third eye into your forehead while blinding or scarring normal sight grants see invisibility (Su) for 1 minute/day, at the cost of a -2 deformity penalty on Search and Spot checks."
+page = 48
+
+[[feats]]
+id = "Deformity (Face)"
+name = "Deformity (Face)"
+feat_types = ["Vile"]
+requirements = [
+  { alignment = { allowed = ["LE", "NE", "CE"] } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Willing Deformity" }], excluded = [], min_count = 1 } },
+]
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "SKILL.Intimidate", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Circumstance", source = { source = "book_of_vile_darkness", reason = "Deformity (Face)" } } }, source = { source = "book_of_vile_darkness", reason = "Deformity (Face)" } },
+]
+summary = "Hideous facial mutilation grants a +2 circumstance bonus on Intimidate checks and a +2 deformity bonus on Diplomacy checks with evil creatures of a different creature type."
+page = 48
+
+[[feats]]
+id = "Deformity (Gaunt)"
+name = "Deformity (Gaunt)"
+feat_types = ["Vile"]
+requirements = [
+  { alignment = { allowed = ["LE", "NE", "CE"] } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Willing Deformity" }], excluded = ["Deformity (Obese)"], min_count = 1 } },
+]
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "STAT.DEX", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Deformity", source = { source = "book_of_vile_darkness", reason = "Deformity (Gaunt)" } } }, source = { source = "book_of_vile_darkness", reason = "Deformity (Gaunt)" } },
+  { phase = "feat", action = { action = "modify", modifier = { target = "STAT.CON", operation = "add", value = { numerator = -2, denominator = 1 }, bonus_type = "Deformity", source = { source = "book_of_vile_darkness", reason = "Deformity (Gaunt)" } } }, source = { source = "book_of_vile_darkness", reason = "Deformity (Gaunt)" } },
+  { phase = "feat", action = { action = "modify", modifier = { target = "SKILL.Escape Artist,Intimidate", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Circumstance", source = { source = "book_of_vile_darkness", reason = "Deformity (Gaunt)" } } }, source = { source = "book_of_vile_darkness", reason = "Deformity (Gaunt)" } },
+]
+summary = "Intentional skeletal starvation grants +2 deformity bonus to Dexterity, -2 deformity penalty to Constitution, and +2 circumstance bonus on Escape Artist and Intimidate checks (mutually exclusive with Deformity [Obese])."
+page = 48
+
+[[feats]]
+id = "Deformity (Obese)"
+name = "Deformity (Obese)"
+feat_types = ["Vile"]
+requirements = [
+  { alignment = { allowed = ["LE", "NE", "CE"] } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Willing Deformity" }], excluded = ["Deformity (Gaunt)"], min_count = 1 } },
+]
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "STAT.CON", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Deformity", source = { source = "book_of_vile_darkness", reason = "Deformity (Obese)" } } }, source = { source = "book_of_vile_darkness", reason = "Deformity (Obese)" } },
+  { phase = "feat", action = { action = "modify", modifier = { target = "STAT.DEX", operation = "add", value = { numerator = -2, denominator = 1 }, bonus_type = "Deformity", source = { source = "book_of_vile_darkness", reason = "Deformity (Obese)" } } }, source = { source = "book_of_vile_darkness", reason = "Deformity (Obese)" } },
+  { phase = "feat", action = { action = "modify", modifier = { target = "SKILL.Intimidate", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Circumstance", source = { source = "book_of_vile_darkness", reason = "Deformity (Obese)" } } }, source = { source = "book_of_vile_darkness", reason = "Deformity (Obese)" } },
+]
+summary = "Grotesque gluttonous bulk grants +2 deformity bonus to Constitution, -2 deformity penalty to Dexterity, +2 circumstance bonus on Intimidate checks, and +2 circumstance bonus on Fortitude saves against poison (mutually exclusive with Deformity [Gaunt])."
+page = 49
+
+[[feats]]
+id = "Lichloved"
+name = "Lichloved"
+feat_types = ["Vile"]
+requirements = [
+  { alignment = { allowed = ["LE", "NE", "CE"] } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Evil Brand" }], excluded = [], min_count = 1 } },
+]
+summary = "Necrophiliac devotion causes mindless undead to perceive you as undead (ignoring you unless commanded to attack) and grants +1 circumstance bonus on saves vs. mind-affecting effects, poison, sleep, paralysis, stunning, and disease."
+page = 49
+
+[[feats]]
+id = "Mortalbane"
+name = "Mortalbane"
+feat_types = ["General"]
+repeatable = true
+summary = "Up to 5/day per damaging spell-like ability (within normal daily limits), deal +2d6 bonus damage to living non-outsiders, but deal only half damage (rounded down) to outsiders, undead, and constructs (repeatable for +5/day)."
+page = 49
+
+[[feats]]
+id = "Sacrificial Mastery"
+name = "Sacrificial Mastery"
+feat_types = ["Vile"]
+requirements = [
+  { alignment = { allowed = ["LE", "NE", "CE"] } },
+  { stat = { stat = "WIS", min = 15 } },
+]
+summary = "Gain a +4 profane bonus on Knowledge (Religion) checks made when conducting an evil ritual sacrifice (Chapter 2 rules)."
+page = 50
+
+[[feats]]
+id = "Vile Ki Strike"
+name = "Vile Ki Strike"
+feat_types = ["Vile"]
+requirements = [
+  { alignment = { allowed = ["LE", "NE", "CE"] } },
+  { stat = { stat = "CHA", min = 15 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Improved Unarmed Strike" }], excluded = [], min_count = 1 } },
+]
+summary = "Your unarmed strikes deal +1 point of vile damage on every hit (healable only by magic cast inside a consecrate or hallow area)."
+page = 50
+
+[[feats]]
+id = "Vile Martial Strike"
+name = "Vile Martial Strike"
+feat_types = ["Vile"]
+repeatable = true
+requirements = [
+  { alignment = { allowed = ["LE", "NE", "CE"] } },
+  { stat = { stat = "CHA", min = 15 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Weapon Focus" }], excluded = [], min_count = 1 } },
+]
+summary = "Select one weapon for which you have Weapon Focus: every attack you make with that kind of weapon deals +1 point of vile damage (repeatable for other weapons with Weapon Focus)."
+page = 50
+
+[[feats]]
+id = "Vile Natural Attack"
+name = "Vile Natural Attack"
+feat_types = ["Vile"]
+requirements = [
+  { alignment = { allowed = ["LE", "NE", "CE"] } },
+  { total_bab = { min = 5 } },
+]
+summary = "Requires a natural attack dealing at least 1d8 base damage: each hit with your natural attacks deals +1 additional point of vile damage."
+page = 50
+
+[[feats]]
+id = "Violate Spell"
+name = "Violate Spell"
+feat_types = ["Metamagic"]
+metamagic_cost = { slot_increase = 1, casting_only = false }
+requirements = [
+  { alignment = { allowed = ["LE", "NE", "CE"] } },
+]
+summary = "Add the [Evil] descriptor to a spell and convert half of the damage it deals (rounded down) into vile damage (+1 spell slot level)."
+page = 50
+
+[[feats]]
+id = "Violate Spell-Like Ability"
+name = "Violate Spell-Like Ability"
+feat_types = ["General"]
+repeatable = true
+requirements = [
+  { alignment = { allowed = ["LE", "NE", "CE"] } },
+]
+summary = "Select one of your spell-like abilities: 2/day (within normal daily limits), add the [Evil] descriptor and convert half of its damage into vile damage (repeatable for another SLA or +2/day)."
+page = 51
+
+# ------------------------------------------------------------------------------
+# Section 2: BoVD-Exclusive Cleric Domains (3, pp. 80–81)
+# ------------------------------------------------------------------------------
+
+[[domains]]
+id = "Bestial"
+name = "Bestial"
+granted_power = "Ex: You gain the Scent extraordinary ability."
+spells = { "1" = "Magic Fang", "2" = "Bull's Strength", "3" = "Greater Magic Fang", "4" = "Claws of the Savage", "5" = "Charm Monster", "6" = "Hold Monster", "7" = "Whirlwind of Teeth", "8" = "Spread of Savagery", "9" = "Were-Doom" }
+page = 80
+
+[[domains]]
+id = "Demonic"
+name = "Demonic"
+granted_power = "Su: Gain a +1 divine (profane) bonus on attack and damage rolls with unarmed strikes and natural weapons."
+spells = { "1" = "Demonflesh", "2" = "Demoncall", "3" = "Demon Wings", "4" = "Dimensional Anchor", "5" = "Lesser Planar Binding", "6" = "Planar Binding", "7" = "Fiendish Clarity", "8" = "Utterdark", "9" = "Gate" }
+page = 81
+
+[[domains]]
+id = "Pain"
+name = "Pain"
+granted_power = "Su: 1/day convert the damage you deal in a single blow into healing for yourself, restoring up to 1 HP per Cleric level."
+spells = { "1" = "Angry Ache", "2" = "Sadism", "3" = "Wrack", "4" = "Liquid Pain", "5" = "Thousand Needles", "6" = "Pox", "7" = "Wave of Pain", "8" = "Symbol of Pain", "9" = "Eternity of Torture" }
+page = 81
+
+# ------------------------------------------------------------------------------
+# Section 3: Vile Deities & Archfiend Patrons (9, pp. 9–11 & 122–154)
+# ------------------------------------------------------------------------------
+
+[[deities]]
+id = "Karaan"
+name = "Karaan"
+alignment = "CE"
+domains = ["Bestial", "Chaos", "Destruction", "Evil"]
+favored_weapon = "Unarmed Strike"
+pantheon = "Vile"
+page = 9
+
+[[deities]]
+id = "Rallaster"
+name = "Rallaster"
+alignment = "CE"
+domains = ["Chaos", "Destruction", "Evil", "Madness", "Pain"]
+favored_weapon = "Dagger"
+pantheon = "Vile"
+page = 10
+
+[[deities]]
+id = "Scahrossar"
+name = "Scahrossar"
+alignment = "LE"
+domains = ["Death", "Evil", "Law", "Pain"]
+favored_weapon = "Whip"
+pantheon = "Vile"
+page = 10
+
+[[deities]]
+id = "Xammux"
+name = "Xammux"
+alignment = "NE"
+domains = ["Evil", "Knowledge", "Magic", "Trickery", "Vile Darkness"]
+favored_weapon = "Dagger"
+pantheon = "Vile"
+page = 11
+
+[[deities]]
+id = "Demogorgon"
+name = "Demogorgon"
+alignment = "CE"
+domains = ["Chaos", "Corruption", "Demonic", "Evil"]
+favored_weapon = "Heavy Flail"
+pantheon = "Demon Prince"
+page = 122
+
+[[deities]]
+id = "Graz'zt"
+name = "Graz'zt"
+alignment = "CE"
+domains = ["Chaos", "Demonic", "Evil", "Vile Darkness"]
+favored_weapon = "Greatsword"
+pantheon = "Demon Prince"
+page = 128
+
+[[deities]]
+id = "Juiblex"
+name = "Juiblex"
+alignment = "CE"
+domains = ["Chaos", "Corruption", "Demonic", "Evil"]
+favored_weapon = "Unarmed Strike"
+pantheon = "Demon Prince"
+page = 131
+
+[[deities]]
+id = "Yeenoghu"
+name = "Yeenoghu"
+alignment = "CE"
+domains = ["Bestial", "Chaos", "Demonic", "Evil"]
+favored_weapon = "Heavy Flail"
+pantheon = "Demon Prince"
+page = 140
+
+[[deities]]
+id = "Hag Countess"
+name = "The Hag Countess (Malagarde)"
+alignment = "LE"
+domains = ["Diabolic", "Evil", "Knowledge", "Law", "Magic"]
+favored_weapon = "Greatclub"
+pantheon = "Archdevil"
+page = 152
+
+# ------------------------------------------------------------------------------
+# Section 4: Core & Reprint Spell List Extensions for Demonologist, Mortal Hunter & Corrupt
+# ------------------------------------------------------------------------------
+
+[[spell_list_extensions]]
+spell = "Bane"
+class_levels = { Demonologist = 1 }
+page = 55
+
+[[spell_list_extensions]]
+spell = "Doom"
+class_levels = { Demonologist = 1 }
+page = 55
+
+[[spell_list_extensions]]
+spell = "Protection from Evil"
+class_levels = { Demonologist = 1 }
+page = 55
+
+[[spell_list_extensions]]
+spell = "Protection from Good"
+class_levels = { Demonologist = 1, "Mortal Hunter" = 1 }
+page = 55
+
+[[spell_list_extensions]]
+spell = "Summon Monster I"
+class_levels = { Demonologist = 1 }
+page = 55
+
+[[spell_list_extensions]]
+spell = "Bestow Curse"
+class_levels = { Demonologist = 2 }
+page = 55
+
+[[spell_list_extensions]]
+spell = "Magic Circle against Evil"
+class_levels = { Demonologist = 2 }
+page = 55
+
+[[spell_list_extensions]]
+spell = "Magic Circle against Good"
+class_levels = { Demonologist = 2, "Mortal Hunter" = 2 }
+page = 55
+
+[[spell_list_extensions]]
+spell = "Protection from Energy"
+class_levels = { Demonologist = 2 }
+page = 55
+
+[[spell_list_extensions]]
+spell = "Summon Monster II"
+class_levels = { Demonologist = 2 }
+page = 55
+
+[[spell_list_extensions]]
+spell = "Dimensional Anchor"
+class_levels = { Demonologist = 3 }
+page = 55
+
+[[spell_list_extensions]]
+spell = "Lesser Planar Binding"
+class_levels = { Demonologist = 3 }
+page = 55
+
+[[spell_list_extensions]]
+spell = "Summon Monster III"
+class_levels = { Demonologist = 3 }
+page = 55
+
+[[spell_list_extensions]]
+spell = "Bestow Curse (Greater)"
+class_levels = { Demonologist = 4 }
+page = 55
+
+[[spell_list_extensions]]
+spell = "Dismissal"
+class_levels = { Demonologist = 4 }
+page = 55
+
+[[spell_list_extensions]]
+spell = "Planar Binding"
+class_levels = { Demonologist = 4 }
+page = 55
+
+[[spell_list_extensions]]
+spell = "Summon Monster IV"
+class_levels = { Demonologist = 4 }
+page = 55
+
+[[spell_list_extensions]]
+spell = "Cause Fear"
+class_levels = { "Mortal Hunter" = 1 }
+page = 65
+
+[[spell_list_extensions]]
+spell = "Charm Person"
+class_levels = { "Mortal Hunter" = 1 }
+page = 65
+
+[[spell_list_extensions]]
+spell = "Detect Good"
+class_levels = { "Mortal Hunter" = 1 }
+page = 65
+
+[[spell_list_extensions]]
+spell = "Sleep"
+class_levels = { "Mortal Hunter" = 1 }
+page = 65
+
+[[spell_list_extensions]]
+spell = "Detect Thoughts"
+class_levels = { "Mortal Hunter" = 2 }
+page = 65
+
+[[spell_list_extensions]]
+spell = "Hold Person"
+class_levels = { "Mortal Hunter" = 2 }
+page = 65
+
+[[spell_list_extensions]]
+spell = "See Invisibility"
+class_levels = { "Mortal Hunter" = 2 }
+page = 65
+
+[[spell_list_extensions]]
+spell = "Web"
+class_levels = { "Mortal Hunter" = 2 }
+page = 65
+
+[[spell_list_extensions]]
+spell = "Wither Limb"
+class_levels = { "Mortal Hunter" = 2 }
+page = 65
+
+[[spell_list_extensions]]
+spell = "Nondetection"
+class_levels = { "Mortal Hunter" = 3 }
+page = 65
+
+[[spell_list_extensions]]
+spell = "Scrying"
+class_levels = { "Mortal Hunter" = 3 }
+page = 65
+
+[[spell_list_extensions]]
+spell = "Suggestion"
+class_levels = { "Mortal Hunter" = 3 }
+page = 65
+
+[[spell_list_extensions]]
+spell = "Wrack"
+class_levels = { "Mortal Hunter" = 3 }
+page = 65
+
+[[spell_list_extensions]]
+spell = "Arcane Eye"
+class_levels = { "Mortal Hunter" = 4 }
+page = 65
+
+[[spell_list_extensions]]
+spell = "Locate Creature"
+class_levels = { "Mortal Hunter" = 4 }
+page = 65
+
+[[spell_list_extensions]]
+spell = "Morality Undone"
+class_levels = { "Mortal Hunter" = 4 }
+page = 65
+
+[[spell_list_extensions]]
+spell = "Phantasmal Killer"
+class_levels = { "Mortal Hunter" = 4 }
+page = 65
+
+[[spell_list_extensions]]
+spell = "Befoul"
+class_levels = { Corrupt = 8 }
+page = 85
+
+[[spell_list_extensions]]
+spell = "Fangs of the Vampire King"
+class_levels = { Corrupt = 2 }
+page = 94

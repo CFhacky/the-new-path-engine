@@ -1,0 +1,14 @@
+format = "gladius.book"
+id = "lords_of_madness"
+title = "Lords of Madness"
+zh_title = "疯狂领主：异怪之书"
+publisher = "Wizards of the Coast"
+edition = "3.5e"
+tier = "wotc_supplement"
+stage = "rewritten"
+bahamut_pcc = "data/35e/wizards_of_the_coast/supplement/lords_of_madness/_lords_of_madness.pcc"
+includes = [
+  "classes_and_feats.toml",
+  "spells_powers_equipment.toml",
+  "races_and_monsters.toml",
+]

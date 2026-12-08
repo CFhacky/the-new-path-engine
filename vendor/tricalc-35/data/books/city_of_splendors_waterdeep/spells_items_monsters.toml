@@ -1,0 +1,1049 @@
+format = "gladius.module"
+
+# ==============================================================================
+# D&D 3.5e City of Splendors: Waterdeep (June 2005) — Waterdhavian Spells,
+# Magic Items, Guild Tokens, Artifacts, and Monsters of Waterdeep
+#
+# Cross-Book Canonical Deduplication & .LST Hygiene Notes:
+#   - Spells:
+#     * All 23 Chapter 7 spells (pp. 152–158) are authored with verified 3.5e
+#       RAW ranges, durations, saves, SR, and names — fixing PCGen .lst typos
+#       ("Jhanifer's Deliquence" -> "Jhanifer's Deliquescence", "Trobriand's
+#       Crytalbrittle" -> "Trobriand's Crystalbrittle") and replacing placeholder
+#       Personal ranges / "Requires Text." stubs on Halaster's Fetch I–VI,
+#       Halaster's Shaking Hand, Jhanifer's Deliquescence, Steelsting, and
+#       Trobriand's Baleful Teleport.
+#     * Khelben's signature 8th-level spell Blackstaff (not in spell_compendium)
+#       and Waterdeep's city-wide epic mythal Ahghairon's Dragonward (p. 20)
+#       are included; Laeral's Cutting Hand and Khelben's Suspended Silence are
+#       canonically owned by spell_compendium as Cutting Hand and Suspended
+#       Silence.
+#   - Magic Items & Modifiers:
+#     * The 5 Chapter 7 weapon special abilities (Corrosive, Harmonizing,
+#       Shattermantle, Spellstrike, Sundering) and Gauntlets of Weaponry Arcane
+#       are canonically owned by magic_item_compendium and omitted.
+#     * All specific magic weapons carry their full 3.5e RAW market prices
+#       (fixing PCGen .lst base-weapon-cost-only entries), and unexpanded
+#       [NAME] output placeholders on Staff of Banishment, Staff of Rejecting,
+#       and Sleep Smoke are stripped.
+#   - Monsters & Playability Hygiene:
+#     * Leucrotta and Leucrotta, Changesteed carry RAW Level Adjustment +4
+#       (cohort) -> playability = "cohort_only", level_adjustment = 4.
+#     * All remaining monsters have RAW Level Adjustment: — and strictly set
+#       playability = "non_playable".
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# Section 1: Waterdeep-Exclusive Spells & City Mythal (25 Spells, pp. 20, 152–158)
+# ------------------------------------------------------------------------------
+
+[[spells]]
+id = "Ahghairon's Dragonward"
+name = "Ahghairon's Dragonward"
+school = "Abjuration"
+class_levels = { Epic = 10 }
+is_psionic = false
+summary = "Epic Mythal Ward (Seed: Mythal, Ward; raised by Ahghairon in 1032 DR, anchored beneath Ahghairon's Tower). Permanent dome extending across Waterdeep (down to Undermountain's upper reaches) forcing an irresistible antipathy/exclusion barrier upon all creatures with the Dragon type or draconic blood unless touched by the Dragonstaff of Ahghairon."
+page = 20
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "longer", range = "fixed", fixed_range_feet = 52800, duration = "Permanent", instantaneous = false, spellguard_defensive = true, targets_creatures = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Binding Chain of Fate"
+name = "Binding Chain of Fate"
+school = "Evocation"
+descriptors = ["Force"]
+class_levels = { Sorcerer = 9, Wizard = 9 }
+summary = "V, S, M (tiny silver chain); 1 std; Close (5-ft.-radius whirling chain of force around 1 creature); 1 round/level; Will negates, SR Yes. Traps target in place (even in midair), deals 2d6 force damage/round, blocks shapechanging and dimensional travel as dimensional anchor, and isolates target inside a localized antimagic field (immune to dispel; destroyed only by disintegrate, disjunction, or rod of cancellation)."
+page = 152
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "close", duration = "1 round/level", instantaneous = false, hit_point_damage = true, variable_numeric_effect = true, targets_creatures = true, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Blackstaff"
+name = "Blackstaff"
+school = "Transmutation"
+class_levels = { Sorcerer = 8, Wizard = 8 }
+summary = "V, S, F (quarterstaff or magic staff); 1 std; Touch (1 staff or quarterstaff); 1 round/level; Will partial (see text), SR Yes. Khelben Arunsun's signature spell: grants the staff +4 enhancement on attack/damage, subjects every struck target or melee touch target to a targeted dispel magic, and forces any struck spellcaster to lose 1 highest-level prepared spell or unused spell slot (Will negates slot loss only)."
+page = 152
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "touch", duration = "1 round/level", instantaneous = false, affects_objects = true, targets_creatures = true, defense = { save = "will", on_save = "partial", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Ensul's Soultheft"
+name = "Ensul's Soultheft"
+school = "Necromancy"
+descriptors = ["Evil"]
+class_levels = { Sorcerer = 9, Wizard = 9 }
+summary = "V, S, M (onyx dust); 1 full round; Touch (living corporeal creature touched); 1 round/level (D); Will negates, SR Yes. Crackling black aura on caster's hand delivers melee touch attacks draining 1d4 permanent Intelligence per hit while healing the caster and extending the caster's natural lifespan (massively increased when draining prepared spell levels or psionic power points from a spellcaster/manifester)."
+page = 152
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "full_round", range = "touch", duration = "1 round/level (D)", instantaneous = false, variable_numeric_effect = true, targets_creatures = true, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Halaster's Blacksphere"
+name = "Halaster's Blacksphere"
+school = "Evocation"
+descriptors = ["Force"]
+class_levels = { Sorcerer = 8, Wizard = 8 }
+summary = "V, S, M (pinch of soot and onyx bead); 1 std; Medium (10-ft.-radius burst and shadowy force globe); 2d4 rounds + 1 round/level; Reflex half (see text), SR Yes. Explodes for 1d6 force damage/CL (max 20d6, Reflex half) and leaves an opaque, airless 10-ft.-radius sphere of force trapping creatures that failed their Reflex save."
+page = 153
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "medium", duration = "2d4 rounds + 1 round/level", instantaneous = false, hit_point_damage = true, variable_numeric_effect = true, widenable = true, defense = { save = "reflex", on_save = "half", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Halaster's Fetch I"
+name = "Halaster's Fetch I"
+school = "Conjuration"
+subschool = "Calling"
+class_levels = { Sorcerer = 4, Wizard = 4 }
+summary = "V, S; 1 full round; Close; 1 round/level (D) then permanent free-willed presence; None, SR No. Calls creatures from the summon monster I list; they obey you for 1 round/level, after which surviving called creatures remain permanently on the Material Plane as independent, free-willed monsters (how Halaster stocked Undermountain)."
+page = 153
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "full_round", range = "close", duration = "1 round/level (D); see text", instantaneous = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Halaster's Fetch II"
+name = "Halaster's Fetch II"
+school = "Conjuration"
+subschool = "Calling"
+class_levels = { Sorcerer = 5, Wizard = 5 }
+summary = "V, S; 1 full round; Close; 1 round/level (D) then permanent free-willed presence; None, SR No. Functions as Halaster's fetch I, except calling 1 creature from the summon monster II list or 1d3 from the summon monster I list; survivors remain permanently on the Material Plane once control ends."
+page = 154
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "full_round", range = "close", duration = "1 round/level (D); see text", instantaneous = false, variable_numeric_effect = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Halaster's Fetch III"
+name = "Halaster's Fetch III"
+school = "Conjuration"
+subschool = "Calling"
+class_levels = { Sorcerer = 6, Wizard = 6 }
+summary = "V, S; 1 full round; Close; 1 round/level (D) then permanent free-willed presence; None, SR No. Functions as Halaster's fetch I, except calling 1 creature from the summon monster III list, 1d3 from the 2nd-level list, or 1d4+1 from the 1st-level list."
+page = 154
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "full_round", range = "close", duration = "1 round/level (D); see text", instantaneous = false, variable_numeric_effect = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Halaster's Fetch IV"
+name = "Halaster's Fetch IV"
+school = "Conjuration"
+subschool = "Calling"
+class_levels = { Sorcerer = 7, Wizard = 7 }
+summary = "V, S; 1 full round; Close; 1 round/level (D) then permanent free-willed presence; None, SR No. Functions as Halaster's fetch I, except calling 1 creature from the summon monster IV list, 1d3 from the 3rd-level list, or 1d4+1 from a lower-level list."
+page = 154
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "full_round", range = "close", duration = "1 round/level (D); see text", instantaneous = false, variable_numeric_effect = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Halaster's Fetch V"
+name = "Halaster's Fetch V"
+school = "Conjuration"
+subschool = "Calling"
+class_levels = { Sorcerer = 8, Wizard = 8 }
+summary = "V, S; 1 full round; Close; 1 round/level (D) then permanent free-willed presence; None, SR No. Functions as Halaster's fetch I, except calling 1 creature from the summon monster V list, 1d3 from the 4th-level list, or 1d4+1 from a lower-level list."
+page = 154
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "full_round", range = "close", duration = "1 round/level (D); see text", instantaneous = false, variable_numeric_effect = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Halaster's Fetch VI"
+name = "Halaster's Fetch VI"
+school = "Conjuration"
+subschool = "Calling"
+class_levels = { Sorcerer = 9, Wizard = 9 }
+summary = "V, S; 1 full round; Close; 1 round/level (D) then permanent free-willed presence; None, SR No. Functions as Halaster's fetch I, except calling 1 creature from the summon monster VI list, 1d3 from the 5th-level list, or 1d4+1 from a lower-level list."
+page = 154
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "full_round", range = "close", duration = "1 round/level (D); see text", instantaneous = false, variable_numeric_effect = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Halaster's Image Swap"
+name = "Halaster's Image Swap"
+school = "Conjuration"
+subschool = "Teleportation"
+class_levels = { Bard = 4, Sorcerer = 4, Wizard = 4 }
+summary = "V; 1 std; Medium (you and carried gear + up to 50 lb/CL); Instantaneous; None and Will negates (object), SR No and Yes (object). Instantly swaps your position with an active figment/shadow illusion of yourself (such as project image, major image, or mirror image) within Medium range, leaving the illusion in your former space."
+page = 154
+profile = { verbal = true, somatic = false, material_or_focus = false, casting_time = "standard", range = "medium", duration = "Instantaneous", instantaneous = true, harmless_or_willing = true, targets_creatures = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Halaster's Light Step"
+name = "Halaster's Light Step"
+school = "Transmutation"
+class_levels = { Bard = 2, Sorcerer = 2, Wizard = 2 }
+summary = "V, S; 1 std; Personal; Concentration, up to 1 round/level (D); None, SR No. Skim inches above any solid or liquid surface at normal speed on a frictionless plane of force (slope <= 45 degrees), ignoring caltrops, pressure plates, difficult terrain, tracks, and footstep noise."
+page = 155
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "personal", duration = "Concentration, up to 1 round/level (D)", instantaneous = false, harmless_or_willing = true, targets_creatures = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Halaster's Shaking Hand"
+name = "Halaster's Shaking Hand"
+school = "Evocation"
+descriptors = ["Force"]
+class_levels = { Sorcerer = 6, Wizard = 6 }
+summary = "V, S, F (soft leather glove); 1 std; Medium (Large disembodied force hand); 1 round/level (D); None, SR Yes. Functions as interposing hand (+4 cover AC), and automatically intercepts and locks any opposing Bigby's/force hand spell within Medium range in a grapple ('handshake' using CL + Int/Cha mod + 8)."
+page = 155
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "medium", duration = "1 round/level (D)", instantaneous = false, spellguard_defensive = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Halaster's Teleport Cage"
+name = "Halaster's Teleport Cage"
+school = "Abjuration"
+class_levels = { Sorcerer = 9, Wizard = 9 }
+summary = "V, S, M (1,000 gp diamond dust); 10 minutes; Close (one 10-ft. cube/CL, shapeable); Permanent; None, SR No. Encloses an area (such as Undermountain) in a permanent dimensional ward: any teleportation spell or effect entering, leaving, or cast within the cage fails to reach its intended target and instead deposits travelers at a random safe surface inside the warded volume."
+page = 155
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 1000, casting_time = "longer", range = "close", duration = "Permanent", instantaneous = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Jhanifer's Deliquescence"
+name = "Jhanifer's Deliquescence"
+school = "Transmutation"
+descriptors = ["Cold", "Water"]
+class_levels = { Sorcerer = 4, Wizard = 4 }
+summary = "V, S; 1 std; Medium (up to two 10-ft. cubes/level of nonmagical ice or snow); Permanent; See text, SR No. Instantly melts nonmagical ice, snow, or frozen liquid into frigid liquid water without generating heat (collapsing ice ceilings for 8d6 falling damage, Reflex DC 15 half, as transmute rock to mud)."
+page = 155
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "medium", duration = "Permanent", instantaneous = false, affects_objects = true, widenable = true, defense = { save = "reflex", on_save = "half", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Jumpgout"
+name = "Jumpgout"
+school = "Evocation"
+descriptors = ["Fire"]
+class_levels = { Sorcerer = 5, Wizard = 5 }
+summary = "V; 1 std; Medium (5-ft.-radius, 30-ft.-high pillar of flame); 2 rounds; Reflex half, SR Yes. Erupts for 1d6 fire damage/CL (max 15d6, Reflex half) in round 1; on the caster's next turn (round 2), the pillar leaps up to 30 ft. to a second chosen spot and deals 1d6 fire damage/2 CL (max 7d6, Reflex half)."
+page = 156
+profile = { verbal = true, somatic = false, material_or_focus = false, casting_time = "standard", range = "medium", duration = "2 rounds", instantaneous = false, hit_point_damage = true, variable_numeric_effect = true, widenable = true, defense = { save = "reflex", on_save = "half", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Khelben's Dweomerdoom"
+name = "Khelben's Dweomerdoom"
+school = "Abjuration"
+class_levels = { Sorcerer = 9, Wizard = 9 }
+summary = "V, S, F (miniature silver-wrapped black rod); 1 swift action; Close (1 creature); Instantaneous; None, SR No. Swift-action arcane strike requiring a caster level check (DC 11 + target's CL): strips away and expends the target's single highest-level prepared spell or unused spell slot (or counters a spell currently being cast)."
+page = 156
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "swift", range = "close", duration = "Instantaneous", instantaneous = true, targets_creatures = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Laeral's Crowning Touch"
+name = "Laeral's Crowning Touch"
+school = "Necromancy"
+class_levels = { Cleric = 9, Sorcerer = 9, Wizard = 9 }
+summary = "V, S, F (silver circlet worth 500 gp), XP (1,000 XP); 1 std; Touch (1 spellcaster); 1 year and 1 day; Will negates, SR Yes. Inflicts Laeral's devastating spellbane curse: every spell or SLA the victim casts suffers a -4 penalty to caster level and save DCs and requires a Concentration check (DC 20 + spell level) or fizzles harmlessly (removable only by miracle, wish, or the caster)."
+page = 156
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 500, xp_cost = 1000, casting_time = "standard", range = "touch", duration = "1 year and 1 day", instantaneous = false, targets_creatures = true, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Laeral's Silver Lance"
+name = "Laeral's Silver Lance"
+school = "Evocation"
+descriptors = ["Force"]
+class_levels = { Sorcerer = 3, Wizard = 3 }
+summary = "V, S, F (miniature silver lance); 1 std; Long (silver force lance against 1 target); Instantaneous; Fortitude partial, SR Yes. Ranged touch attack hurls a gleaming lance of force dealing 1d6 force damage per 2 CL (max 5d6) and knocking the struck target prone unless it succeeds on a Fortitude save."
+page = 157
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "long", duration = "Instantaneous", instantaneous = true, hit_point_damage = true, variable_numeric_effect = true, targets_creatures = true, defense = { save = "fortitude", on_save = "partial", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Palarandusk's Fire Breath"
+name = "Palarandusk's Fire Breath"
+school = "Evocation"
+descriptors = ["Fire"]
+class_levels = { Sorcerer = 2, Wizard = 2 }
+summary = "V, S; 1 std; Personal (15-ft. cone breath); 1 hour or until discharged; Reflex half, SR Yes. Holds gold-dragon flame ready in your lungs; exhale as a standard action within 1 hour to deal 1d6 fire damage/CL (max 5d6, Reflex half) in a 15-ft. cone."
+page = 157
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "personal", duration = "1 hour or until discharged", instantaneous = false, discharged = true, hit_point_damage = true, variable_numeric_effect = true, defense = { save = "reflex", on_save = "half", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Steelsting"
+name = "Steelsting"
+school = "Evocation"
+descriptors = ["Force"]
+class_levels = { Sorcerer = 4, Wizard = 4 }
+summary = "V; 1 std; Medium (5-ft.-radius, 25-ft.-high cylinder); Instantaneous; None, SR Yes. Whirling tempest of razor-sharp force daggers shreds all creatures inside the cylinder for 1d4+1 force damage per 2 CL (or 1d4/CL, max 10d4) with no saving throw."
+page = 157
+profile = { verbal = true, somatic = false, material_or_focus = false, casting_time = "standard", range = "medium", duration = "Instantaneous", instantaneous = true, hit_point_damage = true, variable_numeric_effect = true, widenable = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Trobriand's Baleful Teleport"
+name = "Trobriand's Baleful Teleport"
+school = "Conjuration"
+subschool = "Teleportation"
+class_levels = { Sorcerer = 6, Wizard = 6 }
+summary = "V, S; 1 std; Close (1 creature weighing up to 50 lb/CL); Instantaneous; Will negates, SR Yes. Forcibly teleports an unwilling creature (and carried gear) to any same-plane destination known to you (target gains +2/+4 Will bonus if the destination is only studied/seen casually rather than very familiar; never teleports directly into solid matter)."
+page = 158
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "close", duration = "Instantaneous", instantaneous = true, targets_creatures = true, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Trobriand's Crystalbrittle"
+name = "Trobriand's Crystalbrittle"
+school = "Transmutation"
+class_levels = { Bard = 3, Sorcerer = 3, Wizard = 3 }
+summary = "V, S, M (shard of glass); 1 std; Close (1 nonmagical metal, stone, or wood object up to 1 cu. ft./CL); Permanent; Fortitude negates (object), SR Yes (object). Permanently converts nonmagical material into fragile, brittle crystal (hardness 0, 1 HP/inch of thickness), causing it to shatter easily on impact."
+page = 158
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "close", duration = "Permanent", instantaneous = false, affects_objects = true, defense = { save = "fortitude", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Trobriand's Glassee"
+name = "Trobriand's Glassee"
+school = "Transmutation"
+class_levels = { Sorcerer = 6, Wizard = 6 }
+summary = "V, S, M (sliver of clear glass); 1 std; Close (1 nonmagical stone or metal object/section up to 1 cu. ft./CL); Permanent; Fortitude negates (object), SR Yes (object). Renders nonmagical stone or metal permanently as transparent as clear glass (either one-way or two-way, chosen at casting) while preserving its original hardness and hit points."
+page = 158
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "close", duration = "Permanent", instantaneous = false, affects_objects = true, defense = { save = "fortitude", on_save = "negates", harmless = false, spell_resistance = true } }
+
+# ------------------------------------------------------------------------------
+# Section 2: Waterdhavian Magic Items, Guild Tokens, Poisons & Artifacts
+#            (45 Items, pp. 50, 78, 147–152)
+# ------------------------------------------------------------------------------
+
+# --- Specific Magic Weapons (10, pp. 147–148) ---
+
+[[equipment]]
+id = "Axe of Heavenly Fire"
+name = "Axe of Heavenly Fire"
+cost_gp = 50340.0
+weight_lb = 24.0
+type_tags = ["Magic", "Weapon", "Martial", "Melee", "TwoHanded", "Slashing", "Axe"]
+damage = "3d6"
+crit_mult = "x3"
+crit_range = 1
+base_item = "Greataxe"
+wield = "TwoHanded"
+slot = "weapon"
+summary = "Moderate evocation [good], CL 7th. Sacred Large +3 holy greataxe of Tyr (famously wielded by Piergeiron's champion Madeiron Sunderstone) shedding bright white light in a 20-ft. radius (shadowy 40 ft.)."
+page = 147
+
+[[equipment]]
+id = "Bow of Hosark"
+name = "Bow of Hosark"
+cost_gp = 102900.0
+weight_lb = 3.0
+type_tags = ["Magic", "Weapon", "Martial", "Ranged", "Piercing", "Bow"]
+damage = "1d8"
+crit_mult = "x3"
+crit_range = 1
+base_item = "Longbow"
+wield = "TwoHanded"
+slot = "weapon"
+summary = "Strong abjuration and transmutation, CL 16th. +2 distance composite longbow (+5 Str rating): while held or worn, wards the bearer as an amulet of proof against detection and location, and 2/day imbues a fired arrow with the brilliant energy property."
+page = 147
+
+[[equipment]]
+id = "Ettin Axe of Uruth"
+name = "Ettin Axe of Uruth"
+cost_gp = 64660.0
+weight_lb = 15.0
+type_tags = ["Magic", "Weapon", "Exotic", "Melee", "Double", "Slashing", "Axe"]
+damage = "1d8"
+crit_mult = "x3"
+crit_range = 1
+wield = "TwoHanded"
+slot = "weapon"
+summary = "Moderate evocation, CL 10th. +1 icy burst / +1 flaming burst orc double axe inhabited by twin bickering evil intelligences from Uruth Ukrypt: Ur (LE, Int 14, Wis 14, Cha 10, Ego 9) and Krypt (CE, Int 14, Wis 10, Cha 14, Ego 9), speaking Common, Orc, and Giant/Troll with 120-ft. vision/hearing and 10 ranks in Bluff and Intimidate."
+page = 147
+
+[[equipment]]
+id = "Gurt's Greataxe"
+name = "Gurt's Greataxe"
+cost_gp = 22660.0
+weight_lb = 24.0
+type_tags = ["Magic", "Weapon", "Martial", "Melee", "TwoHanded", "Slashing", "Axe"]
+damage = "3d6"
+crit_mult = "x3"
+crit_range = 1
+base_item = "Greataxe"
+wield = "TwoHanded"
+slot = "weapon"
+summary = "Moderate evocation and transmutation, CL 8th. Frost-giant lord's Large +1 human-bane thundering greataxe: sheds pale blue torchlight in subzero cold and casts chill metal 1/day (CL 8th)."
+page = 147
+
+[[equipment]]
+id = "Lance of Burning Blackfire"
+name = "Lance of Burning Blackfire"
+cost_gp = 18410.0
+weight_lb = 10.0
+type_tags = ["Magic", "Weapon", "Martial", "Melee", "Reach", "Piercing", "Lance"]
+damage = "1d8"
+crit_mult = "x3"
+crit_range = 1
+base_item = "Lance"
+wield = "TwoHanded"
+slot = "weapon"
+summary = "Moderate evocation, CL 10th. +1 corrosive flaming zalantar (blackwood) lance inscribed with Mystra's sacred rune, wreathed in ebon flames that radiate darkness on command."
+page = 148
+
+[[equipment]]
+id = "Magebane"
+name = "Magebane"
+cost_gp = 102935.0
+weight_lb = 6.0
+type_tags = ["Magic", "Weapon", "Exotic", "Martial", "Melee", "OneHanded", "Slashing", "Sword"]
+damage = "1d10"
+crit_mult = "x2"
+crit_range = 2
+wield = "OneHanded"
+slot = "weapon"
+summary = "Strong enchantment, CL 15th. Intelligent one-piece black-metal +2 bastard sword (NE; Int 17, Wis 10, Cha 17; Ego 16; speaks Auran, Alzhedo, Common + telepathy; darkvision/hearing 120 ft.; 10 ranks Knowledge [Arcana] and Spot; detect magic at will) bearing green-fire runes and the dedicated power to inflict feeblemind on arcane spellcasters."
+page = 148
+
+[[equipment]]
+id = "Muiral's Decapitator"
+name = "Muiral's Decapitator"
+cost_gp = 135400.0
+weight_lb = 16.0
+type_tags = ["Magic", "Weapon", "Martial", "Melee", "TwoHanded", "Slashing", "Sword"]
+damage = "3d6"
+crit_mult = "x2"
+crit_range = 2
+base_item = "Greatsword"
+wield = "TwoHanded"
+slot = "weapon"
+summary = "Strong necromancy and transmutation, CL 18th. Custom Large +3 vorpal adamantine greatsword forged by Halaster for Muiral the Misshapen; magic items struck by the blade glow with pale faerie-like radiance for 1d4+1 rounds."
+page = 148
+
+[[equipment]]
+id = "Quarterstaff of Alcedor"
+name = "Quarterstaff of Alcedor"
+cost_gp = 64600.0
+weight_lb = 4.0
+type_tags = ["Magic", "Weapon", "Simple", "Melee", "Double", "TwoHanded", "Bludgeoning", "Quarterstaff"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 1
+base_item = "Quarterstaff"
+wield = "TwoHanded"
+slot = "weapon"
+summary = "Moderate abjuration, CL 11th. Brass-shod duskwood +3 spellstrike / +3 shattermantle quarterstaff crafted by Alcedor Kolat and gifted by Piergeiron to Harshnag the Grim of Force Grey."
+page = 148
+
+[[equipment]]
+id = "Spiked Gauntlet of Ulbaerag"
+name = "Spiked Gauntlet of Ulbaerag"
+cost_gp = 22660.0
+weight_lb = 1.0
+type_tags = ["Magic", "Weapon", "Simple", "Melee", "Light", "Piercing", "Gauntlet"]
+damage = "1d4"
+crit_mult = "x2"
+crit_range = 1
+wield = "Light"
+slot = "weapon"
+summary = "Moderate evocation, CL 10th. +3 wounding spiked gauntlet of Ulbaerag Bloodhand; its iron spikes drip fresh blood continuously for as long as a victim wounded by it continues to bleed."
+page = 148
+
+[[equipment]]
+id = "Viperfang"
+name = "Viperfang"
+cost_gp = 50302.0
+weight_lb = 1.0
+type_tags = ["Magic", "Weapon", "Simple", "Melee", "Thrown", "Light", "Piercing", "Slashing", "Dagger"]
+damage = "1d4"
+crit_mult = "x2"
+crit_range = 2
+base_item = "Dagger"
+wield = "Light"
+slot = "weapon"
+summary = "Strong necromancy, CL 15th. Curved black-steel +2 corrosive assassin's dagger of venom forged for the Black Viper: grants +1 to the wielder's Death Attack DC and inflicts poison 1/day (Fort DC 14) on a hit."
+page = 148
+
+# --- Specific Shield & Armor of Laeral Silverhand (2, p. 150) ---
+
+[[equipment]]
+id = "Laeral's Spell Shield"
+name = "Laeral's Spell Shield"
+cost_gp = 9170.0
+weight_lb = 15.0
+type_tags = ["Magic", "Shield", "Heavy", "Metal"]
+slot = "shield"
+summary = "Strong abjuration, CL 13th. +1 heavy steel shield crafted by Laeral Silverhand granting the bearer Spell Resistance 17 against all spells and effects with the [Force] descriptor."
+page = 150
+
+[[equipment]]
+id = "Laeral's Storm Armor"
+name = "Laeral's Storm Armor"
+cost_gp = 66650.0
+weight_lb = 50.0
+type_tags = ["Magic", "Armor", "Heavy", "Metal"]
+slot = "body"
+summary = "Moderate abjuration, CL 10th. +2 electricity resistance (10) and fire resistance (10) full plate designed by Laeral Silverhand for Waterdhavian champions."
+page = 150
+
+# --- Magic Rings (4, p. 148) ---
+
+[[equipment]]
+id = "Ring of Light Armor"
+name = "Ring of Light Armor"
+cost_gp = 8000.0
+weight_lb = 0.0
+type_tags = ["Magic", "Ring"]
+slot = "special"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Deflection", source = { source = "CSW p.148", reason = "Ring of Light Armor" } } }, source = { source = "CSW p.148", reason = "Ring of Light Armor" } },
+]
+summary = "Strong abjuration, CL 13th. Grants +1 deflection bonus to AC and light fortification (25% chance to negate extra damage from critical hits and sneak attacks)."
+page = 148
+
+[[equipment]]
+id = "Ring of Medium Armor"
+name = "Ring of Medium Armor"
+cost_gp = 32000.0
+weight_lb = 0.0
+type_tags = ["Magic", "Ring"]
+slot = "special"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Deflection", source = { source = "CSW p.148", reason = "Ring of Medium Armor" } } }, source = { source = "CSW p.148", reason = "Ring of Medium Armor" } },
+]
+summary = "Strong abjuration, CL 13th. Grants +1 deflection bonus to AC and moderate fortification (75% chance to negate extra damage from critical hits and sneak attacks)."
+page = 148
+
+[[equipment]]
+id = "Ring of Heavy Armor"
+name = "Ring of Heavy Armor"
+cost_gp = 72000.0
+weight_lb = 0.0
+type_tags = ["Magic", "Ring"]
+slot = "special"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Deflection", source = { source = "CSW p.148", reason = "Ring of Heavy Armor" } } }, source = { source = "CSW p.148", reason = "Ring of Heavy Armor" } },
+]
+summary = "Strong abjuration, CL 13th. Grants +1 deflection bonus to AC and heavy fortification (100% immunity to extra damage from critical hits and sneak attacks)."
+page = 148
+
+[[equipment]]
+id = "Ring of Research"
+name = "Ring of Research"
+cost_gp = 2500.0
+weight_lb = 0.0
+type_tags = ["Magic", "Ring"]
+slot = "special"
+summary = "Faint divination, CL 3rd. Doubles the wearer's circumstance bonus on Knowledge checks when consulting a library (or grants a +2 circumstance bonus if the library specifies no bonus)."
+page = 148
+
+# --- Magic Staffs (3, p. 149) ---
+
+[[equipment]]
+id = "Morgan's Staff"
+name = "Morgan's Staff"
+cost_gp = 85000.0
+weight_lb = 4.0
+type_tags = ["Magic", "Staff", "SpellTrigger", "Weapon", "Simple", "Melee", "Double", "TwoHanded", "Bludgeoning", "Quarterstaff"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 1
+base_item = "Quarterstaff"
+wield = "TwoHanded"
+slot = "weapon"
+summary = "Strong evocation and transmutation, CL 13th (50 charges). Cherry-and-walnut +1 thundering / +1 shock quarterstaff crafted by Laeral Silverhand (as Irusyl Eraneth): discharges baleful polymorph (1), chain lightning (1), or thunderlance (1) (and functions as both a staff of thunder and lightning and rod of alertness in its creator's hands)."
+page = 149
+
+[[equipment]]
+id = "Staff of Banishment"
+name = "Staff of Banishment"
+cost_gp = 47532.0
+weight_lb = 4.0
+type_tags = ["Magic", "Staff", "SpellTrigger"]
+slot = "none"
+summary = "Strong abjuration, CL 13th (50 charges). Shadow-wood staff devised by Khelben's apprentice Savengriff: discharges dismissal (1 charge), slow (1 charge), banishment (2 charges), and repulsion (2 charges)."
+page = 149
+
+[[equipment]]
+id = "Staff of Rejecting"
+name = "Staff of Rejecting"
+cost_gp = 12375.0
+weight_lb = 4.0
+type_tags = ["Magic", "Staff", "SpellTrigger"]
+slot = "none"
+summary = "Moderate conjuration [teleportation], CL 11th (50 charges). Ivory Undermountain rod-staff crafted by Trobriand discharging Trobriand's baleful teleport (2 charges) keyed to a specific Undermountain level."
+page = 149
+
+# --- Wondrous Items, Griffon Cavalry Gear & Civic/Guild Tokens (22, pp. 57, 78, 149–151) ---
+
+[[equipment]]
+id = "Amulet of Alcedor"
+name = "Amulet of Alcedor"
+cost_gp = 318500.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous", "Amulet"]
+slot = "neck"
+summary = "Strong enchantment and necromancy, CL 13th. Epic-priced Kolat ward-pendant: casts hold person at will (Will DC 14), and any victim failing its Will save is simultaneously struck by vampiric touch (CL 13th)."
+page = 149
+
+[[equipment]]
+id = "Amulet of Fire Breath"
+name = "Amulet of Fire Breath"
+cost_gp = 10800.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous", "Amulet"]
+slot = "neck"
+summary = "Faint evocation, CL 5th. Gold-dragon pendant allowing the wearer to cast Palarandusk's fire breath 3/day (5d6 fire in a 15-ft. cone, Reflex DC 13 half)."
+page = 149
+
+[[equipment]]
+id = "Amulet of Laeral's Tears"
+name = "Amulet of Laeral's Tears"
+cost_gp = 1200.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous", "Amulet", "Consumable"]
+slot = "neck"
+summary = "Strong abjuration, CL 12th. Single-use Waterdhavian gemstone pendant bestowing 24 temporary hit points upon the wearer; once all 24 temporary hit points are lost, the amulet crumbles to dust."
+page = 149
+
+[[equipment]]
+id = "Amulet of the Watch"
+name = "Amulet of the Watch"
+cost_gp = 2160.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous", "Amulet"]
+slot = "neck"
+summary = "Faint transmutation, CL 3rd. City Watch officer's badge-amulet allowing the wearer to send a whispering wind alert 1/day (up to 3 miles to the nearest Watch post or Palace)."
+page = 149
+
+[[equipment]]
+id = "Belabrantan Caparison of Warmth"
+name = "Belabrantan Caparison of Warmth"
+cost_gp = 3000.0
+weight_lb = 5.0
+type_tags = ["Magic", "Wondrous", "Robe", "Mount"]
+slot = "body"
+summary = "Faint abjuration, CL 3rd. Noble House Belabranta griffon barding-robe (worn in a griffon's body/robe slot) continuously protecting both the griffon steed and its rider with endure elements even at high winter altitudes."
+page = 149
+
+[[equipment]]
+id = "Bit and Bridle of Griffonriding"
+name = "Bit and Bridle of Griffonriding"
+cost_gp = 5000.0
+weight_lb = 2.0
+type_tags = ["Magic", "Wondrous", "Amulet", "Mount"]
+slot = "neck"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Ride", operation = "add", value = { numerator = 10, denominator = 1 }, bonus_type = "Circumstance", source = { source = "CSW p.149", reason = "Bit and Bridle of Griffonriding" } } }, source = { source = "CSW p.149", reason = "Bit and Bridle of Griffonriding" } },
+]
+summary = "Faint enchantment, CL 5th. Worn in a griffon mount's neck/amulet slot: grants the rider a +10 circumstance bonus on all Ride checks made while riding that griffon."
+page = 149
+
+[[equipment]]
+id = "Gray Hand Token"
+name = "Gray Hand Token"
+cost_gp = 2500.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous", "CivicToken"]
+slot = "none"
+summary = "Faint abjuration, CL 5th (restricted to Gray Hand Enforcers). Enchanted clasp, ring, or brooch bearing Force Grey's sigil: grants +5 circumstance bonus on Charisma-based checks with Waterdhavian officers/officials and legal immunity from Watch detention except by a Lord, magistrate, or civilar."
+page = 78
+
+[[equipment]]
+id = "Griffon Badge of Waterdeep"
+name = "Griffon Badge of Waterdeep"
+cost_gp = 4000.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous", "Amulet"]
+slot = "neck"
+summary = "Faint transmutation, CL 1st. Griffon Cavalry pin allowing the wearer to trigger feather fall 1/day as an immediate action."
+page = 149
+
+[[equipment]]
+id = "Griffon Lancesaddle"
+name = "Griffon Lancesaddle"
+cost_gp = 1860.0
+weight_lb = 40.0
+type_tags = ["Mount", "Saddle"]
+slot = "special"
+summary = "Exotic military aerial saddle for a griffon (occupies the mount's shoulders/cape slot) fitted with quick-release harnesses and 6 spring-loaded cylinders holding up to 6 lances."
+page = 149
+
+[[equipment]]
+id = "Laeral's Anklets"
+name = "Laeral's Anklets"
+cost_gp = 135000.0
+weight_lb = 0.5
+type_tags = ["Magic", "Wondrous", "Boot"]
+slot = "feet"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Armor", source = { source = "CSW p.150", reason = "Laeral's Anklets" } } }, source = { source = "CSW p.150", reason = "Laeral's Anklets" } },
+]
+summary = "Strong conjuration and transmutation, CL 16th. Everbright silver anklets (immune to acid and rust) granting +8 armor bonus to AC, Acid Resistance 5, and passwall 2/day (CL 9th)."
+page = 150
+
+[[equipment]]
+id = "Laeral's Robes"
+name = "Laeral's Robes"
+cost_gp = 160500.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous", "Robe"]
+slot = "body"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SAVE.Fortitude,Reflex,Will", operation = "add", value = { numerator = 5, denominator = 1 }, bonus_type = "Resistance", source = { source = "CSW p.150", reason = "Laeral's Robes" } } }, source = { source = "CSW p.150", reason = "Laeral's Robes" } },
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Search,Spot", operation = "add", value = { numerator = 10, denominator = 1 }, bonus_type = "Competence", source = { source = "CSW p.150", reason = "Laeral's Robes" } } }, source = { source = "CSW p.150", reason = "Laeral's Robes" } },
+]
+summary = "Strong abjuration and divination, CL 15th. Shimmering robe of eyes variant (+5 resistance on all saves, +10 competence Search/Spot, 120-ft. all-around darkvision and see invisibility/ethereal, retain Dex to AC when flat-footed, extradimensional 120-lb pockets; cannot avert eyes from gaze attacks)."
+page = 150
+
+[[equipment]]
+id = "Lords' Amulet"
+name = "Lords' Amulet"
+cost_gp = 35000.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous", "Amulet"]
+slot = "neck"
+summary = "Moderate abjuration, CL 8th. Masked Lord regalia functioning continuously as an amulet of proof against detection and location and as the master portal key for the Lords' Court portals in Castle Waterdeep and Piergeiron's Palace."
+page = 150
+
+[[equipment]]
+id = "Lords' Helm"
+name = "Lords' Helm"
+cost_gp = 8750.0
+weight_lb = 3.0
+type_tags = ["Magic", "Wondrous", "Headgear"]
+slot = "head"
+summary = "Faint abjuration and illusion, CL 3rd. Masked Lord face-concealing helm hiding facial features, disguising the wearer's voice, and functioning continuously as a ring of mind shielding."
+page = 150
+
+[[equipment]]
+id = "Lords' Ring"
+name = "Lords' Ring"
+cost_gp = 92250.0
+weight_lb = 0.0
+type_tags = ["Magic", "Ring"]
+slot = "special"
+summary = "Moderate conjuration and evocation, CL 9th. Masked Lord signet functioning continuously as a periapt of proof against poison and enabling at-will sending (to Piergeiron or Khelben Arunsun) and at-will teleport (to the Lords' Court)."
+page = 150
+
+[[equipment]]
+id = "Lords' Robe"
+name = "Lords' Robe"
+cost_gp = 3000.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous", "Robe"]
+slot = "body"
+summary = "Faint illusion, CL 3rd. Black Masked Lord robe cloaking the wearer in a continuous disguise self glamer so all Lords appear identical (6 ft. tall, indeterminate build and gender)."
+page = 150
+
+[[equipment]]
+id = "Mask of Lhestyn"
+name = "Mask of Lhestyn"
+cost_gp = 14700.0
+weight_lb = 0.5
+type_tags = ["Magic", "Wondrous", "Eyegear"]
+slot = "head"
+summary = "Faint divination and illusion, CL 5th. Veiled domino mask named for the legendary Masked Lady Lhestyn, combining the full powers of a hat of disguise and a medallion of thoughts."
+page = 150
+
+[[equipment]]
+id = "Slippers of Shadowwalking"
+name = "Slippers of Shadowwalking"
+cost_gp = 23760.0
+weight_lb = 0.5
+type_tags = ["Magic", "Wondrous", "Boot"]
+slot = "feet"
+summary = "Moderate illusion (Shadow Weave), CL 9th. Sharite velvet slippers enabling shadow walk 1/day (CL 9th; non-Shadow Weave users suffer 1 temporary Wisdom damage upon activation unless possessing Shadow Weave Magic)."
+page = 150
+
+[[equipment]]
+id = "Spell-Lens"
+name = "Spell-Lens"
+cost_gp = 13500.0
+weight_lb = 0.5
+type_tags = ["Magic", "Wondrous"]
+slot = "none"
+summary = "Moderate universal, CL 9th. Faceted crystal cap fitted over the tip of any magic wand: each activation expends 3 wand charges instead of 1, but casts the wand's spell simultaneously Empowered and Enlarged."
+page = 150
+
+[[equipment]]
+id = "Stamp of the Messenger (Silver)"
+name = "Stamp of the Messenger (Silver)"
+cost_gp = 1000.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous"]
+slot = "none"
+summary = "Faint conjuration, CL 1st. Waterdhavian guild/noble signet stamp that generates its own colored sealing wax on command without needing external wax or flame."
+page = 151
+
+[[equipment]]
+id = "Stamp of the Messenger (Gold)"
+name = "Stamp of the Messenger (Gold)"
+cost_gp = 2750.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous"]
+slot = "none"
+summary = "Faint transmutation, CL 5th. Produces self-sealing wax that animates on command 3/day into a Tiny Construct Flying Wax Seal (fly 40 ft. [good], AC 14, 10 HP) that flies unerringly up to 5 miles to deliver a sealed missive to a named recipient in Waterdeep."
+page = 151
+
+[[equipment]]
+id = "Teukiir Badge"
+name = "Teukiir Badge"
+cost_gp = 12000.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous", "Amulet", "GuildToken"]
+slot = "neck"
+summary = "Moderate conjuration [teleportation], CL 9th. Moonstar (Tel Teukiira) crescent-and-star pin allowing an attuned Moonstar Agent 1/day to teleport directly to the Silver Safehold beneath Blackstaff Tower."
+page = 151
+
+[[equipment]]
+id = "Watchful Order Guild Token"
+name = "Watchful Order Guild Token"
+cost_gp = 1000.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous", "GuildToken"]
+slot = "none"
+summary = "Faint abjuration and divination, CL 5th. Attuned white-hand-on-purple badge/spellpool focus issued to initiates and Guild Wizards of the Watchful Order of Magists and Protectors, serving as the arcane focus required to call and repay spells from the Tower of the Order's Spellpool."
+page = 57
+
+# --- Alchemical & Inhaled Poison (1, p. 152) ---
+
+[[equipment]]
+id = "Sleep Smoke"
+name = "Sleep Smoke"
+cost_gp = 25.0
+weight_lb = 0.5
+type_tags = ["Goods", "Poison", "Consumable"]
+slot = "none"
+summary = "Thrown glass smoke-globe poison favored by the City Watch and Red Sashes: fills a 10-ft.-diameter cloud in round 1 (expanding to 20 ft. in round 2 before dispersing); Inhaled Fortitude DC 15 — initial unconsciousness 1 minute, secondary unconsciousness 1d3 minutes."
+page = 152
+
+# --- Waterdhavian Minor & Major Artifacts (3, pp. 33, 50, 151) ---
+
+[[equipment]]
+id = "Azureedge"
+name = "Azureedge"
+cost_gp = 0.0
+weight_lb = 6.0
+type_tags = ["Magic", "Artifact", "Minor", "Weapon", "Martial", "Melee", "OneHanded", "Slashing", "Axe"]
+damage = "1d8"
+crit_mult = "x3"
+crit_range = 1
+base_item = "Battleaxe"
+wield = "OneHanded"
+slot = "weapon"
+summary = "Overwhelming evocation and abjuration, CL 20th. Ahghairon's intelligent blue-steel +5 throwing returning wounding battleaxe (NG; Int 14, Wis 12, Cha 10; speaks Common; continuous undetectable aura): glows bright blue within 60 ft. of fiends/undead/illithids and gains the disruption property whenever wielded in defense of Waterdeep."
+page = 33
+
+[[equipment]]
+id = "Dragonstaff of Ahghairon"
+name = "Dragonstaff of Ahghairon"
+cost_gp = 0.0
+weight_lb = 5.0
+type_tags = ["Magic", "Artifact", "Major", "Staff", "Weapon", "Simple", "Melee", "Double", "TwoHanded", "Bludgeoning", "Quarterstaff"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 1
+base_item = "Quarterstaff"
+wield = "TwoHanded"
+slot = "weapon"
+summary = "Overwhelming abjuration and enchantment, CL 25th. Dragon-carved +2 quarterstaff of Waterdeep's first Open Lord (held by Maaril/House Arunsun): functions as a staff of power, commands dragons within 60 ft., and by touch grants or revokes any dragon's personal exemption to pass freely through Ahghairon's Dragonward."
+page = 50
+
+[[equipment]]
+id = "The Blackstaff"
+name = "The Blackstaff"
+cost_gp = 0.0
+weight_lb = 4.0
+type_tags = ["Magic", "Artifact", "Major", "Staff", "Weapon", "Simple", "Melee", "Double", "TwoHanded", "Bludgeoning", "Quarterstaff"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 1
+base_item = "Quarterstaff"
+wield = "TwoHanded"
+slot = "weapon"
+summary = "Overwhelming transmutation and abjuration, CL 28th. Sentient master staff of Khelben Arunsun and the Office of the Blackstaff: functions continuously under the blackstaff spell (+4 quarterstaff, targeted greater dispel magic and highest-slot drain on touch), absorbs incoming spells as a rod of absorption to fuel metamagic or spell recall, and links directly to Blackstaff Tower and the Walking Statues of Waterdeep."
+page = 34
+
+# ------------------------------------------------------------------------------
+# Section 3: Monsters of Waterdeep (11 Stat Blocks, pp. 134–143)
+# ------------------------------------------------------------------------------
+
+[[races]]
+id = "Doppelganger, Greater"
+name = "Doppelganger, Greater"
+size = "M"
+speed_feet = 30
+creature_type = "Monstrous Humanoid"
+subtypes = ["Shapechanger"]
+ability_adjustments = { STR = 2, DEX = 6, CON = 2, INT = 6, WIS = 6, CHA = 2 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 9
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "CSW p.136", reason = "Greater Doppelganger hide" } } }, source = { source = "CSW p.136", reason = "Greater Doppelganger natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Bluff,Disguise", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "CSW p.136", reason = "Shapechanger mimicry" } } }, source = { source = "CSW p.136", reason = "Greater Doppelganger skills" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Consume Identity (Su: Devour humanoid brain to gain 100% memories, skills, arcane spells & class features up to 9 identities), Change Shape, Polymorph Rend (6d6), Continuous Detect Thoughts & Sleep/Charm/Hold Immunity" }, source = { source = "CSW p.136", reason = "Greater Doppelganger traits" } },
+]
+summary = "CR 12 · 9d8+9 HD (49 hp) · Medium Monstrous Humanoid (Shapechanger; LA —) · Speed 30 ft. · AC 17 (+3 Dex, +4 natural) · Slam 1d6+1 or Rapier · SA: Consume Identity (absorbs full class features/memories of up to 9 devoured humanoids; masterminds of Hlaavin's Unseen cabal in Waterdeep), Polymorph Rend (6d6 touch vs. shapechanged foes), continuous Detect Thoughts (CL 18th) · SQ: Immune sleep, charm, and hold."
+page = 136
+
+[[races]]
+id = "Dweomervore"
+name = "Dweomervore"
+size = "S"
+speed_feet = 20
+creature_type = "Dragon"
+ability_adjustments = { DEX = 14, CON = 4, INT = 6, CHA = 8 }
+vision = ["Darkvision (60 ft.)", "Low-Light"]
+playability = "non_playable"
+racial_hd = 6
+racial_hit_die = 12
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 5, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "CSW p.134", reason = "Dweomervore scales" } } }, source = { source = "CSW p.134", reason = "Dweomervore natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Fly 60 ft. (good), Telekinetic Breath (30-ft. cone bull rush/disarm/trip), Telekinetic Filch, Drain Magic Item / Spell Energy & SR 18" }, source = { source = "CSW p.134", reason = "Dweomervore traits" } },
+]
+summary = "CR 7 · 6d12+12 HD (51 hp) · Small Dragon (CN; LA —) · Speed 20 ft., fly 60 ft. (good) · AC 23 (+1 size, +7 Dex, +5 natural) · Bite 1d6 and 2 Claws 1d4 · SA: Telekinetic Breath Weapon (30-ft. cone), Telekinetic Filch (ranged Sleight of Hand), Drain Magic (devours wand/staff charges and active spells) · SQ: Detect magic continuous, SR 18, immune sleep/paralysis."
+page = 134
+
+[[races]]
+id = "Golem, Serpentflesh"
+name = "Golem, Serpentflesh"
+size = "L"
+speed_feet = 30
+creature_type = "Construct"
+ability_adjustments = { STR = 8, DEX = 4, CHA = -8 }
+vision = ["Darkvision (60 ft.)", "Low-Light"]
+playability = "non_playable"
+racial_hd = 11
+racial_hit_die = 10
+damage_reduction = ["10/adamantine"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 10, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "CSW p.138", reason = "Serpentflesh scales" } } }, source = { source = "CSW p.138", reason = "Serpentflesh Golem natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "2 Venomous Snake-Arm Bites (1d8+4 + 1d6/1d6 Con Poison, Fort DC 15), Detachable Serpents & Golem Magic Immunity" }, source = { source = "CSW p.138", reason = "Serpentflesh Golem traits" } },
+]
+summary = "CR 8 · 11d10+30 HD (85 hp) · Large Construct (LA —; Mindless) · Speed 30 ft. · AC 21 (-1 size, +2 Dex, +10 natural) · 2 Bites 1d8+4 + poison (Fort DC 15, 1d6 Con/1d6 Con) and Tail Slam · SQ: DR 10/adamantine, Immunity to Magic (slowed by cold spells; healed by poison/contagion), Skullport/Coiled Cabal yuan-ti guardian."
+page = 138
+
+[[races]]
+id = "Guardgoyle"
+name = "Guardgoyle"
+size = "S"
+speed_feet = 15
+creature_type = "Construct"
+ability_adjustments = { STR = 2, DEX = 6, CHA = -8 }
+vision = ["Darkvision (60 ft.)", "Low-Light"]
+playability = "non_playable"
+racial_hd = 2
+racial_hit_die = 10
+damage_reduction = ["5/adamantine"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 6, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "CSW p.135", reason = "Granite/basalt body" } } }, source = { source = "CSW p.135", reason = "Guardgoyle natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Fly 50 ft. (average), Poisoned Fangs (2 doses, Fort DC 13), Spell-Disrupting Shriek (20-ft. radius, audible 1/2 mile), Electricity Immunity & Cold/Fire Resistance 5" }, source = { source = "CSW p.135", reason = "Guardgoyle traits" } },
+]
+summary = "CR 3 · 2d10+10 HD (21 hp) · Small Construct (LA —; Mindless) · Speed 15 ft., fly 50 ft. (average) · AC 20 (+1 size, +3 Dex, +6 natural) · 2 Claws 1d4+1 and Bite 1d4 + poison (2 doses, Fort DC 13, 1d6 Con/2d6 Con) · SA: Deafening Wail (blocks verbal casting within 20 ft. for 6 rounds) · SQ: DR 5/adamantine, immune electricity, cold/fire resist 5, repaired by stone shape."
+page = 135
+
+[[races]]
+id = "Leucrotta"
+name = "Leucrotta"
+size = "L"
+speed_feet = 50
+creature_type = "Magical Beast"
+ability_adjustments = { STR = 8, DEX = 2, CON = 8, INT = 2, CHA = -4 }
+vision = ["Darkvision (60 ft.)", "Low-Light"]
+playability = "cohort_only"
+level_adjustment = 4
+racial_hd = 6
+racial_hit_die = 10
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 6, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "CSW p.136", reason = "Leucrotta hide" } } }, source = { source = "CSW p.136", reason = "Leucrotta natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Climb 20 ft., Bone-Shearing Bite (1d8+6, 19-20/x3, sunders armor/shield on crit), Voice Mimicry, Immunity to Charm/Compulsion & Scent" }, source = { source = "CSW p.136", reason = "Leucrotta traits" } },
+]
+summary = "CR 4 · 6d10+24 HD (57 hp) · Large Magical Beast (CE; LA +4 [cohort]) · Speed 50 ft., climb 20 ft. · AC 16 (-1 size, +1 Dex, +6 natural) · Bite 1d8+6 (19–20/x3; critical hit forces DC 17 Reflex/object save or sunders target's armor or shield) or 2 Hooves 1d6+2 · SQ: Voice Mimicry (Bluff opposed by Sense Motive), immune charm/compulsion, scent."
+page = 136
+
+[[races]]
+id = "Leucrotta, Changesteed"
+name = "Leucrotta, Changesteed"
+size = "L"
+speed_feet = 50
+creature_type = "Magical Beast"
+subtypes = ["Shapechanger"]
+ability_adjustments = { STR = 12, DEX = 6, CON = 6, INT = -2, WIS = 2 }
+vision = ["Darkvision (60 ft.)", "Low-Light"]
+playability = "cohort_only"
+level_adjustment = 4
+racial_hd = 7
+racial_hit_die = 10
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 7, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "CSW p.137", reason = "Changesteed hide" } } }, source = { source = "CSW p.137", reason = "Changesteed natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Alternate Form (Su: Medium/Large humanoid or equine mount), Bone-Shearing Bite (x3), Voice Mimicry & Immunity to Charm/Compulsion" }, source = { source = "CSW p.137", reason = "Changesteed traits" } },
+]
+summary = "CR 5 · 7d10+21 HD (59 hp) · Large Magical Beast (Shapechanger; CE; LA +4 [cohort]) · Speed 50 ft., climb 20 ft. · AC 19 (-1 size, +3 Dex, +7 natural) · Bite 1d8+9 (19–20/x3 armor-sundering bite) · SQ: Doppelganger-bred leucrotta strain assuming humanoid or warhorse form (+10 Disguise), Voice Mimicry, immune charm/compulsion, scent."
+page = 137
+
+[[races]]
+id = "Scaladar"
+name = "Scaladar"
+size = "L"
+speed_feet = 30
+creature_type = "Construct"
+ability_adjustments = { STR = 10, DEX = 2, CHA = -8 }
+vision = ["Darkvision (60 ft.)", "Low-Light"]
+playability = "non_playable"
+racial_hd = 7
+racial_hit_die = 10
+damage_reduction = ["10/adamantine"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 11, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "CSW p.138", reason = "Scaladar iron plating" } } }, source = { source = "CSW p.138", reason = "Scaladar natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Climb 20 ft., 2 Pincer Claws (Improved Grab) + Lightning Tail Sting (2d6 electricity), Magic Immunity (Healed by Electricity & Magic Missile; Trobriand's Ring Link)" }, source = { source = "CSW p.138", reason = "Scaladar traits" } },
+]
+summary = "CR 8 · 7d10+30 HD (68 hp) · Large Construct (LA —; Mindless) · Speed 30 ft., climb 20 ft. · AC 21 (-1 size, +1 Dex, +11 natural) · 2 Claws 2d6+5 (Improved Grab) and Sting 1d8+2 plus 2d6 electricity · SQ: DR 10/adamantine, Immunity to Magic (electricity and magic missile heal HP and charge its sting; shatter deals 3d6; commanded by Trobriand's rings in Undermountain)."
+page = 138
+
+[[races]]
+id = "Walking Statue of Waterdeep"
+name = "Walking Statue of Waterdeep"
+size = "G"
+speed_feet = 40
+creature_type = "Construct"
+ability_adjustments = { STR = 38, DEX = -2, WIS = 4, CHA = -8 }
+vision = ["Darkvision (120 ft.)", "Low-Light"]
+playability = "non_playable"
+racial_hd = 32
+racial_hit_die = 10
+damage_reduction = ["15/adamantine and epic"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 28, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "CSW p.139", reason = "Colossal stone colossus" } } }, source = { source = "CSW p.139", reason = "Walking Statue natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "2 Titanic Slams (4d8+19), Trample (4d8+28, Ref DC 45), Magic Immunity & Spell Turning, Ethereal/Planar Shift Stowage" }, source = { source = "CSW p.139", reason = "Walking Statue traits" } },
+]
+summary = "CR 18 · 32d10+60 HD (236 hp) · Gargantuan Construct (LA —; BAB/Grapple +24/+55; Space/Reach 20 ft./20 ft.) · Speed 40 ft. · AC 33 (-4 size, -1 Dex, +28 natural) · 2 Slams 4d8+19 · SA: Trample 4d8+28 (Ref DC 45 half), Siege Structural Double Damage · SQ: DR 15/adamantine and epic, Immunity to Magic (reflects targeted spells as spell turning), eight legendary 90-ft. stone defenders of Waterdeep."
+page = 139
+
+[[races]]
+id = "Watchspider"
+name = "Watchspider"
+size = "M"
+speed_feet = 40
+creature_type = "Magical Beast"
+ability_adjustments = { STR = 2, DEX = 6, CON = 4, INT = -6, WIS = 2, CHA = -6 }
+vision = ["Darkvision (60 ft.)", "Low-Light", "Tremorsense (60 ft.)"]
+playability = "non_playable"
+racial_hd = 2
+racial_hit_die = 10
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 3, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "CSW p.140", reason = "Watchspider chitin" } } }, source = { source = "CSW p.140", reason = "Watchspider natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Climb,Jump,Spot", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "CSW p.140", reason = "Watchspider agility and eyes" } } }, source = { source = "CSW p.140", reason = "Watchspider skills" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Climb 20 ft., 30-ft. Leap Attack, Paralytic Venom Bite (Fort DC 13, 1d4/2d4 rounds paralysis) & Web" }, source = { source = "CSW p.140", reason = "Watchspider traits" } },
+]
+summary = "CR 2 · 2d10+4 HD (15 hp) · Medium Magical Beast (Int 5; LA —) · Speed 40 ft., climb 20 ft. · AC 16 (+3 Dex, +3 natural) · Bite 1d6+1 plus paralytic poison (Fort DC 13, paralysis 1d4 rounds / 2d4 rounds) · SA: Web, 30-ft. Leap · SQ: Bred in Waterdeep as loyal warehouse/vault guardians trained to recognize pass-tokens and passwords."
+page = 140
+
+[[races]]
+id = "Wilora"
+name = "Wilora"
+size = "T"
+speed_feet = 10
+creature_type = "Magical Beast"
+subtypes = ["Shapechanger"]
+ability_adjustments = { STR = -6, DEX = 10, INT = 2, WIS = 2, CHA = 4 }
+vision = ["Darkvision (60 ft.)", "Low-Light"]
+playability = "non_playable"
+racial_hd = 2
+racial_hit_die = 10
+effects = [
+  { phase = "race", action = { action = "grant_special_ability", name = "Fly 40 ft. (good), Alternate Form (Su: Tiny bird or Medium humanoid), Memory Steal / Mind Probe & Telepathic Espionage" }, source = { source = "CSW p.141", reason = "Wilora traits" } },
+]
+summary = "CR 2 · 2d10 HD (11 hp) · Tiny Magical Beast (Shapechanger; LA —) · Speed 10 ft., fly 40 ft. (good) · AC 17 (+2 size, +5 Dex) · Bite 1d3-3 · SA: Steal/Copy Memories (Will negates) · SQ: Alternate Form (colorful songbird or humanoid spy), prized espionage familiar among Waterdhavian nobles and archmages."
+page = 141
+
+[[races]]
+id = "Wraith, Sea"
+name = "Wraith, Sea"
+size = "M"
+speed_feet = 0
+creature_type = "Undead"
+subtypes = ["Incorporeal", "Water"]
+ability_adjustments = { DEX = 6, INT = 4, WIS = 4, CHA = 4 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 5
+racial_hit_die = 12
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Deflection", source = { source = "CSW p.142", reason = "Sea Wraith incorporeal deflection" } } }, source = { source = "CSW p.142", reason = "Sea Wraith deflection" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Fly 60 ft. (good) & Swim 60 ft., Incorporeal Touch (1d4 + 1d6 Con Drain, Fort DC 14), Drowning Mist Form, Create Spawn, Turn Resistance +2 & Daylight Powerlessness" }, source = { source = "CSW p.142", reason = "Sea Wraith traits" } },
+]
+summary = "CR 5 · 5d12 HD (32 hp) · Medium Undead (Incorporeal, Water; LE; LA —) · Fly 60 ft. (good), swim 60 ft. · AC 15 (+3 Dex, +2 deflection) · Incorporeal Touch 1d4 plus 1d6 Constitution drain (Fort DC 14 negates, grants +5 temp HP) · SA: Choking Sea-Mist Form (suffocates/blinds), Create Spawn · SQ: Haunts Deepwater Harbor shipwrecks, Turn Resistance +2, Daylight Powerlessness."
+page = 142

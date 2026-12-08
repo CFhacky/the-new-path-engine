@@ -1,0 +1,846 @@
+format = "gladius.module"
+
+# ==============================================================================
+# D&D 3.5e Frostburn — Frostfell Playable Races, Prestige Classes & Familiars
+#   - Chapter 2: Frostfell Playable Races (7, pp. 36–43)
+#   - Chapter 3: Prestige Classes (10, pp. 51–74) & Frostfell Familiars (5, p. 45)
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# Section 1: Frostfell Playable Races (7, pp. 36–43)
+# ------------------------------------------------------------------------------
+
+[[races]]
+id = "Neanderthal"
+name = "Neanderthal"
+species_family = "Human"
+branch_axis = "subrace"
+counts_as = ["Human"]
+size = "M"
+speed_feet = 30
+creature_type = "Humanoid"
+subtypes = ["Human"]
+ability_adjustments = { STR = 2, DEX = -2, CON = 2, INT = -2 }
+favored_class = "Barbarian"
+playability = "playable"
+level_adjustment = 0
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Listen", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "Frostburn p.37", reason = "Neanderthal racial skill" } } }, source = { source = "Frostburn p.37", reason = "Neanderthal racial skill" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Spot", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "Frostburn p.37", reason = "Neanderthal racial skill" } } }, source = { source = "Frostburn p.37", reason = "Neanderthal racial skill" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Survival", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "Frostburn p.37", reason = "Neanderthal racial skill" } } }, source = { source = "Frostburn p.37", reason = "Neanderthal racial skill" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Human Blood" }, source = { source = "Frostburn p.37", reason = "Neanderthal Human Blood" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Climate-Tolerant" }, source = { source = "Frostburn p.37", reason = "Neanderthal Climate-Tolerant" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Primitive Weapon Mastery" }, source = { source = "Frostburn p.37", reason = "Neanderthal Primitive Weapon Mastery" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Illiteracy" }, source = { source = "Frostburn p.37", reason = "Neanderthal Illiteracy" } },
+]
+summary = "Medium Humanoid (Human); +2 Str, -2 Dex, +2 Con, -2 Int; speed 30 ft. Human Blood (counts as human), Illiteracy (spend 2 skill pts to read/write), Primitive Weapon Mastery (+1 racial attack bonus with bola, club, dart, goad, greatclub, harpoon, iuak, javelin, longspear, quarterstaff, ritiik, shortbow, shortspear, sling, spear, sugliin, throwing axe, tigerskull club), +2 Listen/Spot/Survival, and Climate-Tolerant (comfortable 0°F–90°F, counts as Cold Endurance). Favored Class: Barbarian."
+page = 36
+
+[[races]]
+id = "Uldra"
+name = "Uldra"
+branch_axis = "base"
+size = "S"
+speed_feet = 20
+creature_type = "Fey"
+ability_adjustments = { STR = -2, CON = 2, WIS = 2 }
+vision = ["Darkvision (120 ft.)", "Low-light"]
+favored_class = "Druid"
+playability = "playable"
+level_adjustment = 1
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Knowledge (Nature)", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "Frostburn p.39", reason = "Uldra Nature Scholar" } } }, source = { source = "Frostburn p.39", reason = "Uldra Nature Scholar" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Resistance to Cold 5 (Ex)" }, source = { source = "Frostburn p.39", reason = "Uldra cold resistance" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Cold-Tolerant" }, source = { source = "Frostburn p.39", reason = "Uldra Cold-Tolerant" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Frosty Touch (Su)" }, source = { source = "Frostburn p.39", reason = "Uldra Frosty Touch" } },
+]
+summary = "Small Fey; -2 Str, +2 Con, +2 Wis; speed 20 ft.; Darkvision 120 ft., Low-light vision. Resistance to Cold 5, Cold-Tolerant, Frosty Touch (Su: free action imbues unarmed strikes and melee weapons with +1 cold damage), Nature Scholar (Knowledge [Nature] always class skill, +2 racial bonus), SLAs (3/day Speak with Animals [arctic mammals]; 1/day Ray of Frost, Touch of Fatigue). Favored Class: Druid; LA +1."
+page = 38
+
+[[races]]
+id = "Glacier Dwarf"
+name = "Glacier Dwarf"
+species_family = "Dwarf"
+branch_axis = "environmental"
+counts_as = ["Dwarf"]
+size = "M"
+speed_feet = 20
+creature_type = "Humanoid"
+subtypes = ["Dwarf"]
+ability_adjustments = { CON = 2, CHA = -2 }
+vision = ["Darkvision (60 ft.)"]
+favored_class = "Fighter"
+playability = "playable"
+level_adjustment = 0
+effects = [
+  { phase = "race", action = { action = "grant_special_ability", name = "Icecunning" }, source = { source = "Frostburn p.40", reason = "Glacier Dwarf Icecunning" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Cold-Tolerant" }, source = { source = "Frostburn p.40", reason = "Glacier Dwarf Cold-Tolerant" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Stability" }, source = { source = "Frostburn p.40", reason = "Glacier Dwarf Stability" } },
+]
+summary = "Medium Humanoid (Dwarf); +2 Con, -2 Cha; unencumbered speed 20 ft.; Darkvision 60 ft. Standard dwarf traits (Weapon Familiarity [dwarven waraxe, urgosh], Stability +4, +2 saves vs. spells/SLAs, +1 attack vs. orcs/goblinoids, +4 dodge AC vs. giants), except Icecunning (+2 Search on ice/snow hazards, auto-check within 10 ft.; replaces stonecunning), Cold-Tolerant (+2 saves vs. cold, comfortable down to 0°F, counts as Cold Endurance; replaces poison save bonus), and +2 Appraise/Craft with ice and blue ice. Favored Class: Fighter."
+page = 40
+
+[[races]]
+id = "Snow Elf"
+name = "Snow Elf"
+species_family = "Elf"
+branch_axis = "environmental"
+counts_as = ["Elf"]
+size = "M"
+speed_feet = 30
+creature_type = "Humanoid"
+subtypes = ["Elf"]
+ability_adjustments = { DEX = 2, CHA = -2 }
+vision = ["Low-light"]
+favored_class = "Wizard"
+playability = "playable"
+level_adjustment = 0
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Listen", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "Frostburn p.41", reason = "Snow Elf keen senses" } } }, source = { source = "Frostburn p.41", reason = "Snow Elf keen senses" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Search", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "Frostburn p.41", reason = "Snow Elf keen senses" } } }, source = { source = "Frostburn p.41", reason = "Snow Elf keen senses" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Spot", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "Frostburn p.41", reason = "Snow Elf keen senses" } } }, source = { source = "Frostburn p.41", reason = "Snow Elf keen senses" } },
+]
+summary = "Medium Humanoid (Elf); +2 Dex, -2 Cha (replaces standard elf -2 Con); speed 30 ft.; Low-light vision. Immunity to magic sleep, +2 racial save bonus vs. enchantment, Martial Weapon Proficiency (longsword, rapier, longbow, shortbow), +2 Listen/Search/Spot, and automatic Search within 5 ft. of secret doors. Favored Class: Wizard."
+page = 41
+
+[[races]]
+id = "Ice Gnome"
+name = "Ice Gnome"
+species_family = "Gnome"
+branch_axis = "environmental"
+counts_as = ["Gnome"]
+size = "S"
+speed_feet = 20
+creature_type = "Humanoid"
+subtypes = ["Gnome"]
+ability_adjustments = { STR = -2, CON = 2 }
+vision = ["Low-light"]
+favored_class = "Bard"
+playability = "playable"
+level_adjustment = 0
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Listen", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "Frostburn p.42", reason = "Ice Gnome keen ears" } } }, source = { source = "Frostburn p.42", reason = "Ice Gnome keen ears" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Craft (Alchemy)", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "Frostburn p.42", reason = "Ice Gnome alchemy" } } }, source = { source = "Frostburn p.42", reason = "Ice Gnome alchemy" } },
+]
+summary = "Small Humanoid (Gnome); -2 Str, +2 Con; speed 20 ft.; Low-light vision. Weapon Familiarity (gnome hooked hammer), +2 saves vs. illusions, +1 illusion spell save DCs, +1 attack vs. kobolds and goblinoids (including snow goblins), +4 dodge AC vs. giants, +2 Listen and Craft (Alchemy), and SLAs (1/day Speak with Animals [arctic mammals]; Cha 10+ grants 1/day Dancing Lights, Prestidigitation, Ray of Frost). Favored Class: Bard."
+page = 42
+
+[[races]]
+id = "Tundra Halfling"
+name = "Tundra Halfling"
+species_family = "Halfling"
+branch_axis = "environmental"
+counts_as = ["Halfling"]
+size = "S"
+speed_feet = 20
+creature_type = "Humanoid"
+subtypes = ["Halfling"]
+ability_adjustments = { STR = -2, DEX = 2 }
+favored_class = "Ranger"
+playability = "playable"
+level_adjustment = 0
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Jump", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "Frostburn p.42", reason = "Tundra Halfling skill" } } }, source = { source = "Frostburn p.42", reason = "Tundra Halfling skill" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Listen", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "Frostburn p.42", reason = "Tundra Halfling skill" } } }, source = { source = "Frostburn p.42", reason = "Tundra Halfling skill" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Move Silently", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "Frostburn p.42", reason = "Tundra Halfling skill" } } }, source = { source = "Frostburn p.42", reason = "Tundra Halfling skill" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Survival", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "Frostburn p.42", reason = "Tundra Halfling survival" } } }, source = { source = "Frostburn p.42", reason = "Tundra Halfling survival" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SAVE.Fortitude", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Racial", source = { source = "Frostburn p.42", reason = "Halfling luck" } } }, source = { source = "Frostburn p.42", reason = "Halfling luck" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SAVE.Reflex", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Racial", source = { source = "Frostburn p.42", reason = "Halfling luck" } } }, source = { source = "Frostburn p.42", reason = "Halfling luck" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SAVE.Will", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Racial", source = { source = "Frostburn p.42", reason = "Halfling luck" } } }, source = { source = "Frostburn p.42", reason = "Halfling luck" } },
+]
+summary = "Small Humanoid (Halfling); -2 Str, +2 Dex; speed 20 ft. +2 racial bonus on Jump, Listen, Move Silently, and Survival checks (replaces standard halfling +2 Climb), +1 racial bonus on all saving throws, +2 morale bonus vs. fear, and +1 attack bonus with thrown weapons and slings. Favored Class: Ranger."
+page = 42
+
+[[races]]
+id = "Frost Folk"
+name = "Frost Folk"
+branch_axis = "base"
+size = "M"
+speed_feet = 30
+creature_type = "Monstrous Humanoid"
+subtypes = ["Cold"]
+ability_adjustments = { STR = 4, CON = 2, WIS = -2, CHA = -2 }
+vision = ["Darkvision (60 ft.)"]
+favored_class = "Barbarian"
+playability = "playable"
+racial_hd = 4
+racial_hit_die = 8
+level_adjustment = 1
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Frostburn p.130", reason = "Frost Folk natural armor" } } }, source = { source = "Frostburn p.130", reason = "Frost Folk natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Ice Blast (Su)" }, source = { source = "Frostburn p.131", reason = "Frost Folk Ice Blast" } },
+]
+summary = "Medium Monstrous Humanoid (Cold); +4 Str, +2 Con, -2 Wis, -2 Cha; speed 30 ft.; Darkvision 60 ft.; 4d8 racial HD (+4 BAB, Fort +1, Ref +4, Will +4) + LA +1 (ECL 5). Cold subtype (cold immunity, fire vulnerability), +2 natural armor, +8 racial Hide bonus in snow/ice, and Ice Blast (Su: once every 1d4 rounds, 20-ft. cone from eyes deals 2d6 cold damage, Reflex DC 12 + Con mod half). Favored Class: Barbarian."
+page = 43
+
+# ------------------------------------------------------------------------------
+# Section 2: Frostfell Prestige Classes (10, pp. 51–74)
+# ------------------------------------------------------------------------------
+
+[[classes]]
+id = "Cloud Anchorite"
+name = "Cloud Anchorite"
+zh_name = "云峰隐修士"
+description = "10-level lawful mountain-peak ascetic advancing Monk unarmed/AC/speed abilities and 7/10 divine spellcasting while gaining Climb Speed, Walk on the Clouds, Empty Stride, Cold Immunity, and ageless Immortality of the Mountain."
+kind = "prestige"
+hit_die = 8
+max_level = 10
+attack = "three_quarter"
+fortitude = "good"
+reflex = "good"
+will = "good"
+skill_points = 4
+class_skills = [
+  "Balance",
+  "Climb",
+  "Concentration",
+  "TYPE.Craft",
+  "Diplomacy",
+  "Heal",
+  "Jump",
+  "Knowledge (Arcana)",
+  "Knowledge (Geography)",
+  "Knowledge (Nature)",
+  "Knowledge (Religion)",
+  "Listen",
+  "TYPE.Profession",
+  "Search",
+  "Sense Motive",
+  "Spot",
+  "Survival",
+  "Swim",
+  "Tumble",
+]
+requirements = [
+  { alignment = { allowed = ["LG", "LN", "LE"] } },
+  { skill_ranks = { specs = [{ name = "Balance", min_ranks = 4 }, { name = "Climb", min_ranks = 8 }, { name = "Knowledge (Religion)", min_ranks = 8 }, { name = "Survival", min_ranks = 4 }], min_count = 4 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Altitude Adaptation" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Improved Unarmed Strike" }], excluded = [], min_count = 1 } },
+  { any = [
+    { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Cold Endurance" }], excluded = [], min_count = 1 } },
+    { special_ability = { prefixes = ["Cold Endurance", "Climate-Tolerant", "Cold-Tolerant"], min_count = 1 } },
+  ] },
+]
+advancement = [
+  { level = 2, scope = "divine" },
+  { level = 3, scope = "divine" },
+  { level = 4, scope = "divine" },
+  { level = 6, scope = "divine" },
+  { level = 7, scope = "divine" },
+  { level = 8, scope = "divine" },
+  { level = 10, scope = "divine" },
+]
+page = 51
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Gains no additional weapon, armor, or shield proficiencies." },
+  { level = 1, name = "Monk Abilities, Fast Movement (+10 ft.), Resistance to Cold 5 & Walk on the Clouds 1/day", summary = "Cloud Anchorite levels stack with Monk levels for unarmed strike damage, AC bonus, and unarmored speed; +10 ft. enhancement speed, Resistance to Cold 5 (Ex), and Walk on the Clouds 1/day (Sp: Air Walk for 10 min/level)." },
+  { level = 2, name = "Climb Speed", summary = "Ex: Gain a climb speed equal to half base land speed (+8 racial Climb bonus, take 10 while rushed/threatened)." },
+  { level = 3, name = "Wisdom of the Ages", summary = "Ex: Add Wisdom modifier as an insight bonus on all Balance, Climb, Jump, and Survival checks (and Knowledge checks regarding mountains/Frostfell)." },
+  { level = 4, name = "Slow Breath", summary = "Ex: Immune to altitude sickness and Thin Air; hold breath 10 rounds per Con point (+4 saves vs. inhaled effects)." },
+  { level = 5, name = "Empty Stride & Resistance to Cold 10", summary = "Su/Ex: Walk across snow, thin ice, water, avalanches, and clouds without sinking or triggering surface hazards; Resistance to Cold increases to 10." },
+  { level = 6, name = "Walk on the Clouds 2/day", summary = "Sp: Walk on the Clouds usable twice per day." },
+  { level = 7, name = "Acrobatic Charge", summary = "Ex: Charge across difficult terrain, steep mountain slopes, ice, and allied squares without impediment." },
+  { level = 8, name = "Immunity to Cold", summary = "Ex: Gain complete immunity to cold damage." },
+  { level = 9, name = "Voice of the Winds", summary = "Sp: Speak with any creature that has a language (as Tongues) and send messages on mountain winds (as Whispering Wind at will)." },
+  { level = 10, name = "Immortality of the Mountain", summary = "Ex: Cease aging physically, take no further aging penalties, and never die of old age (ageless ascetic)." },
+]
+[classes.magic]
+entry_states = ["Meditated 24 hours atop a freezing mountain peak without food, shelter, or heat"]
+
+[[classes]]
+id = "Cryokineticist"
+name = "Cryokineticist"
+zh_name = "控冰师"
+description = "10-level lawful psionic master of subzero entropy wielding Glacial Ray, Hand/Weapon Afrost (+2d6/+4d6 cold), Bolt of Cold (1d6/level), Wall of Ice, Cold Walk, Bone Chill, and Freezing Radius."
+kind = "prestige"
+psionic = true
+hit_die = 8
+max_level = 10
+attack = "three_quarter"
+fortitude = "good"
+reflex = "good"
+will = "poor"
+skill_points = 2
+class_skills = [
+  "Autohypnosis",
+  "Climb",
+  "Concentration",
+  "TYPE.Craft",
+  "Intimidate",
+  "Jump",
+  "Knowledge (Psionics)",
+  "Psicraft",
+  "Swim",
+]
+requirements = [
+  { alignment = { allowed = ["LG", "LN", "LE"] } },
+  { skill_ranks = { specs = [{ name = "Autohypnosis", min_ranks = 4 }, { name = "Concentration", min_ranks = 8 }, { name = "Knowledge (Psionics)", min_ranks = 2 }], min_count = 3 } },
+  { skill_ranks = { specs = [{ name = "Craft", is_type = true, min_ranks = 1 }], min_count = 1 } },
+]
+effects = [
+  { phase = "class", action = { action = "modify_variable", names = ["PsiCrystalLVL"], expression = "ClassLevel_cryokineticist", source = { source = "Frostburn p.54", reason = "Cryokineticist Psicrystal progression" } }, source = { source = "Frostburn p.54", reason = "Cryokineticist Psicrystal progression" } },
+]
+page = 54
+features = [
+  { level = 1, name = "Glacial Ray", summary = "Ps: Standard action at will (entry requires power point reserve >= 1): project a 30-ft. ranged touch ray of freezing cold dealing 1d8 cold damage." },
+  { level = 2, name = "Cold Adaptation & Hand of Frost (+2d6)", summary = "Ex: +4 bonus on saves against cold effects and Resistance to Cold 10. Ps: Move action sheathes hands in frost so unarmed attacks deal +2d6 cold damage." },
+  { level = 3, name = "Bolt of Cold", summary = "Ps: Standard action at will launches a 60-ft. ranged touch shard dealing 1d6 cold damage per Cryokineticist level." },
+  { level = 4, name = "Weapon Afrost (+2d6)", summary = "Ps: Move action wreathes any held melee, thrown, or projectile weapon (and its ammunition) in freezing frost for +2d6 cold damage on hit." },
+  { level = 5, name = "Wall of Ice 1/day", summary = "Ps: Standard action 1/day (or by expending psionic focus + power points) creates an ice plane or hemisphere as Wall of Ice (CL = Cryokineticist level)." },
+  { level = 6, name = "Cold Walk", summary = "Ps: Free action (costs 1 power point per round) freezes ambient moisture under foot, allowing walking through air at normal land speed." },
+  { level = 7, name = "Fear No Cold", summary = "Ex: Save bonus against cold rises to +8 and Resistance to Cold increases to 30." },
+  { level = 8, name = "Greater Weapon Afrost (+4d6)", summary = "Ps: Hand of Frost and Weapon Afrost bonus cold damage increase to +4d6, and Glacial Ray increases to 2d8 cold damage." },
+  { level = 9, name = "Bone Chill", summary = "Ps: Full-round action + expend psionic focus (30 ft., 1 living non-cold creature): target passes Fortitude save (DC 14 + Cha mod) for 4d8 cold damage or freezes solid (helpless/paralyzed)." },
+  { level = 10, name = "Freezing Radius 1/day", summary = "Ps: Standard action 1/day unleashes a 30-ft.-radius subzero burst dealing 15d6 cold damage (Reflex DC 15 + Cha mod half; failed Reflex also requires Fortitude DC 15 + Cha mod or be frozen into solid ice)." },
+]
+[classes.magic]
+feature_values = [
+  { at_level = 2, name = "Cold Adaptation", values = { resistance = "if(CLASSLEVEL>=7, 30, 10)", save_bonus = "if(CLASSLEVEL>=7, 8, 4)" }, classification = { kind = "extraordinary", source = "Frostburn p.55" } },
+  { at_level = 3, name = "Bolt of Cold", values = { dice_d6 = "CLASSLEVEL" }, classification = { kind = "psi_like", source = "Frostburn p.55" } },
+  { at_level = 10, name = "Freezing Radius", values = { dice_d6 = "15" }, daily_uses = "1", classification = { kind = "psi_like", source = "Frostburn p.56" } },
+]
+
+[[classes]]
+id = "Disciple of Thrym"
+name = "Disciple of Thrym"
+zh_name = "索列姆门徒"
+description = "10-level full-BAB greataxe champion of the frost giant god Thrym casting 1st–5th level prepared Wis-based divine spells and wielding Powerful Grip, Frost/Icy Greataxe, Agonizing Strike, and Fire Immunity."
+kind = "prestige"
+hit_die = 10
+max_level = 10
+attack = "full"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = [
+  "Concentration",
+  "TYPE.Craft",
+  "Diplomacy",
+  "Knowledge (Religion)",
+  "Knowledge (The Planes)",
+  "TYPE.Profession",
+  "Sense Motive",
+  "Speak Language",
+  "Spellcraft",
+  "Survival",
+]
+requirements = [
+  { alignment = { allowed = ["LN", "TN", "CN", "LE", "NE", "CE"] } },
+  { total_bab = { min = 4 } },
+  { skill_ranks = { specs = [{ name = "Intimidate", min_ranks = 4 }, { name = "Survival", min_ranks = 8 }], min_count = 2 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Weapon Focus (Greataxe)" }, { kind = "name", value = "Weapon Focus" }], excluded = [], min_count = 1 } },
+  { any = [
+    { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Cold Endurance" }], excluded = [], min_count = 1 } },
+    { special_ability = { prefixes = ["Cold Endurance", "Climate-Tolerant", "Cold-Tolerant"], min_count = 1 } },
+    { race_matches = { specs = [{ kind = "subtype", value = "Cold" }], min_count = 1 } },
+  ] },
+]
+page = 56
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Proficient with all simple and martial weapons, all types of armor, and shields." },
+  { level = 1, name = "Spells per Day, Detect Fire & Protection of Winter", summary = "Prepares 1st–5th level divine spells from the Disciple of Thrym list (Wis-based); Detect Fire at will (Sp); Protection of Winter (Su: +1 sacred AC and saves at <=40°F, +2 at <=-20°F)." },
+  { level = 2, name = "Resistance to Fire 5", summary = "Ex: Gain Resistance to Fire 5 (increases to 10 at 6th level)." },
+  { level = 3, name = "Powerful Grip", summary = "Ex: Add 2x Strength bonus (instead of 1.5x) on damage rolls when wielding a greataxe in two hands." },
+  { level = 4, name = "Frost Greataxe", summary = "Sp: Move action sheathes a wielded greataxe in Frost (+1d6 cold damage) for class level rounds while held." },
+  { level = 5, name = "Agonizing Strike 1/day", summary = "Su: 1/day declare before melee attack to deal +1d6 cold damage per 2 class levels (+2d6 at L5, +3d6 at L6, +4d6 at L8, +5d6 at L10; 2/day at L9)." },
+  { level = 6, name = "Resistance to Fire 10", summary = "Ex: Resistance to Fire increases to 10." },
+  { level = 7, name = "Dispel Fire", summary = "Sp: Cast Dispel Fire (1 + Cha mod)/day at caster level equal to class level." },
+  { level = 8, name = "Icy Greataxe", summary = "Sp: Move action sheathes a wielded greataxe in Icy Burst (+1d6 cold damage, +2d10 cold on x3 critical) for class level rounds while held." },
+  { level = 9, name = "Agonizing Strike 2/day", summary = "Su: Agonizing Strike usable twice per day." },
+  { level = 10, name = "Immunity to Fire", summary = "Ex: Gain complete immunity to fire damage." },
+]
+[classes.casting]
+ability = "WIS"
+mode = "prepared"
+power = "divine"
+slots = [
+  { level = 1, slots = [0, 1] },
+  { level = 2, slots = [0, 2] },
+  { level = 3, slots = [0, 2, 1] },
+  { level = 4, slots = [0, 3, 2] },
+  { level = 5, slots = [0, 3, 2, 1] },
+  { level = 6, slots = [0, 3, 3, 2] },
+  { level = 7, slots = [0, 3, 3, 2, 1] },
+  { level = 8, slots = [0, 4, 3, 3, 2] },
+  { level = 9, slots = [0, 4, 4, 3, 2, 1] },
+  { level = 10, slots = [0, 4, 4, 3, 3, 2] },
+]
+[classes.magic]
+first_spell_level = 1
+prepared_entire_list = true
+save_dc_ability = "WIS"
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple", "Martial"], weapons = [], armor = ["light", "medium", "heavy"], shields = ["buckler", "light", "heavy"] },
+]
+
+[[classes]]
+id = "Frost Mage"
+name = "Frost Mage"
+zh_name = "寒霜法师"
+description = "10-level full-progression (10/10) arcane cryomancer hardening flesh into glacial armor (+1 to +4 natural armor), gaining Piercing Cold, bonus cold/metamagic feats, Conjure Ice Beast lore, and Cold Subtype apotheosis."
+kind = "prestige"
+hit_die = 4
+max_level = 10
+attack = "half"
+fortitude = "good"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = ["Concentration", "TYPE.Craft", "TYPE.Knowledge", "TYPE.Profession", "Search", "Spellcraft", "Survival", "Craft (Alchemy)"]
+page = 58
+requirements = [
+  { skill_ranks = { specs = [{ name = "Knowledge (Arcana)", is_type = false, min_ranks = 8 }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Snowcasting" }, { kind = "name", value = "Frozen Magic" }], excluded = [], min_count = 2 } },
+  { spellcasting_level = { level = 2, scope = "any" } },
+]
+effects = [
+  { phase = "class", action = { action = "modify_formula", target = "COMBAT.AC", expression = "1+floor((ClassLevel_frost_mage-1)/3)", bonus_type = "NaturalArmor", stack_key = "FrostMageNA", source = { source = "Frostburn p.58", reason = "Frost Mage natural armor" } }, source = { source = "Frostburn p.58", reason = "Frost Mage natural armor" } },
+  { phase = "class", action = { action = "define_variable", name = "FrostMageNaturalArmorBonus", expression = "if(ClassLevel_frost_20mage>=10,4,if(ClassLevel_frost_20mage>=7,3,if(ClassLevel_frost_20mage>=4,2,1)))" }, source = { source = "fb_w8", rule_id = "35e:fb_w8:class:frost_mage:frostmagenaturalarmorbonus", reason = "Frostburn p. 58" } },
+  { phase = "class", action = { action = "define_variable", name = "FrostMageGainKnowledgeRank", expression = "if(ClassLevel_frost_20mage>=8,4,if(ClassLevel_frost_20mage>=6,3,if(ClassLevel_frost_20mage>=4,2,if(ClassLevel_frost_20mage>=2,1,0))))" }, source = { source = "fb_w8", rule_id = "35e:fb_w8:class:frost_mage:frostmagegainknowledgerank", reason = "Frostburn p. 58" } },
+  { phase = "class", action = { action = "define_variable", name = "FrostMagePiercingColdGranted", expression = "if(ClassLevel_frost_20mage>=3,1,0)" }, source = { source = "fb_w8", rule_id = "35e:fb_w8:class:frost_mage:frostmagepiercingcoldgranted", reason = "Frostburn p. 58" } },
+  { phase = "class", action = { action = "define_variable", name = "FrostMageColdImmunity", expression = "if(ClassLevel_frost_20mage>=10,1,0)" }, source = { source = "fb_w8", rule_id = "35e:fb_w8:class:frost_mage:frostmagecoldimmunity", reason = "Frostburn p. 58" } },
+]
+advancement = [
+  { level = 1, scope = "any" },
+  { level = 2, scope = "any" },
+  { level = 3, scope = "any" },
+  { level = 4, scope = "any" },
+  { level = 5, scope = "any" },
+  { level = 6, scope = "any" },
+  { level = 7, scope = "any" },
+  { level = 8, scope = "any" },
+  { level = 9, scope = "any" },
+  { level = 10, scope = "any" },
+]
+features = [
+  { level = 1, name = "Frost Mage 1: Frost Mage Natural Armor Bonus, Frost Mage Gain Knowledge Rank, Frost Mage Piercing Cold Granted, Frost Mage Cold Immunity / +1 any", summary = "Frostburn p. 58, level 1: FrostMageNaturalArmorBonus = if(1>=10,4,if(1>=7,3,if(1>=4,2,1))); FrostMageGainKnowledgeRank = if(1>=8,4,if(1>=6,3,if(1>=4,2,if(1>=2,1,0)))); FrostMagePiercingColdGranted = if(1>=3,1,0); FrostMageColdImmunity = if(1>=10,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Cold spell selections, frozen environmental conditions, natural armor stacking and immunity exceptions require explicit spell and encounter context." },
+  { level = 2, name = "Frost Mage 2: Frost Mage Natural Armor Bonus, Frost Mage Gain Knowledge Rank, Frost Mage Piercing Cold Granted, Frost Mage Cold Immunity / +1 any", summary = "Frostburn p. 58, level 2: FrostMageNaturalArmorBonus = if(2>=10,4,if(2>=7,3,if(2>=4,2,1))); FrostMageGainKnowledgeRank = if(2>=8,4,if(2>=6,3,if(2>=4,2,if(2>=2,1,0)))); FrostMagePiercingColdGranted = if(2>=3,1,0); FrostMageColdImmunity = if(2>=10,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Cold spell selections, frozen environmental conditions, natural armor stacking and immunity exceptions require explicit spell and encounter context." },
+  { level = 3, name = "Frost Mage 3: Frost Mage Natural Armor Bonus, Frost Mage Gain Knowledge Rank, Frost Mage Piercing Cold Granted, Frost Mage Cold Immunity / +1 any", summary = "Frostburn p. 58, level 3: FrostMageNaturalArmorBonus = if(3>=10,4,if(3>=7,3,if(3>=4,2,1))); FrostMageGainKnowledgeRank = if(3>=8,4,if(3>=6,3,if(3>=4,2,if(3>=2,1,0)))); FrostMagePiercingColdGranted = if(3>=3,1,0); FrostMageColdImmunity = if(3>=10,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Cold spell selections, frozen environmental conditions, natural armor stacking and immunity exceptions require explicit spell and encounter context." },
+  { level = 4, name = "Frost Mage 4: Frost Mage Natural Armor Bonus, Frost Mage Gain Knowledge Rank, Frost Mage Piercing Cold Granted, Frost Mage Cold Immunity / +1 any", summary = "Frostburn p. 58, level 4: FrostMageNaturalArmorBonus = if(4>=10,4,if(4>=7,3,if(4>=4,2,1))); FrostMageGainKnowledgeRank = if(4>=8,4,if(4>=6,3,if(4>=4,2,if(4>=2,1,0)))); FrostMagePiercingColdGranted = if(4>=3,1,0); FrostMageColdImmunity = if(4>=10,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Cold spell selections, frozen environmental conditions, natural armor stacking and immunity exceptions require explicit spell and encounter context." },
+  { level = 5, name = "Frost Mage 5: Frost Mage Natural Armor Bonus, Frost Mage Gain Knowledge Rank, Frost Mage Piercing Cold Granted, Frost Mage Cold Immunity / +1 any", summary = "Frostburn p. 58, level 5: FrostMageNaturalArmorBonus = if(5>=10,4,if(5>=7,3,if(5>=4,2,1))); FrostMageGainKnowledgeRank = if(5>=8,4,if(5>=6,3,if(5>=4,2,if(5>=2,1,0)))); FrostMagePiercingColdGranted = if(5>=3,1,0); FrostMageColdImmunity = if(5>=10,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Cold spell selections, frozen environmental conditions, natural armor stacking and immunity exceptions require explicit spell and encounter context." },
+  { level = 6, name = "Frost Mage 6: Frost Mage Natural Armor Bonus, Frost Mage Gain Knowledge Rank, Frost Mage Piercing Cold Granted, Frost Mage Cold Immunity / +1 any", summary = "Frostburn p. 58, level 6: FrostMageNaturalArmorBonus = if(6>=10,4,if(6>=7,3,if(6>=4,2,1))); FrostMageGainKnowledgeRank = if(6>=8,4,if(6>=6,3,if(6>=4,2,if(6>=2,1,0)))); FrostMagePiercingColdGranted = if(6>=3,1,0); FrostMageColdImmunity = if(6>=10,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Cold spell selections, frozen environmental conditions, natural armor stacking and immunity exceptions require explicit spell and encounter context." },
+  { level = 7, name = "Frost Mage 7: Frost Mage Natural Armor Bonus, Frost Mage Gain Knowledge Rank, Frost Mage Piercing Cold Granted, Frost Mage Cold Immunity / +1 any", summary = "Frostburn p. 58, level 7: FrostMageNaturalArmorBonus = if(7>=10,4,if(7>=7,3,if(7>=4,2,1))); FrostMageGainKnowledgeRank = if(7>=8,4,if(7>=6,3,if(7>=4,2,if(7>=2,1,0)))); FrostMagePiercingColdGranted = if(7>=3,1,0); FrostMageColdImmunity = if(7>=10,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Cold spell selections, frozen environmental conditions, natural armor stacking and immunity exceptions require explicit spell and encounter context." },
+  { level = 8, name = "Frost Mage 8: Frost Mage Natural Armor Bonus, Frost Mage Gain Knowledge Rank, Frost Mage Piercing Cold Granted, Frost Mage Cold Immunity / +1 any", summary = "Frostburn p. 58, level 8: FrostMageNaturalArmorBonus = if(8>=10,4,if(8>=7,3,if(8>=4,2,1))); FrostMageGainKnowledgeRank = if(8>=8,4,if(8>=6,3,if(8>=4,2,if(8>=2,1,0)))); FrostMagePiercingColdGranted = if(8>=3,1,0); FrostMageColdImmunity = if(8>=10,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Cold spell selections, frozen environmental conditions, natural armor stacking and immunity exceptions require explicit spell and encounter context." },
+  { level = 9, name = "Frost Mage 9: Frost Mage Natural Armor Bonus, Frost Mage Gain Knowledge Rank, Frost Mage Piercing Cold Granted, Frost Mage Cold Immunity / +1 any", summary = "Frostburn p. 58, level 9: FrostMageNaturalArmorBonus = if(9>=10,4,if(9>=7,3,if(9>=4,2,1))); FrostMageGainKnowledgeRank = if(9>=8,4,if(9>=6,3,if(9>=4,2,if(9>=2,1,0)))); FrostMagePiercingColdGranted = if(9>=3,1,0); FrostMageColdImmunity = if(9>=10,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Cold spell selections, frozen environmental conditions, natural armor stacking and immunity exceptions require explicit spell and encounter context." },
+  { level = 10, name = "Frost Mage 10: Frost Mage Natural Armor Bonus, Frost Mage Gain Knowledge Rank, Frost Mage Piercing Cold Granted, Frost Mage Cold Immunity / +1 any", summary = "Frostburn p. 58, level 10: FrostMageNaturalArmorBonus = if(10>=10,4,if(10>=7,3,if(10>=4,2,1))); FrostMageGainKnowledgeRank = if(10>=8,4,if(10>=6,3,if(10>=4,2,if(10>=2,1,0)))); FrostMagePiercingColdGranted = if(10>=3,1,0); FrostMageColdImmunity = if(10>=10,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Cold spell selections, frozen environmental conditions, natural armor stacking and immunity exceptions require explicit spell and encounter context." },
+]
+[classes.magic]
+bonus_feats = [
+  { level = 2, feat = "Piercing Cold" },
+]
+descriptor_bonuses = [
+  { at_level = 9, descriptor = "Cold", caster_level = 1 },
+  { at_level = 10, descriptor = "Cold", caster_level = 1 },
+]
+feature_values = [
+  { at_level = 1, name = "FrostMageNaturalArmorBonus", values = { value = "if(CLASSLEVEL>=10,4,if(CLASSLEVEL>=7,3,if(CLASSLEVEL>=4,2,1)))" } },
+  { at_level = 1, name = "FrostMageGainKnowledgeRank", values = { value = "if(CLASSLEVEL>=8,4,if(CLASSLEVEL>=6,3,if(CLASSLEVEL>=4,2,if(CLASSLEVEL>=2,1,0))))" } },
+  { at_level = 1, name = "FrostMagePiercingColdGranted", values = { value = "if(CLASSLEVEL>=3,1,0)" } },
+  { at_level = 1, name = "FrostMageColdImmunity", values = { value = "if(CLASSLEVEL>=10,1,0)" } },
+]
+
+[[classes]]
+id = "Frostrager"
+name = "Frostrager"
+zh_name = "霜怒狂战"
+description = "5-level d12 full-BAB berserker whose near-fatal freezing trauma turns barbarian rage into an ice-armored unarmed juggernaut with Freezing Blood, One-Two Punch, Absorb Cold healing, and Rend."
+kind = "prestige"
+hit_die = 12
+max_level = 5
+attack = "full"
+fortitude = "good"
+reflex = "poor"
+will = "poor"
+skill_points = 2
+class_skills = ["Climb", "Intimidate", "Jump", "Listen", "Survival", "Swim"]
+page = 60
+requirements = [
+  { total_bab = { min = 6 } },
+  { skill_ranks = { specs = [{ name = "Intimidate", is_type = false, min_ranks = 4 }, { name = "Survival", is_type = false, min_ranks = 4 }], min_count = 2 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Frozen Berserker" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Improved Unarmed Strike" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Power Attack" }], excluded = [], min_count = 1 } },
+]
+effects = [
+  { phase = "class", action = { action = "define_variable", name = "FrostragerOneTwoPunchExtraAttack", expression = "if(ClassLevel_frostrager>=2,1,0)" }, source = { source = "fb_w10", rule_id = "35e:fb_w10:class:frostrager:frostrageronetwopunchextraattack", reason = "Frostburn p. 60" } },
+  { phase = "class", action = { action = "define_variable", name = "FrostragerColdDamageDice", expression = "if(ClassLevel_frostrager>=4,2,if(ClassLevel_frostrager>=1,1,0))" }, source = { source = "fb_w10", rule_id = "35e:fb_w10:class:frostrager:frostragercolddamagedice", reason = "Frostburn p. 60" } },
+  { phase = "class", action = { action = "define_variable", name = "FrostragerNaturalArmorBonus", expression = "if(ClassLevel_frostrager>=4,6,if(ClassLevel_frostrager>=1,4,0))" }, source = { source = "fb_w10", rule_id = "35e:fb_w10:class:frostrager:frostragernaturalarmorbonus", reason = "Frostburn p. 60" } },
+  { phase = "class", action = { action = "define_variable", name = "FrostragerRendActive", expression = "if(ClassLevel_frostrager>=5,1,0)" }, source = { source = "fb_w10", rule_id = "35e:fb_w10:class:frostrager:frostragerrendactive", reason = "Frostburn p. 60" } },
+]
+features = [
+  { level = 1, name = "Frostrager 1: Frostrager One Two Punch Extra Attack, Frostrager Cold Damage Dice, Frostrager Natural Armor Bonus, Frostrager Rend Active", summary = "Frostburn p. 60, level 1: FrostragerOneTwoPunchExtraAttack = if(1>=2,1,0); FrostragerColdDamageDice = if(1>=4,2,if(1>=1,1,0)); FrostragerNaturalArmorBonus = if(1>=4,6,if(1>=1,4,0)); FrostragerRendActive = if(1>=5,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Punch routines, cold dice, natural armor and rend are exposed as feature limits; rage activation, eligible unarmed hits and simultaneous fire or cold subtype effects require encounter resolution." },
+  { level = 2, name = "Frostrager 2: Frostrager One Two Punch Extra Attack, Frostrager Cold Damage Dice, Frostrager Natural Armor Bonus, Frostrager Rend Active", summary = "Frostburn p. 60, level 2: FrostragerOneTwoPunchExtraAttack = if(2>=2,1,0); FrostragerColdDamageDice = if(2>=4,2,if(2>=1,1,0)); FrostragerNaturalArmorBonus = if(2>=4,6,if(2>=1,4,0)); FrostragerRendActive = if(2>=5,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Punch routines, cold dice, natural armor and rend are exposed as feature limits; rage activation, eligible unarmed hits and simultaneous fire or cold subtype effects require encounter resolution." },
+  { level = 3, name = "Frostrager 3: Frostrager One Two Punch Extra Attack, Frostrager Cold Damage Dice, Frostrager Natural Armor Bonus, Frostrager Rend Active", summary = "Frostburn p. 60, level 3: FrostragerOneTwoPunchExtraAttack = if(3>=2,1,0); FrostragerColdDamageDice = if(3>=4,2,if(3>=1,1,0)); FrostragerNaturalArmorBonus = if(3>=4,6,if(3>=1,4,0)); FrostragerRendActive = if(3>=5,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Punch routines, cold dice, natural armor and rend are exposed as feature limits; rage activation, eligible unarmed hits and simultaneous fire or cold subtype effects require encounter resolution." },
+  { level = 4, name = "Frostrager 4: Frostrager One Two Punch Extra Attack, Frostrager Cold Damage Dice, Frostrager Natural Armor Bonus, Frostrager Rend Active", summary = "Frostburn p. 60, level 4: FrostragerOneTwoPunchExtraAttack = if(4>=2,1,0); FrostragerColdDamageDice = if(4>=4,2,if(4>=1,1,0)); FrostragerNaturalArmorBonus = if(4>=4,6,if(4>=1,4,0)); FrostragerRendActive = if(4>=5,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Punch routines, cold dice, natural armor and rend are exposed as feature limits; rage activation, eligible unarmed hits and simultaneous fire or cold subtype effects require encounter resolution." },
+  { level = 5, name = "Frostrager 5: Frostrager One Two Punch Extra Attack, Frostrager Cold Damage Dice, Frostrager Natural Armor Bonus, Frostrager Rend Active", summary = "Frostburn p. 60, level 5: FrostragerOneTwoPunchExtraAttack = if(5>=2,1,0); FrostragerColdDamageDice = if(5>=4,2,if(5>=1,1,0)); FrostragerNaturalArmorBonus = if(5>=4,6,if(5>=1,4,0)); FrostragerRendActive = if(5>=5,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Punch routines, cold dice, natural armor and rend are exposed as feature limits; rage activation, eligible unarmed hits and simultaneous fire or cold subtype effects require encounter resolution." },
+]
+pending = [
+  "Must have been reduced below 0 hit points by cold damage",
+]
+[classes.magic]
+feature_values = [
+  { at_level = 1, name = "FrostragerOneTwoPunchExtraAttack", values = { value = "if(CLASSLEVEL>=2,1,0)" } },
+  { at_level = 1, name = "FrostragerColdDamageDice", values = { value = "if(CLASSLEVEL>=4,2,if(CLASSLEVEL>=1,1,0))" } },
+  { at_level = 1, name = "FrostragerNaturalArmorBonus", values = { value = "if(CLASSLEVEL>=4,6,if(CLASSLEVEL>=1,4,0))" } },
+  { at_level = 1, name = "FrostragerRendActive", values = { value = "if(CLASSLEVEL>=5,1,0)" } },
+]
+
+[[classes]]
+id = "Knight of the Iron Glacier"
+name = "Knight of the Iron Glacier"
+zh_name = "铁川骑士"
+description = "10-level full-BAB heavy Frostfell cavalier bonded to a loyal Megaloceros steed, mastering Snow Rider charges, Mighty Antlers, Vigilant Eye, Fearless Charge, and Living Avalanche."
+kind = "prestige"
+hit_die = 10
+max_level = 10
+attack = "full"
+fortitude = "good"
+reflex = "poor"
+will = "poor"
+skill_points = 2
+class_skills = [
+  "Climb",
+  "TYPE.Craft",
+  "Diplomacy",
+  "Handle Animal",
+  "Heal",
+  "Intimidate",
+  "Jump",
+  "Knowledge (Local)",
+  "Knowledge (Nobility and Royalty)",
+  "TYPE.Profession",
+  "Ride",
+  "Sense Motive",
+  "Spot",
+  "Survival",
+  "Swim",
+]
+requirements = [
+  { alignment = { allowed = ["LG", "NG", "LN"] } },
+  { total_bab = { min = 6 } },
+  { skill_ranks = { specs = [{ name = "Handle Animal", min_ranks = 5 }, { name = "Knowledge (Nobility and Royalty)", min_ranks = 4 }, { name = "Ride", min_ranks = 9 }, { name = "Survival", min_ranks = 2 }], min_count = 4 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Endurance" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Mounted Combat" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Ride-By Attack" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Spirited Charge" }], excluded = [], min_count = 1 } },
+]
+effects = [
+  { phase = "class", action = { action = "modify_formula", target = "SKILL.Spot", expression = "2+2*floor((ClassLevel_knight_of_the_iron_glacier-1)/3)", bonus_type = "Competence", source = { source = "Frostburn p.63", reason = "Vigilant Eye" } }, source = { source = "Frostburn p.63", reason = "Vigilant Eye" } },
+  { phase = "class", action = { action = "modify_formula", target = "SKILL.Sense Motive", expression = "2+2*floor((ClassLevel_knight_of_the_iron_glacier-1)/3)", bonus_type = "Competence", source = { source = "Frostburn p.63", reason = "Vigilant Eye" } }, source = { source = "Frostburn p.63", reason = "Vigilant Eye" } },
+]
+page = 62
+features = [
+  { level = 1, name = "Bond of the Megaloceros & Vigilant Eye (+2)", summary = "Ex: Gain a loyal Megaloceros special mount (scaling bonus HD, natural armor, Str, Int, Empathic Link, Improved Evasion; stacks with Paladin Special Mount); +2 competence bonus on Spot and Sense Motive checks." },
+  { level = 2, name = "Snow Rider", summary = "Ex: You and your Megaloceros mount move and charge at full normal speed across snow and slick ice without Balance checks." },
+  { level = 3, name = "Mighty Antlers", summary = "Ex: Mount's antler gore attack increases one die step and deals double damage on a mounted charge." },
+  { level = 4, name = "Vigilant Eye (+4) & Cold Endurance", summary = "Spot/Sense Motive competence bonus increases to +4; gain Cold Endurance as a bonus feat (shared with mount)." },
+  { level = 5, name = "Fearless Charge", summary = "Ex: You and your mount are immune to fear while mounted and gain +2 morale bonus on mounted charge attacks." },
+  { level = 6, name = "Iron Glacier Defense", summary = "Ex: Extend Mounted Combat Ride-check hit negation to an adjacent ally 1/round and grant mount +2 dodge AC." },
+  { level = 7, name = "Vigilant Eye (+6) & Trampling Charge", summary = "Spot/Sense Motive competence bonus increases to +6; mount gains Trample during mounted charges." },
+  { level = 8, name = "Glacial Smite 1/day", summary = "Su: Mounted charge attack adds Cha bonus to hit and +2 damage per class level, forcing Fortitude save (DC 10 + class level + Cha mod) or staggering target for 1d4 rounds." },
+  { level = 9, name = "Unstoppable Charge", summary = "Ex: Charge through difficult terrain, rubble, and friendly squares; +4 bonus on bull rush and overrun checks." },
+  { level = 10, name = "Vigilant Eye (+8) & Living Avalanche", summary = "Spot/Sense Motive reaches +8; 1/encounter mounted charge deals +1x weapon multiplier damage and knocks enemies within 10 ft. of the charge path prone (Reflex DC 20 + Str mod negates)." },
+]
+[classes.magic]
+bonus_feats = [
+  { level = 4, feat = "Cold Endurance" },
+]
+
+[[classes]]
+id = "Primeval"
+name = "Primeval"
+zh_name = "太古蛮兽者"
+description = "10-level full-BAB nonlawful feral warrior regressing physically (+6 Str, +2 Dex, +4 Con, +3 natural armor, Scent) while shapeshifting into a chosen prehistoric Frostfell beast."
+kind = "prestige"
+hit_die = 10
+max_level = 10
+attack = "full"
+fortitude = "good"
+reflex = "good"
+will = "poor"
+skill_points = 4
+class_skills = [
+  "Climb",
+  "TYPE.Craft",
+  "Handle Animal",
+  "Hide",
+  "Intimidate",
+  "Jump",
+  "Knowledge (Nature)",
+  "Listen",
+  "Move Silently",
+  "Spot",
+  "Survival",
+  "Swim",
+]
+requirements = [
+  { alignment = { allowed = ["NG", "TN", "NE", "CG", "CN", "CE"] } },
+  { total_bab = { min = 5 } },
+  { skill_ranks = { specs = [{ name = "Handle Animal", min_ranks = 4 }, { name = "Knowledge (Nature)", min_ranks = 4 }, { name = "Survival", min_ranks = 8 }], min_count = 3 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Endurance" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Self-Sufficient" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Toughness" }], excluded = [], min_count = 1 } },
+]
+effects = [
+  { phase = "class", action = { action = "modify_formula", target = "COMBAT.AC", expression = "if(ClassLevel_primeval>=10,3,if(ClassLevel_primeval>=8,2,if(ClassLevel_primeval>=4,1,0)))", bonus_type = "NaturalArmor", stack_key = "PrimevalNA", source = { source = "Frostburn p.66", reason = "Primeval Regression natural armor" } }, source = { source = "Frostburn p.66", reason = "Primeval Regression natural armor" } },
+]
+page = 65
+features = [
+  { level = 1, name = "Primeval Form 1/day & Feral Empathy", summary = "Su: Select one prehistoric/arctic animal of <=8 HD (e.g., smilodon, megaloceros, dire wolf, polar bear) and assume that form for 10 min/level 1/day, retaining Primeval Regression bonuses. Ex: Wild Empathy using Primeval level." },
+  { level = 2, name = "Primeval Regression (+2 Str, -1 Int)", summary = "Ex: Permanent physical regression grants +2 Str and -1 Int (min 3) in all forms." },
+  { level = 3, name = "Primeval Form 2/day & Scent", summary = "Primeval Form usable 2/day; gain Scent (Ex) in all forms." },
+  { level = 4, name = "Primeval Regression (+2 Con, +1 Natural Armor)", summary = "Ex: Gain +2 Con and +1 stacking natural armor in all forms." },
+  { level = 5, name = "Bestial Fury", summary = "Ex: Natural weapons in Primeval Form count as magic for overcoming DR, and gain +2 morale bonus on damage rolls." },
+  { level = 6, name = "Primeval Form 3/day & Primeval Regression (+2 Str, -1 Cha)", summary = "Primeval Form usable 3/day; gain an additional +2 Str (+4 total) and -1 Cha in all forms." },
+  { level = 7, name = "Thick Fur (Cold Endurance & Resistance to Cold 10)", summary = "Ex: Gain Cold Endurance and Resistance to Cold 10 in all forms." },
+  { level = 8, name = "Primeval Regression (+2 Dex, +2 Con, +1 NA) & Greater Primeval Form", summary = "Ex: Gain +2 Dex, +2 Con (+4 total), and +1 natural armor (+2 total); Primeval Form may advance to Huge / <=14 HD prehistoric beasts (such as woolly mammoth)." },
+  { level = 9, name = "Primeval Form 4/day", summary = "Primeval Form usable 4/day." },
+  { level = 10, name = "True Primeval (+2 Str, -1 Int, +1 NA & Magical Beast Type)", summary = "Ex: Gain final +2 Str (+6 total), -1 Int (-2 total, min 3), +1 natural armor (+3 total), Resistance to Cold 20, and type becomes Magical Beast (Augmented)." },
+]
+
+[[classes]]
+id = "Rimefire Witch"
+name = "Rimefire Witch"
+zh_name = "霜火女巫"
+description = "10-level Stygian warlock-witch bound in a pact with Archdevil Levistus, advancing existing spellcasting (9/10) while wielding silvery-blue Rimefire Touch/Bolts, Coldfire Mastery, Freezing Gaze, and Outsider apotheosis."
+kind = "prestige"
+hit_die = 6
+max_level = 10
+attack = "half"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = [
+  "Bluff",
+  "Concentration",
+  "TYPE.Craft",
+  "Decipher Script",
+  "Disguise",
+  "Intimidate",
+  "Knowledge (Arcana)",
+  "Knowledge (Religion)",
+  "Knowledge (The Planes)",
+  "TYPE.Profession",
+  "Sense Motive",
+  "Spellcraft",
+  "Survival",
+]
+requirements = [
+  { alignment = { allowed = ["LN", "TN", "CN", "LE", "NE", "CE"] } },
+  { skill_ranks = { specs = [{ name = "Concentration", min_ranks = 4 }, { name = "Knowledge (The Planes)", min_ranks = 8 }, { name = "Spellcraft", min_ranks = 4 }], min_count = 3 } },
+  { spell_type = { specs = [{ min_level = 3 }], count = 1 } },
+  { spell_descriptor = { specs = [{ descriptor = "Cold", min_level = 1 }], count = 2 } },
+]
+advancement = [
+  { level = 2, scope = "any" },
+  { level = 3, scope = "any" },
+  { level = 4, scope = "any" },
+  { level = 5, scope = "any" },
+  { level = 6, scope = "any" },
+  { level = 7, scope = "any" },
+  { level = 8, scope = "any" },
+  { level = 9, scope = "any" },
+  { level = 10, scope = "any" },
+]
+page = 67
+features = [
+  { level = 1, name = "Pact of Levistus, Cold Fire & Touch of Rimefire", summary = "Add Cold Fire to spell list/spells known; gain Resistance to Cold 5 (Ex); Touch of Rimefire (Su: melee touch deals 1d6 cold + 1d6 profane rimefire damage, +1d6 at L4, L7, L10)." },
+  { level = 2, name = "Rimefire Bolt", summary = "Su: Standard action 60-ft. ranged touch ray deals Touch of Rimefire damage." },
+  { level = 3, name = "Stygian Familiar", summary = "Gain an Ice Mephit or Imp familiar (or imbue existing familiar with Cold subtype and rimefire touch delivery)." },
+  { level = 4, name = "Coldfire Mastery & Resistance to Cold 10", summary = "Su/Ex: Cast spells requiring a [Coldfire] component without expending physical coldfire; Resistance to Cold increases to 10." },
+  { level = 5, name = "Gaze of Stygia 1/day", summary = "Su: 30-ft. gaze for class level rounds forces living foes to pass Will save (DC 10 + class level + Cha mod) or be slowed/paralyzed in frost for 1d4 rounds." },
+  { level = 6, name = "Shield of Rimefire", summary = "Su: Wreathe body in silvery-blue rimefire for class level rounds/day as Fire Shield (chill shield), dealing 1d6 + class level rimefire damage to melee attackers." },
+  { level = 7, name = "Resistance to Cold 20", summary = "Ex: Resistance to Cold increases to 20." },
+  { level = 8, name = "Rimefire Blast 2/day", summary = "Su: 30-ft. cone deals 1d6/level damage (half cold, half profane Stygian energy; Reflex DC 10 + class level + Cha mod half)." },
+  { level = 9, name = "Ice Walk", summary = "Su: Pass through ice at normal speed as Pass through Ice at will, and walk across water freezing a path underfoot." },
+  { level = 10, name = "Heart of Rimefire", summary = "Type becomes Outsider (Cold, Lawful/Evil, Native); gain Immunity to Cold and DR 10/magic and good (soul bound to Stygia upon death)." },
+]
+[classes.magic]
+entry_states = ["Sworn pact with Archdevil Levistus at a rimefire iceberg or Frostfell shrine"]
+
+[[classes]]
+id = "Stormsinger"
+name = "Stormsinger"
+zh_name = "风暴歌者"
+description = "10-level tempest bardic caster advancing existing spellcasting (9/10) and Bardic Music while channeling Perform checks into Gust of Wind, Thunderstrike lightning bolts, Call Lightning, Control Winds, and Storm of Vengeance."
+kind = "prestige"
+hit_die = 8
+max_level = 10
+attack = "half"
+fortitude = "poor"
+reflex = "good"
+will = "good"
+skill_points = 4
+class_skills = [
+  "Balance",
+  "Concentration",
+  "TYPE.Craft",
+  "Diplomacy",
+  "Escape Artist",
+  "Gather Information",
+  "Handle Animal",
+  "Knowledge (Arcana)",
+  "Knowledge (Geography)",
+  "Knowledge (Nature)",
+  "Listen",
+  "TYPE.Perform",
+  "TYPE.Profession",
+  "Sense Motive",
+  "Speak Language",
+  "Spellcraft",
+  "Survival",
+  "Swim",
+  "Use Magic Device",
+]
+requirements = [
+  { skill_ranks = { specs = [{ name = "Concentration", min_ranks = 8 }, { name = "Knowledge (Arcana)", min_ranks = 4 }, { name = "Knowledge (Nature)", min_ranks = 4 }, { name = "Perform", is_type = true, min_ranks = 8 }], min_count = 4 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Magical Aptitude" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Storm Magic" }], excluded = [], min_count = 1 } },
+  { any = [
+    { special_ability = { prefixes = ["Bardic Music"], min_count = 1 } },
+    { class_requirement = { specs = [{ kind = "class", value = { class_id = "Bard", min_level = 1 } }], min_count = 1 } },
+  ] },
+]
+advancement = [
+  { level = 1, scope = "any" },
+  { level = 2, scope = "any" },
+  { level = 3, scope = "any" },
+  { level = 4, scope = "any" },
+  { level = 6, scope = "any" },
+  { level = 7, scope = "any" },
+  { level = 8, scope = "any" },
+  { level = 9, scope = "any" },
+  { level = 10, scope = "any" },
+]
+page = 70
+features = [
+  { level = 1, name = "Bardic Music & Stormsong (Gust of Wind)", summary = "Stormsinger levels stack with Bard levels for daily Bardic Music uses; expend 1 Bardic Music use to invoke Gust of Wind (Su, save DC = Perform check or 10 + class level + Cha mod)." },
+  { level = 2, name = "Resistance to Electricity 5", summary = "Ex: Gain Resistance to Electricity 5 (increases at L4, L6, L8)." },
+  { level = 3, name = "Stormsong (Thunderstrike)", summary = "Su: Expend 1 Bardic Music use to strike a target within 60 ft. with a lightning bolt dealing electricity/sonic damage equal to your Perform check result (Reflex DC 10 + class level + Cha mod half; Fortitude negates 1d4-round deafness)." },
+  { level = 4, name = "Resistance to Electricity 10", summary = "Ex: Resistance to Electricity increases to 10." },
+  { level = 5, name = "Stormsong (Winter's Ballad)", summary = "Su: Expend 1 Bardic Music use while concentrating to create a 30-ft.-radius sleet/snowstorm granting allies Resistance to Cold 10 and impeding foes as Sleet Storm." },
+  { level = 6, name = "Resistance to Electricity 15", summary = "Ex: Resistance to Electricity increases to 15." },
+  { level = 7, name = "Stormsong (Control Winds)", summary = "Su: Expend 1 Bardic Music use to manipulate winds as Control Winds (Perform check sets maximum wind force)." },
+  { level = 8, name = "Immunity to Electricity & Storm Walk", summary = "Ex/Su: Gain complete immunity to electricity, plus fly at normal speed during storms or high winds." },
+  { level = 9, name = "Stormsong (Great Thunderstrike)", summary = "Su: Expend 2 Bardic Music uses to arc lightning across up to 1 target/level within 60 ft. (primary takes 2x Perform check electricity damage; secondary targets take half; Reflex half)." },
+  { level = 10, name = "Stormsong (Storm of Vengeance)", summary = "Su: Expend 3 Bardic Music uses and maintain concentration up to 10 rounds to invoke Storm of Vengeance (DC 19 + Cha mod)." },
+]
+
+[[classes]]
+id = "Winterhaunt of Iborighu"
+name = "Winterhaunt of Iborighu"
+zh_name = "伊博里古冬魂祭司"
+description = "10-level fanatical divine cold-zealot of Iborighu advancing divine spellcasting (10/10) while encasing flesh in glacier ice (+1 to +4 natural armor), granting Constant Piercing Cold, Summon Entombed, and Cold Outsider apotheosis."
+kind = "prestige"
+hit_die = 8
+max_level = 10
+attack = "three_quarter"
+fortitude = "good"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = [
+  "Concentration",
+  "TYPE.Craft",
+  "Diplomacy",
+  "Heal",
+  "Intimidate",
+  "Knowledge (Arcana)",
+  "Knowledge (Nature)",
+  "Knowledge (Religion)",
+  "TYPE.Profession",
+  "Spellcraft",
+  "Survival",
+]
+requirements = [
+  { alignment = { allowed = ["CN", "NE", "CE"] } },
+  { skill_ranks = { specs = [{ name = "Knowledge (Religion)", min_ranks = 8 }, { name = "Spellcraft", min_ranks = 4 }], min_count = 2 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Cold Focus" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Piercing Cold" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Snowcasting" }], excluded = [], min_count = 1 } },
+  { spell_type = { specs = [{ spell_type = "Divine", min_level = 3 }], count = 1 } },
+  { domain = { names = ["Cold", "Winter"] } },
+]
+effects = [
+  { phase = "class", action = { action = "modify_formula", target = "COMBAT.AC", expression = "1+floor((ClassLevel_winterhaunt_of_iborighu-1)/3)", bonus_type = "NaturalArmor", stack_key = "WinterhauntNA", source = { source = "Frostburn p.73", reason = "Chosen of Iborighu natural armor" } }, source = { source = "Frostburn p.73", reason = "Chosen of Iborighu natural armor" } },
+]
+advancement = [
+  { level = 1, scope = "divine" },
+  { level = 2, scope = "divine" },
+  { level = 3, scope = "divine" },
+  { level = 4, scope = "divine" },
+  { level = 5, scope = "divine" },
+  { level = 6, scope = "divine" },
+  { level = 7, scope = "divine" },
+  { level = 8, scope = "divine" },
+  { level = 9, scope = "divine" },
+  { level = 10, scope = "divine" },
+]
+page = 72
+features = [
+  { level = 1, name = "Chosen of Iborighu (+1 NA & Resistance to Cold 5)", summary = "Ex: Patron Iborighu hardens your flesh, granting +1 stacking natural armor (+2 at L4, +3 at L7, +4 at L10) and Resistance to Cold 5." },
+  { level = 2, name = "Cold Strike", summary = "Su: Free action imbues unarmed strikes or wielded melee weapons with +1d6 cold damage." },
+  { level = 3, name = "Conjure Ice Beast 1/day", summary = "Sp: Cast Conjure Ice Beast III (upgrading to V at L6 and VII at L9) 1/day at caster level equal to total divine caster level." },
+  { level = 4, name = "Chosen of Iborighu (+2 NA & Resistance to Cold 10)", summary = "Ex: Stacking natural armor increases to +2; Resistance to Cold increases to 10." },
+  { level = 5, name = "Constant Piercing Cold", summary = "Su: All [Cold] spells you cast automatically gain the benefit of Piercing Cold without increasing spell slot level or casting time." },
+  { level = 6, name = "Cloak of Winter", summary = "Su: Surround yourself in swirling sleet for class level rounds/day (20% miss chance against ranged attacks, 1d6 cold damage to adjacent foes)." },
+  { level = 7, name = "Chosen of Iborighu (+3 NA & Immunity to Cold)", summary = "Ex: Stacking natural armor increases to +3, and gain complete immunity to cold damage." },
+  { level = 8, name = "Greater Cold Focus", summary = "Gain Greater Cold Focus as a bonus feat." },
+  { level = 9, name = "Summon Entombed 1/day", summary = "Sp: 1/day summon a controlled Entombed undead out of snow or ice for 10 min/level." },
+  { level = 10, name = "Glacial Apotheosis (+4 NA & Entombed Soul)", summary = "Type becomes Outsider (Chaotic, Cold, Evil, Native) with +4 stacking natural armor, Cold subtype, and DR 10/bludgeoning and magic." },
+]
+[classes.magic]
+bonus_feats = [
+  { level = 8, feat = "Greater Cold Focus" },
+]
+
+# ------------------------------------------------------------------------------
+# Section 3: Frostfell Arcane Familiars (5, p. 45)
+# ------------------------------------------------------------------------------
+
+[[companion_mods]]
+id = "Familiar_Arctic_Fox"
+companion_type = "Familiar"
+master_variable = "FamiliarLVL"
+master_level = 1
+races = ["Arctic Fox"]
+abilities = ["Master: +3 Move Silently"]
+page = 45
+
+[[companion_mods]]
+id = "Familiar_Lemming"
+companion_type = "Familiar"
+master_variable = "FamiliarLVL"
+master_level = 1
+races = ["Rat"]
+abilities = ["Master: +2 Fortitude"]
+page = 45
+
+[[companion_mods]]
+id = "Familiar_Penguin"
+companion_type = "Familiar"
+master_variable = "FamiliarLVL"
+master_level = 1
+races = ["Penguin"]
+abilities = ["Master: +3 Swim"]
+page = 45
+
+[[companion_mods]]
+id = "Familiar_Puffin"
+companion_type = "Familiar"
+master_variable = "FamiliarLVL"
+master_level = 1
+races = ["Raven"]
+abilities = ["Master: +3 Swim"]
+page = 45
+
+[[companion_mods]]
+id = "Familiar_Snowy_Owl"
+companion_type = "Familiar"
+master_variable = "FamiliarLVL"
+master_level = 1
+races = ["Owl"]
+abilities = ["Master: +3 Spot (Bright Light)"]
+page = 45

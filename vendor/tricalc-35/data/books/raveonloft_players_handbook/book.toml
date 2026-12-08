@@ -1,0 +1,16 @@
+format = "gladius.book"
+id = "raveonloft_players_handbook"
+title = "Ravenloft Player's Handbook"
+zh_title = "鸦阁玩家手册"
+publisher = "Sword and Sorcery"
+edition = "3.5e"
+tier = "licensed_setting"
+setting = "Ravenloft"
+stage = "rewritten"
+bahamut_pcc = "data/35e/sword_and_sorcery/campaign_setting/ravenloft/ravenloft_players_handbook/_raveonloft_players_handbook.pcc"
+includes = [
+  "races_and_classes.toml",
+  "skills_and_feats.toml",
+  "spells_domains_deities.toml",
+  "equipment_and_templates.toml",
+]

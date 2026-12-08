@@ -1,0 +1,22 @@
+format = "gladius.book"
+id = "book_of_erotic_fantasy"
+title = "Book of Erotic Fantasy"
+publisher = "Valar Project, Inc."
+edition = "3.5e"
+tier = "third_party"
+stage = "rewritten"
+bahamut_pcc = "data/35e/valar_project/book_of_erotic_fantasy/_book_of_erotic_fantasy.pcc"
+includes = [
+  "skills_and_feats.toml",
+  "classes_base.toml",
+  "classes_prestige.toml",
+  "domains_and_deities.toml",
+  "spells_a_l.toml",
+  "spells_m_z.toml",
+  "spell_lists_a_l.toml",
+  "spell_lists_m_z.toml",
+  "equipment_mundane.toml",
+  "equipment_services.toml",
+  "equipment_magic.toml",
+  "monsters_and_templates.toml",
+]

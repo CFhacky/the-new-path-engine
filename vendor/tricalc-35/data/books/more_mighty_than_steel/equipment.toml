@@ -1,0 +1,116 @@
+format = "gladius.module"
+
+# ==============================================================================
+# More Mighty Than Steel (Skortched Urf Studios, 3.5e) — Wondrous Writing Gear
+# & Minor Artifacts (11, pp. 2–3)
+# ==============================================================================
+
+[[equipment]]
+id = "Ink of Summoning"
+name = "Ink of Summoning"
+cost_gp = 2400.0
+weight_lb = 0.0
+slot = "none"
+type_tags = ["Magic", "Wondrous", "Writing Equipment", "Consumable"]
+summary = "Single-use magical ink: write a specific creature's name and titles on a page and burn it to call that creature on the same plane before you (Will DC 19 negates, or no save if its true name is written; called creature is not controlled). Moderate conjuration; CL 9th."
+page = 2
+
+[[equipment]]
+id = "Parchment of Preparedness (Minor)"
+name = "Parchment of Preparedness (Minor)"
+cost_gp = 500.0
+weight_lb = 0.0
+slot = "none"
+type_tags = ["Magic", "Wondrous", "Writing Equipment", "Consumable"]
+summary = "Enchanted scroll sheet allowing any arcane or divine spell of up to 3rd level to be scribed onto it without paying the XP cost; reverts to normal parchment once read or copied into a spellbook. Strong necromancy; CL 11th."
+page = 2
+
+[[equipment]]
+id = "Parchment of Preparedness (Major)"
+name = "Parchment of Preparedness (Major)"
+cost_gp = 1500.0
+weight_lb = 0.0
+slot = "none"
+type_tags = ["Magic", "Wondrous", "Writing Equipment", "Consumable"]
+summary = "Enchanted scroll sheet allowing any arcane or divine spell of up to 5th level to be scribed onto it without paying the XP cost; reverts to normal parchment once read or copied into a spellbook. Strong necromancy; CL 11th."
+page = 2
+
+[[equipment]]
+id = "Parchment of Preparedness (Superior)"
+name = "Parchment of Preparedness (Superior)"
+cost_gp = 3000.0
+weight_lb = 0.0
+slot = "none"
+type_tags = ["Magic", "Wondrous", "Writing Equipment", "Consumable"]
+summary = "Enchanted scroll sheet allowing any arcane or divine spell of up to 7th level to be scribed onto it without paying the XP cost; reverts to normal parchment once read or copied into a spellbook. Strong necromancy; CL 11th."
+page = 2
+
+[[equipment]]
+id = "Pen of Pain"
+name = "Pen of Pain"
+cost_gp = 18000.0
+weight_lb = 0.0
+slot = "none"
+type_tags = ["Magic", "Wondrous", "Writing Equipment"]
+summary = "1/day trace a glyph onto a smooth surface to create a symbol of pain as the spell. Moderate necromancy; CL 9th."
+page = 2
+
+[[equipment]]
+id = "Quill of the Cipher"
+name = "Quill of the Cipher"
+cost_gp = 4800.0
+weight_lb = 0.0
+slot = "none"
+type_tags = ["Magic", "Wondrous", "Writing Equipment"]
+summary = "1/day conceals one page written with the quill as per secret page. Faint transmutation; CL 5th."
+page = 2
+
+[[equipment]]
+id = "Quill of Transcription"
+name = "Quill of Transcription"
+cost_gp = 2000.0
+weight_lb = 0.0
+slot = "none"
+type_tags = ["Magic", "Wondrous", "Writing Equipment"]
+summary = "On command, stands upright on a page and automatically writes down whatever you speak until suspended or resumed by command word. Faint conjuration; CL 1st."
+page = 2
+
+[[equipment]]
+id = "Sinned's Tattoo Ink"
+name = "Sinned's Tattoo Ink"
+cost_gp = 700.0
+weight_lb = 0.0
+slot = "none"
+type_tags = ["Magic", "Wondrous", "Writing Equipment", "Consumable"]
+summary = "Painless skin ink storing one spell of up to 3rd level cast while drawing the tattoo; the wearer can touch the tattoo as a free action to trigger and complete the stored spell, causing the tattoo to fade. Faint evocation; CL 5th."
+page = 2
+
+[[equipment]]
+id = "Knife of Paper Cutting"
+name = "Knife of Paper Cutting"
+cost_gp = 0.0
+weight_lb = 1.0
+slot = "none"
+type_tags = ["Magic", "Artifact", "Minor Artifact", "Writing Equipment"]
+summary = "Minor artifact knife that destroys any mundane or magical sheet of paper it touches on command; can only be destroyed by a Stone of Knife Crushing. Strong transmutation; CL 16th."
+page = 3
+
+[[equipment]]
+id = "Paper of Stone Binding"
+name = "Paper of Stone Binding"
+cost_gp = 0.0
+weight_lb = 0.0
+slot = "none"
+type_tags = ["Magic", "Artifact", "Minor Artifact", "Writing Equipment"]
+summary = "Minor artifact 3-ft.-square parchment sheet inscribed with a single command word; placing it atop a stone of up to 3 cu. ft. and speaking the word disintegrates the stone as disintegrate; can only be destroyed by a Knife of Paper Cutting. Strong transmutation; CL 17th."
+page = 3
+
+[[equipment]]
+id = "Stone of Knife Crushing"
+name = "Stone of Knife Crushing"
+cost_gp = 0.0
+weight_lb = 3.0
+slot = "none"
+type_tags = ["Magic", "Artifact", "Minor Artifact", "Writing Equipment"]
+summary = "Minor artifact stone that shatters any mundane metal slashing weapon on impact (magical metal slashing weapons get a DC 20 Will save); can only be destroyed by Paper of Stone Binding. Strong transmutation; CL 18th."
+page = 3

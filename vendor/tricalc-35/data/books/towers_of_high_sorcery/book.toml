@@ -1,0 +1,13 @@
+format = "gladius.book"
+id = "towers_of_high_sorcery"
+title = "Towers of High Sorcery"
+zh_title = "高阶巫术之塔"
+publisher = "Wizards of the Coast"
+edition = "3.5e"
+tier = "wotc_setting"
+setting = "Dragonlance"
+stage = "rewritten"
+bahamut_pcc = "data/35e/wizards_of_the_coast/campaign_settings/dragonlance/towers_of_high_sorcery/_towers_of_high_sorcery.pcc"
+includes = [
+  "classes_feats_spells_items.toml",
+]

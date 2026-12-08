@@ -1,0 +1,17 @@
+format = "gladius.book"
+id = "races_of_faerun"
+title = "Races of Faerun"
+zh_title = "费伦种族"
+publisher = "Wizards of the Coast"
+edition = "3.5e"
+tier = "wotc_setting"
+setting = "Forgotten Realms"
+stage = "rewritten"
+bahamut_pcc = "data/35e/wizards_of_the_coast/campaign_settings/forgotten_realms/races_of_faerun/_races_of_faerun.pcc"
+includes = [
+  "races_and_subraces.toml",
+  "classes_prestige.toml",
+  "feats.toml",
+  "spells_and_equipment.toml",
+  "monsters_and_templates.toml",
+]

@@ -1,0 +1,623 @@
+format = "gladius.module"
+
+# Pathfinder 1e Advanced Race Guide: Featured Races (10) & Variant Heritages (8)
+# Structured on Gladius Ancestry & Racial SlotTree (`species_family`, `branch_axis`,
+# `counts_as`, `traits.*` slots, and commutative `alternate_racial_traits`).
+
+# ============================================================================
+# 10 Featured Races (Base)
+# ============================================================================
+
+[[races]]
+id = "Aasimar"
+name = "Aasimar"
+branch_axis = "base"
+counts_as = ["Aasimar"]
+size = "M"
+speed_feet = 30
+creature_type = "Outsider"
+subtypes = ["Native"]
+ability_adjustments = { WIS = 2, CHA = 2 }
+vision = ["Darkvision (60 ft.)"]
+playable = true
+playability = "playable"
+level_adjustment = 0
+summary = "Medium Outsider (Native); +2 Wis, +2 Cha; 30 ft.; Darkvision 60 ft.; Celestial Resistance (acid, cold, and electricity resistance 5); Skilled (+2 Diplomacy and Perception); Spell-Like Ability (daylight 1/day)."
+page = 84
+racial_traits = [
+  { slot = "traits.darkvision", name = "Darkvision", summary = "Aasimars see in the dark up to 60 feet." },
+  { slot = "traits.celestial_resistance", name = "Celestial Resistance", summary = "Aasimars have acid resistance 5, cold resistance 5, and electricity resistance 5." },
+  { slot = "traits.skilled", name = "Skilled", summary = "Aasimars have a +2 racial bonus on Diplomacy and Perception checks." },
+  { slot = "traits.spell_like_ability", name = "Spell-Like Ability (Daylight)", summary = "Aasimars can use daylight once per day as a spell-like ability (caster level equal to character level)." },
+]
+alternate_racial_traits = [
+  { id = "halo", name = "Halo", replaces = ["traits.darkvision"], summary = "Create light centered on the head at will as the light spell; +2 circumstance bonus on Intimidate vs. evil creatures and +2 on saves against blinded or dazzled." },
+  { id = "truespeaker", name = "Truespeaker", replaces = ["traits.skilled"], summary = "+2 racial bonus on Linguistics and Sense Motive checks; learn two languages each time a rank is put into Linguistics." },
+  { id = "exalted_resistance", name = "Exalted Resistance", replaces = ["traits.celestial_resistance"], summary = "Gain spell resistance equal to 5 + character level against spells and spell-like abilities with the evil descriptor." },
+  { id = "immortal_spark", name = "Immortal Spark", replaces = ["traits.skilled", "traits.spell_like_ability"], summary = "+2 racial bonus on Knowledge (History) checks and +2 bonus on saves against death effects; use lesser age resistance 1/day." },
+  { id = "crusading_magic", name = "Crusading Magic", replaces = ["traits.skilled", "traits.spell_like_ability"], summary = "+2 racial bonus on caster level checks to overcome spell resistance of evil outsiders and +2 racial bonus on Knowledge (Planes)." },
+]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Diplomacy", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "PF1 ARG", reason = "Aasimar Skilled" } } }, source = { source = "PF1 ARG", reason = "Aasimar Skilled" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Perception", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "PF1 ARG", reason = "Aasimar Skilled" } } }, source = { source = "PF1 ARG", reason = "Aasimar Skilled" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Celestial Resistance (Acid/Cold/Electricity 5)" }, source = { source = "PF1 ARG", reason = "Aasimar racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Daylight (Sp, 1/day)" }, source = { source = "PF1 ARG", reason = "Aasimar racial trait" } },
+]
+
+[[races]]
+id = "Tiefling"
+name = "Tiefling"
+branch_axis = "base"
+counts_as = ["Tiefling"]
+size = "M"
+speed_feet = 30
+creature_type = "Outsider"
+subtypes = ["Native"]
+ability_adjustments = { DEX = 2, INT = 2, CHA = -2 }
+vision = ["Darkvision (60 ft.)"]
+playable = true
+playability = "playable"
+level_adjustment = 0
+summary = "Medium Outsider (Native); +2 Dex, +2 Int, -2 Cha; 30 ft.; Darkvision 60 ft.; Fiendish Resistance (cold, electricity, and fire resistance 5); Skilled (+2 Bluff and Stealth); Spell-Like Ability (darkness 1/day); Fiendish Sorcery."
+page = 168
+racial_traits = [
+  { slot = "traits.darkvision", name = "Darkvision", summary = "Tieflings see in the dark up to 60 feet." },
+  { slot = "traits.fiendish_resistance", name = "Fiendish Resistance", summary = "Tieflings have cold resistance 5, electricity resistance 5, and fire resistance 5." },
+  { slot = "traits.skilled", name = "Skilled", summary = "Tieflings have a +2 racial bonus on Bluff and Stealth checks." },
+  { slot = "traits.spell_like_ability", name = "Spell-Like Ability (Darkness)", summary = "Tieflings can use darkness once per day as a spell-like ability (caster level equal to character level)." },
+  { slot = "traits.fiendish_sorcery", name = "Fiendish Sorcery", summary = "Tiefling sorcerers with the Abyssal or Infernal bloodline treat their Charisma score as 2 points higher for all sorcerer spells and class abilities." },
+]
+alternate_racial_traits = [
+  { id = "prehensile_tail", name = "Prehensile Tail", replaces = ["traits.fiendish_sorcery"], summary = "Retrieve small, stowed objects carried on the person as a swift action with a nimble tail." },
+  { id = "maw_or_claw", name = "Maw or Claw", replaces = ["traits.spell_like_ability"], summary = "Gain either a primary natural bite attack (1d6) or two primary natural claw attacks (1d4 each)." },
+  { id = "scaled_skin", name = "Scaled Skin", replaces = ["traits.fiendish_resistance"], summary = "+1 natural armor bonus to AC and energy resistance 5 to one chosen type (cold, electricity, or fire)." },
+  { id = "fiendish_sprinter", name = "Fiendish Sprinter", replaces = ["traits.skilled"], summary = "+10-foot racial bonus to speed when using the charge, run, or withdraw actions." },
+]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Bluff", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "PF1 ARG", reason = "Tiefling Skilled" } } }, source = { source = "PF1 ARG", reason = "Tiefling Skilled" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Stealth", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "PF1 ARG", reason = "Tiefling Skilled" } } }, source = { source = "PF1 ARG", reason = "Tiefling Skilled" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Fiendish Resistance (Cold/Electricity/Fire 5)" }, source = { source = "PF1 ARG", reason = "Tiefling racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Darkness (Sp, 1/day)" }, source = { source = "PF1 ARG", reason = "Tiefling racial trait" } },
+]
+
+[[races]]
+id = "Dhampir"
+name = "Dhampir"
+branch_axis = "base"
+counts_as = ["Dhampir"]
+size = "M"
+speed_feet = 30
+creature_type = "Humanoid"
+subtypes = ["Dhampir"]
+ability_adjustments = { DEX = 2, CHA = 2, CON = -2 }
+vision = ["Darkvision (60 ft.)", "Low-Light"]
+playable = true
+playability = "playable"
+level_adjustment = 0
+summary = "Medium Humanoid (Dhampir); +2 Dex, +2 Cha, -2 Con; 30 ft.; Darkvision 60 ft. & Low-Light Vision; Manipulative (+2 Bluff and Perception); Undead Resistance (+2 saves vs. disease and mind-affecting); Resist Level Drain; Negative Energy Affinity; Light Sensitivity; Detect Undead 3/day."
+page = 96
+racial_traits = [
+  { slot = "traits.manipulative", name = "Manipulative", summary = "Dhampirs gain a +2 racial bonus on Bluff and Perception checks." },
+  { slot = "traits.undead_resistance", name = "Undead Resistance", summary = "Dhampirs gain a +2 racial bonus on saving throws against disease and mind-affecting effects." },
+  { slot = "traits.resist_level_drain", name = "Resist Level Drain", summary = "Take no penalties from energy drain effects (though still killed if negative levels equal Hit Dice)." },
+  { slot = "traits.negative_energy_affinity", name = "Negative Energy Affinity", summary = "React to positive and negative energy as if undead (healed by negative energy, harmed by positive energy)." },
+  { slot = "traits.light_sensitivity", name = "Light Sensitivity", summary = "Dazzled in areas of bright sunlight or within the radius of a daylight spell." },
+  { slot = "traits.spell_like_ability", name = "Spell-Like Ability (Detect Undead)", summary = "Use detect undead three times per day as a spell-like ability." },
+]
+alternate_racial_traits = [
+  { id = "dayborn", name = "Dayborn", replaces = ["traits.spell_like_ability", "traits.light_sensitivity"], summary = "Unhindered by daytime glare; lose the Light Sensitivity racial weakness." },
+  { id = "fangs", name = "Fangs", replaces = ["traits.manipulative"], summary = "Gain a primary natural bite attack dealing 1d3 points of damage." },
+  { id = "vampiric_empathy", name = "Vampiric Empathy", replaces = ["traits.spell_like_ability"], summary = "Communicate with bats, rats, and wolves as speak with animals and gain +2 Diplomacy with them." },
+]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Bluff", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "PF1 ARG", reason = "Dhampir Manipulative" } } }, source = { source = "PF1 ARG", reason = "Dhampir Manipulative" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Perception", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "PF1 ARG", reason = "Dhampir Manipulative" } } }, source = { source = "PF1 ARG", reason = "Dhampir Manipulative" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Negative Energy Affinity" }, source = { source = "PF1 ARG", reason = "Dhampir racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Resist Level Drain" }, source = { source = "PF1 ARG", reason = "Dhampir racial trait" } },
+]
+
+[[races]]
+id = "Fetchling"
+name = "Fetchling"
+branch_axis = "base"
+counts_as = ["Fetchling"]
+size = "M"
+speed_feet = 30
+creature_type = "Outsider"
+subtypes = ["Native"]
+ability_adjustments = { DEX = 2, CHA = 2, WIS = -2 }
+vision = ["Darkvision (60 ft.)", "Low-Light"]
+playable = true
+playability = "playable"
+level_adjustment = 0
+summary = "Medium Outsider (Native); +2 Dex, +2 Cha, -2 Wis; 30 ft.; Darkvision 60 ft. & Low-Light Vision; Shadow Blending (50% miss chance in dim light); Shadowy Resistance (cold and electricity resistance 5); Skilled (+2 Knowledge (Planes) and Stealth); Spell-Like Abilities (disguise self 1/day; shadow walk at 9th; plane shift at 13th)."
+page = 108
+racial_traits = [
+  { slot = "traits.shadow_blending", name = "Shadow Blending", summary = "Attacks against a fetchling in dim light suffer a 50% miss chance instead of the normal 20%." },
+  { slot = "traits.shadowy_resistance", name = "Shadowy Resistance", summary = "Fetchlings have cold resistance 5 and electricity resistance 5." },
+  { slot = "traits.skilled", name = "Skilled", summary = "Fetchlings have a +2 racial bonus on Knowledge (Planes) and Stealth checks." },
+  { slot = "traits.spell_like_ability", name = "Spell-Like Abilities (Shadow)", summary = "Use disguise self 1/day (humanoid forms only); gain shadow walk 1/day at 9th level and plane shift 1/day at 13th level." },
+]
+alternate_racial_traits = [
+  { id = "bound_to_the_land", name = "Bound to the Land", replaces = ["traits.skilled"], summary = "+2 racial bonus on Knowledge (Nature) and Survival checks while on the Material Plane." },
+  { id = "subtle_manipulator", name = "Subtle Manipulator", replaces = ["traits.spell_like_ability"], summary = "+2 racial bonus on Bluff checks and cast charm person 1/day as a spell-like ability." },
+  { id = "world_walker", name = "World Walker", replaces = ["traits.shadow_blending", "traits.shadowy_resistance"], summary = "+1 natural armor bonus and +2 racial bonus on Knowledge (Local) and Knowledge (Nature)." },
+]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Knowledge (Planes)", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "PF1 ARG", reason = "Fetchling Skilled" } } }, source = { source = "PF1 ARG", reason = "Fetchling Skilled" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Stealth", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "PF1 ARG", reason = "Fetchling Skilled" } } }, source = { source = "PF1 ARG", reason = "Fetchling Skilled" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Shadow Blending (50% miss chance in dim light)" }, source = { source = "PF1 ARG", reason = "Fetchling racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Shadowy Resistance (Cold/Electricity 5)" }, source = { source = "PF1 ARG", reason = "Fetchling racial trait" } },
+]
+
+[[races]]
+id = "Catfolk"
+name = "Catfolk"
+branch_axis = "base"
+counts_as = ["Catfolk"]
+size = "M"
+speed_feet = 30
+creature_type = "Humanoid"
+subtypes = ["Catfolk"]
+ability_adjustments = { DEX = 2, CHA = 2, WIS = -2 }
+vision = ["Low-Light"]
+playable = true
+playability = "playable"
+level_adjustment = 0
+summary = "Medium Humanoid (Catfolk); +2 Dex, +2 Cha, -2 Wis; 30 ft.; Low-Light Vision; Cat's Luck (1/day roll Reflex save twice and take better); Natural Hunter (+2 Perception, Stealth, Survival); Sprinter (+10 ft. speed on charge, run, or withdraw)."
+page = 90
+racial_traits = [
+  { slot = "traits.cats_luck", name = "Cat's Luck", summary = "Once per day when making a Reflex saving throw, roll twice and take the better result." },
+  { slot = "traits.natural_hunter", name = "Natural Hunter", summary = "+2 racial bonus on Perception, Stealth, and Survival checks." },
+  { slot = "traits.sprinter", name = "Sprinter", summary = "+10-foot racial bonus to speed when using the charge, run, or withdraw actions." },
+]
+alternate_racial_traits = [
+  { id = "cat_claws", name = "Cat's Claws", replaces = ["traits.natural_hunter"], summary = "Gain two primary natural claw attacks dealing 1d4 slashing damage each." },
+  { id = "climber", name = "Climber", replaces = ["traits.sprinter"], summary = "Gain a 20-foot climb speed and a +8 racial bonus on Climb checks." },
+  { id = "curious", name = "Curious", replaces = ["traits.natural_hunter"], summary = "+4 racial bonus on Diplomacy checks to gather information and +2 on Knowledge (Local)." },
+  { id = "nimble_faller", name = "Nimble Faller", replaces = ["traits.sprinter"], summary = "Always land on feet when falling and take lethal damage as if the fall were 20 feet shorter." },
+]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Perception", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "PF1 ARG", reason = "Catfolk Natural Hunter" } } }, source = { source = "PF1 ARG", reason = "Catfolk Natural Hunter" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Stealth", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "PF1 ARG", reason = "Catfolk Natural Hunter" } } }, source = { source = "PF1 ARG", reason = "Catfolk Natural Hunter" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Survival", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "PF1 ARG", reason = "Catfolk Natural Hunter" } } }, source = { source = "PF1 ARG", reason = "Catfolk Natural Hunter" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Cat's Luck (1/day Reflex reroll)" }, source = { source = "PF1 ARG", reason = "Catfolk racial trait" } },
+]
+
+[[races]]
+id = "Ratfolk"
+name = "Ratfolk"
+branch_axis = "base"
+counts_as = ["Ratfolk"]
+size = "S"
+speed_feet = 20
+creature_type = "Humanoid"
+subtypes = ["Ratfolk"]
+ability_adjustments = { DEX = 2, INT = 2, STR = -2 }
+vision = ["Darkvision (60 ft.)"]
+playable = true
+playability = "playable"
+level_adjustment = 0
+summary = "Small Humanoid (Ratfolk); +2 Dex, +2 Int, -2 Str; 20 ft.; Darkvision 60 ft.; Rodent Empathy (+4 Handle Animal with rodents); Swarming (share square and flank with another ratfolk); Tinker (+2 Craft (Alchemy), Perception, and Use Magic Device)."
+page = 150
+racial_traits = [
+  { slot = "traits.rodent_empathy", name = "Rodent Empathy", summary = "+4 racial bonus on Handle Animal checks made to influence rodents." },
+  { slot = "traits.swarming", name = "Swarming", summary = "Up to two ratfolk can share the same square simultaneously and count as flanking a shared adjacent foe." },
+  { slot = "traits.tinker", name = "Tinker", summary = "+2 racial bonus on Craft (Alchemy), Perception, and Use Magic Device checks." },
+]
+alternate_racial_traits = [
+  { id = "cheek_pouches", name = "Cheek Pouches", replaces = ["traits.rodent_empathy"], summary = "Store up to 1 cubic foot / 10 pounds of small objects inside expandable cheek pouches." },
+  { id = "cornered_fury", name = "Cornered Fury", replaces = ["traits.swarming"], summary = "When reduced to half hit points or fewer with no conscious allies within 30 ft., gain +2 racial bonus on melee attacks and +2 dodge AC." },
+  { id = "skulk", name = "Skulk", replaces = ["traits.tinker"], summary = "+2 racial bonus on Stealth checks and ability to blend easily into urban crowds." },
+]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Perception", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "PF1 ARG", reason = "Ratfolk Tinker" } } }, source = { source = "PF1 ARG", reason = "Ratfolk Tinker" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Use Magic Device", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "PF1 ARG", reason = "Ratfolk Tinker" } } }, source = { source = "PF1 ARG", reason = "Ratfolk Tinker" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Stealth", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Size", source = { source = "PF1 ARG", reason = "Small size Stealth bonus" } } }, source = { source = "PF1 ARG", reason = "Small size Stealth bonus" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Swarming" }, source = { source = "PF1 ARG", reason = "Ratfolk racial trait" } },
+]
+
+[[races]]
+id = "Sylph"
+name = "Sylph"
+branch_axis = "base"
+counts_as = ["Sylph"]
+size = "M"
+speed_feet = 30
+creature_type = "Outsider"
+subtypes = ["Native"]
+ability_adjustments = { DEX = 2, INT = 2, CON = -2 }
+vision = ["Darkvision (60 ft.)"]
+playable = true
+playability = "playable"
+level_adjustment = 0
+summary = "Medium Outsider (Native); +2 Dex, +2 Int, -2 Con; 30 ft.; Darkvision 60 ft.; Air Affinity (+1 effective Charisma/CL for air bloodline/domain); Energy Resistance (electricity 5); Spell-Like Ability (feather fall 1/day)."
+page = 156
+racial_traits = [
+  { slot = "traits.air_affinity", name = "Air Affinity", summary = "Sylph sorcerers with the elemental (air) bloodline treat their Charisma as 2 points higher; air domain clerics cast domain spells at +1 CL." },
+  { slot = "traits.energy_resistance", name = "Energy Resistance (Electricity 5)", summary = "Sylphs have electricity resistance 5." },
+  { slot = "traits.spell_like_ability", name = "Spell-Like Ability (Feather Fall)", summary = "Use feather fall once per day as a spell-like ability (caster level equal to character level)." },
+]
+alternate_racial_traits = [
+  { id = "breeze_kissed", name = "Breeze-Kissed", replaces = ["traits.air_affinity"], summary = "+2 racial bonus to AC against nonmagical ranged attacks; bull rush or trip with wind 1/day." },
+  { id = "whispering_wind", name = "Whispering Wind", replaces = ["traits.spell_like_ability"], summary = "+4 racial bonus on Stealth checks." },
+  { id = "wind_listener", name = "Wind Listener", replaces = ["traits.air_affinity", "traits.spell_like_ability"], summary = "+4 racial bonus on sound-based Perception checks and cast augury 1/day." },
+]
+effects = [
+  { phase = "race", action = { action = "grant_special_ability", name = "Air Affinity" }, source = { source = "PF1 ARG", reason = "Sylph racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Electricity Resistance 5" }, source = { source = "PF1 ARG", reason = "Sylph racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Feather Fall (Sp, 1/day)" }, source = { source = "PF1 ARG", reason = "Sylph racial trait" } },
+]
+
+[[races]]
+id = "Ifrit"
+name = "Ifrit"
+branch_axis = "base"
+counts_as = ["Ifrit"]
+size = "M"
+speed_feet = 30
+creature_type = "Outsider"
+subtypes = ["Native"]
+ability_adjustments = { DEX = 2, CHA = 2, WIS = -2 }
+vision = ["Darkvision (60 ft.)"]
+playable = true
+playability = "playable"
+level_adjustment = 0
+summary = "Medium Outsider (Native); +2 Dex, +2 Cha, -2 Wis; 30 ft.; Darkvision 60 ft.; Fire Affinity (+1 effective Charisma/CL for fire bloodline/domain); Energy Resistance (fire 5); Spell-Like Ability (burning hands 1/day)."
+page = 126
+racial_traits = [
+  { slot = "traits.fire_affinity", name = "Fire Affinity", summary = "Ifrit sorcerers with the elemental (fire) bloodline treat their Charisma as 2 points higher; fire domain clerics cast domain spells at +1 CL." },
+  { slot = "traits.energy_resistance", name = "Energy Resistance (Fire 5)", summary = "Ifrits have fire resistance 5." },
+  { slot = "traits.spell_like_ability", name = "Spell-Like Ability (Burning Hands)", summary = "Use burning hands once per day as a spell-like ability (caster level equal to character level)." },
+]
+alternate_racial_traits = [
+  { id = "wildfire_heart", name = "Wildfire Heart", replaces = ["traits.energy_resistance"], summary = "+4 racial bonus on initiative checks." },
+  { id = "fire_in_the_blood", name = "Fire in the Blood", replaces = ["traits.spell_like_ability"], summary = "Gain fast healing 2 for 1 round whenever taking fire damage (up to 2 HP per level daily)." },
+  { id = "hypnotic", name = "Hypnotic", replaces = ["traits.spell_like_ability"], summary = "+1 to the save DC of all enchantment spells cast." },
+]
+effects = [
+  { phase = "race", action = { action = "grant_special_ability", name = "Fire Affinity" }, source = { source = "PF1 ARG", reason = "Ifrit racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Fire Resistance 5" }, source = { source = "PF1 ARG", reason = "Ifrit racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Burning Hands (Sp, 1/day)" }, source = { source = "PF1 ARG", reason = "Ifrit racial trait" } },
+]
+
+[[races]]
+id = "Oread"
+name = "Oread"
+branch_axis = "base"
+counts_as = ["Oread"]
+size = "M"
+speed_feet = 20
+creature_type = "Outsider"
+subtypes = ["Native"]
+ability_adjustments = { STR = 2, WIS = 2, CHA = -2 }
+vision = ["Darkvision (60 ft.)"]
+playable = true
+playability = "playable"
+level_adjustment = 0
+summary = "Medium Outsider (Native); +2 Str, +2 Wis, -2 Cha; 20 ft.; Darkvision 60 ft.; Earth Affinity (+1 effective Charisma/CL for earth bloodline/domain); Energy Resistance (acid 5); Spell-Like Ability (magic stone 1/day)."
+page = 144
+racial_traits = [
+  { slot = "traits.earth_affinity", name = "Earth Affinity", summary = "Oread sorcerers with the elemental (earth) bloodline treat their Charisma as 2 points higher; earth domain clerics cast domain spells at +1 CL." },
+  { slot = "traits.energy_resistance", name = "Energy Resistance (Acid 5)", summary = "Oreads have acid resistance 5." },
+  { slot = "traits.spell_like_ability", name = "Spell-Like Ability (Magic Stone)", summary = "Use magic stone once per day as a spell-like ability (caster level equal to character level)." },
+]
+alternate_racial_traits = [
+  { id = "granite_skin", name = "Granite Skin", replaces = ["traits.earth_affinity"], summary = "Gain a +1 racial bonus to natural armor." },
+  { id = "fertile_soil", name = "Fertile Soil", replaces = ["traits.earth_affinity"], summary = "+2 caster level on earth and plant spells cast by druids or rangers." },
+  { id = "treacherous_earth", name = "Treacherous Earth", replaces = ["traits.spell_like_ability"], summary = "Once per day turn a 10-foot radius of earth or stone into difficult terrain for 1 minute per level." },
+]
+effects = [
+  { phase = "race", action = { action = "grant_special_ability", name = "Earth Affinity" }, source = { source = "PF1 ARG", reason = "Oread racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Acid Resistance 5" }, source = { source = "PF1 ARG", reason = "Oread racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Magic Stone (Sp, 1/day)" }, source = { source = "PF1 ARG", reason = "Oread racial trait" } },
+]
+
+[[races]]
+id = "Undine"
+name = "Undine"
+branch_axis = "base"
+counts_as = ["Undine"]
+size = "M"
+speed_feet = 30
+creature_type = "Outsider"
+subtypes = ["Native"]
+ability_adjustments = { DEX = 2, WIS = 2, STR = -2 }
+vision = ["Darkvision (60 ft.)"]
+playable = true
+playability = "playable"
+level_adjustment = 0
+summary = "Medium Outsider (Native); +2 Dex, +2 Wis, -2 Str; 30 ft. (swim 30 ft.); Darkvision 60 ft.; Water Affinity (+1 effective Charisma/CL for water bloodline/domain); Energy Resistance (cold 5); Spell-Like Ability (hydraulic push 1/day)."
+page = 174
+racial_traits = [
+  { slot = "traits.water_affinity", name = "Water Affinity", summary = "Undine sorcerers with the elemental (water) bloodline treat their Charisma as 2 points higher; water domain clerics cast domain spells at +1 CL." },
+  { slot = "traits.energy_resistance", name = "Energy Resistance (Cold 5)", summary = "Undines have cold resistance 5." },
+  { slot = "traits.spell_like_ability", name = "Spell-Like Ability (Hydraulic Push)", summary = "Use hydraulic push once per day as a spell-like ability (caster level equal to character level)." },
+]
+alternate_racial_traits = [
+  { id = "amphibious", name = "Amphibious", replaces = ["traits.water_affinity"], summary = "Gain the amphibious special quality, breathing both water and air effortlessly." },
+  { id = "hydrated_vitality", name = "Hydrated Vitality", replaces = ["traits.energy_resistance"], summary = "Gain fast healing 2 for 1 round anytime completely submerged in water (up to 2 HP per level daily)." },
+  { id = "water_sense", name = "Water Sense", replaces = ["traits.spell_like_ability"], summary = "Gain blindsense 30 feet against creatures in contact with the same body of water." },
+]
+effects = [
+  { phase = "race", action = { action = "grant_special_ability", name = "Swim Speed 30 ft." }, source = { source = "PF1 ARG", reason = "Undine racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Cold Resistance 5" }, source = { source = "PF1 ARG", reason = "Undine racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Hydraulic Push (Sp, 1/day)" }, source = { source = "PF1 ARG", reason = "Undine racial trait" } },
+]
+
+# ============================================================================
+# Variant Heritages (`branch_axis = "heritage"`, `species_family`, `counts_as`)
+# ============================================================================
+
+[[races]]
+id = "Angel-Blooded Aasimar"
+name = "Angel-Blooded Aasimar"
+species_family = "Aasimar"
+branch_axis = "heritage"
+counts_as = ["Aasimar"]
+size = "M"
+speed_feet = 30
+creature_type = "Outsider"
+subtypes = ["Native"]
+ability_adjustments = { STR = 2, CHA = 2 }
+vision = ["Darkvision (60 ft.)"]
+playable = true
+playability = "playable"
+level_adjustment = 0
+summary = "Angelkin Aasimar heritage; Medium Outsider (Native); +2 Str, +2 Cha; 30 ft.; Darkvision 60 ft.; Celestial Resistance (acid/cold/electricity 5); Skilled (+2 Heal and Knowledge (Planes)); Spell-Like Ability (alter self 1/day)."
+page = 21
+racial_traits = [
+  { slot = "traits.darkvision", name = "Darkvision", summary = "Angel-blooded aasimars see in the dark up to 60 feet." },
+  { slot = "traits.celestial_resistance", name = "Celestial Resistance", summary = "Acid resistance 5, cold resistance 5, and electricity resistance 5." },
+  { slot = "traits.skilled", name = "Skilled (Angelkin)", summary = "+2 racial bonus on Heal and Knowledge (Planes) checks." },
+  { slot = "traits.spell_like_ability", name = "Spell-Like Ability (Alter Self)", summary = "Use alter self once per day as a spell-like ability." },
+]
+alternate_racial_traits = [
+  { id = "halo", name = "Halo", replaces = ["traits.darkvision"], summary = "Create light centered on the head at will; +2 Intimidate vs. evil and +2 saves vs. blinded/dazzled." },
+  { id = "truespeaker", name = "Truespeaker", replaces = ["traits.skilled"], summary = "+2 racial bonus on Linguistics and Sense Motive checks; learn two languages per Linguistics rank." },
+]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Heal", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "PF1 BoA", reason = "Angel-Blooded Aasimar Skilled" } } }, source = { source = "PF1 BoA", reason = "Angel-Blooded Aasimar Skilled" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Knowledge (Planes)", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "PF1 BoA", reason = "Angel-Blooded Aasimar Skilled" } } }, source = { source = "PF1 BoA", reason = "Angel-Blooded Aasimar Skilled" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Celestial Resistance (Acid/Cold/Electricity 5)" }, source = { source = "PF1 BoA", reason = "Angel-Blooded Aasimar heritage" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Alter Self (Sp, 1/day)" }, source = { source = "PF1 BoA", reason = "Angel-Blooded Aasimar heritage" } },
+]
+
+[[races]]
+id = "Peri-Blooded Aasimar"
+name = "Peri-Blooded Aasimar"
+species_family = "Aasimar"
+branch_axis = "heritage"
+counts_as = ["Aasimar"]
+size = "M"
+speed_feet = 30
+creature_type = "Outsider"
+subtypes = ["Native"]
+ability_adjustments = { INT = 2, CHA = 2 }
+vision = ["Darkvision (60 ft.)"]
+playable = true
+playability = "playable"
+level_adjustment = 0
+summary = "Emberkin Aasimar heritage; Medium Outsider (Native); +2 Int, +2 Cha; 30 ft.; Darkvision 60 ft.; Celestial Resistance (acid/cold/electricity 5); Skilled (+2 Knowledge (Planes) and Spellcraft); Spell-Like Ability (pyrotechnics 1/day)."
+page = 22
+racial_traits = [
+  { slot = "traits.darkvision", name = "Darkvision", summary = "Peri-blooded aasimars see in the dark up to 60 feet." },
+  { slot = "traits.celestial_resistance", name = "Celestial Resistance", summary = "Acid resistance 5, cold resistance 5, and electricity resistance 5." },
+  { slot = "traits.skilled", name = "Skilled (Emberkin)", summary = "+2 racial bonus on Knowledge (Planes) and Spellcraft checks." },
+  { slot = "traits.spell_like_ability", name = "Spell-Like Ability (Pyrotechnics)", summary = "Use pyrotechnics once per day as a spell-like ability." },
+]
+alternate_racial_traits = [
+  { id = "halo", name = "Halo", replaces = ["traits.darkvision"], summary = "Create light centered on the head at will; +2 Intimidate vs. evil and +2 saves vs. blinded/dazzled." },
+  { id = "exalted_resistance", name = "Exalted Resistance", replaces = ["traits.celestial_resistance"], summary = "Gain spell resistance 5 + character level against evil spells and spell-like abilities." },
+]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Knowledge (Planes)", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "PF1 BoA", reason = "Peri-Blooded Aasimar Skilled" } } }, source = { source = "PF1 BoA", reason = "Peri-Blooded Aasimar Skilled" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Spellcraft", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "PF1 BoA", reason = "Peri-Blooded Aasimar Skilled" } } }, source = { source = "PF1 BoA", reason = "Peri-Blooded Aasimar Skilled" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Celestial Resistance (Acid/Cold/Electricity 5)" }, source = { source = "PF1 BoA", reason = "Peri-Blooded Aasimar heritage" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Pyrotechnics (Sp, 1/day)" }, source = { source = "PF1 BoA", reason = "Peri-Blooded Aasimar heritage" } },
+]
+
+[[races]]
+id = "Musetouched Aasimar"
+name = "Musetouched Aasimar"
+species_family = "Aasimar"
+branch_axis = "heritage"
+counts_as = ["Aasimar"]
+size = "M"
+speed_feet = 30
+creature_type = "Outsider"
+subtypes = ["Native"]
+ability_adjustments = { DEX = 2, CHA = 2 }
+vision = ["Darkvision (60 ft.)"]
+playable = true
+playability = "playable"
+level_adjustment = 0
+summary = "Azata-Blooded Aasimar heritage; Medium Outsider (Native); +2 Dex, +2 Cha; 30 ft.; Darkvision 60 ft.; Celestial Resistance (acid/cold/electricity 5); Skilled (+2 Diplomacy and Perform); Spell-Like Ability (glitterdust 1/day)."
+page = 22
+racial_traits = [
+  { slot = "traits.darkvision", name = "Darkvision", summary = "Musetouched aasimars see in the dark up to 60 feet." },
+  { slot = "traits.celestial_resistance", name = "Celestial Resistance", summary = "Acid resistance 5, cold resistance 5, and electricity resistance 5." },
+  { slot = "traits.skilled", name = "Skilled (Azata-Blooded)", summary = "+2 racial bonus on Diplomacy and Perform checks." },
+  { slot = "traits.spell_like_ability", name = "Spell-Like Ability (Glitterdust)", summary = "Use glitterdust once per day as a spell-like ability." },
+]
+alternate_racial_traits = [
+  { id = "truespeaker", name = "Truespeaker", replaces = ["traits.skilled"], summary = "+2 racial bonus on Linguistics and Sense Motive checks; learn two languages per Linguistics rank." },
+]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Diplomacy", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "PF1 BoA", reason = "Musetouched Aasimar Skilled" } } }, source = { source = "PF1 BoA", reason = "Musetouched Aasimar Skilled" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Celestial Resistance (Acid/Cold/Electricity 5)" }, source = { source = "PF1 BoA", reason = "Musetouched Aasimar heritage" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Glitterdust (Sp, 1/day)" }, source = { source = "PF1 BoA", reason = "Musetouched Aasimar heritage" } },
+]
+
+[[races]]
+id = "Oni-Spawn Tiefling"
+name = "Oni-Spawn Tiefling"
+species_family = "Tiefling"
+branch_axis = "heritage"
+counts_as = ["Tiefling"]
+size = "M"
+speed_feet = 30
+creature_type = "Outsider"
+subtypes = ["Native"]
+ability_adjustments = { STR = 2, WIS = 2, CHA = -2 }
+vision = ["Darkvision (60 ft.)"]
+playable = true
+playability = "playable"
+level_adjustment = 0
+summary = "Hungerseed Tiefling heritage; Medium Outsider (Native); +2 Str, +2 Wis, -2 Cha; 30 ft.; Darkvision 60 ft.; Fiendish Resistance (cold/electricity/fire 5); Skilled (+2 Disguise and Intimidate); Spell-Like Ability (alter self 1/day); Fiendish Sorcery."
+page = 21
+racial_traits = [
+  { slot = "traits.darkvision", name = "Darkvision", summary = "Oni-spawn tieflings see in the dark up to 60 feet." },
+  { slot = "traits.fiendish_resistance", name = "Fiendish Resistance", summary = "Cold resistance 5, electricity resistance 5, and fire resistance 5." },
+  { slot = "traits.skilled", name = "Skilled (Hungerseed)", summary = "+2 racial bonus on Disguise and Intimidate checks." },
+  { slot = "traits.spell_like_ability", name = "Spell-Like Ability (Alter Self)", summary = "Use alter self once per day as a spell-like ability." },
+  { slot = "traits.fiendish_sorcery", name = "Fiendish Sorcery", summary = "Treat Charisma as 2 points higher for Abyssal or Infernal sorcerer bloodline abilities." },
+]
+alternate_racial_traits = [
+  { id = "prehensile_tail", name = "Prehensile Tail", replaces = ["traits.fiendish_sorcery"], summary = "Retrieve small, stowed objects as a swift action." },
+  { id = "scaled_skin", name = "Scaled Skin", replaces = ["traits.fiendish_resistance"], summary = "+1 natural armor bonus and energy resistance 5 to one chosen type." },
+]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Disguise", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "PF1 BoF", reason = "Oni-Spawn Tiefling Skilled" } } }, source = { source = "PF1 BoF", reason = "Oni-Spawn Tiefling Skilled" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Intimidate", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "PF1 BoF", reason = "Oni-Spawn Tiefling Skilled" } } }, source = { source = "PF1 BoF", reason = "Oni-Spawn Tiefling Skilled" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Fiendish Resistance (Cold/Electricity/Fire 5)" }, source = { source = "PF1 BoF", reason = "Oni-Spawn Tiefling heritage" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Alter Self (Sp, 1/day)" }, source = { source = "PF1 BoF", reason = "Oni-Spawn Tiefling heritage" } },
+]
+
+[[races]]
+id = "Demon-Spawn Tiefling"
+name = "Demon-Spawn Tiefling"
+species_family = "Tiefling"
+branch_axis = "heritage"
+counts_as = ["Tiefling"]
+size = "M"
+speed_feet = 30
+creature_type = "Outsider"
+subtypes = ["Native"]
+ability_adjustments = { STR = 2, CHA = 2, INT = -2 }
+vision = ["Darkvision (60 ft.)"]
+playable = true
+playability = "playable"
+level_adjustment = 0
+summary = "Pitborn Tiefling heritage; Medium Outsider (Native); +2 Str, +2 Cha, -2 Int; 30 ft.; Darkvision 60 ft.; Fiendish Resistance (cold/electricity/fire 5); Skilled (+2 Disable Device and Knowledge (Planes)); Spell-Like Ability (shatter 1/day); Fiendish Sorcery."
+page = 20
+racial_traits = [
+  { slot = "traits.darkvision", name = "Darkvision", summary = "Demon-spawn tieflings see in the dark up to 60 feet." },
+  { slot = "traits.fiendish_resistance", name = "Fiendish Resistance", summary = "Cold resistance 5, electricity resistance 5, and fire resistance 5." },
+  { slot = "traits.skilled", name = "Skilled (Pitborn)", summary = "+2 racial bonus on Disable Device and Knowledge (Planes) checks." },
+  { slot = "traits.spell_like_ability", name = "Spell-Like Ability (Shatter)", summary = "Use shatter once per day as a spell-like ability." },
+  { slot = "traits.fiendish_sorcery", name = "Fiendish Sorcery", summary = "Treat Charisma as 2 points higher for Abyssal or Infernal sorcerer bloodline abilities." },
+]
+alternate_racial_traits = [
+  { id = "prehensile_tail", name = "Prehensile Tail", replaces = ["traits.fiendish_sorcery"], summary = "Retrieve small, stowed objects as a swift action." },
+  { id = "maw_or_claw", name = "Maw or Claw", replaces = ["traits.spell_like_ability"], summary = "Gain a 1d6 primary bite or two 1d4 primary claw attacks." },
+]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Disable Device", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "PF1 BoF", reason = "Demon-Spawn Tiefling Skilled" } } }, source = { source = "PF1 BoF", reason = "Demon-Spawn Tiefling Skilled" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Knowledge (Planes)", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "PF1 BoF", reason = "Demon-Spawn Tiefling Skilled" } } }, source = { source = "PF1 BoF", reason = "Demon-Spawn Tiefling Skilled" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Fiendish Resistance (Cold/Electricity/Fire 5)" }, source = { source = "PF1 BoF", reason = "Demon-Spawn Tiefling heritage" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Shatter (Sp, 1/day)" }, source = { source = "PF1 BoF", reason = "Demon-Spawn Tiefling heritage" } },
+]
+
+[[races]]
+id = "Daemon-Spawn Tiefling"
+name = "Daemon-Spawn Tiefling"
+species_family = "Tiefling"
+branch_axis = "heritage"
+counts_as = ["Tiefling"]
+size = "M"
+speed_feet = 30
+creature_type = "Outsider"
+subtypes = ["Native"]
+ability_adjustments = { DEX = 2, INT = 2, WIS = -2 }
+vision = ["Darkvision (60 ft.)"]
+playable = true
+playability = "playable"
+level_adjustment = 0
+summary = "Grimspawn Tiefling heritage; Medium Outsider (Native); +2 Dex, +2 Int, -2 Wis; 30 ft.; Darkvision 60 ft.; Fiendish Resistance (cold/electricity/fire 5); Skilled (+2 Disable Device and Sleight of Hand); Spell-Like Ability (frost fall 1/day); Fiendish Sorcery."
+page = 19
+racial_traits = [
+  { slot = "traits.darkvision", name = "Darkvision", summary = "Daemon-spawn tieflings see in the dark up to 60 feet." },
+  { slot = "traits.fiendish_resistance", name = "Fiendish Resistance", summary = "Cold resistance 5, electricity resistance 5, and fire resistance 5." },
+  { slot = "traits.skilled", name = "Skilled (Grimspawn)", summary = "+2 racial bonus on Disable Device and Sleight of Hand checks." },
+  { slot = "traits.spell_like_ability", name = "Spell-Like Ability (Frost Fall)", summary = "Use frost fall once per day as a spell-like ability." },
+  { slot = "traits.fiendish_sorcery", name = "Fiendish Sorcery", summary = "Treat Charisma as 2 points higher for Abyssal or Infernal sorcerer bloodline abilities." },
+]
+alternate_racial_traits = [
+  { id = "prehensile_tail", name = "Prehensile Tail", replaces = ["traits.fiendish_sorcery"], summary = "Retrieve small, stowed objects as a swift action." },
+]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Disable Device", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "PF1 BoF", reason = "Daemon-Spawn Tiefling Skilled" } } }, source = { source = "PF1 BoF", reason = "Daemon-Spawn Tiefling Skilled" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Sleight of Hand", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "PF1 BoF", reason = "Daemon-Spawn Tiefling Skilled" } } }, source = { source = "PF1 BoF", reason = "Daemon-Spawn Tiefling Skilled" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Fiendish Resistance (Cold/Electricity/Fire 5)" }, source = { source = "PF1 BoF", reason = "Daemon-Spawn Tiefling heritage" } },
+]
+
+[[races]]
+id = "Svetocher Dhampir"
+name = "Svetocher Dhampir"
+species_family = "Dhampir"
+branch_axis = "heritage"
+counts_as = ["Dhampir"]
+size = "M"
+speed_feet = 30
+creature_type = "Humanoid"
+subtypes = ["Dhampir"]
+ability_adjustments = { STR = 2, CHA = 2, CON = -2 }
+vision = ["Darkvision (60 ft.)", "Low-Light"]
+playable = true
+playability = "playable"
+level_adjustment = 0
+summary = "Moroi-born Svetocher Dhampir heritage; Medium Humanoid (Dhampir); +2 Str, +2 Cha, -2 Con; 30 ft.; Darkvision 60 ft. & Low-Light Vision; Skilled (+2 Diplomacy and Knowledge (Religion)); Negative Energy Affinity; Undead Resistance; Resist Level Drain; Light Sensitivity; Detect Undead 3/day."
+page = 20
+racial_traits = [
+  { slot = "traits.manipulative", name = "Skilled (Svetocher)", summary = "+2 racial bonus on Diplomacy and Knowledge (Religion) checks." },
+  { slot = "traits.undead_resistance", name = "Undead Resistance", summary = "+2 racial bonus on saves against disease and mind-affecting effects." },
+  { slot = "traits.resist_level_drain", name = "Resist Level Drain", summary = "Take no penalties from energy drain effects." },
+  { slot = "traits.negative_energy_affinity", name = "Negative Energy Affinity", summary = "Healed by negative energy and harmed by positive energy as if undead." },
+  { slot = "traits.light_sensitivity", name = "Light Sensitivity", summary = "Dazzled in bright sunlight or daylight spells." },
+  { slot = "traits.spell_like_ability", name = "Spell-Like Ability (Detect Undead)", summary = "Use detect undead three times per day as a spell-like ability." },
+]
+alternate_racial_traits = [
+  { id = "dayborn", name = "Dayborn", replaces = ["traits.spell_like_ability", "traits.light_sensitivity"], summary = "Lose the Light Sensitivity racial weakness." },
+  { id = "fangs", name = "Fangs", replaces = ["traits.manipulative"], summary = "Gain a primary natural bite attack dealing 1d3 points of damage." },
+]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Diplomacy", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "PF1 BoN", reason = "Svetocher Dhampir Skilled" } } }, source = { source = "PF1 BoN", reason = "Svetocher Dhampir Skilled" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Knowledge (Religion)", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "PF1 BoN", reason = "Svetocher Dhampir Skilled" } } }, source = { source = "PF1 BoN", reason = "Svetocher Dhampir Skilled" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Negative Energy Affinity" }, source = { source = "PF1 BoN", reason = "Svetocher Dhampir heritage" } },
+]
+
+[[races]]
+id = "Jiang-Shi-Born Dhampir"
+name = "Jiang-Shi-Born Dhampir"
+species_family = "Dhampir"
+branch_axis = "heritage"
+counts_as = ["Dhampir"]
+size = "M"
+speed_feet = 30
+creature_type = "Humanoid"
+subtypes = ["Dhampir"]
+ability_adjustments = { STR = 2, INT = 2, DEX = -2 }
+vision = ["Darkvision (60 ft.)", "Low-Light"]
+playable = true
+playability = "playable"
+level_adjustment = 0
+summary = "Ru-Shi Jiang-Shi-Born Dhampir heritage; Medium Humanoid (Dhampir); +2 Str, +2 Int, -2 Dex; 30 ft.; Darkvision 60 ft. & Low-Light Vision; Skilled (+2 Knowledge (Arcana) and Perception); Negative Energy Affinity; Undead Resistance; Resist Level Drain; Light Sensitivity; Detect Undead 3/day."
+page = 19
+racial_traits = [
+  { slot = "traits.manipulative", name = "Skilled (Ru-Shi)", summary = "+2 racial bonus on Knowledge (Arcana) and Perception checks." },
+  { slot = "traits.undead_resistance", name = "Undead Resistance", summary = "+2 racial bonus on saves against disease and mind-affecting effects." },
+  { slot = "traits.resist_level_drain", name = "Resist Level Drain", summary = "Take no penalties from energy drain effects." },
+  { slot = "traits.negative_energy_affinity", name = "Negative Energy Affinity", summary = "Healed by negative energy and harmed by positive energy as if undead." },
+  { slot = "traits.light_sensitivity", name = "Light Sensitivity", summary = "Dazzled in bright sunlight or daylight spells." },
+  { slot = "traits.spell_like_ability", name = "Spell-Like Ability (Detect Undead)", summary = "Use detect undead three times per day as a spell-like ability." },
+]
+alternate_racial_traits = [
+  { id = "dayborn", name = "Dayborn", replaces = ["traits.spell_like_ability", "traits.light_sensitivity"], summary = "Lose the Light Sensitivity racial weakness." },
+  { id = "fangs", name = "Fangs", replaces = ["traits.manipulative"], summary = "Gain a primary natural bite attack dealing 1d3 points of damage." },
+]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Knowledge (Arcana)", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "PF1 BoN", reason = "Jiang-Shi-Born Dhampir Skilled" } } }, source = { source = "PF1 BoN", reason = "Jiang-Shi-Born Dhampir Skilled" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Perception", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "PF1 BoN", reason = "Jiang-Shi-Born Dhampir Skilled" } } }, source = { source = "PF1 BoN", reason = "Jiang-Shi-Born Dhampir Skilled" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Negative Energy Affinity" }, source = { source = "PF1 BoN", reason = "Jiang-Shi-Born Dhampir heritage" } },
+]

@@ -1,0 +1,534 @@
+format = "gladius.module"
+
+# ==============================================================================
+# Magic of Incarnum — Chapter 3: Feats (45 feats, pp. 34–41)
+# & Chapter 8: Planar Touchstone (1 feat, p. 207)
+# Total: 46 canonical feats (zero choice-split .lst artifacts).
+# ==============================================================================
+
+[[feats]]
+id = "Azure Enmity"
+name = "Azure Enmity"
+feat_types = ["Incarnum"]
+requirements = [
+  { stat = { stat = "CON", min = 13 } },
+  { special_ability = { prefixes = ["Favored Enemy"], min_count = 1 } },
+]
+summary = "Incarnum (24-hr lock): Invest essentia for +E insight bonus on Bluff, Listen, Sense Motive, Spot, Survival, and weapon damage rolls against all your favored enemies. Grants +1 essentia."
+page = 34
+
+[[feats]]
+id = "Azure Talent"
+name = "Azure Talent"
+feat_types = ["Incarnum", "Psionic"]
+requirements = [
+  { stat = { stat = "CON", min = 13 } },
+]
+summary = "Incarnum/Psionic (Req: power point reserve; 24-hr lock): Invest essentia to gain 2 * E bonus power points (+2 additional bonus PP while E >= 1 if you can bind soulmelds to your crown chakra). Grants +1 essentia."
+page = 34
+
+[[feats]]
+id = "Azure Touch"
+name = "Azure Touch"
+feat_types = ["Incarnum"]
+requirements = [
+  { stat = { stat = "CON", min = 13 } },
+  { special_ability = { prefixes = ["Lay on Hands", "Wholeness of Body"], min_count = 1 } },
+]
+summary = "Incarnum (24-hr lock): Invest essentia to add +E to your effective class level when calculating Lay on Hands and/or Wholeness of Body daily healing pools. Grants +1 essentia."
+page = 35
+
+[[feats]]
+id = "Azure Toughness"
+name = "Azure Toughness"
+feat_types = ["Incarnum", "General"]
+summary = "Incarnum (24-hr lock): Invest essentia to gain 3 * E temporary HP (essentia remains locked for 24 hrs even if temp HP are lost). Counts as Toughness for prerequisites. Grants +1 essentia."
+page = 35
+requirements = [
+  { stat = { stat = "CON", min = 13 } },
+]
+effects = [
+  { phase = "feat", action = { action = "define_variable", name = "AzureToughnessBonusEssentia", expression = "1" }, source = { source = "moi_w10", rule_id = "35e:moi_w10:feat:azure_toughness:azuretoughnessbonusessentia", reason = "Magic of Incarnum p. 35" } },
+]
+
+[[feats]]
+id = "Azure Turning"
+name = "Azure Turning"
+feat_types = ["Incarnum"]
+requirements = [
+  { stat = { stat = "CON", min = 13 } },
+  { special_ability = { prefixes = ["Turn Undead", "Turn or Rebuke Undead"], min_count = 1 } },
+]
+summary = "Incarnum (24-hr lock): Invest essentia so turning checks also deal 1d8 * E positive-energy damage to any undead whose HD are low enough to be turned or destroyed by your check. Grants +1 essentia."
+page = 35
+
+[[feats]]
+id = "Azure Wild Shape"
+name = "Azure Wild Shape"
+feat_types = ["Incarnum"]
+requirements = [
+  { stat = { stat = "CON", min = 13 } },
+  { special_ability = { prefixes = ["Wild Shape"], min_count = 1 } },
+]
+summary = "Incarnum (24-hr lock): Invest essentia for +E insight bonus on natural weapon damage rolls while wild shaped. Grants +1 essentia."
+page = 35
+
+[[feats]]
+id = "Bonus Essentia"
+name = "Bonus Essentia"
+feat_types = ["General"]
+summary = "Gain +1 point of essentia, or +2 points of essentia if you are capable of shaping soulmelds."
+page = 35
+pending = ["Essentia benefit is evaluated by incarnum_snapshot; it does not grant spell slots or advance meldshaper level."]
+requirements = [
+  { stat = { stat = "CON", min = 13 } },
+  { character_level = { min = 6 } },
+]
+
+[[feats]]
+id = "Cerulean Fortitude"
+name = "Cerulean Fortitude"
+feat_types = ["Incarnum"]
+requirements = [
+  { stat = { stat = "CON", min = 13 } },
+]
+summary = "Incarnum (24-hr lock): Invest essentia for +E insight bonus on Fortitude saving throws. Grants +1 essentia."
+page = 35
+
+[[feats]]
+id = "Cerulean Reflexes"
+name = "Cerulean Reflexes"
+feat_types = ["Incarnum"]
+requirements = [
+  { stat = { stat = "CON", min = 13 } },
+]
+summary = "Incarnum (24-hr lock): Invest essentia for +E insight bonus on Reflex saving throws. Grants +1 essentia."
+page = 35
+
+[[feats]]
+id = "Cerulean Will"
+name = "Cerulean Will"
+feat_types = ["Incarnum"]
+requirements = [
+  { stat = { stat = "CON", min = 13 } },
+]
+summary = "Incarnum (24-hr lock): Invest essentia for +E insight bonus on Will saving throws. Grants +1 essentia."
+page = 35
+
+[[feats]]
+id = "Cobalt Charge"
+name = "Cobalt Charge"
+feat_types = ["Incarnum", "General"]
+summary = "Incarnum (24-hr lock): Invest essentia for +E insight bonus on attack rolls and weapon damage rolls on all charge attacks. Grants +1 essentia."
+page = 36
+requirements = [
+  { stat = { stat = "CON", min = 13 } },
+  { stat = { stat = "STR", min = 13 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Power Attack" }], excluded = [], min_count = 1 } },
+]
+effects = [
+  { phase = "feat", action = { action = "define_variable", name = "CobaltChargeBonusEssentia", expression = "1" }, source = { source = "moi_w11", rule_id = "35e:moi_w11:feat:cobalt_charge:cobaltchargebonusessentia", reason = "Magic of Incarnum p. 36" } },
+]
+
+[[feats]]
+id = "Cobalt Critical"
+name = "Cobalt Critical"
+feat_types = ["Incarnum"]
+requirements = [
+  { stat = { stat = "CON", min = 13 } },
+]
+summary = "Incarnum (24-hr lock): Invest essentia for +E insight bonus on melee critical confirmation rolls and +E insight damage on melee critical hits (added before critical multiplication). Grants +1 essentia."
+page = 36
+
+[[feats]]
+id = "Cobalt Expertise"
+name = "Cobalt Expertise"
+feat_types = ["Incarnum", "General"]
+summary = "Incarnum (24-hr lock): Invest essentia for +E insight bonus on disarm, feint, and trip checks/rolls, plus +E insight bonus to AC when using Combat Expertise (capped at the attack penalty taken). Grants +1 essentia."
+page = 37
+requirements = [
+  { stat = { stat = "CON", min = 13 } },
+  { stat = { stat = "INT", min = 13 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Combat Expertise" }], excluded = [], min_count = 1 } },
+]
+effects = [
+  { phase = "feat", action = { action = "define_variable", name = "CobaltExpertiseBonusEssentia", expression = "1" }, source = { source = "moi_w11", rule_id = "35e:moi_w11:feat:cobalt_expertise:cobaltexpertisebonusessentia", reason = "Magic of Incarnum p. 37" } },
+]
+
+[[feats]]
+id = "Cobalt Power"
+name = "Cobalt Power"
+feat_types = ["Incarnum", "General"]
+summary = "Incarnum (24-hr lock): Invest essentia for +E insight bonus on bull rush, overrun, and sunder checks/rolls, plus +E insight damage when using Power Attack (capped at the attack penalty taken). Grants +1 essentia."
+page = 37
+requirements = [
+  { stat = { stat = "CON", min = 13 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Power Attack" }], excluded = [], min_count = 1 } },
+]
+effects = [
+  { phase = "feat", action = { action = "define_variable", name = "CobaltPowerBonusEssentia", expression = "1" }, source = { source = "moi_w10", rule_id = "35e:moi_w10:feat:cobalt_power:cobaltpowerbonusessentia", reason = "Magic of Incarnum p. 37" } },
+]
+
+[[feats]]
+id = "Cobalt Precision"
+name = "Cobalt Precision"
+feat_types = ["Incarnum"]
+requirements = [
+  { stat = { stat = "CON", min = 13 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Point Blank Shot" }], excluded = [], min_count = 1 } },
+]
+summary = "Incarnum (24-hr lock): Invest essentia for +E insight bonus on ranged critical confirmation rolls and +E pre-multiplier insight damage on ranged critical hits against targets within 30 ft. Grants +1 essentia."
+page = 37
+
+[[feats]]
+id = "Cobalt Rage"
+name = "Cobalt Rage"
+feat_types = ["Incarnum", "General"]
+summary = "Incarnum (24-hr lock): Invest essentia to gain +E insight bonus on melee damage rolls and Will saving throws while raging. Grants +1 essentia."
+page = 37
+requirements = [
+  { stat = { stat = "CON", min = 13 } },
+]
+effects = [
+  { phase = "feat", action = { action = "define_variable", name = "CobaltRageBonusEssentia", expression = "1" }, source = { source = "moi_w10", rule_id = "35e:moi_w10:feat:cobalt_rage:cobaltragebonusessentia", reason = "Magic of Incarnum p. 37" } },
+]
+
+[[feats]]
+id = "Divine Soultouch"
+name = "Divine Soultouch"
+feat_types = ["Divine"]
+requirements = [
+  { stat = { stat = "CON", min = 13 } },
+  { special_ability = { prefixes = ["Turn Undead", "Rebuke Undead", "Turn or Rebuke Undead", "Channel Incarnum"], min_count = 1 } },
+]
+summary = "Divine: Free action (1/round), expend 1 Turn/Rebuke Undead attempt to gain +1 temporary essentia and +1 essentia capacity in all soulmelds, incarnum feats, and essentia receptacles for 1 round."
+page = 37
+
+[[feats]]
+id = "Double Chakra"
+name = "Double Chakra"
+feat_types = ["General"]
+repeatable = true
+summary = "Req: Meldshaper level 9th. Choose 1 chakra you can bind soulmelds to; up to 2 shaped soulmelds may occupy and be bound to that chakra simultaneously (consuming 2 chakra binds). Repeatable for different chakras."
+page = 38
+
+[[feats]]
+id = "Expanded Soulmeld Capacity"
+name = "Expanded Soulmeld Capacity"
+feat_types = ["General"]
+repeatable = true
+summary = "Req: Con 15, meldshaper level 1st. When shaping soulmelds, choose 1 shaped soulmeld to gain +1 essentia capacity (capped at your Con bonus). Repeatable, applying to a different soulmeld per instance."
+page = 38
+requirements = [
+  { stat = { stat = "CON", min = 15 } },
+]
+effects = [
+  { phase = "feat", action = { action = "define_variable", name = "ExpandedSoulmeldCapacityBonus", expression = "1" }, source = { source = "moi_w11", rule_id = "35e:moi_w11:feat:expanded_soulmeld_capacity:expandedsoulmeldcapacitybonus", reason = "Magic of Incarnum p. 38" } },
+]
+
+[[feats]]
+id = "Healing Soul"
+name = "Healing Soul"
+feat_types = ["Incarnum"]
+requirements = [
+  { stat = { stat = "CON", min = 13 } },
+  { skill_ranks = { specs = [{ name = "Heal", is_type = false, min_ranks = 1 }], min_count = 1 } },
+]
+summary = "Incarnum (24-hr lock): Invest essentia to self-heal 2 * E HP (or 4 * E HP if able to bind your soul chakra) as a swift action up to E times/day. Grants +1 essentia."
+page = 38
+
+[[feats]]
+id = "Heart of Incarnum"
+name = "Heart of Incarnum"
+feat_types = ["General"]
+summary = "Req: Ability to bind a soulmeld to your heart chakra. Gain bonus HP equal to the size of your essentia pool (dynamically updates if pool size changes)."
+page = 38
+
+[[feats]]
+id = "Improved Essentia Capacity"
+name = "Improved Essentia Capacity"
+feat_types = ["General"]
+requirements = [
+  { stat = { stat = "CON", min = 15 } },
+]
+summary = "Req: Con 15, essentia pool 2. Increases the essentia capacity of all your Incarnum feats by +1 (capped at your Constitution bonus)."
+page = 38
+
+[[feats]]
+id = "Incarnum-Fortified Body"
+name = "Incarnum-Fortified Body"
+feat_types = ["General"]
+effects = [
+  { phase = "feat", action = { action = "grant_special_ability", name = "+4 Fortitude vs Death from Massive Damage" }, source = { source = "Magic of Incarnum, p.38", reason = "Incarnum-Fortified Body" } },
+]
+summary = "Special (1st-level character only): Gain +2 HP for each Incarnum feat you possess or later acquire, plus +4 bonus on Fortitude saves against death from massive damage."
+page = 38
+
+[[feats]]
+id = "Incarnum Resistance"
+name = "Incarnum Resistance"
+feat_types = ["General"]
+summary = "Req: No essentia pool. Gain +2 bonus on saving throws against soulmeld effects (benefit is lost if you ever gain any essentia)."
+page = 38
+
+[[feats]]
+id = "Incarnum Spellshaping"
+name = "Incarnum Spellshaping"
+feat_types = ["Incarnum", "General"]
+summary = "Incarnum: Allows you to learn, prepare, and cast spells with the [Incarnum] descriptor according to your spellcasting class. Grants +1 essentia."
+page = 38
+requirements = [
+  { stat = { stat = "CON", min = 13 } },
+]
+effects = [
+  { phase = "feat", action = { action = "define_variable", name = "IncarnumSpellshapingBonusEssentia", expression = "1" }, source = { source = "moi_w11", rule_id = "35e:moi_w11:feat:incarnum_spellshaping:incarnumspellshapingbonusessentia", reason = "Magic of Incarnum p. 38" } },
+]
+
+[[feats]]
+id = "Indigo Strike"
+name = "Indigo Strike"
+feat_types = ["Incarnum"]
+requirements = [
+  { stat = { stat = "CON", min = 13 } },
+  { special_ability = { prefixes = ["Sneak Attack", "Skirmish", "Sudden Strike"], min_count = 1 } },
+]
+summary = "Incarnum (24-hr lock): Invest essentia for +2 * E insight bonus on weapon damage rolls whenever delivering Sneak Attack, Skirmish, or Sudden Strike damage (applies once per attack). Grants +1 essentia."
+page = 38
+
+[[feats]]
+id = "Midnight Augmentation"
+name = "Midnight Augmentation"
+feat_types = ["Incarnum", "Psionic", "General"]
+summary = "Incarnum/Psionic (Req: manifest 2nd-level powers; 24-hr lock): Invest essentia (up to chosen power's level) and pick 1 known power; expending psionic focus when augmenting it reduces augmentation PP cost by E (min 1 PP). Grants +1 essentia."
+page = 39
+requirements = [
+  { stat = { stat = "CON", min = 13 } },
+]
+effects = [
+  { phase = "feat", action = { action = "define_variable", name = "MidnightAugmentationBonusEssentia", expression = "1" }, source = { source = "moi_w10", rule_id = "35e:moi_w10:feat:midnight_augmentation:midnightaugmentationbonusessentia", reason = "Magic of Incarnum p. 39" } },
+]
+
+[[feats]]
+id = "Midnight Dodge"
+name = "Midnight Dodge"
+feat_types = ["Incarnum"]
+requirements = [
+  { stat = { stat = "CON", min = 13 } },
+  { stat = { stat = "DEX", min = 13 } },
+]
+summary = "Incarnum (24-hr lock): Invest essentia to gain +E dodge bonus to AC against 1 opponent designated on your turn. Counts as Dodge for qualifying for feats, prestige classes, and abilities. Grants +1 essentia."
+page = 39
+
+[[feats]]
+id = "Midnight Metamagic"
+name = "Midnight Metamagic"
+feat_types = ["Incarnum", "General"]
+summary = "Incarnum (1/day): Invest essentia equal to metamagic slot adjustment (min 1) per chosen known/prepared spell to apply known metamagic feats without increasing spell slot level or spontaneous casting time; essentia returns when cast. Grants +1 essentia."
+page = 39
+requirements = [
+  { stat = { stat = "CON", min = 13 } },
+  { skill_ranks = { specs = [{ name = "Spellcraft", is_type = false, min_ranks = 4 }], min_count = 1 } },
+]
+effects = [
+  { phase = "feat", action = { action = "define_variable", name = "MidnightMetamagicBonusEssentia", expression = "1" }, source = { source = "moi_w10", rule_id = "35e:moi_w10:feat:midnight_metamagic:midnightmetamagicbonusessentia", reason = "Magic of Incarnum p. 39" } },
+]
+
+[[feats]]
+id = "Necrocarnum Acolyte"
+name = "Necrocarnum Acolyte"
+feat_types = ["General"]
+requirements = [
+  { alignment = { allowed = ["LN", "TN", "CN", "LE", "NE", "CE"] } },
+]
+summary = "Req: Nongood alignment, ability to shape soulmelds. Allows shaping [Necrocarnum] soulmelds regardless of [Evil] alignment restrictions, and grants +1 profane bonus to save DCs of your necrocarnum soulmelds."
+page = 39
+
+[[feats]]
+id = "Open Greater Chakra"
+name = "Open Greater Chakra"
+feat_types = ["General"]
+repeatable = true
+summary = "Choose Throat (+1 insight Bluff & Diplomacy) or Waist (+1 insight Fortitude saves): permanently unlock binding a soulmeld or magic item to that chakra. Repeatable for the other greater chakra."
+page = 39
+requirements = [
+  { stat = { stat = "CON", min = 17 } },
+]
+effects = [
+  { phase = "feat", action = { action = "define_variable", name = "OpenGreaterChakraActive", expression = "1" }, source = { source = "moi_w11", rule_id = "35e:moi_w11:feat:open_greater_chakra:opengreaterchakraactive", reason = "Magic of Incarnum p. 39" } },
+]
+
+[[feats]]
+id = "Open Least Chakra"
+name = "Open Least Chakra"
+feat_types = ["General"]
+repeatable = true
+summary = "Choose Crown (+1 insight Will saves), Feet (+1 insight Balance & Move Silently), or Hands (+1 insight Climb & Swim): permanently unlock binding a soulmeld or magic item to that chakra. Repeatable for other least chakras."
+page = 39
+requirements = [
+  { stat = { stat = "CON", min = 13 } },
+  { character_level = { min = 6 } },
+]
+effects = [
+  { phase = "feat", action = { action = "define_variable", name = "OpenLeastChakraActive", expression = "1" }, source = { source = "Magic of Incarnum, p.39", reason = "Open Least Chakra" } },
+]
+
+[[feats]]
+id = "Open Lesser Chakra"
+name = "Open Lesser Chakra"
+feat_types = ["General"]
+repeatable = true
+summary = "Choose Arms (+2 insight grapple checks), Brow (+1 insight Search & Spot), or Shoulders (+1 insight Reflex saves): permanently unlock binding a soulmeld or magic item to that chakra. Repeatable for other lesser chakras."
+page = 40
+requirements = [
+  { stat = { stat = "CON", min = 15 } },
+]
+effects = [
+  { phase = "feat", action = { action = "define_variable", name = "OpenLesserChakraActive", expression = "1" }, source = { source = "moi_w11", rule_id = "35e:moi_w11:feat:open_lesser_chakra:openlesserchakraactive", reason = "Magic of Incarnum p. 39" } },
+]
+
+[[feats]]
+id = "Psycarnum Blade"
+name = "Psycarnum Blade"
+feat_types = ["Incarnum", "Psionic"]
+requirements = [
+  { stat = { stat = "CON", min = 13 } },
+  { special_ability = { prefixes = ["Mind Blade"], min_count = 1 } },
+]
+summary = "Incarnum/Psionic (24-hr lock): Invest essentia; expend psionic focus before a mind blade attack roll to add +1d6 * E insight damage on hit (focus is still expended on a miss). Grants +1 essentia."
+page = 40
+
+[[feats]]
+id = "Psycarnum Crystal"
+name = "Psycarnum Crystal"
+feat_types = ["Psionic"]
+requirements = [
+  { stat = { stat = "CON", min = 13 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Psicrystal Affinity" }], excluded = [], min_count = 1 } },
+]
+summary = "Psionic (Req: essentia pool): Gain +1 bonus point of essentia while your psicrystal is within arm's reach."
+page = 40
+
+[[feats]]
+id = "Psycarnum Infusion"
+name = "Psycarnum Infusion"
+feat_types = ["Psionic", "General"]
+summary = "Psionic: Expend psionic focus to treat 1 soulmeld, incarnum feat, class feature, or essentia receptacle as invested to its maximum essentia capacity until the start of your next turn."
+page = 40
+requirements = [
+  { stat = { stat = "CON", min = 13 } },
+  { skill_ranks = { specs = [{ name = "Concentration", is_type = false, min_ranks = 4 }], min_count = 1 } },
+]
+effects = [
+  { phase = "feat", action = { action = "define_variable", name = "PsycarnumInfusionMaxEssentiaActive", expression = "1" }, source = { source = "moi_w10", rule_id = "35e:moi_w10:feat:psycarnum_infusion:psycarnuminfusionmaxessentiaactive", reason = "Magic of Incarnum p. 40" } },
+]
+
+[[feats]]
+id = "Sapphire Fist"
+name = "Sapphire Fist"
+feat_types = ["Incarnum"]
+requirements = [
+  { stat = { stat = "CON", min = 13 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Stunning Fist" }], excluded = [], min_count = 1 } },
+]
+summary = "Incarnum (24-hr lock): Invest essentia for +E insight bonus on damage rolls and +E to the save DC of attacks made with Stunning Fist. Grants +1 essentia."
+page = 40
+
+[[feats]]
+id = "Sapphire Smite"
+name = "Sapphire Smite"
+feat_types = ["Incarnum", "General"]
+summary = "Incarnum (24-hr lock): Invest essentia at start of day for +E extra daily smite uses and +E bonus on smite damage rolls. Grants +1 essentia."
+page = 40
+requirements = [
+  { stat = { stat = "CON", min = 13 } },
+]
+effects = [
+  { phase = "feat", action = { action = "define_variable", name = "SapphireSmiteBonusEssentia", expression = "1" }, source = { source = "moi_w11", rule_id = "35e:moi_w11:feat:sapphire_smite:sapphiresmitebonusessentia", reason = "Magic of Incarnum p. 40" } },
+]
+
+[[feats]]
+id = "Sapphire Sprint"
+name = "Sapphire Sprint"
+feat_types = ["Incarnum"]
+requirements = [
+  { stat = { stat = "CON", min = 13 } },
+]
+summary = "Incarnum (24-hr lock): Invest essentia for +5 * E ft. insight speed when taking the run action and +E insight on Con checks to keep running (if able to bind feet chakra, also retain Dex to AC and +E insight AC vs AoOs while running). Grants +1 essentia."
+page = 40
+
+[[feats]]
+id = "Shape Soulmeld"
+name = "Shape Soulmeld"
+feat_types = ["General"]
+repeatable = true
+summary = "Permanently choose 1 soulmeld from any class list; shape it using normal meldshaping rules with ML = floor(character level / 2) and standard essentia capacity (eligible for available chakra binds). Repeatable for new soulmelds."
+page = 40
+requirements = [
+  { stat = { stat = "CON", min = 13 } },
+]
+
+[[feats]]
+id = "Share Soulmeld"
+name = "Share Soulmeld"
+feat_types = ["General"]
+summary = "Req: Ability to shape soulmelds and a familiar, animal companion, or special mount with Share Spells. Any soulmeld shaped on you also benefits your bonded companion while it remains within 5 ft."
+page = 41
+effects = [
+  { phase = "feat", action = { action = "define_variable", name = "ShareSoulmeldCompanionActive", expression = "1" }, source = { source = "moi_w12", rule_id = "35e:moi_w12:feat:share_soulmeld:sharesoulmeldcompanionactive", reason = "Magic of Incarnum p. 41" } },
+]
+
+[[feats]]
+id = "Soulsight"
+name = "Soulsight"
+feat_types = ["Incarnum"]
+requirements = [
+  { stat = { stat = "CON", min = 13 } },
+  { stat = { stat = "WIS", min = 13 } },
+  { skill_ranks = { specs = [{ name = "Concentration", is_type = false, min_ranks = 4 }], min_count = 1 } },
+]
+summary = "Incarnum (24-hr lock): Invest essentia; 1 move action grants blindsense 5 * E ft. for living creatures until start of next turn (detects both living and nonliving creatures if able to bind your brow chakra). Grants +1 essentia."
+page = 41
+
+[[feats]]
+id = "Soultouched Spellcasting"
+name = "Soultouched Spellcasting"
+feat_types = ["Incarnum"]
+requirements = [
+  { stat = { stat = "CON", min = 13 } },
+]
+summary = "Incarnum (24-hr lock): Invest essentia for +E insight bonus on dispel checks and caster level checks to overcome spell resistance. Grants +1 essentia."
+page = 41
+
+[[feats]]
+id = "Split Chakra"
+name = "Split Chakra"
+feat_types = ["General"]
+repeatable = true
+summary = "Choose 1 chakra; you may wear and benefit from a magic item (or bind a magic item) in the corresponding body slot even while a soulmeld is bound to that chakra. Repeatable for different chakras."
+page = 41
+
+[[feats]]
+id = "Undead Meldshaper"
+name = "Undead Meldshaper"
+feat_types = ["Monstrous"]
+requirements = [
+  { stat = { stat = "INT", min = 3 } },
+  { race_matches = { specs = [{ kind = "creature_type", value = "Undead" }], min_count = 1 } },
+]
+summary = "Monstrous (Req: Int 3, Undead type): Substitute your Wisdom score in place of Constitution to determine maximum shaped soulmelds and Constitution-based soulmeld save DCs."
+page = 41
+
+[[feats]]
+id = "Planar Touchstone"
+name = "Planar Touchstone"
+feat_types = ["General"]
+repeatable = true
+summary = "Req: Knowledge (The Planes) 8 ranks + 250 gp planar touchstone object (24-hr ritual, 10 XP). Attune to a planar touchstone site (such as MoI incarnum touchstones) for its base ability, and visit the site to charge its limited-use higher-order ability. Repeatable."
+page = 207
+requirements = [
+  { skill_ranks = { specs = [{ name = "Knowledge (The Planes)", is_type = false, min_ranks = 8 }], min_count = 1 } },
+]
+effects = [
+  { phase = "feat", action = { action = "define_variable", name = "PlanarTouchstoneAttunementAvailable", expression = "1" }, source = { source = "planar_w7", rule_id = "35e:planar_w7:feat:planar_touchstone:planartouchstoneattunementavailable", reason = "Planar Touchstone (bundled LST) Planar Touchstone source row, SOURCEPAGE:p.207" } },
+]
+

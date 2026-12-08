@@ -1,0 +1,637 @@
+format = "gladius.module"
+
+# ==============================================================================
+# Arms and Equipment Guide — Chapter 3, Chapter 4, Chapter 5 & Chapter 6:
+# Wondrous Items, Magic Vehicle/Mount Gear, Cursed Items & Artifacts (57)
+# (pp. 58–59, 85, 129–150)
+# ==============================================================================
+
+# --- Magic Vehicle & Mount Items (8, pp. 58–59, 85) ---
+
+[[equipment]]
+id = "Amulet of Ooze Riding"
+name = "Amulet of Ooze Riding"
+cost_gp = 28000.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous", "Amulet"]
+slot = "neck"
+summary = "CL 7th: Surrounds the wearer in an impervious resilient force sphere upon contact with any ooze, preventing acid/slam harm and allowing the wearer to ride safely inside an ooze."
+page = 85
+
+[[equipment]]
+id = "Captain's Table"
+name = "Captain's Table"
+cost_gp = 72000.0
+weight_lb = 200.0
+type_tags = ["Magic", "Wondrous", "ShipGear"]
+slot = "none"
+summary = "Broad oak ship cabin table (CL 11th): 1/day produces a heroes' feast for up to 12 crew members."
+page = 58
+
+[[equipment]]
+id = "Catapult Stone of Becalming"
+name = "Catapult Stone of Becalming"
+cost_gp = 2500.0
+weight_lb = 25.0
+type_tags = ["Magic", "Wondrous", "ShipGear", "Consumable"]
+slot = "none"
+summary = "Single-use siege stone (CL 9th): on impact, stills all wind within a 400-ft. radius for 2d4 hours, becalming sailing vessels."
+page = 58
+
+[[equipment]]
+id = "Charts of Certainty"
+name = "Charts of Certainty"
+cost_gp = 47520.0
+weight_lb = 2.0
+type_tags = ["Magic", "Wondrous", "ShipGear"]
+slot = "none"
+summary = "Self-updating parchment navigation scroll (CL 11th): displays surrounding terrain/waters and plots the most direct safe route to any named destination as find the path."
+page = 58
+
+[[equipment]]
+id = "Cloud Keel"
+name = "Cloud Keel"
+cost_gp = 200000.0
+weight_lb = 1000.0
+type_tags = ["Magic", "Wondrous", "ShipGear"]
+slot = "none"
+summary = "Djinn-forged enchanted keel (CL 17th): grants a waterborne vessel a fly speed of 40 ft. (clumsy), or faster if wind-powered sails provide higher speed."
+page = 58
+
+[[equipment]]
+id = "Earth Keel"
+name = "Earth Keel"
+cost_gp = 150000.0
+weight_lb = 1000.0
+type_tags = ["Magic", "Wondrous", "ShipGear"]
+slot = "none"
+summary = "Elemental Earth keel (CL 17th): enables a water vehicle to glide across dry land as though sailing on water (subject to rough terrain penalties)."
+page = 59
+
+[[equipment]]
+id = "Fharlanghn's Lines"
+name = "Fharlanghn's Lines"
+cost_gp = 8100.0
+weight_lb = 20.0
+type_tags = ["Magic", "Wondrous", "ShipGear"]
+slot = "none"
+summary = "Animated nautical rigging and halyards (CL 5th): obey spoken sailing commands, reducing a vessel's required crew by 5 sailors per set."
+page = 59
+
+[[equipment]]
+id = "Lightning Turbine"
+name = "Lightning Turbine"
+cost_gp = 90000.0
+weight_lb = 500.0
+type_tags = ["Magic", "Wondrous", "ShipGear"]
+slot = "none"
+summary = "Storm-antenna clockwork drive (CL 11th): harnesses ambient lightning to double a vessel's speed during thunderstorms or severe weather."
+page = 59
+
+# --- Non-Duplicate Wondrous Items (43, pp. 129–138) ---
+
+[[equipment]]
+id = "Armband of Reduction"
+name = "Armband of Reduction"
+cost_gp = 2000.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous"]
+slot = "arms"
+summary = "Brass armband (CL 5th): 1/day shrinks the wearer by one size category (as reduce person) for up to 5 minutes."
+page = 129
+
+[[equipment]]
+id = "Banner of Valor"
+name = "Banner of Valor"
+cost_gp = 61000.0
+weight_lb = 10.0
+type_tags = ["Magic", "Wondrous"]
+slot = "none"
+summary = "Battle standard (CL 11th): allies within 60 ft. with line of sight gain immunity to fear and +2 morale bonus on attack rolls and weapon damage rolls."
+page = 129
+
+[[equipment]]
+id = "Belt of Endurance"
+name = "Belt of Endurance"
+cost_gp = 10000.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous", "Belt"]
+slot = "waist"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "STAT.CON", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Enhancement", source = { source = "arms_and_equipment", reason = "Belt of Endurance" } } }, source = { source = "arms_and_equipment", reason = "Belt of Endurance" } },
+]
+summary = "Grants +2 enhancement bonus to Constitution, the Endurance feat, and 1/day neutralize poison on the wearer."
+page = 130
+
+[[equipment]]
+id = "Bracers of Exit"
+name = "Bracers of Exit"
+cost_gp = 11200.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous"]
+slot = "arms"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Escape Artist", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Competence", source = { source = "arms_and_equipment", reason = "Bracers of Exit" } } }, source = { source = "arms_and_equipment", reason = "Bracers of Exit" } },
+]
+summary = "Grants +4 competence bonus on Escape Artist checks and 1/day dimension door (up to 100 ft., CL 7th)."
+page = 130
+
+[[equipment]]
+id = "Burrowing Piton"
+name = "Burrowing Piton"
+cost_gp = 380.0
+weight_lb = 0.5
+type_tags = ["Magic", "Wondrous", "Consumable"]
+slot = "none"
+summary = "Single-use magic piton that silently drills itself securely into stone, earth, or masonry on command (or deals 1d8 damage in melee to earth/stone elementals and stone golems)."
+page = 135
+
+[[equipment]]
+id = "Dimensional Prism"
+name = "Dimensional Prism"
+cost_gp = 17600.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous"]
+slot = "none"
+summary = "Cut crystal prism (CL 11th): 1/day creates a 20-ft.-radius dimensional anchor field lasting 11 minutes."
+page = 131
+
+[[equipment]]
+id = "Droplets of the Storm"
+name = "Droplets of the Storm"
+cost_gp = 7650.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous", "Consumable"]
+slot = "none"
+summary = "Single-use blue glass vial (CL 9th): poured into a pool at least 1 ft. deep, summons 1d4+1 Small water elementals for 9 rounds."
+page = 132
+
+[[equipment]]
+id = "Dust of the Zephyr"
+name = "Dust of the Zephyr"
+cost_gp = 7650.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous", "Consumable"]
+slot = "none"
+summary = "Single-use pouch of sparkling dust (CL 9th): tossed into the air, summons 1d4+1 Small air elementals for 9 rounds."
+page = 132
+
+[[equipment]]
+id = "Eversoaking Sponge"
+name = "Eversoaking Sponge"
+cost_gp = 26400.0
+weight_lb = 0.5
+type_tags = ["Magic", "Wondrous"]
+slot = "none"
+summary = "Fist-sized sea sponge absorbing up to 25,000 gallons of nonliving water without gaining weight (releases on command; deals 6d6 desiccation damage on a touch to water elementals, Fort DC 16 half)."
+page = 132
+
+[[equipment]]
+id = "Fan of Furious Flame"
+name = "Fan of Furious Flame"
+cost_gp = 18750.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous"]
+slot = "none"
+summary = "Crimson silk fan (CL 9th): 3/day projects a 15-ft. cone of fire dealing 5d4 fire damage (Reflex DC 13 half) or fans an existing flame into a pyrotechnics burst."
+page = 132
+
+[[equipment]]
+id = "Ioun Stone of Resistance (+1)"
+name = "Ioun Stone of Resistance (+1)"
+cost_gp = 2000.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous", "IounStone"]
+slot = "none"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SAVE.ALL", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Resistance", source = { source = "arms_and_equipment", reason = "Ioun Stone of Resistance (+1)" } } }, source = { source = "arms_and_equipment", reason = "Ioun Stone of Resistance (+1)" } },
+]
+summary = "Orbiting ioun stone granting a +1 resistance bonus on all saving throws."
+page = 133
+
+[[equipment]]
+id = "Ioun Stone of Resistance (+2)"
+name = "Ioun Stone of Resistance (+2)"
+cost_gp = 8000.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous", "IounStone"]
+slot = "none"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SAVE.ALL", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Resistance", source = { source = "arms_and_equipment", reason = "Ioun Stone of Resistance (+2)" } } }, source = { source = "arms_and_equipment", reason = "Ioun Stone of Resistance (+2)" } },
+]
+summary = "Orbiting ioun stone granting a +2 resistance bonus on all saving throws."
+page = 133
+
+[[equipment]]
+id = "Ioun Stone of Resistance (+3)"
+name = "Ioun Stone of Resistance (+3)"
+cost_gp = 18000.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous", "IounStone"]
+slot = "none"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SAVE.ALL", operation = "add", value = { numerator = 3, denominator = 1 }, bonus_type = "Resistance", source = { source = "arms_and_equipment", reason = "Ioun Stone of Resistance (+3)" } } }, source = { source = "arms_and_equipment", reason = "Ioun Stone of Resistance (+3)" } },
+]
+summary = "Orbiting ioun stone granting a +3 resistance bonus on all saving throws."
+page = 133
+
+[[equipment]]
+id = "Ioun Stone of Resistance (+4)"
+name = "Ioun Stone of Resistance (+4)"
+cost_gp = 32000.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous", "IounStone"]
+slot = "none"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SAVE.ALL", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Resistance", source = { source = "arms_and_equipment", reason = "Ioun Stone of Resistance (+4)" } } }, source = { source = "arms_and_equipment", reason = "Ioun Stone of Resistance (+4)" } },
+]
+summary = "Orbiting ioun stone granting a +4 resistance bonus on all saving throws."
+page = 133
+
+[[equipment]]
+id = "Ioun Stone of Resistance (+5)"
+name = "Ioun Stone of Resistance (+5)"
+cost_gp = 50000.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous", "IounStone"]
+slot = "none"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SAVE.ALL", operation = "add", value = { numerator = 5, denominator = 1 }, bonus_type = "Resistance", source = { source = "arms_and_equipment", reason = "Ioun Stone of Resistance (+5)" } } }, source = { source = "arms_and_equipment", reason = "Ioun Stone of Resistance (+5)" } },
+]
+summary = "Orbiting ioun stone granting a +5 resistance bonus on all saving throws."
+page = 133
+
+[[equipment]]
+id = "Lantern of Brightness"
+name = "Lantern of Brightness"
+cost_gp = 66520.0
+weight_lb = 3.0
+type_tags = ["Magic", "Wondrous", "LightSource"]
+slot = "none"
+summary = "Gold-filigreed bullseye lantern shining continuous light and emitting sunbeam 2/day (CL 13th)."
+page = 133
+
+[[equipment]]
+id = "Libram of Flesh"
+name = "Libram of Flesh"
+cost_gp = 178500.0
+weight_lb = 5.0
+type_tags = ["Magic", "Wondrous", "Book"]
+slot = "none"
+summary = "Arcane anatomical treatise allowing a reader who studies it for 1 month to construct flesh golems without meeting normal caster level or Craft Construct prerequisites (single-use per golem or manual variant)."
+page = 133
+
+[[equipment]]
+id = "Mask of the Feather Queen"
+name = "Mask of the Feather Queen"
+cost_gp = 27120.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous"]
+slot = "head"
+summary = "Feathered avian mask (CL 9th): grants low-light vision, +5 competence bonus on Spot checks, speak with animals (birds) at will, and 1/day aerial polymorph/fly for 50 minutes."
+page = 135
+
+[[equipment]]
+id = "Medallion of Contact"
+name = "Medallion of Contact"
+cost_gp = 5000.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous"]
+slot = "neck"
+summary = "CL 9th: 1/day establishes a 1-minute telepathic link (as Rary's telepathic bond) with one known creature within 1 mile."
+page = 135
+
+[[equipment]]
+id = "Medallion of the Lycanthrope"
+name = "Medallion of the Lycanthrope"
+cost_gp = 44200.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous"]
+slot = "neck"
+summary = "Silver wolf-head medallion (CL 15th): melee weapons wielded by the wearer overcome DR/silver against lycanthropes, and 1/day projects antipathy against lycanthropes."
+page = 135
+
+[[equipment]]
+id = "Mirror of Secrets Revealed"
+name = "Mirror of Secrets Revealed"
+cost_gp = 95000.0
+weight_lb = 5.0
+type_tags = ["Magic", "Wondrous"]
+slot = "none"
+summary = "Ornate silver hand mirror (CL 15th): casts true seeing 2/day and analyze dweomer 1/day on subjects viewed in its reflection."
+page = 135
+
+[[equipment]]
+id = "Necklace of the Marauding Beast (Raging Bear)"
+name = "Necklace of the Marauding Beast (Raging Bear)"
+cost_gp = 11840.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous"]
+slot = "neck"
+summary = "Claw-hung necklace (CL 7th): 1/day transforms the wearer into a brown bear for up to 7 rounds with +2 morale bonus on grapple checks."
+page = 134
+
+[[equipment]]
+id = "Necklace of the Marauding Beast (Frenzied Shark)"
+name = "Necklace of the Marauding Beast (Frenzied Shark)"
+cost_gp = 12160.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous"]
+slot = "neck"
+summary = "Shark-tooth necklace (CL 7th): 1/day transforms the wearer into a Large shark for up to 7 rounds with keen scent and water breathing."
+page = 134
+
+[[equipment]]
+id = "Necklace of the Marauding Beast (Rampaging Boar)"
+name = "Necklace of the Marauding Beast (Rampaging Boar)"
+cost_gp = 12440.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous"]
+slot = "neck"
+summary = "Tusk-hung necklace (CL 7th): 1/day transforms the wearer into a dire boar with ferocity for up to 7 rounds."
+page = 135
+
+[[equipment]]
+id = "Necklace of the Wild Beast (Bead of Calming)"
+name = "Necklace of the Wild Beast (Bead of Calming)"
+cost_gp = 500.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous", "Consumable"]
+slot = "neck"
+summary = "Single-use bead for a Necklace of the Wild Beast allowing a druid/ranger wearer to cast calm animals."
+page = 135
+
+[[equipment]]
+id = "Necklace of the Wild Beast (Bead of Servitude)"
+name = "Necklace of the Wild Beast (Bead of Servitude)"
+cost_gp = 1500.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous", "Consumable"]
+slot = "neck"
+summary = "Single-use bead for a Necklace of the Wild Beast allowing a druid/ranger wearer to cast dominate animal."
+page = 135
+
+[[equipment]]
+id = "Necklace of the Wild Beast (Bead of the Fang)"
+name = "Necklace of the Wild Beast (Bead of the Fang)"
+cost_gp = 1500.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous", "Consumable"]
+slot = "neck"
+summary = "Single-use bead for a Necklace of the Wild Beast allowing a druid/ranger wearer to cast greater magic fang."
+page = 135
+
+[[equipment]]
+id = "Necklace of the Wild Beast (Bead of Beckoning)"
+name = "Necklace of the Wild Beast (Bead of Beckoning)"
+cost_gp = 2000.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous", "Consumable"]
+slot = "neck"
+summary = "Single-use bead for a Necklace of the Wild Beast allowing a druid/ranger wearer to cast summon nature's ally IV."
+page = 135
+
+[[equipment]]
+id = "Necklace of the Wild Beast (Bead of the Great Beast)"
+name = "Necklace of the Wild Beast (Bead of the Great Beast)"
+cost_gp = 2500.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous", "Consumable"]
+slot = "neck"
+summary = "Single-use bead for a Necklace of the Wild Beast allowing a druid/ranger wearer to cast animal growth."
+page = 135
+
+[[equipment]]
+id = "Necklace of the Wild Beast (Bead of Awakening)"
+name = "Necklace of the Wild Beast (Bead of Awakening)"
+cost_gp = 3750.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous", "Consumable"]
+slot = "neck"
+summary = "Single-use bead for a Necklace of the Wild Beast allowing a druid/ranger wearer to cast awaken."
+page = 135
+
+[[equipment]]
+id = "Pixie Dust"
+name = "Pixie Dust"
+cost_gp = 2000.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous", "Consumable"]
+slot = "none"
+summary = "Single-use pinch of shimmering fey dust granting fly (60 ft., good) and invisibility for 5 minutes when sprinkled on a creature."
+page = 135
+
+[[equipment]]
+id = "Portable Bridge"
+name = "Portable Bridge"
+cost_gp = 36000.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous"]
+slot = "none"
+summary = "Tiny stone bridge figurine (CL 9th): expands on command into a sturdy 5-ft.-wide stone bridge spanning from 5 to 50 ft. long, reverting on command."
+page = 136
+
+[[equipment]]
+id = "Preserving Jar"
+name = "Preserving Jar"
+cost_gp = 3000.0
+weight_lb = 4.0
+type_tags = ["Magic", "Wondrous", "Container"]
+slot = "none"
+summary = "2-gallon stoppered glass jar maintaining continuous gentle repose on any organic specimen, alchemical reagent, or food sealed inside."
+page = 136
+
+[[equipment]]
+id = "Restricting Band"
+name = "Restricting Band"
+cost_gp = 5400.0
+weight_lb = 2.0
+type_tags = ["Magic", "Wondrous"]
+slot = "none"
+summary = "1-in.-thick steel ring (CL 5th) that expands or contracts on command from finger-ring size to 5 ft. across, binding restrained creatures (Escape Artist DC 28, Break Str DC 30)."
+page = 136
+
+[[equipment]]
+id = "Saddle of Growth"
+name = "Saddle of Growth"
+cost_gp = 48600.0
+weight_lb = 25.0
+type_tags = ["Magic", "Wondrous", "MountGear"]
+slot = "none"
+summary = "Magic saddle (CL 9th): 3/day enlarges or reduces the saddled mount by one size category (as animal growth or reduce animal) for 9 minutes."
+page = 136
+
+[[equipment]]
+id = "Saddle of the Pegasus"
+name = "Saddle of the Pegasus"
+cost_gp = 16875.0
+weight_lb = 25.0
+type_tags = ["Magic", "Wondrous", "MountGear"]
+slot = "none"
+summary = "Feathered riding saddle (CL 5th): 3/day sprouts ethereal wings on the mount, granting steed and rider a 60-ft. fly speed (average) for 5 minutes."
+page = 136
+
+[[equipment]]
+id = "Saddle of Weather Protection"
+name = "Saddle of Weather Protection"
+cost_gp = 5400.0
+weight_lb = 25.0
+type_tags = ["Magic", "Wondrous", "MountGear"]
+slot = "none"
+summary = "Continuously wards both mount and rider with endure elements (0 to 110 degrees F and precipitation) and 1/day resist energy."
+page = 137
+
+[[equipment]]
+id = "Saw of Prodigious Cutting"
+name = "Saw of Prodigious Cutting"
+cost_gp = 2000.0
+weight_lb = 3.0
+type_tags = ["Magic", "Wondrous", "Tool"]
+slot = "none"
+summary = "Steel-and-brass magic saw that ignores wood hardness, deals 4d6 slashing damage per round to wooden objects, and deals 4d6 damage on a melee touch against plant creatures."
+page = 137
+
+[[equipment]]
+id = "Seeds of the Treant"
+name = "Seeds of the Treant"
+cost_gp = 15300.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous", "Consumable"]
+slot = "none"
+summary = "Single-use enchanted acorn (CL 11th): planted in earth as a standard action, sprouts into a loyal treant lasting 11 rounds before taking root as a normal oak."
+page = 137
+
+[[equipment]]
+id = "Shards of the Fissure"
+name = "Shards of the Fissure"
+cost_gp = 7650.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous", "Consumable"]
+slot = "none"
+summary = "Single-use pouch of jagged stones (CL 9th): dashed against earth or stone, summons 1d4+1 Small earth elementals for 9 rounds."
+page = 137
+
+[[equipment]]
+id = "Singing Bowl"
+name = "Singing Bowl"
+cost_gp = 19440.0
+weight_lb = 3.0
+type_tags = ["Magic", "Wondrous"]
+slot = "none"
+summary = "Resonant brass meditation bowl (CL 9th): played for 1 full round, produces calm emotions, remove fear, or a 30-ft. zone of silence."
+page = 137
+
+[[equipment]]
+id = "Sparring Dummy of the Master"
+name = "Sparring Dummy of the Master"
+cost_gp = 30000.0
+weight_lb = 40.0
+type_tags = ["Magic", "Wondrous"]
+slot = "none"
+summary = "Articulated training construct: a monk (or character who succeeds on a DC 15 Use Magic Device check) who trains with it for 8 hours/day over 4 weeks permanently learns to take a 10-ft. adjustment whenever allowed a 5-ft. step."
+page = 137
+
+[[equipment]]
+id = "Stalwart Eye"
+name = "Stalwart Eye"
+cost_gp = 10000.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous"]
+slot = "head"
+summary = "Magical crystal prosthetic eye embedding into an empty eye socket: restores normal vision, grants darkvision 60 ft., and provides +2 competence bonus on Spot checks."
+page = 138
+
+[[equipment]]
+id = "Steadfast Stone"
+name = "Steadfast Stone"
+cost_gp = 32400.0
+weight_lb = 5.0
+type_tags = ["Magic", "Wondrous"]
+slot = "none"
+summary = "Rune-carved granite block (CL 9th): placed on the ground, grants allies within 20 ft. +4 stability bonus against bull rush, overrun, and trip attempts and anchors unattended objects."
+page = 138
+
+[[equipment]]
+id = "Stove of Everlasting Flame"
+name = "Stove of Everlasting Flame"
+cost_gp = 2400.0
+weight_lb = 10.0
+type_tags = ["Magic", "Wondrous"]
+slot = "none"
+summary = "Portable iron camp stove generating smokeless magical cooking heat and warming a 20-ft. tent or room indefinitely on command."
+page = 138
+
+# --- Chapter 6: Specific Cursed Items & Artifacts (6, pp. 146–150) ---
+
+[[equipment]]
+id = "Headband of Hostility"
+name = "Headband of Hostility"
+cost_gp = 4000.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous", "Cursed"]
+slot = "head"
+summary = "Cursed headband appearing beneficial that compels the wearer to react with paranoid hostility toward strangers and imposes -4 penalty on Diplomacy checks until remove curse is cast."
+page = 146
+
+[[equipment]]
+id = "Shield of Brotherly Suffering"
+name = "Shield of Brotherly Suffering"
+cost_gp = 9170.0
+weight_lb = 15.0
+armor_bonus = 4
+armor_check_penalty = -1
+arcane_failure_percent = 15
+type_tags = ["Shield", "Heavy", "Magic", "Cursed", "Specific"]
+slot = "shield"
+base_item = "Heavy Steel Shield"
+proficiency = "SHIELD|Heavy"
+material = "Steel"
+summary = "Cursed +2 heavy steel shield appearing to be a shield other ward: redirects half of all damage dealt to the bearer onto the nearest ally within 30 ft."
+page = 147
+
+[[equipment]]
+id = "Blade of Fiery Might"
+name = "Blade of Fiery Might"
+cost_gp = 0.0
+weight_lb = 4.0
+type_tags = ["Weapon", "Melee", "Martial", "Slashing", "Magic", "Artifact", "Specific"]
+damage = "1d8"
+crit_mult = "x2"
+crit_range = 2
+wield = "OneHanded"
+slot = "weapon"
+base_item = "Longsword"
+proficiency = "WEAPON|Longsword"
+material = "Steel"
+summary = "Minor Artifact (+4 flaming burst longsword): grants fire immunity, 3/day meteor swarm or fire storm, and commands fire elementals."
+page = 148
+
+[[equipment]]
+id = "Book of Madness"
+name = "Book of Madness"
+cost_gp = 0.0
+weight_lb = 10.0
+type_tags = ["Magic", "Wondrous", "Book", "Cursed", "Artifact"]
+slot = "none"
+summary = "Minor Cursed Artifact: 300-page leather-bound tome of forbidden cosmic lore; perusing it grants +4 insight on Knowledge checks for 24 hours while forcing escalating Will saves against permanent insanity."
+page = 148
+
+[[equipment]]
+id = "Crystal of the Ebon Flame"
+name = "Crystal of the Ebon Flame"
+cost_gp = 0.0
+weight_lb = 2.0
+type_tags = ["Magic", "Wondrous", "Artifact"]
+slot = "none"
+summary = "Major Artifact: Faceted black-flame crystal radiating mind-bending zealotry, granting haste, Mind Blank, and fiery beams while compelling worshipers toward cultic fanaticism."
+page = 149
+
+[[equipment]]
+id = "Daoud's Wondrous Lantern"
+name = "Daoud's Wondrous Lantern"
+cost_gp = 0.0
+weight_lb = 5.0
+type_tags = ["Magic", "Wondrous", "LightSource", "Artifact"]
+slot = "none"
+summary = "Major Artifact: Golden prism-lensed lantern burning gem-fueled colored rays capable of true seeing, prismatic spray, healing, and shielding wards."
+page = 150

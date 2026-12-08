@@ -1,0 +1,699 @@
+format = "gladius.module"
+
+# ==============================================================================
+# Chapter Five: Armor, Shield & Weapon Special Abilities & Materials (19, pp. 130–140)
+# ==============================================================================
+
+[[equipment_modifiers]]
+id = "Confidence"
+name = "Confidence"
+plus = 1
+type_tags = ["Magic", "Armor", "Shield"]
+item_types = ["Masterwork", "Magic", "Armor"]
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "STAT.CHA", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Enhancement", source = { source = "book_of_erotic_fantasy", reason = "Confidence" } } }, source = { source = "book_of_erotic_fantasy", reason = "Confidence" } },
+]
+summary = "+1 bonus equivalent. Grants +2 enhancement bonus to Charisma and adds Charisma modifier to Will saving throws."
+page = 130
+
+[[equipment_modifiers]]
+id = "Enticing"
+name = "Enticing"
+plus = 1
+type_tags = ["Magic", "Armor"]
+item_types = ["Masterwork", "Magic", "Armor"]
+summary = "+1 bonus equivalent. Grants +2 enhancement bonus to Charisma-based appearance (or optional Appearance score) and seduction 1/day (CL 7th)."
+page = 130
+
+[[equipment_modifiers]]
+id = "Fiendskin"
+name = "Fiendskin"
+cost_gp = 3000.0
+type_tags = ["Magic", "Armor", "Shield"]
+item_types = ["Masterwork", "Magic", "Armor"]
+summary = "+3,000 gp. Allows the wearer to activate protection from good 3/day."
+page = 130
+
+[[equipment_modifiers]]
+id = "Peace Armor"
+name = "Peace Armor"
+cost_gp = 1800.0
+type_tags = ["Magic", "Armor", "Shield"]
+item_types = ["Masterwork", "Magic", "Armor"]
+summary = "+1,800 gp. Allows the wearer to invoke sanctuary (Will DC 11) at will."
+page = 130
+
+[[equipment_modifiers]]
+id = "Resolve"
+name = "Resolve"
+plus = 2
+type_tags = ["Magic", "Armor", "Shield"]
+item_types = ["Masterwork", "Magic", "Armor"]
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SAVE.Will", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Resistance", source = { source = "book_of_erotic_fantasy", reason = "Resolve" } } }, source = { source = "book_of_erotic_fantasy", reason = "Resolve" } },
+]
+summary = "+2 bonus equivalent. Grants +4 bonus on Will saves and +10 bonus on opposed Bluff, Diplomacy, and Intimidate checks against persuasion."
+page = 130
+
+[[equipment_modifiers]]
+id = "Disfiguring"
+name = "Disfiguring"
+plus = 1
+type_tags = ["Magic", "Weapon"]
+item_types = ["Masterwork", "Magic", "Weapon"]
+summary = "+1 bonus equivalent. Deals 1d6 Charisma/appearance damage on hit (Fortitude DC 16 negates)."
+page = 132
+
+[[equipment_modifiers]]
+id = "Dripping"
+name = "Dripping"
+plus = 1
+type_tags = ["Magic", "Weapon"]
+item_types = ["Masterwork", "Magic", "Weapon"]
+summary = "+1 bonus equivalent. Sheathes weapon in corrosive acid on command, dealing +1d6 acid damage on hit."
+page = 132
+
+[[equipment_modifiers]]
+id = "Dripping Splash"
+name = "Dripping Splash"
+plus = 2
+type_tags = ["Magic", "Weapon"]
+item_types = ["Masterwork", "Magic", "Weapon"]
+summary = "+2 bonus equivalent. Deals +1d6 acid damage on command, plus +1d10/+2d10/+3d10 bonus acid damage on a critical hit (by critical multiplier x2/x3/x4)."
+page = 132
+
+[[equipment_modifiers]]
+id = "Masochistic"
+name = "Masochistic"
+plus = 1
+type_tags = ["Magic", "Weapon"]
+item_types = ["Masterwork", "Magic", "Weapon"]
+summary = "+1 bonus equivalent. Deals +2d4 bonus damage to the struck foe while dealing half that bonus damage as nonlethal damage to the wielder."
+page = 133
+
+[[equipment_modifiers]]
+id = "Masochistic Burst"
+name = "Masochistic Burst"
+plus = 2
+type_tags = ["Magic", "Weapon"]
+item_types = ["Masterwork", "Magic", "Weapon"]
+summary = "+2 bonus equivalent. Functions as masochistic (+2d4 damage, half nonlethal to wielder), plus +(Crit Mult)d8 bonus damage on a critical hit."
+page = 133
+
+[[equipment_modifiers]]
+id = "Pleasurable"
+name = "Pleasurable"
+plus = 2
+type_tags = ["Magic", "Weapon"]
+item_types = ["Masterwork", "Magic", "Weapon"]
+summary = "+2 bonus equivalent. Converts weapon damage to nonlethal damage and subjects struck creatures to orgasmic vibrations distraction."
+page = 133
+
+[[equipment_modifiers]]
+id = "Sadistic"
+name = "Sadistic"
+plus = 1
+type_tags = ["Magic", "Weapon"]
+item_types = ["Masterwork", "Magic", "Weapon"]
+summary = "+1 bonus equivalent. Deals +1d4 bonus damage on every successful hit."
+page = 133
+
+[[equipment_modifiers]]
+id = "Sadistic Burst"
+name = "Sadistic Burst"
+plus = 2
+type_tags = ["Magic", "Weapon"]
+item_types = ["Masterwork", "Magic", "Weapon"]
+summary = "+2 bonus equivalent. Deals +1d4 bonus damage on hit, plus +1d8/+2d8/+3d8 bonus damage on a critical hit (by critical multiplier x2/x3/x4)."
+page = 133
+
+[[equipment_modifiers]]
+id = "Will Sapping"
+name = "Will Sapping"
+plus = 2
+type_tags = ["Magic", "Weapon"]
+item_types = ["Masterwork", "Magic", "Weapon"]
+summary = "+2 bonus equivalent. Inflicts 1 point of Wisdom damage on a successful hit (Will DC 20 negates)."
+page = 133
+
+[[equipment_modifiers]]
+id = "Celestial Argentum (Armor/Light)"
+name = "Celestial Argentum (Light Armor)"
+cost_gp = 3000.0
+max_dex_bonus_delta = 2
+armor_check_penalty_delta = 3
+arcane_failure_delta = -10
+type_tags = ["BaseMaterial", "MasterworkQuality", "Armor", "Light"]
+item_types = ["Metal", "Masterwork"]
+summary = "+3,000 gp. Celestial silver-steel alloy (hardness 15, 30 hp/in.): halves weight, max Dex +2, ACP lessened by 3, arcane spell failure -10%, masterwork included."
+page = 140
+
+[[equipment_modifiers]]
+id = "Celestial Argentum (Armor/Medium)"
+name = "Celestial Argentum (Medium Armor)"
+cost_gp = 6000.0
+max_dex_bonus_delta = 2
+armor_check_penalty_delta = 3
+arcane_failure_delta = -10
+type_tags = ["BaseMaterial", "MasterworkQuality", "Armor", "Medium"]
+item_types = ["Metal", "Masterwork"]
+summary = "+6,000 gp. Celestial silver-steel alloy (hardness 15, 30 hp/in.): halves weight, treated one category lighter, max Dex +2, ACP lessened by 3, ASF -10%."
+page = 140
+
+[[equipment_modifiers]]
+id = "Celestial Argentum (Armor/Heavy)"
+name = "Celestial Argentum (Heavy Armor)"
+cost_gp = 11000.0
+max_dex_bonus_delta = 2
+armor_check_penalty_delta = 3
+arcane_failure_delta = -10
+type_tags = ["BaseMaterial", "MasterworkQuality", "Armor", "Heavy"]
+item_types = ["Metal", "Masterwork"]
+summary = "+11,000 gp. Celestial silver-steel alloy (hardness 15, 30 hp/in.): halves weight, treated one category lighter, max Dex +2, ACP lessened by 3, ASF -10%."
+page = 140
+
+[[equipment_modifiers]]
+id = "Celestial Argentum (Shield)"
+name = "Celestial Argentum (Shield)"
+cost_gp = 3000.0
+armor_check_penalty_delta = 3
+arcane_failure_delta = -10
+type_tags = ["BaseMaterial", "MasterworkQuality", "Shield"]
+item_types = ["Metal", "Masterwork"]
+summary = "+3,000 gp. Celestial silver-steel alloy shield (hardness 15, 30 hp/in.): halves weight, ACP lessened by 3, arcane spell failure -10%, masterwork included."
+page = 140
+
+[[equipment_modifiers]]
+id = "Celestial Argentum (Weapon)"
+name = "Celestial Argentum (Weapon)"
+cost_gp = 2000.0
+type_tags = ["BaseMaterial", "MasterworkQuality", "Weapon"]
+item_types = ["Metal", "Masterwork"]
+summary = "+2,000 gp. Celestial silver-steel weapon (hardness 15, 30 hp/in.): halves weight, masterwork included, bypasses DR/silver without -1 damage penalty."
+page = 140
+
+# ==============================================================================
+# Chapter Five: Specific Armor, Weapons, Rings, Rods, Staves, Wondrous & Artifacts (44)
+# ==============================================================================
+
+[[equipment]]
+id = "Breastplate (Celestial Argentum)"
+name = "Breastplate (Celestial Argentum)"
+cost_gp = 6200.0
+weight_lb = 15.0
+armor_bonus = 5
+max_dex_bonus = 5
+armor_check_penalty = -1
+arcane_failure_percent = 15
+slot = "body"
+base_item = "Breastplate"
+proficiency = "Armor (Light)"
+type_tags = ["Armor", "Light", "Metal", "Masterwork", "Specific"]
+summary = "Masterwork celestial argentum breastplate counting as light armor (+5 armor, +5 max Dex, -1 ACP, 15% ASF, 15 lb.)."
+page = 140
+
+[[equipment]]
+id = "Armor of Overconfidence"
+name = "Armor of Overconfidence"
+cost_gp = 31350.0
+weight_lb = 30.0
+armor_bonus = 6
+max_dex_bonus = 3
+armor_check_penalty = -3
+arcane_failure_percent = 25
+slot = "body"
+base_item = "Breastplate"
+proficiency = "Armor (Medium)"
+type_tags = ["Magic", "Armor", "Medium", "Metal", "Cursed", "Specific"]
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "STAT.CHA", operation = "add", value = { numerator = -4, denominator = 1 }, bonus_type = "Penalty", source = { source = "book_of_erotic_fantasy", reason = "Armor of Overconfidence" } } }, source = { source = "book_of_erotic_fantasy", reason = "Armor of Overconfidence" } },
+]
+summary = "Cursed +1 breastplate appearing to be +1 confidence armor while actually imposing a -4 penalty to Charisma (and optional Appearance)."
+page = 140
+
+[[equipment]]
+id = "Dark Talon"
+name = "Dark Talon"
+cost_gp = 32335.0
+weight_lb = 6.0
+slot = "weapon"
+wield = "OneHanded"
+base_item = "Bastard Sword"
+proficiency = "Sword (Bastard)"
+damage = "1d10"
+crit_mult = "x2"
+crit_range = 2
+type_tags = ["Magic", "Weapon", "Melee", "Exotic", "Slashing", "Specific"]
+summary = "+1 sadistic unholy bastard sword (+1d4 sadistic damage, +2d6 unholy damage vs. good creatures)."
+page = 132
+
+[[equipment]]
+id = "Phallus of the Engorged Satyr"
+name = "Phallus of the Engorged Satyr"
+cost_gp = 12620.0
+weight_lb = 8.0
+slot = "weapon"
+wield = "TwoHanded"
+base_item = "Greatclub"
+proficiency = "Greatclub"
+damage = "1d10"
+crit_mult = "x2"
+crit_range = 1
+type_tags = ["Magic", "Weapon", "Melee", "Martial", "Bludgeoning", "Specific"]
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Bluff,Diplomacy,Intimidate", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Competence", source = { source = "book_of_erotic_fantasy", reason = "Phallus of the Engorged Satyr" } } }, source = { source = "book_of_erotic_fantasy", reason = "Phallus of the Engorged Satyr" } },
+]
+summary = "+2 wooden greatclub granting +2 competence bonus on Bluff, Diplomacy, and Intimidate checks and 3 charges of irrational attraction (CL 7th)."
+page = 132
+
+[[equipment]]
+id = "Ring of Disease Detection"
+name = "Ring of Disease Detection"
+cost_gp = 10800.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Magic", "Ring"]
+summary = "Reveals natural and magical diseases on creatures within 60 ft. on command (as detect disease [BoEF])."
+page = 134
+
+[[equipment]]
+id = "Ring of Shielding (Protector)"
+name = "Ring of Shielding (Protector)"
+cost_gp = 10000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Magic", "Ring"]
+summary = "Paired guardian ring linking wearer to the bearer of a Ring of Shielding (Protected) via continuous shield other."
+page = 134
+
+[[equipment]]
+id = "Ring of Shielding (Protected)"
+name = "Ring of Shielding (Protected)"
+cost_gp = 10000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Magic", "Ring"]
+summary = "Paired ward ring granting +1 deflection AC, +1 resistance on saves, and transferring half damage to the Protector ring bearer."
+page = 134
+
+[[equipment]]
+id = "Ring of Status (Principal)"
+name = "Ring of Status (Principal)"
+cost_gp = 24000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Magic", "Ring"]
+summary = "Monitors the location, health, and active conditions of all attuned Secondary Rings of Status (as magic status)."
+page = 134
+
+[[equipment]]
+id = "Ring of Status (Secondary)"
+name = "Ring of Status (Secondary)"
+cost_gp = 8000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Magic", "Ring"]
+summary = "Subordinate status ring reporting wearer's condition and active spells to its attuned Principal Ring of Status."
+page = 134
+
+[[equipment]]
+id = "Ring of Truth"
+name = "Ring of Truth"
+cost_gp = 56000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Magic", "Ring"]
+summary = "Grants continuous discern lies perception and +5 competence bonus on Sense Motive checks."
+page = 134
+
+[[equipment]]
+id = "Rod of Repression"
+name = "Rod of Repression"
+cost_gp = 61700.0
+weight_lb = 3.0
+slot = "weapon"
+type_tags = ["Magic", "Rod"]
+summary = "Functions as a +2 heavy mace; expends daily uses to cast touch me not, resist temptation, or word of repression."
+page = 134
+
+[[equipment]]
+id = "Rod of the Erotic Body"
+name = "Rod of the Erotic Body"
+cost_gp = 67200.0
+weight_lb = 3.0
+type_tags = ["Magic", "Rod"]
+summary = "Transmutation rod granting physical ability score boosts, alter self, and somatic restoration effects."
+page = 135
+
+[[equipment]]
+id = "Rod of the Erotic Spirit"
+name = "Rod of the Erotic Spirit"
+cost_gp = 50400.0
+weight_lb = 3.0
+type_tags = ["Magic", "Rod"]
+summary = "Enchantment rod enhancing charm/compulsion save DCs and projecting soothing touch or vision of exquisite pleasure."
+page = 135
+
+[[equipment]]
+id = "Staff of Holy Pleasure"
+name = "Staff of Holy Pleasure"
+cost_gp = 29800.0
+weight_lb = 5.0
+slot = "weapon"
+type_tags = ["Magic", "Staff"]
+summary = "50-charge divine/arcane staff casting vision of exquisite pleasure (1 charge), mantle of love (1 charge), and orgasmic vibrations (2 charges)."
+page = 135
+
+[[equipment]]
+id = "Staff of Purity"
+name = "Staff of Purity"
+cost_gp = 33000.0
+weight_lb = 5.0
+slot = "weapon"
+type_tags = ["Magic", "Staff"]
+summary = "50-charge abjuration staff casting sanctuary (1 charge), resist temptation (1 charge), innocence of the virgin (2 charges), and mass sanctuary (BoEF) (2 charges)."
+page = 135
+
+[[equipment]]
+id = "Staff of the Sexually Perverse"
+name = "Staff of the Sexually Perverse"
+cost_gp = 69850.0
+weight_lb = 5.0
+slot = "weapon"
+type_tags = ["Magic", "Staff"]
+summary = "50-charge staff casting reverse gender (1 charge), cursed orgasm (1 charge), impotency (2 charges), and fiendish seed (2 charges)."
+page = 135
+
+[[equipment]]
+id = "Acorns of Heaven"
+name = "Acorns of Heaven"
+cost_gp = 6000.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous"]
+summary = "Single-use enchanted oak acorns restoring full vigor, removing fatigue/exhaustion, and curing 2d8+5 damage when consumed."
+page = 137
+
+[[equipment]]
+id = "Amulet of the Eternal Sensation"
+name = "Amulet of the Eternal Sensation"
+cost_gp = 43500.0
+weight_lb = 0.0
+slot = "neck"
+type_tags = ["Magic", "Wondrous"]
+summary = "Neck amulet preserving sensory acuity against aging penalties and granting +4 morale save bonus vs. fear and despair."
+page = 137
+
+[[equipment]]
+id = "Avrel's Lubrication"
+name = "Avrel's Lubrication"
+cost_gp = 13600.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous"]
+summary = "Enchanted salve granting freedom of movement and +10 competence bonus on Escape Artist checks for 1 hour per application."
+page = 137
+
+[[equipment]]
+id = "Boots of Authority"
+name = "Boots of Authority"
+cost_gp = 42500.0
+weight_lb = 4.0
+slot = "feet"
+type_tags = ["Magic", "Wondrous"]
+summary = "Commanding leather boots granting +5 competence bonus on Intimidate checks and command/dominate person 1/day."
+page = 137
+
+[[equipment]]
+id = "Bustier of Beauty +2"
+name = "Bustier of Beauty +2"
+cost_gp = 4000.0
+weight_lb = 1.0
+slot = "body"
+type_tags = ["Magic", "Wondrous", "Clothing"]
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "STAT.CHA", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Enhancement", source = { source = "book_of_erotic_fantasy", reason = "Bustier of Beauty +2" } } }, source = { source = "book_of_erotic_fantasy", reason = "Bustier of Beauty +2" } },
+]
+summary = "Grants +2 enhancement bonus to Charisma-based appearance (or optional Appearance score)."
+page = 137
+
+[[equipment]]
+id = "Bustier of Beauty +4"
+name = "Bustier of Beauty +4"
+cost_gp = 16000.0
+weight_lb = 1.0
+slot = "body"
+type_tags = ["Magic", "Wondrous", "Clothing"]
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "STAT.CHA", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Enhancement", source = { source = "book_of_erotic_fantasy", reason = "Bustier of Beauty +4" } } }, source = { source = "book_of_erotic_fantasy", reason = "Bustier of Beauty +4" } },
+]
+summary = "Grants +4 enhancement bonus to Charisma-based appearance (or optional Appearance score)."
+page = 137
+
+[[equipment]]
+id = "Bustier of Beauty +6"
+name = "Bustier of Beauty +6"
+cost_gp = 36000.0
+weight_lb = 1.0
+slot = "body"
+type_tags = ["Magic", "Wondrous", "Clothing"]
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "STAT.CHA", operation = "add", value = { numerator = 6, denominator = 1 }, bonus_type = "Enhancement", source = { source = "book_of_erotic_fantasy", reason = "Bustier of Beauty +6" } } }, source = { source = "book_of_erotic_fantasy", reason = "Bustier of Beauty +6" } },
+]
+summary = "Grants +6 enhancement bonus to Charisma-based appearance (or optional Appearance score)."
+page = 137
+
+[[equipment]]
+id = "Circle of Sexual Stamina"
+name = "Circle of Sexual Stamina"
+cost_gp = 2000.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous"]
+summary = "Grants +4 competence bonus on Constitution endurance checks and prevents nonlethal fatigue from sustained exertion."
+page = 137
+
+[[equipment]]
+id = "Cocksheath of Pleasure"
+name = "Cocksheath of Pleasure"
+cost_gp = 2500.0
+weight_lb = 0.0
+slot = "waist"
+type_tags = ["Magic", "Wondrous"]
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Perform (Sexual Techniques)", operation = "add", value = { numerator = 5, denominator = 1 }, bonus_type = "Competence", source = { source = "book_of_erotic_fantasy", reason = "Cocksheath of Pleasure" } } }, source = { source = "book_of_erotic_fantasy", reason = "Cocksheath of Pleasure" } },
+]
+summary = "Grants a +5 competence bonus on Perform (Sexual Techniques) checks."
+page = 137
+
+[[equipment]]
+id = "Codpiece of Comeliness +2"
+name = "Codpiece of Comeliness +2"
+cost_gp = 4000.0
+weight_lb = 0.0
+slot = "waist"
+type_tags = ["Magic", "Wondrous"]
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "STAT.CHA", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Enhancement", source = { source = "book_of_erotic_fantasy", reason = "Codpiece of Comeliness +2" } } }, source = { source = "book_of_erotic_fantasy", reason = "Codpiece of Comeliness +2" } },
+]
+summary = "Grants +2 enhancement bonus to Charisma-based appearance (or optional Appearance score)."
+page = 138
+
+[[equipment]]
+id = "Codpiece of Comeliness +4"
+name = "Codpiece of Comeliness +4"
+cost_gp = 16000.0
+weight_lb = 0.0
+slot = "waist"
+type_tags = ["Magic", "Wondrous"]
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "STAT.CHA", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Enhancement", source = { source = "book_of_erotic_fantasy", reason = "Codpiece of Comeliness +4" } } }, source = { source = "book_of_erotic_fantasy", reason = "Codpiece of Comeliness +4" } },
+]
+summary = "Grants +4 enhancement bonus to Charisma-based appearance (or optional Appearance score)."
+page = 138
+
+[[equipment]]
+id = "Codpiece of Comeliness +6"
+name = "Codpiece of Comeliness +6"
+cost_gp = 36000.0
+weight_lb = 0.0
+slot = "waist"
+type_tags = ["Magic", "Wondrous"]
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "STAT.CHA", operation = "add", value = { numerator = 6, denominator = 1 }, bonus_type = "Enhancement", source = { source = "book_of_erotic_fantasy", reason = "Codpiece of Comeliness +6" } } }, source = { source = "book_of_erotic_fantasy", reason = "Codpiece of Comeliness +6" } },
+]
+summary = "Grants +6 enhancement bonus to Charisma-based appearance (or optional Appearance score)."
+page = 138
+
+[[equipment]]
+id = "Crop of the Mistress"
+name = "Crop of the Mistress"
+cost_gp = 42800.0
+weight_lb = 1.0
+slot = "weapon"
+type_tags = ["Magic", "Wondrous"]
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "STAT.CHA", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Enhancement", source = { source = "book_of_erotic_fantasy", reason = "Crop of the Mistress" } } }, source = { source = "book_of_erotic_fantasy", reason = "Crop of the Mistress" } },
+]
+summary = "Grants +2 enhancement bonus to Charisma while held and functions as a +2 pleasurable riding crop."
+page = 138
+
+[[equipment]]
+id = "Cup of Cruelty"
+name = "Cup of Cruelty"
+cost_gp = 5000.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous"]
+summary = "Silver goblet transmuting poured liquid into a draught granting +2 profane bonus on weapon damage rolls for 10 minutes (1/day)."
+page = 138
+
+[[equipment]]
+id = "False Breasts"
+name = "False Breasts"
+cost_gp = 6000.0
+weight_lb = 2.0
+slot = "body"
+type_tags = ["Magic", "Wondrous"]
+summary = "Transmutation-imbued prosthetic granting +4 circumstance bonus on Disguise checks to appear female."
+page = 138
+
+[[equipment]]
+id = "False Penis"
+name = "False Penis"
+cost_gp = 6000.0
+weight_lb = 2.0
+slot = "waist"
+type_tags = ["Magic", "Wondrous"]
+summary = "Transmutation-imbued prosthetic granting +4 circumstance bonus on Disguise checks to appear male."
+page = 138
+
+[[equipment]]
+id = "Ghost Sheath"
+name = "Ghost Sheath"
+cost_gp = 1000.0
+weight_lb = 0.0
+slot = "waist"
+type_tags = ["Magic", "Wondrous"]
+summary = "Allows physical contact with incorporeal creatures as ghost touch (BoEF) and blocks conception/disease transmission."
+page = 138
+
+[[equipment]]
+id = "Gloves of Ghost Touch"
+name = "Gloves of Ghost Touch"
+cost_gp = 6000.0
+weight_lb = 0.0
+slot = "hands"
+type_tags = ["Magic", "Wondrous"]
+summary = "Allows the wearer's hands and unarmed touches to interact normally with incorporeal creatures and objects."
+page = 138
+
+[[equipment]]
+id = "Gloves of Groping"
+name = "Gloves of Groping"
+cost_gp = 600.0
+weight_lb = 0.0
+slot = "hands"
+type_tags = ["Magic", "Wondrous"]
+summary = "Allows the wearer to project light telekinetic touch at close range at will (as grope)."
+page = 139
+
+[[equipment]]
+id = "Gnomish Kama Sutra"
+name = "Gnomish Kama Sutra"
+cost_gp = 5000.0
+weight_lb = 3.0
+type_tags = ["Magic", "Wondrous", "Book"]
+summary = "Illustrated manual whose study grants +5 competence bonus on Craft (Sexual Items), Perform (Sexual Techniques), and Profession (Prostitute) checks."
+page = 139
+
+[[equipment]]
+id = "Harness of Submission"
+name = "Harness of Submission"
+cost_gp = 56000.0
+weight_lb = 3.0
+slot = "neck"
+type_tags = ["Magic", "Wondrous"]
+summary = "Locking leather harness imposing 2d4 points of Wisdom penalty on the wearer while worn and rendering them susceptible to command."
+page = 139
+
+[[equipment]]
+id = "Lesser Headdress of the Enticing Dancer"
+name = "Lesser Headdress of the Enticing Dancer"
+cost_gp = 6400.0
+weight_lb = 0.0
+slot = "head"
+type_tags = ["Magic", "Wondrous"]
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "STAT.CHA", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Enhancement", source = { source = "book_of_erotic_fantasy", reason = "Lesser Headdress of the Enticing Dancer" } } }, source = { source = "book_of_erotic_fantasy", reason = "Lesser Headdress of the Enticing Dancer" } },
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Perform (Dance)", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Competence", source = { source = "book_of_erotic_fantasy", reason = "Lesser Headdress of the Enticing Dancer" } } }, source = { source = "book_of_erotic_fantasy", reason = "Lesser Headdress of the Enticing Dancer" } },
+]
+summary = "Grants +2 enhancement bonus to Charisma/appearance and +4 competence bonus on Perform (Dance) checks."
+page = 139
+
+[[equipment]]
+id = "Greater Headdress of the Enticing Dancer"
+name = "Greater Headdress of the Enticing Dancer"
+cost_gp = 26000.0
+weight_lb = 0.0
+slot = "head"
+type_tags = ["Magic", "Wondrous"]
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "STAT.CHA", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Enhancement", source = { source = "book_of_erotic_fantasy", reason = "Greater Headdress of the Enticing Dancer" } } }, source = { source = "book_of_erotic_fantasy", reason = "Greater Headdress of the Enticing Dancer" } },
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Perform (Dance)", operation = "add", value = { numerator = 10, denominator = 1 }, bonus_type = "Competence", source = { source = "book_of_erotic_fantasy", reason = "Greater Headdress of the Enticing Dancer" } } }, source = { source = "book_of_erotic_fantasy", reason = "Greater Headdress of the Enticing Dancer" } },
+]
+summary = "Grants +4 enhancement bonus to Charisma/appearance and +10 competence bonus on Perform (Dance) checks."
+page = 139
+
+[[equipment]]
+id = "Ointment of Ghost Touch"
+name = "Ointment of Ghost Touch"
+cost_gp = 1400.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous"]
+summary = "Single-use salve allowing a coated creature or object to interact normally with incorporeal creatures for 1 hour."
+page = 139
+
+[[equipment]]
+id = "Shirt of Gentle Repose"
+name = "Shirt of Gentle Repose"
+cost_gp = 12000.0
+weight_lb = 1.0
+slot = "body"
+type_tags = ["Magic", "Wondrous", "Clothing"]
+summary = "Silk garment continuously preserving a corpse as gentle repose while worn."
+page = 139
+
+[[equipment]]
+id = "Spheres of Enlightenment"
+name = "Spheres of Enlightenment"
+cost_gp = 11200.0
+weight_lb = 0.0
+slot = "waist"
+type_tags = ["Magic", "Wondrous"]
+summary = "Paired crystal spheres granting +2 insight bonus on Concentration and Wisdom-based checks after meditation."
+page = 139
+
+[[equipment]]
+id = "Violet Shocker"
+name = "Violet Shocker"
+cost_gp = 6488.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous"]
+summary = "Arcane wand-like device delivering 1d6 nonlethal electricity damage or mild sensory stimulation on touch."
+page = 139
+
+[[equipment]]
+id = "Band of the Tainted Lover"
+name = "Band of the Tainted Lover"
+cost_gp = 90000.0
+weight_lb = 0.0
+slot = "waist"
+type_tags = ["Magic", "Wondrous", "Cursed"]
+summary = "Cursed belt inflicting contagion and progressive Constitution drain upon close physical contact unless removed via remove curse."
+page = 140
+
+[[equipment]]
+id = "Book of Erotic Fantasy"
+name = "Book of Erotic Fantasy"
+cost_gp = 0.0
+weight_lb = 3.0
+type_tags = ["Magic", "Artifact", "Book"]
+summary = "Minor artifact tome whose week-long study grants +2 inherent bonus to Charisma (and optional Appearance) and +4 insight bonus on Perform (Sexual Techniques)."
+page = 140

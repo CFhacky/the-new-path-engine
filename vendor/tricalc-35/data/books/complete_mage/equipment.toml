@@ -1,0 +1,620 @@
+format = "gladius.module"
+
+# Complete Mage — Chapter 5: Magic Items, Alchemical Items & Optional Material Components (pp. 126–136)
+
+# ==============================================================================
+# Rings (7)
+# ==============================================================================
+
+[[equipment]]
+id = "Deadwalker's Ring"
+name = "Deadwalker's Ring"
+cost_gp = 4000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Magic", "Ring"]
+page = 126
+summary = "Undead you create by spell gain +2 HP per HD (does not stack with desecrate bonus HP). Moderate necromancy; CL 7th."
+
+[[equipment]]
+id = "Ring of Arcane Supremacy"
+name = "Ring of Arcane Supremacy"
+cost_gp = 12000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Magic", "Ring"]
+page = 126
+summary = "1/day immediate action: reroll a caster level check made to overcome spell resistance with an arcane spell or invocation (must keep second roll). Faint abjuration; CL 3rd."
+
+[[equipment]]
+id = "Ring of Enduring Arcana"
+name = "Ring of Enduring Arcana"
+cost_gp = 6000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Magic", "Ring"]
+page = 126
+summary = "Treat your caster level as +4 higher whenever another creature attempts to dispel or counterspell your spells. Moderate abjuration; CL 9th."
+
+[[equipment]]
+id = "Ring of Instant Escape"
+name = "Ring of Instant Escape"
+cost_gp = 18000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Magic", "Ring"]
+page = 126
+summary = "1/day immediate action when subjected to an effect allowing a Reflex save: teleport up to 40 ft. (as dimension door) before the effect resolves. Moderate conjuration; CL 7th."
+
+[[equipment]]
+id = "Ring of Elusive Escape"
+name = "Ring of Elusive Escape"
+cost_gp = 32000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Magic", "Ring"]
+page = 126
+summary = "Functions as a ring of instant escape (1/day immediate 40-ft. teleport before a Reflex-save effect), plus turns you invisible (as invisibility) and leaves a reactive major image double for 1 round. Moderate conjuration and illusion; CL 7th."
+
+[[equipment]]
+id = "Ring of Mighty Summons"
+name = "Ring of Mighty Summons"
+cost_gp = 14000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Magic", "Ring"]
+page = 127
+summary = "3/day free activation when casting a summoning spell: summoned creatures appear with maximum HP per HD, but the spell's duration is halved (min 1 round). Moderate conjuration; CL 6th."
+
+[[equipment]]
+id = "Spellguard Rings"
+name = "Spellguard Rings"
+cost_gp = 4000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Magic", "Ring"]
+page = 127
+summary = "Matched gold (caster) and bronze (ally) ring pair; 3/day swift action makes the bronze ring wearer immune to spells cast by the gold ring wearer within 1 round. Moderate abjuration; CL 7th."
+
+# ==============================================================================
+# Rods (12)
+# ==============================================================================
+
+[[equipment]]
+id = "Rod of Eldritch Power (Least)"
+name = "Rod of Eldritch Power (Least)"
+cost_gp = 4000.0
+weight_lb = 5.0
+slot = "none"
+type_tags = ["Magic", "Rod"]
+page = 127
+summary = "Contains one specific least blast shape or eldritch essence invocation; 5/day apply it to your eldritch blast while held (normal 1 shape + 1 essence limit applies). Faint (no school); CL 1st."
+
+[[equipment]]
+id = "Rod of Eldritch Power (Lesser)"
+name = "Rod of Eldritch Power (Lesser)"
+cost_gp = 16000.0
+weight_lb = 5.0
+slot = "none"
+type_tags = ["Magic", "Rod"]
+page = 127
+summary = "Contains one specific lesser blast shape or eldritch essence invocation; 5/day apply it to your eldritch blast while held. Moderate (no school); CL 6th."
+
+[[equipment]]
+id = "Rod of Eldritch Power (Greater)"
+name = "Rod of Eldritch Power (Greater)"
+cost_gp = 36000.0
+weight_lb = 5.0
+slot = "none"
+type_tags = ["Magic", "Rod"]
+page = 127
+summary = "Contains one specific greater blast shape or eldritch essence invocation; 5/day apply it to your eldritch blast while held. Moderate (no school); CL 11th."
+
+[[equipment]]
+id = "Rod of Eldritch Power (Dark)"
+name = "Rod of Eldritch Power (Dark)"
+cost_gp = 64000.0
+weight_lb = 5.0
+slot = "none"
+type_tags = ["Magic", "Rod"]
+page = 127
+summary = "Contains one specific dark blast shape or eldritch essence invocation; 5/day apply it to your eldritch blast while held. Strong (no school); CL 16th."
+
+[[equipment]]
+id = "Rod of Elemental Might"
+name = "Rod of Elemental Might"
+cost_gp = 9600.0
+weight_lb = 5.0
+slot = "none"
+type_tags = ["Magic", "Rod"]
+page = 128
+summary = "While held by a Wu Jen with Elemental Mastery, grants Elemental Mastery (+2 CL on spells of that element, +2 competence on saves vs. that element) for the rod's attuned element if not already mastered. Moderate (no school); CL 17th."
+
+[[equipment]]
+id = "Rod of Magical Precision"
+name = "Rod of Magical Precision"
+cost_gp = 12000.0
+weight_lb = 5.0
+slot = "none"
+type_tags = ["Magic", "Rod"]
+page = 128
+summary = "While held, spell and SLA ranged attacks ignore the -4 penalty for firing into melee; 3/day swift action ignore concealment or total concealment miss chance on a spell/SLA ranged attack. Faint divination; CL 3rd."
+
+[[equipment]]
+id = "Rod of Many Wands"
+name = "Rod of Many Wands"
+cost_gp = 27000.0
+weight_lb = 5.0
+slot = "none"
+type_tags = ["Magic", "Rod"]
+page = 128
+summary = "Holds up to 3 wands; full-round action fires all loaded wands simultaneously, draining N charges from each wand where N equals the number of wands loaded (1–3). Moderate (no school); CL 17th."
+
+[[equipment]]
+id = "Rod of Shadowblending"
+name = "Rod of Shadowblending"
+cost_gp = 9000.0
+weight_lb = 5.0
+slot = "none"
+type_tags = ["Magic", "Rod"]
+page = 128
+summary = "3/day while held, convert a casting of minor image or major image into shadow conjuration, or major image into shadow evocation. Moderate illusion; CL 9th."
+
+[[equipment]]
+id = "Rod of Spell Channeling (Lesser)"
+name = "Rod of Spell Channeling (Lesser)"
+cost_gp = 9000.0
+weight_lb = 5.0
+slot = "none"
+type_tags = ["Magic", "Rod"]
+page = 129
+summary = "3/day cast a spell of 3rd level or lower (range > touch/0 ft.) originating from your familiar instead of yourself (both must have line of sight to targets). Strong (no school); CL 17th."
+
+[[equipment]]
+id = "Rod of Spell Channeling"
+name = "Rod of Spell Channeling"
+cost_gp = 32000.0
+weight_lb = 5.0
+slot = "none"
+type_tags = ["Magic", "Rod"]
+page = 129
+summary = "3/day cast a spell of 6th level or lower (range > touch/0 ft.) originating from your familiar instead of yourself (both must have line of sight to targets). Strong (no school); CL 17th."
+
+[[equipment]]
+id = "Rod of Spell Channeling (Greater)"
+name = "Rod of Spell Channeling (Greater)"
+cost_gp = 73000.0
+weight_lb = 5.0
+slot = "none"
+type_tags = ["Magic", "Rod"]
+page = 129
+summary = "3/day cast a spell of 9th level or lower (range > touch/0 ft.) originating from your familiar instead of yourself (both must have line of sight to targets). Strong (no school); CL 17th."
+
+[[equipment]]
+id = "Rod of Spellholding"
+name = "Rod of Spellholding"
+cost_gp = 9000.0
+weight_lb = 5.0
+slot = "none"
+type_tags = ["Magic", "Rod"]
+page = 129
+summary = "Store 1 cast touch spell inside the rod for up to 6 minutes while held, freeing you to cast other spells or touch creatures; deliver stored spell via 1 std melee touch attack. Moderate (no school); CL 6th."
+
+[[equipment]]
+id = "Warbringer's Rod"
+name = "Warbringer's Rod"
+cost_gp = 8312.0
+weight_lb = 5.0
+slot = "weapon"
+type_tags = ["Magic", "Rod", "Weapon", "Simple", "Melee", "Bludgeoning", "Mace"]
+damage = "1d8"
+crit_mult = "x2"
+crit_range = 1
+wield = "OneHanded"
+proficiency = "WEAPON|Mace (Heavy)"
+page = 129
+summary = "Functions as a +1 heavy mace benefiting from any weapon-specific feats you possess; 1/day standard action casts both bear's endurance and bull's strength on you simultaneously while held. Faint transmutation; CL 5th."
+
+# ==============================================================================
+# Staffs (8)
+# ==============================================================================
+
+[[equipment]]
+id = "Assassin's Staff"
+name = "Assassin's Staff"
+cost_gp = 39000.0
+weight_lb = 5.0
+slot = "none"
+type_tags = ["Magic", "Staff", "Charged"]
+page = 130
+summary = "50-charge staff: pall of twilight (1 charge), vital strike (1 charge), deathsight (2 charges), unseen strike (2 charges). Moderate divination and illusion; CL 8th."
+
+[[equipment]]
+id = "Dreamstaff"
+name = "Dreamstaff"
+cost_gp = 54000.0
+weight_lb = 5.0
+slot = "none"
+type_tags = ["Magic", "Staff", "Charged"]
+page = 130
+summary = "50-charge staff: deep slumber (1 charge), endless slumber (2 charges), dream (3 charges), nightmare (3 charges). Moderate enchantment and illusion; CL 11th."
+
+[[equipment]]
+id = "Magebane Staff"
+name = "Magebane Staff"
+cost_gp = 37000.0
+weight_lb = 5.0
+slot = "none"
+type_tags = ["Magic", "Staff", "Charged"]
+page = 130
+summary = "50-charge staff: arcane turmoil (1 charge), Nystul's magic aura (1 charge), break enchantment (2 charges), Otiluke's suppressing field (2 charges). Moderate abjuration; CL 9th."
+
+[[equipment]]
+id = "Magebane Staff (Greater)"
+name = "Magebane Staff (Greater)"
+cost_gp = 56000.0
+weight_lb = 5.0
+slot = "none"
+type_tags = ["Magic", "Staff", "Charged"]
+page = 130
+summary = "50-charge staff: arcane turmoil (1 charge), Nystul's magic aura (1 charge), break enchantment (2 charges), Otiluke's suppressing field (2 charges), Mordenkainen's disjunction (4 charges). Strong abjuration; CL 17th."
+
+[[equipment]]
+id = "Staff of Lifeless Touch"
+name = "Staff of Lifeless Touch"
+cost_gp = 38250.0
+weight_lb = 5.0
+slot = "none"
+type_tags = ["Magic", "Staff", "Charged"]
+page = 130
+summary = "50-charge staff: ghoul touch (1 charge), spectral hand (1 charge), vampiric touch (2 charges), cryptwarden's grasp (3 charges), touch of Vecna (3 charges). Strong necromancy; CL 13th."
+
+[[equipment]]
+id = "Staff of Malediction"
+name = "Staff of Malediction"
+cost_gp = 67575.0
+weight_lb = 5.0
+slot = "none"
+type_tags = ["Magic", "Staff", "Charged"]
+page = 131
+summary = "50-charge staff: death's call (1 charge), suggestion (1 charge), Vecna's malevolent whisper (2 charges), wail of the banshee (5 charges). Strong enchantment and necromancy; CL 17th."
+
+[[equipment]]
+id = "Staff of Ooze"
+name = "Staff of Ooze"
+cost_gp = 27000.0
+weight_lb = 5.0
+slot = "none"
+type_tags = ["Magic", "Staff", "Charged"]
+page = 131
+summary = "50-charge staff: grease (1 charge), incendiary slime (1 charge), resinous tar (1 charge), caustic mire (2 charges). Moderate conjuration; CL 7th."
+
+[[equipment]]
+id = "Staff of Tricks"
+name = "Staff of Tricks"
+cost_gp = 13500.0
+weight_lb = 5.0
+slot = "none"
+type_tags = ["Magic", "Staff", "Charged"]
+page = 131
+summary = "50-charge staff: summon component (1 charge), summon instrument (1 charge), unseen servant (1 charge), summon weapon (2 charges). Moderate conjuration; CL 8th."
+
+# ==============================================================================
+# Wondrous Items (14)
+# ==============================================================================
+
+[[equipment]]
+id = "Amulet of Spell Conversion"
+name = "Amulet of Spell Conversion"
+cost_gp = 18000.0
+weight_lb = 1.0
+slot = "neck"
+type_tags = ["Magic", "Wondrous", "Amulet"]
+page = 132
+summary = "1/day full-round action: swap one prepared Wizard spell for another spell of equal or lower level scribed in your spellbook. Moderate (no school); CL 11th."
+
+[[equipment]]
+id = "Cloak of Comfort +1"
+name = "Cloak of Comfort +1"
+cost_gp = 3000.0
+weight_lb = 2.0
+slot = "none"
+type_tags = ["Magic", "Wondrous", "Cape"]
+page = 132
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SAVE.Fortitude,Reflex,Will", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Resistance", source = { source = "complete_mage", reason = "Cloak of Comfort +1" } } }, source = { source = "complete_mage", reason = "Cloak of Comfort +1" } },
+]
+summary = "Grants +1 resistance bonus on all saves and continuous endure elements for wearer and allies within 30 ft. Faint abjuration; CL 3rd."
+
+[[equipment]]
+id = "Cloak of Comfort +2"
+name = "Cloak of Comfort +2"
+cost_gp = 6000.0
+weight_lb = 2.0
+slot = "none"
+type_tags = ["Magic", "Wondrous", "Cape"]
+page = 132
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SAVE.Fortitude,Reflex,Will", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Resistance", source = { source = "complete_mage", reason = "Cloak of Comfort +2" } } }, source = { source = "complete_mage", reason = "Cloak of Comfort +2" } },
+]
+summary = "Grants +2 resistance bonus on all saves and continuous endure elements for wearer and allies within 30 ft. Faint abjuration; CL 3rd."
+
+[[equipment]]
+id = "Cloak of Comfort +3"
+name = "Cloak of Comfort +3"
+cost_gp = 11000.0
+weight_lb = 2.0
+slot = "none"
+type_tags = ["Magic", "Wondrous", "Cape"]
+page = 132
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SAVE.Fortitude,Reflex,Will", operation = "add", value = { numerator = 3, denominator = 1 }, bonus_type = "Resistance", source = { source = "complete_mage", reason = "Cloak of Comfort +3" } } }, source = { source = "complete_mage", reason = "Cloak of Comfort +3" } },
+]
+summary = "Grants +3 resistance bonus on all saves and continuous endure elements for wearer and allies within 30 ft. Faint abjuration; CL 3rd."
+
+[[equipment]]
+id = "Cloak of Comfort +4"
+name = "Cloak of Comfort +4"
+cost_gp = 18000.0
+weight_lb = 2.0
+slot = "none"
+type_tags = ["Magic", "Wondrous", "Cape"]
+page = 132
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SAVE.Fortitude,Reflex,Will", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Resistance", source = { source = "complete_mage", reason = "Cloak of Comfort +4" } } }, source = { source = "complete_mage", reason = "Cloak of Comfort +4" } },
+]
+summary = "Grants +4 resistance bonus on all saves and continuous endure elements for wearer and allies within 30 ft. Faint abjuration; CL 3rd."
+
+[[equipment]]
+id = "Cloak of Comfort +5"
+name = "Cloak of Comfort +5"
+cost_gp = 27000.0
+weight_lb = 2.0
+slot = "none"
+type_tags = ["Magic", "Wondrous", "Cape"]
+page = 132
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SAVE.Fortitude,Reflex,Will", operation = "add", value = { numerator = 5, denominator = 1 }, bonus_type = "Resistance", source = { source = "complete_mage", reason = "Cloak of Comfort +5" } } }, source = { source = "complete_mage", reason = "Cloak of Comfort +5" } },
+]
+summary = "Grants +5 resistance bonus on all saves and continuous endure elements for wearer and allies within 30 ft. Faint abjuration; CL 3rd."
+
+[[equipment]]
+id = "Familiar's Belt"
+name = "Familiar's Belt"
+cost_gp = 6000.0
+weight_lb = 3.0
+slot = "waist"
+type_tags = ["Magic", "Wondrous", "Belt"]
+page = 132
+summary = "1/day standard action: instantly teleport your Tiny or smaller familiar from anywhere on the same plane into the belt's pouch. Moderate conjuration; CL 11th."
+
+[[equipment]]
+id = "Heward's Fortifying Bedroll"
+name = "Heward's Fortifying Bedroll"
+cost_gp = 3000.0
+weight_lb = 2.0
+slot = "none"
+type_tags = ["Magic", "Wondrous"]
+page = 132
+summary = "Provides the benefits of 8 hours of rest (natural healing, fatigue/exhaustion recovery, and arcane spell preparation) in 1 hour; 48-hour cooldown per creature (8-hour recent-cast limit still applies). Faint transmutation; CL 3rd."
+
+[[equipment]]
+id = "Horizon Goggles"
+name = "Horizon Goggles"
+cost_gp = 8000.0
+weight_lb = 0.0
+slot = "none"
+type_tags = ["Magic", "Wondrous", "Eyegear"]
+page = 133
+summary = "Grants Far Shot (+50% projectile range increment, +100% thrown range increment) and increases range of ranged-attack spells and SLAs by +50%. Faint divination; CL 3rd."
+
+[[equipment]]
+id = "Metamagic Wandgrip"
+name = "Metamagic Wandgrip"
+cost_gp = 6000.0
+weight_lb = 0.0
+slot = "none"
+type_tags = ["Magic", "Wondrous"]
+page = 133
+summary = "3/day apply one known metamagic feat to a wand mounted in the grip by expending extra wand charges equal to the metamagic slot adjustment (as Metamagic Spell Trigger). Moderate transmutation; CL 6th."
+
+[[equipment]]
+id = "Murderer's Gloves"
+name = "Murderer's Gloves"
+cost_gp = 16000.0
+weight_lb = 1.0
+slot = "hands"
+type_tags = ["Magic", "Wondrous", "Glove"]
+page = 133
+summary = "3/day upon delivering sneak attack, skirmish, or sudden strike damage, turn invisible (as invisibility) for 1 round. Moderate illusion; CL 7th."
+
+[[equipment]]
+id = "Quill of Scribing"
+name = "Quill of Scribing"
+cost_gp = 1750.0
+weight_lb = 0.0
+slot = "none"
+type_tags = ["Magic", "Wondrous"]
+page = 133
+summary = "Animates to scribe a scroll of one spell you know unattended while you rest or adventure (still requires normal gp, XP, Scribe Scroll feat, and crafting time). Faint (no school); CL 1st."
+
+[[equipment]]
+id = "Steadying Robe"
+name = "Steadying Robe"
+cost_gp = 1000.0
+weight_lb = 1.0
+slot = "body"
+type_tags = ["Magic", "Wondrous", "Robe"]
+page = 134
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Balance", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Competence", source = { source = "complete_mage", reason = "Steadying Robe" } } }, source = { source = "complete_mage", reason = "Steadying Robe" } },
+]
+summary = "Negates Concentration checks caused by vigorous, violent, or extremely violent motion while casting, and grants +2 competence bonus on Balance checks. Faint transmutation; CL 1st."
+
+[[equipment]]
+id = "Stormstrider Boots"
+name = "Stormstrider Boots"
+cost_gp = 18000.0
+weight_lb = 2.0
+slot = "feet"
+type_tags = ["Magic", "Wondrous", "Boot"]
+page = 134
+summary = "Continually grants +5 ft. enhancement bonus to land speed; 1/day during a Spring Attack become lightning to pass through occupied squares dealing 9d6 electricity damage (Ref DC 17 half, 1/creature). Moderate transmutation; CL 9th."
+
+# ==============================================================================
+# Alchemical Items (5)
+# ==============================================================================
+
+[[equipment]]
+id = "Auran Mask"
+name = "Auran Mask"
+cost_gp = 60.0
+weight_lb = 0.0
+slot = "none"
+type_tags = ["Alchemical", "Consumable"]
+page = 134
+summary = "Single-use breathing mask (move action to don; 1 hour in air or up to 10 minutes underwater): +5 circumstance bonus on Fortitude saves vs. inhaled toxins and water breathing."
+
+[[equipment]]
+id = "Crackle Powder"
+name = "Crackle Powder"
+cost_gp = 30.0
+weight_lb = 0.0
+slot = "none"
+type_tags = ["Alchemical", "Consumable"]
+page = 134
+summary = "Full-round action spreads packet across a 5-ft.-radius area for 1 hour, imposing a -10 penalty on Move Silently checks through that area."
+
+[[equipment]]
+id = "Fast Torch"
+name = "Fast Torch"
+cost_gp = 5.0
+weight_lb = 0.5
+slot = "none"
+type_tags = ["Alchemical", "Consumable"]
+page = 134
+summary = "Swift action breaks wax seal to ignite for 10 minutes (30-ft. bright light, 60-ft. shadowy; stays lit in high winds or underwater once lit)."
+
+[[equipment]]
+id = "Screaming Flask"
+name = "Screaming Flask"
+cost_gp = 40.0
+weight_lb = 1.0
+slot = "none"
+type_tags = ["Alchemical", "Consumable"]
+page = 135
+summary = "Pulling ripcord unleashes a 15-ft. cone sonic shriek dealing 1d8 sonic damage and deafening creatures for 1 minute (Fort DC 15 negates)."
+
+[[equipment]]
+id = "Weeping Flask"
+name = "Weeping Flask"
+cost_gp = 50.0
+weight_lb = 0.0
+slot = "none"
+type_tags = ["Alchemical"]
+page = 135
+summary = "Alchemical half-gallon waterskin that generates 8 oz. of potable water per hour when unsealed (fills in 8 hours)."
+
+# ==============================================================================
+# Optional Material Components (10)
+# ==============================================================================
+
+[[equipment]]
+id = "Angel Down"
+name = "Angel Down"
+cost_gp = 100.0
+weight_lb = 0.0
+slot = "none"
+type_tags = ["Alchemical", "SpellComponent", "Consumable"]
+page = 135
+summary = "Optional material component (1 dose per spell level): doubles duration of an Abjuration spell as Extend Spell without slot increase."
+
+[[equipment]]
+id = "Devil's Eye"
+name = "Devil's Eye"
+cost_gp = 150.0
+weight_lb = 0.1
+slot = "none"
+type_tags = ["Alchemical", "SpellComponent", "Consumable"]
+page = 135
+summary = "Optional material component (1 dose per spell level): increases effective spell level of a Divination spell by +1 as Heighten Spell without slot increase."
+
+[[equipment]]
+id = "Dragon's Tear"
+name = "Dragon's Tear"
+cost_gp = 200.0
+weight_lb = 0.0
+slot = "none"
+type_tags = ["Alchemical", "SpellComponent", "Consumable"]
+page = 136
+summary = "Optional material component (1 dose per spell level): increases effective spell level of a [Fire] or [Mind-Affecting] spell by +1 as Heighten Spell without slot increase."
+
+[[equipment]]
+id = "Fairy Button"
+name = "Fairy Button"
+cost_gp = 200.0
+weight_lb = 0.1
+slot = "none"
+type_tags = ["Alchemical", "SpellComponent", "Consumable"]
+page = 136
+summary = "Optional material component (1 dose per spell level): doubles area of an Illusion spell as Widen Spell without slot increase."
+
+[[equipment]]
+id = "Fairy Dust"
+name = "Fairy Dust"
+cost_gp = 100.0
+weight_lb = 0.0
+slot = "none"
+type_tags = ["Alchemical", "SpellComponent", "Consumable"]
+page = 136
+summary = "Optional material component (1 dose per spell level): doubles duration of a Transmutation spell as Extend Spell without slot increase."
+
+[[equipment]]
+id = "Golden Desert Honey"
+name = "Golden Desert Honey"
+cost_gp = 300.0
+weight_lb = 0.0
+slot = "none"
+type_tags = ["Alchemical", "SpellComponent", "Consumable"]
+page = 136
+summary = "Optional material component (1 dose per spell level): reduces casting time of a 1-round Conjuration (Summoning) spell to 1 standard action (as Rapid Spell)."
+
+[[equipment]]
+id = "Possibility Dust"
+name = "Possibility Dust"
+cost_gp = 100.0
+weight_lb = 0.0
+slot = "none"
+type_tags = ["Alchemical", "SpellComponent", "Consumable"]
+page = 136
+summary = "Optional material component (1 dose per spell level): doubles duration of a Conjuration (Creation) spell as Extend Spell without slot increase."
+
+[[equipment]]
+id = "Primal Essence"
+name = "Primal Essence"
+cost_gp = 150.0
+weight_lb = 0.0
+slot = "none"
+type_tags = ["Alchemical", "SpellComponent", "Consumable"]
+page = 136
+summary = "Optional material component: each pinch substitutes for up to 100 gp of any costly material component (not focuses; pinches stack additively)."
+
+[[equipment]]
+id = "Serpent's Tongue"
+name = "Serpent's Tongue"
+cost_gp = 120.0
+weight_lb = 0.0
+slot = "none"
+type_tags = ["Alchemical", "SpellComponent", "Consumable"]
+page = 136
+summary = "Optional material component (1 dose per spell level): doubles duration of an Enchantment spell as Extend Spell without slot increase."
+
+[[equipment]]
+id = "Singing Shell"
+name = "Singing Shell"
+cost_gp = 200.0
+weight_lb = 0.0
+slot = "none"
+type_tags = ["Alchemical", "SpellComponent", "Consumable"]
+page = 136
+summary = "Optional material component (1 dose per spell level): doubles area of an area [Sonic] spell (as Widen Spell) or doubles range of a non-area [Sonic] spell (as Enlarge Spell)."

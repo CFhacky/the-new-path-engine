@@ -1,0 +1,1720 @@
+format = "gladius.module"
+
+# ==============================================================================
+# Special Psionic Materials (Chapter 6, pp. 163, 166)
+# ==============================================================================
+
+[[equipment_modifiers]]
+id = "Crystal (Weapon)"
+name = "Crystal (Mundane Weapon)"
+cost_gp = 300.0
+type_tags = ["BaseMaterial", "MasterworkQuality", "Psionic", "Weapon"]
+item_types = ["Crystal", "Masterwork"]
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "COMBAT.TOHIT", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Enhancement", source = { source = "expanded_psionics_handbook", reason = "Crystal masterwork weapon" } } }, source = { source = "expanded_psionics_handbook", reason = "Crystal masterwork weapon" } },
+]
+page = 166
+summary = "Hardness 8, 25 hp/inch; nonmetallic crystal (immune to rust and metal-affecting spells/powers); always masterwork (+1 enhancement to attack included; +300 gp)."
+
+[[equipment_modifiers]]
+id = "Crystal (Ammunition)"
+name = "Crystal (Mundane Ammunition)"
+cost_gp = 6.0
+type_tags = ["BaseMaterial", "MasterworkQuality", "Psionic", "Ammunition"]
+item_types = ["Crystal", "Masterwork"]
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "COMBAT.TOHIT", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Enhancement", source = { source = "expanded_psionics_handbook", reason = "Crystal masterwork ammunition" } } }, source = { source = "expanded_psionics_handbook", reason = "Crystal masterwork ammunition" } },
+]
+page = 166
+summary = "Hardness 8, 25 hp/inch; nonmetallic crystal ammunition; always masterwork (+1 enhancement to attack included; +6 gp per piece)."
+
+[[equipment_modifiers]]
+id = "Crystal (Armor)"
+name = "Crystal (Mundane Armor)"
+cost_gp = 150.0
+type_tags = ["BaseMaterial", "MasterworkQuality", "Psionic", "Armor"]
+item_types = ["Crystal", "Masterwork"]
+armor_check_penalty_delta = 1
+page = 163
+summary = "Hardness 8, 25 hp/inch; nonmetallic crystal armor (immune to rust and metal-targeting effects; Druid-legal); always masterwork (ACP lessened by 1; +150 gp)."
+
+[[equipment_modifiers]]
+id = "Crystal (Shield)"
+name = "Crystal (Mundane Shield)"
+cost_gp = 150.0
+type_tags = ["BaseMaterial", "MasterworkQuality", "Psionic", "Shield"]
+item_types = ["Crystal", "Masterwork"]
+armor_check_penalty_delta = 1
+page = 163
+summary = "Hardness 8, 25 hp/inch; nonmetallic crystal shield (immune to rust and metal-targeting effects); always masterwork (ACP lessened by 1; +150 gp)."
+
+[[equipment_modifiers]]
+id = "Deep Crystal (Weapon)"
+name = "Deep Crystal (Weapon)"
+cost_gp = 1000.0
+type_tags = ["BaseMaterial", "MasterworkQuality", "Psionic", "Weapon"]
+item_types = ["Crystal", "DeepCrystal", "Masterwork"]
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "COMBAT.TOHIT", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Enhancement", source = { source = "expanded_psionics_handbook", reason = "Deep Crystal masterwork weapon" } } }, source = { source = "expanded_psionics_handbook", reason = "Deep Crystal masterwork weapon" } },
+]
+page = 166
+summary = "Hardness 10, 30 hp/inch; psionically resonant crystal (+1,000 gp, masterwork included); free action channel 2 PP so next hit within 1 minute deals +2d6 bonus damage."
+
+[[equipment_modifiers]]
+id = "Deep Crystal (Ammunition)"
+name = "Deep Crystal (Ammunition)"
+cost_gp = 20.0
+type_tags = ["BaseMaterial", "MasterworkQuality", "Psionic", "Ammunition"]
+item_types = ["Crystal", "DeepCrystal", "Masterwork"]
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "COMBAT.TOHIT", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Enhancement", source = { source = "expanded_psionics_handbook", reason = "Deep Crystal masterwork ammunition" } } }, source = { source = "expanded_psionics_handbook", reason = "Deep Crystal masterwork ammunition" } },
+]
+page = 166
+summary = "Hardness 10, 30 hp/inch; psionically resonant crystal ammunition (+20 gp/piece, masterwork included); free action channel 2 PP before firing for +2d6 bonus damage on hit."
+
+# ==============================================================================
+# Psionic Armor & Shield Special Abilities (Chapter 6, Tables 6-3 & 6-4, pp. 162–163)
+# ==============================================================================
+
+[[equipment_modifiers]]
+id = "Aporter"
+name = "Aporter"
+cost_gp = 40320.0
+type_tags = ["Psionic", "Armor", "Shield"]
+item_types = ["Enhancement", "Psionic"]
+summary = "2/day standard action mental command: teleport wearer and gear up to 800 ft. as Psionic Dimension Door (ML 7th)."
+page = 162
+
+[[equipment_modifiers]]
+id = "Averter"
+name = "Averter"
+cost_gp = 12960.0
+type_tags = ["Psionic", "Shield"]
+item_types = ["Enhancement", "Psionic", "Shield"]
+summary = "3/day standard action command: foes within 30 ft. must pass Will DC 14 or refuse to approach within 30 ft. as Aversion (ML 3rd)."
+page = 162
+
+[[equipment_modifiers]]
+id = "Ectoplasmic"
+name = "Ectoplasmic"
+cost_gp = 10800.0
+type_tags = ["Psionic", "Armor"]
+item_types = ["Enhancement", "Psionic", "Armor"]
+summary = "Convert wearer and gear into Ectoplasmic Form for up to 5 minutes/day (need not be consecutive; ML 5th)."
+page = 162
+
+[[equipment_modifiers]]
+id = "Floating"
+name = "Floating"
+cost_gp = 4000.0
+type_tags = ["Psionic", "Armor"]
+item_types = ["Enhancement", "Psionic", "Armor"]
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Swim", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Circumstance", source = { source = "expanded_psionics_handbook", reason = "Floating armor" } } }, source = { source = "expanded_psionics_handbook", reason = "Floating armor" } },
+]
+summary = "Continuous: eliminates armor check penalty on Swim checks and grants +4 circumstance bonus on Swim checks (ML 4th)."
+page = 162
+
+[[equipment_modifiers]]
+id = "Gleaming"
+name = "Gleaming"
+plus = 3
+type_tags = ["Psionic", "Armor"]
+item_types = ["Enhancement", "Psionic", "Armor"]
+summary = "Continuous: multicolored flashes distort wearer's outline, granting a 20% concealment miss chance even in darkness (pierced only by True Seeing; ML 5th)."
+page = 162
+
+[[equipment_modifiers]]
+id = "Heartening"
+name = "Heartening"
+cost_gp = 720.0
+type_tags = ["Psionic", "Shield"]
+item_types = ["Enhancement", "Psionic", "Shield"]
+summary = "1/day standard action command: grant wielder up to 5 temporary hit points lasting up to 4 minutes as Vigor (ML 4th)."
+page = 162
+
+[[equipment_modifiers]]
+id = "Landing"
+name = "Landing"
+cost_gp = 4000.0
+type_tags = ["Psionic", "Armor"]
+item_types = ["Enhancement", "Psionic", "Armor"]
+summary = "Continuous: ignore damage from the first 60 ft. of any fall and always land upright on your feet (ML 4th)."
+page = 162
+
+[[equipment_modifiers]]
+id = "Linked"
+name = "Linked"
+cost_gp = 6000.0
+type_tags = ["Psionic", "Armor", "Shield"]
+item_types = ["Enhancement", "Psionic"]
+summary = "Standard action: establish telepathic Mindlink with all other wearers of Linked armor or shields within 10 miles (ML 6th)."
+page = 162
+
+[[equipment_modifiers]]
+id = "Manifester (Shield)"
+name = "Manifester (Shield)"
+cost_gp = 10800.0
+type_tags = ["Psionic", "Shield"]
+item_types = ["Enhancement", "Psionic", "Shield"]
+summary = "Generates 3 power points once per day usable toward manifesting a single power (all 3 PP must be spent on one manifestation; ML 6th)."
+page = 162
+
+[[equipment_modifiers]]
+id = "Mindarmor"
+name = "Mindarmor"
+cost_gp = 24000.0
+type_tags = ["Psionic", "Armor", "Shield"]
+item_types = ["Enhancement", "Psionic"]
+summary = "Continuous: +4 insight bonus on Will saving throws against all mind-affecting and compulsion powers/spells (ML 7th)."
+page = 163
+
+[[equipment_modifiers]]
+id = "Phasing"
+name = "Phasing"
+cost_gp = 65520.0
+type_tags = ["Psionic", "Armor"]
+item_types = ["Enhancement", "Psionic", "Armor"]
+summary = "Move through up to 60 ft. total per day of wooden, plaster, or stone barriers as Psionic Phase Door (ML 13th)."
+page = 163
+
+[[equipment_modifiers]]
+id = "Power Resistance (13)"
+name = "Power Resistance (13)"
+plus = 2
+spell_resistance = "13"
+type_tags = ["Psionic", "Armor", "Shield"]
+item_types = ["Enhancement", "Psionic"]
+summary = "Continuous: grants wearer power resistance 13 while worn (ML 9th)."
+page = 163
+
+[[equipment_modifiers]]
+id = "Power Resistance (15)"
+name = "Power Resistance (15)"
+plus = 3
+spell_resistance = "15"
+type_tags = ["Psionic", "Armor", "Shield"]
+item_types = ["Enhancement", "Psionic"]
+summary = "Continuous: grants wearer power resistance 15 while worn (ML 9th)."
+page = 163
+
+[[equipment_modifiers]]
+id = "Power Resistance (17)"
+name = "Power Resistance (17)"
+plus = 4
+spell_resistance = "17"
+type_tags = ["Psionic", "Armor", "Shield"]
+item_types = ["Enhancement", "Psionic"]
+summary = "Continuous: grants wearer power resistance 17 while worn (ML 9th)."
+page = 163
+
+[[equipment_modifiers]]
+id = "Power Resistance (19)"
+name = "Power Resistance (19)"
+plus = 5
+spell_resistance = "19"
+type_tags = ["Psionic", "Armor", "Shield"]
+item_types = ["Enhancement", "Psionic"]
+summary = "Continuous: grants wearer power resistance 19 while worn (ML 9th)."
+page = 163
+
+[[equipment_modifiers]]
+id = "Quickness"
+name = "Quickness"
+plus = 1
+type_tags = ["Psionic", "Armor"]
+item_types = ["Enhancement", "Psionic", "Armor"]
+summary = "Continuous: grants +5-ft. enhancement bonus to wearer's land speed (ML 4th)."
+page = 163
+
+[[equipment_modifiers]]
+id = "Radiant"
+name = "Radiant"
+plus = 4
+type_tags = ["Psionic", "Armor"]
+item_types = ["Enhancement", "Psionic", "Armor"]
+summary = "Continuous: grants resistance 10 against acid, cold, electricity, and fire; radiates bright light in a 60-ft. radius for 1 round per point of energy absorbed (ML 9th)."
+page = 163
+
+[[equipment_modifiers]]
+id = "Ranged"
+name = "Ranged"
+plus = 1
+type_tags = ["Psionic", "Shield"]
+item_types = ["Enhancement", "Psionic", "Shield"]
+summary = "Light or heavy shield can be thrown with a 30-ft. range increment (Small 1d6, Medium 1d8 + Str + enhancement), flying back to wielder's arm before next turn (ML 5th)."
+page = 163
+
+[[equipment_modifiers]]
+id = "Seeing"
+name = "Seeing"
+cost_gp = 6000.0
+type_tags = ["Psionic", "Armor"]
+item_types = ["Enhancement", "Psionic", "Armor"]
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Spot", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Enhancement", source = { source = "expanded_psionics_handbook", reason = "Seeing armor" } } }, source = { source = "expanded_psionics_handbook", reason = "Seeing armor" } },
+]
+summary = "Continuous: expanded field of vision grants +1 enhancement on Spot checks and reduces flankers' attack bonus to +1, at a -2 penalty on saves vs. gaze attacks (ML 5th)."
+page = 163
+
+[[equipment_modifiers]]
+id = "Time Buttress"
+name = "Time Buttress"
+plus = 5
+type_tags = ["Psionic", "Shield"]
+item_types = ["Enhancement", "Psionic", "Shield"]
+summary = "1/day standard action: renders wielder invulnerable until end of next turn as Timeless Body (ML 17th)."
+page = 163
+
+[[equipment_modifiers]]
+id = "Vanishing"
+name = "Vanishing"
+plus = 3
+type_tags = ["Psionic", "Armor", "Shield"]
+item_types = ["Enhancement", "Psionic"]
+summary = "2/day standard action: erases wearer from one creature's awareness as Cloud Mind (ML 5th)."
+page = 163
+
+[[equipment_modifiers]]
+id = "Wall"
+name = "Wall"
+cost_gp = 20160.0
+type_tags = ["Psionic", "Shield"]
+item_types = ["Enhancement", "Psionic", "Shield"]
+summary = "1/day standard action (drop shield): creates a Wall of Ectoplasm (up to twelve 10-ft. squares or 12-ft.-radius sphere/hemisphere) lasting up to 7 minutes or until picked up (ML 7th)."
+page = 163
+
+# ==============================================================================
+# Psionic Weapon Special Abilities (Chapter 6, Tables 6-6 & 6-7, pp. 164–166)
+# ==============================================================================
+
+[[equipment_modifiers]]
+id = "Bodyfeeder"
+name = "Bodyfeeder"
+plus = 3
+type_tags = ["Psionic", "Weapon", "Melee"]
+item_types = ["Enhancement", "Psionic", "Weapon"]
+summary = "On a successful critical hit, grants wielder temporary hit points equal to total damage dealt for 10 minutes (does not stack; ML 12th)."
+page = 164
+
+[[equipment_modifiers]]
+id = "Collision"
+name = "Collision"
+plus = 2
+type_tags = ["Psionic", "Weapon", "Ammunition"]
+item_types = ["Enhancement", "Psionic"]
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "COMBAT.DAMAGE", operation = "add", value = { numerator = 5, denominator = 1 }, bonus_type = "Untyped", source = { source = "expanded_psionics_handbook", reason = "Collision planar mass" } } }, source = { source = "expanded_psionics_handbook", reason = "Collision planar mass" } },
+]
+summary = "Planar mass surge at impact deals a flat +5 points of bonus weapon damage on every successful hit (ML 10th)."
+page = 165
+
+[[equipment_modifiers]]
+id = "Coup de Grace"
+name = "Coup de Grace"
+plus = 5
+type_tags = ["Psionic", "Weapon", "Ammunition"]
+item_types = ["Enhancement", "Psionic"]
+summary = "On a critical hit, target must pass Will DC 27 or become paralyzed for 1 round (mind-affecting); melee version also grants 1/day Telekinetic Thrust on adjacent allies/foes (ML 17th)."
+page = 165
+
+[[equipment_modifiers]]
+id = "Dislocator"
+name = "Dislocator"
+plus = 3
+type_tags = ["Psionic", "Weapon", "Ammunition"]
+item_types = ["Enhancement", "Psionic"]
+summary = "3/day expend psionic focus on hit: target must pass Will DC 17 or be teleported 1–100 miles in a random direction (ML 12th)."
+page = 165
+
+[[equipment_modifiers]]
+id = "Dislocator (Greater)"
+name = "Greater Dislocator"
+plus = 4
+type_tags = ["Psionic", "Weapon", "Ammunition"]
+item_types = ["Enhancement", "Psionic"]
+summary = "3/day expend psionic focus on hit: target must pass Will DC 20 or be cast into a random plane of existence (ML 14th)."
+page = 165
+
+[[equipment_modifiers]]
+id = "Dissipater"
+name = "Dissipater"
+plus = 1
+type_tags = ["Psionic", "Weapon", "Melee"]
+item_types = ["Enhancement", "Psionic", "Weapon"]
+summary = "Ignores DR and hardness of ectoplasmic creatures and objects (astral constructs, ectoplasmic walls, creatures in ectoplasmic form) and treats every hit against them as a confirmed critical hit (ML 12th)."
+page = 165
+
+[[equipment_modifiers]]
+id = "Lucky"
+name = "Lucky"
+plus = 1
+type_tags = ["Psionic", "Weapon", "Melee"]
+item_types = ["Enhancement", "Psionic", "Weapon"]
+summary = "1/day free action: reroll one failed attack roll made with this weapon (must keep the reroll; ML 6th)."
+page = 165
+
+[[equipment_modifiers]]
+id = "Manifester (Weapon)"
+name = "Manifester (Weapon)"
+cost_gp = 16000.0
+type_tags = ["Psionic", "Weapon", "Ammunition"]
+item_types = ["Enhancement", "Psionic"]
+summary = "Generates 5 power points once per day usable toward manifesting a single power while drawn/held (all 5 PP must be spent on one manifestation; ML 8th)."
+page = 165
+
+[[equipment_modifiers]]
+id = "Mindcrusher"
+name = "Mindcrusher"
+plus = 2
+type_tags = ["Psionic", "Weapon", "Melee"]
+item_types = ["Enhancement", "Psionic", "Weapon"]
+summary = "Psionic creature struck loses PP equal to half hp damage dealt; a psionic target out of PP (or with psi-like abilities only) must pass Will DC 17 or take 1d2 Wisdom damage (ML 12th)."
+page = 165
+
+[[equipment_modifiers]]
+id = "Mindfeeder"
+name = "Mindfeeder"
+plus = 3
+type_tags = ["Psionic", "Weapon", "Melee"]
+item_types = ["Enhancement", "Psionic", "Weapon"]
+summary = "On a successful critical hit, grants wielder temporary power points equal to total damage dealt for 10 minutes (does not stack; ML 15th)."
+page = 165
+
+[[equipment_modifiers]]
+id = "Parrying"
+name = "Parrying"
+cost_gp = 8000.0
+type_tags = ["Psionic", "Weapon", "Melee"]
+item_types = ["Enhancement", "Psionic", "Weapon"]
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Insight", source = { source = "expanded_psionics_handbook", reason = "Parrying weapon" } } }, source = { source = "expanded_psionics_handbook", reason = "Parrying weapon" } },
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SAVE.ALL", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Insight", source = { source = "expanded_psionics_handbook", reason = "Parrying weapon" } } }, source = { source = "expanded_psionics_handbook", reason = "Parrying weapon" } },
+]
+summary = "Continuous while held in hand: grants +1 insight bonus to AC and +1 insight bonus on all saving throws (ML 5th)."
+page = 165
+
+[[equipment_modifiers]]
+id = "Power Storing"
+name = "Power Storing"
+plus = 1
+type_tags = ["Psionic", "Weapon", "Melee"]
+item_types = ["Enhancement", "Psionic", "Weapon"]
+summary = "Stores one targeted power costing up to 5 PP; on hit, wielder may discharge the stored power directly into the struck target as a free action (ML 12th)."
+page = 165
+
+[[equipment_modifiers]]
+id = "Psibane"
+name = "Psibane"
+plus = 2
+type_tags = ["Psionic", "Weapon", "Ammunition"]
+item_types = ["Enhancement", "Psionic"]
+summary = "Against psionic creatures (PP reserve or PLAs), weapon enhancement bonus is +2 higher and deals +2d6 bonus damage; bestows 1 negative level on any psionic character wielding it (ML 8th)."
+page = 165
+
+[[equipment_modifiers]]
+id = "Psychic"
+name = "Psychic"
+cost_gp = 35000.0
+type_tags = ["Psionic", "Weapon", "Melee"]
+item_types = ["Enhancement", "Psionic", "Weapon"]
+summary = "Weapon enhancement bonus scales dynamically with wielder's current PP reserve: 0 PP (+0), 1–4 PP (+1), 5–29 PP (+2), 30–79 PP (+3), 80–129 PP (+4), 130+ PP (+5) (ML 16th)."
+page = 165
+
+[[equipment_modifiers]]
+id = "Psychokinetic"
+name = "Psychokinetic"
+plus = 1
+type_tags = ["Psionic", "Weapon", "Ammunition"]
+item_types = ["Enhancement", "Psionic"]
+summary = "Sheathes blade/projectile in destructive ectoplasmic energy dealing +1d4 bonus damage unaffected by damage reduction (ML 10th)."
+page = 165
+
+[[equipment_modifiers]]
+id = "Psychokinetic Burst"
+name = "Psychokinetic Burst"
+plus = 2
+type_tags = ["Psionic", "Weapon", "Ammunition"]
+item_types = ["Enhancement", "Psionic"]
+summary = "Functions as Psychokinetic (+1d4 DR-ignoring ectoplasmic damage), plus +1d8 (x2), +2d8 (x3), or +3d8 (x4) ectoplasmic damage on a critical hit (ML 12th)."
+page = 166
+
+[[equipment_modifiers]]
+id = "Soulbreaker"
+name = "Soulbreaker"
+plus = 3
+type_tags = ["Psionic", "Weapon", "Melee"]
+item_types = ["Enhancement", "Psionic", "Weapon"]
+summary = "On a successful critical hit, bestows 1 negative level on the target (Fort DC 18 after 24 hours to remove; ML 12th)."
+page = 166
+
+[[equipment_modifiers]]
+id = "Sundering"
+name = "Sundering"
+plus = 1
+type_tags = ["Psionic", "Weapon", "Melee"]
+item_types = ["Enhancement", "Psionic", "Weapon"]
+summary = "Wielder is treated as possessing Improved Sunder, and 1/day may expend psionic focus to ignore half of an object's hardness as Focused Sunder (ML 4th)."
+page = 166
+
+[[equipment_modifiers]]
+id = "Suppression"
+name = "Suppression"
+plus = 2
+type_tags = ["Psionic", "Weapon", "Ammunition"]
+item_types = ["Enhancement", "Psionic"]
+summary = "Struck opponent or object is subjected to targeted Dispel Psionics (check 1d20 + min(5 + wielder ML, 15) vs. DC 11 + effect ML; ML 10th)."
+page = 166
+
+[[equipment_modifiers]]
+id = "Teleporting"
+name = "Teleporting"
+plus = 1
+type_tags = ["Psionic", "Weapon", "Thrown"]
+item_types = ["Enhancement", "Psionic", "Weapon"]
+summary = "Thrown weapon teleports through the Astral Plane back to the thrower's hand just before the thrower's next turn (ML 5th)."
+page = 166
+
+# ==============================================================================
+# Exotic Racial Weapons, Soulknife Mind Blades & Specific Weapons (pp. 15, 27, 197)
+# ==============================================================================
+
+[[equipment]]
+id = "Chatkcha"
+name = "Chatkcha"
+cost_gp = 1.0
+weight_lb = 3.0
+type_tags = ["Weapon", "Exotic", "Ranged", "Thrown", "Slashing", "Crystal"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 1
+wield = "Light"
+slot = "weapon"
+proficiency = "Chatkcha"
+page = 15
+summary = "Thri-kreen three-bladed crystal throwing wedge (20-ft. range increment; treated as martial weapon for thri-kreen); returns to thrower's hand if it misses."
+
+[[equipment]]
+id = "Gythka"
+name = "Gythka"
+cost_gp = 60.0
+weight_lb = 25.0
+type_tags = ["Weapon", "Exotic", "Melee", "TwoHanded", "Double", "Slashing"]
+damage = "1d10"
+crit_mult = "x2"
+crit_range = 1
+wield = "TwoHanded"
+slot = "weapon"
+proficiency = "Gythka"
+page = 15
+summary = "Thri-kreen two-headed polearm double weapon (Medium 1d10/1d10 slashing, x2; treated as martial weapon for thri-kreen)."
+
+[[equipment]]
+id = "Mind Blade (Short)"
+name = "Mind Blade, Short Sword"
+cost_gp = 0.0
+weight_lb = 0.0
+type_tags = ["Psionic", "Weapon", "Melee", "Thrown", "Light", "Piercing", "MindBlade"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 2
+wield = "Light"
+slot = "weapon"
+proficiency = "Mind Blade"
+page = 27
+summary = "Soulknife materialized semisolid psychic short sword (1d6 piercing, 19–20/x2; 30-ft. thrown range increment from 2nd level; scales with Soulknife Mind Blade class features)."
+
+[[equipment]]
+id = "Mind Blade (Long)"
+name = "Mind Blade, Longsword"
+cost_gp = 0.0
+weight_lb = 0.0
+type_tags = ["Psionic", "Weapon", "Melee", "Thrown", "OneHanded", "Slashing", "MindBlade"]
+damage = "1d8"
+crit_mult = "x2"
+crit_range = 2
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "Mind Blade"
+page = 28
+summary = "Soulknife reshaped one-handed psychic longsword (1d8 slashing, 19–20/x2; requires 5th-level Shape Mind Blade)."
+
+[[equipment]]
+id = "Mind Blade (Bastard)"
+name = "Mind Blade, Bastard Sword"
+cost_gp = 0.0
+weight_lb = 0.0
+type_tags = ["Psionic", "Weapon", "Melee", "Thrown", "TwoHanded", "Slashing", "MindBlade"]
+damage = "1d10"
+crit_mult = "x2"
+crit_range = 2
+wield = "TwoHanded"
+slot = "weapon"
+proficiency = "Mind Blade"
+page = 28
+summary = "Soulknife reshaped psychic bastard sword (1d10 slashing, 19–20/x2; wielded two-handed unless possessing Exotic Weapon Proficiency [Bastard Sword])."
+
+[[equipment]]
+id = "Githyanki Silver Sword"
+name = "Githyanki Silver Sword"
+cost_gp = 92350.0
+weight_lb = 8.0
+type_tags = ["Psionic", "Weapon", "Martial", "Melee", "TwoHanded", "Slashing"]
+damage = "2d6"
+crit_mult = "x2"
+crit_range = 2
+wield = "TwoHanded"
+base_item = "Greatsword"
+slot = "weapon"
+proficiency = "Greatsword"
+page = 197
+summary = "+3 greatsword forged from liquid-metallic astral alloy; on the Astral Plane, striking an astral traveler's silver cord (or rolling a natural 20 against an astral body) forces a DC 17 Will save or severs the cord, killing the victim."
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "COMBAT.TOHIT", operation = "add", value = { numerator = 3, denominator = 1 }, bonus_type = "Enhancement", source = { source = "expanded_psionics_handbook", reason = "Githyanki Silver Sword" } } }, source = { source = "expanded_psionics_handbook", reason = "Githyanki Silver Sword" } },
+  { phase = "equipment", action = { action = "modify", modifier = { target = "COMBAT.DAMAGE", operation = "add", value = { numerator = 3, denominator = 1 }, bonus_type = "Enhancement", source = { source = "expanded_psionics_handbook", reason = "Githyanki Silver Sword" } } }, source = { source = "expanded_psionics_handbook", reason = "Githyanki Silver Sword" } },
+]
+
+# ==============================================================================
+# Cognizance Crystals (Chapter 6, Table 6-8, p. 167)
+# ==============================================================================
+
+[[equipment]]
+id = "Cognizance Crystal (1 PP)"
+name = "Cognizance Crystal (1)"
+cost_gp = 1000.0
+weight_lb = 1.0
+type_tags = ["Psionic", "Cognizance Crystal"]
+slot = "none"
+page = 167
+summary = "Stores up to 1 power point usable toward manifesting powers (rechargeable 1-for-1 by owner; ML 1st)."
+
+[[equipment]]
+id = "Cognizance Crystal (3 PP)"
+name = "Cognizance Crystal (3)"
+cost_gp = 4000.0
+weight_lb = 1.0
+type_tags = ["Psionic", "Cognizance Crystal"]
+slot = "none"
+page = 167
+summary = "Stores up to 3 power points usable toward manifesting a single power (ML 3rd)."
+
+[[equipment]]
+id = "Cognizance Crystal (5 PP)"
+name = "Cognizance Crystal (5)"
+cost_gp = 9000.0
+weight_lb = 1.0
+type_tags = ["Psionic", "Cognizance Crystal"]
+slot = "none"
+page = 167
+summary = "Stores up to 5 power points usable toward manifesting a single power (ML 5th)."
+
+[[equipment]]
+id = "Cognizance Crystal (7 PP)"
+name = "Cognizance Crystal (7)"
+cost_gp = 16000.0
+weight_lb = 1.0
+type_tags = ["Psionic", "Cognizance Crystal"]
+slot = "none"
+page = 167
+summary = "Stores up to 7 power points usable toward manifesting a single power (ML 7th)."
+
+[[equipment]]
+id = "Cognizance Crystal (9 PP)"
+name = "Cognizance Crystal (9)"
+cost_gp = 25000.0
+weight_lb = 1.0
+type_tags = ["Psionic", "Cognizance Crystal"]
+slot = "none"
+page = 167
+summary = "Stores up to 9 power points usable toward manifesting a single power (ML 9th)."
+
+[[equipment]]
+id = "Cognizance Crystal (11 PP)"
+name = "Cognizance Crystal (11)"
+cost_gp = 36000.0
+weight_lb = 1.0
+type_tags = ["Psionic", "Cognizance Crystal"]
+slot = "none"
+page = 167
+summary = "Stores up to 11 power points usable toward manifesting a single power (ML 11th)."
+
+[[equipment]]
+id = "Cognizance Crystal (13 PP)"
+name = "Cognizance Crystal (13)"
+cost_gp = 49000.0
+weight_lb = 1.0
+type_tags = ["Psionic", "Cognizance Crystal"]
+slot = "none"
+page = 167
+summary = "Stores up to 13 power points usable toward manifesting a single power (ML 13th)."
+
+[[equipment]]
+id = "Cognizance Crystal (15 PP)"
+name = "Cognizance Crystal (15)"
+cost_gp = 64000.0
+weight_lb = 1.0
+type_tags = ["Psionic", "Cognizance Crystal"]
+slot = "none"
+page = 167
+summary = "Stores up to 15 power points usable toward manifesting a single power (ML 15th)."
+
+[[equipment]]
+id = "Cognizance Crystal (17 PP)"
+name = "Cognizance Crystal (17)"
+cost_gp = 81000.0
+weight_lb = 1.0
+type_tags = ["Psionic", "Cognizance Crystal"]
+slot = "none"
+page = 167
+summary = "Stores up to 17 power points usable toward manifesting a single power (ML 17th)."
+
+# ==============================================================================
+# Base Dorje, Power Stone, Psionic Tattoo & Crawling Tattoos (pp. 167–172)
+# ==============================================================================
+
+[[equipment]]
+id = "Dorje"
+name = "Dorje (1st-Level Power)"
+cost_gp = 750.0
+weight_lb = 0.06
+type_tags = ["Psionic", "Dorje"]
+slot = "none"
+page = 167
+summary = "Slender crystal power-trigger wand holding 50 charges of an encoded psionic power (750 gp for 1st-level ML 1st; general cost = power level x ML x 750 gp)."
+
+[[equipment]]
+id = "Power Stone"
+name = "Power Stone (1st-Level Power)"
+cost_gp = 25.0
+weight_lb = 0.0
+type_tags = ["Psionic", "Power Stone", "Consumable"]
+slot = "none"
+page = 168
+summary = "Thumb-sized crystal storing a single-use power completion imprint (25 gp for 1st-level ML 1st; general cost = power level x ML x 25 gp)."
+
+[[equipment]]
+id = "Psionic Tattoo"
+name = "Psionic Tattoo (1st-Level Power)"
+cost_gp = 50.0
+weight_lb = 0.0
+type_tags = ["Psionic", "Psionic Tattoo", "Consumable"]
+slot = "none"
+page = 170
+summary = "Single-use skin circuit storing a creature-targeting 1st–3rd-level power (max 20 tattoos worn; standard action tap activates on wearer; cost = power level x ML x 50 gp)."
+
+[[equipment]]
+id = "Crawling Tattoo"
+name = "Crawling Tattoo"
+cost_gp = 50.0
+weight_lb = 0.0
+type_tags = ["Psionic", "Psionic Tattoo", "Crawling", "Consumable"]
+slot = "none"
+page = 172
+summary = "Animated single-use psionic tattoo (Diminutive construct, AC 18, 10 hp, move 30 ft.) that crawls onto a foe via melee touch attack to discharge its offensive power."
+
+[[equipment]]
+id = "Crawling Tattoo (Concussion)"
+name = "Crawling Tattoo of Concussion"
+cost_gp = 300.0
+weight_lb = 0.0
+type_tags = ["Psionic", "Psionic Tattoo", "Crawling", "Consumable"]
+slot = "none"
+page = 172
+summary = "Animated crawling tattoo; animates on command and delivers Concussion Blast (1d6 force damage) on touch hit against designated foe (ML 3rd)."
+
+[[equipment]]
+id = "Crawling Tattoo (Energy Bolt)"
+name = "Crawling Tattoo of Energy Bolt"
+cost_gp = 750.0
+weight_lb = 0.0
+type_tags = ["Psionic", "Psionic Tattoo", "Crawling", "Consumable"]
+slot = "none"
+page = 172
+summary = "Animated crawling tattoo; delivers 5d6 cold, electricity, fire, or sonic damage as Energy Bolt (Reflex DC 14 half) on touch hit (ML 5th)."
+
+# ==============================================================================
+# Psicrowns (Chapter 6, Table 6-11, pp. 169–170)
+# ==============================================================================
+
+[[equipment]]
+id = "Psicrown"
+name = "Psicrown"
+cost_gp = 0.0
+weight_lb = 0.0
+type_tags = ["Psionic", "Psicrown", "Head"]
+slot = "head"
+page = 169
+summary = "Weightless floating crystal headband storing power points (up to 50 x creator ML) to power-trigger encoded powers using wearer's ML/Int/Cha if higher."
+
+[[equipment]]
+id = "Psicrown (Astral Legion)"
+name = "Psicrown of the Astral Legion"
+cost_gp = 47250.0
+weight_lb = 0.0
+type_tags = ["Psionic", "Psicrown", "Head"]
+slot = "head"
+page = 170
+summary = "Iron-filigree psicrown storing 900 PP; manifests Astral Construct (up to 9th-level construct; ML 18th)."
+
+[[equipment]]
+id = "Psicrown (Beast)"
+name = "Psicrown of the Beast"
+cost_gp = 33750.0
+weight_lb = 0.0
+type_tags = ["Psionic", "Psicrown", "Head"]
+slot = "head"
+page = 170
+summary = "Psicrown storing 450 PP; manifests Bite of the Wolf, Claw of Energy, Claws of the Beast, Claws of the Vampire, Duodimensional Claw, Prevenom, Psionic Lion's Charge, and Truevenom (ML 9th)."
+
+[[equipment]]
+id = "Psicrown (Cautious Warrior)"
+name = "Psicrown of the Cautious Warrior"
+cost_gp = 32063.0
+weight_lb = 0.0
+type_tags = ["Psionic", "Psicrown", "Head"]
+slot = "head"
+page = 170
+summary = "Steel-inlaid psicrown storing 450 PP; manifests Adapt Body, Body Adjustment, Defensive Precognition, Empty Mind, Inertial Barrier, and Thought Shield (ML 9th)."
+
+[[equipment]]
+id = "Psicrown (Discerning Watcher)"
+name = "Psicrown of the Discerning Watcher"
+cost_gp = 51469.0
+weight_lb = 0.0
+type_tags = ["Psionic", "Psicrown", "Head"]
+slot = "head"
+page = 170
+summary = "Crystal-prism psicrown storing 450 PP; manifests Aura Sight, Clairtangent Hand, Clairvoyant Sense, Psionic Darkvision, Psionic True Seeing, and Remote Viewing (ML 9th)."
+
+[[equipment]]
+id = "Psicrown (Dominator)"
+name = "Psicrown of the Dominator"
+cost_gp = 20250.0
+weight_lb = 0.0
+type_tags = ["Psionic", "Psicrown", "Head"]
+slot = "head"
+page = 170
+summary = "Spiked psicrown storing 450 PP; manifests Psionic Charm, Psionic Dominate, and Psionic Suggestion (ML 9th)."
+
+[[equipment]]
+id = "Psicrown (Evader)"
+name = "Psicrown of the Evader"
+cost_gp = 28500.0
+weight_lb = 0.0
+type_tags = ["Psionic", "Psicrown", "Head"]
+slot = "head"
+page = 170
+summary = "Silk-ribbon psicrown storing 400 PP; manifests Catfall, Hustle, Psionic Fly, Psionic Freedom of Movement, and Wall Walker (ML 8th)."
+
+[[equipment]]
+id = "Psicrown (Fiery Ruin)"
+name = "Psicrown of Fiery Ruin"
+cost_gp = 67500.0
+weight_lb = 0.0
+type_tags = ["Psionic", "Psicrown", "Head"]
+slot = "head"
+page = 170
+summary = "Flame-colored psicrown storing 750 PP; manifests Energy Ball, Energy Cone, Energy Missile, Energy Stun (fire), and Fiery Discorporation (ML 15th)."
+
+[[equipment]]
+id = "Psicrown (Great Dominator)"
+name = "Psicrown of the Great Dominator"
+cost_gp = 45000.0
+weight_lb = 0.0
+type_tags = ["Psionic", "Psicrown", "Head"]
+slot = "head"
+page = 170
+summary = "Greater spiked psicrown storing 750 PP; manifests Psionic Charm, Psionic Dominate, and Psionic Suggestion with 15-PP augmentation cap (ML 15th)."
+
+[[equipment]]
+id = "Psicrown (Temporal Juggler)"
+name = "Psicrown of the Temporal Juggler"
+cost_gp = 95625.0
+weight_lb = 0.0
+type_tags = ["Psionic", "Psicrown", "Head"]
+slot = "head"
+page = 170
+summary = "Psicrown storing 850 PP; manifests Mass Time Hop, Temporal Acceleration, Time Hop, and Timeless Body (ML 17th)."
+
+[[equipment]]
+id = "Psicrown (Traveler)"
+name = "Psicrown of the Traveler"
+cost_gp = 80156.0
+weight_lb = 0.0
+type_tags = ["Psionic", "Psicrown", "Head"]
+slot = "head"
+page = 170
+summary = "Psicrown storing 750 PP; manifests Astral Caravan, Astral Traveler, Psionic Dimension Door, Psionic Greater Teleport, and Psionic Teleport (ML 15th)."
+
+# ==============================================================================
+# Psionatrices (Chapter 6, p. 175)
+# ==============================================================================
+
+[[equipment]]
+id = "Psionatrix (Clairsentience)"
+name = "Psionatrix of Clairsentience"
+cost_gp = 8000.0
+weight_lb = 0.0
+type_tags = ["Psionic", "Universal", "Psionatrix", "Neck"]
+slot = "neck"
+page = 175
+summary = "Multi-faceted crystal amulet granting +1 enhancement bonus to the save DCs of all Clairsentience powers manifested by the wearer (ML 8th)."
+
+[[equipment]]
+id = "Psionatrix (Metacreativity)"
+name = "Psionatrix of Metacreativity"
+cost_gp = 8000.0
+weight_lb = 0.0
+type_tags = ["Psionic", "Universal", "Psionatrix", "Neck"]
+slot = "neck"
+page = 175
+summary = "Multi-faceted crystal amulet granting +1 enhancement bonus to the save DCs of all Metacreativity powers manifested by the wearer (ML 8th)."
+
+[[equipment]]
+id = "Psionatrix (Psychokinesis)"
+name = "Psionatrix of Psychokinesis"
+cost_gp = 8000.0
+weight_lb = 0.0
+type_tags = ["Psionic", "Universal", "Psionatrix", "Neck"]
+slot = "neck"
+page = 175
+summary = "Multi-faceted crystal amulet granting +1 enhancement bonus to the save DCs of all Psychokinesis powers manifested by the wearer (ML 8th)."
+
+[[equipment]]
+id = "Psionatrix (Psychometabolism)"
+name = "Psionatrix of Psychometabolism"
+cost_gp = 8000.0
+weight_lb = 0.0
+type_tags = ["Psionic", "Universal", "Psionatrix", "Neck"]
+slot = "neck"
+page = 175
+summary = "Multi-faceted crystal amulet granting +1 enhancement bonus to the save DCs of all Psychometabolism powers manifested by the wearer (ML 8th)."
+
+[[equipment]]
+id = "Psionatrix (Psychoportation)"
+name = "Psionatrix of Psychoportation"
+cost_gp = 8000.0
+weight_lb = 0.0
+type_tags = ["Psionic", "Universal", "Psionatrix", "Neck"]
+slot = "neck"
+page = 175
+summary = "Multi-faceted crystal amulet granting +1 enhancement bonus to the save DCs of all Psychoportation powers manifested by the wearer (ML 8th)."
+
+[[equipment]]
+id = "Psionatrix (Telepathy)"
+name = "Psionatrix of Telepathy"
+cost_gp = 8000.0
+weight_lb = 0.0
+type_tags = ["Psionic", "Universal", "Psionatrix", "Neck"]
+slot = "neck"
+page = 175
+summary = "Multi-faceted crystal amulet granting +1 enhancement bonus to the save DCs of all Telepathy powers manifested by the wearer (ML 8th)."
+
+# ==============================================================================
+# Psychoactive Skins (Chapter 6, pp. 175–176)
+# ==============================================================================
+
+[[equipment]]
+id = "Psychoactive Skin (Chameleon)"
+name = "Skin of the Chameleon"
+cost_gp = 18000.0
+weight_lb = 2.0
+type_tags = ["Psionic", "Universal", "Psychoactive Skin", "Body"]
+slot = "body"
+page = 175
+summary = "Psychoactive ectoplasmic skin (up to 3 skins worn, 1 active; standard action switch) granting +10 enhancement bonus on Hide checks (ML 3rd)."
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Hide", operation = "add", value = { numerator = 10, denominator = 1 }, bonus_type = "Enhancement", source = { source = "expanded_psionics_handbook", reason = "Skin of the Chameleon" } } }, source = { source = "expanded_psionics_handbook", reason = "Skin of the Chameleon" } },
+]
+
+[[equipment]]
+id = "Psychoactive Skin (Claw)"
+name = "Skin of the Claw"
+cost_gp = 16000.0
+weight_lb = 2.0
+type_tags = ["Psionic", "Universal", "Psychoactive Skin", "Body"]
+slot = "body"
+page = 176
+summary = "Psychoactive skin usable by Psychic Warriors: extend or retract Claws of the Beast (Medium 1d6/1d6) at will as a free action (ML 3rd)."
+
+[[equipment]]
+id = "Psychoactive Skin (Defender)"
+name = "Skin of the Defender"
+cost_gp = 32000.0
+weight_lb = 2.0
+type_tags = ["Psionic", "Universal", "Psychoactive Skin", "Body"]
+slot = "body"
+page = 176
+summary = "Psychoactive skin granting a continuous +4 enhancement bonus to natural armor AC (ML 10th)."
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "expanded_psionics_handbook", reason = "Skin of the Defender" } } }, source = { source = "expanded_psionics_handbook", reason = "Skin of the Defender" } },
+]
+
+[[equipment]]
+id = "Psychoactive Skin (Fiery Response)"
+name = "Skin of Fiery Response"
+cost_gp = 18000.0
+weight_lb = 2.0
+type_tags = ["Psionic", "Universal", "Psychoactive Skin", "Body"]
+slot = "body"
+page = 176
+summary = "Psychoactive skin continuously lashed by ectoplasmic retaliation: strikes up to 1 attacker/round within Close range for 4d6 fire damage (Reflex DC 14 half) as Energy Retort (ML 5th)."
+
+[[equipment]]
+id = "Psychoactive Skin (Hero)"
+name = "Skin of the Hero"
+cost_gp = 77500.0
+weight_lb = 2.0
+type_tags = ["Psionic", "Universal", "Psychoactive Skin", "Body"]
+slot = "body"
+page = 176
+summary = "Psychoactive skin granting +3 deflection bonus to AC, +3 resistance bonus on all saves, and +3 enhancement bonus on attack rolls (ML 15th)."
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 3, denominator = 1 }, bonus_type = "Deflection", source = { source = "expanded_psionics_handbook", reason = "Skin of the Hero" } } }, source = { source = "expanded_psionics_handbook", reason = "Skin of the Hero" } },
+  { phase = "equipment", action = { action = "modify", modifier = { target = "COMBAT.TOHIT", operation = "add", value = { numerator = 3, denominator = 1 }, bonus_type = "Enhancement", source = { source = "expanded_psionics_handbook", reason = "Skin of the Hero" } } }, source = { source = "expanded_psionics_handbook", reason = "Skin of the Hero" } },
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SAVE.ALL", operation = "add", value = { numerator = 3, denominator = 1 }, bonus_type = "Resistance", source = { source = "expanded_psionics_handbook", reason = "Skin of the Hero" } } }, source = { source = "expanded_psionics_handbook", reason = "Skin of the Hero" } },
+]
+
+[[equipment]]
+id = "Psychoactive Skin (Iron)"
+name = "Skin of Iron"
+cost_gp = 129600.0
+weight_lb = 2.0
+type_tags = ["Psionic", "Universal", "Psychoactive Skin", "Body"]
+slot = "body"
+page = 176
+summary = "Psychoactive skin granting Psionic Iron Body (DR 15/adamantine, +6 Str, -6 Dex, critical/poison/blindness/drowning immunities) 3/day for 15 minutes each (ML 15th)."
+
+[[equipment]]
+id = "Psychoactive Skin (Nimbleness)"
+name = "Skin of Nimbleness"
+cost_gp = 10000.0
+weight_lb = 2.0
+type_tags = ["Psionic", "Universal", "Psychoactive Skin", "Body"]
+slot = "body"
+page = 176
+summary = "Psychoactive skin granting a continuous +10 competence bonus on Tumble checks (ML 5th)."
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Tumble", operation = "add", value = { numerator = 10, denominator = 1 }, bonus_type = "Competence", source = { source = "expanded_psionics_handbook", reason = "Skin of Nimbleness" } } }, source = { source = "expanded_psionics_handbook", reason = "Skin of Nimbleness" } },
+]
+
+[[equipment]]
+id = "Psychoactive Skin (Proteus)"
+name = "Skin of Proteus"
+cost_gp = 84000.0
+weight_lb = 2.0
+type_tags = ["Psionic", "Universal", "Psychoactive Skin", "Body"]
+slot = "body"
+page = 176
+summary = "Psychoactive skin allowing continuous Metamorphosis into creatures of up to 7 HD at will (ML 7th)."
+
+[[equipment]]
+id = "Psychoactive Skin (Psion)"
+name = "Skin of the Psion"
+cost_gp = 151000.0
+weight_lb = 2.0
+type_tags = ["Psionic", "Universal", "Psychoactive Skin", "Body"]
+slot = "body"
+page = 176
+summary = "Psychoactive skin granting power resistance 21 and 7 daily bonus power points usable on any manifested powers (ML 14th)."
+
+[[equipment]]
+id = "Psychoactive Skin (Spider)"
+name = "Skin of the Spider"
+cost_gp = 79080.0
+weight_lb = 2.0
+type_tags = ["Psionic", "Universal", "Psychoactive Skin", "Body"]
+slot = "body"
+page = 176
+summary = "Psychoactive skin granting continuous Body Equilibrium, +20 competence bonus on Climb checks, and 3/day Entangling Ectoplasm (30 ft.; ML 3rd)."
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Climb", operation = "add", value = { numerator = 20, denominator = 1 }, bonus_type = "Competence", source = { source = "expanded_psionics_handbook", reason = "Skin of the Spider" } } }, source = { source = "expanded_psionics_handbook", reason = "Skin of the Spider" } },
+]
+
+[[equipment]]
+id = "Psychoactive Skin (Troll)"
+name = "Skin of the Troll"
+cost_gp = 61200.0
+weight_lb = 2.0
+type_tags = ["Psionic", "Universal", "Psychoactive Skin", "Body"]
+slot = "body"
+page = 176
+summary = "Psychoactive skin granting continuous True Metabolism healing at a rate of 5 hit points per minute plus limb reattachment/regrowth (ML 17th)."
+
+# ==============================================================================
+# Universal Psionic Items & Psionic Artifacts (pp. 160, 172–179)
+# ==============================================================================
+
+[[equipment]]
+id = "Ioun Stone (Rainbow)"
+name = "Ioun Stone, Rainbow"
+cost_gp = 16000.0
+weight_lb = 0.0
+type_tags = ["Psionic", "Universal", "Ioun Stone"]
+slot = "none"
+page = 160
+summary = "Orbiting rainbow ioun stone providing 5 power points per day (regenerates daily; turns dull gray when drained for the day; ML 12th)."
+
+[[equipment]]
+id = "Amulet of Catapsi (XPH)"
+name = "Amulet of Catapsi"
+cost_gp = 16200.0
+weight_lb = 0.0
+type_tags = ["Psionic", "Universal", "Neck"]
+slot = "neck"
+page = 172
+summary = "3/day standard action for 9 rounds: project a 30-ft.-radius Catapsi psychic static field (Will DC 17 or powers cost +4 PP; ML 9th)."
+
+[[equipment]]
+id = "Boots of Landing (XPH)"
+name = "Boots of Landing"
+cost_gp = 500.0
+weight_lb = 1.0
+type_tags = ["Psionic", "Universal", "Feet", "Boot"]
+slot = "feet"
+page = 172
+summary = "Resizing boots: wearer always lands upright on feet and ignores the first 2d6 points (20 ft.) of falling damage (ML 3rd)."
+
+[[equipment]]
+id = "Boots of Skating (XPH)"
+name = "Boots of Skating"
+cost_gp = 7000.0
+weight_lb = 1.0
+type_tags = ["Psionic", "Universal", "Feet", "Boot"]
+slot = "feet"
+page = 172
+summary = "Resizing boots granting continuous Skate (+15-ft. enhancement to land speed on level ground, +30 ft. downhill, +0 ft. uphill; ML 3rd)."
+
+[[equipment]]
+id = "Boots of Stomping (XPH)"
+name = "Boots of Stomping"
+cost_gp = 600.0
+weight_lb = 1.0
+type_tags = ["Psionic", "Universal", "Feet", "Boot"]
+slot = "feet"
+page = 172
+summary = "3/day standard action: create a 20-ft. cone shockwave knocking creatures prone + 1d4 nonlethal damage (Reflex DC 11 negates) as Stomp (ML 3rd)."
+
+[[equipment]]
+id = "Crystal Anchor (Body)"
+name = "Body Crystal Anchor"
+cost_gp = 24000.0
+weight_lb = 3.0
+type_tags = ["Psionic", "Universal"]
+slot = "none"
+page = 172
+summary = "Planted crystal shaft (10-ft. radius): creatures manifesting Psychometabolism powers in range must pass Will DC 16 or stand immobilized (ML 11th)."
+
+[[equipment]]
+id = "Crystal Anchor (Comprehension)"
+name = "Comprehension Crystal Anchor"
+cost_gp = 24000.0
+weight_lb = 3.0
+type_tags = ["Psionic", "Universal"]
+slot = "none"
+page = 173
+summary = "Planted crystal shaft (10-ft. radius): triggers against creatures manifesting Clairsentience powers in range (Will DC 16 or immobilized; ML 11th)."
+
+[[equipment]]
+id = "Crystal Anchor (Creation)"
+name = "Creation Crystal Anchor"
+cost_gp = 24000.0
+weight_lb = 3.0
+type_tags = ["Psionic", "Universal"]
+slot = "none"
+page = 173
+summary = "Planted crystal shaft (10-ft. radius): triggers against creatures manifesting Metacreativity powers in range (Will DC 16 or immobilized; ML 11th)."
+
+[[equipment]]
+id = "Crystal Anchor (Energy)"
+name = "Energy Crystal Anchor"
+cost_gp = 24000.0
+weight_lb = 3.0
+type_tags = ["Psionic", "Universal"]
+slot = "none"
+page = 173
+summary = "Planted crystal shaft (10-ft. radius): triggers against creatures manifesting Psychokinesis powers in range (Will DC 16 or immobilized; ML 11th)."
+
+[[equipment]]
+id = "Crystal Anchor (Ghost)"
+name = "Ghost Crystal Anchor"
+cost_gp = 24000.0
+weight_lb = 3.0
+type_tags = ["Psionic", "Universal"]
+slot = "none"
+page = 173
+summary = "Planted crystal shaft (10-ft. radius): acts as a Remote View Trap dealing 8d6 electricity damage to remote-viewing/scrying sensors (Will DC 19 half; ML 11th)."
+
+[[equipment]]
+id = "Crystal Anchor (Mind)"
+name = "Mind Crystal Anchor"
+cost_gp = 24000.0
+weight_lb = 3.0
+type_tags = ["Psionic", "Universal"]
+slot = "none"
+page = 173
+summary = "Planted crystal shaft (10-ft. radius): triggers against creatures manifesting Telepathy powers in range (Will DC 16 or immobilized; ML 11th)."
+
+[[equipment]]
+id = "Crystal Anchor (Travel)"
+name = "Travel Crystal Anchor"
+cost_gp = 24000.0
+weight_lb = 3.0
+type_tags = ["Psionic", "Universal"]
+slot = "none"
+page = 173
+summary = "Planted crystal shaft (10-ft. radius): blocks planar/teleport travel as Psionic Dimensional Anchor on creatures manifesting Psychoportation powers (ML 11th)."
+
+[[equipment]]
+id = "Crystal Mask (Detection)"
+name = "Crystal Mask of Detection"
+cost_gp = 10000.0
+weight_lb = 0.5
+type_tags = ["Psionic", "Universal", "Crystal Mask", "Eyes"]
+slot = "head"
+page = 173
+summary = "Continuous crystal mask granting a +10 competence bonus on Search checks (ML 5th)."
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Search", operation = "add", value = { numerator = 10, denominator = 1 }, bonus_type = "Competence", source = { source = "expanded_psionics_handbook", reason = "Crystal Mask of Detection" } } }, source = { source = "expanded_psionics_handbook", reason = "Crystal Mask of Detection" } },
+]
+
+[[equipment]]
+id = "Crystal Mask (Discernment)"
+name = "Crystal Mask of Discernment"
+cost_gp = 10000.0
+weight_lb = 0.5
+type_tags = ["Psionic", "Universal", "Crystal Mask", "Eyes"]
+slot = "head"
+page = 173
+summary = "Continuous crystal mask granting a +10 insight bonus on Sense Motive checks (ML 5th)."
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Sense Motive", operation = "add", value = { numerator = 10, denominator = 1 }, bonus_type = "Insight", source = { source = "expanded_psionics_handbook", reason = "Crystal Mask of Discernment" } } }, source = { source = "expanded_psionics_handbook", reason = "Crystal Mask of Discernment" } },
+]
+
+[[equipment]]
+id = "Crystal Mask (Dread)"
+name = "Crystal Mask of Dread"
+cost_gp = 10000.0
+weight_lb = 0.5
+type_tags = ["Psionic", "Universal", "Crystal Mask", "Eyes"]
+slot = "head"
+page = 173
+summary = "Continuous crystal mask granting a +10 competence bonus on Intimidate checks (ML 5th)."
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Intimidate", operation = "add", value = { numerator = 10, denominator = 1 }, bonus_type = "Competence", source = { source = "expanded_psionics_handbook", reason = "Crystal Mask of Dread" } } }, source = { source = "expanded_psionics_handbook", reason = "Crystal Mask of Dread" } },
+]
+
+[[equipment]]
+id = "Crystal Mask (Insightful Detection)"
+name = "Crystal Mask of Insightful Detection"
+cost_gp = 20250.0
+weight_lb = 0.5
+type_tags = ["Psionic", "Universal", "Crystal Mask", "Eyes"]
+slot = "head"
+page = 173
+summary = "Continuous crystal mask granting a +9 insight bonus on both Search and Spot checks (ML 9th)."
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Search", operation = "add", value = { numerator = 9, denominator = 1 }, bonus_type = "Insight", source = { source = "expanded_psionics_handbook", reason = "Crystal Mask of Insightful Detection" } } }, source = { source = "expanded_psionics_handbook", reason = "Crystal Mask of Insightful Detection" } },
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Spot", operation = "add", value = { numerator = 9, denominator = 1 }, bonus_type = "Insight", source = { source = "expanded_psionics_handbook", reason = "Crystal Mask of Insightful Detection" } } }, source = { source = "expanded_psionics_handbook", reason = "Crystal Mask of Insightful Detection" } },
+]
+
+[[equipment]]
+id = "Crystal Mask (Knowledge)"
+name = "Crystal Mask of Knowledge"
+cost_gp = 2500.0
+weight_lb = 0.5
+type_tags = ["Psionic", "Universal", "Crystal Mask", "Eyes"]
+slot = "head"
+page = 173
+summary = "Continuous crystal mask granting a +5 competence bonus on one fixed Knowledge subskill set at creation (ML 5th)."
+
+[[equipment]]
+id = "Crystal Mask (Languages)"
+name = "Crystal Mask of Languages"
+cost_gp = 2500.0
+weight_lb = 0.5
+type_tags = ["Psionic", "Universal", "Crystal Mask", "Eyes"]
+slot = "head"
+page = 173
+summary = "Continuous crystal mask granting fluency (speak and write) in five specific languages encoded at creation (ML 3rd)."
+
+[[equipment]]
+id = "Crystal Mask (Mindarmor)"
+name = "Crystal Mask of Mindarmor"
+cost_gp = 10667.0
+weight_lb = 0.5
+type_tags = ["Psionic", "Universal", "Crystal Mask", "Eyes"]
+slot = "head"
+page = 174
+summary = "Continuous crystal mask granting a +4 insight bonus on all Will saving throws (ML 7th)."
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SAVE.Will", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Insight", source = { source = "expanded_psionics_handbook", reason = "Crystal Mask of Mindarmor" } } }, source = { source = "expanded_psionics_handbook", reason = "Crystal Mask of Mindarmor" } },
+]
+
+[[equipment]]
+id = "Crystal Mask (Psionic Craft)"
+name = "Crystal Mask of Psionic Craft"
+cost_gp = 10000.0
+weight_lb = 0.5
+type_tags = ["Psionic", "Universal", "Crystal Mask", "Eyes"]
+slot = "head"
+page = 174
+summary = "Continuous crystal mask granting a +10 competence bonus on Psicraft checks (ML 5th)."
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Psicraft", operation = "add", value = { numerator = 10, denominator = 1 }, bonus_type = "Competence", source = { source = "expanded_psionics_handbook", reason = "Crystal Mask of Psionic Craft" } } }, source = { source = "expanded_psionics_handbook", reason = "Crystal Mask of Psionic Craft" } },
+]
+
+[[equipment]]
+id = "Eyes of Expanded Vision (XPH)"
+name = "Eyes of Expanded Vision"
+cost_gp = 3000.0
+weight_lb = 0.0
+type_tags = ["Psionic", "Universal", "Eyes"]
+slot = "head"
+page = 174
+summary = "Crystal lenses: +1 enhancement bonus on Spot checks and flankers gain only +1 on attacks instead of +2, at a -2 penalty on saves against gaze attacks (ML 6th)."
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Spot", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Enhancement", source = { source = "expanded_psionics_handbook", reason = "Eyes of Expanded Vision" } } }, source = { source = "expanded_psionics_handbook", reason = "Eyes of Expanded Vision" } },
+]
+
+[[equipment]]
+id = "Eyes of Power Leech (XPH)"
+name = "Eyes of Power Leech"
+cost_gp = 10800.0
+weight_lb = 0.0
+type_tags = ["Psionic", "Universal", "Eyes"]
+slot = "head"
+page = 174
+summary = "1/day standard action: manifest Power Leech (1d6 PP/round drained, Will DC 16 negates, concentrate up to 7 rounds; ML 7th)."
+
+[[equipment]]
+id = "Eyes of Power Leech (Vampiric)"
+name = "Eyes of Power Leech, Vampiric"
+cost_gp = 20160.0
+weight_lb = 0.0
+type_tags = ["Psionic", "Universal", "Eyes"]
+slot = "head"
+page = 174
+summary = "As Eyes of Power Leech, plus 3/day Psychic Vampire melee touch attack (drains 14 PP or deals 7 dulling nonlethal damage, Fort DC 16 negates; ML 7th)."
+
+[[equipment]]
+id = "Gloves of Object Reading (XPH)"
+name = "Gloves of Object Reading"
+cost_gp = 3000.0
+weight_lb = 0.0
+type_tags = ["Psionic", "Universal", "Hands", "Glove"]
+slot = "hands"
+page = 174
+summary = "Supple leather gloves allowing the wearer to manifest Object Reading on handled objects at will (up to 10 minutes concentration; ML 3rd)."
+
+[[equipment]]
+id = "Gloves of Titan's Grip"
+name = "Gloves of Titan's Grip"
+cost_gp = 14000.0
+weight_lb = 0.0
+type_tags = ["Psionic", "Universal", "Hands", "Glove"]
+slot = "hands"
+page = 174
+summary = "3/day immediate action for 7 rounds: gain +6 enhancement bonus on grapple checks as augmented Grip of Iron (ML 7th)."
+
+[[equipment]]
+id = "Mirror of Mind Switch"
+name = "Mirror of Mind Switch"
+cost_gp = 19800.0
+weight_lb = 0.5
+type_tags = ["Psionic", "Universal"]
+slot = "none"
+page = 174
+summary = "1/day when held within 5 ft. of another creature looking into the mirror: swap minds for up to 110 minutes as Mind Switch (Will DC 19 negates; ML 11th)."
+
+[[equipment]]
+id = "Mirror of Suggestion (XPH)"
+name = "Mirror of Suggestion"
+cost_gp = 3600.0
+weight_lb = 0.5
+type_tags = ["Psionic", "Universal"]
+slot = "none"
+page = 174
+summary = "3/day when presented to a creature within 5 ft. that looks into it: implant a Psionic Suggestion for up to 3 hours (Will DC 13 negates; ML 3rd)."
+
+[[equipment]]
+id = "Mirror of Time Hop (XPH)"
+name = "Mirror of Time Hop"
+cost_gp = 9000.0
+weight_lb = 0.5
+type_tags = ["Psionic", "Universal"]
+slot = "none"
+page = 174
+summary = "3/day when a creature looks into it (or touches it): projects target 5 rounds forward in time as Time Hop (Will DC 14 negates; ML 5th)."
+
+[[equipment]]
+id = "Pearl (Brain Lock)"
+name = "Brain Lock Pearl"
+cost_gp = 300.0
+weight_lb = 0.0
+type_tags = ["Psionic", "Universal", "Consumable"]
+slot = "none"
+page = 174
+summary = "Single-use thrown pearl (max 30 ft.); shatters to subject target to Brain Lock for 3 rounds (Will DC 13 negates; ML 3rd)."
+
+[[equipment]]
+id = "Pearl (Breath Crisis)"
+name = "Breath Crisis Pearl"
+cost_gp = 750.0
+weight_lb = 0.0
+type_tags = ["Psionic", "Universal", "Consumable"]
+slot = "none"
+page = 174
+summary = "Single-use thrown pearl (max 30 ft.); shatters to subject breathing humanoid to Crisis of Breath for 5 rounds (Will DC 14 negates; ML 5th)."
+
+[[equipment]]
+id = "Pearl (Mind Seed)"
+name = "Mind Seed Pearl"
+cost_gp = 18500.0
+weight_lb = 0.0
+type_tags = ["Psionic", "Universal", "Consumable"]
+slot = "none"
+page = 174
+summary = "Single-use black pearl encoded with its creator's psyche; thrown up to 30 ft. to implant Mind Seed in a Medium humanoid (Will DC 22 negates; ML 15th)."
+
+[[equipment]]
+id = "Pearl (Personality Parasite)"
+name = "Personality Parasite Pearl"
+cost_gp = 1400.0
+weight_lb = 0.0
+type_tags = ["Psionic", "Universal", "Consumable"]
+slot = "none"
+page = 175
+summary = "Single-use thrown pearl (max 30 ft.); shatters to afflict target with Personality Parasite for 7 rounds (Will DC 16 negates; ML 7th)."
+
+[[equipment]]
+id = "Psionic Restraint (Lesser)"
+name = "Psionic Restraints, Lesser"
+cost_gp = 1000.0
+weight_lb = 1.0
+type_tags = ["Psionic", "Universal", "Wrist"]
+slot = "wrist"
+page = 175
+summary = "Crystal-inlaid iron manacles (hardness 10, 15 hp, Break DC 28, Open Lock DC 30): bound prisoner can spend at most 5 PP per power/round (ML 9th)."
+
+[[equipment]]
+id = "Psionic Restraint (Average)"
+name = "Psionic Restraints, Average"
+cost_gp = 6000.0
+weight_lb = 1.0
+type_tags = ["Psionic", "Universal", "Wrist"]
+slot = "wrist"
+page = 175
+summary = "Psionic manacles limiting bound prisoner to spending at most 3 PP per power/round (ML 9th)."
+
+[[equipment]]
+id = "Psionic Restraint (Greater)"
+name = "Psionic Restraints, Greater"
+cost_gp = 12000.0
+weight_lb = 1.0
+type_tags = ["Psionic", "Universal", "Wrist"]
+slot = "wrist"
+page = 175
+summary = "Psionic manacles limiting bound prisoner to spending at most 1 PP per power/round (ML 9th)."
+
+[[equipment]]
+id = "Psionic Restraint (Damping)"
+name = "Psionic Restraints, Damping"
+cost_gp = 24000.0
+weight_lb = 1.0
+type_tags = ["Psionic", "Universal", "Wrist"]
+slot = "wrist"
+page = 175
+summary = "Psionic manacles completely preventing a bound prisoner from expending any power points or using psi-like abilities (ML 11th)."
+
+[[equipment]]
+id = "Ring (Self Sufficiency)"
+name = "Ring of Self-Sufficiency"
+cost_gp = 10000.0
+weight_lb = 0.0
+type_tags = ["Psionic", "Universal", "Ring"]
+slot = "special"
+page = 176
+summary = "Crystal-set ring granting a continuous +10 competence bonus on Autohypnosis checks (ML 6th)."
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Autohypnosis", operation = "add", value = { numerator = 10, denominator = 1 }, bonus_type = "Competence", source = { source = "expanded_psionics_handbook", reason = "Ring of Self-Sufficiency" } } }, source = { source = "expanded_psionics_handbook", reason = "Ring of Self-Sufficiency" } },
+]
+
+[[equipment]]
+id = "Shard +1"
+name = "Shard (+1)"
+cost_gp = 10.0
+weight_lb = 0.0
+type_tags = ["Psionic", "Universal", "Shard", "Consumable"]
+slot = "none"
+page = 176
+summary = "Single-use crystal sliver; free mental activation grants +1 competence bonus on one specific skill check before end of round, then disintegrates."
+
+[[equipment]]
+id = "Shard +2"
+name = "Shard (+2)"
+cost_gp = 40.0
+weight_lb = 0.0
+type_tags = ["Psionic", "Universal", "Shard", "Consumable"]
+slot = "none"
+page = 176
+summary = "Single-use crystal sliver granting +2 competence bonus on one specific skill check."
+
+[[equipment]]
+id = "Shard +3"
+name = "Shard (+3)"
+cost_gp = 90.0
+weight_lb = 0.0
+type_tags = ["Psionic", "Universal", "Shard", "Consumable"]
+slot = "none"
+page = 176
+summary = "Single-use crystal sliver granting +3 competence bonus on one specific skill check."
+
+[[equipment]]
+id = "Shard +4"
+name = "Shard (+4)"
+cost_gp = 160.0
+weight_lb = 0.0
+type_tags = ["Psionic", "Universal", "Shard", "Consumable"]
+slot = "none"
+page = 176
+summary = "Single-use crystal sliver granting +4 competence bonus on one specific skill check."
+
+[[equipment]]
+id = "Shard +5"
+name = "Shard (+5)"
+cost_gp = 250.0
+weight_lb = 0.0
+type_tags = ["Psionic", "Universal", "Shard", "Consumable"]
+slot = "none"
+page = 176
+summary = "Single-use crystal sliver granting +5 competence bonus on one specific skill check."
+
+[[equipment]]
+id = "Shard +6"
+name = "Shard (+6)"
+cost_gp = 360.0
+weight_lb = 0.0
+type_tags = ["Psionic", "Universal", "Shard", "Consumable"]
+slot = "none"
+page = 176
+summary = "Single-use crystal sliver granting +6 competence bonus on one specific skill check."
+
+[[equipment]]
+id = "Shard +7"
+name = "Shard (+7)"
+cost_gp = 490.0
+weight_lb = 0.0
+type_tags = ["Psionic", "Universal", "Shard", "Consumable"]
+slot = "none"
+page = 176
+summary = "Single-use crystal sliver granting +7 competence bonus on one specific skill check."
+
+[[equipment]]
+id = "Shard +8"
+name = "Shard (+8)"
+cost_gp = 640.0
+weight_lb = 0.0
+type_tags = ["Psionic", "Universal", "Shard", "Consumable"]
+slot = "none"
+page = 176
+summary = "Single-use crystal sliver granting +8 competence bonus on one specific skill check."
+
+[[equipment]]
+id = "Shard +9"
+name = "Shard (+9)"
+cost_gp = 810.0
+weight_lb = 0.0
+type_tags = ["Psionic", "Universal", "Shard", "Consumable"]
+slot = "none"
+page = 176
+summary = "Single-use crystal sliver granting +9 competence bonus on one specific skill check."
+
+[[equipment]]
+id = "Shard +10"
+name = "Shard (+10)"
+cost_gp = 1000.0
+weight_lb = 0.0
+type_tags = ["Psionic", "Universal", "Shard", "Consumable"]
+slot = "none"
+page = 176
+summary = "Single-use crystal sliver granting +10 competence bonus on one specific skill check."
+
+[[equipment]]
+id = "Third Eye (Aware)"
+name = "Third Eye Aware"
+cost_gp = 10000.0
+weight_lb = 0.0
+type_tags = ["Psionic", "Universal", "Third Eye", "Eyes"]
+slot = "head"
+page = 176
+summary = "Forehead crystal granting a continuous +10 competence bonus on Spot checks (occupies eyes/face slot; ML 5th)."
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Spot", operation = "add", value = { numerator = 10, denominator = 1 }, bonus_type = "Competence", source = { source = "expanded_psionics_handbook", reason = "Third Eye Aware" } } }, source = { source = "expanded_psionics_handbook", reason = "Third Eye Aware" } },
+]
+
+[[equipment]]
+id = "Third Eye (Conceal)"
+name = "Third Eye Conceal"
+cost_gp = 120000.0
+weight_lb = 0.0
+type_tags = ["Psionic", "Universal", "Third Eye", "Eyes"]
+slot = "head"
+page = 176
+summary = "Forehead crystal shielding wearer continuously under Psionic Mind Blank (ML 15th)."
+
+[[equipment]]
+id = "Third Eye (Concentrate)"
+name = "Third Eye Concentrate"
+cost_gp = 10000.0
+weight_lb = 0.0
+type_tags = ["Psionic", "Universal", "Third Eye", "Eyes"]
+slot = "head"
+page = 176
+summary = "Forehead crystal granting a continuous +10 competence bonus on Concentration checks (ML 7th; base price 10,000 gp per XPH Errata/SRD)."
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Concentration", operation = "add", value = { numerator = 10, denominator = 1 }, bonus_type = "Competence", source = { source = "expanded_psionics_handbook", reason = "Third Eye Concentrate" } } }, source = { source = "expanded_psionics_handbook", reason = "Third Eye Concentrate" } },
+]
+
+[[equipment]]
+id = "Third Eye (Dominate)"
+name = "Third Eye Dominate"
+cost_gp = 120000.0
+weight_lb = 0.0
+type_tags = ["Psionic", "Universal", "Third Eye", "Eyes"]
+slot = "head"
+page = 177
+summary = "1/day standard action: manifest augmented Psionic Dominate targeting any non-mindless creature type (Will DC 18 negates; ML 13th)."
+
+[[equipment]]
+id = "Third Eye (Expose)"
+name = "Third Eye Expose"
+cost_gp = 112000.0
+weight_lb = 0.0
+type_tags = ["Psionic", "Universal", "Third Eye", "Eyes"]
+slot = "head"
+page = 177
+summary = "Forehead crystal allowing wearer to pierce illusions/disguises as Psionic True Seeing for up to 30 minutes/day (ML 11th)."
+
+[[equipment]]
+id = "Third Eye (Gather)"
+name = "Third Eye Gather"
+cost_gp = 10000.0
+weight_lb = 0.0
+type_tags = ["Psionic", "Universal", "Third Eye", "Eyes"]
+slot = "head"
+page = 177
+summary = "Forehead crystal granting a continuous +10 competence bonus on Gather Information checks (ML 5th)."
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Gather Information", operation = "add", value = { numerator = 10, denominator = 1 }, bonus_type = "Competence", source = { source = "expanded_psionics_handbook", reason = "Third Eye Gather" } } }, source = { source = "expanded_psionics_handbook", reason = "Third Eye Gather" } },
+]
+
+[[equipment]]
+id = "Third Eye (Penetrate)"
+name = "Third Eye Penetrate"
+cost_gp = 8000.0
+weight_lb = 0.0
+type_tags = ["Psionic", "Universal", "Third Eye", "Eyes"]
+slot = "head"
+page = 177
+summary = "Forehead crystal granting +2 bonus on manifester level checks to overcome a creature's power resistance (stacks with Power Penetration; ML 10th)."
+
+[[equipment]]
+id = "Third Eye (Powerthieve)"
+name = "Third Eye Powerthieve"
+cost_gp = 10080.0
+weight_lb = 0.0
+type_tags = ["Psionic", "Universal", "Third Eye", "Eyes"]
+slot = "head"
+page = 177
+summary = "1/day standard action: borrow one power via Thieving Mindlink for up to 70 minutes (Will DC 16 negates; ML 7th)."
+
+[[equipment]]
+id = "Third Eye (Repudiate)"
+name = "Third Eye Repudiate"
+cost_gp = 43200.0
+weight_lb = 0.0
+type_tags = ["Psionic", "Universal", "Third Eye", "Eyes"]
+slot = "head"
+page = 177
+summary = "1/day standard action: manifest augmented Dispel Psionics with a +20 dispel check bonus (ML 12th)."
+
+[[equipment]]
+id = "Third Eye (Sense)"
+name = "Third Eye Sense"
+cost_gp = 24000.0
+weight_lb = 0.0
+type_tags = ["Psionic", "Universal", "Third Eye", "Eyes"]
+slot = "head"
+page = 177
+summary = "Forehead crystal allowing wearer to manifest Clairvoyant Sense at will (ML 3rd)."
+
+[[equipment]]
+id = "Third Eye (View)"
+name = "Third Eye View"
+cost_gp = 10080.0
+weight_lb = 0.0
+type_tags = ["Psionic", "Universal", "Third Eye", "Eyes"]
+slot = "head"
+page = 177
+summary = "1/day 1-hour activation: manifest Remote Viewing (Will DC 16 negates; ML 7th)."
+
+[[equipment]]
+id = "Torc of Free Will"
+name = "Torc of Free Will"
+cost_gp = 6000.0
+weight_lb = 2.0
+type_tags = ["Psionic", "Universal", "Neck"]
+slot = "neck"
+page = 177
+summary = "Silver collar granting continuous +2 resistance bonus on Will saves and complete immunity to Brain Lock (ML 3rd)."
+
+[[equipment]]
+id = "Torc of Leech Freedom"
+name = "Torc of Leech Freedom"
+cost_gp = 12000.0
+weight_lb = 2.0
+type_tags = ["Psionic", "Universal", "Neck"]
+slot = "neck"
+page = 177
+summary = "Neck collar automatically negating up to two Power Leech or Psychic Vampire attacks against the wearer per day (ML 7th)."
+
+[[equipment]]
+id = "Torc of Power Preservation (XPH)"
+name = "Torc of Power Preservation"
+cost_gp = 36000.0
+weight_lb = 2.0
+type_tags = ["Psionic", "Universal", "Neck"]
+slot = "neck"
+page = 177
+summary = "Continuous heavy neck torc reducing the power point cost of every psionic power manifested by the wearer by 1 PP (minimum 1 PP; ML 12th)."
+
+[[equipment]]
+id = "Sutra of Tranquil Thoughts"
+name = "Sutra of Tranquil Thoughts"
+cost_gp = 0.0
+weight_lb = 3.0
+type_tags = ["Psionic", "Artifact", "Minor", "Book"]
+slot = "none"
+page = 178
+summary = "Minor psionic artifact tome: 6 days (48 hours) of study permanently increases a psionic reader's power point reserve by +17 PP and grants +1 inherent bonus on Concentration checks, then teleports away (ML 17th)."
+
+[[equipment]]
+id = "Annulus"
+name = "The Annulus"
+cost_gp = 0.0
+weight_lb = 1.0
+type_tags = ["Psionic", "Artifact", "Major"]
+slot = "none"
+page = 179
+summary = "Major psionic artifact ring of dull iron crafted against illithids: grants Psionic Mind Blank, projects 100-ft. Null Psionics Field on illithids, fires 20d6 force blasts destroying psionic aberrations (Fort DC 27), and grants +10 ML vs. PR (ML 20th)."
+
+[[equipment]]
+id = "Psicrown of the Crystal Mind"
+name = "Psicrown of the Crystal Mind"
+cost_gp = 0.0
+weight_lb = 0.0
+type_tags = ["Psionic", "Artifact", "Major", "Psicrown", "Head"]
+slot = "head"
+page = 179
+summary = "Major psionic artifact psicrown storing 1,250 PP (regenerates 25 PP/day): grants +4 enhancement to Int and Cha, PR 25, +6 insight on Psicraft/Autohypnosis, and manifests Psionic True Seeing, Reality Revision, Mind Switch, Schism, and Ultrablast (ML 25th)."

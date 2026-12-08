@@ -1,0 +1,15 @@
+format = "gladius.book"
+id = "libris_mortis"
+title = "Libris Mortis: The Book of the Dead"
+zh_title = "亡者之书"
+publisher = "Wizards of the Coast"
+edition = "3.5e"
+tier = "wotc_supplement"
+stage = "rewritten"
+errata = "2006-02"
+bahamut_pcc = "data/35e/wizards_of_the_coast/supplement/libris_mortis/_libris_mortis.pcc"
+includes = [
+  "classes_and_feats.toml",
+  "spells_domains_items.toml",
+  "monsters.toml",
+]

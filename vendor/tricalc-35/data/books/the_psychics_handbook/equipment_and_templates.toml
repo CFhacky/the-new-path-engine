@@ -1,0 +1,289 @@
+format = "gladius.module"
+
+# ==============================================================================
+# Races & Psychic Constructs (Official Web Enhancement p. 2 & Chapter Five p. 72)
+# ==============================================================================
+
+[[races]]
+id = "Illan"
+name = "Illan"
+size = "M"
+speed_feet = 30
+creature_type = "Humanoid"
+subtypes = ["Illan"]
+favored_class = "Psychic"
+extra_skill_points_per_level = 1
+playable = true
+playability = "playable"
+level_adjustment = 0
+summary = "Medium Humanoid (Illan) from the Official Web Enhancement; speed 30 ft.; outwardly indistinguishable from humans; +1 bonus skill point per level (+4 at 1st level) dedicated to psychic skills; Psychic Ability and Telepathy as automatic bonus feats; +2 racial bonus on Psychic (Mental Contact) and Psychic (Psychic Shield) checks; Empathy, Mental Contact, Psychic Sense, and Psychic Shield are always class skills; Automatic Language: Common; Bonus Languages: Any; Favored Class: Psychic; LA +0."
+page = 2
+effects = [
+  { phase = "race", action = { action = "grant", entity = { ruleset = "dnd35", source = "the_psychics_handbook", entity_type = "feat", key = "psychic_ability" }, ignore_prerequisites = true }, source = { source = "the_psychics_handbook", reason = "Illan automatic bonus feat" } },
+  { phase = "race", action = { action = "grant", entity = { ruleset = "dnd35", source = "the_psychics_handbook", entity_type = "feat", key = "telepathy" }, ignore_prerequisites = true }, source = { source = "the_psychics_handbook", reason = "Illan automatic bonus feat" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Psychic (Mental Contact)", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "the_psychics_handbook", reason = "Illan racial Mental Contact bonus" } } }, source = { source = "the_psychics_handbook", reason = "Illan racial Mental Contact bonus" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Psychic (Psychic Shield)", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "the_psychics_handbook", reason = "Illan racial Psychic Shield bonus" } } }, source = { source = "the_psychics_handbook", reason = "Illan racial Psychic Shield bonus" } },
+  { phase = "race", action = { action = "grant_tag", tag = "LANG|Common" }, source = { source = "the_psychics_handbook", reason = "Illan automatic language" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Innate Telepath (Empathy, Mental Contact, Psychic Sense & Psychic Shield Always Class Skills)" }, source = { source = "the_psychics_handbook", reason = "Illan racial trait" } },
+]
+
+[[races]]
+id = "Psychic Construct"
+name = "Psychic Construct"
+size = "M"
+speed_feet = 30
+creature_type = "Construct"
+vision = ["Darkvision (60 ft.)", "Low-Light"]
+playable = false
+playability = "non_playable"
+racial_hd = 1
+racial_hit_die = 10
+summary = "Autonomous invisible mental entity created via Craft Psychic Construct; Medium Construct, fly 30 ft. (perfect), Construct traits (no Con or Int score, immunity to mind-affecting effects, poison, sleep, paralysis, stunning, disease, death effects, and necromancy), natural invisibility, and psychic talents/skills imbued by its creator."
+page = 72
+effects = [
+  { phase = "race", action = { action = "grant_special_ability", name = "Natural Invisibility (Ex)" }, source = { source = "the_psychics_handbook", reason = "Psychic Construct trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Construct Traits (Ex)" }, source = { source = "the_psychics_handbook", reason = "Psychic Construct trait" } },
+]
+
+# ==============================================================================
+# Templates (Chapter Five, p. 71)
+# ==============================================================================
+
+[[templates]]
+id = "Psychic Creature"
+name = "Psychic Creature"
+kind = "acquired"
+playable = false
+playability = "non_playable"
+cr_adjustment = 2
+type_tags = ["Template", "Psychic"]
+summary = "Psychic template applicable to any creature with Intelligence 3+ and Wisdom/Charisma 10+ (or to an animal companion/familiar via Psychic Companion); grants Psychic Ability plus 1 bonus Psychic Talent feat, makes all psychic skills class skills for its Hit Dice, and grants bonus psychic feats by HD; CR +2."
+page = 71
+effects = [
+  { phase = "template", action = { action = "grant", entity = { ruleset = "dnd35", source = "the_psychics_handbook", entity_type = "feat", key = "psychic_ability" }, ignore_prerequisites = true }, source = { source = "the_psychics_handbook", reason = "Psychic Creature automatic feat" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Psychic Talent & Bonus Psychic Feats by HD" }, source = { source = "the_psychics_handbook", reason = "Psychic Creature trait" } },
+]
+
+# ==============================================================================
+# Psychic Equipment: Crystals & Elixirs (Chapter Four, pp. 56–58)
+# ==============================================================================
+
+[[equipment]]
+id = "Psychic Crystal"
+name = "Psychic Crystal"
+cost_gp = 0.0
+weight_lb = 0.0
+type_tags = ["Psychic", "Crystal", "Wondrous"]
+summary = "Base crystalline focus receptacle capable of holding psychic crystal properties (Amplifying, Dampening, Dimensional Anchor, Lightening, Memory, Mind Storing, Power, Psychic Beacon, Recovery, Scrying, Sensing, Shielding, or Storage) imbued via Imbue Item."
+page = 56
+
+[[equipment]]
+id = "Elixir of Enhancing"
+name = "Elixir of Enhancing"
+cost_gp = 100.0
+weight_lb = 0.0
+type_tags = ["Psychic", "Elixir", "ElixirRanks", "Consumable"]
+summary = "Grants the drinker a +1 to +20 competence bonus on checks with one designated psychic skill for 1 hour; market price = 100 gp x (bonus squared)."
+page = 56
+
+[[equipment]]
+id = "Elixir of Recovery"
+name = "Elixir of Recovery"
+cost_gp = 50.0
+weight_lb = 0.0
+type_tags = ["Psychic", "Elixir", "Consumable"]
+summary = "Speeds recovery from psychic strain, doubling the drinker's rate of healing nonlethal strain damage for 1 hour (or immediately curing 1d6 points of nonlethal strain damage)."
+page = 56
+
+[[equipment]]
+id = "Elixir of Stamina"
+name = "Elixir of Stamina"
+cost_gp = 100.0
+weight_lb = 0.0
+type_tags = ["Psychic", "Elixir", "Consumable"]
+summary = "Postpones the accumulation and penalties of nonlethal psychic strain damage for 10 minutes; all deferred strain takes effect at once when the elixir's duration ends."
+page = 56
+
+[[equipment]]
+id = "Elixir of Stimulation"
+name = "Elixir of Stimulation"
+cost_gp = 100.0
+weight_lb = 0.0
+type_tags = ["Psychic", "Elixir", "ElixirRanks", "Consumable"]
+summary = "Unlocks latent psychic potential for 10 minutes, granting the drinker 1 to 20 virtual ranks in a single specific psychic skill even without its prerequisite feats; market price = 100 gp x (ranks squared)."
+page = 56
+
+[[equipment]]
+id = "Elixir of Suppression"
+name = "Elixir of Suppression"
+cost_gp = 200.0
+weight_lb = 0.0
+type_tags = ["Psychic", "Elixir", "Consumable"]
+summary = "Suppresses all psychic talents and skills of the drinker for 1 hour (unwilling imbiber may attempt a Will save to negate)."
+page = 56
+
+# ==============================================================================
+# Psychic Crystal & Elixir Modifiers (Chapter Four, pp. 56–58)
+# ==============================================================================
+
+[[equipment_modifiers]]
+id = "Amplifying Crystal"
+name = "Amplifying Crystal"
+cost_gp = 200.0
+type_tags = ["Psychic", "Crystal"]
+item_types = ["Crystal"]
+summary = "Adds a +1 to +20 bonus to a single designated psychic skill while held or worn; market price = 200 gp x (bonus squared)."
+page = 56
+
+[[equipment_modifiers]]
+id = "Dampening Crystal"
+name = "Dampening Crystal"
+cost_gp = 200.0
+type_tags = ["Psychic", "Crystal"]
+item_types = ["Crystal"]
+summary = "Emanates continuous Psychic Static of rank 1 to 20 (DC 10 + rank to use psychic skills within range); market price = 200 gp x (rank squared)."
+page = 56
+
+[[equipment_modifiers]]
+id = "Dimensional Anchor Crystal"
+name = "Dimensional Anchor Crystal"
+cost_gp = 5000.0
+type_tags = ["Psychic", "Crystal"]
+item_types = ["Crystal"]
+summary = "Any creature in physical contact with this crystal cannot use or be affected by Psychoportation skills."
+page = 57
+
+[[equipment_modifiers]]
+id = "Lightening Crystal (x10)"
+name = "Lightening Crystal (x10)"
+cost_gp = 1000.0
+type_tags = ["Psychic", "Crystal"]
+item_types = ["Crystal"]
+summary = "Reduces the effective weight and mass of the attached object by a factor of 10 (including for Telekinesis and Apport)."
+page = 57
+
+[[equipment_modifiers]]
+id = "Lightening Crystal (x100)"
+name = "Lightening Crystal (x100)"
+cost_gp = 4000.0
+type_tags = ["Psychic", "Crystal"]
+item_types = ["Crystal"]
+summary = "Reduces the effective weight and mass of the attached object by a factor of 100 (including for Telekinesis and Apport)."
+page = 57
+
+[[equipment_modifiers]]
+id = "Lightening Crystal (x1000)"
+name = "Lightening Crystal (x1000)"
+cost_gp = 9000.0
+type_tags = ["Psychic", "Crystal"]
+item_types = ["Crystal"]
+summary = "Reduces the effective weight and mass of the attached object by a factor of 1,000 (including for Telekinesis and Apport)."
+page = 57
+
+[[equipment_modifiers]]
+id = "Memory Crystal"
+name = "Memory Crystal"
+cost_gp = 400.0
+type_tags = ["Psychic", "Crystal"]
+item_types = ["Crystal"]
+summary = "Stores thoughts, sensory impressions, or text placed into it telepathically via Mental Contact and replays them to any telepath touching it."
+page = 57
+
+[[equipment_modifiers]]
+id = "Mind Storing Crystal"
+name = "Mind Storing Crystal"
+cost_gp = 200.0
+type_tags = ["Psychic", "Crystal"]
+item_types = ["Crystal"]
+summary = "Provides a receptacle capable of holding the displaced mind of a creature of up to 1–20 HD via Mind Switch; market price = 200 gp x (max HD squared)."
+page = 57
+
+[[equipment_modifiers]]
+id = "Power Crystal"
+name = "Power Crystal"
+cost_gp = 10000.0
+type_tags = ["Psychic", "Crystal"]
+item_types = ["Crystal"]
+summary = "Reduces the psychic strain suffered by the bearer by 1 to 20 points per round across any psychic skills; market price = 10,000 gp x (reduction squared)."
+page = 57
+
+[[equipment_modifiers]]
+id = "Power Crystal (Restricted)"
+name = "Power Crystal (Restricted)"
+cost_gp = 5000.0
+type_tags = ["Psychic", "Crystal"]
+item_types = ["Crystal"]
+summary = "Reduces the psychic strain suffered by the bearer by 1 to 20 points per round for one specific psychic skill; market price = 5,000 gp x (reduction squared)."
+page = 57
+
+[[equipment_modifiers]]
+id = "Psychic Beacon Crystal"
+name = "Psychic Beacon Crystal"
+cost_gp = 1000.0
+type_tags = ["Psychic", "Crystal"]
+item_types = ["Crystal"]
+summary = "Any creature or object in contact with this attuned crystal is treated as intimately familiar (in line of sight) to the crystal's owner for psychic skills."
+page = 57
+
+[[equipment_modifiers]]
+id = "Recovery Crystal"
+name = "Recovery Crystal"
+cost_gp = 4000.0
+type_tags = ["Psychic", "Crystal"]
+item_types = ["Crystal"]
+summary = "Allows a psychic in contact with the crystal to recover from nonlethal psychic strain damage at twice the normal rate."
+page = 57
+
+[[equipment_modifiers]]
+id = "Scrying Crystal"
+name = "Scrying Crystal"
+cost_gp = 2000.0
+type_tags = ["Psychic", "Crystal"]
+item_types = ["Crystal"]
+summary = "Grants a +1 to +20 bonus on Clairsentience skill checks requiring a full-round action or longer (such as Precognition, Psychometry, and Remote Viewing) when used as a focus; market price = 2,000 gp x (bonus squared)."
+page = 58
+
+[[equipment_modifiers]]
+id = "Sensing Crystal"
+name = "Sensing Crystal"
+cost_gp = 200.0
+type_tags = ["Psychic", "Crystal"]
+item_types = ["Crystal"]
+summary = "Continuously monitors its surroundings with Psychic Sense of rank 1 to 20, glowing or humming when psychic activity is detected; market price = 200 gp x (rank squared)."
+page = 58
+
+[[equipment_modifiers]]
+id = "Shielding Crystal"
+name = "Shielding Crystal"
+cost_gp = 200.0
+type_tags = ["Psychic", "Crystal"]
+item_types = ["Crystal"]
+summary = "Provides the bearer with a continuous Psychic Shield of bonus +1 to +20; market price = 200 gp x (bonus squared)."
+page = 58
+
+[[equipment_modifiers]]
+id = "Storage Crystal"
+name = "Storage Crystal"
+cost_gp = 500.0
+type_tags = ["Psychic", "Crystal"]
+item_types = ["Crystal"]
+summary = "Stores 1 to 20+ points of psychic energy that the bearer can draw upon 1-for-1 to pay strain costs; recharged by voluntarily taking strain; market price = 500 gp per point of capacity."
+page = 58
+
+[[equipment_modifiers]]
+id = "Storage Crystal (Restricted)"
+name = "Storage Crystal (Restricted)"
+cost_gp = 250.0
+type_tags = ["Psychic", "Crystal"]
+item_types = ["Crystal"]
+summary = "Stores 1 to 20+ points of psychic energy usable only to pay strain for skills belonging to one chosen Psychic Talent; market price = 250 gp per point of capacity."
+page = 58
+
+[[equipment_modifiers]]
+id = "Elixir Skill Ranks"
+name = "Elixir Skill Ranks"
+cost_gp = 100.0
+type_tags = ["Psychic", "ElixirRanks"]
+item_types = ["ElixirRanks"]
+summary = "Scales an Elixir of Enhancing or Elixir of Stimulation to rank/bonus N (1–20), setting total market price to Base Cost x (N squared)."
+page = 56

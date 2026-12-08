@@ -1,0 +1,13 @@
+format = "gladius.book"
+id = "pool_of_radiance"
+title = "Pool of Radiance, Attack on Myth Drannor"
+zh_title = "光辉之池：进攻迷斯卓诺"
+publisher = "Wizards of the Coast"
+edition = "3.0e_adapted"
+tier = "wotc_legacy"
+setting = "Forgotten Realms"
+stage = "rewritten"
+bahamut_pcc = "data/35e/wizards_of_the_coast/campaign_settings/forgotten_realms/_modules/pool_of_radiance_attack_on_myth_drannor/_pool_of_radiance.pcc"
+includes = [
+  "templates_and_equipment.toml",
+]

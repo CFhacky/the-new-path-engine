@@ -1,0 +1,12 @@
+format = "gladius.book"
+id = "return_to_the_temple_of_elemental_evil"
+title = "Malhavoc Press - Adventure - Return to the Temple of Elemental Evil"
+zh_title = "重返邪恶元素神殿"
+publisher = "Malhavoc Press"
+edition = "3.5e"
+tier = "third_party"
+stage = "rewritten"
+bahamut_pcc = "data/35e/malhavoc_press/module/return_to_the_temple_of_elemental_evil/_return_to_the_temple_of_elemental_evil.pcc"
+includes = [
+  "classes_variants_deities.toml",
+]

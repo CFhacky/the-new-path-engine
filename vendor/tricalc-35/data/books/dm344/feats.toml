@@ -1,0 +1,120 @@
+format = "gladius.module"
+
+[[feats]]
+id = "Burning Link (Dragon 344)"
+name = "Burning Link (Dragon 344)"
+feat_types = ["Ambush"]
+summary = "Ambush feat: sacrifice 2d6 sneak attack to inflict fire feedback when the target casts or uses spell-like abilities."
+page = 72
+pending = ["Native melee declaration now pays two distinct remaining qualified precision dice after earlier substitutions and redirects only that pool's remaining precision packet to the recorded class-linked recipient. Base weapon, Strength, poison, mantle energy and other precision pools stay on the original target.", "The native directed connection ledger records an actual class-level HD/HP/ability grant and body/type evidence; ended or stale links and precision-immune recipients do not qualify. Self class levels are checked; external grants retain explicit source evidence.", "The linked recipient receives its own physical DR, nonlethal immunity, temporary HP, massive-damage and actual HP/nonlethal resolution. Applying original weapon DR-bypass traits to that precision packet is an explicit combined reading, not a separate published example.", "Native melee outcome records payment and transferred/applied damage. Ranged delivery, other precision sources, automatic companion lifecycle reconciliation, all redirected precision riders, range/plane interpretations and complete reactive ordering remain incomplete."]
+requirements = [
+  { skill_ranks = { specs = [{ name = "Knowledge (arcana)", is_type = false, min_ranks = 1 }, { name = "Knowledge (nature)", is_type = false, min_ranks = 1 }], min_count = 2 } },
+  { variable = { name = "NativeAmbushPrecisionDice", min = 3 } },
+]
+
+[[feats]]
+id = "Flurry of Throws (Dragon 344)"
+name = "Flurry of Throws (Dragon 344)"
+feat_types = ["Ambush"]
+summary = "Ambush feat: sacrifice sneak attack dice to deliver additional rapid thrown attacks."
+page = 72
+pending = ["Dragon #344 printed p.103: requires Acrobatics, identified here through the native Ninja class feature, not an invented Acrobatics feat. Other sourced grants remain unsupported.", "During a Rapid Shot full attack, sacrifice one to three Sudden Strike dice for that many extra shuriken attacks. The feat prints an additional minus-two attack penalty for the round. Each extra shuriken must attack a different Sudden-Strike-vulnerable creature.", "The remaining precision dice apply as specified to the extra attacks. Ordinary full-attack attacks outside Rapid Shot and this feat need not use shuriken and do not gain Sudden Strike damage from this sequence.", "The printed thirteenth-level Ninja example reports attack bonuses that need reconciliation with the normal BAB and combined penalties. Preserve its original source separately; do not silently alter the penalty or treat the example as an automatic correction.", "Actual ranged full-attack scheduling, Rapid Shot cost/penalty, ammunition, target uniqueness, per-attack vulnerability and precision payment remain unimplemented. Selection now requires the resolved shuriken option bound to an active Weapon Focus entity."]
+requirements = [
+  { stat = { stat = "DEX", min = 13 } },
+  { ability_requirement = { category = "Feat", wanted = [{ kind = "name", value = "Point Blank Shot" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "Feat", wanted = [{ kind = "name", value = "Precise Shot" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "Feat", wanted = [{ kind = "name", value = "Rapid Shot" }], excluded = [], min_count = 1 } },
+  { variable = { name = "NativeNinjaSuddenStrikeDice", min = 4 } },
+  { variable = { name = "NativeNinjaAcrobatics", min = 1 } },
+  { ability_requirement = { category = "Feat", wanted = [{ kind = "name", value = "Weapon Focus" }], excluded = [], min_count = 1 } },
+  { variable = { name = "NativeShurikenWeaponFocus", min = 1 } },
+]
+
+[[feats]]
+id = "Lacerate (Dragon 344)"
+name = "Lacerate (Dragon 344)"
+feat_types = ["Ambush"]
+summary = "Ambush feat: sacrifice sneak attack dice to inflict a bleeding wound."
+page = 72
+pending = ["Native next-melee declaration now pays three distinct remaining dice from qualified Sneak Attack, Sudden Strike or Skirmish while retaining one after earlier substitutions. Misses and other targets consume the declaration; a successful save still pays the dice.", "Native two-hand profiles retain source-bound body/type and held identities. Failed actual Fortitude saves disable the chosen hand for one minute and clear its held item into the outcome drop record. This is not whole-body paralysis, bleeding or ability damage.", "The native DC interpretation is 10 + half total character level + actual post-mitigation weapon/mantle attack damage, excluding separately resolved poison. The declaration requires a source for this combined reading. Killing hits create no extra hand save.", "Self two-handed weapon, Climb and Use Rope consumers are gated; one-handed weapon ownership and actual move-action pickup use the hand ledger. Other actors' actions, incoming enemy delivery, additional anatomies, full equipment/drop ownership, spell components and every two-hand task remain incomplete."]
+requirements = [
+  { stat = { stat = "STR", min = 13 } },
+  { stat = { stat = "INT", min = 13 } },
+  { ability_requirement = { category = "Feat", wanted = [{ kind = "name", value = "Combat Expertise" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "Feat", wanted = [{ kind = "name", value = "Improved Disarm" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "Feat", wanted = [{ kind = "name", value = "Painful Strike (Dragon 344)" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "Feat", wanted = [{ kind = "name", value = "Power Attack" }], excluded = [], min_count = 1 } },
+  { variable = { name = "NativeAmbushPrecisionDice", min = 4 } },
+]
+
+[[feats]]
+id = "Painful Strike (Dragon 344)"
+name = "Painful Strike (Dragon 344)"
+feat_types = ["Ambush"]
+summary = "Ambush feat: sacrifice sneak attack dice to impose a pain penalty on attacks, saves, and skill checks."
+page = 73
+pending = ["Native melee precision delivery pays two distinct remaining d6 from the selected qualified Sneak Attack, Sudden Strike or Skirmish pool, retaining at least one after all combined costs. Ranged delivery, other precision class sources and cross-pool payment remain incomplete.", "Only living creatures able to feel pain are eligible. An actual body/type-bound pain-susceptibility source is required; a declaration does not create vulnerability or a successful attack.", "A qualified hit imposes a two-point penalty on attack rolls, skill checks and ability checks for one minute, including initiative as a Dexterity check. It does not penalize saves, damage or Armor Class. Multiple timed applications do not add the same penalty.", "The magazine prints no saving throw or cure. Ordinary HP healing, Heal and removing a sickened flag are not treated as an invented cure; changed physiology and exceptional pain-removal effects require separate source-specific integration."]
+requirements = [
+  { stat = { stat = "STR", min = 13 } },
+  { ability_requirement = { category = "Feat", wanted = [{ kind = "name", value = "Power Attack" }], excluded = [], min_count = 1 } },
+  { variable = { name = "NativeAmbushPrecisionDice", min = 3 } },
+]
+
+[[feats]]
+id = "Weaken the Heart (Dragon 344)"
+name = "Weaken the Heart (Dragon 344)"
+feat_types = ["Ambush"]
+summary = "Ambush feat: sacrifice sneak attack dice to penalize the target's Fortitude saves."
+page = 73
+pending = ["The original magazine requires a melee precision hit, two sacrificed damage dice and one remaining after all ambush costs. Native integration retains separate selected precision-pool payments; ranged delivery and unlike-pool payment are outside this entry.", "Fortitude DC is 10 plus half class level plus Intelligence modifier. The source does not identify a multiclass DC rule; an explicit actual class and ruling source are required instead of silently using total character level.", "After a failed save, actual Strength-, Dexterity- or Constitution-based skill or ability check attempts during the next ten minutes cause fatigue, or exhaustion if already fatigued. This is a pending trigger on actual checks, not immediate fatigue on the weapon hit or a generic elapsed-time penalty.", "Native triggering covers an actual physical-check transaction and integrated check consumers; additional external check entrypoints must invoke the trigger helper. Pure previews never trigger. Ordinary fatigue/exhaustion persists under its own lifecycle rather than ending when the ten-minute susceptibility expires; no automatic custom cure is invented.", "Fatigue immunity and combination with other fatigue sources retain their own native rules; later similarly named publication rules are not substituted."]
+requirements = [
+  { total_bab = { min = 4 } },
+  { variable = { name = "NativeAmbushPrecisionDice", min = 3 } },
+]
+
+[[feats]]
+id = "Dazzling Strike (Dragon 344)"
+name = "Dazzling Strike (Dragon 344)"
+feat_types = ["Ambush"]
+summary = "Ambush feat: sacrifice 1d6 sneak attack to dazzle the target."
+page = 72
+pending = ["Native melee execution sacrifices the declared positive number of distinct Sneak Attack, Sudden Strike or Skirmish d6, retains at least one in that same pool after combined costs, and applies dazzled for one round per die sacrificed. No save is printed.", "Both attacker and target must actually be in bright illumination. Live native Light and Daylight resolve their bright radii from registered source positions; sourced ambient bright light fills unknown ambient conditions. Magical darkness overlap, unsupported light sources and changed illumination facts require their own resolution.", "Dazzled uses actual attack, Search and Spot condition consumers; independent timed hits do not stack penalties. Ranged delivery, additional precision progressions and cross-pool payment remain incomplete."]
+requirements = [
+  { variable = { name = "NativeAmbushPrecisionDice", min = 2 } },
+]
+
+[[feats]]
+id = "Ring the Ear (Dragon 344)"
+name = "Ring the Ear (Dragon 344)"
+feat_types = ["Ambush"]
+summary = "Ambush feat: sacrifice sneak attack dice to deafen the target."
+page = 73
+pending = ["A qualified native unarmed strike sacrifices one distinct selected precision d6 while retaining one after combined ambush costs. A natural or manufactured weapon does not qualify. The die is paid even when the target succeeds on Fortitude.", "The printed Fortitude DC is 10 plus half class level plus Strength modifier; class level is not identified for multiclass users. Native execution records one actual class and an explicit source for that adjudication, without substituting total character level or later publication wording.", "A failed save prevents hearing for one minute through actual deafness consumers. Repeated hits retain independent durations without stacking condition penalties. Additional precision class sources and cross-pool payment remain incomplete."]
+requirements = [
+  { ability_requirement = { category = "Feat", wanted = [{ kind = "name", value = "Improved Unarmed Strike" }], excluded = [], min_count = 1 } },
+  { variable = { name = "NativeAmbushPrecisionDice", min = 2 } },
+]
+
+[[feats]]
+id = "Eldritch Erosion (Dragon 344)"
+name = "Eldritch Erosion (Dragon 344)"
+feat_types = ["Ambush"]
+summary = "Ambush feat: sacrifice sneak attack dice to lower the target's spell resistance."
+page = 72
+pending = ["The prerequisite includes the supported Rogue, Spellthief, Ninja and Scout class precision dice; other class precision sources and modifiers need separate integration.", "Native melee execution consumes a qualified Sneak Attack, Sudden Strike or Skirmish declaration and pays two dice from the selected pool while retaining at least one in that pool. Ranged delivery, mixed-pool payment and further precision sources remain incomplete.", "Different SR-reduction families require explicit ordering; the native path rejects overlapping Steal Spell Resistance rather than guessing how the minimum-one floor combines with that reduction."]
+requirements = [
+  { variable = { name = "NativeAmbushPrecisionDice", min = 3 } },
+]
+
+[[feats]]
+id = "Hinder (Dragon 344)"
+name = "Hinder (Dragon 344)"
+feat_types = ["Ambush", "ScoutBonus"]
+summary = "Ambush feat: sacrifice sneak attack dice to halve the target's movement speed."
+page = 72
+pending = ["The printed prerequisite and payment expressly name Skirmish. Native execution uses Scout Skirmish; other sources of Skirmish remain unimplemented. Sneak Attack and Sudden Strike do not substitute for this explicit reference.", "Native melee delivery spends one distinct Skirmish d6 and retains one after combined ambush costs. Ranged delivery and cross-pool payment remain incomplete.", "Each qualified hit reduces base land speed by a chosen amount up to ten feet for one minute. Hits stack with independent expirations and a five-foot Hinder floor; no other movement mode is reduced.", "The native Scout bonus-feat selector accepts this exact magazine feat. Other actors use a persistent sourced land-speed profile and a bounded ordinary land movement transition; their full turn scheduler, changed forms, armor/load, additional speed modifiers and restricted terrain remain external."]
+requirements = [
+  { ability_requirement = { category = "Feat", wanted = [{ kind = "name", value = "Improved Initiative" }], excluded = [], min_count = 1 } },
+  { variable = { name = "NativeScoutSkirmishDice", min = 2 } },
+]
+

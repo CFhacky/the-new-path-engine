@@ -1,0 +1,334 @@
+format = "gladius.module"
+
+# ==============================================================================
+# D&D 3.5e Player's Handbook — Cleric Domains (Ch. 11, pp. 185-189)
+# ==============================================================================
+
+[[domains]]
+id = "Air"
+name = "Air"
+granted_power = "Turn or destroy earth creatures as a good cleric turns undead. Rebuke, command, or bolster air creatures as an evil cleric rebukes undead. Use these abilities a total number of times per day equal to 3 + your Charisma modifier. This granted power is a supernatural ability."
+spells = { "1" = "Obscuring Mist", "2" = "Wind Wall", "3" = "Gaseous Form", "4" = "Air Walk", "5" = "Control Winds", "6" = "Chain Lightning", "7" = "Control Weather", "8" = "Whirlwind", "9" = "Elemental Swarm" }
+page = 185
+
+[[domains]]
+id = "Animal"
+name = "Animal"
+granted_power = "You can use speak with animals once per day as a spell-like ability. Add Knowledge (Nature) to your list of cleric class skills."
+spells = { "1" = "Calm Animals", "2" = "Hold Animal", "3" = "Dominate Animal", "4" = "Summon Nature's Ally IV", "5" = "Commune with Nature", "6" = "Antilife Shell", "7" = "Animal Shapes", "8" = "Summon Nature's Ally VIII", "9" = "Shapechange" }
+page = 186
+
+[[domains]]
+id = "Chaos"
+name = "Chaos"
+granted_power = "You cast chaos spells at +1 caster level."
+spells = { "1" = "Protection from Law", "2" = "Shatter", "3" = "Magic Circle against Law", "4" = "Chaos Hammer", "5" = "Dispel Law", "6" = "Animate Objects", "7" = "Word of Chaos", "8" = "Cloak of Chaos", "9" = "Summon Monster IX" }
+page = 186
+
+[[domains]]
+id = "Death"
+name = "Death"
+granted_power = "You may use a death touch once per day. Your death touch is a supernatural ability that produces a death effect. You must succeed on a melee touch attack against a living creature (using the rules for touch spells). When you touch, roll 1d6 per cleric level you possess. If the total at least equals the creature's current hit points, it dies (no save)."
+spells = { "1" = "Cause Fear", "2" = "Death Knell", "3" = "Animate Dead", "4" = "Death Ward", "5" = "Slay Living", "6" = "Create Undead", "7" = "Destruction", "8" = "Create Greater Undead", "9" = "Wail of the Banshee" }
+page = 186
+
+[[domains]]
+id = "Destruction"
+name = "Destruction"
+granted_power = "You gain the smite power, the supernatural ability to make a single melee attack with a +4 bonus on attack rolls and a bonus on damage rolls equal to your cleric level (if you hit). You must declare the smite before making the attack. This ability is usable once per day."
+spells = { "1" = "Inflict Light Wounds", "2" = "Shatter", "3" = "Contagion", "4" = "Inflict Critical Wounds", "5" = "Mass Inflict Light Wounds", "6" = "Harm", "7" = "Disintegrate", "8" = "Earthquake", "9" = "Implosion" }
+page = 186
+
+[[domains]]
+id = "Earth"
+name = "Earth"
+granted_power = "Turn or destroy air creatures as a good cleric turns undead. Rebuke, command, or bolster earth creatures as an evil cleric rebukes undead. Use these abilities a total number of times per day equal to 3 + your Charisma modifier. This granted power is a supernatural ability."
+spells = { "1" = "Magic Stone", "2" = "Soften Earth and Stone", "3" = "Stone Shape", "4" = "Spike Stones", "5" = "Wall of Stone", "6" = "Stoneskin", "7" = "Earthquake", "8" = "Iron Body", "9" = "Elemental Swarm" }
+page = 186
+
+[[domains]]
+id = "Evil"
+name = "Evil"
+granted_power = "You cast evil spells at +1 caster level."
+spells = { "1" = "Protection from Good", "2" = "Desecrate", "3" = "Magic Circle against Good", "4" = "Unholy Blight", "5" = "Dispel Good", "6" = "Create Undead", "7" = "Blasphemy", "8" = "Unholy Aura", "9" = "Summon Monster IX" }
+page = 186
+
+[[domains]]
+id = "Fire"
+name = "Fire"
+granted_power = "Turn or destroy water creatures as a good cleric turns undead. Rebuke, command, or bolster fire creatures as an evil cleric rebukes undead. Use these abilities a total number of times per day equal to 3 + your Charisma modifier. This granted power is a supernatural ability."
+spells = { "1" = "Burning Hands", "2" = "Produce Flame", "3" = "Resist Energy", "4" = "Wall of Fire", "5" = "Fire Shield", "6" = "Fire Seeds", "7" = "Fire Storm", "8" = "Incendiary Cloud", "9" = "Elemental Swarm" }
+page = 187
+
+[[domains]]
+id = "Good"
+name = "Good"
+granted_power = "You cast good spells at +1 caster level."
+spells = { "1" = "Protection from Evil", "2" = "Aid", "3" = "Magic Circle against Evil", "4" = "Holy Smite", "5" = "Dispel Evil", "6" = "Blade Barrier", "7" = "Holy Word", "8" = "Holy Aura", "9" = "Summon Monster IX" }
+page = 187
+
+[[domains]]
+id = "Healing"
+name = "Healing"
+granted_power = "You cast healing spells at +1 caster level."
+spells = { "1" = "Cure Light Wounds", "2" = "Cure Moderate Wounds", "3" = "Cure Serious Wounds", "4" = "Cure Critical Wounds", "5" = "Mass Cure Light Wounds", "6" = "Heal", "7" = "Regenerate", "8" = "Mass Cure Critical Wounds", "9" = "Mass Heal" }
+page = 187
+
+[[domains]]
+id = "Knowledge"
+name = "Knowledge"
+granted_power = "Add all Knowledge skills to your list of cleric class skills. You cast divinations at +1 caster level."
+spells = { "1" = "Detect Secret Doors", "2" = "Detect Thoughts", "3" = "Clairaudience/Clairvoyance", "4" = "Divination", "5" = "True Seeing", "6" = "Find the Path", "7" = "Legend Lore", "8" = "Discern Location", "9" = "Foresight" }
+page = 187
+
+[[domains]]
+id = "Law"
+name = "Law"
+granted_power = "You cast law spells at +1 caster level."
+spells = { "1" = "Protection from Chaos", "2" = "Calm Emotions", "3" = "Magic Circle against Chaos", "4" = "Order's Wrath", "5" = "Dispel Chaos", "6" = "Hold Monster", "7" = "Dictum", "8" = "Shield of Law", "9" = "Summon Monster IX" }
+page = 187
+
+[[domains]]
+id = "Luck"
+name = "Luck"
+granted_power = "You gain the power of good fortune, which is usable once per day. This extraordinary ability allows you to reroll one roll that you have just made before the DM declares whether the roll results in success or failure. You must take the result of the reroll, even if it's worse than the original roll."
+spells = { "1" = "Entropic Shield", "2" = "Aid", "3" = "Protection from Energy", "4" = "Freedom of Movement", "5" = "Break Enchantment", "6" = "Mislead", "7" = "Spell Turning", "8" = "Moment of Prescience", "9" = "Miracle" }
+page = 187
+
+[[domains]]
+id = "Magic"
+name = "Magic"
+granted_power = "Use scrolls, wands, and other devices with spell completion or spell trigger activation as a wizard of one-half your cleric level (at least 1st level). For the purpose of using a scroll or other magic device, if you are also a wizard, actual wizard levels and these effective wizard levels stack."
+spells = { "1" = "Nystul's Magic Aura", "2" = "Identify", "3" = "Dispel Magic", "4" = "Imbue with Spell Ability", "5" = "Spell Resistance", "6" = "Antimagic Field", "7" = "Spell Turning", "8" = "Protection from Spells", "9" = "Mordenkainen's Disjunction" }
+page = 188
+
+[[domains]]
+id = "Plant"
+name = "Plant"
+granted_power = "Rebuke or command plant creatures as an evil cleric rebukes or commands undead. Use this ability a total number of times per day equal to 3 + your Charisma modifier. This granted power is a supernatural ability. Add Knowledge (Nature) to your list of cleric class skills."
+spells = { "1" = "Entangle", "2" = "Barkskin", "3" = "Plant Growth", "4" = "Command Plants", "5" = "Wall of Thorns", "6" = "Repel Wood", "7" = "Animate Plants", "8" = "Control Plants", "9" = "Shambler" }
+page = 188
+
+[[domains]]
+id = "Protection"
+name = "Protection"
+granted_power = "You can generate a protective ward as a supernatural ability. Grant someone you touch a resistance bonus equal to your cleric level on his or her next saving throw. Activating this power is a standard action. The protective ward is an abjuration effect with a duration of 1 hour that is usable once per day."
+spells = { "1" = "Sanctuary", "2" = "Shield Other", "3" = "Protection from Energy", "4" = "Spell Immunity", "5" = "Spell Resistance", "6" = "Antimagic Field", "7" = "Repulsion", "8" = "Mind Blank", "9" = "Prismatic Sphere" }
+page = 188
+
+[[domains]]
+id = "Strength"
+name = "Strength"
+granted_power = "You can perform a feat of strength as a supernatural ability. You gain an enhancement bonus to Strength equal to your cleric level. Activating the power is a free action, the power lasts 1 round, and it is usable once per day."
+spells = { "1" = "Enlarge Person", "2" = "Bull's Strength", "3" = "Magic Vestment", "4" = "Spell Immunity", "5" = "Righteous Might", "6" = "Stoneskin", "7" = "Bigby's Grasping Hand", "8" = "Bigby's Clenched Fist", "9" = "Bigby's Crushing Hand" }
+page = 188
+
+[[domains]]
+id = "Sun"
+name = "Sun"
+granted_power = "Once per day, you can perform a greater turning against undead in place of a regular turning. The greater turning is like a normal turning except that the undead creatures that would be turned are destroyed instead."
+spells = { "1" = "Endure Elements", "2" = "Heat Metal", "3" = "Searing Light", "4" = "Fire Shield", "5" = "Flame Strike", "6" = "Fire Seeds", "7" = "Sunbeam", "8" = "Sunburst", "9" = "Prismatic Sphere" }
+page = 188
+
+[[domains]]
+id = "Travel"
+name = "Travel"
+granted_power = "For a total time per day of 1 round per cleric level you possess, you can act normally regardless of magical effects that impede movement as if you were affected by the spell freedom of movement. This effect occurs automatically as soon as it applies, lasts until it runs out or is no longer needed, and can operate multiple times per day (up to the total daily limit of rounds). This granted power is a supernatural ability. Add Survival to your list of cleric class skills."
+spells = { "1" = "Longstrider", "2" = "Locate Object", "3" = "Fly", "4" = "Dimension Door", "5" = "Teleport", "6" = "Find the Path", "7" = "Greater Teleport", "8" = "Phase Door", "9" = "Astral Projection" }
+page = 188
+
+[[domains]]
+id = "Trickery"
+name = "Trickery"
+granted_power = "Add Bluff, Disguise, and Hide to your list of cleric class skills."
+spells = { "1" = "Disguise Self", "2" = "Invisibility", "3" = "Nondetection", "4" = "Confusion", "5" = "False Vision", "6" = "Mislead", "7" = "Screen", "8" = "Polymorph Any Object", "9" = "Time Stop" }
+page = 189
+
+[[domains]]
+id = "War"
+name = "War"
+granted_power = "Free Martial Weapon Proficiency with your deity's favored weapon (if necessary) and Weapon Focus with the deity's favored weapon."
+spells = { "1" = "Magic Weapon", "2" = "Spiritual Weapon", "3" = "Magic Vestment", "4" = "Divine Power", "5" = "Flame Strike", "6" = "Blade Barrier", "7" = "Power Word Blind", "8" = "Power Word Stun", "9" = "Power Word Kill" }
+page = 189
+
+[[domains]]
+id = "Water"
+name = "Water"
+granted_power = "Turn or destroy fire creatures as a good cleric turns undead. Rebuke, command, or bolster water creatures as an evil cleric rebukes undead. Use these abilities a total number of times per day equal to 3 + your Charisma modifier. This granted power is a supernatural ability."
+spells = { "1" = "Obscuring Mist", "2" = "Fog Cloud", "3" = "Water Breathing", "4" = "Control Water", "5" = "Ice Storm", "6" = "Cone of Cold", "7" = "Acid Fog", "8" = "Horrid Wilting", "9" = "Elemental Swarm" }
+page = 189
+
+# ==============================================================================
+# D&D 3.5e Player's Handbook — Core Greyhawk Deities (Ch. 6, pp. 106-108)
+# ==============================================================================
+
+[[deities]]
+id = "Boccob"
+name = "Boccob"
+alignment = "TN"
+domains = ["Knowledge", "Magic", "Trickery"]
+favored_weapon = "Quarterstaff"
+pantheon = "Core Greyhawk"
+page = 106
+
+[[deities]]
+id = "Corellon Larethian"
+name = "Corellon Larethian"
+alignment = "CG"
+domains = ["Chaos", "Good", "Protection", "War"]
+favored_weapon = "Longsword"
+pantheon = "Core Greyhawk"
+page = 106
+
+[[deities]]
+id = "Ehlonna"
+name = "Ehlonna"
+alignment = "NG"
+domains = ["Animal", "Good", "Plant", "Sun"]
+favored_weapon = "Longbow"
+pantheon = "Core Greyhawk"
+page = 107
+
+[[deities]]
+id = "Erythnul"
+name = "Erythnul"
+alignment = "CE"
+domains = ["Chaos", "Evil", "Trickery", "War"]
+favored_weapon = "Morningstar"
+pantheon = "Core Greyhawk"
+page = 107
+
+[[deities]]
+id = "Fharlanghn"
+name = "Fharlanghn"
+alignment = "TN"
+domains = ["Luck", "Protection", "Travel"]
+favored_weapon = "Quarterstaff"
+pantheon = "Core Greyhawk"
+page = 107
+
+[[deities]]
+id = "Garl Glittergold"
+name = "Garl Glittergold"
+alignment = "NG"
+domains = ["Good", "Protection", "Trickery"]
+favored_weapon = "Battleaxe"
+pantheon = "Core Greyhawk"
+page = 107
+
+[[deities]]
+id = "Gruumsh"
+name = "Gruumsh"
+alignment = "CE"
+domains = ["Chaos", "Evil", "Strength", "War"]
+favored_weapon = "Spear"
+pantheon = "Core Greyhawk"
+page = 107
+
+[[deities]]
+id = "Heironeous"
+name = "Heironeous"
+alignment = "LG"
+domains = ["Good", "Law", "War"]
+favored_weapon = "Longsword"
+pantheon = "Core Greyhawk"
+page = 107
+
+[[deities]]
+id = "Hextor"
+name = "Hextor"
+alignment = "LE"
+domains = ["Destruction", "Evil", "Law", "War"]
+favored_weapon = "Flail"
+pantheon = "Core Greyhawk"
+page = 107
+
+[[deities]]
+id = "Kord"
+name = "Kord"
+alignment = "CG"
+domains = ["Chaos", "Good", "Luck", "Strength"]
+favored_weapon = "Greatsword"
+pantheon = "Core Greyhawk"
+page = 107
+
+[[deities]]
+id = "Moradin"
+name = "Moradin"
+alignment = "LG"
+domains = ["Earth", "Good", "Law", "Protection"]
+favored_weapon = "Warhammer"
+pantheon = "Core Greyhawk"
+page = 107
+
+[[deities]]
+id = "Nerull"
+name = "Nerull"
+alignment = "NE"
+domains = ["Death", "Evil", "Trickery"]
+favored_weapon = "Scythe"
+pantheon = "Core Greyhawk"
+page = 108
+
+[[deities]]
+id = "Obad-Hai"
+name = "Obad-Hai"
+alignment = "TN"
+domains = ["Air", "Animal", "Earth", "Fire", "Plant", "Water"]
+favored_weapon = "Quarterstaff"
+pantheon = "Core Greyhawk"
+page = 108
+
+[[deities]]
+id = "Olidammara"
+name = "Olidammara"
+alignment = "CN"
+domains = ["Chaos", "Luck", "Trickery"]
+favored_weapon = "Rapier"
+pantheon = "Core Greyhawk"
+page = 108
+
+[[deities]]
+id = "Pelor"
+name = "Pelor"
+alignment = "NG"
+domains = ["Good", "Healing", "Strength", "Sun"]
+favored_weapon = "Heavy Mace"
+pantheon = "Core Greyhawk"
+page = 108
+
+[[deities]]
+id = "St. Cuthbert"
+name = "St. Cuthbert"
+alignment = "LN"
+domains = ["Destruction", "Law", "Protection", "Strength"]
+favored_weapon = "Heavy Mace"
+pantheon = "Core Greyhawk"
+page = 108
+
+[[deities]]
+id = "Vecna"
+name = "Vecna"
+alignment = "NE"
+domains = ["Evil", "Knowledge", "Magic"]
+favored_weapon = "Dagger"
+pantheon = "Core Greyhawk"
+page = 108
+
+[[deities]]
+id = "Wee Jas"
+name = "Wee Jas"
+alignment = "LN"
+domains = ["Death", "Law", "Magic"]
+favored_weapon = "Dagger"
+pantheon = "Core Greyhawk"
+page = 108
+
+[[deities]]
+id = "Yondalla"
+name = "Yondalla"
+alignment = "LG"
+domains = ["Good", "Law", "Protection"]
+favored_weapon = "Short Sword"
+pantheon = "Core Greyhawk"
+page = 108

@@ -1,0 +1,19 @@
+format = "gladius.book"
+id = "spell_compendium"
+title = "Spell Compendium"
+publisher = "Wizards of the Coast"
+edition = "3.5e"
+tier = "wotc_core"
+stage = "rewritten"
+errata = "2007-06"
+bahamut_pcc = "data/35e/wizards_of_the_coast/supplement/spell_compendium/_spell_compendium.pcc"
+ruleset = "dnd35"
+includes = [
+  "domains.toml",
+  "spell_list_extensions.toml",
+  "spells_a_c.toml",
+  "spells_d_g.toml",
+  "spells_h_o.toml",
+  "spells_p_so.toml",
+  "spells_sp_z.toml",
+]

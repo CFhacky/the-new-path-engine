@@ -1,0 +1,423 @@
+format = "gladius.module"
+
+# ==============================================================================
+# Sword & Fist (3.0e) — Chapter 1, 4 & 5: Knowledge Subskills & Feats
+# Includes:
+# - 8 Knowledge subskills (pp. 10, 20, 29, 39; skips `Knowledge (War)` in OA)
+# - 29 3.0e-exclusive and mechanically distinct `<Name> (3.0e)` feats (pp. 5–9,
+#   62, 78–79 + Official WotC Errata; skips identical reprints in CW/CAdv/PHB)
+# ==============================================================================
+
+# --- Knowledge Subskills (8) ---
+
+[[skills]]
+id = "Knowledge (Hearth Wisdom)"
+name = "Knowledge (Hearth Wisdom)"
+key_stat = "INT"
+trained_only = true
+page = 10
+
+[[skills]]
+id = "Knowledge (Literature)"
+name = "Knowledge (Literature)"
+key_stat = "INT"
+trained_only = true
+page = 10
+
+[[skills]]
+id = "Knowledge (Mathematics)"
+name = "Knowledge (Mathematics)"
+key_stat = "INT"
+trained_only = true
+page = 10
+
+[[skills]]
+id = "Knowledge (Politics)"
+name = "Knowledge (Politics)"
+key_stat = "INT"
+trained_only = true
+page = 10
+
+[[skills]]
+id = "Knowledge (Streetwise)"
+name = "Knowledge (Streetwise)"
+key_stat = "INT"
+trained_only = true
+page = 10
+
+[[skills]]
+id = "Knowledge (Law)"
+name = "Knowledge (Law)"
+key_stat = "INT"
+trained_only = true
+page = 20
+
+[[skills]]
+id = "Knowledge (Code of Martial Honor)"
+name = "Knowledge (Code of Martial Honor)"
+key_stat = "INT"
+trained_only = true
+page = 29
+
+[[skills]]
+id = "Knowledge (Weaponry)"
+name = "Knowledge (Weaponry)"
+key_stat = "INT"
+trained_only = true
+page = 39
+
+# --- Chapter 1: General & Fighter Feats (23, pp. 5–9 + Official Errata) ---
+
+[[feats]]
+id = "Blindsight, 5-Foot Radius"
+name = "Blindsight, 5-Foot Radius"
+feat_types = ["General"]
+requirements = [
+  { total_bab = { min = 4 } },
+  { stat = { stat = "WIS", min = 19 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Blind-Fight" }], excluded = [], min_count = 1 } },
+]
+summary = "Gain blindsight out to 5 ft. via acute hearing and vibration sensitivity (invisibility and darkness are irrelevant within 5 ft., though ethereal/incorporeal beings cannot be discerned)."
+page = 5
+
+[[feats]]
+id = "Circle Kick"
+name = "Circle Kick"
+feat_types = ["General"]
+requirements = [
+  { total_bab = { min = 3 } },
+  { stat = { stat = "DEX", min = 15 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Improved Unarmed Strike" }, { kind = "name", value = "Improved Unarmed Strike (3.0e)" }], excluded = [], min_count = 1 } },
+]
+summary = "During a full attack action, a successful unarmed strike allows an immediate extra unarmed attack roll at the same attack bonus against a different opponent within your threatened area."
+page = 5
+
+[[feats]]
+id = "Dirty Fighting"
+name = "Dirty Fighting"
+feat_types = ["General"]
+requirements = [
+  { total_bab = { min = 2 } },
+]
+summary = "Use a full attack action to make a single melee attack roll that deals +1d4 bonus damage on a hit."
+page = 6
+
+[[feats]]
+id = "Dual Strike (3.0e)"
+name = "Dual Strike (3.0e)"
+feat_types = ["General", "Fighter"]
+requirements = [
+  { total_bab = { min = 3 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Combat Reflexes" }], excluded = [], min_count = 1 } },
+]
+summary = "3.0e Printing: When you and an ally who also has Dual Strike flank the same opponent, you both gain a +4 flanking bonus on attack rolls instead of +2."
+page = 6
+
+[[feats]]
+id = "Eagle Claw Attack (3.0e)"
+name = "Eagle Claw Attack (3.0e)"
+feat_types = ["General"]
+requirements = [
+  { total_bab = { min = 2 } },
+  { stat = { stat = "DEX", min = 15 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Improved Unarmed Strike" }, { kind = "name", value = "Improved Unarmed Strike (3.0e)" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Sunder" }, { kind = "name", value = "Improved Sunder" }], excluded = [], min_count = 1 } },
+]
+summary = "3.0e Printing: Strike an opponent's weapon or shield with an unarmed strike using standard weapon/shield sunder rules."
+page = 6
+
+[[feats]]
+id = "Expert Tactician (3.0e)"
+name = "Expert Tactician (3.0e)"
+feat_types = ["General", "Fighter"]
+requirements = [
+  { total_bab = { min = 3 } },
+]
+summary = "3.0e Printing (with Errata): On your turn (before or after your regular action), make one extra melee attack (or melee touch/disarm/trip/grapple attempt) against one foe within melee reach who is denied Dexterity bonus to AC against your melee attacks."
+page = 6
+
+[[feats]]
+id = "Eyes in the Back of Your Head (3.0e)"
+name = "Eyes in the Back of Your Head (3.0e)"
+feat_types = ["General"]
+requirements = [
+  { total_bab = { min = 3 } },
+  { stat = { stat = "WIS", min = 19 } },
+]
+summary = "3.0e Printing: Attackers do not gain the standard +2 attack bonus when flanking you (no effect whenever you are denied your Dexterity modifier to AC)."
+page = 6
+
+[[feats]]
+id = "Feign Weakness"
+name = "Feign Weakness"
+feat_types = ["General"]
+requirements = [
+  { total_bab = { min = 2 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Improved Unarmed Strike" }, { kind = "name", value = "Improved Unarmed Strike (3.0e)" }], excluded = [], min_count = 1 } },
+]
+summary = "1/encounter as a standard action, succeed on an opposed Bluff vs. Sense Motive check (-2 hiding Tiny weapon, -6 Small weapon, 0 unarmed or disguised weapon like a war fan) to make an immediate melee attack against the flat-footed foe."
+page = 6
+
+[[feats]]
+id = "Fists of Iron (3.0e)"
+name = "Fists of Iron (3.0e)"
+feat_types = ["General"]
+requirements = [
+  { total_bab = { min = 2 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Improved Unarmed Strike" }, { kind = "name", value = "Improved Unarmed Strike (3.0e)" }], excluded = [], min_count = 1 } },
+]
+summary = "3.0e Printing: Declare before rolling an unarmed attack (usable 3 + Wisdom modifier times/day, independent of Stunning Fist) to deal +1d4 extra damage on a hit."
+page = 7
+
+[[feats]]
+id = "Improved Overrun (3.0e)"
+name = "Improved Overrun (3.0e)"
+feat_types = ["General", "Fighter"]
+requirements = [
+  { stat = { stat = "STR", min = 13 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Expertise" }, { kind = "name", value = "Combat Expertise" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Improved Bull Rush" }, { kind = "name", value = "Improved Bull Rush (3.0e)" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Improved Trip" }, { kind = "name", value = "Improved Trip (3.0e)" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Power Attack" }], excluded = [], min_count = 1 } },
+]
+summary = "3.0e Printing: An overrun target at least one size category smaller than you cannot choose to avoid you; if you knock the opponent prone, gain an immediate attack of opportunity (+4 vs. prone)."
+page = 7
+
+[[feats]]
+id = "Improved Sunder (3.0e)"
+name = "Improved Sunder (3.0e)"
+feat_types = ["General", "Fighter"]
+requirements = [
+  { total_bab = { min = 2 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Sunder" }, { kind = "name", value = "Improved Sunder" }], excluded = [], min_count = 1 } },
+]
+summary = "3.0e Printing: When you strike an opponent's weapon or shield, you inflict double damage."
+page = 7
+
+[[feats]]
+id = "Knock-Down"
+name = "Knock-Down"
+feat_types = ["General", "Fighter"]
+requirements = [
+  { total_bab = { min = 2 } },
+  { stat = { stat = "STR", min = 15 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Improved Trip" }, { kind = "name", value = "Improved Trip (3.0e)" }], excluded = [], min_count = 1 } },
+]
+summary = "Errata: Whenever you deal 10 or more points of melee damage to an opponent with a single attack, you may make a trip attack as a free action against that target (cannot trigger Improved Trip's bonus attack or Cleave/Great Cleave)."
+page = 7
+
+[[feats]]
+id = "Lightning Fists"
+name = "Lightning Fists"
+feat_types = ["General"]
+requirements = [
+  { stat = { stat = "DEX", min = 15 } },
+  { class_requirement = { specs = [{ kind = "class", value = { class_id = "Monk", min_level = 4 } }, { kind = "class", value = { class_id = "Monk (3.0e)", min_level = 4 } }], min_count = 1 } },
+]
+summary = "Full attack action: make two extra unarmed attacks in the round, taking a -5 penalty on all attacks made that round (cannot combine with flurry of blows)."
+page = 7
+
+[[feats]]
+id = "Mantis Leap"
+name = "Mantis Leap"
+feat_types = ["General"]
+requirements = [
+  { skill_ranks = { specs = [{ name = "Jump", is_type = false, min_ranks = 5 }], min_count = 1 } },
+  { class_requirement = { specs = [{ kind = "class", value = { class_id = "Monk", min_level = 7 } }, { kind = "class", value = { class_id = "Monk (3.0e)", min_level = 7 } }], min_count = 1 } },
+]
+summary = "Designate a foe within reach of a successful Jump check; on a successful Jump, deliver a charge attack as part of the same action dealing normal unarmed damage plus 2x Strength modifier."
+page = 7
+
+[[feats]]
+id = "Monkey Grip (3.0e)"
+name = "Monkey Grip (3.0e)"
+feat_types = ["General"]
+repeatable = true
+choice = { category = "WEAPONPROF", types = ["Melee"] }
+requirements = [
+  { total_bab = { min = 1 } },
+  { stat = { stat = "STR", min = 13 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Weapon Focus" }], excluded = [], min_count = 1 } },
+]
+summary = "3.0e Printing: Wield one chosen melee weapon (for which you have Weapon Focus) that is one size category larger than you in one hand at a -2 attack penalty (repeatable for different weapons)."
+page = 7
+
+[[feats]]
+id = "Off-Hand Parry"
+name = "Off-Hand Parry"
+feat_types = ["General", "Fighter"]
+requirements = [
+  { total_bab = { min = 3 } },
+  { stat = { stat = "DEX", min = 13 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Two-Weapon Fighting" }, { kind = "name", value = "Two-Weapon Fighting (3.0e)" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Ambidexterity" }, { kind = "name", value = "Two-Weapon Fighting" }], excluded = [], min_count = 1 } },
+]
+summary = "During a full attack while dual-wielding with a proficient bladed or hafted weapon one size smaller than you, sacrifice all off-hand attacks for the round to gain a +2 dodge bonus to AC (stacks with a buckler)."
+page = 8
+
+[[feats]]
+id = "Pain Touch (3.0e)"
+name = "Pain Touch (3.0e)"
+feat_types = ["General"]
+requirements = [
+  { total_bab = { min = 2 } },
+  { stat = { stat = "WIS", min = 19 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Stunning Fist" }, { kind = "name", value = "Stunning Fist (3.0e)" }], excluded = [], min_count = 1 } },
+]
+summary = "3.0e Printing: Victims of your successful stunning attack (monk stunning attack or Stunning Fist) are nauseated for 1 round on the round following the stun (creatures immune to stunning or >1 size larger than you are immune)."
+page = 8
+
+[[feats]]
+id = "Pin Shield (3.0e)"
+name = "Pin Shield (3.0e)"
+feat_types = ["General", "Fighter"]
+requirements = [
+  { total_bab = { min = 4 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Two-Weapon Fighting" }, { kind = "name", value = "Two-Weapon Fighting (3.0e)" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Ambidexterity" }, { kind = "name", value = "Two-Weapon Fighting" }], excluded = [], min_count = 1 } },
+]
+summary = "3.0e Printing: While dual-wielding against a shield-bearing foe within 1 size category, strike the foe's shield with an off-hand sunder-style attack roll to pin it and make an immediate primary-weapon AoO at full attack bonus ignoring the shield's AC."
+page = 8
+
+[[feats]]
+id = "Power Lunge"
+name = "Power Lunge"
+feat_types = ["General", "Fighter"]
+requirements = [
+  { total_bab = { min = 3 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Power Attack" }], excluded = [], min_count = 1 } },
+]
+summary = "On a successful melee attack during a charge, deal double your Strength modifier on damage (whether wielding a one- or two-handed weapon), provoking an AoO from the charged foe."
+page = 8
+
+[[feats]]
+id = "Rapid Reload (3.0e)"
+name = "Rapid Reload (3.0e)"
+feat_types = ["General", "Fighter"]
+requirements = [
+  { total_bab = { min = 2 } },
+]
+summary = "3.0e Printing: Once per round with any proficient crossbow, reload a hand or light crossbow as a free action or a heavy crossbow as a move-equivalent action (still provokes an AoO)."
+page = 9
+
+[[feats]]
+id = "Remain Conscious (3.0e)"
+name = "Remain Conscious (3.0e)"
+feat_types = ["General"]
+requirements = [
+  { total_bab = { min = 2 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Endurance" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Iron Will" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Toughness" }], excluded = [], min_count = 1 } },
+]
+summary = "3.0e Printing: When reduced to 0 through -9 hit points, take one partial action on your turn every round until reaching -10 hit points."
+page = 9
+
+[[feats]]
+id = "Shield Expert"
+name = "Shield Expert"
+feat_types = ["General", "Fighter"]
+requirements = [
+  { total_bab = { min = 3 } },
+  { shield_prof = { categories = ["buckler", "light", "heavy"] } },
+]
+summary = "3.0e Exclusive Feat (renamed Improved Shield Bash in 3.5e): Make an off-hand shield bash attack while retaining your shield's AC bonus for that round."
+page = 9
+
+[[feats]]
+id = "Snatch Arrows (3.0e)"
+name = "Snatch Arrows (3.0e)"
+feat_types = ["General", "Fighter"]
+requirements = [
+  { total_bab = { min = 3 } },
+  { stat = { stat = "DEX", min = 15 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Deflect Arrows" }, { kind = "name", value = "Deflect Arrows (3.0e)" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Improved Unarmed Strike" }, { kind = "name", value = "Improved Unarmed Strike (3.0e)" }], excluded = [], min_count = 1 } },
+]
+summary = "3.0e Printing: With at least one hand free, catch weapons deflected via Deflect Arrows; thrown weapons can be thrown back immediately as a free action, and projectiles can be fired back on a later turn."
+page = 9
+
+[[feats]]
+id = "Zen Archery (3.0e)"
+name = "Zen Archery (3.0e)"
+feat_types = ["General"]
+requirements = [
+  { total_bab = { min = 3 } },
+  { stat = { stat = "WIS", min = 13 } },
+]
+summary = "3.0e Printing: Use your Wisdom modifier instead of your Dexterity modifier on ranged attack rolls against targets within 30 feet."
+page = 9
+
+# --- Chapter 4: Multi-Limbed Combat Feat (1, p. 62) ---
+
+[[feats]]
+id = "Multitasking"
+name = "Multitasking"
+feat_types = ["General"]
+requirements = [
+  { stat = { stat = "DEX", min = 15 } },
+  { stat = { stat = "INT", min = 13 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Ambidexterity" }, { kind = "name", value = "Two-Weapon Fighting" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Two-Weapon Fighting" }, { kind = "name", value = "Two-Weapon Fighting (3.0e)" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Improved Two-Weapon Fighting" }, { kind = "name", value = "Improved Two-Weapon Fighting (3.0e)" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Multiattack" }], excluded = [], min_count = 1 } },
+]
+summary = "Creatures with four or more arms can use each pair of arms to perform a distinct partial action in a round (such as attacking with two arms while reloading, using a magic item, or casting a spell with two other arms)."
+page = 62
+
+# --- Chapter 5: Chariot Feats (5, pp. 78–79) ---
+
+[[feats]]
+id = "Chariot Combat"
+name = "Chariot Combat"
+feat_types = ["General"]
+requirements = [
+  { skill_ranks = { specs = [{ name = "Handle Animal", is_type = false, min_ranks = 1 }], min_count = 1 } },
+]
+summary = "Once per round when either of your chariot's steeds is hit, make a Handle Animal check to negate the hit if your check exceeds the attack roll."
+page = 78
+
+[[feats]]
+id = "Chariot Archery"
+name = "Chariot Archery"
+feat_types = ["General"]
+requirements = [
+  { skill_ranks = { specs = [{ name = "Handle Animal", is_type = false, min_ranks = 1 }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Chariot Combat" }], excluded = [], min_count = 1 } },
+]
+summary = "Halve ranged attack penalties while riding in a moving chariot (-2 instead of -4 during a double move, and -4 instead of -8 when running)."
+page = 78
+
+[[feats]]
+id = "Chariot Trample"
+name = "Chariot Trample"
+feat_types = ["General"]
+requirements = [
+  { skill_ranks = { specs = [{ name = "Handle Animal", is_type = false, min_ranks = 1 }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Chariot Combat" }], excluded = [], min_count = 1 } },
+]
+summary = "Overrun targets cannot choose to avoid your chariot; knocked-down foes suffer 1 hoof attack (+4 vs. prone) from each steed plus 2d6 automatic wheel damage (succeed on size-scaled Handle Animal check or upend chariot)."
+page = 79
+
+[[feats]]
+id = "Chariot Sideswipe"
+name = "Chariot Sideswipe"
+feat_types = ["General"]
+requirements = [
+  { skill_ranks = { specs = [{ name = "Handle Animal", is_type = false, min_ranks = 1 }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Chariot Combat" }], excluded = [], min_count = 1 } },
+]
+summary = "On a charge action (up to 2x chariot speed along a straight line), maneuver past a foe to attack, deliver a free wheel-scythe sideswipe, and move away without provoking AoOs from that foe."
+page = 79
+
+[[feats]]
+id = "Chariot Charge"
+name = "Chariot Charge"
+feat_types = ["General"]
+requirements = [
+  { skill_ranks = { specs = [{ name = "Handle Animal", is_type = false, min_ranks = 1 }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Chariot Combat" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Chariot Sideswipe" }], excluded = [], min_count = 1 } },
+]
+summary = "When charging aboard a chariot, deal double damage with a melee weapon (or triple damage with a lance or longspear)."
+page = 79

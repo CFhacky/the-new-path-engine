@@ -1,0 +1,544 @@
+format = "gladius.module"
+
+# ==============================================================================
+# D&D 3.0e (3.5e-Adapted) Deities and Demigods — Chapter 2: Salient Divine
+# Abilities E–W (48 [Salient Divine] Feats, pp. 42–51, + 3.5e Divine SRD)
+#
+# Cross-Book Homonym Disambiguation & .LST Typo Fixes:
+#   - `Frightful Presence (Salient Divine)` (disambiguated from Draconomicon).
+#   - `Life Drain (Salient Divine)` (disambiguated from Libris Mortis).
+#   - `Undead Mastery (Salient Divine)` (disambiguated from Epic Level Handbook).
+#   - Fixed `.lst` typo `Increased Spell Resitance` -> `Increased Spell Resistance`.
+# ==============================================================================
+
+[[feats]]
+id = "Energy Burst"
+name = "Energy Burst"
+feat_types = ["Salient Divine"]
+repeatable = true
+requirements = [
+  { variable = { name = "DivineRank", min = 1 } },
+]
+summary = "Choose one energy type (acid, cold, electricity, fire, or sonic); standard action at will unleashes a (10 x Divine Rank)-ft. emanation dealing (1d8 x Divine Rank) damage of that energy type (Ref DC 10 + Cha mod + rank half). Repeatable."
+page = 42
+
+[[feats]]
+id = "Energy Storm"
+name = "Energy Storm"
+feat_types = ["Salient Divine"]
+repeatable = true
+requirements = [
+  { variable = { name = "DivineRank", min = 11 } },
+]
+summary = "Choose acid, cold, electricity, fire, sonic, positive energy, or negative energy; surround yourself at will with a (10 x Divine Rank)-ft. vortex dealing Divine Rank damage (or 1 negative level for negative energy) per round with no save."
+page = 43
+
+[[feats]]
+id = "Extra Domain"
+name = "Extra Domain"
+feat_types = ["Salient Divine"]
+repeatable = true
+requirements = [
+  { variable = { name = "DivineRank", min = 6 } },
+]
+summary = "Add one additional Cleric domain to your divine portfolio: you gain its granted power, can use all its domain spells at will as spell-like abilities, and grant the domain to your clerics. Repeatable."
+page = 43
+
+[[feats]]
+id = "Extra Energy Immunity"
+name = "Extra Energy Immunity"
+feat_types = ["Salient Divine"]
+repeatable = true
+requirements = [
+  { variable = { name = "DivineRank", min = 6 } },
+]
+summary = "Choose fire or sonic (since Rank 1+ deities already possess acid, cold, and electricity immunity); gain complete immunity to that energy type even against divine attacks of lower-rank deities."
+page = 43
+
+[[feats]]
+id = "Extra Sense Enhancement"
+name = "Extra Sense Enhancement"
+feat_types = ["Salient Divine"]
+repeatable = true
+requirements = [
+  { variable = { name = "DivineRank", min = 1 } },
+  { stat = { stat = "WIS", min = 29 } },
+]
+summary = "Enhance one chosen sense (sight, hearing, smell, taste, or touch) further beyond standard divine range — e.g., seeing through 1 ft./rank of solid matter, hearing heartbeats miles away, or tracking by scent across weeks."
+page = 43
+
+[[feats]]
+id = "Footsore"
+name = "Footsore"
+feat_types = ["Salient Divine"]
+requirements = [
+  { variable = { name = "DivineRank", min = 1 } },
+  { domain = { names = ["Travel"] } },
+]
+summary = "Fatigue up to Divine Rank creatures per day within line of sight or remote sensing (Fort DC 10 + Cha mod + Divine Rank negates; already fatigued targets become exhausted, halving overland travel speed)."
+page = 44
+
+[[feats]]
+id = "Free Move"
+name = "Free Move"
+feat_types = ["Salient Divine"]
+requirements = [
+  { variable = { name = "DivineRank", min = 1 } },
+  { stat = { stat = "DEX", min = 29 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Divine Celerity" }], excluded = [], min_count = 1 } },
+]
+summary = "Once per round as a free action (not a 5-ft. step), move up to your full speed without provoking attacks of opportunity in addition to your normal actions for the round."
+page = 44
+
+[[feats]]
+id = "Frightful Presence (Salient Divine)"
+name = "Frightful Presence (Salient Divine)"
+feat_types = ["Salient Divine"]
+requirements = [
+  { variable = { name = "DivineRank", min = 1 } },
+  { stat = { stat = "CHA", min = 24 } },
+]
+summary = "Whenever you attack or charge, foes within (30 x Divine Rank) feet (30 ft. against other deities of lower rank) must pass a Will save (DC 10 + Cha mod + Divine Rank) or become shaken (or panicked if targeted directly) for 3d6 rounds."
+page = 44
+
+[[feats]]
+id = "Gift of Life"
+name = "Gift of Life"
+feat_types = ["Salient Divine"]
+requirements = [
+  { variable = { name = "DivineRank", min = 1 } },
+]
+summary = "At will (even across planes or through remote sensing), restore any deceased mortal creature to full life and hit points as True Resurrection with no level loss and regardless of how long the creature has been dead (even if disintegrated)."
+page = 44
+
+[[feats]]
+id = "Grow Creature"
+name = "Grow Creature"
+feat_types = ["Salient Divine"]
+requirements = [
+  { variable = { name = "DivineRank", min = 1 } },
+]
+summary = "Increase up to Divine Rank creatures per day within (100 x Divine Rank) feet by one size category (as Righteous Might, granting +8 Str, +4 Con, +4 natural armor, and DR) permanently or for 1 day/rank."
+page = 44
+
+[[feats]]
+id = "Hand of Death"
+name = "Hand of Death"
+feat_types = ["Salient Divine"]
+requirements = [
+  { variable = { name = "DivineRank", min = 1 } },
+]
+summary = "Point at any mortal creature within line of sight (not via remote sensing) to slay it as Destruction (Fort DC 10 + Cha mod + Divine Rank partial for 10d6 damage; no material component, usable at will)."
+page = 45
+
+[[feats]]
+id = "Increased Damage Reduction"
+name = "Increased Damage Reduction"
+feat_types = ["Salient Divine"]
+repeatable = true
+requirements = [
+  { variable = { name = "DivineRank", min = 1 } },
+  { stat = { stat = "CON", min = 29 } },
+]
+summary = "Increase your innate divine Damage Reduction by +15/epic (in 3.5e; +20 and +1 enhancement threshold in 3.0e). Repeatable; stacks."
+page = 45
+
+[[feats]]
+id = "Increased Energy Resistance"
+name = "Increased Energy Resistance"
+feat_types = ["Salient Divine"]
+repeatable = true
+requirements = [
+  { variable = { name = "DivineRank", min = 1 } },
+]
+summary = "Gain +20 resistance to one chosen energy type (such as fire or sonic), or increase an existing energy resistance by +20. Repeatable; stacks."
+page = 45
+
+[[feats]]
+id = "Increased Spell Resistance"
+name = "Increased Spell Resistance"
+feat_types = ["Salient Divine"]
+repeatable = true
+requirements = [
+  { variable = { name = "DivineRank", min = 1 } },
+]
+summary = "Increase your innate divine Spell Resistance by +20 (from 32 + Divine Rank to 52 + Divine Rank on first selection). Repeatable; stacks."
+page = 45
+
+[[feats]]
+id = "Indomitable Strength"
+name = "Indomitable Strength"
+feat_types = ["Salient Divine"]
+requirements = [
+  { variable = { name = "DivineRank", min = 1 } },
+  { stat = { stat = "STR", min = 40 } },
+  { domain = { names = ["Strength"] } },
+]
+summary = "Whenever you make a Strength check, grapple check, or bull rush/overrun/sunder check, treat your Strength score as +(2 x Divine Rank) higher and multiply your carrying capacity by Divine Rank."
+page = 45
+
+[[feats]]
+id = "Instant Counterspell"
+name = "Instant Counterspell"
+feat_types = ["Salient Divine"]
+requirements = [
+  { variable = { name = "DivineRank", min = 1 } },
+]
+summary = "Counterspell any spell cast within line of sight as a free/immediate action without readying an action and without expending a spell slot (up to Divine Rank times per round; automatic success against mortal spells)."
+page = 45
+
+[[feats]]
+id = "Instant Move"
+name = "Instant Move"
+feat_types = ["Salient Divine"]
+requirements = [
+  { variable = { name = "DivineRank", min = 6 } },
+  { stat = { stat = "DEX", min = 29 } },
+]
+summary = "Once per round as a move action, teleport instantly without error to any spot within line of sight (or up to 100 x Divine Rank feet) and still take your remaining actions normally."
+page = 45
+
+[[feats]]
+id = "Irresistible Blows"
+name = "Irresistible Blows"
+feat_types = ["Salient Divine"]
+repeatable = true
+choice = { category = "WEAPONPROF", types = [] }
+requirements = [
+  { variable = { name = "DivineRank", min = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Improved Critical" }, { kind = "name", value = "Weapon Focus" }], excluded = [], min_count = 2 } },
+]
+summary = "Attacks with one chosen weapon resolve as melee touch attacks (ignoring armor, shield, and natural armor bonuses to AC) and force struck creatures to pass Fort DC (10 + Con/Str mod + Divine Rank) or be stunned for 1d10 rounds."
+page = 45
+
+[[feats]]
+id = "Irresistible Performance"
+name = "Irresistible Performance"
+feat_types = ["Salient Divine"]
+requirements = [
+  { variable = { name = "DivineRank", min = 1 } },
+  { skill_ranks = { specs = [{ name = "Perform", is_type = true, min_ranks = 40 }], min_count = 1 } },
+]
+summary = "Your artistic performance affects all listeners within (100 x Divine Rank) feet (Will DC 10 + Cha mod + Divine Rank negates), inducing Fascinate, Otto's Irresistible Dance, Deep Slumber, Crushing Despair, Good Hope, or Joy."
+page = 46
+
+[[feats]]
+id = "Know Death"
+name = "Know Death"
+feat_types = ["Salient Divine"]
+requirements = [
+  { variable = { name = "DivineRank", min = 1 } },
+]
+summary = "By gazing upon any living creature (even via remote sensing), instantly know the exact time, place, and manner of its past or fated natural death, as well as the identities of all creatures it has slain."
+page = 46
+
+[[feats]]
+id = "Know Secrets"
+name = "Know Secrets"
+feat_types = ["Salient Divine"]
+requirements = [
+  { variable = { name = "DivineRank", min = 1 } },
+]
+summary = "Standard action upon seeing a creature (Will DC 10 + Cha mod + Divine Rank negates; bypasses Mind Blank): instantly learn its deepest embarrassment, secret guilt, hidden vulnerability, and true identity."
+page = 46
+
+[[feats]]
+id = "Lay Curse"
+name = "Lay Curse"
+feat_types = ["Salient Divine"]
+requirements = [
+  { variable = { name = "DivineRank", min = 1 } },
+]
+summary = "Curse up to Divine Rank mortals per day via line of sight or remote sensing as Bestow Curse (-8 to an ability, -4 attacks/saves/checks, 50% action loss, aging, or sterility; Will DC 10 + Cha mod + rank negates; unbreakable by mortal magic)."
+page = 46
+
+[[feats]]
+id = "Lay Quest"
+name = "Lay Quest"
+feat_types = ["Salient Divine"]
+requirements = [
+  { variable = { name = "DivineRank", min = 1 } },
+]
+summary = "Place a divine Geas/Quest upon up to Divine Rank mortal creatures per day (even via remote sensing; no HD limit, no saving throw for worshipers, Will DC 10 + Cha mod + Divine Rank for nonworshipers; unbreakable by mortal magic)."
+page = 47
+
+[[feats]]
+id = "Life and Death"
+name = "Life and Death"
+feat_types = ["Salient Divine"]
+requirements = [
+  { variable = { name = "DivineRank", min = 6 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Gift of Life" }, { kind = "name", value = "Hand of Death" }], excluded = [], min_count = 1 } },
+]
+summary = "Decree the instantaneous death of any one mortal creature anywhere across the planes — no saving throw, no spell resistance, and bypasses Death Ward (requires 10 minutes of rest afterward unless you also have Mass Life and Death)."
+page = 47
+
+[[feats]]
+id = "Life Drain (Salient Divine)"
+name = "Life Drain (Salient Divine)"
+feat_types = ["Salient Divine"]
+requirements = [
+  { variable = { name = "DivineRank", min = 1 } },
+  { domain = { names = ["Death"] } },
+]
+summary = "Surround yourself at will with a (10 x Divine Rank)-ft. dark cloud inflicting 2d4 negative levels per round on living creatures inside (Fort DC 10 + Cha mod + rank to remove 24 hours later); slain victims rise as spectres, wraiths, or ghosts under your command."
+page = 47
+
+[[feats]]
+id = "Mass Divine Blast"
+name = "Mass Divine Blast"
+feat_types = ["Salient Divine"]
+requirements = [
+  { variable = { name = "DivineRank", min = 6 } },
+  { stat = { stat = "CHA", min = 29 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Divine Blast" }], excluded = [], min_count = 1 } },
+]
+summary = "Shape your Divine Blast into a cone (100 x rank ft.), burst/spread (up to 100 x rank ft. radius within 1 mile/rank), or cylinder, striking up to 5 targets/rank while sparing chosen allies inside the area."
+page = 47
+
+[[feats]]
+id = "Mass Life and Death"
+name = "Mass Life and Death"
+feat_types = ["Salient Divine"]
+requirements = [
+  { variable = { name = "DivineRank", min = 16 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Gift of Life" }, { kind = "name", value = "Hand of Death" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Life and Death" }], excluded = [], min_count = 1 } },
+]
+summary = "Use Life and Death or Gift of Life simultaneously on up to 1 HD of mortal creatures per Divine Rank per round across a 1-mile/rank area anywhere on the planes without needing rest."
+page = 48
+
+[[feats]]
+id = "Master Crafter"
+name = "Master Crafter"
+feat_types = ["Salient Divine"]
+requirements = [
+  { variable = { name = "DivineRank", min = 1 } },
+  { skill_ranks = { specs = [{ name = "Craft", is_type = true, min_ranks = 23 }], min_count = 2 } },
+]
+summary = "Gain +Divine Rank competence bonus on all Craft and Appraise checks, craft nonmagical items in rounds/minutes instead of weeks, and halve the time and XP cost required to create magic items."
+page = 48
+
+[[feats]]
+id = "Mind of the Beast"
+name = "Mind of the Beast"
+feat_types = ["Salient Divine"]
+requirements = [
+  { variable = { name = "DivineRank", min = 1 } },
+]
+summary = "Bestow humanlike sentience (3d6 Int, +1d3 Cha, Awakened magical beast status) permanently upon up to Divine Rank animals or plants per day, or reduce intelligent creatures' Int/Wis to animalistic 1–2 for 1 day/rank (Will DC 10 + Cha mod + rank negates)."
+page = 48
+
+[[feats]]
+id = "Possess Mortal"
+name = "Possess Mortal"
+feat_types = ["Salient Divine"]
+requirements = [
+  { variable = { name = "DivineRank", min = 1 } },
+  { stat = { stat = "CHA", min = 29 } },
+]
+summary = "Project a shard of your consciousness into up to Divine Rank mortals simultaneously anywhere across the planes (unwilling nonworshipers get Will DC 10 + Cha mod + Divine Rank), granting the host +4 all stats and channeling your spells and abilities."
+page = 48
+
+[[feats]]
+id = "Power of Luck"
+name = "Power of Luck"
+feat_types = ["Salient Divine"]
+requirements = [
+  { variable = { name = "DivineRank", min = 1 } },
+  { domain = { names = ["Luck"] } },
+]
+summary = "Reroll any die roll you make once per round, or grant/inflict a +Divine Rank or -Divine Rank luck modifier on attack rolls, saves, and checks to up to Divine Rank mortals per day."
+page = 49
+
+[[feats]]
+id = "Power of Nature"
+name = "Power of Nature"
+feat_types = ["Salient Divine"]
+requirements = [
+  { variable = { name = "DivineRank", min = 1 } },
+]
+summary = "Command weather, temperature, wind, precipitation, earthquakes, wildfires, or volcanic tremors instantaneously across a (Divine Rank)-mile radius as a standard action at will."
+page = 49
+
+[[feats]]
+id = "Power of Truth"
+name = "Power of Truth"
+feat_types = ["Salient Divine"]
+requirements = [
+  { variable = { name = "DivineRank", min = 1 } },
+]
+summary = "Automatically detect every deliberate lie spoken in your presence or remote-sensing area, and compel creatures hearing you speak to tell only the truth (Will DC 10 + Cha mod + Divine Rank negates)."
+page = 49
+
+[[feats]]
+id = "Rejuvenation"
+name = "Rejuvenation"
+feat_types = ["Salient Divine"]
+requirements = [
+  { variable = { name = "DivineRank", min = 11 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Divine Fast Healing" }], excluded = [], min_count = 1 } },
+]
+summary = "Even if slain in your godly realm by another deity, your scattered essence reforms on an Outer Plane and restores you to full life and power in (10d10 - 5 x Divine Rank, min 1) days unless destroyed by an Overdeity or rank-draining artifact."
+page = 49
+
+[[feats]]
+id = "See Magic"
+name = "See Magic"
+feat_types = ["Salient Divine"]
+requirements = [
+  { variable = { name = "DivineRank", min = 1 } },
+  { domain = { names = ["Magic"] } },
+]
+summary = "Continuously perceive all magical auras, active spells, item properties, and exact schools/caster levels within line of sight as Greater Arcane Sight and Analyze Dweomer with no action required."
+page = 49
+
+[[feats]]
+id = "Shapechange"
+name = "Shapechange"
+feat_types = ["Salient Divine"]
+requirements = [
+  { variable = { name = "DivineRank", min = 11 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Alter Size" }], excluded = [], min_count = 1 } },
+]
+summary = "Move action at will: assume the form of any single nondeific living or undead/construct creature of any size (retaining higher ability scores and all divine qualities while gaining the form's Ex and Su special attacks and qualities)."
+page = 50
+
+[[feats]]
+id = "Shift Form"
+name = "Shift Form"
+feat_types = ["Salient Divine"]
+requirements = [
+  { variable = { name = "DivineRank", min = 6 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Alter Form" }, { kind = "name", value = "Alter Size" }], excluded = [], min_count = 2 } },
+]
+summary = "Assume a fixed second natural form (such as a giant wolf, serpent, or elemental titan) as a free action, gaining that form's higher physical ability scores stacked with your divine traits."
+page = 50
+
+[[feats]]
+id = "Speak with Creatures"
+name = "Speak with Creatures"
+feat_types = ["Salient Divine"]
+requirements = [
+  { variable = { name = "DivineRank", min = 1 } },
+]
+summary = "Communicate fluently (verbally and telepathically within 1 mile/rank) with every living creature, plant, vermin, ooze, animal, or intelligent item regardless of language or Intelligence."
+page = 50
+
+[[feats]]
+id = "Spontaneous Wizard Spells"
+name = "Spontaneous Wizard Spells"
+feat_types = ["Salient Divine"]
+requirements = [
+  { variable = { name = "DivineRank", min = 16 } },
+  { stat = { stat = "INT", min = 29 } },
+  { class_requirement = { specs = [{ kind = "class", value = { class_id = "Wizard", min_level = 1 } }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Arcane Mastery (Salient Divine)" }, { kind = "name", value = "Spell Mastery" }], excluded = [], min_count = 2 } },
+]
+summary = "Convert any prepared Wizard spell slot spontaneously into any Wizard spell of equal or lower level without increasing casting time (even when enhanced with metamagic feats)."
+page = 50
+
+[[feats]]
+id = "Stride"
+name = "Stride"
+feat_types = ["Salient Divine"]
+requirements = [
+  { variable = { name = "DivineRank", min = 1 } },
+  { domain = { names = ["Travel"] } },
+]
+summary = "Multiply your overland travel speed by Divine Rank (covering tens or hundreds of miles per hour effortlessly across water, air, snow, or Mire) and grant the same tireless stride to up to Divine Rank companions."
+page = 50
+
+[[feats]]
+id = "Sunder and Disjoin"
+name = "Sunder and Disjoin"
+feat_types = ["Salient Divine"]
+requirements = [
+  { variable = { name = "DivineRank", min = 1 } },
+]
+summary = "Touch or weapon blow shatters any nonmagical or magical item/barrier (Will DC 10 + Cha mod + Divine Rank negates) and disjoins magical effects as Mordenkainen's Disjunction (even destroying artifacts created by lower-rank deities)."
+page = 50
+
+[[feats]]
+id = "Supreme Initiative"
+name = "Supreme Initiative"
+feat_types = ["Salient Divine"]
+requirements = [
+  { variable = { name = "DivineRank", min = 1 } },
+  { stat = { stat = "DEX", min = 29 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Improved Initiative" }], excluded = [], min_count = 1 } },
+]
+summary = "You automatically act first in every combat round ahead of all creatures lacking Supreme Initiative (ties among deities with Supreme Initiative resolve by higher Divine Rank, then normal initiative checks)."
+page = 50
+
+[[feats]]
+id = "True Knowledge"
+name = "True Knowledge"
+feat_types = ["Salient Divine"]
+requirements = [
+  { variable = { name = "DivineRank", min = 11 } },
+  { stat = { stat = "INT", min = 40 } },
+  { domain = { names = ["Knowledge"] } },
+  { any = [
+    { class_requirement = { specs = [{ kind = "class", value = { class_id = "Bard", min_level = 10 } }], min_count = 1 } },
+    { class_requirement = { specs = [{ kind = "class", value = { class_id = "Loremaster", min_level = 10 } }], min_count = 1 } },
+  ] },
+]
+summary = "Gain +Divine Rank insight bonus on all Knowledge checks, use Legend Lore, Analyze Dweomer, Vision, and Foresight instantaneously as free actions, and know the history and properties of any object or creature on sight."
+page = 50
+
+[[feats]]
+id = "True Shapechange"
+name = "True Shapechange"
+feat_types = ["Salient Divine"]
+requirements = [
+  { variable = { name = "DivineRank", min = 16 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Alter Form" }, { kind = "name", value = "Alter Size" }, { kind = "name", value = "Shapechange" }], excluded = [], min_count = 3 } },
+]
+summary = "Change form as a free action (up to Divine Rank times per round!) into any creature, swarm, elemental phenomenon, or inanimate object of any size, gaining all Ex, Su, and Sp abilities of the assumed form."
+page = 51
+
+[[feats]]
+id = "Undead Mastery (Salient Divine)"
+name = "Undead Mastery (Salient Divine)"
+feat_types = ["Salient Divine"]
+requirements = [
+  { variable = { name = "DivineRank", min = 14 } },
+  { class_requirement = { specs = [{ kind = "class", value = { class_id = "Cleric", min_level = 17 } }], min_count = 1 } },
+]
+summary = "Automatically destroy or command any undead within (10 x Divine Rank) feet (no HD cap on total undead controlled!) and create any corporeal or incorporeal undead (including liches and vampires) at will without material components."
+page = 51
+
+[[feats]]
+id = "Undead Qualities"
+name = "Undead Qualities"
+feat_types = ["Salient Divine"]
+requirements = [
+  { variable = { name = "DivineRank", min = 1 } },
+]
+summary = "Even if living, gain all immunities and positive/negative energy affinity of the Undead type (healed by Inflict/Harm, immune to Fortitude effects unless affecting objects, immune to critical hits) while keeping your Constitution bonus to HP and saves."
+page = 51
+
+[[feats]]
+id = "Wave of Chaos"
+name = "Wave of Chaos"
+feat_types = ["Salient Divine"]
+requirements = [
+  { variable = { name = "DivineRank", min = 1 } },
+  { alignment = { allowed = ["CG", "CN", "CE"] } },
+]
+summary = "Standard action unleashes an invisible wave out to (10 x Divine Rank) feet forcing nonchaotic creatures to pass Will DC (10 + Cha mod + Divine Rank) or suffer Confusion for Divine Rank rounds (daze 1 round on chaotic creatures if desired)."
+page = 51
+
+[[feats]]
+id = "Wound Enemy"
+name = "Wound Enemy"
+feat_types = ["Salient Divine"]
+repeatable = true
+choice = { category = "WEAPONPROF", types = [] }
+requirements = [
+  { variable = { name = "DivineRank", min = 1 } },
+  { total_bab = { min = 20 } },
+]
+summary = "Every hit with your chosen weapon (or all natural weapons) inflicts a bleeding wound dealing 1d10 damage per round (cumulative per hit; Fort DC 10 + Cha/Str mod + Divine Rank or Heal DC 15 + rank stops bleeding; bypasses regeneration/fast healing of lower rank)."
+page = 51

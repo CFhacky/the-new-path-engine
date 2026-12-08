@@ -1,0 +1,866 @@
+format = "gladius.module"
+
+# ==============================================================================
+# D&D 3.5e Shining South (October 2004) — Playable Races, Chapter 2 Prestige
+# Classes (9 PrCs), and Chapter 1 General/Initiate/Metamagic/Regional Feats
+#
+# Cross-Book Canonical Deduplication & Disambiguation Notes:
+#   - Races:
+#     * Loxo (Faerun) (pp. 14–15 & 66–67) is disambiguated from monster_manual_2's
+#       dual-trunked Loxo; Forgotten Realms Shaaran loxos possess a single
+#       prehensile trunk plus Berserk Rage (Ex) and Trample (Ex).
+#     * Thri-Kreen (Nonpsionic) (pp. 15–17 & 72–73) is disambiguated from
+#       expanded_psionics_handbook's LA +2 psionic Thri-Kreen; Shaaran
+#       nonpsionic thri-kreen carry 2d8 RHD and LA +1.
+#     * Tasloi (Faerun) (p. 71) is the 3.5e update (-2 Str, +2 Dex, -2 Cha),
+#       disambiguated from oriental_adventures' 3.0e Tasloi (-2 Str, +2 Dex, -2 Int).
+#     * Crinti (Half-Drow) (pp. 6–8) represents Dambrath's half-drow noble caste.
+#   - Feats:
+#     * Hold the Line (p. 20) is canonically owned by complete_warrior and omitted.
+#     * Woodwise (Shining South) (p. 21) is the 3.5e update for Misty Vale,
+#       Sildeyuir, and Forest of Lethyr elves, disambiguated from unapproachable_east.
+#     * Regional Knowledge skills (Knowledge [Dambrath], Knowledge [Halruaa],
+#       Knowledge [Luiren], Knowledge [Shaar & Great Rift]) belong to
+#       players_guide_to_faerun.
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# Section 1: Playable Races of the Shining South (4 Races)
+# ------------------------------------------------------------------------------
+
+[[races]]
+id = "Crinti (Half-Drow)"
+name = "Crinti (Half-Drow)"
+size = "M"
+speed_feet = 30
+creature_type = "Humanoid"
+subtypes = ["Elf"]
+favored_class = "Any"
+vision = ["Darkvision (60 ft.)", "Low-Light"]
+playable = true
+playability = "playable"
+level_adjustment = 0
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Listen,Search,Spot", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Racial", source = { source = "Shining South p.6", reason = "Half-Drow keen senses" } } }, source = { source = "Shining South p.6", reason = "Crinti keen senses" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Diplomacy,Gather Information", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "Shining South p.6", reason = "Half-Elf/Half-Drow social training" } } }, source = { source = "Shining South p.6", reason = "Crinti social bonus" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Drow Blood (counts as both elf and drow for effects and prerequisites)" }, source = { source = "Shining South p.6", reason = "Crinti drow heritage" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Elven Immunities (immune to magic sleep; +2 racial save bonus vs. enchantment)" }, source = { source = "Shining South p.6", reason = "Crinti elven immunities" } },
+]
+summary = "Medium Humanoid (Elf; Dambrathan half-drow noble lineage); speed 30 ft.; Darkvision 60 ft. and Low-light vision; Drow Blood (counts as drow and elf for items, spells, and prerequisites); immune to magic sleep effects and +2 racial saving throw bonus against enchantment spells or effects; +1 racial bonus on Listen, Search, and Spot checks; +2 racial bonus on Diplomacy and Gather Information checks; Automatic Languages: Common, Dambrathan, Elven, Undercommon; Favored Class: Any; LA +0."
+page = 6
+
+[[races]]
+id = "Loxo (Faerun)"
+name = "Loxo (Faerun)"
+size = "L"
+speed_feet = 30
+creature_type = "Monstrous Humanoid"
+ability_adjustments = { STR = 8, DEX = 2, CON = 2, CHA = -2 }
+favored_class = "Ranger"
+vision = ["Darkvision (60 ft.)"]
+playable = true
+playability = "playable"
+level_adjustment = 2
+racial_hd = 5
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Shining South p.14", reason = "Loxo thick hide" } } }, source = { source = "Shining South p.14", reason = "Loxo natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Prehensile Trunk (1d6+Str slam or wields light/one-handed items)" }, source = { source = "Shining South p.15", reason = "Faerunian Loxo single trunk" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Berserk Rage (Ex: +4 Str, +4 Con, -2 AC when herd/family threatened; Will DC 15 to end early)" }, source = { source = "Shining South p.15", reason = "Loxo Berserk Rage" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Trample (Ex: 2d6 + 1.5x Str bludgeoning vs. Medium or smaller foes, Ref DC 10 + 1/2 HD + Str mod half)" }, source = { source = "Shining South p.15", reason = "Loxo Trample" } },
+]
+summary = "Large Monstrous Humanoid (Shaaran elephant-folk); 5d8 RHD + LA +2 (ECL 7); speed 30 ft. (space 10 ft., reach 5 ft.); +8 Str, +2 Dex, +2 Con, -2 Cha; +4 natural armor; Darkvision 60 ft.; single prehensile trunk (slam 1d6+Str or manipulates objects); Berserk Rage (Ex: +4 Str, +4 Con, -2 AC when kin are harmed/threatened); Trample (Ex: 2d6 + 1.5x Str, Ref half); proficient with simple weapons and light armor; Automatic Languages: Common, Loxo, Shaaran; Favored Class: Ranger."
+page = 14
+
+[[races]]
+id = "Thri-Kreen (Nonpsionic)"
+name = "Thri-Kreen (Nonpsionic)"
+size = "M"
+speed_feet = 40
+creature_type = "Monstrous Humanoid"
+ability_adjustments = { STR = 2, DEX = 4, INT = -2, WIS = 2, CHA = -4 }
+favored_class = "Ranger"
+vision = ["Darkvision (60 ft.)"]
+playable = true
+playability = "playable"
+level_adjustment = 1
+racial_hd = 2
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 3, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Shining South p.16", reason = "Thri-Kreen chitin" } } }, source = { source = "Shining South p.16", reason = "Thri-Kreen natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Jump", operation = "add", value = { numerator = 30, denominator = 1 }, bonus_type = "Racial", source = { source = "Shining South p.16", reason = "Thri-Kreen Leap" } } }, source = { source = "Shining South p.16", reason = "Thri-Kreen Leap" } },
+  { phase = "race", action = { action = "grant", entity = { ruleset = "dnd35", source = "phb", entity_type = "feat", key = "deflect arrows" }, ignore_prerequisites = true }, source = { source = "Shining South p.16", reason = "Thri-Kreen bonus feat" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Multiple Limbs (4 Arms: 4 Claws 1d4 + Bite 1d4; qualifies for Multiweapon Fighting)" }, source = { source = "Shining South p.16", reason = "Thri-Kreen four arms" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Poison Bite 1/day (Ex: Fort DC 11 + Con mod; initial 1d6 Dex, secondary paralysis 2d6 min)" }, source = { source = "Shining South p.16", reason = "Thri-Kreen venom" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Immunity to Magic Sleep, Chameleon Carapace (+4 Hide in sandy/arid settings) & Weapon Familiarity (Gythka, Chatkcha)" }, source = { source = "Shining South p.16", reason = "Thri-Kreen traits" } },
+]
+summary = "Medium Monstrous Humanoid (Shaaran nonpsionic mantis-folk); 2d8 RHD + LA +1 (ECL 3; psionic variant uses XPH LA +2); speed 40 ft.; +2 Str, +4 Dex, -2 Int, +2 Wis, -4 Cha; +3 natural armor; Darkvision 60 ft.; 4 arms (4 claws 1d4 and bite 1d4 + 1/day poison [Fort DC 11 + Con mod, 1d6 Dex / paralysis 2d6 min]); Deflect Arrows bonus feat; Leap (+30 racial Jump); +4 racial Hide in sandy/arid plains; immune to magic sleep effects; Weapon Familiarity (gythka, chatkcha); Automatic Languages: Common, Shaaran, Thri-Kreen; Favored Class: Ranger."
+page = 15
+
+[[races]]
+id = "Tasloi (Faerun)"
+name = "Tasloi (Faerun)"
+size = "S"
+speed_feet = 30
+creature_type = "Humanoid"
+subtypes = ["Tasloi"]
+ability_adjustments = { STR = -2, DEX = 2, CHA = -2 }
+favored_class = "Rogue"
+vision = ["Low-Light"]
+playable = true
+playability = "playable"
+level_adjustment = 0
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Climb", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "Shining South p.71", reason = "Tasloi climb speed 20 ft." } } }, source = { source = "Shining South p.71", reason = "Tasloi Climb bonus" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Hide,Move Silently", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "Shining South p.71", reason = "Tasloi jungle stealth" } } }, source = { source = "Shining South p.71", reason = "Tasloi stealth bonus" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Climb 20 ft. (can take 10 on Climb checks even when rushed or threatened)" }, source = { source = "Shining South p.71", reason = "Tasloi movement" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Light Sensitivity (Ex: dazzled in bright sunlight or within daylight spell)" }, source = { source = "Shining South p.71", reason = "Tasloi light sensitivity" } },
+]
+summary = "Small Humanoid (Tasloi; 3.5e Chultan/Rethild canopy hunter); speed 30 ft., climb 20 ft.; -2 Str, +2 Dex, -2 Cha; Low-light vision; Light Sensitivity (dazzled in bright sunlight); +8 racial Climb (always can take 10, uses Dex or Str on Climb); +4 racial Hide and Move Silently (Hide bonus rises to +8 in forested/jungle canopy); Automatic Language: Tasloi; Bonus Languages: Common, Chultan, Elven, Goblin, Sylvan; Favored Class: Rogue; LA +0."
+page = 71
+
+# ------------------------------------------------------------------------------
+# Section 2: Chapter 2 Prestige Classes (9 Prestige Classes, pp. 23–41)
+# ------------------------------------------------------------------------------
+
+# --- 1. Crinti Shadow Marauder (5 Levels, pp. 23–24) ---
+
+[[classes]]
+id = "Crinti Shadow Marauder"
+name = "Crinti Shadow Marauder"
+zh_name = "克林提暗影掠骑"
+description = "5-level Dambrathan noble shadow-cavalry prestige class granting Dimension Door-style Shadow Ride, Sudden Strike (+2d6), a bonus mounted feat, Shadow Walk, and full-attack Shadow Pounce after any teleportation."
+kind = "prestige"
+hit_die = 8
+max_level = 5
+attack = "three_quarter"
+fortitude = "poor"
+reflex = "good"
+will = "poor"
+skill_points = 4
+class_skills = ["Balance", "Handle Animal", "Hide", "Intimidate", "Knowledge (Nobility and Royalty)", "Listen", "Move Silently", "Ride", "Search", "Spot", "Use Rope"]
+page = 23
+requirements = [
+  { total_bab = { min = 5 } },
+  { skill_ranks = { specs = [{ name = "Hide", is_type = false, min_ranks = 5 }, { name = "Move Silently", is_type = false, min_ranks = 5 }, { name = "Ride", is_type = false, min_ranks = 6 }], min_count = 3 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Mounted Combat" }, { kind = "name", value = "Stealthy" }], excluded = [], min_count = 2 } },
+]
+effects = [
+  { phase = "class", action = { action = "define_variable", name = "CrintiSuddenStrikeDice", expression = "floor((ClassLevel_crinti_20shadow_20marauder+1)/2)" }, source = { source = "ss_minmax", rule_id = "35e:ss_minmax:class:crinti_shadow_marauder:crintisuddenstrikedice", reason = "Shining South p. 23: CrintiSuddenStrikeDice" } },
+  { phase = "class", action = { action = "define_variable", name = "CrintiShadowMount", expression = "if(ClassLevel_crinti_20shadow_20marauder>=2,1,0)" }, source = { source = "ss_minmax", rule_id = "35e:ss_minmax:class:crinti_shadow_marauder:crintishadowmount", reason = "Shining South p. 23: CrintiShadowMount" } },
+  { phase = "class", action = { action = "define_variable", name = "CrintiShadowWalkUses", expression = "if(ClassLevel_crinti_20shadow_20marauder>=4,max(1,ClassLevel_crinti_20shadow_20marauder-3),0)" }, source = { source = "ss_minmax", rule_id = "35e:ss_minmax:class:crinti_shadow_marauder:crintishadowwalkuses", reason = "Shining South p. 23: CrintiShadowWalkUses" } },
+  { phase = "class", action = { action = "define_variable", name = "CrintiShadowPounce", expression = "if(ClassLevel_crinti_20shadow_20marauder>=5,1,0)" }, source = { source = "ss_minmax", rule_id = "35e:ss_minmax:class:crinti_shadow_marauder:crintishadowpounce", reason = "Shining South p. 23: CrintiShadowPounce" } },
+]
+feat_pools = [
+  { id = "crinti_shadow_marauder_bonus", name = "Crinti Shadow Marauder Bonus Feat", levels = [3], allowed_types = ["General", "Fighter"], allowed_feats = ["Mounted Archery", "Ride-By Attack", "Spirited Charge", "Trample"] },
+  { id = "crinti_mounted", name = "Crinti mounted feat", levels = [3], allowed_types = [], allowed_feats = ["Mounted Archery", "Ride-By Attack", "Spirited Charge", "Trample"] },
+]
+features = [
+  { level = 1, name = "Sudden strike 1d6", summary = "Shining South p. 23, level 1: CrintiSuddenStrikeDice = floor((1+1)/2); CrintiShadowMount = if(1>=2,1,0); CrintiShadowWalkUses = if(1>=4,max(1,1-3),0); CrintiShadowPounce = if(1>=5,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Dambrath membership, mounts, mounted shadow travel and shadow-pounce attacks require explicitly recorded regional and encounter evidence." },
+  { level = 2, name = "Shadow mount", summary = "Shining South p. 23, level 2: CrintiSuddenStrikeDice = floor((2+1)/2); CrintiShadowMount = if(2>=2,1,0); CrintiShadowWalkUses = if(2>=4,max(1,2-3),0); CrintiShadowPounce = if(2>=5,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Dambrath membership, mounts, mounted shadow travel and shadow-pounce attacks require explicitly recorded regional and encounter evidence." },
+  { level = 3, name = "Sudden strike 2d6", summary = "Shining South p. 23, level 3: CrintiSuddenStrikeDice = floor((3+1)/2); CrintiShadowMount = if(3>=2,1,0); CrintiShadowWalkUses = if(3>=4,max(1,3-3),0); CrintiShadowPounce = if(3>=5,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Dambrath membership, mounts, mounted shadow travel and shadow-pounce attacks require explicitly recorded regional and encounter evidence.", anchor = "bonus_feat" },
+  { level = 4, name = "Shadow walk", summary = "Shining South p. 23, level 4: CrintiSuddenStrikeDice = floor((4+1)/2); CrintiShadowMount = if(4>=2,1,0); CrintiShadowWalkUses = if(4>=4,max(1,4-3),0); CrintiShadowPounce = if(4>=5,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Dambrath membership, mounts, mounted shadow travel and shadow-pounce attacks require explicitly recorded regional and encounter evidence." },
+  { level = 5, name = "Sudden strike 3d6; shadow pounce", summary = "Shining South p. 23, level 5: CrintiSuddenStrikeDice = floor((5+1)/2); CrintiShadowMount = if(5>=2,1,0); CrintiShadowWalkUses = if(5>=4,max(1,5-3),0); CrintiShadowPounce = if(5>=5,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Dambrath membership, mounts, mounted shadow travel and shadow-pounce attacks require explicitly recorded regional and encounter evidence.", anchor = "shadow_pounce" },
+]
+[classes.magic]
+feature_values = [
+  { at_level = 1, name = "Shadow Ride", values = { daily_distance_feet = "50*CLASSLEVEL" }, classification = { kind = "supernatural", source = "Shining South p.23" } },
+  { at_level = 2, name = "Sudden Strike", values = { dice = "if(CLASSLEVEL>=4,2,1)" }, classification = { kind = "extraordinary", source = "Shining South p.23" } },
+  { at_level = 3, name = "Shadow Walk", values = { caster_level = "CHARLEVEL" }, daily_uses = "1", classification = { kind = "spell_like", source = "Shining South p.23" } },
+  { at_level = 1, name = "CrintiSuddenStrikeDice", values = { value = "floor((CLASSLEVEL+1)/2)" } },
+  { at_level = 1, name = "CrintiShadowMount", values = { value = "if(CLASSLEVEL>=2,1,0)" } },
+  { at_level = 1, name = "CrintiShadowWalkUses", values = { value = "if(CLASSLEVEL>=4,max(1,CLASSLEVEL-3),0)" } },
+  { at_level = 1, name = "CrintiShadowPounce", values = { value = "if(CLASSLEVEL>=5,1,0)" } },
+]
+entry_states = [
+  "dambrath_region",
+  "crinti_or_noble_sanction",
+]
+
+[[classes]]
+id = "Great Rift Deep Defender"
+name = "Great Rift Deep Defender"
+zh_name = "大裂谷深渊卫士"
+description = "5-level d12 full-BAB lawful gold dwarf tunnel-bastion prestige class granting scaling AC bonus, Hold the Line, Uncanny Dodge, Uncanny Stability, Improved Uncanny Dodge, and Subterranean Bulwark."
+kind = "prestige"
+hit_die = 12
+max_level = 5
+attack = "full"
+fortitude = "good"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = [
+  "Craft",
+  "Listen",
+  "Sense Motive",
+  "Spot",
+]
+page = 24
+requirements = [
+  { alignment = { allowed = ["LG", "LN", "LE"] } },
+  { total_bab = { min = 7 } },
+  { race_matches = { specs = [{ kind = "subtype", value = "Dwarf" }, { kind = "name", value = "Dwarf" }, { kind = "pattern", value = "%Dwarf%" }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [
+    { kind = "name", value = "Dodge" },
+    { kind = "name", value = "Endurance" },
+    { kind = "name", value = "Toughness" },
+  ], excluded = [], min_count = 3 } },
+]
+effects = [
+  { phase = "class", condition = { class_requirement = { specs = [{ kind = "class", value = { class_id = "Great Rift Deep Defender", min_level = 1 } }], min_count = 1 } }, action = { action = "grant", entity = { ruleset = "dnd35", source = "complete_warrior", entity_type = "feat", key = "hold the line" }, ignore_prerequisites = true }, source = { source = "Shining South p.25", reason = "Great Rift Deep Defender Hold the Line" } },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Proficient with all simple and martial weapons, light/medium/heavy armor, and all shields (including tower shields)." },
+  { level = 1, anchor = "ac_bonus", name = "AC Bonus +1 & Hold the Line", summary = "Ex: Gain +1 dodge bonus to AC (+2 at 3rd, +3 at 5th) and gain Hold the Line as a bonus feat even if lacking normal prerequisites." },
+  { level = 2, anchor = "uncanny_dodge", name = "Uncanny Dodge", summary = "Ex: Retain Dexterity bonus to AC even when flat-footed or struck by an invisible attacker." },
+  { level = 3, anchor = "uncanny_stability", name = "AC Bonus +2 & Uncanny Stability", summary = "Ex: AC dodge bonus rises to +2; gain an additional +4 bonus (stacking with dwarven stability for +8 total) on checks to resist bull rush and trip while standing on the ground." },
+  { level = 4, anchor = "improved_uncanny_dodge", name = "Improved Uncanny Dodge", summary = "Ex: Cannot be flanked except by a Rogue at least 4 levels higher than your dwarf/defender levels." },
+  { level = 5, anchor = "subterranean_bulwark", name = "AC Bonus +3 & Subterranean Bulwark", summary = "Ex: AC dodge bonus rises to +3; while underground, gain +1 to existing damage reduction (or DR 1/— if none) and +2 insight bonus on saves against spells/abilities of aberrations, drow, duergar, goblins, and orcs." },
+]
+[classes.magic]
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple", "Martial"], weapons = [], armor = ["light", "medium", "heavy"], shields = ["light", "heavy", "tower"] },
+]
+
+# --- 3. Halruaan Elder (10 Levels, pp. 27–29) ---
+
+[[classes]]
+id = "Halruaan Elder"
+name = "Halruaan Elder"
+zh_name = "哈鲁阿长老"
+description = "10-level ruling archmage prestige class of Halruaa's Council of Elders advancing full 10/10 arcane spellcasting while granting Adroit Casting metamagic slot reduction (4 times), Signature Spell (3 times), and Halruaan Circle Leader mastery."
+kind = "prestige"
+hit_die = 4
+max_level = 10
+attack = "half"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = ["Concentration", "Craft", "Decipher Script", "Diplomacy", "Knowledge (Arcana)", "Knowledge (Architecture and Engineering)", "Knowledge (Dungeoneering)", "Knowledge (Geography)", "Knowledge (History)", "Knowledge (Local)", "Knowledge (Nature)", "Knowledge (Nobility and Royalty)", "Knowledge (Religion)", "Knowledge (The Planes)", "Profession", "Sense Motive", "Spellcraft", "TYPE.Craft", "TYPE.Profession"]
+page = 27
+requirements = [
+  { skill_ranks = { specs = [{ name = "Knowledge (Arcana)", is_type = false, min_ranks = 8 }, { name = "Spellcraft", is_type = false, min_ranks = 8 }], min_count = 2 } },
+  { spell_type = { specs = [{ spell_type = "Arcane", min_level = 4 }], count = 1 } },
+]
+effects = [
+  { phase = "class", action = { action = "define_variable", name = "AdroitCastingMetamagicReductionCount", expression = "if(ClassLevel_halruaan_20elder>=10,4,if(ClassLevel_halruaan_20elder>=7,3,if(ClassLevel_halruaan_20elder>=4,2,1)))" }, source = { source = "halruaan_elder_w5", rule_id = "35e:halruaan_elder_w5:halruaan_elder:adroitcastingmetamagicreductioncount", reason = "Halruaan Elder: AdroitCastingMetamagicReductionCount (p. 29)" } },
+  { phase = "class", action = { action = "define_variable", name = "HalruaanCircleLeaderActive", expression = "if(ClassLevel_halruaan_20elder>=5,1,0)" }, source = { source = "halruaan_elder_w5", rule_id = "35e:halruaan_elder_w5:halruaan_elder:halruaancircleleaderactive", reason = "Halruaan Elder: HalruaanCircleLeaderActive (p. 29)" } },
+]
+advancement = [
+  { level = 1, scope = "arcane" },
+  { level = 2, scope = "arcane" },
+  { level = 3, scope = "arcane" },
+  { level = 4, scope = "arcane" },
+  { level = 5, scope = "arcane" },
+  { level = 6, scope = "arcane" },
+  { level = 7, scope = "arcane" },
+  { level = 8, scope = "arcane" },
+  { level = 9, scope = "arcane" },
+  { level = 10, scope = "arcane" },
+]
+features = [
+  { level = 1, name = "Adroit casting / +1 arcane level", summary = "Shining South p. 29: AdroitCastingMetamagicReductionCount = if(1>=10,4,if(1>=7,3,if(1>=4,2,1))); HalruaanCircleLeaderActive = if(1>=5,1,0). Advances one selected arcane class by one level.", qualification = "partial", execution = "partial", note = "Boundary: Regional membership, Adroit Casting selections and circle magic up to CL 40 require explicit participants and table adjudication.", anchor = "spellcasting" },
+  { level = 2, name = "Core feature progression / +1 arcane level", summary = "Shining South p. 29: AdroitCastingMetamagicReductionCount = if(2>=10,4,if(2>=7,3,if(2>=4,2,1))); HalruaanCircleLeaderActive = if(2>=5,1,0). Advances one selected arcane class by one level.", qualification = "partial", execution = "partial", note = "Boundary: Regional membership, Adroit Casting selections and circle magic up to CL 40 require explicit participants and table adjudication.", anchor = "signature_spell_1" },
+  { level = 3, name = "Core feature progression / +1 arcane level", summary = "Shining South p. 29: AdroitCastingMetamagicReductionCount = if(3>=10,4,if(3>=7,3,if(3>=4,2,1))); HalruaanCircleLeaderActive = if(3>=5,1,0). Advances one selected arcane class by one level.", qualification = "partial", execution = "partial", note = "Boundary: Regional membership, Adroit Casting selections and circle magic up to CL 40 require explicit participants and table adjudication." },
+  { level = 4, name = "Adroit casting / +1 arcane level", summary = "Shining South p. 29: AdroitCastingMetamagicReductionCount = if(4>=10,4,if(4>=7,3,if(4>=4,2,1))); HalruaanCircleLeaderActive = if(4>=5,1,0). Advances one selected arcane class by one level.", qualification = "partial", execution = "partial", note = "Boundary: Regional membership, Adroit Casting selections and circle magic up to CL 40 require explicit participants and table adjudication." },
+  { level = 5, name = "Circle leader / +1 arcane level", summary = "Shining South p. 29: AdroitCastingMetamagicReductionCount = if(5>=10,4,if(5>=7,3,if(5>=4,2,1))); HalruaanCircleLeaderActive = if(5>=5,1,0). Advances one selected arcane class by one level.", qualification = "partial", execution = "partial", note = "Boundary: Regional membership, Adroit Casting selections and circle magic up to CL 40 require explicit participants and table adjudication.", anchor = "circle_leader" },
+  { level = 6, name = "Core feature progression / +1 arcane level", summary = "Shining South p. 29: AdroitCastingMetamagicReductionCount = if(6>=10,4,if(6>=7,3,if(6>=4,2,1))); HalruaanCircleLeaderActive = if(6>=5,1,0). Advances one selected arcane class by one level.", qualification = "partial", execution = "partial", note = "Boundary: Regional membership, Adroit Casting selections and circle magic up to CL 40 require explicit participants and table adjudication." },
+  { level = 7, name = "Adroit casting / +1 arcane level", summary = "Shining South p. 29: AdroitCastingMetamagicReductionCount = if(7>=10,4,if(7>=7,3,if(7>=4,2,1))); HalruaanCircleLeaderActive = if(7>=5,1,0). Advances one selected arcane class by one level.", qualification = "partial", execution = "partial", note = "Boundary: Regional membership, Adroit Casting selections and circle magic up to CL 40 require explicit participants and table adjudication." },
+  { level = 8, name = "Core feature progression / +1 arcane level", summary = "Shining South p. 29: AdroitCastingMetamagicReductionCount = if(8>=10,4,if(8>=7,3,if(8>=4,2,1))); HalruaanCircleLeaderActive = if(8>=5,1,0). Advances one selected arcane class by one level.", qualification = "partial", execution = "partial", note = "Boundary: Regional membership, Adroit Casting selections and circle magic up to CL 40 require explicit participants and table adjudication." },
+  { level = 9, name = "Core feature progression / +1 arcane level", summary = "Shining South p. 29: AdroitCastingMetamagicReductionCount = if(9>=10,4,if(9>=7,3,if(9>=4,2,1))); HalruaanCircleLeaderActive = if(9>=5,1,0). Advances one selected arcane class by one level.", qualification = "partial", execution = "partial", note = "Boundary: Regional membership, Adroit Casting selections and circle magic up to CL 40 require explicit participants and table adjudication." },
+  { level = 10, name = "Adroit casting / +1 arcane level", summary = "Shining South p. 29: AdroitCastingMetamagicReductionCount = if(10>=10,4,if(10>=7,3,if(10>=4,2,1))); HalruaanCircleLeaderActive = if(10>=5,1,0). Advances one selected arcane class by one level.", qualification = "partial", execution = "partial", note = "Boundary: Regional membership, Adroit Casting selections and circle magic up to CL 40 require explicit participants and table adjudication." },
+]
+[classes.magic]
+feature_values = [
+  { at_level = 1, name = "Adroit Casting", values = { reductions = "1+floor((CLASSLEVEL-1)/3)" }, classification = { kind = "extraordinary", source = "Shining South p.27" } },
+  { at_level = 1, name = "AdroitCastingMetamagicReductionCount", values = { value = "if(CLASSLEVEL>=10,4,if(CLASSLEVEL>=7,3,if(CLASSLEVEL>=4,2,1)))" } },
+  { at_level = 1, name = "HalruaanCircleLeaderActive", values = { value = "if(CLASSLEVEL>=5,1,0)" } },
+]
+
+[[classes]]
+id = "Halruaan Magehound"
+name = "Halruaan Magehound"
+zh_name = "哈鲁阿猎法者"
+description = "10-level Azuthan arcane inquisitor prestige class advancing 8/10 arcane or divine spellcasting while gaining +1 to +5 Improved Spell Saves, at-will Arcane Sensitivity, Improved Uncanny Dodge, Slippery Mind, and Antimagic Field."
+kind = "prestige"
+hit_die = 4
+max_level = 10
+attack = "half"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = [
+  "Concentration",
+  "Craft",
+  "Gather Information",
+  "Intimidate",
+  "Knowledge (Arcana)",
+  "Knowledge (Architecture and Engineering)",
+  "Knowledge (Dungeoneering)",
+  "Knowledge (Geography)",
+  "Knowledge (History)",
+  "Knowledge (Local)",
+  "Knowledge (Nature)",
+  "Knowledge (Nobility and Royalty)",
+  "Knowledge (Religion)",
+  "Knowledge (The Planes)",
+  "Search",
+  "Sense Motive",
+  "Spellcraft",
+]
+page = 29
+requirements = [
+  { skill_ranks = { specs = [
+    { name = "Concentration", is_type = false, min_ranks = 5 },
+    { name = "Gather Information", is_type = false, min_ranks = 4 },
+    { name = "Sense Motive", is_type = false, min_ranks = 4 },
+    { name = "Spellcraft", is_type = false, min_ranks = 5 },
+  ], min_count = 4 } },
+  { ability_requirement = { category = "FEAT", wanted = [
+    { kind = "name", value = "Combat Casting" },
+    { kind = "name", value = "Great Fortitude" },
+    { kind = "name", value = "Lightning Reflexes" },
+  ], excluded = [], min_count = 3 } },
+  { any = [
+    { spell_type = { specs = [{ spell_type = "Arcane", min_level = 4 }], count = 1 } },
+    { spell_type = { specs = [{ spell_type = "Divine", min_level = 4 }], count = 1 } },
+  ] },
+]
+advancement = [
+  { level = 1, scope = "any" },
+  { level = 2, scope = "any" },
+  { level = 3, scope = "any" },
+  { level = 5, scope = "any" },
+  { level = 6, scope = "any" },
+  { level = 7, scope = "any" },
+  { level = 9, scope = "any" },
+  { level = 10, scope = "any" },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Gains no proficiency with any weapon or armor." },
+  { level = 1, anchor = "spellcasting", name = "Spells per Day / Spells Known (8/10 Spellcasting)", summary = "Advances spells per day, caster level, and spells known in an existing arcane or divine spellcasting class at every level except 4th and 8th." },
+  { level = 1, anchor = "arcane_sensitivity", name = "Arcane Sensitivity & Improved Spell Saves +1", summary = "Use arcane sensitivity (Sp) at will; gain +1 bonus on all saving throws against spells and spell-like abilities (+2 at 3rd, +3 at 5th, +4 at 7th, +5 at 9th) (Ex)." },
+  { level = 3, name = "Improved Spell Saves +2", summary = "Ex: Bonus on saves against spells and spell-like abilities increases to +2." },
+  { level = 4, anchor = "improved_uncanny_dodge", name = "Improved Uncanny Dodge", summary = "Ex: Retain Dexterity bonus to AC when flat-footed and cannot be flanked except by a Rogue at least 4 levels higher." },
+  { level = 5, name = "Improved Spell Saves +3", summary = "Ex: Bonus on saves against spells and spell-like abilities increases to +3." },
+  { level = 6, anchor = "slippery_mind", name = "Slippery Mind", summary = "Ex: If affected by an enchantment spell or effect after failing your save, attempt a second saving throw 1 round later at the same DC." },
+  { level = 7, name = "Improved Spell Saves +4", summary = "Ex: Bonus on saves against spells and spell-like abilities increases to +4." },
+  { level = 9, name = "Improved Spell Saves +5", summary = "Ex: Bonus on saves against spells and spell-like abilities increases to +5." },
+  { level = 10, anchor = "antimagic_aura", name = "Antimagic Field 1/day", summary = "Sp: Use antimagic field 1/day at caster level equal to Magehound level + highest preexisting spellcasting class level." },
+]
+[classes.magic]
+feature_values = [
+  { at_level = 1, name = "Improved Spell Saves", values = { save_bonus = "1+floor((CLASSLEVEL-1)/2)" }, classification = { kind = "extraordinary", source = "Shining South p.30" } },
+  { at_level = 10, name = "Antimagic Field", values = { caster_level = "CLASSLEVEL" }, daily_uses = "1", classification = { kind = "spell_like", source = "Shining South p.30" } },
+]
+
+# --- 5. Hand of the Adama (5 Levels, pp. 31–33) ---
+
+[[classes]]
+id = "Hand of the Adama"
+name = "Hand of the Adama"
+zh_name = "阿达玛之手"
+description = "5-level Golden Water magistrate-healer prestige class advancing full 5/5 divine spellcasting while granting Tongues, Lay on Hands, Discern Lies, Remove Disease, Divination Enhancement, and True Seeing."
+kind = "prestige"
+hit_die = 8
+max_level = 5
+attack = "three_quarter"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = [
+  "Concentration",
+  "Craft",
+  "Diplomacy",
+  "Heal",
+  "Knowledge (Arcana)",
+  "Knowledge (History)",
+  "Knowledge (Religion)",
+  "Knowledge (The Planes)",
+  "Profession",
+  "Sense Motive",
+  "Spellcraft",
+]
+page = 31
+requirements = [
+  { alignment = { allowed = ["LG", "LN"] } },
+  { skill_ranks = { specs = [
+    { name = "Diplomacy", is_type = false, min_ranks = 8 },
+    { name = "Heal", is_type = false, min_ranks = 8 },
+    { name = "Knowledge (Religion)", is_type = false, min_ranks = 8 },
+  ], min_count = 3 } },
+  { spell_type = { specs = [{ spell_type = "Divine", min_level = 3 }], count = 1 } },
+]
+advancement = [
+  { level = 1, scope = "divine" },
+  { level = 2, scope = "divine" },
+  { level = 3, scope = "divine" },
+  { level = 4, scope = "divine" },
+  { level = 5, scope = "divine" },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Gains no proficiency with any weapon or armor." },
+  { level = 1, anchor = "spellcasting", name = "Spells per Day / Spells Known (5/5 Divine)", summary = "Advances spells per day, caster level, and spells known in an existing divine spellcasting class at every level from 1st through 5th." },
+  { level = 1, anchor = "tongues_and_healing", name = "Tongues & Lay on Hands", summary = "Continuous tongues effect (Su); Lay on Hands (Su) heals class level x Cha bonus HP per day (stacks with Paladin Lay on Hands)." },
+  { level = 2, anchor = "discern_and_cure", name = "Discern Lies 1/day & Remove Disease 1/week", summary = "Sp: Use discern lies 1/day (2/day at 4th) and remove disease 1/week (2/week at 4th) at CL = divine caster level." },
+  { level = 3, anchor = "divination_enhancement", name = "Divination Enhancement", summary = "Ex: Cast all Divination spells at +2 caster level and +2 save DC." },
+  { level = 4, name = "Discern Lies 2/day & Remove Disease 2/week", summary = "Sp: Discern lies increases to 2/day and remove disease increases to 2/week." },
+  { level = 5, anchor = "true_seeing", name = "True Seeing", summary = "Sp: Use true seeing for up to 1 minute per class level per day." },
+]
+
+# --- 6. Jordain Vizier (5 Levels, pp. 33–35) ---
+
+[[classes]]
+id = "Jordain Vizier"
+name = "Jordain Vizier"
+zh_name = "乔丹宰相"
+description = "5-level nonmagical Halruaan House Jordain counselor-bodyguard prestige class with 8 skill points/level, Arcane Nondetection, scaling Arcane Spell Resistance, Eidetic Memory, Combat Insight, mundane Counterspell, and Aide-de-Camp."
+kind = "prestige"
+hit_die = 6
+max_level = 5
+attack = "three_quarter"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 8
+class_skills = [
+  "Appraise",
+  "Bluff",
+  "Concentration",
+  "Craft",
+  "Decipher Script",
+  "Diplomacy",
+  "Gather Information",
+  "Intimidate",
+  "Knowledge (Arcana)",
+  "Knowledge (Architecture and Engineering)",
+  "Knowledge (Dungeoneering)",
+  "Knowledge (Geography)",
+  "Knowledge (History)",
+  "Knowledge (Local)",
+  "Knowledge (Nature)",
+  "Knowledge (Nobility and Royalty)",
+  "Knowledge (Religion)",
+  "Knowledge (The Planes)",
+  "Listen",
+  "Perform",
+  "Profession",
+  "Search",
+  "Sense Motive",
+  "Speak Language",
+  "Spellcraft",
+  "Spot",
+  "Use Rope",
+]
+page = 33
+requirements = [
+  { alignment = { allowed = ["LG", "LN", "LE"] } },
+  { base_save = { save = "Will", min = 6 } },
+  { race_matches = { specs = [{ kind = "name", value = "Human" }], min_count = 1 } },
+  { skill_ranks = { specs = [
+    { name = "Concentration", is_type = false, min_ranks = 8 },
+    { name = "Diplomacy", is_type = false, min_ranks = 2 },
+    { name = "Gather Information", is_type = false, min_ranks = 2 },
+    { name = "Heal", is_type = false, min_ranks = 2 },
+    { name = "Knowledge (Arcana)", is_type = false, min_ranks = 8 },
+    { name = "Knowledge (History)", is_type = false, min_ranks = 4 },
+    { name = "Knowledge (Nobility and Royalty)", is_type = false, min_ranks = 4 },
+  ], min_count = 7 } },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency & Jordaini Vows", summary = "Gains no new weapon or armor proficiencies; forbidden from casting arcane spells or activating spell-trigger/spell-completion magic items." },
+  { level = 1, anchor = "jordain_wards", name = "Arcane Nondetection, Arcane Spell Resistance & Eidetic Memory", summary = "Continuous nondetection against arcane divinations (Ex/Su); gain Spell Resistance 15 + character level against arcane spells and arcane SLAs (Ex); add Jordain Vizier level + Int mod on Bardic Knowledge-style recall checks and recall read/heard text verbatim (Ex)." },
+  { level = 2, anchor = "combat_insight", name = "Bonus Language & Combat Insight +1", summary = "Learn 1 bonus language; gain +1 insight bonus (+2 at 4th level) on attack rolls and AC against arcane spellcasters whose Spellcraft/casting style you observe for 1 round (Ex)." },
+  { level = 3, anchor = "counterspell", name = "Counterspell", summary = "Ex: Ready an action to disrupt an arcane spellcaster within 30 ft. via distracting gesture/incantation break (opposed Concentration/Spellcraft check vs. caster's Spellcraft check)." },
+  { level = 4, name = "Bonus Language & Combat Insight +2", summary = "Learn an additional bonus language; Combat Insight bonus increases to +2." },
+  { level = 5, anchor = "aide_de_camp", name = "Aide-de-Camp", summary = "Ex: Grant +4 bonus (instead of +2) whenever using Aid Another on Knowledge, Diplomacy, Sense Motive, Spellcraft, or AC/attack rolls for an allied Halruaan wizard." },
+]
+
+# --- 7. Luiren Marchwarden (5 Levels, pp. 35–37) ---
+
+[[classes]]
+id = "Luiren Marchwarden"
+name = "Luiren Marchwarden"
+zh_name = "卢伊伦边境守望者"
+description = "5-level full-BAB halfling frontier guardian prestige class advancing 4/5 divine spellcasting while establishing a Sanctified March with +2 to +4 March Bonuses, Easy Trail, Safe Clearing, Dispel Evil, Land Womb, and Hide in Plain Sight."
+kind = "prestige"
+hit_die = 8
+max_level = 5
+attack = "full"
+fortitude = "good"
+reflex = "good"
+will = "poor"
+skill_points = 6
+class_skills = [
+  "Climb",
+  "Concentration",
+  "Craft",
+  "Handle Animal",
+  "Heal",
+  "Hide",
+  "Jump",
+  "Knowledge (Geography)",
+  "Knowledge (Local)",
+  "Knowledge (Nature)",
+  "Listen",
+  "Move Silently",
+  "Spot",
+  "Survival",
+  "Swim",
+]
+page = 35
+requirements = [
+  { alignment = { allowed = ["LG", "NG", "CG", "LN", "TN", "CN"] } },
+  { total_bab = { min = 4 } },
+  { race_matches = { specs = [{ kind = "subtype", value = "Halfling" }, { kind = "name", value = "Halfling" }, { kind = "pattern", value = "%Halfling%" }], min_count = 1 } },
+  { skill_ranks = { specs = [{ name = "Knowledge (Geography)", is_type = false, min_ranks = 8 }], min_count = 1 } },
+  { any = [
+    { skill_ranks = { specs = [{ name = "Knowledge (Local)", is_type = false, min_ranks = 5 }], min_count = 1 } },
+    { skill_ranks = { specs = [{ name = "Knowledge (Luiren)", is_type = false, min_ranks = 5 }], min_count = 1 } },
+  ] },
+  { ability_requirement = { category = "FEAT", wanted = [
+    { kind = "name", value = "Alertness" },
+    { kind = "name", value = "Investigator" },
+    { kind = "name", value = "Track" },
+  ], excluded = [], min_count = 3 } },
+  { spell_type = { specs = [{ spell_type = "Divine", min_level = 1 }], count = 1 } },
+]
+advancement = [
+  { level = 2, scope = "divine" },
+  { level = 3, scope = "divine" },
+  { level = 4, scope = "divine" },
+  { level = 5, scope = "divine" },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Gains no proficiency with any weapon or armor." },
+  { level = 1, anchor = "sanctify_march", name = "Sanctify March, March Bonus +2 & Detect Evil", summary = "Designate a 5-mile-radius/class level Luiren frontier territory (24-hr ritual): while inside your march, gain +2 insight/territorial bonus (+3 at 3rd, +4 at 5th) on Bluff, Hide, Intuit/Listen, Move Silently, Spot, and Survival checks plus damage rolls against evil intruders (Ex); use detect evil (Sp) at will inside march." },
+  { level = 2, anchor = "spellcasting", name = "Spells per Day (4/5 Divine), Share March Bonus & Easy Trail", summary = "Advances divine spellcasting at 2nd–5th level; grant half your March Bonus to up to Cha-bonus allies inside your march (Su); use easy trail (Sp) at will inside march." },
+  { level = 3, name = "March Bonus +3 & Safe Clearing 1/day", summary = "March Bonus increases to +3; use safe clearing (Sp) 1/day inside your march (CL = 2x class level)." },
+  { level = 4, name = "Dispel Evil 1/day & Land Womb 1/day", summary = "Sp: Use dispel evil 1/day and land womb 1/day inside your march (CL = 2x class level)." },
+  { level = 5, anchor = "hide_in_plain_sight", name = "March Bonus +4 & Hide in Plain Sight", summary = "March Bonus increases to +4; use the Hide skill even while being observed anywhere within your sanctified march (Ex)." },
+]
+[classes.magic]
+feature_values = [
+  { at_level = 1, name = "March Bonus", values = { bonus = "2+floor((CLASSLEVEL-1)/2)", radius_miles = "5*CLASSLEVEL" }, classification = { kind = "extraordinary", source = "Shining South p.36" } },
+]
+
+# --- 8. Maquar Crusader (10 Levels, pp. 37–39) ---
+
+[[classes]]
+id = "Maquar Crusader"
+name = "Maquar Crusader"
+zh_name = "马夸尔十字军"
+description = "10-level full-BAB Estagund bodyguard-knight prestige class sworn to the Rajah and the Adama, wielding falchions with Greater Weapon Focus, Harm's Way, Uncanny Loyalty, Smite, Allied Defense, Defensive Strike, and Deflect Attack."
+kind = "prestige"
+hit_die = 8
+max_level = 10
+attack = "full"
+fortitude = "good"
+reflex = "good"
+will = "poor"
+skill_points = 2
+class_skills = [
+  "Climb",
+  "Craft",
+  "Diplomacy",
+  "Heal",
+  "Jump",
+  "Knowledge (Nobility and Royalty)",
+  "Profession",
+  "Ride",
+  "Sense Motive",
+  "Swim",
+]
+page = 37
+requirements = [
+  { alignment = { allowed = ["LG", "LN"] } },
+  { total_bab = { min = 5 } },
+  { skill_ranks = { specs = [{ name = "Knowledge (Nobility and Royalty)", is_type = false, min_ranks = 4 }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [
+    { kind = "name", value = "Alertness" },
+    { kind = "name", value = "Combat Expertise" },
+  ], excluded = [], min_count = 2 } },
+  { ability_requirement = { category = "FEAT", wanted = [
+    { kind = "name", value = "Weapon Focus (Falchion)" },
+    { kind = "name", value = "Weapon Focus" },
+  ], excluded = [], min_count = 1 } },
+]
+effects = [
+  { phase = "class", condition = { class_requirement = { specs = [{ kind = "class", value = { class_id = "Maquar Crusader", min_level = 3 } }], min_count = 1 } }, action = { action = "grant", entity = { ruleset = "dnd35", source = "shining_south", entity_type = "feat", key = "allied defense" }, ignore_prerequisites = true }, source = { source = "Shining South p.38", reason = "Maquar Crusader Allied Defense" } },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency & Code of Conduct", summary = "Proficient with all simple and martial weapons, all armor, and shields (except tower shields); bound to the Maquar honor code." },
+  { level = 1, anchor = "harms_way", name = "Greater Weapon Focus (Falchion), Harm's Way & Uncanny Loyalty +1", summary = "Gain Greater Weapon Focus (falchion) without Fighter level prerequisite; 1/round intercept an attack targeting an adjacent protected charge (taking the hit yourself) (Ex); gain +1 resistance bonus on Will saves against mind-affecting effects (+2 at 3rd, +3 at 6th, +4 at 9th) (Ex)." },
+  { level = 2, anchor = "smite", name = "Smite 1/day", summary = "Ex: 1/day (2/day at 6th, 3/day at 9th) add +Cha bonus (min +1) to attack and +Maquar Crusader level to damage against a foe that has attacked your protected charge." },
+  { level = 3, name = "Allied Defense & Uncanny Loyalty +2", summary = "Gain Allied Defense as a bonus feat; Uncanny Loyalty bonus increases to +2." },
+  { level = 4, anchor = "defensive_strike", name = "Defensive Strike", summary = "Ex: Whenever an adjacent foe makes a melee attack against your protected charge, provoke an immediate attack of opportunity from you (+1 bonus on this AoO at 7th, +2 at 10th)." },
+  { level = 5, anchor = "deflect_attack", name = "Deflect Attack", summary = "Ex: 1/round attempt an opposed melee attack roll with a falchion or shield to parry an attack aimed at an adjacent protected charge (+1 bonus on the parry roll at 8th level)." },
+  { level = 6, name = "Smite 2/day & Uncanny Loyalty +3", summary = "Smite usable 2/day; Uncanny Loyalty bonus increases to +3." },
+  { level = 7, name = "Defensive Strike (+1)", summary = "Ex: Gain +1 bonus on Defensive Strike attacks of opportunity." },
+  { level = 8, name = "Deflect Attack (+1)", summary = "Ex: Gain +1 bonus on Deflect Attack opposed rolls." },
+  { level = 9, name = "Smite 3/day & Uncanny Loyalty +4", summary = "Smite usable 3/day; Uncanny Loyalty bonus increases to +4." },
+  { level = 10, name = "Defensive Strike (+2)", summary = "Ex: Bonus on Defensive Strike attacks of opportunity increases to +2." },
+]
+[classes.magic]
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple", "Martial"], weapons = [], armor = ["light", "medium", "heavy"], shields = ["light", "heavy"] },
+]
+
+# --- 9. Scourge Maiden (6 Levels, pp. 39–41) ---
+
+[[classes]]
+id = "Scourge Maiden"
+name = "Scourge Maiden"
+zh_name = "苦鞭侍女"
+description = "6-level full-BAB Dambrathan warrior-priestess of Loviatar advancing 3/6 divine spellcasting while wielding a barbed scourge with Weapon Focus, Bane, Crushing Despair, Stunning Strike, Painful Strike, and Agonizing Strike."
+kind = "prestige"
+hit_die = 8
+max_level = 6
+attack = "full"
+fortitude = "good"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = [
+  "Bluff",
+  "Concentration",
+  "Craft",
+  "Heal",
+  "Intimidate",
+  "Knowledge (Religion)",
+  "Profession",
+  "Use Rope",
+]
+page = 39
+requirements = [
+  { alignment = { allowed = ["LN", "LE", "NE"] } },
+  { gender = { prefix = "Female" } },
+  { total_bab = { min = 4 } },
+  { deity = { names = ["Loviatar"], min_count = 1 } },
+  { skill_ranks = { specs = [
+    { name = "Heal", is_type = false, min_ranks = 4 },
+    { name = "Intimidate", is_type = false, min_ranks = 8 },
+    { name = "Use Rope", is_type = false, min_ranks = 4 },
+  ], min_count = 3 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Initiate of Loviatar" }], excluded = [], min_count = 1 } },
+  { any = [
+    { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Exotic Weapon Proficiency (Scourge)" }, { kind = "name", value = "Exotic Weapon Proficiency" }], excluded = [], min_count = 1 } },
+    { weapon_prof = { names = ["Scourge"] } },
+  ] },
+]
+advancement = [
+  { level = 1, scope = "divine" },
+  { level = 3, scope = "divine" },
+  { level = 5, scope = "divine" },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Gains no new proficiency with any weapon or armor." },
+  { level = 1, anchor = "spellcasting", name = "Spells per Day (3/6 Divine) & Weapon Focus (Scourge)", summary = "Advances spells per day, caster level, and spells known in an existing divine spellcasting class at 1st, 3rd, and 5th level; gain Weapon Focus (scourge) as a bonus feat." },
+  { level = 2, anchor = "bane", name = "Bane 3/day", summary = "Sp: Cast bane 3/day (CL = total divine caster level)." },
+  { level = 3, anchor = "crushing_despair", name = "Crushing Despair 3/day", summary = "Sp: Cast crushing despair 3/day (CL = total divine caster level)." },
+  { level = 4, anchor = "stunning_strike", name = "Stunning Strike", summary = "Su: 1/day per class level with a scourge melee attack, force struck living foe to pass Fort DC 10 + class level + Wis mod or be stunned for 1 round." },
+  { level = 5, anchor = "painful_strike", name = "Painful Strike", summary = "Su: All scourge attacks deal +1d6 bonus nonlethal pain damage to living creatures." },
+  { level = 6, anchor = "agonizing_strike", name = "Agonizing Strike", summary = "Su: 1/day with a scourge attack, wrack a living target with agony (Fort DC 10 + class level + Wis mod or nauseated/helpless with pain for 1d4 rounds and -4 on attacks, saves, and checks for 1 minute)." },
+]
+
+# ------------------------------------------------------------------------------
+# Section 3: Chapter 1 Feats (17 Shining South Feats, pp. 19–21)
+#   Note: Hold the Line (p. 20) is canonically defined in complete_warrior.
+# ------------------------------------------------------------------------------
+
+# --- General, Initiate & Metamagic Feats (7) ---
+
+[[feats]]
+id = "Allied Defense"
+name = "Allied Defense"
+feat_types = ["General", "Fighter"]
+requirements = [
+  { stat = { stat = "INT", min = 13 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Combat Expertise" }], excluded = [], min_count = 1 } },
+]
+summary = "Whenever you use Combat Expertise to gain a dodge bonus to Armor Class, every adjacent friendly creature gains the same dodge bonus to AC until your next turn."
+page = 19
+
+[[feats]]
+id = "Cover Your Tracks"
+name = "Cover Your Tracks"
+feat_types = ["General"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Track" }], excluded = [], min_count = 1 } },
+]
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "SKILL.Hide", operation = "add", value = { numerator = 2, denominator = 1 }, source = { source = "Shining South p.19", reason = "Cover Your Tracks" } } }, source = { source = "Shining South p.19", reason = "Cover Your Tracks" } },
+]
+summary = "Increase the Survival DC to follow your tracks by +5 (or +10 when moving at half speed to hide your trail), and gain a +2 bonus on Hide checks."
+page = 19
+
+[[feats]]
+id = "Heat Tolerance"
+name = "Heat Tolerance"
+feat_types = ["General"]
+summary = "Gain a +10 bonus on Fortitude saving throws against nonlethal damage from hot environments."
+page = 20
+
+[[feats]]
+id = "Initiate of Loviatar"
+name = "Initiate of Loviatar"
+feat_types = ["Initiate"]
+requirements = [
+  { class_requirement = { specs = [{ kind = "class", value = { class_id = "Cleric", min_level = 5 } }], min_count = 1 } },
+  { deity = { names = ["Loviatar"], min_count = 1 } },
+]
+summary = "Req: Cleric 5th, patron Loviatar. First time you take damage in an encounter, gain +1 morale bonus on attack rolls and saves vs. fear for 1 min/Cleric level; add to Cleric spell list: 2nd Nybor's gentle reminder, 3rd mystic lash, 5th fleshshiver."
+page = 20
+
+[[feats]]
+id = "Natural Scavenger"
+name = "Natural Scavenger"
+feat_types = ["General"]
+requirements = [
+  { skill_ranks = { specs = [{ name = "Survival", is_type = false, min_ranks = 5 }], min_count = 1 } },
+]
+summary = "Move at full overland speed while using Survival to hunt and forage (instead of half speed), and gain a +4 competence bonus on Survival checks made for that purpose."
+page = 20
+
+[[feats]]
+id = "Resist Disease"
+name = "Resist Disease"
+feat_types = ["General"]
+summary = "Gain a +4 bonus on Fortitude saving throws against all diseases (including supernatural and magical diseases)."
+page = 21
+
+[[feats]]
+id = "Selective Spell"
+name = "Selective Spell"
+feat_types = ["Metamagic"]
+metamagic_cost = { slot_increase = 1, casting_only = false }
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "type", value = "Metamagic" }], excluded = [], min_count = 1 } },
+]
+summary = "Exclude one designated creature within an area spell's effect so that creature is completely unaffected (+1 spell slot level; may apply multiple times to exclude additional creatures at +1 level each)."
+page = 21
+
+# --- Regional Feats of the Shining South (10) ---
+
+[[feats]]
+id = "Ankheg Tribe Ambush"
+name = "Ankheg Tribe Ambush"
+feat_types = ["General"]
+requirements = [
+  { character_level = { max = 1 } },
+  { race_matches = { specs = [{ kind = "name", value = "Human" }], min_count = 1 } },
+]
+summary = "Regional (Human — Shaar [Ankheg Tribe], 1st level only): Gain +4 circumstance bonus on Hide checks while prone in tall grass, and stand up from prone as a free action during a surprise round."
+page = 19
+
+[[feats]]
+id = "Cheetah Tribe Sprint"
+name = "Cheetah Tribe Sprint"
+feat_types = ["General"]
+requirements = [
+  { character_level = { max = 1 } },
+  { race_matches = { specs = [{ kind = "name", value = "Human" }], min_count = 1 } },
+]
+summary = "Regional (Human — Shaar [Cheetah Tribe], 1st level only): Once per hour in light or no armor with a light load, move up to 4x your base speed when making a charge as a full-round action."
+page = 19
+
+[[feats]]
+id = "Eagle Tribe Vision"
+name = "Eagle Tribe Vision"
+feat_types = ["General"]
+requirements = [
+  { character_level = { max = 1 } },
+  { race_matches = { specs = [{ kind = "name", value = "Human" }], min_count = 1 } },
+]
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "SKILL.Spot", operation = "add", value = { numerator = 5, denominator = 1 }, source = { source = "Shining South p.20", reason = "Eagle Tribe Vision" } } }, source = { source = "Shining South p.20", reason = "Eagle Tribe Vision" } },
+]
+summary = "Regional (Human — Shaar [Eagle Tribe], 1st level only): Gain a +5 bonus on Spot checks."
+page = 20
+
+[[feats]]
+id = "Halruaan Adept"
+name = "Halruaan Adept"
+feat_types = ["General"]
+requirements = [
+  { character_level = { max = 1 } },
+  { race_matches = { specs = [{ kind = "name", value = "Human" }], min_count = 1 } },
+]
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "SKILL.Spellcraft", operation = "add", value = { numerator = 3, denominator = 1 }, source = { source = "Shining South p.20", reason = "Halruaan Adept" } } }, source = { source = "Shining South p.20", reason = "Halruaan Adept" } },
+]
+summary = "Regional (Human — Halruaa, 1st level only): Gain +3 bonus on Spellcraft checks and participate in Halruaan circle magic under a Halruaan Elder circle leader."
+page = 20
+
+[[feats]]
+id = "Hyena Tribe Hunter"
+name = "Hyena Tribe Hunter"
+feat_types = ["General"]
+requirements = [
+  { character_level = { max = 1 } },
+  { race_matches = { specs = [{ kind = "name", value = "Human" }], min_count = 1 } },
+]
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "SKILL.Hide", operation = "add", value = { numerator = 2, denominator = 1 }, source = { source = "Shining South p.20", reason = "Hyena Tribe Hunter" } } }, source = { source = "Shining South p.20", reason = "Hyena Tribe Hunter" } },
+]
+summary = "Regional (Human — Shaar [Hyena Tribe], 1st level only): Gain +2 bonus on Hide checks, +2 bonus on trip checks and checks to avoid being tripped, and qualify for Improved Trip without Int 13 or Combat Expertise."
+page = 20
+
+[[feats]]
+id = "Lion Tribe Warrior"
+name = "Lion Tribe Warrior"
+feat_types = ["General"]
+requirements = [
+  { character_level = { max = 1 } },
+  { race_matches = { specs = [{ kind = "name", value = "Human" }], min_count = 1 } },
+]
+summary = "Regional (Human — Shaar [Lion Tribe], 1st level only): Make a full attack with a single light melee weapon (or one attack with each of two wielded light weapons using normal TWF rules) at the end of a charge."
+page = 20
+
+[[feats]]
+id = "Nomadic Trekker"
+name = "Nomadic Trekker"
+feat_types = ["General"]
+requirements = [
+  { character_level = { max = 1 } },
+  { race_matches = { specs = [{ kind = "name", value = "Human" }, { kind = "name", value = "Wemic" }, { kind = "name", value = "Loxo (Faerun)" }, { kind = "name", value = "Thri-Kreen (Nonpsionic)" }], min_count = 1 } },
+]
+summary = "Regional (Shaar, 1st level only): Move overland across trackless plains at full highway/road speed and gain +4 on Constitution checks for forced marches on plains (shared with up to 1 traveling ally per character level)."
+page = 21
+
+[[feats]]
+id = "Rhinoceros Tribe Charge"
+name = "Rhinoceros Tribe Charge"
+feat_types = ["General"]
+requirements = [
+  { character_level = { max = 1 } },
+  { race_matches = { specs = [{ kind = "name", value = "Human" }], min_count = 1 } },
+]
+summary = "Regional (Human — Shaar [Rhinoceros Tribe], 1st level only): Deal +2d6 bonus melee damage on one hit made as part of a charge action (works both on foot and while mounted)."
+page = 21
+
+[[feats]]
+id = "Tall Mouther Hunter"
+name = "Tall Mouther Hunter"
+feat_types = ["General"]
+requirements = [
+  { character_level = { max = 1 } },
+  { race_matches = { specs = [{ kind = "subtype", value = "Halfling" }, { kind = "name", value = "Halfling" }, { kind = "pattern", value = "%Halfling%" }], min_count = 1 } },
+]
+summary = "Regional (Halfling — Luiren, 1st level only): Against aberrations, gain +2 competence bonus on weapon damage rolls and double weapon critical threat range as Improved Critical (melee and ranged attacks within 30 ft.; does not stack with Improved Critical)."
+page = 21
+
+[[feats]]
+id = "Woodwise (Shining South)"
+name = "Woodwise (Shining South)"
+feat_types = ["General"]
+requirements = [
+  { character_level = { max = 1 } },
+  { race_matches = { specs = [{ kind = "subtype", value = "Elf" }, { kind = "name", value = "Elf" }, { kind = "pattern", value = "%Elf%" }], min_count = 1 } },
+]
+summary = "Regional (Elf — Misty Vale, Sildeyuir, or Forest of Lethyr, 1st level only): Ignore nonmagical light and heavy undergrowth movement penalties, and gain a +1 dodge bonus to Armor Class when fighting in wooded terrain."
+page = 21

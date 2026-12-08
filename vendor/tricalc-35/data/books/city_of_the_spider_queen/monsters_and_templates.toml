@@ -1,0 +1,266 @@
+format = "gladius.module"
+
+# ==============================================================================
+# City of the Spider Queen (WotC 2002 + Official v.3.5 Player's Guide to Faerun
+# Web Enhancement "Monster Update") — Appendix 1 Monsters & Templates
+#
+# Cross-Book Canonical 3.5e Deduplication Notes (Omitted Reprints):
+#   - `Abyssal Ghoul`, `Demon (Blood Fiend)`, `Demon (Maurezhi)` ->
+#     `fiend_folio/monsters_a_m.toml`
+#   - `Quth-Maren` -> `fiend_folio/monsters_n_z.toml`
+#   - `Arachnoid Creature` -> `underdark/feats_spells_items_monsters.toml`
+#   - `Half-Dragon, Faerunian` (`Half-Dragon (Brown)`, `Half-Dragon (Deep)`,
+#     `Half-Dragon (Shadow)`, `Half-Dragon (Song)`) ->
+#     `races_of_the_dragon/races_and_variants.toml`
+#   - `Revenant` -> `frcs/equipment_and_monsters.toml`
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# Section 1: CSQ-Exclusive Monsters (10 Entries, pp. 118–124)
+# ------------------------------------------------------------------------------
+
+[[races]]
+id = "Drider Vampire"
+name = "Drider Vampire"
+size = "L"
+speed_feet = 30
+creature_type = "Undead"
+subtypes = ["Augmented Aberration"]
+ability_adjustments = { STR = 10, DEX = 8, INT = 6, WIS = 8, CHA = 10 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 6
+racial_hit_die = 12
+damage_reduction = ["15/silver and magic"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 12, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "City of the Spider Queen, p.118", reason = "Drider Vampire natural armor" } } }, source = { source = "City of the Spider Queen, p.118", reason = "Natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Bluff,Hide,Listen,Move Silently,Search,Sense Motive,Spot", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "City of the Spider Queen, p.119", reason = "Drider Vampire racial skill bonuses" } } }, source = { source = "City of the Spider Queen, p.119", reason = "Racial skills" } },
+  { phase = "race", action = { action = "grant_tag", tag = "LANG|Abyssal|Common|Elven|Undercommon" }, source = { source = "City of the Spider Queen, p.118", reason = "Automatic languages" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "2 Claws (1d8+5 + Energy Drain 1 Negative Level, Fort DC 18) & Bite (1d6+2 + Attach & Blood Drain 1d4 Con/rd)" }, source = { source = "City of the Spider Queen, p.119", reason = "Drider Vampire attacks" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "6th-Level Cleric/Wizard/Sorcerer Spellcasting, Drider SLAs (CL 6th) & Spider Mastery (Su: Compel Spiderkind, Will DC 18)" }, source = { source = "City of the Spider Queen, p.119", reason = "Drider Vampire spellcasting and Spider Mastery" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Climb 15 ft., Alternate Form (Tiny–Large Monstrous Spider), Gaseous Form, Fast Healing 5 (Web Nest), Cold/Electricity Resistance 20, SR 19 & Turn Resistance +4" }, source = { source = "City of the Spider Queen, p.119", reason = "Drider Vampire special qualities" } },
+]
+summary = "CR 9. Always CE. Large Undead (Augmented Aberration); Walk 30 ft., Climb 15 ft.; Space/Reach 10 ft./5 ft.; Darkvision 60 ft.; +12 NA; 6d12 RHD, LA —; DR 15/silver and magic, SR 19, Cold/Electricity Resistance 20, Fast Healing 5, Turn Resistance +4. Undead drider vampire (typically worshiping Kiaransalee) retaining 6th-level Cleric, Wizard, or Sorcerer casting plus drider SLAs, Attach + Blood Drain (1d4 Con), Claw Energy Drain (Fort DC 18), Spider Mastery (Will DC 18), and Monstrous Spider Alternate Form."
+page = 118
+
+[[races]]
+id = "Golem (Spiderstone)"
+name = "Golem, Spiderstone"
+size = "L"
+speed_feet = 30
+creature_type = "Construct"
+subtypes = ["Mindless"]
+ability_adjustments = { STR = 12, CHA = -10 }
+vision = ["Darkvision (60 ft.)", "Low-Light"]
+playability = "non_playable"
+racial_hd = 18
+racial_hit_die = 10
+damage_reduction = ["15/adamantine"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 16, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "City of the Spider Queen, p.120", reason = "Spiderstone Golem obsidian carapace" } } }, source = { source = "City of the Spider Queen, p.120", reason = "Natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.TOHIT", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "City of the Spider Queen, p.120", reason = "Fighting Spirit" } } }, source = { source = "City of the Spider Queen, p.120", reason = "Fighting Spirit attack bonus" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "4 Slams (1d8+6, +4 Racial Attack from Fighting Spirit) & Spit Web (Su: Ranged Touch up to 90 ft., Escape Artist DC 26 / Str DC 32, Recharge 1d4 rds)" }, source = { source = "City of the Spider Queen, p.120", reason = "Spiderstone Golem attacks" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Magic Immunity (Ex: Immune Except to Evocation Effects and Drow Divine Spells, Subject to SR; Immune to Transmute Rock to Mud / Stone to Flesh)" }, source = { source = "City of the Spider Queen, p.120", reason = "Spiderstone Golem magic immunity" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Spider Climb 30 ft. (Su), Webwalking (Su), Berserk (Ex: 1% Cumulative; Drow Divine Caster Diplomacy DC 19) & Fighter Bonus Feats" }, source = { source = "City of the Spider Queen, p.121", reason = "Spiderstone Golem qualities" } },
+]
+summary = "CR 11. Always N. Large Construct (Mindless); Walk 30 ft. (can't run), Climb 30 ft.; Space/Reach 10 ft./10 ft.; Darkvision 60 ft., Low-Light Vision; +16 NA; 18d10 RHD (+20 Construct HP), LA —; DR 15/adamantine. Nine-foot obsidian golem bound with a Demonweb spirit: +4 Fighting Spirit attack bonus, 4 slams 1d8+6, Spit Web (90 ft.), Spider Climb, Webwalking, Berserk, and Magic Immunity (vulnerable only to Evocation and drow divine spells, against which SR applies)."
+page = 120
+
+[[races]]
+id = "Jade Spider"
+name = "Jade Spider"
+size = "G"
+speed_feet = 40
+creature_type = "Construct"
+subtypes = ["Mindless"]
+ability_adjustments = { STR = 24, DEX = -2, CHA = -10 }
+vision = ["Darkvision (60 ft.)", "Low-Light"]
+playability = "non_playable"
+racial_hd = 16
+racial_hit_die = 10
+damage_reduction = ["15/adamantine"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 17, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "City of the Spider Queen, p.121", reason = "Jade Spider stone-and-jade plating" } } }, source = { source = "City of the Spider Queen, p.121", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Bite (4d6+12 + Petrification Venom: Fort DC 22 Turns Victim to Stone) & Saw-Edged Leg Slashes (Wounding Su: 1 Cumulative Bleed/rd, Heal DC 15)" }, source = { source = "City of the Spider Queen, p.121", reason = "Jade Spider attacks" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Forcecage Web (Su: 8/day Single-Target Barred Forcecage, Reflex DC 17 Negates, Recharge 2d4 rds)" }, source = { source = "City of the Spider Queen, p.121", reason = "Jade Spider Forcecage Web" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Magic Immunity (Ex) & Continuous See Invisibility (Su, Full Visual Range)" }, source = { source = "City of the Spider Queen, p.122", reason = "Jade Spider qualities" } },
+]
+summary = "CR 14. Always N. Gargantuan Construct (Mindless); Walk 40 ft.; Space/Reach 20 ft./15 ft.; Darkvision 60 ft., Low-Light Vision, continuous See Invisibility; +17 NA; 16d10 RHD (+60 Construct HP), LA —; DR 15/adamantine, Magic Immunity. Colossal-jawed stone guardian studded with enchanted jade: Petrification bite (4d6+12, Fort DC 22), Wounding leg slashes, and 8/day Forcecage Web (Reflex DC 17)."
+page = 121
+
+[[races]]
+id = "Orb Wraith"
+name = "Orb Wraith"
+size = "H"
+speed_feet = 0
+creature_type = "Undead"
+subtypes = ["Incorporeal"]
+ability_adjustments = { DEX = 14, INT = 4, WIS = 6, CHA = 14 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 30
+racial_hit_die = 12
+effects = [
+  { phase = "race", action = { action = "grant_special_ability", name = "Fly 60 ft. (Good), Incorporeal Touch (1d8 Negative Energy + 1d6 Constitution Drain, Fort DC 32) & Enervation Ray (Su: 60-ft. Ray, 1d4 Negative Levels)" }, source = { source = "City of the Spider Queen, p.122", reason = "Orb Wraith movement and attacks" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Spell-Like Abilities (CL 20th, DC 17 + Spell Level: At Will—Bane, Bestow Curse, Doom, Fear; 3/day—Circle of Death, Mass Inflict Light Wounds; 1/day—Destruction)" }, source = { source = "City of the Spider Queen, p.122", reason = "Orb Wraith SLAs" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Assimilate (Su: Absorbs Slain Wraiths up to 60 HD, Fissioning into Two 30-HD Orb Wraiths), Create Spawn (Wraith in 1d4 rds), Turn Resistance +4, Unnatural Aura (90 ft.) & Daylight Powerlessness" }, source = { source = "City of the Spider Queen, p.122", reason = "Orb Wraith qualities" } },
+]
+summary = "CR 19. Always NE. Huge Undead (Incorporeal); Fly 60 ft. (good); Space/Reach 15 ft./10 ft.; Darkvision 60 ft.; +7 Cha deflection AC; 30d12 RHD, LA —; Turn Resistance +4. Gestalt sphere of fused wraiths formed in intense negative energy: incorporeal touch (1d8 + 1d6 Con drain, Fort DC 32), 60-ft. Enervation Ray (1d4 negative levels), CL 20th necromantic SLAs, Create Spawn, and Assimilate (grows to 60 HD before splitting into two 30-HD orb wraiths)."
+page = 122
+
+[[races]]
+id = "Wraith Spider (Small)"
+name = "Wraith Spider, Small"
+size = "S"
+speed_feet = 30
+creature_type = "Undead"
+ability_adjustments = { DEX = 6, CHA = 4 }
+vision = ["Darkvision (60 ft.)", "Tremorsense (60 ft.)"]
+playability = "non_playable"
+racial_hd = 1
+racial_hit_die = 12
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "City of the Spider Queen, p.123", reason = "Small Wraith Spider husk" } } }, source = { source = "City of the Spider Queen, p.123", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Climb 20 ft., Bite (1d4 + 1d4 Strength Damage, Su) & Shadowy Webs (Ex)" }, source = { source = "City of the Spider Queen, p.124", reason = "Small Wraith Spider traits" } },
+]
+summary = "CR 1/2. Always NE. Small Undead; Walk 30 ft., Climb 20 ft.; Darkvision 60 ft., Tremorsense 60 ft.; +2 NA; 1d12 RHD, LA —. Animated shadowy spider husk whose bite deals 1d4 + 1d4 Strength damage (Su)."
+page = 123
+
+[[races]]
+id = "Wraith Spider (Medium)"
+name = "Wraith Spider, Medium"
+size = "M"
+speed_feet = 30
+creature_type = "Undead"
+ability_adjustments = { STR = 2, DEX = 6, CHA = 4 }
+vision = ["Darkvision (60 ft.)", "Tremorsense (60 ft.)"]
+playability = "non_playable"
+racial_hd = 2
+racial_hit_die = 12
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "City of the Spider Queen, p.123", reason = "Medium Wraith Spider husk" } } }, source = { source = "City of the Spider Queen, p.123", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Climb 20 ft., Bite (1d6 + 1d6 Strength Damage, Su) & Shadowy Webs (Ex)" }, source = { source = "City of the Spider Queen, p.124", reason = "Medium Wraith Spider traits" } },
+]
+summary = "CR 1. Always NE. Medium Undead; Walk 30 ft., Climb 20 ft.; Darkvision 60 ft., Tremorsense 60 ft.; +2 NA; 2d12 RHD, LA —. Animated shadowy spider husk whose bite deals 1d6 + 1d6 Strength damage (Su)."
+page = 123
+
+[[races]]
+id = "Wraith Spider (Large)"
+name = "Wraith Spider, Large"
+size = "L"
+speed_feet = 30
+creature_type = "Undead"
+ability_adjustments = { STR = 6, DEX = 6, CHA = 4 }
+vision = ["Darkvision (60 ft.)", "Tremorsense (60 ft.)"]
+playability = "non_playable"
+racial_hd = 4
+racial_hit_die = 12
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 3, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "City of the Spider Queen, p.123", reason = "Large Wraith Spider husk" } } }, source = { source = "City of the Spider Queen, p.123", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Climb 20 ft., Bite (1d8 + 2d4 Strength Damage, Su) & Shadowy Webs (Ex)" }, source = { source = "City of the Spider Queen, p.124", reason = "Large Wraith Spider traits" } },
+]
+summary = "CR 3. Always NE. Large Undead; Walk 30 ft., Climb 20 ft.; Space/Reach 10 ft./5 ft.; Darkvision 60 ft., Tremorsense 60 ft.; +3 NA; 4d12 RHD, LA —. Animated shadowy spider husk whose bite deals 1d8 + 2d4 Strength damage (Su)."
+page = 123
+
+[[races]]
+id = "Wraith Spider (Huge)"
+name = "Wraith Spider, Huge"
+size = "H"
+speed_feet = 30
+creature_type = "Undead"
+ability_adjustments = { STR = 10, DEX = 4, CHA = 4 }
+vision = ["Darkvision (60 ft.)", "Tremorsense (60 ft.)"]
+playability = "non_playable"
+racial_hd = 10
+racial_hit_die = 12
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 5, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "City of the Spider Queen, p.123", reason = "Huge Wraith Spider husk" } } }, source = { source = "City of the Spider Queen, p.123", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Climb 20 ft., Bite (2d6+7 + Energy Drain: 1 Negative Level, Fort DC 16, Su) & Shadowy Webs (Ex)" }, source = { source = "City of the Spider Queen, p.124", reason = "Huge Wraith Spider traits" } },
+]
+summary = "CR 5. Always NE. Huge Undead; Walk 30 ft., Climb 20 ft.; Space/Reach 15 ft./10 ft.; Darkvision 60 ft., Tremorsense 60 ft.; +5 NA; 10d12 RHD, LA —. Animated Huge spider husk whose bite deals 2d6+7 plus 1 negative level (Fort DC 16)."
+page = 123
+
+[[races]]
+id = "Wraith Spider (Gargantuan)"
+name = "Wraith Spider, Gargantuan"
+size = "G"
+speed_feet = 30
+creature_type = "Undead"
+ability_adjustments = { STR = 16, DEX = 4, CHA = 4 }
+vision = ["Darkvision (60 ft.)", "Tremorsense (60 ft.)"]
+playability = "non_playable"
+racial_hd = 20
+racial_hit_die = 12
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 7, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "City of the Spider Queen, p.123", reason = "Gargantuan Wraith Spider husk" } } }, source = { source = "City of the Spider Queen, p.123", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Climb 20 ft., Bite (2d8+12 + Energy Drain: 2 Negative Levels, Fort DC 25, Su) & Shadowy Webs (Ex)" }, source = { source = "City of the Spider Queen, p.124", reason = "Gargantuan Wraith Spider traits" } },
+]
+summary = "CR 9. Always NE. Gargantuan Undead; Walk 30 ft., Climb 20 ft.; Space/Reach 20 ft./15 ft.; Darkvision 60 ft., Tremorsense 60 ft.; +7 NA; 20d12 RHD, LA —. Animated Gargantuan spider husk whose bite deals 2d8+12 plus 2 negative levels (Fort DC 25)."
+page = 123
+
+[[races]]
+id = "Wraith Spider (Colossal)"
+name = "Wraith Spider, Colossal"
+size = "C"
+speed_feet = 30
+creature_type = "Undead"
+ability_adjustments = { STR = 24, DEX = 4, CHA = 4 }
+vision = ["Darkvision (60 ft.)", "Tremorsense (60 ft.)"]
+playability = "non_playable"
+racial_hd = 32
+racial_hit_die = 12
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 11, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "City of the Spider Queen, p.123", reason = "Colossal Wraith Spider husk" } } }, source = { source = "City of the Spider Queen, p.123", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Climb 20 ft., Bite (4d6+18 + Energy Drain: 1d4 Negative Levels, Fort DC 39, Su) & Shadowy Webs (Ex)" }, source = { source = "City of the Spider Queen, p.124", reason = "Colossal Wraith Spider traits" } },
+]
+summary = "CR 12. Always NE. Colossal Undead; Walk 30 ft., Climb 20 ft.; Space/Reach 30 ft./20 ft.; Darkvision 60 ft., Tremorsense 60 ft.; +11 NA; 32d12 RHD, LA —. Animated Colossal spider husk whose bite deals 4d6+18 plus 1d4 negative levels (Fort DC 39)."
+page = 123
+
+# ------------------------------------------------------------------------------
+# Section 2: CSQ-Exclusive Templates (2 Entries, pp. 126–127)
+# ------------------------------------------------------------------------------
+
+[[templates]]
+id = "Keening Spirit"
+name = "Keening Spirit"
+kind = "acquired"
+playability = "playable"
+level_adjustment = 7
+cr_adjustment = 2
+ability_adjustments = { CHA = 4 }
+hit_die_override = "d12"
+type_override = "Undead"
+subtypes = ["Augmented", "Incorporeal"]
+vision = ["Darkvision (60 ft.)"]
+type_tags = ["Template", "Acquired", "Ghost"]
+requirements = [
+  { alignment = { allowed = ["LE", "NE", "CE"] } },
+]
+effects = [
+  { phase = "template", action = { action = "modify", modifier = { target = "SKILL.Hide,Listen,Search,Spot", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "City of the Spider Queen, p.126", reason = "Keening Spirit senses" } } }, source = { source = "City of the Spider Queen, p.126", reason = "Keening Spirit racial skills" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Keen/Wail (Su: 1/day as Wail of the Banshee, 30-ft. Spread, Fort DC 10 + 1/2 HD + Cha) & Chilling Aura of Sickness/Fear" }, source = { source = "City of the Spider Queen, p.126", reason = "Keening Spirit special attacks" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Fly 30 ft. (Perfect), Manifestation, Incorporeal Touch, Turn Resistance +4 & Rejuvenation" }, source = { source = "City of the Spider Queen, p.126", reason = "Keening Spirit qualities" } },
+]
+summary = "Acquired incorporeal Undead (Augmented, Incorporeal) banshee/ghost template arising from evil female elves or drow (kiaranshee of Kiaransalee), updated per PGtF v.3.5 Web Enhancement. Gains d12 HD, Fly 30 ft. (perfect), +4 Cha, +Cha deflection AC, +8 racial Hide/Listen/Search/Spot, Turn Resistance +4, Rejuvenation, chilling white aura, and lethal 1/day Keen (as wail of the banshee). CR +2; LA +7."
+page = 126
+
+[[templates]]
+id = "Silveraith"
+name = "Silveraith"
+kind = "acquired"
+playability = "playable"
+level_adjustment = 8
+cr_adjustment = 2
+ability_adjustments = { CHA = 4 }
+hit_die_override = "d12"
+type_override = "Undead"
+subtypes = ["Augmented", "Incorporeal"]
+vision = ["Darkvision (60 ft.)"]
+type_tags = ["Template", "Acquired"]
+effects = [
+  { phase = "template", action = { action = "modify", modifier = { target = "SKILL.Hide,Listen,Search,Spot", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "City of the Spider Queen, p.127", reason = "Silveraith senses" } } }, source = { source = "City of the Spider Queen, p.127", reason = "Silveraith racial skills" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Magic Absorption & Backlash (Su: Absorbs Single-Target Spells/Rays as Rod of Absorption, Dealing 1d6 Negative Energy/Spell Level Backlash; Slain Spellcasters Rise as Silveraiths in 1d4 Days)" }, source = { source = "City of the Spider Queen, p.127", reason = "Silveraith Magic Absorption" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Fly 30 ft. (Perfect), Negative Energy Touch, Retained Spellcasting, Turn Resistance +4 & Immunity to Cold, Electricity, and Polymorph" }, source = { source = "City of the Spider Queen, p.127", reason = "Silveraith qualities" } },
+]
+summary = "Acquired incorporeal Undead (Augmented, Incorporeal) template formed from spellcasters slain by negative-energy backlash or Kiaransalee's Claw of the Revenancer, updated per PGtF v.3.5 Web Enhancement. Retains spellcasting, gains d12 HD, Fly 30 ft. (perfect), +4 Cha, +Cha deflection AC, +8 racial Hide/Listen/Search/Spot, Negative Energy Touch, Magic Absorption with 1d6/spell-level backlash (creating new silveraiths), Turn Resistance +4, and immunity to cold, electricity, and polymorph. CR +2; LA +8."
+page = 127

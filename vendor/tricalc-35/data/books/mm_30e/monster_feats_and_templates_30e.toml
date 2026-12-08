@@ -1,0 +1,521 @@
+format = "gladius.module"
+
+# ==============================================================================
+# Monster Manual - Core Rulebook III v.3.0 (2000)
+# 3.0e Monster Skills, Monster & Dragon Feats (pp. 11, 61, 218), and
+# 3.0e Creature Templates (Appendix, pp. 207-221)
+# ==============================================================================
+
+[[skills]]
+id = "Control Shape (3.0e)"
+name = "Control Shape (3.0e)"
+key_stat = "WIS"
+trained_only = false
+armor_check = false
+type_tags = ["Wisdom"]
+page = 218
+
+# ==============================================================================
+# 3.0e Monster & Dragon Feats (pp. 11, 61, 218)
+# ==============================================================================
+
+[[feats]]
+id = "Flyby Attack (3.0e)"
+name = "Flyby Attack (3.0e)"
+feat_types = ["General", "Monster"]
+repeatable = false
+summary = "3.0e Original Printing (MM v.3.0 p. 11). Prereq: Fly speed. When flying, the creature can take a move-equivalent action (including a dive) and another partial action at any point during the move; cannot take a second move-equivalent action during a round when it makes a flyby attack."
+page = 11
+
+[[feats]]
+id = "Hover (3.0e)"
+name = "Hover (3.0e)"
+feat_types = ["General", "Monster"]
+repeatable = false
+summary = "3.0e Original Printing (MM v.3.0 p. 61, Dragon Feats). Prereq: Dragon or Large+ winged flyer. Halt forward motion and hover in place as a move-equivalent action, then fly in any direction at half speed regardless of maneuverability. Within 20 ft. of loose debris, raises a 60-ft.-radius dust cloud (obscures vision as obscuring mist, snuffs small open flames, Concentration DC 10 + 1/2 HD to cast spells)."
+page = 61
+
+[[feats]]
+id = "Improved Control Shape"
+name = "Improved Control Shape"
+feat_types = ["General", "Monster"]
+repeatable = false
+summary = "3.0e-Exclusive Lycanthrope Feat (MM v.3.0 p. 218; retired in 3.5e). Prereq: Control Shape skill or natural lycanthrope. Grants complete voluntary mastery over assuming animal, hybrid, or humanoid form at will as a standard action without Control Shape checks or involuntary full-moon/damage triggers. Natural lycanthropes receive Improved Control Shape as a bonus feat."
+page = 218
+
+[[feats]]
+id = "Multiattack (3.0e)"
+name = "Multiattack (3.0e)"
+feat_types = ["General", "Monster"]
+repeatable = false
+summary = "3.0e Original Printing (MM v.3.0 p. 11). Prereq: Three or more natural weapons. Secondary attacks with natural weapons take only a -2 penalty instead of the normal -5 penalty."
+page = 11
+
+[[feats]]
+id = "Multidexterity (3.0e)"
+name = "Multidexterity (3.0e)"
+feat_types = ["General", "Monster"]
+repeatable = false
+requirements = [
+  { stat = { stat = "DEX", min = 15 } },
+]
+summary = "3.0e Original Printing (MM v.3.0 p. 11; retired and folded into Multiweapon Fighting in 3.5e). Prereq: Dex 15+, three or more arms. The creature ignores all off-hand penalties (-4) when fighting or acting with its multiple off hands (multi-arm counterpart to 3.0e Ambidexterity; reduces multiweapon penalties by 4 on all off hands)."
+page = 11
+
+[[feats]]
+id = "Multiweapon Fighting (3.0e)"
+name = "Multiweapon Fighting (3.0e)"
+feat_types = ["General", "Fighter", "Monster"]
+repeatable = false
+summary = "3.0e Original Printing (MM v.3.0 p. 11). Prereq: Three or more hands (no Dex prerequisite in 3.0e). Reduces penalties for fighting with multiple weapons by 2 with the primary hand and by 2 with off hands (from -6/-10 to -4/-8, or -2/-6 with light off-hand weapons; stacks with Multidexterity down to -2/-2)."
+page = 11
+
+[[feats]]
+id = "Quicken Spell-Like Ability (3.0e)"
+name = "Quicken Spell-Like Ability (3.0e)"
+feat_types = ["General", "Monster"]
+repeatable = true
+summary = "3.0e Original Printing (MM v.3.0 pp. 11, 61). Prereq: Spell-like ability at caster level 10th or higher. Choose one SLA duplicating a spell of level <= floor(CL/2) - 4 (casting time <= 1 full round); use that SLA once per day (vs. 3/day in 3.5e) as a quickened free action without provoking AoOs (max 1 quickened SLA/round)."
+page = 11
+
+[[feats]]
+id = "Snatch (3.0e)"
+name = "Snatch (3.0e)"
+feat_types = ["General", "Monster"]
+repeatable = false
+requirements = [
+  { size_at_least = { size = "H" } },
+]
+summary = "3.0e Original Printing (MM v.3.0 p. 61, Dragon Feats). Prereq: Huge+ dragon (or winged creature with claws/bite). Start a grapple on hitting with claw or bite as Improved Grab; creatures 3+ sizes smaller take automatic bite/claw squeeze damage each round (no Reflex save against breath weapon if held in mouth) or can be flung 1d6 x 10 ft. per age increment."
+page = 61
+
+[[feats]]
+id = "Wingover (3.0e)"
+name = "Wingover (3.0e)"
+feat_types = ["General", "Monster"]
+repeatable = false
+summary = "3.0e Original Printing (MM v.3.0 p. 61, Dragon Feats). Prereq: Fly speed. Change direction up to 180 degrees once each round while flying as a free action regardless of maneuverability (consumes 10 ft. of flying movement; cannot gain altitude during a round when executing a wingover)."
+page = 61
+
+# ==============================================================================
+# 3.0e Templates (Appendix, pp. 207-221)
+# Uses authentic 3.0e Damage Reduction (+1/+2/+3 and silver) and Shapechanger type
+# ==============================================================================
+
+[[templates]]
+id = "Celestial (3.0e)"
+name = "Celestial (3.0e)"
+kind = "inherited"
+playable = true
+playability = "playable"
+level_adjustment = 2
+stat_minimums = { INT = 3 }
+vision = ["Darkvision (60 ft.)"]
+damage_reduction = [
+  { value = "5/+1", condition = { hit_dice = { min = 4, max = 7 } } },
+  { value = "5/+2", condition = { hit_dice = { min = 8, max = 11 } } },
+  { value = "10/+3", condition = { hit_dice = { min = 12 } } },
+]
+spell_resistance = "min(25,HD*2)"
+type_tags = ["Template", "Inherited"]
+effects = [
+  { phase = "template", action = { action = "grant_special_ability", name = "Smite Evil 1/day (Su)" }, source = { source = "Monster Manual v.3.0, p.207", reason = "Celestial special attack" } },
+  { phase = "template", condition = { hit_dice = { max = 3 } }, action = { action = "grant_special_ability", name = "Acid, Cold, and Electricity Resistance 5" }, source = { source = "Monster Manual v.3.0, p.207", reason = "3.0e Celestial resistance (1-3 HD)" } },
+  { phase = "template", condition = { hit_dice = { min = 4, max = 7 } }, action = { action = "grant_special_ability", name = "Acid, Cold, and Electricity Resistance 10" }, source = { source = "Monster Manual v.3.0, p.207", reason = "3.0e Celestial resistance (4-7 HD)" } },
+  { phase = "template", condition = { hit_dice = { min = 8, max = 11 } }, action = { action = "grant_special_ability", name = "Acid, Cold, and Electricity Resistance 15" }, source = { source = "Monster Manual v.3.0, p.207", reason = "3.0e Celestial resistance (8-11 HD)" } },
+  { phase = "template", condition = { hit_dice = { min = 12 } }, action = { action = "grant_special_ability", name = "Acid, Cold, and Electricity Resistance 20" }, source = { source = "Monster Manual v.3.0, p.207", reason = "3.0e Celestial resistance (12+ HD)" } },
+]
+summary = "3.0e Inherited Template (MM v.3.0 p. 207) for corporeal good/neutral creatures (Animals, Beasts, and Vermin become Magical Beasts). Darkvision 60 ft.; acid/cold/electricity resistance 5 (1-3 HD), 10 (4-7 HD), 15 (8-11 HD), or 20 (12+ HD); DR 5/+1 (4-7 HD), 5/+2 (8-11 HD), or 10/+3 (12+ HD); SR = 2 x HD (max 25); Smite Evil 1/day (+HD damage, max +20); minimum Int 3. CR +0 (1-3 HD), +1 (4-7 HD), +2 (8+ HD); LA +2."
+page = 207
+
+[[templates]]
+id = "Fiendish (3.0e)"
+name = "Fiendish (3.0e)"
+kind = "inherited"
+playable = true
+playability = "playable"
+level_adjustment = 2
+stat_minimums = { INT = 3 }
+vision = ["Darkvision (60 ft.)"]
+damage_reduction = [
+  { value = "5/+1", condition = { hit_dice = { min = 4, max = 7 } } },
+  { value = "5/+2", condition = { hit_dice = { min = 8, max = 11 } } },
+  { value = "10/+3", condition = { hit_dice = { min = 12 } } },
+]
+spell_resistance = "min(25,HD*2)"
+type_tags = ["Template", "Inherited"]
+effects = [
+  { phase = "template", action = { action = "grant_special_ability", name = "Smite Good 1/day (Su)" }, source = { source = "Monster Manual v.3.0, p.210", reason = "Fiendish special attack" } },
+  { phase = "template", condition = { hit_dice = { max = 3 } }, action = { action = "grant_special_ability", name = "Cold and Fire Resistance 5" }, source = { source = "Monster Manual v.3.0, p.210", reason = "3.0e Fiendish resistance (1-3 HD)" } },
+  { phase = "template", condition = { hit_dice = { min = 4, max = 7 } }, action = { action = "grant_special_ability", name = "Cold and Fire Resistance 10" }, source = { source = "Monster Manual v.3.0, p.210", reason = "3.0e Fiendish resistance (4-7 HD)" } },
+  { phase = "template", condition = { hit_dice = { min = 8, max = 11 } }, action = { action = "grant_special_ability", name = "Cold and Fire Resistance 15" }, source = { source = "Monster Manual v.3.0, p.210", reason = "3.0e Fiendish resistance (8-11 HD)" } },
+  { phase = "template", condition = { hit_dice = { min = 12 } }, action = { action = "grant_special_ability", name = "Cold and Fire Resistance 20" }, source = { source = "Monster Manual v.3.0, p.210", reason = "3.0e Fiendish resistance (12+ HD)" } },
+]
+summary = "3.0e Inherited Template (MM v.3.0 p. 210) for corporeal evil/neutral creatures (Animals, Beasts, and Vermin become Magical Beasts). Darkvision 60 ft.; cold/fire resistance 5 (1-3 HD), 10 (4-7 HD), 15 (8-11 HD), or 20 (12+ HD); DR 5/+1 (4-7 HD), 5/+2 (8-11 HD), or 10/+3 (12+ HD); SR = 2 x HD (max 25); Smite Good 1/day (+HD damage, max +20); minimum Int 3. CR +0 (1-3 HD), +1 (4-7 HD), +2 (8+ HD); LA +2."
+page = 210
+
+[[templates]]
+id = "Ghost (3.0e)"
+name = "Ghost (3.0e)"
+kind = "acquired"
+playable = true
+playability = "playable"
+level_adjustment = 5
+cr_adjustment = 2
+ability_adjustments = { CHA = 4 }
+hit_die_override = "d12"
+type_override = "Undead"
+subtypes = ["Incorporeal"]
+vision = ["Darkvision (60 ft.)"]
+type_tags = ["Template", "Acquired"]
+requirements = [
+  { stat = { stat = "CHA", min = 6 } },
+]
+effects = [
+  { phase = "template", action = { action = "modify_formula", target = "COMBAT.AC", expression = "max(CHA,1)", bonus_type = "Deflection", source = { source = "Monster Manual v.3.0, p.212", reason = "Ghost deflection AC" } }, source = { source = "Monster Manual v.3.0, p.212", reason = "Ghost deflection AC" } },
+  { phase = "template", action = { action = "modify", modifier = { target = "SKILL.Hide", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual v.3.0, p.213", reason = "Ghost racial skill bonus" } } }, source = { source = "Monster Manual v.3.0, p.213", reason = "Ghost racial skill bonus" } },
+  { phase = "template", action = { action = "modify", modifier = { target = "SKILL.Listen", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual v.3.0, p.213", reason = "Ghost racial skill bonus" } } }, source = { source = "Monster Manual v.3.0, p.213", reason = "Ghost racial skill bonus" } },
+  { phase = "template", action = { action = "modify", modifier = { target = "SKILL.Search", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual v.3.0, p.213", reason = "Ghost racial skill bonus" } } }, source = { source = "Monster Manual v.3.0, p.213", reason = "Ghost racial skill bonus" } },
+  { phase = "template", action = { action = "modify", modifier = { target = "SKILL.Spot", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual v.3.0, p.213", reason = "Ghost racial skill bonus" } } }, source = { source = "Monster Manual v.3.0, p.213", reason = "Ghost racial skill bonus" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Manifestation (Su), Rejuvenation (Su) & Turn Resistance +4 (Ex)" }, source = { source = "Monster Manual v.3.0, p.213", reason = "Ghost special qualities" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Corrupting Touch (1d4) & 1d3 Ghost Special Attacks (Su)" }, source = { source = "Monster Manual v.3.0, p.212", reason = "Ghost special attacks" } },
+]
+summary = "3.0e Acquired Undead (Incorporeal) Template (MM v.3.0 p. 212; requires Cha 6+). All HD become d12, Con —, Fly 30 ft. (perfect), Cha +4, deflection AC = max(Cha, +1) on Material Plane (+natural armor on Ethereal), Turn Resistance +4, Manifestation, Rejuvenation, Corrupting Touch (1d4) plus 1d3 Ghost attacks (Corrupting Gaze, Draining Touch, Frightful Moan, Horrific Appearance, Malevolence, Telekinesis), +8 Hide/Listen/Search/Spot. CR +2; LA +5."
+page = 212
+
+[[templates]]
+id = "Half-Celestial (3.0e)"
+name = "Half-Celestial (3.0e)"
+kind = "inherited"
+playable = true
+playability = "playable"
+level_adjustment = 4
+ability_adjustments = { STR = 4, DEX = 2, CON = 4, INT = 2, WIS = 4, CHA = 4 }
+stat_minimums = { INT = 4 }
+type_override = "Outsider"
+vision = ["Low-Light", "Darkvision (60 ft.)"]
+damage_reduction = [
+  { value = "5/+1", condition = { hit_dice = { max = 11 } } },
+  { value = "10/+2", condition = { hit_dice = { min = 12 } } },
+]
+spell_resistance = "min(35,HD+10)"
+type_tags = ["Template", "Inherited"]
+effects = [
+  { phase = "template", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual v.3.0, p.214", reason = "Half-Celestial natural armor" } } }, source = { source = "Monster Manual v.3.0, p.214", reason = "Half-Celestial natural armor" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Feathered Wings (Fly 2x Base Land Speed, Good)" }, source = { source = "Monster Manual v.3.0, p.214", reason = "Half-Celestial flight" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Light at Will (Sp)" }, source = { source = "Monster Manual v.3.0, p.214", reason = "3.0e Half-Celestial light SLA" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Immunity to Acid, Cold, Disease, and Electricity" }, source = { source = "Monster Manual v.3.0, p.214", reason = "3.0e Half-Celestial full energy immunities" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "+4 Racial Bonus on Fortitude Saves vs. Poison" }, source = { source = "Monster Manual v.3.0, p.214", reason = "Half-Celestial poison resistance" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Spell-Like Abilities (Half-Celestial, Int/Wis 8+)" }, source = { source = "Monster Manual v.3.0, p.214", reason = "Half-Celestial HD-scaled SLAs" } },
+]
+summary = "3.0e Inherited Outsider Template (MM v.3.0 p. 214) for corporeal non-evil creatures (Int 4+). Str +4, Dex +2, Con +4, Int +2, Wis +4, Cha +4; +1 natural armor; feathered wings (fly 2x base speed, good; 75% of half-celestials have wings in 3.0e); Light at will; full immunity to acid, cold, disease, and electricity (nerfed to resistance 10 in 3.5e); +4 vs. poison; DR 5/+1 (1-11 HD) or 10/+2 (12+ HD); SR HD + 10 (max 35); HD-scaled SLAs (Protection from Evil, Bless, Aid, Detect Evil, Cure Serious Wounds, Neutralize Poison, Holy Smite, Remove Disease, Dispel Evil, Holy Word, Holy Aura, Hallow, Symbol, Summon Monster IX, Resurrection). CR +1 (<5 HD) or +2 (6+ HD); LA +4."
+page = 214
+
+[[templates]]
+id = "Half-Dragon (3.0e)"
+name = "Half-Dragon (3.0e)"
+kind = "inherited"
+playable = true
+playability = "playable"
+level_adjustment = 3
+cr_adjustment = 2
+ability_adjustments = { STR = 8, CON = 2, INT = 2, CHA = 2 }
+type_override = "Dragon"
+vision = ["Darkvision (60 ft.)", "Low-Light"]
+natural_attacks = [
+  { name = "Claw", count = 2, damage = "1d4", types = ["Weapon", "Natural", "Melee", "Piercing", "Slashing"] },
+  { name = "Bite", count = 1, damage = "1d6", types = ["Weapon", "Natural", "Melee", "Bludgeoning", "Piercing", "Slashing"] },
+]
+type_tags = ["Template", "Inherited"]
+effects = [
+  { phase = "template", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual v.3.0, p.215", reason = "Half-Dragon natural armor" } } }, source = { source = "Monster Manual v.3.0, p.215", reason = "Half-Dragon natural armor" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Breath Weapon 1/day (Su: Fixed Dice by Dragon Variety, Reflex DC 10 + 1/2 HD + Con)" }, source = { source = "Monster Manual v.3.0, p.215", reason = "3.0e Half-Dragon breath weapon" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Immunity to Sleep, Paralysis, and Parent Dragon Energy Type" }, source = { source = "Monster Manual v.3.0, p.215", reason = "Half-Dragon immunities" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Dragon Wings (Large+ Only: Fly = Land Speed, Max 120 ft., Average)" }, source = { source = "Monster Manual v.3.0, p.215", reason = "3.0e Half-Dragon flight" } },
+]
+summary = "3.0e Inherited Dragon Template (MM v.3.0 p. 215). Type becomes Dragon; racial Hit Dice increase by one die step (max d12). Str +8, Con +2, Int +2, Cha +2; +4 natural armor; low-light vision and darkvision 60 ft.; bite and 2 claws; Large+ creatures gain wings (fly equal to base land speed, max 120 ft., average — doubled in 3.5e); 1/day breath weapon with 3.0e variety-specific dice (Red/Gold 6d10 fire cone, Blue/Silver 6d8, Green/Bronze 6d6, Black/Copper 6d4, White/Brass 3d6; standardized to 6d8 in 3.5e); immunity to sleep, paralysis, and parent energy. CR +2; LA +3."
+page = 215
+
+[[templates]]
+id = "Half-Dragon (Red) (3.0e)"
+name = "Half-Dragon (Red) (3.0e)"
+kind = "inherited"
+playable = true
+playability = "playable"
+level_adjustment = 3
+cr_adjustment = 2
+ability_adjustments = { STR = 8, CON = 2, INT = 2, CHA = 2 }
+type_override = "Dragon"
+subtypes = ["Fire"]
+vision = ["Darkvision (60 ft.)", "Low-Light"]
+natural_attacks = [
+  { name = "Claw", count = 2, damage = "1d4", types = ["Weapon", "Natural", "Melee", "Piercing", "Slashing"] },
+  { name = "Bite", count = 1, damage = "1d6", types = ["Weapon", "Natural", "Melee", "Bludgeoning", "Piercing", "Slashing"] },
+]
+type_tags = ["Template", "Inherited"]
+effects = [
+  { phase = "template", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual v.3.0, p.215", reason = "Half-Dragon natural armor" } } }, source = { source = "Monster Manual v.3.0, p.215", reason = "Half-Dragon natural armor" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Breath Weapon 1/day (Su): 30-ft. Cone of Fire (6d10)" }, source = { source = "Monster Manual v.3.0, p.215", reason = "3.0e Red Half-Dragon 6d10 fire breath" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Immunity to Fire, Sleep, and Paralysis" }, source = { source = "Monster Manual v.3.0, p.215", reason = "Red Half-Dragon immunities" } },
+]
+summary = "3.0e Red Half-Dragon Template (MM v.3.0 p. 215; Chaotic Evil). Type becomes Dragon (Fire), RHD step +1 (max d12); Str +8, Con +2, Int +2, Cha +2; +4 natural armor; claws/bite; Large+ wings (fly = land speed, max 120 ft.); 1/day 30-ft. cone of fire dealing 6d10 fire damage (vs. 6d8 in 3.5e); immunity to fire, sleep, and paralysis. CR +2; LA +3."
+page = 215
+
+[[templates]]
+id = "Half-Dragon (Gold) (3.0e)"
+name = "Half-Dragon (Gold) (3.0e)"
+kind = "inherited"
+playable = true
+playability = "playable"
+level_adjustment = 3
+cr_adjustment = 2
+ability_adjustments = { STR = 8, CON = 2, INT = 2, CHA = 2 }
+type_override = "Dragon"
+subtypes = ["Fire"]
+vision = ["Darkvision (60 ft.)", "Low-Light"]
+natural_attacks = [
+  { name = "Claw", count = 2, damage = "1d4", types = ["Weapon", "Natural", "Melee", "Piercing", "Slashing"] },
+  { name = "Bite", count = 1, damage = "1d6", types = ["Weapon", "Natural", "Melee", "Bludgeoning", "Piercing", "Slashing"] },
+]
+type_tags = ["Template", "Inherited"]
+effects = [
+  { phase = "template", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual v.3.0, p.215", reason = "Half-Dragon natural armor" } } }, source = { source = "Monster Manual v.3.0, p.215", reason = "Half-Dragon natural armor" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Breath Weapon 1/day (Su): 30-ft. Cone of Fire (6d10)" }, source = { source = "Monster Manual v.3.0, p.215", reason = "3.0e Gold Half-Dragon 6d10 fire breath" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Immunity to Fire, Sleep, and Paralysis" }, source = { source = "Monster Manual v.3.0, p.215", reason = "Gold Half-Dragon immunities" } },
+]
+summary = "3.0e Gold Half-Dragon Template (MM v.3.0 p. 215; Lawful Good). Type becomes Dragon (Fire), RHD step +1 (max d12); Str +8, Con +2, Int +2, Cha +2; +4 natural armor; claws/bite; Large+ wings (fly = land speed, max 120 ft.); 1/day 30-ft. cone of fire dealing 6d10 fire damage (vs. 6d8 in 3.5e); immunity to fire, sleep, and paralysis. CR +2; LA +3."
+page = 215
+
+[[templates]]
+id = "Half-Fiend (3.0e)"
+name = "Half-Fiend (3.0e)"
+kind = "inherited"
+playable = true
+playability = "playable"
+level_adjustment = 4
+ability_adjustments = { STR = 4, DEX = 4, CON = 2, INT = 4, CHA = 2 }
+stat_minimums = { INT = 4 }
+type_override = "Outsider"
+vision = ["Darkvision (60 ft.)"]
+damage_reduction = [
+  { value = "5/+1", condition = { hit_dice = { max = 11 } } },
+  { value = "10/+2", condition = { hit_dice = { min = 12 } } },
+]
+spell_resistance = "min(35,HD+10)"
+natural_attacks = [
+  { name = "Claw", count = 2, damage = "1d4", types = ["Weapon", "Natural", "Melee", "Piercing", "Slashing"] },
+  { name = "Bite", count = 1, damage = "1d6", types = ["Weapon", "Natural", "Melee", "Bludgeoning", "Piercing", "Slashing"] },
+]
+type_tags = ["Template", "Inherited"]
+effects = [
+  { phase = "template", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual v.3.0, p.215", reason = "Half-Fiend natural armor" } } }, source = { source = "Monster Manual v.3.0, p.215", reason = "Half-Fiend natural armor" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Bat Wings (75% Chance; Fly = Base Land Speed, Average)" }, source = { source = "Monster Manual v.3.0, p.215", reason = "3.0e Half-Fiend flight" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Immunity to Poison" }, source = { source = "Monster Manual v.3.0, p.216", reason = "Half-Fiend poison immunity" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Acid, Cold, Electricity, and Fire Resistance 20" }, source = { source = "Monster Manual v.3.0, p.216", reason = "3.0e Half-Fiend resistance 20" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Spell-Like Abilities (Half-Fiend, Int/Wis 8+)" }, source = { source = "Monster Manual v.3.0, p.216", reason = "Half-Fiend HD-scaled SLAs" } },
+]
+summary = "3.0e Inherited Outsider Template (MM v.3.0 p. 215) for corporeal evil creatures (Int 4+). Str +4, Dex +4, Con +2, Int +4, Cha +2; +1 natural armor; bite and 2 claws; bat wings (75% chance in 3.0e; fly = land speed, average); darkvision 60 ft.; immunity to poison; acid, cold, electricity, and fire resistance 20 (vs. 10 in 3.5e); DR 5/+1 (1-11 HD) or 10/+2 (12+ HD); SR HD + 10 (max 35); HD-scaled SLAs (Darkness, Desecrate, Unholy Blight, Poison, Contagion, Blasphemy, Unholy Aura, Unhallow, Horrid Wilting, Summon Monster IX, Destruction). CR +1 (<4 HD), +2 (5-10 HD), +3 (11+ HD); LA +4."
+page = 215
+
+[[templates]]
+id = "Lich (3.0e)"
+name = "Lich (3.0e)"
+kind = "acquired"
+playable = true
+playability = "playable"
+level_adjustment = 4
+cr_adjustment = 2
+ability_adjustments = { INT = 2, WIS = 2, CHA = 2 }
+hit_die_override = "d12"
+type_override = "Undead"
+vision = ["Darkvision (60 ft.)"]
+damage_reduction = ["15/+1"]
+type_tags = ["Template", "Acquired"]
+effects = [
+  { phase = "template", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 5, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual v.3.0, p.217", reason = "Lich natural armor" } } }, source = { source = "Monster Manual v.3.0, p.217", reason = "Lich natural armor" } },
+  { phase = "template", action = { action = "modify", modifier = { target = "SKILL.Hide", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual v.3.0, p.217", reason = "Lich racial skill bonus" } } }, source = { source = "Monster Manual v.3.0, p.217", reason = "Lich racial skill bonus" } },
+  { phase = "template", action = { action = "modify", modifier = { target = "SKILL.Listen", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual v.3.0, p.217", reason = "Lich racial skill bonus" } } }, source = { source = "Monster Manual v.3.0, p.217", reason = "Lich racial skill bonus" } },
+  { phase = "template", action = { action = "modify", modifier = { target = "SKILL.Move Silently", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual v.3.0, p.217", reason = "Lich racial skill bonus" } } }, source = { source = "Monster Manual v.3.0, p.217", reason = "Lich racial skill bonus" } },
+  { phase = "template", action = { action = "modify", modifier = { target = "SKILL.Search", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual v.3.0, p.217", reason = "Lich racial skill bonus" } } }, source = { source = "Monster Manual v.3.0, p.217", reason = "Lich racial skill bonus" } },
+  { phase = "template", action = { action = "modify", modifier = { target = "SKILL.Sense Motive", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual v.3.0, p.217", reason = "Lich racial skill bonus" } } }, source = { source = "Monster Manual v.3.0, p.217", reason = "Lich racial skill bonus" } },
+  { phase = "template", action = { action = "modify", modifier = { target = "SKILL.Spot", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual v.3.0, p.217", reason = "Lich racial skill bonus" } } }, source = { source = "Monster Manual v.3.0, p.217", reason = "Lich racial skill bonus" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Fear Aura (Su), Paralyzing Touch (Su: 1d8+5) & Turn Resistance +4 (Ex)" }, source = { source = "Monster Manual v.3.0, p.217", reason = "Lich special traits" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Immunity to Cold, Electricity, Polymorph, and Mind-Affecting Attacks" }, source = { source = "Monster Manual v.3.0, p.217", reason = "Lich immunities" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Phylactery (120,000 gp & 4,800 XP)" }, source = { source = "Monster Manual v.3.0, p.217", reason = "Lich rejuvenation vessel" } },
+]
+summary = "3.0e Acquired Undead Template (MM v.3.0 p. 217; evil spellcaster CL 11th+ with Craft Wondrous Item). All HD become d12, Con —; Int +2, Wis +2, Cha +2; +5 natural armor; DR 15/+1 (any +1 weapon bypasses without requiring bludgeoning, vs. 15/bludgeoning and magic in 3.5e); Turn Resistance +4; Fear Aura (60-ft. radius, <5 HD Will save); Paralyzing Touch (1d8+5 negative energy + permanent paralysis); immunity to cold, electricity, polymorph, and mind-affecting; +8 racial Hide/Listen/Move Silently/Scry/Search/Sense Motive/Spot. CR +2; LA +4."
+page = 217
+
+[[templates]]
+id = "Lycanthrope (Natural) (3.0e)"
+name = "Lycanthrope (Natural) (3.0e)"
+kind = "inherited"
+playable = true
+playability = "playable"
+level_adjustment = 3
+ability_adjustments = { WIS = 2 }
+type_override = "Shapechanger"
+vision = ["Low-Light", "Scent"]
+damage_reduction = ["15/silver"]
+type_tags = ["Template", "Inherited", "Lycanthrope"]
+effects = [
+  { phase = "template", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual v.3.0, p.219", reason = "Lycanthrope base natural armor" } } }, source = { source = "Monster Manual v.3.0, p.219", reason = "Lycanthrope base natural armor" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Improved Control Shape (Bonus Feat)" }, source = { source = "Monster Manual v.3.0, p.218", reason = "3.0e Natural Lycanthrope voluntary shapechanging" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Alternate Form (Su), Curse of Lycanthropy (Su, Fort DC 15) & Lycanthropic Empathy (Ex)" }, source = { source = "Monster Manual v.3.0, p.219", reason = "3.0e Natural Lycanthrope traits" } },
+]
+summary = "3.0e Inherited Lycanthrope Template (MM v.3.0 pp. 217-220; pair with a 3.0e animal-form layer). Creature type becomes Shapechanger; does NOT add mandatory Animal Hit Dice on top of class levels (uses higher of base HD or animal HD); Wis +2 and +2 natural armor in all forms; DR 15/silver in animal or hybrid form (vs. 10/silver in 3.5e); Improved Control Shape bonus feat; Curse of Lycanthropy (Fort DC 15); Lycanthropic Empathy. LA +3."
+page = 217
+
+[[templates]]
+id = "Lycanthrope (Afflicted) (3.0e)"
+name = "Lycanthrope (Afflicted) (3.0e)"
+kind = "acquired"
+playable = true
+playability = "playable"
+level_adjustment = 2
+ability_adjustments = { WIS = 2 }
+type_override = "Shapechanger"
+vision = ["Low-Light", "Scent"]
+damage_reduction = ["15/silver"]
+type_tags = ["Template", "Acquired", "Lycanthrope"]
+effects = [
+  { phase = "template", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual v.3.0, p.219", reason = "Lycanthrope base natural armor" } } }, source = { source = "Monster Manual v.3.0, p.219", reason = "Lycanthrope base natural armor" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Control Shape (Class Skill) & Alternate Form (Su)" }, source = { source = "Monster Manual v.3.0, p.218", reason = "3.0e Afflicted Lycanthrope shapechanging" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Curse of Lycanthropy (Su, Fort DC 15) & Lycanthropic Empathy (Ex)" }, source = { source = "Monster Manual v.3.0, p.219", reason = "3.0e Afflicted Lycanthrope traits" } },
+]
+summary = "3.0e Acquired Lycanthrope Template (MM v.3.0 pp. 217-220; pair with a 3.0e animal-form layer). Creature type becomes Shapechanger; does NOT add mandatory Animal Hit Dice; Wis +2 and +2 natural armor in all forms; DR 15/silver in animal or hybrid form (identical to natural lycanthropes in 3.0e, vs. 5/silver in 3.5e) AND spreads Curse of Lycanthropy in 3.0e; Control Shape class skill for involuntary full-moon/damage shifts. LA +2."
+page = 217
+
+[[templates]]
+id = "Lycanthrope (Werebear) (3.0e)"
+name = "Lycanthrope (Werebear) (3.0e)"
+kind = "inherited"
+playable = true
+playability = "playable"
+level_adjustment = 3
+cr_adjustment = 3
+ability_adjustments = { STR = 16, DEX = 2, CON = 8 }
+natural_attacks = [
+  { name = "Claw", count = 2, damage = "1d8", types = ["Weapon", "Natural", "Melee", "Piercing", "Slashing"] },
+  { name = "Bite", count = 1, damage = "2d8", types = ["Weapon", "Natural", "Melee", "Bludgeoning", "Piercing", "Slashing"], special_property = "Improved Grab" },
+]
+type_tags = ["Template", "Lycanthrope"]
+effects = [
+  { phase = "template", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 5, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual v.3.0, p.218", reason = "Werebear animal/hybrid natural armor" } } }, source = { source = "Monster Manual v.3.0, p.218", reason = "Werebear animal/hybrid natural armor" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Improved Grab (Ex) & Bear Empathy (Ex)" }, source = { source = "Monster Manual v.3.0, p.218", reason = "Werebear traits" } },
+]
+summary = "3.0e Werebear Animal/Hybrid Form Layer (MM v.3.0 p. 218; Lawful Good). No mandatory Animal RHD added to classed PCs (minimum 6 HD equivalent); in bear/hybrid form grants Str +16, Dex +2, Con +8, +5 animal natural armor, 2 claws (1d8) and bite (2d8) with Improved Grab, +4 Swim, and Multiattack/Power Attack. CR +3; LA +3."
+page = 218
+
+[[templates]]
+id = "Lycanthrope (Wereboar) (3.0e)"
+name = "Lycanthrope (Wereboar) (3.0e)"
+kind = "inherited"
+playable = true
+playability = "playable"
+level_adjustment = 3
+cr_adjustment = 2
+ability_adjustments = { STR = 4, CON = 6 }
+natural_attacks = [
+  { name = "Gore", count = 1, damage = "1d8", types = ["Weapon", "Natural", "Melee", "Piercing"] },
+]
+type_tags = ["Template", "Lycanthrope"]
+effects = [
+  { phase = "template", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 6, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual v.3.0, p.218", reason = "Wereboar animal/hybrid natural armor" } } }, source = { source = "Monster Manual v.3.0, p.218", reason = "Wereboar animal/hybrid natural armor" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Ferocity (Ex) & Boar Empathy (Ex)" }, source = { source = "Monster Manual v.3.0, p.218", reason = "Wereboar traits" } },
+]
+summary = "3.0e Wereboar Animal/Hybrid Form Layer (MM v.3.0 p. 218; Neutral). No mandatory Animal RHD added to classed PCs (minimum 3 HD equivalent); in boar/hybrid form grants Str +4, Con +6, +6 animal natural armor, gore 1d8, Ferocity (fights without penalty at -1 to -9 hp), and Blind-Fight. CR +2; LA +3."
+page = 218
+
+[[templates]]
+id = "Lycanthrope (Wererat) (3.0e)"
+name = "Lycanthrope (Wererat) (3.0e)"
+kind = "inherited"
+playable = true
+playability = "playable"
+level_adjustment = 3
+cr_adjustment = 1
+ability_adjustments = { DEX = 6, CON = 2 }
+natural_attacks = [
+  { name = "Bite", count = 1, damage = "1d4", types = ["Weapon", "Natural", "Melee", "Bludgeoning", "Piercing", "Slashing"], special_property = "Disease (Filth Fever)" },
+]
+type_tags = ["Template", "Lycanthrope"]
+effects = [
+  { phase = "template", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual v.3.0, p.218", reason = "Wererat animal/hybrid natural armor" } } }, source = { source = "Monster Manual v.3.0, p.218", reason = "Wererat animal/hybrid natural armor" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Disease (Filth Fever) (Ex), Climb 20 ft. & Weapon Finesse (Bite/Rapier)" }, source = { source = "Monster Manual v.3.0, p.218", reason = "Wererat traits" } },
+]
+summary = "3.0e Wererat Animal/Hybrid Form Layer (MM v.3.0 p. 218; Lawful Evil). No mandatory Animal RHD added to classed PCs; in dire rat/hybrid form grants Dex +6, Con +2, +1 animal natural armor, Climb 20 ft., bite 1d4 plus Filth Fever, +8 Climb, and Weapon Finesse (bite, rapier). CR +1; LA +3."
+page = 218
+
+[[templates]]
+id = "Lycanthrope (Weretiger) (3.0e)"
+name = "Lycanthrope (Weretiger) (3.0e)"
+kind = "inherited"
+playable = true
+playability = "playable"
+level_adjustment = 3
+cr_adjustment = 3
+ability_adjustments = { STR = 12, DEX = 4, CON = 6 }
+natural_attacks = [
+  { name = "Claw", count = 2, damage = "1d8", types = ["Weapon", "Natural", "Melee", "Piercing", "Slashing"] },
+  { name = "Bite", count = 1, damage = "2d6", types = ["Weapon", "Natural", "Melee", "Bludgeoning", "Piercing", "Slashing"], special_property = "Pounce, Improved Grab, Rake 1d8" },
+]
+type_tags = ["Template", "Lycanthrope"]
+effects = [
+  { phase = "template", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 3, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual v.3.0, p.219", reason = "Weretiger animal/hybrid natural armor" } } }, source = { source = "Monster Manual v.3.0, p.219", reason = "Weretiger animal/hybrid natural armor" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Pounce (Ex), Improved Grab (Ex), Rake 1d8 (Ex) & Tiger Empathy (Ex)" }, source = { source = "Monster Manual v.3.0, p.219", reason = "Weretiger traits" } },
+]
+summary = "3.0e Weretiger Animal/Hybrid Form Layer (MM v.3.0 p. 219; Neutral). No mandatory Animal RHD added to classed PCs (minimum 6 HD equivalent); in tiger/hybrid form grants Str +12, Dex +4, Con +6, +3 animal natural armor, 2 claws (1d8) and bite (2d6), Pounce, Improved Grab, Rake (1d8), and +4 Balance/Hide/Move Silently. CR +3; LA +3."
+page = 219
+
+[[templates]]
+id = "Lycanthrope (Werewolf) (3.0e)"
+name = "Lycanthrope (Werewolf) (3.0e)"
+kind = "inherited"
+playable = true
+playability = "playable"
+level_adjustment = 3
+cr_adjustment = 2
+ability_adjustments = { STR = 2, DEX = 4, CON = 4 }
+natural_attacks = [
+  { name = "Bite", count = 1, damage = "1d6", types = ["Weapon", "Natural", "Melee", "Bludgeoning", "Piercing", "Slashing"], special_property = "Trip" },
+]
+type_tags = ["Template", "Lycanthrope"]
+effects = [
+  { phase = "template", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual v.3.0, p.219", reason = "Werewolf animal/hybrid natural armor" } } }, source = { source = "Monster Manual v.3.0, p.219", reason = "Werewolf animal/hybrid natural armor" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Trip (Ex), Wolf Empathy (Ex) & +4 Wilderness Lore Tracking by Scent" }, source = { source = "Monster Manual v.3.0, p.219", reason = "Werewolf traits" } },
+]
+summary = "3.0e Werewolf Animal/Hybrid Form Layer (MM v.3.0 p. 219; Chaotic Evil). No mandatory Animal RHD added to classed PCs (minimum 2 HD equivalent); in wolf/hybrid form grants Str +2, Dex +4, Con +4, +2 animal natural armor, bite 1d6 with Trip, +4 Wilderness Lore when tracking by scent, and Weapon Finesse (bite). CR +2; LA +3."
+page = 219
+
+[[templates]]
+id = "Vampire (3.0e)"
+name = "Vampire (3.0e)"
+kind = "acquired"
+playable = true
+playability = "playable"
+level_adjustment = 8
+cr_adjustment = 2
+ability_adjustments = { STR = 6, DEX = 4, INT = 2, WIS = 2, CHA = 4 }
+hit_die_override = "d12"
+type_override = "Undead"
+vision = ["Darkvision (60 ft.)"]
+damage_reduction = ["15/+1"]
+natural_attacks = [
+  { name = "Slam", count = 1, damage = "1d6", types = ["Weapon", "Natural", "Melee", "Bludgeoning"], special_property = "Energy Drain (2 negative levels)" },
+]
+type_tags = ["Template", "Acquired"]
+effects = [
+  { phase = "template", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 6, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual v.3.0, p.221", reason = "Vampire natural armor" } } }, source = { source = "Monster Manual v.3.0, p.221", reason = "Vampire natural armor" } },
+  { phase = "template", action = { action = "modify", modifier = { target = "SKILL.Bluff", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual v.3.0, p.222", reason = "Vampire racial skill bonus" } } }, source = { source = "Monster Manual v.3.0, p.222", reason = "Vampire racial skill bonus" } },
+  { phase = "template", action = { action = "modify", modifier = { target = "SKILL.Hide", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual v.3.0, p.222", reason = "Vampire racial skill bonus" } } }, source = { source = "Monster Manual v.3.0, p.222", reason = "Vampire racial skill bonus" } },
+  { phase = "template", action = { action = "modify", modifier = { target = "SKILL.Listen", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual v.3.0, p.222", reason = "Vampire racial skill bonus" } } }, source = { source = "Monster Manual v.3.0, p.222", reason = "Vampire racial skill bonus" } },
+  { phase = "template", action = { action = "modify", modifier = { target = "SKILL.Move Silently", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual v.3.0, p.222", reason = "Vampire racial skill bonus" } } }, source = { source = "Monster Manual v.3.0, p.222", reason = "Vampire racial skill bonus" } },
+  { phase = "template", action = { action = "modify", modifier = { target = "SKILL.Search", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual v.3.0, p.222", reason = "Vampire racial skill bonus" } } }, source = { source = "Monster Manual v.3.0, p.222", reason = "Vampire racial skill bonus" } },
+  { phase = "template", action = { action = "modify", modifier = { target = "SKILL.Sense Motive", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual v.3.0, p.222", reason = "Vampire racial skill bonus" } } }, source = { source = "Monster Manual v.3.0, p.222", reason = "Vampire racial skill bonus" } },
+  { phase = "template", action = { action = "modify", modifier = { target = "SKILL.Spot", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual v.3.0, p.222", reason = "Vampire racial skill bonus" } } }, source = { source = "Monster Manual v.3.0, p.222", reason = "Vampire racial skill bonus" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Domination (Su), Energy Drain (2 Levels), Blood Drain (1d4 Con), Children of the Night & Create Spawn" }, source = { source = "Monster Manual v.3.0, p.221", reason = "Vampire special attacks" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Cold and Electricity Resistance 20, Fast Healing 5, Gaseous Form, Spider Climb & Turn Resistance +4" }, source = { source = "Monster Manual v.3.0, p.222", reason = "3.0e Vampire special qualities" } },
+]
+summary = "3.0e Acquired Undead Template (MM v.3.0 p. 221; humanoid or monstrous humanoid of 5+ HD). All HD become d12, Con —; Str +6, Dex +4, Int +2, Wis +2, Cha +4; +6 natural armor; DR 15/+1 (any +1 weapon bypasses without silver, vs. 10/silver and magic in 3.5e); cold and electricity resistance 20 (vs. 10 in 3.5e); Fast Healing 5, Turn Resistance +4, slam + Energy Drain (2 negative levels), Blood Drain, Domination, Alternate Form, Gaseous Form, Spider Climb; +8 Bluff/Hide/Listen/Move Silently/Search/Sense Motive/Spot; bonus feats Alertness, Combat Reflexes, Dodge, Improved Initiative, Lightning Reflexes. CR +2; LA +8."
+page = 221

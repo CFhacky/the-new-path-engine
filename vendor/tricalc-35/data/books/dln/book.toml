@@ -1,0 +1,12 @@
+format = "gladius.book"
+id = "dln"
+title = "Dragonlance Nexus"
+zh_title = "龙枪枢纽规则集 (Dragonlance Nexus)"
+publisher = "Community / Designer Homebrew"
+edition = "3.5e"
+tier = "homebrew"
+stage = "rewritten"
+bahamut_pcc = "data/35e/homebrew/dlnexus.com/_dln.pcc"
+includes = [
+  "classes_prestige.toml",
+]

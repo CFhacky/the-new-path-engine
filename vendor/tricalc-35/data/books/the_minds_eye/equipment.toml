@@ -1,0 +1,325 @@
+format = "gladius.module"
+
+# ==============================================================================
+# D&D 3.5e The Mind's Eye Web Series — Psionic Drilbus & Crystal Master Gems
+#
+# Covers:
+#   - Section 1: Drilbu Chassis & 6 Specific Psionic Drilbus (from `tme_equip.lst`
+#     and "The Mind's Eye", updated cleanly to 3.5e XPH disciplines and powers).
+#   - Section 2: All 27 Crystal Master Embedded Gems (from `tme_abilities.lst`
+#     and "Crystal Master v.3.5", 2004-06-25d).
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# Section 1: Psionic Drilbus (7 Items)
+# ------------------------------------------------------------------------------
+
+[[equipment]]
+id = "Drilbu"
+name = "Drilbu"
+cost_gp = 0.0
+weight_lb = 5.0
+type_tags = ["Psionic", "Drilbu", "Charged"]
+slot = "none"
+summary = "50-charge crystalline psionic scepter/staff chassis (crafted via Craft Drilbu) holding up to 6 psionic powers of 9th level or lower from a single discipline (max 18 total power levels)."
+
+[[equipment]]
+id = "Drilbu of Destruction"
+name = "Drilbu of Destruction"
+cost_gp = 243000.0
+weight_lb = 3.0
+type_tags = ["Psionic", "Drilbu", "Charged"]
+slot = "none"
+summary = "4-ft. pale purple lightning-etched crystal shaft (usable in melee as a masterwork club; 50 charges, ML 18th; requires Kineticist or Con 19): manifests Energy Wave/Detonation (1 charge) and Psionic Disintegrate/Dissolution (1 charge)."
+
+[[equipment]]
+id = "Drilbu of Influence"
+name = "Drilbu of Influence"
+cost_gp = 63000.0
+weight_lb = 6.0
+type_tags = ["Psionic", "Drilbu", "Charged"]
+slot = "none"
+summary = "5-ft. dark blue crystal shaft inlaid with silver and copper runes (50 charges, ML 12th; requires Telepath or Cha 16): manifests Psionic Charm (1 charge), augmented Psionic Charm affecting monsters (1 charge), and mass/multi-target Psionic Suggestion (2 charges)."
+
+[[equipment]]
+id = "Drilbu of Insight"
+name = "Drilbu of Insight"
+cost_gp = 156000.0
+weight_lb = 6.0
+type_tags = ["Psionic", "Drilbu", "Charged"]
+slot = "none"
+summary = "6-ft. intertwined yellow-and-pink crystal shaft (50 charges, ML 16th; requires Seer or Wis 18): manifests Aura Sight (1 charge), Recall Agony (1 charge), and Recall Death (2 charges)."
+
+[[equipment]]
+id = "Drilbu of Movement"
+name = "Drilbu of Movement"
+cost_gp = 162750.0
+weight_lb = 5.0
+type_tags = ["Psionic", "Drilbu", "Charged"]
+slot = "none"
+summary = "7-ft. slender clear crystal rod (50 charges, ML 14th; requires Nomad or Dex 17): manifests Catfall (1 charge), Wall Walker (1 charge), Psionic Fly (1 charge), Psionic Dimension Door (1 charge), Psionic Ethereal Jaunt (2 charges), and Psionic Greater Teleport (2 charges)."
+
+[[equipment]]
+id = "Drilbu of the Enhanced Body"
+name = "Drilbu of the Enhanced Body"
+cost_gp = 12000.0
+weight_lb = 4.0
+type_tags = ["Psionic", "Drilbu", "Charged"]
+slot = "none"
+summary = "6-ft. reddish crystal shaft worked with bone and teeth (50 charges, ML 4th; requires Egoist or Str 12): manifests Animal Affinity (1 charge) and Body Adjustment (1 charge)."
+
+[[equipment]]
+id = "Drilbu of the Warrior"
+name = "Drilbu of the Warrior"
+cost_gp = 60000.0
+weight_lb = 5.0
+type_tags = ["Psionic", "Drilbu", "Charged"]
+slot = "none"
+summary = "7-ft. silvery-white crystal shaft capped with iron and a steel spike (usable as a masterwork quarterstaff or shortspear; 50 charges, ML 10th; requires Shaper or Int 15): manifests Inertial Armor/Ectoplasmic Armor (1 charge) and Metaphysical Weapon targeting the drilbu itself (1 charge)."
+
+# ------------------------------------------------------------------------------
+# Section 2: Crystal Master Embedded Gems (27 Gems)
+# ------------------------------------------------------------------------------
+
+[[equipment]]
+id = "Embedded Gem (Amethyst)"
+name = "Embedded Gem: Amethyst"
+cost_gp = 100.0
+weight_lb = 0.0
+type_tags = ["Psionic", "Crystal", "EmbeddedGem"]
+slot = "none"
+summary = "Crystal Master Lv 1+ embedded gem (Craft [Gemcutting] DC 15): grants complete immunity to all poisons, including alcohol."
+
+[[equipment]]
+id = "Embedded Gem (Aquamarine)"
+name = "Embedded Gem: Aquamarine"
+cost_gp = 100.0
+weight_lb = 0.0
+type_tags = ["Psionic", "Crystal", "EmbeddedGem"]
+slot = "none"
+summary = "Crystal Master Lv 1+ embedded gem: while maintaining psionic focus, grants an Intelligence bonus equal to 1 + floor(N/2), where N is total embedded gems (+1 at 1 gem, +2 at 2–3, +3 at 4–5, +4 at 6 with Psicrystal Synergy)."
+
+[[equipment]]
+id = "Embedded Gem (Azurite)"
+name = "Embedded Gem: Azurite"
+cost_gp = 100.0
+weight_lb = 0.0
+type_tags = ["Psionic", "Crystal", "EmbeddedGem"]
+slot = "none"
+summary = "Crystal Master Lv 10 embedded gem: eliminates the need to eat, drink, or sleep (though the Crystal Master may still rest normally to regain daily power points)."
+
+[[equipment]]
+id = "Embedded Gem (Bloodstone)"
+name = "Embedded Gem: Bloodstone"
+cost_gp = 100.0
+weight_lb = 0.0
+type_tags = ["Psionic", "Crystal", "EmbeddedGem"]
+slot = "none"
+summary = "Crystal Master Lv 1+ embedded gem: while maintaining psionic focus, grants a Strength bonus equal to 1 + floor(N/2) (where N is total embedded gems)."
+
+[[equipment]]
+id = "Embedded Gem (Blue Zircon)"
+name = "Embedded Gem: Blue Zircon"
+cost_gp = 100.0
+weight_lb = 0.0
+type_tags = ["Psionic", "Crystal", "EmbeddedGem"]
+slot = "none"
+summary = "Crystal Master Lv 4+ embedded gem: grants complete immunity to all natural, supernatural, and magical diseases."
+
+[[equipment]]
+id = "Embedded Gem (Bull's Eye Agate)"
+name = "Embedded Gem: Bull's Eye Agate"
+cost_gp = 100.0
+weight_lb = 0.0
+type_tags = ["Psionic", "Crystal", "EmbeddedGem"]
+slot = "none"
+summary = "Crystal Master Lv 1+ embedded gem: grants complete immunity to all fear effects."
+
+[[equipment]]
+id = "Embedded Gem (Calcite)"
+name = "Embedded Gem: Calcite"
+cost_gp = 100.0
+weight_lb = 0.0
+type_tags = ["Psionic", "Crystal", "EmbeddedGem"]
+slot = "none"
+summary = "Crystal Master Lv 1+ embedded gem: while maintaining psionic focus, grants a Wisdom bonus equal to 1 + floor(N/2) (where N is total embedded gems)."
+
+[[equipment]]
+id = "Embedded Gem (Chrysocolla)"
+name = "Embedded Gem: Chrysocolla"
+cost_gp = 100.0
+weight_lb = 0.0
+type_tags = ["Psionic", "Crystal", "EmbeddedGem"]
+slot = "none"
+summary = "Crystal Master Lv 6+ embedded gem: grants ability to use Astral Caravan as the power (ML = manifester level)."
+
+[[equipment]]
+id = "Embedded Gem (Deep Crystal)"
+name = "Embedded Gem: Deep Crystal"
+cost_gp = 100.0
+weight_lb = 0.0
+type_tags = ["Psionic", "Crystal", "EmbeddedGem"]
+slot = "none"
+summary = "Crystal Master Lv 1+ embedded gem: free action spend 2 PP to charge next natural attack or unarmed strike within 1 minute for +2d6 bonus damage."
+
+[[equipment]]
+id = "Embedded Gem (Diamond)"
+name = "Embedded Gem: Diamond"
+cost_gp = 100.0
+weight_lb = 0.0
+type_tags = ["Psionic", "Crystal", "EmbeddedGem"]
+slot = "none"
+summary = "Crystal Master Lv 4+ embedded gem: grants +4 bonus power points per day per embedded gem possessed (4*N PP)."
+
+[[equipment]]
+id = "Embedded Gem (Emerald)"
+name = "Embedded Gem: Emerald"
+cost_gp = 100.0
+weight_lb = 0.0
+type_tags = ["Psionic", "Crystal", "EmbeddedGem"]
+slot = "none"
+summary = "Crystal Master Lv 1+ embedded gem: grants Power Resistance equal to 11 + (3 x total embedded gems) (PR 14 at 1 gem up to PR 29 at 6)."
+
+[[equipment]]
+id = "Embedded Gem (Jade)"
+name = "Embedded Gem: Jade"
+cost_gp = 100.0
+weight_lb = 0.0
+type_tags = ["Psionic", "Crystal", "EmbeddedGem"]
+slot = "none"
+summary = "Crystal Master Lv 4+ embedded gem: grants immunity to magical/psionic aging attacks and prevents physical ability penalties from aging (still dies when time is up)."
+
+[[equipment]]
+id = "Embedded Gem (Jet)"
+name = "Embedded Gem: Jet"
+cost_gp = 100.0
+weight_lb = 0.0
+type_tags = ["Psionic", "Crystal", "EmbeddedGem"]
+slot = "none"
+summary = "Crystal Master Lv 4+ embedded gem: grants Psionic Fly with double duration (2 min./level) usable 2 x N times per day (where N is total embedded gems)."
+
+[[equipment]]
+id = "Embedded Gem (Malachite)"
+name = "Embedded Gem: Malachite"
+cost_gp = 100.0
+weight_lb = 0.0
+type_tags = ["Psionic", "Crystal", "EmbeddedGem"]
+slot = "none"
+summary = "Crystal Master Lv 1+ embedded gem: grants limited telepathy out to 30 + (10 x N) ft. with any creature speaking a language the Crystal Master speaks."
+
+[[equipment]]
+id = "Embedded Gem (Moonstone)"
+name = "Embedded Gem: Moonstone"
+cost_gp = 100.0
+weight_lb = 0.0
+type_tags = ["Psionic", "Crystal", "EmbeddedGem"]
+slot = "none"
+summary = "Crystal Master Lv 1+ embedded gem: grants an insight bonus equal to 1 + N (where N is total embedded gems) to AC and all saving throws."
+
+[[equipment]]
+id = "Embedded Gem (Obsidian)"
+name = "Embedded Gem: Obsidian"
+cost_gp = 100.0
+weight_lb = 0.0
+type_tags = ["Psionic", "Crystal", "EmbeddedGem"]
+slot = "none"
+summary = "Crystal Master Lv 8+ embedded gem: grants continuous Escape Detection (expend psionic focus to deactivate or reactivate voluntarily)."
+
+[[equipment]]
+id = "Embedded Gem (Onyx)"
+name = "Embedded Gem: Onyx"
+cost_gp = 100.0
+weight_lb = 0.0
+type_tags = ["Psionic", "Crystal", "EmbeddedGem"]
+slot = "none"
+summary = "Crystal Master Lv 1+ embedded gem: standard action forces one opponent with line of sight to pass Will DC 10 + (2 x N) + key ability modifier or become shaken for 2d6 rounds."
+
+[[equipment]]
+id = "Embedded Gem (Opal)"
+name = "Embedded Gem: Opal"
+cost_gp = 100.0
+weight_lb = 0.0
+type_tags = ["Psionic", "Crystal", "EmbeddedGem"]
+slot = "none"
+summary = "Crystal Master Lv 4+ embedded gem: grants Psionic Divination usable N times per day (where N is total embedded gems)."
+
+[[equipment]]
+id = "Embedded Gem (Peridot)"
+name = "Embedded Gem: Peridot"
+cost_gp = 100.0
+weight_lb = 0.0
+type_tags = ["Psionic", "Crystal", "EmbeddedGem"]
+slot = "none"
+summary = "Crystal Master Lv 1+ embedded gem: grants Damage Reduction N/— (DR 1/— per embedded gem possessed)."
+
+[[equipment]]
+id = "Embedded Gem (Red Garnet)"
+name = "Embedded Gem: Red Garnet"
+cost_gp = 100.0
+weight_lb = 0.0
+type_tags = ["Psionic", "Crystal", "EmbeddedGem"]
+slot = "none"
+summary = "Crystal Master Lv 1+ embedded gem: self-heal up to 4 x N hit points per day, divisible across multiple uses."
+
+[[equipment]]
+id = "Embedded Gem (Red Jasper)"
+name = "Embedded Gem: Red Jasper"
+cost_gp = 100.0
+weight_lb = 0.0
+type_tags = ["Psionic", "Crystal", "EmbeddedGem"]
+slot = "none"
+summary = "Crystal Master Lv 1+ embedded gem: while maintaining psionic focus, completely ignore ability-draining attacks up to N times per day (does not prevent ability burn)."
+
+[[equipment]]
+id = "Embedded Gem (Ruby)"
+name = "Embedded Gem: Ruby"
+cost_gp = 100.0
+weight_lb = 0.0
+type_tags = ["Psionic", "Crystal", "EmbeddedGem"]
+slot = "none"
+summary = "Crystal Master Lv 1+ embedded gem: while maintaining psionic focus, grants a Constitution bonus equal to 1 + floor(N/2) (where N is total embedded gems)."
+
+[[equipment]]
+id = "Embedded Gem (Sapphire)"
+name = "Embedded Gem: Sapphire"
+cost_gp = 100.0
+weight_lb = 0.0
+type_tags = ["Psionic", "Crystal", "EmbeddedGem"]
+slot = "none"
+summary = "Crystal Master Lv 1+ embedded gem: while maintaining psionic focus, grants Touchsight out to 10 + (10 x N) ft. (20 ft. at 1 gem, +10 ft. per additional gem, maximum 60 ft.)."
+
+[[equipment]]
+id = "Embedded Gem (Smoky Quartz)"
+name = "Embedded Gem: Smoky Quartz"
+cost_gp = 100.0
+weight_lb = 0.0
+type_tags = ["Psionic", "Crystal", "EmbeddedGem"]
+slot = "none"
+summary = "Crystal Master Lv 1+ embedded gem: while maintaining psionic focus, grants a Charisma bonus equal to 1 + floor(N/2) (where N is total embedded gems)."
+
+[[equipment]]
+id = "Embedded Gem (Sugilite)"
+name = "Embedded Gem: Sugilite"
+cost_gp = 100.0
+weight_lb = 0.0
+type_tags = ["Psionic", "Crystal", "EmbeddedGem"]
+slot = "none"
+summary = "Crystal Master Lv 4+ embedded gem: grants complete immunity to the Psionic Hole feat."
+
+[[equipment]]
+id = "Embedded Gem (Tiger Eye)"
+name = "Embedded Gem: Tiger Eye"
+cost_gp = 100.0
+weight_lb = 0.0
+type_tags = ["Psionic", "Crystal", "EmbeddedGem"]
+slot = "none"
+summary = "Crystal Master Lv 1+ embedded gem: while maintaining psionic focus, grants a Dexterity bonus equal to 1 + floor(N/2) (where N is total embedded gems)."
+
+[[equipment]]
+id = "Embedded Gem (Tourmaline)"
+name = "Embedded Gem: Tourmaline"
+cost_gp = 100.0
+weight_lb = 0.0
+type_tags = ["Psionic", "Crystal", "EmbeddedGem"]
+slot = "none"
+summary = "Crystal Master Lv 1+ embedded gem: grants an insight bonus equal to N (total embedded gems) on Appraise, Craft (Gemcutting), Knowledge (Gemology), and Search checks."

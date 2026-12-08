@@ -1,0 +1,314 @@
+format = "gladius.module"
+
+# ==============================================================================
+# Arms and Equipment Guide — Chapter 5: Specific Magic Armors & Shields (11)
+# and Magic Ammunition & Caltrops (12) (pp. 93–119)
+# ==============================================================================
+
+# --- Specific Magic Armors & Shields (11, pp. 93–95) ---
+
+[[equipment]]
+id = "Armor of Weapon Creation"
+name = "Armor of Weapon Creation"
+cost_gp = 42305.0
+weight_lb = 50.0
+armor_bonus = 8
+max_dex_bonus = 0
+armor_check_penalty = -6
+arcane_failure_percent = 40
+type_tags = ["Armor", "Heavy", "Magic", "Specific"]
+slot = "body"
+base_item = "Half-Plate"
+proficiency = "ARMOR|Half-Plate"
+material = "Steel"
+summary = "+1 spiked half-plate with locked gauntlets: as a standard action, extrudes any +1 simple melee weapon attached to the armor (cannot be disarmed; if sundered, prevents weapon creation for 24 hours)."
+page = 93
+
+[[equipment]]
+id = "Bale Eye"
+name = "Bale Eye"
+cost_gp = 19805.0
+weight_lb = 50.0
+armor_bonus = 9
+max_dex_bonus = 0
+armor_check_penalty = -6
+arcane_failure_percent = 40
+type_tags = ["Armor", "Heavy", "Magic", "Specific"]
+slot = "body"
+base_item = "Half-Plate"
+proficiency = "ARMOR|Half-Plate"
+material = "Steel"
+summary = "+2 half-plate covered in sinister eyes: grants +4 morale bonus on saves against fear and 3/day casts fear (CL 11th)."
+page = 94
+
+[[equipment]]
+id = "Disarmor"
+name = "Disarmor"
+cost_gp = 10875.0
+weight_lb = 30.0
+armor_bonus = 6
+max_dex_bonus = 3
+armor_check_penalty = -3
+arcane_failure_percent = 25
+type_tags = ["Armor", "Medium", "Magic", "Specific"]
+slot = "body"
+base_item = "Scale Mail"
+proficiency = "ARMOR|Scale Mail"
+material = "Steel"
+summary = "+2 scale mail with constantly shifting scales: 3/day when struck by a melee weapon, make an immediate disarm attempt (as with Improved Disarm) with a +5 bonus against the attacker."
+page = 94
+
+[[equipment]]
+id = "Gazebane"
+name = "Gazebane"
+cost_gp = 74050.0
+weight_lb = 25.0
+armor_bonus = 5
+max_dex_bonus = 4
+armor_check_penalty = -1
+arcane_failure_percent = 20
+type_tags = ["Armor", "Light", "Magic", "Specific"]
+slot = "body"
+base_item = "Chain Shirt"
+proficiency = "ARMOR|Chain Shirt"
+material = "Steel"
+summary = "Mirror-polished +1 chain shirt allowing the wearer to completely ignore up to 3 gaze attacks per day."
+page = 94
+
+[[equipment]]
+id = "Plantbane"
+name = "Plantbane"
+cost_gp = 41240.0
+weight_lb = 15.0
+armor_bonus = 3
+max_dex_bonus = 6
+armor_check_penalty = 0
+arcane_failure_percent = 10
+type_tags = ["Armor", "Light", "Magic", "Nonmetal", "Specific"]
+slot = "body"
+base_item = "Leather"
+proficiency = "ARMOR|Leather"
+material = "Leather"
+summary = "+1 leather armor continually radiating diminish plants around the wearer and allowing 1/day antiplant shell (CL 7th)."
+page = 94
+
+[[equipment]]
+id = "Stonecunning Armor"
+name = "Stonecunning Armor"
+cost_gp = 16500.0
+weight_lb = 50.0
+armor_bonus = 9
+max_dex_bonus = 1
+armor_check_penalty = -5
+arcane_failure_percent = 35
+type_tags = ["Armor", "Heavy", "Magic", "Specific"]
+slot = "body"
+base_item = "Full Plate"
+proficiency = "ARMOR|Full Plate"
+material = "Steel"
+summary = "+1 full plate granting dwarven stonecunning (+4 bonus instead if already possessed); dwarf wearers can also cast stone shape and stone tell 1/day each (CL 11th)."
+page = 94
+
+[[equipment]]
+id = "Tessellated Armor"
+name = "Tessellated Armor"
+cost_gp = 11560.0
+weight_lb = 30.0
+armor_bonus = 10
+max_dex_bonus = 2
+armor_check_penalty = -3
+arcane_failure_percent = 25
+type_tags = ["Armor", "Medium", "Magic", "Specific"]
+slot = "body"
+base_item = "Full Plate"
+proficiency = "ARMOR|Full Plate"
+material = "Steel"
+summary = "Collapsible +2 full plate (treated as medium armor, 30 lb., Max Dex +2, ACP -3, 25% ASF) that folds into a 6-in. cube and self-assembles onto the user in 1 round on command; 1/day hypnotic pattern (CL 8th)."
+page = 95
+
+[[equipment]]
+id = "Vampire Hunter Armor"
+name = "Vampire Hunter Armor"
+cost_gp = 104000.0
+weight_lb = 35.0
+armor_bonus = 9
+max_dex_bonus = 1
+armor_check_penalty = -5
+arcane_failure_percent = 35
+type_tags = ["Armor", "Heavy", "Magic", "Specific"]
+slot = "body"
+base_item = "Banded Mail"
+proficiency = "ARMOR|Banded Mail"
+material = "Steel"
+summary = "+3 banded mail granting +4 save bonus vs. domination, halving negative levels from vampire energy drain, growing two +1 wooden arm-stakes (1d3, 19-20/x2), at-will daylight and protection from evil, and 1/day holy smite (DC 14) and sunburst (DC 18, CL 15th)."
+page = 95
+
+[[equipment]]
+id = "Spider Shield"
+name = "Spider Shield"
+cost_gp = 40809.0
+weight_lb = 6.0
+armor_bonus = 3
+armor_check_penalty = -1
+arcane_failure_percent = 5
+type_tags = ["Shield", "Light", "Magic", "Specific"]
+slot = "shield"
+base_item = "Light Steel Shield"
+proficiency = "SHIELD|Light"
+material = "Steel"
+summary = "+2 spiked light steel shield whose spike continuously oozes injury poison (Fort DC 11, 1d3 Str / 1d3 Str); 1/day transforms into a Small monstrous spider (reverts to shield if slain)."
+page = 94
+
+[[equipment]]
+id = "Swarm Shield"
+name = "Swarm Shield"
+cost_gp = 6160.0
+weight_lb = 3.0
+armor_bonus = 2
+armor_check_penalty = 0
+arcane_failure_percent = 5
+type_tags = ["Shield", "Light", "Magic", "Nonmetal", "Specific"]
+slot = "shield"
+base_item = "Light Wooden Shield"
+proficiency = "SHIELD|Light"
+material = "Leather"
+summary = "Dormant leather armband that summons a protective +1 light shield of buzzing insects on command; 1/day direct the insects as summon swarm while concentrating."
+page = 94
+
+[[equipment]]
+id = "Useful Buckler"
+name = "Useful Buckler"
+cost_gp = 11165.0
+weight_lb = 5.0
+armor_bonus = 2
+armor_check_penalty = 0
+arcane_failure_percent = 5
+type_tags = ["Shield", "Buckler", "Magic", "Specific"]
+slot = "shield"
+base_item = "Buckler"
+proficiency = "SHIELD|Buckler"
+material = "Steel"
+summary = "+1 steel buckler that transforms on a standard-action command into any of several mundane tools (wood saw, wrench, grappling hook, hacksaw, bolt cutters, chisel, drill, small shovel, or large tongs) and back."
+page = 95
+
+# --- Magic Ammunition & Caltrops (12, pp. 98–119) ---
+
+[[equipment]]
+id = "Arrow of Disintegration"
+name = "Arrow of Disintegration"
+cost_gp = 3307.0
+weight_lb = 0.15
+type_tags = ["Ammunition", "Arrow", "Magic", "Specific"]
+slot = "none"
+summary = "+1 arrow: target struck must pass Fortitude DC 19 or be disintegrated (or take +5d6 damage on a successful save)."
+page = 98
+
+[[equipment]]
+id = "Arrow of Eyes"
+name = "Arrow of Eyes"
+cost_gp = 1047.0
+weight_lb = 0.15
+type_tags = ["Ammunition", "Arrow", "Magic", "Specific"]
+slot = "none"
+summary = "+1 arrow: once fired, the archer can concentrate for up to 10 minutes to see from the arrow's fletching as an arcane eye."
+page = 98
+
+[[equipment]]
+id = "Bolt of Freedom"
+name = "Bolt of Freedom"
+cost_gp = 247.0
+weight_lb = 0.1
+type_tags = ["Ammunition", "Bolt", "Magic", "Specific"]
+slot = "none"
+summary = "+1 crossbow bolt: coats struck target in slick grease for 1d4 rounds (+10 on Escape Artist and defensive grapple checks to escape, -10 on offensive grapple checks)."
+page = 101
+
+[[equipment]]
+id = "Bolt of Voices"
+name = "Bolt of Voices"
+cost_gp = 767.0
+weight_lb = 0.1
+type_tags = ["Ammunition", "Bolt", "Magic", "Specific"]
+slot = "none"
+summary = "+2 crossbow bolt: target struck must pass Will DC 16 or hear distracting whispers for 1d6 rounds, requiring Concentration DC (16 + spell level) to cast spells."
+page = 101
+
+[[equipment]]
+id = "Elven Leaf Arrow"
+name = "Elven Leaf Arrow"
+cost_gp = 1167.0
+weight_lb = 0.15
+type_tags = ["Ammunition", "Arrow", "Magic", "Specific"]
+slot = "none"
+summary = "+2 arrow that deals lethal or nonlethal damage at shooter's option; if dealing nonlethal damage in woodland terrain, target must pass Will DC 11 or be affected by charm monster (CL 10th)."
+page = 105
+
+[[equipment]]
+id = "Emerald Caltrops"
+name = "Emerald Caltrops"
+cost_gp = 166.0
+weight_lb = 2.0
+type_tags = ["Goods", "Magic", "Consumable"]
+slot = "none"
+summary = "Bag of emerald-green magic caltrops that attack and deal damage as a +1 weapon plus 1d6 acid damage as they melt away over 1 hour."
+page = 106
+
+[[equipment]]
+id = "Ethereal Bolt"
+name = "Ethereal Bolt"
+cost_gp = 797.0
+weight_lb = 0.1
+type_tags = ["Ammunition", "Bolt", "Magic", "Specific"]
+slot = "none"
+summary = "+1 crossbow bolt that phases through solid barriers and strikes ethereal and incorporeal creatures normally."
+page = 106
+
+[[equipment]]
+id = "Fey Arrow"
+name = "Fey Arrow"
+cost_gp = 297.0
+weight_lb = 0.15
+type_tags = ["Ammunition", "Arrow", "Magic", "Specific"]
+slot = "none"
+summary = "+1 arrow that outlines a struck target in faerie fire (CL 5th)."
+page = 106
+
+[[equipment]]
+id = "Halfling's Exit"
+name = "Halfling's Exit"
+cost_gp = 247.0
+weight_lb = 0.5
+type_tags = ["Ammunition", "Sling Bullet", "Magic", "Specific"]
+slot = "none"
+summary = "+2 sling bullet that releases a 30-ft.-radius fog cloud lasting 1 hour on impact (CL 6th)."
+page = 109
+
+[[equipment]]
+id = "Spider's Nest Bullet"
+name = "Spider's Nest Bullet"
+cost_gp = 1057.0
+weight_lb = 0.5
+type_tags = ["Ammunition", "Sling Bullet", "Magic", "Specific"]
+slot = "none"
+summary = "Magic sling bullet that bursts into a web spell and releases 2d4 Small monstrous spiders on impact, both lasting 10 minutes (CL 7th)."
+page = 118
+
+[[equipment]]
+id = "Stirge Bolt"
+name = "Stirge Bolt"
+cost_gp = 1007.0
+weight_lb = 0.1
+type_tags = ["Ammunition", "Bolt", "Magic", "Specific"]
+slot = "none"
+summary = "+3 crossbow bolt that latches onto a struck living target and drains 1d4 Constitution per round until destroyed (AC 12, hardness 5, 1 hp)."
+page = 119
+
+[[equipment]]
+id = "Summoning Arrow"
+name = "Summoning Arrow"
+cost_gp = 257.0
+weight_lb = 0.15
+type_tags = ["Ammunition", "Arrow", "Magic", "Specific"]
+slot = "none"
+summary = "Transforms mid-flight into a celestial/summoned eagle that attacks the targeted foe for 5 rounds or until slain."
+page = 119

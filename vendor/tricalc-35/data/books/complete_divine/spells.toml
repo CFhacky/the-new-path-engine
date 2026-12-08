@@ -1,0 +1,3259 @@
+format = "gladius.module"
+
+# ==============================================================================
+# D&D 3.5e Complete Divine — Spells (Ch. 7, pp. 149–191) + Spell List Extensions
+# ==============================================================================
+
+[[spells]]
+id = "Anger of the Noonday Sun"
+name = "Anger of the Noonday Sun"
+school = "Evocation"
+descriptors = ["Light"]
+class_levels = { Druid = 6 }
+summary = "V, S; 1 std; 10 ft.; Instantaneous; Reflex negates, SR Yes. 10-ft. burst blinds sighted creatures for 1 min/level and deals 1d6 UV damage/2 CL (max 10d6; 1d6/CL max 10d6 to undead/oozes/fungi)."
+page = 150
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "fixed", fixed_range_feet = 10, duration = "Instantaneous", instantaneous = true, discharged = false, hit_point_damage = true, variable_numeric_effect = true, defense = { save = "reflex", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Awaken (Mass)"
+name = "Awaken (Mass)"
+school = "Transmutation"
+class_levels = { Druid = 8 }
+summary = "V, S, F, XP (250 XP/subject); 24 hr; Medium; Instantaneous; Will negates, SR Yes. Awakens up to 1 animal or tree per 3 CL (within 30 ft. of each other) to sentient 3d6 Int (+1d3 Cha, +2 HD)."
+page = 151
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 250, casting_time = "longer", range = "medium", duration = "Instantaneous", instantaneous = true, discharged = false, hit_point_damage = false, variable_numeric_effect = true, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Bane Bow"
+name = "Bane Bow"
+school = "Evocation"
+class_levels = { Ranger = 4 }
+summary = "V, S; 1 std; Touch; 1 round/level; None, SR No. Touched projectile weapon gains Bane (+2 enhancement, +2d6 damage) against one chosen Favored Enemy type and fires magic-aligned projectiles."
+page = 151
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "touch", duration = "1 round/level", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = true, harmless_or_willing = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Beast Claws"
+name = "Beast Claws"
+school = "Transmutation"
+class_levels = { Cleric = 4, Druid = 3 }
+summary = "V, S, M; 1 std; Personal; 1 hour/level; None, SR No. Transforms hands into two primary claw weapons (1d4 piercing/slashing; +1 enhancement/3 CL, max +5; +1d6 bonus damage if both claws hit)."
+page = 151
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "personal", duration = "1 hour/level", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = true, harmless_or_willing = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Beget Bogun"
+name = "Beget Bogun"
+school = "Conjuration"
+subschool = "Creation"
+class_levels = { Druid = 1 }
+summary = "V, S, M, XP (25 XP); 1 std; Touch; Instantaneous; None, SR No. Animates a prepared Tiny plant construct homunculus (2 HD, fly 50 ft. good) telepathically linked to caster."
+page = 152
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 25, casting_time = "standard", range = "touch", duration = "Instantaneous", instantaneous = true, discharged = false, hit_point_damage = false, variable_numeric_effect = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Bestow Curse (Greater)"
+name = "Bestow Curse (Greater)"
+school = "Transmutation"
+class_levels = { Bard = 6, Cleric = 7, Sorcerer = 7, Wizard = 7 }
+summary = "V, S; 1 std; Touch; Permanent; Will negates, SR Yes. Inflicts a severe curse: -12 to one ability (min 1), -6 to two abilities, -8 on attacks/saves/checks, 25% action chance, or drop one ability to 1; harder to remove than Bestow Curse."
+page = 153
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "touch", duration = "Permanent", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Binding Winds"
+name = "Binding Winds"
+school = "Evocation"
+descriptors = ["Air"]
+class_levels = { Druid = 5 }
+domains = ["Weather"]
+summary = "V, S; 1 std; Medium; Concentration; Reflex negates, SR Yes. Swirling air immobilizes one creature in place, imposes -2 penalty on attacks, and blocks nonmagical ranged attacks in or out."
+page = 153
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "medium", duration = "Concentration", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, defense = { save = "reflex", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Blast of Force"
+name = "Blast of Force"
+school = "Evocation"
+descriptors = ["Force"]
+domains = ["Force"]
+summary = "V, S; 1 std; Medium; Instantaneous; Fortitude partial, SR Yes. Ranged touch ray deals 1d6 force damage/2 CL (max 5d6) and knocks target prone unless it passes a Fortitude save (size/stability bonuses apply)."
+page = 153
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "medium", duration = "Instantaneous", instantaneous = true, discharged = false, hit_point_damage = true, variable_numeric_effect = true, defense = { save = "fortitude", on_save = "partial", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Blessed Aim"
+name = "Blessed Aim"
+school = "Divination"
+descriptors = ["Mind-Affecting"]
+class_levels = { Blackguard = 2, Cleric = 3, Paladin = 2 }
+summary = "V, S; 1 std; 60 ft.; Concentration; Will negates (harmless), SR No. Allies within a 60-ft. spread gain a +2 morale bonus on ranged attack rolls."
+page = 154
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "fixed", fixed_range_feet = 60, duration = "Concentration", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, harmless_or_willing = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Blessing of Bahamut"
+name = "Blessing of Bahamut"
+school = "Abjuration"
+descriptors = ["Good"]
+class_levels = { Paladin = 3 }
+summary = "V, M; 1 std; Personal; 1 round/level; None, SR No. Platinum scales grant DR 10/magic for 1 round/level."
+page = 154
+profile = { verbal = true, somatic = false, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "personal", duration = "1 round/level", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, harmless_or_willing = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Blink (Improved)"
+name = "Blink (Improved)"
+school = "Transmutation"
+class_levels = { Bard = 5, Sorcerer = 5, Wizard = 5 }
+domains = ["Celerity"]
+summary = "V, S; 1 std; Personal; 1 round/level (D); None, SR No. Functions as Blink (50% physical/spell miss chance, strike as invisible), except your own attacks/spells suffer zero miss chance and you can ready to phase out against attacks."
+page = 154
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "personal", duration = "1 round/level (D)", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, harmless_or_willing = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Body of the Sun"
+name = "Body of the Sun"
+school = "Transmutation"
+descriptors = ["Fire"]
+class_levels = { Druid = 2, Sorcerer = 2, Wizard = 2 }
+summary = "V, S, DF; 1 std; 5 ft.; 1 round/level; Reflex half, SR Yes. Emanates bright light and deals 1d4 fire damage/2 CL (max 5d4, Reflex half) each round to adjacent creatures within 5 ft."
+page = 155
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "fixed", fixed_range_feet = 5, duration = "1 round/level", instantaneous = false, discharged = false, hit_point_damage = true, variable_numeric_effect = true, energy = "fire", defense = { save = "reflex", on_save = "half", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Bolt of Glory"
+name = "Bolt of Glory"
+school = "Evocation"
+descriptors = ["Good"]
+domains = ["Glory"]
+summary = "V, S, DF; 1 std; Close; Instantaneous; None, SR Yes. Ranged touch ray of positive energy deals 1d6/CL (max 15d6) to evil outsiders/undead, 1d6/2 CL (max 7d6) to neutral/Prime/elementals, and 0 to good outsiders/celestials."
+page = 155
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "close", duration = "Instantaneous", instantaneous = true, discharged = false, hit_point_damage = true, variable_numeric_effect = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Bolts of Bedevilment"
+name = "Bolts of Bedevilment"
+school = "Enchantment"
+descriptors = ["Mind-Affecting"]
+domains = ["Madness"]
+summary = "V, S; 1 std; Medium; 1 round/level; Will negates, SR Yes. Fire 1 ray/round (ranged touch) dazing a living target for 1d3 rounds on a failed Will save."
+page = 155
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "medium", duration = "1 round/level", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = true, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Bottle of Smoke"
+name = "Bottle of Smoke"
+school = "Conjuration"
+subschool = "Creation"
+class_levels = { Druid = 4, Ranger = 3 }
+summary = "V, S, F (stoppered bottle); 10 min; Touch; 1 hour/level; None, SR No. Conjures a weightless smoke steed (AC 16 + CL, speed 20 ft./CL, carries 1 rider) that disperses if it takes any HP damage."
+page = 155
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "longer", range = "touch", duration = "1 hour/level", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Brain Spider"
+name = "Brain Spider"
+school = "Divination"
+descriptors = ["Mind-Affecting"]
+class_levels = { Cleric = 8 }
+domains = ["Mind"]
+summary = "V, S, M, DF; 1 full rd; Long; 1 minute/level; Will negates, SR Yes. Eavesdrop simultaneously on surface thoughts, memories, or topic-specific knowledge of up to 8 living creatures (standard action per round; implant 1 Suggestion instead)."
+page = 156
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "full_round", range = "long", duration = "1 minute/level", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Brambles"
+name = "Brambles"
+school = "Transmutation"
+class_levels = { Cleric = 2, Druid = 2 }
+summary = "V, S, M; 1 std; Touch; 1 round/level; None, SR No. Wooden bludgeoning melee weapon sprouts thorns: deals piercing + bludgeoning damage with +1 enhancement and +1 damage/CL (max +10)."
+page = 156
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "touch", duration = "1 round/level", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, harmless_or_willing = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Briar Web"
+name = "Briar Web"
+school = "Transmutation"
+class_levels = { Cleric = 3, Druid = 2, Ranger = 2 }
+summary = "V, S, DF; 1 std; Medium; 1 minute/level (D); Reflex negates, SR No. 20-ft.-radius plant growth entangles creatures (Reflex negates, half/quarter speed) and deals 1d4+CL (max +10) piercing damage for moving or casting inside."
+page = 156
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "medium", duration = "1 minute/level (D)", instantaneous = false, discharged = false, hit_point_damage = true, variable_numeric_effect = false, defense = { save = "reflex", on_save = "negates", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Brilliant Aura"
+name = "Brilliant Aura"
+school = "Transmutation"
+class_levels = { Cleric = 8, Druid = 7 }
+summary = "V, S; 1 std; Close; 1 round/level; Will negates (harmless), SR Yes (harmless). Weapons of up to 1 creature/2 CL (within 30 ft.) become Brilliant Energy (+1d6 damage, ignore armor/shield bonuses, cannot harm undead/constructs)."
+page = 157
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "close", duration = "1 round/level", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, harmless_or_willing = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Camouflage"
+name = "Camouflage"
+school = "Transmutation"
+class_levels = { Druid = 1, Ranger = 1 }
+summary = "V, S; 1 std; Personal; 10 minutes/level; None, SR No. Grants a +10 circumstance bonus on Hide checks."
+page = 157
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "personal", duration = "10 minutes/level", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, harmless_or_willing = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Camouflage (Mass)"
+name = "Camouflage (Mass)"
+school = "Transmutation"
+class_levels = { Druid = 4, Ranger = 4 }
+summary = "V, S; 1 std; Medium; 10 minutes/level; None, SR Yes (harmless). All willing subjects within 30 ft. of each other gain a +10 circumstance bonus on Hide checks."
+page = 157
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "medium", duration = "10 minutes/level", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, harmless_or_willing = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Castigate"
+name = "Castigate"
+school = "Evocation"
+descriptors = ["Sonic"]
+class_levels = { Cleric = 4 }
+domains = ["Purification"]
+summary = "V; 1 std; 10 ft.; Instantaneous; Fortitude half, SR Yes. 10-ft. rebuke deals 1d4 sonic damage/CL (max 10d4) to creatures whose alignment differs on both axes, or half that (max 5d4) if differing on one axis; matching alignment unharmed."
+page = 158
+profile = { verbal = true, somatic = false, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "fixed", fixed_range_feet = 10, duration = "Instantaneous", instantaneous = true, discharged = false, hit_point_damage = true, variable_numeric_effect = true, energy = "sonic", defense = { save = "fortitude", on_save = "half", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Chain of Eyes"
+name = "Chain of Eyes"
+school = "Divination"
+class_levels = { Cleric = 3, Druid = 4 }
+summary = "V, S; 1 std; Touch; 1 hour/level; Will negates, SR Yes. Use touched creature's visual sensor; whenever current host touches another creature, transfer sensor along the contact chain (Will negates if unwilling)."
+page = 158
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "touch", duration = "1 hour/level", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Cloudburst"
+name = "Cloudburst"
+school = "Evocation"
+descriptors = ["Water"]
+class_levels = { Druid = 2 }
+summary = "V, S; 1 full rd; Long; 10 minutes/level (D); None, SR No. 100-ft. cylinder downpour imposes -4 on Listen/Search/Spot and ranged attacks, extinguishes unprotected flames, and halves visibility."
+page = 158
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "full_round", range = "long", duration = "10 minutes/level (D)", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Cloudwalkers"
+name = "Cloudwalkers"
+school = "Transmutation"
+descriptors = ["Air"]
+class_levels = { Druid = 7 }
+domains = ["Weather"]
+summary = "V, S, DF; 1 std; Close; 1 hour/level (D); Reflex negates (harmless), SR Yes (harmless). Up to 1 subject/CL gains gaseous cloud soles granting 60-ft. fly speed (good maneuverability) overland."
+page = 159
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "close", duration = "1 hour/level (D)", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, harmless_or_willing = true, defense = { save = "reflex", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Cometfall"
+name = "Cometfall"
+school = "Conjuration"
+subschool = "Creation"
+class_levels = { Cleric = 6, Druid = 6 }
+summary = "V, S, DF; 1 std; Medium; Instantaneous; Reflex half, SR No. 400-lb. icy comet slams into a 5-ft.-radius cylinder dealing 1d6 bludgeoning damage/2 CL (max 10d6, knocking targets prone on failed Reflex) and leaving dense rubble."
+page = 159
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "medium", duration = "Instantaneous", instantaneous = true, discharged = false, hit_point_damage = true, variable_numeric_effect = true, defense = { save = "reflex", on_save = "half", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Contagious Touch"
+name = "Contagious Touch"
+school = "Necromancy"
+class_levels = { Druid = 6 }
+summary = "V, S; 1 std; Personal; 1 round/level; Fortitude negates, SR Yes. Up to 1 melee touch attack/round infects living targets with a chosen Contagion disease (immediate onset, Fortitude negates)."
+page = 159
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "personal", duration = "1 round/level", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = true, defense = { save = "fortitude", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Creeping Cold"
+name = "Creeping Cold"
+school = "Transmutation"
+descriptors = ["Cold"]
+class_levels = { Druid = 2 }
+summary = "V, S, F; 1 std; Close; 3 rounds; Fortitude half, SR Yes. Chills one creature for cumulative 1d6 cold damage in round 1, 2d6 in round 2, and 3d6 in round 3 (Fortitude halves each round)."
+page = 159
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "close", duration = "3 rounds", instantaneous = false, discharged = false, hit_point_damage = true, variable_numeric_effect = true, energy = "cold", defense = { save = "fortitude", on_save = "half", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Creeping Cold (Greater)"
+name = "Creeping Cold (Greater)"
+school = "Transmutation"
+descriptors = ["Cold"]
+class_levels = { Druid = 4 }
+summary = "V, S, F; 1 std; Close; 4+ rounds (1 rd/4 CL above 12th); Fortitude half, SR Yes. Escalating chill deals 1d6 cold in round 1, 2d6 in round 2, 3d6 in round 3, 4d6 in round 4 (+1 round at CL 16/20 up to 6d6; Fortitude halves)."
+page = 160
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "close", duration = "4+ rounds (1 rd/4 CL above 12th)", instantaneous = false, discharged = false, hit_point_damage = true, variable_numeric_effect = true, energy = "cold", defense = { save = "fortitude", on_save = "half", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Crown of Glory"
+name = "Crown of Glory"
+school = "Evocation"
+descriptors = ["Mind-Affecting"]
+domains = ["Glory"]
+summary = "V, S, M (200 gp opal), DF; 1 full rd; 120 ft.; 1 minute/level; Will negates, SR Yes. +4 enhancement to Cha; creatures with <8 HD in 120 ft. stop and listen as Enthrall (Will negates), and allies gain +2 morale on attacks/saves/checks."
+page = 160
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 200, xp_cost = 0, casting_time = "full_round", range = "fixed", fixed_range_feet = 120, duration = "1 minute/level", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Crumble"
+name = "Crumble"
+school = "Transmutation"
+descriptors = ["Earth"]
+class_levels = { Druid = 3 }
+summary = "V, S; 1 std; Medium; Instantaneous; Fortitude partial, SR Yes. Erodes nonliving manufactured structures, objects, or constructs (up to 10-ft. cube/CL), dealing 1d6 damage/CL (max 15d6) ignoring hardness."
+page = 160
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "medium", duration = "Instantaneous", instantaneous = true, discharged = false, hit_point_damage = true, variable_numeric_effect = true, defense = { save = "fortitude", on_save = "partial", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Curse of Ill Fortune"
+name = "Curse of Ill Fortune"
+school = "Transmutation"
+class_levels = { Blackguard = 2, Cleric = 2 }
+summary = "V, S, DF; 1 std; Medium; 1 minute/level; Will negates, SR Yes. Living target suffers a -3 profane penalty on attack rolls, saving throws, ability checks, and skill checks (removed as Bestow Curse)."
+page = 160
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "medium", duration = "1 minute/level", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Curse of Lycanthropy"
+name = "Curse of Lycanthropy"
+school = "Necromancy"
+descriptors = ["Evil"]
+domains = ["Pestilence"]
+summary = "V, S, M, DF; 1 std; Touch; Permanent; Fortitude negates, SR Yes. Melee touch infects humanoid or giant with afflicted lycanthropy matching animal blood component (Fortitude negates)."
+page = 160
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "touch", duration = "Permanent", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, defense = { save = "fortitude", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Dance of the Unicorn"
+name = "Dance of the Unicorn"
+school = "Abjuration"
+class_levels = { Druid = 5 }
+domains = ["Purification"]
+summary = "V, S; 1 std; Personal; 1 minute/level; None, SR No. 5-ft.-radius purifying mist washes away smoke, fog, airborne toxins, and inhaled poisons around caster."
+page = 161
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "personal", duration = "1 minute/level", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, harmless_or_willing = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Death Pact"
+name = "Death Pact"
+school = "Necromancy"
+descriptors = ["Evil"]
+class_levels = { Cleric = 8 }
+domains = ["Pact"]
+summary = "V, S, M, DF, XP (250 XP); 10 min; Touch; Permanent until triggered; None, SR No. Subject loses -2 Con while active; if slain, automatically receives True Resurrection 1 round later."
+page = 161
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 250, casting_time = "longer", range = "touch", duration = "Permanent until triggered", instantaneous = false, discharged = true, hit_point_damage = false, variable_numeric_effect = false, harmless_or_willing = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Decomposition"
+name = "Decomposition"
+school = "Necromancy"
+class_levels = { Druid = 2 }
+summary = "V, S, DF; 1 std; 50 ft.; 1 round/level; None, SR Yes. 50-ft. emanation causes wounded foes' injuries to fester for 1 additional point of HP loss each round until healed above max or stabilized (DC 15 Heal)."
+page = 161
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "fixed", fixed_range_feet = 50, duration = "1 round/level", instantaneous = false, discharged = false, hit_point_damage = true, variable_numeric_effect = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Deific Vengeance"
+name = "Deific Vengeance"
+school = "Conjuration"
+subschool = "Summoning"
+class_levels = { Cleric = 2 }
+domains = ["Purification"]
+summary = "V, S, DF; 1 std; Close; Instantaneous; Will half, SR Yes. Divine punishment deals 1d6 damage/2 CL (max 5d6), or 1d6/CL (max 10d6) against undead (Will half)."
+page = 162
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "close", duration = "Instantaneous", instantaneous = true, discharged = false, hit_point_damage = true, variable_numeric_effect = true, defense = { save = "will", on_save = "half", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Detect Favored Enemy"
+name = "Detect Favored Enemy"
+school = "Divination"
+class_levels = { Ranger = 1 }
+summary = "V, S, DF; 1 std; 60 ft.; Concentration, up to 10 min/level (D); None, SR No. 60-ft. radius/cone detects presence, count, and exact squares of creatures belonging to your Favored Enemy categories over 3 rounds."
+page = 162
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "fixed", fixed_range_feet = 60, duration = "Concentration, up to 10 min/level (D)", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Divine Agility"
+name = "Divine Agility"
+school = "Transmutation"
+class_levels = { Cleric = 5 }
+summary = "V, S; 1 std; Touch; 1 round/level; Will negates (harmless), SR Yes (harmless). Grants touched living creature a +10 enhancement bonus to Dexterity, Spring Attack feat, and Reflex save bonus equal to a Rogue of your CL."
+page = 162
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "touch", duration = "1 round/level", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, harmless_or_willing = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Divine Sacrifice"
+name = "Divine Sacrifice"
+school = "Evocation"
+class_levels = { Blackguard = 1, Paladin = 1 }
+summary = "V, S; 1 std; Personal; 1 round/level or until discharged; None, SR No. Sacrifice up to 10 HP (in 2-HP increments) before first attack of round: deals +1d6 divine damage per 2 HP sacrificed (up to +5d6; HP still lost on a miss)."
+page = 163
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "personal", duration = "1 round/level or until discharged", instantaneous = false, discharged = true, hit_point_damage = true, variable_numeric_effect = true, harmless_or_willing = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Doomtide"
+name = "Doomtide"
+school = "Illusion"
+subschool = "Pattern"
+descriptors = ["Mind-Affecting"]
+class_levels = { Cleric = 4 }
+summary = "V, S, DF; 1 std; 80 ft.; 1 round/level; Will negates, SR Yes. Eight 10-ft. cubes of black mist block sight beyond 5 ft. and daze creatures inside (Will negates daze; caster and 1 chosen ally/2 CL see and act normally)."
+page = 163
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "fixed", fixed_range_feet = 80, duration = "1 round/level", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Dragonbreath"
+name = "Dragonbreath"
+school = "Evocation"
+descriptors = ["Acid", "Cold", "Electricity", "Fire"]
+class_levels = { Cleric = 5, Sorcerer = 5, Wizard = 5 }
+summary = "V, S, M/DF; 1 std; Personal; 1 round/level; Reflex half, SR Yes. Choose one true dragon type on casting: unleash its breath weapon (30-ft. cone or 60-ft. line: 1d8 energy/2 CL max 10d8, or metallic status breath; 1d4-round recharge)."
+page = 164
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "personal", duration = "1 round/level", instantaneous = false, discharged = false, hit_point_damage = true, variable_numeric_effect = true, defense = { save = "reflex", on_save = "half", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Dream Sight"
+name = "Dream Sight"
+school = "Divination"
+domains = ["Dream"]
+summary = "S, DF; 1 full rd; Personal; 1 minute/level (D); None, SR No. Fall unconscious and project an invisible incorporeal dream-spirit sensor moving at 100 ft./round with full visual/auditory perception."
+page = 164
+profile = { verbal = false, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "full_round", range = "personal", duration = "1 minute/level (D)", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Energy Vortex"
+name = "Energy Vortex"
+school = "Evocation"
+descriptors = ["Acid", "Cold", "Electricity", "Fire", "Sonic"]
+class_levels = { Cleric = 3, Druid = 3 }
+summary = "V, S; 1 std; 20 ft.; Instantaneous; Reflex half, SR Yes. 20-ft.-radius burst centered on caster deals 1d8+1/CL (max +10) chosen energy damage (or 2d8+2/CL max +20 to others if caster accepts damage without energy immunity)."
+page = 164
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "fixed", fixed_range_feet = 20, duration = "Instantaneous", instantaneous = true, discharged = false, hit_point_damage = true, variable_numeric_effect = true, defense = { save = "reflex", on_save = "half", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Enveloping Cocoon"
+name = "Enveloping Cocoon"
+school = "Evocation"
+descriptors = ["Force"]
+class_levels = { Druid = 6 }
+summary = "V, S, M; 1 std; Medium; 1 round/level (D); Reflex negates, SR Yes. Encases Large or smaller creature in a force cocoon (hardness 10, 10 HP/CL), preventing movement/line of effect; you may channel one linked nature/disease/healing spell into it."
+page = 164
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "medium", duration = "1 round/level (D)", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, defense = { save = "reflex", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Fire Wings"
+name = "Fire Wings"
+school = "Transmutation"
+descriptors = ["Fire"]
+class_levels = { Druid = 3 }
+summary = "V, S, M, F (150 gp golden amulet); 1 full rd; Personal; 10 minutes/level (D); None, SR No. Transforms arms into flaming wings (fly 60 ft. good, cannot cast somatic spells or hold items; unarmed wing buffets deal 2d6 fire damage)."
+page = 165
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 150, xp_cost = 0, casting_time = "full_round", range = "personal", duration = "10 minutes/level (D)", instantaneous = false, discharged = false, hit_point_damage = true, variable_numeric_effect = true, energy = "fire", harmless_or_willing = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Fires of Purity"
+name = "Fires of Purity"
+school = "Evocation"
+descriptors = ["Fire"]
+class_levels = { Druid = 6, Sorcerer = 6, Wizard = 6 }
+domains = ["Purification"]
+summary = "V, S, DF; 1 std; Touch; 1 round/level; Reflex negates (harmless), SR Yes (harmless). Subject bursts into harmless flame: melee hits deal +1d6 fire, attackers striking subject take 1d6+CL (max +15) fire, and subject gains fire resistance 15."
+page = 165
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "touch", duration = "1 round/level", instantaneous = false, discharged = false, hit_point_damage = true, variable_numeric_effect = false, energy = "fire", harmless_or_willing = true, defense = { save = "reflex", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Flame of Faith"
+name = "Flame of Faith"
+school = "Evocation"
+descriptors = ["Fire"]
+class_levels = { Cleric = 3, Paladin = 2 }
+summary = "V, S, M; 1 std; Touch; 1 round/level; None, SR No. Normal or masterwork weapon touched becomes a +1 flaming burst weapon for 1 round/level."
+page = 166
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "touch", duration = "1 round/level", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = true, energy = "fire", harmless_or_willing = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Golden Barding"
+name = "Golden Barding"
+school = "Conjuration"
+subschool = "Creation"
+descriptors = ["Force"]
+class_levels = { Paladin = 1 }
+summary = "V, DF; 1 std; Touch; 1 hour/level; Will negates (harmless), SR Yes (harmless). Sheathes special mount in weightless luminous force barding (+4 armor bonus to AC, zero armor check penalty, effective vs. incorporeal touch)."
+page = 166
+profile = { verbal = true, somatic = false, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "touch", duration = "1 hour/level", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, harmless_or_willing = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Implacable Pursuer"
+name = "Implacable Pursuer"
+school = "Divination"
+class_levels = { Blackguard = 4, Ranger = 4 }
+summary = "V, S; 1 min; Long; 1 hour/level (D); Will negates, SR Yes. Continuously reveals exact direction and movement state of one known/tracked quarry within 1 mile/CL (Will save retry every hour)."
+page = 166
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "longer", range = "long", duration = "1 hour/level (D)", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Infestation of Maggots"
+name = "Infestation of Maggots"
+school = "Necromancy"
+class_levels = { Druid = 3 }
+summary = "V, S, M; 1 std; Touch; 1 round/2 levels; Fortitude negates, SR Yes. Melee touch infests living creature with burrowing maggots dealing 1d4 Con damage each round (Fortitude each round ends; Remove Disease/Heal cures)."
+page = 166
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "touch", duration = "1 round/2 levels", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = true, defense = { save = "fortitude", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Languor"
+name = "Languor"
+school = "Transmutation"
+class_levels = { Druid = 4 }
+summary = "V, S; 1 std; Close; 1 round/level; Will negates, SR Yes. Ranged touch ray slows target as Slow and imposes a cumulative -1d6-1 enhancement penalty to Strength per 2 CL (max -6, min Str 1) on a failed Will save."
+page = 167
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "close", duration = "1 round/level", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = true, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Last Breath"
+name = "Last Breath"
+school = "Transmutation"
+class_levels = { Druid = 4 }
+summary = "V, S, M (500 gp oils); 1 std; Touch; Instantaneous; None, SR Yes (harmless). Restores life as Reincarnate to a creature dead no more than 1 round, with zero level or Constitution loss (stabilizes at 0 HP)."
+page = 167
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 500, xp_cost = 0, casting_time = "standard", range = "touch", duration = "Instantaneous", instantaneous = true, discharged = false, hit_point_damage = false, variable_numeric_effect = false, harmless_or_willing = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Maddening Scream"
+name = "Maddening Scream"
+school = "Enchantment"
+subschool = "Compulsion"
+descriptors = ["Mind-Affecting"]
+class_levels = { Sorcerer = 8, Wizard = 8 }
+domains = ["Madness"]
+summary = "V; 1 std; Touch; 1d4+1 rounds; None, SR Yes. Subject jabbers and leaps uncontrollably: -4 AC, no shield, Reflex saves only on natural 20, cannot hold items or cast spells."
+page = 168
+profile = { verbal = true, somatic = false, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "touch", duration = "1d4+1 rounds", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Maelstrom"
+name = "Maelstrom"
+school = "Conjuration"
+subschool = "Creation"
+descriptors = ["Water"]
+class_levels = { Druid = 8 }
+summary = "V, S, DF; 1 full rd; Long; 1 round/level; Reflex negates, SR No. 60-ft.-radius whirlpool in deep water pulls creatures/vessels inward (Swim/Reflex negates), dealing 3d8 bludgeoning damage/round at vortex center before submerging them."
+page = 168
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "full_round", range = "long", duration = "1 round/level", instantaneous = false, discharged = false, hit_point_damage = true, variable_numeric_effect = true, defense = { save = "reflex", on_save = "negates", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Mark of the Hunter"
+name = "Mark of the Hunter"
+school = "Divination"
+class_levels = { Ranger = 3 }
+summary = "V, S, M; 1 std; Medium; 10 minutes/level; Will negates, SR Yes. Radiant rune marks one Favored Enemy: +4 bonus on Survival tracking, target loses camouflage/concealment, and all allies gain your Favored Enemy damage bonus against it."
+page = 168
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "medium", duration = "10 minutes/level", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Miasma"
+name = "Miasma"
+school = "Transmutation"
+descriptors = ["Air"]
+class_levels = { Druid = 6 }
+summary = "V, S, DF; 1 std; Close; 3 rounds/level; Fortitude negates, SR Yes. Fills target's mouth and airways with unbreathable gas: must hold breath (2x Con rounds) before making escalating Constitution suffocation checks; blocks verbal speech/casting."
+page = 168
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "close", duration = "3 rounds/level", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, defense = { save = "fortitude", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Monstrous Thrall"
+name = "Monstrous Thrall"
+school = "Enchantment"
+subschool = "Compulsion"
+descriptors = ["Mind-Affecting"]
+domains = ["Domination"]
+summary = "V, S, XP (100 XP/target HD); 1 std; Medium; Permanent; Will negates, SR Yes. Permanently enslaves any living creature up to 2x CL HD as Dominate Monster (+4 save if self-destructive command)."
+page = 169
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 500, casting_time = "standard", range = "medium", duration = "Permanent", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Murderous Mist"
+name = "Murderous Mist"
+school = "Conjuration"
+subschool = "Creation"
+class_levels = { Druid = 4 }
+summary = "V, S; 1 std; Close; 1 round/level; Reflex half, SR No. 30-ft. cloud of scalding steam obscures sight, deals 2d6 damage initially (Reflex halves and avoids permanent blindness), and deals 1d6/round thereafter."
+page = 169
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "close", duration = "1 round/level", instantaneous = false, discharged = false, hit_point_damage = true, variable_numeric_effect = true, defense = { save = "reflex", on_save = "half", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Nature's Avatar"
+name = "Nature's Avatar"
+school = "Transmutation"
+class_levels = { Druid = 9 }
+summary = "V, S, DF; 1 std; Touch; 1 minute/level; Will negates (harmless), SR Yes (harmless). Animal ally touched gains +10 morale on attack/damage rolls, +1d8 temp HP/CL, and Haste (+30 ft. speed, extra attack)."
+page = 170
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "touch", duration = "1 minute/level", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = true, harmless_or_willing = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Naturewatch"
+name = "Naturewatch"
+school = "Necromancy"
+class_levels = { Druid = 0, Ranger = 1 }
+summary = "S; 1 std; 30 ft.; 10 minutes/level; None, SR No. 30-ft. cone functions as Deathwatch restricted to animals and plants (healthy, wounded, <=3 HP, dead, or undead/construct)."
+page = 170
+profile = { verbal = false, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "fixed", fixed_range_feet = 30, duration = "10 minutes/level", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Nimbus of Light"
+name = "Nimbus of Light"
+school = "Evocation"
+descriptors = ["Light"]
+class_levels = { Cleric = 1 }
+domains = ["Purification"]
+summary = "V, S, DF; 1 std; Personal; 1 minute/level or until discharged (D); None, SR Yes. Shines bright light (30 ft.); discharge as a standard-action ranged touch ray dealing 1d8 + 1/round accumulated radiant damage (max +CL)."
+page = 170
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "personal", duration = "1 minute/level or until discharged (D)", instantaneous = false, discharged = true, hit_point_damage = true, variable_numeric_effect = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Obedient Avalanche"
+name = "Obedient Avalanche"
+school = "Conjuration"
+subschool = "Creation"
+descriptors = ["Cold"]
+domains = ["Cold"]
+summary = "V, S; 1 std; Medium; Instantaneous; Reflex half, SR No. 20-ft.-radius center deals 1d8 bludgeoning + 1d6 cold/2 CL (max 10d8+10d6) and buries victims; 20-to-40-ft. fringe deals half damage and pushes targets outward."
+page = 170
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "medium", duration = "Instantaneous", instantaneous = true, discharged = false, hit_point_damage = true, variable_numeric_effect = true, energy = "cold", defense = { save = "reflex", on_save = "half", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Omen of Peril"
+name = "Omen of Peril"
+school = "Divination"
+class_levels = { Cleric = 1, Druid = 1, Ranger = 1 }
+domains = ["Liberation"]
+summary = "V, F (25 gp engraved sticks); 1 std; Personal; Instantaneous; None, SR No. 70% + 1%/CL (max 90%) accuracy gauges danger of next hour's journey as Safety, Peril, or Great Danger."
+page = 171
+profile = { verbal = true, somatic = false, material_or_focus = true, material_cost_gp = 25, xp_cost = 0, casting_time = "standard", range = "personal", duration = "Instantaneous", instantaneous = true, discharged = false, hit_point_damage = false, variable_numeric_effect = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Otyugh Swarm"
+name = "Otyugh Swarm"
+school = "Conjuration"
+subschool = "Creation"
+domains = ["Pestilence"]
+summary = "V, S, M; 1 full rd; Medium; Instantaneous; None, SR No. Creates 3d4 normal otyughs (or 1d3+1 Huge 12-HD otyughs) out of refuse and offal; uncommanded after creation."
+page = 172
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "full_round", range = "medium", duration = "Instantaneous", instantaneous = true, discharged = false, hit_point_damage = false, variable_numeric_effect = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Pavilion of Grandeur"
+name = "Pavilion of Grandeur"
+school = "Conjuration"
+subschool = "Creation"
+domains = ["Creation"]
+summary = "V, S, DF; 10 min; Close; 1 day/level + 12 hr (D); None, SR No. Raises a warded silken pavilion housing 12 people/CL with planar comfort and a daily Heroes' Feast banquet."
+page = 172
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "longer", range = "close", duration = "1 day/level + 12 hr (D)", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Phantasmal Decoy"
+name = "Phantasmal Decoy"
+school = "Illusion"
+subschool = "Phantasm"
+descriptors = ["Mind-Affecting"]
+class_levels = { Druid = 4, Ranger = 3 }
+summary = "V, S; 1 std; Medium; 1 round/level; Will negates, SR Yes. Mental decoy visible only to one target (AC 20, HP = 2x CL) lures its attacks until disbelieved (Will save on each hit)."
+page = 172
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "medium", duration = "1 round/level", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Phantasmal Disorientation"
+name = "Phantasmal Disorientation"
+school = "Illusion"
+subschool = "Phantasm"
+descriptors = ["Mind-Affecting"]
+class_levels = { Druid = 6 }
+summary = "V, S; 1 std; Medium; 10 minutes/level; Will negates, SR Yes. Scrambles subject's directional senses: every movement moves in a random compass direction and ranged attacks auto-miss unless Will save succeeds."
+page = 172
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "medium", duration = "10 minutes/level", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Phantom Bear"
+name = "Phantom Bear"
+school = "Conjuration"
+subschool = "Creation"
+class_levels = { Druid = 9 }
+summary = "V, S, DF; 1 full rd; Medium; Concentration, up to 1 round/level; None, SR No. Conjures a spectral Huge guardian bear (20 HD, AC 30, 190 HP, DR 10/magic, SR 27, 2 claws +26 2d6+13, bite +21 4d6+6, Improved Grab)."
+page = 173
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "full_round", range = "medium", duration = "Concentration, up to 1 round/level", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Phantom Stag"
+name = "Phantom Stag"
+school = "Conjuration"
+subschool = "Creation"
+class_levels = { Druid = 5 }
+summary = "V, S; 1 full rd; 0 ft.; 1 hour/level (D); None, SR No. Conjures a quasi-real Large stag steed/ally (speed 20 ft./CL max 300 ft.; water walk at CL 12, air walk at CL 14, etherealness 1 min/day at CL 18; gore 1d8+6)."
+page = 174
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "full_round", range = "fixed", fixed_range_feet = 0, duration = "1 hour/level (D)", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Phantom Wolf"
+name = "Phantom Wolf"
+school = "Conjuration"
+subschool = "Creation"
+class_levels = { Druid = 8 }
+summary = "V, S, DF; 1 full rd; Medium; Concentration, up to 1 round/level; None, SR No. Conjures a spectral Large dire wolf (16 HD, AC 27, 136 HP, DR 10/magic, SR 24, bite +20 2d6+13 + trip, blinding howl 30 ft.)."
+page = 174
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "full_round", range = "medium", duration = "Concentration, up to 1 round/level", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Plague of Rats"
+name = "Plague of Rats"
+school = "Conjuration"
+subschool = "Summoning"
+domains = ["Pestilence"]
+summary = "V, S, DF; 1 full rd; Medium; 1 round/level; None, SR No. Summons 1 rat swarm per 4 CL (max 5 swarms) filling contiguous 10-ft. squares under caster's direction."
+page = 174
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "full_round", range = "medium", duration = "1 round/level", instantaneous = false, discharged = false, hit_point_damage = true, variable_numeric_effect = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Poison Thorns"
+name = "Poison Thorns"
+school = "Transmutation"
+class_levels = { Druid = 5 }
+summary = "V; 1 std; Personal; 1 round/level; Fortitude negates, SR No. Sprout venomous spines: non-reach melee attackers and grapplers take 1d4+5 piercing damage plus poison (Fortitude negates, 1d4 Str/1d4 Str)."
+page = 175
+profile = { verbal = true, somatic = false, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "personal", duration = "1 round/level", instantaneous = false, discharged = false, hit_point_damage = true, variable_numeric_effect = true, defense = { save = "fortitude", on_save = "negates", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Probe Thoughts"
+name = "Probe Thoughts"
+school = "Divination"
+descriptors = ["Mind-Affecting"]
+class_levels = { Sorcerer = 6, Wizard = 6 }
+domains = ["Mind"]
+summary = "V, S; 1 min; Close; Concentration; Fortitude negates, SR Yes. Read deep memories and exact answers to 1 mental question/round from a living target (Fortitude negates; Will save conceals specific answers)."
+page = 176
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "longer", range = "close", duration = "Concentration", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, defense = { save = "fortitude", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Quill Blast"
+name = "Quill Blast"
+school = "Conjuration"
+subschool = "Creation"
+class_levels = { Druid = 5 }
+summary = "V, S, M; 1 std; 20 ft.; Instantaneous; Reflex half, SR Yes. 20-ft. burst launches 1d6 quills (Small/Medium, more on Larger) per target dealing 1d6 piercing each and imposing cumulative -1 attacks/saves/checks until extracted (Reflex halves quills)."
+page = 176
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "fixed", fixed_range_feet = 20, duration = "Instantaneous", instantaneous = true, discharged = false, hit_point_damage = true, variable_numeric_effect = true, defense = { save = "reflex", on_save = "half", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Recitation"
+name = "Recitation"
+school = "Conjuration"
+subschool = "Creation"
+class_levels = { Cleric = 4 }
+domains = ["Purification"]
+summary = "V, S, DF; 1 std; 60 ft.; 1 round/level; None, SR Yes (harmless). Allies within 60 ft. gain +2 luck on attack rolls and saving throws (+3 if they worship your patron deity), while enemies in 60 ft. take -2 on attacks and saves."
+page = 176
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "fixed", fixed_range_feet = 60, duration = "1 round/level", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, harmless_or_willing = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Rejuvenation Cocoon"
+name = "Rejuvenation Cocoon"
+school = "Conjuration"
+subschool = "Healing"
+class_levels = { Druid = 5 }
+summary = "V, S, M; 1 std; Touch; 2 rounds; Will negates (harmless), SR Yes (harmless). Force cocoon (hardness 10, 10 HP/CL) shields touched ally for 2 rounds, healing CL HP/round (max 15/rd) and purging poison and disease on completion."
+page = 177
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "touch", duration = "2 rounds", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = true, harmless_or_willing = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Renewal Pact"
+name = "Renewal Pact"
+school = "Conjuration"
+subschool = "Healing"
+class_levels = { Cleric = 7 }
+domains = ["Pact"]
+summary = "V, S, M (500 gp gem), DF; 10 min; Touch; Permanent until triggered; Will negates (harmless), SR Yes (harmless). Dormant ward triggers 1 round after subject suffers ability drain/damage, negative levels, exhaustion, blindness, deafness, poison, disease, or Insanity: cures conditions and heals 4d8+CL (max +20) HP."
+page = 177
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 500, xp_cost = 0, casting_time = "longer", range = "touch", duration = "Permanent until triggered", instantaneous = false, discharged = true, hit_point_damage = false, variable_numeric_effect = true, harmless_or_willing = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Resurgence"
+name = "Resurgence"
+school = "Abjuration"
+class_levels = { Blackguard = 1, Cleric = 1, Paladin = 1 }
+summary = "V, S, DF; 1 std; Touch; Instantaneous; Will negates (harmless), SR Yes (harmless). Grants touched creature an immediate second saving throw against one ongoing spell, spell-like, or supernatural effect at its original DC."
+page = 177
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "touch", duration = "Instantaneous", instantaneous = true, discharged = false, hit_point_damage = false, variable_numeric_effect = false, harmless_or_willing = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Resurgence (Mass)"
+name = "Resurgence (Mass)"
+school = "Abjuration"
+class_levels = { Blackguard = 3, Cleric = 3, Paladin = 3 }
+summary = "V, S, DF; 1 std; Close; Instantaneous; Will negates (harmless), SR Yes (harmless). Up to 1 ally/CL (within 30 ft.) immediately receives a fresh saving throw against one ongoing magical effect."
+page = 177
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "close", duration = "Instantaneous", instantaneous = true, discharged = false, hit_point_damage = false, variable_numeric_effect = false, harmless_or_willing = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Revenance"
+name = "Revenance"
+school = "Conjuration"
+subschool = "Healing"
+class_levels = { Bard = 6, Blackguard = 4, Cleric = 4, Paladin = 4 }
+summary = "V, S, DF; 1 std; Touch; 1 minute/level; None, SR Yes (harmless). Temporarily revives a slain ally (dead <=1 round/CL) at half max HP for 1 min/CL with no level loss, returning to death when duration expires."
+page = 178
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "touch", duration = "1 minute/level", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, harmless_or_willing = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Righteous Wrath of the Faithful"
+name = "Righteous Wrath of the Faithful"
+school = "Enchantment"
+subschool = "Compulsion"
+descriptors = ["Mind-Affecting"]
+class_levels = { Cleric = 5 }
+domains = ["Purification"]
+summary = "V, S, DF; 1 std; 30 ft.; 1 round/level; None, SR Yes (harmless). Allies within 30 ft. gain 1 extra melee attack at highest BAB on a full attack plus +3 morale on melee attack/damage rolls and 1d8 temp HP (co-religionists gain fervor; non-worshipers gain +2 morale)."
+page = 178
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "fixed", fixed_range_feet = 30, duration = "1 round/level", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = true, harmless_or_willing = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Sacred Haven"
+name = "Sacred Haven"
+school = "Abjuration"
+descriptors = ["Good"]
+class_levels = { Paladin = 4 }
+summary = "V, S, DF; 1 std; Touch; 1 minute/level; Will negates (harmless), SR Yes (harmless). Subject gains +2 sacred bonus to AC, retains Dex bonus when flat-footed, establishes Status link with caster, and lets caster cast Close-range Lay on Hands on subject."
+page = 178
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "touch", duration = "1 minute/level", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, harmless_or_willing = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Sandblast"
+name = "Sandblast"
+school = "Evocation"
+descriptors = ["Earth"]
+class_levels = { Druid = 1 }
+summary = "V, S, DF; 1 std; 10 ft.; Instantaneous; Reflex half, SR Yes. 10-ft. semicircular spray of abrasive sand deals 1d6 nonlethal damage and stuns targets for 1 round (Reflex halves damage and negates stun)."
+page = 178
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "fixed", fixed_range_feet = 10, duration = "Instantaneous", instantaneous = true, discharged = false, hit_point_damage = true, variable_numeric_effect = true, defense = { save = "reflex", on_save = "half", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Scent"
+name = "Scent"
+school = "Transmutation"
+class_levels = { Druid = 2, Ranger = 2, Sorcerer = 2, Wizard = 2 }
+summary = "V, S, M; 1 std; Touch; 10 minutes/level; Will negates (harmless), SR Yes (harmless). Subject gains the Scent extraordinary ability (detect foes within 30 ft., 60 ft. upwind, 15 ft. downwind, track by odor)."
+page = 178
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "touch", duration = "10 minutes/level", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, harmless_or_willing = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Scourge"
+name = "Scourge"
+school = "Necromancy"
+descriptors = ["Evil"]
+domains = ["Pestilence"]
+summary = "V, S, F, DF; 1 std; Long; Instantaneous; Fortitude negates, SR Yes. Infects up to 1 target/CL (within 30 ft.) with unnaturally virulent disease dealing 1d6 Str and 1d6 Con damage immediately and daily (Fortitude negates)."
+page = 179
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "long", duration = "Instantaneous", instantaneous = true, discharged = false, hit_point_damage = false, variable_numeric_effect = true, defense = { save = "fortitude", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Shadow Landscape"
+name = "Shadow Landscape"
+school = "Illusion"
+subschool = "Shadow"
+class_levels = { Druid = 9 }
+summary = "V, S, DF; 1 hr; Long; 1 day/level (D); Reflex partial, SR Yes. Reshapes a 1-mile-radius wilderness into Plane of Shadow terrain: disorients non-allies, halves speed, creates shadow hazards, and empowers local animals as shadow creatures."
+page = 180
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "longer", range = "long", duration = "1 day/level (D)", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, defense = { save = "reflex", on_save = "partial", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Slime Wave"
+name = "Slime Wave"
+school = "Conjuration"
+subschool = "Summoning"
+class_levels = { Cleric = 7, Druid = 7 }
+summary = "V, S, M; 1 std; Close; 1 round/level; Reflex negates, SR No. 15-ft. spread wave of green slime coats creatures and objects on a failed Reflex save, dealing 1d6 Con drain/round to flesh or 2d6 acid/round to wood/metal until scraped/burned off."
+page = 180
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "close", duration = "1 round/level", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = true, defense = { save = "reflex", on_save = "negates", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Spell Resistance (Mass)"
+name = "Spell Resistance (Mass)"
+school = "Abjuration"
+class_levels = { Cleric = 7 }
+summary = "V, S, DF; 1 std; Close; 1 minute/level; Will negates (harmless), SR Yes (harmless). Up to 1 creature/CL (within 30 ft.) gains spell resistance equal to 12 + caster level."
+page = 181
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "close", duration = "1 minute/level", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, harmless_or_willing = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Spikes"
+name = "Spikes"
+school = "Transmutation"
+class_levels = { Cleric = 3, Druid = 3 }
+summary = "V, S, M; 1 std; Touch; 1 hour/level; None, SR No. Wooden bludgeoning melee weapon grows iron-hard spikes: deals piercing + bludgeoning damage, doubles threat range, and gains +2 enhancement and +1 damage/CL (max +10)."
+page = 181
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "touch", duration = "1 hour/level", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, harmless_or_willing = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Spiritual Chariot"
+name = "Spiritual Chariot"
+school = "Conjuration"
+subschool = "Creation"
+descriptors = ["Force"]
+class_levels = { Blackguard = 4, Paladin = 4 }
+summary = "V, S, DF; 1 std; Close; 1 hour/level (D); None, SR No. Conjures a spectral force chariot hitched to your special mount (carries driver + up to 6 passengers; grants +4 cover AC and Reflex saves to riders; ignores terrain penalties)."
+page = 181
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "close", duration = "1 hour/level (D)", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Stalwart Pact"
+name = "Stalwart Pact"
+school = "Evocation"
+class_levels = { Cleric = 5 }
+domains = ["Pact"]
+summary = "V, S, M (250 gp incense), DF, XP (50 XP); 10 min; Touch; Permanent until triggered, then 1 round/level; Will negates (harmless), SR Yes (harmless). Triggers automatically when subject drops to <=50% max HP: grants 5 temp HP/2 CL (max 35), DR 5/magic, and +2 luck on saves and melee damage for 1 round/CL."
+page = 181
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 250, xp_cost = 50, casting_time = "longer", range = "touch", duration = "Permanent until triggered, then 1 round/level", instantaneous = false, discharged = true, hit_point_damage = false, variable_numeric_effect = true, harmless_or_willing = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Standing Wave"
+name = "Standing Wave"
+school = "Transmutation"
+descriptors = ["Water"]
+class_levels = { Druid = 3 }
+summary = "V, S, DF; 1 std; Close; 10 minutes/level (D); Reflex negates, SR Yes. Raises a cresting wave carrying a Huge or smaller vessel or swimmer at 60 ft./round across open water."
+page = 182
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "close", duration = "10 minutes/level (D)", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, defense = { save = "reflex", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Storm of Elemental Fury"
+name = "Storm of Elemental Fury"
+school = "Conjuration"
+subschool = "Summoning"
+class_levels = { Druid = 7 }
+summary = "V, S; 1 full rd; Long; Concentration (max 4 rounds) (D); Reflex half, SR Yes. 40-ft.-radius cylinder storm: Rd 1 windstorm knocks down/blocks ranged; Rd 2 rock hail deals 5d6 bludgeoning (no save); Rd 3 deluge halves speed; Rd 4 flames deal 1d6 fire/CL (max 15d6, Reflex half)."
+page = 182
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "full_round", range = "long", duration = "Concentration (max 4 rounds) (D)", instantaneous = false, discharged = false, hit_point_damage = true, variable_numeric_effect = true, defense = { save = "reflex", on_save = "half", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Storm Tower"
+name = "Storm Tower"
+school = "Abjuration"
+descriptors = ["Air", "Electricity", "Water"]
+class_levels = { Druid = 7 }
+summary = "V, S; 1 full rd; Long; 1 round/level (D); Fortitude negates, SR Yes. 20-ft.-radius x 100-ft.-high thundercloud tower absorbs all electricity, blocks ranged weapons, grants Magic Circle against Evil, and forces Fortitude saves to enter."
+page = 182
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "full_round", range = "long", duration = "1 round/level (D)", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, defense = { save = "fortitude", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Stormrage"
+name = "Stormrage"
+school = "Transmutation"
+descriptors = ["Electricity"]
+class_levels = { Cleric = 8, Druid = 8 }
+summary = "V, S, DF; 1 std; Personal; 1 minute/level (D); None, SR No. Gain 40-ft. flight (good), wind/thrown-weapon immunity, and standard-action 100-ft. eye lightning rays dealing 1d6 electricity/2 CL (max 10d6)."
+page = 182
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "personal", duration = "1 minute/level (D)", instantaneous = false, discharged = false, hit_point_damage = true, variable_numeric_effect = true, energy = "electricity", harmless_or_willing = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Subvert Planar Essence"
+name = "Subvert Planar Essence"
+school = "Transmutation"
+class_levels = { Cleric = 5, Sorcerer = 6, Wizard = 6 }
+summary = "V, S, M, DF; 1 std; Medium; 1 round/level; Fortitude negates, SR Yes. Reduces target outsider's damage reduction by 10 and lowers its spell resistance by 10 (min 0) on a failed Fortitude save."
+page = 183
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "medium", duration = "1 round/level", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, defense = { save = "fortitude", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Telepathic Bond (Lesser)"
+name = "Telepathic Bond (Lesser)"
+school = "Divination"
+descriptors = ["Mind-Affecting"]
+class_levels = { Cleric = 3, Sorcerer = 3, Wizard = 3 }
+domains = ["Mind"]
+summary = "V, S; 1 std; 30 ft.; 10 minutes/level; None, SR No. Establishes two-way mental communication across any on-plane distance between you and one willing creature with Int 6+."
+page = 183
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "fixed", fixed_range_feet = 30, duration = "10 minutes/level", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, harmless_or_willing = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Tidal Surge"
+name = "Tidal Surge"
+school = "Evocation"
+descriptors = ["Water"]
+class_levels = { Druid = 6 }
+summary = "V, S; 1 std; Medium; Instantaneous; Reflex half, SR Yes. 20-ft.-high x 10-ft./CL wide wave in water deals 1d6 bludgeoning/CL (max 10d6) and bull rushes creatures (+15 check; Reflex halves damage and negates bull rush)."
+page = 183
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "medium", duration = "Instantaneous", instantaneous = true, discharged = false, hit_point_damage = true, variable_numeric_effect = true, defense = { save = "reflex", on_save = "half", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Tortoise Shell"
+name = "Tortoise Shell"
+school = "Transmutation"
+class_levels = { Druid = 6 }
+summary = "V, S, DF; 1 std; Touch; 10 minutes/level; None, SR Yes (harmless). Grants living non-plant/non-vermin creature a +6 enhancement bonus to natural armor (+1/3 CL above 11th, max +9 at CL 20th) while slowing movement as medium armor."
+page = 184
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "touch", duration = "10 minutes/level", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, harmless_or_willing = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Touch of Madness"
+name = "Touch of Madness"
+school = "Enchantment"
+descriptors = ["Mind-Affecting"]
+class_levels = { Cleric = 2 }
+domains = ["Madness"]
+summary = "V, S; 1 std; Touch; 1 round/level; Will negates, SR Yes. Melee touch attack dazes one living creature for 1 round/CL on a failed Will save."
+page = 184
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "touch", duration = "1 round/level", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Traveler's Mount"
+name = "Traveler's Mount"
+school = "Transmutation"
+class_levels = { Blackguard = 1, Druid = 1, Paladin = 1, Ranger = 1 }
+summary = "V, S; 1 std; Touch; 1 hour/level; Will negates (harmless), SR Yes (harmless). Animal or magical beast mount gains +20 ft. enhancement to land speed and hustles overland without taking nonlethal damage (cannot attack in combat while active)."
+page = 184
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "touch", duration = "1 hour/level", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, harmless_or_willing = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "True Creation"
+name = "True Creation"
+school = "Conjuration"
+subschool = "Creation"
+domains = ["Creation"]
+summary = "V, S, M, XP (max(1, gp value / 5) XP); 10 min; 0 ft.; Instantaneous; None, SR No. Permanently creates up to 1 cu. ft./CL of nonmagical vegetable or mineral matter (including precious metals/gems/adamantine, costing 1 XP per 5 gp of value, min 1 XP)."
+page = 184
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 1, casting_time = "longer", range = "fixed", fixed_range_feet = 0, duration = "Instantaneous", instantaneous = true, discharged = false, hit_point_damage = false, variable_numeric_effect = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "True Domination"
+name = "True Domination"
+school = "Enchantment"
+subschool = "Compulsion"
+descriptors = ["Mind-Affecting"]
+domains = ["Domination"]
+summary = "V, S; 1 std; Medium; 1 day/level; Will negates, SR Yes. Functions as Dominate Person on any humanoid, except target gets NO second save against self-destructive orders (subject still gets +2 save if against nature initially)."
+page = 185
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "medium", duration = "1 day/level", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Unbinding"
+name = "Unbinding"
+school = "Abjuration"
+class_levels = { Sorcerer = 9, Wizard = 9 }
+domains = ["Liberation"]
+summary = "V, S, M (500 gp crushed diamond), DF; 1 full rd; 180 ft.; Instantaneous; None, SR No. 180-ft. burst shatters magical bindings, paralysis, Hold, Entangle, Web, Temporal Stasis, Imprisonment (dispel check), charms/compulsions, and curses (except on caster)."
+page = 185
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 500, xp_cost = 0, casting_time = "full_round", range = "fixed", fixed_range_feet = 180, duration = "Instantaneous", instantaneous = true, discharged = false, hit_point_damage = false, variable_numeric_effect = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Unyielding Roots"
+name = "Unyielding Roots"
+school = "Transmutation"
+class_levels = { Druid = 9 }
+summary = "V, S, DF; 1 std; Touch; 1 minute/level (D); Fortitude negates (harmless), SR Yes (harmless). Roots creature immovably to the ground: heals 30 HP/round, grants immunity to bull rush/trip/petrification/poison/stun/critical hits, and +4 saves vs. mind-affecting."
+page = 185
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "touch", duration = "1 minute/level (D)", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, harmless_or_willing = true, defense = { save = "fortitude", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Vigor"
+name = "Vigor"
+school = "Conjuration"
+subschool = "Healing"
+class_levels = { Cleric = 3, Druid = 3 }
+summary = "V, S; 1 std; Touch; 10 + 1/level rounds (max 25 rounds); Will negates (harmless), SR Yes (harmless). Living creature touched gains Fast Healing 2 for 10 + CL rounds (maximum 25 rounds; max 50 HP healed)."
+page = 186
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "touch", duration = "10 + 1/level rounds (max 25 rounds)", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, harmless_or_willing = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Vigor (Greater)"
+name = "Vigor (Greater)"
+school = "Conjuration"
+subschool = "Healing"
+class_levels = { Cleric = 5, Druid = 5 }
+summary = "V, S; 1 std; Touch; 10 + 1/level rounds (max 35 rounds); Will negates (harmless), SR Yes (harmless). Living creature touched gains Fast Healing 4 for 10 + CL rounds (maximum 35 rounds; max 140 HP healed)."
+page = 186
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "touch", duration = "10 + 1/level rounds (max 35 rounds)", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, harmless_or_willing = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Vigor (Lesser)"
+name = "Vigor (Lesser)"
+school = "Conjuration"
+subschool = "Healing"
+class_levels = { Cleric = 1, Druid = 1 }
+summary = "V, S; 1 std; Touch; 10 + 1/level rounds (max 15 rounds); Will negates (harmless), SR Yes (harmless). Living creature touched gains Fast Healing 1 for 10 + CL rounds (maximum 15 rounds; max 15 HP healed)."
+page = 186
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "touch", duration = "10 + 1/level rounds (max 15 rounds)", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, harmless_or_willing = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Vigor (Mass Lesser)"
+name = "Vigor (Mass Lesser)"
+school = "Conjuration"
+subschool = "Healing"
+class_levels = { Cleric = 3, Druid = 3 }
+summary = "V, S; 1 std; 20 ft.; 10 + 1/level rounds (max 25 rounds); Will negates (harmless), SR Yes (harmless). Up to 1 living creature/2 CL (within 30 ft.) gains Fast Healing 1 for 10 + CL rounds (maximum 25 rounds)."
+page = 186
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "fixed", fixed_range_feet = 20, duration = "10 + 1/level rounds (max 25 rounds)", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, harmless_or_willing = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Vigorous Circle"
+name = "Vigorous Circle"
+school = "Conjuration"
+subschool = "Healing"
+class_levels = { Cleric = 6, Druid = 6 }
+summary = "V, S; 1 std; 20 ft.; 10 + 1/level rounds (max 40 rounds); Will negates (harmless), SR Yes (harmless). Up to 1 living creature/2 CL (within 30 ft.) gains Fast Healing 3 for 10 + CL rounds (maximum 40 rounds)."
+page = 187
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "fixed", fixed_range_feet = 20, duration = "10 + 1/level rounds (max 40 rounds)", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, harmless_or_willing = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Visage of the Deity"
+name = "Visage of the Deity"
+school = "Transmutation"
+descriptors = ["Evil", "Good"]
+class_levels = { Cleric = 6 }
+domains = ["Mysticism"]
+summary = "V, S, DF; 1 std; Personal; 1 round/level; None, SR No. Gain half-celestial (if good) or half-fiend (if evil) traits: 60-ft. flight, +1 natural armor, darkvision 60 ft., +4/+2 ability bonuses, DR 10/magic, SR 20, energy resistances 10, and Smite 1/day."
+page = 187
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "personal", duration = "1 round/level", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, harmless_or_willing = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Visage of the Deity (Greater)"
+name = "Visage of the Deity (Greater)"
+school = "Transmutation"
+descriptors = ["Evil", "Good"]
+class_levels = { Cleric = 9 }
+domains = ["Competition", "Mysticism", "Purification"]
+summary = "V, S, DF; 1 std; Personal; 1 round/level; None, SR No. Full celestial/fiendish apotheosis: 2x speed wings, +4 Str/+2 Dex/+4 Con/+2 Int/+4 Wis/+4 Cha (celestial) or +4 Str/+4 Dex/+2 Con/+4 Int/+2 Cha (fiendish), DR 10/magic, SR 25, acid/cold/elec res 20, bite/claws."
+page = 187
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "personal", duration = "1 round/level", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, harmless_or_willing = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Visage of the Deity (Lesser)"
+name = "Visage of the Deity (Lesser)"
+school = "Transmutation"
+descriptors = ["Evil", "Good"]
+class_levels = { Blackguard = 4, Cleric = 3, Paladin = 4 }
+domains = ["Mysticism"]
+summary = "V, S, DF; 1 std; Personal; 1 round/level; None, SR No. Gain +4 enhancement to Charisma and resistance 10 to acid, cold, and electricity (if good) or cold, electricity, and fire (if evil)."
+page = 187
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "personal", duration = "1 round/level", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, harmless_or_willing = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Waterspout"
+name = "Waterspout"
+school = "Conjuration"
+subschool = "Creation"
+descriptors = ["Water"]
+class_levels = { Druid = 7 }
+summary = "V, S, DF; 1 full rd; Long; 1 round/level; Reflex negates, SR No. 10-ft.-radius x 80-ft.-high mobile water column deals 3d8 bludgeoning damage and sucks Large or smaller creatures aloft 1d3 rounds before dropping them (Reflex negates)."
+page = 188
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "full_round", range = "long", duration = "1 round/level", instantaneous = false, discharged = false, hit_point_damage = true, variable_numeric_effect = true, defense = { save = "reflex", on_save = "negates", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Wave of Grief"
+name = "Wave of Grief"
+school = "Enchantment"
+descriptors = ["Evil", "Mind-Affecting"]
+class_levels = { Bard = 2, Blackguard = 2, Cleric = 2 }
+summary = "S, M; 1 std; Close; 1 round/level; Will negates, SR Yes. 30-ft. cone imposes a -3 morale penalty on all attack rolls, saving throws, ability checks, and skill checks."
+page = 188
+profile = { verbal = false, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "close", duration = "1 round/level", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Weapon of the Deity"
+name = "Weapon of the Deity"
+school = "Transmutation"
+class_levels = { Blackguard = 4, Cleric = 4, Paladin = 4 }
+domains = ["Mysticism"]
+summary = "V, DF; 1 std; Personal; 1 round/level; None, SR No. Held patron deity favored weapon gains proficiency, +1 enhancement (+2 at CL 12, +3 at CL 15, +4 at CL 18), and a deity-specific special property (Flaming, Frost, Keen, Mighty Cleaving, Defending, etc.)."
+page = 188
+profile = { verbal = true, somatic = false, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "personal", duration = "1 round/level", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, harmless_or_willing = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Weather Eye"
+name = "Weather Eye"
+school = "Divination"
+class_levels = { Cleric = 4, Druid = 3 }
+summary = "V, S, M, DF; 1 hr; Personal; Instantaneous; None, SR No. Predicts natural and magical weather within (1 + CL) miles for up to 7 days in advance (reveals caster direction/strength if magical)."
+page = 189
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "longer", range = "personal", duration = "Instantaneous", instantaneous = true, discharged = false, hit_point_damage = false, variable_numeric_effect = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Whirlwind (Greater)"
+name = "Whirlwind (Greater)"
+school = "Evocation"
+descriptors = ["Air"]
+class_levels = { Druid = 9 }
+domains = ["Weather"]
+summary = "V, S; 1 std; Medium; 1 round/level (D); Reflex negates, SR Yes. 20-to-60-ft.-wide x 100-ft.-high tornado moves 120 ft./round, dealing 4d8 damage on contact and trapping Gargantuan or smaller victims inside for 2d8/round."
+page = 189
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "medium", duration = "1 round/level (D)", instantaneous = false, discharged = false, hit_point_damage = true, variable_numeric_effect = true, defense = { save = "reflex", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Winged Mount"
+name = "Winged Mount"
+school = "Transmutation"
+class_levels = { Blackguard = 4, Paladin = 4 }
+summary = "V, S, DF; 1 std; Touch; 10 minutes/level; None, SR Yes (harmless). Special mount sprouts wings granting 60-ft. fly speed (good maneuverability, reduced to 40 ft. if carrying medium/heavy load)."
+page = 190
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "touch", duration = "10 minutes/level", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, harmless_or_willing = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Wood Wose"
+name = "Wood Wose"
+school = "Conjuration"
+subschool = "Creation"
+class_levels = { Druid = 1 }
+summary = "V, S, DF; 1 std; Close; 1 hour/level; None, SR No. Conjures a translucent nature spirit servant (functions as Unseen Servant restricted to natural tasks: fire-building, foraging, camp tending)."
+page = 190
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "close", duration = "1 hour/level", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Wrack"
+name = "Wrack"
+school = "Necromancy"
+descriptors = ["Evil"]
+class_levels = { Cleric = 4, Sorcerer = 5, Wizard = 5 }
+summary = "V, S; 1 std; Close; 1 round/level; Fortitude negates, SR Yes. Humanoid target suffers agonizing pain: falls prone, blinded, and helpless for 1 round/CL, then takes -2 on attacks/saves/checks for 3d10 minutes afterward."
+page = 190
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "close", duration = "1 round/level", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = true, defense = { save = "fortitude", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Zeal"
+name = "Zeal"
+school = "Abjuration"
+class_levels = { Blackguard = 2, Paladin = 2 }
+domains = ["Competition"]
+summary = "V, S; 1 std; Personal; 1 round/level; None, SR No. Designate one foe: gain +4 deflection AC against AoOs when moving toward it and move directly through enemy-occupied squares to reach that foe."
+page = 191
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "personal", duration = "1 round/level", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, harmless_or_willing = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Zealot Pact"
+name = "Zealot Pact"
+school = "Evocation"
+class_levels = { Cleric = 6 }
+domains = ["Competition", "Pact"]
+summary = "V, S, M, DF, XP (100 XP); 10 min; Touch; Permanent until triggered, then 1 round/level; Will negates (harmless), SR Yes (harmless). Triggers when attacking a creature of exact opposite alignment: +4 sacred/profane attack, +2d6 weapon damage, and automatic critical confirmation for 1 round/CL."
+page = 191
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 100, casting_time = "longer", range = "touch", duration = "Permanent until triggered, then 1 round/level", instantaneous = false, discharged = true, hit_point_damage = true, variable_numeric_effect = true, harmless_or_willing = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+# ==============================================================================
+# Complete Divine — Spell List & Domain Extensions onto PHB Spells
+# ==============================================================================
+
+[[spell_list_extensions]]
+spell = "Acid Fog"
+source_book = "phb"
+class_levels = { Blighter = 6 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Air Walk"
+source_book = "phb"
+class_levels = { Shugenja = 4, "Temple Raider of Olidammara" = 4 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Align Weapon"
+source_book = "phb"
+class_levels = { "Ur-Priest" = 2 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Animate Dead"
+source_book = "phb"
+class_levels = { Blighter = 4 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Animate Rope"
+source_book = "phb"
+class_levels = { "Consecrated Harrier" = 1 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Antilife Shell"
+source_book = "phb"
+class_levels = { Blighter = 5 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Antimagic Field"
+source_book = "phb"
+class_levels = { Shugenja = 6 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Antipathy"
+source_book = "phb"
+class_levels = { Blighter = 9, Shugenja = 9 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Antiplant Shell"
+source_book = "phb"
+class_levels = { Blighter = 4 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Atonement"
+source_book = "phb"
+class_levels = { Shugenja = 5 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Augury"
+source_book = "phb"
+class_levels = { "Temple Raider of Olidammara" = 2 }
+domains = ["Dream", "Oracle"]
+page = 142
+
+[[spell_list_extensions]]
+spell = "Bane"
+source_book = "phb"
+class_levels = { Blighter = 1 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Banishment"
+source_book = "phb"
+class_levels = { Shugenja = 6 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Barkskin"
+source_book = "phb"
+class_levels = { Shugenja = 2 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Bear's Endurance"
+source_book = "phb"
+class_levels = { "Holy Liberator" = 2, Shugenja = 2 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Bigby's Crushing Hand"
+source_book = "phb"
+domains = ["Force"]
+page = 142
+
+[[spell_list_extensions]]
+spell = "Binding"
+source_book = "phb"
+class_levels = { Shugenja = 7 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Blasphemy"
+source_book = "phb"
+domains = ["Mysticism"]
+page = 142
+
+[[spell_list_extensions]]
+spell = "Bless"
+source_book = "phb"
+class_levels = { "Holy Liberator" = 1, Shugenja = 1 }
+domains = ["Community"]
+page = 142
+
+[[spell_list_extensions]]
+spell = "Bless Water"
+source_book = "phb"
+class_levels = { "Holy Liberator" = 1 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Bless Weapon"
+source_book = "phb"
+class_levels = { "Holy Liberator" = 1 }
+domains = ["Glory"]
+page = 142
+
+[[spell_list_extensions]]
+spell = "Blight"
+source_book = "phb"
+class_levels = { Blighter = 4 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Blur"
+source_book = "phb"
+domains = ["Celerity"]
+page = 142
+
+[[spell_list_extensions]]
+spell = "Break Enchantment"
+source_book = "phb"
+class_levels = { "Holy Liberator" = 4 }
+domains = ["Liberation"]
+page = 142
+
+[[spell_list_extensions]]
+spell = "Bull's Strength"
+source_book = "phb"
+class_levels = { "Holy Liberator" = 2, Shugenja = 2 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Burning Hands"
+source_book = "phb"
+class_levels = { Blighter = 1, Shugenja = 1 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Call Lightning"
+source_book = "phb"
+class_levels = { Shugenja = 3 }
+domains = ["Weather"]
+page = 142
+
+[[spell_list_extensions]]
+spell = "Calm Emotions"
+source_book = "phb"
+class_levels = { "Consecrated Harrier" = 1 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Cat's Grace"
+source_book = "phb"
+class_levels = { Shugenja = 2, "Temple Raider of Olidammara" = 2 }
+domains = ["Celerity"]
+page = 142
+
+[[spell_list_extensions]]
+spell = "Cause Fear"
+source_book = "phb"
+class_levels = { Shugenja = 1 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Chain Lightning"
+source_book = "phb"
+class_levels = { Shugenja = 7 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Charm Person"
+source_book = "phb"
+class_levels = { "Consecrated Harrier" = 2 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Chill Metal"
+source_book = "phb"
+class_levels = { Blighter = 2 }
+domains = ["Cold"]
+page = 142
+
+[[spell_list_extensions]]
+spell = "Chill Touch"
+source_book = "phb"
+class_levels = { Blighter = 2 }
+domains = ["Cold"]
+page = 142
+
+[[spell_list_extensions]]
+spell = "Circle of Death"
+source_book = "phb"
+class_levels = { Blighter = 6 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Clairaudience/Clairvoyance"
+source_book = "phb"
+class_levels = { "Consecrated Harrier" = 3, Shugenja = 3 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Cloudkill"
+source_book = "phb"
+class_levels = { Shugenja = 6 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Color Spray"
+source_book = "phb"
+class_levels = { Shugenja = 2 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Command"
+source_book = "phb"
+class_levels = { "Consecrated Harrier" = 1 }
+domains = ["Domination", "Pact"]
+page = 142
+
+[[spell_list_extensions]]
+spell = "Commune"
+source_book = "phb"
+domains = ["Oracle"]
+page = 142
+
+[[spell_list_extensions]]
+spell = "Commune with Nature"
+source_book = "phb"
+class_levels = { Shugenja = 5 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Comprehend Languages"
+source_book = "phb"
+domains = ["Mind"]
+page = 142
+
+[[spell_list_extensions]]
+spell = "Cone of Cold"
+source_book = "phb"
+domains = ["Cold"]
+page = 142
+
+[[spell_list_extensions]]
+spell = "Confusion"
+source_book = "phb"
+class_levels = { Shugenja = 5, "Temple Raider of Olidammara" = 4 }
+domains = ["Madness"]
+page = 142
+
+[[spell_list_extensions]]
+spell = "Contagion"
+source_book = "phb"
+class_levels = { Blighter = 3 }
+domains = ["Pestilence"]
+page = 142
+
+[[spell_list_extensions]]
+spell = "Contingency"
+source_book = "phb"
+class_levels = { Shugenja = 6 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Control Undead"
+source_book = "phb"
+class_levels = { Blighter = 7 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Control Water"
+source_book = "phb"
+class_levels = { Shugenja = 4 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Control Weather"
+source_book = "phb"
+class_levels = { Blighter = 7, Shugenja = 6 }
+domains = ["Cold", "Weather"]
+page = 142
+
+[[spell_list_extensions]]
+spell = "Control Winds"
+source_book = "phb"
+class_levels = { Shugenja = 5 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Create Food and Water"
+source_book = "phb"
+domains = ["Creation"]
+page = 142
+
+[[spell_list_extensions]]
+spell = "Create Greater Undead"
+source_book = "phb"
+domains = ["Pestilence"]
+page = 142
+
+[[spell_list_extensions]]
+spell = "Create Undead"
+source_book = "phb"
+class_levels = { Blighter = 5 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Create Water"
+source_book = "phb"
+class_levels = { "Holy Liberator" = 1, Shugenja = 0 }
+domains = ["Creation"]
+page = 142
+
+[[spell_list_extensions]]
+spell = "Cure Critical Wounds"
+source_book = "phb"
+class_levels = { Shugenja = 4 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Cure Light Wounds"
+source_book = "phb"
+class_levels = { "Holy Liberator" = 1, Shugenja = 1 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Cure Minor Wounds"
+source_book = "phb"
+class_levels = { Shugenja = 0 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Cure Moderate Wounds"
+source_book = "phb"
+class_levels = { "Holy Liberator" = 3, Shugenja = 2 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Cure Serious Wounds"
+source_book = "phb"
+class_levels = { "Holy Liberator" = 4, Shugenja = 3 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Curse Water"
+source_book = "phb"
+class_levels = { Blighter = 1 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Dancing Lights"
+source_book = "phb"
+class_levels = { Shugenja = 0 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Darkness"
+source_book = "phb"
+class_levels = { Blighter = 2 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Darkvision"
+source_book = "phb"
+class_levels = { "Temple Raider of Olidammara" = 2 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Daylight"
+source_book = "phb"
+class_levels = { "Consecrated Harrier" = 2, "Holy Liberator" = 3, Shugenja = 3 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Daze"
+source_book = "phb"
+class_levels = { Shugenja = 0 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Death Knell"
+source_book = "phb"
+class_levels = { Blighter = 2 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Death Ward"
+source_book = "phb"
+class_levels = { Blighter = 4, "Consecrated Harrier" = 3, "Holy Liberator" = 4, Shugenja = 4, "Temple Raider of Olidammara" = 4 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Deep Slumber"
+source_book = "phb"
+domains = ["Dream"]
+page = 142
+
+[[spell_list_extensions]]
+spell = "Deeper Darkness"
+source_book = "phb"
+class_levels = { Blighter = 3 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Delay Poison"
+source_book = "phb"
+class_levels = { "Holy Liberator" = 2, Shugenja = 2, "Temple Raider of Olidammara" = 2 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Desecrate"
+source_book = "phb"
+class_levels = { Blighter = 3 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Detect Chaos"
+source_book = "phb"
+domains = ["Inquisition"]
+page = 142
+
+[[spell_list_extensions]]
+spell = "Detect Law"
+source_book = "phb"
+class_levels = { "Temple Raider of Olidammara" = 1 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Detect Magic"
+source_book = "phb"
+class_levels = { Blighter = 0, Shugenja = 0 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Detect Poison"
+source_book = "phb"
+class_levels = { Blighter = 0, "Holy Liberator" = 1, Shugenja = 0 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Detect Scrying"
+source_book = "phb"
+class_levels = { Shugenja = 4 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Detect Secret Doors"
+source_book = "phb"
+class_levels = { "Temple Raider of Olidammara" = 1 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Detect Snares and Pits"
+source_book = "phb"
+class_levels = { Shugenja = 1 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Detect Thoughts"
+source_book = "phb"
+class_levels = { "Consecrated Harrier" = 2, Shugenja = 2 }
+domains = ["Inquisition", "Mind"]
+page = 142
+
+[[spell_list_extensions]]
+spell = "Detect Undead"
+source_book = "phb"
+class_levels = { Blighter = 1, "Holy Liberator" = 1 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Dictum"
+source_book = "phb"
+domains = ["Inquisition"]
+page = 142
+
+[[spell_list_extensions]]
+spell = "Dimension Door"
+source_book = "phb"
+class_levels = { Shugenja = 5 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Dimensional Anchor"
+source_book = "phb"
+class_levels = { Shugenja = 4 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Diminish Plants"
+source_book = "phb"
+class_levels = { Blighter = 3 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Discern Lies"
+source_book = "phb"
+class_levels = { "Consecrated Harrier" = 3, "Holy Liberator" = 3, Shugenja = 4 }
+domains = ["Inquisition", "Mind"]
+page = 142
+
+[[spell_list_extensions]]
+spell = "Discern Location"
+source_book = "phb"
+class_levels = { Shugenja = 8 }
+domains = ["Oracle"]
+page = 142
+
+[[spell_list_extensions]]
+spell = "Disguise Self"
+source_book = "phb"
+class_levels = { "Consecrated Harrier" = 1, Shugenja = 1, "Temple Raider of Olidammara" = 1 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Disintegrate"
+source_book = "phb"
+class_levels = { Shugenja = 7 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Dismissal"
+source_book = "phb"
+class_levels = { "Consecrated Harrier" = 4, Shugenja = 4 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Dispel Evil"
+source_book = "phb"
+class_levels = { "Holy Liberator" = 4 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Dispel Law"
+source_book = "phb"
+class_levels = { "Holy Liberator" = 4 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Dispel Magic"
+source_book = "phb"
+class_levels = { Blighter = 3, "Holy Liberator" = 3, Shugenja = 3 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Disrupt Undead"
+source_book = "phb"
+class_levels = { Shugenja = 0 }
+domains = ["Glory"]
+page = 142
+
+[[spell_list_extensions]]
+spell = "Divination"
+source_book = "phb"
+domains = ["Oracle", "Pact"]
+page = 142
+
+[[spell_list_extensions]]
+spell = "Divine Favor"
+source_book = "phb"
+class_levels = { "Holy Liberator" = 1 }
+domains = ["Mysticism"]
+page = 142
+
+[[spell_list_extensions]]
+spell = "Divine Power"
+source_book = "phb"
+domains = ["Competition"]
+page = 142
+
+[[spell_list_extensions]]
+spell = "Dominate Monster"
+source_book = "phb"
+class_levels = { "Consecrated Harrier" = 4 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Dominate Person"
+source_book = "phb"
+domains = ["Domination"]
+page = 142
+
+[[spell_list_extensions]]
+spell = "Doom"
+source_book = "phb"
+class_levels = { Blighter = 1, "Consecrated Harrier" = 1 }
+domains = ["Pestilence"]
+page = 142
+
+[[spell_list_extensions]]
+spell = "Eagle's Splendor"
+source_book = "phb"
+class_levels = { "Holy Liberator" = 2 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Earthquake"
+source_book = "phb"
+class_levels = { Blighter = 7 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Elemental Swarm"
+source_book = "phb"
+class_levels = { Shugenja = 9 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Endure Elements"
+source_book = "phb"
+class_levels = { Blighter = 1, "Holy Liberator" = 1, Shugenja = 1 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Enthrall"
+source_book = "phb"
+domains = ["Domination"]
+page = 142
+
+[[spell_list_extensions]]
+spell = "Etherealness"
+source_book = "phb"
+class_levels = { Shugenja = 9 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Expeditious Retreat"
+source_book = "phb"
+class_levels = { Shugenja = 1 }
+domains = ["Celerity"]
+page = 142
+
+[[spell_list_extensions]]
+spell = "Faerie Fire"
+source_book = "phb"
+class_levels = { Shugenja = 1 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Feather Fall"
+source_book = "phb"
+class_levels = { Shugenja = 1 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Feeblemind"
+source_book = "phb"
+class_levels = { Shugenja = 5 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Finger of Death"
+source_book = "phb"
+class_levels = { Blighter = 6 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Fire Seeds"
+source_book = "phb"
+class_levels = { Blighter = 6, Shugenja = 6 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Fire Shield"
+source_book = "phb"
+class_levels = { Shugenja = 4 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Fire Storm"
+source_book = "phb"
+class_levels = { Blighter = 7, Shugenja = 7 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Fire Trap"
+source_book = "phb"
+class_levels = { Blighter = 2 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Flame Arrow"
+source_book = "phb"
+class_levels = { Shugenja = 4 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Flame Blade"
+source_book = "phb"
+class_levels = { Shugenja = 2 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Flame Strike"
+source_book = "phb"
+class_levels = { Blighter = 4, Shugenja = 5 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Flaming Sphere"
+source_book = "phb"
+class_levels = { Blighter = 2, Shugenja = 2 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Flare"
+source_book = "phb"
+class_levels = { Blighter = 0, Shugenja = 0 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Flesh to Stone"
+source_book = "phb"
+class_levels = { Shugenja = 7 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Fog Cloud"
+source_book = "phb"
+class_levels = { Shugenja = 2 }
+domains = ["Weather"]
+page = 142
+
+[[spell_list_extensions]]
+spell = "Forbiddance"
+source_book = "phb"
+class_levels = { Blighter = 5 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Forcecage"
+source_book = "phb"
+domains = ["Force"]
+page = 142
+
+[[spell_list_extensions]]
+spell = "Foresight"
+source_book = "phb"
+class_levels = { Blighter = 9 }
+domains = ["Oracle"]
+page = 142
+
+[[spell_list_extensions]]
+spell = "Freedom of Movement"
+source_book = "phb"
+class_levels = { "Holy Liberator" = 4, "Temple Raider of Olidammara" = 4 }
+domains = ["Liberation"]
+page = 142
+
+[[spell_list_extensions]]
+spell = "Gate"
+source_book = "phb"
+domains = ["Glory", "Pact", "Summoner"]
+page = 142
+
+[[spell_list_extensions]]
+spell = "Geas/Quest"
+source_book = "phb"
+domains = ["Domination", "Inquisition"]
+page = 142
+
+[[spell_list_extensions]]
+spell = "Ghost Sound"
+source_book = "phb"
+class_levels = { Blighter = 0, Shugenja = 0 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Glitterdust"
+source_book = "phb"
+class_levels = { Shugenja = 2 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Glyph of Warding"
+source_book = "phb"
+class_levels = { Shugenja = 3 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Greater Command"
+source_book = "phb"
+domains = ["Domination"]
+page = 142
+
+[[spell_list_extensions]]
+spell = "Greater Dispel Magic"
+source_book = "phb"
+class_levels = { Blighter = 6, Shugenja = 6 }
+domains = ["Liberation"]
+page = 142
+
+[[spell_list_extensions]]
+spell = "Greater Glyph of Warding"
+source_book = "phb"
+class_levels = { Shugenja = 6 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Greater Invisibility"
+source_book = "phb"
+class_levels = { Shugenja = 5 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Greater Magic Weapon"
+source_book = "phb"
+class_levels = { "Holy Liberator" = 3, Shugenja = 3 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Greater Planar Ally"
+source_book = "phb"
+domains = ["Summoner"]
+page = 142
+
+[[spell_list_extensions]]
+spell = "Greater Restoration"
+source_book = "phb"
+class_levels = { Shugenja = 7 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Greater Scrying"
+source_book = "phb"
+class_levels = { Shugenja = 7 }
+domains = ["Dream", "Oracle"]
+page = 142
+
+[[spell_list_extensions]]
+spell = "Greater Teleport"
+source_book = "phb"
+class_levels = { Shugenja = 8 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Guidance"
+source_book = "phb"
+class_levels = { Shugenja = 0 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Gust of Wind"
+source_book = "phb"
+class_levels = { Shugenja = 3 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Hallucinatory Terrain"
+source_book = "phb"
+class_levels = { Shugenja = 4 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Harm"
+source_book = "phb"
+class_levels = { Blighter = 6 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Haste"
+source_book = "phb"
+class_levels = { Shugenja = 3 }
+domains = ["Celerity"]
+page = 142
+
+[[spell_list_extensions]]
+spell = "Heal"
+source_book = "phb"
+class_levels = { Shugenja = 6 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Heal Mount"
+source_book = "phb"
+class_levels = { "Holy Liberator" = 3 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Heat Metal"
+source_book = "phb"
+class_levels = { Blighter = 2, Shugenja = 2 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Heroes' Feast"
+source_book = "phb"
+domains = ["Community", "Creation"]
+page = 142
+
+[[spell_list_extensions]]
+spell = "Heroism"
+source_book = "phb"
+class_levels = { "Holy Liberator" = 2 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Hide from Animals"
+source_book = "phb"
+class_levels = { Blighter = 1 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Hide from Undead"
+source_book = "phb"
+class_levels = { "Temple Raider of Olidammara" = 1 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Hold Person"
+source_book = "phb"
+class_levels = { "Consecrated Harrier" = 2, Shugenja = 2 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Holy Aura"
+source_book = "phb"
+domains = ["Mysticism"]
+page = 142
+
+[[spell_list_extensions]]
+spell = "Holy Smite"
+source_book = "phb"
+domains = ["Glory"]
+page = 142
+
+[[spell_list_extensions]]
+spell = "Holy Sword"
+source_book = "phb"
+class_levels = { "Holy Liberator" = 4 }
+domains = ["Glory"]
+page = 142
+
+[[spell_list_extensions]]
+spell = "Holy Word"
+source_book = "phb"
+domains = ["Mysticism"]
+page = 142
+
+[[spell_list_extensions]]
+spell = "Horrid Wilting"
+source_book = "phb"
+class_levels = { Blighter = 8 }
+domains = ["Pestilence"]
+page = 142
+
+[[spell_list_extensions]]
+spell = "Hypnotism"
+source_book = "phb"
+class_levels = { Shugenja = 1 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Ice Storm"
+source_book = "phb"
+domains = ["Cold"]
+page = 142
+
+[[spell_list_extensions]]
+spell = "Identify"
+source_book = "phb"
+domains = ["Oracle"]
+page = 142
+
+[[spell_list_extensions]]
+spell = "Illusory Wall"
+source_book = "phb"
+class_levels = { Shugenja = 4 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Implosion"
+source_book = "phb"
+class_levels = { Blighter = 9, Shugenja = 9 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Imprisonment"
+source_book = "phb"
+class_levels = { Shugenja = 9 }
+domains = ["Inquisition"]
+page = 142
+
+[[spell_list_extensions]]
+spell = "Incendiary Cloud"
+source_book = "phb"
+class_levels = { Blighter = 9, Shugenja = 8 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Inflict Critical Wounds"
+source_book = "phb"
+class_levels = { Blighter = 4 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Inflict Light Wounds"
+source_book = "phb"
+class_levels = { Blighter = 1 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Inflict Minor Wounds"
+source_book = "phb"
+class_levels = { Blighter = 0 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Inflict Moderate Wounds"
+source_book = "phb"
+class_levels = { Blighter = 2 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Inflict Serious Wounds"
+source_book = "phb"
+class_levels = { Blighter = 3 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Insanity"
+source_book = "phb"
+domains = ["Madness"]
+page = 142
+
+[[spell_list_extensions]]
+spell = "Invisibility"
+source_book = "phb"
+class_levels = { Shugenja = 3, "Temple Raider of Olidammara" = 2 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Keen Edge"
+source_book = "phb"
+class_levels = { Shugenja = 3 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Know Direction"
+source_book = "phb"
+class_levels = { Shugenja = 0 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Legend Lore"
+source_book = "phb"
+class_levels = { "Consecrated Harrier" = 4 }
+domains = ["Oracle"]
+page = 142
+
+[[spell_list_extensions]]
+spell = "Lesser Confusion"
+source_book = "phb"
+domains = ["Madness"]
+page = 142
+
+[[spell_list_extensions]]
+spell = "Lesser Planar Ally"
+source_book = "phb"
+domains = ["Summoner"]
+page = 142
+
+[[spell_list_extensions]]
+spell = "Lesser Restoration"
+source_book = "phb"
+class_levels = { "Holy Liberator" = 1, Shugenja = 2, "Temple Raider of Olidammara" = 2 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Levitate"
+source_book = "phb"
+class_levels = { Shugenja = 2 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Light"
+source_book = "phb"
+class_levels = { Shugenja = 0 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Lightning Bolt"
+source_book = "phb"
+class_levels = { Shugenja = 4 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Locate Creature"
+source_book = "phb"
+class_levels = { Shugenja = 4 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Locate Object"
+source_book = "phb"
+class_levels = { Shugenja = 2, "Temple Raider of Olidammara" = 3 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Mage Armor"
+source_book = "phb"
+domains = ["Force"]
+page = 142
+
+[[spell_list_extensions]]
+spell = "Mage Hand"
+source_book = "phb"
+class_levels = { Shugenja = 0 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Magic Circle against Evil"
+source_book = "phb"
+class_levels = { "Holy Liberator" = 3 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Magic Circle against Law"
+source_book = "phb"
+class_levels = { "Holy Liberator" = 3, "Temple Raider of Olidammara" = 3 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Magic Missile"
+source_book = "phb"
+domains = ["Force"]
+page = 142
+
+[[spell_list_extensions]]
+spell = "Magic Stone"
+source_book = "phb"
+class_levels = { Shugenja = 1 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Magic Weapon"
+source_book = "phb"
+class_levels = { "Holy Liberator" = 1, Shugenja = 1 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Major Creation"
+source_book = "phb"
+domains = ["Creation"]
+page = 142
+
+[[spell_list_extensions]]
+spell = "Major Image"
+source_book = "phb"
+class_levels = { Shugenja = 3 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Make Whole"
+source_book = "phb"
+class_levels = { Shugenja = 2 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Mark of Justice"
+source_book = "phb"
+class_levels = { "Consecrated Harrier" = 4, "Holy Liberator" = 4 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Mass Cat's Grace"
+source_book = "phb"
+domains = ["Celerity"]
+page = 142
+
+[[spell_list_extensions]]
+spell = "Mass Cure Light Wounds"
+source_book = "phb"
+class_levels = { Shugenja = 5 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Mass Heal"
+source_book = "phb"
+class_levels = { Shugenja = 8 }
+domains = ["Community"]
+page = 142
+
+[[spell_list_extensions]]
+spell = "Mass Invisibility"
+source_book = "phb"
+class_levels = { Shugenja = 7 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Mass Suggestion"
+source_book = "phb"
+domains = ["Domination"]
+page = 142
+
+[[spell_list_extensions]]
+spell = "Meld into Stone"
+source_book = "phb"
+class_levels = { Shugenja = 3 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Mending"
+source_book = "phb"
+class_levels = { Shugenja = 0 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Meteor Swarm"
+source_book = "phb"
+class_levels = { Shugenja = 9 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Mind Blank"
+source_book = "phb"
+class_levels = { Blighter = 8 }
+domains = ["Liberation", "Mind"]
+page = 142
+
+[[spell_list_extensions]]
+spell = "Minor Creation"
+source_book = "phb"
+domains = ["Creation"]
+page = 142
+
+[[spell_list_extensions]]
+spell = "Minor Image"
+source_book = "phb"
+class_levels = { Shugenja = 2 }
+domains = ["Creation"]
+page = 142
+
+[[spell_list_extensions]]
+spell = "Mirage Arcana"
+source_book = "phb"
+class_levels = { Shugenja = 5 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Mislead"
+source_book = "phb"
+class_levels = { Shugenja = 7 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Moment of Prescience"
+source_book = "phb"
+domains = ["Competition"]
+page = 142
+
+[[spell_list_extensions]]
+spell = "Mordenkainen's Magnificent Mansion"
+source_book = "phb"
+domains = ["Community"]
+page = 142
+
+[[spell_list_extensions]]
+spell = "Move Earth"
+source_book = "phb"
+class_levels = { Shugenja = 6 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Neutralize Poison"
+source_book = "phb"
+class_levels = { "Holy Liberator" = 4, Shugenja = 4, "Temple Raider of Olidammara" = 4 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Nightmare"
+source_book = "phb"
+domains = ["Dream"]
+page = 142
+
+[[spell_list_extensions]]
+spell = "Nondetection"
+source_book = "phb"
+class_levels = { "Temple Raider of Olidammara" = 3 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Obscure Object"
+source_book = "phb"
+class_levels = { "Temple Raider of Olidammara" = 3 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Obscuring Mist"
+source_book = "phb"
+class_levels = { Shugenja = 1, "Temple Raider of Olidammara" = 1 }
+domains = ["Weather"]
+page = 142
+
+[[spell_list_extensions]]
+spell = "Otiluke's Resilient Sphere"
+source_book = "phb"
+domains = ["Force"]
+page = 142
+
+[[spell_list_extensions]]
+spell = "Otiluke's Telekinetic Sphere"
+source_book = "phb"
+domains = ["Force"]
+page = 142
+
+[[spell_list_extensions]]
+spell = "Owl's Wisdom"
+source_book = "phb"
+class_levels = { "Holy Liberator" = 2 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Pass without Trace"
+source_book = "phb"
+class_levels = { Shugenja = 1 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Passwall"
+source_book = "phb"
+class_levels = { Shugenja = 5 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Permanent Image"
+source_book = "phb"
+class_levels = { Shugenja = 6 }
+domains = ["Creation"]
+page = 142
+
+[[spell_list_extensions]]
+spell = "Persistent Image"
+source_book = "phb"
+class_levels = { Shugenja = 5 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Phantasmal Killer"
+source_book = "phb"
+domains = ["Dream", "Madness"]
+page = 142
+
+[[spell_list_extensions]]
+spell = "Planar Ally"
+source_book = "phb"
+domains = ["Summoner"]
+page = 142
+
+[[spell_list_extensions]]
+spell = "Plant Growth"
+source_book = "phb"
+class_levels = { Shugenja = 3 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Poison"
+source_book = "phb"
+class_levels = { Blighter = 3 }
+domains = ["Pestilence"]
+page = 142
+
+[[spell_list_extensions]]
+spell = "Polar Ray"
+source_book = "phb"
+domains = ["Cold"]
+page = 142
+
+[[spell_list_extensions]]
+spell = "Power Word Blind"
+source_book = "phb"
+class_levels = { Shugenja = 8 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Power Word Stun"
+source_book = "phb"
+domains = ["Dream"]
+page = 142
+
+[[spell_list_extensions]]
+spell = "Prayer"
+source_book = "phb"
+class_levels = { "Holy Liberator" = 3, Shugenja = 3 }
+domains = ["Community", "Competition"]
+page = 142
+
+[[spell_list_extensions]]
+spell = "Produce Flame"
+source_book = "phb"
+class_levels = { Blighter = 2, Shugenja = 2 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Programmed Image"
+source_book = "phb"
+class_levels = { Shugenja = 7 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Protection from Energy"
+source_book = "phb"
+class_levels = { Blighter = 3, Shugenja = 3 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Protection from Evil"
+source_book = "phb"
+class_levels = { "Holy Liberator" = 1 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Protection from Law"
+source_book = "phb"
+class_levels = { "Holy Liberator" = 1, "Temple Raider of Olidammara" = 1 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Protection from Spells"
+source_book = "phb"
+class_levels = { Shugenja = 8 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Purify Food and Drink"
+source_book = "phb"
+class_levels = { Shugenja = 0 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Quench"
+source_book = "phb"
+class_levels = { Shugenja = 4 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Rage"
+source_book = "phb"
+domains = ["Liberation", "Madness"]
+page = 142
+
+[[spell_list_extensions]]
+spell = "Rary's Telepathic Bond"
+source_book = "phb"
+domains = ["Community", "Mind"]
+page = 142
+
+[[spell_list_extensions]]
+spell = "Ray of Enfeeblement"
+source_book = "phb"
+class_levels = { Blighter = 1 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Read Magic"
+source_book = "phb"
+class_levels = { Blighter = 0, "Holy Liberator" = 1, Shugenja = 0 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Refuge"
+source_book = "phb"
+domains = ["Community", "Liberation"]
+page = 142
+
+[[spell_list_extensions]]
+spell = "Regenerate"
+source_book = "phb"
+class_levels = { Shugenja = 8 }
+domains = ["Competition"]
+page = 142
+
+[[spell_list_extensions]]
+spell = "Remove Blindness/Deafness"
+source_book = "phb"
+class_levels = { "Holy Liberator" = 3, Shugenja = 3 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Remove Curse"
+source_book = "phb"
+class_levels = { "Holy Liberator" = 3, Shugenja = 3, "Temple Raider of Olidammara" = 3 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Remove Disease"
+source_book = "phb"
+class_levels = { Shugenja = 3 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Remove Fear"
+source_book = "phb"
+class_levels = { Shugenja = 1 }
+domains = ["Competition"]
+page = 142
+
+[[spell_list_extensions]]
+spell = "Remove Paralysis"
+source_book = "phb"
+class_levels = { "Holy Liberator" = 2, Shugenja = 2 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Repel Metal or Stone"
+source_book = "phb"
+class_levels = { Blighter = 7 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Repel Vermin"
+source_book = "phb"
+class_levels = { Blighter = 4 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Repel Wood"
+source_book = "phb"
+class_levels = { Blighter = 5 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Repulsion"
+source_book = "phb"
+class_levels = { Blighter = 7 }
+domains = ["Force"]
+page = 142
+
+[[spell_list_extensions]]
+spell = "Resist Energy"
+source_book = "phb"
+class_levels = { Blighter = 2, "Holy Liberator" = 2, Shugenja = 2, "Temple Raider of Olidammara" = 3 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Resistance"
+source_book = "phb"
+class_levels = { "Holy Liberator" = 1, Shugenja = 0 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Restoration"
+source_book = "phb"
+class_levels = { "Holy Liberator" = 4, Shugenja = 4, "Temple Raider of Olidammara" = 4 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Resurrection"
+source_book = "phb"
+class_levels = { Shugenja = 7 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Righteous Might"
+source_book = "phb"
+class_levels = { Shugenja = 5 }
+domains = ["Competition", "Mysticism"]
+page = 142
+
+[[spell_list_extensions]]
+spell = "Rusting Grasp"
+source_book = "phb"
+class_levels = { Blighter = 4 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Sanctuary"
+source_book = "phb"
+class_levels = { Shugenja = 1 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Screen"
+source_book = "phb"
+class_levels = { Shugenja = 8 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Scrying"
+source_book = "phb"
+class_levels = { Shugenja = 5 }
+domains = ["Oracle"]
+page = 142
+
+[[spell_list_extensions]]
+spell = "Searing Light"
+source_book = "phb"
+class_levels = { Shugenja = 3 }
+domains = ["Glory"]
+page = 142
+
+[[spell_list_extensions]]
+spell = "See Invisibility"
+source_book = "phb"
+class_levels = { "Consecrated Harrier" = 3, "Temple Raider of Olidammara" = 3 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Shambler"
+source_book = "phb"
+class_levels = { Blighter = 8 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Shield Other"
+source_book = "phb"
+class_levels = { "Holy Liberator" = 2 }
+domains = ["Pact"]
+page = 142
+
+[[spell_list_extensions]]
+spell = "Shield of Faith"
+source_book = "phb"
+class_levels = { Shugenja = 1 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Shield of Law"
+source_book = "phb"
+domains = ["Inquisition"]
+page = 142
+
+[[spell_list_extensions]]
+spell = "Shocking Grasp"
+source_book = "phb"
+class_levels = { Shugenja = 1 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Silence"
+source_book = "phb"
+class_levels = { Shugenja = 2 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Silent Image"
+source_book = "phb"
+class_levels = { Shugenja = 1 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Sleep"
+source_book = "phb"
+class_levels = { Shugenja = 1 }
+domains = ["Dream"]
+page = 142
+
+[[spell_list_extensions]]
+spell = "Sleet Storm"
+source_book = "phb"
+domains = ["Cold", "Weather"]
+page = 142
+
+[[spell_list_extensions]]
+spell = "Speak with Animals"
+source_book = "phb"
+class_levels = { Shugenja = 1 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Speak with Dead"
+source_book = "phb"
+domains = ["Pact"]
+page = 142
+
+[[spell_list_extensions]]
+spell = "Spell Immunity"
+source_book = "phb"
+class_levels = { Shugenja = 4, "Temple Raider of Olidammara" = 4 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Spell Resistance"
+source_book = "phb"
+class_levels = { Shugenja = 5 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Spell Turning"
+source_book = "phb"
+class_levels = { Shugenja = 7 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Spike Stones"
+source_book = "phb"
+class_levels = { Shugenja = 4 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Spiritual Weapon"
+source_book = "phb"
+domains = ["Mysticism"]
+page = 142
+
+[[spell_list_extensions]]
+spell = "Statue"
+source_book = "phb"
+class_levels = { Shugenja = 7 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Status"
+source_book = "phb"
+domains = ["Community"]
+page = 142
+
+[[spell_list_extensions]]
+spell = "Stinking Cloud"
+source_book = "phb"
+class_levels = { Blighter = 3 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Stone Shape"
+source_book = "phb"
+class_levels = { Shugenja = 3 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Stone Tell"
+source_book = "phb"
+class_levels = { Shugenja = 6 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Stoneskin"
+source_book = "phb"
+class_levels = { Shugenja = 6 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Storm of Vengeance"
+source_book = "phb"
+class_levels = { Blighter = 9, Shugenja = 9 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Suggestion"
+source_book = "phb"
+domains = ["Domination"]
+page = 142
+
+[[spell_list_extensions]]
+spell = "Summon Monster I"
+source_book = "phb"
+domains = ["Summoner"]
+page = 142
+
+[[spell_list_extensions]]
+spell = "Summon Monster II"
+source_book = "phb"
+domains = ["Summoner"]
+page = 142
+
+[[spell_list_extensions]]
+spell = "Summon Monster III"
+source_book = "phb"
+domains = ["Summoner"]
+page = 142
+
+[[spell_list_extensions]]
+spell = "Summon Monster V"
+source_book = "phb"
+domains = ["Summoner"]
+page = 142
+
+[[spell_list_extensions]]
+spell = "Summon Monster VII"
+source_book = "phb"
+domains = ["Summoner"]
+page = 142
+
+[[spell_list_extensions]]
+spell = "Summon Swarm"
+source_book = "phb"
+domains = ["Pestilence"]
+page = 142
+
+[[spell_list_extensions]]
+spell = "Sunbeam"
+source_book = "phb"
+class_levels = { Shugenja = 7 }
+domains = ["Glory"]
+page = 142
+
+[[spell_list_extensions]]
+spell = "Sunburst"
+source_book = "phb"
+class_levels = { Shugenja = 8 }
+domains = ["Purification"]
+page = 142
+
+[[spell_list_extensions]]
+spell = "Teleport"
+source_book = "phb"
+class_levels = { Shugenja = 6 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Teleport Object"
+source_book = "phb"
+class_levels = { Shugenja = 7 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Teleportation Circle"
+source_book = "phb"
+class_levels = { Shugenja = 9 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Time Stop"
+source_book = "phb"
+domains = ["Celerity"]
+page = 142
+
+[[spell_list_extensions]]
+spell = "Tongues"
+source_book = "phb"
+domains = ["Community"]
+page = 142
+
+[[spell_list_extensions]]
+spell = "Touch of Fatigue"
+source_book = "phb"
+class_levels = { Blighter = 0 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Transmute Mud to Rock"
+source_book = "phb"
+class_levels = { Blighter = 4 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Transmute Rock to Mud"
+source_book = "phb"
+class_levels = { Blighter = 4 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Tree Stride"
+source_book = "phb"
+domains = ["Celerity"]
+page = 142
+
+[[spell_list_extensions]]
+spell = "True Resurrection"
+source_book = "phb"
+class_levels = { Shugenja = 9 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "True Seeing"
+source_book = "phb"
+class_levels = { Shugenja = 6 }
+domains = ["Inquisition"]
+page = 142
+
+[[spell_list_extensions]]
+spell = "Undetectable Alignment"
+source_book = "phb"
+class_levels = { "Holy Liberator" = 2, "Temple Raider of Olidammara" = 2 }
+domains = ["Liberation"]
+page = 142
+
+[[spell_list_extensions]]
+spell = "Unhallow"
+source_book = "phb"
+class_levels = { Blighter = 4 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Unholy Aura"
+source_book = "phb"
+domains = ["Mysticism"]
+page = 142
+
+[[spell_list_extensions]]
+spell = "Vampiric Touch"
+source_book = "phb"
+class_levels = { Blighter = 3 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Veil"
+source_book = "phb"
+class_levels = { Shugenja = 6 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Virtue"
+source_book = "phb"
+class_levels = { "Holy Liberator" = 1, Shugenja = 0 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Wall of Fire"
+source_book = "phb"
+class_levels = { Blighter = 4, Shugenja = 4 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Wall of Force"
+source_book = "phb"
+domains = ["Force"]
+page = 142
+
+[[spell_list_extensions]]
+spell = "Wall of Ice"
+source_book = "phb"
+class_levels = { Shugenja = 5 }
+domains = ["Cold"]
+page = 142
+
+[[spell_list_extensions]]
+spell = "Wall of Iron"
+source_book = "phb"
+class_levels = { Shugenja = 5 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Wall of Stone"
+source_book = "phb"
+class_levels = { Shugenja = 5 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Warp Wood"
+source_book = "phb"
+class_levels = { Blighter = 2 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Water Breathing"
+source_book = "phb"
+class_levels = { Shugenja = 3 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Water Walk"
+source_book = "phb"
+class_levels = { Shugenja = 3 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Waves of Exhaustion"
+source_book = "phb"
+class_levels = { Blighter = 8 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Waves of Fatigue"
+source_book = "phb"
+class_levels = { Blighter = 5 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Weird"
+source_book = "phb"
+domains = ["Dream", "Madness", "Mind"]
+page = 142
+
+[[spell_list_extensions]]
+spell = "Whirlwind"
+source_book = "phb"
+class_levels = { Shugenja = 8 }
+domains = ["Weather"]
+page = 142
+
+[[spell_list_extensions]]
+spell = "Wind Walk"
+source_book = "phb"
+class_levels = { Shugenja = 6 }
+domains = ["Celerity"]
+page = 142
+
+[[spell_list_extensions]]
+spell = "Wind Wall"
+source_book = "phb"
+class_levels = { Shugenja = 3 }
+page = 142
+
+[[spell_list_extensions]]
+spell = "Zone of Truth"
+source_book = "phb"
+class_levels = { "Holy Liberator" = 2 }
+domains = ["Inquisition"]
+page = 142

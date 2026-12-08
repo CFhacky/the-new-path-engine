@@ -1,0 +1,339 @@
+format = "gladius.module"
+
+[[skills]]
+id = "Appraise"
+name = "Appraise"
+key_stat = "INT"
+page = 67
+
+[[skills]]
+id = "Balance"
+name = "Balance"
+key_stat = "DEX"
+armor_check = true
+page = 67
+
+[[skills]]
+id = "Bluff"
+name = "Bluff"
+key_stat = "CHA"
+page = 67
+supersedes = ["phb_30e:skill:Innuendo"]
+
+[[skills]]
+id = "Climb"
+name = "Climb"
+key_stat = "STR"
+armor_check = true
+page = 69
+
+[[skills]]
+id = "Concentration"
+name = "Concentration"
+key_stat = "CON"
+page = 69
+
+[[skills]]
+id = "Craft (Alchemy)"
+name = "Craft (Alchemy)"
+key_stat = "INT"
+type_tags = ["Craft"]
+page = 70
+supersedes = ["phb_30e:skill:Alchemy"]
+
+[[skills]]
+id = "Craft (Armorsmithing)"
+name = "Craft (Armorsmithing)"
+key_stat = "INT"
+type_tags = ["Craft"]
+page = 70
+
+[[skills]]
+id = "Craft (Weaponsmithing)"
+name = "Craft (Weaponsmithing)"
+key_stat = "INT"
+type_tags = ["Craft"]
+page = 70
+
+[[skills]]
+id = "Decipher Script"
+name = "Decipher Script"
+key_stat = "INT"
+trained_only = true
+page = 71
+
+[[skills]]
+id = "Diplomacy"
+name = "Diplomacy"
+key_stat = "CHA"
+page = 71
+
+[[skills]]
+id = "Disable Device"
+name = "Disable Device"
+key_stat = "INT"
+trained_only = true
+page = 72
+
+[[skills]]
+id = "Disguise"
+name = "Disguise"
+key_stat = "CHA"
+page = 72
+
+[[skills]]
+id = "Escape Artist"
+name = "Escape Artist"
+key_stat = "DEX"
+armor_check = true
+page = 73
+
+[[skills]]
+id = "Forgery"
+name = "Forgery"
+key_stat = "INT"
+page = 74
+
+[[skills]]
+id = "Gather Information"
+name = "Gather Information"
+key_stat = "CHA"
+page = 74
+
+[[skills]]
+id = "Handle Animal"
+name = "Handle Animal"
+key_stat = "CHA"
+trained_only = true
+page = 74
+
+[[skills]]
+id = "Heal"
+name = "Heal"
+key_stat = "WIS"
+page = 75
+
+[[skills]]
+id = "Hide"
+name = "Hide"
+key_stat = "DEX"
+armor_check = true
+page = 76
+
+[[skills]]
+id = "Intimidate"
+name = "Intimidate"
+key_stat = "CHA"
+page = 76
+
+[[skills]]
+id = "Jump"
+name = "Jump"
+key_stat = "STR"
+armor_check = true
+page = 77
+
+[[skills]]
+id = "Knowledge (Arcana)"
+name = "Knowledge (Arcana)"
+key_stat = "INT"
+trained_only = true
+type_tags = ["Knowledge"]
+page = 78
+
+[[skills]]
+id = "Knowledge (Architecture and Engineering)"
+name = "Knowledge (Architecture and Engineering)"
+key_stat = "INT"
+trained_only = true
+type_tags = ["Knowledge"]
+page = 78
+
+[[skills]]
+id = "Knowledge (Dungeoneering)"
+name = "Knowledge (Dungeoneering)"
+key_stat = "INT"
+trained_only = true
+type_tags = ["Knowledge"]
+page = 78
+
+[[skills]]
+id = "Knowledge (Geography)"
+name = "Knowledge (Geography)"
+key_stat = "INT"
+trained_only = true
+type_tags = ["Knowledge"]
+page = 78
+
+[[skills]]
+id = "Knowledge (History)"
+name = "Knowledge (History)"
+key_stat = "INT"
+trained_only = true
+type_tags = ["Knowledge"]
+page = 78
+
+[[skills]]
+id = "Knowledge (Local)"
+name = "Knowledge (Local)"
+key_stat = "INT"
+trained_only = true
+type_tags = ["Knowledge"]
+page = 78
+
+[[skills]]
+id = "Knowledge (Nature)"
+name = "Knowledge (Nature)"
+key_stat = "INT"
+trained_only = true
+type_tags = ["Knowledge"]
+page = 78
+
+[[skills]]
+id = "Knowledge (Nobility and Royalty)"
+name = "Knowledge (Nobility and Royalty)"
+key_stat = "INT"
+trained_only = true
+type_tags = ["Knowledge"]
+page = 78
+
+[[skills]]
+id = "Knowledge (Religion)"
+name = "Knowledge (Religion)"
+key_stat = "INT"
+trained_only = true
+type_tags = ["Knowledge"]
+page = 78
+
+[[skills]]
+id = "Knowledge (The Planes)"
+name = "Knowledge (The Planes)"
+key_stat = "INT"
+trained_only = true
+type_tags = ["Knowledge"]
+page = 78
+
+[[skills]]
+id = "Listen"
+name = "Listen"
+key_stat = "WIS"
+page = 78
+
+[[skills]]
+id = "Move Silently"
+name = "Move Silently"
+key_stat = "DEX"
+armor_check = true
+page = 79
+
+[[skills]]
+id = "Open Lock"
+name = "Open Lock"
+key_stat = "DEX"
+trained_only = true
+page = 79
+
+[[skills]]
+id = "Perform (Oratory)"
+name = "Perform (Oratory)"
+key_stat = "CHA"
+type_tags = ["Perform"]
+page = 79
+
+[[skills]]
+id = "Perform (String Instruments)"
+name = "Perform (String Instruments)"
+key_stat = "CHA"
+type_tags = ["Perform"]
+page = 79
+
+[[skills]]
+id = "Profession"
+name = "Profession"
+key_stat = "WIS"
+trained_only = true
+type_tags = ["Profession"]
+page = 80
+
+[[skills]]
+id = "Ride"
+name = "Ride"
+key_stat = "DEX"
+page = 80
+
+[[skills]]
+id = "Search"
+name = "Search"
+key_stat = "INT"
+page = 81
+
+[[skills]]
+id = "Sense Motive"
+name = "Sense Motive"
+key_stat = "WIS"
+page = 81
+
+[[skills]]
+id = "Sleight of Hand"
+name = "Sleight of Hand"
+key_stat = "DEX"
+trained_only = true
+armor_check = true
+page = 81
+supersedes = ["phb_30e:skill:Pick Pocket"]
+
+[[skills]]
+id = "Speak Language"
+name = "Speak Language"
+key_stat = "NONE"
+trained_only = true
+page = 82
+
+[[skills]]
+id = "Spellcraft"
+name = "Spellcraft"
+key_stat = "INT"
+trained_only = true
+page = 82
+
+[[skills]]
+id = "Spot"
+name = "Spot"
+key_stat = "WIS"
+page = 83
+supersedes = ["phb_30e:skill:Read Lips"]
+
+[[skills]]
+id = "Survival"
+name = "Survival"
+key_stat = "WIS"
+page = 83
+supersedes = ["phb_30e:skill:Wilderness Lore", "phb_30e:skill:Intuit Direction"]
+
+[[skills]]
+id = "Swim"
+name = "Swim"
+key_stat = "STR"
+armor_check = true
+page = 84
+
+[[skills]]
+id = "Tumble"
+name = "Tumble"
+key_stat = "DEX"
+trained_only = true
+armor_check = true
+page = 84
+
+[[skills]]
+id = "Use Magic Device"
+name = "Use Magic Device"
+key_stat = "CHA"
+trained_only = true
+page = 85
+
+[[skills]]
+id = "Use Rope"
+name = "Use Rope"
+key_stat = "DEX"
+page = 86

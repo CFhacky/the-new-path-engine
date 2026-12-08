@@ -1,0 +1,358 @@
+format = "gladius.module"
+
+# Pathfinder 1e Core Rulebook Chapter 11: Prestige Classes (8)
+
+[[classes]]
+id = "Arcane Archer"
+name = "Arcane Archer"
+zh_name = "奥法射手"
+description = "PF1 10-level full-BAB arcane archer prestige class granting Enhance Arrows, Imbue Arrow, Seeker/Phase/Hail/Death arrows, and 7/10 arcane spellcasting advancement."
+kind = "prestige"
+class_family = "arcane_archer"
+hit_die = 10
+max_level = 10
+attack = "full"
+fortitude = "good"
+reflex = "good"
+will = "poor"
+skill_points = 4
+class_skills = ["Perception", "Ride", "Stealth", "Survival"]
+page = 374
+requirements = [
+  { total_bab = { min = 6 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Point-Blank Shot" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Precise Shot" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Weapon Focus" }, { kind = "name", value = "Weapon Focus (Longbow)" }, { kind = "name", value = "Weapon Focus (Shortbow)" }], excluded = [], min_count = 1 } },
+  { spell_type = { specs = [{ spell_type = "Arcane", min_level = 1 }], count = 1 } },
+]
+advancement = [
+  { level = 2, scope = "arcane" },
+  { level = 3, scope = "arcane" },
+  { level = 4, scope = "arcane" },
+  { level = 6, scope = "arcane" },
+  { level = 7, scope = "arcane" },
+  { level = 8, scope = "arcane" },
+  { level = 10, scope = "arcane" },
+]
+features = [
+  { level = 1, anchor = "enhance_arrows_magic", name = "Enhance Arrows (Magic)", summary = "Every nonmagical arrow fired counts as a magic weapon for overcoming damage reduction." },
+  { level = 2, anchor = "imbue_arrow", name = "Imbue Arrow", summary = "Places an area spell upon an arrow as a standard action; spell centers where the arrow lands." },
+  { level = 3, anchor = "enhance_arrows_elemental", name = "Enhance Arrows (Elemental)", summary = "Adds flaming, frost, or shock (+1d6 energy damage) to every arrow fired." },
+  { level = 4, anchor = "seeker_arrow", name = "Seeker Arrow", summary = "Fires an arrow 1/day (2/day at L6, 3/day at L8) ignoring cover and concealment." },
+  { level = 5, anchor = "enhance_arrows_distance", name = "Enhance Arrows (Distance)", summary = "Arrows fired gain the distance weapon property (doubled range increment)." },
+  { level = 6, anchor = "phase_arrow", name = "Phase Arrow", summary = "Fires an arrow 1/day (2/day at L8) that passes through solid cover, armor, and shields." },
+  { level = 7, anchor = "enhance_arrows_burst", name = "Enhance Arrows (Elemental Burst)", summary = "Elemental arrows gain the matching burst critical effect." },
+  { level = 8, anchor = "hail_of_arrows", name = "Hail of Arrows", summary = "Fires an arrow at every enemy within range (up to class level targets) 1/day." },
+  { level = 9, anchor = "enhance_arrows_aligned", name = "Enhance Arrows (Aligned)", summary = "Arrows fired gain anarchic, axiomatic, holy, or unholy matching alignment." },
+  { level = 10, anchor = "arrow_of_death", name = "Arrow of Death", summary = "Fires an arrow 1/day forcing a Fortitude save (DC 20 + Cha mod) or instant death." },
+]
+[classes.magic]
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple", "Martial"], weapons = [], armor = ["light", "medium"], shields = ["buckler", "light", "heavy"] },
+]
+
+[[classes]]
+id = "Dragon Disciple"
+name = "Dragon Disciple"
+zh_name = "龙脉术士"
+description = "PF1 10-level d12 draconic prestige class advancing Blood of Dragons bloodline progression at all 10 levels and spontaneous arcane spellcasting at 7/10 levels alongside Natural Armor (+3), Ability Boosts (+4 Str, +2 Con, +2 Int), Dragon Bite, Breath Weapon, and Dragon Form."
+kind = "prestige"
+class_family = "dragon_disciple"
+hit_die = 12
+max_level = 10
+attack = "three_quarter"
+fortitude = "good"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = ["Diplomacy", "Escape Artist", "Fly", "Knowledge (Arcana)", "Knowledge (Dungeoneering)", "Knowledge (Engineering)", "Knowledge (Geography)", "Knowledge (History)", "Knowledge (Local)", "Knowledge (Nature)", "Knowledge (Nobility)", "Knowledge (Planes)", "Knowledge (Religion)", "Perception", "Spellcraft"]
+page = 380
+requirements = [
+  { skill_ranks = { specs = [{ name = "Knowledge (Arcana)", is_type = false, min_ranks = 5 }], min_count = 1 } },
+  { not = { race_matches = { specs = [{ kind = "creature_type", value = "Dragon" }], min_count = 1 } } },
+  { all = [{ has_spell_type = { spell_type = "Arcane" } }, { casting_type_is = { prepared = false } }] },
+]
+effects = [
+  { phase = "class", action = { action = "modify_formula", target = "COMBAT.AC", expression = "min(3,floor((ClassLevel_dragon_20disciple+2)/3))", bonus_type = "NaturalArmor", stack_key = "stack", source = { source = "pf1_crb", reason = "Dragon Disciple Natural Armor Increase" } }, source = { source = "pf1_crb", reason = "Dragon Disciple Natural Armor Increase" } },
+  { phase = "class", condition = { class_requirement = { specs = [{ kind = "class", value = { class_id = "Dragon Disciple", min_level = 2 } }], min_count = 1 } }, action = { action = "modify", modifier = { target = "STAT.STR", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Untyped", source = { source = "pf1_crb", reason = "Dragon Disciple Ability Boost (Str +2 at L2)" } } }, source = { source = "pf1_crb", reason = "Dragon Disciple Ability Boost" } },
+  { phase = "class", condition = { class_requirement = { specs = [{ kind = "class", value = { class_id = "Dragon Disciple", min_level = 4 } }], min_count = 1 } }, action = { action = "modify", modifier = { target = "STAT.STR", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Untyped", source = { source = "pf1_crb", reason = "Dragon Disciple Ability Boost (Str +2 at L4)" } } }, source = { source = "pf1_crb", reason = "Dragon Disciple Ability Boost" } },
+  { phase = "class", condition = { class_requirement = { specs = [{ kind = "class", value = { class_id = "Dragon Disciple", min_level = 6 } }], min_count = 1 } }, action = { action = "modify", modifier = { target = "STAT.CON", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Untyped", source = { source = "pf1_crb", reason = "Dragon Disciple Ability Boost (Con +2 at L6)" } } }, source = { source = "pf1_crb", reason = "Dragon Disciple Ability Boost" } },
+  { phase = "class", condition = { class_requirement = { specs = [{ kind = "class", value = { class_id = "Dragon Disciple", min_level = 8 } }], min_count = 1 } }, action = { action = "modify", modifier = { target = "STAT.INT", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Untyped", source = { source = "pf1_crb", reason = "Dragon Disciple Ability Boost (Int +2 at L8)" } } }, source = { source = "pf1_crb", reason = "Dragon Disciple Ability Boost" } },
+]
+advancement = [
+  { level = 2, scope = "arcane_spontaneous" },
+  { level = 3, scope = "arcane_spontaneous" },
+  { level = 4, scope = "arcane_spontaneous" },
+  { level = 6, scope = "arcane_spontaneous" },
+  { level = 7, scope = "arcane_spontaneous" },
+  { level = 8, scope = "arcane_spontaneous" },
+  { level = 10, scope = "arcane_spontaneous" },
+]
+feat_pools = [
+  { id = "pf1_dragon_disciple_bloodline_feat", name = "Dragon Disciple Bloodline Feat", levels = [2, 5, 8], allowed_types = ["Combat", "General", "Metamagic"] },
+]
+features = [
+  { level = 1, anchor = "blood_of_dragons", name = "Blood of Dragons & Natural Armor +1", summary = "Adds Dragon Disciple level to Draconic Sorcerer bloodline powers (`track.bloodline.draconic`) and grants +1 natural armor." },
+  { level = 2, anchor = "dragon_bite", name = "Ability Boost (Str +2), Bloodline Feat & Dragon Bite", summary = "Permanently increases Strength by +2, grants a draconic bloodline feat, and adds a 1d6 bite attack while claws are manifested." },
+  { level = 3, anchor = "breath_weapon", name = "Breath Weapon", summary = "Gains or adds an extra daily use of the Draconic bloodline breath weapon." },
+  { level = 4, anchor = "natural_armor_2", name = "Ability Boost (Str +2) & Natural Armor +2", summary = "Permanently increases Strength by an additional +2 (+4 total) and raises natural armor increase to +2." },
+  { level = 5, anchor = "blindsense_30", name = "Blindsense 30 ft. & Bloodline Feat", summary = "Gains Blindsense 30 ft. and a second draconic bloodline bonus feat." },
+  { level = 6, anchor = "ability_boost_con", name = "Ability Boost (Con +2)", summary = "Permanently increases Constitution by +2." },
+  { level = 7, anchor = "dragon_form_1", name = "Dragon Form (1/day) & Natural Armor +3", summary = "Casts Form of the Dragon I once per day and increases natural armor bonus to +3." },
+  { level = 8, anchor = "ability_boost_int", name = "Ability Boost (Int +2) & Bloodline Feat", summary = "Permanently increases Intelligence by +2 and grants a third bloodline bonus feat." },
+  { level = 9, anchor = "wings", name = "Wings", summary = "Manifests draconic wings granting a 60-ft. fly speed (average maneuverability)." },
+  { level = 10, anchor = "dragon_form_2", name = "Blindsense 60 ft. & Dragon Form (2/day)", summary = "Blindsense expands to 60 ft. and Dragon Form upgrades to Form of the Dragon II twice per day." },
+]
+
+[[classes]]
+id = "Duelist"
+name = "Duelist"
+zh_name = "决斗者"
+description = "PF1 10-level full-BAB agile fencer prestige class adding Intelligence to unarmored AC (Canny Defense), Precise Strike, Improved Reaction, Parry, Riposte, and Crippling Critical."
+kind = "prestige"
+class_family = "duelist"
+hit_die = 10
+max_level = 10
+attack = "full"
+fortitude = "poor"
+reflex = "good"
+will = "poor"
+skill_points = 4
+class_skills = ["Acrobatics", "Bluff", "Escape Artist", "Perception", "Perform (Oratory)", "Sense Motive"]
+page = 382
+requirements = [
+  { total_bab = { min = 6 } },
+  { skill_ranks = { specs = [{ name = "Acrobatics", is_type = false, min_ranks = 2 }], min_count = 1 } },
+  { skill_ranks = { specs = [{ name = "Perform", is_type = true, min_ranks = 2 }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Dodge" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Mobility" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Weapon Finesse" }], excluded = [], min_count = 1 } },
+]
+effects = [
+  { phase = "class", condition = { class_requirement = { specs = [{ kind = "class", value = { class_id = "Duelist", min_level = 2 } }], min_count = 1 } }, action = { action = "modify_formula", target = "COMBAT.INITIATIVE", expression = "if(ClassLevel_duelist>=8,4,2)", bonus_type = "Untyped", source = { source = "pf1_crb", reason = "Duelist Improved Reaction" } }, source = { source = "pf1_crb", reason = "Duelist Improved Reaction" } },
+  { phase = "class", condition = { class_requirement = { specs = [{ kind = "class", value = { class_id = "Duelist", min_level = 4 } }], min_count = 1 } }, action = { action = "modify", modifier = { target = "SAVE.Reflex", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Competence", source = { source = "pf1_crb", reason = "Duelist Grace" } } }, source = { source = "pf1_crb", reason = "Duelist Grace" } },
+]
+features = [
+  { level = 1, anchor = "canny_defense", name = "Canny Defense & Precise Strike", summary = "Adds +1 point of Int bonus per Duelist level as dodge AC while unarmored and wielding a light/one-handed piercing weapon; +Duelist level precision damage." },
+  { level = 2, anchor = "improved_reaction", name = "Improved Reaction +2 & Parry", summary = "+2 initiative bonus; forfeits a melee attack to attempt an opposed parry roll against an incoming melee strike." },
+  { level = 3, anchor = "enhanced_mobility", name = "Enhanced Mobility", summary = "+4 dodge bonus to AC against AoOs provoked by moving out of a threatened square." },
+  { level = 4, anchor = "grace", name = "Combat Reflexes & Grace", summary = "Gains Combat Reflexes and a +2 competence bonus on all Reflex saving throws." },
+  { level = 5, anchor = "riposte", name = "Riposte", summary = "Successfully parrying an attack permits an immediate AoO counterstrike." },
+  { level = 6, anchor = "acrobatic_movement", name = "Acrobatic Movement", summary = "Moves at full speed through difficult terrain." },
+  { level = 7, anchor = "elaborate_defense", name = "Elaborate Defense", summary = "Gains additional +1 dodge AC per 3 Duelist levels when fighting defensively or using total defense." },
+  { level = 8, anchor = "improved_reaction_4", name = "Improved Reaction +4", summary = "Improved Reaction initiative bonus rises to +4." },
+  { level = 9, anchor = "deflect_arrows", name = "Deflect Arrows & No Retreat", summary = "Deflects ranged attacks with a piercing weapon; foes withdrawing provoke AoOs." },
+  { level = 10, anchor = "crippling_critical", name = "Crippling Critical", summary = "Critical hits inflict 2 points of Str/Dex damage, bleed, speed halving, or -4 AC/saves." },
+]
+
+[[classes]]
+id = "Eldritch Knight"
+name = "Eldritch Knight"
+zh_name = "奥法骑士"
+description = "PF1 10-level d10 full-BAB martial/arcane gish prestige class granting Diverse Training, 3 bonus Combat feats, 9/10 arcane spellcasting advancement, and Spell Critical."
+kind = "prestige"
+class_family = "eldritch_knight"
+hit_die = 10
+max_level = 10
+attack = "full"
+fortitude = "good"
+reflex = "poor"
+will = "poor"
+skill_points = 2
+class_skills = ["Climb", "Knowledge (Arcana)", "Knowledge (Nobility)", "Linguistics", "Ride", "Sense Motive", "Spellcraft", "Swim"]
+page = 384
+requirements = [
+  { weapon_prof = { names = ["type.martial"] } },
+  { spell_type = { specs = [{ spell_type = "Arcane", min_level = 3 }], count = 1 } },
+]
+feat_pools = [
+  { id = "pf1_eldritch_knight_combat_feat", name = "Eldritch Knight Combat Feat", levels = [1, 5, 9], allowed_types = ["Combat", "Fighter"] },
+]
+advancement = [
+  { level = 2, scope = "arcane" },
+  { level = 3, scope = "arcane" },
+  { level = 4, scope = "arcane" },
+  { level = 5, scope = "arcane" },
+  { level = 6, scope = "arcane" },
+  { level = 7, scope = "arcane" },
+  { level = 8, scope = "arcane" },
+  { level = 9, scope = "arcane" },
+  { level = 10, scope = "arcane" },
+]
+features = [
+  { level = 1, anchor = "diverse_training", name = "Bonus Combat Feat & Diverse Training", summary = "Gains a bonus Combat feat; Eldritch Knight levels stack with Fighter levels for feat prerequisites." },
+  { level = 5, anchor = "bonus_feat_5", name = "Bonus Combat Feat", summary = "Gains a second bonus Combat feat." },
+  { level = 9, anchor = "bonus_feat_9", name = "Bonus Combat Feat", summary = "Gains a third bonus Combat feat." },
+  { level = 10, anchor = "spell_critical", name = "Spell Critical", summary = "Confirming a critical hit allows casting an arcane spell as a swift action." },
+]
+
+[[classes]]
+id = "Loremaster"
+name = "Loremaster"
+zh_name = "博学士"
+description = "PF1 10-level d6 scholarly prestige class advancing full 10/10 spellcasting alongside Lore, five customizable Secrets, Bonus Languages, and Greater/True Lore."
+kind = "prestige"
+class_family = "loremaster"
+hit_die = 6
+max_level = 10
+attack = "half"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 4
+class_skills = ["Appraise", "Diplomacy", "Handle Animal", "Heal", "Knowledge (Arcana)", "Knowledge (Dungeoneering)", "Knowledge (Engineering)", "Knowledge (Geography)", "Knowledge (History)", "Knowledge (Local)", "Knowledge (Nature)", "Knowledge (Nobility)", "Knowledge (Planes)", "Knowledge (Religion)", "Linguistics", "Perform (Oratory)", "Spellcraft", "Use Magic Device"]
+page = 385
+requirements = [
+  { skill_ranks = { specs = [{ name = "Knowledge (Arcana)", is_type = false, min_ranks = 7 }, { name = "Knowledge (Dungeoneering)", is_type = false, min_ranks = 7 }, { name = "Knowledge (Engineering)", is_type = false, min_ranks = 7 }, { name = "Knowledge (Geography)", is_type = false, min_ranks = 7 }, { name = "Knowledge (History)", is_type = false, min_ranks = 7 }, { name = "Knowledge (Local)", is_type = false, min_ranks = 7 }, { name = "Knowledge (Nature)", is_type = false, min_ranks = 7 }, { name = "Knowledge (Nobility)", is_type = false, min_ranks = 7 }, { name = "Knowledge (Planes)", is_type = false, min_ranks = 7 }, { name = "Knowledge (Religion)", is_type = false, min_ranks = 7 }], min_count = 2 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Skill Focus" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "type", value = "Metamagic" }, { kind = "type", value = "ItemCreation" }], excluded = [], min_count = 3 } },
+  { spell_type = { specs = [{ spell_type = "Arcane", min_level = 3 }, { spell_type = "Divine", min_level = 3 }], count = 1 } },
+]
+advancement = [
+  { level = 1, scope = "any" },
+  { level = 2, scope = "any" },
+  { level = 3, scope = "any" },
+  { level = 4, scope = "any" },
+  { level = 5, scope = "any" },
+  { level = 6, scope = "any" },
+  { level = 7, scope = "any" },
+  { level = 8, scope = "any" },
+  { level = 9, scope = "any" },
+  { level = 10, scope = "any" },
+]
+features = [
+  { level = 1, anchor = "secret_1", name = "Secret (1st)", summary = "Selects a permanent Loremaster Secret based on class level + Intelligence modifier." },
+  { level = 2, anchor = "lore", name = "Lore", summary = "Adds half Loremaster level to all Knowledge checks and may make them untrained." },
+  { level = 3, anchor = "secret_2", name = "Secret (2nd)", summary = "Selects a second Loremaster Secret." },
+  { level = 4, anchor = "bonus_language_1", name = "Bonus Language", summary = "Learns an additional language." },
+  { level = 5, anchor = "secret_3", name = "Secret (3rd)", summary = "Selects a third Loremaster Secret." },
+  { level = 6, anchor = "greater_lore", name = "Greater Lore", summary = "Identifies magic items as if casting Identify." },
+  { level = 7, anchor = "secret_4", name = "Secret (4th)", summary = "Selects a fourth Loremaster Secret." },
+  { level = 8, anchor = "bonus_language_2", name = "Bonus Language", summary = "Learns another additional language." },
+  { level = 9, anchor = "secret_5", name = "Secret (5th)", summary = "Selects a fifth Loremaster Secret." },
+  { level = 10, anchor = "true_lore", name = "True Lore", summary = "Uses Legend Lore or Analyze Dweomer 1/day." },
+]
+
+[[classes]]
+id = "Mystic Theurge"
+name = "Mystic Theurge"
+zh_name = "秘术师"
+description = "PF1 10-level dual-progression prestige class advancing both one Arcane and one Divine spellcasting class at every level alongside Combined Spells and Spell Synthesis."
+kind = "prestige"
+class_family = "mystic_theurge"
+hit_die = 6
+max_level = 10
+attack = "half"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = ["Knowledge (Arcana)", "Knowledge (Religion)", "Sense Motive", "Spellcraft"]
+page = 387
+requirements = [
+  { skill_ranks = { specs = [{ name = "Knowledge (Arcana)", is_type = false, min_ranks = 3 }, { name = "Knowledge (Religion)", is_type = false, min_ranks = 3 }], min_count = 2 } },
+  { spell_type = { specs = [{ spell_type = "Arcane", min_level = 2 }], count = 1 } },
+  { spell_type = { specs = [{ spell_type = "Divine", min_level = 2 }], count = 1 } },
+]
+advancement = [
+  { level = 1, scope = "arcane" },
+  { level = 1, scope = "divine" },
+  { level = 2, scope = "arcane" },
+  { level = 2, scope = "divine" },
+  { level = 3, scope = "arcane" },
+  { level = 3, scope = "divine" },
+  { level = 4, scope = "arcane" },
+  { level = 4, scope = "divine" },
+  { level = 5, scope = "arcane" },
+  { level = 5, scope = "divine" },
+  { level = 6, scope = "arcane" },
+  { level = 6, scope = "divine" },
+  { level = 7, scope = "arcane" },
+  { level = 7, scope = "divine" },
+  { level = 8, scope = "arcane" },
+  { level = 8, scope = "divine" },
+  { level = 9, scope = "arcane" },
+  { level = 9, scope = "divine" },
+  { level = 10, scope = "arcane" },
+  { level = 10, scope = "divine" },
+]
+features = [
+  { level = 1, anchor = "combined_spells_1", name = "Combined Spells (1st)", summary = "Prepares and casts 1st-level spells from one casting class using slots one level higher from the other casting class." },
+  { level = 3, anchor = "combined_spells_2", name = "Combined Spells (2nd)", summary = "Combined Spells extends to 2nd-level spells." },
+  { level = 5, anchor = "combined_spells_3", name = "Combined Spells (3rd)", summary = "Combined Spells extends to 3rd-level spells." },
+  { level = 7, anchor = "combined_spells_4", name = "Combined Spells (4th)", summary = "Combined Spells extends to 4th-level spells." },
+  { level = 9, anchor = "combined_spells_5", name = "Combined Spells (5th)", summary = "Combined Spells extends to 5th-level spells." },
+  { level = 10, anchor = "spell_synthesis", name = "Spell Synthesis", summary = "Once per day casts one arcane spell and one divine spell using a single standard action." },
+]
+
+[[classes]]
+id = "Pathfinder Chronicler"
+name = "Pathfinder Chronicler"
+zh_name = "开拓者编年史官"
+description = "PF1 10-level exploration and legend-weaving prestige class granting Deep Pockets, Bardic Knowledge, Bardic Performance, Epic Tales, Inspire Action, and Call Down the Legends."
+kind = "prestige"
+class_family = "pathfinder_chronicler"
+hit_die = 8
+max_level = 10
+attack = "three_quarter"
+fortitude = "poor"
+reflex = "good"
+will = "good"
+skill_points = 8
+class_skills = ["Appraise", "Bluff", "Diplomacy", "Disguise", "Escape Artist", "Intimidate", "Knowledge (Arcana)", "Knowledge (Dungeoneering)", "Knowledge (Engineering)", "Knowledge (Geography)", "Knowledge (History)", "Knowledge (Local)", "Knowledge (Nature)", "Knowledge (Nobility)", "Knowledge (Planes)", "Knowledge (Religion)", "Linguistics", "Perception", "Perform (Oratory)", "Profession", "Ride", "Sense Motive", "Sleight of Hand", "Survival", "Use Magic Device"]
+page = 388
+requirements = [
+  { skill_ranks = { specs = [{ name = "Linguistics", is_type = false, min_ranks = 3 }, { name = "Perform (Oratory)", is_type = false, min_ranks = 5 }, { name = "Profession", is_type = false, min_ranks = 5 }], min_count = 3 } },
+]
+features = [
+  { level = 1, anchor = "deep_pockets", name = "Bardic Knowledge, Deep Pockets & Master Scribe", summary = "Produces nonmagical supplies up to 100 gp/level from pack; adds half level to Knowledge and Linguistics." },
+  { level = 2, anchor = "live_to_tell_the_tale", name = "Live to Tell the Tale & Pathfinding", summary = "Rerolls failed saves once per day against ongoing perils; increases party overland speed." },
+  { level = 3, anchor = "bardic_performance", name = "Bardic Performance & Improved Aid", summary = "Stacks with Bard levels for Bardic Performance; Aid Another grants +4 instead of +2." },
+  { level = 4, anchor = "epic_tales", name = "Epic Tales", summary = "Inscribes chronicles conferring delayed bardic performance effects to readers." },
+  { level = 5, anchor = "whispering_campaign", name = "Whispering Campaign", summary = "Spreads rumors or alters settlements' attitudes via Perform and Diplomacy." },
+  { level = 6, anchor = "inspire_action_move", name = "Inspire Action (Move)", summary = "Spends bardic performance rounds to grant an ally an immediate extra move action." },
+  { level = 7, anchor = "call_down_the_legends", name = "Call Down the Legends", summary = "Summons 2d4 spectral barbarian warriors from ancient chronicles 1/week." },
+  { level = 8, anchor = "greater_epic_tales", name = "Greater Epic Tales", summary = "Inscribed chronicles may grant higher-level bardic performances." },
+  { level = 9, anchor = "inspire_action_standard", name = "Inspire Action (Standard)", summary = "Spends bardic performance rounds to grant an ally an extra standard action." },
+  { level = 10, anchor = "lay_of_the_exalted_dead", name = "Lay of the Exalted Dead", summary = "Summoned legendary warriors gain greater HD, equipment, and duration." },
+]
+
+[[classes]]
+id = "Shadowdancer"
+name = "Shadowdancer"
+zh_name = "影舞者"
+description = "PF1 10-level stealth prestige class wielding Hide in Plain Sight, Darkvision, Summon Shadow, Shadow Jump, Rogue Talents, Shadow Call/Power, and Shadow Master."
+kind = "prestige"
+class_family = "shadowdancer"
+hit_die = 8
+max_level = 10
+attack = "three_quarter"
+fortitude = "poor"
+reflex = "good"
+will = "poor"
+skill_points = 6
+class_skills = ["Acrobatics", "Bluff", "Diplomacy", "Disguise", "Escape Artist", "Perception", "Perform (Oratory)", "Sleight of Hand", "Stealth"]
+page = 391
+requirements = [
+  { skill_ranks = { specs = [{ name = "Stealth", is_type = false, min_ranks = 5 }], min_count = 1 } },
+  { skill_ranks = { specs = [{ name = "Perform", is_type = true, min_ranks = 2 }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Combat Reflexes" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Dodge" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Mobility" }], excluded = [], min_count = 1 } },
+]
+features = [
+  { level = 1, anchor = "hide_in_plain_sight", name = "Hide in Plain Sight", summary = "Uses Stealth even while observed whenever within 10 ft. of dim light or shadow." },
+  { level = 2, anchor = "evasion", name = "Evasion, Darkvision & Uncanny Dodge", summary = "Gains Evasion, Darkvision 60 ft. (or +30 ft.), and Uncanny Dodge." },
+  { level = 3, anchor = "summon_shadow", name = "Rogue Talent, Shadow Illusion & Summon Shadow", summary = "Selects a Rogue Talent, casts Silent Image, and binds an incorporeal Shadow companion." },
+  { level = 4, anchor = "shadow_jump_40", name = "Shadow Call & Shadow Jump (40 ft.)", summary = "Casts Shadow Conjuration 1/day and teleports between shadows up to 40 ft./day." },
+  { level = 5, anchor = "improved_uncanny_dodge", name = "Defensive Roll & Improved Uncanny Dodge", summary = "Reflex save halves a lethal blow 1/day; cannot be flanked." },
+  { level = 6, anchor = "shadow_jump_80", name = "Rogue Talent & Shadow Jump (80 ft.)", summary = "Selects a second Rogue Talent; Shadow Jump increases to 80 ft./day." },
+  { level = 7, anchor = "slippery_mind", name = "Slippery Mind", summary = "Rerolls failed Will save against enchantment effects 1 round later." },
+  { level = 8, anchor = "shadow_power", name = "Shadow Jump (160 ft.) & Shadow Power", summary = "Shadow Jump increases to 160 ft./day; casts Shadow Evocation 1/day." },
+  { level = 9, anchor = "rogue_talent_9", name = "Rogue Talent (9th)", summary = "Selects a third Rogue Talent." },
+  { level = 10, anchor = "shadow_master", name = "Improved Evasion, Shadow Jump (320 ft.) & Shadow Master", summary = "Gains Improved Evasion, 320 ft./day Shadow Jump, DR 10/— in dim light, and +2 luck saves in shadow." },
+]
+[classes.magic]
+proficiencies = [
+  { level = 1, weapon_groups = [], weapons = ["Club", "Dagger", "Dart", "Quarterstaff", "Rapier", "Shortbow", "Short Sword"], armor = ["light"], shields = [] },
+]

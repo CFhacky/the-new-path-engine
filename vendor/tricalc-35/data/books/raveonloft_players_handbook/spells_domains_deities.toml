@@ -1,0 +1,498 @@
+format = "gladius.module"
+
+# ==============================================================================
+# D&D 3.5e Ravenloft Player's Handbook (Sword & Sorcery Studios, 2003)
+#   - Section 1: Dread Spells (11, pp. 55, 117–119)
+#   - Section 2: Monster Hunter Spell List Extensions (39 Core Spells, p. 55)
+#   - Section 3: Ravenloft Cleric Domains (3: Curse, Mist, Repose [Ravenloft])
+#   - Section 4: Ravenloft Deities, Pantheons & Faiths (13, pp. 77–88)
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# Section 1: Dread Spells (11, pp. 55, 117–119)
+# ------------------------------------------------------------------------------
+
+[[spells]]
+id = "Bestow Ancient Curse"
+name = "Bestow Ancient Curse"
+school = "Necromancy"
+class_levels = { Cleric = 9 }
+summary = "V, DF, XP (2,000 XP); 1 std; Touch (creature touched); Permanent; Will negates, SR Yes. Lays a generational bloodline curse (-6 to an ability score, -4 on attacks/saves/checks, or 50% action loss, or equivalent thematic affliction) upon the victim and all their descendants until broken via an atonement/quest condition."
+page = 117
+profile = { verbal = true, somatic = false, material_or_focus = true, xp_cost = 2000, casting_time = "standard", range = "touch", duration = "Permanent", instantaneous = false, targets_creatures = true, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Bestow Divine Curse"
+name = "Bestow Divine Curse"
+school = "Transmutation"
+class_levels = { Cleric = 7 }
+summary = "V, M, DF (provokes Dark Powers check if unjust); 1 full round; Medium (1 creature); Permanent; Save None, SR No. Inflicts an unresistible divine malediction (-6 to one ability score, -4 penalty on attack rolls, saves, ability checks, and skill checks, or 50% chance each turn to lose actions; removable only by miracle, wish, or fulfilling the stated redemption clause)."
+page = 117
+profile = { verbal = true, somatic = false, material_or_focus = true, casting_time = "longer", range = "medium", duration = "Permanent", instantaneous = false, targets_creatures = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Borrowed Time"
+name = "Borrowed Time"
+school = "Necromancy"
+class_levels = { Blackguard = 4, Cleric = 5, Sorcerer = 5, Wizard = 5 }
+summary = "V, M (500 gp funerary herbs and grave soil; provokes Dark Powers check); 3 days; Personal (you); Special (until slain + up to 1 day/level as undead); Save None, SR No. Binds an oath upon your mortal body so that if you die within 1 year, you animate 24 hours later as a sentient corporeal undead (as ghast/wight-tier revenant retaining class abilities) solely to complete one sworn task before crumbling to dust."
+page = 117
+profile = { verbal = true, somatic = false, material_or_focus = true, material_cost_gp = 500, casting_time = "longer", range = "personal", duration = "See text", instantaneous = false, harmless_or_willing = true, targets_creatures = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Borrowed Time, Greater"
+name = "Borrowed Time, Greater"
+school = "Necromancy"
+class_levels = { Cleric = 7, Sorcerer = 7, Wizard = 7 }
+summary = "V, M (1,000 gp funerary unguents; provokes Dark Powers check); 3 days; Personal (you); Special (up to 1 week/level after death); Save None, SR No. Functions as borrowed time, except you rise with full spellcasting, +4 Str, +2 Cha, Turn Resistance +4, and fast healing 2 until your sworn task is fulfilled."
+page = 117
+profile = { verbal = true, somatic = false, material_or_focus = true, material_cost_gp = 1000, casting_time = "longer", range = "personal", duration = "See text", instantaneous = false, harmless_or_willing = true, targets_creatures = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Borrowed Time, Lesser"
+name = "Borrowed Time, Lesser"
+school = "Necromancy"
+class_levels = { Blackguard = 3, Cleric = 3, Sorcerer = 3, Wizard = 3 }
+summary = "V, M (250 gp burial shroud; provokes Dark Powers check); 3 days; Personal (you); Special (up to 1 hour/level after death); Save None, SR No. Functions as borrowed time, except if slain within 1 month you animate for up to 1 hour/level in zombie-like undead resilience to finish one immediate final task."
+page = 118
+profile = { verbal = true, somatic = false, material_or_focus = true, material_cost_gp = 250, casting_time = "longer", range = "personal", duration = "See text", instantaneous = false, harmless_or_willing = true, targets_creatures = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Diminish Undead"
+name = "Diminish Undead"
+school = "Necromancy"
+class_levels = { Cleric = 3, "Monster Hunter" = 3, Sorcerer = 3, Wizard = 3 }
+summary = "V, S, M/DF (pinch of grave salt); 1 std; Close (up to 1 undead creature/2 levels within 30 ft.); 1 min/level; Will negates, SR Yes. Weakens targeted undead creatures, stripping up to 2 points of Turn Resistance and imposing a -2 penalty on attack rolls, damage rolls, and saving throws."
+page = 55
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "close", duration = "1 min./level", instantaneous = false, targets_creatures = true, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Feign Undeath"
+name = "Feign Undeath"
+school = "Necromancy"
+class_levels = { Cleric = 4, Sorcerer = 5, Wizard = 5 }
+summary = "V, S, M (graveyard dirt; provokes Dark Powers check if cast on unwilling victim); 1 std; Touch (living creature touched); 2 min/level (D); Will negates, SR Yes. Imbues a living creature with cadaverous zombie-like pallor, immunity to poison, sleep, paralysis, stunning, and mind-affecting effects, and undead aura to detection, while rendering it single-action staggered and vulnerable to Turn Undead and cure damage."
+page = 118
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "touch", duration = "2 min./level (D)", instantaneous = false, targets_creatures = true, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Soul Anchor"
+name = "Soul Anchor"
+school = "Abjuration"
+class_levels = { Cleric = 5, Sorcerer = 5, Wizard = 5 }
+summary = "V, S; 1 std; Touch (creature touched); 1 min/level; Will negates, SR Yes. Bars all astral, ethereal, and extradimensional travel (including ghost manifestation/re-entry into the Near Ethereal, blink, dimension door, shadow walk, and teleportation) and tethers the target's spirit to its current plane for the duration."
+page = 118
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "touch", duration = "1 min./level", instantaneous = false, targets_creatures = true, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Suppress Lycanthropy"
+name = "Suppress Lycanthropy"
+school = "Transmutation"
+class_levels = { Druid = 4, "Monster Hunter" = 4, Ranger = 4, Sorcerer = 4, Wizard = 4 }
+summary = "V, S, M/DF (sprig of wolfsbane); 1 std; Close (1 lycanthrope); 1 min/level; Will negates, SR Yes. Forces an afflicted or natural lycanthrope in animal or hybrid form back into its base humanoid form and prevents it from changing shape for the duration."
+page = 55
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "close", duration = "1 min./level", instantaneous = false, targets_creatures = true, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Tomb Ward"
+name = "Tomb Ward"
+school = "Abjuration"
+class_levels = { Cleric = 9 }
+summary = "V, S, DF (provokes Dark Powers check if lethal/cruel); 1 day; Touch (1 tomb, crypt, or vault up to 200 sq. ft./level); Permanent; Save None (Will negates curse on intruder), SR No (Yes vs. curse). Permanently consecrates and seals a burial site with a conditional divine curse that strikes any tomb-robber or defiler who breaches its threshold."
+page = 119
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "longer", range = "touch", duration = "Permanent", instantaneous = false, affects_objects = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Zone of Deception"
+name = "Zone of Deception"
+school = "Enchantment"
+subschool = "Compulsion"
+descriptors = ["Mind-Affecting"]
+class_levels = { Cleric = 2 }
+summary = "V, S, DF; 1 std; Close (20-ft.-radius emanation); 1 min/level; Will negates, SR Yes. Inverse of zone of truth: creatures within the emanation that fail their Will saves cannot speak any deliberate factual truth (though they know they are enchanted and may remain silent or speak evasively)."
+page = 119
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "close", duration = "1 min./level", instantaneous = false, targets_creatures = true, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+# ------------------------------------------------------------------------------
+# Section 2: Monster Hunter Spell List Extensions (39 Core Spells, p. 55)
+# ------------------------------------------------------------------------------
+
+[[spell_list_extensions]]
+spell = "Alarm"
+source_book = "phb"
+class_levels = { "Monster Hunter" = 1 }
+page = 55
+
+[[spell_list_extensions]]
+spell = "Chill Touch"
+source_book = "phb"
+class_levels = { "Monster Hunter" = 1 }
+page = 55
+
+[[spell_list_extensions]]
+spell = "Detect Magic"
+source_book = "phb"
+class_levels = { "Monster Hunter" = 1 }
+page = 55
+
+[[spell_list_extensions]]
+spell = "Detect Secret Doors"
+source_book = "phb"
+class_levels = { "Monster Hunter" = 1 }
+page = 55
+
+[[spell_list_extensions]]
+spell = "Detect Undead"
+source_book = "phb"
+class_levels = { "Monster Hunter" = 1 }
+page = 55
+
+[[spell_list_extensions]]
+spell = "Disrupt Undead"
+source_book = "phb"
+class_levels = { "Monster Hunter" = 1 }
+page = 55
+
+[[spell_list_extensions]]
+spell = "Hold Portal"
+source_book = "phb"
+class_levels = { "Monster Hunter" = 1 }
+page = 55
+
+[[spell_list_extensions]]
+spell = "Light"
+source_book = "phb"
+class_levels = { "Monster Hunter" = 1 }
+page = 55
+
+[[spell_list_extensions]]
+spell = "Protection from Chaos"
+source_book = "phb"
+class_levels = { "Monster Hunter" = 1 }
+page = 55
+
+[[spell_list_extensions]]
+spell = "Protection from Evil"
+source_book = "phb"
+class_levels = { "Monster Hunter" = 1 }
+page = 55
+
+[[spell_list_extensions]]
+spell = "Protection from Good"
+source_book = "phb"
+class_levels = { "Monster Hunter" = 1 }
+page = 55
+
+[[spell_list_extensions]]
+spell = "Protection from Law"
+source_book = "phb"
+class_levels = { "Monster Hunter" = 1 }
+page = 55
+
+[[spell_list_extensions]]
+spell = "Read Magic"
+source_book = "phb"
+class_levels = { "Monster Hunter" = 1 }
+page = 55
+
+[[spell_list_extensions]]
+spell = "Resistance"
+source_book = "phb"
+class_levels = { "Monster Hunter" = 1 }
+page = 55
+
+[[spell_list_extensions]]
+spell = "Arcane Lock"
+source_book = "phb"
+class_levels = { "Monster Hunter" = 2 }
+page = 55
+
+[[spell_list_extensions]]
+spell = "Continual Flame"
+source_book = "phb"
+class_levels = { "Monster Hunter" = 2 }
+page = 55
+
+[[spell_list_extensions]]
+spell = "Darkvision"
+source_book = "phb"
+class_levels = { "Monster Hunter" = 2 }
+page = 55
+
+[[spell_list_extensions]]
+spell = "Daze Monster"
+source_book = "phb"
+class_levels = { "Monster Hunter" = 2 }
+page = 55
+
+[[spell_list_extensions]]
+spell = "Expeditious Retreat"
+source_book = "phb"
+class_levels = { "Monster Hunter" = 2 }
+page = 55
+
+[[spell_list_extensions]]
+spell = "Knock"
+source_book = "phb"
+class_levels = { "Monster Hunter" = 2 }
+page = 55
+
+[[spell_list_extensions]]
+spell = "Magic Weapon"
+source_book = "phb"
+class_levels = { "Monster Hunter" = 2 }
+page = 55
+
+[[spell_list_extensions]]
+spell = "See Invisibility"
+source_book = "phb"
+class_levels = { "Monster Hunter" = 2 }
+page = 55
+
+[[spell_list_extensions]]
+spell = "Daylight"
+source_book = "phb"
+class_levels = { "Monster Hunter" = 3 }
+page = 55
+
+[[spell_list_extensions]]
+spell = "Dispel Magic"
+source_book = "phb"
+class_levels = { "Monster Hunter" = 3 }
+page = 55
+
+[[spell_list_extensions]]
+spell = "Gentle Repose"
+source_book = "phb"
+class_levels = { "Monster Hunter" = 3 }
+page = 55
+
+[[spell_list_extensions]]
+spell = "Halt Undead"
+source_book = "phb"
+class_levels = { "Monster Hunter" = 3 }
+page = 55
+
+[[spell_list_extensions]]
+spell = "Magic Circle against Chaos"
+source_book = "phb"
+class_levels = { "Monster Hunter" = 3 }
+page = 55
+
+[[spell_list_extensions]]
+spell = "Magic Circle against Evil"
+source_book = "phb"
+class_levels = { "Monster Hunter" = 3 }
+page = 55
+
+[[spell_list_extensions]]
+spell = "Magic Circle against Good"
+source_book = "phb"
+class_levels = { "Monster Hunter" = 3 }
+page = 55
+
+[[spell_list_extensions]]
+spell = "Magic Circle against Law"
+source_book = "phb"
+class_levels = { "Monster Hunter" = 3 }
+page = 55
+
+[[spell_list_extensions]]
+spell = "Tongues"
+source_book = "phb"
+class_levels = { "Monster Hunter" = 3 }
+page = 55
+
+[[spell_list_extensions]]
+spell = "Break Enchantment"
+source_book = "phb"
+class_levels = { "Monster Hunter" = 4 }
+page = 55
+
+[[spell_list_extensions]]
+spell = "Detect Scrying"
+source_book = "phb"
+class_levels = { "Monster Hunter" = 4 }
+page = 55
+
+[[spell_list_extensions]]
+spell = "Heroism"
+source_book = "phb"
+class_levels = { "Monster Hunter" = 4 }
+page = 55
+
+[[spell_list_extensions]]
+spell = "Locate Creature"
+source_book = "phb"
+class_levels = { "Monster Hunter" = 4 }
+page = 55
+
+[[spell_list_extensions]]
+spell = "Remove Curse"
+source_book = "phb"
+class_levels = { "Monster Hunter" = 4 }
+page = 55
+
+[[spell_list_extensions]]
+spell = "Greater Dispel Magic"
+source_book = "phb"
+class_levels = { "Monster Hunter" = 5 }
+page = 55
+
+[[spell_list_extensions]]
+spell = "Hold Monster"
+source_book = "phb"
+class_levels = { "Monster Hunter" = 5 }
+page = 55
+
+[[spell_list_extensions]]
+spell = "Repulsion"
+source_book = "phb"
+class_levels = { "Monster Hunter" = 5 }
+page = 55
+
+# ------------------------------------------------------------------------------
+# Section 3: Ravenloft Cleric Domains (3, pp. 88–90)
+# ------------------------------------------------------------------------------
+
+[[domains]]
+id = "Curse"
+name = "Curse"
+granted_power = "Su/Sp: Cast bestow curse at +4 save DC, and cast mark of justice 1/day as a spell-like ability."
+spells = { "1" = "Doom", "2" = "Hold Person", "3" = "Bestow Curse", "4" = "Poison", "5" = "Insect Plague", "6" = "Harm", "7" = "Destruction", "8" = "Horrid Wilting", "9" = "Energy Drain" }
+page = 89
+
+[[domains]]
+id = "Mist"
+name = "Mist"
+granted_power = "Su: 1/day invoke the Shield of Ezra as a standard action for 1 round/Cleric level, surrounding yourself in swirling mist that grants +2 sacred/profane AC and saves plus spell resistance (12 + Cleric level) against either arcane spells (LG Mordent sect), physical/natural hazards (LN Borca/Home Faith), evil outsiders/undead (NG Dementlieu sect), or nonbelievers (LE Nevuchar Springs sect)."
+spells = { "1" = "Obscuring Mist", "2" = "Fog Cloud", "3" = "Gaseous Form", "4" = "Solid Fog", "5" = "Mind Fog", "6" = "Wind Walk", "7" = "Greater Teleport", "8" = "Teleport Object", "9" = "Imprisonment" }
+page = 89
+
+[[domains]]
+id = "Repose (Ravenloft)"
+name = "Repose"
+granted_power = "Sp: Final Rest 1/day—touch a newly slain corpse to permanently ward it against rising or being animated as an undead creature (blocks animate dead, create undead, create greater undead, and undead create spawn abilities; Will negates if unwilling spirit)."
+spells = { "1" = "Detect Undead", "2" = "Gentle Repose", "3" = "Speak with Dead", "4" = "Halt Undead", "5" = "Raise Dead", "6" = "Antilife Shell", "7" = "Resurrection", "8" = "Control Undead", "9" = "Soul Bind" }
+page = 90
+
+# ------------------------------------------------------------------------------
+# Section 4: Ravenloft Deities, Pantheons & Faiths (13, pp. 77–88)
+# ------------------------------------------------------------------------------
+
+[[deities]]
+id = "Belenus"
+name = "Belenus"
+alignment = "NG"
+domains = ["Fire", "Good", "Sun"]
+favored_weapon = "Sickle"
+pantheon = "Ravenloft"
+page = 78
+
+[[deities]]
+id = "The Eternal Order"
+name = "The Eternal Order"
+alignment = "NE"
+domains = ["Death", "Evil", "Knowledge", "Repose (Ravenloft)"]
+favored_weapon = "Scythe"
+pantheon = "Ravenloft"
+page = 79
+
+[[deities]]
+id = "Ezra"
+name = "Ezra"
+alignment = "LN"
+domains = ["Curse", "Destruction", "Healing", "Law", "Mist", "Protection"]
+favored_weapon = "Longsword"
+pantheon = "Ravenloft"
+page = 80
+
+[[deities]]
+id = "Hala"
+name = "Hala"
+alignment = "TN"
+domains = ["Healing", "Magic", "Plant"]
+favored_weapon = "Dagger"
+pantheon = "Ravenloft"
+page = 82
+
+[[deities]]
+id = "Kali"
+name = "Kali"
+alignment = "CE"
+domains = ["Destruction", "Evil", "Healing", "Trickery"]
+favored_weapon = "Sap"
+pantheon = "Ravenloft (Rajian)"
+page = 83
+
+[[deities]]
+id = "The Lawgiver"
+name = "The Lawgiver"
+alignment = "LE"
+domains = ["Curse", "Death", "Evil", "Law", "War"]
+favored_weapon = "Whip"
+pantheon = "Ravenloft"
+page = 84
+
+[[deities]]
+id = "The Morninglord"
+name = "The Morninglord"
+alignment = "CG"
+domains = ["Good", "Luck", "Protection", "Sun"]
+favored_weapon = "Spear"
+pantheon = "Ravenloft"
+page = 85
+
+[[deities]]
+id = "Osiris (Ravenloft)"
+name = "Osiris"
+alignment = "NG"
+domains = ["Good", "Protection", "Repose (Ravenloft)", "Sun"]
+favored_weapon = "Flail"
+pantheon = "Ravenloft (Akiri)"
+page = 86
+
+[[deities]]
+id = "Ra (Ravenloft)"
+name = "Ra"
+alignment = "LG"
+domains = ["Air", "Curse", "Good", "Law", "Sun"]
+favored_weapon = "Falchion"
+pantheon = "Ravenloft (Akiri)"
+page = 86
+
+[[deities]]
+id = "Set (Ravenloft)"
+name = "Set"
+alignment = "CE"
+domains = ["Curse", "Death", "Evil", "Trickery"]
+favored_weapon = "Short Sword"
+pantheon = "Ravenloft (Akiri)"
+page = 86
+
+[[deities]]
+id = "Tvashtri"
+name = "Tvashtri"
+alignment = "CG"
+domains = ["Chaos", "Knowledge", "Magic", "Plant"]
+favored_weapon = "Punching Dagger"
+pantheon = "Ravenloft (Rajian)"
+page = 87
+
+[[deities]]
+id = "The Wolf God"
+name = "The Wolf God"
+alignment = "CE"
+domains = ["Animal", "Strength", "Trickery"]
+favored_weapon = "Unarmed Strike"
+pantheon = "Ravenloft"
+page = 87
+
+[[deities]]
+id = "Zhakata"
+name = "Zhakata"
+alignment = "LE"
+domains = ["Destruction", "Earth", "Fire", "Protection"]
+favored_weapon = "Flail"
+pantheon = "Ravenloft"
+page = 88

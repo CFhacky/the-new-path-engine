@@ -1,0 +1,607 @@
+format = "gladius.module"
+
+# ==============================================================================
+# Chapter Six: Spellsongs — Spellnotes (22, 1st-level equivalent, move action)
+# ==============================================================================
+
+[[spells]]
+id = "Burst of Speed"
+name = "Burst of Speed"
+school = "Transmutation"
+descriptors = ["Sonic"]
+class_levels = { "Bard (Eldritch Might)" = 1 }
+summary = "V; 1 move action; Personal; 1 round/level; None, SR No. Increases your land speed by +10 feet (+20 feet at 10th level)."
+page = 85
+profile = { verbal = true, somatic = false, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, range = "personal", duration = "1 round/level", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = false, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Countersong"
+name = "Countersong"
+school = "Abjuration"
+descriptors = ["Sonic"]
+class_levels = { "Bard (Eldritch Might)" = 1 }
+summary = "V; 1 move action; 50 ft. (sound-based or sonic effects); up to 1 round/level; None, SR No. Allies within 50 ft. may use your Perform check in place of saving throws against sonic or language-dependent attacks."
+page = 85
+profile = { verbal = true, somatic = false, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, range = "fixed", duration = "Up to 1 round/level", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = false, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Cushion Fall"
+name = "Cushion Fall"
+school = "Abjuration"
+descriptors = ["Sonic"]
+class_levels = { "Bard (Eldritch Might)" = 1 }
+summary = "V; 1 move action; 100 ft. (1 creature or object); Instantaneous; None, SR No. Sonic cushion lets target fall up to 20 ft./caster level without taking falling damage."
+page = 85
+profile = { verbal = true, somatic = false, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, range = "fixed", duration = "Instantaneous", instantaneous = true, discharged = false, ranged_touch = false, hit_point_damage = false, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Deflect Blow"
+name = "Deflect Blow"
+school = "Abjuration"
+descriptors = ["Sonic"]
+class_levels = { "Bard (Eldritch Might)" = 1 }
+summary = "V; 1 move action; 20 ft. (1 creature or object); 1 round/level; None, SR No. Next melee or ranged attack roll against the warded target takes a -4 penalty."
+page = 85
+profile = { verbal = true, somatic = false, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, range = "fixed", duration = "1 round/level or until discharged", instantaneous = false, discharged = true, ranged_touch = false, hit_point_damage = false, spellguard_defensive = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Destroy With Sound"
+name = "Destroy With Sound"
+school = "Evocation"
+descriptors = ["Sonic"]
+class_levels = { "Bard (Eldritch Might)" = 1 }
+summary = "V; 1 move action; 20 ft. (3-ft. spread, 1 object up to 1 lb./level, or 1 crystalline creature); Instantaneous; Will negates (object) or Fortitude half, SR Yes (object). Shatters brittle objects or deals 1d6/2 levels sonic damage to crystalline creatures."
+page = 85
+profile = { verbal = true, somatic = false, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, range = "fixed", duration = "Instantaneous", instantaneous = true, discharged = false, ranged_touch = false, hit_point_damage = true, affects_objects = true, energy = "sonic", defense = { save = "fortitude", on_save = "half", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Influence"
+name = "Influence"
+school = "Enchantment"
+subschool = "Charm"
+descriptors = ["Mind-Affecting", "Sonic"]
+class_levels = { "Bard (Eldritch Might)" = 1 }
+summary = "V; 1 move action; 50 ft. (1 living creature/level within 20 ft.); 1 round/level; Will negates, SR Yes. Improves targets' attitude by one step or grants +2 circumstance bonus on Charisma checks with them."
+page = 86
+profile = { verbal = true, somatic = false, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, range = "fixed", duration = "1 round/level", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = false, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Inspire Courage"
+name = "Inspire Courage"
+school = "Enchantment"
+subschool = "Charm"
+descriptors = ["Mind-Affecting", "Sonic"]
+class_levels = { "Bard (Eldritch Might)" = 1 }
+summary = "V; 1 move action; 20 ft. (all allies within range); concentration + 5 rounds; None, SR Yes (harmless). Grants allies +1 morale bonus on saves against charm/fear and +1 morale bonus on attack and weapon damage rolls (scales at higher levels)."
+page = 86
+profile = { verbal = true, somatic = false, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, range = "fixed", duration = "Concentration + 5 rounds", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = false, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Minor Healing"
+name = "Minor Healing"
+school = "Conjuration"
+subschool = "Healing"
+descriptors = ["Sonic"]
+class_levels = { "Bard (Eldritch Might)" = 1 }
+summary = "V; 1 move action; Touch; Instantaneous; Will half (harmless), SR Yes (harmless). Resonant note heals 1d6 hit points of damage to a living creature (does not harm undead)."
+page = 87
+profile = { verbal = true, somatic = false, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, range = "touch", duration = "Instantaneous", instantaneous = true, discharged = false, ranged_touch = false, hit_point_damage = false, spellguard_defensive = true, defense = { save = "will", on_save = "half", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Misdirected Sound"
+name = "Misdirected Sound"
+school = "Illusion"
+subschool = "Figment"
+descriptors = ["Sonic"]
+class_levels = { "Bard (Eldritch Might)" = 1 }
+summary = "V; 1 move action; 25 ft.; 1 min/level (D); Will disbelief (if interacted with), SR No. Projects your voice or an intelligible sound so it seems to issue from another spot within range (as ventriloquism)."
+page = 87
+profile = { verbal = true, somatic = false, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, range = "fixed", duration = "1 min/level (D)", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = false, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Momentary Charm"
+name = "Momentary Charm"
+school = "Enchantment"
+subschool = "Charm"
+descriptors = ["Language-Dependent", "Mind-Affecting", "Sonic"]
+class_levels = { "Bard (Eldritch Might)" = 1 }
+summary = "V; 1 move action; 20 ft. (1 humanoid, animal, or magical beast); 1 round/level; Will negates, SR Yes. Target regards you as a trusted friend (as charm person) for 1 round/level."
+page = 87
+profile = { verbal = true, somatic = false, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, range = "fixed", duration = "1 round/level", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = false, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Momentary Disappearance"
+name = "Momentary Disappearance"
+school = "Transmutation"
+descriptors = ["Sonic"]
+class_levels = { "Bard (Eldritch Might)" = 1 }
+summary = "V; 1 move action; Personal; 1 round/2 levels (max 5 rounds); None, SR No. Vibrational light-bending renders you invisible (ends early if you attack)."
+page = 87
+profile = { verbal = true, somatic = false, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, range = "personal", duration = "1 round/2 levels (max 5 rounds)", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = false, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Momentary Protection"
+name = "Momentary Protection"
+school = "Abjuration"
+descriptors = ["Sonic"]
+class_levels = { "Bard (Eldritch Might)" = 1 }
+summary = "V; 1 move action; Touch; 1 round/level; None, SR No. Grants touched creature a +1 deflection bonus to AC (+1 per 6 caster levels, max +4)."
+page = 87
+profile = { verbal = true, somatic = false, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, range = "touch", duration = "1 round/level", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = false, spellguard_defensive = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Obfuscation"
+name = "Obfuscation"
+school = "Transmutation"
+descriptors = ["Sonic"]
+class_levels = { "Bard (Eldritch Might)" = 1 }
+summary = "V; 1 move action; Personal; 1 min/level; None, SR No. Grants you a +5 competence bonus on Hide checks."
+page = 88
+profile = { verbal = true, somatic = false, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, range = "personal", duration = "1 min/level", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = false, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Off Balance"
+name = "Off Balance"
+school = "Transmutation"
+descriptors = ["Sonic"]
+class_levels = { "Bard (Eldritch Might)" = 1 }
+summary = "V; 1 move action; 50 ft. (1 creature); 1 round; Reflex negates, SR Yes. Subsonic vibration knocks target off balance (-2 AC and attack rolls, or falls prone on a natural 1 save)."
+page = 88
+profile = { verbal = true, somatic = false, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, range = "fixed", duration = "1 round", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = false, defense = { save = "reflex", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Personal Knowledge"
+name = "Personal Knowledge"
+school = "Divination"
+descriptors = ["Sonic"]
+class_levels = { "Bard (Eldritch Might)" = 1 }
+summary = "V; 1 move action; Touch (1 living creature); Instantaneous; Will negates, SR No. Learn one basic personal fact about the touched creature (name, profession, or general alignment)."
+page = 88
+profile = { verbal = true, somatic = false, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, range = "touch", duration = "Instantaneous", instantaneous = true, discharged = false, ranged_touch = false, hit_point_damage = false, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Quiet Movement"
+name = "Quiet Movement"
+school = "Transmutation"
+descriptors = ["Sonic"]
+class_levels = { "Bard (Eldritch Might)" = 1 }
+summary = "V; 1 move action; Personal; 1 min/level; None, SR No. Dampens your footsteps and gear, granting a +5 competence bonus on Move Silently checks."
+page = 88
+profile = { verbal = true, somatic = false, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, range = "personal", duration = "1 min/level", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = false, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Sonic Dart"
+name = "Sonic Dart"
+school = "Evocation"
+descriptors = ["Sonic"]
+class_levels = { "Bard (Eldritch Might)" = 1 }
+summary = "V; 1 move action; 50 ft. (1 creature or object); Instantaneous; None, SR Yes. Ranged touch attack deals 1d6 points of sonic damage."
+page = 88
+profile = { verbal = true, somatic = false, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, range = "fixed", duration = "Instantaneous", instantaneous = true, discharged = false, ranged_touch = true, hit_point_damage = true, affects_objects = true, energy = "sonic", defense = { save = "none", on_save = "none", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Songstrike"
+name = "Songstrike"
+school = "Evocation"
+descriptors = ["Sonic"]
+class_levels = { "Bard (Eldritch Might)" = 1 }
+summary = "V; 1 move action; 30 ft. (cone-shaped burst); Instantaneous; Reflex half, SR Yes. Cone of sonic energy deals 1d4 sonic damage per 3 caster levels (min 1d4, max 5d4)."
+page = 88
+profile = { verbal = true, somatic = false, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, range = "fixed", duration = "Instantaneous", instantaneous = true, discharged = false, ranged_touch = false, hit_point_damage = true, energy = "sonic", defense = { save = "reflex", on_save = "half", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Sonic Stab"
+name = "Sonic Stab"
+school = "Evocation"
+descriptors = ["Sonic"]
+class_levels = { "Bard (Eldritch Might)" = 1 }
+summary = "V; 1 move action; Touch; 1 round; None, SR Yes. Surrounds hand or held weapon with sonic resonance so your next melee touch attack deals 1d8 + 1/level (max +5) sonic damage."
+page = 89
+profile = { verbal = true, somatic = false, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, range = "touch", duration = "1 round or until discharged", instantaneous = false, discharged = true, ranged_touch = false, hit_point_damage = true, affects_objects = true, energy = "sonic", defense = { save = "none", on_save = "none", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Stun"
+name = "Stun"
+school = "Enchantment"
+descriptors = ["Mind-Affecting", "Sonic"]
+class_levels = { "Bard (Eldritch Might)" = 1 }
+summary = "V; 1 move action; 50 ft. (1 creature up to 4 HD); 1 round; Fortitude negates, SR Yes. Piercing note stuns a creature of 4 HD or fewer for 1 round."
+page = 89
+profile = { verbal = true, somatic = false, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, range = "fixed", duration = "1 round", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = false, defense = { save = "fortitude", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "True Language"
+name = "True Language"
+school = "Divination"
+descriptors = ["Sonic"]
+class_levels = { "Bard (Eldritch Might)" = 1 }
+summary = "V; 1 move action; Personal; 1 round/level; None, SR No. All intelligent creatures that hear you understand your spoken words regardless of language."
+page = 89
+profile = { verbal = true, somatic = false, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, range = "personal", duration = "1 round/level", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = false, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Whisper"
+name = "Whisper"
+school = "Transmutation"
+descriptors = ["Language-Dependent", "Sonic"]
+class_levels = { "Bard (Eldritch Might)" = 1 }
+summary = "V; 1 move action; Sight (1 creature/level you can see, including via scrying); Instantaneous; None, SR No. Deliver a short whispered message audible only to the chosen recipients."
+page = 89
+profile = { verbal = true, somatic = false, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, range = "unknown", duration = "Instantaneous", instantaneous = true, discharged = false, ranged_touch = false, hit_point_damage = false, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+# ==============================================================================
+# Chapter Six: Spellsongs — Spellchords (25, 3rd-level equivalent, standard action)
+# ==============================================================================
+
+[[spells]]
+id = "Alter Sounds"
+name = "Alter Sounds"
+school = "Transmutation"
+descriptors = ["Sonic"]
+class_levels = { "Bard (Eldritch Might)" = 3 }
+summary = "V; 1 std; 25 ft. (1 creature or object/level within 30 ft.); 1 hour/level (D); Will negates (object), SR Yes (object). Transform, amplify, or mute sounds produced by targets (as sculpt sound)."
+page = 89
+profile = { verbal = true, somatic = false, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "fixed", duration = "1 hour/level (D)", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = false, affects_objects = true, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Channel Sound"
+name = "Channel Sound"
+school = "Transmutation"
+descriptors = ["Sonic"]
+class_levels = { "Bard (Eldritch Might)" = 3 }
+summary = "V; 1 std; Sight (1 creature/level in line of sight); 1 round; None, SR No. Opens an invisible acoustic conduit carrying your voice or next spellsong directly to visible targets."
+page = 89
+profile = { verbal = true, somatic = false, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "unknown", duration = "1 round", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = false, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Charm (Eldritch Might)"
+name = "Charm"
+school = "Enchantment"
+subschool = "Charm"
+descriptors = ["Mind-Affecting", "Sonic"]
+class_levels = { "Bard (Eldritch Might)" = 3 }
+summary = "V; 1 std; 20 ft. (1 humanoid, animal, or magical beast); 1 hour/level; Will negates, SR Yes. Target treats you as a trusted friend and ally (as charm person, extended to animals and magical beasts)."
+page = 90
+profile = { verbal = true, somatic = false, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "fixed", duration = "1 hour/level", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = false, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Counter Silence"
+name = "Counter Silence"
+school = "Transmutation"
+descriptors = ["Sonic"]
+class_levels = { "Bard (Eldritch Might)" = 3 }
+summary = "V; 1 std; 10 ft. (magical silence up to 50-ft. diameter); Instantaneous; None, SR No. Automatically dispels a magical silence effect adjacent to or surrounding you."
+page = 90
+profile = { verbal = true, somatic = false, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "fixed", duration = "Instantaneous", instantaneous = true, discharged = false, ranged_touch = false, hit_point_damage = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Create Object (Eldritch Might)"
+name = "Create Object"
+school = "Conjuration"
+subschool = "Creation"
+descriptors = ["Sonic"]
+class_levels = { "Bard (Eldritch Might)" = 3 }
+summary = "V; 1 std; Touch (1 nonmagical unattended object up to 10 lb.); Instantaneous; None, SR No. Coalesces resonant matter into a permanent simple nonmagical object worth up to 25 gp."
+page = 90
+profile = { verbal = true, somatic = false, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "touch", duration = "Instantaneous", instantaneous = true, discharged = false, ranged_touch = false, hit_point_damage = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Disappear"
+name = "Disappear"
+school = "Transmutation"
+descriptors = ["Sonic"]
+class_levels = { "Bard (Eldritch Might)" = 3 }
+summary = "V; 1 std; Personal; 10 min/level (D); None, SR No. Renders you invisible (as invisibility; ends if you attack)."
+page = 90
+profile = { verbal = true, somatic = false, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "personal", duration = "10 min/level (D)", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = false, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Disguise (Eldritch Might)"
+name = "Disguise"
+school = "Illusion"
+subschool = "Glamer"
+descriptors = ["Sonic"]
+class_levels = { "Bard (Eldritch Might)" = 3 }
+summary = "V; 1 std; Personal; 1 hour/level (D); Will disbelief (if interacted with), SR No. Alters your appearance and clothing (+10 bonus on Disguise checks, as disguise self)."
+page = 90
+profile = { verbal = true, somatic = false, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "personal", duration = "1 hour/level (D)", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = false, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Disrupt Thoughts"
+name = "Disrupt Thoughts"
+school = "Enchantment"
+descriptors = ["Mind-Affecting", "Sonic"]
+class_levels = { "Bard (Eldritch Might)" = 3 }
+summary = "V; 1 std; 50 ft. (1 creature); 1 round/level; Will negates, SR Yes. Discordant chord scrambles the target's concentration so it can take only defensive actions."
+page = 90
+profile = { verbal = true, somatic = false, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "fixed", duration = "1 round/level", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = false, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Enhance Physical Form"
+name = "Enhance Physical Form"
+school = "Transmutation"
+descriptors = ["Sonic"]
+class_levels = { "Bard (Eldritch Might)" = 3 }
+summary = "V; 1 std; Touch; 1 min/level; None, SR Yes (harmless). Grants touched creature a +4 enhancement bonus to Strength, Dexterity, or Constitution (chosen upon casting)."
+page = 90
+profile = { verbal = true, somatic = false, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "touch", duration = "1 min/level", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = false, spellguard_defensive = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Fascinate"
+name = "Fascinate"
+school = "Enchantment"
+subschool = "Charm"
+descriptors = ["Mind-Affecting", "Sonic"]
+class_levels = { "Bard (Eldritch Might)" = 3 }
+summary = "V; 1 std; 100 ft. (1 humanoid, animal, or magical beast per 2 levels); concentration (up to 1 min/level); Will negates, SR Yes. Captivates targets so they sit quietly listening unless threatened."
+page = 91
+profile = { verbal = true, somatic = false, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "fixed", duration = "Concentration (up to 1 min/level)", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = false, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Fumble Field"
+name = "Fumble Field"
+school = "Evocation"
+descriptors = ["Sonic"]
+class_levels = { "Bard (Eldritch Might)" = 3 }
+summary = "V; 1 std; 50 ft. (25-ft.-diameter spread); 1 round/level; Reflex negates, SR Yes. Vibrating air imposes -2 penalty on attacks/Dex checks and 20% spell failure on somatic spells in the area."
+page = 91
+profile = { verbal = true, somatic = false, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "fixed", duration = "1 round/level", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = false, defense = { save = "reflex", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Heal Wound"
+name = "Heal Wound"
+school = "Conjuration"
+subschool = "Healing"
+descriptors = ["Sonic"]
+class_levels = { "Bard (Eldritch Might)" = 3 }
+summary = "V; 1 std; Touch; Instantaneous; Will half (harmless), SR Yes (harmless). Restorative chord heals 3d6 + 1/level (max +10) hit points of damage to a living creature."
+page = 91
+profile = { verbal = true, somatic = false, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "touch", duration = "Instantaneous", instantaneous = true, discharged = false, ranged_touch = false, hit_point_damage = false, spellguard_defensive = true, defense = { save = "will", on_save = "half", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Inspire Competence"
+name = "Inspire Competence"
+school = "Enchantment"
+subschool = "Charm"
+descriptors = ["Mind-Affecting", "Sonic"]
+class_levels = { "Bard (Eldritch Might)" = 3 }
+summary = "V; 1 std; 30 ft. (1 ally); concentration (up to 2 minutes); None, SR No. Ally gains a +2 competence bonus on skill checks with a particular skill."
+page = 91
+profile = { verbal = true, somatic = false, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "fixed", duration = "Concentration (up to 2 min)", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = false, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Levitation Chord"
+name = "Levitation Chord"
+school = "Transmutation"
+descriptors = ["Sonic"]
+class_levels = { "Bard (Eldritch Might)" = 3 }
+summary = "V; 1 std; Personal or 25 ft. (you or 1 willing creature/object up to 100 lb./level); 10 min/level (D); None, SR No. Target floats vertically up to 20 ft./round (as levitate)."
+page = 91
+profile = { verbal = true, somatic = false, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "fixed", duration = "10 min/level (D)", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = false, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Minor Wall of Sound"
+name = "Minor Wall of Sound"
+school = "Evocation"
+descriptors = ["Sonic"]
+class_levels = { "Bard (Eldritch Might)" = 3 }
+summary = "V; 1 std; 50 ft. (anchored plane up to 1 10-ft. square/level); 1 min/level; None, SR Yes. Sonic barrier deflects arrows/bolts and deals 2d6 + 1/level sonic damage to creatures passing through."
+page = 91
+profile = { verbal = true, somatic = false, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "fixed", duration = "1 min/level", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = true, energy = "sonic", defense = { save = "none", on_save = "none", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Oathchord"
+name = "Oathchord"
+school = "Enchantment"
+subschool = "Charm"
+descriptors = ["Mind-Affecting", "Sonic"]
+class_levels = { "Bard (Eldritch Might)" = 3 }
+summary = "V; 1 std; Touch (up to 1 willing creature/level); Instantaneous; None, SR No. Magically seals a spoken pact; any participant who breaks it suffers -2 morale penalty on attacks/saves/checks and alerts all others."
+page = 92
+profile = { verbal = true, somatic = false, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "touch", duration = "Instantaneous", instantaneous = true, discharged = false, ranged_touch = false, hit_point_damage = false, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Recall Tale"
+name = "Recall Tale"
+school = "Divination"
+descriptors = ["Sonic"]
+class_levels = { "Bard (Eldritch Might)" = 3 }
+summary = "V; 1 std; Personal; Instantaneous; None, SR No. Grants an immediate +10 insight bonus on a Bardic Knowledge or Knowledge check to recall lore about an item, person, or place."
+page = 92
+profile = { verbal = true, somatic = false, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "personal", duration = "Instantaneous", instantaneous = true, discharged = false, ranged_touch = false, hit_point_damage = false, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Sense Auras"
+name = "Sense Auras"
+school = "Divination"
+descriptors = ["Sonic"]
+class_levels = { "Bard (Eldritch Might)" = 3 }
+summary = "V; 1 std; 60 ft. (60-ft. cone); 1 round/level; None, SR No. Echolocation-like chord reveals both magical auras (as detect magic) and invisible creatures/objects in the cone."
+page = 92
+profile = { verbal = true, somatic = false, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "fixed", duration = "1 round/level", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Sense Lies"
+name = "Sense Lies"
+school = "Divination"
+descriptors = ["Sonic"]
+class_levels = { "Bard (Eldritch Might)" = 3 }
+summary = "V; 1 std; 60 ft. (1 creature/level within 30 ft.); 1 round/level (D); Will negates, SR No. Detects deliberate falsehoods spoken by affected subjects (as discern lies)."
+page = 93
+profile = { verbal = true, somatic = false, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "fixed", duration = "1 round/level (D)", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = false, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Silent Chord"
+name = "Silent Chord"
+school = "Illusion"
+subschool = "Glamer"
+descriptors = ["Sonic"]
+class_levels = { "Bard (Eldritch Might)" = 3 }
+summary = "V; 1 std; 150 ft. (15-ft.-radius emanation); 1 min/level; Will negates or none (object), SR Yes or no (object). Creates a zone of magical silence (as silence)."
+page = 94
+profile = { verbal = true, somatic = false, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "fixed", duration = "1 min/level", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = false, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Slumber"
+name = "Slumber"
+school = "Enchantment"
+subschool = "Compulsion"
+descriptors = ["Mind-Affecting", "Sonic"]
+class_levels = { "Bard (Eldritch Might)" = 3 }
+summary = "V; 1 std; 200 ft. (15-ft.-radius burst); 1 min/level; Will negates, SR Yes. Lulls 3d4 Hit Dice of living creatures (up to 6 HD each) into magical sleep."
+page = 94
+profile = { verbal = true, somatic = false, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "fixed", duration = "1 min/level", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = false, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Sonic Blast (Eldritch Might)"
+name = "Sonic Blast"
+school = "Evocation"
+descriptors = ["Sonic"]
+class_levels = { "Bard (Eldritch Might)" = 3 }
+summary = "V; 1 std; 50 ft. (50-ft. cone); Instantaneous; Reflex half, SR Yes. Cone of concussive sound deals 1d6 sonic damage per 2 caster levels (or +1/level; max 10d6)."
+page = 94
+profile = { verbal = true, somatic = false, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "fixed", duration = "Instantaneous", instantaneous = true, discharged = false, ranged_touch = false, hit_point_damage = true, energy = "sonic", defense = { save = "reflex", on_save = "half", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Sonic Lance"
+name = "Sonic Lance"
+school = "Evocation"
+descriptors = ["Sonic"]
+class_levels = { "Bard (Eldritch Might)" = 3 }
+summary = "V; 1 std; Touch; 1 round/level; None, SR Yes. Conjures a shimmering melee lance of pure sound wielded with melee touch attacks for 1d4 sonic damage per 2 caster levels (max 5d4)."
+page = 94
+profile = { verbal = true, somatic = false, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "touch", duration = "1 round/level", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = true, energy = "sonic", defense = { save = "none", on_save = "none", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Suggestive Chord"
+name = "Suggestive Chord"
+school = "Enchantment"
+subschool = "Compulsion"
+descriptors = ["Language-Dependent", "Mind-Affecting", "Sonic"]
+class_levels = { "Bard (Eldritch Might)" = 3 }
+summary = "V; 1 std; 25 ft. (1 living creature); 1 hour/level or until completed; Will negates, SR Yes. Compels target to follow a reasonable stated course of action (as suggestion)."
+page = 94
+profile = { verbal = true, somatic = false, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "fixed", duration = "1 hour/level or until completed", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = false, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Swift Song"
+name = "Swift Song"
+school = "Transmutation"
+descriptors = ["Sonic"]
+class_levels = { "Bard (Eldritch Might)" = 3 }
+summary = "V; 1 std; Personal; 1 round/level; None, SR No. Accelerates your tempo: gain +1 bonus on attacks, +1 dodge bonus to AC/Reflex saves, +30 ft. speed, and 1 extra attack on a full attack (as haste on self)."
+page = 95
+profile = { verbal = true, somatic = false, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "personal", duration = "1 round/level", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = false, spellguard_defensive = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+# ==============================================================================
+# Chapter Six: Spellsongs — Spellmelodies (11, 5th-level equivalent, 1 round)
+# ==============================================================================
+
+[[spells]]
+id = "Channel Sound (Greater)"
+name = "Channel Sound, Greater"
+school = "Transmutation"
+descriptors = ["Sonic"]
+class_levels = { "Bard (Eldritch Might)" = 5 }
+summary = "V; 1 full round; Unlimited (1 known willing creature on same plane); 1 round/level; None, SR No. Establishes a two-way acoustic channel across any planar distance, carrying speech and spellsongs."
+page = 95
+profile = { verbal = true, somatic = false, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "full_round", range = "unknown", duration = "1 round/level", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = false, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Destroy Utterly With Sound"
+name = "Destroy Utterly With Sound"
+school = "Transmutation"
+descriptors = ["Sonic"]
+class_levels = { "Bard (Eldritch Might)" = 5 }
+summary = "V; 1 full round; Medium (1 creature or up to 10-ft. cube of nonliving matter); Instantaneous; Fortitude partial, SR Yes. Resonant melody disintegrates matter or deals 2d6 sonic damage/level (5d6 on successful save)."
+page = 95
+profile = { verbal = true, somatic = false, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "full_round", range = "medium", duration = "Instantaneous", instantaneous = true, discharged = false, ranged_touch = true, hit_point_damage = true, affects_objects = true, energy = "sonic", defense = { save = "fortitude", on_save = "partial", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Disrupt Body"
+name = "Disrupt Body"
+school = "Transmutation"
+descriptors = ["Sonic"]
+class_levels = { "Bard (Eldritch Might)" = 5 }
+summary = "V; 1 full round; 50 ft. (1 creature); 1 min/level; Fortitude negates, SR Yes. Harmonic resonance locks the target's nervous system, paralyzing any living creature."
+page = 95
+profile = { verbal = true, somatic = false, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "full_round", range = "fixed", duration = "1 min/level", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = false, defense = { save = "fortitude", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Disrupt Magic"
+name = "Disrupt Magic"
+school = "Abjuration"
+descriptors = ["Sonic"]
+class_levels = { "Bard (Eldritch Might)" = 5 }
+summary = "V; 1 full round; 100 ft. (30-ft.-radius burst); Instantaneous; None, SR No. Sonic counter-harmony dispels magical effects in a 30-ft. burst (as greater dispel magic, max +20 on dispel check)."
+page = 95
+profile = { verbal = true, somatic = false, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "full_round", range = "fixed", duration = "Instantaneous", instantaneous = true, discharged = false, ranged_touch = false, hit_point_damage = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Find Creature"
+name = "Find Creature"
+school = "Divination"
+class_levels = { "Bard (Eldritch Might)" = 5 }
+summary = "V; 1 full round; Unlimited (1 creature); Instantaneous; Will negates, SR Yes. Reveals the direction and distance to a named or familiar creature on the same plane."
+page = 96
+profile = { verbal = true, somatic = false, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "full_round", range = "unknown", duration = "Instantaneous", instantaneous = true, discharged = false, ranged_touch = false, hit_point_damage = false, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Harmony of Flight"
+name = "Harmony of Flight"
+school = "Transmutation"
+descriptors = ["Sonic"]
+class_levels = { "Bard (Eldritch Might)" = 5 }
+summary = "V; 1 full round; Personal or touch; 10 min/level; None, SR Yes (harmless). Subject flies at a speed of 60 ft. (good maneuverability, as fly)."
+page = 96
+profile = { verbal = true, somatic = false, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "full_round", range = "touch", duration = "10 min/level", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = false, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Remove Condition"
+name = "Remove Condition"
+school = "Abjuration"
+descriptors = ["Sonic"]
+class_levels = { "Bard (Eldritch Might)" = 5 }
+summary = "V; 1 full round; Touch (1 creature); Instantaneous; Will negates (harmless), SR No. Frees subject from curses, enchantments, transmutations, paralysis, petrification, or ability damage (as break enchantment)."
+page = 96
+profile = { verbal = true, somatic = false, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "full_round", range = "touch", duration = "Instantaneous", instantaneous = true, discharged = false, ranged_touch = false, hit_point_damage = false, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Song of Vitrification"
+name = "Song of Vitrification"
+school = "Transmutation"
+class_levels = { "Bard (Eldritch Might)" = 5 }
+summary = "V; 1 full round; Touch (1 creature); Instantaneous; Fortitude negates, SR Yes. Crystallizes a touched creature and its gear permanently into fragile glass."
+page = 96
+profile = { verbal = true, somatic = false, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "full_round", range = "touch", duration = "Instantaneous", instantaneous = true, discharged = false, ranged_touch = false, hit_point_damage = false, defense = { save = "fortitude", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Sonic Sword"
+name = "Sonic Sword"
+school = "Evocation"
+descriptors = ["Sonic"]
+class_levels = { "Bard (Eldritch Might)" = 5 }
+summary = "V; 1 full round; Touch; 1 round/level; Fortitude partial, SR Yes. Conjures a melee blade of condensed sound dealing 1d6 sonic damage per 2 caster levels (max 10d6) on melee touch attacks plus stun 1 round on failed Fortitude save."
+page = 97
+profile = { verbal = true, somatic = false, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "full_round", range = "touch", duration = "1 round/level", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = true, energy = "sonic", defense = { save = "fortitude", on_save = "partial", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Sonic Wall"
+name = "Sonic Wall"
+school = "Evocation"
+descriptors = ["Sonic"]
+class_levels = { "Bard (Eldritch Might)" = 5 }
+summary = "V; 1 full round; 50 ft. (anchored plane up to 1 10-ft. square/level); 1 min/level; None, SR Yes. Creates an impervious wall of solid sound blocking passage, breath weapons, and spells while dealing 4d6 sonic damage to adjacent foes."
+page = 97
+profile = { verbal = true, somatic = false, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "full_round", range = "fixed", duration = "1 min/level", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = true, energy = "sonic", defense = { save = "none", on_save = "none", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Soothe the Savage Beast"
+name = "Soothe the Savage Beast"
+school = "Enchantment"
+subschool = "Charm"
+descriptors = ["Mind-Affecting", "Sonic"]
+class_levels = { "Bard (Eldritch Might)" = 5 }
+summary = "V; 1 full round; 20 ft. (1 living creature); 1 day/level; Will negates, SR Yes. Charms any living creature regardless of type (as charm monster)."
+page = 97
+profile = { verbal = true, somatic = false, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "full_round", range = "fixed", duration = "1 day/level", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = false, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }

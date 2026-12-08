@@ -1,0 +1,1177 @@
+format = "gladius.module"
+
+# ==============================================================================
+# D&D 3.5e Secrets of Sarlona — Spells, Psionic Powers, Weapons, Items,
+#                               Monsters & Templates
+#
+# Cross-Book Canonical Deduplication & Subsystem Notes:
+#   - Section 1: All 11 Secrets of Sarlona Vancian spells (pp. 126–129) in
+#     [[spells]] (zero psionic powers in [[spells]]).
+#   - Section 2: All 37 Secrets of Sarlona-exclusive psionic powers (pp. 129–134)
+#     in [[powers]] (7 standalone Sarlonan powers + 30 Common Powers of Sarlona;
+#     the 6 reprints/overlaps Discern Lies [Psionic], Earth Walk, Endure Elements
+#     [Psionic], Stone Mind, Suppress Schism, and Zone of Truth [Psionic] are
+#     canonically owned by complete_psionic).
+#   - Section 3: Sentira special material & Emotional Armor properties (5,
+#     pp. 135–138) in [[equipment_modifiers]].
+#   - Section 4: All 7 Sarlonan melee weapons (Table 3-1, pp. 135–136),
+#     Dreamlily (p. 138), and Sarlonan magic/psionic items, installations,
+#     monoliths, locations & artifacts (pp. 139–146) in [[equipment]].
+#   - Section 5: Sarlonan monsters (4 in [[races]] with strict playability =
+#     "non_playable" for RAW Level Adjustment: —, pp. 147–158) and templates
+#     (2 in [[templates]], pp. 150–152).
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# Section 1: Vancian Spells (11 Spells, pp. 126–129)
+# ------------------------------------------------------------------------------
+
+[[spells]]
+id = "Arcane Maul"
+name = "Arcane Maul"
+school = "Evocation"
+descriptors = ["Force"]
+class_levels = { Sorcerer = 3, Wizard = 3 }
+summary = "V, S; 1 std; Personal / 60-ft. line + 10-ft. burst; 1 round/level (D) or until discharged; Reflex half (hurled), SR Yes. Surrounds your fist in force usable as a proficient +4 melee warhammer (1d8+4 force, x3 crit), or hurled to end the spell in a 60-ft. line + 10-ft.-radius burst dealing 3d8 force damage (Ref half; direct target stunned 1 round on failed Ref)."
+page = 126
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "personal", duration = "1 round/level (D)", instantaneous = false, discharged = true, hit_point_damage = true, variable_numeric_effect = true, defense = { save = "reflex", on_save = "half", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Dream Lock"
+name = "Dream Lock"
+school = "Enchantment"
+subschool = "Compulsion"
+descriptors = ["Mind-Affecting"]
+class_levels = { Sorcerer = 2, Spellthief = 2, Wizard = 2 }
+summary = "V, S; 1 std; Close (1 living creature); 1 round/level; Will partial, SR Yes. Immerses target in Dal Quor dreamspace: dazed 1 round on failed Will save, then shaken for remaining duration while all foes gain 20% concealment against it (shaken 1 round on successful save)."
+page = 126
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "close", duration = "1 round/level", instantaneous = false, targets_creatures = true, defense = { save = "will", on_save = "partial", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Dream Lock, Mass"
+name = "Dream Lock, Mass"
+school = "Enchantment"
+subschool = "Compulsion"
+descriptors = ["Mind-Affecting"]
+class_levels = { Sorcerer = 4, Spellthief = 4, Wizard = 4 }
+summary = "V, S; 1 std; Close (up to 1 living creature/level within 30 ft. of each other); 1 round/level; Will partial, SR Yes. Functions as Dream Lock against multiple targets (dazed 1 round then shaken with 20% concealment for foes on failed Will; shaken 1 round on pass)."
+page = 127
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "close", duration = "1 round/level", instantaneous = false, targets_creatures = true, defense = { save = "will", on_save = "partial", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Dream Spirit"
+name = "Dream Spirit"
+school = "Conjuration"
+subschool = "Summoning"
+class_levels = { Sorcerer = 3, Wizard = 3 }
+summary = "V, S; 1 std; Medium; 1 round/level (D); None, SR Yes. Conjures an incorporeal dream-spirit directed as a move action (30-ft. fly) that makes 1 incorporeal touch attack/round (+CL + casting stat mod) dealing 1d8 + 1/3 CL force/psychic damage and flanking foes."
+page = 127
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "medium", duration = "1 round/level (D)", instantaneous = false, hit_point_damage = true, variable_numeric_effect = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Fleshbound"
+name = "Fleshbound"
+school = "Abjuration"
+class_levels = { Cleric = 6, Sorcerer = 6, Wizard = 6 }
+summary = "V, S, M; 1 std; Close (1 possessed creature); Instantaneous; Will negates (see text), SR Yes. Locks an inhabiting spirit (such as a quori) into its host body so physical/magical damage dealt to the host also harms the spirit directly; spirit may spend a full-round action each round to attempt a modified Will save (DC - spirit HD + CL) to break free."
+page = 127
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "close", duration = "Instantaneous", instantaneous = true, targets_creatures = true, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Flexform"
+name = "Flexform"
+school = "Transmutation"
+class_levels = { Bard = 2, Sorcerer = 3, Spellthief = 3, Wizard = 3 }
+summary = "V, S, M (glob of gum resin); 1 std; Touch (living creature); 1 min./level; None (harmless), SR Yes (harmless). Elasticizes body and gear: +10 competence on Escape Artist and Tumble (usable untrained), squeeze through half-width spaces with no speed/attack/AC penalty, and move through spaces of foes 1+ size categories larger."
+page = 127
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "touch", duration = "1 min./level", instantaneous = false, harmless_or_willing = true, targets_creatures = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Fortify Metal or Stone"
+name = "Fortify Metal or Stone"
+school = "Transmutation"
+class_levels = { Cleric = 2, Sorcerer = 2, Wizard = 2 }
+summary = "V, S, M; 1 std; Touch (1 metal or stone object up to 10-ft. cube); 1 hour/level; None (object), SR Yes (object). Doubles object hardness and HP and adds +10 Break DC; a fortified weapon gains +1 enhancement to damage rolls, while fortified armor or shield grants DR 1/magic."
+page = 128
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "touch", duration = "1 hour/level", instantaneous = false, affects_objects = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Lifebound"
+name = "Lifebound"
+school = "Transmutation"
+class_levels = { Cleric = 7, Sorcerer = 7, Wizard = 7 }
+summary = "V, S, M; 1 std; Touch (1 possessed creature); 1d6 rounds; Will negates (see text), SR No. Binds possessing spirit's essence to host's mortality: host temporarily channels the spirit's SLAs/PLAs/Su abilities, and if the host dies while Lifebound lasts, the possessing spirit is utterly destroyed."
+page = 128
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "touch", duration = "1d6 rounds", instantaneous = false, variable_numeric_effect = true, targets_creatures = true, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Raptor Cloud"
+name = "Raptor Cloud"
+school = "Conjuration"
+subschool = "Creation"
+class_levels = { Druid = 4, Sorcerer = 4, Wizard = 4 }
+summary = "V, S, M (falcon/hawk claw); 1 std; 0 ft. (swirling raptor cloud around you); 1 round/level (D); Reflex half (burst), SR Yes. Grants 20% concealment vs. ranged attacks, deals 1d6 + 1/2 CL slashing damage (no save) to foes striking you in melee, and can be discharged as a std 15-ft. cone or 10-ft. burst for 1d6/CL slashing (max 10d6, Ref half)."
+page = 128
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "personal", duration = "1 round/level (D)", instantaneous = false, discharged = true, spellguard_defensive = true, hit_point_damage = true, variable_numeric_effect = true, widenable = true, defense = { save = "reflex", on_save = "half", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Stone Storm"
+name = "Stone Storm"
+school = "Evocation"
+descriptors = ["Earth"]
+class_levels = { Cleric = 5, Sorcerer = 5, Wizard = 5 }
+summary = "V, S, M; 1 std; Long (20-ft.-radius, 40-ft.-high cylinder); 1 round; None, SR No. Pelts cylinder with shattering stones dealing 3d6 magic bludgeoning and 3d6 magic slashing damage (no save), imposing -4 on Listen checks, and reducing land movement in the area to 1/4 speed for 1 round."
+page = 128
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "long", duration = "1 round", instantaneous = false, hit_point_damage = true, variable_numeric_effect = true, widenable = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Stored Lightning Bolt"
+name = "Stored Lightning Bolt"
+school = "Evocation"
+descriptors = ["Electricity"]
+class_levels = { Sorcerer = 7, Wizard = 7 }
+summary = "V, S, M (acid vial in lead ring); 1 std; 120-ft. line; Up to 5 rounds (see text); Reflex half, SR Yes. Fires an immediate 120-ft. lightning bolt dealing up to half your CL dice (max 10d6 electricity, Ref half) and stores the remaining CL dice (up to 10d6, total max 20d6) to release as a swift or immediate 120-ft. bolt within 5 rounds."
+page = 129
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "fixed", fixed_range_feet = 120, duration = "Up to 5 rounds", instantaneous = false, discharged = true, energy = "electricity", hit_point_damage = true, variable_numeric_effect = true, defense = { save = "reflex", on_save = "half", harmless = false, spell_resistance = true } }
+
+# ------------------------------------------------------------------------------
+# Section 2: Psionic Powers (37 SoS-Exclusive Powers, pp. 129–134)
+# ------------------------------------------------------------------------------
+
+# --- Standalone New Sarlonan Psionic Powers (7, pp. 130–132) ---
+
+[[powers]]
+id = "Constrictor's Touch"
+name = "Constrictor's Touch"
+discipline = "Psychometabolism"
+classes = { "Psion" = 2, "Wilder" = 2, "Psychic Warrior" = 2 }
+display = "Visual"
+manifesting_time = "1 standard action"
+range = "Touch"
+target_or_area = "One clothed or armored creature"
+duration = "1 round/level (D)"
+saving_throw = "Reflex negates"
+power_resistance = true
+power_points = 3
+augment = "+1d4 constriction damage/round and +5% arcane spell failure per +2 PP (+1 save DC per +2 PP)."
+summary = "Target's clothing or armor constricts tightly around it, dealing 1d4 nonlethal/bludgeoning damage per round, imposing -2 penalty on attack rolls and Dex-based checks, and increasing arcane spell failure by +15%."
+page = 130
+
+[[powers]]
+id = "Dream Lock, Psionic"
+name = "Dream Lock, Psionic"
+discipline = "Telepathy"
+subdiscipline = "Compulsion"
+descriptors = ["Mind-Affecting"]
+classes = { "Psion" = 2, "Wilder" = 2, "Psychic Warrior" = 2 }
+display = "Mental"
+manifesting_time = "1 standard action"
+range = "Close (25 ft. + 5 ft./2 levels)"
+target_or_area = "One living creature"
+duration = "1 round/level"
+saving_throw = "Will partial"
+power_resistance = true
+power_points = 3
+augment = "+1 additional target within 15 ft. per +2 PP (+1 Will save DC per +2 PP)."
+summary = "As Dream Lock: dazes target 1 round on failed Will save, then renders it shaken while foes gain 20% concealment against it for remaining duration (shaken 1 round on successful save)."
+page = 130
+
+[[powers]]
+id = "Dream Lock, Psionic Mass"
+name = "Dream Lock, Psionic Mass"
+discipline = "Telepathy"
+subdiscipline = "Compulsion"
+descriptors = ["Mind-Affecting"]
+classes = { "Psion" = 4, "Wilder" = 4 }
+display = "Mental"
+manifesting_time = "1 standard action"
+range = "Close (25 ft. + 5 ft./2 levels)"
+target_or_area = "One or more living creatures, no two >30 ft. apart"
+duration = "1 round/level"
+saving_throw = "Will partial"
+power_resistance = true
+power_points = 7
+augment = "+1 Will save DC per +2 PP."
+summary = "As Mass Dream Lock: subjects up to 1 living creature/ML within a 30-ft. span to Psionic Dream Lock."
+page = 131
+
+[[powers]]
+id = "Dream Spirit, Psionic"
+name = "Dream Spirit, Psionic"
+discipline = "Metacreativity"
+classes = { "Psion" = 3, "Wilder" = 3 }
+display = "Visual"
+manifesting_time = "1 standard action"
+range = "Medium (100 ft. + 10 ft./level)"
+target_or_area = "One conjured dream-spirit"
+duration = "1 round/level (D)"
+saving_throw = "None"
+power_resistance = true
+power_points = 5
+augment = "+1 additional damage die (1d8) on dream-spirit touch attacks per +3 PP."
+summary = "Shapes an incorporeal Dal Quor dream-spirit (move action to redirect, 30-ft. fly) that flanks foes and makes 1 incorporeal touch attack/round (+ML + key ability mod) for 1d8 + 1/3 ML damage."
+page = 131
+
+[[powers]]
+id = "Energy Trap"
+name = "Energy Trap"
+discipline = "Psychokinesis"
+descriptors = ["Cold", "Electricity", "Fire", "Sonic"]
+classes = { "Psion" = 6, "Wilder" = 6 }
+display = "Auditory and visual"
+manifesting_time = "1 standard action"
+range = "Medium (100 ft. + 10 ft./level)"
+target_or_area = "10-ft.-radius spread"
+duration = "1 round/level or until triggered, then 1 round/level"
+saving_throw = "Reflex half or Fortitude half; see text"
+power_resistance = true
+power_points = 11
+augment = "+1d6 initial burst damage per +1 PP (+1 save DC per +2 PP spent)."
+summary = "Wards a 10-ft.-radius area with chosen active energy (cold, electricity, fire, or sonic): triggers when a creature enters to deal 5d6 energy damage (+5 cold/fire, +1 save DC electricity, ignore hardness sonic) and leaves a lingering 2d6/round energy hazard."
+page = 131
+
+[[powers]]
+id = "Psychic Whip"
+name = "Psychic Whip"
+discipline = "Metacreativity"
+subdiscipline = "Creation"
+classes = { "Psion" = 1, "Wilder" = 1, "Psychic Warrior" = 1 }
+display = "Visual"
+manifesting_time = "1 standard action"
+range = "0 ft. (15-ft. reach whip)"
+target_or_area = "One ectoplasmic whip"
+duration = "1 round/level (D)"
+saving_throw = "None"
+power_resistance = true
+power_points = 1
+augment = "+1d4 psychic/force damage on touch hits per +2 PP."
+summary = "Forms a proficient 15-ft.-reach ectoplasmic whip making melee touch attacks (no AoO when attacking) that deal 1d4 damage regardless of target armor/natural armor and can perform trip or disarm attempts."
+page = 132
+
+[[powers]]
+id = "Tail of the Dragon"
+name = "Tail of the Dragon"
+discipline = "Psychometabolism"
+classes = { "Psychic Warrior" = 2 }
+display = "Visual"
+manifesting_time = "1 standard action"
+range = "Personal"
+target_or_area = "You"
+duration = "1 min./level (D)"
+saving_throw = "None"
+power_resistance = false
+power_points = 3
+augment = "+2 PP for +1 enhancement bonus to tail attack/damage (max +5); +6 PP to unlock a standard-action 15-ft. cone tail sweep knocking foes prone (Ref negates)."
+summary = "Grow a lashing draconic tail granting a natural tail slap attack (1d8 + 1.5x Str if sole attack, or secondary -5 at 1d8 + 1/2 Str alongside weapon attacks for Medium)."
+page = 132
+
+# --- Common Powers of Sarlona (30 Non-Colliding Powers, pp. 133–134) ---
+
+[[powers]]
+id = "Alarm, Psionic"
+name = "Alarm, Psionic"
+discipline = "Clairsentience"
+classes = { "Psion" = 1, "Wilder" = 1 }
+display = "Mental"
+manifesting_time = "1 standard action"
+range = "Close (25 ft. + 5 ft./2 levels)"
+target_or_area = "20-ft.-radius emanation centered on a point in space"
+duration = "2 hours/level (D)"
+saving_throw = "None"
+power_resistance = false
+power_points = 1
+summary = "Wards a 20-ft.-radius area with an audible or mental ping when Tiny or larger creatures enter without speaking the mental password, functioning as Alarm."
+page = 133
+
+[[powers]]
+id = "Animal Messenger, Psionic"
+name = "Animal Messenger, Psionic"
+discipline = "Telepathy"
+subdiscipline = "Compulsion"
+descriptors = ["Mind-Affecting"]
+classes = { "Psion" = 2, "Wilder" = 2 }
+display = "Mental"
+manifesting_time = "1 standard action"
+range = "Close (25 ft. + 5 ft./2 levels)"
+target_or_area = "One Tiny animal"
+duration = "1 day/level"
+saving_throw = "None; see text"
+power_resistance = true
+power_points = 3
+summary = "Compels a Tiny animal to travel to a designated spot and await a recipient as Animal Messenger."
+page = 133
+
+[[powers]]
+id = "Animate Rope, Psionic"
+name = "Animate Rope, Psionic"
+discipline = "Psychokinesis"
+classes = { "Psion" = 1, "Wilder" = 1 }
+display = "Visual"
+manifesting_time = "1 standard action"
+range = "Medium (100 ft. + 10 ft./level)"
+target_or_area = "One rope-like object up to 50 ft. + 5 ft./level"
+duration = "1 round/level"
+saving_throw = "None"
+power_resistance = false
+power_points = 1
+summary = "Psychokinetically coils, knots, loops, ties, or entangles with a nonliving rope as Animate Rope."
+page = 133
+
+[[powers]]
+id = "Calm Animals, Psionic"
+name = "Calm Animals, Psionic"
+discipline = "Telepathy"
+subdiscipline = "Compulsion"
+descriptors = ["Mind-Affecting"]
+classes = { "Psion" = 1, "Wilder" = 1 }
+display = "Mental"
+manifesting_time = "1 standard action"
+range = "Close (25 ft. + 5 ft./2 levels)"
+target_or_area = "Animals within 30 ft. of each other (2d4 + ML total HD)"
+duration = "1 min./level"
+saving_throw = "Will negates"
+power_resistance = true
+power_points = 1
+summary = "Soothes and renders peaceful up to 2d4 + ML HD of animals (dire/trained animals allowed Will saves) as Calm Animals."
+page = 133
+
+[[powers]]
+id = "Comprehend Languages, Psionic"
+name = "Comprehend Languages, Psionic"
+discipline = "Telepathy"
+descriptors = ["Mind-Affecting"]
+classes = { "Psion" = 1, "Wilder" = 1 }
+display = "Mental"
+manifesting_time = "1 standard action"
+range = "Personal"
+target_or_area = "You"
+duration = "10 min./level"
+power_resistance = false
+power_points = 1
+summary = "Understand spoken words of creatures or written text touched (without enabling speech) as Comprehend Languages."
+page = 133
+
+[[powers]]
+id = "Control Weather, Psionic"
+name = "Control Weather, Psionic"
+discipline = "Psychokinesis"
+classes = { "Psion" = 6, "Wilder" = 6 }
+display = "Auditory and visual"
+manifesting_time = "10 minutes"
+range = "2 miles"
+target_or_area = "2-mile-radius circle centered on you"
+duration = "4d12 hours"
+saving_throw = "None"
+power_resistance = false
+power_points = 11
+summary = "Reshapes local weather conditions in a 2-mile radius after 10 minutes as Control Weather."
+page = 133
+
+[[powers]]
+id = "Detect Undead, Psionic"
+name = "Detect Undead, Psionic"
+discipline = "Clairsentience"
+classes = { "Psion" = 1, "Wilder" = 1 }
+display = "Visual"
+manifesting_time = "1 standard action"
+range = "60 ft."
+target_or_area = "Cone-shaped emanation"
+duration = "Concentration, up to 1 min./level (D)"
+saving_throw = "None"
+power_resistance = false
+power_points = 1
+summary = "Detects undead presence, count, aura strength, and locations within a 60-ft. cone as Detect Undead."
+page = 133
+
+[[powers]]
+id = "Erase, Psionic"
+name = "Erase, Psionic"
+discipline = "Psychokinesis"
+classes = { "Psion" = 1, "Wilder" = 1 }
+display = "Visual"
+manifesting_time = "1 standard action"
+range = "Close (25 ft. + 5 ft./2 levels)"
+target_or_area = "One scroll or two pages"
+duration = "Instantaneous"
+saving_throw = "See text"
+power_resistance = false
+power_points = 1
+summary = "Removes mundane or magical/psionic writing from a scroll or two pages as Erase."
+page = 133
+
+[[powers]]
+id = "Find Traps, Psionic"
+name = "Find Traps, Psionic"
+discipline = "Clairsentience"
+classes = { "Psion" = 2, "Wilder" = 2 }
+display = "Mental"
+manifesting_time = "1 standard action"
+range = "Personal"
+target_or_area = "You"
+duration = "1 min./level"
+power_resistance = false
+power_points = 3
+summary = "Gain insight into traps (+1/2 ML insight bonus on Search checks up to +10, and find DC > 20 traps as a rogue) as Find Traps."
+page = 133
+
+[[powers]]
+id = "Floating Disk, Psionic"
+name = "Floating Disk, Psionic"
+discipline = "Metacreativity"
+subdiscipline = "Creation"
+classes = { "Psion" = 1, "Wilder" = 1 }
+display = "Visual"
+manifesting_time = "1 standard action"
+range = "Close (25 ft. + 5 ft./2 levels)"
+target_or_area = "3-ft.-diameter disk of ectoplasm/force"
+duration = "1 hour/level"
+saving_throw = "None"
+power_resistance = false
+power_points = 1
+summary = "Creates a concave floating plane carrying up to 100 lb./level that follows you at normal speed as Tenser's Floating Disk."
+page = 133
+
+[[powers]]
+id = "Force of Mind"
+name = "Force of Mind"
+discipline = "Psychokinesis"
+classes = { "Psion" = 1, "Wilder" = 1 }
+display = "Visual"
+manifesting_time = "1 standard action"
+range = "Close (25 ft. + 5 ft./2 levels)"
+target_or_area = "One nonmagical, unattended object weighing up to 5 lb."
+duration = "Concentration"
+saving_throw = "None"
+power_resistance = false
+power_points = 1
+summary = "Sarlonan psionic equivalent of Mage Hand: telekinetically lift and move an unattended nonmagical object weighing up to 5 lb. up to 15 ft./round."
+page = 133
+
+[[powers]]
+id = "Glibness, Psionic"
+name = "Glibness, Psionic"
+discipline = "Telepathy"
+descriptors = ["Mind-Affecting"]
+classes = { "Psion" = 3, "Wilder" = 3 }
+display = "Mental"
+manifesting_time = "1 standard action"
+range = "Personal"
+target_or_area = "You"
+duration = "10 min./level (D)"
+power_resistance = false
+power_points = 5
+summary = "Grants +30 bonus on Bluff checks made to convince others of your words' truth (and forces CL/ML check against truth-detecting magic/psionics) as Glibness."
+page = 133
+
+[[powers]]
+id = "Hardening, Psionic"
+name = "Hardening, Psionic"
+discipline = "Metacreativity"
+classes = { "Psion" = 6, "Wilder" = 6 }
+display = "Material"
+manifesting_time = "1 standard action"
+range = "Touch"
+target_or_area = "One item of volume <= 10 cu. ft./level (or 1 cu. ft./level metal/mineral)"
+duration = "Permanent"
+saving_throw = "None (object)"
+power_resistance = true
+power_points = 11
+summary = "Permanently increases an object's hardness by +1 per 2 manifester levels as Hardening."
+page = 133
+
+[[powers]]
+id = "Helping Hand, Psionic"
+name = "Helping Hand, Psionic"
+discipline = "Telepathy"
+classes = { "Psion" = 3, "Wilder" = 3 }
+display = "Visual"
+manifesting_time = "1 standard action"
+range = "5 miles"
+target_or_area = "Ghostly ectoplasmic hand"
+duration = "1 hour/level"
+saving_throw = "None"
+power_resistance = false
+power_points = 5
+summary = "Sends an ectoplasmic hand up to 5 miles to locate a designated creature and guide it back to you as Helping Hand."
+page = 133
+
+[[powers]]
+id = "Jump, Psionic"
+name = "Jump, Psionic"
+discipline = "Psychometabolism"
+classes = { "Psion" = 1, "Wilder" = 1 }
+display = "Material"
+manifesting_time = "1 standard action"
+range = "Touch"
+target_or_area = "Creature touched"
+duration = "1 min./level (D)"
+saving_throw = "Will negates (harmless)"
+power_resistance = true
+power_points = 1
+summary = "Grants +10 enhancement bonus on Jump checks (+20 at ML 5th, +30 at ML 9th) as Jump."
+page = 133
+
+[[powers]]
+id = "Make Whole, Psionic"
+name = "Make Whole, Psionic"
+discipline = "Metacreativity"
+classes = { "Psion" = 2, "Wilder" = 2 }
+display = "Material"
+manifesting_time = "1 standard action"
+range = "Close (25 ft. + 5 ft./2 levels)"
+target_or_area = "One object of up to 10 cu. ft./level"
+duration = "Instantaneous"
+saving_throw = "Will negates (harmless, object)"
+power_resistance = true
+power_points = 3
+summary = "Completely repairs breaks or tears in an object (or heals 1d6 HP/level to a construct) as Make Whole."
+page = 133
+
+[[powers]]
+id = "Mending, Psionic"
+name = "Mending, Psionic"
+discipline = "Metacreativity"
+classes = { "Psion" = 1, "Wilder" = 1 }
+display = "Material"
+manifesting_time = "1 standard action"
+range = "10 ft."
+target_or_area = "One object of up to 1 lb."
+duration = "Instantaneous"
+saving_throw = "Will negates (harmless, object)"
+power_resistance = true
+power_points = 1
+summary = "Repairs small breaks or tears in an object up to 1 lb. as Mending."
+page = 133
+
+[[powers]]
+id = "Mind's Eye"
+name = "Mind's Eye"
+discipline = "Clairsentience"
+subdiscipline = "Scrying"
+classes = { "Psion" = 4, "Wilder" = 4 }
+display = "Mental"
+manifesting_time = "10 minutes"
+range = "Unlimited"
+target_or_area = "Invisible psionic sensor"
+duration = "1 min./level (D)"
+saving_throw = "None"
+power_resistance = false
+power_points = 7
+summary = "Sarlonan psionic equivalent of Arcane Eye: creates an invisible mobile sensor (30 ft./round or 10 ft./round examining walls/ceilings) transmitting visual perception."
+page = 133
+
+[[powers]]
+id = "Open/Close, Psionic"
+name = "Open/Close, Psionic"
+discipline = "Psychokinesis"
+classes = { "Psion" = 1, "Wilder" = 1 }
+display = "Auditory"
+manifesting_time = "1 standard action"
+range = "Close (25 ft. + 5 ft./2 levels)"
+target_or_area = "Portal or container weighing up to 30 lb."
+duration = "Instantaneous"
+saving_throw = "Will negates (object)"
+power_resistance = true
+power_points = 1
+summary = "Psychokinetically opens or closes a door, chest, box, bag, or pouch weighing up to 30 lb. as Open/Close."
+page = 133
+
+[[powers]]
+id = "Pass Without Trace, Psionic"
+name = "Pass Without Trace, Psionic"
+discipline = "Psychometabolism"
+classes = { "Psion" = 1, "Wilder" = 1 }
+display = "Olfactory"
+manifesting_time = "1 standard action"
+range = "Touch"
+target_or_area = "One creature/level touched"
+duration = "1 hour/level (D)"
+saving_throw = "Will negates (harmless)"
+power_resistance = true
+power_points = 1
+summary = "Touched subjects leave neither footprints nor scent and cannot be tracked by nonmagical/nonpsionic means as Pass Without Trace."
+page = 133
+
+[[powers]]
+id = "Prestidigitation, Psionic"
+name = "Prestidigitation, Psionic"
+discipline = "Metacreativity"
+classes = { "Psion" = 1, "Wilder" = 1 }
+display = "Visual"
+manifesting_time = "1 standard action"
+range = "10 ft."
+target_or_area = "See text"
+duration = "1 hour"
+saving_throw = "See text"
+power_resistance = false
+power_points = 1
+summary = "Performs minor psychokinetic/metacognitive tricks (cleaning, coloring, warming, chilling, flavoring, lifting 1 lb.) for 1 hour as Prestidigitation."
+page = 133
+
+[[powers]]
+id = "Remove Fear, Psionic"
+name = "Remove Fear, Psionic"
+discipline = "Telepathy"
+subdiscipline = "Compulsion"
+descriptors = ["Mind-Affecting"]
+classes = { "Psion" = 1, "Wilder" = 1 }
+display = "Mental"
+manifesting_time = "1 standard action"
+range = "Close (25 ft. + 5 ft./2 levels)"
+target_or_area = "One creature + 1 per 4 levels within 30 ft."
+duration = "10 minutes; see text"
+saving_throw = "Will negates (harmless)"
+power_resistance = true
+power_points = 1
+summary = "Instills +4 morale bonus against fear for 10 minutes (or suppresses existing fear effects) as Remove Fear."
+page = 133
+
+[[powers]]
+id = "Secret Page, Psionic"
+name = "Secret Page, Psionic"
+discipline = "Metacreativity"
+classes = { "Psion" = 3, "Wilder" = 3 }
+display = "Visual"
+manifesting_time = "10 minutes"
+range = "Touch"
+target_or_area = "Page touched up to 3 sq. ft."
+duration = "Permanent"
+saving_throw = "None"
+power_resistance = false
+power_points = 5
+summary = "Alters a page's contents to appear as an entirely different text unless a mental password is used as Secret Page."
+page = 133
+
+[[powers]]
+id = "Secret Script"
+name = "Secret Script"
+discipline = "Telepathy"
+descriptors = ["Mind-Affecting"]
+classes = { "Psion" = 3, "Wilder" = 3 }
+display = "Mental"
+manifesting_time = "1 minute or longer; see text"
+range = "Touch"
+target_or_area = "One touched object weighing <= 10 lb."
+duration = "1 day/level (D)"
+saving_throw = "Will negates; see text"
+power_resistance = true
+power_points = 5
+summary = "Sarlonan psionic equivalent of Illusory Script: encodes psychic text legible only to designated readers, subjecting unauthorized readers to a 30-minute Suggestion on a failed Will save."
+page = 133
+
+[[powers]]
+id = "Secret Voice"
+name = "Secret Voice"
+discipline = "Metacreativity"
+classes = { "Psion" = 2, "Wilder" = 2 }
+display = "Auditory and visual"
+manifesting_time = "1 standard action"
+range = "Close (25 ft. + 5 ft./2 levels)"
+target_or_area = "One creature or object"
+duration = "Permanent until discharged"
+saving_throw = "Will negates (object)"
+power_resistance = true
+power_points = 3
+summary = "Sarlonan psionic equivalent of Magic Mouth: imbues an object with a condition-triggered <=25-word spoken/telepathic message."
+page = 133
+
+[[powers]]
+id = "Shrink Item, Psionic"
+name = "Shrink Item, Psionic"
+discipline = "Psychometabolism"
+classes = { "Psion" = 3, "Wilder" = 3 }
+display = "Material"
+manifesting_time = "1 standard action"
+range = "Touch"
+target_or_area = "One touched nonmagical object up to 2 cu. ft./level"
+duration = "1 day/level; see text"
+saving_throw = "Will negates (object)"
+power_resistance = true
+power_points = 5
+summary = "Shrinks a nonmagical object to 1/16 linear size (~1/4,000 volume and mass) or clothlike patch as Shrink Item."
+page = 133
+
+[[powers]]
+id = "Speak with Animals, Psionic"
+name = "Speak with Animals, Psionic"
+discipline = "Psychometabolism"
+classes = { "Psion" = 1, "Wilder" = 1 }
+display = "Mental"
+manifesting_time = "1 standard action"
+range = "Personal"
+target_or_area = "You"
+duration = "1 min./level"
+power_resistance = false
+power_points = 1
+summary = "Comprehend and communicate with animals as Speak with Animals."
+page = 133
+
+[[powers]]
+id = "Spirit Mark"
+name = "Spirit Mark"
+discipline = "Metacreativity"
+classes = { "Psion" = 1, "Wilder" = 1 }
+display = "Visual"
+manifesting_time = "1 standard action"
+range = "0 ft."
+target_or_area = "One personal rune or mark <= 1 sq. ft."
+duration = "Permanent"
+saving_throw = "None"
+power_resistance = false
+power_points = 1
+summary = "Sarlonan psionic equivalent of Arcane Mark: inscribes a visible or invisible permanent personal psychic sigil onto an object or creature."
+page = 133
+
+[[powers]]
+id = "Unseen Servant, Psionic"
+name = "Unseen Servant, Psionic"
+discipline = "Psychokinesis"
+classes = { "Psion" = 1, "Wilder" = 1 }
+display = "Auditory"
+manifesting_time = "1 standard action"
+range = "Close (25 ft. + 5 ft./2 levels)"
+target_or_area = "Invisible shapeless telekinetic force"
+duration = "1 hour/level"
+saving_throw = "None"
+power_resistance = false
+power_points = 1
+summary = "Creates an invisible telekinetic force (Str 2, 15 ft. speed) performing simple tasks at your mental direction as Unseen Servant."
+page = 133
+
+[[powers]]
+id = "Zone of Silence, Psionic"
+name = "Zone of Silence, Psionic"
+discipline = "Psychokinesis"
+classes = { "Psion" = 4, "Wilder" = 4 }
+display = "Auditory"
+manifesting_time = "1 round"
+range = "Personal"
+target_or_area = "5-ft.-radius emanation centered on you"
+duration = "1 hour/level (D)"
+power_resistance = false
+power_points = 7
+summary = "Prevents sound inside a 5-ft.-radius emanation from escaping outward while allowing normal speech and hearing inside as Zone of Silence."
+page = 134
+
+# ------------------------------------------------------------------------------
+# Section 3: Equipment Modifiers — Sentira & Emotional Armor (5, pp. 135–138)
+# ------------------------------------------------------------------------------
+
+[[equipment_modifiers]]
+id = "Sentira (Armor)"
+name = "Sentira (Armor)"
+cost_gp = 4000.0
+max_dex_bonus_delta = 2
+armor_check_penalty_delta = 3
+arcane_failure_delta = -10
+type_tags = ["BaseMaterial", "MasterworkQuality", "Armor", "Psionic"]
+item_types = ["Metal", "Sentira", "Masterwork"]
+summary = "Opalescent Dal Quor emotion-crystal grown by Riedran thoughtweavers via Craft (Sentira) (treated as mithral: 1/2 weight, +2 max Dex, -3 armor check penalty [min 0], -10% arcane spell failure, medium/heavy becomes 1 category lighter; +1,000 gp light / +4,000 gp medium / +9,000 gp heavy; required substrate for Emotional Armor)."
+page = 135
+
+[[equipment_modifiers]]
+id = "Sentira (Shield)"
+name = "Sentira (Shield)"
+cost_gp = 1000.0
+armor_check_penalty_delta = 3
+arcane_failure_delta = -10
+type_tags = ["BaseMaterial", "MasterworkQuality", "Shield", "Psionic"]
+item_types = ["Metal", "Sentira", "Masterwork"]
+summary = "Sentira shield (treated as mithral: 1/2 weight, -3 armor check penalty [min 0], -10% arcane spell failure; +1,000 gp including masterwork)."
+page = 135
+
+[[equipment_modifiers]]
+id = "Calming"
+name = "Calming"
+cost_gp = 4000.0
+type_tags = ["Psionic", "Enhancement", "Armor", "Emotional"]
+item_types = ["Armor", "Sentira"]
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Concentration", operation = "add", value = { numerator = 5, denominator = 1 }, bonus_type = "Competence", source = { source = "Secrets of Sarlona p.137", reason = "Calming sentira armor" } } }, source = { source = "Secrets of Sarlona p.137", reason = "Calming sentira armor" } },
+]
+summary = "+4,000 gp Emotional Armor property (requires +1 or higher Sentira armor): deep-blue tranquil resonance grants the wearer a +5 competence bonus on Concentration checks."
+page = 137
+
+[[equipment_modifiers]]
+id = "Dreadful"
+name = "Dreadful"
+plus = 1
+type_tags = ["Psionic", "Enhancement", "Armor", "Emotional"]
+item_types = ["Armor", "Sentira"]
+summary = "+1 enhancement Emotional Armor property (requires +1 or higher Sentira armor): projects chilling fear resonance imposing a -1 morale penalty on melee attack and damage rolls made against the wearer."
+page = 137
+
+[[equipment_modifiers]]
+id = "Vengeful"
+name = "Vengeful"
+plus = 1
+type_tags = ["Psionic", "Enhancement", "Armor", "Emotional"]
+item_types = ["Armor", "Sentira"]
+summary = "+1 enhancement Emotional Armor property (requires +1 or higher Sentira armor): wrathful resonance grants the wearer a +2 morale bonus on melee attack and damage rolls until end of next turn against any creature that dealt melee damage to the wearer."
+page = 138
+
+# ------------------------------------------------------------------------------
+# Section 4: Sarlonan Weapons, Substances, Items & Artifacts (19, pp. 135–146)
+# ------------------------------------------------------------------------------
+
+# --- Table 3-1: Sarlonan Weapons (7, pp. 135–136) ---
+
+[[equipment]]
+id = "Steel Flute"
+name = "Steel Flute"
+cost_gp = 15.0
+weight_lb = 2.0
+damage = "1d4"
+crit_mult = "x2"
+crit_range = 1
+wield = "Light"
+slot = "weapon"
+proficiency = "Club"
+material = "Steel"
+type_tags = ["Weapon", "Simple", "Melee", "Light", "Bludgeoning", "Instrument"]
+summary = "Simple light melee weapon (uses Club proficiency; 1d4 B, x2): hollow steel musical instrument doubling as an inconspicuous bludgeon (grants +2 Sleight of Hand/Bluff to pass off as a harmless instrument)."
+page = 135
+
+[[equipment]]
+id = "Cutting Wheel"
+name = "Cutting Wheel"
+cost_gp = 15.0
+weight_lb = 1.0
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 2
+wield = "Light"
+slot = "weapon"
+proficiency = "WEAPON|Cutting Wheel"
+material = "Steel"
+type_tags = ["Weapon", "Exotic", "Melee", "Light", "Monk", "Slashing"]
+summary = "Exotic light melee special monk weapon (1d6 S, 19–20/x2): guarded circular hand-blade granting +2 bonus on opposed rolls to resist being disarmed; pairs with the Wind and Fire style feat."
+page = 135
+
+[[equipment]]
+id = "Monk's Cane"
+name = "Monk's Cane"
+cost_gp = 3.0
+weight_lb = 1.0
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 1
+wield = "Light"
+slot = "weapon"
+proficiency = "WEAPON|Monk's Cane"
+material = "Wood"
+type_tags = ["Weapon", "Exotic", "Melee", "Light", "Monk", "Bludgeoning"]
+summary = "Exotic light melee special monk weapon (1d6 B, x2): hooked hardwood walking cane granting +2 bonus on disarm checks and requiring a DC 20 Sense Motive or Spot check to recognize as a combat weapon."
+page = 135
+
+[[equipment]]
+id = "Hook Sword"
+name = "Hook Sword"
+cost_gp = 40.0
+weight_lb = 4.0
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 2
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "WEAPON|Hook Sword"
+material = "Steel"
+type_tags = ["Weapon", "Exotic", "Melee", "OneHanded", "Monk", "Slashing", "Trip", "Disarm"]
+summary = "Exotic one-handed melee special monk weapon (1d6 S, 19–20/x2): hooked tip and crescent guard grant +2 bonus on disarm attempts and allow trip attacks; dual hook swords link for reach via the Flying Tiger style feat."
+page = 135
+
+[[equipment]]
+id = "Spinning Sword"
+name = "Spinning Sword"
+cost_gp = 50.0
+weight_lb = 3.0
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 2
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "WEAPON|Spinning Sword"
+material = "Steel"
+type_tags = ["Weapon", "Exotic", "Melee", "OneHanded", "Reach", "Finesseable", "Slashing"]
+summary = "Exotic one-handed melee whip-blade (chattaval; 1d6 S, 19–20/x2): threatens and strikes both at 10-ft. reach and adjacent 5-ft. squares, works with Weapon Finesse despite being one-handed, and wraps around the waist as a belt (+2 Sleight of Hand to conceal)."
+page = 136
+
+[[equipment]]
+id = "Monk's Spade"
+name = "Monk's Spade"
+cost_gp = 20.0
+weight_lb = 10.0
+damage = "1d8"
+crit_mult = "x3"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+proficiency = "WEAPON|Monk's Spade"
+material = "Steel"
+type_tags = ["Weapon", "Exotic", "Melee", "TwoHanded", "Double", "Monk", "Slashing", "Bludgeoning"]
+summary = "Exotic two-handed double special monk weapon: crescent spade head deals 1d8 slashing (x3 crit) while counterweight head deals 1d8 bludgeoning (x2 crit); off-hand end counts as light when two-weapon fighting."
+page = 135
+
+[[equipment]]
+id = "Zulaat"
+name = "Zulaat"
+cost_gp = 80.0
+weight_lb = 12.0
+damage = "2d4"
+crit_mult = "x3"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+proficiency = "WEAPON|Zulaat"
+material = "Steel"
+type_tags = ["Weapon", "Exotic", "Melee", "TwoHanded", "Double", "Slashing"]
+summary = "Riedran exotic two-handed double glaive: both curved blades deal 2d4 slashing damage with a x3 critical multiplier (off-hand end treated as a light weapon when two-weapon fighting)."
+page = 136
+
+# --- Special Substances (1, p. 138) ---
+
+[[equipment]]
+id = "Dreamlily"
+name = "Dreamlily"
+cost_gp = 100.0
+weight_lb = 0.0
+slot = "none"
+type_tags = ["Alchemical", "Consumable", "Drug", "Psionic"]
+summary = "Iridescent Sarlonan psionic opiate (ingested; tastes like user's favorite drink): grants 1 hour of euphoria (immunity to fear, functions normally while disabled at 0 HP, +1d8 temporary HP, but -2 Wis and -2 Reflex/Initiative; Fort DC 14 resists addiction and multi-dose overdose)."
+page = 138
+
+# --- Magic & Psionic Items, Monoliths, Locations & Artifacts (11, pp. 42, 139–146) ---
+
+[[equipment]]
+id = "Amulet of Peace"
+name = "Amulet of Peace"
+cost_gp = 5000.0
+weight_lb = 0.0
+slot = "neck"
+type_tags = ["Magic", "Psionic", "Wondrous", "Amulet"]
+summary = "2/day immediate action when targeted by a melee or ranged attack from an intelligent living creature: roll a Diplomacy check and use the result in place of your AC against that attack."
+page = 139
+
+[[equipment]]
+id = "Cradle of Healing"
+name = "Cradle of Healing"
+cost_gp = 26000.0
+weight_lb = 250.0
+slot = "none"
+type_tags = ["Psionic", "Wondrous"]
+summary = "Riedran psionic medical cradle (stores up to 50 PP; full-round activation, takes effect after 1 hour): spends stored PP to heal 2 HP/PP, cure ability damage/disease/poison (as Body Purification), or restore recently slain subjects (as Psionic Revivify)."
+page = 139
+
+[[equipment]]
+id = "Cradle of Healing (Heavy)"
+name = "Cradle of Healing (Heavy)"
+cost_gp = 52000.0
+weight_lb = 500.0
+slot = "none"
+type_tags = ["Psionic", "Wondrous"]
+summary = "Bastion-grade Riedran Cradle of Healing with doubled PP reservoir (100 PP capacity) and regeneration-level limb/organ restoration (as True Metabolism)."
+page = 140
+
+[[equipment]]
+id = "Darklight"
+name = "Darklight"
+cost_gp = 500.0
+weight_lb = 2.0
+slot = "none"
+type_tags = ["Psionic", "Wondrous", "Tool"]
+summary = "Crystal-prism psionic lantern powered by 1 PP/hour: shifts ambient illumination within an 80-ft. radius up (shadowy -> bright) or down (bright -> shadowy -> darkness) as Control Light."
+page = 140
+
+[[equipment]]
+id = "Headband of Pursuit"
+name = "Headband of Pursuit"
+cost_gp = 15000.0
+weight_lb = 0.0
+slot = "head"
+type_tags = ["Magic", "Wondrous", "Headgear"]
+summary = "Gem-studded leather headband granting the Track feat, the Scent special quality (30 ft.), and 3/day swift-action +10 ft. land speed burst for 1 round."
+page = 141
+
+[[equipment]]
+id = "Headband of Pursuit (Psionic)"
+name = "Headband of Pursuit (Psionic)"
+cost_gp = 15000.0
+weight_lb = 0.0
+slot = "head"
+type_tags = ["Psionic", "Wondrous", "Headgear"]
+summary = "Psionic variant of the Headband of Pursuit crafted with Psionic Scent and Burst: grants Track, Scent (30 ft.), and 3/day swift-action Burst (+10 ft. land speed for 1 round)."
+page = 141
+
+[[equipment]]
+id = "Missive Brooch"
+name = "Missive Brooch"
+cost_gp = 12000.0
+weight_lb = 0.0
+slot = "neck"
+type_tags = ["Psionic", "Wondrous", "Amulet"]
+summary = "Sentira-and-crystal Riedran brooch: std action broadcasts a <=25-word telepathic message to designated creatures within 500 ft., or relays long-distance psionic dispatches across linked Riedran bastion networks."
+page = 141
+
+[[equipment]]
+id = "Shroud Resonator"
+name = "Shroud Resonator"
+cost_gp = 120000.0
+weight_lb = 1500.0
+slot = "none"
+type_tags = ["Psionic", "Wondrous"]
+summary = "6-ft. violet-and-crimson Adaran monastery crystal: when sustained by psion chorus meditation, projects The Shroud across Adar (regional Dimensional Lock against unauthorized teleportation/plane shifting plus Nondetection/scrying interference against Dal Quor and Riedra)."
+page = 141
+
+[[equipment]]
+id = "Hanbalani Alta"
+name = "Hanbalani Alta"
+cost_gp = 0.0
+weight_lb = 50000.0
+slot = "none"
+type_tags = ["Psionic", "Artifact", "Major"]
+summary = "Colossal Riedran crystalline monolith anchoring Dal Quor to Sarlona: suppresses uncontrolled dreaming within miles, channels Inspired and quori dreamshaping/surveillance, amplifies regional psionic relays, and prevents planar coterminous drift."
+page = 42
+
+[[equipment]]
+id = "Chaos Pool"
+name = "Chaos Pool"
+cost_gp = 5000.0
+weight_lb = 0.0
+slot = "none"
+type_tags = ["Magic", "Location"]
+summary = "Kythri-touched Magical Location in Adar's Uutkleza wild zone (5,000 gp/creature, max 2 creatures): Chaotic 5+ HD creatures without innate miss chance who endure 1d4 rounds of entropic energy damage in the pool gain a supernatural 10% miss chance against all attacks for 4d4 months."
+page = 142
+
+[[equipment]]
+id = "Teeth of the Three"
+name = "Teeth of the Three"
+cost_gp = 0.0
+weight_lb = 100000.0
+slot = "none"
+type_tags = ["Magic", "Psionic", "Artifact", "Major"]
+summary = "Major Artifact beneath Adar: fused Siberys, Eberron, and Khyber dragonshard triad from the Age of Demons that binds an ancient rakshasa rajah Overlord, enforces a regional Dimensional Lock and Forbiddance ward, and empowers Adar's Storm Guardians."
+page = 142
+
+# ------------------------------------------------------------------------------
+# Section 5: Sarlonan Monsters (4 in [[races]], pp. 147–158) &
+#            Templates (2 in [[templates]], pp. 150–152)
+# ------------------------------------------------------------------------------
+
+[[races]]
+id = "Essence Reaver"
+name = "Essence Reaver"
+size = "L"
+speed_feet = 40
+creature_type = "Aberration"
+subtypes = ["Extraplanar", "Psionic"]
+ability_adjustments = { STR = 12, DEX = 6, CON = 4, INT = -4, WIS = 6, CHA = 6 }
+vision = ["Blindsight (60 ft.)", "Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 14
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 10, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Secrets of Sarlona p.147", reason = "Essence Reaver natural armor" } } }, source = { source = "Secrets of Sarlona p.147", reason = "Essence Reaver natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Essence Drain (Su: drains PP or spell slots on tentacle/bite grapple)" }, source = { source = "Secrets of Sarlona p.148", reason = "Essence Reaver drain" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Arcane & Psionic Scent (Su)" }, source = { source = "Secrets of Sarlona p.148", reason = "Essence Reaver scent" } },
+]
+summary = "Large Aberration (Extraplanar, Psionic) (CR 9; 14d8+28 RHD, 91 HP; LA —; Space/Reach 10 ft./10 ft.). Magic- and psionics-devouring Sarlonan predator (Str 22, Dex 17, Con 14, Int 6, Wis 16, Cha 16) with +10 natural armor, Blindsight 60 ft., PR/SR 20, 4 tentacles + bite with Improved Grab, and Essence Drain (drains power points or prepared/unused spell slots to heal itself and gain temporary HP)."
+page = 147
+
+[[races]]
+id = "Du'ulora Quori"
+name = "Du'ulora Quori"
+size = "M"
+speed_feet = 40
+creature_type = "Outsider"
+subtypes = ["Evil", "Extraplanar", "Lawful", "Psionic", "Quori"]
+ability_adjustments = { STR = 8, DEX = 6, CON = 6, INT = 6, WIS = 8, CHA = 8 }
+vision = ["All-Around Vision", "Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 10
+racial_hit_die = 8
+damage_reduction = ["10/good"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 9, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Secrets of Sarlona p.153", reason = "Du'ulora Quori natural armor" } } }, source = { source = "Secrets of Sarlona p.153", reason = "Du'ulora Quori natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Fury Aura & Burning Rage (Su)" }, source = { source = "Secrets of Sarlona p.153", reason = "Du'ulora wrath aura" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Greater Teleport, Telepathy 100 ft. & Possession (Su)" }, source = { source = "Secrets of Sarlona p.153", reason = "Quori traits" } },
+]
+summary = "Medium Outsider (Evil, Extraplanar, Lawful, Psionic, Quori) (CR 11; 10d8+30 RHD, 75 HP; fly 40 ft. [good]; LA —). Blackfury warlord caste of Dal Quor (Str 19, Dex 17, Con 16, Int 16, Wis 18, Cha 19) with +9 natural armor, DR 10/good, SR/PR 21, Acid/Cold/Electricity Resistance 10, Fire Immunity, All-Around Vision, Telepathy 100 ft., Fury Aura (inflames foes into reckless rage while burning them with psychic fire), slam/tentacle attacks + fire damage, PLAs (Energy Push, Mind Thrust, Psionic Lion's Charge, Wall of Ectoplasm), and willing-vessel Possession."
+page = 153
+
+[[races]]
+id = "Hashalaq Quori"
+name = "Hashalaq Quori"
+size = "M"
+speed_feet = 30
+creature_type = "Outsider"
+subtypes = ["Evil", "Extraplanar", "Lawful", "Psionic", "Quori"]
+ability_adjustments = { DEX = 6, CON = 6, INT = 12, WIS = 10, CHA = 10 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 9
+racial_hit_die = 8
+damage_reduction = ["10/good"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 7, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Secrets of Sarlona p.154", reason = "Hashalaq Quori natural armor" } } }, source = { source = "Secrets of Sarlona p.154", reason = "Hashalaq Quori natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Empathic Feed, Idyllic Touch & Shapeshift (Su)" }, source = { source = "Secrets of Sarlona p.155", reason = "Hashalaq Dreamstealer abilities" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Telepathy 100 ft. & Possession (Su)" }, source = { source = "Secrets of Sarlona p.155", reason = "Quori traits" } },
+]
+summary = "Medium Outsider (Evil, Extraplanar, Lawful, Psionic, Quori) (CR 9; 9d8+27 RHD, 67 HP; fly 40 ft. [perfect]; LA —). Dreamstealer lorekeeper/magistrate caste of Dal Quor (Str 10, Dex 16, Con 16, Int 22, Wis 20, Cha 21) with +7 natural armor, DR 10/good, SR/PR 20, Acid/Cold/Electricity Resistance 10, Telepathy 100 ft., Idyllic Touch (ecstatic/despairing Wisdom drain), Empathic Feed, telepathic PLAs (Brain Lock, Charm, Dominate, Mind Probe, Read Thoughts, Suggestion), and willing-vessel Possession."
+page = 154
+
+[[races]]
+id = "Kalaraq Quori"
+name = "Kalaraq Quori"
+size = "M"
+speed_feet = 0
+creature_type = "Outsider"
+subtypes = ["Evil", "Extraplanar", "Incorporeal", "Lawful", "Psionic", "Quori"]
+ability_adjustments = { DEX = 12, CON = 10, INT = 12, WIS = 14, CHA = 14 }
+vision = ["All-Around Vision", "Darkvision (60 ft.)", "True Seeing"]
+playability = "non_playable"
+racial_hd = 18
+racial_hit_die = 8
+damage_reduction = ["15/good and cold iron"]
+effects = [
+  { phase = "race", action = { action = "grant_special_ability", name = "Incorporeal (Str —, +7 Cha deflection AC) & Swarm of Eyes (Ex/Su)" }, source = { source = "Secrets of Sarlona p.156", reason = "Kalaraq Eyebinder form" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Arcane Sight, True Seeing, Mind Seed, Soul Binding & Nightmare Touch (Su/Ps)" }, source = { source = "Secrets of Sarlona p.157", reason = "Kalaraq overlord powers" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Telepathy 100 ft. & Possession (Su)" }, source = { source = "Secrets of Sarlona p.157", reason = "Quori traits" } },
+]
+summary = "Medium Outsider (Evil, Extraplanar, Incorporeal, Lawful, Psionic, Quori) (CR 20; 18d8+90 RHD, 171 HP; fly 60 ft. [perfect]; LA —). Supreme Eyebinder overlord of the Dreaming Dark (Str —, Dex 23, Con 20, Int 23, Wis 25, Cha 24) wreathed in orbiting eyes: Incorporeal (+7 deflection AC), DR 15/good and cold iron, SR/PR 28, All-Around Vision, continuous True Seeing and Arcane Sight, Mind Seed, Soul Bind/Nightmare Touch, detachable spying eye-swarm, high-level Telepathy PLAs, and Possession."
+page = 156
+
+[[templates]]
+id = "Quorbound Creature"
+name = "Quorbound Creature"
+kind = "inherited"
+playability = "non_playable"
+cr_adjustment = 1
+ability_adjustments = { STR = 2, DEX = 2, INT = 4, CHA = 4 }
+type_override = "Magical Beast"
+subtypes = ["Psionic"]
+vision = ["Darkvision (60 ft.)", "Low-light"]
+type_tags = ["Template", "Inherited", "Psionic"]
+effects = [
+  { phase = "template", action = { action = "grant_special_ability", name = "Quori Spirit Bond, Telepathic Spying Link & PLAs (Su/Ps)" }, source = { source = "Secrets of Sarlona p.150", reason = "Quorbound Creature" } },
+]
+summary = "Inherited template for any nonpsionic Animal or Magical Beast of Int 1–2 bound to a minor quori spirit as an Inspired spy/guardian (CR +1 [1–4 HD], +2 [5–8 HD], +3 [9+ HD]; LA —). Changes Animals to Magical Beast (Psionic), adds +2 Str, +2 Dex, +4 Int, +4 Cha, Darkvision 60 ft., Telepathy link to Inspired handler, Cold/Electricity Resistance 5, and scaling psionic PLAs."
+page = 150
+
+[[templates]]
+id = "Quorbred Creature"
+name = "Quorbred Creature"
+kind = "inherited"
+playability = "playable"
+level_adjustment = 2
+cr_adjustment = 2
+ability_adjustments = { INT = 4, WIS = -2, CHA = -4 }
+spell_resistance = "11+TL"
+type_tags = ["Template", "Inherited"]
+effects = [
+  { phase = "template", action = { action = "grant_special_ability", name = "Antithetical Mind (Cannot use psionics; immune to sleep, dream, and telepathic mind-reading; PR/SR 11 + HD) (Ex)" }, source = { source = "Secrets of Sarlona p.151", reason = "Quorbred Creature" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Disrupting Strike (+2d6 damage vs. psionic creatures) (Su)" }, source = { source = "Secrets of Sarlona p.152", reason = "Quorbred Disrupting Strike" } },
+]
+summary = "Inherited template for any nonpsionic corporeal Aberration, Animal (becomes Magical Beast), Dragon, Fey, Giant, Humanoid, Magical Beast, or Monstrous Humanoid bred from ancient quori experiments gone awry (CR +2; LA +2). Grants +4 Int, -2 Wis, -4 Cha, Power/Spell Resistance 11 + HD, immunity to sleep/dream effects and mind-reading, Disrupting Strike (+2d6 damage against psionic creatures), and inability to gain power points or manifest psionic powers."
+page = 151

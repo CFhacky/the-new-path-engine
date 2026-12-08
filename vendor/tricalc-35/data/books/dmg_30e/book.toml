@@ -1,0 +1,20 @@
+format = "gladius.book"
+id = "dmg_30e"
+title = "Dungeon Master's Guide - Core Rulebook II v.3.0"
+zh_title = "地下城主指南 v.3.0"
+publisher = "Wizards of the Coast"
+edition = "3.0e"
+tier = "wotc_legacy"
+stage = "rewritten"
+errata = "2001-12"
+bahamut_pcc = "data/3e/wizards_of_the_coast/core/dungeon_masters_guide/_dungeon_masters_guide.pcc"
+includes = [
+  "classes_npc_and_sample.toml",
+  "classes_prestige.toml",
+  "feats_companions_spells_a_l.toml",
+  "spell_lists_m_z.toml",
+  "equipmods.toml",
+  "magic_arms.toml",
+  "rings_rods_staves.toml",
+  "wondrous_and_artifacts.toml",
+]

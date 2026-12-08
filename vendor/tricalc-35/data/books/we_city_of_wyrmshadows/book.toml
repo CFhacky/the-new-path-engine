@@ -1,0 +1,14 @@
+format = "gladius.book"
+id = "we_city_of_wyrmshadows"
+title = "Dragons of Faerun - Web Enhancement - City of Wyrmshadows"
+zh_title = "费伦巨龙网络扩展：龙影之城"
+publisher = "Wizards of the Coast"
+edition = "3.5e"
+tier = "wotc_setting"
+setting = "Forgotten Realms"
+stage = "rewritten"
+bahamut_pcc = "data/35e/wizards_of_the_coast/campaign_settings/forgotten_realms/dragons_of_faerun/we_city_of_wyrmshadows/_we_city_of_wyrmshadows.pcc"
+includes = [
+  "races_and_templates.toml",
+  "feats_and_equipment.toml",
+]

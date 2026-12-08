@@ -1,0 +1,47 @@
+format = "gladius.module"
+
+# ==============================================================================
+# Dragons of Faerûn — Web Enhancement: City of Wyrmshadows (Chaulssin)
+# Feats, Guild Fringe Benefits, and Magic Items
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# Section 1: Feats & Jaezred Chaulssin Organization Benefit (pp. 6–7)
+# ------------------------------------------------------------------------------
+
+[[feats]]
+id = "Create Spectral Spawn"
+name = "Create Spectral Spawn"
+feat_types = ["General"]
+effects = [
+  { phase = "feat", action = { action = "grant_special_ability", name = "Create Spectral Spawn (Su: creatures slain by energy drain rise as controlled spectral creatures)" }, source = { source = "we_city_of_wyrmshadows", reason = "Create Spectral Spawn" } },
+]
+summary = "Prerequisite: Energy drain special ability. Living creatures slain by your energy drain ability rise as undead spawn bearing the spectral creature template and remain under your command until your death."
+page = 6
+
+[[feats]]
+id = "Favored in Guild (Jaezred Chaulssin)"
+name = "Favored in Guild (Jaezred Chaulssin)"
+feat_types = ["General"]
+effects = [
+  { phase = "feat", action = { action = "grant_special_ability", name = "Jaezred Chaulssin Guild Fringe Benefit (+4 Fortitude DC on Death Attack; +2 Competence on 1 Associated Skill)" }, source = { source = "we_city_of_wyrmshadows", reason = "Favored in Guild (Jaezred Chaulssin)" } },
+]
+summary = "Requires active membership in the Jaezred Chaulssin (associated classes: Rogue, Sorcerer, Assassin; 20% assassination/espionage tithe, superior approval for major contracts, and loose adherence to Vhaeraun's tenets). Gain +2 competence bonus on one chosen guild-associated skill (Bluff, Concentration, Disguise, Hide, Knowledge [Religion], Move Silently, Sense Motive, or Spellcraft) and +4 bonus to the Fortitude save DC required to avoid the kill effect of your death attack."
+page = 7
+
+# ------------------------------------------------------------------------------
+# Section 2: Magic Items (p. 6)
+# ------------------------------------------------------------------------------
+
+[[equipment]]
+id = "Ring of Shadows"
+name = "Ring of Shadows"
+cost_gp = 90000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Magic", "Ring"]
+effects = [
+  { phase = "equipment", action = { action = "grant_special_ability", name = "Continuous See Invisibility; Assassin/Shadowdancer: Shadow Walk 2/day & Ethereal Jaunt 1/day" }, source = { source = "we_city_of_wyrmshadows", reason = "Ring of Shadows" } },
+]
+summary = "Strong transmutation and illusion; CL 13th. Slim black-platinum band infused with Chaulssin shadow essence: continuously functions as a ring of see invisibility for any wearer; when worn by an assassin or shadowdancer, also grants shadow walk 2/day and ethereal jaunt 1/day. Prerequisites: Forge Ring, ethereal jaunt, see invisibility, shadow walk."
+page = 6

@@ -1,0 +1,119 @@
+format = "gladius.module"
+
+# ==============================================================================
+# D&D 3.0e (3.5e-Adapted) Magic of Faerun — Chapter 3 Skills & Feats
+#
+# Cross-Book Canonical Deduplication Notes:
+#   - Feats updated in 3.5e PHB (Augment Summoning, Eschew Materials, Widen
+#     Spell), Complete Arcane (Energy Substitution), FRCS (Spellfire Wielder),
+#     and Player's Guide to Faerun (Reactive Counterspell, Spell Thematics) are
+#     omitted here.
+#   - MoF-exclusive Attune Gem and Spell Girding (restoring RAW Spell Thematics
+#     + arcane CL 1st prerequisites omitted in mag_feats.lst) are authored
+#     below alongside 8 Faerunian Craft, Perform, and Profession subskills
+#     referenced by MoF prestige classes and magic items.
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# Section 1: Faerunian Craft, Perform & Profession Subskills (8)
+# ------------------------------------------------------------------------------
+
+[[skills]]
+id = "Craft (Blacksmithing)"
+name = "Craft (Blacksmithing)"
+key_stat = "INT"
+trained_only = false
+armor_check = false
+type_tags = ["Intelligence", "Craft"]
+page = 25
+
+[[skills]]
+id = "Craft (Bowmaking)"
+name = "Craft (Bowmaking)"
+key_stat = "INT"
+trained_only = false
+armor_check = false
+type_tags = ["Intelligence", "Craft"]
+page = 162
+
+[[skills]]
+id = "Craft (Locksmithing)"
+name = "Craft (Locksmithing)"
+key_stat = "INT"
+trained_only = false
+armor_check = false
+type_tags = ["Intelligence", "Craft"]
+page = 25
+
+[[skills]]
+id = "Perform (Dance)"
+name = "Perform (Dance)"
+key_stat = "CHA"
+trained_only = false
+armor_check = false
+type_tags = ["Charisma", "Perform"]
+page = 37
+
+[[skills]]
+id = "Profession (Apothecary)"
+name = "Profession (Apothecary)"
+key_stat = "WIS"
+trained_only = true
+armor_check = false
+type_tags = ["Wisdom", "Profession"]
+page = 25
+
+[[skills]]
+id = "Profession (Engineer)"
+name = "Profession (Engineer)"
+key_stat = "WIS"
+trained_only = true
+armor_check = false
+type_tags = ["Wisdom", "Profession"]
+page = 25
+
+[[skills]]
+id = "Profession (Herbalist)"
+name = "Profession (Herbalist)"
+key_stat = "WIS"
+trained_only = true
+armor_check = false
+type_tags = ["Wisdom", "Profession"]
+page = 35
+
+[[skills]]
+id = "Profession (Siege Engineer)"
+name = "Profession (Siege Engineer)"
+key_stat = "WIS"
+trained_only = true
+armor_check = false
+type_tags = ["Wisdom", "Profession"]
+page = 25
+
+# ------------------------------------------------------------------------------
+# Section 2: MoF-Exclusive Feats (2, pp. 21–23)
+# ------------------------------------------------------------------------------
+
+[[feats]]
+id = "Attune Gem"
+name = "Attune Gem"
+feat_types = ["ItemCreation", "Wizard"]
+requirements = [
+  { stat = { stat = "INT", min = 13 } },
+  { skill_ranks = { specs = [{ name = "Craft (Gemcutting)", is_type = false, min_ranks = 1 }], min_count = 1 } },
+  { class_requirement = { specs = [{ kind = "spellcaster", value = { min_level = 3 } }], min_count = 1 } },
+  { spell_type = { specs = [{ spell_type = "Arcane", min_level = 1 }], count = 1 } },
+]
+summary = "Req: Int 13, Craft (Gemcutting) 1 rank, arcane caster level 3rd. Imbue a gem worth >=50 gp/spell level to store one arcane spell triggered by touch or condition (base price = 50 gp x spell level x CL; 1/25 base price XP, 1/2 base price raw materials; 1 hour + casting time)."
+page = 21
+
+[[feats]]
+id = "Spell Girding"
+name = "Spell Girding"
+feat_types = ["General", "Wizard"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Spell Thematics" }], excluded = [], min_count = 1 } },
+  { spell_type = { specs = [{ spell_type = "Arcane", min_level = 1 }], count = 1 } },
+]
+summary = "Req: Spell Thematics, arcane spellcaster level 1st. Your spells are exceptionally resilient against dispelling: any dispel check made against your active spells takes a -2 penalty."
+page = 23

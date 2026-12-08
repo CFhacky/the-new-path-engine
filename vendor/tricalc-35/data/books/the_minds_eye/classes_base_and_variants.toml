@@ -1,0 +1,362 @@
+format = "gladius.module"
+
+# ==============================================================================
+# D&D 3.5e The Mind's Eye Web Series (2004–2007) — Base Class & Class Variants
+#
+# Semantic Authority & Cross-Book Deduplication Notes:
+#   - Base Class (1): Psychic Rogue ("The Mind's Eye: The Psychic Rogue",
+#     2004-07-23b, by Mark A. Jindra & Scott Brocius). Fixes Bahamut `.lst`
+#     copy-paste bug where 5th-level Psychic Rogue powers (Adapt Body, Power
+#     Resistance, Remote Viewing, Retrieve, Psionic True Seeing) were tagged as
+#     4th level.
+#   - Alternative Class Features (21; "The Mind's Eye: Expanded Classes", Parts
+#     1–4, 2007): Covers Psychic Warrior, Soulknife, Wilder, Psion (all six
+#     disciplines), Ardent, Divine Mind, Lurk, and Erudite ("Convert Spell to
+#     Power"). `Favored Discipline` and `Mantled Erudite` are canonically owned
+#     by `complete_psionic` (p. 156) and are omitted here to preserve zero
+#     cross-book duplicate IDs.
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# Section 1: Base Class — Psychic Rogue (20 Levels)
+# ------------------------------------------------------------------------------
+
+[[classes]]
+id = "Psychic Rogue"
+name = "Psychic Rogue"
+zh_name = "心灵游荡者"
+description = "20-level stealth psionic infiltrator combining 6 + Int skill points, Trapfinding, Evasion, +1d6 to +7d6 Sneak Attack, focus-powered Danger Sense (Uncanny Dodge and Improved Uncanny Dodge), 4 special rogue/psionic abilities, and Intelligence-based 1st–5th-level manifesting."
+kind = "base"
+psionic = true
+hit_die = 6
+max_level = 20
+attack = "three_quarter"
+fortitude = "poor"
+reflex = "good"
+will = "poor"
+skill_points = 6
+class_skills = [
+  "Appraise",
+  "Autohypnosis",
+  "Balance",
+  "Bluff",
+  "Climb",
+  "Concentration",
+  "Craft",
+  "Decipher Script",
+  "Diplomacy",
+  "Disable Device",
+  "Disguise",
+  "Escape Artist",
+  "Forgery",
+  "Gather Information",
+  "Hide",
+  "Intimidate",
+  "Jump",
+  "Knowledge (Local)",
+  "Knowledge (Psionics)",
+  "Listen",
+  "Move Silently",
+  "Open Lock",
+  "Perform",
+  "Profession",
+  "Search",
+  "Sense Motive",
+  "Sleight of Hand",
+  "Spot",
+  "Swim",
+  "Tumble",
+  "Use Psionic Device",
+  "Use Rope",
+]
+effects = [
+  { phase = "class", action = { action = "define_variable", name = "PsiCrystalLVL", expression = "0" }, source = { source = "the_minds_eye", reason = "Psicrystal owner psionic class level" } },
+  { phase = "class", action = { action = "modify_variable", names = ["PsiCrystalLVL"], expression = "ClassLevel_psychic_rogue", source = { source = "the_minds_eye", reason = "Psychic Rogue levels stack for Psicrystal" } }, source = { source = "the_minds_eye", reason = "Psychic Rogue Psicrystal progression" } },
+  { phase = "class", action = { action = "declare_variable", name = "SneakAttackDice", initial = { numerator = 0, denominator = 1 } }, source = { source = "the_minds_eye", reason = "Psychic Rogue Sneak Attack dice" } },
+  { phase = "class", action = { action = "modify_variable", names = ["SneakAttackDice"], expression = "floor((ClassLevel_psychic_rogue + 2) / 3)", source = { source = "the_minds_eye", reason = "Psychic Rogue Sneak Attack (+1d6 at 1st, +1d6/3 levels)" } }, source = { source = "the_minds_eye", reason = "Psychic Rogue Sneak Attack" } },
+  { phase = "class", action = { action = "grant_special_ability", name = "Trapfinding" }, source = { source = "the_minds_eye", reason = "Psychic Rogue 1st-level Trapfinding" } },
+  { phase = "class", condition = { class_requirement = { specs = [{ kind = "class", value = { class_id = "Psychic Rogue", min_level = 2 } }], min_count = 1 } }, action = { action = "grant_special_ability", name = "Evasion" }, source = { source = "the_minds_eye", reason = "Psychic Rogue 2nd-level Evasion" } },
+  { phase = "class", condition = { class_requirement = { specs = [{ kind = "class", value = { class_id = "Psychic Rogue", min_level = 5 } }], min_count = 1 } }, action = { action = "grant_special_ability", name = "Danger Sense" }, source = { source = "the_minds_eye", reason = "Psychic Rogue 5th-level Danger Sense" } },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Proficient with all simple weapons, hand crossbow, rapier, sap, shortbow, short sword, and light armor; no shield proficiency." },
+  { level = 1, name = "Power Points/Day & Powers Known", summary = "Int-based psionic manifesting (base PP 0 at 1st [gains bonus PP from high Int, race, or feats], rising from 1 at 2nd to 100 at 20th; save DC 10 + power level + Int mod; min Int 10 + power level; 1 power known at 1st, +1 at every level except 4th, 8th, 12th, 16th, and 20th up to 15 powers known; max power level 1st at 1st, 2nd at 5th, 3rd at 9th, 4th at 13th, 5th at 17th). Psychic Rogue Power List — 1st: Astral Traveler, Attraction, Bolt, Burst, Catfall, Compression, Conceal Thoughts, Control Light, Create Sound, Deja Vu, Detect Psionics, Detect Secret Doors (Psionic), Detect Snares and Pits (Psionic), Dimensional Pocket, Disable, Distract, Ectoplasmic Trinket, Elfsight, Empathy, Empty Mind, Entangling Ectoplasm, Far Hand, Float, Force Screen, Know Direction and Location, My Light, Precognition (Defensive), Precognition (Offensive), Prescience (Offensive), Sense Link, Skate, Vigor; 2nd: Animal Affinity, Aversion, Body Equilibrium, Chameleon, Cloud Mind, Concealing Amorpha, Control Object, Control Sound, Darkvision (Psionic), Detect Hostile Intent, Feat Leech, Find Traps (Psionic), Knock (Psionic), Levitate (Psionic), Object Reading, Read Thoughts, Sustenance, Thought Shield, Tongues (Psionic), Wall Walker; 3rd: Body Adjustment, Body Purification, Concealing Amorpha (Greater), Control Air, Dimension Slide, Escape Detection, Hustle, Keen Edge (Psionic), Mental Barrier, Microkinesis, Telekinetic Force, Ubiquitous Vision; 4th: Correspond, Dimension Door (Psionic), Freedom of Movement (Psionic), Steadfast Perception, Telekinetic Maneuver, Wall of Ectoplasm; 5th: Adapt Body, Feather Weight, Power Resistance, Remote Viewing, Retrieve, True Seeing (Psionic)." },
+  { level = 1, name = "Sneak Attack +1d6", summary = "Deal +1d6 precision damage (+1d6 every 3 levels to +7d6 at 19th) whenever target is denied Dex to AC or flanked (ranged within 30 ft.; nonlethal only with sap or unarmed strike; living targets with discernible anatomy) (Ex)." },
+  { level = 1, name = "Trapfinding", summary = "Use Search to locate DC > 20 traps and Disable Device to disarm magic/psionic traps (DC 25 + spell/power level; beat DC by 10+ to bypass without disarming) (Ex)." },
+  { level = 2, name = "Evasion", summary = "Take no damage instead of half on a successful Reflex save while wearing light or no armor (Ex)." },
+  { level = 4, name = "Sneak Attack +2d6", summary = "Sneak Attack extra damage increases to +2d6." },
+  { level = 5, name = "Danger Sense", summary = "While maintaining psionic focus, gain continuous benefits of the Danger Sense power (+4 insight bonus on Reflex saves and AC against traps) (Su)." },
+  { level = 7, name = "Sneak Attack +3d6 & Danger Sense (Uncanny Dodge)", summary = "Sneak Attack rises to +3d6; while focused, Danger Sense gains 1st augmentation and grants Uncanny Dodge (retain Dex to AC when flat-footed or struck by invisible attacker; upgrades to Improved Uncanny Dodge if already possessing Uncanny Dodge) (Su)." },
+  { level = 9, name = "Danger Sense (Improved Uncanny Dodge)", summary = "While maintaining psionic focus, Danger Sense gains 2nd augmentation and grants Improved Uncanny Dodge (cannot be flanked except by a rogue >= +4 levels; stacks with other Uncanny Dodge classes) (Su)." },
+  { level = 10, name = "Sneak Attack +4d6", summary = "Sneak Attack extra damage increases to +4d6." },
+  { level = 11, name = "Special Ability (1st)", summary = "Select 1 special ability from Blind Spot (Ps: 1/day Cloud Mind on one creature, concentration), Decoy (Ps: 1/day Project Image equivalent, concentration up to 1 round/level), Enhanced Sneak Attack (Su: +1d6 sneak attack while focused; selectable up to 3x), Improved Evasion (Ex), Mind Cripple (Su: sneak attacks deal 2 Int damage), Shadow Jump (Ps: shadow-to-shadow Psionic Dimension Door up to 60 ft./day in 10-ft. increments, +60 ft./day up to 3x; expend focus for move action), Skill Mastery (Ex: take 10 on 3 + Int mod skills; repeatable), Slippery Mind (Ex: retry failed enchantment Will save 1 round later), or a Bonus Feat." },
+  { level = 13, name = "Sneak Attack +5d6", summary = "Sneak Attack extra damage increases to +5d6." },
+  { level = 14, name = "Special Ability (2nd)", summary = "Select a 2nd Psychic Rogue special ability." },
+  { level = 16, name = "Sneak Attack +6d6", summary = "Sneak Attack extra damage increases to +6d6." },
+  { level = 17, name = "Special Ability (3rd)", summary = "Select a 3rd Psychic Rogue special ability." },
+  { level = 19, name = "Sneak Attack +7d6", summary = "Sneak Attack extra damage increases to +7d6." },
+  { level = 20, name = "Special Ability (4th)", summary = "Select a 4th Psychic Rogue special ability." },
+]
+[classes.magic]
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple"], weapons = ["Hand Crossbow", "Rapier", "Sap", "Shortbow", "Short Sword"], armor = ["light"], shields = [] },
+]
+feature_values = [
+  { at_level = 1, name = "Sneak Attack", values = { dice_d6 = "floor((CLASSLEVEL+2)/3)" }, classification = { kind = "extraordinary", source = "The Mind's Eye: Psychic Rogue" } },
+  { at_level = 5, name = "Danger Sense", values = { tier = "1 + if(CLASSLEVEL>=7,1,0) + if(CLASSLEVEL>=9,1,0)" }, classification = { kind = "supernatural", source = "The Mind's Eye: Psychic Rogue" } },
+  { at_level = 11, name = "Special Abilities", values = { selections = "floor((CLASSLEVEL-8)/3)" }, classification = { kind = "extraordinary", source = "The Mind's Eye: Psychic Rogue" } },
+]
+[classes.magic.psionic]
+ability = "INT"
+repertoire_mode = "known_list"
+power_points_by_level = { "1" = 0, "2" = 1, "3" = 2, "4" = 4, "5" = 6, "6" = 8, "7" = 10, "8" = 12, "9" = 16, "10" = 20, "11" = 24, "12" = 28, "13" = 32, "14" = 40, "15" = 48, "16" = 56, "17" = 64, "18" = 76, "19" = 88, "20" = 100 }
+powers_known_by_level = { "1" = 1, "2" = 2, "3" = 3, "4" = 3, "5" = 4, "6" = 5, "7" = 6, "8" = 6, "9" = 7, "10" = 8, "11" = 9, "12" = 9, "13" = 10, "14" = 11, "15" = 12, "16" = 12, "17" = 13, "18" = 14, "19" = 15, "20" = 15 }
+max_power_level_by_level = { "1" = 1, "2" = 1, "3" = 1, "4" = 1, "5" = 2, "6" = 2, "7" = 2, "8" = 2, "9" = 3, "10" = 3, "11" = 3, "12" = 3, "13" = 4, "14" = 4, "15" = 4, "16" = 4, "17" = 5, "18" = 5, "19" = 5, "20" = 5 }
+
+# ------------------------------------------------------------------------------
+# Section 2: Alternative Class Features — Expanded Classes Parts 1–4 (21 ACFs)
+# ------------------------------------------------------------------------------
+
+# --- Part One: Psychic Warrior, Soulknife, Wilder ---
+
+[[variants]]
+id = "tme:variant:mantled_warrior"
+name = "Mantled Warrior"
+target_class = "Psychic Warrior"
+kind = "acf"
+replaces = ["Bonus Feat (2nd)"]
+grants = [
+  { level = 2, name = "Assume Psionic Mantle", summary = "Select 1 psionic mantle; gain its granted ability and add its powers to your Psychic Warrior class power list (discoverable up to your normal max power level)." },
+]
+summary = "Sacrifices 2nd-level Psychic Warrior Bonus Feat to gain one psionic mantle's granted ability and add its powers to the Psychic Warrior power list."
+
+[[variants]]
+id = "tme:variant:soulbound_weapon"
+name = "Soulbound Weapon"
+target_class = "Psychic Warrior"
+kind = "acf"
+replaces = ["Bonus Feat (2nd)"]
+grants = [
+  { level = 1, name = "Soulbound Weapon Focus", summary = "Must select Call Weaponry at 1st level tied to one specific melee weapon type; gain Weapon Focus with that weapon as a bonus feat." },
+  { level = 2, name = "Soulbound Weapon Progression", summary = "Su: Summoned soulbound weapon automatically gains a +1 enhancement bonus at 4th level (+2 at 8th, +3 at 12th, +4 at 16th, +5 at 20th); expend psionic focus and +5 PP augment to add +1 equivalent weapon special abilities (+1 additional plus per +3 PP)." },
+]
+summary = "Sacrifices 2nd-level Psychic Warrior Bonus Feat (requiring Call Weaponry at 1st) to gain Weapon Focus and an automatically scaling soulbound weapon (+1 to +5 plus augmented weapon properties)."
+
+[[variants]]
+id = "tme:variant:soulknife_hidden_talent"
+name = "Hidden Talent (Soulknife)"
+target_class = "Soulknife"
+kind = "acf"
+replaces = ["Weapon Focus (Mind Blade) & Wild Talent"]
+grants = [
+  { level = 1, name = "Weapon Focus (Mind Blade) & Hidden Talent", summary = "Gain Weapon Focus (mind blade) and Hidden Talent (+2 power points and learn one 1st-level psionic power from any list, manifested with Charisma at ML 1st) in place of Wild Talent." },
+]
+summary = "Replaces Soulknife's 1st-level Wild Talent bonus feat with Hidden Talent (+2 PP and one Cha-based 1st-level psionic power)."
+
+[[variants]]
+id = "tme:variant:soulknife_bonus_feats"
+name = "Bonus Feats (Soulknife)"
+target_class = "Soulknife"
+kind = "acf"
+replaces = ["Mind Blade Enhancement +1 & Speed of Thought", "Bladewind & Greater Weapon Focus (Mind Blade)"]
+grants = [
+  { level = 6, name = "Mind Blade Enhancement +1 & Soulknife Bonus Feat", summary = "Assign +1 weapon special abilities to mind blade as normal, and select a bonus feat from Deep Impact, Dodge, Fell Shot, Ghost Attack, Mental Leap, Mobility, Point Blank Shot, Psionic Charge, Psionic Shot, Psionic Weapon, Speed of Thought, Spring Attack, or Up the Walls (meeting prerequisites) instead of fixed Speed of Thought." },
+  { level = 9, name = "Bladewind & Soulknife Bonus Feat", summary = "Gain Bladewind as normal, and select a second bonus feat from the Soulknife martial/psionic list (including Greater Psionic Shot, Greater Psionic Weapon, or Greater Weapon Focus [mind blade]) instead of fixed Greater Weapon Focus." },
+]
+summary = "Replaces Soulknife's fixed Speed of Thought (6th) and Greater Weapon Focus (9th) bonus feats with flexible martial/psionic mind-blade bonus feat choices."
+
+[[variants]]
+id = "tme:variant:educated_wilder"
+name = "Educated Wilder"
+target_class = "Wilder"
+kind = "acf"
+replaces = ["Volatile Mind (1 Power Point)", "Volatile Mind (2 Power Points)", "Volatile Mind (3 Power Points)", "Volatile Mind (4 Power Points)"]
+grants = [
+  { level = 5, name = "Expanded Knowledge (1st)", summary = "Gain Expanded Knowledge as a bonus feat at 5th level." },
+  { level = 9, name = "Expanded Knowledge (2nd)", summary = "Gain Expanded Knowledge as a bonus feat at 9th level." },
+  { level = 13, name = "Expanded Knowledge (3rd)", summary = "Gain Expanded Knowledge as a bonus feat at 13th level." },
+  { level = 17, name = "Expanded Knowledge (4th)", summary = "Gain Expanded Knowledge as a bonus feat at 17th level." },
+]
+summary = "Trades Wilder's Volatile Mind progression at 5th, 9th, 13th, and 17th levels for four bonus Expanded Knowledge feats."
+
+[[variants]]
+id = "tme:variant:mantled_wilder"
+name = "Mantled Wilder"
+target_class = "Wilder"
+kind = "acf"
+replaces = ["Elude Touch"]
+grants = [
+  { level = 2, name = "Assume Psionic Mantle", summary = "Select 1 psionic mantle; gain its granted ability and treat all powers in that mantle as Psion/Wilder powers for learning." },
+]
+summary = "Replaces Wilder's 2nd-level Elude Touch with one psionic mantle's granted ability and power list access."
+
+# --- Part Two: Psion (Egoist, Kineticist, Nomad) ---
+
+[[variants]]
+id = "tme:variant:change_shape"
+name = "Change Shape (Egoist)"
+target_class = "Psion"
+kind = "acf"
+replaces = ["Bonus Feat (1st)"]
+grants = [
+  { level = 1, name = "Minor Change Shape", summary = "Su (Egoist only): Alter superficial physical appearance at will as a full-round action (as Changeling Minor Change Shape: +10 circumstance bonus on Disguise checks; reverts on death)." },
+]
+summary = "Egoist ACF replacing 1st-level Psion Bonus Feat with at-will supernatural Minor Change Shape (+10 Disguise)."
+
+[[variants]]
+id = "tme:variant:true_healer"
+name = "True Healer (Egoist)"
+target_class = "Psion"
+kind = "acf"
+replaces = ["Bonus Feat (5th)"]
+grants = [
+  { level = 5, name = "Life Mantle Access", summary = "Egoist only: Gain the Life mantle's granted ability (expend psionic focus + 1 PP when manifesting a Life power to add ML to hp healed) and add all Life mantle powers to your Egoist class power list." },
+]
+summary = "Egoist ACF replacing 5th-level Psion Bonus Feat with the Life psionic mantle's granted ability and power list."
+
+[[variants]]
+id = "tme:variant:energy_snap"
+name = "Energy Snap (Kineticist)"
+target_class = "Psion"
+kind = "acf"
+replaces = ["Bonus Feat (5th)"]
+grants = [
+  { level = 5, name = "Energy Snap", summary = "Ps (Kineticist only): Expend psionic focus as a standard action to project a 30-ft. ranged touch ray (or melee touch) of your active energy type (cold, electricity, fire, or sonic) dealing 1d6 damage + 1d6 per 2 Psion levels above 5th (cold +1/die Fort save, fire +1/die, electricity +3 attack vs. metal, sonic ignores object hardness)." },
+]
+summary = "Kineticist ACF replacing 5th-level Psion Bonus Feat with focus-expending scaling elemental ray/touch attacks (1d6 at 5th up to 8d6 at 19th)."
+
+[[variants]]
+id = "tme:variant:temporal_grace"
+name = "Temporal Grace (Nomad)"
+target_class = "Psion"
+kind = "acf"
+replaces = ["Bonus Feat (5th)"]
+grants = [
+  { level = 5, name = "Temporal Grace", summary = "Su (Nomad only): While maintaining psionic focus, skim across difficult terrain, ice, water, and fragile surfaces without penalty or sinking (as Body Equilibrium); expend psionic focus as a swift action to teleport up to 5 ft. per 2 Nomad levels." },
+]
+summary = "Nomad ACF replacing 5th-level Psion Bonus Feat with focused surface-skimming and swift-action short-range teleportation."
+
+# --- Part Three: Psion (Seer, Shaper, Telepath) ---
+
+[[variants]]
+id = "tme:variant:psychic_knowledge"
+name = "Psychic Knowledge (Seer)"
+target_class = "Psion"
+kind = "acf"
+replaces = ["Bonus Feat (1st)"]
+grants = [
+  { level = 1, name = "Psychic Knowledge", summary = "Ex (Seer only): Make lore checks (1d20 + Psion level + Int mod) to recall stray historical, local, or planar information as Bardic Knowledge (+2 synergy with 5+ ranks in Knowledge [History] or Knowledge [Psionics])." },
+]
+summary = "Seer ACF replacing 1st-level Psion Bonus Feat with Psion-level + Int lore checks (as Bardic Knowledge)."
+
+[[variants]]
+id = "tme:variant:trinkets"
+name = "Trinkets (Shaper)"
+target_class = "Psion"
+kind = "acf"
+replaces = ["Bonus Feat (1st)"]
+grants = [
+  { level = 1, name = "Ectoplasmic Trinkets", summary = "Ps (Shaper only): Standard action up to 3 + Int mod times/day (while psionically focused): shape a tiny nonmagical unattended object of ectoplasm (<= 1 lb., <= 1 cu. ft.) lasting up to 1 hour." },
+]
+summary = "Shaper ACF replacing 1st-level Psion Bonus Feat with daily minor ectoplasmic object creation."
+
+[[variants]]
+id = "tme:variant:personal_construct"
+name = "Personal Construct (Shaper)"
+target_class = "Psion"
+kind = "acf"
+replaces = ["Bonus Feat (5th)"]
+grants = [
+  { level = 5, name = "Personal Construct", summary = "Su (Shaper only; requires Astral Construct known): Designate one fixed signature Astral Construct design (reconfigurable on level-up or 8 hours meditation); expend psionic focus and pay normal PP cost to manifest that signature construct as a swift action." },
+]
+summary = "Shaper ACF replacing 5th-level Psion Bonus Feat to manifest a preconfigured signature Astral Construct as a swift action by expending psionic focus."
+
+[[variants]]
+id = "tme:variant:telepathic_communication"
+name = "Telepathic Communication (Telepath)"
+target_class = "Psion"
+kind = "acf"
+replaces = ["Bonus Feat (5th)"]
+grants = [
+  { level = 5, name = "Telepathy", summary = "Su (Telepath only): Communicate telepathically with any creature within 5 ft. per Psion level that possesses a language (qualifies for Mindsight and telepathy-gated abilities)." },
+]
+summary = "Telepath ACF replacing 5th-level Psion Bonus Feat with supernatural telepathy out to 5 ft. per Psion level."
+
+# --- Part Four: Ardent, Divine Mind, Lurk, Erudite ---
+
+[[variants]]
+id = "tme:variant:dominant_ideal"
+name = "Dominant Ideal"
+target_class = "Ardent"
+kind = "acf"
+replaces = ["Assume Secondary Psionic Mantle (3rd)"]
+grants = [
+  { level = 10, name = "Dominant Ideal", summary = "Ex: Designate one of your two primary mantles as your dominant ideal; applying metapsionic feats to powers of that mantle does not expend psionic focus, and augmentation/metapsionic PP surcharges on powers of that mantle are reduced by 2 PP (minimum +0 surcharge; base power PP cost unchanged)." },
+]
+summary = "Replaces Ardent's 10th-level secondary mantle to remove psionic focus expenditure on metapsionics and reduce augment/metapsionic PP costs by 2 on one primary mantle."
+
+[[variants]]
+id = "tme:variant:substitute_powers"
+name = "Substitute Powers"
+target_class = "Ardent"
+kind = "acf"
+replaces = ["Assume Primary Psionic Mantles (2)"]
+grants = [
+  { level = 1, name = "Assume Customized Primary Mantles (2)", summary = "Assume 2 primary mantles as normal, with option to swap or add thematically matched psionic powers of equal level into any assumed mantle (up to 1 power per power level, subject to DM approval)." },
+]
+summary = "Allows an Ardent to customize assumed psionic mantles by substituting or expanding thematically matched powers of equivalent level."
+
+[[variants]]
+id = "tme:variant:divine_mind_hidden_talent"
+name = "Hidden Talent (Divine Mind)"
+target_class = "Divine Mind"
+kind = "acf"
+replaces = ["Wild Talent"]
+grants = [
+  { level = 1, name = "Hidden Talent", summary = "Gain Hidden Talent (+2 power points and one 1st-level power from your 1st-level deity mantle, manifested with Wisdom/Charisma at ML 1st until 5th-level Divine Mind manifesting unlocks) in place of Wild Talent." },
+]
+summary = "Replaces Divine Mind's 1st-level Wild Talent bonus feat with Hidden Talent (+2 PP and one 1st-level mantle power at 1st level)."
+
+[[variants]]
+id = "tme:variant:ectoplasmic_servant"
+name = "Ectoplasmic Servant (Divine Mind)"
+target_class = "Divine Mind"
+kind = "acf"
+replaces = ["Psychic Aura (1 Active, 5 ft. -> 50 ft.)", "Change Aura (Standard Action)", "Dual Psychic Aura", "Change Aura (Move Action)", "Change Aura (Swift Action)", "Triple Psychic Aura"]
+grants = [
+  { level = 1, name = "Ectoplasmic Servant", summary = "Ps: Full-round action (at will, max 1 active; if slain, wait 1 hour or pay PP = Construct level): call an Astral Construct companion lasting until dismissed whose construct level equals 1 at 1st–3rd, 2 at 4th–5th, 3 at 6th–7th, 4 at 8th–9th, 5 at 10th–11th, 6 at 12th–13th, 7 at 14th–15th, 8 at 16th–17th, and 9 at 18th–20th." },
+]
+summary = "Trades Divine Mind's Psychic Aura progression for a persistent scaling Astral Construct servant (1st-level construct at 1st up to 9th-level construct at 18th)."
+
+[[variants]]
+id = "tme:variant:lurk_tracker"
+name = "Tracker (Lurk)"
+target_class = "Lurk"
+kind = "acf"
+replaces = ["Lurk Augment (1st-Level Tier)"]
+grants = [
+  { level = 1, name = "Track & Survival", summary = "Add Survival and Knowledge (Nature) to Lurk class skills and gain Track as a bonus feat at 1st level (Lurk Augment unlocks starting at 3rd level instead of 1st)." },
+]
+summary = "Adds Survival and Knowledge (Nature) as Lurk class skills and grants Track at 1st level, delaying initial Lurk Augment access to 3rd level."
+
+[[variants]]
+id = "tme:variant:lurk_true_thief"
+name = "True Thief (Lurk)"
+target_class = "Lurk"
+kind = "acf"
+replaces = ["Initiative Boost"]
+grants = [
+  { level = 1, name = "Trapfinding & Thief Skills", summary = "Add Disable Device, Open Lock, and Search to Lurk class skills and gain Trapfinding at 1st level, sacrificing 6th-level Initiative Boost." },
+]
+summary = "Adds Disable Device, Open Lock, and Search to Lurk class skills and grants Trapfinding at 1st level in exchange for 6th-level Initiative Boost."
+
+[[variants]]
+id = "tme:variant:convert_spell_to_power"
+name = "Convert Spell to Power"
+target_class = "Erudite"
+kind = "acf"
+replaces = ["Bonus Feat (1st)"]
+grants = [
+  { level = 1, name = "Convert Spell to Power", summary = "Add Spellcraft to Erudite class skills; learn arcane spells into your Erudite repertoire as discipline-restricted powers (requires max power level >= spell level + 1, 8 hours study, 20 XP x spell level, Spellcraft DC 15 + spell level followed by Psicraft DC 15 + spell level). Manifest learned spells using standard PP costs (0-level arcane spells cost 0 PP, usable 3 + 1st-level PP times/day); caster-level-scaled damage dice cap at minimum spellcaster level unless augmented (+2 PP per +1 effective CL for damage dice)." },
+]
+summary = "Sacrifices 1st-level Erudite Bonus Feat to add Spellcraft and transcribe arcane spells into the Erudite psionic repertoire as discipline-tier powers."

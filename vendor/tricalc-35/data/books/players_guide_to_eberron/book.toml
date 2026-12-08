@@ -1,0 +1,10 @@
+format = "gladius.book"
+id = "players_guide_to_eberron"
+title = "Player's Guide to Eberron"
+zh_title = "艾伯伦玩家指南"
+publisher = "Wizards of the Coast"
+edition = "3.5e"
+tier = "wotc_setting"
+setting = "Eberron"
+stage = "rewritten"
+includes = ["classes_prestige.toml"]

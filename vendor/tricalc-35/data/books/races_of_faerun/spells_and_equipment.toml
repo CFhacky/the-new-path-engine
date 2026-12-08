@@ -1,0 +1,846 @@
+format = "gladius.module"
+
+# ==============================================================================
+# D&D 3.5e Races of Faerûn — Ch. 7 & Ch. 9: Spells, Special Materials, Weapon &
+# Armor Properties, Exotic/Racial Weapons & Armors, Gear, Poisons & Magic Items
+# (pp. 154–160, 170–173, 189–191)
+#
+# Cross-Book Canonical Deduplication Notes:
+#   - Spells omitted:
+#       Burrow, Contagion (Mass), Lawful Sword, Stone Body -> spell_compendium
+#       Shape Metal -> players_guide_to_faerun
+#   - Equipment modifiers omitted:
+#       Weapon ~ Berserker -> magic_item_compendium
+#   - Equipment omitted:
+#       Potion Bladder -> drow_of_the_underdark
+#       Snowshoes -> frostburn
+#       Drow poison -> dmg
+#       Sharkskin Armor, Chitin Armor, Aquatic Longbow -> stormwrack
+#       Jambiya -> sandstorm
+#       Lasso -> book_of_exalted_deeds
+#       Ankh of Ascension, Axe of the Sea Reavers, Greater Piwafwi, Stonereaver,
+#       Tanglepatch, Trident of Serenity -> magic_item_compendium
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# Section 1: Races of Faerûn-Exclusive Spells (8, pp. 189–191)
+# ------------------------------------------------------------------------------
+
+[[spells]]
+id = "Aerial Summoning Dance"
+name = "Aerial Summoning Dance"
+school = "Conjuration"
+subschool = "Summoning"
+descriptors = ["Air"]
+class_levels = { Cleric = 4 }
+summary = "V, S, DF; 3 rounds; Close; 1 round/level (D); None, SR No. Performed aloft with at least 4 assisting aarakocra performing a synchronized aerial dance; summons 1 Large air elemental as summon monster VI."
+page = 189
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "longer", range = "close", duration = "1 round/level", instantaneous = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Commune with Earth"
+name = "Commune with Earth"
+school = "Divination"
+descriptors = ["Earth"]
+class_levels = { Cleric = 5, Druid = 5 }
+summary = "V, S; 10 min; Personal (up to 1/2 mile/level underground); Instantaneous; None, SR No. Functions as commune with nature underground, revealing up to 3 facts about caverns, minerals, subterranean water, earth creatures, or planar rifts."
+page = 189
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "longer", range = "personal", duration = "Instantaneous", instantaneous = true, targets_creatures = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Detect Metal and Minerals"
+name = "Detect Metal and Minerals"
+school = "Divination"
+class_levels = { Cleric = 3, Druid = 2, Sorcerer = 3, Wizard = 3 }
+summary = "V, S, M; 1 std; 60-ft. cone-shaped emanation; Concentration, up to 10 min/level (D); None, SR No. Detects worked or unworked deposits of metals and minerals (>=10 lb raw ore or >=1 lb refined metal), identifying presence, number/size, and exact mineral type over 3 rounds."
+page = 189
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "fixed", duration = "Concentration, up to 10 min./level (D)", instantaneous = false, affects_objects = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Handfang"
+name = "Handfang"
+school = "Necromancy"
+descriptors = ["Evil"]
+class_levels = { Cleric = 3, Sorcerer = 3, Wizard = 3 }
+summary = "V, S; 1 std; Personal/Touch; 1 round/level; None, SR Yes. Opens a fanged maw in your palm; melee touch attack deals 1d8 piercing/slashing damage and allows a free grapple check (1d8 automatic bite damage each round grapple is maintained)."
+page = 190
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "touch", duration = "1 round/level", instantaneous = false, targets_creatures = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Plague Carrier"
+name = "Plague Carrier"
+school = "Necromancy"
+descriptors = ["Evil"]
+class_levels = { Cleric = 5, Druid = 5, Sorcerer = 6, Wizard = 6 }
+summary = "V, S; 1 std; Touch; Special; Fortitude negates, SR Yes. Infects touched living creature with a contagion disease that remains asymptomatic for 1 day/caster level while making the carrier highly contagious to anyone touched before symptoms erupt."
+page = 190
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "touch", duration = "Special", instantaneous = false, targets_creatures = true, defense = { save = "fortitude", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Shadow Canopy"
+name = "Shadow Canopy"
+school = "Evocation"
+descriptors = ["Darkness"]
+class_levels = { Sorcerer = 6, Wizard = 6 }
+summary = "V, S, M; 1 full round; Medium (cylinder 25 ft. high, 100 ft. + 50 ft./level diameter); 1 hour/level; None, SR No. Spreads an overhead dome of opaque shadow blocking sunlight and vision from outside (sheltering light-sensitive/light-blind creatures underneath while allowing normal dim vision within)."
+page = 190
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "full_round", range = "medium", duration = "1 hour/level", instantaneous = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Spore Cloak"
+name = "Spore Cloak"
+school = "Conjuration"
+subschool = "Creation"
+class_levels = { Druid = 5, Sorcerer = 6, Wizard = 6 }
+summary = "V, S, M; 1 std; Personal; 1 min/level; Fortitude negates (for attackers), SR No. Shrouds you in yellow mold spores granting immunity to yellow mold, 20% concealment against ranged attacks, and forcing adjacent melee attackers to save vs. yellow mold Con damage (1d6 initial / 2d6 secondary Con)."
+page = 191
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "personal", duration = "1 min./level", instantaneous = false, targets_creatures = true, defense = { save = "fortitude", on_save = "negates", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Verraketh's Shadow Crown"
+name = "Verraketh's Shadow Crown"
+school = "Enchantment"
+subschool = "Charm"
+descriptors = ["Mind-Affecting"]
+class_levels = { Bard = 3 }
+summary = "V; 1 std; Personal; 1 round/level; None, SR No. Wreathes your brow in shadow so your Bardic Music and spells tap the Shadow Weave (+1 DC and +1 vs. SR on Enchantment, Illusion, and Necromancy; +2 bonus on Perform and Intimidate checks)."
+page = 191
+profile = { verbal = true, somatic = false, material_or_focus = false, casting_time = "standard", range = "personal", duration = "1 round/level", instantaneous = false, targets_creatures = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+# ------------------------------------------------------------------------------
+# Section 2: Special Materials, Dye & Magic Weapon/Armor Properties (5, pp. 158, 170–171)
+# ------------------------------------------------------------------------------
+
+[[equipment_modifiers]]
+id = "Camouflage Dye"
+name = "Camouflage Dye"
+cost_gp = 300.0
+type_tags = ["Armor", "Nonmetal"]
+item_types = ["Armor"]
+summary = "Terrain-matched alchemical dye applied to nonmetal armor (+300 gp) granting a +4 circumstance bonus on Hide checks in the matching natural environment (forest, arctic, desert, or underground)."
+page = 158
+
+[[equipment_modifiers]]
+id = "Glassteel (RoF)"
+name = "Glassteel"
+cost_gp = 2000.0
+type_tags = ["BaseMaterial", "MasterworkQuality", "Weapon", "Armor", "Shield"]
+item_types = ["Weapon", "Armor", "Shield"]
+summary = "Transparent dwarven/elven alchemical metal-glass with adamantine durability (hardness 20, 40 HP/in.) and mithral lightness (1/2 weight; medium/heavy armor steps down 1 category, Max Dex +2, ACP reduced by 3, ASF -10%; always masterwork)."
+page = 158
+
+[[equipment_modifiers]]
+id = "Cooling"
+name = "Cooling"
+plus = 1
+type_tags = ["Magic", "Armor"]
+item_types = ["Armor"]
+summary = "Faint abjuration, CL 5th (+1 bonus). Keeps wearer comfortable in extreme desert/jungle heat (as endure elements vs. heat) and grants Fire Resistance 5."
+page = 170
+
+[[equipment_modifiers]]
+id = "Warming"
+name = "Warming"
+plus = 1
+type_tags = ["Magic", "Armor"]
+item_types = ["Armor"]
+summary = "Faint abjuration, CL 5th (+1 bonus). Keeps wearer comfortable in extreme arctic cold (as endure elements vs. cold) and grants Cold Resistance 5."
+page = 170
+
+[[equipment_modifiers]]
+id = "Hornblade"
+name = "Hornblade"
+plus = 1
+type_tags = ["Magic", "Weapon"]
+item_types = ["Weapon", "Melee"]
+summary = "Moderate transmutation, CL 7th (+1 bonus; curved horn/metal melee blades). Counts as one size category lighter/smaller when advantageous for wielding (allowing a one-handed weapon to be wielded as light, or a two-handed weapon in one hand)."
+page = 171
+
+# ------------------------------------------------------------------------------
+# Section 3: Racial & Regional Weapons and Ammunition (18, pp. 154–157)
+# ------------------------------------------------------------------------------
+
+[[equipment]]
+id = "Aspergillum (Battle)"
+name = "Aspergillum (Battle)"
+cost_gp = 100.0
+weight_lb = 12.0
+type_tags = ["Weapon", "Melee", "Simple", "Bludgeoning", "Mace"]
+damage = "1d8"
+crit_mult = "x2"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "WEAPON|Heavy Mace"
+material = "Steel"
+summary = "Hollow-headed battle mace holding up to 3 flasks of holy (or unholy) water; each hit expends 1 dose to deal +1d4 holy/acid splash damage to undead or evil outsiders."
+page = 155
+
+[[equipment]]
+id = "Battle Gauntlet"
+name = "Battle Gauntlet"
+cost_gp = 10.0
+weight_lb = 4.0
+type_tags = ["Weapon", "Melee", "Simple", "Unarmed", "Bludgeoning", "Gauntlet", "Finesseable"]
+damage = "1d4"
+crit_mult = "x2"
+crit_range = 1
+wield = "Light"
+slot = "weapon"
+proficiency = "WEAPON|Unarmed Strike"
+material = "Steel"
+summary = "Reinforced combat gauntlet allowing lethal 1d4 bludgeoning unarmed strikes (1d3 Small) and +2 bonus vs. disarm attempts on a held weapon."
+page = 155
+
+[[equipment]]
+id = "Goblin Stick"
+name = "Goblin Stick"
+cost_gp = 5.0
+weight_lb = 8.0
+type_tags = ["Weapon", "Melee", "Martial", "Double", "Piercing", "Slashing"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 2
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+proficiency = "WEAPON|Goblin Stick"
+material = "Wood"
+summary = "Forked, hooked double polearm (1d6/1d6, 19–20/x2) favored by bugbears and goblins; off-hand end counts as light when two-weapon fighting."
+page = 155
+
+[[equipment]]
+id = "Horned Helmet"
+name = "Horned Helmet"
+cost_gp = 25.0
+weight_lb = 4.0
+type_tags = ["Weapon", "Melee", "Martial", "Piercing", "Finesseable"]
+damage = "1d4"
+crit_mult = "x2"
+crit_range = 1
+wield = "Light"
+slot = "head"
+proficiency = "WEAPON|Horned Helmet"
+material = "Steel"
+summary = "Steel war-helm fitted with stout gore horns usable as a light piercing melee weapon (1d4; secondary natural-like off-hand gore or primary headbutt)."
+page = 155
+
+[[equipment]]
+id = "Spiked Helmet"
+name = "Spiked Helmet"
+cost_gp = 10.0
+weight_lb = 3.0
+type_tags = ["Weapon", "Melee", "Martial", "Piercing", "Finesseable"]
+damage = "1d4"
+crit_mult = "x2"
+crit_range = 1
+wield = "Light"
+slot = "head"
+proficiency = "WEAPON|Spiked Helmet"
+material = "Steel"
+summary = "Dwarven battlerager spike-crested helm usable for 1d4 piercing headbutt or grapple attacks without occupying the hands."
+page = 155
+
+[[equipment]]
+id = "Ice Axe"
+name = "Ice Axe"
+cost_gp = 25.0
+weight_lb = 5.0
+type_tags = ["Weapon", "Melee", "Martial", "Piercing", "Slashing", "Axe", "Finesseable"]
+damage = "1d6"
+crit_mult = "x4"
+crit_range = 1
+wield = "Light"
+slot = "weapon"
+proficiency = "WEAPON|Ice Axe"
+material = "Steel"
+summary = "Arctic dwarven climbing-pick axe (1d6 Medium / 1d4 Small, x4 critical); pair grants +2 circumstance bonus on Climb checks on ice or rock."
+page = 155
+
+[[equipment]]
+id = "Flight Lance"
+name = "Flight Lance"
+cost_gp = 6.0
+weight_lb = 5.0
+type_tags = ["Weapon", "Melee", "Ranged", "Thrown", "Martial", "Piercing", "Lance"]
+damage = "1d8"
+crit_mult = "x3"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+proficiency = "WEAPON|Flight Lance"
+material = "Wood"
+summary = "Fletched 10-ft. aerial cavalry lance (1d8, x3 critical, 30-ft. thrown range increment; wielded one-handed while mounted on a flying steed, dealing double damage on a flying dive/charge)."
+page = 155
+
+[[equipment]]
+id = "Chondathan Steelsword"
+name = "Chondathan Steelsword"
+cost_gp = 315.0
+weight_lb = 5.0
+type_tags = ["Weapon", "Melee", "Martial", "Slashing", "Sword", "Masterwork"]
+damage = "1d8"
+crit_mult = "x2"
+crit_range = 2
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "WEAPON|Longsword"
+material = "Steel"
+summary = "Fluted masterwork Chondathan longsword (1d8, 19–20/x2; always masterwork) granting +2 bonus on opposed sunder rolls to break an opponent's weapon."
+page = 155
+
+[[equipment]]
+id = "Halfling Warsling"
+name = "Halfling Warsling"
+cost_gp = 25.0
+weight_lb = 1.0
+type_tags = ["Weapon", "Ranged", "Exotic", "Projectile", "Bludgeoning", "Sling", "Halfling"]
+damage = "1d6"
+crit_mult = "x4"
+crit_range = 1
+wield = "Light"
+slot = "weapon"
+proficiency = "WEAPON|Halfling Warsling"
+material = "Leather"
+summary = "Braided-leather exotic warsling (1d6 Medium / 1d4 Small, x4 critical, 50-ft. range increment; adds Strength modifier to damage with bullets or skiprocks; move action to reload)."
+page = 155
+
+[[equipment]]
+id = "Skiprock"
+name = "Skiprock"
+cost_gp = 3.0
+weight_lb = 0.25
+type_tags = ["Weapon", "Ranged", "Thrown", "Exotic", "Ammunition", "Bludgeoning", "Halfling"]
+damage = "1d4"
+crit_mult = "x2"
+crit_range = 1
+wield = "Light"
+slot = "weapon"
+proficiency = "WEAPON|Skiprock"
+material = "Stone"
+summary = "Polished discoidal stone (1d4 Medium / 1d3 Small, 15-ft. thrown range increment or slung from a halfling warsling); proficient user can ricochet a hit into a second adjacent foe within 5 ft. at -2 attack."
+page = 155
+
+[[equipment]]
+id = "Two-Ball Bolas"
+name = "Two-Ball Bolas"
+cost_gp = 5.0
+weight_lb = 2.0
+type_tags = ["Weapon", "Ranged", "Thrown", "Exotic", "Bludgeoning", "Trip"]
+damage = "1d4"
+crit_mult = "x2"
+crit_range = 1
+wield = "Light"
+slot = "weapon"
+proficiency = "WEAPON|Bolas"
+material = "Leather"
+summary = "Avariel two-weight throwing cord (1d4 lethal or nonlethal bludgeoning, 10-ft. range increment) capable of ranged trip attacks without provoking counter-trips."
+page = 155
+
+[[equipment]]
+id = "Arctic Harpoon"
+name = "Arctic Harpoon"
+cost_gp = 20.0
+weight_lb = 7.0
+type_tags = ["Weapon", "Melee", "Ranged", "Thrown", "Exotic", "Piercing", "Spear"]
+damage = "1d8"
+crit_mult = "x2"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "WEAPON|Arctic Harpoon"
+material = "Steel"
+summary = "Barbed arctic dwarven bone-and-iron harpoon (1d8 Medium / 1d6 Small, 20-ft. range increment) with trailing line to control or haul impaled prey."
+page = 155
+
+[[equipment]]
+id = "Acid Dart"
+name = "Acid Dart"
+cost_gp = 20.0
+weight_lb = 1.0
+type_tags = ["Weapon", "Ranged", "Thrown", "Simple", "Piercing", "Alchemical"]
+damage = "1d4"
+crit_mult = "x2"
+crit_range = 1
+wield = "Light"
+slot = "weapon"
+proficiency = "WEAPON|Dart"
+material = "Wood"
+summary = "Glass-reservoir dart (20-ft. range increment) dealing 1d4 piercing plus +1d4 acid damage on a hit."
+page = 155
+
+[[equipment]]
+id = "Stun Dart"
+name = "Stun Dart"
+cost_gp = 40.0
+weight_lb = 1.0
+type_tags = ["Weapon", "Ranged", "Thrown", "Simple", "Bludgeoning", "Alchemical"]
+damage = "1d4"
+crit_mult = "x2"
+crit_range = 1
+wield = "Light"
+slot = "weapon"
+proficiency = "WEAPON|Dart"
+material = "Wood"
+summary = "Alchemical concussion-head dart (20-ft. range increment) dealing 1d4 nonlethal damage and forcing a DC 12 Fortitude save or stunning the target for 1 round."
+page = 155
+
+[[equipment]]
+id = "Barbed Dart"
+name = "Barbed Dart"
+cost_gp = 1.0
+weight_lb = 1.0
+type_tags = ["Weapon", "Ranged", "Thrown", "Simple", "Piercing"]
+damage = "1d4"
+crit_mult = "x2"
+crit_range = 3
+wield = "Light"
+slot = "weapon"
+proficiency = "WEAPON|Dart"
+material = "Wood"
+summary = "Serrated lizardfolk throwing dart (1d4, 18–20/x2 critical, 20-ft. range increment)."
+page = 155
+
+[[equipment]]
+id = "Flight Arrow"
+name = "Flight Arrow"
+cost_gp = 8.0
+weight_lb = 0.15
+type_tags = ["Ammunition", "Arrow"]
+slot = "none"
+material = "Wood"
+summary = "Slender long-range sheaf of 20 elven arrows increasing a bow's range increment by +25 ft. (deals 1d6 instead of 1d8 from a Medium longbow)."
+page = 155
+
+[[equipment]]
+id = "Sea Arrow"
+name = "Sea Arrow"
+cost_gp = 7.0
+weight_lb = 0.2
+type_tags = ["Ammunition", "Arrow"]
+slot = "none"
+material = "Wood"
+summary = "Finned aquatic-elf sheaf of 20 arrows designed for aquatic longbows (suffers no extra underwater attack penalty within the bow's underwater increment)."
+page = 155
+
+[[equipment]]
+id = "Signal Arrow"
+name = "Signal Arrow"
+cost_gp = 5.0
+weight_lb = 0.2
+type_tags = ["Ammunition", "Arrow"]
+slot = "none"
+material = "Wood"
+summary = "Carved horn-tipped sheaf of 20 whistling arrows that shriek a coded birdcall or alarm audible out to 1/2 mile when loosed."
+page = 155
+
+# ------------------------------------------------------------------------------
+# Section 4: Racial Armors & Shields (3, pp. 157–158)
+# ------------------------------------------------------------------------------
+
+[[equipment]]
+id = "Mud Armor"
+name = "Mud Armor"
+cost_gp = 0.0
+weight_lb = 8.0
+armor_bonus = 1
+max_dex_bonus = 5
+armor_check_penalty = -1
+arcane_failure_percent = 0
+type_tags = ["Armor", "Light", "Nonmetal"]
+slot = "body"
+proficiency = "ARMOR|Mud Armor"
+material = "Clay"
+summary = "Wild dwarf clay-and-fiber body coating (+1 AC, Max Dex +5, ACP -1, 0% ASF); requires 10 minutes and a DC 10 Survival check to apply, lasting 1d2 days before cracking off."
+page = 157
+
+[[equipment]]
+id = "Dendritic Crystal Armor"
+name = "Dendritic Crystal Armor"
+cost_gp = 2000.0
+weight_lb = 60.0
+armor_bonus = 9
+max_dex_bonus = 0
+armor_check_penalty = -8
+arcane_failure_percent = 40
+type_tags = ["Armor", "Heavy", "Nonmetal"]
+slot = "body"
+proficiency = "ARMOR|Dendritic Crystal Armor"
+material = "Crystal"
+summary = "Subterranean self-knitting crystal plate (+9 AC, Max Dex +0, ACP -8, 40% ASF; nonmetal, usable by Druids); naturally repairs 1 point of item damage per hour when immersed in mineral water."
+page = 157
+
+[[equipment]]
+id = "Grasping Shield"
+name = "Grasping Shield"
+cost_gp = 50.0
+weight_lb = 11.0
+armor_bonus = 1
+armor_check_penalty = -1
+arcane_failure_percent = 5
+type_tags = ["Shield", "Light"]
+slot = "shield"
+proficiency = "SHIELD|Light Shield"
+material = "Steel"
+summary = "Spring-jawed dwarven light steel shield (+1 shield AC, ACP -1, 5% ASF) granting +2 circumstance bonus on disarm checks to trap an enemy's blade."
+page = 158
+
+# ------------------------------------------------------------------------------
+# Section 5: Adventuring Gear, Alchemical Items & Poisons (11, pp. 158–160)
+# ------------------------------------------------------------------------------
+
+[[equipment]]
+id = "Armor Lubricant"
+name = "Armor Lubricant"
+cost_gp = 40.0
+weight_lb = 1.0
+type_tags = ["Alchemical", "Consumable"]
+slot = "none"
+summary = "Gnomish alchemical joint-grease reducing a suit of metal armor's armor check penalty by 1 (minimum 0) for 8 hours per application."
+page = 158
+
+[[equipment]]
+id = "Crystal Caltrops"
+name = "Crystal Caltrops"
+cost_gp = 150.0
+weight_lb = 2.0
+type_tags = ["Goods", "AdventuringGear"]
+slot = "none"
+summary = "2-lb pouch of razor-transparent deep-gnome quartz caltrops covering a 5-ft. square (Search DC 20 to spot before stepping into the square; functions as caltrops with +2 attack)."
+page = 158
+
+[[equipment]]
+id = "Drogue Wing"
+name = "Drogue Wing"
+cost_gp = 300.0
+weight_lb = 30.0
+type_tags = ["Goods", "MountGear"]
+slot = "none"
+summary = "Folded silk-and-batten gliding rig worn by Great Rift Skyguards and aerial riders; deploys as a move/free action to arrest a fall (feather fall descent, 5 ft. forward per 10 ft. dropped)."
+page = 158
+
+[[equipment]]
+id = "Footsaw Trap"
+name = "Footsaw Trap"
+cost_gp = 700.0
+weight_lb = 15.0
+type_tags = ["Goods", "Tools"]
+slot = "none"
+summary = "Concealed spring-blade mechanical leg-trap (Search DC 20, Disable Device DC 20; +10 melee dealing 2d6 slashing and halving speed until healed)."
+page = 158
+
+[[equipment]]
+id = "Mobile Brace"
+name = "Mobile Brace"
+cost_gp = 10.0
+weight_lb = 3.0
+type_tags = ["Goods", "AdventuringGear"]
+slot = "none"
+summary = "Iron boot-and-belt socket allowing a Small defender to brace a spear or polearm against a charging Large+ creature without being bowled backward."
+page = 158
+
+[[equipment]]
+id = "Rope Climber"
+name = "Rope Climber"
+cost_gp = 15.0
+weight_lb = 3.0
+type_tags = ["Goods", "Tools"]
+slot = "none"
+summary = "Ratcheted gnomish pulley-clamp harness granting a +4 circumstance bonus on Climb checks to ascend knotted or unknotted rope."
+page = 158
+
+[[equipment]]
+id = "Wagon Shield (Standard)"
+name = "Wagon Shield (Standard)"
+cost_gp = 75.0
+weight_lb = 40.0
+type_tags = ["Goods", "AdventuringGear"]
+slot = "none"
+summary = "Iron-banded hardwood pavise boltable onto a caravan wagon side to grant riders three-quarters (+7 AC, +3 Reflex) cover."
+page = 158
+
+[[equipment]]
+id = "Wagon Shield (Sniper)"
+name = "Wagon Shield (Sniper)"
+cost_gp = 100.0
+weight_lb = 40.0
+type_tags = ["Goods", "AdventuringGear"]
+slot = "none"
+summary = "Shuttered Firing-slit caravan wagon pavise granting a halfling or crossbowman nine-tenths/improved cover while shooting out."
+page = 158
+
+[[equipment]]
+id = "Flash Grenade"
+name = "Flash Grenade"
+cost_gp = 60.0
+weight_lb = 0.5
+type_tags = ["Alchemical", "Thrown", "Consumable"]
+slot = "none"
+summary = "Thrown ceramic flash-pellet (10-ft. range increment, 10-ft.-radius burst): creatures in burst must pass a DC 15 Fortitude save or be dazzled for 1d6 rounds (blinded 1 round if light-blind)."
+page = 160
+
+[[equipment]]
+id = "Instant Campfire"
+name = "Instant Campfire"
+cost_gp = 50.0
+weight_lb = 10.0
+type_tags = ["Alchemical", "Consumable"]
+slot = "none"
+summary = "Treated smokeless alchemical fuel bundle that ignites with a drop of water and burns steadily for 8 hours even in driving rain or snow."
+page = 160
+
+[[equipment]]
+id = "Wild Dwarf Knockout Poison"
+name = "Wild Dwarf Knockout Poison"
+cost_gp = 150.0
+weight_lb = 0.1
+type_tags = ["Poison", "Consumable"]
+slot = "none"
+summary = "Chultan injury poison (Fortitude DC 14): initial damage slows target for 5 rounds (as slow); secondary damage renders target unconscious for 1 minute (Wild Dwarves are immune)."
+page = 160
+
+# ------------------------------------------------------------------------------
+# Section 6: Specific Magic Armor, Weapons & Wondrous Items (19, pp. 171–173)
+# ------------------------------------------------------------------------------
+
+[[equipment]]
+id = "Calishite Mail"
+name = "Calishite Mail"
+cost_gp = 2840.0
+weight_lb = 40.0
+armor_bonus = 6
+max_dex_bonus = 2
+armor_check_penalty = -5
+arcane_failure_percent = 30
+type_tags = ["Armor", "Medium", "Magic", "Specific"]
+slot = "body"
+proficiency = "ARMOR|Chainmail"
+material = "Steel"
+summary = "Faint abjuration, CL 5th. +1 cooling chainmail (+6 AC total) granting comfortable desert heat protection and Fire Resistance 5."
+page = 171
+
+[[equipment]]
+id = "Earthskin"
+name = "Earthskin"
+cost_gp = 3150.0
+weight_lb = 60.0
+armor_bonus = 10
+max_dex_bonus = 0
+armor_check_penalty = -7
+arcane_failure_percent = 40
+type_tags = ["Armor", "Heavy", "Nonmetal", "Magic", "Specific"]
+slot = "body"
+proficiency = "ARMOR|Dendritic Crystal Armor"
+material = "Crystal"
+summary = "Faint abjuration, CL 5th. +1 dendritic crystal armor (+10 AC total; nonmetal, self-repairing in mineral water)."
+page = 171
+
+[[equipment]]
+id = "Roaring Armor of Ammarindar"
+name = "Roaring Armor of Ammarindar"
+cost_gp = 49350.0
+weight_lb = 30.0
+armor_bonus = 7
+max_dex_bonus = 3
+armor_check_penalty = -4
+arcane_failure_percent = 25
+type_tags = ["Armor", "Medium", "Magic", "Specific", "Dwarven"]
+slot = "body"
+proficiency = "ARMOR|Breastplate"
+material = "Mithral"
+summary = "Strong abjuration, CL 13th. +2 roaring mithral breastplate (+7 AC, Max Dex +5, ACP -1) granting Uncanny Dodge / Improved Uncanny Dodge (+2 levels) and rebounding ranged projectiles dealing <=10 damage back at the shooter."
+page = 171
+
+[[equipment]]
+id = "Kerrenderit Arrow"
+name = "Kerrenderit Arrow"
+cost_gp = 350.0
+weight_lb = 0.15
+type_tags = ["Ammunition", "Arrow", "Magic", "Specific"]
+slot = "none"
+material = "Wood"
+summary = "Moderate necromancy, CL 7th (single arrow). +1 wounding-ice arrow forged by arctic elves/dwarves whose barbed icicle head inflicts 1 point of ongoing bleeding damage per round until treated (Heal DC 15 or magical healing)."
+page = 172
+
+[[equipment]]
+id = "Burning Battle Gauntlets"
+name = "Burning Battle Gauntlets"
+cost_gp = 8310.0
+weight_lb = 4.0
+type_tags = ["Weapon", "Melee", "Simple", "Unarmed", "Bludgeoning", "Magic", "Specific", "Finesseable"]
+damage = "1d4"
+crit_mult = "x2"
+crit_range = 1
+wield = "Light"
+slot = "hands"
+proficiency = "WEAPON|Unarmed Strike"
+material = "Steel"
+summary = "Moderate evocation, CL 10th. Pair of +1 flaming battle gauntlets dealing 1d4+1 bludgeoning plus +1d6 fire damage on unarmed strikes."
+page = 171
+
+[[equipment]]
+id = "Fiendhunter Two-Bladed Sword"
+name = "Fiendhunter Two-Bladed Sword"
+cost_gp = 30380.0
+weight_lb = 15.0
+type_tags = ["Weapon", "Melee", "Exotic", "Double", "Slashing", "Sword", "Magic", "Specific"]
+damage = "1d8"
+crit_mult = "x2"
+crit_range = 2
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+proficiency = "WEAPON|Two-Bladed Sword"
+material = "Steel"
+summary = "Strong abjuration, CL 12th. +1/+1 evil-outsider-focused two-bladed sword (1d8/1d8, 19–20/x2); primary blade delivers dimensional anchor 3/day on hit, off-hand blade delivers dismissal (Will DC 17) 3/day on hit."
+page = 172
+
+[[equipment]]
+id = "Foesplitter Axe"
+name = "Foesplitter Axe"
+cost_gp = 7480.0
+weight_lb = 7.0
+type_tags = ["Weapon", "Melee", "Martial", "Slashing", "Axe", "Magic", "Specific"]
+damage = "1d8"
+crit_mult = "x3"
+crit_range = 2
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "WEAPON|Battleaxe"
+material = "Steel"
+summary = "Moderate transmutation, CL 10th. Steel-hafted +1 keen battleaxe (1d8, 19–20/x3 critical, hardness 10, 20 HP)."
+page = 172
+
+[[equipment]]
+id = "Scimitar of the Sirocco"
+name = "Scimitar of the Sirocco"
+cost_gp = 9530.0
+weight_lb = 4.0
+type_tags = ["Weapon", "Melee", "Martial", "Slashing", "Sword", "Magic", "Specific"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 6
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "WEAPON|Scimitar"
+material = "Steel"
+summary = "Moderate transmutation, CL 10th. +1 keen scimitar (1d6, 15–20/x2 critical) that doubles the overland and tactical speed of any equine mount the wielder rides."
+page = 172
+
+[[equipment]]
+id = "Spear of Impaling"
+name = "Spear of Impaling"
+cost_gp = 32301.0
+weight_lb = 5.0
+type_tags = ["Weapon", "Melee", "Ranged", "Thrown", "Simple", "Piercing", "Spear", "Magic", "Specific"]
+damage = "1d8"
+crit_mult = "x3"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+proficiency = "WEAPON|Spear"
+material = "Wood"
+summary = "Moderate necromancy, CL 10th. +1 wounding spear whose barbed head deals 1 point of Constitution/bleed damage per hit until healed (Heal DC 15 or cure spell)."
+page = 172
+
+[[equipment]]
+id = "Ointment of Barkskin"
+name = "Ointment of Barkskin"
+cost_gp = 300.0
+weight_lb = 0.1
+type_tags = ["Potion", "Magic", "Consumable"]
+slot = "none"
+summary = "Faint transmutation, CL 3rd. Herbal wild-dwarf salve granting +2 natural armor enhancement bonus for 30 minutes when rubbed onto the skin (as barkskin)."
+page = 172
+
+[[equipment]]
+id = "Catseye Brooch"
+name = "Catseye Brooch"
+cost_gp = 9000.0
+weight_lb = 0.1
+type_tags = ["Wondrous", "Magic"]
+slot = "neck"
+summary = "Faint abjuration, CL 5th. Chrysoberyl clasp granting +1 luck bonus on all saving throws and +4 resistance bonus on saves against disease."
+page = 172
+
+[[equipment]]
+id = "Drow House Insignia"
+name = "Drow House Insignia"
+cost_gp = 360.0
+weight_lb = 0.1
+type_tags = ["Wondrous", "Magic"]
+slot = "none"
+summary = "Faint varied, CL 3rd–5th (priced at SL x CL x 360 gp; 360 gp for a 1st-level CL 1st spell, e.g. levitate 1,080–2,700 gp). Adamantine noble house badge keyed to house members allowing 1/day use of a bound 1st- to 3rd-level spell."
+page = 173
+
+[[equipment]]
+id = "Figurine of Wondrous Power (Coral Dolphin)"
+name = "Figurine of Wondrous Power (Coral Dolphin)"
+cost_gp = 10000.0
+weight_lb = 0.5
+type_tags = ["Wondrous", "Magic"]
+slot = "none"
+summary = "Moderate transmutation, CL 11th. Pink-coral statuette animating 1/day for up to 8 hours into a celestial porpoise aquatic mount/scout."
+page = 173
+
+[[equipment]]
+id = "Figurine of Wondrous Power (Blue Quartz Eagle)"
+name = "Figurine of Wondrous Power (Blue Quartz Eagle)"
+cost_gp = 10000.0
+weight_lb = 0.5
+type_tags = ["Wondrous", "Magic"]
+slot = "none"
+summary = "Moderate transmutation, CL 11th. Blue-quartz statuette animating up to 24 hours/week into a giant eagle aerial scout/mount (or eagle with +10 Spot)."
+page = 173
+
+[[equipment]]
+id = "Gogondy"
+name = "Gogondy"
+cost_gp = 3000.0
+weight_lb = 5.0
+type_tags = ["Wondrous", "Magic", "Consumable"]
+slot = "none"
+summary = "Moderate divination, CL 9th. Ruby-red deep-gnome mineral wine (5 doses/bottle); drinking 1 dose grants true seeing or stone-vision visions for 1d4 minutes while intoxicating the drinker."
+page = 173
+
+[[equipment]]
+id = "Lesser Piwafwi"
+name = "Lesser Piwafwi"
+cost_gp = 2500.0
+weight_lb = 1.0
+type_tags = ["Wondrous", "Magic"]
+slot = "special"
+summary = "Faint illusion, CL 3rd. Dark-woven drow spidersilk cloak granting +5 competence bonus on Hide checks when the hood is drawn up (degrades in prolonged direct sunlight unless warded)."
+page = 173
+
+[[equipment]]
+id = "Hammer of the Weaponsmith"
+name = "Hammer of the Weaponsmith"
+cost_gp = 2055.0
+weight_lb = 8.0
+type_tags = ["Wondrous", "Magic", "Tools"]
+slot = "none"
+summary = "Faint transmutation, CL 3rd. Runed dwarven forge-hammer granting +10 competence bonus on Craft (Weaponsmithing) checks (counts as a masterwork light warhammer in combat)."
+page = 173
+
+[[equipment]]
+id = "Mask of the Implacable"
+name = "Mask of the Implacable"
+cost_gp = 65000.0
+weight_lb = 5.0
+type_tags = ["Wondrous", "Magic"]
+slot = "head"
+summary = "Strong conjuration, CL 15th. Iron visage granting Fast Healing 3, immunity to pain/stunning effects, and +4 morale bonus on attack and damage rolls against any foe who has dealt >=50% of your max HP in damage."
+page = 173
+
+[[equipment]]
+id = "Tongs of the Armorer"
+name = "Tongs of the Armorer"
+cost_gp = 2055.0
+weight_lb = 5.0
+type_tags = ["Wondrous", "Magic", "Tools"]
+slot = "none"
+summary = "Faint transmutation, CL 3rd. Runed dwarven smith's tongs granting +10 competence bonus on Craft (Armorsmithing) checks and allowing handling of red-hot metal barehanded."
+page = 173

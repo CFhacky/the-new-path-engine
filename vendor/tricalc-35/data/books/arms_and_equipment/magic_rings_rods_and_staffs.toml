@@ -1,0 +1,288 @@
+format = "gladius.module"
+
+# ==============================================================================
+# Arms and Equipment Guide — Chapter 4 & Chapter 5:
+# Non-Duplicate Potions (3), Rings (7), Rods (6), and Staffs (11)
+# (pp. 85, 123–128)
+# ==============================================================================
+
+# --- Potions & Admixtures (3, pp. 85, 123) ---
+
+[[equipment]]
+id = "Potion of Animal Senses"
+name = "Potion of Animal Senses"
+cost_gp = 380.0
+weight_lb = 0.0
+type_tags = ["Magic", "Potion", "Consumable"]
+slot = "none"
+summary = "Grants low-light vision, scent, and +2 competence bonus on Listen and Spot checks for 1 hour."
+page = 123
+
+[[equipment]]
+id = "Potion of Watery Breath"
+name = "Potion of Watery Breath"
+cost_gp = 750.0
+weight_lb = 0.0
+type_tags = ["Magic", "Potion", "Consumable"]
+slot = "none"
+summary = "Allows an aquatic water-breathing creature to breathe air freely for 10 hours (inverse of water breathing, CL 5th)."
+page = 123
+
+[[equipment]]
+id = "Queen Pheromone Admixture"
+name = "Queen Pheromone Admixture"
+cost_gp = 400.0
+weight_lb = 0.0
+type_tags = ["Magic", "Potion", "Consumable"]
+slot = "none"
+summary = "Magical pheromone draught granting +10 competence bonus on Handle Animal checks to train or handle vermin mounts and hive insects for 24 hours."
+page = 85
+
+# --- Non-Duplicate Rings (7, pp. 124–125) ---
+
+[[equipment]]
+id = "Ring of Chaos"
+name = "Ring of Chaos"
+cost_gp = 10000.0
+weight_lb = 0.0
+type_tags = ["Magic", "Ring"]
+slot = "special"
+summary = "Alignment ring (Chaotic wearers; bestows 1 negative level on Lawful wearers): grants protection from law and 1/day chaos hammer (CL 7th)."
+page = 124
+
+[[equipment]]
+id = "Ring of Evil"
+name = "Ring of Evil"
+cost_gp = 10000.0
+weight_lb = 0.0
+type_tags = ["Magic", "Ring"]
+slot = "special"
+summary = "Alignment ring (Evil wearers; bestows 1 negative level on Good wearers): grants protection from good and 1/day unholy blight (CL 7th)."
+page = 124
+
+[[equipment]]
+id = "Ring of Good"
+name = "Ring of Good"
+cost_gp = 10000.0
+weight_lb = 0.0
+type_tags = ["Magic", "Ring"]
+slot = "special"
+summary = "Alignment ring (Good wearers; bestows 1 negative level on Evil wearers): grants protection from evil and 1/day holy smite (CL 7th)."
+page = 124
+
+[[equipment]]
+id = "Ring of Law"
+name = "Ring of Law"
+cost_gp = 10000.0
+weight_lb = 0.0
+type_tags = ["Magic", "Ring"]
+slot = "special"
+summary = "Alignment ring (Lawful wearers; bestows 1 negative level on Chaotic wearers): grants protection from chaos and 1/day order's wrath (CL 7th)."
+page = 124
+
+[[equipment]]
+id = "Rings of the Hive Mind"
+name = "Rings of the Hive Mind"
+cost_gp = 40000.0
+weight_lb = 0.0
+type_tags = ["Magic", "Ring"]
+slot = "special"
+summary = "Matched set of telepathic rings linking up to 6 wearers within 1 mile in continuous mental communication; none of the wearers is flat-footed unless all are."
+page = 125
+
+[[equipment]]
+id = "Ring of Magic Fang"
+name = "Ring of Magic Fang"
+cost_gp = 6000.0
+weight_lb = 0.0
+type_tags = ["Magic", "Ring"]
+slot = "special"
+summary = "Grants a continuous +1 enhancement bonus on attack and damage rolls with unarmed strikes or one natural weapon (as magic fang)."
+page = 125
+
+[[equipment]]
+id = "Ring of Misdirection"
+name = "Ring of Misdirection"
+cost_gp = 7000.0
+weight_lb = 0.0
+type_tags = ["Magic", "Ring"]
+slot = "special"
+summary = "Continuously masks the wearer's alignment, magic auras, and creature type from divinations as the misdirection spell (Will DC 13 disbelief)."
+page = 125
+
+# --- Non-Duplicate Rods (6, pp. 125–127) ---
+
+[[equipment]]
+id = "Ghost Rod"
+name = "Ghost Rod"
+cost_gp = 50000.0
+weight_lb = 5.0
+type_tags = ["Magic", "Rod"]
+slot = "none"
+summary = "Bluish glass scepter (CL 13th): melee touch attacks deal 2d4 force damage to incorporeal creatures; 1/day renders the wielder and their gear incorporeal for up to 13 rounds."
+page = 126
+
+[[equipment]]
+id = "Rod of Embassy"
+name = "Rod of Embassy"
+cost_gp = 20000.0
+weight_lb = 5.0
+type_tags = ["Magic", "Rod"]
+slot = "none"
+summary = "Planar diplomat's scepter (CL 9th): grants continuous tongues and avoid planar effects while held, plus +2 competence bonus on Diplomacy checks with outsiders."
+page = 125
+
+[[equipment]]
+id = "Rod of Mimicry"
+name = "Rod of Mimicry"
+cost_gp = 20000.0
+weight_lb = 4.0
+type_tags = ["Magic", "Rod"]
+slot = "none"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Disguise,Forgery,Use Magic Device", operation = "add", value = { numerator = 10, denominator = 1 }, bonus_type = "Competence", source = { source = "arms_and_equipment", reason = "Rod of Mimicry" } } }, source = { source = "arms_and_equipment", reason = "Rod of Mimicry" } },
+]
+summary = "Grants +10 competence bonus on Disguise, Forgery, and Use Magic Device checks, duplicates any heard voice perfectly, and casts ventriloquism at will."
+page = 126
+
+[[equipment]]
+id = "Rod of Paralysis"
+name = "Rod of Paralysis"
+cost_gp = 22000.0
+weight_lb = 5.0
+type_tags = ["Magic", "Rod"]
+slot = "none"
+summary = "50-charge rod (CL 10th) casting hold person (1 charge), hold animal (1 charge), or hold monster (2 charges), and usable as a +1 light mace that expends 1 charge to paralyze on hit (Fort DC 16, 1d4 rounds)."
+page = 126
+
+[[equipment]]
+id = "Rod of Trees"
+name = "Rod of Trees"
+cost_gp = 120000.0
+weight_lb = 5.0
+type_tags = ["Magic", "Rod"]
+slot = "none"
+summary = "Ancient oak rod (CL 15th): casts speak with plants at will, tree stride 3/day, and changestaff or liveoak 1/day."
+page = 126
+
+[[equipment]]
+id = "Rod of Warning"
+name = "Rod of Warning"
+cost_gp = 58000.0
+weight_lb = 5.0
+type_tags = ["Magic", "Rod"]
+slot = "none"
+summary = "Sentinel rod (CL 11th): planted in the ground, establishes a 60-ft.-radius alarm, detect scrying, and invisibility purge ward for up to 12 hours/day and grants allies within +4 initiative."
+page = 127
+
+# --- Non-Duplicate Staffs (11, pp. 127–128) ---
+
+[[equipment]]
+id = "Staff of the Artisan"
+name = "Staff of the Artisan"
+cost_gp = 46000.0
+weight_lb = 5.0
+type_tags = ["Magic", "Staff"]
+slot = "none"
+summary = "50-charge staff (CL 9th): mending (0 charges), wood shape (1 charge), minor creation (1 charge), major creation (2 charges), fabricate (2 charges)."
+page = 127
+
+[[equipment]]
+id = "Staff of Cacophony"
+name = "Staff of Cacophony"
+cost_gp = 58500.0
+weight_lb = 5.0
+type_tags = ["Magic", "Staff"]
+slot = "none"
+summary = "50-charge brass-bound staff (CL 15th): sound burst (1 charge), shout (1 charge), sympathetic vibration (2 charges), greater shout (2 charges)."
+page = 127
+
+[[equipment]]
+id = "Staff of Destruction"
+name = "Staff of Destruction"
+cost_gp = 98500.0
+weight_lb = 5.0
+type_tags = ["Magic", "Staff"]
+slot = "none"
+summary = "50-charge blackened ironwood staff (CL 15th): shatter (1 charge), disintegrate (2 charges), earthquake (3 charges)."
+page = 127
+
+[[equipment]]
+id = "Staff of the Fallen"
+name = "Staff of the Fallen"
+cost_gp = 24000.0
+weight_lb = 5.0
+type_tags = ["Magic", "Staff"]
+slot = "none"
+summary = "50-charge funerary staff (CL 9th): gentle repose (1 charge), speak with dead (1 charge), death ward (2 charges), raise dead (3 charges plus material component)."
+page = 127
+
+[[equipment]]
+id = "Staff of Fellowship"
+name = "Staff of Fellowship"
+cost_gp = 80000.0
+weight_lb = 5.0
+type_tags = ["Magic", "Staff"]
+slot = "none"
+summary = "50-charge silver-inlaid staff (CL 13th): shield other (1 charge), status (1 charge), Rary's telepathic bond (2 charges), heroes' feast (2 charges)."
+page = 127
+
+[[equipment]]
+id = "Staff of Glory"
+name = "Staff of Glory"
+cost_gp = 55000.0
+weight_lb = 5.0
+type_tags = ["Magic", "Staff"]
+slot = "none"
+summary = "50-charge sunburst-crowned glass staff (CL 13th): daylight (1 charge), searing light (1 charge), holy smite (2 charges), sunbeam (2 charges)."
+page = 127
+
+[[equipment]]
+id = "Staff of Liberation"
+name = "Staff of Liberation"
+cost_gp = 45000.0
+weight_lb = 5.0
+type_tags = ["Magic", "Staff"]
+slot = "none"
+summary = "50-charge staff (CL 11th): remove fear (1 charge), remove paralysis (1 charge), freedom of movement (2 charges), break enchantment (2 charges)."
+page = 128
+
+[[equipment]]
+id = "Staff of Madness"
+name = "Staff of Madness"
+cost_gp = 110000.0
+weight_lb = 5.0
+type_tags = ["Magic", "Staff"]
+slot = "none"
+summary = "50-charge twisted staff (CL 15th): Tasha's hideous laughter (1 charge), confusion (1 charge), feeblemind (2 charges), insanity (2 charges)."
+page = 128
+
+[[equipment]]
+id = "Staff of Righteousness"
+name = "Staff of Righteousness"
+cost_gp = 34000.0
+weight_lb = 5.0
+type_tags = ["Magic", "Staff"]
+slot = "none"
+summary = "50-charge paladin's staff (CL 9th): bless weapon (1 charge), discern lies (1 charge), prayer (1 charge), dispel evil (2 charges)."
+page = 128
+
+[[equipment]]
+id = "Staff of Sacred Fire"
+name = "Staff of Sacred Fire"
+cost_gp = 60000.0
+weight_lb = 5.0
+type_tags = ["Magic", "Staff"]
+slot = "none"
+summary = "50-charge golden ash staff (CL 11th): produce flame (1 charge), flame blade (1 charge), flame strike (2 charges), fire seeds (2 charges)."
+page = 128
+
+[[equipment]]
+id = "Undying Staff"
+name = "Undying Staff"
+cost_gp = 27375.0
+weight_lb = 5.0
+type_tags = ["Magic", "Staff"]
+slot = "none"
+summary = "50-charge wired humanoid-bone staff (CL 12th): animate dead (1 charge), create undead (2 charges; material components still required)."
+page = 128

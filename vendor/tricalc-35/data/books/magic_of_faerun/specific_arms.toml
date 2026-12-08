@@ -1,0 +1,478 @@
+format = "gladius.module"
+
+# ==============================================================================
+# D&D 3.0e (3.5e-Adapted) Magic of Faerun — Chapter 6 Specific Armors, Shields &
+# Weapons (31)
+#
+# Cross-Book Canonical Deduplication Notes:
+#   - Specific arms reprinted in `city_of_splendors_waterdeep` (Laeral's Spell
+#     Shield, Laeral's Storm Armor) and `magic_item_compendium` (Arrow of
+#     Biting, Dagger of Defiance, Quarterstaff of Battle, Spectral Dagger,
+#     Spider Fang, The Fist) are omitted here.
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# Section 3: Specific Armors, Shields & Weapons (31, pp. 138–144)
+# ------------------------------------------------------------------------------
+
+[[equipment]]
+id = "Cormyrian Greatshield"
+name = "Cormyrian Greatshield"
+cost_gp = 9170.0
+weight_lb = 15.0
+armor_bonus = 3
+armor_check_penalty = -1
+arcane_failure_percent = 15
+type_tags = ["Magic", "Shield", "Heavy", "Specific"]
+slot = "shield"
+proficiency = "Shield (Heavy)"
+summary = "Faint abjuration, CL 5th. +1 arrow deflection heavy steel shield (+3 total shield AC) borne by royal vanguard knights of Cormyr."
+page = 138
+
+[[equipment]]
+id = "Shield of Vigilance"
+name = "Shield of Vigilance"
+cost_gp = 9170.0
+weight_lb = 15.0
+armor_bonus = 3
+armor_check_penalty = -1
+arcane_failure_percent = 15
+type_tags = ["Magic", "Shield", "Heavy", "Specific"]
+slot = "shield"
+proficiency = "Shield (Heavy)"
+summary = "Moderate evocation, CL 8th. +1 bashing shock heavy steel shield dealing 1d8 + 1 + 1d6 electricity damage on shield bash attacks."
+page = 139
+
+[[equipment]]
+id = "Storm Armor of the Earth's Children"
+name = "Storm Armor of the Earth's Children"
+cost_gp = 111650.0
+weight_lb = 50.0
+armor_bonus = 9
+max_dex_bonus = 1
+armor_check_penalty = -5
+arcane_failure_percent = 35
+type_tags = ["Magic", "Armor", "Heavy", "Specific"]
+slot = "body"
+summary = "Moderate abjuration, CL 11th (Dwarf, Gnome, or Halfling sized). +1 cold, electricity, and fire resistance full plate granting Resistance 10 to cold, electricity, and fire."
+page = 139
+
+[[equipment]]
+id = "Banesword"
+name = "Banesword"
+cost_gp = 18315.0
+weight_lb = 4.0
+type_tags = ["Magic", "Weapon", "Martial", "Melee", "Slashing", "Specific", "Sword"]
+damage = "1d8"
+crit_mult = "x2"
+crit_range = 2
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "Longsword"
+summary = "Moderate evocation [Lawful], CL 7th. +1 axiomatic longsword forged by the Church of Bane (+2d6 damage vs. chaotic creatures)."
+page = 142
+
+[[equipment]]
+id = "Berserker Blade (+1)"
+name = "Berserker Blade (+1)"
+cost_gp = 6335.0
+weight_lb = 6.0
+type_tags = ["Magic", "Weapon", "Martial", "Exotic", "Melee", "Slashing", "Specific", "Sword"]
+damage = "1d10"
+crit_mult = "x2"
+crit_range = 2
+wield = "TwoHanded"
+slot = "weapon"
+proficiency = "Sword (Bastard)"
+summary = "Moderate evocation, CL 8th. Rashemi bastard sword functioning as a +1 bastard sword normally and surging to +3 enhancement while its wielder is raging."
+page = 142
+
+[[equipment]]
+id = "Berserker Blade (+2)"
+name = "Berserker Blade (+2)"
+cost_gp = 15335.0
+weight_lb = 6.0
+type_tags = ["Magic", "Weapon", "Martial", "Exotic", "Melee", "Slashing", "Specific", "Sword"]
+damage = "1d10"
+crit_mult = "x2"
+crit_range = 2
+wield = "TwoHanded"
+slot = "weapon"
+proficiency = "Sword (Bastard)"
+summary = "Moderate evocation, CL 12th. Greater Rashemi bastard sword functioning as +2 normally and surging to +5 enhancement while its wielder is raging."
+page = 142
+
+[[equipment]]
+id = "Blingdenstone Warpick"
+name = "Blingdenstone Warpick"
+cost_gp = 8308.0
+weight_lb = 6.0
+type_tags = ["Magic", "Weapon", "Martial", "Melee", "Piercing", "Specific"]
+damage = "1d6"
+crit_mult = "x4"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+summary = "Moderate conjuration, CL 10th. +1 corrosive heavy pick (+1d6 acid damage) forged by deep gnomes of fallen Blingdenstone."
+page = 142
+
+[[equipment]]
+id = "Cormanthyrian Elfblade"
+name = "Cormanthyrian Elfblade"
+cost_gp = 18315.0
+weight_lb = 4.0
+type_tags = ["Magic", "Weapon", "Martial", "Melee", "Slashing", "Specific", "Sword"]
+damage = "1d8"
+crit_mult = "x2"
+crit_range = 4
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "Longsword"
+summary = "Moderate transmutation, CL 10th. +1 keen longsword (17–20/x2) bearing ancient Myth Drannor leaf-filigree."
+page = 142
+
+[[equipment]]
+id = "Cormyrian Goblinthrasher"
+name = "Cormyrian Goblinthrasher"
+cost_gp = 8315.0
+weight_lb = 4.0
+type_tags = ["Magic", "Weapon", "Martial", "Melee", "Slashing", "Specific", "Sword"]
+damage = "1d8"
+crit_mult = "x2"
+crit_range = 2
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "Longsword"
+summary = "Moderate conjuration, CL 8th. +1 goblinoid bane longsword forged during Cormyr's Goblin Wars."
+page = 142
+
+[[equipment]]
+id = "Dagger of Chaos"
+name = "Dagger of Chaos"
+cost_gp = 106302.0
+weight_lb = 1.0
+type_tags = ["Magic", "Weapon", "Simple", "Melee", "Piercing", "Slashing", "Specific"]
+damage = "1d4"
+crit_mult = "x2"
+crit_range = 2
+wield = "Light"
+slot = "weapon"
+summary = "Strong transmutation [Chaotic], CL 15th. +5 chaotic dagger that subjects struck targets (and occasionally chaotic mishaps) to random baleful polymorph / polymorph other (Fort DC 16)."
+page = 142
+
+[[equipment]]
+id = "Gauntlet of the Valorous"
+name = "Gauntlet of the Valorous"
+cost_gp = 18305.0
+weight_lb = 1.0
+type_tags = ["Magic", "Weapon", "Simple", "Melee", "Piercing", "Specific"]
+damage = "1d4"
+crit_mult = "x2"
+crit_range = 1
+wield = "Light"
+slot = "weapon"
+summary = "Moderate evocation, CL 9th. +3 spiked gauntlet worn by knights of Torm and Tyr."
+page = 142
+
+[[equipment]]
+id = "Golden Axe of the Great Rift"
+name = "Golden Axe of the Great Rift"
+cost_gp = 8310.0
+weight_lb = 6.0
+type_tags = ["Magic", "Weapon", "Martial", "Melee", "Slashing", "Specific"]
+damage = "1d8"
+crit_mult = "x3"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+summary = "Moderate conjuration, CL 8th. +1 aberration bane battleaxe carried by gold dwarf defenders of the Underdark."
+page = 143
+
+[[equipment]]
+id = "Justice Blade"
+name = "Justice Blade"
+cost_gp = 32315.0
+weight_lb = 4.0
+type_tags = ["Magic", "Weapon", "Martial", "Melee", "Slashing", "Specific", "Sword"]
+damage = "1d8"
+crit_mult = "x2"
+crit_range = 2
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "Longsword"
+summary = "Moderate evocation [Good], CL 7th. +1 holy mighty cleaving longsword shedding torchlight on command."
+page = 143
+
+[[equipment]]
+id = "Lance of Faerun"
+name = "Lance of Faerun"
+cost_gp = 98310.0
+weight_lb = 10.0
+type_tags = ["Magic", "Weapon", "Martial", "Melee", "Piercing", "Specific"]
+damage = "1d8"
+crit_mult = "x3"
+crit_range = 1
+wield = "TwoHanded"
+slot = "weapon"
+summary = "Strong evocation [Good], CL 15th. +2 holy lance granting Spirited Charge (in the hands of a worshiper of Torm, becomes +4 holy evil outsider bane)."
+page = 143
+
+[[equipment]]
+id = "Lit with Danger"
+name = "Lit with Danger"
+cost_gp = 8301.0
+weight_lb = 3.0
+type_tags = ["Magic", "Weapon", "Simple", "Melee", "Piercing", "Specific"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+summary = "Faint evocation, CL 5th. +1 shortspear that automatically triggers faerie fire 1/day outlining any invisible attacker that strikes its wielder."
+page = 143
+
+[[equipment]]
+id = "Luiren Shortbow"
+name = "Luiren Shortbow"
+cost_gp = 8330.0
+weight_lb = 2.0
+type_tags = ["Magic", "Weapon", "Martial", "Ranged", "Piercing", "Specific"]
+damage = "1d6"
+crit_mult = "x3"
+crit_range = 1
+wield = "TwoHanded"
+slot = "weapon"
+summary = "Moderate divination, CL 12th. +1 seeking shortbow crafted by hin bowyers of Luiren."
+page = 143
+
+[[equipment]]
+id = "Mace of the Darkchildren"
+name = "Mace of the Darkchildren"
+cost_gp = 17012.0
+weight_lb = 8.0
+type_tags = ["Magic", "Weapon", "Simple", "Melee", "Bludgeoning", "Specific"]
+damage = "1d8"
+crit_mult = "x2"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+summary = "Moderate necromancy, CL 10th. +1 adamantine heavy mace granting +2 profane bonus on rebuke checks and +6 effective Cleric levels when rebuking/commanding undead."
+page = 143
+
+[[equipment]]
+id = "Namarra"
+name = "Namarra (Neversleep)"
+cost_gp = 30315.0
+weight_lb = 4.0
+type_tags = ["Magic", "Weapon", "Martial", "Melee", "Slashing", "Specific", "Sword"]
+damage = "1d8"
+crit_mult = "x2"
+crit_range = 4
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "Longsword"
+summary = "Moderate illusion/transmutation, CL 10th. Famous Waterdhavian/Cryptblade +2 keen longsword shedding faint silver gleam and casting silence on the wielder at will."
+page = 143
+
+[[equipment]]
+id = "Nightblade"
+name = "Nightblade"
+cost_gp = 8702.0
+weight_lb = 1.0
+type_tags = ["Magic", "Weapon", "Simple", "Melee", "Piercing", "Slashing", "Specific"]
+damage = "1d4"
+crit_mult = "x2"
+crit_range = 2
+wield = "Light"
+slot = "weapon"
+summary = "Moderate necromancy [Evil], CL 7th. +1 dagger (+2 enhancement vs. good creatures) forcing struck good foes to pass Will DC 16 or take 1 temporary ability damage."
+page = 143
+
+[[equipment]]
+id = "One Thousand Broken Dreams"
+name = "One Thousand Broken Dreams"
+cost_gp = 103315.0
+weight_lb = 2.0
+type_tags = ["Magic", "Weapon", "Martial", "Melee", "Slashing", "Specific", "Sword"]
+damage = "1d8"
+crit_mult = "x2"
+crit_range = 2
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "Longsword"
+summary = "Strong conjuration/evocation [Good], CL 15th. +3 mithral holy dragon bane longsword (bestows 1 negative level on evil wielders)."
+page = 143
+
+[[equipment]]
+id = "Prayer of Anger"
+name = "Prayer of Anger"
+cost_gp = 14350.0
+weight_lb = 8.0
+type_tags = ["Magic", "Weapon", "Martial", "Melee", "Slashing", "Specific", "Sword"]
+damage = "2d6"
+crit_mult = "x2"
+crit_range = 2
+wield = "TwoHanded"
+slot = "weapon"
+summary = "Moderate enchantment, CL 9th. +2 greatsword granting immunity to fear and extending Barbarian rage duration by +1 round."
+page = 144
+
+[[equipment]]
+id = "Runehammer (Alhalbrin)"
+name = "Runehammer (Alhalbrin)"
+cost_gp = 11912.0
+weight_lb = 5.0
+type_tags = ["Magic", "Weapon", "Martial", "Melee", "Bludgeoning", "Specific"]
+damage = "1d8"
+crit_mult = "x3"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+summary = "Moderate transmutation, CL 7th. +1 darksteel warhammer (+1 electricity damage) inscribed with the Alhalbrin rune (1/day heat metal on struck foe)."
+page = 144
+
+[[equipment]]
+id = "Runehammer (Faerindyl)"
+name = "Runehammer (Faerindyl)"
+cost_gp = 11712.0
+weight_lb = 5.0
+type_tags = ["Magic", "Weapon", "Martial", "Melee", "Bludgeoning", "Specific"]
+damage = "1d8"
+crit_mult = "x3"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+summary = "Faint evocation, CL 5th. +1 darksteel warhammer (+1 electricity damage) inscribed with the Faerindyl rune (1/day burning hands on struck foe)."
+page = 144
+
+[[equipment]]
+id = "Runehammer (Thundaril)"
+name = "Runehammer (Thundaril)"
+cost_gp = 17912.0
+weight_lb = 5.0
+type_tags = ["Magic", "Weapon", "Martial", "Melee", "Bludgeoning", "Specific"]
+damage = "1d8"
+crit_mult = "x3"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+summary = "Moderate transmutation, CL 9th. +1 darksteel warhammer (+1 electricity damage) inscribed with the Thundaril rune (1/day baleful polymorph on struck foe)."
+page = 144
+
+[[equipment]]
+id = "Scimitar of the Fool"
+name = "Scimitar of the Fool"
+cost_gp = 3000.0
+weight_lb = 4.0
+type_tags = ["Magic", "Weapon", "Martial", "Melee", "Slashing", "Specific", "Cursed", "Sword"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 3
+wield = "OneHanded"
+slot = "weapon"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SAVE.Will", operation = "add", value = { numerator = -3, denominator = 1 }, bonus_type = "Penalty", source = { source = "MoF p.144", reason = "Scimitar of the Fool curse" } } }, source = { source = "MoF p.144", reason = "Scimitar of the Fool" } },
+]
+summary = "Moderate enchantment, CL 7th (Cursed). Functions as a +1 scimitar in combat while imposing a -3 penalty on all Will saving throws."
+page = 144
+
+[[equipment]]
+id = "Sembian Guardblade"
+name = "Sembian Guardblade"
+cost_gp = 8320.0
+weight_lb = 2.0
+type_tags = ["Magic", "Weapon", "Martial", "Melee", "Piercing", "Specific", "Sword"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 3
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "Rapier"
+summary = "Moderate abjuration, CL 8th. +1 defending rapier favored by merchant-nobles and bodyguards of Sembia."
+page = 144
+
+[[equipment]]
+id = "Silvermane's Axe"
+name = "Silvermane's Axe"
+cost_gp = 50310.0
+weight_lb = 6.0
+type_tags = ["Magic", "Weapon", "Martial", "Melee", "Slashing", "Specific"]
+damage = "1d8"
+crit_mult = "x3"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+summary = "Strong conjuration, CL 15th. +3 evil outsider bane battleaxe forged in Silverymoon."
+page = 144
+
+[[equipment]]
+id = "Singing Sword"
+name = "Singing Sword"
+cost_gp = 24450.0
+weight_lb = 8.0
+type_tags = ["Magic", "Weapon", "Martial", "Melee", "Slashing", "Specific", "Sword"]
+damage = "2d6"
+crit_mult = "x2"
+crit_range = 2
+wield = "TwoHanded"
+slot = "weapon"
+summary = "Moderate enchantment, CL 10th. +1 greatsword of Eilistraee's faithful that sings when drawn, granting +2 morale attack/damage and +3 resistance on saves vs. mind-affecting effects."
+page = 144
+
+[[equipment]]
+id = "Staff of Mighty Sweeping"
+name = "Staff of Mighty Sweeping"
+cost_gp = 28600.0
+weight_lb = 4.0
+type_tags = ["Magic", "Weapon", "Simple", "Melee", "Bludgeoning", "Double", "Specific"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 1
+wield = "TwoHanded"
+slot = "weapon"
+proficiency = "Quarterstaff"
+summary = "Moderate transmutation, CL 9th. +2 sweeping/+2 quarterstaff granting Improved Trip and a +4 bonus on Strength checks to trip opponents."
+page = 144
+
+[[equipment]]
+id = "Talosian Shortspear"
+name = "Talosian Shortspear"
+cost_gp = 18301.0
+weight_lb = 3.0
+type_tags = ["Magic", "Weapon", "Simple", "Melee", "Piercing", "Specific"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+summary = "Moderate evocation, CL 10th. +1 flaming shock shortspear wielded by storm-priests of Talos."
+page = 144
+
+[[equipment]]
+id = "Taragarth"
+name = "Taragarth (The Bloodbrand)"
+cost_gp = 86335.0
+weight_lb = 6.0
+type_tags = ["Magic", "Weapon", "Martial", "Exotic", "Melee", "Slashing", "Specific", "Sword"]
+damage = "1d10"
+crit_mult = "x2"
+crit_range = 2
+wield = "TwoHanded"
+slot = "weapon"
+proficiency = "Sword (Bastard)"
+summary = "Strong abjuration/transmutation, CL 13th. Legendary +3 mighty cleaving bastard sword granting continuous fire resistance 10, feather fall, and nondetection."
+page = 144
+
+[[equipment]]
+id = "Viper Dagger"
+name = "Viper Dagger"
+cost_gp = 10462.0
+weight_lb = 1.0
+type_tags = ["Magic", "Weapon", "Simple", "Melee", "Piercing", "Slashing", "Specific"]
+damage = "1d4"
+crit_mult = "x2"
+crit_range = 2
+wield = "Light"
+slot = "weapon"
+summary = "Moderate transmutation, CL 7th. +2 dagger that transforms 1/day on command into a Small viper loyal to its wielder for up to 10 minutes."
+page = 144

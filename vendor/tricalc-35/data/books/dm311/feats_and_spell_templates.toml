@@ -1,0 +1,282 @@
+format = "gladius.module"
+
+# ==============================================================================
+# D&D 3.5e Dragon Magazine #311 (September 2003 — Special Update Series #2 of 3)
+# Module 1: Bloodline Feats (8), Ceremonial Feats (7), and Spell Templates (7)
+#
+# Cross-Book Canonical Deduplication & Disambiguation Notes:
+#   - Base and derived Bloodline feats from "Arcane Ancestry: Bloodline Feats
+#     for the Sorcerer" by Scott Carter (pp. 33–40) already reprinted in
+#     dragon_compendium_1 are omitted to prevent duplicate definitions:
+#     Air Bloodline, Anarchic Bloodline, Axiomatic Bloodline, Celestial
+#     Bloodline, Celestial Light, Draconic Bloodline, Dragon Sight, Earth
+#     Bloodline, Fey Bloodline, Fey's Fate, Fiendish Bloodline, Fire Bloodline,
+#     Friend of the Earth, Illithid Bloodline, Kin Mastery, Mind Weapon,
+#     Power in the Blood, Seer, and Water Bloodline.
+#   - The 8 remaining Bloodline feats from Dragon #311 pp. 39–40 not reprinted
+#     in Dragon Compendium Vol. 1 are authored below; Fey Presence (Dragon 311)
+#     and Waterborn (Dragon 311) are disambiguated from Complete Mage and
+#     Eberron Campaign Setting respectively.
+#   - All 7 Ceremonial Feats and 7 Spell Templates from "Arcane Alterations:
+#     Templates for Spells" by Christopher Perkins (pp. 41–46; surfaced in
+#     dm311_feats.lst) are authored below; Bloodthirsty (Dragon 311) and
+#     Ghost Touch (Dragon 311) are disambiguated from Underdark and DMG
+#     equipment modifiers respectively.
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# Section 1: "Arcane Ancestry" — Dragon #311–Exclusive Bloodline Feats (8)
+# ------------------------------------------------------------------------------
+
+[[feats]]
+id = "Arcane Kinship"
+name = "Arcane Kinship"
+feat_types = ["General", "Bloodline"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "type", value = "Bloodline" }], excluded = [], min_count = 1 } },
+  { spell_type = { specs = [{ spell_type = "Arcane", min_level = 3 }], count = 1 } },
+]
+summary = "Gain a +4 racial bonus on Diplomacy and Gather Information checks when interacting with intelligent creatures sharing your Bloodline feat's ancestry."
+page = 39
+
+[[feats]]
+id = "Familiarity"
+name = "Familiarity"
+feat_types = ["General", "Bloodline"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "type", value = "Bloodline" }], excluded = [], min_count = 1 } },
+  { spell_type = { specs = [{ spell_type = "Arcane", min_level = 3 }], count = 1 } },
+]
+summary = "Requires ability to summon a familiar: Treat your effective arcane spellcaster level as 2 levels higher for determining all special abilities and statistics of your familiar."
+page = 39
+
+[[feats]]
+id = "Fey Presence (Dragon 311)"
+name = "Fey Presence (Dragon 311)"
+feat_types = ["General", "Bloodline"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Fey Bloodline" }], excluded = [], min_count = 1 } },
+  { spell_type = { specs = [{ spell_type = "Arcane", min_level = 5 }], count = 1 } },
+]
+summary = "Sp: Cast Divination 1/day as a spell-like ability (CL = arcane caster level) by communing with woodland fey spirits."
+page = 39
+
+[[feats]]
+id = "Fickle Fate"
+name = "Fickle Fate"
+feat_types = ["General", "Bloodline"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Anarchic Bloodline" }], excluded = [], min_count = 1 } },
+  { spell_type = { specs = [{ spell_type = "Arcane", min_level = 2 }], count = 1 } },
+]
+summary = "Su: 1/day as a free action before rolling any attack roll, saving throw, or skill check, invoke entropic luck (flip a coin/even-odd: heads adds +1d6 luck bonus, tails imposes -1d6 penalty)."
+page = 39
+
+[[feats]]
+id = "Fire Feet"
+name = "Fire Feet"
+feat_types = ["General", "Bloodline"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Fire Bloodline" }], excluded = [], min_count = 1 } },
+  { spell_type = { specs = [{ spell_type = "Arcane", min_level = 2 }], count = 1 } },
+]
+summary = "Ex: Wildfire momentum increases your base land speed by +10 feet."
+page = 39
+
+[[feats]]
+id = "Lawful Discipline"
+name = "Lawful Discipline"
+feat_types = ["General", "Bloodline"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Axiomatic Bloodline" }], excluded = [], min_count = 1 } },
+  { spell_type = { specs = [{ spell_type = "Arcane", min_level = 2 }], count = 1 } },
+]
+summary = "Ex: Gain a +2 bonus on Will saving throws against mind-affecting spells and abilities."
+page = 40
+
+[[feats]]
+id = "Voice of the Winds"
+name = "Voice of the Winds"
+feat_types = ["General", "Bloodline"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Air Bloodline" }], excluded = [], min_count = 1 } },
+  { spell_type = { specs = [{ spell_type = "Arcane", min_level = 2 }], count = 1 } },
+]
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "SKILL.Diplomacy", operation = "add", value = { numerator = 2, denominator = 1 }, source = { source = "dm311", reason = "Voice of the Winds" } } }, source = { source = "dm311", reason = "Voice of the Winds" } },
+  { phase = "feat", action = { action = "modify", modifier = { target = "SKILL.Intimidate", operation = "add", value = { numerator = 2, denominator = 1 }, source = { source = "dm311", reason = "Voice of the Winds" } } }, source = { source = "dm311", reason = "Voice of the Winds" } },
+]
+summary = "Gain a +2 bonus on all Diplomacy and Intimidate checks."
+page = 40
+
+[[feats]]
+id = "Waterborn (Dragon 311)"
+name = "Waterborn (Dragon 311)"
+feat_types = ["General", "Bloodline"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Water Bloodline" }], excluded = [], min_count = 1 } },
+  { spell_type = { specs = [{ spell_type = "Arcane", min_level = 2 }], count = 1 } },
+]
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "SKILL.Swim", operation = "add", value = { numerator = 2, denominator = 1 }, source = { source = "dm311", reason = "Waterborn (Dragon 311)" } } }, source = { source = "dm311", reason = "Waterborn (Dragon 311)" } },
+]
+summary = "Ex: Gain resistance to cold 5 and a +2 bonus on Swim checks."
+page = 40
+
+# ------------------------------------------------------------------------------
+# Section 2: "Arcane Alterations" — Ceremonial Feats (7 Feats, pp. 42–43)
+# ------------------------------------------------------------------------------
+
+[[feats]]
+id = "Bloodthirsty (Dragon 311)"
+name = "Bloodthirsty (Dragon 311)"
+feat_types = ["General", "Ceremonial"]
+requirements = [
+  { spell_type = { specs = [{ spell_type = "Arcane", min_level = 1 }, { spell_type = "Divine", min_level = 1 }], count = 1 } },
+]
+summary = "Ceremonial (daylong ritual with 6+ participants including a necromancer): Unlocks the Bloodleech spell template; if you cast a Bloodleech spell within the past 24 hours, natural rest recovers 2x character level HP per night (3x per full day of bed rest)."
+page = 42
+
+[[feats]]
+id = "Elemalefic Spellcaster"
+name = "Elemalefic Spellcaster"
+feat_types = ["General", "Ceremonial"]
+requirements = [
+  { spell_type = { specs = [{ spell_type = "Arcane", min_level = 1 }, { spell_type = "Divine", min_level = 1 }], count = 1 } },
+]
+summary = "Ceremonial (daylong ritual invoking wrathful elemental spirits): Unlocks the Elemalefic spell template and grants +2 bonus on Survival checks made on the four Elemental Planes."
+page = 42
+
+[[feats]]
+id = "Ethereal Tendril"
+name = "Ethereal Tendril"
+feat_types = ["General", "Ceremonial"]
+requirements = [
+  { spell_type = { specs = [{ spell_type = "Arcane", min_level = 1 }, { spell_type = "Divine", min_level = 1 }], count = 1 } },
+]
+summary = "Ceremonial (daylong ritual sacrificing and consuming an ether scarab): Unlocks the Ghost Touch spell template and lets you move at full normal speed (instead of half speed) on the Ethereal Plane."
+page = 42
+
+[[feats]]
+id = "Invigorating Spellcaster"
+name = "Invigorating Spellcaster"
+feat_types = ["General", "Ceremonial"]
+requirements = [
+  { spell_type = { specs = [{ spell_type = "Arcane", min_level = 1 }, { spell_type = "Divine", min_level = 1 }], count = 1 } },
+]
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "SKILL.Heal", operation = "add", value = { numerator = 2, denominator = 1 }, source = { source = "dm311", reason = "Invigorating Spellcaster" } } }, source = { source = "dm311", reason = "Invigorating Spellcaster" } },
+]
+summary = "Ceremonial (daylong ritual with 6 clerics): Unlocks the Invigorating spell template and grants a +2 bonus on all Heal checks."
+page = 43
+
+[[feats]]
+id = "Spellbinder"
+name = "Spellbinder"
+feat_types = ["General", "Ceremonial"]
+requirements = [
+  { spell_type = { specs = [{ spell_type = "Arcane", min_level = 1 }, { spell_type = "Divine", min_level = 1 }], count = 1 } },
+]
+summary = "Ceremonial (daylong ritual shackled at the ankles with 6 participants): Unlocks the Shackled spell template and grants a +2 bonus on Use Rope checks made to bind a creature."
+page = 43
+
+[[feats]]
+id = "Spellstrike"
+name = "Spellstrike"
+feat_types = ["General", "Ceremonial"]
+requirements = [
+  { spell_type = { specs = [{ spell_type = "Arcane", min_level = 1 }, { spell_type = "Divine", min_level = 1 }], count = 1 } },
+]
+summary = "Ceremonial (daylong ritual with 6+ monks): Unlocks the Concussive spell template and grants a +2 bonus on Concentration checks against vigorous, violent, or extraordinarily violent motion while casting."
+page = 43
+
+[[feats]]
+id = "Superior Summons"
+name = "Superior Summons"
+feat_types = ["General", "Ceremonial"]
+requirements = [
+  { spell_type = { specs = [{ spell_type = "Arcane", min_level = 1 }, { spell_type = "Divine", min_level = 1 }], count = 1 } },
+]
+summary = "Ceremonial (daylong ritual with 6 participants including a conjurer): Unlocks the Champion spell template and grants +1 caster level on all Conjuration (Summoning) spells."
+page = 43
+
+# ------------------------------------------------------------------------------
+# Section 3: "Arcane Alterations" — Spell Templates (7 Templates, pp. 44–46)
+# ------------------------------------------------------------------------------
+
+[[feats]]
+id = "Bloodleech"
+name = "Bloodleech"
+feat_types = ["Metamagic", "SpellTemplate"]
+metamagic_cost = { slot_increase = 0, casting_only = false }
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Bloodthirsty (Dragon 311)" }], excluded = [], min_count = 1 } },
+]
+summary = "Spell Template (+0 slot; [Evil] descriptor; requires unmodified V component + 25 gp ruby M): Any HP-damaging spell deals +1d6 extra damage to one living target damaged by the spell and heals you for an equal amount."
+page = 44
+
+[[feats]]
+id = "Champion"
+name = "Champion"
+feat_types = ["Metamagic", "SpellTemplate"]
+metamagic_cost = { slot_increase = 0, casting_only = false }
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Superior Summons" }], excluded = [], min_count = 1 } },
+]
+summary = "Spell Template (+0 slot; Conjuration [Summoning] spells; requires 250 gp topaz M): Summoned creatures appear imposing, have maximum hit points per Hit Die, and can receive harmless touch spells from you out to line of sight."
+page = 44
+
+[[feats]]
+id = "Concussive"
+name = "Concussive"
+feat_types = ["Metamagic", "SpellTemplate"]
+metamagic_cost = { slot_increase = 0, casting_only = false }
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Spellstrike" }], excluded = [], min_count = 1 } },
+]
+summary = "Spell Template (+0 slot; HP-damaging spells; requires unmodified S component + 25 gp pearl M): Creatures damaged by the spell must succeed on a Balance check (DC 10 + caster level) or be knocked prone."
+page = 45
+
+[[feats]]
+id = "Elemalefic"
+name = "Elemalefic"
+feat_types = ["Metamagic", "SpellTemplate"]
+metamagic_cost = { slot_increase = 0, casting_only = false }
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Elemalefic Spellcaster" }], excluded = [], min_count = 1 } },
+]
+summary = "Spell Template (+0 slot; acid/cold/electricity/fire/sonic damage spells; requires 50 gp energy-specific M): Wrathful elemental spirits cling to damaged targets, dealing 1d4 matching energy damage/round for 1 round per spell level."
+page = 45
+
+[[feats]]
+id = "Ghost Touch (Dragon 311)"
+name = "Ghost Touch (Dragon 311)"
+feat_types = ["Metamagic", "SpellTemplate"]
+metamagic_cost = { slot_increase = 0, casting_only = false }
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Ethereal Tendril" }], excluded = [], min_count = 1 } },
+]
+summary = "Spell Template (+0 slot; requires 50 gp silver orb F/M): Spell affects incorporeal creatures without the normal 50% incorporeal miss chance and reaches Ethereal targets from the Material Plane."
+page = 45
+
+[[feats]]
+id = "Invigorating"
+name = "Invigorating"
+feat_types = ["Metamagic", "SpellTemplate"]
+metamagic_cost = { slot_increase = 0, casting_only = false }
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Invigorating Spellcaster" }], excluded = [], min_count = 1 } },
+]
+summary = "Spell Template (+0 slot; Conjuration [Healing] HP-restoring spells; requires unmodified V component): In addition to healing hit point damage, removes the dazed, exhausted, fatigued, sickened, and stunned conditions."
+page = 46
+
+[[feats]]
+id = "Shackled"
+name = "Shackled"
+feat_types = ["Metamagic", "SpellTemplate"]
+metamagic_cost = { slot_increase = 0, casting_only = false }
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Spellbinder" }], excluded = [], min_count = 1 } },
+]
+summary = "Spell Template (+0 slot; non-instantaneous/non-permanent spells of level 0–8; requires unmodified S + 100 gp silver shackles F + 25 gp gold key M): Affected targets move at half normal speed (rounded to nearest 5 ft.) for the spell's duration."
+page = 46

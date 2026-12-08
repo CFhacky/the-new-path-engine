@@ -1,0 +1,19 @@
+format = "gladius.book"
+id = "tome_of_battle"
+title = "Tome of Battle: The Book of Nine Swords"
+zh_title = "九剑之书：战斗宝典"
+publisher = "Wizards of the Coast"
+edition = "3.5e"
+tier = "wotc_supplement"
+stage = "rewritten"
+errata = "2007-03"
+bahamut_pcc = "data/35e/wizards_of_the_coast/supplement/tome_of_battle/_tome_of_battle.pcc"
+includes = [
+  "classes_base.toml",
+  "classes_prestige.toml",
+  "maneuvers_a_m.toml",
+  "maneuvers_n_z.toml",
+  "feats.toml",
+  "equipment.toml",
+  "monsters.toml",
+]

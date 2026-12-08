@@ -1,0 +1,1713 @@
+format = "gladius.module"
+
+# ==============================================================================
+# D&D 3.5e Epic Level Handbook — Chapter 5: Monsters & Templates (pp. 155–229,
+# with D&D v.3.5 Accessory Update & SRD Epic Bestiary)
+#
+# Strict RAW Playability & .LST Trap Hygiene Notes:
+#   - Mercane is playable (7d8 Outsider RHD + LA +7, Favored Class: Wizard).
+#   - All other ELH monsters and all 4 ELH templates (Demilich, Paragon,
+#     Pseudonatural (Epic), Worm that Walks) have RAW Level Adjustment: — and
+#     strictly set playability = "non_playable" (stripping PCGen's bogus CR->LA
+#     copy in el_templates.lst).
+#   - Pseudonatural (Epic) is disambiguated from Complete Arcane's non-epic
+#     Pseudonatural template.
+#   - Force Dragon (Wyrm, Great Wyrm) and Prismatic Dragon (Ancient, Wyrm, Great
+#     Wyrm) use canonical size = "C" (Colossal) rather than PCGen's non-RAW "P",
+#     noting their Colossal+ space/reach/breath dimensions in summary.
+#   - Infernal's 3.0e weapon-plus DR leftover in el_races.lst is updated to 3.5e
+#     canonical "15/good and epic" (and Extraplanar subtype added).
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# Section 1: Abominations (9, ELH pp. 158–165)
+# ------------------------------------------------------------------------------
+
+[[races]]
+id = "Abomination (Anaxim)"
+name = "Anaxim"
+size = "M"
+speed_feet = 60
+creature_type = "Construct"
+subtypes = ["Extraplanar", "Lawful"]
+ability_adjustments = { STR = 24, DEX = 14, WIS = 10, CHA = 10 }
+vision = ["Darkvision (60 ft.)", "Low-Light", "True Seeing"]
+playability = "non_playable"
+racial_hd = 38
+racial_hit_die = 10
+damage_reduction = ["10/chaotic and epic and adamantine"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 20, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "ELH p.159", reason = "Anaxim natural armor" } } }, source = { source = "ELH p.159", reason = "Anaxim natural armor" } },
+]
+summary = "Medium Construct (Extraplanar, Lawful) Abomination (CR 22; fly 200 ft. perfect). Clockwork divine scrap armed with 2 spinning blades (2d6+12/19–20), 2 slams (2d6+6), electricity ray (10d6), 60-ft. sonic blast cone (20d6), rend (4d6+18), Fast Healing 15, SR 34, DR 10/chaotic and epic and adamantine."
+page = 159
+
+[[races]]
+id = "Abomination (Atropal)"
+name = "Atropal"
+size = "L"
+speed_feet = 5
+creature_type = "Undead"
+subtypes = ["Evil", "Extraplanar", "Lawful"]
+ability_adjustments = { STR = 32, DEX = 4, INT = 18, WIS = 12, CHA = 32 }
+vision = ["Blindsight (500 ft.)", "Darkvision (60 ft.)", "True Seeing"]
+playability = "non_playable"
+racial_hd = 66
+racial_hit_die = 12
+damage_reduction = ["15/good and epic and silver"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 40, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "ELH p.159", reason = "Atropal natural armor" } } }, source = { source = "ELH p.159", reason = "Atropal natural armor" } },
+]
+summary = "Large Undead (Evil, Extraplanar, Lawful) Abomination (CR 30; fly 240 ft. perfect; +20 deflection AC). Stillborn godling radiating a 30-ft. Negative Energy Aura (negative levels + undead bolstering), 2 energy-drain touches (2d6 Con drain + 5 negative levels, DC 59), Rebuke/Command Undead as 66th-level Cleric, Regeneration 20, Turn Resistance +20, SR 42, DR 15/good and epic and silver."
+page = 159
+
+[[races]]
+id = "Abomination (Chichimec)"
+name = "Chichimec"
+size = "M"
+speed_feet = 5
+creature_type = "Outsider"
+subtypes = ["Air", "Evil", "Extraplanar"]
+ability_adjustments = { STR = 24, DEX = 14, CON = 14, INT = 2, WIS = 4, CHA = 20 }
+vision = ["Blindsight (500 ft.)", "Darkvision (60 ft.)", "True Seeing"]
+playability = "non_playable"
+racial_hd = 27
+racial_hit_die = 8
+damage_reduction = ["10/good and epic"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 22, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "ELH p.160", reason = "Chichimec natural armor" } } }, source = { source = "ELH p.160", reason = "Chichimec natural armor" } },
+]
+summary = "Medium Outsider (Air, Evil, Extraplanar) Abomination (CR 21; fly 200 ft. perfect). Multi-winged void terror attacking with 8 primary/secondary wing buffets and tail slam (1d4 Cha drain on hit), Darkness/Wail of the Banshee SLAs, Fast Healing 10, SR 33, DR 10/good and epic."
+page = 160
+
+[[races]]
+id = "Abomination (Dream Larva)"
+name = "Dream Larva"
+size = "L"
+speed_feet = 80
+creature_type = "Outsider"
+subtypes = ["Chaotic", "Evil", "Extraplanar"]
+ability_adjustments = { STR = 32, DEX = 6, CON = 18, INT = 6, WIS = 14, CHA = 26 }
+vision = ["Blindsight (500 ft.)", "Darkvision (60 ft.)", "True Seeing"]
+playability = "non_playable"
+racial_hd = 40
+racial_hit_die = 8
+damage_reduction = ["15/good and epic"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 40, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "ELH p.161", reason = "Dream Larva natural armor" } } }, source = { source = "ELH p.161", reason = "Dream Larva natural armor" } },
+]
+summary = "Large Outsider (Chaotic, Evil, Extraplanar) Abomination (CR 31; fly 240 ft. perfect). Living nightmare whose Worst Nightmare aura (100 ft., Will DC 43) slays onlookers on first sight as Weird; attacks with bite, gore, 4 pincers, and 4 claws, Sending/Dream/Nightmare SLAs, Fast Healing 15, SR 44, DR 15/good and epic."
+page = 161
+
+[[races]]
+id = "Abomination (Hecatoncheires)"
+name = "Hecatoncheires"
+size = "H"
+speed_feet = 100
+creature_type = "Outsider"
+subtypes = ["Chaotic", "Evil", "Extraplanar"]
+ability_adjustments = { STR = 40, DEX = 4, CON = 22, WIS = -2, CHA = 14 }
+vision = ["Blindsight (500 ft.)", "Darkvision (60 ft.)", "True Seeing"]
+playability = "non_playable"
+racial_hd = 52
+racial_hit_die = 8
+damage_reduction = ["20/good and epic and cold iron"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 30, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "ELH p.162", reason = "Hecatoncheires natural armor" } } }, source = { source = "ELH p.162", reason = "Hecatoncheires natural armor" } },
+]
+summary = "Huge Outsider (Chaotic, Evil, Extraplanar) Abomination (CR 57; Space/Reach 15 ft./15 ft.). Fifty-headed, hundred-armed titan killer wielding 100 greatswords/boulders with Superior Multiweapon Fighting (up to 15 attacks against a Medium target, 20 vs. Large, 100 vs. Colossal), Regeneration 40 (good/epic/deity-forged), +50 Search/Spot, SR 70, DR 20/good and epic and cold iron."
+page = 162
+
+[[races]]
+id = "Abomination (Infernal)"
+name = "Infernal"
+size = "L"
+speed_feet = 80
+creature_type = "Outsider"
+subtypes = ["Evil", "Extraplanar"]
+ability_adjustments = { STR = 32, DEX = 14, CON = 18, INT = 12, WIS = 16, CHA = 18 }
+vision = ["Blindsight (500 ft.)", "Darkvision (60 ft.)", "True Seeing"]
+playability = "non_playable"
+racial_hd = 40
+racial_hit_die = 8
+damage_reduction = ["15/good and epic"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 34, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "ELH p.163", reason = "Infernal natural armor" } } }, source = { source = "ELH p.163", reason = "Infernal natural armor" } },
+]
+summary = "Large Outsider (Evil, Extraplanar) Abomination (CR 26; fly 240 ft. good). Progeny of deity and fiend with 2 claws (4d6+16), bite (4d8+8), 2 wings, tail slam, Improved Grab, Learned Spell Immunity (becomes immune to any spell that fails to pierce SR or from which it saves/takes damage for 1 min), Spell Suck, Fast Healing 15, SR 38, DR 15/good and epic."
+page = 163
+
+[[races]]
+id = "Abomination (Phaethon)"
+name = "Phaethon"
+size = "G"
+speed_feet = 120
+creature_type = "Outsider"
+subtypes = ["Evil", "Extraplanar", "Fire"]
+ability_adjustments = { STR = 48, DEX = 14, CON = 26, INT = -2, WIS = 8, CHA = 28 }
+vision = ["Blindsight (500 ft.)", "Darkvision (60 ft.)", "True Seeing"]
+playability = "non_playable"
+racial_hd = 62
+racial_hit_die = 8
+damage_reduction = ["15/lawful and epic"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 34, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "ELH p.164", reason = "Phaethon natural armor" } } }, source = { source = "ELH p.164", reason = "Phaethon natural armor" } },
+]
+summary = "Gargantuan Outsider (Evil, Extraplanar, Fire) Abomination (CR 34; burrow 120 ft.; Space/Reach 20 ft./15 ft.). Magma-ooze colossus attacking with 8 fiery pseudopods (4d6+24 + 2d6 fire), Improved Grab, Engulf (20d6 fire), Fiery Overrun, Regeneration 25 (cold + lawful/epic), SR 46, DR 15/lawful and epic."
+page = 164
+
+[[races]]
+id = "Abomination (Phane)"
+name = "Phane"
+size = "L"
+speed_feet = 80
+creature_type = "Outsider"
+subtypes = ["Chaotic", "Evil", "Extraplanar", "Incorporeal"]
+ability_adjustments = { DEX = 14, CON = 18, INT = 14, WIS = 6, CHA = 22 }
+vision = ["Blindsight (500 ft.)", "Darkvision (60 ft.)", "True Seeing"]
+playability = "non_playable"
+racial_hd = 36
+racial_hit_die = 8
+damage_reduction = ["15/epic"]
+summary = "Large Outsider (Chaotic, Evil, Extraplanar, Incorporeal) Abomination (CR 25; fly 120 ft. perfect; +16 deflection AC). Chronal predator with Stasis Touch (Temporal Stasis, Fort DC 39), Chronal Blast (15d6), Time Leach (steals victim's rounds, healing 20 HP/round), Null Time Field, Summon Past Time Duplicate, Time Stop at will, Fast Healing 15, SR 37, DR 15/epic."
+page = 164
+
+[[races]]
+id = "Abomination (Xixecal)"
+name = "Xixecal"
+size = "C"
+speed_feet = 140
+creature_type = "Outsider"
+subtypes = ["Chaotic", "Cold", "Evil", "Extraplanar"]
+ability_adjustments = { STR = 56, DEX = 2, CON = 30, INT = 2, WIS = -2, CHA = 24 }
+vision = ["Blindsight (500 ft.)", "Darkvision (60 ft.)", "True Seeing"]
+playability = "non_playable"
+racial_hd = 72
+racial_hit_die = 8
+damage_reduction = ["20/good and epic and adamantine"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 55, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "ELH p.165", reason = "Xixecal natural armor" } } }, source = { source = "ELH p.165", reason = "Xixecal natural armor" } },
+]
+summary = "Colossal Outsider (Chaotic, Cold, Evil, Extraplanar) Abomination (CR 36; 100-ft.-tall living glacier; Space/Reach 50 ft./40 ft.). Radiates permanent Dire Winter (1,000 ft., 2d6 cold/round), 300-ft. cone of cold breath (24d6), 2 slams (4d6+28 + 2d6 cold) + stamp, Cone of Cold/Meteor Swarm/Wall of Ice at will, Summon Old White Dragon 5/day, Fast Healing 30, SR 48, DR 20/good and epic and adamantine."
+page = 165
+
+# ------------------------------------------------------------------------------
+# Section 2: Epic Dragons — Force Dragon & Prismatic Dragon (24, ELH pp. 166–172)
+# ------------------------------------------------------------------------------
+
+[[races]]
+id = "Dragon (Force Wyrmling)"
+name = "Force Dragon, Wyrmling"
+size = "H"
+speed_feet = 60
+creature_type = "Dragon"
+subtypes = ["Force"]
+ability_adjustments = { STR = 20, CON = 10, INT = 8, WIS = 8, CHA = 8 }
+vision = ["Blindsense (60 ft.)", "Darkvision (120 ft.)", "Low-Light"]
+playability = "non_playable"
+racial_hd = 20
+racial_hit_die = 12
+damage_reduction = ["10/magic"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 19, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "ELH p.168", reason = "Force Dragon Wyrmling natural armor" } } }, source = { source = "ELH p.168", reason = "Force Dragon Wyrmling natural armor" } },
+]
+summary = "Huge Dragon (Force) (CR 13; fly 250 ft. poor; +4 Cha deflection AC from Deflecting Force). Immune to force effects, sleep, paralysis; natural attacks strike incorporeal foes normally; 50-ft. cone of force breath (5d12, DC 25), SR 24, DR 10/magic, Blur at will."
+page = 168
+
+[[races]]
+id = "Dragon (Force Very Young)"
+name = "Force Dragon, Very Young"
+size = "H"
+speed_feet = 60
+creature_type = "Dragon"
+subtypes = ["Force"]
+ability_adjustments = { STR = 24, CON = 12, INT = 12, WIS = 12, CHA = 12 }
+vision = ["Blindsense (60 ft.)", "Darkvision (120 ft.)", "Low-Light"]
+playability = "non_playable"
+racial_hd = 25
+racial_hit_die = 12
+damage_reduction = ["10/magic"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 24, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "ELH p.168", reason = "Force Dragon Very Young natural armor" } } }, source = { source = "ELH p.168", reason = "Force Dragon Very Young natural armor" } },
+]
+summary = "Huge Dragon (Force) (CR 19; fly 250 ft. poor; Deflecting Force +6 AC). 50-ft. cone of force breath (10d12, DC 28), SR 27, DR 10/magic, Casts as 3rd-level Sorcerer, Blur at will."
+page = 168
+
+[[races]]
+id = "Dragon (Force Young)"
+name = "Force Dragon, Young"
+size = "G"
+speed_feet = 60
+creature_type = "Dragon"
+subtypes = ["Force"]
+ability_adjustments = { STR = 28, CON = 14, INT = 16, WIS = 16, CHA = 16 }
+vision = ["Blindsense (60 ft.)", "Darkvision (120 ft.)", "Low-Light"]
+playability = "non_playable"
+racial_hd = 30
+racial_hit_die = 12
+damage_reduction = ["15/magic"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 29, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "ELH p.168", reason = "Force Dragon Young natural armor" } } }, source = { source = "ELH p.168", reason = "Force Dragon Young natural armor" } },
+]
+summary = "Gargantuan Dragon (Force) (CR 21; fly 300 ft. clumsy; Deflecting Force +8 AC). 60-ft. cone of force breath (15d12, DC 32), SR 30, DR 15/magic, Casts as 6th-level Sorcerer, Greater Invisibility (natural ability)."
+page = 168
+
+[[races]]
+id = "Dragon (Force Juvenile)"
+name = "Force Dragon, Juvenile"
+size = "G"
+speed_feet = 60
+creature_type = "Dragon"
+subtypes = ["Force"]
+ability_adjustments = { STR = 32, CON = 18, INT = 20, WIS = 20, CHA = 20 }
+vision = ["Blindsense (60 ft.)", "Darkvision (120 ft.)", "Low-Light"]
+playability = "non_playable"
+racial_hd = 35
+racial_hit_die = 12
+damage_reduction = ["15/magic"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 34, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "ELH p.168", reason = "Force Dragon Juvenile natural armor" } } }, source = { source = "ELH p.168", reason = "Force Dragon Juvenile natural armor" } },
+]
+summary = "Gargantuan Dragon (Force) (CR 25; fly 300 ft. clumsy; Deflecting Force +10 AC). 60-ft. cone of force breath (20d12, DC 36), SR 33, DR 15/magic, Casts as 9th-level Sorcerer, Resilient Sphere 3/day."
+page = 168
+
+[[races]]
+id = "Dragon (Force Young Adult)"
+name = "Force Dragon, Young Adult"
+size = "G"
+speed_feet = 60
+creature_type = "Dragon"
+subtypes = ["Force"]
+ability_adjustments = { STR = 36, CON = 22, INT = 24, WIS = 24, CHA = 24 }
+vision = ["Blindsense (60 ft.)", "Darkvision (120 ft.)", "Low-Light"]
+playability = "non_playable"
+racial_hd = 40
+racial_hit_die = 12
+damage_reduction = ["15/epic"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 39, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "ELH p.168", reason = "Force Dragon Young Adult natural armor" } } }, source = { source = "ELH p.168", reason = "Force Dragon Young Adult natural armor" } },
+]
+summary = "Gargantuan Dragon (Force) (CR 28; fly 300 ft. clumsy; Deflecting Force +12 AC). 60-ft. cone of force breath (25d12, DC 41), Frightful Presence (DC 42), SR 36, DR 15/epic, Casts as 12th-level Sorcerer."
+page = 168
+
+[[races]]
+id = "Dragon (Force Adult)"
+name = "Force Dragon, Adult"
+size = "G"
+speed_feet = 60
+creature_type = "Dragon"
+subtypes = ["Force"]
+ability_adjustments = { STR = 40, CON = 26, INT = 28, WIS = 28, CHA = 28 }
+vision = ["Blindsense (60 ft.)", "Darkvision (120 ft.)", "Low-Light"]
+playability = "non_playable"
+racial_hd = 45
+racial_hit_die = 12
+damage_reduction = ["15/epic"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 44, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "ELH p.168", reason = "Force Dragon Adult natural armor" } } }, source = { source = "ELH p.168", reason = "Force Dragon Adult natural armor" } },
+]
+summary = "Gargantuan Dragon (Force) (CR 31; fly 300 ft. clumsy; Deflecting Force +14 AC). 60-ft. cone of force breath (30d12, DC 45), Frightful Presence (DC 46), SR 39, DR 15/epic, Casts as 15th-level Sorcerer, Wall of Force 3/day."
+page = 168
+
+[[races]]
+id = "Dragon (Force Mature Adult)"
+name = "Force Dragon, Mature Adult"
+size = "C"
+speed_feet = 60
+creature_type = "Dragon"
+subtypes = ["Force"]
+ability_adjustments = { STR = 44, CON = 30, INT = 32, WIS = 32, CHA = 32 }
+vision = ["Blindsense (60 ft.)", "Darkvision (120 ft.)", "Low-Light"]
+playability = "non_playable"
+racial_hd = 50
+racial_hit_die = 12
+damage_reduction = ["20/epic"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 49, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "ELH p.168", reason = "Force Dragon Mature Adult natural armor" } } }, source = { source = "ELH p.168", reason = "Force Dragon Mature Adult natural armor" } },
+]
+summary = "Colossal Dragon (Force) (CR 35; fly 300 ft. clumsy; Deflecting Force +16 AC). 70-ft. cone of force breath (35d12, DC 50), Frightful Presence (DC 51), SR 42, DR 20/epic, Casts as 18th-level Sorcerer."
+page = 168
+
+[[races]]
+id = "Dragon (Force Old)"
+name = "Force Dragon, Old"
+size = "C"
+speed_feet = 60
+creature_type = "Dragon"
+subtypes = ["Force"]
+ability_adjustments = { STR = 48, CON = 34, INT = 36, WIS = 36, CHA = 36 }
+vision = ["Blindsense (60 ft.)", "Darkvision (120 ft.)", "Low-Light"]
+playability = "non_playable"
+racial_hd = 55
+racial_hit_die = 12
+damage_reduction = ["20/epic"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 54, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "ELH p.168", reason = "Force Dragon Old natural armor" } } }, source = { source = "ELH p.168", reason = "Force Dragon Old natural armor" } },
+]
+summary = "Colossal Dragon (Force) (CR 37; fly 300 ft. clumsy; Deflecting Force +18 AC). 70-ft. cone of force breath (40d12, DC 54), Frightful Presence (DC 55), SR 45, DR 20/epic, Casts as 21st-level Sorcerer, Telekinetic Sphere 3/day."
+page = 168
+
+[[races]]
+id = "Dragon (Force Very Old)"
+name = "Force Dragon, Very Old"
+size = "C"
+speed_feet = 60
+creature_type = "Dragon"
+subtypes = ["Force"]
+ability_adjustments = { STR = 52, CON = 38, INT = 40, WIS = 40, CHA = 40 }
+vision = ["Blindsense (60 ft.)", "Darkvision (120 ft.)", "Low-Light"]
+playability = "non_playable"
+racial_hd = 60
+racial_hit_die = 12
+damage_reduction = ["25/epic"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 59, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "ELH p.168", reason = "Force Dragon Very Old natural armor" } } }, source = { source = "ELH p.168", reason = "Force Dragon Very Old natural armor" } },
+]
+summary = "Colossal Dragon (Force) (CR 39; fly 300 ft. clumsy; Deflecting Force +20 AC). 70-ft. cone of force breath (45d12, DC 59), Frightful Presence (DC 60), SR 48, DR 25/epic, Casts as 24th-level Sorcerer."
+page = 168
+
+[[races]]
+id = "Dragon (Force Ancient)"
+name = "Force Dragon, Ancient"
+size = "C"
+speed_feet = 60
+creature_type = "Dragon"
+subtypes = ["Force"]
+ability_adjustments = { STR = 56, CON = 42, INT = 44, WIS = 44, CHA = 44 }
+vision = ["Blindsense (60 ft.)", "Darkvision (120 ft.)", "Low-Light"]
+playability = "non_playable"
+racial_hd = 65
+racial_hit_die = 12
+damage_reduction = ["25/epic"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 64, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "ELH p.168", reason = "Force Dragon Ancient natural armor" } } }, source = { source = "ELH p.168", reason = "Force Dragon Ancient natural armor" } },
+]
+summary = "Colossal Dragon (Force) (CR 43; fly 300 ft. clumsy; Deflecting Force +22 AC). 70-ft. cone of force breath (50d12, DC 63), Frightful Presence (DC 64), SR 51, DR 25/epic, Casts as 27th-level Sorcerer, Forcecage 3/day."
+page = 168
+
+[[races]]
+id = "Dragon (Force Wyrm)"
+name = "Force Dragon, Wyrm"
+size = "C"
+speed_feet = 60
+creature_type = "Dragon"
+subtypes = ["Force"]
+ability_adjustments = { STR = 60, CON = 46, INT = 48, WIS = 48, CHA = 48 }
+vision = ["Blindsense (60 ft.)", "Darkvision (120 ft.)", "Low-Light"]
+playability = "non_playable"
+racial_hd = 70
+racial_hit_die = 12
+damage_reduction = ["25/epic"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 69, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "ELH p.168", reason = "Force Dragon Wyrm natural armor" } } }, source = { source = "ELH p.168", reason = "Force Dragon Wyrm natural armor" } },
+]
+summary = "Colossal (Colossal+) Dragon (Force) (CR 50; Space/Reach 40 ft./30 ft. bite, 20 ft. claws; fly 350 ft. clumsy; Deflecting Force +24 AC). 90-ft. cone of force breath (55d12, DC 68), Frightful Presence (DC 69), SR 54, DR 25/epic, Casts as 30th-level Sorcerer."
+page = 168
+
+[[races]]
+id = "Dragon (Force Great Wyrm)"
+name = "Force Dragon, Great Wyrm"
+size = "C"
+speed_feet = 60
+creature_type = "Dragon"
+subtypes = ["Force"]
+ability_adjustments = { STR = 64, CON = 50, INT = 52, WIS = 52, CHA = 52 }
+vision = ["Blindsense (60 ft.)", "Darkvision (120 ft.)", "Low-Light"]
+playability = "non_playable"
+racial_hd = 75
+racial_hit_die = 12
+damage_reduction = ["25/epic"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 74, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "ELH p.168", reason = "Force Dragon Great Wyrm natural armor" } } }, source = { source = "ELH p.168", reason = "Force Dragon Great Wyrm natural armor" } },
+]
+summary = "Colossal (Colossal+) Dragon (Force) (CR 59; Space/Reach 40 ft./30 ft. bite, 20 ft. claws; fly 350 ft. clumsy; Deflecting Force +26 AC). 90-ft. cone of force breath (60d12, DC 72), Frightful Presence (DC 73), SR 57, DR 25/epic, Casts as 33rd-level Sorcerer, Maze of Force 1/day."
+page = 168
+
+[[races]]
+id = "Dragon (Prismatic Wyrmling)"
+name = "Prismatic Dragon, Wyrmling"
+size = "H"
+speed_feet = 60
+creature_type = "Dragon"
+subtypes = ["Light"]
+ability_adjustments = { STR = 18, CON = 12, INT = 10, WIS = 10, CHA = 10 }
+vision = ["Blindsense (60 ft.)", "Darkvision (120 ft.)", "Low-Light"]
+playability = "non_playable"
+racial_hd = 23
+racial_hit_die = 12
+damage_reduction = ["10/magic"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 22, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "ELH p.171", reason = "Prismatic Dragon Wyrmling natural armor" } } }, source = { source = "ELH p.171", reason = "Prismatic Dragon Wyrmling natural armor" } },
+]
+summary = "Huge Dragon (Light) (CR 14; fly 250 ft. poor; Deflecting Force +5 AC). Immune to light, blindness, sleep, paralysis; 50-ft. Prismatic Spray breath weapon (save DC 27), Casts as 5th-level Sorcerer, SR 24, DR 10/magic."
+page = 171
+
+[[races]]
+id = "Dragon (Prismatic Very Young)"
+name = "Prismatic Dragon, Very Young"
+size = "H"
+speed_feet = 60
+creature_type = "Dragon"
+subtypes = ["Light"]
+ability_adjustments = { STR = 22, CON = 14, INT = 14, WIS = 14, CHA = 14 }
+vision = ["Blindsense (60 ft.)", "Darkvision (120 ft.)", "Low-Light"]
+playability = "non_playable"
+racial_hd = 28
+racial_hit_die = 12
+damage_reduction = ["10/magic"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 27, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "ELH p.171", reason = "Prismatic Dragon Very Young natural armor" } } }, source = { source = "ELH p.171", reason = "Prismatic Dragon Very Young natural armor" } },
+]
+summary = "Huge Dragon (Light) (CR 16; fly 250 ft. poor; Deflecting Force +7 AC). 50-ft. Prismatic Spray breath (DC 31), Casts as 8th-level Sorcerer, Hypnotic Pattern at will, SR 30, DR 10/magic."
+page = 171
+
+[[races]]
+id = "Dragon (Prismatic Young)"
+name = "Prismatic Dragon, Young"
+size = "G"
+speed_feet = 60
+creature_type = "Dragon"
+subtypes = ["Light"]
+ability_adjustments = { STR = 26, CON = 18, INT = 18, WIS = 18, CHA = 18 }
+vision = ["Blindsense (60 ft.)", "Darkvision (120 ft.)", "Low-Light"]
+playability = "non_playable"
+racial_hd = 33
+racial_hit_die = 12
+damage_reduction = ["15/magic"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 32, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "ELH p.171", reason = "Prismatic Dragon Young natural armor" } } }, source = { source = "ELH p.171", reason = "Prismatic Dragon Young natural armor" } },
+]
+summary = "Gargantuan Dragon (Light) (CR 22; fly 300 ft. clumsy; Deflecting Force +9 AC). 60-ft. Prismatic Spray breath (DC 35), Casts as 11th-level Sorcerer, Rainbow Pattern at will, SR 36, DR 15/magic."
+page = 171
+
+[[races]]
+id = "Dragon (Prismatic Juvenile)"
+name = "Prismatic Dragon, Juvenile"
+size = "G"
+speed_feet = 60
+creature_type = "Dragon"
+subtypes = ["Light"]
+ability_adjustments = { STR = 30, CON = 22, INT = 22, WIS = 22, CHA = 22 }
+vision = ["Blindsense (60 ft.)", "Darkvision (120 ft.)", "Low-Light"]
+playability = "non_playable"
+racial_hd = 38
+racial_hit_die = 12
+damage_reduction = ["15/magic"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 37, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "ELH p.171", reason = "Prismatic Dragon Juvenile natural armor" } } }, source = { source = "ELH p.171", reason = "Prismatic Dragon Juvenile natural armor" } },
+]
+summary = "Gargantuan Dragon (Light) (CR 30; fly 300 ft. clumsy; Deflecting Force +11 AC). 60-ft. Prismatic Spray breath (DC 40), Casts as 13th-level Sorcerer, SR 42, DR 15/magic."
+page = 171
+
+[[races]]
+id = "Dragon (Prismatic Young Adult)"
+name = "Prismatic Dragon, Young Adult"
+size = "G"
+speed_feet = 60
+creature_type = "Dragon"
+subtypes = ["Light"]
+ability_adjustments = { STR = 34, CON = 26, INT = 26, WIS = 26, CHA = 26 }
+vision = ["Blindsense (60 ft.)", "Darkvision (120 ft.)", "Low-Light"]
+playability = "non_playable"
+racial_hd = 43
+racial_hit_die = 12
+damage_reduction = ["15/epic"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 42, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "ELH p.171", reason = "Prismatic Dragon Young Adult natural armor" } } }, source = { source = "ELH p.171", reason = "Prismatic Dragon Young Adult natural armor" } },
+]
+summary = "Gargantuan Dragon (Light) (CR 34; fly 300 ft. clumsy; Deflecting Force +13 AC). 60-ft. Prismatic Spray breath (DC 44), Frightful Presence (DC 44), Casts as 17th-level Sorcerer, SR 48, DR 15/epic."
+page = 171
+
+[[races]]
+id = "Dragon (Prismatic Adult)"
+name = "Prismatic Dragon, Adult"
+size = "C"
+speed_feet = 60
+creature_type = "Dragon"
+subtypes = ["Light"]
+ability_adjustments = { STR = 38, CON = 30, INT = 30, WIS = 30, CHA = 30 }
+vision = ["Blindsense (60 ft.)", "Darkvision (120 ft.)", "Low-Light"]
+playability = "non_playable"
+racial_hd = 48
+racial_hit_die = 12
+damage_reduction = ["15/epic"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 47, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "ELH p.171", reason = "Prismatic Dragon Adult natural armor" } } }, source = { source = "ELH p.171", reason = "Prismatic Dragon Adult natural armor" } },
+]
+summary = "Colossal Dragon (Light) (CR 39; fly 300 ft. clumsy; Deflecting Force +15 AC). 70-ft. Prismatic Spray breath (+5 dice on damage beams, DC 49), Frightful Presence (DC 49), Casts as 20th-level Sorcerer, Sunbeam 3/day, SR 54, DR 15/epic."
+page = 171
+
+[[races]]
+id = "Dragon (Prismatic Mature Adult)"
+name = "Prismatic Dragon, Mature Adult"
+size = "C"
+speed_feet = 60
+creature_type = "Dragon"
+subtypes = ["Light"]
+ability_adjustments = { STR = 42, CON = 34, INT = 34, WIS = 34, CHA = 34 }
+vision = ["Blindsense (60 ft.)", "Darkvision (120 ft.)", "Low-Light"]
+playability = "non_playable"
+racial_hd = 53
+racial_hit_die = 12
+damage_reduction = ["20/epic"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 52, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "ELH p.171", reason = "Prismatic Dragon Mature Adult natural armor" } } }, source = { source = "ELH p.171", reason = "Prismatic Dragon Mature Adult natural armor" } },
+]
+summary = "Colossal Dragon (Light) (CR 43; fly 300 ft. clumsy; Deflecting Force +17 AC). 70-ft. Prismatic Spray breath (DC 53), Frightful Presence (DC 53), Casts as 23rd-level Sorcerer, SR 60, DR 20/epic."
+page = 171
+
+[[races]]
+id = "Dragon (Prismatic Old)"
+name = "Prismatic Dragon, Old"
+size = "C"
+speed_feet = 60
+creature_type = "Dragon"
+subtypes = ["Light"]
+ability_adjustments = { STR = 46, CON = 38, INT = 38, WIS = 38, CHA = 38 }
+vision = ["Blindsense (60 ft.)", "Darkvision (120 ft.)", "Low-Light"]
+playability = "non_playable"
+racial_hd = 58
+racial_hit_die = 12
+damage_reduction = ["20/epic"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 57, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "ELH p.171", reason = "Prismatic Dragon Old natural armor" } } }, source = { source = "ELH p.171", reason = "Prismatic Dragon Old natural armor" } },
+]
+summary = "Colossal Dragon (Light) (CR 48; fly 300 ft. clumsy; Deflecting Force +19 AC). 70-ft. Prismatic Spray breath (DC 58), Frightful Presence (DC 58), Casts as 26th-level Sorcerer, Sunburst 3/day, SR 66, DR 20/epic."
+page = 171
+
+[[races]]
+id = "Dragon (Prismatic Very Old)"
+name = "Prismatic Dragon, Very Old"
+size = "C"
+speed_feet = 60
+creature_type = "Dragon"
+subtypes = ["Light"]
+ability_adjustments = { STR = 50, CON = 42, INT = 42, WIS = 42, CHA = 42 }
+vision = ["Blindsense (60 ft.)", "Darkvision (120 ft.)", "Low-Light"]
+playability = "non_playable"
+racial_hd = 63
+racial_hit_die = 12
+damage_reduction = ["25/epic"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 62, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "ELH p.171", reason = "Prismatic Dragon Very Old natural armor" } } }, source = { source = "ELH p.171", reason = "Prismatic Dragon Very Old natural armor" } },
+]
+summary = "Colossal Dragon (Light) (CR 52; fly 300 ft. clumsy; Deflecting Force +21 AC). 70-ft. Prismatic Spray breath (DC 62), Frightful Presence (DC 62), Casts as 29th-level Sorcerer, SR 68, DR 25/epic."
+page = 171
+
+[[races]]
+id = "Dragon (Prismatic Ancient)"
+name = "Prismatic Dragon, Ancient"
+size = "C"
+speed_feet = 60
+creature_type = "Dragon"
+subtypes = ["Light"]
+ability_adjustments = { STR = 54, CON = 46, INT = 46, WIS = 46, CHA = 46 }
+vision = ["Blindsense (60 ft.)", "Darkvision (120 ft.)", "Low-Light"]
+playability = "non_playable"
+racial_hd = 68
+racial_hit_die = 12
+damage_reduction = ["25/epic"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 67, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "ELH p.171", reason = "Prismatic Dragon Ancient natural armor" } } }, source = { source = "ELH p.171", reason = "Prismatic Dragon Ancient natural armor" } },
+]
+summary = "Colossal (Colossal+) Dragon (Light) (CR 57; Space/Reach 40 ft./30 ft. bite, 20 ft. claws; fly 350 ft. clumsy; Deflecting Force +23 AC). 90-ft. Prismatic Spray breath (DC 67), Frightful Presence (DC 67), Casts as 32nd-level Sorcerer, Prismatic Wall 3/day, SR 74, DR 25/epic."
+page = 171
+
+[[races]]
+id = "Dragon (Prismatic Wyrm)"
+name = "Prismatic Dragon, Wyrm"
+size = "C"
+speed_feet = 60
+creature_type = "Dragon"
+subtypes = ["Light"]
+ability_adjustments = { STR = 58, CON = 50, INT = 50, WIS = 50, CHA = 50 }
+vision = ["Blindsense (60 ft.)", "Darkvision (120 ft.)", "Low-Light"]
+playability = "non_playable"
+racial_hd = 73
+racial_hit_die = 12
+damage_reduction = ["25/epic"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 72, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "ELH p.171", reason = "Prismatic Dragon Wyrm natural armor" } } }, source = { source = "ELH p.171", reason = "Prismatic Dragon Wyrm natural armor" } },
+]
+summary = "Colossal (Colossal+) Dragon (Light) (CR 61; Space/Reach 40 ft./30 ft. bite, 20 ft. claws; fly 350 ft. clumsy; Deflecting Force +25 AC). 90-ft. Prismatic Spray breath (DC 71), Frightful Presence (DC 71), Casts as 35th-level Sorcerer, SR 80, DR 25/epic."
+page = 171
+
+[[races]]
+id = "Dragon (Prismatic Great Wyrm)"
+name = "Prismatic Dragon, Great Wyrm"
+size = "C"
+speed_feet = 60
+creature_type = "Dragon"
+subtypes = ["Light"]
+ability_adjustments = { STR = 62, CON = 54, INT = 54, WIS = 54, CHA = 54 }
+vision = ["Blindsense (60 ft.)", "Darkvision (120 ft.)", "Low-Light"]
+playability = "non_playable"
+racial_hd = 78
+racial_hit_die = 12
+damage_reduction = ["25/epic"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 77, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "ELH p.171", reason = "Prismatic Dragon Great Wyrm natural armor" } } }, source = { source = "ELH p.171", reason = "Prismatic Dragon Great Wyrm natural armor" } },
+]
+summary = "Colossal (Colossal+) Dragon (Light) (CR 66; Space/Reach 40 ft./30 ft. bite, 20 ft. claws; fly 350 ft. clumsy; Deflecting Force +27 AC). 90-ft. Prismatic Spray breath (DC 76), Frightful Presence (DC 76), Casts as 38th-level Sorcerer, Prismatic Sphere 3/day, SR 86, DR 25/epic."
+page = 171
+
+# ------------------------------------------------------------------------------
+# Section 3: Epic Monsters A–Z & Playable Mercane (52, ELH pp. 173–229)
+# ------------------------------------------------------------------------------
+
+[[races]]
+id = "Behemoth (Eagle)"
+name = "Behemoth Eagle"
+size = "C"
+speed_feet = 20
+creature_type = "Outsider"
+subtypes = ["Extraplanar"]
+ability_adjustments = { STR = 14, DEX = 24, CON = 12, INT = 6, WIS = 8, CHA = 6 }
+vision = ["Darkvision (60 ft.)", "Low-Light"]
+playability = "non_playable"
+racial_hd = 21
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 10, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "ELH p.173", reason = "Behemoth Eagle natural armor" } } }, source = { source = "ELH p.173", reason = "Behemoth Eagle natural armor" } },
+]
+summary = "Colossal Outsider (Extraplanar) (CR 18; fly 160 ft. average; Space/Reach 30 ft./20 ft.). Primeval celestial-scale raptor with 2 claws (2d8+7) and bite (4d6+3), Evasion, +16 racial Spot, Whirlwind/Chain Lightning SLAs, SR 30."
+page = 173
+
+[[races]]
+id = "Behemoth (Gorilla)"
+name = "Behemoth Gorilla"
+size = "H"
+speed_feet = 60
+creature_type = "Outsider"
+subtypes = ["Extraplanar"]
+ability_adjustments = { STR = 20, DEX = 16, CON = 24, INT = -4, WIS = 4, CHA = 2 }
+vision = ["Darkvision (60 ft.)", "Low-Light", "Scent"]
+playability = "non_playable"
+racial_hd = 21
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 22, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "ELH p.173", reason = "Behemoth Gorilla natural armor" } } }, source = { source = "ELH p.173", reason = "Behemoth Gorilla natural armor" } },
+]
+summary = "Huge Outsider (Extraplanar) (CR 19; climb 30 ft.; Space/Reach 15 ft./15 ft.). Primeval ape with 2 claws (2d6+10), bite (2d8+5), Rend (4d6+15), Stunning Roar, SR 30."
+page = 173
+
+[[races]]
+id = "Brachyurus"
+name = "Brachyurus"
+size = "L"
+speed_feet = 80
+creature_type = "Magical Beast"
+subtypes = []
+ability_adjustments = { STR = 20, DEX = 28, CON = 36, INT = 8, WIS = 22, CHA = 8 }
+vision = ["Blindsight (120 ft.)", "Darkvision (60 ft.)", "Low-Light", "Scent"]
+playability = "non_playable"
+racial_hd = 38
+racial_hit_die = 10
+damage_reduction = ["10/epic"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 17, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "ELH p.174", reason = "Brachyurus natural armor" } } }, source = { source = "ELH p.174", reason = "Brachyurus natural armor" } },
+]
+summary = "Large Magical Beast (CR 23). Apex badlands wolf-hunter with 2 claws (2d6+10), bite (2d8+5), Pounce, Savage (extra attacks against prone/tripped prey), Frightful Howl (60 ft., Will DC 33), Fast Healing 10, Acid/Cold/Electricity/Fire/Sonic Resistance 20, SR 32, DR 10/epic."
+page = 174
+
+[[races]]
+id = "Colossus (Flesh)"
+name = "Flesh Colossus"
+size = "C"
+speed_feet = 40
+creature_type = "Construct"
+subtypes = []
+ability_adjustments = { STR = 24, DEX = -4, CHA = -9 }
+vision = ["Darkvision (60 ft.)", "Low-Light"]
+playability = "non_playable"
+racial_hd = 100
+racial_hit_die = 10
+damage_reduction = ["15/epic and adamantine"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 25, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "ELH p.175", reason = "Flesh Colossus natural armor" } } }, source = { source = "ELH p.175", reason = "Flesh Colossus natural armor" } },
+]
+summary = "Colossal Construct (CR 27; 70-ft. stitched corpse titan; Space/Reach 30 ft./30 ft.). Radiates a 100-ft. Antimagic Field, 2 slams (4d6+12 + negative level) and Stomp, DR 15/epic and adamantine."
+page = 175
+
+[[races]]
+id = "Colossus (Iron)"
+name = "Iron Colossus"
+size = "C"
+speed_feet = 50
+creature_type = "Construct"
+subtypes = []
+ability_adjustments = { STR = 70, DEX = -4, WIS = 2, CHA = -9 }
+vision = ["Darkvision (60 ft.)", "Low-Light"]
+playability = "non_playable"
+racial_hd = 96
+racial_hit_die = 10
+damage_reduction = ["20/epic and adamantine"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 60, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "ELH p.176", reason = "Iron Colossus natural armor" } } }, source = { source = "ELH p.176", reason = "Iron Colossus natural armor" } },
+]
+summary = "Colossal Construct (CR 33; Space/Reach 30 ft./30 ft.). Radiates a 100-ft. Antimagic Field, 2 slams (6d8+35), poison gas breath (30-ft. cube, 1d4/3d4 Con), Rustproof, fire heals HP, DR 20/epic and adamantine."
+page = 176
+
+[[races]]
+id = "Colossus (Stone)"
+name = "Stone Colossus"
+size = "C"
+speed_feet = 40
+creature_type = "Construct"
+subtypes = []
+ability_adjustments = { STR = 60, DEX = -6, CHA = -9 }
+vision = ["Darkvision (60 ft.)", "Low-Light"]
+playability = "non_playable"
+racial_hd = 64
+racial_hit_die = 10
+damage_reduction = ["10/epic and adamantine"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 45, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "ELH p.176", reason = "Stone Colossus natural armor" } } }, source = { source = "ELH p.176", reason = "Stone Colossus natural armor" } },
+]
+summary = "Colossal Construct (CR 24; Space/Reach 30 ft./30 ft.). Fortress-sized granite guardian radiating a 100-ft. Antimagic Field, 2 slams (4d10+30) and Shatter melee pulse, DR 10/epic and adamantine."
+page = 176
+
+[[races]]
+id = "Demilich"
+name = "Demilich (Sample 21st-Level Wizard)"
+size = "D"
+speed_feet = 0
+creature_type = "Undead"
+subtypes = []
+ability_adjustments = { DEX = 4, INT = 22, WIS = 14, CHA = 10 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 21
+racial_hit_die = 12
+damage_reduction = ["15/epic and bludgeoning"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 5, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "ELH p.178", reason = "Demilich skull natural armor" } } }, source = { source = "ELH p.178", reason = "Demilich skull natural armor" } },
+]
+summary = "Diminutive Undead (CR 29; fly 180 ft. perfect; +21 insight AC). Gem-studded lich skull with Trap the Soul (8 soul gems, Fort DC 36), 10d6+20 paralyzing touch, Perfect Automatic Still Spell, Magic Immunity (except Shatter/Dispel Evil/Holy Smite), Turn Resistance +20, DR 15/epic and bludgeoning."
+page = 178
+
+[[races]]
+id = "Devastation Beetle"
+name = "Devastation Beetle"
+size = "C"
+speed_feet = 70
+creature_type = "Vermin"
+subtypes = ["Mindless"]
+ability_adjustments = { STR = 32, DEX = 20, CON = 36, CHA = -2 }
+vision = ["Darkvision (300 ft.)"]
+playability = "non_playable"
+racial_hd = 128
+racial_hit_die = 8
+damage_reduction = ["20/-"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 60, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "ELH p.180", reason = "Devastation Beetle natural armor" } } }, source = { source = "ELH p.180", reason = "Devastation Beetle natural armor" } },
+]
+summary = "Colossal Vermin (CR 50; Space/Reach 50 ft./40 ft.). World-crushing beetle with bite (25d10+24), Trample (30d10+24, Reflex DC 90), 60-ft. Acid Cloud (6d6 acid/round), SR 60, DR 20/—."
+page = 180
+
+[[races]]
+id = "Devastation Centipede"
+name = "Devastation Centipede"
+size = "C"
+speed_feet = 80
+creature_type = "Vermin"
+subtypes = ["Mindless"]
+ability_adjustments = { STR = 22, DEX = 26, CON = 18, CHA = -8 }
+vision = ["Darkvision (300 ft.)"]
+playability = "non_playable"
+racial_hd = 128
+racial_hit_die = 8
+damage_reduction = ["10/-"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 40, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "ELH p.179", reason = "Devastation Centipede natural armor" } } }, source = { source = "ELH p.179", reason = "Devastation Centipede natural armor" } },
+]
+summary = "Colossal Vermin (CR 39; climb 80 ft.; Space/Reach 50 ft./40 ft.). Mile-spanning centipede with bite (16d10+16 + poison: Fort DC 83, 2d12/2d12 Dex), SR 50, DR 10/—."
+page = 179
+
+[[races]]
+id = "Devastation Scorpion"
+name = "Devastation Scorpion"
+size = "C"
+speed_feet = 100
+creature_type = "Vermin"
+subtypes = ["Mindless"]
+ability_adjustments = { STR = 28, DEX = 24, CON = 22, CHA = -8 }
+vision = ["Darkvision (300 ft.)", "Tremorsense (300 ft.)"]
+playability = "non_playable"
+racial_hd = 128
+racial_hit_die = 8
+damage_reduction = ["15/-"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 46, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "ELH p.180", reason = "Devastation Scorpion natural armor" } } }, source = { source = "ELH p.180", reason = "Devastation Scorpion natural armor" } },
+]
+summary = "Colossal Vermin (CR 42; Space/Reach 50 ft./40 ft.). 2 claws (12d10+19 + Improved Grab/Constrict) and sting (10d10+9 + poison: Fort DC 85, 2d12/2d12 Con), SR 50, DR 15/—."
+page = 180
+
+[[races]]
+id = "Devastation Spider (Hunting)"
+name = "Devastation Spider, Hunting"
+size = "C"
+speed_feet = 80
+creature_type = "Vermin"
+subtypes = ["Mindless"]
+ability_adjustments = { STR = 26, DEX = 28, CON = 20, CHA = -8 }
+vision = ["Darkvision (300 ft.)", "Tremorsense (300 ft.)"]
+playability = "non_playable"
+racial_hd = 128
+racial_hit_die = 8
+damage_reduction = ["10/-"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 42, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "ELH p.180", reason = "Devastation Spider natural armor" } } }, source = { source = "ELH p.180", reason = "Devastation Spider natural armor" } },
+]
+summary = "Colossal Vermin (CR 41; climb 40 ft.; Space/Reach 50 ft./40 ft.). Leaping devastation arachnid (+60 Jump) with bite (16d10+27 + poison: Fort DC 84, 2d12/2d12 Str) and web/cocoon, SR 50, DR 10/—."
+page = 180
+
+[[races]]
+id = "Devastation Spider (Web-Spinning)"
+name = "Devastation Spider, Web-Spinning"
+size = "C"
+speed_feet = 60
+creature_type = "Vermin"
+subtypes = ["Mindless"]
+ability_adjustments = { STR = 26, DEX = 28, CON = 20, CHA = -8 }
+vision = ["Darkvision (300 ft.)", "Tremorsense (300 ft.)"]
+playability = "non_playable"
+racial_hd = 128
+racial_hit_die = 8
+damage_reduction = ["10/-"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 42, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "ELH p.180", reason = "Devastation Spider natural armor" } } }, source = { source = "ELH p.180", reason = "Devastation Spider natural armor" } },
+]
+summary = "Colossal Vermin (CR 41; climb 40 ft.; Space/Reach 50 ft./40 ft.). Spins city-snaring webs (Escape Artist DC 76, Break DC 80, 120 HP) with bite (16d10+27 + poison: Fort DC 84, 2d12/2d12 Str), SR 50, DR 10/—."
+page = 180
+
+[[races]]
+id = "Elemental (Air Primal)"
+name = "Air Elemental, Primal"
+size = "C"
+speed_feet = 0
+creature_type = "Elemental"
+subtypes = ["Air", "Extraplanar"]
+ability_adjustments = { STR = 22, DEX = 32, CON = 18, INT = -2, WIS = 2, CHA = 2 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 64
+racial_hit_die = 8
+damage_reduction = ["15/-"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 48, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "ELH p.182", reason = "Primal Air Elemental natural armor" } } }, source = { source = "ELH p.182", reason = "Primal Air Elemental natural armor" } },
+]
+summary = "Colossal Elemental (Air, Extraplanar) (CR 35; fly 100 ft. perfect; Space/Reach 30 ft./30 ft.). 2 slams (4d8+11), Air Mastery, Whirlwind (up to 60 ft. high, 4d8, DC 53), SR 42, DR 15/—."
+page = 182
+
+[[races]]
+id = "Elemental (Earth Primal)"
+name = "Earth Elemental, Primal"
+size = "C"
+speed_feet = 20
+creature_type = "Elemental"
+subtypes = ["Earth", "Extraplanar"]
+ability_adjustments = { STR = 32, DEX = -2, CON = 20, INT = -2, WIS = 2, CHA = 2 }
+vision = ["Darkvision (60 ft.)", "Tremorsense (60 ft.)"]
+playability = "non_playable"
+racial_hd = 64
+racial_hit_die = 8
+damage_reduction = ["15/-"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 48, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "ELH p.182", reason = "Primal Earth Elemental natural armor" } } }, source = { source = "ELH p.182", reason = "Primal Earth Elemental natural armor" } },
+]
+summary = "Colossal Elemental (Earth, Extraplanar) (CR 35; burrow 40 ft.; Space/Reach 30 ft./30 ft.). 2 slams (4d10+16), Earth Mastery, Earth Glide, Push, SR 42, DR 15/—."
+page = 182
+
+[[races]]
+id = "Elemental (Fire Primal)"
+name = "Fire Elemental, Primal"
+size = "C"
+speed_feet = 50
+creature_type = "Elemental"
+subtypes = ["Extraplanar", "Fire"]
+ability_adjustments = { STR = 22, DEX = 28, CON = 18, INT = -2, WIS = 2, CHA = 2 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 64
+racial_hit_die = 8
+damage_reduction = ["15/-"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 48, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "ELH p.183", reason = "Primal Fire Elemental natural armor" } } }, source = { source = "ELH p.183", reason = "Primal Fire Elemental natural armor" } },
+]
+summary = "Colossal Elemental (Extraplanar, Fire) (CR 35; Space/Reach 30 ft./30 ft.). 2 slams (4d8+11 + 4d8 fire), Burn (Reflex DC 51), Fire Immunity, Cold Vulnerability, SR 42, DR 15/—."
+page = 183
+
+[[races]]
+id = "Elemental (Water Primal)"
+name = "Water Elemental, Primal"
+size = "C"
+speed_feet = 20
+creature_type = "Elemental"
+subtypes = ["Extraplanar", "Water"]
+ability_adjustments = { STR = 32, DEX = 28, CON = 20, INT = -2, WIS = 2, CHA = 2 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 64
+racial_hit_die = 8
+damage_reduction = ["15/-"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 48, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "ELH p.183", reason = "Primal Water Elemental natural armor" } } }, source = { source = "ELH p.183", reason = "Primal Water Elemental natural armor" } },
+]
+summary = "Colossal Elemental (Extraplanar, Water) (CR 35; swim 90 ft.; Space/Reach 30 ft./30 ft.). 2 slams (4d10+16), Water Mastery, Drench, Vortex (4d8, DC 58), SR 42, DR 15/—."
+page = 183
+
+[[races]]
+id = "Genius Loci"
+name = "Genius Loci"
+size = "C"
+speed_feet = 5
+creature_type = "Ooze"
+subtypes = []
+ability_adjustments = { STR = 40, DEX = -4, CON = 40, WIS = 14, CHA = 16 }
+vision = ["Blindsight (2000 ft.)"]
+playability = "non_playable"
+racial_hd = 70
+racial_hit_die = 10
+summary = "Colossal Ooze (CR 30; burrow 5 ft.; sentient living landscape over 1 mile wide). Emulates the mind and spell-like capabilities of an enslaved inhabitant (Enslave, Will DC 53), 10 slams (4d10+20) + Improved Grab/Constrict, Fast Healing 50, Ooze traits."
+page = 184
+
+[[races]]
+id = "Gibbering Orb"
+name = "Gibbering Orb"
+size = "H"
+speed_feet = 5
+creature_type = "Aberration"
+subtypes = []
+ability_adjustments = { STR = 22, DEX = 24, CON = 16, INT = 30, WIS = 14, CHA = 12 }
+vision = ["All-Around Vision", "Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 27
+racial_hit_die = 8
+damage_reduction = ["10/epic"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 16, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "ELH p.185", reason = "Gibbering Orb natural armor" } } }, source = { source = "ELH p.185", reason = "Gibbering Orb natural armor" } },
+]
+summary = "Huge Aberration (CR 27; fly 20 ft. good; +12 insight AC). Floating mass of eyes and mouths firing 24 eye rays/round (Cone of Cold, Disintegrate,Dominate Monster, Energy Drain, Finger of Death, Flesh to Stone, Greater Dispel Magic, Harm, Hold Monster, Horrid Wilting, Implosion, Inflict Critical Wounds, Lightning Bolt, Magic Missile, Polar Ray, Power Word Blind/Kill/Stun, Prismatic Spray, Scorching Ray, Slay Living, Slow, Temporal Stasis, Wail of the Banshee), 12 bites + Swallow Whole + Spell Suck (steals victim's known spells), 60-ft. Gibbering (Insanity DC 24), SR 37, DR 10/epic."
+page = 185
+
+[[races]]
+id = "Gloom"
+name = "Gloom"
+size = "M"
+speed_feet = 30
+creature_type = "Monstrous Humanoid"
+subtypes = []
+ability_adjustments = { STR = 22, DEX = 36, CON = 18, INT = 16, WIS = 14, CHA = 20 }
+vision = ["Blindsight (60 ft.)", "Darkvision (60 ft.)", "Low-Light"]
+playability = "non_playable"
+racial_hd = 25
+racial_hit_die = 8
+damage_reduction = ["10/epic"]
+summary = "Medium Monstrous Humanoid (CR 25; +12 insight AC). Silent shadow-cloaked assassin with +5 keen human-dread dagger, Sneak Attack +13d6, Opportunist, Fear Gaze (30 ft., Will DC 27), Quiescence (permanent Silence), Shadow Walk at will, SR 35, DR 10/epic."
+page = 186
+
+[[races]]
+id = "Golem (Adamantine)"
+name = "Adamantine Golem"
+size = "H"
+speed_feet = 20
+creature_type = "Construct"
+subtypes = []
+ability_adjustments = { STR = 40, DEX = -2, CHA = -9 }
+vision = ["Darkvision (60 ft.)", "Low-Light"]
+playability = "non_playable"
+racial_hd = 54
+racial_hit_die = 10
+damage_reduction = ["20/epic and adamantine"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 30, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "ELH p.187", reason = "Adamantine Golem natural armor" } } }, source = { source = "ELH p.187", reason = "Adamantine Golem natural armor" } },
+]
+summary = "Huge Construct (CR 25; Space/Reach 15 ft./15 ft.). Nearly indestructible juggernaut with 2 slams (6d10+20), Trample (6d10+30, Reflex DC 57), Immunity to Magic (no spells affect it except caster's own maintenance), DR 20/epic and adamantine."
+page = 187
+
+[[races]]
+id = "Golem (Mithral)"
+name = "Mithral Golem"
+size = "H"
+speed_feet = 40
+creature_type = "Construct"
+subtypes = []
+ability_adjustments = { STR = 28, DEX = 8, CHA = -9 }
+vision = ["Darkvision (60 ft.)", "Low-Light"]
+playability = "non_playable"
+racial_hd = 36
+racial_hit_die = 10
+damage_reduction = ["15/epic and adamantine"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 26, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "ELH p.187", reason = "Mithral Golem natural armor" } } }, source = { source = "ELH p.187", reason = "Mithral Golem natural armor" } },
+]
+summary = "Huge Construct (CR 21; Space/Reach 15 ft./15 ft.). Quicksilver construct with Alacrity (extra standard action every round as continuous Haste), 2 slams (4d10+14), Immunity to Magic (Slow suppresses Alacrity for 2d6 rounds; Haste heals), DR 15/epic and adamantine."
+page = 187
+
+[[races]]
+id = "Ha-Naga"
+name = "Ha-Naga"
+size = "C"
+speed_feet = 60
+creature_type = "Aberration"
+subtypes = []
+ability_adjustments = { STR = 16, DEX = 28, CON = 22, INT = 24, WIS = 20, CHA = 26 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 20
+racial_hit_die = 8
+damage_reduction = ["5/epic"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 24, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "ELH p.189", reason = "Ha-Naga natural armor" } } }, source = { source = "ELH p.189", reason = "Ha-Naga natural armor" } },
+]
+summary = "Colossal Aberration (CR 22; fly 120 ft. perfect; Space/Reach 30 ft./20 ft.). Sovereign serpent-sorcerer casting spells as a 21st-level Sorcerer (with Epic Spellcasting), Charming Gaze (90 ft., Will DC 28, Mass Charm Monster), Coil Whip (4d6+8 + Improved Grab/Constrict), Bite + Poison (2d8 Con, DC 26), Chameleon (+8 Hide), SR 30, DR 5/epic."
+page = 189
+
+[[races]]
+id = "Hagunemnon"
+name = "Hagunemnon (Protean)"
+size = "L"
+speed_feet = 50
+creature_type = "Aberration"
+subtypes = ["Shapechanger"]
+ability_adjustments = { STR = 42, DEX = 26, CON = 28, INT = 10, WIS = 12, CHA = 24 }
+vision = ["Blindsight (60 ft.)", "Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 44
+racial_hit_die = 8
+damage_reduction = ["10/epic"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 28, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "ELH p.190", reason = "Hagunemnon natural armor" } } }, source = { source = "ELH p.190", reason = "Hagunemnon natural armor" } },
+]
+summary = "Large Aberration (Shapechanger) (CR 29; +12 insight AC). Constantly mutating protean able to simultaneously combine the extraordinary abilities of up to 4 creatures per round via Alter Shape, Destabilize Form (2d4 Cha drain + stun on slam hit, Fort DC 46), Psionics/SLAs, Regeneration 50 (electricity/sonic), Immunities to critical hits/flanking/polymorph, SR 39, DR 10/epic."
+page = 190
+
+[[races]]
+id = "Hoary Hunter"
+name = "Hoary Hunter"
+size = "M"
+speed_feet = 30
+creature_type = "Fey"
+subtypes = ["Cold"]
+ability_adjustments = { STR = 28, DEX = 22, CON = 26, INT = 10, WIS = 12, CHA = 16 }
+vision = ["Low-Light", "True Seeing"]
+playability = "non_playable"
+racial_hd = 46
+racial_hit_die = 6
+damage_reduction = ["10/epic and cold iron"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 10, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "ELH p.191", reason = "Hoary Hunter natural armor" } } }, source = { source = "ELH p.191", reason = "Hoary Hunter natural armor" } },
+]
+summary = "Medium Fey (Cold) (CR 25; +8 insight AC). Relentless Unseelie winter huntsman wielding a +6 keen icy blast greatsword (that binds slain prey's soul as Trap the Soul, DC 41), riding a Hoary Steed, Plane Shift/Discern Location at will, Fast Healing 10, SR 36, DR 10/epic and cold iron."
+page = 191
+
+[[races]]
+id = "Hoary Steed"
+name = "Hoary Steed"
+size = "L"
+speed_feet = 40
+creature_type = "Magical Beast"
+subtypes = ["Cold"]
+ability_adjustments = { STR = 12, DEX = 8, CON = 6, INT = -4, WIS = 2, CHA = 4 }
+vision = ["Darkvision (60 ft.)", "Low-Light"]
+playability = "non_playable"
+racial_hd = 12
+racial_hit_die = 10
+damage_reduction = ["5/magic and cold iron"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 10, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "ELH p.192", reason = "Hoary Steed natural armor" } } }, source = { source = "ELH p.192", reason = "Hoary Steed natural armor" } },
+]
+summary = "Large Magical Beast (Cold) (CR 9; fly 90 ft. good, Air Walk continuous). Rime-maned mount of the Hoary Hunter with Misty Breath (Obscuring Mist/Solid Fog), Astral Projection/Etherealness/Plane Shift with rider, SR 20, DR 5/magic and cold iron."
+page = 192
+
+[[races]]
+id = "Hunefer"
+name = "Hunefer"
+size = "M"
+speed_feet = 100
+creature_type = "Undead"
+subtypes = []
+ability_adjustments = { STR = 36, DEX = 24, INT = 8, WIS = 28, CHA = 26 }
+vision = ["Blindsight (120 ft.)", "Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 50
+racial_hit_die = 12
+damage_reduction = ["10/-"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 20, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "ELH p.193", reason = "Hunefer natural armor" } } }, source = { source = "ELH p.193", reason = "Hunefer natural armor" } },
+]
+summary = "Medium Undead (CR 25). Mummified demigod corpse with Despair aura (60 ft., Will DC 43 paralyzes 1d4 rounds), 2 slams (3d6+18 + Hunefer Rot: supernatural instant-incubation disease dealing 1d6 Con drain/round, Fort DC 43), Displacement (50% miss), Fast Healing 30, SR 37, DR 10/—."
+page = 193
+
+[[races]]
+id = "Lavawight"
+name = "Lavawight"
+size = "M"
+speed_feet = 60
+creature_type = "Undead"
+subtypes = ["Fire"]
+ability_adjustments = { STR = 42, DEX = 16, WIS = 12, CHA = 18 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 32
+racial_hit_die = 12
+damage_reduction = ["10/-"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 28, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "ELH p.194", reason = "Lavawight natural armor" } } }, source = { source = "ELH p.194", reason = "Lavawight natural armor" } },
+]
+summary = "Medium Undead (Fire) (CR 23). Molten-bone undead dealing Blazefire on claw/skull-butt attacks (3d6 fire + Fort DC 30 or victim's blood boils for 4d8 permanent HP drain/round), Heat Aura, Rend, Fire Immunity, Turn Resistance +6, SR 34, DR 10/—."
+page = 194
+
+[[races]]
+id = "Legendary Bear"
+name = "Legendary Bear"
+size = "L"
+speed_feet = 50
+creature_type = "Animal"
+subtypes = []
+ability_adjustments = { STR = 26, DEX = 4, CON = 14, INT = -8, WIS = 6, CHA = 2 }
+vision = ["Low-Light", "Scent"]
+playability = "non_playable"
+racial_hd = 20
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 10, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "ELH p.195", reason = "Legendary Bear natural armor" } } }, source = { source = "ELH p.195", reason = "Legendary Bear natural armor" } },
+]
+summary = "Large Animal (CR 9). Mythic apex bear with 2 claws (2d6+13), bite (4d6+6), and Improved Grab."
+page = 195
+
+[[races]]
+id = "Legendary Tiger"
+name = "Legendary Tiger"
+size = "L"
+speed_feet = 50
+creature_type = "Animal"
+subtypes = []
+ability_adjustments = { STR = 22, DEX = 8, CON = 14, INT = -8, WIS = 4 }
+vision = ["Low-Light", "Scent"]
+playability = "non_playable"
+racial_hd = 26
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 10, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "ELH p.196", reason = "Legendary Tiger natural armor" } } }, source = { source = "ELH p.196", reason = "Legendary Tiger natural armor" } },
+]
+summary = "Large Animal (CR 10). Mythic apex tiger with 2 claws (2d6+11), bite (2d8+5), Pounce, Improved Grab, and 2 rakes (2d6+5)."
+page = 196
+
+[[races]]
+id = "LeShay"
+name = "LeShay"
+size = "M"
+speed_feet = 40
+creature_type = "Fey"
+subtypes = []
+ability_adjustments = { STR = 10, DEX = 34, CON = 26, INT = 22, WIS = 12, CHA = 36 }
+vision = ["Darkvision (60 ft.)", "Low-Light"]
+playability = "non_playable"
+racial_hd = 50
+racial_hit_die = 6
+damage_reduction = ["15/epic and cold iron"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 5, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "ELH p.196", reason = "LeShay natural armor" } } }, source = { source = "ELH p.196", reason = "LeShay natural armor" } },
+]
+summary = "Medium Fey (CR 28; +18 insight AC). Pre-multiverse fey lord manifesting twin +10 keen brilliant energy bastard swords from own life essence (Superior Two-Weapon Fighting), Charming Gaze (Will DC 53), Alter Self/Greater Dispel Magic/Heal/Greater Teleport at will, Fast Healing 10, SR 42, DR 15/epic and cold iron."
+page = 196
+
+[[races]]
+id = "Living Vault"
+name = "Living Vault"
+size = "C"
+speed_feet = 10
+creature_type = "Construct"
+subtypes = []
+ability_adjustments = { STR = 70, DEX = -4, WIS = 2, CHA = -9 }
+vision = ["Blindsight (120 ft.)", "Darkvision (60 ft.)", "Low-Light"]
+playability = "non_playable"
+racial_hd = 96
+racial_hit_die = 10
+damage_reduction = ["15/epic and adamantine"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 60, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "ELH p.198", reason = "Living Vault natural armor" } } }, source = { source = "ELH p.198", reason = "Living Vault natural armor" } },
+]
+summary = "Colossal Construct (CR 33; Space/Reach 30 ft./20 ft.). Extradimensional treasury construct with Safekeeping (sucks attackers into internal stasis cells as Imprisonment, Will DC 58), Recognition, Sending, Immunity to Magic, 2 slams (8d6+35), DR 15/epic and adamantine."
+page = 198
+
+[[races]]
+id = "Mercane"
+name = "Mercane"
+size = "L"
+speed_feet = 30
+creature_type = "Outsider"
+subtypes = ["Extraplanar", "Lawful"]
+ability_adjustments = { STR = 4, DEX = 4, CON = 6, INT = 10, WIS = 6, CHA = 4 }
+vision = ["Darkvision (60 ft.)"]
+favored_class = "Wizard"
+playability = "playable"
+racial_hd = 7
+racial_hit_die = 8
+level_adjustment = 7
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "ELH p.199", reason = "Mercane natural armor" } } }, source = { source = "ELH p.199", reason = "Mercane natural armor" } },
+]
+summary = "Large Outsider (Extraplanar, Lawful) (CR 5; 7d8 RHD + LA +7 = ECL 14; Space/Reach 10 ft./10 ft.). Blue-skinned planar magic-item merchant with Telepathy 100 ft., SR 25, +4 racial Appraise/Bluff/Sleight of Hand, and SLAs (3/day Dimension Door, Invisibility; 1/day Leomund's Secret Chest, Plane Shift; CL 14th). Favored Class: Wizard."
+page = 199
+
+[[races]]
+id = "Mu Spore"
+name = "Mu Spore"
+size = "C"
+speed_feet = 40
+creature_type = "Plant"
+subtypes = []
+ability_adjustments = { STR = 26, DEX = -6, CON = 18, INT = 8, WIS = 18, CHA = 18 }
+vision = ["Blindsight (240 ft.)", "Low-Light"]
+playability = "non_playable"
+racial_hd = 35
+racial_hit_die = 8
+damage_reduction = ["10/epic"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 28, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "ELH p.200", reason = "Mu Spore natural armor" } } }, source = { source = "ELH p.200", reason = "Mu Spore natural armor" } },
+]
+summary = "Colossal Plant (CR 21; Space/Reach 30 ft./30 ft.). Sentient fungal behemoth with 100-ft. Spore Cough cone (20d8 piercing/acid, Reflex DC 36 half, every 1d4 rounds), 4 sticky tendrils (2d6+13 + Improved Grab), bite (4d6+6 + Swallow Whole), Acid Resistance 20, Fast Healing 10, DR 10/epic."
+page = 200
+
+[[races]]
+id = "Neh-Thalggu"
+name = "Neh-Thalggu (Brain Collector)"
+size = "H"
+speed_feet = 60
+creature_type = "Aberration"
+subtypes = ["Extraplanar", "Incorporeal"]
+ability_adjustments = { DEX = 8, CON = 12, INT = 10, WIS = 10, CHA = 6 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 32
+racial_hit_die = 8
+damage_reduction = ["10/epic"]
+summary = "Huge Aberration (Extraplanar, Incorporeal) (CR 26; +8 deflection AC). Far Realm brain-harvesting arachnid storing up to 12 extracted humanoid brains (+1 Sorcerer caster level, +1 Int/Wis, and +2 Knowledge/Spellcraft per brain, casting up to 13th-level Sorcerer + extra spell slots), 10 head-tentacles + bite + poison, Confusion Aura (30 ft., Will DC 29), Fast Healing 10, SR 30, DR 10/epic."
+page = 201
+
+[[races]]
+id = "Prismasaurus"
+name = "Prismasaurus"
+size = "H"
+speed_feet = 30
+creature_type = "Magical Beast"
+subtypes = []
+ability_adjustments = { STR = 22, DEX = 14, CON = 18, INT = -6, WIS = 8 }
+vision = ["Darkvision (60 ft.)", "Low-Light", "Scent"]
+playability = "non_playable"
+racial_hd = 60
+racial_hit_die = 10
+damage_reduction = ["10/-"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 40, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "ELH p.206", reason = "Prismasaurus natural armor" } } }, source = { source = "ELH p.206", reason = "Prismasaurus natural armor" } },
+]
+summary = "Huge Magical Beast (CR 28; Space/Reach 15 ft./10 ft.). Crystalline-backed saurian refracting Prismatic Emanations every round as Prismatic Spray (save DC 49), Prismatic Blur (50% miss chance), Immunity to Poison and Prismatic effects, bite (4d6+11) + tail slap (6d6+5), SR 38, DR 10/—."
+page = 206
+
+[[races]]
+id = "Pseudonatural Troll"
+name = "Pseudonatural Troll"
+size = "L"
+speed_feet = 60
+creature_type = "Outsider"
+subtypes = ["Extraplanar"]
+ability_adjustments = { STR = 34, DEX = 14, CON = 22, INT = -4, WIS = 8, CHA = -4 }
+vision = ["Darkvision (90 ft.)", "Low-Light", "Scent"]
+playability = "non_playable"
+racial_hd = 6
+racial_hit_die = 8
+damage_reduction = ["5/epic"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 40, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "ELH p.211", reason = "Pseudonatural Troll natural armor" } } }, source = { source = "ELH p.211", reason = "Pseudonatural Troll natural armor" } },
+]
+summary = "Large Outsider (Extraplanar) (CR 21; sample 6-HD Troll with Epic Pseudonatural template). +15 insight attack bonus, 5 tentacle rakes (2d8+17) + Improved Grab + Rotting Constriction (2d4 Con drain/round), Rend (4d8+25), Regeneration 5 (acid/fire), Acid/Electricity Resistance 20, Blur/Dimension Door/Shield/Unhallow at will, SR 30, DR 5/epic."
+page = 211
+
+[[races]]
+id = "Ruin Swarm"
+name = "Ruin Swarm"
+size = "T"
+speed_feet = 20
+creature_type = "Vermin"
+subtypes = ["Mindless", "Swarm"]
+ability_adjustments = { STR = -8, DEX = 32, CON = 20, WIS = 12, CHA = 22 }
+vision = ["Blindsight (300 ft.)"]
+playability = "non_playable"
+racial_hd = 50
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "ELH p.212", reason = "Ruin Swarm natural armor" } } }, source = { source = "ELH p.212", reason = "Ruin Swarm natural armor" } },
+]
+summary = "Tiny Vermin (Swarm) (CR 23; climb 20 ft., fly 90 ft. perfect; Space/Reach 10 ft./0 ft.). Dense cloud of oozing, blistering vermin dealing 5d6 swarm damage (no attack roll), Distraction (Fort DC 45 nauseated), Blinding (20% concealment), Fast Healing 15, Swarm traits (immune to weapon damage)."
+page = 212
+
+[[races]]
+id = "Shadow of the Void"
+name = "Shadow of the Void"
+size = "L"
+speed_feet = 0
+creature_type = "Undead"
+subtypes = ["Cold", "Incorporeal"]
+ability_adjustments = { DEX = 18, INT = 6, WIS = 14, CHA = 20 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 35
+racial_hit_die = 12
+damage_reduction = ["10/epic"]
+summary = "Large Undead (Cold, Incorporeal) (CR 26; fly 60 ft. perfect; +15 deflection AC). Frozen negative-energy shade whose incorporeal touch deals 3d6 cold + Blightfire (3d6 permanent Con drain, Fort DC 37, and suppresses all victim's fire spells/abilities for 24 hr), Create Spawn, Cold Immunity, Turn Resistance +6, SR 36, DR 10/epic."
+page = 213
+
+[[races]]
+id = "Shape of Fire"
+name = "Shape of Fire"
+size = "L"
+speed_feet = 0
+creature_type = "Undead"
+subtypes = ["Fire", "Incorporeal"]
+ability_adjustments = { DEX = 18, INT = 6, WIS = 14, CHA = 20 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 35
+racial_hit_die = 12
+damage_reduction = ["10/epic"]
+summary = "Large Undead (Fire, Incorporeal) (CR 26; fly 60 ft. perfect; +15 deflection AC). Blazing incorporeal shade whose touch deals 2d6 fire + Blazefire (3d6 permanent Cha drain, Fort DC 37, and suppresses all victim's cold spells/abilities for 24 hr), Create Spawn, Fire Immunity, Turn Resistance +6, SR 36, DR 10/epic."
+page = 213
+
+[[races]]
+id = "Sirrush"
+name = "Sirrush"
+size = "L"
+speed_feet = 90
+creature_type = "Magical Beast"
+subtypes = []
+ability_adjustments = { STR = 32, DEX = 30, CON = 34, INT = 10, WIS = 28, CHA = 18 }
+vision = ["Blindsight (300 ft.)", "Darkvision (60 ft.)", "Low-Light", "Scent"]
+playability = "non_playable"
+racial_hd = 40
+racial_hit_die = 10
+damage_reduction = ["10/epic"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 20, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "ELH p.214", reason = "Sirrush natural armor" } } }, source = { source = "ELH p.214", reason = "Sirrush natural armor" } },
+]
+summary = "Large Magical Beast (CR 24). Scaled draconic-feline predator with 4 claws (2d6+16), bite (4d6+8), Pounce, Stunning Roar (60 ft., Fort DC 47), Headloss Resistance (survives Vorpal decapitation), Fast Healing 20, Acid/Cold/Electricity/Fire/Sonic Resistance 20, SR 39, DR 10/epic."
+page = 214
+
+[[races]]
+id = "Sirrush (Three-Headed)"
+name = "Three-Headed Sirrush"
+size = "L"
+speed_feet = 120
+creature_type = "Magical Beast"
+subtypes = []
+ability_adjustments = { STR = 36, DEX = 34, CON = 38, INT = 16, WIS = 32, CHA = 22 }
+vision = ["Blindsight (300 ft.)", "Darkvision (60 ft.)", "Low-Light", "Scent"]
+playability = "non_playable"
+racial_hd = 45
+racial_hit_die = 10
+damage_reduction = ["10/epic"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 24, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "ELH p.214", reason = "Three-Headed Sirrush natural armor" } } }, source = { source = "ELH p.214", reason = "Three-Headed Sirrush natural armor" } },
+]
+summary = "Large Magical Beast (CR 28). Three-headed paragon lineage of the Sirrush with 4 claws (2d8+18), 3 bites (4d6+9), Pounce, Stunning Roar (Fort DC 51), Superior Multiattack, Fast Healing 20, Resistance 30 to all 5 energies, SR 42, DR 10/epic."
+page = 214
+
+[[races]]
+id = "Slaad (White)"
+name = "White Slaad"
+size = "L"
+speed_feet = 40
+creature_type = "Outsider"
+subtypes = ["Chaotic", "Extraplanar"]
+ability_adjustments = { STR = 26, DEX = 16, CON = 26, INT = 16, WIS = 16, CHA = 16 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 24
+racial_hit_die = 8
+damage_reduction = ["15/epic and lawful"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 19, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "ELH p.218", reason = "White Slaad natural armor" } } }, source = { source = "ELH p.218", reason = "White Slaad natural armor" } },
+]
+summary = "Large Outsider (Chaotic, Extraplanar) (CR 21). Evolved Death Slaad gleaming with stark white entropy: 4 claws + bite + Chaos Spittle (10d8 chaotic damage to nonchaotic targets), Animate Objects/Chaos Hammer/Cloak of Chaos/Finger of Death/Greater Dispel Magic/Implosion/Power Word Kill/Word of Chaos SLAs, Fast Healing 15, Acid/Cold/Electricity/Fire Resistance 20, Sonic Immunity, Telepathy 100 ft., SR 32, DR 15/epic and lawful."
+page = 218
+
+[[races]]
+id = "Slaad (Black)"
+name = "Black Slaad"
+size = "H"
+speed_feet = 40
+creature_type = "Outsider"
+subtypes = ["Chaotic", "Extraplanar"]
+ability_adjustments = { STR = 32, DEX = 18, CON = 32, INT = 18, WIS = 18, CHA = 18 }
+vision = ["Darkvision (120 ft.)", "See in Deeper Darkness"]
+playability = "non_playable"
+racial_hd = 29
+racial_hit_die = 8
+damage_reduction = ["20/epic and lawful"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 27, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "ELH p.219", reason = "Black Slaad natural armor" } } }, source = { source = "ELH p.219", reason = "Black Slaad natural armor" } },
+]
+summary = "Huge Outsider (Chaotic, Extraplanar) (CR 25). Ultimate void-black slaad evolved from a White Slaad: Tongue of Darkness (4 claws + bite + ray/spittle dealing 16d8 chaotic/negative energy + obliteration), Deeper Darkness/Chaos Hammer/Cloak of Chaos/Implosion/Power Word Kill/Shatter/Symbol of Death/Word of Chaos SLAs (CL 25th), Summon Slaadi, Fast Healing 30, Sonic Immunity, Resistance 30 to acid/cold/electricity/fire, SR 36, DR 20/epic and lawful."
+page = 219
+
+[[races]]
+id = "Tayellah"
+name = "Tayellah"
+size = "G"
+speed_feet = 100
+creature_type = "Magical Beast"
+subtypes = []
+ability_adjustments = { STR = 22, DEX = 38, CON = 24, INT = 4, WIS = 22, CHA = 8 }
+vision = ["Blindsight (120 ft.)", "Darkvision (60 ft.)", "Low-Light", "Scent"]
+playability = "non_playable"
+racial_hd = 34
+racial_hit_die = 10
+damage_reduction = ["10/epic"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "ELH p.220", reason = "Tayellah natural armor" } } }, source = { source = "ELH p.220", reason = "Tayellah natural armor" } },
+]
+summary = "Gargantuan Magical Beast (CR 24; Space/Reach 20 ft./15 ft.). Six-limbed, four-headed serpentine feline with 6 claws (2d6+11), 4 bites (2d8+5 + poison: Fort DC 39, 2d8/2d8 Con), Pounce, Improved Grab, 2 rakes, Fast Healing 15, Concealing Mist Aura, SR 34, DR 10/epic."
+page = 220
+
+[[races]]
+id = "Thorciasid"
+name = "Thorciasid"
+size = "M"
+speed_feet = 70
+creature_type = "Aberration"
+subtypes = ["Extraplanar"]
+ability_adjustments = { STR = 12, DEX = 28, CON = 24, INT = 14, WIS = 18, CHA = 20 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 29
+racial_hit_die = 8
+damage_reduction = ["10/epic"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 18, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "ELH p.221", reason = "Thorciasid natural armor" } } }, source = { source = "ELH p.221", reason = "Thorciasid natural armor" } },
+]
+summary = "Medium Aberration (Extraplanar) (CR 22; fly 70 ft. good; +10 insight AC). Translucent blue energy-parasite insectoid with 2 antennae touches (2d4 Con drain + 2d4 negative levels, Fort DC 36), Dimensional Travel (Ethereal Jaunt/Plane Shift/Greater Teleport at will), Electricity Immunity, SR 34, DR 10/epic."
+page = 221
+
+[[races]]
+id = "Titan (Elder)"
+name = "Elder Titan"
+size = "C"
+speed_feet = 150
+creature_type = "Outsider"
+subtypes = ["Extraplanar"]
+ability_adjustments = { STR = 34, CON = 20, INT = 22, WIS = 26, CHA = 16 }
+vision = ["Darkvision (120 ft.)", "True Seeing"]
+playability = "non_playable"
+racial_hd = 70
+racial_hit_die = 8
+damage_reduction = ["20/epic"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 32, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "ELH p.221", reason = "Elder Titan natural armor" } } }, source = { source = "ELH p.221", reason = "Elder Titan natural armor" } },
+]
+summary = "Colossal Outsider (Extraplanar) (CR 30; 50-ft.-tall progenitor titan; Space/Reach 30 ft./30 ft.). Wields +5 Gargantuan/Colossal adamantine warhammer or casts spells as 29th-level Cleric AND 29th-level Wizard (with Knowledge/Magic/Travel/War domains and Epic Spellcasting), Gate/Meteor Swarm/Time Stop SLAs, SR 40, DR 20/epic."
+page = 221
+
+[[races]]
+id = "Treant (Elder)"
+name = "Elder Treant"
+size = "C"
+speed_feet = 60
+creature_type = "Plant"
+subtypes = []
+ability_adjustments = { STR = 38, DEX = -2, CON = 32, INT = 8, WIS = 22, CHA = 24 }
+vision = ["Low-Light"]
+playability = "non_playable"
+racial_hd = 50
+racial_hit_die = 8
+damage_reduction = ["10/-"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 40, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "ELH p.223", reason = "Elder Treant natural armor" } } }, source = { source = "ELH p.223", reason = "Elder Treant natural armor" } },
+]
+summary = "Colossal Plant (CR 25; Space/Reach 30 ft./30 ft.). Millennia-old forest sovereign casting spells as a 21st-level Druid (including Verdigris), Animate Trees (up to 6 Elder/normal Treants within 180 ft.), Triple Damage Against Objects, Trample (6d8+28), 2 slams (6d8+19), Fire Vulnerability, SR 29, DR 10/—."
+page = 223
+
+[[races]]
+id = "Umbral Blot"
+name = "Umbral Blot (Blackball)"
+size = "M"
+speed_feet = 0
+creature_type = "Construct"
+subtypes = ["Extraplanar"]
+ability_adjustments = { DEX = 20, INT = 4, WIS = 20, CHA = 20 }
+vision = ["Blindsight (500 ft.)"]
+playability = "non_playable"
+racial_hd = 57
+racial_hit_die = 10
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 20, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "ELH p.224", reason = "Umbral Blot natural armor" } } }, source = { source = "ELH p.224", reason = "Umbral Blot natural armor" } },
+]
+summary = "Medium Construct (Extraplanar) (CR 32; fly 90 ft. perfect; +20 insight AC). Sentient Sphere of Annihilation assassin whose Disintegrating Touch obliterates creatures/matter on contact (40d6 or instant annihilation as Sphere of Annihilation, Fort DC 43), Vortex, Planar Travel + Greater Teleport at will, Fast Healing 20, SR 44."
+page = 224
+
+[[races]]
+id = "Uvuudaum"
+name = "Uvuudaum"
+size = "L"
+speed_feet = 80
+creature_type = "Outsider"
+subtypes = ["Evil", "Extraplanar"]
+ability_adjustments = { STR = 28, DEX = 28, CON = 34, INT = 22, WIS = 28, CHA = 36 }
+vision = ["Blindsight (500 ft.)"]
+playability = "non_playable"
+racial_hd = 38
+racial_hit_die = 8
+damage_reduction = ["10/epic and good"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 29, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "ELH p.225", reason = "Uvuudaum natural armor" } } }, source = { source = "ELH p.225", reason = "Uvuudaum natural armor" } },
+]
+summary = "Large Outsider (Evil, Extraplanar) (CR 27; climb 40 ft.; +18 insight AC). Far Realm lord with head-spike touch dealing 2d4 permanent Wis drain (Will DC 47), Confusion Aura (30 ft., Will DC 47), Time Duplicate/Contingent Resurrection/Nailed to the Sky/Time Stop/Plane Shift SLAs, Regeneration 20 (good/electricity), SR 39, DR 10/epic and good."
+page = 225
+
+[[races]]
+id = "Vermiurge"
+name = "Vermiurge"
+size = "L"
+speed_feet = 50
+creature_type = "Aberration"
+subtypes = ["Extraplanar"]
+ability_adjustments = { STR = 24, DEX = 14, CON = 26, INT = 4, WIS = 30, CHA = 34 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 42
+racial_hit_die = 8
+damage_reduction = ["10/epic"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 24, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "ELH p.226", reason = "Vermiurge natural armor" } } }, source = { source = "ELH p.226", reason = "Vermiurge natural armor" } },
+]
+summary = "Large Aberration (Extraplanar) (CR 24; fly 90 ft. good). Chimeric vermin-lord surrounded by a permanent 50-ft. Concealing Aura of biting vermin (4d6/round + 20% concealment + Aura of Doom, Will DC 48), sting + poison (2d6 Str, DC 44), 6 pincers + bite, Fast Healing 10, SR 34, DR 10/epic."
+page = 226
+
+[[races]]
+id = "Winterwight"
+name = "Winterwight"
+size = "M"
+speed_feet = 60
+creature_type = "Undead"
+subtypes = ["Cold"]
+ability_adjustments = { STR = 42, DEX = 16, WIS = 12, CHA = 18 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 32
+racial_hit_die = 12
+damage_reduction = ["10/-"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 28, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "ELH p.227", reason = "Winterwight natural armor" } } }, source = { source = "ELH p.227", reason = "Winterwight natural armor" } },
+]
+summary = "Medium Undead (Cold) (CR 23). Black-ice-encased skeleton dealing Blightfire on claw/skull-butt attacks (3d6 cold + Fort DC 30 or black-fire necrosis dealing 1d6 Con drain/round until frozen solid), Cold Aura, Rend, Cold Immunity, Turn Resistance +6, SR 34, DR 10/—."
+page = 227
+
+[[races]]
+id = "Worm that Walks"
+name = "Worm that Walks (Sample 23rd-Level Wizard)"
+size = "M"
+speed_feet = 30
+creature_type = "Aberration"
+subtypes = []
+ability_adjustments = { DEX = 4, CON = 2, INT = 10, WIS = 2, CHA = -2 }
+vision = ["Blindsight (300 ft.)"]
+playability = "non_playable"
+racial_hd = 23
+racial_hit_die = 8
+summary = "Medium Aberration (CR 26; +20 insight AC; sample 23rd-level Wizard with Worm that Walks template). Writhing humanoid mass of worms/maggots retaining full epic wizardry, Slam + Engulf (100 HP swarm damage/round), Discorporate (dissolves into individual vermin to escape destruction), Frightful Presence, Immunity to Critical Hits and Flanking, SR 36."
+page = 228
+
+# ------------------------------------------------------------------------------
+# Section 4: Epic Monster Templates (4, ELH pp. 177, 208, 211, 228)
+# ------------------------------------------------------------------------------
+
+[[templates]]
+id = "Demilich"
+name = "Demilich"
+kind = "acquired"
+playability = "non_playable"
+cr_adjustment = 6
+ability_adjustments = { INT = 10, WIS = 10, CHA = 10 }
+damage_reduction = [
+  { value = "15/epic and bludgeoning" },
+]
+type_tags = ["Template", "Acquired", "Undead", "Epic"]
+requirements = [
+  { alignment = { allowed = ["LE", "NE", "CE"] } },
+  { character_level = { min = 21 } },
+]
+effects = [
+  { phase = "template", action = { action = "modify", modifier = { target = "SKILL.Hide", operation = "add", value = { numerator = 20, denominator = 1 }, bonus_type = "Racial", source = { source = "ELH p.177", reason = "Demilich racial skill bonus" } } }, source = { source = "ELH p.177", reason = "Demilich racial skill bonus" } },
+  { phase = "template", action = { action = "modify", modifier = { target = "SKILL.Listen", operation = "add", value = { numerator = 20, denominator = 1 }, bonus_type = "Racial", source = { source = "ELH p.177", reason = "Demilich racial skill bonus" } } }, source = { source = "ELH p.177", reason = "Demilich racial skill bonus" } },
+  { phase = "template", action = { action = "modify", modifier = { target = "SKILL.Move Silently", operation = "add", value = { numerator = 20, denominator = 1 }, bonus_type = "Racial", source = { source = "ELH p.177", reason = "Demilich racial skill bonus" } } }, source = { source = "ELH p.177", reason = "Demilich racial skill bonus" } },
+  { phase = "template", action = { action = "modify", modifier = { target = "SKILL.Sense Motive", operation = "add", value = { numerator = 20, denominator = 1 }, bonus_type = "Racial", source = { source = "ELH p.177", reason = "Demilich racial skill bonus" } } }, source = { source = "ELH p.177", reason = "Demilich racial skill bonus" } },
+  { phase = "template", action = { action = "modify", modifier = { target = "SKILL.Spot", operation = "add", value = { numerator = 20, denominator = 1 }, bonus_type = "Racial", source = { source = "ELH p.177", reason = "Demilich racial skill bonus" } } }, source = { source = "ELH p.177", reason = "Demilich racial skill bonus" } },
+]
+summary = "Acquired epic template for a 21st+ level Lich crafting 8 soul gems (CR +6; LA —): Diminutive skull/bone, fly 180 ft. (perfect), +HD insight AC/attack, +10 Int/Wis/Cha, Trap the Soul, 10d6+20 paralyzing touch, Perfect Automatic Still Spell, Automatic Quicken Spell, Blinding Speed, Tenacious Magic, Magic Immunity, Acid/Fire/Sonic Resistance 20, Turn Resistance +20, DR 15/epic and bludgeoning."
+page = 177
+
+[[templates]]
+id = "Paragon"
+name = "Paragon Creature"
+kind = "inherited"
+playability = "non_playable"
+cr_adjustment = 15
+ability_adjustments = { STR = 15, DEX = 15, CON = 15, INT = 15, WIS = 15, CHA = 15 }
+damage_reduction = [
+  { value = "10/epic" },
+]
+spell_resistance = "TL+25"
+type_tags = ["Template", "Inherited", "Epic"]
+effects = [
+  { phase = "template", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 12, denominator = 1 }, bonus_type = "Insight", source = { source = "ELH p.208", reason = "Paragon insight AC" } } }, source = { source = "ELH p.208", reason = "Paragon insight AC" } },
+  { phase = "template", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 12, denominator = 1 }, bonus_type = "Luck", source = { source = "ELH p.208", reason = "Paragon luck AC" } } }, source = { source = "ELH p.208", reason = "Paragon luck AC" } },
+  { phase = "template", action = { action = "modify", modifier = { target = "COMBAT.TOHIT", operation = "add", value = { numerator = 25, denominator = 1 }, bonus_type = "Luck", source = { source = "ELH p.208", reason = "Paragon luck attack" } } }, source = { source = "ELH p.208", reason = "Paragon luck attack" } },
+  { phase = "template", action = { action = "modify", modifier = { target = "SAVE.Fortitude,Reflex,Will", operation = "add", value = { numerator = 10, denominator = 1 }, bonus_type = "Insight", source = { source = "ELH p.208", reason = "Paragon insight saves" } } }, source = { source = "ELH p.208", reason = "Paragon insight saves" } },
+]
+summary = "Inherited epic template representing the supreme ideal of any creature (CR +15; LA —): max HP per HD +12 HP/HD, 3x all movement speeds, +12 insight and +12 luck AC, +25 luck on attack rolls, +20 luck on melee/thrown damage, +13 special attack DCs, +15 CL on SLAs, +15 to all 6 ability scores, +10 competence on all skills, +10 insight on all saves, Fast Healing 20, Cold/Fire Resistance 10, DR 10/epic, SR = CR + 25, 1 bonus feat."
+page = 208
+
+[[templates]]
+id = "Pseudonatural (Epic)"
+name = "Pseudonatural Creature (Epic)"
+kind = "inherited"
+playability = "non_playable"
+type_override = "Outsider"
+subtypes = ["Extraplanar"]
+ability_adjustments = { STR = 22, DEX = 10, CON = 10, WIS = 10 }
+stat_minimums = { INT = 3 }
+damage_reduction = [
+  { value = "5/epic", condition = { hit_dice = { max = 7 } } },
+  { value = "10/epic", condition = { hit_dice = { min = 8, max = 15 } } },
+  { value = "15/epic", condition = { hit_dice = { min = 16 } } },
+]
+spell_resistance = "HD*5"
+type_tags = ["Template", "Inherited", "Outsider", "Epic"]
+effects = [
+  { phase = "template", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 35, denominator = 1 }, bonus_type = "NaturalArmor.STACK", source = { source = "ELH p.211", reason = "Epic Pseudonatural natural armor" } } }, source = { source = "ELH p.211", reason = "Epic Pseudonatural natural armor" } },
+  { phase = "template", action = { action = "modify", modifier = { target = "COMBAT.TOHIT", operation = "add", value = { numerator = 15, denominator = 1 }, bonus_type = "Insight", source = { source = "ELH p.211", reason = "Epic Pseudonatural Constant Insight" } } }, source = { source = "ELH p.211", reason = "Epic Pseudonatural Constant Insight" } },
+]
+summary = "Inherited Far Realm epic template for corporeal creatures (CR +16 [1–6 HD], +13 [7–15 HD], or +10 [16+ HD]; LA —; disambiguated from Complete Arcane's non-epic Pseudonatural): Outsider (Extraplanar), 2x all speeds, +35 natural armor, Constant Insight (+15 insight on attacks, ignores concealment), tentacle rake attacks + Improved Grab + Rotting Constriction (2d4 permanent Con drain/round), Blur/Dimension Door/Shield/Unhallow at will (CL 20th), Acid/Electricity Resistance 15–35, DR 5–15/epic, SR = 5 x HD."
+page = 211
+
+[[templates]]
+id = "Worm that Walks"
+name = "Worm that Walks"
+kind = "acquired"
+playability = "non_playable"
+cr_adjustment = 3
+type_override = "Aberration"
+hit_die_override = "d8"
+vision = ["Blindsight (300 ft.)"]
+spell_resistance = "TL+10"
+type_tags = ["Template", "Acquired", "Aberration", "Epic"]
+effects = [
+  { phase = "template", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 20, denominator = 1 }, bonus_type = "Insight", source = { source = "ELH p.228", reason = "Worm that Walks insight AC" } } }, source = { source = "ELH p.228", reason = "Worm that Walks insight AC" } },
+  { phase = "template", action = { action = "modify", modifier = { target = "SKILL.Hide", operation = "add", value = { numerator = 20, denominator = 1 }, bonus_type = "Racial", source = { source = "ELH p.228", reason = "Worm that Walks racial bonus" } } }, source = { source = "ELH p.228", reason = "Worm that Walks racial bonus" } },
+  { phase = "template", action = { action = "modify", modifier = { target = "SKILL.Listen", operation = "add", value = { numerator = 20, denominator = 1 }, bonus_type = "Racial", source = { source = "ELH p.228", reason = "Worm that Walks racial bonus" } } }, source = { source = "ELH p.228", reason = "Worm that Walks racial bonus" } },
+  { phase = "template", action = { action = "modify", modifier = { target = "SKILL.Move Silently", operation = "add", value = { numerator = 20, denominator = 1 }, bonus_type = "Racial", source = { source = "ELH p.228", reason = "Worm that Walks racial bonus" } } }, source = { source = "ELH p.228", reason = "Worm that Walks racial bonus" } },
+  { phase = "template", action = { action = "modify", modifier = { target = "SKILL.Survival", operation = "add", value = { numerator = 20, denominator = 1 }, bonus_type = "Racial", source = { source = "ELH p.228", reason = "Worm that Walks racial bonus" } } }, source = { source = "ELH p.228", reason = "Worm that Walks racial bonus" } },
+]
+summary = "Acquired epic template for an evil arcane or divine spellcaster buried under Gathering of Maggots (CR +3; LA —): Aberration (d8 HD), loses natural armor and gains +20 insight AC, Blindsight 300 ft., Slam + Engulf (100 HP swarm damage/round), Discorporate (splits into vermin at 0 HP or as free action to survive), Frightful Presence, Immunity to Critical Hits and Flanking, Creeping Doom/Insect Plague/Summon Swarm SLAs 1/day, SR = 10 + CR."
+page = 228

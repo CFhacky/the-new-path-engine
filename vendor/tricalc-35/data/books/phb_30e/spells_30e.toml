@@ -1,0 +1,545 @@
+format = "gladius.module"
+
+# ==============================================================================
+# D&D 3.0e Player's Handbook — Chapter 11: Spells (53)
+# Includes:
+# - Exact Invariant-2 target `Haste` (superseded by `phb:spell:Haste`)
+# - 24 3.0e-exclusive / renamed PHB spells (verified zero ID collisions)
+# - 28 materially distinct 3.0e PHB spell printings (`<Spell> (3.0e)`)
+# ==============================================================================
+
+[[spells]]
+id = "Haste"
+name = "Haste"
+school = "Transmutation"
+class_levels = { Bard = 3, Sorcerer = 3, Wizard = 3 }
+summary = "3.0e Original Printing: V, S, M; 1 action; Close (one creature); 1 round/level; Fortitude negates (harmless), SR Yes (harmless). Single target gains +4 haste bonus to AC, 1.5x jumping distance, and one extra partial action each round (either before or after regular action — allowing a second spell per round!)."
+page = 212
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "close", duration = "1 round/level", harmless_or_willing = true, targets_creatures = true, defense = { save = "fortitude", on_save = "negates", harmless = true, spell_resistance = true } }
+
+# --- 3.0e-Exclusive & Renamed PHB Spells (24) ---
+
+[[spells]]
+id = "Animal Friendship"
+name = "Animal Friendship"
+school = "Enchantment"
+subschool = "Compulsion"
+descriptors = ["Mind-Affecting"]
+class_levels = { Druid = 1, Ranger = 1 }
+summary = "3.0e Exclusive Spell (removed in 3.5e; replaced by Animal Companion feature): V, S, M; 1 hour; Close (one animal of HD <= caster level); Instantaneous; Will negates, SR Yes. Wins permanent loyalty of wild animals; an adventuring caster can maintain animal friends totaling up to 2 HD per caster level."
+page = 172
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "longer", range = "close", duration = "Instantaneous", instantaneous = true, targets_creatures = true, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Change Self"
+name = "Change Self"
+school = "Illusion"
+subschool = "Glamer"
+class_levels = { Bard = 1, Sorcerer = 1, Wizard = 1 }
+domains = ["Trickery"]
+summary = "3.0e Renamed Spell (Disguise Self in 3.5e): V, S; 1 action; Personal; 10 minutes/level (D). Alters appearance, clothing, armor, weapons, and +/-1 ft. height (+10 bonus on Disguise checks; Will disbelief if interacted with)."
+page = 183
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "personal", duration = "10 minutes/level (D)", targets_creatures = true, defense = { save = "will", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Emotion"
+name = "Emotion"
+school = "Enchantment"
+subschool = "Compulsion"
+descriptors = ["Mind-Affecting"]
+class_levels = { Bard = 3, Sorcerer = 4, Wizard = 4 }
+summary = "3.0e Exclusive Spell (split into Crushing Despair, Good Hope, and Rage in 3.5e): V, S; 1 action; Medium (living creatures in 15-ft. radius); Concentration; Will negates, SR Yes. Caster chooses one of six emotional modes: Despair (-2 morale saves/attacks/checks/damage), Fear (flee), Friendship (shift attitude positively), Hate (hostility), Hope (+2 morale saves/attacks/checks/damage), or Rage (+2 Str, +2 Con, +1 morale Will, -1 AC)."
+page = 199
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "medium", duration = "Concentration", widenable = true, targets_creatures = true, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Enlarge"
+name = "Enlarge"
+school = "Transmutation"
+class_levels = { Sorcerer = 1, Wizard = 1 }
+domains = ["Strength"]
+summary = "3.0e Renamed Spell (Enlarge Person in 3.5e): V, S, M; 1 action; Close (one creature or object up to 10 cu. ft./level); 1 minute/level (D); Fortitude negates (object), SR Yes (object). Increases height/size proportionally by up to 10% per caster level (max +50%), increasing Strength and weapon damage proportionally and affecting any creature type or object."
+page = 200
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "close", duration = "1 minute/level (D)", harmless_or_willing = true, targets_creatures = true, affects_objects = true, defense = { save = "fortitude", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Greater Dispelling"
+name = "Greater Dispelling"
+school = "Abjuration"
+class_levels = { Bard = 5, Cleric = 6, Druid = 6, Sorcerer = 6, Wizard = 6 }
+summary = "3.0e Renamed Spell (Greater Dispel Magic in 3.5e): V, S; 1 action; Medium; Instantaneous; None, SR No. Functions like Dispel Magic (targeted dispel, area dispel, or counterspell) with caster level check bonus up to +20 instead of +10, and can dispel anything Remove Curse can remove."
+page = 210
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "medium", duration = "Instantaneous", instantaneous = true, widenable = true, targets_creatures = true, affects_objects = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Improved Invisibility"
+name = "Improved Invisibility"
+school = "Illusion"
+subschool = "Glamer"
+class_levels = { Bard = 4, Sorcerer = 4, Wizard = 4 }
+summary = "3.0e Renamed Spell (Greater Invisibility in 3.5e): V, S; 1 action; Touch (you or creature touched); 1 MINUTE/level (D) (ten times longer than 3.5e's 1 round/level!); Will negates (harmless), SR Yes (harmless). Subject remains invisible even when attacking or casting spells."
+page = 215
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "touch", duration = "1 minute/level (D)", harmless_or_willing = true, targets_creatures = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Invisibility to Animals"
+name = "Invisibility to Animals"
+school = "Abjuration"
+class_levels = { Druid = 1, Ranger = 1 }
+summary = "3.0e Renamed Spell (Hide from Animals in 3.5e): S, DF; 1 action; Touch (1 creature/level); 10 minutes/level (D); Will negates (harmless), SR Yes. Normal and dire animals cannot perceive warded creatures even via scent, blindsight, or extraordinary senses; ends for all if any warded subject touches or attacks an animal."
+page = 218
+profile = { verbal = false, somatic = true, material_or_focus = true, casting_time = "standard", range = "touch", duration = "10 minutes/level (D)", harmless_or_willing = true, targets_creatures = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Invisibility to Undead"
+name = "Invisibility to Undead"
+school = "Abjuration"
+class_levels = { Cleric = 1 }
+summary = "3.0e Renamed Spell (Hide from Undead in 3.5e): V, S, DF; 1 action; Touch (1 creature/level); 10 minutes/level (D); Will negates (harmless / intelligent undead), SR Yes. Undead cannot perceive warded creatures (intelligent undead get one Will save); ends if any warded creature channels positive energy, turns undead, or touches/attacks an undead."
+page = 218
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "touch", duration = "10 minutes/level (D)", harmless_or_willing = true, targets_creatures = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Mass Charm"
+name = "Mass Charm"
+school = "Enchantment"
+subschool = "Charm"
+descriptors = ["Mind-Affecting"]
+class_levels = { Bard = 6, Sorcerer = 8, Wizard = 8 }
+summary = "3.0e Renamed Spell (Mass Charm Monster in 3.5e): V; 1 action; Close (one or more creatures <=30 ft. apart totaling <=2 HD/level, or one creature of any HD); 1 day/level; Will negates, SR Yes. Charms living creatures of any type as Charm Monster."
+page = 226
+profile = { verbal = true, somatic = false, material_or_focus = false, casting_time = "standard", range = "close", duration = "1 day/level", targets_creatures = true, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Mass Haste"
+name = "Mass Haste"
+school = "Transmutation"
+class_levels = { Bard = 6, Sorcerer = 6, Wizard = 6 }
+summary = "3.0e Exclusive Spell (removed in 3.5e when 3.5e Haste became multi-target): V, S, M; 1 action; Close (1 creature/level <=30 ft. apart); 1 round/level; Fortitude negates (harmless), SR Yes (harmless). Grants EVERY target 3.0e Haste (+4 haste AC and one extra partial action per round, allowing party-wide double spellcasting!)."
+page = 226
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "close", duration = "1 round/level", harmless_or_willing = true, targets_creatures = true, defense = { save = "fortitude", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Minor Globe of Invulnerability"
+name = "Minor Globe of Invulnerability"
+school = "Abjuration"
+class_levels = { Sorcerer = 4, Wizard = 4 }
+summary = "3.0e Renamed Spell (Lesser Globe of Invulnerability in 3.5e): V, S, M; 1 action; 10-ft.-radius spherical emanation centered on caster; 1 round/level (D); None, SR No. Excludes all 1st-, 2nd-, and 3rd-level spell effects."
+page = 229
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "fixed", duration = "1 round/level (D)", widenable = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Negative Energy Protection"
+name = "Negative Energy Protection"
+school = "Abjuration"
+class_levels = { Cleric = 3 }
+summary = "3.0e Exclusive Spell (folded into Death Ward in 3.5e): V, S; 1 action; Touch (living creature touched); 1 round/level; Will negates (harmless), SR Yes (harmless). Against any negative energy attack (inflict spells, energy drain, undead level drain), warded creature makes a caster level check (1d20 + CL, max +10, vs. DC 11 + attacker HD/CL): success negates the attack completely; even on failure, takes NO negative levels/ability drain and only half HP damage."
+page = 232
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "touch", duration = "1 round/level", spellguard_defensive = true, harmless_or_willing = true, targets_creatures = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Nystul's Undetectable Aura"
+name = "Nystul's Undetectable Aura"
+school = "Illusion"
+subschool = "Glamer"
+class_levels = { Bard = 1, Sorcerer = 1, Wizard = 1 }
+domains = ["Magic"]
+summary = "3.0e Exclusive Spell (merged into Nystul's Magic Aura in 3.5e): V, S, F; 1 action; Touch (one magic object <=5 lb./level); 1 day/level; None (see text), SR No. Masks a magic item's aura completely from Detect Magic and similar divinations (Identify still functions)."
+page = 234
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "touch", duration = "1 day/level", affects_objects = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Polymorph Other"
+name = "Polymorph Other"
+school = "Transmutation"
+class_levels = { Sorcerer = 4, Wizard = 4 }
+summary = "3.0e Exclusive Spell (split into Baleful Polymorph and Polymorph in 3.5e): V, S, M; 1 action; Close (one living creature); Permanent; Fortitude negates, SR Yes. Permanently transforms target into another creature (Fine to Huge, max HD equal to target's HD or CL, cap 15 HD), replacing physical scores (Str/Dex/Con), natural armor, and natural attacks; also usable on allies as a permanent buff if they pass the Will mentality check!"
+page = 239
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "close", duration = "Permanent", targets_creatures = true, defense = { save = "fortitude", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Polymorph Self"
+name = "Polymorph Self"
+school = "Transmutation"
+class_levels = { Sorcerer = 4, Wizard = 4 }
+domains = ["Animal"]
+summary = "3.0e Renamed Spell (Polymorph in 3.5e): V; 1 action; Personal; 1 HOUR/level (D) (nerfed to 1 min/level in 3.5e!). Assume another creature's form (Diminutive to Huge, max CL or 15 HD), gaining physical scores, natural armor, movement modes, and natural attacks; original 2000 printing allowed changing forms repeatedly as a standard action (revised to single form per casting in 2001 Errata)."
+page = 239
+profile = { verbal = true, somatic = false, material_or_focus = false, casting_time = "standard", range = "personal", duration = "1 hour/level (D)", harmless_or_willing = true, targets_creatures = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Power Word, Blind"
+name = "Power Word, Blind"
+school = "Conjuration"
+subschool = "Creation"
+class_levels = { Sorcerer = 8, Wizard = 8 }
+domains = ["War"]
+summary = "3.0e Printing & Name: V; 1 action; Close (creatures totaling up to 200 HP in a 15-ft. radius); See text; None, SR Yes. Classified as Conjuration (Creation) WITHOUT Mind-Affecting (works on Undead and Constructs!) and affects MULTIPLE creatures up to 200 total HP (<=50 HP permanent, 51-100 HP 1d4+1 min, 101-200 HP 1d4+1 rounds)."
+page = 240
+profile = { verbal = true, somatic = false, material_or_focus = false, casting_time = "standard", range = "close", duration = "See text", variable_numeric_effect = true, widenable = true, targets_creatures = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Power Word, Kill"
+name = "Power Word, Kill"
+school = "Conjuration"
+subschool = "Creation"
+class_levels = { Sorcerer = 9, Wizard = 9 }
+domains = ["War"]
+summary = "3.0e Printing & Name: V; 1 action; Close; Instantaneous; None, SR Yes. Classified as Conjuration (Creation) WITHOUT Mind-Affecting; slays EITHER one creature with <=100 HP OR multiple creatures of <=20 HP each totaling up to 200 HP within a 15-ft.-radius sphere!"
+page = 240
+profile = { verbal = true, somatic = false, material_or_focus = false, casting_time = "standard", range = "close", duration = "Instantaneous", instantaneous = true, widenable = true, targets_creatures = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Power Word, Stun"
+name = "Power Word, Stun"
+school = "Conjuration"
+subschool = "Creation"
+class_levels = { Sorcerer = 7, Wizard = 7 }
+domains = ["War"]
+summary = "3.0e Printing & Name: V; 1 action; Close (one creature <=150 HP); See text; None, SR Yes. Classified as Conjuration (Creation) WITHOUT Mind-Affecting (works on Undead/Constructs unless stun-immune in 3.5e); stuns <=50 HP for 4d4 rounds, 51-100 HP for 2d4 rounds, or 101-150 HP for 1d4 rounds."
+page = 240
+profile = { verbal = true, somatic = false, material_or_focus = false, casting_time = "standard", range = "close", duration = "See text", variable_numeric_effect = true, targets_creatures = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Protection from Elements"
+name = "Protection from Elements"
+school = "Abjuration"
+class_levels = { Cleric = 3, Druid = 3, Ranger = 2, Sorcerer = 3, Wizard = 3 }
+domains = ["Luck"]
+summary = "3.0e Renamed Spell (Protection from Energy in 3.5e): V, S, DF; 1 action; Touch; 10 minutes/level or until discharged; Will negates (harmless), SR Yes (harmless). Grants total immunity to one chosen element (acid, cold, electricity, fire, or sonic) until absorbing 12 points of damage per caster level."
+page = 242
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "touch", duration = "10 minutes/level or until discharged", discharged = true, spellguard_defensive = true, harmless_or_willing = true, targets_creatures = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Random Action"
+name = "Random Action"
+school = "Enchantment"
+subschool = "Compulsion"
+descriptors = ["Mind-Affecting"]
+class_levels = { Bard = 1, Cleric = 1 }
+summary = "3.0e Renamed Spell (Lesser Confusion in 3.5e): V, S, DF; 1 action; Close (one living creature); 1 round; Will negates, SR Yes. Target rolls d% for 1 round of random behavior (attack, stand baffled, wander, or act normally)."
+page = 242
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "close", duration = "1 round", targets_creatures = true, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Reduce"
+name = "Reduce"
+school = "Transmutation"
+class_levels = { Sorcerer = 1, Wizard = 1 }
+summary = "3.0e Renamed Spell (Reduce Person in 3.5e): V, S, M; 1 action; Close (one creature or object up to 10 cu. ft./level); 1 minute/level (D); Fortitude negates (object), SR Yes (object). Shrinks any creature or object proportionally by up to 10% per caster level (max 50%)."
+page = 243
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "close", duration = "1 minute/level (D)", targets_creatures = true, affects_objects = true, defense = { save = "fortitude", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Resist Elements"
+name = "Resist Elements"
+school = "Abjuration"
+class_levels = { Cleric = 2, Druid = 2, Paladin = 2, Ranger = 1, Sorcerer = 2, Wizard = 2 }
+domains = ["Fire"]
+summary = "3.0e Renamed Spell (Resist Energy in 3.5e): V, S, DF; 1 action; Touch; 1 minute/level; Will negates (harmless), SR Yes (harmless). Ignores the first 12 points of damage each round from one chosen element (acid, cold, electricity, fire, or sonic; flat 12 rather than scaling 10/20/30)."
+page = 246
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "touch", duration = "1 minute/level", spellguard_defensive = true, harmless_or_willing = true, targets_creatures = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Symbol"
+name = "Symbol"
+school = "Universal"
+class_levels = { Cleric = 8, Sorcerer = 8, Wizard = 8 }
+summary = "3.0e Exclusive Unified Spell (split into eight separate Symbol of X spells in 3.5e): V, S, M (mercury/phosphorus + 5,000 gp diamond/opal dust); 10 minutes; 0 ft. (one rune); See text; Save varies, SR Yes. Single 8th-level Universal spell allowing the caster to inscribe any of eight symbols: Death, Discord, Fear, Hopelessness, Insanity, Pain, Persuasion, Sleep, or Stunning."
+page = 261
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 5000, casting_time = "longer", range = "fixed", duration = "See text", targets_creatures = true, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Teleport without Error"
+name = "Teleport without Error"
+school = "Transmutation"
+descriptors = ["Teleportation"]
+class_levels = { Sorcerer = 7, Wizard = 7 }
+domains = ["Travel"]
+summary = "3.0e Renamed Spell (Greater Teleport in 3.5e): V; 1 action; Personal and touch (willing creatures/objects up to 50 lb./level); Instantaneous. Classified as Transmutation (not Conjuration!) in 3.0e; infallible planetary and interplanar teleportation with no off-target roll."
+page = 264
+profile = { verbal = true, somatic = false, material_or_focus = false, casting_time = "standard", range = "touch", duration = "Instantaneous", instantaneous = true, harmless_or_willing = true, targets_creatures = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+# --- Materially Distinct 3.0e PHB Spell Printings (28) ---
+
+[[spells]]
+id = "Blade Barrier (3.0e)"
+name = "Blade Barrier (3.0e)"
+school = "Evocation"
+class_levels = { Cleric = 6 }
+domains = ["Good", "War"]
+summary = "3.0e Printing: V, S; 1 action; Medium (whirling ring of blades up to 30-ft. radius); 10 minutes/level (D); Reflex negates, SR Yes. Creates a horizontal/circular barrier up to 30-ft. radius (rather than a straight vertical wall), dealing 1d6/level (max 15d6) slashing damage (Reflex negates all damage on creation by diving clear)."
+page = 180
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "medium", duration = "10 minutes/level (D)", hit_point_damage = true, variable_numeric_effect = true, widenable = true, targets_creatures = true, defense = { save = "reflex", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Bull's Strength (3.0e)"
+name = "Bull's Strength (3.0e)"
+school = "Transmutation"
+class_levels = { Cleric = 2, Paladin = 2, Sorcerer = 2, Wizard = 2 }
+domains = ["Strength"]
+summary = "3.0e Printing: V, S, M/DF; 1 action; Touch; 1 HOUR/level (nerfed to 1 min/level in 3.5e!); Will negates (harmless), SR Yes (harmless). Grants a variable 1d4+1 enhancement bonus to Strength (Empowerable for +50%!)."
+page = 182
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "touch", duration = "1 hour/level", variable_numeric_effect = true, harmless_or_willing = true, targets_creatures = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Cat's Grace (3.0e)"
+name = "Cat's Grace (3.0e)"
+school = "Transmutation"
+class_levels = { Bard = 2, Sorcerer = 2, Wizard = 2 }
+summary = "3.0e Printing: V, S, M; 1 action; Touch; 1 HOUR/level (nerfed to 1 min/level in 3.5e!); Will negates (harmless), SR Yes (harmless). Grants a variable 1d4+1 enhancement bonus to Dexterity (not on Druid/Ranger lists in 3.0e PHB; Eagle's Splendor, Fox's Cunning, and Owl's Wisdom were absent from 3.0e PHB)."
+page = 183
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "touch", duration = "1 hour/level", variable_numeric_effect = true, harmless_or_willing = true, targets_creatures = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Darkness (3.0e)"
+name = "Darkness (3.0e)"
+school = "Evocation"
+descriptors = ["Darkness"]
+class_levels = { Bard = 2, Cleric = 2, Sorcerer = 2, Wizard = 2 }
+summary = "3.0e Printing: V, M/DF; 1 action; Touch (object touched, 20-ft. radius); 10 minutes/level (D); None, SR No. Radiates TRUE impenetrable magical darkness (blocks Darkvision and grants 50% total concealment miss chance, rather than 3.5e's shadowy illumination 20% miss chance)!"
+page = 190
+profile = { verbal = true, somatic = false, material_or_focus = true, casting_time = "standard", range = "touch", duration = "10 minutes/level (D)", widenable = true, affects_objects = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Disintegrate (3.0e)"
+name = "Disintegrate (3.0e)"
+school = "Transmutation"
+class_levels = { Sorcerer = 6, Wizard = 6 }
+domains = ["Destruction"]
+summary = "3.0e Printing: V, S, M/DF; 1 action; Medium (ray); Instantaneous; Fortitude negates, SR Yes. True save-or-dust! On a hit with a ranged touch ray, a failed Fortitude save instantaneously reduces ANY creature (regardless of current HP!) or up to a 10-ft. cube of matter to fine dust (passed save negates completely; no 2d6/level damage dice)."
+page = 195
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "medium", duration = "Instantaneous", instantaneous = true, ranged_touch = true, targets_creatures = true, affects_objects = true, defense = { save = "fortitude", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Divine Power (3.0e)"
+name = "Divine Power (3.0e)"
+school = "Evocation"
+class_levels = { Cleric = 4 }
+domains = ["War"]
+summary = "3.0e Printing: V, S, DF; 1 action; Personal; 1 round/level. Sets BAB equal to Fighter of caster's character level, grants +1 temporary HP/level, and raises Strength to a flat 18 (if lower — changed to +6 enhancement bonus to Strength in 3.5e)."
+page = 196
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "personal", duration = "1 round/level", harmless_or_willing = true, targets_creatures = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Endurance (3.0e)"
+name = "Endurance (3.0e)"
+school = "Transmutation"
+class_levels = { Cleric = 2, Sorcerer = 2, Wizard = 2 }
+summary = "3.0e Renamed Spell (Bear's Endurance in 3.5e; 'Endurance' was NOT a feat in 3.0e PHB!): V, S, DF; 1 action; Touch; 1 HOUR/level; Will negates (harmless), SR Yes (harmless). Grants a variable 1d4+1 enhancement bonus to Constitution."
+page = 199
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "touch", duration = "1 hour/level", variable_numeric_effect = true, harmless_or_willing = true, targets_creatures = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Endure Elements (3.0e)"
+name = "Endure Elements (3.0e)"
+school = "Abjuration"
+class_levels = { Cleric = 1, Druid = 1, Paladin = 1, Ranger = 1, Sorcerer = 1, Wizard = 1 }
+domains = ["Protection", "Sun"]
+summary = "3.0e Printing: V, S; 1 action; Touch; 24 hours; Will negates (harmless), SR Yes (harmless). Grants actual combat energy resistance 5 against one chosen element (acid, cold, electricity, fire, or sonic) for 24 hours (reworked into mundane hot/cold climate comfort in 3.5e)!"
+page = 199
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "touch", duration = "24 hours", spellguard_defensive = true, harmless_or_willing = true, targets_creatures = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Eyebite (3.0e)"
+name = "Eyebite (3.0e)"
+school = "Transmutation"
+class_levels = { Bard = 6, Sorcerer = 6, Wizard = 6 }
+summary = "3.0e Printing: V, S; 1 action; Close (one target/round); 1 round/3 levels; Will or Fortitude negates, SR Yes. Classified as Transmutation (not Necromancy!); caster chooses one gaze effect at casting — Charm, Fear, Sicken, or Sleep — rather than HD-tiered sickened/panicked/comatose."
+page = 201
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "close", duration = "1 round/3 levels", targets_creatures = true, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Fly (3.0e)"
+name = "Fly (3.0e)"
+school = "Transmutation"
+class_levels = { Sorcerer = 3, Wizard = 3 }
+domains = ["Travel"]
+summary = "3.0e Printing: V, S, F/DF; 1 action; Touch; 10 MINUTES/level (ten times longer than 3.5e's 1 min/level!); Will negates (harmless), SR Yes (harmless). Subject flies at speed 90 ft. (60 ft. with medium/heavy load) with good maneuverability."
+page = 206
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "touch", duration = "10 minutes/level", harmless_or_willing = true, targets_creatures = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Harm (3.0e)"
+name = "Harm (3.0e)"
+school = "Necromancy"
+class_levels = { Cleric = 6 }
+domains = ["Destruction"]
+summary = "3.0e Printing: V, S; 1 action; Touch; Instantaneous; NO SAVING THROW, SR Yes! Melee touch attack drains a living creature of all hit points except 1d4 HP regardless of starting HP total (no 10 HP/level cap and no Will half save; fully heals undead!)."
+page = 212
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "touch", duration = "Instantaneous", instantaneous = true, hit_point_damage = true, variable_numeric_effect = true, targets_creatures = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Heal (3.0e)"
+name = "Heal (3.0e)"
+school = "Conjuration"
+subschool = "Healing"
+class_levels = { Cleric = 6, Druid = 7 }
+domains = ["Healing"]
+summary = "3.0e Printing: V, S; 1 action; Touch; Instantaneous; None (or SR Yes vs. undead). Restores ALL lost hit points (no 150 HP cap in 3.0e!) and cures disease, blindness, deafness, insanity, and feeblemind; against undead, melee touch with NO saving throw reduces the undead to 1d4 hit points!"
+page = 212
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "touch", duration = "Instantaneous", instantaneous = true, spellguard_defensive = true, harmless_or_willing = true, targets_creatures = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Healing Circle (3.0e)"
+name = "Healing Circle (3.0e)"
+school = "Conjuration"
+subschool = "Healing"
+class_levels = { Bard = 5, Cleric = 5, Druid = 6 }
+domains = ["Healing"]
+summary = "3.0e PHB Spell (replaced by Mass Cure Light Wounds in 3.5e): V, S, DF; 1 action; 20-ft.-radius burst centered on caster; Instantaneous; Fortitude half (harmless / undead), SR Yes. Cures 1d8 + 1/caster level (max +25) HP to all living creatures in all directions (and deals equal positive energy damage to undead)."
+page = 212
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "fixed", duration = "Instantaneous", instantaneous = true, variable_numeric_effect = true, widenable = true, harmless_or_willing = true, targets_creatures = true, defense = { save = "fortitude", on_save = "half", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Hold Monster (3.0e)"
+name = "Hold Monster (3.0e)"
+school = "Enchantment"
+subschool = "Compulsion"
+descriptors = ["Mind-Affecting"]
+class_levels = { Bard = 4, Sorcerer = 5, Wizard = 5 }
+domains = ["Law"]
+summary = "3.0e Printing: V, S, M/DF; 1 action; Medium (one living creature); 1 round/level (D); Will negates, SR Yes. Paralyzes target for the ENTIRE 1 round/level duration on a single failed Will save — NO full-round per-round repeat saving throws as added in 3.5e!"
+page = 214
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "medium", duration = "1 round/level (D)", targets_creatures = true, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Hold Person (3.0e)"
+name = "Hold Person (3.0e)"
+school = "Enchantment"
+subschool = "Compulsion"
+descriptors = ["Mind-Affecting"]
+class_levels = { Bard = 2, Cleric = 2, Sorcerer = 3, Wizard = 3 }
+summary = "3.0e Printing: V, S, F/DF; 1 action; Medium (one Medium or smaller humanoid); 1 round/level (D); Will negates, SR Yes. Paralyzes target for the ENTIRE duration on one failed Will save — NO per-round repeat saving throws!"
+page = 214
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "medium", duration = "1 round/level (D)", targets_creatures = true, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Holy Word (3.0e)"
+name = "Holy Word (3.0e)"
+school = "Evocation"
+descriptors = ["Good", "Sonic"]
+class_levels = { Cleric = 7 }
+domains = ["Good"]
+summary = "3.0e Printing: V; 1 action; 30-ft.-radius spread centered on caster; Instantaneous; None (or Will negates banishment), SR Yes. Uses fixed HD tiers (rather than CL-relative HD in 3.5e) with NO saving throw: nongood creatures <4 HD slain, 4-7 HD paralyzed 1d10 min, 8-11 HD slowed 2d4 rounds, 12+ HD deafened 1d4 rounds."
+page = 215
+profile = { verbal = true, somatic = false, material_or_focus = false, casting_time = "standard", range = "fixed", duration = "Instantaneous", instantaneous = true, variable_numeric_effect = true, widenable = true, targets_creatures = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Keen Edge (3.0e)"
+name = "Keen Edge (3.0e)"
+school = "Transmutation"
+class_levels = { Sorcerer = 3, Wizard = 3 }
+summary = "3.0e Printing: V, S; 1 action; Close (one slashing/piercing weapon or 50 projectiles); 10 minutes/level; Will negates (harmless, object), SR Yes (harmless, object). Doubles threat range AND stacks with the Improved Critical feat in 3.0e!"
+page = 220
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "close", duration = "10 minutes/level", harmless_or_willing = true, affects_objects = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Neutralize Poison (3.0e)"
+name = "Neutralize Poison (3.0e)"
+school = "Conjuration"
+subschool = "Healing"
+class_levels = { Bard = 4, Cleric = 4, Druid = 3, Paladin = 4, Ranger = 3 }
+summary = "3.0e Printing: V, S, M/DF; 1 action; Touch (creature or object <=1 cu. ft./level); Instantaneous (changed to 10 min/level poison immunity in 3.5e); Will negates (harmless, object), SR Yes (harmless, object). Instantly detoxifies venom in or on the subject (does not reverse ability damage already dealt or grant future immunity)."
+page = 232
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "touch", duration = "Instantaneous", instantaneous = true, harmless_or_willing = true, targets_creatures = true, affects_objects = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Righteous Might (3.0e)"
+name = "Righteous Might (3.0e)"
+school = "Transmutation"
+class_levels = { Cleric = 5 }
+domains = ["Strength"]
+summary = "3.0e Printing: V, S, DF; 1 action; Personal; 1 round/level (D). Increases size by one category, granting +8 size bonus to Strength, +4 size bonus to Constitution, +4 natural armor bonus, and doubled weapon damage (nerfed to +4 Str/+2 Con/+2 NA in 3.5e Errata)!"
+page = 247
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "personal", duration = "1 round/level (D)", harmless_or_willing = true, targets_creatures = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Scrying (3.0e)"
+name = "Scrying (3.0e)"
+school = "Divination"
+class_levels = { Bard = 3, Cleric = 5, Druid = 4, Sorcerer = 4, Wizard = 4 }
+summary = "3.0e Printing: V, S, M/DF, F (mirror/font); 1 hour; See text; 1 minute/level; None (Scry skill check), SR No. Resolved via an Intelligence-keyed Scry skill check (1d20 + Scry ranks + Int + familiarity/connection modifiers vs. DC 20) rather than a target Will save!"
+page = 247
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "longer", range = "unknown", duration = "1 minute/level", targets_creatures = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Shield (3.0e)"
+name = "Shield (3.0e)"
+school = "Abjuration"
+descriptors = ["Force"]
+class_levels = { Sorcerer = 1, Wizard = 1 }
+summary = "3.0e Printing: V, S; 1 action; Personal; 1 minute/level (D). Creates a mobile invisible force disk oriented toward half the battlefield each round (changeable as a free action), granting three-quarters cover (+7 cover bonus to AC and +3 cover bonus on Reflex saves — stacking with Mage Armor!) against that half of the battlefield and negating Magic Missile."
+page = 251
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "personal", duration = "1 minute/level (D)", spellguard_defensive = true, harmless_or_willing = true, targets_creatures = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Simulacrum (3.0e)"
+name = "Simulacrum (3.0e)"
+school = "Illusion"
+subschool = "Shadow"
+class_levels = { Sorcerer = 7, Wizard = 7 }
+summary = "3.0e Printing: V, S, M (1,000 gp ruby dust), XP (100 XP/HD, min 1,000 XP); 12 hours; 0 ft.; Instantaneous. Creates an illusory duplicate possessing 51%-60% (1d10+50%) of the original creature's levels/HD (changed to flat 50% in 3.5e)."
+page = 253
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 1000, xp_cost = 1000, casting_time = "longer", range = "fixed", duration = "Instantaneous", instantaneous = true, variable_numeric_effect = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Sleep (3.0e)"
+name = "Sleep (3.0e)"
+school = "Enchantment"
+subschool = "Compulsion"
+descriptors = ["Mind-Affecting"]
+class_levels = { Bard = 1, Sorcerer = 1, Wizard = 1 }
+summary = "3.0e Printing: V, S, M; 1 ACTION (standard action — nerfed to 1 full round in 3.5e!); Medium (15-ft.-radius burst); 1 minute/level; Will negates, SR Yes. Puts 2d4 HD of living creatures (up to 4 HD each) into magical slumber (changed to flat 4 HD in 3.5e)."
+page = 254
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "medium", duration = "1 minute/level", variable_numeric_effect = true, widenable = true, targets_creatures = true, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Stoneskin (3.0e)"
+name = "Stoneskin (3.0e)"
+school = "Abjuration"
+class_levels = { Druid = 5, Sorcerer = 4, Wizard = 4 }
+domains = ["Earth", "Strength"]
+summary = "3.0e Printing: V, S, M (granite + 250 gp diamond dust); 1 action; Touch; 10 minutes/level or until discharged; Will negates (harmless), SR Yes (harmless). Grants Damage Reduction 10/+5 (bypassed by +5 magic weapons in 3.0e; changed to DR 10/adamantine in 3.5e), absorbing up to 10 points/level (max 150)."
+page = 259
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 250, casting_time = "standard", range = "touch", duration = "10 minutes/level or until discharged", discharged = true, spellguard_defensive = true, harmless_or_willing = true, targets_creatures = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Teleport (3.0e)"
+name = "Teleport (3.0e)"
+school = "Transmutation"
+descriptors = ["Teleportation"]
+class_levels = { Sorcerer = 5, Wizard = 5 }
+domains = ["Travel"]
+summary = "3.0e Printing: V; 1 action; Personal and touch; Instantaneous. Classified as Transmutation (not Conjuration!) with NO range limit on the same plane and weight-based passenger limit (caster + 50 lb./caster level of objects/willing creatures rather than 1 Medium creature/3 levels)."
+page = 263
+profile = { verbal = true, somatic = false, material_or_focus = false, casting_time = "standard", range = "touch", duration = "Instantaneous", instantaneous = true, harmless_or_willing = true, targets_creatures = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Tenser's Transformation (3.0e)"
+name = "Tenser's Transformation (3.0e)"
+school = "Transmutation"
+class_levels = { Sorcerer = 6, Wizard = 6 }
+summary = "3.0e Printing: V, S, M (Potion of Bull's Strength); 1 action; Personal; 1 round/level. Grants 1d6 temporary HP/level, +4 natural armor, +2d4 enhancement Strength, +2d4 enhancement Dexterity, +1 base attack/level (max +20), +5 competence Fortitude, martial weapon proficiency, and unstoppable berserk melee fury."
+page = 264
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 300, casting_time = "standard", range = "personal", duration = "1 round/level", variable_numeric_effect = true, harmless_or_willing = true, targets_creatures = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Time Stop (3.0e)"
+name = "Time Stop (3.0e)"
+school = "Transmutation"
+class_levels = { Sorcerer = 9, Wizard = 9 }
+domains = ["Trickery"]
+summary = "3.0e Printing: V; 1 action; Personal; 1d4+1 rounds (apparent time). Speeds caster so all other creatures seem frozen; while frozen creatures cannot be targeted or damaged directly during apparent time, delayed/persistent area spells (Delayed Blast Fireball, Cloudkill, Acid Fog, Wall of Force spheres) may be positioned freely around them!"
+page = 265
+profile = { verbal = true, somatic = false, material_or_focus = false, casting_time = "standard", range = "personal", duration = "1d4+1 rounds (apparent time)", variable_numeric_effect = true, harmless_or_willing = true, targets_creatures = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Wall of Force (3.0e)"
+name = "Wall of Force (3.0e)"
+school = "Evocation"
+descriptors = ["Force"]
+class_levels = { Sorcerer = 5, Wizard = 5 }
+summary = "3.0e Printing: V, S, M; 1 action; Close; 1 MINUTE/level (D) (ten times longer than 3.5e's 1 round/level!); None, SR No. Creates an indestructible invisible force barrier shaped EITHER as a flat vertical wall (up to one 10-ft. square/level) OR as a hemisphere or sphere (up to 10-ft. + 1 ft./level radius)!"
+page = 266
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "close", duration = "1 minute/level (D)", defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }

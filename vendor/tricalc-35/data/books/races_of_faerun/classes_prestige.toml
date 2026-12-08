@@ -1,0 +1,512 @@
+format = "gladius.module"
+
+# ==============================================================================
+# D&D 3.5e Races of Faerûn — Chapter 8: Skills & Prestige Classes (pp. 178–188)
+#
+# Contents:
+#   - 3 Craft Skills Referenced in Races of Faerûn:
+#       Craft (Calligraphy), Craft (Painting), Craft (Rune)
+#   - 8 Prestige Classes:
+#       Battlerager, Breachgnome, Elven High Mage (Epic), Great Rift Skyguard,
+#       Orc Warlord, Spellsinger, Warrior Skald, Warsling Sniper
+#
+# Cross-Book Canonical Deduplication Notes:
+#   - Bladesinger is omitted (canonically updated in complete_warrior).
+#   - Evereskan Tomb Guardian is omitted (published in players_guide_to_faerun p. 53).
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# Section 1: Craft Skills Referenced in Races of Faerûn (3)
+# ------------------------------------------------------------------------------
+
+[[skills]]
+id = "Craft (Calligraphy)"
+name = "Craft (Calligraphy)"
+key_stat = "INT"
+type_tags = ["Craft"]
+page = 170
+
+[[skills]]
+id = "Craft (Painting)"
+name = "Craft (Painting)"
+key_stat = "INT"
+type_tags = ["Craft"]
+page = 170
+
+[[skills]]
+id = "Craft (Rune)"
+name = "Craft (Rune)"
+key_stat = "INT"
+type_tags = ["Craft"]
+page = 167
+
+# ------------------------------------------------------------------------------
+# Section 2: Prestige Classes (8) — Ch. 8, pp. 178–188
+# ------------------------------------------------------------------------------
+
+# --- 1. Battlerager (pp. 178–179) ---
+
+[[classes]]
+id = "Battlerager"
+name = "Battlerager"
+zh_name = "狂战矮人"
+description = "5-level dwarven berserker (Kuldjargh) who hurls himself into reckless, fearless, spiked-armor close-quarters fury with iron-bellied toxin resistance and scarred natural armor."
+kind = "prestige"
+hit_die = 12
+max_level = 5
+attack = "full"
+fortitude = "good"
+reflex = "poor"
+will = "poor"
+skill_points = 2
+class_skills = [
+  "Climb",
+  "TYPE.Craft",
+  "Handle Animal",
+  "Intimidate",
+  "Jump",
+  "Knowledge (Religion)",
+  "Listen",
+  "TYPE.Perform",
+  "Ride",
+  "Survival",
+  "Tumble",
+]
+page = 178
+requirements = [
+  { race_matches = { specs = [{ kind = "subtype", value = "Dwarf" }, { kind = "name", value = "Dwarf" }, { kind = "pattern", value = "Dwarf%" }, { kind = "name", value = "Urdunnir" }], min_count = 1 } },
+  { alignment = { allowed = ["NG", "CG", "TN", "CN", "NE", "CE"] } },
+  { total_bab = { min = 5 } },
+  { skill_ranks = { specs = [
+    { name = "Intimidate", is_type = false, min_ranks = 8 },
+    { name = "Knowledge (Religion)", is_type = false, min_ranks = 2 },
+    { name = "Perform (Sing)", is_type = false, min_ranks = 2 },
+  ], min_count = 3 } },
+  { ability_requirement = { category = "FEAT", wanted = [
+    { kind = "name", value = "Cleave" },
+    { kind = "name", value = "Endurance" },
+    { kind = "name", value = "Power Attack" },
+    { kind = "name", value = "Toughness" },
+  ], excluded = [], min_count = 4 } },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Proficient with all simple and martial weapons, all armor, and shields." },
+  { level = 1, name = "Rage", summary = "Ex: Fly into a screaming berserk rage 1/day at 1st level, 2/day at 3rd level, and 3/day at 5th level (stacks with Barbarian rage uses)." },
+  { level = 1, name = "Gruff", summary = "Ex: Suffer -4 penalty on all Charisma-based skill checks except Intimidate, on which you gain a +2 net bonus (+6 Intimidate offset against -4)." },
+  { level = 1, name = "Rock Gut", summary = "Ex: Gain +4 racial/class bonus on Fortitude saving throws against ingested poisons and intoxication." },
+  { level = 2, name = "Fearless & Close-Quarters Fighting", summary = "Ex: Become immune to all fear effects (magical or mundane), and gain Close-Quarters Fighting as a bonus feat." },
+  { level = 3, name = "Improved Unarmed Strike & Rage 2/day", summary = "Gain Improved Unarmed Strike as a bonus feat (can deal piercing lethal grapple/unarmed damage in spiked armor); daily Rage uses increase to 2/day." },
+  { level = 4, name = "Great Cleave & Reckless Offensive", summary = "Gain Great Cleave and Reckless Offensive as bonus feats." },
+  { level = 5, name = "Natural Armor +2 & Rage 3/day", summary = "Ex: Thick calluses and battle-scars grant a +2 natural armor bonus to AC; daily Rage uses increase to 3/day." },
+]
+[classes.magic]
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple", "Martial"], weapons = [], armor = ["light", "medium", "heavy"], shields = ["buckler", "light", "heavy"] },
+]
+bonus_feats = [
+  { level = 2, feat = "Close-Quarters Fighting" },
+  { level = 3, feat = "Improved Unarmed Strike" },
+  { level = 4, feat = "Great Cleave" },
+  { level = 4, feat = "Reckless Offensive" },
+]
+
+# --- 2. Breachgnome (p. 181) ---
+
+[[classes]]
+id = "Breachgnome"
+name = "Breachgnome"
+zh_name = "守隘侏儒"
+description = "5-level lawful/neutral gnome tunnel defender trained to hold narrow subterranean chokepoints with immovable stability, uncanny dodge, and warded AC bonuses."
+kind = "prestige"
+hit_die = 10
+max_level = 5
+attack = "full"
+fortitude = "poor"
+reflex = "good"
+will = "poor"
+skill_points = 2
+class_skills = [
+  "Bluff",
+  "Climb",
+  "Concentration",
+  "TYPE.Craft",
+  "Handle Animal",
+  "Hide",
+  "Jump",
+  "Listen",
+  "Spot",
+  "Swim",
+]
+page = 181
+requirements = [
+  { race_matches = { specs = [{ kind = "subtype", value = "Gnome" }, { kind = "name", value = "Gnome" }, { kind = "pattern", value = "%Gnome%" }, { kind = "name", value = "Svirfneblin" }], min_count = 1 } },
+  { alignment = { allowed = ["LG", "LN", "LE", "NG", "TN", "NE"] } },
+  { total_bab = { min = 5 } },
+  { skill_ranks = { specs = [
+    { name = "Listen", is_type = false, min_ranks = 5 },
+    { name = "Spot", is_type = false, min_ranks = 5 },
+  ], min_count = 2 } },
+  { ability_requirement = { category = "FEAT", wanted = [
+    { kind = "name", value = "Combat Reflexes" },
+    { kind = "name", value = "Dodge" },
+    { kind = "name", value = "Improved Initiative" },
+  ], excluded = [], min_count = 3 } },
+]
+feat_pools = [
+  { id = "breachgnome_bonus", name = "Breachgnome Bonus Feat", levels = [2, 4], allowed_types = ["Fighter", "General"], allowed_feats = ["Blind-Fight", "Combat Expertise", "Improved Critical", "Improved Disarm", "Improved Trip", "Improved Two-Weapon Fighting", "Two-Weapon Fighting", "Weapon Finesse", "Weapon Focus", "Whirlwind Attack"] },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Proficient with all simple and martial weapons, light, medium, and heavy armor, and shields (except tower shields)." },
+  { level = 1, name = "Seal the Breach (AC Bonus)", summary = "Ex: Gain +2 dodge bonus to AC whenever holding a passage <=10 ft. wide or moving no more than 5 ft. during the round." },
+  { level = 2, name = "Uncanny Dodge & Bonus Feat", summary = "Ex: Retain Dexterity bonus to AC when flat-footed or struck by an invisible attacker; select 1 bonus feat from the Breachgnome list." },
+  { level = 3, name = "Seal the Breach (Stability)", summary = "Ex: Gain +4 stability bonus on ability checks to resist bull rush or trip attempts when standing on the ground." },
+  { level = 4, name = "Improved Uncanny Dodge & Bonus Feat", summary = "Ex: Cannot be flanked except by a Rogue at least 4 levels higher than stacked Uncanny Dodge levels; select a 2nd Breachgnome bonus feat." },
+  { level = 5, name = "Seal the Breach (Safeguard)", summary = "Ex: Adjacent allies who move <=5 ft. share a +2 dodge bonus to AC against foes you threaten; gain +1 Reflex/AC trap sense." },
+]
+[classes.magic]
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple", "Martial"], weapons = [], armor = ["light", "medium", "heavy"], shields = ["buckler", "light", "heavy"] },
+]
+
+# --- 3. Elven High Mage (pp. 182–183, Epic) ---
+
+[[classes]]
+id = "Elven High Mage"
+name = "Elven High Mage"
+zh_name = "精灵高等法师"
+description = "10-level epic elven archmage prestige class preserving ancient Tel'Quessir high magic, mastering epic spell seeds, weaving city-spanning mythals, and advancing arcane spellcasting at odd levels."
+kind = "prestige"
+hit_die = 4
+max_level = 10
+attack = "half"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = [
+  "Concentration",
+  "TYPE.Craft",
+  "Decipher Script",
+  "Diplomacy",
+  "TYPE.Knowledge",
+  "Profession",
+  "Sense Motive",
+  "Speak Language",
+  "Spellcraft",
+]
+page = 182
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Moon Elf" }, { kind = "name", value = "Sun Elf" }, { kind = "name", value = "Wood Elf" }, { kind = "name", value = "Elf" }], min_count = 1 } },
+  { character_level = { min = 20 } },
+  { skill_ranks = { specs = [
+    { name = "Knowledge (Arcana)", is_type = false, min_ranks = 25 },
+    { name = "Spellcraft", is_type = false, min_ranks = 25 },
+  ], min_count = 2 } },
+  { ability_requirement = { category = "FEAT", wanted = [
+    { kind = "name", value = "Epic Skill Focus" },
+    { kind = "name", value = "Epic Spellcasting" },
+  ], excluded = [], min_count = 2 } },
+  { spell_type = { specs = [{ spell_type = "Arcane", min_level = 9 }], count = 1 } },
+]
+feat_pools = [
+  { id = "elven_high_mage_bonus", name = "Elven High Mage Bonus Epic Feat", levels = [5, 10], allowed_types = ["Epic", "Metamagic", "ItemCreation"], allowed_feats = ["Augmented Alchemy", "Automatic Quicken Spell", "Automatic Silent Spell", "Automatic Still Spell", "Combat Casting", "Craft Epic Magic Arms and Armor", "Craft Epic Rod", "Craft Epic Staff", "Craft Epic Wondrous Item", "Efficient Item Creation", "Enhance Spell", "Epic Spell Focus", "Epic Spell Penetration", "Epic Spellcasting", "Familiar Spell", "Forge Epic Ring", "Ignore Material Components", "Improved Combat Casting", "Improved Heighten Spell", "Improved Metamagic", "Improved Spell Capacity", "Intensify Spell", "Multispell", "Permanent Emanation", "Scribe Epic Scroll", "Spell Focus", "Spell Knowledge", "Spell Mastery", "Spell Opportunity", "Spell Penetration", "Spell Stowaway", "Spontaneous Spell", "Tenacious Magic"] },
+]
+advancement = [
+  { level = 1, scope = "arcane" },
+  { level = 3, scope = "arcane" },
+  { level = 5, scope = "arcane" },
+  { level = 7, scope = "arcane" },
+  { level = 9, scope = "arcane" },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Gains no additional weapon, armor, or shield proficiencies. Special entry requirement: Epic Skill Focus in both Knowledge (Arcana) and Spellcraft." },
+  { level = 1, name = "Spells per Day/Spells Known", summary = "Advances arcane spellcasting (+1 level of existing arcane spellcasting class) at every odd class level (1st, 3rd, 5th, 7th, and 9th)." },
+  { level = 1, name = "Seed Affinity (1st)", summary = "Ex: Choose one epic spell seed; reduce Spellcraft DC to develop and cast epic spells incorporating that seed by -2 (additional seeds chosen at 3rd, 6th, 8th, and 10th level)." },
+  { level = 2, name = "Mythal Invention (1st)", summary = "Ex: Master ritual mythal creation; reduce the Spellcraft DC of permanent ward/mythal epic spell development by -4 per tier (2nd, 4th, 7th, and 9th level)." },
+  { level = 3, name = "Seed Affinity (2nd)", summary = "Ex: Choose a second epic spell seed for -2 Spellcraft DC." },
+  { level = 4, name = "Mythal Invention (2nd)", summary = "Ex: Mythal epic spell development DC reduction improves to -8." },
+  { level = 5, name = "Bonus Epic Feat (1st)", summary = "Select a bonus feat from the Elven High Mage epic feat list." },
+  { level = 6, name = "Seed Affinity (3rd)", summary = "Ex: Choose a third epic spell seed for -2 Spellcraft DC." },
+  { level = 7, name = "Mythal Invention (3rd)", summary = "Ex: Mythal epic spell development DC reduction improves to -12." },
+  { level = 8, name = "Seed Affinity (4th)", summary = "Ex: Choose a fourth epic spell seed for -2 Spellcraft DC." },
+  { level = 9, name = "Mythal Invention (4th)", summary = "Ex: Mythal epic spell development DC reduction reaches -16." },
+  { level = 10, name = "Bonus Epic Feat (2nd) & Seed Affinity (5th)", summary = "Select a second bonus epic feat and a fifth epic spell seed." },
+]
+
+# --- 4. Great Rift Skyguard (pp. 183–184) ---
+
+[[classes]]
+id = "Great Rift Skyguard"
+name = "Great Rift Skyguard"
+zh_name = "大裂谷天卫"
+description = "10-level gold dwarf aerial cavalryman bonded to a battle-trained hippogriff mount, mastering thrown axes from aloft, drogue-wing dive charges, and midair boarding."
+kind = "prestige"
+hit_die = 10
+max_level = 10
+attack = "full"
+fortitude = "good"
+reflex = "good"
+will = "poor"
+skill_points = 2
+class_skills = [
+  "Climb",
+  "TYPE.Craft",
+  "Handle Animal",
+  "Heal",
+  "Intimidate",
+  "Jump",
+  "Profession",
+  "Ride",
+  "Spot",
+]
+page = 183
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Gold Dwarf" }, { kind = "subtype", value = "Dwarf" }], min_count = 1 } },
+  { skill_ranks = { specs = [
+    { name = "Handle Animal", is_type = false, min_ranks = 4 },
+    { name = "Jump", is_type = false, min_ranks = 4 },
+    { name = "Ride", is_type = false, min_ranks = 8 },
+  ], min_count = 3 } },
+  { ability_requirement = { category = "FEAT", wanted = [
+    { kind = "name", value = "Mounted Combat" },
+    { kind = "name", value = "Toughness" },
+  ], excluded = [], min_count = 2 } },
+]
+feat_pools = [
+  { id = "skyguard_mounted_bonus", name = "Great Rift Skyguard Bonus Feat", levels = [3, 7], allowed_types = ["Fighter", "General"], allowed_feats = ["Mounted Archery", "Ride-By Attack", "Spirited Charge", "Trample"] },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Proficient with all simple and martial weapons, light and medium armor, and shields (except tower shields)." },
+  { level = 1, name = "Axes from the Sky", summary = "Ex: Halve mounted ranged attack penalties while flying, and gain +1 competence bonus on thrown weapon attacks from a flying mount." },
+  { level = 2, name = "Skyguard Mount & Skyhook", summary = "Ex: Bond with a special Hippogriff mount (+2 HD, +4 NA, +1 Str, Int 6, Empathic Link, Improved Evasion, Share Spells, Share Saves; scales at 5th and 8th); catch or mount a passing flying steed midair (Ride DC 15)." },
+  { level = 3, name = "Bonus Mounted Feat (1st)", summary = "Select Mounted Archery, Ride-By Attack, Spirited Charge, or Trample as a bonus feat." },
+  { level = 4, name = "Flyby Attack", summary = "Ex: Both you and your Skyguard Mount gain the benefit of Flyby Attack while mounted together." },
+  { level = 5, name = "Skyguard Mount Upgrade (+10 ft. Fly)", summary = "Ex: Mount reaches +4 bonus HD, +6 NA, +2 Str, Int 7, and +10 ft. fly speed." },
+  { level = 6, name = "Drogue Charge", summary = "Ex: Perform a controlled vertical dive-charge using a drogue wing from >=50 ft. altitude to deal triple melee damage (quadruple with a lance)." },
+  { level = 7, name = "Bonus Mounted Feat (2nd)", summary = "Select a second mounted combat bonus feat." },
+  { level = 8, name = "Skyguard Mount Upgrade (DR 5/magic, SR 20)", summary = "Ex: Mount reaches +6 bonus HD, +8 NA, +3 Str, Int 8, DR 5/magic, and SR 20." },
+  { level = 9, name = "Glide for Distance", summary = "Ex: Double horizontal glide ratio when descending with a drogue wing and negate falling damage regardless of height." },
+  { level = 10, name = "Skyguard Catapult", summary = "Ex: Vault up to 30 ft. from a diving mount onto an airborne enemy or mount (Jump/Ride DC 15) and execute a full melee attack." },
+]
+[classes.magic]
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple", "Martial"], weapons = [], armor = ["light", "medium"], shields = ["buckler", "light", "heavy"] },
+]
+
+# --- 5. Orc Warlord (pp. 184–185) ---
+
+[[classes]]
+id = "Orc Warlord"
+name = "Orc Warlord"
+zh_name = "兽人督军"
+description = "5-level orc or half-orc horde chieftain who amasses vast warbands, roars battle-chants to inspire savage courage, and fights past fatal wounds in a final rage."
+kind = "prestige"
+hit_die = 12
+max_level = 5
+attack = "full"
+fortitude = "good"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = [
+  "Bluff",
+  "TYPE.Craft",
+  "Intimidate",
+  "Jump",
+  "Listen",
+  "Ride",
+  "Sense Motive",
+  "Spot",
+  "Survival",
+]
+page = 184
+requirements = [
+  { race_matches = { specs = [{ kind = "subtype", value = "Orc" }, { kind = "name", value = "Orc" }, { kind = "name", value = "Half-Orc" }, { kind = "name", value = "Gray Orc" }, { kind = "name", value = "Mountain Orc" }, { kind = "name", value = "Orog" }, { kind = "name", value = "Tanarukk" }], min_count = 1 } },
+  { alignment = { allowed = ["LN", "LE", "TN", "NE", "CN", "CE"] } },
+  { total_bab = { min = 5 } },
+  { skill_ranks = { specs = [
+    { name = "Intimidate", is_type = false, min_ranks = 8 },
+    { name = "Ride", is_type = false, min_ranks = 5 },
+    { name = "Survival", is_type = false, min_ranks = 5 },
+  ], min_count = 3 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Leadership" }], excluded = [], min_count = 1 } },
+  { any = [
+    { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Blood of the Warlord" }], excluded = [], min_count = 1 } },
+    { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Might Makes Right" }], excluded = [], min_count = 1 } },
+  ] },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Gains no additional proficiencies. Special entry requirement: Rage ability." },
+  { level = 1, name = "Gather Horde (x150%)", summary = "Ex: Multiply your Leadership follower count by 1.5x when recruiting orc, half-orc, or goblinoid followers." },
+  { level = 2, name = "Inspire Courage +1", summary = "Su: Bellow a war-chant (1/day per class level) granting allies within 60 ft. +1 morale bonus on saves vs. charm/fear and attack/weapon damage rolls while chanting and for 5 rounds afterward (+2 at 4th)." },
+  { level = 3, name = "Gather Horde (x200%)", summary = "Ex: Leadership follower multiplier for orc/goblinoid hordes increases to 2x." },
+  { level = 4, name = "Inspire Courage +2", summary = "Su: War-chant morale bonus increases to +2." },
+  { level = 5, name = "Final Rage", summary = "Ex: Gain +1 daily Rage use; if reduced to 0 or fewer HP while raging, continue acting normally without dying until reaching -(10 + Con score) HP or rage ends." },
+]
+
+# --- 6. Spellsinger (pp. 185–186) ---
+
+[[classes]]
+id = "Spellsinger"
+name = "Spellsinger"
+zh_name = "咒咏者"
+description = "5-level elven-blooded arcane vocalist advancing full spellcasting (5/5) while weaving Enchantments into song, counterspelling via Perform, and doubling sonic/musical reach."
+kind = "prestige"
+hit_die = 6
+max_level = 5
+attack = "three_quarter"
+fortitude = "poor"
+reflex = "good"
+will = "good"
+skill_points = 4
+class_skills = [
+  "Bluff",
+  "Concentration",
+  "TYPE.Craft",
+  "Decipher Script",
+  "Diplomacy",
+  "Disguise",
+  "Gather Information",
+  "TYPE.Knowledge",
+  "TYPE.Perform",
+  "Profession",
+  "Speak Language",
+  "Spellcraft",
+  "Use Magic Device",
+]
+page = 185
+requirements = [
+  { race_matches = { specs = [{ kind = "subtype", value = "Elf" }, { kind = "name", value = "Elf" }, { kind = "name", value = "Half-Elf" }, { kind = "pattern", value = "%Elf%" }, { kind = "name", value = "Half-Drow" }, { kind = "name", value = "Fey'ri" }, { kind = "name", value = "Lythari" }], min_count = 1 } },
+  { skill_ranks = { specs = [
+    { name = "Knowledge (Arcana)", is_type = false, min_ranks = 8 },
+    { name = "Perform", is_type = true, min_ranks = 8 },
+  ], min_count = 2 } },
+  { ability_requirement = { category = "FEAT", wanted = [
+    { kind = "name", value = "Improved Counterspell" },
+    { kind = "name", value = "Skill Focus" },
+  ], excluded = [], min_count = 2 } },
+  { spell_type = { specs = [{ spell_type = "Arcane", min_level = 1 }], count = 1 } },
+]
+advancement = [
+  { level = 1, scope = "arcane" },
+  { level = 2, scope = "arcane" },
+  { level = 3, scope = "arcane" },
+  { level = 4, scope = "arcane" },
+  { level = 5, scope = "arcane" },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Gains no additional weapon, armor, or shield proficiencies. Special entry requirement: Skill Focus (Perform) and at least 1/8 elven blood." },
+  { level = 1, name = "Spells per Day/Spells Known", summary = "Advances spells per day, spells known, and caster level in an existing arcane spellcasting class at every level (5/5)." },
+  { level = 1, name = "Spellsong & Compelling Song", summary = "Su: Class levels stack with Bard levels for Bardic Music; sing verbal spell components, and expend 1 Bardic Music use when casting an Enchantment spell to increase its save DC by +2." },
+  { level = 3, name = "Improved Countersong", summary = "Su: Expend 1 Bardic Music use as a readied counterspell to counter any sonic, language-dependent, or verbal-component spell via a Perform check vs. DC 11 + caster level." },
+  { level = 5, name = "Amplified Music", summary = "Su: Double the range and area of your Bardic Music effects and all [Sonic] or [Language-Dependent] spells you cast." },
+]
+
+# --- 7. Warrior Skald (pp. 186–187) ---
+
+[[classes]]
+id = "Warrior Skald"
+name = "Warrior Skald"
+zh_name = "战歌吟游诗人"
+description = "10-level armored frontline battle-poet who rallies comrades with rejuvenating chants, demoralizes enemies, inspires heroism and berserk fury, and scatters foes in panic."
+kind = "prestige"
+hit_die = 6
+max_level = 10
+attack = "full"
+fortitude = "good"
+reflex = "good"
+will = "poor"
+skill_points = 4
+class_skills = [
+  "Bluff",
+  "Climb",
+  "Concentration",
+  "TYPE.Craft",
+  "Diplomacy",
+  "Escape Artist",
+  "Hide",
+  "Jump",
+  "Listen",
+  "Move Silently",
+  "TYPE.Perform",
+  "Profession",
+  "Sense Motive",
+  "Speak Language",
+  "Swim",
+]
+page = 186
+requirements = [
+  { skill_ranks = { specs = [
+    { name = "Concentration", is_type = false, min_ranks = 6 },
+    { name = "Perform", is_type = true, min_ranks = 9 },
+  ], min_count = 2 } },
+  { ability_requirement = { category = "FEAT", wanted = [
+    { kind = "name", value = "Cleave" },
+    { kind = "name", value = "Power Attack" },
+  ], excluded = [], min_count = 2 } },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Proficient with all simple and martial weapons, light, medium, and heavy armor, and shields (except tower shields)." },
+  { level = 1, name = "Bardic Music", summary = "Gain 1 daily Bardic Music use per Warrior Skald level (stacks with Bard levels for uses and Inspire Courage)." },
+  { level = 2, name = "Words of Rejuvenation", summary = "Su (Perform 11+ ranks): Expend 1 Bardic Music use to suppress fatigue and exhaustion in allies within 30 ft. while chanting and for 1 min/level afterward." },
+  { level = 3, name = "Demoralize", summary = "Ex: Standard action Perform check demoralizes all enemies within 30 ft. (opposing Sense Motive or level check as Intimidate)." },
+  { level = 5, name = "Marcher's Chant", summary = "Su (Perform 13+ ranks): Chanting during overland travel grants allies +4 bonus on Constitution checks for forced marches and +25% overland speed." },
+  { level = 6, name = "Inspire Heroism", summary = "Su (Perform 15+ ranks): Expend 1 Bardic Music use to grant up to 1 ally per 3 levels above 3rd +4 morale on saves and +4 dodge AC while maintained and for 5 rounds after." },
+  { level = 7, name = "Words of Fear", summary = "Su (Perform 16+ ranks): Expend 1 Bardic Music use; enemies within 30 ft. must pass Will save (DC 10 + class level + Cha mod) or become frightened for 1d4 rounds." },
+  { level = 9, name = "Words of Panic", summary = "Su (Perform 18+ ranks): Expend 1 Bardic Music use; enemies within 30 ft. with HD <= character level must pass Will save (DC 10 + class level + Cha mod) or become panicked for 2d4 rounds." },
+  { level = 10, name = "Words of Fury", summary = "Su (Perform 19+ ranks): Expend 1 Bardic Music use to grant willing allies within 30 ft. Barbarian Rage (+4 Str, +4 Con, +2 Will, -2 AC) while maintained." },
+]
+[classes.magic]
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple", "Martial"], weapons = [], armor = ["light", "medium", "heavy"], shields = ["buckler", "light", "heavy"] },
+]
+
+# --- 8. Warsling Sniper (pp. 187–188) ---
+
+[[classes]]
+id = "Warsling Sniper"
+name = "Warsling Sniper"
+zh_name = "战索狙击手"
+description = "6-level halfling sharpshooter who delivers lethal 60-ft. ranged sneak attacks, keen warsling criticals, and cover-ignoring skiprock ricochets."
+kind = "prestige"
+hit_die = 6
+max_level = 6
+attack = "full"
+fortitude = "poor"
+reflex = "good"
+will = "poor"
+skill_points = 2
+class_skills = [
+  "Climb",
+  "TYPE.Craft",
+  "Hide",
+  "Listen",
+  "Move Silently",
+  "Profession",
+  "Sense Motive",
+  "Spot",
+]
+page = 187
+requirements = [
+  { race_matches = { specs = [{ kind = "subtype", value = "Halfling" }, { kind = "name", value = "Halfling" }, { kind = "pattern", value = "%Halfling%" }], min_count = 1 } },
+  { total_bab = { min = 5 } },
+  { skill_ranks = { specs = [
+    { name = "Craft (Weaponsmithing)", is_type = false, min_ranks = 3 },
+    { name = "Hide", is_type = false, min_ranks = 4 },
+    { name = "Spot", is_type = false, min_ranks = 6 },
+  ], min_count = 3 } },
+  { weapon_prof = { names = ["Halfling Warsling", "Skiprock"] } },
+  { ability_requirement = { category = "FEAT", wanted = [
+    { kind = "name", value = "Point Blank Shot" },
+    { kind = "name", value = "Precise Shot" },
+  ], excluded = [], min_count = 2 } },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Gains no additional weapon, armor, or shield proficiencies." },
+  { level = 1, name = "Warsling Sneak Attack +1d6", summary = "Ex: Deal +1d6 sneak attack damage on ranged attacks made with a sling or halfling warsling (+2d6 at 3rd, +3d6 at 5th; stacks with Sneak Attack)." },
+  { level = 2, name = "Sniper's Vision", summary = "Ex: Maximum range for Point Blank Shot and ranged sneak attacks with a sling or halfling warsling doubles from 30 ft. to 60 ft." },
+  { level = 3, name = "Warsling Sneak Attack +2d6", summary = "Ex: Warsling Sneak Attack increases to +2d6." },
+  { level = 4, name = "Improved Critical (Halfling Warsling)", summary = "Ex: Gain Improved Critical (Halfling Warsling) as a bonus feat (threat range 19–20/x4)." },
+  { level = 5, name = "Warsling Sneak Attack +3d6", summary = "Ex: Warsling Sneak Attack increases to +3d6." },
+  { level = 6, name = "Improved Ricochet", summary = "Ex: Bank a skiprock or sling bullet off hard surfaces to ignore cover (short of total cover), or ricochet off a primary target into a second target within 10 ft. at -2 attack." },
+]

@@ -1,0 +1,12 @@
+format = "gladius.book"
+id = "monster_manual_4"
+title = "Wizards of the Coast - Monster Manual 4 (35e)"
+zh_title = "怪物图鉴 IV"
+publisher = "Wizards of the Coast"
+edition = "3.5e"
+tier = "wotc_supplement"
+stage = "rewritten"
+bahamut_pcc = "data/35e/wizards_of_the_coast/supplement/monster_manual_4/monster_manual_4.pcc"
+includes = [
+  "monsters.toml",
+]

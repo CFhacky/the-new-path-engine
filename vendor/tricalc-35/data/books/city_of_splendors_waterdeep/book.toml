@@ -1,0 +1,14 @@
+format = "gladius.book"
+id = "city_of_splendors_waterdeep"
+title = "City of Splendors: Waterdeep"
+zh_title = "辉煌之城：深水城"
+publisher = "Wizards of the Coast"
+edition = "3.5e"
+tier = "wotc_setting"
+setting = "Forgotten Realms"
+stage = "rewritten"
+bahamut_pcc = "data/35e/wizards_of_the_coast/campaign_settings/forgotten_realms/city_of_splendors_waterdeep/_city_of_splendors_waterdeep.pcc"
+includes = [
+  "classes_and_feats.toml",
+  "spells_items_monsters.toml",
+]
