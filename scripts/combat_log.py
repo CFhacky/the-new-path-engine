@@ -373,9 +373,9 @@ def line(trace, entry, bound=None):
         return f"{name(trace, e['actor'])} uses {e['ability']} ({when}" + (
             f"; spends {cost})" if cost else ")"
         )
-    if "effect" in e:
+    if "effect" in e and "target" in e:
         return f"{name(trace, e['actor'])} → {name(trace, e['target'])}: {e['effect']} {e.get('value')}"
-    if "save" in e:
+    if "save" in e and {"roll", "bonus", "dc"} <= e.keys():
         verdict = "succeeds" if e["roll"] + e["bonus"] >= e["dc"] else "fails"
         return (f"{name(trace, e['actor'])} {e['save']} save {e['roll']}{e['bonus']:+d}="
                 f"{e['roll'] + e['bonus']} vs DC {e['dc']}: {verdict}")
