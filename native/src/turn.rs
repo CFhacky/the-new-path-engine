@@ -99,10 +99,10 @@ const CARD_KEYS: &[&str] = &[
     // Read by the ported strike, saves, survival and tactics.
     "attributes", "classes", "warblade_features", "natural_limits", "dodge", "repeat", "resistance",
     "effect_immunities", "dex_denial_loss", "stunned_dex_loss", "fatigue_attack_ladder", "survival_pool",
-    "lethal_triggers", "save_context", "reactions", "per_swing_power_cap", "free_hand",
+    "lethal_triggers", "save_context", "reactions", "per_swing_power_cap", "free_hand", "displacement_protections",
     // Read only by paths that stay unsupported (concealment, openings,
-    // grapple, landing, disarm, relocation) or never during combat.
-    "audit_feats", "contests", "grapple", "slow_fall_ft", "inventory", "displacement_protections",
+    // grapple, landing, disarm) or never during combat.
+    "audit_feats", "contests", "grapple", "slow_fall_ft", "inventory",
     "passive_feats", "training", "prepared_limit", "feat_selections", "reference_pins", "level",
     "proficiencies", "enhanced_parry", "cp_ledger", "notes", "skill_ranks", "fighter_first_selections",
     "mastery", "combat_reflexes", "native_attributes", "cp", "parry_skill", "native_hp", "native_skills",
@@ -245,9 +245,9 @@ const PROVOKING: [&str; 6] = [
 const CASTING: &str = "cast a spell (1 action casting time)";
 /// skill_check.ACTIONS_TABLE["_source"].
 const ACTION_SOURCE: &str = "PH p.133-160";
-const ACTOR_KEYS: [&str; 34] =
+const ACTOR_KEYS: [&str; 35] =
     ["regeneration", "regen_start", "shared_hp", "shared_pools", "arrival", "exit", "fly", "lethal_bindings", "disarm_profiles", "disarm_size", "counter_disarm", "languages", "living", "darkvision", "shadow_step", "dodge_target", "omitted_lethal_triggers", "fields",
-     "mobility", "ranges", "requires_ground", "tumble", "reach", "id", "team", "position", "speed", "spells", "standard", "opportunity", "flat_footed", "summoned_by", "sheet", "dodge_override"];
+     "mobility", "ranges", "requires_ground", "tumble", "reach", "id", "team", "position", "speed", "spells", "standard", "opportunity", "flat_footed", "summoned_by", "sheet", "dodge_override", "plane"];
 /// Every declaration key the roster accepts (roster.py `run`).
 const DECLARATIONS: [&str; 23] = [
     "toward",
@@ -929,6 +929,10 @@ impl Turn {
             {
                 return unsupported(format!("actor key {k}"));
             }
+            // roster.start: a plane is a non-blank name ("material" when absent).
+            if !a.get("plane").map_or(true, |p| p.as_str().is_some_and(|p| !p.trim().is_empty())) {
+                return unsupported("actor plane");
+            }
             if !a.get("speed").map_or(true, |s| is_int(s) && s.as_i64().is_some_and(|s| s >= 0)) {
                 return unsupported("actor speed");
             }
@@ -1326,9 +1330,10 @@ impl Turn {
             return unsupported(format!("card key {k}"));
         }
         if let Some(senses) = card.get("senses") {
-            // Scent only: with every creature in plain sight it locates nothing
-            // new (roster.Turn.notice and sense_sees), but it turns on the
-            // activity record.
+            // Scent only: with every creature on its plane in plain sight, and
+            // no sense reaching across planes (within_sense), it locates
+            // nothing new (roster.Turn.notice and sense_sees), but it turns on
+            // the activity record.
             let ok = senses.as_object().is_some_and(|x| {
                 x.iter().all(|(k, v)| {
                     k == "scent"
@@ -1882,7 +1887,17 @@ impl Turn {
     }
     /// roster.Turn.distance: from `k` to the creature it is bound to.
     fn distance(&self, k: usize) -> f64 {
-        self.other(k).map_or(f64::INFINITY, |j| self.dist(k, j))
+        match self.other(k) {
+            Some(j) if self.same_plane(k, j) => self.dist(k, j),
+            _ => f64::INFINITY,
+        }
+    }
+    /// roster.Turn.same_plane: an actor without a plane is on "material".
+    fn plane(&self, k: usize) -> Value {
+        self.s["actors"][k].get("plane").cloned().unwrap_or_else(|| json!("material"))
+    }
+    fn same_plane(&self, a: usize, b: usize) -> bool {
+        self.plane(a) == self.plane(b)
     }
     fn standard(&self, k: usize) -> Vec<Value> {
         self.s["actors"][k].get("standard").and_then(Value::as_array).cloned().unwrap_or_default()
@@ -2052,10 +2067,10 @@ impl Turn {
             .filter(|&j| self.present(j) && self.team(j) != self.team(k))
             .collect()
     }
-    /// roster.Turn.sees: with no terrain, senses, planes or invisibility in
-    /// the slice, every present creature is seen.
-    fn sees(&self, _a: usize, _b: usize) -> bool {
-        true
+    /// roster.Turn.sees: with no terrain, senses or invisibility in the
+    /// slice, every creature on the same plane is seen.
+    fn sees(&self, a: usize, b: usize) -> bool {
+        a == b || self.same_plane(a, b)
     }
     /// roster.Turn.bind: both sides keep a (empty) dream record of the other.
     fn bind(&mut self, a: usize, b: usize) {
@@ -3191,6 +3206,10 @@ impl Turn {
         };
         self.bind(i, j);
         let distance = self.distance(i);
+        if !distance.is_finite() {
+            // Python logs inf; serde would write null.
+            return unsupported("infinite distance in event");
+        }
         self.event(json!({"actor": i, "target_id": self.ids[j], "distance": distance}));
         // A staggered creature that moved has spent its one action.
         if self.moved && self.condition(i).as_deref() == Some("staggered") {
@@ -3672,7 +3691,9 @@ impl Turn {
     fn eligible(&mut self, k: usize, name: &str, manual: bool) -> R<Option<String>> {
         let no = |why: &str| Ok(Some(why.to_string()));
         let j = match self.other(k) {
-            Some(j) if self.present(k) && self.present(j) => j,
+            // roster.eligible: perceives is sees here (no fixes, and no
+            // locating sense reaches across planes).
+            Some(j) if self.present(k) && self.present(j) && (k == j || self.sees(k, j)) => j,
             _ => return no("no perceived target"),
         };
         // roster.eligible: a spoken command needs a living listener sharing
@@ -4621,7 +4642,7 @@ impl Turn {
         if !matches!(
             op.as_str(),
             "energy" | "profile" | "mod" | "remove" | "guard" | "replace_ac" | "dodge_ac" | "cancel" | "pass" | "reroll"
-                | "recover" | "purge" | "heal" | "restore" | "concede" | "substitute" | "save_bonus"
+                | "recover" | "purge" | "heal" | "restore" | "concede" | "substitute" | "save_bonus" | "relocate"
         ) {
             return unsupported(format!("{op} effect"));
         }
@@ -4726,6 +4747,7 @@ impl Turn {
                 self.window.insert("ac".into(), json!(ac + value));
             }
             "concede" => self.s["units"][j]["conceded"] = json!(true),
+            "relocate" => value = self.relocate(i, j, e)? as i64,
             "profile" => self.profile(i, e, false)?,
             _ => {
                 // mod / remove
@@ -4932,10 +4954,62 @@ impl Turn {
         Ok(())
     }
 
+    /// roster.Turn.relocate: a planar move of `j`, unless a worn
+    /// displacement protection holds it in place. No dice, no movement.
+    fn relocate(&mut self, i: usize, j: usize, e: &Value) -> R<bool> {
+        let shaped = e.get("destination").and_then(Value::as_array).is_some_and(|d| d.len() == 3 && d.iter().all(Value::is_number))
+            && e.get("boundary") == Some(&json!("planar"))
+            && e.get("destination_plane").and_then(Value::as_str).is_some_and(|p| !p.trim().is_empty())
+            && e.get("voluntary").map_or(true, Value::is_boolean)
+            && e.get("bypass_protection").map_or(true, |b| b.as_str().is_some_and(|b| !b.trim().is_empty()));
+        if !shaped {
+            return unsupported("relocation record");
+        }
+        let origin = self.s["actors"][j]["position"].clone();
+        let origin_plane = self.plane(j);
+        let destination = e["destination"].clone();
+        let destination_plane = e["destination_plane"].clone();
+        if !(e["boundary"] == json!("planar") && destination_plane != origin_plane) {
+            return reject("planar relocation must cross a plane boundary");
+        }
+        let bypass = e.get("bypass_protection").cloned().unwrap_or(Value::Null);
+        let voluntary = e.get("voluntary").cloned().unwrap_or(json!(false));
+        if voluntary != json!(true) {
+            let specs = match self.sheets[j]["card"].get("displacement_protections") {
+                None => vec![],
+                Some(Value::Array(l)) => l.clone(),
+                Some(_) => return unsupported("displacement protection record"),
+            };
+            if !specs.iter().all(|p| {
+                p.get("boundary").is_some()
+                    && p.get("bypass").is_some_and(Value::is_array)
+                    && p.get("item").is_some()
+                    && p.get("source").is_some()
+            }) {
+                return unsupported("displacement protection record");
+            }
+            let found = specs
+                .into_iter()
+                .find(|p| p["boundary"] == e["boundary"] && !p["bypass"].as_array().is_some_and(|l| l.contains(&bypass)));
+            if let Some(p) = found {
+                self.event(json!({"actor": j, "protected_displacement": p["item"], "boundary": e["boundary"],
+                                  "attempted_by": i, "source": p["source"]}));
+                return Ok(false);
+            }
+        }
+        self.s["actors"][j]["position"] = destination.clone();
+        self.s["actors"][j]["plane"] = destination_plane.clone();
+        self.event(json!({"actor": i, "target": j, "relocated": self.ids[j], "origin": origin,
+                          "destination": destination, "origin_plane": origin_plane,
+                          "destination_plane": destination_plane, "voluntary": voluntary,
+                          "bypass_protection": bypass}));
+        Ok(true)
+    }
+
     /// roster.Turn.lethal_trigger once the omission is ruled out: spend the
     /// pool, stabilize, roll the burst, then save and damage each bound
-    /// target in range. The kernel has no planes or terrain, so those checks
-    /// pass.
+    /// target on the source's plane and in range. The kernel has no terrain,
+    /// so that check passes.
     fn lethal_trigger(&mut self, j: usize, name: &str, spec: &Value) -> R<()> {
         let Some(binding) = self.s["actors"][j].get("lethal_bindings").and_then(|b| b.get(name)).cloned() else {
             return reject(format!("lethal trigger requires scene binding: {name}"));
@@ -4962,7 +5036,7 @@ impl Turn {
                 self.pair = old;
                 return reject(format!("invalid lethal trigger target {target}"));
             };
-            if (k != j && !self.present(k)) || self.dist(j, k) > radius {
+            if (k != j && !self.present(k)) || !self.same_plane(j, k) || self.dist(j, k) > radius {
                 excluded.push(json!(target));
                 continue;
             }
@@ -5713,6 +5787,13 @@ impl Turn {
         let reply = self.window.get("reply").cloned().filter(|r| !r.is_null());
         self.window = old_window;
         self.event(Value::Object(x.clone()));
+        // abilities.struck: an unseen attacker's hit fixes or reveals it to
+        // the creature struck (fixes and known are not ported).
+        if i != j && !self.sees(j, i) && self.present(j) && x.get("hit_chassis") == Some(&json!(true))
+            && !truthy(x.get("defended"))
+        {
+            return unsupported("unseen attacker struck");
+        }
         if self.adaptive[j] {
             let incoming = self.s["units"][j].get("incoming").and_then(Value::as_i64).unwrap_or(0);
             self.s["units"][j]["incoming"] = json!(incoming + 1);
