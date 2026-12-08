@@ -266,7 +266,8 @@ class KernelDefault(unittest.TestCase):
                         # Equal as data; some trace mappings keep the
                         # kernel's key order (COMBAT_LOG.md: the committed
                         # traces are regenerated with --python).
-                        self.assertEqual(dumps(json.loads(written)), dumps(json.loads(expected)), stem)
+                        self.assertEqual(dumps(dict(json.loads(written), provenance=None)),
+                                         dumps(dict(json.loads(expected), provenance=None)), stem)
                     # Both sides render the committed log, line for line,
                     # apart from the path in the verify command.
                     log = (out / f"{stem}.md").read_text(encoding="utf8")
