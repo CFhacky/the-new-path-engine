@@ -529,10 +529,15 @@ SAMPLES = {
 }
 
 
-def sample(stem, out_dir=None):
+def sample(stem, out_dir=None, step=None):
+    """The sample handoff, report and journal for a committed combat log.
+
+    ``step`` replays the trace (``committed``'s default, the kernel turn,
+    when None; ``roster.step`` is the Python rollback)."""
     path = ROOT / "migration" / "combat_log" / f"{stem}.trace.json"
     trace = json.loads(path.read_text(encoding="utf8"))
-    record = export(trace, *committed(trace), authority="simulation", encounter=stem)
+    replayed = committed(trace) if step is None else committed(trace, step=step)
+    record = export(trace, *replayed, authority="simulation", encounter=stem)
     for item in SAMPLES[stem]:
         intervene(record, **item)
     texts = {
@@ -557,14 +562,27 @@ def main(argv):
     e.add_argument("--out", type=Path)
     s = sub.add_parser("sample")
     s.add_argument("--out-dir", type=Path, default=ROOT / "migration" / "handoff")
+    for parser in (e, s):
+        parser.add_argument("--python", action="store_true",
+                            help="rollback: the Python roster resolver instead of the kernel turn")
     args = p.parse_args(argv)
+    if args.python:
+        return run_main(args, r.step)
+    # Fails closed (KernelMissing) before anything is written, and replays
+    # every trace on one kernel process.
+    with clock.session("replay"):
+        return run_main(args, clock.turn)
+
+
+def run_main(args, step):
     if args.cmd == "sample":
         for stem in SAMPLES:
-            sample(stem, args.out_dir)
+            sample(stem, args.out_dir, step=step)
             print(f"wrote {stem} to {args.out_dir}")
         return 0
     trace = json.loads(args.trace.read_text(encoding="utf8"))
-    record = export(trace, *committed(trace), authority="simulation", encounter=args.trace.stem)
+    record = export(trace, *committed(trace, step=step), authority="simulation",
+                    encounter=args.trace.stem)
     if args.out:
         print(save(record, args.out))
     else:

@@ -216,6 +216,8 @@ _ACTIVITY = dict.fromkeys(("index", "feet", "speed", "combat", "speaking", "phys
 _MOD = dict.fromkeys(("stat", "value", "group", "until", "expiry"))
 # combat_log prints a strike's defense options in the reference's order.
 _DEFENSE = dict.fromkeys(("dodge", "parry", "prior_parries", "dodge_basis"))
+# abilities.Turn.fire builds a choice record (trace_choices) in this order.
+_DECISION = dict.fromkeys(("decision", "actor", "legal", "rejected", "reasons", "preferred"))
 
 
 class _Every(list):
@@ -253,16 +255,18 @@ def _reference(state, plan):
                 **extra)
 
 
-def _events_like(value, plan):
+def _events_like(value, plan, state=None):
     """Order each declared Ready inside events as the declaration orders it,
-    and each strike's defense options as the reference prints them."""
+    each strike's defense options as the reference prints them, and each
+    choice record (``trace_choices``) as ``abilities.Turn.fire`` builds it."""
     ready = plan.get("ready") if isinstance(plan.get("ready"), dict) else _READY
     if isinstance(value, dict):
         if isinstance(value.get("events"), list):
-            value["events"] = [_events_like(e, plan) for e in value["events"]]
+            value["events"] = [_events_like(e, plan, state) for e in value["events"]]
         if isinstance(value.get("ready"), dict):
             value["ready"] = _like(value["ready"], ready)
         _defense_like(value)
+        value = _decision_like(value, state)
     return value
 
 
@@ -271,6 +275,30 @@ def _defense_like(event):
     options = event.get("defense_options")
     if isinstance(options, dict) and "dodge_basis" in options:
         event["defense_options"] = _like(options, _DEFENSE)
+
+
+def _decision_like(event, state):
+    """A choice record in the reference's order.
+
+    ``abilities.Turn.fire`` lists ``rejected`` in the actor's policy order
+    (the card's ``policy``, else the sheet's rule order) and ``reasons`` in
+    ``legal`` order (``tactics.select`` ranks the legal choices in turn);
+    ``combat_log.markdown`` prints ``rejected`` in that order."""
+    if not (isinstance(event, dict) and "decision" in event and "legal" in event):
+        return event
+    event = _like(event, _DECISION)
+    sheets = state.get("sheets") if isinstance(state, dict) else None
+    actor = event.get("actor")
+    sheet = (sheets[actor] if isinstance(sheets, list) and isinstance(actor, int)
+             and 0 <= actor < len(sheets) and isinstance(sheets[actor], dict) else {})
+    rules = sheet.get("rules") if isinstance(sheet.get("rules"), dict) else {}
+    card = sheet.get("card") if isinstance(sheet.get("card"), dict) else {}
+    policy = card.get("policy", list(rules))
+    if isinstance(event.get("rejected"), dict) and isinstance(policy, list):
+        event["rejected"] = _like(event["rejected"], dict.fromkeys(policy))
+    if isinstance(event.get("reasons"), dict) and isinstance(event.get("legal"), list):
+        event["reasons"] = _like(event["reasons"], dict.fromkeys(event["legal"]))
+    return event
 
 
 def turn(state, plan=None, counts=None, *, shared_sheets=False, ordered=True):
@@ -355,7 +383,7 @@ def turn(state, plan=None, counts=None, *, shared_sheets=False, ordered=True):
             snapshot["units"] = reference.get("units")
             for point in reply["checkpoints"]:
                 point["state"] = _like(point["state"], snapshot)
-                point["payload"] = _events_like(point["payload"], plan)
+                point["payload"] = _events_like(point["payload"], plan, state)
         else:
             # combat_log.mod_text prints a modifier's keys in order, and
             # the defense options print as a mapping.
@@ -363,6 +391,8 @@ def turn(state, plan=None, counts=None, *, shared_sheets=False, ordered=True):
                 payload = point.get("payload")
                 if isinstance(payload, dict):
                     _defense_like(payload)
+                    # combat_log.markdown prints the rejected choices in order.
+                    point["payload"] = _decision_like(payload, state)
                 for unit in point["state"].get("units") or ():
                     mods = unit.get("mods") if isinstance(unit, dict) else None
                     if isinstance(mods, list):
@@ -393,7 +423,7 @@ def turn(state, plan=None, counts=None, *, shared_sheets=False, ordered=True):
             static["sheets"] = state["sheets"]
         after = {k: static[k] if k in static else after[k]
                  for k in [*reference, *after] if k in static or k in after}
-    return after, _events_like(reply["log"], plan)
+    return after, _events_like(reply["log"], plan, state)
 
 
 # The sheets each kernel process keeps (kernel_bridge.turn shared_sheets):

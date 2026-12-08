@@ -139,6 +139,19 @@ class FailsClosed(unittest.TestCase):
     def test_encounter_handoff(self):
         with self.missing():
             h.committed(trace("duel-0"))
+        with self.missing():
+            h.sample("duel-0")
+        out = Path(self.folder) / "handoff.json"
+        with self.missing(), contextlib.redirect_stdout(io.StringIO()) as shown:
+            h.main(["export", str(TRACES / "duel-0.trace.json"), "--out", str(out)])
+        self.assertFalse(out.exists())
+        with self.missing(), contextlib.redirect_stdout(io.StringIO()) as printed:
+            h.main(["export", str(TRACES / "duel-0.trace.json")])
+        folder = Path(self.folder) / "handoff"
+        with self.missing(), contextlib.redirect_stdout(io.StringIO()) as written:
+            h.main(["sample", "--out-dir", str(folder)])
+        self.assertFalse(folder.exists())
+        self.assertEqual(shown.getvalue() + printed.getvalue() + written.getvalue(), "")
 
     def test_conversion(self):
         with self.missing():
@@ -233,7 +246,38 @@ class KernelDefault(unittest.TestCase):
                         # The rollback reproduces the committed traces exactly.
                         self.assertEqual(written, expected, stem)
                     else:
+                        # Equal as data; some trace mappings keep the
+                        # kernel's key order (COMBAT_LOG.md: the committed
+                        # traces are regenerated with --python).
                         self.assertEqual(dumps(json.loads(written)), dumps(json.loads(expected)), stem)
+                    # Both sides render the committed log, line for line,
+                    # apart from the path in the verify command.
+                    log = (out / f"{stem}.md").read_text(encoding="utf8")
+                    shown = (out / f"{stem}.trace.json").resolve()
+                    shown = shown.relative_to(ROOT) if shown.is_relative_to(ROOT) else shown
+                    log = log.replace(f"verify {shown.as_posix()}\n",
+                                      f"verify migration/combat_log/{stem}.trace.json\n", 1)
+                    self.assertEqual(log, (TRACES / f"{stem}.md").read_text(encoding="utf8"),
+                                     f"{side} {stem}")
+
+    def test_choice_records_keep_the_reference_order(self):
+        # abilities.Turn.fire lists the rejected choices in policy order and
+        # the reasons in legal order; combat_log.markdown prints them so.
+        for stem in cl.SAMPLES:
+            t = trace(stem)
+            initial = cl.BUILDERS[t["setup"]["fixture"]](t["setup"])
+            if not initial.get("trace_choices"):
+                continue
+            with self.subTest(stem=stem):
+                native, _, _ = cl.SAMPLES[stem][1](step=bridge.default_step)
+
+                def choices(x):
+                    return [json.dumps(e["event"]) for a in x["attempts"]
+                            for e in a.get("events", []) + a.get("discarded_events", [])
+                            if isinstance(e.get("event"), dict) and "decision" in e["event"]]
+
+                self.assertTrue(choices(t), stem)
+                self.assertEqual(choices(native), choices(t))
 
     def test_combat_log_replay_and_verify(self):
         for stem in ("duel-0", "opportunity-7", "pit-5001"):
@@ -260,6 +304,31 @@ class KernelDefault(unittest.TestCase):
                 self.assertKernel(seen)
                 reference = h.committed(t, step=r.step)
                 self.assertEqual(dumps([initial, final]), dumps(reference))
+
+    def test_encounter_handoff_cli(self):
+        trace_path = TRACES / "duel-0.trace.json"
+        with tempfile.TemporaryDirectory() as folder:
+            outputs = {}
+            for side, extra in (("kernel", []), ("python", ["--python"])):
+                out = Path(folder) / side
+                opened = mock.patch.object(bridge, "native", wraps=bridge.native)
+                with bridge.counting() as seen, opened as native, \
+                        contextlib.redirect_stdout(io.StringIO()):
+                    self.assertEqual(h.main(["sample", "--out-dir", str(out), *extra]), 0)
+                    self.assertEqual(h.main(["export", str(trace_path), "--out",
+                                             str(out / "export.json"), *extra]), 0)
+                self.assertEqual(sum(seen.values()) > 0, side == "kernel", side)
+                # One kernel process per command, none for the rollback.
+                self.assertEqual(native.call_count, 2 if side == "kernel" else 0, side)
+                outputs[side] = {p.name: p.read_text(encoding="utf8") for p in sorted(out.iterdir())}
+            self.assertEqual(outputs["kernel"], outputs["python"])
+            for name, text in outputs["kernel"].items():
+                if name != "export.json":
+                    self.assertEqual(text, (ROOT / "migration" / "handoff" / name).read_text(encoding="utf8"),
+                                     name)
+            exported = json.loads(outputs["kernel"]["export.json"])
+            # The export names the encounter after the file's stem, as before.
+            self.assertEqual(exported["encounter"], "duel-0.trace")
 
     def test_conversion(self):
         for seed in range(3):
