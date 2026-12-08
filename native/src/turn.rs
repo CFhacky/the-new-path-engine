@@ -743,6 +743,23 @@ fn zone_span(a: &Value, b: &Value, z: &Value) -> Option<(f64, f64)> {
     interval(pa, pb, low, high, z.get("radius").and_then(Value::as_f64), kinds(a), kinds(b))
 }
 
+/// A zone that can hide a creature from sight.
+fn hides(z: &Value) -> bool {
+    zone_has(z, &["solid", "opaque", "fog", "dark"])
+}
+
+/// roster.Turn.sensing_active: hearing, or a sense on any card or actor
+/// (the sheets, actors and units counts agree).
+fn sensing_active(s: &Value, sh: &Value) -> bool {
+    s.get("hearing").is_some_and(truthy)
+        || sh.as_array().into_iter().flatten().any(|sh| {
+            sh["card"].get("senses").and_then(Value::as_object).is_some_and(|x| !x.is_empty())
+        })
+        || s["actors"].as_array().into_iter().flatten().any(|a| {
+            a.get("senses").and_then(Value::as_object).is_some_and(|x| !x.is_empty())
+        })
+}
+
 fn zone_has(z: &Value, tags: &[&str]) -> bool {
     z["tags"].as_array().is_some_and(|t| t.iter().any(|t| t.as_str().is_some_and(|t| tags.contains(&t))))
 }
@@ -1262,6 +1279,24 @@ impl Turn {
             }) {
                 return unsupported("sustain record");
             }
+            // roster.start: a field's extent (non-negative finite points)
+            // and rounds (sheets.integer from 1); begin_effects reads its
+            // tags, an optional sphere radius and whether it centres on the
+            // target. terrain.validate checks the zone it makes.
+            if !a.get("fields").map_or(true, |v| {
+                table(v, &|x: &Value| {
+                    x.as_object().is_some_and(|m| {
+                        m.keys().all(|k| matches!(k.as_str(), "half" | "rounds" | "tags" | "radius" | "target"))
+                            && m.get("half").and_then(finite_point).is_some_and(|h| h.iter().all(|c| *c >= 0.0))
+                            && m.get("rounds").is_some_and(|n| is_int(n) && n.as_i64().is_some_and(|n| (1..=100000).contains(&n)))
+                            && m.get("tags").and_then(Value::as_array).is_some_and(|t| t.iter().all(Value::is_string))
+                            && m.get("radius").map_or(true, Value::is_number)
+                            && m.get("target").map_or(true, Value::is_boolean)
+                    })
+                })
+            }) {
+                return unsupported("field record");
+            }
             if !a.get("standard").map_or(true, |s| s.as_array().is_some_and(|s| s.iter().all(Value::is_string))) {
                 return unsupported("standard actions");
             }
@@ -1475,6 +1510,10 @@ impl Turn {
             if state["actors"][k].get("requires_ground").and_then(Value::as_object).is_some_and(|g| g.keys().any(|r| rules.get(r).is_none())) {
                 return unsupported("requires_ground names an unknown rule");
             }
+            // roster.start: fields name scene abilities.
+            if state["actors"][k].get("fields").and_then(Value::as_object).is_some_and(|g| g.keys().any(|r| rules.get(r).is_none())) {
+                return unsupported("fields name an unknown rule");
+            }
             // roster.start: a sustained spell is a scene ability cast as an
             // action, and its effects are checked like a rule's.
             if let Some(sustain) = state["actors"][k].get("sustain").and_then(Value::as_object) {
@@ -1562,18 +1601,10 @@ impl Turn {
         let (summon_keys, summon_rules) = Turn::key_order(&s, sh, &ids, key_order)?;
         // roster.Turn.sensing_active: hearing, or a sense on any card or
         // actor (the sheets, actors and units counts agree).
-        let sensing = s.get("hearing").is_some_and(truthy)
-            || sh.as_array().into_iter().flatten().any(|sh| {
-                sh["card"].get("senses").and_then(Value::as_object).is_some_and(|x| !x.is_empty())
-            })
-            || s["actors"].as_array().into_iter().flatten().any(|a| {
-                a.get("senses").and_then(Value::as_object).is_some_and(|x| !x.is_empty())
-            });
+        let sensing = sensing_active(&s, sh);
         // roster.Turn.notice and sense_locates act on unseen enemies; with
         // no zone that can hide a creature every sense leaves the turn alone.
-        let hiding = s.get("zones").and_then(Value::as_array).is_some_and(|z| {
-            z.iter().any(|z| zone_has(z, &["solid", "opaque", "fog", "dark"]))
-        });
+        let hiding = s.get("zones").and_then(Value::as_array).is_some_and(|z| z.iter().any(hides));
         if sensing && hiding {
             return unsupported("senses with sight-blocking zones");
         }
@@ -2496,6 +2527,10 @@ impl Turn {
         let (pa, pb) = (&self.s["actors"][a]["position"], &self.s["actors"][b]["position"]);
         if !self.clear(pa, pb, &["solid", "opaque"]) {
             return false;
+        }
+        // terrain.visible: true sight pierces fog and darkness once the line is clear.
+        if dist(self.pos(a), self.pos(b)) <= self.s["actors"][a].get("true_sight").and_then(Value::as_f64).unwrap_or(-1.0) {
+            return true;
         }
         let darkvision = self.s["actors"][a].get("darkvision").and_then(Value::as_f64).unwrap_or(-1.0);
         let lit = |p: &Value| self.tags(p).iter().any(|t| t == "light");
@@ -5131,9 +5166,6 @@ impl Turn {
             }
         }
         let free = rule.get("free") == Some(&json!(true));
-        if self.s["actors"][k].get("fields").and_then(|f| f.get(&name)).is_some() {
-            return unsupported(format!("field ability {name}"));
-        }
         // spend_window: the swift action or a reaction.
         let reaction = matches!(window, "before" | "miss" | "hurt" | "save" | "pre_save" | "targeted");
         if window == "swift" || (reaction && !free) {
@@ -5204,6 +5236,9 @@ impl Turn {
                 ongoing.as_array_mut().expect("checked ongoing").push(json!({"name": name, "target": j, "left": rounds - 1}));
             }
         }
+        if let Some(field) = self.s["actors"][k].get("fields").and_then(|f| f.get(&name)).cloned() {
+            self.field(k, &field)?;
+        }
         self.depth += 1;
         let forms = rule.get("forms").and_then(Value::as_array).cloned();
         let selected = self.selected_purge_group(k, &name);
@@ -5231,6 +5266,51 @@ impl Turn {
         }
         self.depth -= 1;
         Ok(true)
+    }
+
+    /// roster.Turn.begin_effects: a field ability lays a zone on its
+    /// caster (or on its target) for the field's rounds, from this round.
+    fn field(&mut self, k: usize, field: &Value) -> R<()> {
+        let centre = if field.get("target").is_some_and(truthy) {
+            match self.other(k) {
+                Some(j) => j,
+                None => return unsupported("targeted field without a target"),
+            }
+        } else {
+            k
+        };
+        let at = self.s["actors"][centre]["position"].as_array().cloned().unwrap_or_default();
+        let half = field["half"].as_array().cloned().unwrap_or_default();
+        // Python arithmetic: int with int stays int, else float.
+        let shift = |v: &Value, h: &Value, sign: i64| -> Option<Value> {
+            match (v.as_i64().filter(|_| is_int(v)), h.as_i64().filter(|_| is_int(h))) {
+                (Some(v), Some(h)) => v.checked_add(sign * h).map(|x| json!(x)),
+                _ => Some(json!(v.as_f64()? + sign as f64 * h.as_f64()?)),
+            }
+        };
+        let corner = |sign: i64| -> Option<Vec<Value>> { at.iter().zip(&half).map(|(v, h)| shift(v, h, sign)).collect() };
+        let (Some(low), Some(high)) = (corner(-1), corner(1)) else {
+            return unsupported("field zone");
+        };
+        let rounds = field["rounds"].as_i64().expect("checked field rounds");
+        let mut zone = json!({"min": low, "max": high, "tags": field["tags"].clone(), "start": self.round,
+                              "end": self.round + rounds - 1});
+        if let Some(radius) = field.get("radius") {
+            zone["radius"] = radius.clone();
+        }
+        // terrain.validate: the reference raises on a zone it cannot use.
+        if !valid_zone(&zone) {
+            return unsupported("field zone");
+        }
+        // A zone that hides creatures is read by senses this slice leaves
+        // to the reference (as at load).
+        if hides(&zone) && sensing_active(&self.s, &self.sheets) {
+            return unsupported("senses with sight-blocking zones");
+        }
+        let zones = self.s.as_object_mut().expect("validated state").entry("zones").or_insert_with(|| json!([]));
+        zones.as_array_mut().expect("validated zones").push(zone.clone());
+        self.event(json!({"actor": k, "created": zone}));
+        Ok(())
     }
 
     /// abilities.Turn.effect: the target, immunity, the value, then the op.
@@ -5540,7 +5620,7 @@ impl Turn {
                 let Some(group) = e.get("group").and_then(Value::as_str).filter(|g| !g.is_empty()) else {
                     return unsupported("modifier group");
                 };
-                if matches!(group, "faerie fire" | "invisibility") {
+                if group == "invisibility" {
                     return unsupported(format!("modifier group {group}"));
                 }
                 let mods = self.s["units"][i]["mods"].as_array_mut().expect("validated unit");

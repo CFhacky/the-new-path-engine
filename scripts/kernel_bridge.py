@@ -220,6 +220,8 @@ _DEFENSE = dict.fromkeys(("dodge", "parry", "prior_parries", "dodge_basis"))
 _ONGOING = dict.fromkeys(("name", "target", "left"))
 # and records its spell resistance roll in one key order.
 _SPELL = dict.fromkeys(("actor", "spell", "roll", "cl", "sr"))
+# roster.Turn.begin_effects lays a field's zone in one key order.
+_ZONE = dict.fromkeys(("min", "max", "tags", "start", "end", "radius"))
 # abilities.Turn.fire builds a choice record (trace_choices) in this order.
 _DECISION = dict.fromkeys(("decision", "actor", "legal", "rejected", "reasons", "preferred"))
 
@@ -236,6 +238,17 @@ class _Every(list):
 
     def __getitem__(self, i):
         return self.item
+
+
+class _Then(_Every):
+    """A list template: ``head`` as it is, then ``item`` at every later index."""
+
+    def __init__(self, head, item):
+        super().__init__(item)
+        self.head = head
+
+    def __getitem__(self, i):
+        return self.head[i] if i < len(self.head) else self.item
 
 
 def _unit_reference(u, added):
@@ -299,8 +312,22 @@ def _reference(state, plan, started=None):
         actor = (started or {}).get("actor")
         extra["units"] = [_unit_reference(u, started.get("added", ()) if k == actor else None)
                           for k, u in enumerate(units)]
-    return dict(state, timeline=state.get("timeline") or _TIMELINE, held=held, activity=activity,
-                **extra)
+    out = dict(state, timeline=state.get("timeline") or _TIMELINE, held=held, activity=activity,
+               **extra)
+    # roster.Turn.begin_effects appends a field's zone. A scene without
+    # zones gains the key mid-turn: after the turn-start timeline and held
+    # actions, before the activity record_activity adds at the turn's end.
+    zones = state.get("zones", [])
+    if not isinstance(zones, list):
+        return out
+    if "zones" in state:
+        out["zones"] = _Then(zones, _ZONE)
+        return out
+    keys = list(out)
+    at = keys.index("activity") if "activity" not in state else len(keys)
+    keys.insert(at, "zones")
+    out["zones"] = _Then([], _ZONE)
+    return {k: out[k] for k in keys}
 
 
 def _events_like(value, plan, state=None):
@@ -313,6 +340,8 @@ def _events_like(value, plan, state=None):
             value["events"] = [_events_like(e, plan, state) for e in value["events"]]
         if isinstance(value.get("ready"), dict):
             value["ready"] = _like(value["ready"], ready)
+        if isinstance(value.get("created"), dict):
+            value["created"] = _like(value["created"], _ZONE)
         _defense_like(value)
         value = _decision_like(value, state)
         if "spell" in value and "roll" in value:

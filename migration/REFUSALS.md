@@ -87,7 +87,6 @@ Modifier groups the reference reads by name that the kernel has not ported (on a
 
 | Reason | Scope | Owner | Reference |
 | --- | --- | --- | --- |
-| `modifier group faerie fire` | M2 port | WP4 (field abilities) | roster.py:568 |
 | `modifier group invisibility` | M2 port | residual of the merged perception/senses port (unassigned) | roster.py:844, 949 |
 
 | Function | Reason | Sites | Reached by the grid |
@@ -162,16 +161,27 @@ Dream records run on the kernel (roster.py:825-837, 851-853, 909-918). A dream r
 | `check_unit` | `dream state` | 1 | no |
 | `base_effect` | `dream without an opponent` | 1 | no |
 
-### field-ability
+### field-records
 
-Scope: **M2 port**.
-Owner: WP4.
+Scope: **input guard**.
 
-roster.py:201-203, 325 (actor fields); scripts/field_spells.py.
+Field abilities run on the kernel (roster.Turn.begin_effects, roster.py:1659-1674). roster.start rejects a field on an unknown rule (roster.py:299-300, 'unknown scene ability'), a negative half extent and rounds outside 1..100000 (roster.py:325-327); terrain.validate rejects a zone it cannot use (roster.py:1672). The kernel refuses the same records.
 
 | Function | Reason | Sites | Reached by the grid |
 | --- | --- | --- | --- |
-| `fire` | `field ability {name}` | 1 | no |
+| `new` | `field record` | 1 | no |
+| `new` | `fields name an unknown rule` | 1 | no |
+| `field` | `field zone` | 2 | no |
+
+### field-without-target
+
+Scope: **reference failure**.
+
+roster.py:1661 indexes self.people[self.other(i)]; with no opponent other() is None and the reference raises TypeError.
+
+| Function | Reason | Sites | Reached by the grid |
+| --- | --- | --- | --- |
+| `field` | `targeted field without a target` | 1 | no |
 
 ### tactical-revision
 
@@ -380,6 +390,7 @@ roster.Turn.notice, listen, sense_locates and sense_sees (roster.py:592-760) act
 | Function | Reason | Sites | Reached by the grid |
 | --- | --- | --- | --- |
 | `new` | `senses with sight-blocking zones` | 1 | no |
+| `field` | `senses with sight-blocking zones` | 1 | no |
 
 ### state-shape
 
@@ -573,10 +584,10 @@ Records the turn reads while resolving (effects, profiles, holds, Ready triggers
 
 ## Totals
 
-Sites: 240.
+Sites: 245.
 
 - M2 port: 3
 - M2 explicit refusal: 15
-- input guard: 208
+- input guard: 212
 - per value: 8
-- reference failure: 6
+- reference failure: 7
