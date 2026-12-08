@@ -487,7 +487,7 @@
  "spell|Complete Champion|Phantom Charge": {
   "sha256": "62c85c5439e1a13aeeca24237b86d8aead97803236f8bf9f2257444dfa47a051",
   "spell_level": 4,
-  "gap": "needs primitive: summoned creature card"
+  "gap": "needs primitive: teleport"
  },
  "spell|Complete Champion|Profane Item": {
   "sha256": "0b2fcc76c8973ee09a8e76195e3d8bce462942629b43cb925db5e62c3043760e",
@@ -567,7 +567,7 @@
  "spell|Complete Champion|Summon Holy Symbol": {
   "sha256": "c98022a4ec100e6c51600a938c5009a8fb5fce41a8c0f6c625ba65762479bc15",
   "spell_level": 0,
-  "gap": "needs primitive: summoned creature card"
+  "gap": "no combat effect: utility"
  },
  "spell|Complete Champion|Surge Of Fortune": {
   "sha256": "f3390060e0f70b17c6bb4dce4c3c0ec8bd9a5c5ab33b88417a94693c48d32e0c",
@@ -1248,7 +1248,7 @@
  "spell|Complete Mage|Prismatic Deluge": {
   "sha256": "4c5acc35be90af2b1cd803df8f02b18ba3cac160fc089936b4794599ca3136b7",
   "spell_level": 9,
-  "gap": "needs primitive: summoned creature card"
+  "gap": "needs primitive: random effect table"
  },
  "spell|Complete Mage|Rain Of Spines": {
   "sha256": "e949f2fe0c0a40957f41875c5b0abc5bb2b7cf9b70f41e2c4b5954549fc87759",
@@ -1382,12 +1382,12 @@
  "spell|Complete Mage|Summon Component": {
   "sha256": "1a93d6653f26e8a0d0878491323a70ef22ade1d6de5c22b7251942f1c4d474f2",
   "spell_level": 1,
-  "gap": "needs primitive: summoned creature card"
+  "gap": "no combat effect: utility"
  },
  "spell|Complete Mage|Summon Weapon": {
   "sha256": "4a128548d55d9dead3808fd6857c9bed08a27d45b32417213c911b490c5b245d",
   "spell_level": 2,
-  "gap": "needs primitive: summoned creature card"
+  "gap": "needs primitive: granted weapon for a duration"
  },
  "spell|Complete Mage|Tactical Teleportation": {
   "sha256": "7403426b82a53cd8babac65e94d694e2d5fa77e116a55390c232b5b75fa0c263",
@@ -1497,7 +1497,7 @@
  "spell|Complete Scoundrel|Blockade": {
   "sha256": "8e4e182bf4828380dd641bddc40867b5ec0e0d7f8e6bba28315e87bd081a0c10",
   "spell_level": 1,
-  "gap": "needs primitive: summoned creature card"
+  "gap": "needs primitive: wall (persistent area of effect)"
  },
  "spell|Complete Scoundrel|Catapult": {
   "sha256": "4c8974b4cb581d7b417b9084c6ad9dc87f214f93e77a6ed805fddb2ae13382d3",
@@ -1642,7 +1642,7 @@
  "spell|Dragon Magic|Call Of The Twilight Defender": {
   "sha256": "ae2d360203d70645ff2d89ed494533449cf7ae7b1ce07452338e0c1586afb653",
   "spell_level": 6,
-  "gap": "needs primitive: summoned creature card"
+  "gap": "summon: the creature's sacrifice-to-heal action"
  },
  "spell|Dragon Magic|Channel The Dragon": {
   "sha256": "320eb9fa5122aca99595497add264c19c98cb185e03ad2b061282c0f074a540a",
@@ -1948,7 +1948,7 @@
  "spell|Races of the Dragon|Manifest Dragon Heritage": {
   "sha256": "b48b3a169b930cd8d2f6997e44374647cad5dbb949ea379a9eed4c3a502004f2",
   "spell_level": 5,
-  "gap": "needs primitive: summoned creature card"
+  "gap": "summon: spell-granted bonuses on the created creature"
  },
  "spell|Races of the Dragon|Manifest Dragon Heritage, Greater": {
   "sha256": "c14222ab6d2c36db43a12af88dfc7e51472aa6ef7f9f532103d10e171c79c898",
@@ -2038,7 +2038,7 @@
  "spell|Races of the Dragon|Summon Aspect Of Bahamut": {
   "sha256": "9bcf6b536935c05fe608adbe58be1462e3b49fd7c25e688e4851c5848a23ba65",
   "spell_level": 7,
-  "gap": "needs primitive: summoned creature card"
+  "gap": "summon: duration is concentration"
  },
  "spell|Races of the Dragon|Tail Slap": {
   "sha256": "523f6ab8f40b920dade84297531dac522b43fd43ac255a6eb55ddbdd5cc8c42e",
@@ -2791,7 +2791,7 @@
  "spell|SRD 3.5|Creeping Doom": {
   "sha256": "82a720474b695fd11235065145375ae6bc633c06103017aed178d94540d0cdb0",
   "spell_level": 7,
-  "gap": "needs primitive: summoned creature card"
+  "gap": "summon: several creatures per casting"
  },
  "spell|SRD 3.5|Crushing Despair": {
   "sha256": "72bba54eab8218963e2aa3641c2ad92b61443963492520eccb82aac57939e53a",
@@ -3082,7 +3082,7 @@
  "spell|SRD 3.5|Detect Magic": {
   "sha256": "f1905df4d06b7931673bcfc4f771223473764fc8a14a62fcfed73223093d94cf",
   "spell_level": 0,
-  "gap": "needs primitive: summoned creature card"
+  "gap": "no combat effect: divination"
  },
  "spell|SRD 3.5|Detect Poison": {
   "sha256": "9288a4cf747eed93cbb0826665ca940a3ed9a4395e38488bc5f41bf6100f806a",
@@ -3127,12 +3127,12 @@
  "spell|SRD 3.5|Dimensional Anchor": {
   "sha256": "9ae8945ceed9b2d850be0b3501fde43f1f72950a1138a58e171a3fbd3b2b3fcb",
   "spell_level": 4,
-  "gap": "needs primitive: summoned creature card"
+  "gap": "needs primitive: teleport"
  },
  "spell|SRD 3.5|Dimensional Lock": {
   "sha256": "98d2bbcbd8bbfafb89cfff82302aebd59cfeccd921ddf86bc25bfadc2d2569b1",
   "spell_level": 8,
-  "gap": "needs primitive: summoned creature card"
+  "gap": "needs primitive: persistent area of effect"
  },
  "spell|SRD 3.5|Diminish Plants": {
   "sha256": "2ff1d3bdfea9386281ae935e0b7d38bf1ae75f886f84f4ab33ac4444556087d6",
@@ -3182,7 +3182,7 @@
  "spell|SRD 3.5|Dispel Magic": {
   "sha256": "13a2fc919a019bd07fafb7fb6e935a64754e2b038181b358519420b0ec86f2bf",
   "spell_level": 3,
-  "gap": "needs primitive: summoned creature card"
+  "gap": "needs primitive: dispel magic"
  },
  "spell|SRD 3.5|Dispel Magic, Greater": {
   "sha256": "dd9810dd05e7d48dbeffc098f9e2e7a49e348b9f53cbbac38dc48e65ad412103",
@@ -3591,7 +3591,7 @@
  "spell|SRD 3.5|Gate": {
   "sha256": "cf2e86df53643d983b232f88da043668114b8d527402b619965366cb5c447906",
   "spell_level": 9,
-  "gap": "needs primitive: summoned creature card"
+  "gap": "summon: calling through a gate (instantaneous or concentration)"
  },
  "spell|SRD 3.5|Geas, Lesser": {
   "sha256": "b66360fd19644b10e612f1ede5259d3cd00ef03fc1726d0076d0c941b1c2a61d",
@@ -4190,7 +4190,7 @@
  "spell|SRD 3.5|Insect Plague": {
   "sha256": "0b2ce78a7839f22e42b3ebd6bc8014a8803deef58e45b1edb394e2582b15342e",
   "spell_level": 5,
-  "gap": "needs primitive: summoned creature card"
+  "gap": "summon: several creatures per casting"
  },
  "spell|SRD 3.5|Instant Summons": {
   "sha256": "6a3e645b3bedcad9ab9af6b057c488eacf7a17a4b97c291c51ff203544810ed4",
@@ -4360,7 +4360,7 @@
  "spell|SRD 3.5|Mage's Lucubration": {
   "sha256": "a10088caf84128e63d32c6fde689285c21ab65fe92e8a56aee85372ba3f4f96a",
   "spell_level": 6,
-  "gap": "needs primitive: summoned creature card"
+  "gap": "no combat effect: utility"
  },
  "spell|SRD 3.5|Mage's Magnificent Mansion": {
   "sha256": "51b1b59164022ad385ff977a973f4ad3c37f0769f7a065903ebdad64a9195b8d",
@@ -4390,7 +4390,7 @@
  "spell|SRD 3.5|Magic Circle against Evil": {
   "sha256": "8d4183716d29c90ad1fefef41dace3e7707aa2680403fda57589672e09644543",
   "spell_level": 3,
-  "gap": "needs primitive: summoned creature card"
+  "gap": "needs primitive: protection against an alignment"
  },
  "spell|SRD 3.5|Magic Circle against Good": {
   "sha256": "f2a99b59e538ecd9230c8b7372b6c3fc15dfa247df056da32ba4fb06e71e7297",
@@ -4725,7 +4725,7 @@
  "spell|SRD 3.5|Mount": {
   "sha256": "b77d9b6445aeec10a4bfa3734925a6ee8d75437039c4a788cf27d8c2a8fbfbe9",
   "spell_level": 1,
-  "gap": "needs primitive: summoned creature card"
+  "gap": "needs primitive: mount"
  },
  "spell|SRD 3.5|Move Earth": {
   "sha256": "426d59dbf50eeb61529148c805b3c58f3d59c8212a8c9574d3c53c6c5a2cb7ac",
@@ -4920,7 +4920,7 @@
  "spell|SRD 3.5|Protection from Chaos": {
   "sha256": "c245666f91147d81118b1afdcbde632f08ed4b591feb1b617ab543b78e570ce6",
   "spell_level": 1,
-  "gap": "needs primitive: summoned creature card"
+  "gap": "needs primitive: protection against an alignment"
  },
  "spell|SRD 3.5|Protection from Energy": {
   "sha256": "83679501202ea76b20d56ad0b106bc88de0e4f226a7a5c1c13f018a31c50b314",
@@ -4935,12 +4935,12 @@
  "spell|SRD 3.5|Protection from Good": {
   "sha256": "22669291684b9e847615624bbc2cfbac859a1e7256d47fcfc86636862c6c7092",
   "spell_level": 1,
-  "gap": "needs primitive: summoned creature card"
+  "gap": "needs primitive: protection against an alignment"
  },
  "spell|SRD 3.5|Protection from Law": {
   "sha256": "71d90850dbea60b9e5b735cd624f587db1f839d5b4c8e52bd63edf4342e71a7d",
   "spell_level": 1,
-  "gap": "needs primitive: summoned creature card"
+  "gap": "needs primitive: protection against an alignment"
  },
  "spell|SRD 3.5|Protection from Spells": {
   "sha256": "93d611971072e393edcc186161966a259a8df79aea335414e9e90537d9672a63",
@@ -5195,12 +5195,12 @@
  "spell|SRD 3.5|Shadow Conjuration": {
   "sha256": "1761bc3c19ab6511f943b785de27d1d3b0b960d466e3b283d29fd8accbb71e68",
   "spell_level": 4,
-  "gap": "needs primitive: summoned creature card"
+  "gap": "needs primitive: illusion with disbelief"
  },
  "spell|SRD 3.5|Shadow Conjuration, Greater": {
   "sha256": "a14c266ff90f092653eba6522ffe10cf60792de0692ac5a0b0e1c1c7edfff01f",
   "spell_level": 7,
-  "gap": "needs primitive: summoned creature card"
+  "gap": "needs primitive: illusion with disbelief"
  },
  "spell|SRD 3.5|Shadow Evocation": {
   "sha256": "b5bf20c1054a25cf0b9b008cec6b9ab4ba3a4496854cecd874d2e484cb8f8837",
@@ -5220,7 +5220,7 @@
  "spell|SRD 3.5|Shambler": {
   "sha256": "60d4ea3b3174aff0bf75a7d6d9c5cd20b4b87b1f321cb2c22776e561944d4908",
   "spell_level": 9,
-  "gap": "needs primitive: summoned creature card"
+  "gap": "summon: several creatures per casting"
  },
  "spell|SRD 3.5|Shield Other": {
   "sha256": "1ff69e5e0e81324a290095ff5bf133f9d951b7631230e73d6d16a38082ee142e",
@@ -5497,97 +5497,12 @@
  "spell|SRD 3.5|Summon Instrument": {
   "sha256": "4573bff06a509f62b1e7c04fa3681c8dcee836a7fd617754484879416868a5d2",
   "spell_level": 0,
-  "gap": "needs primitive: summoned creature card"
- },
- "spell|SRD 3.5|Summon Monster II": {
-  "sha256": "b887059564706a5f9ff3f55a2ae6b63b7f69cea79ac05ec558129b90a45b1d63",
-  "spell_level": 2,
-  "gap": "needs primitive: summoned creature card"
- },
- "spell|SRD 3.5|Summon Monster III": {
-  "sha256": "6d1d4c7eef677f599305d1dd331a6b201aaab18bb3042d03d021eabe9ae20da7",
-  "spell_level": 3,
-  "gap": "needs primitive: summoned creature card"
- },
- "spell|SRD 3.5|Summon Monster IV": {
-  "sha256": "5cf8976ae8ac0b7cd2dd1b96763c93893a98d164ebfcb4393713bf1cfa8a62fe",
-  "spell_level": 4,
-  "gap": "needs primitive: summoned creature card"
- },
- "spell|SRD 3.5|Summon Monster IX": {
-  "sha256": "c4230d92c4e1929d57d39df728d2988d4d45c83f19a80978f8393937635b9ac3",
-  "spell_level": 9,
-  "gap": "needs primitive: summoned creature card"
- },
- "spell|SRD 3.5|Summon Monster V": {
-  "sha256": "65e6626f856830c9790dd18b4abe65f832b59218fbf0ebd22e41819ee9ac06b8",
-  "spell_level": 5,
-  "gap": "needs primitive: summoned creature card"
- },
- "spell|SRD 3.5|Summon Monster VI": {
-  "sha256": "dd2c5ca5f137e778342301c10cf4d3846793e18a6278fa4fdd0eece62132cfef",
-  "spell_level": 6,
-  "gap": "needs primitive: summoned creature card"
- },
- "spell|SRD 3.5|Summon Monster VII": {
-  "sha256": "d2022801a869845edf4bd84e29c39b624283233d8407d50f2dfa44f2c1348f2c",
-  "spell_level": 7,
-  "gap": "needs primitive: summoned creature card"
- },
- "spell|SRD 3.5|Summon Monster VIII": {
-  "sha256": "4230375b991c49846fc8ad74526cf04da3f912d040596dfccd432c3cd1bfccd2",
-  "spell_level": 8,
-  "gap": "needs primitive: summoned creature card"
- },
- "spell|SRD 3.5|Summon Nature's Ally I": {
-  "sha256": "e3684481e1668ee5a6e33586d912221589476d21d7aa463ed435fcf69e590cd5",
-  "spell_level": 1,
-  "gap": "needs primitive: summoned creature card"
- },
- "spell|SRD 3.5|Summon Nature's Ally II": {
-  "sha256": "b82dc0f6530569ae6c4111b67431c3f73737e161a68c127856f7661f065fc6e3",
-  "spell_level": 2,
-  "gap": "needs primitive: summoned creature card"
- },
- "spell|SRD 3.5|Summon Nature's Ally III": {
-  "sha256": "43f30518bc2cee342ce09e5d4cd96c24756972c4e70d57494a9e7fe5bbfd8f98",
-  "spell_level": 3,
-  "gap": "needs primitive: summoned creature card"
- },
- "spell|SRD 3.5|Summon Nature's Ally IV": {
-  "sha256": "68202d66bb3871608b3777a8ff332e9561e301abdeeb2c99f6a40fbc7d10784e",
-  "spell_level": 4,
-  "gap": "needs primitive: summoned creature card"
- },
- "spell|SRD 3.5|Summon Nature's Ally IX": {
-  "sha256": "46e8d59662977b11e95773d8b4cb7caba6d2225a87b072984927c15b0e429d04",
-  "spell_level": 9,
-  "gap": "needs primitive: summoned creature card"
- },
- "spell|SRD 3.5|Summon Nature's Ally V": {
-  "sha256": "b313980d8ae11bb0116f170990077a51dd57b986daffc5bb5cd4af172165d8d8",
-  "spell_level": 5,
-  "gap": "needs primitive: summoned creature card"
- },
- "spell|SRD 3.5|Summon Nature's Ally VI": {
-  "sha256": "56dac0707ff302e618d9651a56427be0f09e253d35bb847b7e4c1fdacfaf4435",
-  "spell_level": 6,
-  "gap": "needs primitive: summoned creature card"
- },
- "spell|SRD 3.5|Summon Nature's Ally VII": {
-  "sha256": "d4e5c1c780b625cff689982f8cc6fed9654fd5a9e1e8652d034f191103ef0371",
-  "spell_level": 7,
-  "gap": "needs primitive: summoned creature card"
- },
- "spell|SRD 3.5|Summon Nature's Ally VIII": {
-  "sha256": "ab3176e18901b746de2dfc5506e381c37e4a1587a6a076eca953c63d43ecb12c",
-  "spell_level": 8,
-  "gap": "needs primitive: summoned creature card"
+  "gap": "no combat effect: utility"
  },
  "spell|SRD 3.5|Summon Swarm": {
   "sha256": "e7b2d9cf85d89072155e641fd85b0de32047099c7817d41717ab787fd833d665",
   "spell_level": 2,
-  "gap": "needs primitive: summoned creature card"
+  "gap": "summon: duration is concentration + 2 rounds"
  },
  "spell|SRD 3.5|Sunbeam": {
   "sha256": "942d350d7ce8d48f71dd7a40096b49356e5f37503d1ce895453b30c38fe603e5",
@@ -5692,7 +5607,7 @@
  "spell|SRD 3.5|Time Stop": {
   "sha256": "dfa6a797d95a7c987bcd5a3cd3b97e25e38a694f3b2c49966f1881406320b75a",
   "spell_level": 9,
-  "gap": "needs primitive: summoned creature card"
+  "gap": "needs primitive: extra rounds for the caster (time stop)"
  },
  "spell|SRD 3.5|Tiny Hut": {
   "sha256": "dc136d919a85af1ca8686ebee8cc10e408ab6397fc64708fcea673c2b0778cbc",
@@ -6343,7 +6258,7 @@
  "spell|Spell Compendium|Awaken Undead": {
   "sha256": "af24e2496034e123967cd9079206088e9b636a8a0ad8123c1c79bebdb289a54e",
   "spell_level": 6,
-  "gap": "needs primitive: summoned creature card"
+  "gap": "no combat effect: utility"
  },
  "spell|Spell Compendium|Awaken, Mass": {
   "sha256": "18ba2b1db583541e12b40ab6afe1ae8b53c2744f7c99bb6fb84e4f7b346668ee",
@@ -6433,7 +6348,7 @@
  "spell|Spell Compendium|Belker Claws": {
   "sha256": "cf2f6e7cc3fcfd5ca3d93df3d7d13173f89389349471581e664192693b0bdfb0",
   "spell_level": 2,
-  "gap": "needs primitive: summoned creature card"
+  "gap": "source: text belongs to another entry"
  },
  "spell|Spell Compendium|Benign Transposition": {
   "sha256": "a7dbb16d1c2621fc04b150c65c67e903faa90bf9c1334695848ce3eba14f6a0c",
@@ -6942,7 +6857,7 @@
  "spell|Spell Compendium|Cloak Of Bravery": {
   "sha256": "e6107c777ed6f8a1799ae3559cc182c9e12f78872dd1d21fcbe3d5560a01deef",
   "spell_level": 2,
-  "gap": "needs primitive: summoned creature card"
+  "gap": "needs primitive: save bonus against a descriptor"
  },
  "spell|Spell Compendium|Cloak Of Bravery, Greater": {
   "sha256": "1a5e0a189beddba4679c496b5d732d8d54fbfd1d42b1ea886bef3551b13e0dbd",
@@ -7445,7 +7360,7 @@
  "spell|Spell Compendium|Dispelling Breath": {
   "sha256": "d1019c68fe202e96817bd11c70a653501ca23f6e54667ddc54f043996b2c5355",
   "spell_level": 5,
-  "gap": "needs primitive: summoned creature card"
+  "gap": "needs primitive: breath weapon modification"
  },
  "spell|Spell Compendium|Dispelling Screen": {
   "sha256": "2d98e0c8f13254cee615a34b530c5f7bcc0c6b80a74f52037cbc472451a7c7ae",
@@ -9492,7 +9407,7 @@
  "spell|Spell Compendium|Moon Lust": {
   "sha256": "4b92f9a3a83fcbbd597cdbc694bb70752ab87febbe37e76a122e56def303f23d",
   "spell_level": 1,
-  "gap": "needs primitive: summoned creature card"
+  "gap": "needs primitive: fascination"
  },
  "spell|Spell Compendium|Moon Path": {
   "sha256": "184eee5bfdcc71e7c030efb333bba855575761ba0af0197eff123315b5ad6a7c",
@@ -9735,7 +9650,7 @@
  "spell|Spell Compendium|Otyugh Swarm": {
   "sha256": "32ee9ade33c6915a61e29c5ea40594e8732901b39ad13dac4c0dba8f68bbd148",
   "spell_level": 9,
-  "gap": "needs primitive: summoned creature card"
+  "gap": "summon: several creatures per casting"
  },
  "spell|Spell Compendium|Pavilion Of Grandeur": {
   "sha256": "78e29a8f6a889f7016d67bac268215e74a5a2449cda46117351ca64c64af00b5",
@@ -9780,7 +9695,7 @@
  "spell|Spell Compendium|Phantom Bear": {
   "sha256": "4f5e4159a465e3122dc33f16a3e755df412348afc1be2d24c216132ecc0a3bcf",
   "spell_level": 9,
-  "gap": "needs primitive: summoned creature card"
+  "gap": "summon: duration is concentration"
  },
  "spell|Spell Compendium|Phantom Foe": {
   "sha256": "76bf4495b6c45fea59208865a2e9389f4cfcea5eb5973ac9c0a046d2f8619f79",
@@ -9800,12 +9715,12 @@
  "spell|Spell Compendium|Phantom Wolf": {
   "sha256": "5cb7de4da7890271ea399c85b651930669da604e791240190bb58b00fac50eb6",
   "spell_level": 8,
-  "gap": "needs primitive: summoned creature card"
+  "gap": "summon: duration is concentration"
  },
  "spell|Spell Compendium|Plague Of Rats": {
   "sha256": "dfcee8b5ceed2be938d116192387a461e6748f5495561ff988c0b62bf833c0b4",
   "spell_level": 5,
-  "gap": "needs primitive: summoned creature card"
+  "gap": "summon: several creatures per casting"
  },
  "spell|Spell Compendium|Plague Of Undead": {
   "sha256": "70ae3a5765e126f5f03d38cf99989a949721fd10054c74090077d0132a38e849",
@@ -9815,17 +9730,17 @@
  "spell|Spell Compendium|Planar Exchange": {
   "sha256": "c528baedb727cfdc11b989a6b25d3602db8de4479567d016ff7a88fbabe2f68a",
   "spell_level": 6,
-  "gap": "needs primitive: summoned creature card"
+  "gap": "summon: exchanging places with a called creature"
  },
  "spell|Spell Compendium|Planar Exchange, Greater": {
   "sha256": "bfb9bace8b4d60f25043a1b0772bf680976b4770c8eb8057178052957cfbc454",
   "spell_level": 8,
-  "gap": "needs primitive: summoned creature card"
+  "gap": "summon: exchanging places with a called creature"
  },
  "spell|Spell Compendium|Planar Exchange, Lesser": {
   "sha256": "c5924c1882e8a15cdab966f2193bdaca1727841fa7deb9314b879ea20298ffbf",
   "spell_level": 4,
-  "gap": "needs primitive: summoned creature card"
+  "gap": "summon: exchanging places with a called creature"
  },
  "spell|Spell Compendium|Plane Shift, Greater": {
   "sha256": "d6d61c677d8fcbf273746efe30133ae990ff1b4ccd9fa79e9c66b54825893e7b",
@@ -10355,7 +10270,7 @@
  "spell|Spell Compendium|Righteous Fury": {
   "sha256": "d61344a0f88feb3d872e38f360b19fcf3377c88b9af3e5cc43fd0d9086df7ce5",
   "spell_level": 3,
-  "gap": "needs primitive: summoned creature card"
+  "gap": "needs primitive: temporary hit points"
  },
  "spell|Spell Compendium|Righteous Wrath Of The Faithful": {
   "sha256": "5c22c2f997d7dce54bdcccb57aba8abd4c32392106af45be49aed0cfb58bb71e",
@@ -11041,7 +10956,7 @@
  "spell|Spell Compendium|Spectral Weapon": {
   "sha256": "6ba3cb010bc214c69cb9675f49a807b6185a41c8a2c70a647deda7e6c9ddcfa5",
   "spell_level": 3,
-  "gap": "needs primitive: summoned creature card"
+  "gap": "needs primitive: granted weapon for a duration"
  },
  "spell|Spell Compendium|Speechlink": {
   "sha256": "3c6c66ad350ee32205fcc881ef5c4005badd23354e4a289c2f54dda8f674e359",
@@ -11106,7 +11021,7 @@
  "spell|Spell Compendium|Spider Plague": {
   "sha256": "b1e5b80a7e0f40f80725979f323addc57492cf6309c4dce35ba6ca4d6d343bf5",
   "spell_level": 6,
-  "gap": "needs primitive: summoned creature card"
+  "gap": "summon: several creatures per casting"
  },
  "spell|Spell Compendium|Spider Poison": {
   "sha256": "f098033ae62588418b56b8ef685b57a761ece4c0534a7f0157cc3a724cec07fb",
@@ -11381,27 +11296,27 @@
  "spell|Spell Compendium|Summon Babau Demon": {
   "sha256": "42e04f6d608a08a7bdb402206c6c03416ecf5ea6fae84a69319598f85e3b3b56",
   "spell_level": 6,
-  "gap": "needs primitive: summoned creature card"
+  "gap": "summon: duration is concentration"
  },
  "spell|Spell Compendium|Summon Bearded Devil": {
   "sha256": "d55e936718ed5118a180831d4268d016c0cb2edc6b263bde1dd787b0ba9c774a",
   "spell_level": 5,
-  "gap": "needs primitive: summoned creature card"
+  "gap": "summon: duration is concentration"
  },
  "spell|Spell Compendium|Summon Bralani Eladrin": {
   "sha256": "81fb9da3b6a8e3ded1b8d7dddbd869402ba88d5b6f2048a64dd4ec4c8657861b",
   "spell_level": 5,
-  "gap": "needs primitive: summoned creature card"
+  "gap": "summon: duration is concentration"
  },
  "spell|Spell Compendium|Summon Elemental Monolith": {
   "sha256": "6dd8720541189eec43296b785bc085caad487042404fbf9578b87f21d5096ab5",
   "spell_level": 9,
-  "gap": "needs primitive: summoned creature card"
+  "gap": "summon: duration is concentration"
  },
  "spell|Spell Compendium|Summon Elementite Swarm": {
   "sha256": "9f4e8c01e26b18dc19b3b6a65c1878541f582faa0d402a1078225a93e1647c06",
   "spell_level": 4,
-  "gap": "needs primitive: summoned creature card"
+  "gap": "summon: duration is concentration"
  },
  "spell|Spell Compendium|Summon Elysian Thrush": {
   "sha256": "f0da226597dccad2ccd5a9ffee7332fcd8463958cac2a42eea8834ce00010130",
@@ -11411,32 +11326,125 @@
  "spell|Spell Compendium|Summon Greater Elemental": {
   "sha256": "3e8608c87f1c24b90d37b5f7f2052761d590a28b025f62cd31209a3aa87028a4",
   "spell_level": 6,
-  "gap": "needs primitive: summoned creature card"
+  "gap": "summon: duration is concentration"
  },
  "spell|Spell Compendium|Summon Hound Archon": {
   "sha256": "7b32e967d4c888c930311272536044562c8d00c28141ffc4f7f3f244c3046170",
   "spell_level": 4,
-  "gap": "needs primitive: summoned creature card"
+  "gap": "summon: duration is concentration"
  },
  "spell|Spell Compendium|Summon Undead I": {
   "sha256": "8b64d09823d989a9187b580f78860f2b84d83cfa8b55a1ca527460a087a2fbb6",
   "spell_level": 1,
-  "gap": "needs primitive: summoned creature card"
+  "rule": {
+   "time": "main",
+   "verbal": true,
+   "full_round": true,
+   "effects": [
+    {
+     "op": "summon",
+     "duration": {
+      "$per": {
+       "per": 1,
+       "every": 1
+      }
+     }
+    }
+   ]
+  },
+  "params": [
+   "level",
+   "spell_level",
+   "concentration",
+   "cost"
+  ]
  },
  "spell|Spell Compendium|Summon Undead Ii": {
   "sha256": "7d77e5311ce8464fda16a86e15793439a7b717d96c17947c2c575f4704819ee6",
   "spell_level": 2,
-  "gap": "needs primitive: summoned creature card"
+  "rule": {
+   "time": "main",
+   "verbal": true,
+   "full_round": true,
+   "effects": [
+    {
+     "op": "summon",
+     "duration": {
+      "$per": {
+       "per": 1,
+       "every": 1
+      }
+     }
+    }
+   ]
+  },
+  "params": [
+   "level",
+   "spell_level",
+   "concentration",
+   "cost"
+  ],
+  "omitted": [
+   "two or four undead from lower-level lists"
+  ]
  },
  "spell|Spell Compendium|Summon Undead Iii": {
   "sha256": "5ed1d3feb76d8c1ebadd75817a5c63628225d6e5b041818c133f64ceeff5868c",
   "spell_level": 3,
-  "gap": "needs primitive: summoned creature card"
+  "rule": {
+   "time": "main",
+   "verbal": true,
+   "full_round": true,
+   "effects": [
+    {
+     "op": "summon",
+     "duration": {
+      "$per": {
+       "per": 1,
+       "every": 1
+      }
+     }
+    }
+   ]
+  },
+  "params": [
+   "level",
+   "spell_level",
+   "concentration",
+   "cost"
+  ],
+  "omitted": [
+   "two or four undead from lower-level lists"
+  ]
  },
  "spell|Spell Compendium|Summon Undead V": {
   "sha256": "7237ed14947f8a07ed91c0fbd749acaeaf1c4340d75e945d46c6423da148c24d",
   "spell_level": 5,
-  "gap": "needs primitive: summoned creature card"
+  "rule": {
+   "time": "main",
+   "verbal": true,
+   "full_round": true,
+   "effects": [
+    {
+     "op": "summon",
+     "duration": {
+      "$per": {
+       "per": 1,
+       "every": 1
+      }
+     }
+    }
+   ]
+  },
+  "params": [
+   "level",
+   "spell_level",
+   "concentration",
+   "cost"
+  ],
+  "omitted": [
+   "two or four undead from lower-level lists"
+  ]
  },
  "spell|Spell Compendium|Suppress Breath Weapon": {
   "sha256": "29550bf72d68e0a81b2a92b24c03b0338d078031c73ce11eaba237d446dafd1d",
@@ -11771,7 +11779,7 @@
  "spell|Spell Compendium|Vipergout": {
   "sha256": "6333e652c9f64c4850657eb8fa2293de98b5c14e8a16be9af76ff2c474531f26",
   "spell_level": 3,
-  "gap": "needs primitive: summoned creature card"
+  "gap": "summon: several creatures per casting"
  },
  "spell|Spell Compendium|Visage Of The Deity": {
   "sha256": "7a63e8db28edf5ec053877451b3a5f2ce997e052eb6cb779cf94302157fc8f3d",

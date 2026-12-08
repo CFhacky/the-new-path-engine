@@ -55,15 +55,15 @@ and a condition as an encounter-long modifier:
 | Source | Entries | Converted | Partial | Source gap | Engine gap |
 |---|---:|---:|---:|---:|---:|
 | conditions | 261 | 15 | 29 | 21 | 196 |
-| spells | 397 | 19 | 17 | 73 | 288 |
+| spells | 397 | 19 | 27 | 80 | 271 |
 
 | Rank | Missing primitive | Entries blocked | Examples |
 |---:|---|---:|---|
 | 1 | status query | 73 | Chill Touch; Command; Confusion; Dispel Chaos |
 | 2 | persistent area | 61 | Acid Fog; Bless Water; Cloudkill; Consecrate |
 | 3 | script branch | 58 | Analyze Dweomer; Antidote; Bestow Curse; Blindness Deafness |
-| 4 | summon | 44 | Flaming Sphere; Giant Vermin; Greater Planar Ally; Lesser Planar Ally |
-| 5 | on-add side effect | 38 | Endure Elements; Guidance; Heal; Neutralize Poison |
+| 4 | on-add side effect | 38 | Endure Elements; Guidance; Heal; Neutralize Poison |
+| 5 | summon outside SummonMonsterBase | 25 | Flaming Sphere; Giant Vermin; Greater Planar Ally; Lesser Planar Ally |
 | 6 | death effect | 20 | Ahobm; Banishment; Blasphemy; Circle Of Death |
 | 7 | buff on an ally at range | 13 | Animal Growth; Bless; Enlarge; Fear |
 | 8 | damage reduction or absorption | 12 | Protection From Arrows; Protection From Chaos; Protection From Evil; Protection From Good |
@@ -98,21 +98,22 @@ and a condition as an encounter-long modifier:
 | 37 | dispatcher ReflexThrow | 2 | Fire Shield; sp-Fire Shield |
 | 38 | signal handler | 2 | Sanctuary; sp-Sanctuary |
 | 39 | size change | 2 | Righteous Might; sp-Righteous Might |
-| 40 | area template ray | 1 | Lightning Bolt |
-| 41 | attack roll with an area | 1 | Polar Ray |
-| 42 | branch-dependent value | 1 | Sunburst |
-| 43 | buff duration not traced | 1 | Mass Heal |
-| 44 | casting time 3 round | 1 | Restoration |
-| 45 | condition argument missing | 1 | sp-Magic Vestment |
-| 46 | creature type condition | 1 | Bolt Of Glory |
-| 47 | damage type magic | 1 | Blight |
-| 48 | dice count | 1 | Avasculate |
-| 49 | dice not traced | 1 | Searing Light |
-| 50 | multiple damage effects | 1 | Inflict Minor Wounds |
-| 51 | script-side roll | 1 | sp-Potion of charisma |
-| 52 | several effects under a creature type branch | 1 | Reduce Animal |
-| 53 | spell resistance on a melee touch attack | 1 | Magic Stone |
-| 54 | untyped damage | 1 | Horrid Wilting |
+| 40 | summon | 2 | Summon Monster IV; sp-Animate Dead |
+| 41 | area template ray | 1 | Lightning Bolt |
+| 42 | attack roll with an area | 1 | Polar Ray |
+| 43 | branch-dependent value | 1 | Sunburst |
+| 44 | buff duration not traced | 1 | Mass Heal |
+| 45 | casting time 3 round | 1 | Restoration |
+| 46 | condition argument missing | 1 | sp-Magic Vestment |
+| 47 | creature type condition | 1 | Bolt Of Glory |
+| 48 | damage type magic | 1 | Blight |
+| 49 | dice count | 1 | Avasculate |
+| 50 | dice not traced | 1 | Searing Light |
+| 51 | multiple damage effects | 1 | Inflict Minor Wounds |
+| 52 | script-side roll | 1 | sp-Potion of charisma |
+| 53 | several effects under a creature type branch | 1 | Reduce Animal |
+| 54 | spell resistance on a melee touch attack | 1 | Magic Stone |
+| 55 | untyped damage | 1 | Horrid Wilting |
 
 Parts left out of partial conversions (each entry counted once per part, listed in its receipt's `omitted`):
 
@@ -120,37 +121,39 @@ Parts left out of partial conversions (each entry counted once per part, listed 
 |---:|---|---:|---|
 | 1 | unmapped bonus callback | 13 | sp-Animal Growth; sp-Chaos Hammer; sp-Control Plants Entangle; sp-Entangle On |
 | 2 | suppressed by Calm Emotions: not modelled | 11 | Aid; Greater Heroism; Heroism; sp-Aid |
-| 3 | creature type branches not joined | 9 | Circle Of Doom; Cure Critical Wounds; Cure Light Wounds; Cure Minor Wounds |
-| 4 | undead branch | 9 | Circle Of Doom; Cure Critical Wounds; Cure Light Wounds; Cure Minor Wounds |
-| 5 | fear saves only | 6 | Aid; sp-Aid; sp-Bane; sp-Bless |
-| 6 | speed modifier | 6 | sp-Control Plants Entangle; sp-Entangle On; sp-Haste; sp-Potion of Haste |
-| 7 | action limit | 5 | sp-Chaos Hammer; sp-Control Plants Entangle; sp-Entangle On; sp-Slow |
-| 8 | persistent area | 5 | sp-Control Plants Entangle; sp-Entangle On; sp-Ghoul Touch Stench Hit; sp-Mind Fog Hit |
-| 9 | signal handler | 5 | Aid; sp-Aid; sp-Control Plants Entangle; sp-Death Knell |
-| 10 | status query | 5 | sp-Cause Fear; sp-Control Plants Entangle; sp-Entangle On; sp-Fear |
-| 11 | temporary hit points | 5 | Aid; Greater Heroism; sp-Aid; sp-Death Knell |
-| 12 | dispatcher GetAttackDice | 4 | sp-Animal Growth; sp-Enlarge; sp-Reduce; sp-Reduce Animal |
-| 13 | size change | 4 | sp-Animal Growth; sp-Enlarge; sp-Reduce; sp-Reduce Animal |
-| 14 | ability score modifier | 3 | Tree Shape; sp-Animal Growth; sp-Tree Shape |
-| 15 | concentration duration | 3 | Tree Shape; sp-Rage; sp-Tree Shape |
-| 16 | damage reduction or absorption | 2 | sp-Animal Growth; sp-Solid Fog Hit |
-| 17 | extra attack | 2 | sp-Haste; sp-Potion of Haste |
-| 18 | outdoor arm | 2 | Call Lightning; Call Lightning Storm |
-| 19 | spell immunity | 2 | Greater Heroism; sp-Greater Heroism |
-| 20 | status: fleeing | 2 | sp-Emotion Despair; sp-Emotion Hope |
-| 21 | concealment | 1 | sp-Solid Fog Hit |
-| 22 | dispatcher BaseCasterLevelMod | 1 | sp-Death Knell |
-| 23 | rider condition sp-Call Lightning | 1 | Call Lightning |
-| 24 | rider condition sp-Call Lightning Storm | 1 | Call Lightning Storm |
-| 25 | rider condition sp-Shout | 1 | Shout |
-| 26 | rider condition sp-Sound Burst | 1 | Sound Burst |
-| 27 | unless the bearer has Freedom of Movement | 1 | sp-Slow |
+| 3 | creature initiative set just after the caster's (SummonMonsterBase.cs:47); the engine's creature arrives at the start of the caster's next turn | 10 | Summon Monster I; Summon Natures Ally I; Summon Natures Ally II; Summon Natures Ally III |
+| 4 | creature type branches not joined | 9 | Circle Of Doom; Cure Critical Wounds; Cure Light Wounds; Cure Minor Wounds |
+| 5 | undead branch | 9 | Circle Of Doom; Cure Critical Wounds; Cure Light Wounds; Cure Minor Wounds |
+| 6 | fear saves only | 6 | Aid; sp-Aid; sp-Bane; sp-Bless |
+| 7 | speed modifier | 6 | sp-Control Plants Entangle; sp-Entangle On; sp-Haste; sp-Potion of Haste |
+| 8 | action limit | 5 | sp-Chaos Hammer; sp-Control Plants Entangle; sp-Entangle On; sp-Slow |
+| 9 | persistent area | 5 | sp-Control Plants Entangle; sp-Entangle On; sp-Ghoul Touch Stench Hit; sp-Mind Fog Hit |
+| 10 | signal handler | 5 | Aid; sp-Aid; sp-Control Plants Entangle; sp-Death Knell |
+| 11 | status query | 5 | sp-Cause Fear; sp-Control Plants Entangle; sp-Entangle On; sp-Fear |
+| 12 | temporary hit points | 5 | Aid; Greater Heroism; sp-Aid; sp-Death Knell |
+| 13 | dispatcher GetAttackDice | 4 | sp-Animal Growth; sp-Enlarge; sp-Reduce; sp-Reduce Animal |
+| 14 | size change | 4 | sp-Animal Growth; sp-Enlarge; sp-Reduce; sp-Reduce Animal |
+| 15 | ability score modifier | 3 | Tree Shape; sp-Animal Growth; sp-Tree Shape |
+| 16 | concentration duration | 3 | Tree Shape; sp-Rage; sp-Tree Shape |
+| 17 | damage reduction or absorption | 2 | sp-Animal Growth; sp-Solid Fog Hit |
+| 18 | extra attack | 2 | sp-Haste; sp-Potion of Haste |
+| 19 | outdoor arm | 2 | Call Lightning; Call Lightning Storm |
+| 20 | spell immunity | 2 | Greater Heroism; sp-Greater Heroism |
+| 21 | status: fleeing | 2 | sp-Emotion Despair; sp-Emotion Hope |
+| 22 | concealment | 1 | sp-Solid Fog Hit |
+| 23 | dispatcher BaseCasterLevelMod | 1 | sp-Death Knell |
+| 24 | rider condition sp-Call Lightning | 1 | Call Lightning |
+| 25 | rider condition sp-Call Lightning Storm | 1 | Call Lightning Storm |
+| 26 | rider condition sp-Shout | 1 | Shout |
+| 27 | rider condition sp-Sound Burst | 1 | Sound Burst |
+| 28 | unless the bearer has Freedom of Movement | 1 | sp-Slow |
 
 | Source gap | Entries |
 |---|---:|
 | no rules metadata | 37 |
 | no combat handler | 34 |
 | no effect in the spell script | 22 |
+| joined rules record lists no components | 7 |
 | no script supplies the condition arguments | 1 |
 
 Spell scripts joined by name to a D35E rules record: 302 of 397; 95 have none.
@@ -168,5 +171,5 @@ Partial conditions: sp-Aid, sp-Animal Growth, sp-Bane, sp-Bless, sp-Cause Fear, 
 
 Converted spells: Acid Splash, Barkskin, Bulls Strength, Burning Hands, Cats Grace, Cone Of Cold, Delayed Blast Fireball, Disrupt Undead, Divine Favor, Endurance, Fireball, Foxs Cunning, Mage Armor, Magic Missile, Owls Wisdom, Ray Of Frost, Resistance, Shield, Shield Of Faith.
 
-Partial spells: Aid, Call Lightning, Call Lightning Storm, Circle Of Doom, Cure Critical Wounds, Cure Light Wounds, Cure Minor Wounds, Cure Moderate Wounds, Cure Serious Wounds, Greater Heroism, Heroism, Mass Inflict Critical Wounds, Mass Inflict Moderate Wounds, Mass Inflict Serious Wounds, Shout, Sound Burst, Tree Shape.
+Partial spells: Aid, Call Lightning, Call Lightning Storm, Circle Of Doom, Cure Critical Wounds, Cure Light Wounds, Cure Minor Wounds, Cure Moderate Wounds, Cure Serious Wounds, Greater Heroism, Heroism, Mass Inflict Critical Wounds, Mass Inflict Moderate Wounds, Mass Inflict Serious Wounds, Shout, Sound Burst, Summon Monster I, Summon Natures Ally I, Summon Natures Ally II, Summon Natures Ally III, Summon Natures Ally IV, Summon Natures Ally IX, Summon Natures Ally V, Summon Natures Ally VI, Summon Natures Ally VII, Summon Natures Ally VIII, Tree Shape.
 <!-- end generated -->

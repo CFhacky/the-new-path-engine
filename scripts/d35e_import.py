@@ -797,11 +797,34 @@ def classify_spell(entry):
     data = entry["data"]
     if data["damage"]["parts"] or BUFF_ACTION.search(_actions(data)):
         return None
+    if data.get("actionType") == "summon":
+        return summon_gap(entry)
     if pcgen_lst.by_key("spells").get(pcgen_lst.key(entry["name"])) and any(
         k == "TEMPBONUS" for k, _ in pcgen_lst.by_key("spells")[pcgen_lst.key(entry["name"])]
     ):
         return None
     return PROSE
+
+
+def summon_tables(entry):
+    """(own, lower) of a summoning record's ``data.summon`` roll tables
+    (packs/summoning-roll-tables.db): the table named for the spell itself
+    with its count formula, and the others as (name, formula)."""
+    rows = [(x.get("name"), x.get("formula")) for x in entry["data"].get("summon") or []]
+    own = [f for n, f in rows if n == entry["name"]]
+    return (own[0] if own else None), [(n, f) for n, f in rows if n != entry["name"]]
+
+
+def summon_gap(entry):
+    """The tag a summoning record (actionType "summon") cannot convert with,
+    else None. The engine summons one creature the encounter declares
+    (abilities "summon"), so the record must summon one from its own table."""
+    own, _ = summon_tables(entry)
+    if own is None:
+        return "source: summoning record without its own roll table"
+    if own != "1":
+        return "summon count " + (own or "blank")
+    return None
 
 
 def _actions(data):
@@ -852,7 +875,28 @@ def compile_spell(name, level, *, spell_level, concentration, cost, attack=None,
     rounds = 0
     pcgen = None
     actions = _actions(data)
-    if data["damage"]["parts"]:
+    omitted = []
+    if data.get("actionType") == "summon" and not data["damage"]["parts"]:
+        # One creature from the record's own roll table for spellDuration;
+        # the creature itself is declared by the encounter (summoned_by).
+        # A 1-round casting (activation "round") arrives at the start of the
+        # caster's next turn (roster Turn.summon / complete_summons).
+        if attack is not None or dc is not None:
+            raise ValueError("a summoning spell takes no attack bonus or save DC")
+        rounds = duration_rounds(data.get("spellDuration"), level)
+        if rounds < 1:
+            # Summon Monster II-IX (packs/spells.db:577-584) read
+            # "instantaneous" with blank components and a touch range.
+            raise Unsupported("source: summoning record reads instantaneous",
+                              data.get("spellDuration") or "")
+        if not any((data.get("components") or {}).get(k)
+                   for k in ("verbal", "somatic", "material", "focus", "divineFocus")):
+            raise Unsupported("source: summoning record lists no components")
+        effects, extra = [dict(op="summon", duration=rounds)], {}
+        scope = "one creature the encounter declares from the spell's own roll table"
+        omitted = [f"{formula or 'blank'} creatures from the {name} table"
+                   for name, formula in summon_tables(entry)[1]]
+    elif data["damage"]["parts"]:
         effects, extra, scope = damage_effects(entry, level, dc)
         uses_attack = any(e["op"] == "profile" for e in effects)
         if uses_attack:
@@ -911,6 +955,8 @@ def compile_spell(name, level, *, spell_level, concentration, cost, attack=None,
     )
     if pcgen:
         receipt.update(pcgen)
+    if omitted:
+        receipt["omitted"] = omitted
     return rule, receipt
 
 
