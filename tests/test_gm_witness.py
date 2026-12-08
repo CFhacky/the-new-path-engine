@@ -115,3 +115,50 @@ class WitnessTests(unittest.TestCase):
         self.assertEqual(self.view(at=34,topics=["inspection"],draft="")["status"],"evidence_incomplete")
         self.assertEqual(self.view(at=35,topics=["inspection"],draft="I observed seals on the eight sacks at the later inspection.")["status"],"draft_supported")
         self.assertEqual(self.view(at=35,draft="I counted eight sealed sacks off the cart on its return.")["status"],"revise_draft")
+
+    def document(self,eid,at,**change):
+        args=dict(lane=self.case["lane"],subject=self.case["subject"],at=at,event_id=eid,
+                  event={"kind":"witness_document","source":"fixture:played-"+eid,
+                         "document":{"id":"tally","signer":self.case["subject"],"change":change}})
+        preview=gm.remember_scene(**args)
+        return gm.remember_scene(**args,confirm=preview["confirmation"])
+
+    def test_preserve_wrong_signed_original_until_an_actual_correction(self):
+        bad=self.case["draft"]
+        self.document("ink1",30,step="sign",wording=bad)
+        r=self.view(draft="",document_id="tally")
+        self.assertEqual(r["existing_document"]["wording"],bad)
+        self.assertEqual(r["status"],"revise_draft")
+        fixed=r["source_backed_wording"]
+        p=self.view(draft=fixed,document_id="tally")
+        self.assertEqual(p["status"],"amendment_required")
+        self.assertEqual(p["existing_document"]["wording"],bad)
+        self.document("ink2",31,step="amend",previous_event_id="ink1",wording=fixed)
+        self.assertEqual(self.view(at=30,draft="",document_id="tally")["existing_document"]["wording"],bad)
+        self.assertEqual(self.view(at=31,draft="",document_id="tally")["status"],"draft_supported")
+
+    def test_no_amendment_in_another_persons_pocket(self):
+        self.document("signed",30,step="sign",wording=self.case["draft"])
+        self.document("passed",31,step="deliver",previous_event_id="signed",recipient="Traveler")
+        r=self.view(at=31,draft="",document_id="tally")
+        self.assertEqual(r["existing_document"]["holder"],"Traveler")
+        for change in ({"step":"amend","wording":"Other."},{"step":"deliver","recipient":"Third party"},
+                       {"step":"return","from":"Wrong person"}):
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                self.document("invalid",32,previous_event_id="passed",**change)
+        self.document("returned",32,step="return",previous_event_id="passed",**{"from":"Traveler"})
+        with self.assertRaises(ValueError):
+            self.document("stale",33,step="amend",previous_event_id="signed",wording="Other.")
+        fixed=r["source_backed_wording"]
+        self.document("revised",33,step="amend",previous_event_id="returned",wording=fixed)
+        self.document("passed-again",34,step="deliver",previous_event_id="revised",recipient="Traveler")
+        self.assertEqual(self.view(at=34,draft="",document_id="tally")["existing_document"]["holder"],"Traveler")
+
+    def test_missing_signed_artifact_is_not_synthesized_or_shared(self):
+        self.assertEqual(self.view(draft="",document_id="tally")["status"],"needs_evidence")
+        self.document("ink",30,step="sign",wording="The ink is dry.")
+        self.assertEqual(self.view(draft="",topics=None)["document_ids"],["tally"])
+        self.assertEqual(self.view(at=29,draft="",topics=None)["document_ids"],[])
+        self.assertEqual(self.view(subject="Another person",draft="",document_id="tally")["status"],"needs_evidence")
+        with self.assertRaises(ValueError):
+            self.document("duplicate-signature",31,step="sign",wording="Other.")

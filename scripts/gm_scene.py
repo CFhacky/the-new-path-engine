@@ -112,18 +112,21 @@ def run_gm_procedure(procedure:str,lane:str,subject:str,at:int,facts:dict)->dict
     if procedure not in PROCEDURES:raise ValueError("Unknown procedure. Use scene_tool_index")
     result=engine(procedure,at=at,facts=facts,episodes=rows(lane,subject,at))
     return {"procedure":procedure,"lane":lane,"subject":subject,"at":at,"source":facts.get("source"),**result}
-def prepare_witness_statement(lane:str, subject:str, at:int, topics:list[str]|None=None, draft:str="")->dict:
+def prepare_witness_statement(lane:str, subject:str, at:int, topics:list[str]|None=None, draft:str="", document_id:str|None=None)->dict:
     """Omit topics to discover the witness's known topics privately. Select topics to compose wording or check a pasted draft. Never signs or writes."""
-    history=[e for e in rows(lane,subject,at) if e["kind"]=="witness_evidence"]
+    history=[e for e in rows(lane,subject,at) if e["kind"] in {"witness_evidence","witness_document"}]
     if topics is None:
         if draft.strip():raise ValueError("Select the topics to check before submitting a draft")
         return {"status":"choose_topics","audience":"gm","topic_ids":sorted({e["evidence"]["topic"]
-                for e in history if e["evidence"]["observer"]==subject}),"committed":False}
-    return engine("witness_statement",subject=subject,at=at,topics=topics,draft=draft,
+                for e in history if e["kind"]=="witness_evidence" and e["evidence"]["observer"]==subject}),
+                "document_ids":sorted({e["document"]["id"] for e in history if e["kind"]=="witness_document"}),
+                "committed":False}
+    return engine("witness_statement",subject=subject,at=at,topics=topics,draft=draft,document_id=document_id,
                   episodes=history)
 
 FIELDS={
     "witness_evidence":"evidence",
+    "witness_document":"document",
     "profile":"profile","observation":"actor domain basis voluntary costly helped observer",
     "belief":"fact value basis observer","invoice":"actor good amount due","payment":"actor good invoice",
     "effect":"key","feature_state":"feature state","discovery":"feature observer",
@@ -134,6 +137,11 @@ def validate(e,subject,at,history):
     if kind not in FIELDS:raise ValueError("Unknown played event kind")
     field=FIELDS[kind].split()
     if set(e)!={"kind","source",*field}:raise ValueError(f"{kind} needs exactly {field} plus kind and source")
+    if kind=="witness_document":
+        check=engine("witness_document_validate",subject=subject,at=at,document=e["document"],
+                     episodes=[r for r in history if r["kind"]=="witness_document"])
+        if check.get("status")!="valid":raise ValueError(check.get("error","Invalid document history"))
+        return
     if kind=="witness_evidence":
         check=engine("witness_validate",subject=subject,at=at,evidence=e["evidence"])
         if check.get("status")!="valid":raise ValueError(check.get("error","Invalid witness evidence"))

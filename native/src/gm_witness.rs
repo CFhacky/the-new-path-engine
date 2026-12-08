@@ -125,6 +125,82 @@ impl Fact {
 fn norm(text: &str) -> String {
     text.split_whitespace().collect::<Vec<_>>().join(" ")
 }
+#[derive(Deserialize)]
+#[serde(tag = "step", rename_all = "snake_case", deny_unknown_fields)]
+enum Change {
+    Sign {
+        wording: String,
+    },
+    Amend {
+        previous_event_id: String,
+        wording: String,
+    },
+    Deliver {
+        previous_event_id: String,
+        recipient: String,
+    },
+    Return {
+        previous_event_id: String,
+        from: String,
+    },
+}
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct DocumentEvent {
+    id: String,
+    signer: String,
+    change: Change,
+}
+
+fn apply_document(v: &V, who: &str, prior: &V) -> R {
+    let d: DocumentEvent = serde_json::from_value(v.clone()).map_err(|e| e.to_string())?;
+    if !key(&d.id) || d.signer != who {
+        return Err("Invalid document ID or different signer".into());
+    }
+    let (before,wording,holder)=match d.change{
+        Change::Sign{wording} if prior.is_null()=>(None,wording,who.to_owned()),
+        Change::Amend{previous_event_id,wording} if prior["holder"]==who=>(Some(previous_event_id),wording,who.to_owned()),
+        Change::Deliver{previous_event_id,recipient} if prior["holder"]==who && !recipient.trim().is_empty() && recipient.trim()==recipient && recipient!=who=>
+            (Some(previous_event_id),s(prior,"wording")?.into(),recipient),
+        Change::Return{previous_event_id,from} if from!=who && prior["holder"]==from=>(Some(previous_event_id),s(prior,"wording")?.into(),who.to_owned()),
+        _=>return Err("Cannot perform that change: check the existing signature and who physically holds the document".into()),
+    };
+    if before.as_deref().is_some_and(|id| prior["event_id"] != id) {
+        return Err("Document changed; refer to its latest event ID".into());
+    }
+    if wording.trim().is_empty() || wording.len() > 24_000 {
+        return Err("Supply the exact bounded wording that was actually signed".into());
+    }
+    Ok(json!({"id":d.id,"signer":who,"wording":wording,"holder":holder}))
+}
+fn document_at(x: &V, who: &str, id: &str, now: u64) -> R {
+    if !key(id) {
+        return Err("Invalid document ID".into());
+    }
+    let mut state = V::Null;
+    for row in arr(x, "episodes")?.iter().filter(|v| {
+        v["kind"] == "witness_document"
+            && v["document"]["id"] == id
+            && v["document"]["signer"] == who
+    }) {
+        let at = n(row, "at")? as u64;
+        if at > now {
+            continue;
+        }
+        state = apply_document(&row["document"], who, &state)?;
+        state["event_id"] = json!(s(row, "event_id")?);
+        state["source"] = json!(s(row, "source")?);
+        state["at"] = json!(at);
+    }
+    Ok(state)
+}
+pub(super) fn validate_document(x: &V) -> R {
+    let who = s(x, "subject")?;
+    let d = &x["document"];
+    let prior = document_at(x, who, s(d, "id")?, n(x, "at")? as u64)?;
+    apply_document(d, who, &prior)?;
+    Ok(json!({"status":"valid"}))
+}
 pub(super) fn prepare(x: &V) -> R {
     let who = s(x, "subject")?;
     let now = n(x, "at")? as u64;
@@ -141,9 +217,28 @@ pub(super) fn prepare(x: &V) -> R {
         }
         order.push(id);
     }
-    let draft = x["draft"]
+    let prior = match x.get("document_id").filter(|v| !v.is_null()) {
+        Some(id) => {
+            let prior = document_at(x, who, id.as_str().ok_or("Supply a document ID")?, now)?;
+            if prior.is_null() {
+                return Err(
+                    "No signed document with this ID is recorded for this signer, lane and time"
+                        .into(),
+                );
+            }
+            prior
+        }
+        None => V::Null,
+    };
+    let supplied = x["draft"]
         .as_str()
         .ok_or("Supply the draft as plain text, or an empty string to compose one")?;
+    let draft = if supplied.trim().is_empty() && !prior.is_null() {
+        s(&prior, "wording")?
+    } else {
+        supplied
+    };
+    let changed = !prior.is_null() && !supplied.is_empty() && prior["wording"] != supplied;
     if draft.len() > 24_000 {
         return Err("Draft too long".into());
     }
@@ -203,6 +298,8 @@ pub(super) fn prepare(x: &V) -> R {
         "revise_draft"
     } else if !missing.is_empty() || !contested.is_empty() {
         "evidence_incomplete"
+    } else if changed {
+        "amendment_required"
     } else if draft.trim().is_empty() {
         "wording_prepared"
     } else {
@@ -210,6 +307,7 @@ pub(super) fn prepare(x: &V) -> R {
     };
     Ok(
         json!({"status":status,"source_backed_wording":words.join(" "),"clauses":trace,"unverified_wording":rejected,"missing_topics":missing,
-        "conflicting_topics":contested,"signature_recorded":false,"handover_recorded":false,"committed":false}),
+        "conflicting_topics":contested,"existing_document":prior,"proposed_change_to_signed_wording":changed,
+        "signature_recorded":false,"handover_recorded":false,"committed":false}),
     )
 }

@@ -277,6 +277,7 @@ fn eval(line: &str) -> R {
         "engage" => engage(&x),
         "decide" => decide(&x),
         "witness_validate" => witness::validate(&x),
+        "witness_document_validate" => witness::validate_document(&x),
         "witness_statement" => witness::prepare(&x),
         _ => procedures::run(&x),
     }
