@@ -168,6 +168,9 @@ def start(reports, actors, seed=0, scoped=False, zones=None, opening="declared")
     actors = deepcopy(actors)
     n = len(actors)
     require(n >= 2 and len(reports) == n, "one sheet per actor")
+    # A persistent area's caster is one of the actors (the kernel's zone
+    # record check refuses any other owner).
+    require(all(z.get("owner", 0) < n for z in zones), "invalid persistent area")
     names = [x["id"] for x in actors]
     require(
         len(set(names)) == n and all(isinstance(k, str) and k for k in names),

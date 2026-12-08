@@ -212,7 +212,9 @@ class Validation(unittest.TestCase):
         terrain.validate([zone])
         terrain.validate([dict(zone, pulse="occupant")])
         for broken in (dict(zone, owner=-1), dict(zone, effects=[]), {k: v for k, v in zone.items() if k != "end"},
-                       dict(zone, pulse="owner"), {k: v for k, v in dict(zone, pulse="occupant").items() if k != "owner"}):
+                       dict(zone, pulse="owner"), {k: v for k, v in dict(zone, pulse="occupant").items() if k != "owner"},
+                       dict(zone, effects=[dict(op="heal", target="other", value=5)]),
+                       dict(zone, effects=[dict(ACID, target="self")])):
             with self.subTest(zone=broken), self.assertRaises(ValueError):
                 terrain.validate([broken])
 
