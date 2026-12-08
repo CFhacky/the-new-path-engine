@@ -1,0 +1,24 @@
+{
+  "name": "Fiendish",
+  "kind": "inherited",
+  "source": {"book": "MM1", "page": 107, "start": "CREATING A FIENDISH CREATURE", "end": "12 or more 10 10/magic",
+    "sha256": "ef8b31ed1453a759c9ad04fc7dce266432292c9840572f55c383660a348a9dec"},
+  "sample": {"name": "Fiendish Dire Rat", "base": "dire-rat", "hd": 1, "type": "animal", "alignment": "neutral",
+    "combat_sha256": "0fc282f17841401687bddfcc23aba9db6ff9358f72f933a76a2c7f4294e4160d",
+    "expected": {"hp": 5, "ac": 15, "touch": 14, "sr": 6, "resistance": {"cold": 5, "fire": 5}, "darkvision": 60,
+      "saves": {"fort": 3, "ref": 5, "will": 3}, "initiative": 3}},
+  "base_types": ["aberration", "animal", "dragon", "fey", "giant", "humanoid", "magical beast", "monstrous humanoid", "ooze", "plant", "vermin"],
+  "alignments": ["lawful neutral", "neutral", "chaotic neutral", "lawful evil", "neutral evil", "chaotic evil"],
+  "becomes": {"animal": "magical beast", "vermin": "magical beast"},
+  "resist": ["cold", "fire"],
+  "bands": [
+    {"min_hd": 1, "resistance": 5, "dr": null},
+    {"min_hd": 4, "resistance": 5, "dr": "5/magic"},
+    {"min_hd": 8, "resistance": 10, "dr": "5/magic"},
+    {"min_hd": 12, "resistance": 10, "dr": "10/magic"}
+  ],
+  "sr": {"plus_hd": 5, "max": 25},
+  "darkvision": 60,
+  "smite": {"name": "Smite Good", "per_day": 1, "against": "good"},
+  "int_minimum": 3
+}

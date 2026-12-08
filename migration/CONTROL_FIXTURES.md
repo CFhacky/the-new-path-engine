@@ -18,9 +18,19 @@ Engine additions:
 - `roster.step` now settles the winner when a summons expires at a round boundary.
 
 Open, recorded on the sheets:
-- The pinned SRD Summon Monster I text carries no creature table. The fixture therefore declares the dire rat but does not apply the celestial or fiendish template.
+- The pinned SRD Summon Monster I text carries no creature table. The fixture therefore declares the dire rat. The MM1 celestial and fiendish templates now apply through `scripts/creature_templates.py` (see [Creature templates](#creature-templates)); which template goes with which creature is still declared by the encounter.
 - Filth fever's incubation falls outside the encounter.
 - Dismissal, directing the creature and the spell's range limit on placement are not modelled.
+
+## Creature templates
+
+`scripts/creature_templates.py` applies the MM1 inherited templates from data in `examples/characters/templates`. Each file pins a SHA-256 of its "Creating a ... creature" span in the local MM1 extraction (Celestial p.31, Fiendish p.107). No book text is committed. The template compiles as an overlay on the base sheet through the shared compiler, so the change history lists every field it set.
+
+- **Applied.** Spell resistance HD + 5 (maximum 25), energy resistance by Hit Dice band (celestial acid, cold and electricity, fiendish cold and fire), darkvision 60 ft as an actor option. Where the base creature already has a better value, it is kept. Attacks, saves, AC and hit points are not recalculated.
+- **Checked.** The fiendish dire rat equals MM1's sample Fiendish Dire Rat (p.107): AC 15, touch 14, 5 hp, SR 6, cold and fire 5, darkvision 60, the same saves and the same bite. The sample's combat span is pinned too.
+- **Refused.** Bases outside the template's types or alignments, and Hit Dice 4 and up, because damage reduction "n/magic" has no bypass on a card.
+- **Recorded, not run.** Smite Good and Smite Evil, because no actor carries an alignment. The type change and minimum Intelligence go into the card notes.
+- **Live.** The evoker summons the fiendish rat, and a second evoker casts at it. Over 40 seeds, rays and missiles roll against SR 6 and cold resistance 5 reduces each cold packet. The kernel turn matches on the reference dice for 8 seeds. [Tests](../tests/test_creature_templates.py)
 
 ## Spell interruption (Retsu round-seven mechanic on independent sheets)
 
