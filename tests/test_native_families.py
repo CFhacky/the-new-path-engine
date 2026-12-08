@@ -42,7 +42,7 @@ class KernelFamilies(unittest.TestCase):
                 options = setup(seed)
                 state = cl.pit_state(options)
                 state["sheets"][1]["card"]["effect_immunities"] = ["stun"]
-                trace, _, _ = cl.record(copy.deepcopy(state), cl.pit_planner("measured", 12, {}), setup=options)
+                trace, _, _ = cl.record(copy.deepcopy(state), cl.pit_planner("measured", 12, {}), setup=options, step=cl.r.step)
                 if "known immunity on this target" in json.dumps(trace):
                     seen += 1
                 self.replays(trace, state)
@@ -58,14 +58,14 @@ class KernelFamilies(unittest.TestCase):
                     sheet["card"]["free_hand"] = True
                     for form in sheet["card"].get("forms", {}).values():
                         form.pop("free_hand", None)
-                trace, _, _ = cl.record(copy.deepcopy(state), cl.pit_planner("measured", 12, {}), setup=options)
+                trace, _, _ = cl.record(copy.deepcopy(state), cl.pit_planner("measured", 12, {}), setup=options, step=cl.r.step)
                 self.replays(trace, state)
 
     def test_warblade_preparation_is_carried(self):
         options = setup(5000)
         state = cl.pit_state(options)
         state["sheets"][1]["card"]["warblade_preparation"] = {"readied": [], "stance": "", "parameters": {}}
-        trace, _, _ = cl.record(copy.deepcopy(state), cl.pit_planner("measured", 4, {}), setup=options)
+        trace, _, _ = cl.record(copy.deepcopy(state), cl.pit_planner("measured", 4, {}), setup=options, step=cl.r.step)
         self.replays(trace, state)
 
     def surge_state(self, seed):
@@ -141,7 +141,7 @@ class KernelFamilies(unittest.TestCase):
                 for rule in sheet["rules"].values():
                     if rule["time"] == "before" and not rule.get("free"):
                         rule["free"] = 0
-        trace, _, _ = cl.record(copy.deepcopy(state), cl.pit_planner("measured", turns, {}), setup=options)
+        trace, _, _ = cl.record(copy.deepcopy(state), cl.pit_planner("measured", turns, {}), setup=options, step=cl.r.step)
         self.replays(trace, state)
         return json.dumps(trace)
 
@@ -172,7 +172,7 @@ class KernelFamilies(unittest.TestCase):
                 state = scenes.build(options)
                 if declined:
                     state["decline_cleave"] = ["Hob"]
-                trace, _, _ = cl.record(copy.deepcopy(state), scenes.planner(plans), setup=options)
+                trace, _, _ = cl.record(copy.deepcopy(state), scenes.planner(plans), setup=options, step=cl.r.step)
                 text = json.dumps(trace)
                 with self.subTest(seed=seed, declined=declined):
                     try:
@@ -204,7 +204,7 @@ class KernelFamilies(unittest.TestCase):
         if change:
             change(state)
         planner = cl.pit_planner("measured", 40, {0: [{}], 2: [{}]})
-        trace, _, _ = cl.record(copy.deepcopy(state), planner, setup=options)
+        trace, _, _ = cl.record(copy.deepcopy(state), planner, setup=options, step=cl.r.step)
         self.replays(trace, state)
         return [e["event"] for a in trace["attempts"] for e in a["events"] if "event" in e]
 

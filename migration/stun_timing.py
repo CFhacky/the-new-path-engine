@@ -1,4 +1,10 @@
-"""Reproduce a paired, hypothetical comparison of Stunning Fist timing."""
+"""Reproduce a paired, hypothetical comparison of Stunning Fist timing.
+
+Reference run: the fights run on the Python roster resolver
+(``pit.fight(kernel=False)``), the rollback reference, not on the default
+kernel turn. The kernel's parity with it is checked by
+``migration/compare_pits.py`` and ``migration/release_check.py``.
+"""
 
 from pathlib import Path
 from collections import Counter
@@ -24,7 +30,7 @@ def run():
                 seed,
                 adaptive=True,
                 revision=2,
-                delay_stun=bool(delay),
+                delay_stun=bool(delay), kernel=False
             )
             total.update(pit.monk_audit(logs))
             winner = state["winner"] or "unresolved"

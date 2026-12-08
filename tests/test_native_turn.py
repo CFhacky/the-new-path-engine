@@ -192,7 +192,7 @@ class KernelTurn(unittest.TestCase):
             self.assertTrue(b[1], plan)
         # The recorded attempts agree too: no dice, no changes kept.
         for plan in plans:
-            a, _ = cl.attempt(copy.deepcopy(state), plan, 0)
+            a, _ = cl.attempt(copy.deepcopy(state), plan, 0, step=cl.r.step)
             with self.native():
                 b, _ = cl.attempt(copy.deepcopy(state), plan, 0, bridge.turn)
             self.assertIsNone(difference(a, b), plan)
@@ -400,7 +400,7 @@ class KernelInterrupt(unittest.TestCase):
         for scene, (setup, plans) in SCENES.items():
             for seed in range(16):
                 setup_seed = dict(setup, seed=seed)
-                trace, _, _ = cl.record(build(setup_seed), planner(plans), setup=setup_seed)
+                trace, _, _ = cl.record(build(setup_seed), planner(plans), setup=setup_seed, step=cl.r.step)
                 with self.subTest(scene=scene, seed=seed), self.native():
                     try:
                         check = cl.replay(trace, build(setup_seed), step=bridge.turn)
@@ -651,7 +651,7 @@ class KernelSpellInterruption(unittest.TestCase):
                 self.assertEqual(expected, (why, True))
                 with self.native():
                     self.assertEqual(refusal(bridge.turn, state, plan), expected)
-                a, _ = cl.attempt(copy.deepcopy(state), plan, 0)
+                a, _ = cl.attempt(copy.deepcopy(state), plan, 0, step=cl.r.step)
                 with self.native():
                     b, _ = cl.attempt(copy.deepcopy(state), plan, 0, bridge.turn)
                 self.assertIsNone(difference(a, b), plan)
@@ -729,7 +729,7 @@ class KernelSpellInterruption(unittest.TestCase):
         for scene, plans in scenes.items():
             for seed in range(16):
                 setup = dict(cl.OPPORTUNITY, seed=seed)
-                trace, _, _ = cl.record(cl.opportunity_state(setup), planner(plans), setup=setup)
+                trace, _, _ = cl.record(cl.opportunity_state(setup), planner(plans), setup=setup, step=cl.r.step)
                 rejected += sum(a["kind"] == "rejected" for a in trace["attempts"])
                 with self.subTest(scene=scene, seed=seed), self.native():
                     try:
@@ -945,7 +945,7 @@ class KernelMovement(unittest.TestCase):
                 self.assertEqual(expected, (why, True))
                 with self.native():
                     self.assertEqual(refusal(bridge.turn, state, plan), expected)
-                a, _ = cl.attempt(copy.deepcopy(state), plan, 0)
+                a, _ = cl.attempt(copy.deepcopy(state), plan, 0, step=cl.r.step)
                 with self.native():
                     b, _ = cl.attempt(copy.deepcopy(state), plan, 0, bridge.turn)
                 self.assertIsNone(difference(a, b), plan)
@@ -1253,7 +1253,7 @@ class KernelInjury(unittest.TestCase):
                     actual = refusal(bridge.turn, state, plan)
                 self.assertEqual(expected, (why, True))
                 self.assertEqual(actual, expected)
-                a, _ = cl.attempt(copy.deepcopy(state), plan, 0)
+                a, _ = cl.attempt(copy.deepcopy(state), plan, 0, step=cl.r.step)
                 with self.native():
                     b, _ = cl.attempt(copy.deepcopy(state), plan, 0, bridge.turn)
                 self.assertIsNone(difference(a, b))

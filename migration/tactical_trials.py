@@ -1,4 +1,10 @@
-"""Paired simulation with per-actor policy switches and an optional full trace."""
+"""Paired simulation with per-actor policy switches and an optional full trace.
+
+Reference run: the fights run on the Python roster resolver
+(``pit.fight(kernel=False)``), the rollback reference, not on the default
+kernel turn. The kernel's parity with it is checked by
+``migration/compare_pits.py`` and ``migration/release_check.py``.
+"""
 
 import argparse, collections, json, sys
 from pathlib import Path
@@ -17,7 +23,7 @@ def compare(mode, school, count, start, revision):
         monk = collections.Counter()
         for seed in range(start, start + count):
             state, logs = pit.fight(
-                cards, mode, school, 5, seed, adaptive=actors, revision=revision
+                cards, mode, school, 5, seed, adaptive=actors, revision=revision, kernel=False
             )
             winner = state["winner"] or "unresolved"
             wins[winner] += 1
@@ -58,7 +64,7 @@ if __name__ == "__main__":
         if a.trace is not None:
             cards = pit.prepare(mode, a.school)
             state, logs = pit.fight(
-                cards, mode, a.school, 5, a.trace, adaptive=True, trace=True, revision=a.revision
+                cards, mode, a.school, 5, a.trace, adaptive=True, trace=True, revision=a.revision, kernel=False
             )
             print(json.dumps(dict(mode=mode, seed=a.trace, winner=state["winner"], logs=logs)))
         else:

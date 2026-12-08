@@ -163,17 +163,17 @@ class Fingerprint(unittest.TestCase):
         lf, crlf = (cl.control_state(cl.INTERRUPT, dirs[k]) for k in ("lf", "crlf"))
         self.assertEqual(cl.digest(lf), cl.digest(crlf))
         self.assertNotEqual(cl.provenance(lf), cl.provenance(crlf))  # raw hashes kept
-        trace, _, _ = cl.record(copy.deepcopy(lf), cl.interrupt_planner(), setup=dict(cl.INTERRUPT))
+        trace, _, _ = cl.record(copy.deepcopy(lf), cl.interrupt_planner(), setup=dict(cl.INTERRUPT), step=cl.r.step)
         for state in (lf, crlf):
-            result = cl.replay(trace, state)
+            result = cl.replay(trace, state, step=cl.r.step)
             self.assertFalse(result["diverged"], result)
             self.assertEqual(result["events"], sum(len(a["events"]) for a in trace["attempts"]
                                                    if a["kind"] == "turn"))
-        self.assertTrue(cl.replay(trace, crlf).get("raw_inputs_differ"))
+        self.assertTrue(cl.replay(trace, crlf, step=cl.r.step).get("raw_inputs_differ"))
         committed = json.loads((ROOT / "migration" / "combat_log" / "interrupt-7.trace.json")
                                .read_text(encoding="utf8"))
         for state in (lf, crlf):
-            self.assertFalse(cl.replay(committed, state)["diverged"])
+            self.assertFalse(cl.replay(committed, state, step=cl.r.step)["diverged"])
 
     def test_real_stat_or_rule_change_still_diverges(self):
         committed = json.loads((ROOT / "migration" / "combat_log" / "interrupt-7.trace.json")
@@ -183,7 +183,7 @@ class Fingerprint(unittest.TestCase):
                 dirs = self.copies(lambda name, text: text.replace(old, new)
                                    if name == "hobgoblin-warrior.json" else text)
                 for tag in ("lf", "crlf"):
-                    result = cl.replay(committed, cl.control_state(cl.INTERRUPT, dirs[tag]))
+                    result = cl.replay(committed, cl.control_state(cl.INTERRUPT, dirs[tag]), step=cl.r.step)
                     self.assertEqual((result["diverged"], result["at"]), (True, "initial state"))
 
 

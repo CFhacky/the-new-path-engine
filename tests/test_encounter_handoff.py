@@ -20,6 +20,8 @@ sys.path[:0] = [str(ROOT / "scripts")]
 import combat_log as cl  # noqa: E402
 import encounter_handoff as h  # noqa: E402
 import roster as r  # noqa: E402
+import kernel_bridge as bridge  # noqa: E402
+from unittest import mock  # noqa: E402
 
 LOGS = ROOT / "migration" / "combat_log"
 CONTROLS = ("duel-0", "duel-move-2", "duel-wounds-0", "interrupt-7", "opportunity-7", "passing-0")
@@ -33,7 +35,7 @@ def trace(stem):
 def record(stem):
     if stem not in RECORDS:
         t = trace(stem)
-        initial, final = h.committed(t)
+        initial, final = h.committed(t, step=h.r.step)
         RECORDS[stem] = (h.export(t, initial, final, authority="simulation", encounter=stem),
                          t, final)
     rec, t, final = RECORDS[stem]
@@ -96,7 +98,7 @@ class CommittedTraces(unittest.TestCase):
         t = trace("duel-0")
         t["tape"][0] = [t["tape"][0][0], t["tape"][0][1] % t["tape"][0][0] + 1]
         with self.assertRaisesRegex(ValueError, "does not replay"):
-            h.committed(t)
+            h.committed(t, step=h.r.step)
 
     def test_changed_sheet_is_refused(self):
         rec, t, _ = record("opportunity-7")
@@ -135,7 +137,7 @@ class LeftBehind(unittest.TestCase):
     def setUpClass(cls):
         setup = dict(cl.SAMPLE, seed=1, weapon_disarm=True)
         cls.trace, final, initial = cl.record(cl.pit_state(setup), cl.pit_planner("measured", 8),
-                                              setup=setup)
+                                              setup=setup, step=cl.r.step)
         cls.record = h.export(cls.trace, initial, final, authority="simulation",
                               encounter="pit-disarm-1", field="pit")
         cls.setup = setup
@@ -227,7 +229,7 @@ class KernelTurn(unittest.TestCase):
             with self.subTest(stem=stem):
                 rec, t, _ = record(stem)
                 opening = h.load(rec, fresh(t), authority="simulation")
-                after, _, initial = cl.record(opening, planner, setup=dict(handoff=stem))
+                after, _, initial = cl.record(opening, planner, setup=dict(handoff=stem), step=cl.r.step)
                 with bridge.native(exe, "replay"):
                     check = cl.replay(after, initial, bridge.turn)
                 self.assertFalse(check["diverged"], check)
@@ -301,11 +303,19 @@ class ReportAndJournal(unittest.TestCase):
             h.report(rec, trace("duel-move-2"))
 
     def test_committed_samples_are_current(self):
-        for stem in h.SAMPLES:
-            with self.subTest(stem=stem):
-                for name, text in h.sample(stem).items():
-                    path = ROOT / "migration" / "handoff" / name
-                    self.assertEqual(path.read_text(encoding="utf8"), text, name)
+        # The sample replays on the kernel turn by default; the Python
+        # rollback (committed's step=roster.step) must write the same files.
+        sides = [("python", mock.patch.object(h.committed, "__defaults__", (None, r.step)))]
+        if shutil.which("cargo"):
+            from test_native_combat import kernel
+
+            sides.append(("kernel", mock.patch.dict(os.environ, {bridge.KERNEL_ENV: str(kernel())})))
+        for side, context in sides:
+            for stem in h.SAMPLES:
+                with self.subTest(side=side, stem=stem), context:
+                    for name, text in h.sample(stem).items():
+                        path = ROOT / "migration" / "handoff" / name
+                        self.assertEqual(path.read_text(encoding="utf8"), text, name)
                 saved = json.loads((ROOT / "migration" / "handoff" / f"{stem}.handoff.json")
                                    .read_text(encoding="utf8"))
                 self.assertEqual(saved["authority"], "simulation")
@@ -360,7 +370,7 @@ class Summons(unittest.TestCase):
             return [{}] if sum(e["kind"] == "turn" for e in history) < 3 else None
 
         cls.trace, final, initial = cl.record(cl.summon_state(cl.SUMMON), planner,
-                                              setup=dict(cl.SUMMON))
+                                              setup=dict(cl.SUMMON), step=cl.r.step)
         cls.record = h.export(cls.trace, initial, final, authority="simulation",
                               encounter="summon-4")
 
@@ -431,7 +441,7 @@ class Authority(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "never canon"):
             h.load(rec, fresh(t), authority="simulation")
         with self.assertRaisesRegex(ValueError, "authority must be"):
-            h.export(t, *h.committed(t), authority="campaign", encounter="x")
+            h.export(t, *h.committed(t, step=h.r.step), authority="campaign", encounter="x")
 
     def test_save_never_writes_canon_or_actual_play_into_git(self):
         rec, _, _ = record("duel-0")

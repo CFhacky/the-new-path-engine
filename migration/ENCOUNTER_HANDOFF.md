@@ -50,6 +50,8 @@ python scripts/encounter_handoff.py sample
 python scripts/encounter_handoff.py export migration/combat_log/duel-0.trace.json
 ```
 
+Both commands replay the trace on the kernel turn by default, on one kernel process, and fail closed without a kernel executable before writing anything; `--python` replays it on the Python roster resolver instead. Both give the same files.
+
 The sample interventions are labelled `fixture GM` and the award names itself as a demonstration. The control fixtures set HP above the sheet maximum (60 of 12 or 6), so the samples show `HP 43/12`. That is a fixture override, not a conversion.
 
 ## Authority
