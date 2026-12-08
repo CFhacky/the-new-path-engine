@@ -28,26 +28,7 @@
    "match": "^actor\\ key\\ \\{k\\}$",
    "scope": "per value",
    "reference": "An actor option roster.start accepts (roster.py:208-213) that the kernel does not admit (turn.rs ACTOR_KEYS).",
-   "known": [
-    {
-     "reason": "actor key invisible",
-     "scope": "M2 port",
-     "owner": "residual of the merged perception/senses port (unassigned)",
-     "reference": "roster.py:211 (accepted), 772 (ordinary invisibility); the kernel admits the senses and hearing that act on it, not the flag itself"
-    },
-    {
-     "reason": "actor key perceived",
-     "scope": "M2 port",
-     "owner": "residual of the merged perception/senses port (unassigned)",
-     "reference": "roster.py:216"
-    },
-    {
-     "reason": "actor key sight",
-     "scope": "M2 port",
-     "owner": "residual of the merged perception/senses port (unassigned)",
-     "reference": "roster.py:272"
-    }
-   ]
+   "known": []
   },
   {
    "id": "declarations",
@@ -57,32 +38,11 @@
    "known": []
   },
   {
-   "id": "modifier-groups",
-   "match": "^modifier\\ group\\ \\{group\\}$",
-   "scope": "per value",
-   "reference": "Modifier groups the reference reads by name that the kernel has not ported (on a unit, or from an adapt effect).",
-   "known": [
-    {
-     "reason": "modifier group invisibility",
-     "scope": "M2 port",
-     "owner": "residual of the merged perception/senses port (unassigned)",
-     "reference": "roster.py:844, 949"
-    }
-   ]
-  },
-  {
    "id": "modifier-stats",
    "match": "^modifier\\ stat\\ \\{stat\\}$",
    "scope": "per value",
    "reference": "Modifier stats in abilities.MODS (abilities.py:283) outside the kernel's MOD_STATS.",
-   "known": [
-    {
-     "reason": "modifier stat invisible",
-     "scope": "M2 port",
-     "owner": "residual of the merged perception/senses port (unassigned)",
-     "reference": "abilities.py:284; roster.py:772"
-    }
-   ]
+   "known": []
   },
   {
    "id": "effect-ops",
@@ -233,11 +193,10 @@
    "reference": "States where the reference fails with a Python error: summoning without a summoning rule raises StopIteration at roster.py:540-541 (roster.start's 'summoner has no summoning rule', roster.py:352-359, keeps it out of started states); a sustained spell without a target reads self.c[None] (TypeError) at roster.py:1645-1649; a cone without an aim reads self.people[None] (TypeError) at roster.py:1940."
   },
   {
-   "id": "hidden-senses",
-   "match": "^(?:senses\\ with\\ sight\\-blocking\\ zones)$",
-   "scope": "M2 port",
-   "owner": "unassigned residual of the merged perception/senses port",
-   "reference": "roster.Turn.notice, listen, sense_locates and sense_sees (roster.py:592-760) act on unseen enemies. The merged port runs senses only while no zone can hide a creature (no solid, opaque, fog or dark zone); senses with a sight-blocking zone stay refused until the unseen-enemy paths are ported."
+   "id": "perception-records",
+   "match": "^(?:actor\\ perceived\\ identities|heard\\ record|sense\\ order|card\\ skills)$",
+   "scope": "input guard",
+   "reference": "Perception runs on the kernel against unseen creatures since the invisibility port. roster.start reads perceived as actor ids (roster.py:211, 773); the reference writes heard only as observer -> {id: bearing record} (roster.py:690, 720); the bridge sends each actor's sense order (kernel_bridge.py key_order), which notice walks (roster.py:700-724); sheet_skill reads card skills as a mapping (roster.py:647-651). Any other shape is refused."
   },
   {
    "id": "state-shape",

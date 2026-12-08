@@ -274,12 +274,19 @@ def _key_order(state):
 
     roster.Turn walks ``summons`` in insertion order (which pending creature
     a casting takes, arrivals, Concentration) and summons with the sheet's
-    first summoning rule. None when the state has no summons; the kernel
-    checks what it is sent.
+    first summoning rule. roster.Turn.notice walks each actor's senses in
+    ``roster.Turn.senses`` order (the card's, then the scene actor's).
+    None when the state has neither; the kernel checks what it is sent.
     """
-    if not isinstance(state, dict) or not isinstance(state.get("summons"), dict):
+    if not isinstance(state, dict):
         return None
-    order = {"summons": list(state["summons"])}
+    order = {}
+    senses = _sense_order(state)
+    if senses is not None:
+        order["senses"] = senses
+    if not isinstance(state.get("summons"), dict):
+        return order or None
+    order["summons"] = list(state["summons"])
     sheets = state.get("sheets")
     if isinstance(sheets, list) and all(
         isinstance(x, dict) and isinstance(x.get("rules"), dict) for x in sheets
@@ -293,6 +300,25 @@ def _key_order(state):
             for x in sheets
         ]
     return order
+
+
+def _sense_order(state):
+    """Each actor's sense names as roster.Turn.senses yields them, or None
+    when no card or actor has a sense mapping (or the shapes are not the
+    reference's, which the kernel refuses on its own)."""
+    actors, sheets = state.get("actors"), state.get("sheets")
+    if not (isinstance(actors, list) and isinstance(sheets, list) and len(actors) == len(sheets)):
+        return None
+    out, found = [], False
+    for actor, sheet in zip(actors, sheets):
+        card = sheet.get("card") if isinstance(sheet, dict) else None
+        mine = actor.get("senses") if isinstance(actor, dict) else None
+        theirs = card.get("senses") if isinstance(card, dict) else None
+        names = list(theirs) if isinstance(theirs, dict) else []
+        names += [k for k in mine if k not in names] if isinstance(mine, dict) else []
+        found = found or bool(names)
+        out.append(names)
+    return out if found else None
 
 
 def _reference(state, plan, started=None):
@@ -509,6 +535,18 @@ def turn(state, plan=None, counts=None, *, shared_sheets=False, ordered=True):
             echoed = after["summons"]
             after["summons"] = {k: echoed[k] for k in state["summons"] if k in echoed}
             after["summons"].update((k, v) for k, v in echoed.items() if k not in after["summons"])
+        # Each actor's senses order is data too (roster.Turn.notice walks
+        # them in order) and _sense_order sends it back on the next turn.
+        if (isinstance(state, dict) and isinstance(state.get("actors"), list)
+                and isinstance(after.get("actors"), list)):
+            for mine, theirs in zip(state["actors"], after["actors"]):
+                if not (isinstance(mine, dict) and isinstance(theirs, dict)):
+                    continue
+                before, echoed = mine.get("senses"), theirs.get("senses")
+                if isinstance(before, dict) and isinstance(echoed, dict):
+                    kept = {k: echoed[k] for k in before if k in echoed}
+                    kept.update((k, v) for k, v in echoed.items() if k not in kept)
+                    theirs["senses"] = kept
         for event in reply["log"].get("events") or ():
             if isinstance(event, dict):
                 _defense_like(event)

@@ -31,11 +31,10 @@ prints the scene refusals that are gone), set those scenes to null in the pin (o
 with `--write`), then run `python migration/refusals.py write`. When two branches each
 shrink the pin, the later merge keeps only the refusals both still reach.
 
-Scene families: 29. Scenes: 110, 8 refusing. Pinned (family, reason) pairs: 3.
+Scene families: 29. Scenes: 110, 0 refusing. Pinned (family, reason) pairs: 0.
 
 | Reason | Scene families | Class | Scope | Owner |
 | --- | --- | --- | --- | --- |
-| `actor key invisible` | campaign:retsu-fresh, sensing:invisible, sensing:senses | actor-keys | M2 port | residual of the merged perception/senses port (unassigned) |
 
 ## Classes
 
@@ -59,15 +58,9 @@ Scope: **per value**.
 
 An actor option roster.start accepts (roster.py:208-213) that the kernel does not admit (turn.rs ACTOR_KEYS).
 
-| Reason | Scope | Owner | Reference |
-| --- | --- | --- | --- |
-| `actor key invisible` | M2 port | residual of the merged perception/senses port (unassigned) | roster.py:211 (accepted), 772 (ordinary invisibility); the kernel admits the senses and hearing that act on it, not the flag itself |
-| `actor key perceived` | M2 port | residual of the merged perception/senses port (unassigned) | roster.py:216 |
-| `actor key sight` | M2 port | residual of the merged perception/senses port (unassigned) | roster.py:272 |
-
 | Function | Reason | Sites | Reached by the grid |
 | --- | --- | --- | --- |
-| `new` | `actor key {k}` | 1 | `actor key invisible` (campaign:retsu-fresh, sensing:invisible, sensing:senses) |
+| `new` | `actor key {k}` | 1 | no |
 
 ### declarations
 
@@ -79,30 +72,11 @@ A declaration key roster.step accepts (turn.rs DECLARATIONS) outside SUPPORTED_D
 | --- | --- | --- | --- |
 | `turn` | `declaration {k}` | 1 | no |
 
-### modifier-groups
-
-Scope: **per value**.
-
-Modifier groups the reference reads by name that the kernel has not ported (on a unit, or from an adapt effect).
-
-| Reason | Scope | Owner | Reference |
-| --- | --- | --- | --- |
-| `modifier group invisibility` | M2 port | residual of the merged perception/senses port (unassigned) | roster.py:844, 949 |
-
-| Function | Reason | Sites | Reached by the grid |
-| --- | --- | --- | --- |
-| `check_unit` | `modifier group {group}` | 1 | no |
-| `base_effect` | `modifier group {group}` | 1 | no |
-
 ### modifier-stats
 
 Scope: **per value**.
 
 Modifier stats in abilities.MODS (abilities.py:283) outside the kernel's MOD_STATS.
-
-| Reason | Scope | Owner | Reference |
-| --- | --- | --- | --- |
-| `modifier stat invisible` | M2 port | residual of the merged perception/senses port (unassigned) | abilities.py:284; roster.py:772 |
 
 | Function | Reason | Sites | Reached by the grid |
 | --- | --- | --- | --- |
@@ -346,6 +320,7 @@ The turn request's key_order (the reference's order of the summons mapping and o
 
 | Function | Reason | Sites | Reached by the grid |
 | --- | --- | --- | --- |
+| `senses_in_order` | `key order` | 2 | no |
 | `key_order` | `key order` | 6 | no |
 
 ### summon-rule-order
@@ -380,17 +355,18 @@ States where the reference fails with a Python error: summoning without a summon
 | `fire` | `sustained spell without a target` | 1 | no |
 | `cone` | `cone without an aim` | 1 | no |
 
-### hidden-senses
+### perception-records
 
-Scope: **M2 port**.
-Owner: unassigned residual of the merged perception/senses port.
+Scope: **input guard**.
 
-roster.Turn.notice, listen, sense_locates and sense_sees (roster.py:592-760) act on unseen enemies. The merged port runs senses only while no zone can hide a creature (no solid, opaque, fog or dark zone); senses with a sight-blocking zone stay refused until the unseen-enemy paths are ported.
+Perception runs on the kernel against unseen creatures since the invisibility port. roster.start reads perceived as actor ids (roster.py:211, 773); the reference writes heard only as observer -> {id: bearing record} (roster.py:690, 720); the bridge sends each actor's sense order (kernel_bridge.py key_order), which notice walks (roster.py:700-724); sheet_skill reads card skills as a mapping (roster.py:647-651). Any other shape is refused.
 
 | Function | Reason | Sites | Reached by the grid |
 | --- | --- | --- | --- |
-| `new` | `senses with sight-blocking zones` | 1 | no |
-| `field` | `senses with sight-blocking zones` | 1 | no |
+| `new` | `actor perceived identities` | 1 | no |
+| `new` | `heard record` | 1 | no |
+| `senses_in_order` | `sense order` | 1 | no |
+| `sheet_skill` | `card skills` | 1 | no |
 
 ### state-shape
 
@@ -584,10 +560,10 @@ Records the turn reads while resolving (effects, profiles, holds, Ready triggers
 
 ## Totals
 
-Sites: 245.
+Sites: 247.
 
-- M2 port: 3
+- M2 port: 1
 - M2 explicit refusal: 15
-- input guard: 212
-- per value: 8
+- input guard: 218
+- per value: 6
 - reference failure: 7

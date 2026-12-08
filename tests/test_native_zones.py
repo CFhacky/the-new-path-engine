@@ -250,11 +250,7 @@ class KernelZones(unittest.TestCase):
             (lambda s: s["actors"][1].__setitem__("occupied_half", [0, 1, 1]), "occupied half extents"),
             (lambda s: s["actors"][1].__setitem__("occupied_half", [True, 1, 1]), "occupied half extents"),
             (lambda s: s["actors"][0].__setitem__("known", "Hob"), "actor known identities"),
-            (lambda s: (DARK(s), s["sheets"][0]["card"].__setitem__("senses", scent)),
-             "senses with sight-blocking zones"),
-            (lambda s: s["units"][1]["mods"].append(
-                dict(stat="ac", value=-1, group="invisibility", until="end", expiry=0)), "modifier group invisibility"),
-            (lambda s: (DARK(s), s.__setitem__("hearing", True)), "senses with sight-blocking zones"),
+            (lambda s: s.__setitem__("heard", {"Evoker": None}), "heard record"),
         ]
         for change, reason in cases:
             with self.subTest(reason=reason), bridge.native(self.exe, "replay"):
@@ -263,10 +259,21 @@ class KernelZones(unittest.TestCase):
                 with self.assertRaises(bridge.Unsupported) as caught:
                     bridge.turn(s, {"main": "pass"})
                 self.assertEqual(str(caught.exception), reason)
-        # Scent with zones that hide nobody stays in the slice.
+        # Scent and hearing with zones, hiding or not, replay identically
+        # (sight-blocking zones with senses were refused before the
+        # invisibility port; tests/test_native_invisibility.py covers more).
         s = opening(0, zoned(box([-50, -50, -5], [50, 50, 5], "rough")))
         s["sheets"][0]["card"]["senses"] = scent
         self.parity(s, [{"main": "pass"}, {"move": [-10, 0, 0]}, {}])
+        # An AC modifier in the "invisibility" group is just an AC modifier:
+        # an attack ends only the group's invisible stat.
+        for change in (lambda s: (DARK(s), s["sheets"][0]["card"].__setitem__("senses", scent)),
+                       lambda s: (DARK(s), s.__setitem__("hearing", True)),
+                       lambda s: s["units"][1]["mods"].append(
+                           dict(stat="ac", value=-1, group="invisibility", until="end", expiry=0))):
+            for seed in range(4):
+                with self.subTest(seed=seed):
+                    self.parity(opening(seed, change), [{"main": "pass"}, {"move": [-10, 0, 0]}, {}, {}, {}])
 
 
 if __name__ == "__main__":
