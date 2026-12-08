@@ -475,6 +475,7 @@ The compiled sheet's shape: card keys, pools, forms, rules and effect records as
 | `check_effects` | `profile flag {k} on {name}` | 1 | no |
 | `check_effects` | `ranged profile numbers on {name}` | 1 | no |
 | `check_effects` | `profile key {k} on {name}` | 1 | no |
+| `check_effects` | `precision_when on {name}` | 1 | no |
 | `check_effects` | `paid slot on {name}` | 1 | no |
 | `check_effects` | `deflectable on {name}` | 1 | no |
 | `check_effects` | `{k} on {name}` | 1 | no |
@@ -570,10 +571,10 @@ Records the turn reads while resolving (effects, profiles, holds, Ready triggers
 
 ## Totals
 
-Sites: 248.
+Sites: 249.
 
 - M2 port: 1
 - M2 explicit refusal: 15
-- input guard: 219
+- input guard: 220
 - per value: 6
 - reference failure: 7
